@@ -74,6 +74,28 @@ export function evaluatePharmacistCsp(cspHeader) {
   return { ok: true };
 }
 
+const ANDROID_RELEASE_PACKAGE = 'com.aistudio.manokids.rnkvpx';
+const FINGERPRINT = /^(?:[0-9A-Fa-f]{2}:){31}[0-9A-Fa-f]{2}$/;
+const isFingerprint = value => typeof value === 'string' && FINGERPRINT.test(value) && !/^00(?::00){31}$/.test(value);
+
+export function evaluateAndroidAssetLinks(raw, expectedFingerprint) {
+  let links;
+  try { links = JSON.parse(raw); } catch { return {ok:false,reason:'Android App Links response is not JSON.'}; }
+  if (!Array.isArray(links) || !links.length) return {ok:false,reason:'Android App Links statements are missing.'};
+  if (expectedFingerprint !== undefined && !isFingerprint(expectedFingerprint)) return {ok:false,reason:'Expected Android signing fingerprint is invalid.'};
+  const statements = links.filter(entry => Array.isArray(entry?.relation) && entry.relation.includes('delegate_permission/common.handle_all_urls'));
+  if (!statements.length || statements.some(entry => entry.target?.namespace !== 'android_app' ||
+    entry.target?.package_name !== ANDROID_RELEASE_PACKAGE ||
+    !Array.isArray(entry.target.sha256_cert_fingerprints) || !entry.target.sha256_cert_fingerprints.length ||
+    !entry.target.sha256_cert_fingerprints.every(isFingerprint))) {
+    return {ok:false,reason:'Android App Links contain an unexpected package, placeholder or invalid certificate.'};
+  }
+  const fingerprints = statements.flatMap(entry=>entry.target.sha256_cert_fingerprints.map(value=>value.toUpperCase()));
+  if (expectedFingerprint === undefined) return {ok:false,reason:'Android release signing fingerprint has not been independently supplied.'};
+  if (fingerprints.some(value=>value !== expectedFingerprint.toUpperCase())) return {ok:false,reason:'Android App Links contain a certificate other than the verified release signing fingerprint.'};
+  return {ok:true};
+}
+
 async function fetchChecked(url, init = {}, timeoutMs = 10_000) {
   return fetch(url, {
     ...init,
@@ -87,6 +109,9 @@ export async function runLiaraVerification(options = {}) {
     ? validateVerifyTargetUrl(options.careUrl, { allowLocalHttp: true })
     : null;
   const timeoutMs = options.timeoutMs ?? 10_000;
+  const allowReviewWithoutDatabaseTls = options.allowReviewWithoutDatabaseTls === true;
+  const androidReleaseFingerprint = options.androidReleaseFingerprint;
+  const requireAndroidRelease = options.requireAndroidRelease === true || androidReleaseFingerprint !== undefined;
 
   const passed = [];
   const warnings = [];
@@ -211,22 +236,19 @@ export async function runLiaraVerification(options = {}) {
     failed.push('POST /api/gemini/visit-draft probe failed.');
   }
 
-  // 7. Android Digital Asset Links check
+  // 7. Android Digital Asset Links: optional for web-only checks, mandatory for release.
+  const androidIssues = requireAndroidRelease ? failed : warnings;
   try {
-    const res = await fetchChecked(`${baseOrigin}/.well-known/assetlinks.json`, {}, timeoutMs);
-    const raw = await res.text();
-    if (res.status !== 200) {
-      warnings.push(`GET /.well-known/assetlinks.json returned HTTP ${res.status}.`);
+    const res = await fetchChecked(`${baseOrigin}/.well-known/assetlinks.json`, {redirect:'error'}, timeoutMs);
+    if (res.status !== 200 || !/^application\/json(?:\s*;|$)/i.test(res.headers.get('content-type') || '')) {
+      androidIssues.push('Android App Links endpoint did not return HTTP 200 application/json.');
     } else {
-      JSON.parse(raw);
-      if (raw.includes('REPLACE_WITH') || raw.includes('00:00:00:00')) {
-        warnings.push('/.well-known/assetlinks.json is reachable but still contains placeholder SHA-256 fingerprint.');
-      } else {
-        passed.push('GET /.well-known/assetlinks.json valid and configured');
-      }
+      const result = evaluateAndroidAssetLinks(await res.text(),androidReleaseFingerprint);
+      if (!result.ok) androidIssues.push(result.reason);
+      else passed.push('Android App Links match supplied release signing certificate and package; device verification still required.');
     }
   } catch {
-    warnings.push('Could not parse /.well-known/assetlinks.json.');
+    androidIssues.push('Android App Links endpoint verification failed.');
   }
 
   // 8. Optional Independent PostgreSQL Care Backend readiness probe (read-only)
@@ -234,14 +256,20 @@ export async function runLiaraVerification(options = {}) {
     try {
       const res = await fetchChecked(
         `${careOrigin}/api/care/ready`,
-        { headers: { 'x-mano-care': '1' } },
+        { headers: { 'x-mano-care': '1' }, redirect: 'error' },
         timeoutMs,
       );
       const data = await res.json();
-      if (res.status === 200 && data?.ready === true && data?.contract === 'mano-care-v1') {
-        passed.push(`Independent Care Backend ready (contract=${data.contract}, databaseTls=${String(data.databaseTls)})`);
+      if (res.status !== 200 || data?.ready !== true || data?.contract !== 'mano-care-v1' || typeof data.databaseTls !== 'boolean') {
+        failed.push(`Independent Care readiness contract rejected (HTTP ${res.status}).`);
+      } else if (!data.databaseTls) {
+        if (allowReviewWithoutDatabaseTls) {
+          warnings.push('SYNTHETIC REVIEW ONLY: database TLS is absent; real patient records remain blocked.');
+        } else {
+          failed.push('Independent Care database TLS absent; not ready for real patient records.');
+        }
       } else {
-        failed.push(`Independent Care /api/care/ready returned HTTP ${res.status} (${JSON.stringify(data)}).`);
+        passed.push('Independent Care Backend ready (contract=mano-care-v1, databaseTls=true); not a production approval');
       }
     } catch {
       failed.push('Independent Care Backend /api/care/ready check failed.');
@@ -250,6 +278,7 @@ export async function runLiaraVerification(options = {}) {
 
   return {
     ok: failed.length === 0,
+    reviewOnly: allowReviewWithoutDatabaseTls,
     passed,
     warnings,
     failed,
@@ -262,15 +291,20 @@ if (isDirectRun) {
   const webUrl = args.find((a) => !a.startsWith('--'));
   const careArg = args.find((a) => a.startsWith('--care-url='));
   const careUrl = careArg ? careArg.slice('--care-url='.length) : undefined;
+  const allowReviewWithoutDatabaseTls = args.includes('--synthetic-review-only');
+  const androidArg = args.find(a=>a.startsWith('--android-release-sha256='));
+  const androidReleaseFingerprint = androidArg?.slice('--android-release-sha256='.length);
+  const requireAndroidRelease = args.includes('--require-android-release') || androidArg !== undefined;
 
   if (!webUrl) {
-    console.error('Usage: npm run verify:liara -- https://your-app.liara.run [--care-url=https://care.manokid.com]');
+    console.error('Usage: npm run verify:liara -- https://your-app.liara.run [--care-url=https://care.manokid.com] [--require-android-release --android-release-sha256=<SHA256>]');
     process.exit(1);
   }
 
-  runLiaraVerification({ webUrl, careUrl })
+  runLiaraVerification({ webUrl, careUrl, allowReviewWithoutDatabaseTls, requireAndroidRelease, androidReleaseFingerprint })
     .then((report) => {
       console.log('=== MANO Kid Liara Post-Deploy Verification ===');
+      if (report.reviewOnly) console.warn('[WARN] Synthetic review only; no production authorization.');
       for (const item of report.passed) console.log(`[PASS] ${item}`);
       for (const warn of report.warnings) console.warn(`[WARN] ${warn}`);
       for (const err of report.failed) console.error(`[FAIL] ${err}`);

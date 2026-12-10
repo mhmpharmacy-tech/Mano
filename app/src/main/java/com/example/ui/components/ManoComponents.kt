@@ -872,11 +872,11 @@ fun MedicineCard(
     colors = CardDefaults.cardColors(containerColor = cardBg),
     border =
       BorderStroke(
-        width = 1.dp,
+        width = 0.75.dp,
         color =
           if (medication.isHighRiskWarning) DangerCrimson.copy(alpha = 0.25f)
-          else if (isDark) accentTint.copy(alpha = 0.24f)
-          else manoBorderColor(),
+          else if (isDark) accentTint.copy(alpha = 0.22f)
+          else manoBorderColor().copy(alpha = 0.65f),
       ),
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     modifier =
@@ -913,7 +913,6 @@ fun MedicineCard(
                 Modifier
                   .size(width = 76.dp, height = 60.dp)
                   .clip(RoundedCornerShape(14.dp))
-                  .border(1.dp, manoBorderColor(), RoundedCornerShape(14.dp))
                   .testTag("medicine_card_photo_${medication.slug}"),
             )
           } else {
@@ -923,9 +922,9 @@ fun MedicineCard(
               iconKind =
                 if (medication.isHighRiskWarning) PediatricIconKind.URGENT
                 else PediatricIconKind.MEDICINE,
-              containerSize = 44.dp,
-              iconSize = 26.dp,
-              cornerRadius = 14.dp,
+              containerSize = ManoIconScale.MedallionLg,
+              iconSize = ManoIconScale.Lg,
+              cornerRadius = 22.dp,
             )
           }
           Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing.textPairGap)) {
@@ -1537,10 +1536,10 @@ fun CoreNavigationCard(
         icon = icon,
         accentColor = accentColor,
         iconKind = iconKind,
-        containerSize = 56.dp,
-        iconSize = 32.dp,
-        cornerRadius = 18.dp,
-        modifier = Modifier.background(iconContainerColor, RoundedCornerShape(18.dp)).testTag("${testTag}_icon"),
+        containerSize = ManoIconScale.MedallionXl,
+        iconSize = ManoIconScale.Xl,
+        cornerRadius = 15.dp,
+        modifier = Modifier.background(iconContainerColor, RoundedCornerShape(15.dp)).testTag("${testTag}_icon"),
       )
 
       Column(
@@ -1583,12 +1582,12 @@ fun CoreNavigationCard(
       }
 
       Surface(
-        color = if (isDark) accentColor.copy(alpha = 0.18f) else PureWhite.copy(alpha = 0.85f),
+        color = if (isDark) accentColor.copy(alpha = 0.16f) else PureWhite.copy(alpha = 0.85f),
         shape = CircleShape,
-        border = BorderStroke(1.dp, accentColor.copy(alpha = 0.24f)),
+        border = BorderStroke(0.75.dp, accentColor.copy(alpha = 0.22f)),
         modifier =
           Modifier
-            .size(38.dp)
+            .size(ManoIconScale.MedallionSm)
             .testTag("${testTag}_arrow"),
       ) {
         Box(contentAlignment = Alignment.Center) {
@@ -1596,7 +1595,7 @@ fun CoreNavigationCard(
             imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
             contentDescription = null,
             tint = accentColor,
-            modifier = Modifier.size(18.dp),
+            modifier = Modifier.size(ManoIconScale.Xs),
           )
         }
       }
@@ -1610,21 +1609,23 @@ fun SectionCard(
   content: @Composable ColumnScope.() -> Unit,
 ) {
   val isDark = LocalManoDarkTheme.current
-  val shape = ManoTheme.shapes.featuredCard
-  val glowTint = MaterialTheme.colorScheme.primary
-  val cardBg = manoCardSurface()
-  Card(
+  val colors = ManoTheme.colors
+  val shape = RoundedCornerShape(20.dp)
+  val tonalBg =
+    if (isDark) colors.card.copy(alpha = 0.88f)
+    else colors.card.copy(alpha = 0.78f)
+  Surface(
     shape = shape,
-    colors = CardDefaults.cardColors(containerColor = cardBg),
-    border = BorderStroke(1.dp, if (isDark) glowTint.copy(alpha = 0.28f) else manoBorderColor()),
-    elevation = CardDefaults.cardElevation(defaultElevation = if (isDark) 0.dp else 2.dp),
+    color = tonalBg,
+    border = BorderStroke(0.75.dp, colors.border.copy(alpha = if (isDark) 0.65f else 0.58f)),
+    shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth(),
   ) {
     Column(
       modifier =
         Modifier
           .fillMaxWidth()
-          .padding(ManoTheme.spacing.cardPadding),
+          .padding(horizontal = 16.dp, vertical = 14.dp),
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.cardItemGap),
       content = content,
     )

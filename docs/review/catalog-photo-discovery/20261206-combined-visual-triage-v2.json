@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "mode": "initial_visual_triage_unapproved",
+  "reviewedOn": "2026-12-06",
+  "archives": [
+    {
+      "id": 15982013319,
+      "runId": 47637213575,
+      "sha256": "a1ed9ecfd913fb5004247d5ec9804b091b77a2d266276bbb1feb3d6055aa990e",
+      "attempted": 81,
+      "acquired": 70
+    },
+    {
+      "id": 15982955094,
+      "runId": 47637521927,
+      "sha256": "11e654c9d23d24befa3e92a7defa886d447327ad9327c8bdb8e17a26b12a8567",
+      "attempted": 49,
+      "acquired": 45
+    },
+    {
+      "id": 15984316509,
+      "runId": 47641275936,
+      "sha256": "6285bb8f49733b2b4c289d53259e6178d9f3d0f2bcf525301bae4cdec7a378c7",
+      "attempted": 60,
+      "acquired": 49
+    },
+    {
+      "id": 15984461999,
+      "runId": 47641275936,
+      "sha256": "6c47ff7c1f1e1c2bf9ccd5f5dce0f12906e04c13b8932d2ba7893fd87c84316b",
+      "attempted": 54,
+      "acquired": 48
+    }
+  ],
+  "combinedReviewPackage": {
+    "filename": "MANO-212-image-library-review.zip",
+    "sha256": "637e2f927e8af6b2bad54c406bd18191e8dc60accbe1431d8dc447d76116d7ff",
+    "bytes": 31297594,
+    "location": "local_review_package_not_committed",
+    "originals": 212,
+    "displayDerivatives": 194
+  },
+  "counts": {
+    "attempted": 244,
+    "filesAcquired": 212,
+    "uniqueOriginalDigests": 211,
+    "packshotCandidate": 194,
+    "hold": 16,
+    "excludeDisplay": 2,
+    "failed": 32,
+    "photoApproved": 0
+  },
+  "rule": "For the four pinned source archives only. Preliminary visual review of 212 originals; duplicate Irox identity held. Exact Iranian identity, current label and reuse permission remain unverified. No public runtime import.",
+  "hold": {
+    "base:biogaia-drops": "Foreign-looking English presentation; exact Iranian market carton not established.",
+    "base:pediabest-sleep": "Pack visible in retailer-branded promotional card; seek clean authorized original.",
+    "family:alhavi-zitokid-15": "Pack occupies small fraction of image; label cannot be read in overview.",
+    "family:behestan-prospan-cherry-100": "Prospan brand visible; cherry variant and local distributor not established.",
+    "family:cerelac-multigrain-fruit": "Exact cereal and fruit variant needs higher-detail front check.",
+    "family:dentikid-barij": "Very small product in frame; exact variant/label unreadable in overview.",
+    "family:farabiotic-atoflor-drops-5": "Promotional card with NEW badge; seek clean source.",
+    "family:farabiotic-sabular-sachet-10": "Wide image with small product panel; exact pack identity needs better detail.",
+    "family:pediabest-cough": "Product photographed on staged pedestal; clean source preferred.",
+    "family:rhinop-spray-065": "Narrow carton view; exact reported concentration and volume need detailed check.",
+    "base:irox-sweet-sleep-hair-body": "Same original as other Irox Sweet Sleep record; both held for identity resolution.",
+    "base:irox-sweet-sleep-shampoo": "Same original as other Irox Sweet Sleep record; both held for identity resolution.",
+    "family:arta-baby-synbiotic-30": "Small side/back-facing pack, front identity not established.",
+    "family:babyskin-kids-sun-35-50": "Small tube, exact SPF and variant need close-up.",
+    "family:pediabest-multivitamin-drops-30": "Open carton; seek closed front packaging and exact volume.",
+    "family:vitane-immusense-30": "Small box and bottle, exact label unreadable in overview."
+  },
+  "excludeDisplay": {
+    "family:farabiotic-ramnoflor-sachet-10": "Promotional banner with person; not isolated product photo.",
+    "family:ivoramy-kids-ahura": "Store placeholder explicitly stating product has no image."
+  },
+  "flags": {
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "runtimeImported": false
+  }
+}

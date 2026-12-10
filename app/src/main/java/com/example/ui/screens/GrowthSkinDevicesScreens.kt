@@ -81,6 +81,7 @@ import com.example.ui.components.SectionCard
 import com.example.ui.components.SeverityAlert
 import com.example.ui.components.SourceBadge
 import com.example.ui.components.WhoGrowthChartCard
+import com.example.ui.components.NativeWhoGrowthChartCard
 import com.example.ui.theme.AquaSurface
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.DarkSky
@@ -245,7 +246,7 @@ fun GrowthScreen(
         AgeSelectorRow(selectedAgeBand = selectedAgeBand, onSelect = onSelectAgeBand)
       }
 
-      // Educational monthly WHO table interpolation; review pending.
+      // Recorded measurements only; native WHO reference rendering awaits validation.
       item {
         WhoGrowthChartCard(
           childProfile = childProfile,
@@ -253,6 +254,10 @@ fun GrowthScreen(
           selectedAgeBand = selectedAgeBand,
           onOpen3DWeighingGuide = onOpen3DWeighingGuide,
         )
+      }
+
+      item {
+        NativeWhoGrowthChartCard()
       }
 
       item {

@@ -66,3 +66,12 @@ export function parseReportedLiquidLabel(input: { medication: string; strengthMg
   const weight = positive(input.weightAtDoseKg ?? '');
   return { ingredient: input.medication, strengthMg, perMl, provenance: 'caregiver-reported', ...(weight !== null && weight >= 3 && weight <= 40 ? { weightAtDoseKg: weight } : {}) };
 }
+
+// Calculator logging is a record of a completed administration, not a dose recommendation.
+// Preserve the entered volume even if it differs from the educational calculation.
+export function validateActualLiquidAdministration(amountRaw: string, dateTime: string, nowMs = Date.now()) {
+  const amountMl = parseClinicalDecimal(amountRaw);
+  const administeredAtMs = parseTimelineEventTime(dateTime, nowMs);
+  if (amountMl === null || amountMl <= 0 || amountMl > Number.MAX_SAFE_INTEGER || administeredAtMs === null) return null;
+  return { amountMl, amountText: `${amountMl} mL`, administeredAtMs };
+}

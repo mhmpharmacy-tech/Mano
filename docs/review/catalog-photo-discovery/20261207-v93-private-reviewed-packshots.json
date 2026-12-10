@@ -1,0 +1,37 @@
+{
+  "stage": "V93",
+  "archive": "MANO-V93-reviewed-overlay.zip",
+  "archiveSha256": "cb524963cae6749fccf9a63903cff310cb93b9c6b77aa12b5b2b0d6facaf31aa",
+  "reviewed": 100,
+  "internalVisualMatches": 84,
+  "holds": 16,
+  "productionApproved": 0,
+  "clinicalApproved": 0,
+  "archiveBytesTransferredToRepository": false,
+  "scope": "Private local import, exact pinned archive; no third-party image bytes committed.",
+  "correctionSourceLeads": [
+    {
+      "key": "base:sandrous-multivitamin-zinc",
+      "source": "https://www.davacenter.com/product/sandrous-zinc-syrup-200ml/",
+      "status": "replacement_download_pending"
+    },
+    {
+      "key": "base:vitaviva-melatonight",
+      "source": "https://asamdaroo.com/product/vitaviva-melatonight-drop-30-ml/",
+      "status": "label_strength_review_pending"
+    },
+    {
+      "key": "base:seagull-kids-sunscreen-spf30",
+      "source": "https://www.davacenter.com/product/seagull-baby-first-sunscreen-spf-30-cream/",
+      "status": "distinct_pack_variant_review_pending"
+    },
+    {
+      "key": "base:seagull-kids-sunscreen-spray-spf50",
+      "sources": [
+        "https://www.davacenter.com/product/seagull-baby-first-sunscreen/",
+        "https://www.davacenter.com/product/اسپری-ضدآفتاب-کودک-spf50-بیبی-فرست-سی-گل-200-می/"
+      ],
+      "status": "150_vs_200_ml_not_interchangeable"
+    }
+  ]
+}

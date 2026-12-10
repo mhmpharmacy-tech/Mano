@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "stage": "V83",
+  "scope": "Owner-directed review desk visibility and display names; no alteration to scientific source identities or clinical approval",
+  "excludedKeys": [
+    "family:ciprofloxacin-irandarou-ointment-5",
+    "family:cofex-toliddaru-60",
+    "family:combistil-sinapishgam-5",
+    "family:fusidin-behestan-cream-15",
+    "family:fusicid-tehranchemie-cream-15",
+    "family:fusirem-irandarou-cream-15",
+    "family:ibuprofen-kharazmi-40",
+    "family:ibuprofen-daroupakhsh-40",
+    "family:bropain-amin-40",
+    "family:iprasal-sina-neb-2p5",
+    "family:janonide-desonide-oint-15",
+    "family:tamavir-60-75"
+  ],
+  "displayNames": {
+    "family:ciplex-sina-5": "سیپروفلوکساسین — قطره چشمی 0.3%، 5 میلی‌لیتر",
+    "family:ciplex-sina-10": "سیپروفلوکساسین — قطره چشمی 0.3%، 10 میلی‌لیتر",
+    "family:ciprofloxacin-dana-unitdose-05": "سیپروفلوکساسین — قطره چشمی 0.3%، ویال یک‌بار مصرف 0.5 میلی‌لیتر",
+    "family:exidel-aburaihan-cream-30": "اگزیدل (پیمکرولیموس) — کرم 1%، 30 گرم",
+    "family:flixotide-armad-mdi-125": "فلوتیکازون پروپیونات (فلیکسوتاید) — اسپری استنشاقی 125 µg/dose، 120 پاف",
+    "family:fluticomax-nasal-200": "فلوتیکازون پروپیونات — اسپری بینی 50 µg/puff، 200 پاف",
+    "family:apo-fluticasone-osveh-nasal-120": "فلوتیکازون پروپیونات — اسپری بینی 50 µg/puff، 120 پاف",
+    "family:flutizox-jaber-mdi-50": "فلوتیکازون پروپیونات (فلوتیزوکس) — اسپری استنشاقی 50 µg/dose، 120 پاف",
+    "family:actolukast-5-chew": "اکتولوکاست — مونته‌لوکاست (جویدنی) 5 mg، 30 قرص",
+    "family:simethicone-amin": "دایمتیکون (قطره خوراکی) — 40 mg/mL، 30 میلی‌لیتر",
+    "family:sunsafe-kids-spf30": "کرم ضد آفتاب سان سیف کیدز SPF30+",
+    "family:meyer-kidicare-200": "کیدی کر مایر پلاس لیزین — ۲۰۰ میلی‌لیتر"
+  },
+  "previewDecisions": {
+    "approvedNumbers": [
+      23,
+      24,
+      25,
+      28,
+      29,
+      30,
+      32,
+      37,
+      39,
+      46,
+      47
+    ],
+    "replacementNumbers": [
+      27,
+      31,
+      33,
+      34,
+      38,
+      40,
+      41,
+      42,
+      43,
+      44,
+      51,
+      52
+    ],
+    "excludedNumbers": [
+      26,
+      35,
+      36,
+      45,
+      48,
+      49,
+      50
+    ],
+    "remainingBrandsToReview": [
+      "family:tobradex-reza-5",
+      "family:combiprasal-pars-neb-2p5"
+    ],
+    "note": "Preview approvals are not approvals of stored image bytes. For 36 and 49 only named brand excluded; alternative brands remain pending. Flumix interpreted as displayed item 43."
+  },
+  "batch03": {
+    "approvedPreviewNumbers": [
+      53,
+      55,
+      60,
+      62,
+      63,
+      64,
+      68,
+      74,
+      75,
+      77,
+      78,
+      80,
+      81
+    ],
+    "replacementNumbers": [
+      54,
+      56,
+      57,
+      59,
+      61,
+      65,
+      66,
+      67,
+      69,
+      70,
+      71,
+      76,
+      79
+    ],
+    "conditionalOrDedupNumbers": [
+      58,
+      72,
+      73
+    ],
+    "excludedNumbers": [
+      82
+    ],
+    "representativeRequests": [
+      {
+        "number": 61,
+        "key": "family:actolukast-5-chew",
+        "source": "https://pillix.ir/medicine/med-owmc",
+        "decision": "prefer exact Iranian 5 mg chewable pack; preview not approved"
+      },
+      {
+        "number": 58,
+        "decision": "No stored image in the current missing group; Parakid 120 mg/5 mL is a suspension, not a solution; verify matching form and exact pack before new source record or representative mapping.",
+        "source": "https://pillix.ir/medicine/med-hx2g"
+      },
+      {
+        "number": 67,
+        "key": "family:oseltamivir-mahhakim-60",
+        "decision": "retain as unresolved 30 mg/5 mL oral powder; no other same-strength stored reference established; exclude Tamavir 60 mg/5 mL independently"
+      },
+      {
+        "numbers": [
+          72,
+          73
+        ],
+        "decision": "one representative per strength; preserve 0.25 and 0.5 mg/mL separately; avoid duplicate brands within 0.5 mg/mL",
+        "members": [
+          "family:pulmicort-cobel-neb-025",
+          "family:pulmicort-cobel-neb-05",
+          "family:budecort-koushan-neb-05"
+        ]
+      },
+      {
+        "number": 69,
+        "decision": "use actual pack background; do not force white"
+      }
+    ],
+    "noNewImages": true
+  },
+  "compactCatalogPolicy": {
+    "groupBy": [
+      "reportedIdentity.active",
+      "reportedIdentity.form"
+    ],
+    "preserveStrengthSubgroups": true,
+    "excludeConflictsAndModifiedFormulationsFromAggregation": true,
+    "brandListing": "strength-specific; market identity only; no substitution or current stock assertion",
+    "displayAlias": [
+      {
+        "active": "سایمتیکون",
+        "form": "سوسپانسیون قطره خوراکی",
+        "label": "دایمتیکون (قطره خوراکی)"
+      }
+    ],
+    "preferredRepresentativeKeys": [
+      "family:mahbaflu-75",
+      "family:clavicillin-kowsar",
+      "family:simethicone-amin",
+      "family:kidofast-alhavi-120",
+      "family:pulmicort-cobel-neb-025",
+      "family:pulmicort-cobel-neb-05",
+      "family:salbutamol-jaber-mdi-200",
+      "family:metromax-tehranchemie"
+    ],
+    "additionalStrengthEvidence": [
+      {
+        "active": "اسلتامیویر (به صورت فسفات)",
+        "form": "کپسول خوراکی",
+        "strength": "45 mg",
+        "brand": "فلو‌بان",
+        "manufacturer": "تهران دارو",
+        "source": "https://www.tehrandarou.com/en/products/332",
+        "status": "manufacturer_reference_not_yet_catalog_record"
+      }
+    ]
+  },
+  "batch04": {
+    "scope": "Owner decisions on displayed 40 previews; no image bytes verified",
+    "approvedPreviewNumbers": [
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      8,
+      12,
+      14,
+      17,
+      31,
+      33,
+      38,
+      51,
+      52,
+      61,
+      69,
+      70,
+      71
+    ],
+    "rejectedPreviewNumbers": [
+      9,
+      20,
+      34,
+      54,
+      56,
+      59,
+      65,
+      66,
+      76,
+      79
+    ],
+    "requestedImageEdits": [
+      {
+        "number": 83,
+        "task": "retain actual Mahbaflu package; remove large extraneous element above pack only"
+      },
+      {
+        "number": 95,
+        "task": "white background; isolate actual Parakid product"
+      },
+      {
+        "number": 7,
+        "task": "white background; isolate actual acetaminophen drops product"
+      },
+      {
+        "number": 44,
+        "task": "white background around actual fluticasone package"
+      },
+      {
+        "number": 57,
+        "task": "white background; isolate Metromax bottle only"
+      }
+    ],
+    "representativeReplacements": [
+      {
+        "number": 94,
+        "key": "family:simethicone-amin",
+        "task": "Dimethicone oral drops; no separate simethicone display card"
+      },
+      {
+        "number": 41,
+        "key": "family:kidofast-alhavi-120",
+        "task": "Kidofast exact Iranian package"
+      }
+    ],
+    "notes": [
+      "Cephalexin preview 20 incorrectly showed azithromycin; reject.",
+      "Parakid and Metromax require exact source match before edits.",
+      "User approvals attach to displayed previews only, not archived bytes or publication."
+    ],
+    "imageFilesSaved": 0
+  },
+  "finalPreviewRound": {
+    "approvedPreviewKeys": [
+      "family:alfamino-400-recall-review",
+      "family:pulmicort-cobel-neb-025",
+      "family:pulmicort-cobel-neb-05"
+    ],
+    "approvedCardCount": 2,
+    "whiteBackgroundEdits": [
+      {
+        "number": 57,
+        "name": "Metromax",
+        "bottleOnly": true
+      },
+      {
+        "number": 76,
+        "name": "Salbutamol",
+        "removeAdvertisement": true
+      },
+      {
+        "number": 83,
+        "name": "Mahbaflu",
+        "boxOnly": true
+      },
+      {
+        "number": 95,
+        "name": "Parakid",
+        "removeExtras": true
+      },
+      {
+        "number": 7,
+        "name": "Acetaminophen drops"
+      }
+    ],
+    "rejectedNumbers": [
+      9,
+      20,
+      27,
+      34,
+      40,
+      41,
+      42,
+      43,
+      44,
+      54,
+      56,
+      59,
+      65,
+      66,
+      67,
+      79,
+      94
+    ],
+    "combinedRejectedCard": [
+      42,
+      44
+    ],
+    "rejectedUnnumbered": [
+      "BB Cold"
+    ],
+    "rejectedCardCount": 17,
+    "policy": "Use exact original packaging only; do not approve generated drafts or alter label. Preserve recall gate and strength subgroups. Owner decisions concern displayed previews only.",
+    "imageFilesSaved": 0
+  },
+  "reconstructedPreviewReview": {
+    "approved": [
+      {
+        "key": "family:mahbaflu-75",
+        "strength": "75 mg",
+        "ownerPreviewApproved": true
+      },
+      {
+        "key": "family:salbutamol-jaber-mdi-200",
+        "strength": "100 µg/dose",
+        "ownerPreviewApproved": true
+      }
+    ],
+    "origin": "reference_reconstruction",
+    "background": "white",
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "productionDisplayAllowed": false,
+    "imageFilesSaved": 0,
+    "pending": [
+      "Parakid",
+      "Acetaminophen drops"
+    ],
+    "note": "Approval applies to last two displayed reconstructed package previews, not original manufacturer photo or clinical label."
+  },
+  "metromaxPreviewReview": {
+    "number": 57,
+    "brand": "Metromax",
+    "manufacturerReported": "Tehran Chemie",
+    "reportedStrength": "125 mg/5 mL",
+    "reportedPack": "120 mL",
+    "sourceImageUrl": "https://darunet.com/wp-content/uploads/2024/11/شربت-متروماکس.jpg",
+    "origin": "reference_reconstruction",
+    "ownerPreviewApproved": true,
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "productionDisplayAllowed": false,
+    "repositoryImagePath": null,
+    "productKey": "family:metromax-tehranchemie",
+    "note": "Exact catalog identity must be resolved; do not attach this brand image to another product as exact reference. Owner approved last displayed reconstruction only."
+  },
+  "v80PackshotsOwnerReview": {
+    "ownerApproved": true,
+    "scope": "exact displayed V80 review bundle; approval of visual presentation only",
+    "archive": "MANO-V80-review-packshots.zip",
+    "entries": [
+      {
+        "key": "family:mahbaflu-75",
+        "file": "mahbaflu-75.png",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "sha256": null,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "productionDisplayAllowed": false
+      },
+      {
+        "key": "family:salbutamol-jaber-mdi-200",
+        "file": "salbutrex-jaber-mdi.png",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "sha256": null,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "productionDisplayAllowed": false
+      },
+      {
+        "key": null,
+        "brand": "Metromax",
+        "file": "metromax-preview.png",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "sha256": null,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "productionDisplayAllowed": false
+      },
+      {
+        "key": "family:kidofast-alhavi-120",
+        "file": "family--kidofast-alhavi-120.png",
+        "origin": "processed_photograph",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "sha256": null,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "productionDisplayAllowed": false
+      },
+      {
+        "key": "family:adwikid-alhavi",
+        "file": "family--adwikid-alhavi.png",
+        "origin": "processed_photograph",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "sha256": null,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "productionDisplayAllowed": false
+      }
+    ],
+    "pending": [
+      "Parakid",
+      "Acetaminophen drops"
+    ],
+    "note": "No binary import or independent verification of V80 file hashes in this commit. Metromax needs exact identity resolution; prior clinical and recall gates remain intact."
+  },
+  "parakidDropsPreviewReview": {
+    "brand": "ParaKID",
+    "reportedStrength": "100 mg/mL",
+    "reportedPack": "15 mL",
+    "sourcePage": "https://golestanpharma.com/product/قطره-خوراکی-استامینوفن-پاراکید-parakid-مناس/",
+    "ownerVisualApproved": true,
+    "productKey": null,
+    "origin": "reported_real_packshot",
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "productionDisplayAllowed": false,
+    "repositoryImagePath": null,
+    "sha256": null,
+    "note": "Latest explicit approval applies to the displayed drops reference only. Exact product identity and original binary remain pending; do not map to another brand as exact packshot."
+  },
+  "parakidSuspensionPreviewReview": {
+    "brand": "ParaKID",
+    "reportedStrength": "120 mg/5 mL",
+    "reportedPack": "120 mL",
+    "origin": "reference_reconstruction",
+    "ownerVisualApproved": true,
+    "note": "Owner explicitly confirmed visual acceptance; exact catalog record not present and reconstruction is not clinical label evidence."
+  },
+  "v83ArchiveReview": {
+    "archive": "MANO-V83-approved-review.zip",
+    "status": "local_private_review_only",
+    "entries": [
+      {
+        "key": "family:adwikid-alhavi",
+        "file": "family--adwikid-alhavi.png",
+        "sha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+        "origin": "processed_photograph",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      },
+      {
+        "key": "family:kidofast-alhavi-120",
+        "file": "family--kidofast-alhavi-120.png",
+        "sha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+        "origin": "processed_photograph",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      },
+      {
+        "key": "family:mahbaflu-75",
+        "file": "mahbaflu-75.png",
+        "sha256": "7684bd259b0f2fbf8d8c00770a55890d4c683a69857db2076f55d95895d40976",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      },
+      {
+        "key": "family:metromax-tehranchemie",
+        "file": "metromax-preview.png",
+        "sha256": "981166092f7ebb7b82862936f4fab7d35d5f632851b8aab108a1fe653ffa7b09",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      },
+      {
+        "key": "family:salbutamol-jaber-mdi-200",
+        "file": "salbutrex-jaber-mdi.png",
+        "sha256": "e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      },
+      {
+        "key": null,
+        "file": "parakid-suspension-preview.png",
+        "sha256": "f8edf1749234ce125eee466292e09b719252171a572eae0e08c7759ddbb9eca8",
+        "origin": "reference_reconstruction",
+        "ownerVisualApproved": true,
+        "repositoryImagePath": null,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "publicationApproved": false
+      }
+    ],
+    "pending": [
+      {
+        "name": "ParaKID drops",
+        "ownerVisualApproved": true,
+        "reason": "image bytes unavailable; exact catalog record absent"
+      },
+      {
+        "name": "ParaKID suspension",
+        "reason": "exact catalog record absent"
+      }
+    ],
+    "note": "Five exact catalog keys confirmed, six local files hashed; no binary repository transfer in this commit."
+  },
+  "v94PackshotReview": {
+    "archive": "MANO-V94-reviewed-overlay.zip",
+    "sha256": "32d24a8f05374bdb6338bb937685e127847a48ddb2ec75a3eccd28e498c0c286",
+    "reviewed": 30,
+    "internalVisualMatches": 24,
+    "holds": 6,
+    "sourceForDisplayCorrection": "https://www.davacenter.com/product/sunsafe-kids-sunblock-cream-50g/",
+    "exactPackageMark": "SPF30+",
+    "heldKeys": [
+      "family:eczacin-atopy-control-50",
+      "family:biomil-plus-3-400",
+      "family:majan-rice-135",
+      "family:zadiron-30",
+      "family:majan-wheat-honey-135",
+      "family:vivakids-ferosis-drops-30"
+    ],
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "scope": "Private visual review only. Two printed child photographs held pending style compliance; four labels need readable size. No modification of original package pixels. Display name corrected, not source identity or clinical approval."
+  },
+  "v95PackshotReview": {
+    "archive": "MANO-V95-reviewed-overlay.zip",
+    "sha256": "d45610699869bca95c5746f4d8356acda90622852c623608f8ea7acb7e832ee6",
+    "reviewed": 40,
+    "internalVisualMatches": 21,
+    "holds": 19,
+    "heldKeys": [
+      "family:vitabiotics-wellbaby-iron-30",
+      "family:vitane-vitaglobin-drops-30",
+      "family:vitane-kids-plus-drops-30",
+      "family:pediabest-d3-30",
+      "family:vitabiotics-ultra-d3-30",
+      "family:vitane-d-trol-30",
+      "family:vitane-immusense-30",
+      "family:vitane-multi-iron-zinc-30",
+      "family:stadin-dc-raha-200",
+      "family:stadex-raha-200",
+      "family:ketoconazole-daroupakhsh-cream-30",
+      "family:ketoconazole-behvazan-shampoo-100",
+      "family:vitalogic-immune-wellchild-200",
+      "family:vitabiotics-wellkid-liposomal-iron-200",
+      "family:majan-wheat-135",
+      "family:majan-almond-135",
+      "family:majan-kid-350",
+      "family:biomil-plus-2-400",
+      "family:bebelac-premature-400"
+    ],
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "scope": "Private visual review only. Printed human images, unclear strengths/volume, uncertain brand, watermark and background issues held. Do not alter source package pixels."
+  },
+  "v96HeldCorrectionReview": {
+    "archive": "MANO-V96-corrected-overlay.zip",
+    "sha256": "6ec1fc5d1ab1fe7e3bda7846a1f9734995c09e410f9f6f275232e52c98f994d1",
+    "reviewedHeldCards": 94,
+    "visualMatchesRecovered": 3,
+    "remainingHeldCards": 91,
+    "recoveredKeys": [
+      "family:zingavish-artiman",
+      "family:tussiyan-kids-goldaru",
+      "family:bronchotidi-toliddaru"
+    ],
+    "replacementLeads": [
+      {
+        "key": "family:rinosaltin-sina",
+        "source": "https://darunet.com/drugs/قطره-بینی-رینوسالتین-سینادارو-20-میلی-لی/",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2024/04/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%DB%8C%D9%86%DB%8C-%D8%B1%DB%8C%D9%86%D9%88%D8%B3%D8%A7%D9%84%D8%AA%DB%8C%D9%86-%D8%B3%DB%8C%D9%86%D8%A7%D8%AF%D8%A7%D8%B1%D9%88-20-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1.jpg",
+        "status": "white_background_exact_package_visually_inspected_download_failed",
+        "reportedIdentity": "0.65% sodium chloride nasal drops 20 mL; no substitution across other strengths or sprays"
+      },
+      {
+        "key": "family:cerelac-wheat-fruit-milk",
+        "sources": [
+          "https://www.davacenter.com/product/cerelac-wheat-fruits-with-milk-powder/",
+          "https://digionlinepharmacy.com/product/cerelac-wheat-and-fruits-with-milk/"
+        ],
+        "status": "400g_market_sources_match_weight_not_readable_on_alternate_image"
+      },
+      {
+        "key": "family:ketoconazole-daroupakhsh-cream-30",
+        "source": "https://dppharma.com/products/detail/ketoconazole-cream2-/",
+        "status": "manufacturer_exact_identity_confirmed_white_background_reference_pending"
+      },
+      {
+        "key": "family:pediabest-d3-30",
+        "source": "https://www.kiansalamat.com/قطره-ویتامین-د3-پدیابست/",
+        "status": "manufacturer_reports_1000_IU_per_mL_retailer_text_conflicts_exact_variant_pending"
+      },
+      {
+        "key": "family:stadin-dc-raha-200",
+        "source": "https://pillix.ir/medicine/med-t782",
+        "status": "reported_strengths_corroborated_carton_oral_solution_registry_syrup_hold"
+      },
+      {
+        "key": "family:stadex-raha-200",
+        "source": "https://pillix.ir/medicine/med-6o36",
+        "status": "reported_strengths_corroborated_current_license_and_exact_label_pending"
+      }
+    ],
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "scope": "Do not remove label pixels or watermark, do not invent strength or relax owner visual constraints. Hold unresolved identity, printed human photo, readability and background issues. All accepted files remain local private references.",
+    "referenceFilesInspected": 98
+  },
+  "v97RemainingCandidateReview": {
+    "archive": "MANO-V97-reviewed-overlay.zip",
+    "sha256": "84e4a004dec1b6bca61aeddb8c64e7d43284e222f3db9c7a238bda08842eecaf",
+    "reviewed": 66,
+    "internalVisualMatches": 37,
+    "additionalPrivateFiles": 35,
+    "existingReferencesRetained": [
+      "family:bsk-liposofer-forte-30",
+      "family:vivakids-multivitamin-drops-30"
+    ],
+    "holds": 29,
+    "heldKeys": [
+      "family:aptakid-pronutra-3plus-400",
+      "family:biomil-plus-junior-400",
+      "family:kidowit-junior-vitap-500",
+      "family:farabiotic-ramnoflor-sachet-10",
+      "family:farabiotic-atoflor-drops-5",
+      "family:farabiotic-sabular-sachet-10",
+      "family:zist-wellgut-d3-15",
+      "family:zist-wellgut-one-15",
+      "family:zist-wellgut-eczema-30",
+      "family:zist-wellgut-gum-gut-30",
+      "family:zist-wellgut-multi-kids-30",
+      "family:vanda-bonizom-plus-150",
+      "family:apovital-omega3-150",
+      "family:dana-omega3-plus-kids-100",
+      "family:eurhovital-omega3-max-200",
+      "family:apovital-calcium-saft-150",
+      "family:abian-liquo-up-250",
+      "family:hydroderm-diaper-75",
+      "family:seagull-babyfirst-urea-6-100",
+      "family:ardene-solaris-newgen-kids-100",
+      "family:hydroderm-baby-sun-spray-100",
+      "family:elvina-kids-sun-spray-150",
+      "family:sina-icough-kids-60",
+      "family:bsk-colief-30",
+      "family:bsk-klevikids-30",
+      "family:chymublock-kimazi-10",
+      "family:nan-comfort"
+    ],
+    "remainingHoldCards": 120,
+    "missingCards": 78,
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "scope": "Visual review only. Existing exact references retained rather than duplicated. No altered label pixels. Hold unreadable amounts, form/variant mismatch, non-white background, printed human photo, and scientific identity conflicts.",
+    "evidenceLeads": [
+      {
+        "key": "family:farabiotic-ramnoflor-drops-5",
+        "source": "https://farabiotic.com/fa_ir/ramnoflor/",
+        "reported": "50 billion active lyophilized L. rhamnosus per 10 drops; storage claims need current package leaflet reconciliation",
+        "status": "manufacturer_text_corroborated_visual_identity_only"
+      },
+      {
+        "key": "family:farabiotic-sabular-sachet-10",
+        "source": "https://farabiotic.com/fa_ir/ساشه-سابولار/",
+        "status": "current manufacturer page reports 5 billion active cells per 1 g sachet; reconcile older leaflet and exact marketed label before approving quantitative identity"
+      },
+      {
+        "key": "family:vanda-bonizom-plus-150",
+        "source": "https://ebneyamin.ir/brand/vanda-pharmed/",
+        "status": "carton says oral suspension while market record says syrup; retain pending exact form validation"
+      }
+    ],
+    "supersededBy": "v98HeldCorrectionReview"
+  },
+  "v98HeldCorrectionReview": {
+    "archive": "MANO-V98-reviewed-overlay.zip",
+    "sha256": "f18c48e92a9b7c1683fbf70bbaeee9baafb3192da46f937da92964e644d6c09a",
+    "supersedes": "V97 private archive, 35 retained plus two recovered",
+    "privateFolder": "20261206-v97private",
+    "additionalVisualMatches": 2,
+    "acceptedKeys": [
+      "family:meyer-kidicare-200",
+      "family:stemcell-kids-hairbody-250"
+    ],
+    "remainingHeldCards": 118,
+    "missingCards": 78,
+    "clinicalApproved": 0,
+    "productionApproved": 0,
+    "archiveBytesTransferredToRepository": false,
+    "findings": [
+      {
+        "key": "family:meyer-kidicare-200",
+        "observed": "Kidicare Liquid + Lysine, Meyer, 200 mL on actual front package",
+        "source": "https://digionlinepharmacy.com/product/kidicare/",
+        "quantitativeConflict": "Retailer table reports 400 IU vitamin D per 5 mL but prose reports 100 IU; no dose or full formula approval."
+      },
+      {
+        "key": "family:stemcell-kids-hairbody-250",
+        "observed": "Stem Cell sulfate-free yellow bottle, 250 mL on actual archived front",
+        "source": "https://daroocheh.com/Product/stem-cell-kids-shampoo-hair-body-250-ml/",
+        "scope": "Independent market source corroborates hair/body use; full label unverified."
+      }
+    ]
+  }
+}

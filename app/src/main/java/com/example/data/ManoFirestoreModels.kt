@@ -37,6 +37,7 @@ data class ChildProfileCloud(
   val weightDateFa: String = "",
   val allergiesFa: String = "",
   val currentMedsFa: String = "",
+  val pastMedicalHistoryFa: String = "",
   val consentGranted: Boolean = false,
   val createdAt: Timestamp? = null,
   val updatedAt: Timestamp? = null,

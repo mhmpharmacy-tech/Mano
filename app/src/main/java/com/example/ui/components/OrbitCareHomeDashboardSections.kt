@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.Vaccines
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -52,6 +53,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -106,7 +108,7 @@ private fun TrustStripPill(
       imageVector = icon,
       contentDescription = null,
       tint = if (isDark) colors.heroGlow else colors.sage.accent,
-      modifier = Modifier.size(14.dp),
+      modifier = Modifier.size(ManoIconScale.Xs),
     )
     Text(
       text = labelFa,
@@ -274,8 +276,7 @@ private fun OrbitFeaturedCompactActionCard(
     onClick = spec.onClick,
     shape = shape,
     color = colors.heroDeepStart,
-    border = BorderStroke(1.dp, colors.heroGlow.copy(alpha = 0.35f)),
-    shadowElevation = 0.dp,
+    shadowElevation = if (colors.isDark) 0.dp else 3.dp,
     modifier = modifier.minimumInteractiveComponentSize().testTag("orbit_action_card_${spec.id}"),
   ) {
     Row(
@@ -294,17 +295,16 @@ private fun OrbitFeaturedCompactActionCard(
       Box(
         modifier =
           Modifier
-            .size(46.dp)
-            .clip(RoundedCornerShape(15.dp))
-            .background(colors.heroGlass)
-            .border(1.dp, colors.heroGlassBorder, RoundedCornerShape(15.dp)),
+            .size(ManoIconScale.MedallionXl)
+            .clip(CircleShape)
+            .background(colors.heroGlass),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
           imageVector = spec.icon,
           contentDescription = spec.titleFa,
           tint = colors.heroOnDark,
-          modifier = Modifier.size(24.dp),
+          modifier = Modifier.size(ManoIconScale.Xl),
         )
       }
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -325,14 +325,14 @@ private fun OrbitFeaturedCompactActionCard(
         )
       }
       Box(
-        modifier = Modifier.size(30.dp).clip(CircleShape).background(colors.heroOnDark),
+        modifier = Modifier.size(32.dp).clip(CircleShape).background(colors.heroOnDark),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
           imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
           contentDescription = null,
           tint = colors.heroDeepStart,
-          modifier = Modifier.size(20.dp),
+          modifier = Modifier.size(ManoIconScale.Xs),
         )
       }
     }
@@ -345,14 +345,20 @@ private fun OrbitActionTile(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
-  val shape = ManoComponentDefaults.CardShape
+  val shape = RoundedCornerShape(20.dp)
+  val tileSurfaceColor =
+    if (spec.featured) {
+      colors.heroDeepStart
+    } else {
+      spec.family.container.copy(alpha = if (colors.isDark) 0.44f else 0.62f)
+    }
+
   Surface(
     onClick = spec.onClick,
     shape = shape,
-    color = if (spec.featured) colors.heroDeepStart else colors.card,
-    border = BorderStroke(1.dp, if (spec.featured) colors.heroGlow.copy(alpha = 0.35f) else colors.border),
-    shadowElevation = 0.dp,
-    modifier = modifier.heightIn(min = 136.dp).minimumInteractiveComponentSize().testTag("orbit_action_card_${spec.id}"),
+    color = tileSurfaceColor,
+    shadowElevation = if (spec.featured && !colors.isDark) 3.dp else 0.dp,
+    modifier = modifier.heightIn(min = 132.dp).minimumInteractiveComponentSize().testTag("orbit_action_card_${spec.id}"),
   ) {
     Column(
       modifier =
@@ -376,21 +382,16 @@ private fun OrbitActionTile(
       Box(
         modifier =
           Modifier
-            .size(44.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(if (spec.featured) colors.heroGlass else spec.family.container)
-            .border(
-              1.dp,
-              if (spec.featured) colors.heroGlassBorder else spec.family.border,
-              RoundedCornerShape(14.dp),
-            ),
+            .size(ManoIconScale.MedallionLg)
+            .clip(CircleShape)
+            .background(if (spec.featured) colors.heroGlass else colors.card.copy(alpha = if (colors.isDark) 0.85f else 0.92f)),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
           imageVector = spec.icon,
           contentDescription = spec.titleFa,
           tint = if (spec.featured) colors.heroOnDark else spec.family.accent,
-          modifier = Modifier.size(22.dp),
+          modifier = Modifier.size(ManoIconScale.Lg),
         )
       }
 
@@ -417,22 +418,21 @@ private fun OrbitActionTile(
         overflow = TextOverflow.Ellipsis,
       )
 
-      Spacer(Modifier.height(10.dp))
+      Spacer(Modifier.height(8.dp))
 
       Box(
         modifier =
           Modifier
-            .size(26.dp)
+            .size(28.dp)
             .clip(CircleShape)
-            .background(if (spec.featured) colors.heroOnDark else colors.background)
-            .border(1.dp, if (spec.featured) colors.heroOnDark else colors.border, CircleShape),
+            .background(if (spec.featured) colors.heroOnDark else colors.card.copy(alpha = 0.72f)),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
           imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
           contentDescription = null,
           tint = if (spec.featured) colors.heroDeepStart else spec.family.accent,
-          modifier = Modifier.size(16.dp),
+          modifier = Modifier.size(ManoIconScale.Xs),
         )
       }
     }
@@ -457,9 +457,10 @@ fun OrbitCareThreeStatusCards(
   onContinueCare: (PreviousCare) -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val colors = ManoTheme.colors
   Column(
     modifier = modifier.fillMaxWidth().testTag("orbit_three_status_row"),
-    verticalArrangement = Arrangement.spacedBy(10.dp),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
   ) {
     OrbitStripSectionHeader(
       titleFa = "وضعیت پایش امروز و هشدارهای فوری",
@@ -468,7 +469,7 @@ fun OrbitCareThreeStatusCards(
     if (isExpanded) {
       Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(20.dp),
         verticalAlignment = Alignment.Top,
       ) {
         OrbitDailySafetyTipsCard(
@@ -493,18 +494,20 @@ fun OrbitCareThreeStatusCards(
     } else {
       Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
       ) {
         OrbitDailySafetyTipsCard(
           onOpenEmergency = onOpenEmergency,
           modifier = Modifier.fillMaxWidth(),
         )
+        HorizontalDivider(thickness = 0.75.dp, color = colors.sage.border.copy(alpha = 0.55f))
         OrbitCareProgressStepperCard(
           treatmentPlanMedCount = treatmentPlanMedCount,
           recentTimelineCount = recentTimelineCount,
           onOpenTreatmentPlan = onOpenTreatmentPlan,
           modifier = Modifier.fillMaxWidth(),
         )
+        HorizontalDivider(thickness = 0.75.dp, color = colors.sage.border.copy(alpha = 0.55f))
         OrbitLatestGuidanceCard(
           treatmentPlanMedCount = treatmentPlanMedCount,
           vaccineBadgeLabelFa = vaccineBadgeLabelFa,
@@ -524,110 +527,94 @@ private fun OrbitDailySafetyTipsCard(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
-  Surface(
-    shape = ManoComponentDefaults.CardShape,
-    color = colors.card,
-    border = BorderStroke(1.dp, colors.coral.border),
-    shadowElevation = 0.dp,
-    modifier = modifier.testTag("orbit_safety_tips_card"),
+  Column(
+    modifier = modifier.fillMaxWidth().testTag("orbit_safety_tips_card"),
+    verticalArrangement = Arrangement.spacedBy(10.dp),
   ) {
-    Column(
-      modifier = Modifier.fillMaxWidth().padding(14.dp),
-      verticalArrangement = Arrangement.spacedBy(10.dp),
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.SpaceBetween,
     ) {
       Row(
-        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        Box(
+          modifier = Modifier.size(ManoIconScale.MedallionMd).clip(CircleShape).background(colors.coral.container),
+          contentAlignment = Alignment.Center,
+        ) {
+          Icon(
+            imageVector = Icons.Rounded.WarningAmber,
+            contentDescription = null,
+            tint = colors.coral.accent,
+            modifier = Modifier.size(ManoIconScale.Md),
+          )
+        }
+        Text(
+          text = "هشدارهای فوری و ایمنی",
+          style = MaterialTheme.typography.titleSmall,
+          fontWeight = FontWeight.Bold,
+          color = colors.ink,
+        )
+      }
+      Surface(
+        shape = RoundedCornerShape(50),
+        color = colors.coral.container,
+      ) {
+        Text(
+          text = "اولویت فوری",
+          style = MaterialTheme.typography.labelSmall,
+          fontWeight = FontWeight.Bold,
+          color = colors.coral.accentInk,
+          modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+        )
+      }
+    }
+
+    Column(
+      modifier = Modifier.fillMaxWidth().padding(start = 2.dp),
+      verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+      SafetyBulletLine("در تب ۳۸ درجه نوزاد زیر ۳ ماه یا تنگی نفس، بی‌حالی و تشنج معطل نکنید")
+      SafetyBulletLine("دوز دارو را فقط با وزن کودک و سرنگ مدرج (میلی‌لیتر) بررسی کنید")
+      SafetyBulletLine("پیش از مصرف هر دارو، هم‌پوشانی مواد مؤثره و سپر فاویسم را چک کنید")
+    }
+
+    Surface(
+      onClick = onOpenEmergency,
+      shape = RoundedCornerShape(14.dp),
+      color = colors.coral.container,
+      modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("orbit_safety_emergency_btn"),
+    ) {
+      Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
       ) {
         Row(
           verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-          Box(
-            modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(colors.coral.container),
-            contentAlignment = Alignment.Center,
-          ) {
-            Icon(
-              imageVector = Icons.Rounded.WarningAmber,
-              contentDescription = null,
-              tint = colors.coral.accent,
-              modifier = Modifier.size(18.dp),
-            )
-          }
-          Text(
-            text = "هشدارهای فوری و ایمنی",
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.Bold,
-            color = colors.ink,
-          )
-        }
-        Surface(
-          shape = RoundedCornerShape(50),
-          color = colors.coral.container,
-        ) {
-          Text(
-            text = "اولویت فوری",
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.Bold,
-            color = colors.coral.accentInk,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-          )
-        }
-      }
-
-      Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = colors.coral.container.copy(alpha = 0.42f),
-        border = BorderStroke(1.dp, colors.coral.border.copy(alpha = 0.7f)),
-        modifier = Modifier.fillMaxWidth(),
-      ) {
-        Column(
-          modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-          verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-          SafetyBulletLine("در تب ۳۸ درجه نوزاد زیر ۳ ماه یا تنگی نفس، بی‌حالی و تشنج معطل نکنید")
-          SafetyBulletLine("دوز دارو را فقط با وزن کودک و سرنگ مدرج (میلی‌لیتر) بررسی کنید")
-          SafetyBulletLine("پیش از مصرف هر دارو، هم‌پوشانی مواد مؤثره و سپر فاویسم را چک کنید")
-        }
-      }
-
-      Surface(
-        onClick = onOpenEmergency,
-        shape = RoundedCornerShape(13.dp),
-        color = colors.coral.container,
-        border = BorderStroke(1.dp, colors.coral.border),
-        modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("orbit_safety_emergency_btn"),
-      ) {
-        Row(
-          modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-          Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-          ) {
-            Icon(
-              imageVector = Icons.Rounded.WarningAmber,
-              contentDescription = null,
-              tint = colors.coral.accent,
-              modifier = Modifier.size(16.dp),
-            )
-            Text(
-              text = "علائم خطر و تماس فوری ۱۱۵",
-              style = MaterialTheme.typography.labelMedium,
-              fontWeight = FontWeight.Bold,
-              color = colors.coral.accentInk,
-            )
-          }
           Icon(
-            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+            imageVector = Icons.Rounded.WarningAmber,
             contentDescription = null,
             tint = colors.coral.accent,
-            modifier = Modifier.size(18.dp),
+            modifier = Modifier.size(ManoIconScale.Xs),
+          )
+          Text(
+            text = "علائم خطر و تماس فوری ۱۱۵",
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+            color = colors.coral.accentInk,
           )
         }
+        Icon(
+          imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+          contentDescription = null,
+          tint = colors.coral.accent,
+          modifier = Modifier.size(ManoIconScale.Xs),
+        )
       }
     }
   }
@@ -679,14 +666,12 @@ private fun OrbitCareProgressStepperCard(
 
   Surface(
     onClick = onOpenTreatmentPlan,
-    shape = ManoComponentDefaults.CardShape,
-    color = colors.card,
-    border = BorderStroke(1.dp, colors.border),
-    shadowElevation = 0.dp,
+    shape = RoundedCornerShape(16.dp),
+    color = Color.Transparent,
     modifier = modifier.minimumInteractiveComponentSize().testTag("orbit_care_status_card"),
   ) {
     Column(
-      modifier = Modifier.fillMaxWidth().padding(14.dp),
+      modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       Row(
@@ -696,17 +681,17 @@ private fun OrbitCareProgressStepperCard(
       ) {
         Row(
           verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
           Box(
-            modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(colors.sage.container),
+            modifier = Modifier.size(ManoIconScale.MedallionMd).clip(CircleShape).background(colors.card.copy(alpha = 0.85f)),
             contentAlignment = Alignment.Center,
           ) {
             Icon(
               imageVector = Icons.Rounded.MonitorHeart,
               contentDescription = null,
               tint = colors.sage.accent,
-              modifier = Modifier.size(18.dp),
+              modifier = Modifier.size(ManoIconScale.Md),
             )
           }
           Text(
@@ -718,7 +703,7 @@ private fun OrbitCareProgressStepperCard(
         }
         Surface(
           shape = RoundedCornerShape(50),
-          color = colors.sage.container,
+          color = colors.card.copy(alpha = 0.85f),
         ) {
           Text(
             text = if (treatmentPlanMedCount > 0) {
@@ -750,13 +735,13 @@ private fun OrbitCareProgressStepperCard(
             Box(
               modifier =
                 Modifier
-                  .size(30.dp)
+                  .size(32.dp)
                   .clip(CircleShape)
                   .background(
                     when {
                       isCurrent -> colors.sage.accent
-                      isDone -> colors.sage.container
-                      else -> colors.background
+                      isDone -> colors.card
+                      else -> colors.card.copy(alpha = 0.55f)
                     },
                   )
                   .border(
@@ -771,19 +756,19 @@ private fun OrbitCareProgressStepperCard(
                   imageVector = Icons.Rounded.Check,
                   contentDescription = null,
                   tint = colors.onPrimary,
-                  modifier = Modifier.size(16.dp),
+                  modifier = Modifier.size(ManoIconScale.Xs),
                 )
                 isDone -> Icon(
                   imageVector = Icons.Rounded.Check,
                   contentDescription = null,
                   tint = colors.sage.accent,
-                  modifier = Modifier.size(15.dp),
+                  modifier = Modifier.size(ManoIconScale.Xs),
                 )
                 idx == 0 -> Icon(
                   imageVector = Icons.Rounded.Flag,
                   contentDescription = null,
                   tint = colors.muted,
-                  modifier = Modifier.size(14.dp),
+                  modifier = Modifier.size(ManoIconScale.Xs),
                 )
                 else -> Box(
                   modifier = Modifier.size(7.dp).clip(CircleShape).background(colors.border),
@@ -824,7 +809,7 @@ private fun OrbitCareProgressStepperCard(
           imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
           contentDescription = null,
           tint = colors.sage.accent,
-          modifier = Modifier.size(18.dp),
+          modifier = Modifier.size(ManoIconScale.Xs),
         )
       }
     }
@@ -858,29 +843,27 @@ private fun OrbitLatestGuidanceCard(
 
   Surface(
     onClick = { if (previousCare != null) onContinueCare(previousCare) else onOpenTreatmentPlan() },
-    shape = ManoComponentDefaults.CardShape,
-    color = colors.card,
-    border = BorderStroke(1.dp, colors.border),
-    shadowElevation = 0.dp,
+    shape = RoundedCornerShape(16.dp),
+    color = Color.Transparent,
     modifier = modifier.minimumInteractiveComponentSize().testTag("orbit_latest_guidance_card"),
   ) {
     Column(
-      modifier = Modifier.fillMaxWidth().padding(14.dp),
+      modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
       verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
       Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
       ) {
         Box(
-          modifier = Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(colors.sage.container),
+          modifier = Modifier.size(ManoIconScale.MedallionMd).clip(CircleShape).background(colors.card.copy(alpha = 0.85f)),
           contentAlignment = Alignment.Center,
         ) {
           Icon(
             imageVector = Icons.Rounded.LocalPharmacy,
             contentDescription = null,
             tint = colors.sage.accent,
-            modifier = Modifier.size(18.dp),
+            modifier = Modifier.size(ManoIconScale.Md),
           )
         }
         Text(
@@ -891,38 +874,31 @@ private fun OrbitLatestGuidanceCard(
         )
       }
 
-      Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = colors.sage.container.copy(alpha = 0.6f),
-        border = BorderStroke(1.dp, colors.sage.border),
-        modifier = Modifier.fillMaxWidth(),
+      Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.Top,
       ) {
-        Row(
-          modifier = Modifier.padding(12.dp),
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-          verticalAlignment = Alignment.Top,
-        ) {
-          Icon(
-            imageVector = Icons.Rounded.CheckCircle,
-            contentDescription = null,
-            tint = colors.sage.accent,
-            modifier = Modifier.padding(top = 2.dp).size(18.dp),
+        Icon(
+          imageVector = Icons.Rounded.CheckCircle,
+          contentDescription = null,
+          tint = colors.sage.accent,
+          modifier = Modifier.padding(top = 2.dp).size(ManoIconScale.Sm),
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+          Text(
+            text = headline,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink,
           )
-          Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-              text = headline,
-              style = MaterialTheme.typography.labelLarge,
-              fontWeight = FontWeight.Bold,
-              color = colors.ink,
-            )
-            Text(
-              text = subline,
-              style = MaterialTheme.typography.bodySmall,
-              color = colors.muted,
-              maxLines = 3,
-              overflow = TextOverflow.Ellipsis,
-            )
-          }
+          Text(
+            text = subline,
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.muted,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+          )
         }
       }
 
@@ -941,7 +917,7 @@ private fun OrbitLatestGuidanceCard(
           imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
           contentDescription = null,
           tint = colors.sage.accent,
-          modifier = Modifier.size(18.dp),
+          modifier = Modifier.size(ManoIconScale.Xs),
         )
       }
     }
@@ -956,8 +932,7 @@ private data class OrbitTopicPillSpec(
 )
 
 /**
- * Bottom 7-Topic Quick-Category Pill Bar.
- * Horizontally scrollable on compact mobile; evenly spaced across 7 columns on Expanded screens.
+ * Bottom 7-Topic Quick-Category Strip — Open editorial pills with calibrated circular medallions.
  */
 @Composable
 fun OrbitCareTopicCategoryBar(
@@ -970,7 +945,6 @@ fun OrbitCareTopicCategoryBar(
   onFaq: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val colors = ManoTheme.colors
   val topics = listOf(
     OrbitTopicPillSpec("meds_supplements", "داروها و مکمل‌ها", Icons.Rounded.MedicalServices, onOpenSupplementsHygiene),
     OrbitTopicPillSpec("gi_ors", "گوارش و ORS", Icons.Rounded.HealthAndSafety, onCheckSymptoms),
@@ -981,17 +955,18 @@ fun OrbitCareTopicCategoryBar(
     OrbitTopicPillSpec("more_topics", "سایر موضوعات", Icons.Rounded.GridView, onFaq),
   )
 
-  Surface(
-    shape = ManoTheme.shapes.heroCard,
-    color = colors.card,
-    border = BorderStroke(1.dp, colors.border),
-    shadowElevation = 0.dp,
+  Column(
     modifier = modifier.fillMaxWidth().testTag("orbit_topic_category_bar"),
+    verticalArrangement = Arrangement.spacedBy(10.dp),
   ) {
+    OrbitStripSectionHeader(
+      titleFa = "موضوعات تکمیلی مراقبت",
+      subtitleFa = "مرور سریع",
+    )
     if (isExpanded) {
       Row(
-        modifier = Modifier.fillMaxWidth().padding(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
         topics.forEach { topic ->
           OrbitTopicPillItem(topic = topic, modifier = Modifier.weight(1f))
@@ -999,11 +974,11 @@ fun OrbitCareTopicCategoryBar(
       }
     } else {
       Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
         topics.forEach { topic ->
-          OrbitTopicPillItem(topic = topic, modifier = Modifier.widthIn(min = 98.dp))
+          OrbitTopicPillItem(topic = topic, modifier = Modifier.widthIn(min = 96.dp))
         }
       }
     }
@@ -1018,22 +993,31 @@ private fun OrbitTopicPillItem(
   val colors = ManoTheme.colors
   Surface(
     onClick = topic.onClick,
-    shape = ManoComponentDefaults.ButtonShape,
-    color = colors.background.copy(alpha = 0.55f),
-    modifier = modifier.heightIn(min = 64.dp).minimumInteractiveComponentSize().testTag("orbit_topic_pill_${topic.id}"),
+    shape = RoundedCornerShape(16.dp),
+    color = Color.Transparent,
+    modifier = modifier.heightIn(min = 76.dp).minimumInteractiveComponentSize().testTag("orbit_topic_pill_${topic.id}"),
   ) {
     Column(
-      modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp),
+      modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.Center,
     ) {
-      Icon(
-        imageVector = topic.icon,
-        contentDescription = topic.labelFa,
-        tint = colors.sage.accent,
-        modifier = Modifier.size(20.dp),
-      )
-      Spacer(Modifier.height(5.dp))
+      Box(
+        modifier =
+          Modifier
+            .size(ManoIconScale.MedallionMd)
+            .clip(CircleShape)
+            .background(colors.sage.container),
+        contentAlignment = Alignment.Center,
+      ) {
+        Icon(
+          imageVector = topic.icon,
+          contentDescription = topic.labelFa,
+          tint = colors.sage.accent,
+          modifier = Modifier.size(ManoIconScale.Md),
+        )
+      }
+      Spacer(Modifier.height(6.dp))
       Text(
         text = topic.labelFa,
         style = MaterialTheme.typography.labelMedium,

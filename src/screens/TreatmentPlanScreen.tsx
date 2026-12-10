@@ -72,7 +72,7 @@ export const TreatmentPlanScreen: React.FC = () => {
               data-testid="treatment-add-med-btn"
               className="mano-btn-primary text-xs"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4 shrink-0" />
               <span>افزودن دارو</span>
             </button>
             <button
@@ -80,7 +80,7 @@ export const TreatmentPlanScreen: React.FC = () => {
               onClick={handleCopy}
               className="mano-btn-outline text-xs"
             >
-              <ClipboardCopy className="h-4 w-4" />
+              <ClipboardCopy className="h-4 w-4 shrink-0" />
               <span>کپی برنامه</span>
             </button>
             <button
@@ -88,7 +88,7 @@ export const TreatmentPlanScreen: React.FC = () => {
               onClick={() => window.print()}
               className="mano-btn-outline text-xs"
             >
-              <Printer className="h-4 w-4" />
+              <Printer className="h-4 w-4 shrink-0" />
               <span>چاپ</span>
             </button>
           </>
@@ -116,7 +116,7 @@ export const TreatmentPlanScreen: React.FC = () => {
         </aside>
       ) : null}
 
-      <section className="rx-paper rounded-[18px] border p-6 space-y-5">
+      <section className="rx-paper mano-focal-anchor rounded-[22px] p-6 space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="text-xs font-bold opacity-80">
@@ -145,15 +145,15 @@ export const TreatmentPlanScreen: React.FC = () => {
               disabled
               className="h-4 w-4 accent-[var(--mano-primary)]"
             />
-            <Bell className="h-4 w-4" />
+            <Bell className="h-4 w-4 shrink-0" />
             <span>یادآور خودکار در دسترس نیست؛ ثبت نوبت‌ها دستی است.</span>
           </label>
           <button
             type="button"
             onClick={resetTreatmentToday}
-            className="inline-flex items-center gap-1 font-bold hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-1.5 font-bold hover:underline"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-4 w-4 shrink-0" />
             <span>بازنشانی تیک‌های امروز</span>
           </button>
         </div>
@@ -197,7 +197,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                       aria-label={`ویرایش ${med.nameWithStrengthFa}`}
                       className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-[var(--mano-border)]"
                     >
-                      <Edit3 className="h-4 w-4" />
+                      <Edit3 className="h-4 w-4 shrink-0" />
                     </button>
                     <button
                       type="button"
@@ -205,7 +205,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                       aria-label={`حذف ${med.nameWithStrengthFa}`}
                       className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-[var(--mano-border)] text-[var(--mano-danger)]"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4 shrink-0" />
                     </button>
                   </div>
                 </div>
@@ -233,7 +233,7 @@ export const TreatmentPlanScreen: React.FC = () => {
                             : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] hover:border-[var(--mano-primary)]'
                         }`}
                       >
-                        <CheckCircle2 className="h-4 w-4" />
+                        <CheckCircle2 className="h-4 w-4 shrink-0" />
                         <span>
                           نوبت {toPersianDigits(slotNum)}
                           {doneTime ? ` (${doneTime})` : ''}

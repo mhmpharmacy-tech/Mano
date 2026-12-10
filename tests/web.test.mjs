@@ -112,6 +112,12 @@ test('preview entry avoids innerHTML and dangerous DOM string sinks', () => {
 test('my child profile exposes privacy notice, local backup, visit drafts, scan counters, and quick navigation actions', async () => {
   const myChild = await readFile(new URL('../src/screens/MyChildScreen.tsx', import.meta.url), 'utf8');
   assert.match(myChild, /data-testid="my-child-screen"/);
+  assert.match(myChild, /data-testid="child-past-history-input"/);
+  assert.match(myChild, /data-testid="child-current-meds-input"/);
+  assert.match(myChild, /data-testid="child-birthdate-input"/);
+  assert.match(myChild, /testId="child-weight-error"/);
+  assert.match(myChild, /ALLERGY_QUICK_CHIPS_FA/);
+  assert.match(myChild, /PAST_HISTORY_QUICK_CHIPS_FA/);
   assert.match(myChild, /<LocalBackupPanel\b/);
   assert.match(myChild, /<OnlineAccountPanel\b/);
   assert.match(myChild, /toPersianDigits\(savedVisitDrafts\.length\)/);
@@ -124,6 +130,7 @@ test('my child profile exposes privacy notice, local backup, visit drafts, scan 
 
 test('private care account uses ManoPageHeader, semantic badges, lab summaries, and printable view', async () => {
   const account = await readFile(new URL('../src/screens/IndependentAccount.tsx', import.meta.url), 'utf8');
+  const revisionPanel = await readFile(new URL('../src/components/ChildProfileRevisionPanel.tsx', import.meta.url), 'utf8');
   assert.match(account, /<ManoPageHeader\b/);
   assert.match(account, /getLabUrgencyBadgeClass/);
   assert.match(account, /getTrendBadgeClass/);
@@ -132,6 +139,15 @@ test('private care account uses ManoPageHeader, semantic badges, lab summaries, 
   assert.match(account, /send\(e,\s*'labs'\)/);
   assert.match(account, /send\(e,\s*'followups'\)/);
   assert.match(account, /window\.print\(\)/);
+  assert.match(account, /body\.exactAgeMonths/);
+  assert.match(account, /body\.pastHistoryStatus/);
+  assert.match(account, /body\.pastMedicalHistory/);
+  assert.match(revisionPanel, /name="exactAgeMonths"/);
+  assert.match(revisionPanel, /name="weightKg"/);
+  assert.match(revisionPanel, /DRUG_ALLERGY_CHIPS/);
+  assert.match(revisionPanel, /PAST_HISTORY_CHIPS/);
+  assert.match(revisionPanel, /name="pastHistoryStatus"/);
+  assert.match(revisionPanel, /name="pastMedicalHistory"/);
 });
 
 test('unapproved product photos render branded dosage-form emblem cards instead of plain gray text', async () => {

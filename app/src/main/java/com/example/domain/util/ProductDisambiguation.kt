@@ -34,10 +34,14 @@ object ProductDisambiguation {
     mapOf(
       "supp_iron_sideral" to "asset-sideral-gocce-pack",
       "var_iron_sideral" to "asset-sideral-gocce-pack",
-      "supp_iron_ferrofort" to "asset-ferrofort-children-pack",
-      "var_iron_ferrofort" to "asset-ferrofort-children-pack",
-      "supp_iron_pediabest" to "asset-pediabest-iron-pack",
-      "var_iron_pediabest" to "asset-pediabest-iron-pack",
+    )
+
+  private val WATERMARK_QUARANTINED_IDS: Map<String, String> =
+    mapOf(
+      "supp_iron_ferrofort" to "asset-quarantine-ferrofort-baby-daroo",
+      "var_iron_ferrofort" to "asset-quarantine-ferrofort-baby-daroo",
+      "supp_iron_pediabest" to "asset-quarantine-pediabest-darutamin",
+      "var_iron_pediabest" to "asset-quarantine-pediabest-darutamin",
     )
 
   private val PENDING_LOCKED_IDS: Map<String, String> =
@@ -171,11 +175,34 @@ object ProductDisambiguation {
     return result
   }
 
+  private val REGISTERED_MEDICATION_EDUCATIONAL_DISCLOSURES: Map<String, String> =
+    mapOf(
+      "acetaminophen-pediatric" to "تصویر آموزشی جهت آشنایی با گروه استامینوفن کودکان است؛ غلظت قطره (۱۰۰ mg/mL) و شربت (۱۲۰ mg/5mL) را همیشه روی بطری واقعی تطبیق دهید.",
+      "ibuprofen-pediatric" to "تصویر آموزشی سوسپانسیون ایبوپروفن کودکان است؛ غلظت بطری واقعی (۱۰۰ یا ۲۰۰ mg/5mL) را پیش از کشیدن با سرنگ بررسی کنید.",
+      "ors-oral-rehydration" to "تصویر آموزشی ساشه ORS است؛ حجم دقیق آب جوشیده سردشده (۲۵۰ mL یا ۱ لیتر) را روی بسته واقعی خود بخوانید.",
+      "otc-cough-cold-caution" to "تصویر آموزشی گروه هشدار شربت‌های سرماخوردگی و سرفه کودکان است و توصیه به مصرف خودسرانه محسوب نمی‌شود.",
+      "antibiotic-suspensions-pediatric" to "تصویر آموزشی گروه سوسپانسیون‌های آنتی‌بیوتیک نسخه‌ای است؛ نوع آنتی‌بیوتیک، شرایط یخچالی و طول دوره را فقط از روی نسخه و برچسب بطری تطبیق دهید.",
+      "cetirizine-antihistamine-pediatric" to "تصویر آموزشی گروه شربت/قطره آنتی‌هیستامین کودکان است؛ نام ژنریک و حداقل سن مجاز روی بطری خود را بررسی کنید.",
+      "saline-nasal-drops-spray" to "تصویر آموزشی سرم سدیم کلراید ۰٫۹٪ بینی است؛ مطمئن شوید روی بطری فقط Sodium Chloride 0.9% درج شده و داروی ضداحتقان ندارد.",
+      "simethicone-dimethicone-drops" to "تصویر آموزشی قطره ضدنفخ سایمتیکون است؛ هرگز با قطره‌های ضداسپاسم ممنوع زیر ۶ ماه مانند دی‌سیکلومین اشتباه نشود.",
+      "vitamin-d3-iron-drops" to "تصویر نمونه گروه قطره‌های ویتامین D3 و آهن است؛ میزان IU و mg آهن المنتال هر برند ایرانی روی بطری متفاوت است.",
+      "topical-zinc-vs-steroid-cream" to "تصویر نمونه کرم محافظ پوستی (زینک اکساید) است و جایگزین برچسب پمادهای نسخه‌ای کورتونی یا ضدقارچ نیست.",
+    )
+
+  private val MEDICATION_CANONICAL_SLUG_ALIASES: Map<String, String> =
+    mapOf(
+      "ors-pediatric" to "ors-oral-rehydration",
+      "amoxicillin-suspension" to "antibiotic-suspensions-pediatric",
+      "cetirizine-pediatric" to "cetirizine-antihistamine-pediatric",
+      "iron-vitamin-d-drops" to "vitamin-d3-iron-drops",
+    )
+
   fun resolveAssetProvenance(
     productIdOrSlug: String,
     hasEducationalDrawable: Boolean = false,
   ): AssetProvenanceBadge {
-    val verifiedAssetId = VERIFIED_PACKAGING_IDS[productIdOrSlug]
+    val canonicalKey = MEDICATION_CANONICAL_SLUG_ALIASES[productIdOrSlug] ?: productIdOrSlug
+    val verifiedAssetId = VERIFIED_PACKAGING_IDS[canonicalKey]
     if (verifiedAssetId != null) {
       return AssetProvenanceBadge(
         kind = AssetProvenanceKind.VERIFIED_PACKAGING,
@@ -184,13 +211,31 @@ object ProductDisambiguation {
         assetId = verifiedAssetId,
       )
     }
-    val pendingAssetId = PENDING_LOCKED_IDS[productIdOrSlug]
+    val quarantinedAssetId = WATERMARK_QUARANTINED_IDS[canonicalKey]
+    if (quarantinedAssetId != null) {
+      return AssetProvenanceBadge(
+        kind = AssetProvenanceKind.PENDING_VERIFICATION,
+        labelFa = "در انتظار عکس تمیز",
+        detailFa = "تصویر فعلی به دلیل وجود واترمارک فروشگاهی مخفی شده است؛ در انتظار عکس بدون واترمارک تولیدکننده.",
+        assetId = quarantinedAssetId,
+      )
+    }
+    val pendingAssetId = PENDING_LOCKED_IDS[canonicalKey]
     if (pendingAssetId != null) {
       return AssetProvenanceBadge(
         kind = AssetProvenanceKind.PENDING_VERIFICATION,
         labelFa = "در انتظار تأیید تصویر",
         detailFa = "تصویر بسته‌بندی اصلی هنوز تأیید نشده است؛ به متن نام و غلظت بسنده کنید.",
         assetId = pendingAssetId,
+      )
+    }
+    val registeredMedDisclosure = REGISTERED_MEDICATION_EDUCATIONAL_DISCLOSURES[canonicalKey]
+    if (registeredMedDisclosure != null && hasEducationalDrawable) {
+      return AssetProvenanceBadge(
+        kind = AssetProvenanceKind.EDUCATIONAL_ILLUSTRATION,
+        labelFa = "تصویر آموزشی",
+        detailFa = registeredMedDisclosure,
+        assetId = canonicalKey,
       )
     }
     if (hasEducationalDrawable) {

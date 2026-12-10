@@ -67,6 +67,7 @@ import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.PersonOutline
+import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Search
@@ -178,9 +179,11 @@ import com.example.ui.components.rememberManoFeatureGlyphs
 import com.example.ui.components.ManoAtmosphericBackdrop
 import com.example.ui.components.ManoBrandCrest
 import com.example.ui.components.ManoComponentDefaults
+import com.example.ui.components.ManoDayNightCapsule
 import com.example.ui.components.ManoDeviceTiltProvider
 import com.example.ui.components.ManoIconButton
 import com.example.ui.components.ManoIconMedallion
+import com.example.ui.components.ManoIconScale
 import com.example.ui.components.ManoInput
 import com.example.ui.components.ManoKidWordmark
 import com.example.ui.components.ManoOnboardingOverlay
@@ -206,6 +209,7 @@ import com.example.ui.theme.ShadowSlate
 import com.example.ui.theme.SkyCare
 import com.example.ui.navigation.AskPharmacistRoute
 import com.example.ui.navigation.CareCardsRoute
+import com.example.ui.navigation.ClinicalVisitSheetRoute
 import com.example.ui.navigation.DevicesRoute
 import com.example.ui.navigation.FaqRoute
 import com.example.ui.navigation.FeverDoseCalculatorRoute
@@ -230,6 +234,7 @@ import com.example.ui.navigation.TreatmentPlanRoute
 import com.example.ui.navigation.VaccinesRoute
 import com.example.ui.screens.AskPharmacistScreen
 import com.example.ui.screens.CareCardsScreen
+import com.example.ui.screens.ClinicalVisitSheetScreen
 import com.example.ui.screens.DevicesScreen
 import com.example.ui.screens.FaqScreen
 import com.example.ui.screens.FeverDoseCalculatorScreen
@@ -327,6 +332,25 @@ fun ManoApp(
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
   val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
   val localChildProfile by viewModel.localChildProfile.collectAsStateWithLifecycle()
+  val childG6pdStatus by viewModel.childG6pdStatus.collectAsStateWithLifecycle()
+  val effectiveG6pdShieldEnabled =
+    childG6pdStatus == com.example.domain.util.ChildG6pdStatus.CONFIRMED_DEFICIENT ||
+      (childG6pdStatus == com.example.domain.util.ChildG6pdStatus.UNKNOWN &&
+        com.example.ui.components.G6pdActiveShieldEngine.isEnabled(context))
+  fun toggleG6pdShieldSynced(enabled: Boolean) {
+    com.example.ui.components.G6pdActiveShieldEngine.setEnabled(context, enabled)
+    viewModel.setChildG6pdStatus(
+      if (enabled) com.example.domain.util.ChildG6pdStatus.CONFIRMED_DEFICIENT
+      else com.example.domain.util.ChildG6pdStatus.UNKNOWN,
+    )
+    viewModel.showToast(
+      if (enabled) {
+        "سپر فعال فاویسم (G6PD) روشن شد — هشدار خودکار در خانه، کمد دارویی و برگه ویزیت فعال است."
+      } else {
+        "سپر فعال فاویسم (G6PD) غیرفعال شد."
+      },
+    )
+  }
   val localFeverLogs by viewModel.localFeverLogs.collectAsStateWithLifecycle()
   val localDoseLogs by viewModel.localDoseLogs.collectAsStateWithLifecycle()
   val checkedMilestoneIds by viewModel.checkedMilestoneIds.collectAsStateWithLifecycle()
@@ -873,6 +897,7 @@ fun ManoApp(
 
           val drawerLinks =
             listOf(
+              DrawerNavItem("برگه قابل چاپ ویزیت کودک (G6PD و حساسیت)", Icons.Rounded.Print, ClinicalVisitSheetRoute, TopicAccentRole.CORAL, PediatricIconKind.SAFETY_SHIELD, testTag = "drawer_visit_sheet_item"),
               DrawerNavItem("کارت مراقبت داروخانه (MANO Care Card)", Icons.AutoMirrored.Rounded.Assignment, CareCardsRoute, TopicAccentRole.GOLD, PediatricIconKind.FOLLOW_UP, testTag = "drawer_care_card_item"),
               DrawerNavItem("بررسی ساختاریافته آزمایش کودک", Icons.AutoMirrored.Rounded.Assignment, LabsRoute, TopicAccentRole.SKY, PediatricIconKind.COMPARE_LAB, testTag = "drawer_labs_item"),
               DrawerNavItem("برنامه درمانی کودک (نسخه)", Icons.AutoMirrored.Rounded.Assignment, TreatmentPlanRoute, TopicAccentRole.PLUM, PediatricIconKind.FOLLOW_UP, testTag = "drawer_treatment_plan_item"),
@@ -896,6 +921,7 @@ fun ManoApp(
           drawerLinks.forEach { item ->
             val isItemSelected =
               when (item.route) {
+                is ClinicalVisitSheetRoute -> currentDest?.hasRoute<ClinicalVisitSheetRoute>() == true
                 is CareCardsRoute -> currentDest?.hasRoute<CareCardsRoute>() == true
                 is LabsRoute -> currentDest?.hasRoute<LabsRoute>() == true
                 is TreatmentPlanRoute -> currentDest?.hasRoute<TreatmentPlanRoute>() == true
@@ -927,8 +953,8 @@ fun ManoApp(
                   icon = item.icon,
                   accentColor = item.accentRole.resolveAccentColor(),
                   iconKind = item.iconKind,
-                  containerSize = 36.dp,
-                  iconSize = 19.dp,
+                  containerSize = ManoIconScale.MedallionSm,
+                  iconSize = ManoIconScale.Sm,
                   cornerRadius = 11.dp,
                 )
               },
@@ -954,8 +980,8 @@ fun ManoApp(
                 icon = Icons.Rounded.AutoAwesome,
                 accentColor = TopicAccentRole.TEAL.resolveAccentColor(),
                 iconKind = PediatricIconKind.FAMILY,
-                containerSize = 36.dp,
-                iconSize = 19.dp,
+                containerSize = ManoIconScale.MedallionSm,
+                iconSize = ManoIconScale.Sm,
                 cornerRadius = 11.dp,
               )
             },
@@ -1077,7 +1103,7 @@ fun ManoApp(
                       painter = painterResource(R.drawable.img_mano_orbit_hero),
                       contentDescription = "نشان مانو کید",
                       contentScale = ContentScale.Fit,
-                      modifier = Modifier.size(32.dp),
+                      modifier = Modifier.size(ManoIconScale.BrandHeader),
                     )
                     Text(
                       text = "مانو کید",
@@ -1089,29 +1115,39 @@ fun ManoApp(
                   }
                 },
                 actions = {
+                  ManoDayNightCapsule(
+                    isDark = isDark,
+                    onToggle = { viewModel.toggleDayNightTheme(isDark) },
+                    showLabels = useNavigationRail,
+                    modifier = Modifier.padding(end = 4.dp),
+                    testTag = "topbar_theme_toggle",
+                  )
                   Surface(
                     onClick = { scope.launch { drawerState.open() } },
                     color = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(50),
                     modifier =
                       Modifier
-                        .padding(end = 6.dp)
+                        .padding(end = 4.dp)
                         .minimumInteractiveComponentSize()
                         .testTag("topbar_menu"),
                   ) {
                     Row(
-                      modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                      modifier = Modifier.padding(
+                        horizontal = if (useNavigationRail) 13.dp else 10.dp,
+                        vertical = 9.dp,
+                      ),
                       verticalAlignment = Alignment.CenterVertically,
-                      horizontalArrangement = Arrangement.spacedBy(6.dp),
+                      horizontalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
                       Icon(
                         imageVector = Icons.Rounded.GridView,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(16.dp),
+                        modifier = Modifier.size(ManoIconScale.Sm),
                       )
                       Text(
-                        text = "ابزارها و پرونده",
+                        text = if (useNavigationRail) "ابزارها و پرونده" else "ابزارها",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimary,
@@ -1125,13 +1161,6 @@ fun ManoApp(
                       contentDescription = "جست‌وجوی سراسری",
                       onClick = { showGlobalSearchSheet = true },
                       testTag = "topbar_search",
-                    )
-                    ManoIconButton(
-                      icon = if (isDark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
-                      contentDescription = if (isDark) "تغییر به حالت روز" else "تغییر به حالت شب",
-                      onClick = { viewModel.toggleDayNightTheme(isDark) },
-                      tint = if (isDark) MinimalGoldDark else MaterialTheme.colorScheme.primary,
-                      testTag = "topbar_theme_toggle",
                     )
                   }
                   ManoIconButton(
@@ -1162,7 +1191,7 @@ fun ManoApp(
                       horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                       Text(
-                        text = "پیش‌نمایش داخلی و آموزشی؛ برای تصمیم درمانی یا اطلاعات واقعی بیمار استفاده نشود.",
+                        text = "همراه آموزشی مراقبت کودک مانو کید؛ جایگزین معاینه پزشک، نسخه رسمی یا اورژانس ۱۱۵ نیست.",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Medium,
                         color = colors.previewBanner.accentInk,
@@ -1430,6 +1459,11 @@ fun ManoApp(
                   hapticIntensity = hapticIntensity,
                   onNavigateTreatmentPlan = { navController.navigate(TreatmentPlanRoute) { launchSingleTop = true } },
                   treatmentPlanMedCount = treatmentPlan.medications.size,
+                  treatmentPlanMedNamesFa = remember(treatmentPlan.medications) {
+                    treatmentPlan.medications.map { it.nameWithStrengthFa }
+                  },
+                  g6pdShieldEnabled = effectiveG6pdShieldEnabled,
+                  onToggleG6pdShield = ::toggleG6pdShieldSynced,
                   onNavigateFaq = { navController.navigate(FaqRoute()) { launchSingleTop = true } },
                 )
               }
@@ -1627,6 +1661,9 @@ fun ManoApp(
                   onBack = { navController.popBackStack() },
                   onNavigateAskPharmacist = { navController.navigate(AskPharmacistRoute("otc")) { launchSingleTop = true } },
                   onShowFeedback = viewModel::showToast,
+                  currentUser = currentUser,
+                  staffAccess = staffAccessStatus,
+                  onOpenPharmacistPortal = { navController.navigate(PharmacistPortalRoute) { launchSingleTop = true } },
                 )
               }
 
@@ -1853,7 +1890,7 @@ fun ManoApp(
                   },
                   onSetParentVerified = syrupScannerVm::setParentVerified,
                   onRefreshChildContext = { syrupScannerVm.refreshChildContext(effectiveChildProfile, resolvedChildBirthDateEpochMs) },
-                  onConfirmSaveAndOpen3D = { formulationId, drugNameFa, _ ->
+                  onConfirmSaveAndOpen3D = { formulationId, _, _ ->
                     val confirmedScan = syrupScannerVm.buildConfirmedSavedScan()
                     if (confirmedScan != null) {
                       viewModel.saveLocalSyrupScan(confirmedScan, toastFa = "")
@@ -1861,14 +1898,17 @@ fun ManoApp(
                       if (currentUser != null && activeCloudVm != null) {
                         activeCloudVm.upsertSyrupScan(confirmedScan)
                       }
-                    }
-                    navController.navigate(
-                      FeverDoseCalculatorRoute(
-                        prefillFormulationId = formulationId,
-                        prefillScannedDrugFa = drugNameFa,
-                      )
-                    ) {
-                      launchSingleTop = true
+                      if (confirmedScan.matchedFormulationId == formulationId &&
+                        com.example.domain.util.LiquidFormulationId.entries.any { it.id == formulationId }) {
+                        navController.navigate(
+                          FeverDoseCalculatorRoute(
+                            prefillFormulationId = formulationId,
+                            prefillScannedDrugFa = confirmedScan.drugNameFa,
+                          )
+                        ) {
+                          launchSingleTop = true
+                        }
+                      }
                     }
                   },
                   onConfirmSaveOnly = {
@@ -2042,6 +2082,7 @@ fun ManoApp(
                   onShowFeedback = viewModel::showToast,
                   onOpenCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
                   onOpenPharmacistPortal = { navController.navigate(PharmacistPortalRoute) { launchSingleTop = true } },
+                  onOpenVisitSheet = { navController.navigate(ClinicalVisitSheetRoute) { launchSingleTop = true } },
                 )
               }
 
@@ -2082,7 +2123,7 @@ fun ManoApp(
                 MyChildScreen(
                   profile = effectiveChildProfile,
                   exportedJson = uiState.exportedProfileJson,
-                  onSaveProfile = { alias, birthOrAge, band, weightKg, weightDate, allergies, meds, consent ->
+                  onSaveProfile = { alias, birthOrAge, band, weightKg, weightDate, allergies, meds, consent, pastHistory ->
                     val activeCloudVm = cloudVm
                     if (currentUser != null && activeCloudVm != null) {
                       val resolved =
@@ -2095,6 +2136,7 @@ fun ManoApp(
                           allergiesFa = allergies,
                           currentMedsFa = meds,
                           consentGranted = consent,
+                          pastMedicalHistoryFa = pastHistory,
                         )
                       if (resolved != null) {
                         val (validatedProfile, parsedBirthEpochMs) = resolved
@@ -2102,7 +2144,7 @@ fun ManoApp(
                         viewModel.syncChildMetadataFromProfile(band, parsedBirthEpochMs)
                       }
                     } else {
-                      viewModel.saveChildProfileDemo(alias, birthOrAge, band, weightKg, weightDate, allergies, meds, consent)
+                      viewModel.saveChildProfileDemo(alias, birthOrAge, band, weightKg, weightDate, allergies, meds, consent, pastHistory)
                     }
                   },
                   onExportSummary = {
@@ -2134,6 +2176,35 @@ fun ManoApp(
                   isSyncingOfflineQueue = isSyncingOfflineQueue,
                   onRetryCloudSync = { cloudVm?.retryChildProfileSync() },
                   profileSyncDiagnostic = profileSyncDiagnostic,
+                  onOpenVisitSheet = { navController.navigate(ClinicalVisitSheetRoute) { launchSingleTop = true } },
+                  g6pdShieldEnabled = effectiveG6pdShieldEnabled,
+                  treatmentPlanMedNamesFa = remember(treatmentPlan.medications) {
+                    treatmentPlan.medications.map { it.nameWithStrengthFa }
+                  },
+                  onToggleG6pdShield = ::toggleG6pdShieldSynced,
+                )
+              }
+
+              composable<ClinicalVisitSheetRoute> {
+                ClinicalVisitSheetScreen(
+                  profile = effectiveChildProfile,
+                  g6pdStatus = childG6pdStatus,
+                  onSelectG6pdStatus = { status ->
+                    viewModel.setChildG6pdStatus(status)
+                    com.example.ui.components.G6pdActiveShieldEngine.setEnabled(
+                      context,
+                      status == com.example.domain.util.ChildG6pdStatus.CONFIRMED_DEFICIENT,
+                    )
+                  },
+                  timelineSnapshot = timelineSnapshot,
+                  treatmentPlan = treatmentPlan,
+                  heightCmText = effectiveChildHeightCm,
+                  birthDateEpochMs = resolvedChildBirthDateEpochMs,
+                  recentSyrupScans = effectiveSyrupScans,
+                  recentLabReviews = if (currentUser == null) savedLabReviews else emptyList(),
+                  recentVisitDrafts = effectiveSavedVisitDrafts,
+                  onOpenMyChildProfile = { navController.navigate(MyChildRoute) { launchSingleTop = true } },
+                  onShowFeedback = viewModel::showToast,
                 )
               }
 

@@ -85,9 +85,9 @@ test('Phase 2 parent medication guards, device administration guides, and safe s
 
 test('Supplement topic filters, unified daily timing slots, and Base 1-3 vs Specialty formula filters stay consistent', () => {
   assert.equal(SUPPLEMENT_TOPIC_FILTERS.length, 6);
-  assert.equal(HYGIENE_TOPIC_FILTERS.length, 6);
+  assert.equal(HYGIENE_TOPIC_FILTERS.length, 9);
   assert.equal(new Set(SUPPLEMENT_TOPIC_FILTERS.map((t) => t.iconKey)).size, 6);
-  assert.equal(new Set(HYGIENE_TOPIC_FILTERS.map((t) => t.iconKey)).size, 6);
+  assert.equal(new Set(HYGIENE_TOPIC_FILTERS.map((t) => t.iconKey)).size, 9);
 
   const guideIds = new Set(SUPPLEMENTS_AND_HYGIENE_GUIDES.map((g) => g.id));
   for (const topic of SUPPLEMENT_TOPIC_FILTERS) {
@@ -125,3 +125,13 @@ test('Supplement topic filters, unified daily timing slots, and Base 1-3 vs Spec
   assert.equal(specialtyGroups.length, 2);
   assert.ok(specialtyGroups.every((g) => g.requiresClinicianOrder === true));
 });
+
+ test('Recovery topics match whole normalized words and reject unrelated substrings',()=>{
+ for (const hint of ['تبدیل واحد','آهنگ کودک','horses','ironic','آنتی‌هیستامین','تبریک']) assert.deepEqual(resolveSuggestedRecoveryIds(hint),[]);
+ assert.deepEqual(resolveSuggestedRecoveryIds('آنتي‌بيوتيك'),['ANTIBIOTIC_COURSE']);
+ assert.deepEqual(resolveSuggestedRecoveryIds('ibuprofen'),['ANTIPYRETIC_EXPECTATION']);
+ assert.deepEqual(resolveSuggestedRecoveryIds('آموکسی‌سیلین و تب'),['ANTIBIOTIC_COURSE','ANTIPYRETIC_EXPECTATION']);
+ const iron=EXPECTED_RECOVERY_GUIDES.find(g=>g.id==='IRON_SUPPLEMENT_EXPECTATION')!;
+ assert.match(iron.expectedCourseFa.join(' '),/داخل گونه/);
+ assert.doesNotMatch(iron.expectedCourseFa.join(' '),/عقب دهان|عقب زبان/);
+ });

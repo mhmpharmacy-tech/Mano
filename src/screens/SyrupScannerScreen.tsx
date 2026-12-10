@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import {
   LIQUID_FORMULATION_LIST,
-  initialAgeMonthsFromProfile,
   type LiquidFormulation,
 } from '../domain/liquidDoseVisualizerEngine.ts';
 import {
@@ -34,7 +33,7 @@ import {
 } from '../api/geminiClient.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
-import { VisualSyringeCanvas } from '../components/VisualSyringeCanvas.tsx';
+import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
@@ -58,6 +57,12 @@ function dosageFormLabelFa(form: SyrupDosageForm): string {
 }
 
 export const SyrupScannerScreen: React.FC = () => {
+  const { childProfile, vaccineBirthDateEpochMs } = useMano();
+  const contextKey = JSON.stringify([childProfile.id, childProfile.birthDateEpochMs, childProfile.birthDateOrAgeFa, childProfile.ageMonthsExact, childProfile.weightKgText, vaccineBirthDateEpochMs]);
+  return <SyrupScannerForProfile key={contextKey} />;
+};
+
+const SyrupScannerForProfile: React.FC = () => {
   const { childProfile, vaccineBirthDateEpochMs, savedSyrupScans, saveSyrupScan, navigate } =
     useMano();
 
@@ -70,7 +75,7 @@ export const SyrupScannerScreen: React.FC = () => {
   const [ingredientKey, setIngredientKey] = useState<SyrupIngredientKey>('UNKNOWN');
   const [dosageForm, setDosageForm] = useState<SyrupDosageForm>('UNKNOWN');
   const [mgAmountText, setMgAmountText] = useState('');
-  const [perMlAmountText, setPerMlAmountText] = useState('5');
+  const [perMlAmountText, setPerMlAmountText] = useState('');
   const [confidence, setConfidence] = useState<SyrupScanConfidence>('LOW');
   const [aiSafetyNote, setAiSafetyNote] = useState('');
   const [presetOverride, setPresetOverride] = useState<LiquidFormulation | null>(null);
@@ -92,14 +97,14 @@ export const SyrupScannerScreen: React.FC = () => {
   }, []);
 
   const reconciled = useMemo(() => {
-    const mg = Number.parseFloat(mgAmountText);
-    const perMl = Number.parseFloat(perMlAmountText);
+    const mg = parseClinicalDecimal(mgAmountText);
+    const perMl = parseClinicalDecimal(perMlAmountText);
     return reconcileEditableSyrup({
       drugNameFa,
       ingredientKey,
       dosageForm,
-      mgAmount: Number.isFinite(mg) ? mg : 0,
-      perMlAmount: Number.isFinite(perMl) ? perMl : 0,
+      mgAmount: mg ?? 0,
+      perMlAmount: perMl ?? 0,
       confidence,
       aiSafetyNoteFa: aiSafetyNote,
       presetOverride,
@@ -147,13 +152,16 @@ export const SyrupScannerScreen: React.FC = () => {
     setIngredientKey('UNKNOWN');
     setDosageForm('UNKNOWN');
     setMgAmountText('');
-    setPerMlAmountText('5');
+    setPerMlAmountText('');
     setConfidence('LOW');
     setAiSafetyNote('');
     setParentVerified(false);
   };
 
   const startManualEntry = (keepPhoto: boolean) => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setScanning(false);
     setHasActiveReview(true);
     setShowManualFallback(false);
     if (!keepPhoto) {
@@ -165,13 +173,16 @@ export const SyrupScannerScreen: React.FC = () => {
     setIngredientKey('UNKNOWN');
     setDosageForm('UNKNOWN');
     setMgAmountText('');
-    setPerMlAmountText('5');
+    setPerMlAmountText('');
     setConfidence('LOW');
     setAiSafetyNote('نام دارو و عدد mg در mL را مستقیماً از روی برچسب بطری وارد و تأیید کنید.');
     setParentVerified(false);
   };
 
   const applyPreset = (f: LiquidFormulation) => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setScanning(false);
     setHasActiveReview(true);
     setShowManualFallback(false);
     setPresetOverride(f);
@@ -198,6 +209,9 @@ export const SyrupScannerScreen: React.FC = () => {
   };
 
   const loadSavedBottle = (scan: SavedSyrupScan) => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setScanning(false);
     const matched = LIQUID_FORMULATION_LIST.find((f) => f.id === scan.matchedFormulationIdRaw) ?? null;
     setHasActiveReview(true);
     setPreviewUrl(null);
@@ -230,14 +244,31 @@ export const SyrupScannerScreen: React.FC = () => {
     setParentVerified(false);
     setZoomPreview(false);
     setShowManualFallback(false);
+    // Clear the previous bottle immediately, even if the new file cannot be read.
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setDrugNameFa('');
+    setIngredientKey('UNKNOWN');
+    setDosageForm('UNKNOWN');
+    setMgAmountText('');
+    setPerMlAmountText('');
+    setPresetOverride(null);
+    setConfidence('LOW');
+    setAiSafetyNote('');
+    setPreviewUrl(null);
+    setScanning(true);
 
     const reader = new FileReader();
     reader.onload = async () => {
       const dataUrl = typeof reader.result === 'string' ? reader.result : '';
-      if (!dataUrl) return;
-      abortRef.current?.abort();
-      const controller = new AbortController();
-      abortRef.current = controller;
+      if (abortRef.current !== controller || controller.signal.aborted) return;
+      if (!dataUrl) {
+        abortRef.current = null;
+        setScanning(false);
+        setScanError('خواندن فایل تصویر ممکن نبود؛ برچسب را دستی وارد کنید.');
+        return;
+      }
 
       setPreviewUrl(dataUrl);
       setHasActiveReview(true);
@@ -249,6 +280,7 @@ export const SyrupScannerScreen: React.FC = () => {
           childContextSummaryFa: buildChildContextSummaryFa(childProfile),
           signal: controller.signal,
         });
+        if (abortRef.current !== controller || controller.signal.aborted) return;
         const rec = reconcileFromAiPayload(result.data, childProfile, vaccineBirthDateEpochMs);
         setPresetOverride(rec.matchedFormulation);
         setDrugNameFa(rec.drugNameFa);
@@ -262,6 +294,7 @@ export const SyrupScannerScreen: React.FC = () => {
         setPolicyError(result.policyError ?? null);
         setParentVerified(false);
       } catch (err) {
+        if (abortRef.current !== controller) return;
         if (isRequestCancelledError(err)) {
           setScanError('تحلیل تصویر توسط کاربر لغو شد.');
         } else {
@@ -274,15 +307,21 @@ export const SyrupScannerScreen: React.FC = () => {
       } finally {
         if (abortRef.current === controller) {
           abortRef.current = null;
+          setScanning(false);
         }
-        setScanning(false);
       }
+    };
+    reader.onerror = () => {
+      if (abortRef.current !== controller) return;
+      abortRef.current = null;
+      setScanning(false);
+      setScanError('خواندن فایل تصویر ممکن نبود؛ برچسب را دستی وارد کنید.');
     };
     reader.readAsDataURL(file);
   };
 
   const handleOpenCalculator = () => {
-    if (!parentVerified || !reconciled.matchedFormulation) return;
+    if (scanning || !parentVerified || !reconciled.matchedFormulation) return;
     saveSyrupScan({
       id: `scan_${Date.now()}`,
       detectedDrugNameFa: reconciled.drugNameFa,
@@ -300,7 +339,6 @@ export const SyrupScannerScreen: React.FC = () => {
     navigate({ name: 'fever-dose', prefillFormulationId: reconciled.matchedFormulation.id });
   };
 
-  const ageMonths = initialAgeMonthsFromProfile(childProfile, vaccineBirthDateEpochMs);
 
   return (
     <div className="space-y-6" data-testid="syrup-scanner-screen">
@@ -323,10 +361,12 @@ export const SyrupScannerScreen: React.FC = () => {
       />
 
       {/* Step 1: Focused Camera-First Capture Card */}
-      <section className="mano-card space-y-4 p-5">
-        <div className="relative rounded-2xl border-2 border-dashed border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/50 p-5 text-center">
+      <section className="mano-band-sage space-y-4 p-5">
+        <div className="relative rounded-2xl border border-dashed border-[var(--mano-info-border)] bg-[var(--mano-surface)]/80 p-5 text-center dark:bg-[var(--mano-surface-soft)]/70">
           <div className="mx-auto flex max-w-md flex-col items-center gap-2.5">
-            <Camera className="h-8 w-8 text-[var(--mano-info)]" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--mano-info-soft)] text-[var(--mano-info)]">
+              <Camera className="h-6 w-6 shrink-0" />
+            </div>
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
               ۱. عکاسی از برچسب بطری دارو
             </h2>
@@ -340,7 +380,7 @@ export const SyrupScannerScreen: React.FC = () => {
                 onClick={() => openFilePicker(true)}
                 className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
               >
-                <Camera className="h-4 w-4" />
+                <Camera className="h-4 w-4 shrink-0" />
                 <span>عکس با دوربین</span>
               </button>
               <button
@@ -349,7 +389,7 @@ export const SyrupScannerScreen: React.FC = () => {
                 onClick={() => openFilePicker(false)}
                 className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-surface)] px-4 text-xs font-bold text-[var(--mano-info)] hover:bg-[var(--mano-info-soft)]"
               >
-                <ImageIcon className="h-4 w-4" />
+                <ImageIcon className="h-4 w-4 shrink-0" />
                 <span>انتخاب از گالری</span>
               </button>
             </div>
@@ -358,7 +398,7 @@ export const SyrupScannerScreen: React.FC = () => {
           {scanning ? (
             <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
               <span className="inline-flex items-center gap-2 text-xs font-bold text-[var(--mano-info)]">
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                 <span>در حال آماده‌سازی تصویر برچسب...</span>
               </span>
               <button
@@ -366,7 +406,7 @@ export const SyrupScannerScreen: React.FC = () => {
                 onClick={handleCancelScan}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 text-xs font-bold text-[var(--mano-danger)]"
               >
-                <XCircle className="h-4 w-4" />
+                <XCircle className="h-4 w-4 shrink-0" />
                 <span>لغو اسکن تصویر</span>
               </button>
             </div>
@@ -383,7 +423,7 @@ export const SyrupScannerScreen: React.FC = () => {
             className="flex min-h-[46px] w-full items-center justify-between px-4 py-2.5 text-xs font-bold text-[var(--mano-muted)]"
           >
             <span>دوربین ندارید؟ ورود دستی یا انتخاب غلظت استاندارد</span>
-            {showManualFallback ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            {showManualFallback ? <ChevronUp className="h-4 w-4 shrink-0" /> : <ChevronDown className="h-4 w-4 shrink-0" />}
           </button>
 
           {showManualFallback ? (
@@ -394,7 +434,7 @@ export const SyrupScannerScreen: React.FC = () => {
                 onClick={() => startManualEntry(false)}
                 className="mano-btn-outline w-full text-xs"
               >
-                <Edit3 className="h-4 w-4" />
+                <Edit3 className="h-4 w-4 shrink-0" />
                 <span>ورود دستی عدد mg و mL</span>
               </button>
               <div className="text-xs font-bold text-[var(--mano-muted)]">
@@ -435,7 +475,7 @@ export const SyrupScannerScreen: React.FC = () => {
       ) : (
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Editable Fields + Local Photo Reference */}
-          <div className="mano-card space-y-4 p-5 lg:col-span-6">
+          <div className="mano-editorial-open space-y-4 py-1 lg:col-span-6">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 ۲. تطبیق و ویرایش مقادیر برچسب
@@ -445,7 +485,7 @@ export const SyrupScannerScreen: React.FC = () => {
                 onClick={resetScanner}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-muted)]"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-4 w-4 shrink-0" />
                 <span>اسکن جدید</span>
               </button>
             </div>
@@ -459,7 +499,7 @@ export const SyrupScannerScreen: React.FC = () => {
                     onClick={() => setZoomPreview((z) => !z)}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-ink)]"
                   >
-                    {zoomPreview ? <ZoomOut className="h-3.5 w-3.5" /> : <ZoomIn className="h-3.5 w-3.5" />}
+                    {zoomPreview ? <ZoomOut className="h-4 w-4 shrink-0" /> : <ZoomIn className="h-4 w-4 shrink-0" />}
                     <span>{zoomPreview ? 'نمای عادی' : 'بزرگ‌نمایی'}</span>
                   </button>
                 </div>
@@ -546,7 +586,8 @@ export const SyrupScannerScreen: React.FC = () => {
                 </label>
                 <input
                   id="scanner-mg-input"
-                  type="number"
+                  type="text"
+                  inputMode="decimal"
                   dir="ltr"
                   placeholder="مثلاً 120"
                   value={mgAmountText}
@@ -564,7 +605,8 @@ export const SyrupScannerScreen: React.FC = () => {
                 </label>
                 <input
                   id="scanner-perml-input"
-                  type="number"
+                  type="text"
+                  inputMode="decimal"
                   dir="ltr"
                   placeholder="مثلاً 5"
                   value={perMlAmountText}
@@ -581,7 +623,7 @@ export const SyrupScannerScreen: React.FC = () => {
 
           {/* Step 3: Verification, Mix-Up Warnings & Syringe Preview */}
           <div className="space-y-4 lg:col-span-6">
-            <div className="mano-card space-y-4 p-5">
+            <div className="mano-focal-anchor space-y-4 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                   {reconciled.drugNameFa}
@@ -609,20 +651,12 @@ export const SyrupScannerScreen: React.FC = () => {
                   className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--mano-primary)]"
                 />
                 <span>
-                  من والد کودک با نگاه مستقیم به بطری و جعبه دارو تأیید می‌کنم که نام ماده مؤثره و غلظت ({reconciled.concentrationDisplayFa}) دقیقاً با برچسب واقعی مطابقت دارد.
+                  من والد کودک با نگاه مستقیم به بطری و جعبه دارو تأیید می‌کنم که نام ماده مؤثره، شکل دارویی و غلظت ({reconciled.concentrationDisplayFa}) دقیقاً با برچسب واقعی مطابقت دارد.
                 </span>
               </label>
 
               {reconciled.matchedFormulation ? (
-                <VisualSyringeCanvas
-                  formulation={reconciled.matchedFormulation}
-                  result={reconciled.dosePreview}
-                  showExactValues={
-                    parentVerified &&
-                    ageMonths !== null &&
-                    Boolean(reconciled.dosePreview && !reconciled.dosePreview.isBlocked)
-                  }
-                />
+                <SeverityAlert severity="info" title="تطبیق غلظت انجام شد" body="نمایش حجم فقط پس از تأیید سن، وزن و برچسب در محاسبه‌گر آموزشی انجام می‌شود." />
               ) : (
                 <SeverityAlert
                   severity="caution"
@@ -634,11 +668,11 @@ export const SyrupScannerScreen: React.FC = () => {
               <button
                 type="button"
                 data-testid="scanner-forward-calculator-btn"
-                disabled={!parentVerified || !reconciled.matchedFormulation}
+                disabled={scanning || !parentVerified || !reconciled.matchedFormulation}
                 onClick={handleOpenCalculator}
                 className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:cursor-not-allowed disabled:opacity-45"
               >
-                <Calculator className="h-4 w-4" />
+                <Calculator className="h-4 w-4 shrink-0" />
                 <span>تأیید و انتقال به محاسبه‌گر سرنگ</span>
               </button>
             </div>
@@ -647,7 +681,7 @@ export const SyrupScannerScreen: React.FC = () => {
       )}
 
       {savedSyrupScans.length > 0 ? (
-        <section className="mano-card space-y-2 p-4">
+        <section className="mano-band-warm space-y-2 p-5">
           <h3 className="text-xs font-extrabold text-[var(--mano-muted)]">
             آخرین بطری‌های تأییدشدهٔ کودک
           </h3>

@@ -60,13 +60,14 @@ function extractSignals(p: Pick<UnifiedProduct, 'name' | 'ingredients' | 'report
 
 /**
  * Deterministic hidden-overlap and cumulative micronutrient safety check across any 2 selected catalog products.
- * Complements legacy 11-marker review by catching real Iranian household combinations across all 520 records.
+ * Heuristic screening only: name/category signals are not verified ingredient presence.
  */
 export function evaluateCatalogHiddenOverlap(
   products: ReadonlyArray<Pick<UnifiedProduct, 'key' | 'name' | 'group' | 'ingredients' | 'reportedIdentity' | 'sourceCategory'>>,
 ): HiddenOverlapFinding[] {
-  if (products.length < 2) return [];
-  const signals = products.map(extractSignals);
+  const distinct = [...new Map(products.filter(p => p.key.trim()).map(p => [p.key,p])).values()];
+  if (distinct.length < 2) return [];
+  const signals = distinct.map(extractSignals);
   const count = (k: keyof IngredientSignals) => signals.filter(s => s[k]).length;
   const findings: HiddenOverlapFinding[] = [];
 
@@ -75,8 +76,8 @@ export function evaluateCatalogHiddenOverlap(
       id: 'hidden_acetaminophen_duplication',
       severity: 'danger',
       titleFa: 'خطر بحرانی هم‌پوشانی استامینوفن (مسمومیت کبدی)',
-      detailFa: 'هر دو فرآورده انتخاب‌شده حاوی استامینوفن هستند (از جمله استامینوفن پنهان در شربت‌های ترکیبی سرماخوردگی).',
-      actionFa: 'هرگز هم‌زمان داده نشوند؛ مجموع دوز استامینوفن از همه منابع باید از سقف ۲۴ ساعته کمتر باشد.',
+      detailFa: 'نام یا ترکیبات گزارش‌شده نشان‌دهنده احتمال وجود استامینوفن در هر دو فرآورده است؛ برچسب هر دو بسته بررسی شود.',
+      actionFa: 'پیش از مصرف هم‌زمان، داروساز ماده مؤثره و مجموع دریافت را بررسی کند. در احتمال مصرف بیش‌ازحد، حتی بدون علامت، ارزیابی فوری پزشکی لازم است.',
     });
   }
 
@@ -85,8 +86,8 @@ export function evaluateCatalogHiddenOverlap(
       id: 'duplicate_ibuprofen',
       severity: 'danger',
       titleFa: 'هشدار مصرف تکراری ایبوپروفن (NSAID)',
-      detailFa: 'هر دو فرآورده حاوی ایبوپروفن هستند و مصرف هم‌زمان خطر آسیب معده و کلیه کودک را افزایش می‌دهد.',
-      actionFa: 'فقط یک برند ایبوپروفن با فاصله حداقل ۶ تا ۸ ساعت استفاده شود.',
+      detailFa: 'احتمال تکرار ایبوپروفن وجود دارد؛ مصرف تکراری می‌تواند خطر آسیب گوارشی و کلیوی را افزایش دهد.',
+      actionFa: 'تا بررسی برچسب و دستور پزشک یا داروساز، فرآورده‌ها هم‌زمان داده نشوند؛ این هشدار تعیین فاصله یا دوز نیست.',
     });
   }
 
@@ -95,7 +96,7 @@ export function evaluateCatalogHiddenOverlap(
       id: 'duplicate_antihistamine',
       severity: 'danger',
       titleFa: 'هشدار تجمیع آنتی‌هیستامین (خواب‌آلودگی شدید یا بی‌قراری)',
-      detailFa: 'هر دو فرآورده دارای جزء آنتی‌هیستامین هستند (مثل ستیریزین + شربت سرماخوردگی حاوی کلرفنیرآمین/دیفن‌هیدرامین).',
+      detailFa: 'احتمال وجود آنتی‌هیستامین در هر دو فرآورده از نام یا ترکیبات گزارش‌شده مطرح است؛ ترکیبات واقعی بررسی شوند.',
       actionFa: 'بدون تجویز پزشک هم‌زمان مصرف نشوند.',
     });
   }
@@ -105,8 +106,8 @@ export function evaluateCatalogHiddenOverlap(
       id: 'cumulative_vitamin_d',
       severity: 'caution',
       titleFa: 'هشدار تجمیع ویتامین D از دو فرآورده',
-      detailFa: 'هر دو فرآورده منبع ویتامین D (یا مولتی‌ویتامین/قطره A+D/شربت کلسیم حاوی D3) هستند.',
-      actionFa: 'مجموع واحد روزانه ویتامین D از همه مکمل‌ها و شیرخشک را بررسی کنید تا از سقف مجاز سنی (NIH UL) فراتر نرود.',
+      detailFa: 'احتمال هم‌پوشانی ویتامین D وجود دارد؛ همه مولتی‌ویتامین‌ها و فرآورده‌های کلسیم الزاماً حاوی D3 نیستند.',
+      actionFa: 'داروساز ترکیب، واحد، سن و مجموع دریافت از منابع مختلف را بررسی کند؛ مقدار نامعلوم را صفر فرض نکنید.',
     });
   }
 
@@ -115,7 +116,7 @@ export function evaluateCatalogHiddenOverlap(
       id: 'cumulative_vitamin_a',
       severity: 'caution',
       titleFa: 'هشدار تجمیع ویتامین A محلول در چربی',
-      detailFa: 'هر دو فرآورده حاوی ویتامین A هستند؛ ویتامین A در بدن ذخیره می‌شود و مصرف هم‌زمان قطره A+D و مولتی‌ویتامین خطر تجمع دارد.',
+      detailFa: 'احتمال هم‌پوشانی ویتامین A وجود دارد؛ وجود و شکل شیمیایی آن در هر بسته باید بررسی شود.',
       actionFa: 'قطره A+D و مولتی‌ویتامین حاوی ویتامین A را بدون هماهنگی پزشک هم‌زمان ندهید.',
     });
   }
@@ -125,8 +126,8 @@ export function evaluateCatalogHiddenOverlap(
       id: 'cumulative_iron',
       severity: 'danger',
       titleFa: 'هشدار تجمیع آهن المنتال',
-      detailFa: 'هر دو فرآورده حاوی آهن هستند؛ تجمیع آهن می‌تواند باعث مسمومیت گوارشی و سیستمیک در کودکان شود.',
-      actionFa: 'مجموع میلی‌گرم آهن المنتال روزانه را بررسی کرده و فقط یک مکمل آهن طبق نظر پزشک استفاده کنید.',
+      detailFa: 'احتمال هم‌پوشانی آهن مطرح است؛ وجود آهن و مقدار المنتال آن در هر بسته باید بررسی شود. مصرف بیش‌ازحد آهن می‌تواند مسمومیت جدی ایجاد کند.',
+      actionFa: 'پیش از مصرف هم‌زمان، داروساز مقدار آهن المنتال و دستور درمان را بررسی کند؛ در احتمال مسمومیت، ارزیابی فوری پزشکی لازم است.',
     });
   }
 
@@ -135,18 +136,18 @@ export function evaluateCatalogHiddenOverlap(
       id: 'cumulative_zinc',
       severity: 'caution',
       titleFa: 'هشدار تجمیع زینک (روی)',
-      detailFa: 'هر دو فرآورده حاوی زینک هستند؛ مصرف مداوم بیش از سقف مجاز سنی می‌تواند باعث تهوع و اختلال جذب مس شود.',
-      actionFa: 'مجموع میلی‌گرم روی در ۲۴ ساعت را از جدول هر دو بسته جمع بزنید.',
+      detailFa: 'احتمال هم‌پوشانی زینک مطرح است؛ وجود و مقدار المنتال آن روی هر دو بسته بررسی شود.',
+      actionFa: 'داروساز مجموع دریافت و واحدهای هم‌ارز را بررسی کند؛ این هشدار محاسبه مقدار مصرف نیست.',
     });
   }
 
-  if (count('iron') >= 1 && count('calcium') >= 1) {
+  if (signals.some((s,i)=>s.iron && signals.some((t,j)=>i!==j && t.calcium))) {
     findings.push({
       id: 'iron_calcium_absorption',
       severity: 'caution',
       titleFa: 'تداخل جذبی کلسیم و آهن',
-      detailFa: 'کلسیم جذب خوراکی آهن را در روده کاهش می‌دهد.',
-      actionFa: 'بین مصرف مکمل آهن و شربت کلسیم (یا لبنیات) دست‌کم ۲ ساعت فاصله بگذارید.',
+      detailFa: 'در صورت تأیید وجود آهن و کلسیم در دو فرآورده مستقل، احتمال تداخل جذب نیازمند بررسی است.',
+      actionFa: 'فاصله مصرف براساس فرآورده، شکل آهن و دستور پزشک یا داروساز تعیین شود؛ فاصله ثابت از نام تجاری استنباط نشود.',
     });
   }
 
@@ -155,7 +156,7 @@ export function evaluateCatalogHiddenOverlap(
       id: 'duplicate_sleep_aid',
       severity: 'danger',
       titleFa: 'هشدار مصرف هم‌زمان دو فرآورده خواب‌آور / ملاتونین',
-      detailFa: 'هر دو فرآورده از گروه خواب‌آور یا ملاتونین کودکان هستند و ریسک خواب‌آلودگی بیش‌ازحد دارند.',
+      detailFa: 'نام یا ترکیبات گزارش‌شده احتمال هم‌پوشانی فرآورده‌های خواب‌آور را مطرح می‌کند؛ وجود ملاتونین یا ترکیب گیاهی در هر بسته تأیید نشده است.',
       actionFa: 'هم‌زمان مصرف نشوند و تنها زیر نظر پزشک اطفال بررسی شوند.',
     });
   }

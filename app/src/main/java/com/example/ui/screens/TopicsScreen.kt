@@ -286,7 +286,10 @@ fun TopicDetailScreen(
       }
 
       item {
-        SectionCard {
+        Column(
+          modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
           Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -315,6 +318,7 @@ fun TopicDetailScreen(
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
           }
+          androidx.compose.material3.HorizontalDivider(color = manoBorderColor().copy(alpha = 0.7f))
         }
       }
 
@@ -375,12 +379,11 @@ fun TopicDetailScreen(
         items(relatedArticles, key = { it.slug }) { rel ->
           Surface(
             onClick = { onOpenArticle(rel.slug) },
-            color = manoCardSurface(),
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.dp, manoBorderColor()),
+            color = ManoTheme.colors.elevated,
+            shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
           ) {
-            Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
               Text(rel.titleFa, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
               Text(rel.shortAnswerFa, style = MaterialTheme.typography.bodySmall, maxLines = 2)
             }

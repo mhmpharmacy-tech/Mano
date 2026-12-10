@@ -1,0 +1,38 @@
+name: MANO priority packshot coverage audit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/review/packshots/**'
+      - 'docs/review/reconstructed-packshots/**'
+      - 'docs/review/iran-packshot-priority-20261204.json'
+      - 'docs/review/nan-reconstruction-local-handoff-20261206.json'
+      - 'src/data/catalog-review/**'
+      - 'src/data/clinical-rules/unified-product-review.json'
+      - 'scripts/photo-review/audit-priority-packshot-coverage.py'
+      - '.github/workflows/mano-priority-packshot-coverage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - name: Audit actual source bytes and report distinct coverage measures
+        run: |
+          python scripts/photo-review/audit-priority-packshot-coverage.py > "$RUNNER_TEMP/priority-packshot-coverage.json"
+          python -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1]))["counts"],indent=2))' "$RUNNER_TEMP/priority-packshot-coverage.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: priority-packshot-coverage
+          path: ${{ runner.temp }}/priority-packshot-coverage.json
+          retention-days: 7
+          if-no-files-found: error

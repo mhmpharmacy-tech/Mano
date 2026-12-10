@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoInput
+import com.example.ui.components.MedicationVerificationAuditCard
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -387,6 +388,7 @@ fun PharmacistStaffPanelContent(
     if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {
       androidx.compose.runtime.key(currentUser.uid, staffAccess.pharmacyId) {
         ClinicalRuleReviewDeskNative()
+        MedicationVerificationAuditCard(onShowFeedback = onShowFeedback)
       }
     }
     if (currentUser != null && staffAccess.isVerifiedPharmacist && !staffAccess.pharmacyId.isNullOrBlank()) {

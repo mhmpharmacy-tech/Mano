@@ -1,0 +1,99 @@
+{
+  "stage": "V67",
+  "scope": "Owner decisions for displayed previews 11–20; remote query-based previews lack stable image hashes and are not approval of any archived file",
+  "rows": [
+    {
+      "displayNumber": 11,
+      "key": "base:razak-zinc-sulfate-10",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 12,
+      "key": "base:sanostol-plus-zinc",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 13,
+      "key": "base:sudocrem-125g",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 14,
+      "key": "family:aptamil-ha2-400",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 15,
+      "key": "family:aptamil-pdf-400",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 16,
+      "key": "family:aptamil-pepti-junior-400",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 17,
+      "key": "family:bebjunior-400",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 18,
+      "key": "family:biomil-lf-400",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 19,
+      "key": "family:cerelac-wheat-milk",
+      "ownerPreviewDecision": "replacement_requested",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "displayNumber": 20,
+      "key": "family:similac-neosure-400",
+      "ownerPreviewDecision": "approved_preview_only",
+      "imageFile": null,
+      "sha256": null,
+      "clinicalApproved": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "ownerApprovedPreviewCount": 9,
+  "replacementRequestedCount": 1,
+  "clearedHolds": 0
+}

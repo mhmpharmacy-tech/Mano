@@ -406,12 +406,12 @@ fun FaqScreen(
           Card(
             onClick = { onToggleExpand(faq.id) },
             shape = ManoComponentDefaults.CardShape,
-            elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-            border = BorderStroke(ManoComponentDefaults.SubtleBorderWidth, manoBorderColor()),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            elevation = CardDefaults.cardElevation(defaultElevation = if (expanded) 2.dp else 0.dp),
+            border = if (expanded) BorderStroke(ManoComponentDefaults.SubtleBorderWidth, manoBorderColor()) else null,
+            colors = CardDefaults.cardColors(containerColor = if (expanded) MaterialTheme.colorScheme.surface else ManoTheme.colors.elevated),
             modifier = Modifier.fillMaxWidth().testTag("faq_card_${faq.id}"),
           ) {
-            Column(modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
               Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -431,7 +431,9 @@ fun FaqScreen(
                 )
               }
 
-              HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+              if (expanded) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+              }
               AnimatedVisibility(visible = expanded) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                   SourceBadge(reviewStatus = faq.review.status)

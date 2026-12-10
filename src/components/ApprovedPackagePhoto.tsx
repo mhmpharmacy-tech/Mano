@@ -5,13 +5,14 @@ import raw from '../data/catalog-review/photo-approvals.json?raw';
 import candidateRaw from '../data/catalog-review/photo-candidates.json?raw';
 import familyRaw from '../data/catalog-review/family-photo-candidates.json?raw';
 import familyLibraryRaw from '../data/catalog-review/family-photo-library.json?raw';
+import referenceRaw from '../data/catalog-review/family-reference-photos.json?raw';
 import atlasRaw from '../data/catalog-review/form-atlas.json?raw';
 const atlasUrl = (() => { try { return import.meta.glob<string>('../data/catalog-review/form-atlas.webp', { eager: true, query: '?url', import: 'default' })['../data/catalog-review/form-atlas.webp']; } catch { return undefined; } })();
 const atlas = (typeof atlasRaw === 'string' ? JSON.parse(atlasRaw) : atlasRaw) as {schemaVersion:number;kind:string;width:number;height:number;forms:Record<string,string>;regions:Record<string,[number,number,number,number]>};
 
 const files = (() => { try { return import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
 import { resolveDosageFormIllustration } from '../domain/dosageFormIllustration.ts';
-import { candidateFiles, familyApprovedFiles, familyFiles } from './reviewPhotoAssets.ts';
+import { candidateFiles, familyApprovedFiles, familyFiles, familyReferenceFiles } from './reviewPhotoAssets.ts';
 type Entry = {category: string; id: string; sha256: string; imageOrigin?: 'real_photograph' | 'processed_photograph' | 'reference_reconstruction'};
 const registry = (typeof raw === 'string' ? JSON.parse(raw) : raw) as {schemaVersion: number; approved: Entry[]};
 const approved = new Set(registry.schemaVersion === 1 ? registry.approved.map(e => e.category + '/' + e.id) : []);
@@ -24,14 +25,21 @@ const familyCandidates = new Set(familyRegistry.schemaVersion === 1 && familyReg
 
 const familyLibrary = (typeof familyLibraryRaw === 'string' ? JSON.parse(familyLibraryRaw) : familyLibraryRaw) as {schemaVersion:number; entries:Entry[]; representatives:Record<string,{id:string;name:string}>};
 const familyApproved = new Set(familyLibrary.schemaVersion === 1 ? familyLibrary.entries.map(e => e.category + '/' + e.id) : []);
+type ExactReference = Entry & {scope:string;reusePermission:string;photoApproved:boolean;labelVerified:boolean;clinicalApproved:boolean};
+const exactReferences = (typeof referenceRaw === 'string' ? JSON.parse(referenceRaw) : referenceRaw) as {schemaVersion:number;status:string;entries:ExactReference[]};
+const exactReferenceKeys = new Set(exactReferences.schemaVersion===1 && exactReferences.status==='exact_product_reference_review_only' && Array.isArray(exactReferences.entries) ? exactReferences.entries.filter(e=>e.scope==='exact_product_reference_only'&&e.reusePermission==='owner_attested'&&e.photoApproved===false&&e.labelVerified===false&&e.clinicalApproved===false).map(e=>e.category+'/'+e.id):[]);
 
 type MedicineIdentity = {active?: string | null; form?: string | null; strength?: string | null};
 export function ApprovedPackagePhoto({category, productId, name, family = false, identity}: {category: string; productId: string; name: string; family?: boolean; identity?: MedicineIdentity | null}) {
-  const representative = family && category==='medicine' ? (familyLibrary.schemaVersion===1 ? familyLibrary.representatives?.[productId] : undefined) ?? (familyRegistry.schemaVersion===1 && familyRegistry.status==='visual_review_only' && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' ? familyRegistry.representatives?.[productId] : undefined) : undefined;
-  const key = category + '/' + (representative?.id ?? productId);
+  const selectedRepresentative = family && category==='medicine' ? (familyLibrary.schemaVersion===1 ? familyLibrary.representatives?.[productId] : undefined) ?? (familyRegistry.schemaVersion===1 && familyRegistry.status==='visual_review_only' && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' ? familyRegistry.representatives?.[productId] : undefined) : undefined;
+  const key = category + '/' + (selectedRepresentative?.id ?? productId);
   const approvedPath = family ? (import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && familyApproved.has(key) ? familyApprovedFiles['../data/catalog-review/family-photos/' + key + '.webp'] : undefined) : (approved.has(key) ? files['../data/catalog-review/photos/' + key + '.webp'] : undefined);
   const candidatePath = import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' ? (family ? (familyCandidates.has(key) ? familyFiles['../data/catalog-review/family-candidate-photos/' + key + '.webp'] : undefined) : (candidates.has(key) ? candidateFiles['../data/catalog-review/candidate-photos/' + key + '.webp'] : undefined)) : undefined;
-  const path = approvedPath ?? candidatePath;
+  const exactKey = category+'/'+productId;
+  const referencePath = family && import.meta.env?.VITE_MANO_CATALOG_REVIEW==='true' && exactReferenceKeys.has(exactKey) ? familyReferenceFiles['../data/catalog-review/family-reference-photos/'+exactKey+'.webp'] : undefined;
+  const referenceOnly = Boolean(!approvedPath && !candidatePath && referencePath);
+  const representative = referenceOnly ? undefined : selectedRepresentative;
+  const path = approvedPath ?? candidatePath ?? referencePath;
   const reconstructed = Boolean(!approvedPath && candidatePath && (family ? familyRegistry : candidateRegistry).candidates.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'reference_reconstruction');
   const processed = Boolean(family && approvedPath && familyLibrary.entries.find(e => e.category + '/' + e.id === key)?.imageOrigin === 'processed_photograph');
   const region = atlasUrl && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && atlas.schemaVersion===1 && atlas.kind==='generated_dosage_form_illustration' && identity?.form ? atlas.regions[atlas.forms[identity.form]] : undefined;
@@ -49,7 +57,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
       <button type="button" className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"} aria-label={'بزرگ‌نمایی ' + label} data-testid={'intake-photo-' + productId} onClick={() => { setZoomed(false); setOpened(true); }}>
         <img src={path} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-[11px] object-contain" onError={() => setFailedUrl(path)} />
       </button>
-      <p className="mt-1 text-center text-xs leading-4 font-normal text-[var(--mano-muted)]">{approvedPath ? (processed ? (representative ? 'عکس پردازش‌شده نماینده · تأییدشده' : 'عکس پردازش‌شده · تأییدشده') : (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده')) : (reconstructed ? 'بازسازی تصویری · عکس واقعی نیست · تأیید نشده' : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده'))}</p>
+      <p className="mt-1 text-center text-xs leading-4 font-normal text-[var(--mano-muted)]">{approvedPath ? (processed ? (representative ? 'عکس پردازش‌شده نماینده · تأییدشده' : 'عکس پردازش‌شده · تأییدشده') : (representative ? 'عکس واقعی نماینده · تأییدشده' : 'عکس واقعی · تأییدشده')) : (referenceOnly ? 'مرجع همین بسته · در انتظار تأیید' : reconstructed ? 'بازسازی تصویری · عکس واقعی نیست · تأیید نشده' : (representative ? 'عکس نماینده · تأیید نشده' : 'تصویر پیشنهادی · تأیید نشده'))}</p>
       {opened && <AccessibleDialog id={dialogId} label={label} describedBy={dialogId + '-note'} initialFocusRef={titleRef}
         fallbackFocusId="mano-main-content" onClose={() => setOpened(false)} closeOnBackdrop
         backdropClassName="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-[12px]"

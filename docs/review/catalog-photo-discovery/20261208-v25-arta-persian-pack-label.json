@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_evidence_metadata_only",
+  "productKey": "family:arta-baby-synbiotic-30",
+  "sourcePage": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/",
+  "originalImageSha256": "6831150dabd7e23c2274686e5a011d2a38bbf9daca569587734b6e1273914f5c",
+  "labelCropSha256": "79edc03e0bdcbc8228e7f641610554f50925ca35c09791af864f2896c0e3a38f",
+  "observedOnSpecificPersianLabelPack": {
+    "sachets": 30,
+    "gramsPerSachet": 1,
+    "totalProbioticCFUPerSachet": 3000000000,
+    "strains": [
+      "L. rhamnosus GG (ATCC 53103)",
+      "B. lactis BS01 (LMG P-21384)"
+    ],
+    "vitaminD3IUPerSachet": 400,
+    "containsFOS": true
+  },
+  "visualDisposition": "archived_retail_pack_pending_owner_reconfirmation",
+  "rejectedPriorReferenceSha256": "8f889944a7826600a432fa550657c978e517287f9c1a63126ec45145dcf27988",
+  "holdReason": "Specific Persian label image differs visually from rejected English panel. Retail description reports BB-12 and 1.5 billion CFU, contradicting photographed label. Manufacturer age wording unresolved. Preserve clinical and image holds; do not infer newborn eligibility.",
+  "clinicalApproved": false,
+  "photoApproved": false,
+  "labelVerified": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false
+}

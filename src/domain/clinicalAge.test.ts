@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveClinicalAge, ageBandFromMonths, shouldShowFeverAlert } from './clinicalAge.ts';
+import { resolveClinicalAge, ageBandFromMonths, shouldShowFeverAlert, parseAgeMonthsFromText } from './clinicalAge.ts';
 import { initialAgeMonthsFromProfile, evaluateLiquidDose, LIQUID_FORMULATIONS, formatAgeFa } from './liquidDoseVisualizerEngine.ts';
 import { evaluateTriage } from './triageEngine.ts';
 import { SYMPTOM_FLOWS } from '../data/contentRepository.ts';
@@ -67,3 +67,9 @@ describe('Canonical clinical age', () => {
     }
   });
 });
+
+  it('rejects ambiguous month remainders and standalone conjunctions', () => {
+    for (const invalid of ['و ۳ ماه', '۱ سال و ۱۵ ماه', '۱۲ سال و ۱۲ ماه']) assert.equal(parseAgeMonthsFromText(invalid), null, invalid);
+    assert.equal(parseAgeMonthsFromText('۱ سال و ۶ ماه'), 18);
+    assert.equal(parseAgeMonthsFromText('۱۵ ماه'), 15);
+  });

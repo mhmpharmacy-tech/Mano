@@ -18,9 +18,13 @@ test('shared feature and navigation glyphs cover every destination consistently'
   }
   const androidHome = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt', import.meta.url), 'utf8');
   const androidKeys = [...androidHome.matchAll(/glyphKey = "([^"]+)"/g)].map(m => m[1]);
-  assert.equal(androidKeys.length, 10);
+  assert.deepEqual(androidKeys.slice().sort(), ['NotebookPen', 'Stethoscope', 'Calculator', 'ScanLine', 'Pill', 'ClipboardList', 'Syringe', 'Scale', 'Droplets', 'Utensils', 'Shield', 'FileText', 'HelpCircle'].sort());
   assert.ok(androidKeys.every(k => Object.hasOwn(spec.icons,k)));
-  assert.match(androidHome, /PracticalCareToolGroups\(practicalTools, glyphs\)/);
+  assert.match(androidHome, /CoreCareToolList\(coreTools, glyphs\)/);
+  assert.match(androidHome, /MoreToolsExpandableSection\(/);
+  assert.match(androidHome, /SupplementsHygieneRecommendedCard\(/);
+  assert.match(androidHome, /testTag\("supplements_home_card"\)/);
+  assert.match(androidHome, /testTag = "home_ask_pharmacist"/);
   assert.doesNotMatch(androidHome, /ارسال پرسش غیرفوری دارویی و پیگیری با داروساز تاییدشده|محاسبه دقیق دوز بر اساس وزن/);
   const app = readFileSync(new URL('../../app/src/main/java/com/example/ui/ManoApp.kt', import.meta.url), 'utf8');
   const navKeys = [...app.matchAll(/NavTab\("[^"]+", "([^"]+)"/g)].map(m => m[1]);
@@ -81,7 +85,11 @@ test('five supplement artworks share one production asset without replacing deta
 test('home and supplement lists use open flow sections and preserve emergency and detail paths', () => {
   const home = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
   const guides = readFileSync(new URL('../screens/SupplementsHygieneScreen.tsx', import.meta.url), 'utf8');
-  assert.match(home, /mano-flow-band/);
+  assert.match(home, /mano-editorial-open/);
+  const styles = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
+  assert.match(styles, /\.mano-editorial-open\s*\{/);
+  assert.match(home, /aria-labelledby="home-daily-tools-heading"/);
+  assert.match(home, /PRACTICAL_TOOL_IDS\.map\(renderFeature\)/);
   assert.match(home, /open-offline-emergency-btn/);
   assert.match(home, /mano-orbit-transparent\.png/);
   assert.match(guides, /src=\{guide\.photoPath\}/);
@@ -94,7 +102,10 @@ test('home and supplement lists use open flow sections and preserve emergency an
 test('editorial finish preserves original brand assets and clinical actions', () => {
   const home = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
-  assert.match(home, /min-h-\[62px\]/);
+  const toolButton = home.match(/data-testid=\{\x60home-tool-\$\{id\}\x60\}\s+className="([^"]+)"/);
+  assert.ok(toolButton, 'Practical tool button must retain its dedicated style');
+  const minimumHeight = toolButton[1].match(/min-h-\[(\d+)px\]/);
+  assert.ok(minimumHeight && Number(minimumHeight[1]) >= 62, 'Preserve at least the previous 62px touch target');
   assert.match(home, /home-cta-symptoms/);
   assert.match(home, /home-cta-fever-dose/);
   assert.match(home, /home-child-profile-btn/);

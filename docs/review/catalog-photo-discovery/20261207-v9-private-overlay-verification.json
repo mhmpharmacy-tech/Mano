@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_only",
+  "fixtureSourceCommit": "c35629efe329efdd5691b4ca863fcffa592cef6e",
+  "fixtureArtifactId": 16010919129,
+  "verifiedTrackedInputs": 50,
+  "modifiedImporterSha256": "b40771f2ae36cb85bca457b71b7af51f17f2006340d02b0fef1282fb07b6a64d",
+  "offlineTestsPassed": 4,
+  "results": [
+    {
+      "version": 8,
+      "verifiedImages": 254,
+      "alreadyRegistered": 4,
+      "held": 26,
+      "unmappedHygiene": 7,
+      "staged": 217,
+      "imageBytes": 7319786
+    },
+    {
+      "version": 9,
+      "verifiedImages": 258,
+      "alreadyRegistered": 4,
+      "held": 26,
+      "unmappedHygiene": 7,
+      "staged": 221,
+      "imageBytes": 7444158,
+      "overlayFile": "MANO-V9-private-overlay-221.zip",
+      "overlaySha256": "0175bcfec19d43ce4cc96f909eeb68fa5578ae08d219d874b6837f46b3c3be40",
+      "overlayBytes": 7479253
+    }
+  ],
+  "repeatRejected": true,
+  "gitIgnored": true,
+  "allStagedHashesVerified": true,
+  "limitations": "Executed importer against exact pinned archive and verified tracked-input fixture, not full client builds. Seven separate hygiene review assets excluded from canonical overlay. No production or clinical/reuse approval."
+}

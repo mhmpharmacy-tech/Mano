@@ -48,8 +48,19 @@ async function waitForServer() {
 }
 
 async function assertNoPageOverflow(page, name) {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  assert.ok(overflow < 3, `${name}: unexpected horizontal overflow (${overflow}px)`);
+  const diagnostic = await page.evaluate(() => {
+    const root = document.documentElement;
+    const overflow = root.scrollWidth - root.clientWidth;
+    const offenders = overflow >= 3 ? Array.from(document.querySelectorAll('body *')).filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && (r.left < -2 || r.right > root.clientWidth + 2) && getComputedStyle(el).visibility !== 'hidden';
+    }).slice(0, 24).map(el => {
+      const r = el.getBoundingClientRect();
+      return {tag: el.tagName, testId: el.getAttribute('data-testid'), class: el.getAttribute('class')?.slice(0, 180), left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width)};
+    }) : [];
+    return {overflow, offenders};
+  });
+  assert.ok(diagnostic.overflow < 3, `${name}: unexpected horizontal overflow (${diagnostic.overflow}px); elements: ${JSON.stringify(diagnostic.offenders)}`);
 }
 
 async function openRoute(page, routeName, testId) {
@@ -644,6 +655,28 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.match(syringeText, /mL/);
   assert.doesNotMatch(syringeText, /قطره استاندارد|۲۰\s*قطره|20\s*(?:drops|قطره)/, "Generic drops-per-mL conversions must not appear even on the drops formulation");
 
+  await openRoute(page, "growth", "growth-screen");
+  await page.getByTestId("growth-sex-boy").click();
+  await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).click();
+  await page.getByTestId("growth-age-input").fill("23");
+  await page.getByTestId("growth-value-input").fill("84");
+  const method = page.getByTestId("growth-height-method-confirm");
+  const assessment = page.getByTestId("who-growth-assessment");
+  assert.equal(await page.getByTestId("who-growth-reference-segment").count(), 2, "Height curve must not bridge measurement methods");
+  assert.equal(await assessment.count(), 0, "Height requires method confirmation");
+  await method.check();
+  await assessment.waitFor();
+  await page.getByTestId("growth-age-input").fill("24");
+  assert.equal(await method.isChecked(), false, "Changing age must invalidate height method confirmation");
+  assert.equal(await assessment.count(), 0);
+  await method.check();
+  await assessment.waitFor();
+  await page.getByTestId("growth-value-input").fill("85");
+  assert.equal(await method.isChecked(), false, "Changing height invalidates the previous method confirmation");
+  await page.getByRole("button", { name: "وزن برای سن (kg)", exact: true }).click();
+  assert.equal(await page.getByTestId("growth-value-input").inputValue(), "", "Height must never be reused as weight");
+  assert.equal(await assessment.count(), 0);
+
   await openRoute(page, "home", "home-screen");
   for (const group of ["care", "tracking", "learn"]) {
     const details = page.getByTestId(`home-guide-group-${group}`);
@@ -1009,11 +1042,40 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
   await page.getByRole("button", { name: "دریافت پاسخ مستند", exact: true }).click();
   await page.getByText(localAiError).first().waitFor();
   await openRoute(page, "syrup-scanner", "syrup-scanner-screen");
+  await page.getByTestId("scanner-manual-fallback-toggle").click();
+  await page.getByTestId("scanner-manual-btn").click();
+  const scannerMg = page.locator("#scanner-mg-input");
+  const scannerMl = page.locator("#scanner-perml-input");
+  const scannerConfirm = page.getByTestId("scanner-parent-verify-checkbox");
+  const scannerForward = page.getByTestId("scanner-forward-calculator-btn");
+  assert.equal(await scannerMg.inputValue(), "", "Manual entry must not invent a numerator");
+  assert.equal(await scannerMl.inputValue(), "", "Manual entry must not invent a denominator");
+  assert.ok(await scannerForward.isDisabled());
+  await page.getByTestId("scanner-manual-fallback-toggle").click();
+  await page.getByTestId("scanner-preset-cetirizine_syrup_5_5").click();
+  await scannerMg.fill("5.05");
+  await scannerConfirm.check();
+  assert.ok(await scannerForward.isDisabled(), "A near-match concentration must not open the dose calculator");
+  await scannerMg.fill("۵");
+  await scannerMl.fill("۵");
+  assert.equal(await scannerConfirm.isChecked(), false, "Editing the label revokes confirmation");
+  await scannerConfirm.check();
+  assert.equal(await scannerForward.isDisabled(), false, "An exact localized concentration can enter the separate confirmation screen");
+  await scannerMl.fill("۵ ۰");
+  await scannerConfirm.check();
+  assert.ok(await scannerForward.isDisabled(), "Separated digits are invalid label input");
+  await scannerMl.fill("۵");
+  await scannerConfirm.check();
+  assert.equal(await scannerForward.isDisabled(), false);
   await page.locator('input[type="file"]').setInputFiles({
     name: "synthetic-pixel.png", mimeType: "image/png",
     buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=", "base64"),
   });
   await page.getByText(localAiError).first().waitFor();
+  assert.equal(await scannerMg.inputValue(), "", "A new photo clears the preceding bottle numerator even when local AI is disabled");
+  assert.equal(await scannerMl.inputValue(), "", "A new photo clears the preceding bottle denominator");
+  assert.equal(await scannerConfirm.isChecked(), false);
+  assert.ok(await scannerForward.isDisabled(), "The new bottle requires fresh label review");
   assert.deepEqual(browserAiRequests, [], "Every browser AI action must reject locally without even attempting a POST or sending child context");
   console.log("Browser AI privacy checks passed: five real UI actions, zero AI network requests or sensitive bodies.");
   await context.close();
@@ -1092,8 +1154,45 @@ try {
   await result.waitFor({ state: "visible" });
   assert.ok(await save.isVisible());
   assert.ok(await save.isDisabled(), "A calculated dose is not an administered dose until explicitly confirmed");
-  await page.getByTestId("dose-administered-confirm").check();
+  const actualVolume = page.getByTestId("dose-actual-volume");
+  const actualTimeInput = page.getByTestId("dose-actual-time");
+  const administered = page.getByTestId("dose-administered-confirm");
+  assert.equal(await actualVolume.inputValue(), "");
+  assert.equal(await actualTimeInput.inputValue(), "");
+  assert.ok(await administered.isDisabled(), "A checkbox alone cannot record a calculated dose");
+  const localTime = (date) => {
+    const pad = n => String(n).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  };
+  const past = await page.evaluate(() => Date.now() - 30 * 60 * 1000);
+  await actualVolume.fill("۲٫۷۵");
+  await actualTimeInput.fill(localTime(new Date(past + 3600000)));
+  assert.ok(await administered.isDisabled(), "Future administration must be blocked");
+  await actualTimeInput.fill(localTime(new Date(past)));
+  await administered.check();
   assert.equal(await save.isDisabled(), false);
+  await actualVolume.fill("2 75");
+  assert.equal(await administered.isChecked(), false);
+  assert.ok(await save.isDisabled());
+  await actualVolume.fill("۲٫۷۵");
+  await administered.check();
+  assert.equal(await save.isDisabled(), false);
+  await save.click();
+  const timeline = page.getByTestId("fever-dose-timeline-card");
+  await timeline.getByText("2.75 mL", { exact: true }).waitFor();
+  const expectedAdministeredAt = await page.evaluate(value => new Date(value).getTime(), localTime(new Date(past)));
+  await page.waitForFunction(expected => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.doseLogs.some(log => log.volumeMlText === "2.75 mL" && log.timestampMs === expected), expectedAdministeredAt);
+  const recorded = (await savedSnapshot(page)).doseLogs.find(log => log.volumeMlText === "2.75 mL");
+  assert.equal(recorded.timestampMs, expectedAdministeredAt, "Store the actual administration time, not save time");
+  assert.ok(recorded.recordedAtMs > recorded.timestampMs);
+  assert.equal(recorded.reportedLiquidLabel?.provenance, "caregiver-reported");
+  assert.equal(recorded.reportedLiquidLabel?.weightAtDoseKg, undefined);
+  assert.equal(await actualVolume.inputValue(), "", "A saved entry clears the previous draft");
+  assert.equal(await actualTimeInput.inputValue(), "");
+  assert.ok(await save.isDisabled(), "A second click cannot repeat the prior administration");
+  await actualVolume.fill("۲٫۷۵");
+  await actualTimeInput.fill(localTime(new Date(past)));
+  await administered.check();
 
   await weight.fill("12");
   await result.waitFor({ state: "hidden" });
@@ -1101,6 +1200,8 @@ try {
   await checkbox.check();
   await result.waitFor({ state: "visible" });
   assert.equal(await page.getByTestId("dose-administered-confirm").isChecked(), false, "Changing the proposed dose must also invalidate administration confirmation");
+  assert.equal(await actualVolume.inputValue(), "");
+  assert.equal(await actualTimeInput.inputValue(), "");
   assert.ok(await save.isDisabled());
   await age.fill("19");
   await result.waitFor({ state: "hidden" });

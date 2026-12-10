@@ -80,7 +80,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
                 : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]'
             }`}
           >
-            {bookmarked ? <BookmarkCheck className="h-4 w-4 text-[var(--mano-primary)]" /> : <Bookmark className="h-4 w-4" />}
+            {bookmarked ? <BookmarkCheck className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" /> : <Bookmark className="h-4 w-4 shrink-0" />}
             <span>{bookmarked ? 'نشان‌شده' : 'ذخیره'}</span>
           </button>
           <button
@@ -88,7 +88,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
             onClick={() => navigate({ name: 'topics' })}
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
           >
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 shrink-0" />
             <span>مقالات</span>
           </button>
         </div>
@@ -100,11 +100,11 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         bullets={article.keyTakeawaysFa}
       />
 
-      <div className="space-y-4">
+      <div className="mano-editorial-open divide-y divide-[var(--mano-border)]/70">
         {article.sections.map((sec, idx) => (
           <section
             key={idx}
-            className="mano-card space-y-2.5 p-5"
+            className="space-y-2.5 py-5 first:pt-1 last:pb-1"
           >
             <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-primary)]">
               {sec.headingFa}
@@ -156,7 +156,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
         <section
           aria-labelledby="topic-related-heading"
           data-testid="topic-detail-related"
-          className="mano-card space-y-3 p-5"
+          className="mano-band-warm space-y-3 p-5"
         >
           <h2 id="topic-related-heading" className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
             مطالب مرتبط
@@ -168,10 +168,10 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
                 type="button"
                 onClick={() => navigate({ name: 'topic-detail', slug: rel.slug })}
                 data-testid={`topic-related-${rel.slug}`}
-                className="flex flex-col items-start justify-between gap-2 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-4 text-right transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
+                className="flex flex-col items-start justify-between gap-2 rounded-[16px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/85 p-4 text-right transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
               >
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--mano-primary)]">
-                  <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                  <BookOpen className="h-4 w-4 shrink-0" />
                   <span>{rel.categoryFa}</span>
                 </div>
                 <div className="font-display-fa text-xs font-extrabold text-[var(--mano-ink)]">

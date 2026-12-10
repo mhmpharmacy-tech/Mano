@@ -127,7 +127,7 @@ data class ClinicalDoseCalculationResult(
   val recommendedMl: Float,
   val minSafeMl: Float,
   val maxSafeMl: Float,
-  val recommendedMg: Int,
+  val recommendedMg: Float,
   val alertSeverity: AlertSeverity,
   val alertTitleFa: String,
   val alertBodyFa: String,
@@ -137,34 +137,40 @@ object LiquidDoseVisualizerEngine {
   fun formatMl(value: Float): String = "${FeverDoseCalculatorEngine.formatPersianDecimal(value)} mL"
 
   fun parseAgeMonthsFromText(raw: String): Int? {
-    val clean = PersianNormalizer.normalize(raw)
-    if (clean.isEmpty()) return null
-    val monthsMatch = Regex("(\\d+)\\s*ماه").find(clean)
-    if (monthsMatch != null) return monthsMatch.groupValues[1].toIntOrNull()
-    val yearsMatch = Regex("(\\d+)\\s*سال").find(clean)
-    if (yearsMatch != null) return yearsMatch.groupValues[1].toIntOrNull()?.times(12)
-    return clean.toIntOrNull()
+    val clean = PersianNormalizer.toAsciiDigits(raw).trim()
+    // A plain integer is an explicit month entry; a range or prose is not.
+    if (clean.matches(Regex("""[0-9]{1,3}"""))) return clean.toIntOrNull()?.takeIf { it in 0..144 }
+    val parts = Regex("""(?:(\d{1,2})\s*سال)?(?:\s*(?:و\s*)?(\d{1,3})\s*ماه)?""").matchEntire(clean) ?: return null
+    if (parts.groupValues[1].isEmpty() && parts.groupValues[2].isEmpty()) return null
+    val years = parts.groupValues[1].toIntOrNull() ?: 0
+    val months = parts.groupValues[2].toIntOrNull() ?: 0
+    if (parts.groupValues[1].isNotEmpty() && months !in 0..11) return null
+    if (parts.groupValues[1].isEmpty() && clean.startsWith("و")) return null
+    return (years * 12 + months).takeIf { it in 0..144 }
   }
 
   fun initialAgeMonthsFromProfile(
     profile: ChildProfileDemo?,
     birthDateEpochMs: Long? = null,
+    nowMs: Long = System.currentTimeMillis(),
   ): Int? {
-    if (birthDateEpochMs != null && birthDateEpochMs > 0L) {
-      val diffDays = ((System.currentTimeMillis() - birthDateEpochMs) / (24L * 3600L * 1000L)).coerceAtLeast(0L)
-      return (diffDays / 30L).toInt()
+    val exact = profile?.ageMonthsExact
+    if (exact != null && exact !in 0..144) return null
+    val textAge = profile?.birthDateOrAgeFa?.let { parseAgeMonthsFromText(it) }
+    if (exact != null && textAge != null && exact != textAge) return null
+    val explicit = exact ?: textAge
+    if (birthDateEpochMs != null) {
+      if (birthDateEpochMs <= 0L || birthDateEpochMs > nowMs) return null
+      val birth = java.util.Calendar.getInstance().apply { timeInMillis = birthDateEpochMs }
+      val now = java.util.Calendar.getInstance().apply { timeInMillis = nowMs }
+      var months = (now.get(java.util.Calendar.YEAR) - birth.get(java.util.Calendar.YEAR)) * 12 +
+        now.get(java.util.Calendar.MONTH) - birth.get(java.util.Calendar.MONTH)
+      if (now.get(java.util.Calendar.DAY_OF_MONTH) < birth.get(java.util.Calendar.DAY_OF_MONTH)) months--
+      if (months !in 0..144 || (explicit != null && explicit != months)) return null
+      return months
     }
-    if (profile?.ageMonthsExact != null) return profile.ageMonthsExact
-    val fromText = profile?.birthDateOrAgeFa?.let { parseAgeMonthsFromText(it) }
-    if (fromText != null) return fromText
-    return when (profile?.ageBand) {
-      AgeBand.NEWBORN -> 1
-      AgeBand.INFANT_3_12M -> 6
-      AgeBand.TODDLER_1_3Y -> 24
-      AgeBand.PRESCHOOL_3_6Y -> 48
-      AgeBand.SCHOOL_6_PLUS -> 72
-      null -> null
-    }
+    // Age bands are navigation categories, never exact clinical measurements.
+    return explicit
   }
 
   fun initialWeightKgFromProfile(profile: ChildProfileDemo?): Float? {
@@ -178,8 +184,24 @@ object LiquidDoseVisualizerEngine {
     weightKg: Float?,
     customMgPerMl: Float? = null,
   ): ClinicalDoseCalculationResult {
-    val effectiveMgPerMl = (customMgPerMl ?: formulation.mgPerMl).coerceAtLeast(0.1f)
-    if (ageMonths == null) {
+    fun blocked(title: String, body: String) = ClinicalDoseCalculationResult(
+      formulation = formulation,
+      isBlocked = true,
+      isWeightBased = false,
+      recommendedMl = 0f,
+      minSafeMl = 0f,
+      maxSafeMl = 0f,
+      recommendedMg = 0f,
+      alertSeverity = AlertSeverity.CAUTION,
+      alertTitleFa = title,
+      alertBodyFa = body,
+    )
+    // A different concentration is a different formulation, not an arithmetic override.
+    if (customMgPerMl != null && (!customMgPerMl.isFinite() || customMgPerMl != formulation.mgPerMl)) {
+      return blocked("غلظت فرآورده مطابقت ندارد", "غلظت ثبت‌شده باید دقیقاً با فرآورده انتخاب‌شده یکسان باشد. برای غلظت متفاوت از داروساز راهنمایی بگیرید.")
+    }
+    val effectiveMgPerMl = formulation.mgPerMl
+    if (ageMonths == null || ageMonths !in 0..144) {
       return ClinicalDoseCalculationResult(
         formulation = formulation,
         isBlocked = true,
@@ -187,7 +209,7 @@ object LiquidDoseVisualizerEngine {
         recommendedMl = 0f,
         minSafeMl = 0f,
         maxSafeMl = 0f,
-        recommendedMg = 0,
+        recommendedMg = 0f,
         alertSeverity = AlertSeverity.CAUTION,
         alertTitleFa = "سن کودک برای بررسی ایمنی ضروری است",
         alertBodyFa = "پیش از نمایش حجم روی سرنگ، سن کودک را به ماه وارد کنید تا منع سنی (مثل زیر ۳ یا ۶ ماه) بررسی شود.",
@@ -202,14 +224,14 @@ object LiquidDoseVisualizerEngine {
         recommendedMl = 0f,
         minSafeMl = 0f,
         maxSafeMl = 0f,
-        recommendedMg = 0,
+        recommendedMg = 0f,
         alertSeverity = AlertSeverity.DANGER,
         alertTitleFa = "محدودیت سنی — نیازمند نظر پزشک",
         alertBodyFa = "برای کودک زیر ${PersianNormalizer.toPersianDigits(formulation.minSafeAgeMonths.toString())} ماه، محاسبه خانگی این فرآورده قفل است؛ حتماً با پزشک یا داروساز مشورت کنید.",
       )
     }
 
-    if (weightKg == null || weightKg < 2.5f || weightKg > 75f) {
+    if (weightKg == null || !weightKg.isFinite() || weightKg < 2.5f || weightKg > 75f) {
       return ClinicalDoseCalculationResult(
         formulation = formulation,
         isBlocked = true,
@@ -217,7 +239,7 @@ object LiquidDoseVisualizerEngine {
         recommendedMl = 0f,
         minSafeMl = 0f,
         maxSafeMl = 0f,
-        recommendedMg = 0,
+        recommendedMg = 0f,
         alertSeverity = AlertSeverity.CAUTION,
         alertTitleFa = "وزن معتبر کودک ثبت نشده است",
         alertBodyFa = "برای نمایش محدوده آموزشی بر حسب میلی‌لیتر، وزن دقیق کودک (کیلوگرم) را وارد کنید.",
@@ -226,7 +248,7 @@ object LiquidDoseVisualizerEngine {
 
     if (formulation == LiquidFormulationId.CETIRIZINE_SYRUP_5_5) {
       val targetMg = if (ageMonths < 72) 2.5f else 5.0f
-      val targetMl = (targetMg / effectiveMgPerMl).coerceIn(0.5f, formulation.maxSyringeMl)
+      val targetMl = targetMg / effectiveMgPerMl
       return ClinicalDoseCalculationResult(
         formulation = formulation,
         isBlocked = false,
@@ -234,7 +256,7 @@ object LiquidDoseVisualizerEngine {
         recommendedMl = targetMl,
         minSafeMl = targetMl,
         maxSafeMl = targetMl,
-        recommendedMg = targetMg.roundToInt(),
+        recommendedMg = targetMg,
         alertSeverity = AlertSeverity.INFO,
         alertTitleFa = "الگوی آموزشی ستیریزین بر اساس رده سنی",
         alertBodyFa = "این مقدار صرفاً نمایش آموزشی استاندارد بر اساس غلظت ۵mg/5mL است و جایگزین دستور پزشک یا داروساز نیست.",
@@ -248,18 +270,30 @@ object LiquidDoseVisualizerEngine {
     val maxMg = (weightKg * formulation.maxMgPerKg).coerceAtMost(
       if (formulation.ingredientKey == "ACETAMINOPHEN") 500f else 400f
     )
-    val recMl = ((rawRecMg / effectiveMgPerMl) * 10f).roundToInt() / 10f
-    val minMl = ((minMg / effectiveMgPerMl) * 10f).roundToInt() / 10f
-    val maxMl = ((maxMg / effectiveMgPerMl) * 10f).roundToInt() / 10f
+    // Never clip an unrepresentable target to the syringe capacity.
+    val stepMl = if (formulation == LiquidFormulationId.ACETAMINOPHEN_DROPS_100) 0.1 else 0.5
+    val stepMg = stepMl * effectiveMgPerMl.toDouble()
+    val lowerTick = kotlin.math.ceil(minMg / stepMg - 1e-6).toInt()
+    val upperTick = kotlin.math.floor(maxMg / stepMg + 1e-6).toInt()
+    val capacityTick = kotlin.math.floor(formulation.maxSyringeMl / stepMl + 1e-6).toInt()
+    val representableUpperTick = minOf(upperTick, capacityTick)
+    if (lowerTick > representableUpperTick || rawRecMg / effectiveMgPerMl > formulation.maxSyringeMl) {
+      return blocked("حجم هدف با ابزار سازگار نیست", "برای انتخاب ابزار اندازه‌گیری یا شکل دارویی مناسب با داروساز مشورت کنید؛ حجم تخمینی نمایش داده نمی‌شود.")
+    }
+    val targetTick = (rawRecMg / stepMg).roundToInt().coerceIn(lowerTick, representableUpperTick)
+    val recMl = (targetTick * stepMl).toFloat()
+    val minMl = (lowerTick * stepMl).toFloat()
+    val maxMl = (representableUpperTick * stepMl).toFloat()
+    val actualMg = ((recMl * effectiveMgPerMl) * 10f).roundToInt() / 10f
 
     return ClinicalDoseCalculationResult(
       formulation = formulation,
       isBlocked = false,
       isWeightBased = true,
-      recommendedMl = recMl.coerceIn(0.2f, formulation.maxSyringeMl),
-      minSafeMl = minMl.coerceIn(0.2f, formulation.maxSyringeMl),
-      maxSafeMl = maxMl.coerceIn(0.2f, formulation.maxSyringeMl),
-      recommendedMg = rawRecMg.roundToInt(),
+      recommendedMl = recMl,
+      minSafeMl = minMl,
+      maxSafeMl = maxMl,
+      recommendedMg = actualMg,
       alertSeverity = AlertSeverity.SUCCESS,
       alertTitleFa = "نمایش آموزشی سرنگ بر اساس وزن و غلظت انتخاب‌شده",
       alertBodyFa = "پیش از کشیدن دارو، غلظت روی جعبه دارو را با ${formulation.shortTagFa} مطابقت دهید و فاصله و سقف روزانه متناسب با همان دارو و سن کودک را رعایت کنید.",
@@ -530,6 +564,8 @@ data class FeverDoseTimelineSnapshot(
   val acetaminophenCount24h: Int,
   val ibuprofenCount24h: Int,
   val hasFeverAlert: Boolean,
+  val tempPoints72h: List<TimelineTempPoint> = tempPoints,
+  val dosePoints72h: List<TimelineDosePoint> = dosePoints,
 ) {
   val latestTempTimeFa: String get() = tempPoints.lastOrNull()?.timeLabelFa ?: ""
 }
@@ -613,9 +649,13 @@ object FeverDoseTimelineEngine {
 
     // Same bounded window as web; persisted logs remain untouched.
     val cutoff24h = nowMs - 24L * 3600L * 1000L
+    val cutoff72h = nowMs - 72L * 3600L * 1000L
     val window = cutoff24h..(nowMs + 60_000L)
+    val window72 = cutoff72h..(nowMs + 60_000L)
     val temps24 = mergedTemps.filter { it.timestampMs in window }
     val doses24 = mergedDoses.filter { it.timestampMs in window }
+    val temps72 = mergedTemps.filter { it.timestampMs in window72 }
+    val doses72 = mergedDoses.filter { it.timestampMs in window72 }
     val peak24 = temps24.maxOfOrNull { it.tempCelsius }
     val latest = temps24.lastOrNull()?.tempCelsius
     val acetCount = doses24.count {
@@ -636,6 +676,8 @@ object FeverDoseTimelineEngine {
       acetaminophenCount24h = acetCount,
       ibuprofenCount24h = ibuCount,
       hasFeverAlert = (latest ?: 0f) >= HIGH_FEVER_ALERT_THRESHOLD_C,
+      tempPoints72h = temps72,
+      dosePoints72h = doses72,
     )
   }
 

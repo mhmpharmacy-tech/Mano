@@ -20,6 +20,7 @@ SHA = re.compile(r"^[0-9a-f]{64}$")
 MAX_IMAGE = 1024 * 1024
 MAX_TOTAL = 25 * MAX_IMAGE
 MANIFEST = "family-photo-candidates.json"
+SPECIAL = re.compile(r"فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|extended", re.IGNORECASE)
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -35,6 +36,28 @@ def https(url):
     except (ValueError, TypeError):
         return False
 
+def medicine_identity(product):
+    ident = product.get("reportedIdentity") or {}
+    return tuple(ident.get(k) for k in ("active", "form", "strength"))
+
+def conflict_keys(root):
+    registry = read_json(root / "src/data/clinical-rules/catalog-storage-brand-review.json")
+    unified = read_json(root / "src/data/clinical-rules/unified-product-review.json")
+    rows = unified.get("items")
+    require(isinstance(rows, list) and bool(rows), "unavailable unified catalog")
+    keys = {p["key"] for p in rows}
+    require(len(keys) == len(rows), "duplicate unified key")
+    conflicts = registry.get("identityConflicts")
+    require(registry.get("schemaVersion") == 1 and registry.get("mode") == "review_only" and isinstance(conflicts, list) and bool(conflicts), "unavailable identity conflict registry")
+    blocked = set()
+    for c in conflicts:
+        key = c.get("key")
+        refs = c.get("sources")
+        require(key in keys and key not in blocked and c.get("status") == "unresolved" and c.get("clinicalApproved") is False and isinstance(c.get("reason"), str) and c["reason"].strip() and isinstance(refs, list) and bool(refs) and all(https(s) for s in refs), "invalid identity conflict registry")
+        blocked.add(key)
+    blocked.update(p["key"] for p in rows if p.get("sourceStatus") == "conflict")
+    return blocked
+
 def validate(root, archive):
     root = Path(root)
     data = root / "src/data/catalog-review"
@@ -43,6 +66,8 @@ def validate(root, archive):
     products = {p["id"]: p for p in catalog["products"]}
     require(len(products) == len(catalog["products"]), "duplicate product ID")
     references = {p["productKey"]: p for p in queue["items"]}
+    require(len(references) == len(queue["items"]), "duplicate priority reference")
+    conflicts = conflict_keys(root)
     existing = read_json(data / MANIFEST)
     require(existing.get("schemaVersion") == 1 and existing.get("status") == "visual_review_only", "invalid existing candidate registry")
     require(not existing["candidates"] and not (data / "family-candidate-photos").exists(), "refusing to overwrite existing candidates")
@@ -76,9 +101,13 @@ def validate(root, archive):
             require(https(r.get("sourceImageUrl")) and r["sourceImageUrl"] == evidence["imageUrl"], "source image mismatch")
             require(https(r.get("sourcePageUrl")) and r["sourcePageUrl"] in ref["referenceCandidates"], "source page mismatch")
             require(isinstance(r.get("sourceSha256"), str) and SHA.fullmatch(r["sourceSha256"]) and r["sourceSha256"] not in blocked, "invalid source checksum")
+            require(evidence.get("originalAcquired") is True and evidence.get("originalVisuallyInspected") is True and isinstance(evidence.get("originalSha256"), str) and SHA.fullmatch(evidence["originalSha256"]), "original bytes and reviewed checksum required")
+            require(r["sourceSha256"] == evidence["originalSha256"], "source checksum does not match acquired original")
             require(isinstance(r.get("sha256"), str) and SHA.fullmatch(r["sha256"]), "invalid checksum")
+            if r["imageOrigin"] == "real_photograph":
+                require(r["sha256"] == r["sourceSha256"], "unchanged photograph must match original bytes")
             if r["imageOrigin"] == "reference_reconstruction":
-                require(r.get("labelTextNotForClinicalUse") is True, "reconstruction must explicitly prohibit label use")
+                require(r.get("labelTextNotForClinicalUse") is True and r["sha256"] != r["sourceSha256"], "reconstruction must differ from original and explicitly prohibit label use")
             if r["imageOrigin"] == "processed_photograph":
                 ops = r.get("processingOperations")
                 require(isinstance(ops, list) and bool(ops) and all(x in ("crop", "format_conversion", "resize", "background_removal", "lighting_normalization") for x in ops), "invalid processing")
@@ -94,9 +123,14 @@ def validate(root, archive):
                 image.verify()
             staged[rel] = content
             if category == "medicine":
-                ident = p.get("reportedIdentity") or {}
-                group = tuple(ident.get(k) for k in ("active", "form", "strength"))
+                group = medicine_identity(p)
                 require(all(isinstance(k, str) and k.strip() for k in group), "medicine identity incomplete")
+                # The current offline manifest automatically maps all equal formulation rows.
+                # Until a reviewed explicit-single-product manifest is available, reject any
+                # candidate whose automatic representative would cross a known boundary.
+                members = [q for q in products.values() if q["category"] == "medicine" and medicine_identity(q) == group]
+                require(all("family:" + q["id"] not in conflicts for q in members), "identity conflict in medicine representative group")
+                require(len(members) == 1 or not any(SPECIAL.search(q["name"]) for q in members), "special formulation cannot share representative")
                 require(group not in groups, "duplicate medicine representative")
                 groups[group] = {"id": pid, "name": p["name"]}
         expected = {}

@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -103,8 +104,8 @@ fun FeverDoseCalculatorScreen(
     mutableStateOf(childProfile?.weightKgText ?: "")
   }
   var doseNoteText by remember { mutableStateOf("") }
-  var actualDoseAmount by remember(selectedFormulation) { mutableStateOf("") }
-  var actualDoseTime by remember(selectedFormulation) { mutableStateOf("") }
+  var actualDoseAmount by remember(childProfile, childBirthDateEpochMs, selectedFormulation, ageMonthsText, weightKgText) { mutableStateOf("") }
+  var actualDoseTime by remember(childProfile, childBirthDateEpochMs, selectedFormulation, ageMonthsText, weightKgText) { mutableStateOf("") }
 
   LaunchedEffect(prefillFormulationId) {
     val found = LiquidFormulationId.entries.firstOrNull { it.id == prefillFormulationId }
@@ -122,6 +123,7 @@ fun FeverDoseCalculatorScreen(
       )
     }
 
+  var labelConfirmed by remember(childProfile, childBirthDateEpochMs, selectedFormulation, ageMonthsText, weightKgText) { mutableStateOf(false) }
   val tealAccent = manoSemanticAccent(DeepTeal, DarkPrimary)
 
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
@@ -155,7 +157,7 @@ fun FeverDoseCalculatorScreen(
       item {
         ManoCarePageIntro(
           titleFa = "اندازه‌گیری دقیق با سرنگ مدرج",
-          descriptionFa = "محاسبه کاملاً قطعی بر اساس سن، وزن و غلظت بطری؛ جایگزین دستور پزشک نیست.",
+          descriptionFa = "نمایش آموزشی بر اساس سن، وزن و غلظت تأییدشده بطری؛ جایگزین دستور پزشک نیست.",
           icon = Icons.Rounded.Medication,
           accent = tealAccent,
         )
@@ -248,86 +250,112 @@ fun FeverDoseCalculatorScreen(
 
       if (!evaluation.isBlocked) {
         item {
-          SectionCard(modifier = Modifier.testTag("dose_calc_syringe_preview_card")) {
-            Text(
-              text = "حجم آموزشی سرنگ: ${LiquidDoseVisualizerEngine.formatMl(evaluation.recommendedMl)}",
-              style = MaterialTheme.typography.titleMedium,
-              fontWeight = FontWeight.Bold,
-              color = tealAccent,
-            )
-            Text(
-              text =
-                "بازه مرجع: ${LiquidDoseVisualizerEngine.formatMl(evaluation.minSafeMl)} تا ${LiquidDoseVisualizerEngine.formatMl(evaluation.maxSafeMl)} • معادل حدود ${PersianNormalizer.toPersianDigits(evaluation.recommendedMg.toString())} میلی‌گرم",
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+          SectionCard {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              Checkbox(
+                checked = labelConfirmed,
+                onCheckedChange = { labelConfirmed = it },
+                modifier = Modifier.testTag("dose_calc_confirm_label"),
+              )
+              Text("سن، وزن اندازه‌گیری‌شده و غلظت واقعی روی بطری را تطبیق داده‌ام.", style = MaterialTheme.typography.bodySmall)
+            }
+          }
+        }
+      }
 
-            VisualSyringeCanvas(
-              targetMl = evaluation.recommendedMl,
-              isDrops = selectedFormulation == LiquidFormulationId.ACETAMINOPHEN_DROPS_100,
-              modifier = Modifier.testTag("dose_calc_syringe_canvas"),
-            )
+      if (!evaluation.isBlocked && labelConfirmed) {
+        item {
+          val colors = ManoTheme.colors
+          Surface(
+            color = colors.card,
+            shape = ManoComponentDefaults.CardShape,
+            border = BorderStroke(1.dp, colors.sage.border),
+            shadowElevation = if (colors.isDark) 0.dp else 4.dp,
+            modifier = Modifier.fillMaxWidth().testTag("dose_calc_syringe_preview_card"),
+          ) {
+            Column(
+              modifier = Modifier.fillMaxWidth().padding(16.dp),
+              verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+              Text(
+                text = "حجم آموزشی سرنگ: ${LiquidDoseVisualizerEngine.formatMl(evaluation.recommendedMl)}",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = tealAccent,
+              )
+              Text(
+                text =
+                  "بازه مرجع: ${LiquidDoseVisualizerEngine.formatMl(evaluation.minSafeMl)} تا ${LiquidDoseVisualizerEngine.formatMl(evaluation.maxSafeMl)} • معادل حدود ${PersianNormalizer.toPersianDigits(evaluation.recommendedMg.toString())} میلی‌گرم",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
 
-            ManoInput(
-              value = doseNoteText,
-              onValueChange = { doseNoteText = it },
-              label = "توضیح نوبت (اختیاری)",
-              singleLine = true,
-            )
+              VisualSyringeCanvas(
+                targetMl = evaluation.recommendedMl,
+                isDrops = selectedFormulation == LiquidFormulationId.ACETAMINOPHEN_DROPS_100,
+                modifier = Modifier.testTag("dose_calc_syringe_canvas"),
+              )
 
-            Text("حجم آموزشی به معنی مصرف انجام‌شده نیست. فقط مقدار واقعاً داده‌شده و زمان واقعی را ثبت کنید؛ غلظت این مسیر تأیید نشده است.", style = MaterialTheme.typography.bodySmall)
-            ManoInput(
-              value = actualDoseAmount,
-              onValueChange = { actualDoseAmount = it },
-              label = "مقدار واقعی با واحد",
-              singleLine = true,
-              forceLtrValue = true,
-              testTag = "dose_calc_actual_amount",
-            )
-            ManoInput(
-              value = actualDoseTime,
-              onValueChange = { actualDoseTime = it },
-              label = "تاریخ و ساعت واقعی",
-              placeholder = "2026-12-02 08:30",
-              singleLine = true,
-              forceLtrValue = true,
-              testTag = "dose_calc_actual_time",
-            )
-            ManoButton(
-              text = "ثبت این نوبت در خط زمانی ۲۴ ساعته",
-              enabled = isRecordedDoseAmountValid(actualDoseAmount) && parseActualDoseTimeMs(actualDoseTime) != null,
-              onClick = {
-                val volText = actualDoseAmount.trim()
-                val nowFa = actualDoseTime.trim()
-                onLogDose(
-                  selectedFormulation.id,
-                  selectedFormulation.titleFa,
-                  if (selectedFormulation == LiquidFormulationId.ACETAMINOPHEN_DROPS_100) "قطره خوراکی" else "شربت خوراکی",
-                  volText,
-                  nowFa,
-                  doseNoteText.trim().ifBlank { "ثبت از ابزار سرنگ آموزشی" },
-                ) {
-                  doseNoteText = ""
-                  actualDoseAmount = ""
-                  actualDoseTime = ""
-                  onFeedback("مقدار گزارش‌شده در خط زمانی ثبت شد؛ غلظت تأیید نشده است.")
-                }
-              },
-              fullWidth = true,
-              testTag = "dose_calc_log_dose_btn",
-            )
+              ManoInput(
+                value = doseNoteText,
+                onValueChange = { doseNoteText = it },
+                label = "توضیح نوبت (اختیاری)",
+                singleLine = true,
+              )
+
+              Text("حجم آموزشی به معنی مصرف انجام‌شده نیست. فقط مقدار واقعاً داده‌شده و زمان واقعی را ثبت کنید؛ غلظت این مسیر تأیید نشده است.", style = MaterialTheme.typography.bodySmall)
+              ManoInput(
+                value = actualDoseAmount,
+                onValueChange = { actualDoseAmount = it },
+                label = "مقدار واقعی با واحد",
+                singleLine = true,
+                forceLtrValue = true,
+                testTag = "dose_calc_actual_amount",
+              )
+              ManoInput(
+                value = actualDoseTime,
+                onValueChange = { actualDoseTime = it },
+                label = "تاریخ و ساعت واقعی",
+                placeholder = "2026-12-02 08:30",
+                singleLine = true,
+                forceLtrValue = true,
+                testTag = "dose_calc_actual_time",
+              )
+              ManoButton(
+                text = "ثبت این نوبت در خط زمانی ۲۴ ساعته",
+                enabled = isRecordedDoseAmountValid(actualDoseAmount) && parseActualDoseTimeMs(actualDoseTime) != null,
+                onClick = {
+                  val volText = actualDoseAmount.trim()
+                  val nowFa = actualDoseTime.trim()
+                  onLogDose(
+                    selectedFormulation.id,
+                    selectedFormulation.titleFa,
+                    if (selectedFormulation == LiquidFormulationId.ACETAMINOPHEN_DROPS_100) "قطره خوراکی" else "شربت خوراکی",
+                    volText,
+                    nowFa,
+                    doseNoteText.trim().ifBlank { "ثبت از ابزار سرنگ آموزشی" },
+                  ) {
+                    doseNoteText = ""
+                    actualDoseAmount = ""
+                    actualDoseTime = ""
+                    onFeedback("مقدار گزارش‌شده در خط زمانی ثبت شد؛ غلظت تأیید نشده است.")
+                  }
+                },
+                fullWidth = true,
+                testTag = "dose_calc_log_dose_btn",
+              )
+            }
           }
         }
       }
 
       item {
         Surface(
-          color = manoCardSurface(),
+          color = ManoTheme.colors.sage.container.copy(alpha = if (ManoTheme.colors.isDark) 0.35f else 0.52f),
           shape = ManoComponentDefaults.CardShape,
-          border = BorderStroke(1.dp, manoBorderColor()),
           modifier = Modifier.fillMaxWidth(),
         ) {
-          Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
               text =
                 "خلاصه ۲۴ ساعت اخیر: ${PersianNormalizer.toPersianDigits(timelineSnapshot.doseCount24h.toString())} نوبت دارو" +

@@ -1,10 +1,12 @@
 import registry from '../data/clinical-rules/catalog-storage-brand-review.json';
 import {unifiedProductReview,type UnifiedProduct} from './unifiedProductReview.ts';
+import {readIdentityConflictKeys} from './identityConflictGate.ts';
 const special=/فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|extended/i;
 export function reportedBrandGroup(p:UnifiedProduct, rows:readonly UnifiedProduct[]=unifiedProductReview.items):UnifiedProduct[]{
- if(registry.schemaVersion!==1||registry.mode!=='review_only')return [];
+ const conflicts=readIdentityConflictKeys(unifiedProductReview.items);
+ if(!conflicts)return [];
  const group=registry.brandGroups.find(g=>g.keys.includes(p.key));
- if(!group||group.keys[0]!==group.representativeKey||new Set(group.keys).size!==group.keys.length)return [];
+ if(!group||group.keys[0]!==group.representativeKey||new Set(group.keys).size!==group.keys.length||group.keys.some(key=>conflicts.has(key)))return [];
  const i=p.reportedIdentity;
  if(!i?.active||!i.form||!i.strength)return [];
  const members=group.keys.map(key=>rows.find(row=>row.key===key));
@@ -24,4 +26,10 @@ export function catalogIdentityConflict(key:string){
  if(registry.schemaVersion!==1||registry.mode!=='review_only')return undefined;
  const matches=registry.identityConflicts.filter(r=>r.key===key&&r.status==='unresolved'&&r.clinicalApproved===false&&r.reason.trim()&&r.sources.length>0&&r.sources.every(s=>s.startsWith('https://')));
  return matches[0];
+}
+
+/** Preparation instructions require exact product evidence, even when comparator storage is recorded. */
+const preparationForms=new Set(["پودر تهیه سوسپانسیون خوراکی","پودر تهیه محلول خوراکی","گرانول خوراکی","گرانول انتریک کوتد خوراکی"]);
+export function requiresPreparationStorageReview(p:UnifiedProduct):boolean{
+ return p.group==='medicine'&&preparationForms.has(p.reportedIdentity?.form??'');
 }

@@ -1,3 +1,4 @@
+import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
 import { CheckSquare, MoonStar, Plus, Scale, Trash2 } from 'lucide-react';
 import { DEVELOPMENTAL_MILESTONES } from '../data/contentRepository.ts';
@@ -16,9 +17,15 @@ import { WhoGrowthChartCard } from '../components/WhoGrowthChartCard.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 
-export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = ({
-  initialTab = 'chart',
-}) => {
+export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = ({ initialTab = 'chart' }) => {
+  const { childProfile, vaccineBirthDateEpochMs } = useMano();
+  const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
+  // A new child context remounts the local form synchronously; no stale measurement state.
+  const profileKey = JSON.stringify([childProfile.id, childProfile.sex, profileAge.status, profileAge.ageMonths]);
+  return <GrowthScreenForProfile key={profileKey} initialTab={initialTab} />;
+};
+
+const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> = ({ initialTab }) => {
   const {
     childProfile,
     vaccineBirthDateEpochMs,
@@ -44,6 +51,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
   );
   const [measuredValueText, setMeasuredValueText] = useState('');
   const [heightMethodConfirmed, setHeightMethodConfirmed] = useState(false);
+
 
   const parsedAge = parseClinicalDecimal(ageMonthsText);
   const parsedVal = parseClinicalDecimal(measuredValueText);
@@ -95,6 +103,10 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
 
   return (
     <div className="space-y-6" data-testid="growth-screen">
+      {privateCareEnabled && <aside className="mano-card p-4 space-y-2 text-sm" data-testid="local-tracking-separation">
+        <p>این ابزار آموزشی از ثبت محلی استفاده می‌کند و به فرزند حساب آنلاین متصل نیست. در این مسیر فقط داده ساختگی وارد کنید.</p>
+        <button type="button" className="mano-btn-outline" onClick={()=>navigate({name:'my-child'})}>ثبت خصوصی در پرونده فرزند انتخاب‌شده</button>
+      </aside>}
       {ageConflict ? (
         <SeverityAlert
           severity="caution"
@@ -105,7 +117,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
       ) : null}
       <ManoPageHeader
         titleFa="پایش رشد WHO و نقاط عطف تکامل کودک"
-        descriptionFa="منحنی رسمی سازمان جهانی بهداشت (۰ تا ۶۰ ماه) و چک‌لیست تکاملی برای گفت‌وگو با پزشک"
+        descriptionFa="تقریب آموزشی جداول ماهانه سازمان جهانی بهداشت (۰ تا ۶۰ ماه) و چک‌لیست تکاملی برای گفت‌وگو با پزشک"
         accentTone="sky"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
@@ -142,7 +154,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
           {/* Measurement Form */}
           <form
             onSubmit={handleRecordMeasurement}
-            className="mano-card p-5 space-y-4"
+            className="mano-band-sage p-5 space-y-4"
           >
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
@@ -153,7 +165,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     data-testid="growth-sex-boy"
-                    onClick={() => setSelectedSex('boy')}
+                    onClick={() => { if (selectedSex !== 'boy') { setSelectedSex('boy'); setMeasuredValueText(''); setHeightMethodConfirmed(false); } }}
                     className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
                       selectedSex === 'boy'
                         ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
@@ -165,7 +177,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     data-testid="growth-sex-girl"
-                    onClick={() => setSelectedSex('girl')}
+                    onClick={() => { if (selectedSex !== 'girl') { setSelectedSex('girl'); setMeasuredValueText(''); setHeightMethodConfirmed(false); } }}
                     className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
                       selectedSex === 'girl'
                         ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
@@ -183,6 +195,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     onClick={() => {
+                      if (metricId !== 'weight_for_age') setMeasuredValueText('');
                       setMetricId('weight_for_age');
                       setHeightMethodConfirmed(false);
                     }}
@@ -197,6 +210,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   <button
                     type="button"
                     onClick={() => {
+                      if (metricId !== 'height_for_age') setMeasuredValueText('');
                       setMetricId('height_for_age');
                       setHeightMethodConfirmed(false);
                     }}
@@ -223,7 +237,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   type="text"
                   inputMode="decimal"
                   value={ageMonthsText}
-                  onChange={(e) => setAgeMonthsText(e.target.value)}
+                  onChange={(e) => { setAgeMonthsText(e.target.value); setHeightMethodConfirmed(false); }}
                   placeholder="مثلاً 12"
                   className="mano-input mt-1.5 tabular-nums"
                 />
@@ -238,7 +252,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   type="text"
                   inputMode="decimal"
                   value={measuredValueText}
-                  onChange={(e) => setMeasuredValueText(e.target.value)}
+                  onChange={(e) => { setMeasuredValueText(e.target.value); setHeightMethodConfirmed(false); }}
                   placeholder={metricId === 'weight_for_age' ? 'مثلاً 9.5' : 'مثلاً 75.5'}
                   className="mano-input mt-1.5 tabular-nums"
                 />
@@ -249,7 +263,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                   data-testid="growth-save-btn"
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-4 w-4 shrink-0" />
                   <span>ثبت و رسم روی نمودار</span>
                 </button>
               </div>
@@ -260,11 +274,12 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                 <input
                   type="checkbox"
                   checked={heightMethodConfirmed}
+                  data-testid="growth-height-method-confirm"
                   onChange={(e) => setHeightMethodConfirmed(e.target.checked)}
                   className="mt-0.5 h-5 w-5 accent-[var(--mano-primary)]"
                 />
                 <span>
-                  تأیید می‌کنم که قد کودک زیر ۲۴ ماه به‌صورت خوابیده (طول بدن) و بالای ۲۴ ماه به‌صورت ایستاده بدون کفش اندازه گرفته شده است (تفاوت ۰٫۷ سانتی‌متر استاندارد WHO).
+                  تأیید می‌کنم که قد کودک زیر ۲۴ ماه به‌صورت خوابیده (طول بدن) و از ۲۴ ماهگی به‌صورت ایستاده بدون کفش اندازه گرفته شده است (تفاوت ۰٫۷ سانتی‌متر استاندارد WHO).
                 </span>
               </label>
             ) : null}
@@ -297,9 +312,9 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
           )}
 
           {/* Recorded Growth History */}
-          <section className="mano-card p-5 space-y-3">
+          <section className="mano-band-warm p-5 space-y-3">
             <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
-              <Scale className="h-4 w-4 text-[var(--mano-info)]" />
+              <Scale className="h-5 w-5 shrink-0 text-[var(--mano-info)]" />
               <span>تاریخچه اندازه‌گیری‌های ثبت‌شده ({toPersianDigits(growthMeasurements.length)})</span>
             </h2>
             {growthMeasurements.length === 0 ? (
@@ -326,7 +341,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                       aria-label="حذف اندازه‌گیری"
                       className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[var(--mano-muted)] hover:text-[var(--mano-danger)]"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4 shrink-0" />
                     </button>
                   </li>
                 ))}
@@ -348,7 +363,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
               return (
                 <article
                   key={ms.id}
-                  className="mano-card p-5 space-y-3"
+                  className="mano-band-warm p-5 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -368,7 +383,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
                           : 'border-[var(--mano-border)] text-[var(--mano-muted)]'
                       }`}
                     >
-                      <CheckSquare className="h-4 w-4" />
+                      <CheckSquare className="h-4 w-4 shrink-0" />
                       <span>{checked ? 'مشاهده شد' : 'علامت‌گذاری'}</span>
                     </button>
                   </div>
@@ -390,11 +405,11 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
         </div>
       )}
 
-      <section className="space-y-2.5 rounded-[18px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/45 p-5 dark:bg-[var(--mano-surface-soft)]">
+      <section className="mano-band-sage space-y-2.5 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
-              <MoonStar className="h-4 w-4 shrink-0" />
+              <MoonStar className="h-5 w-5 shrink-0" />
               <span>راهنمای جامع خواب ایمن نوزاد و روتین خواب کودک</span>
             </h2>
             <p className="text-xs leading-6 text-[var(--mano-muted)]">
@@ -407,7 +422,7 @@ export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = (
             onClick={() => navigate({ name: 'topic-detail', slug: 'safe-sleep-and-routine' })}
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
           >
-            <MoonStar className="h-4 w-4" />
+            <MoonStar className="h-4 w-4 shrink-0" />
             <span>مطالعه راهنمای خواب ایمن</span>
           </button>
         </div>

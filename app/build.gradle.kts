@@ -13,8 +13,8 @@ android {
         applicationId = "com.aistudio.manokids.rnkvpx"
         minSdk = 26
         targetSdk = 36
-        versionCode = 17
-        versionName = "17.0"
+        versionCode = 18
+        versionName = "18.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "CARE_REVIEW_ORIGIN", "\"\"")
         buildConfigField("boolean", "CARE_REVIEW_BUILD", "false")
@@ -47,6 +47,8 @@ android {
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/feature-glyphs"))
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/clinical-rules"))
     sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("src/data/catalog-review"))
+    // Archived sources are isolated from regular builds, not registered as product photos.
+    sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("docs/review/packshots"))
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -61,6 +63,13 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            // Robolectric decodes the expanded catalog's drawable resources in the test JVM.
+            // Bound memory and isolate test classes without excluding any safety tests.
+            all {
+                it.maxHeapSize = "2048m"
+                it.maxParallelForks = 1
+                it.forkEvery = 1
+            }
         }
     }
 }

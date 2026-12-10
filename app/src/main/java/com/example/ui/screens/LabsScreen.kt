@@ -214,9 +214,8 @@ fun LabsScreen(
         )
 
         Surface(
-          color = colors.background,
-          shape = RoundedCornerShape(12.dp),
-          border = BorderStroke(1.dp, borderColor),
+          color = colors.elevated,
+          shape = RoundedCornerShape(14.dp),
           modifier = Modifier.fillMaxWidth().testTag("labs_brief_preview"),
         ) {
           Text(
@@ -288,9 +287,8 @@ fun LabsScreen(
         } else {
           savedLabReviews.forEach { record ->
             Surface(
-              color = colors.background,
-              shape = RoundedCornerShape(12.dp),
-              border = BorderStroke(1.dp, borderColor),
+              color = colors.elevated,
+              shape = RoundedCornerShape(14.dp),
               modifier = Modifier.fillMaxWidth().testTag("saved_lab_item_${record.id}"),
             ) {
               Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -458,9 +456,9 @@ fun LabsScreen(
                 onClick = { checkedRedFlagIds[rf.id] = !checked },
                 color =
                   if (checked) manoTintedSurface(DangerSurface, DarkCoral, lightAlpha = 0.9f, darkAlpha = 0.2f)
-                  else colors.background,
-                shape = RoundedCornerShape(12.dp),
-                border = BorderStroke(1.dp, if (checked) dangerAccent else borderColor),
+                  else colors.elevated,
+                shape = RoundedCornerShape(14.dp),
+                border = if (checked) BorderStroke(1.dp, dangerAccent) else null,
                 modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("lab_redflag_${rf.id}"),
               ) {
                 Row(
@@ -528,9 +526,8 @@ fun LabsScreen(
                 }
 
               Surface(
-                color = colors.background,
-                shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, borderColor),
+                color = colors.elevated,
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth().testTag("lab_param_${param.id}"),
               ) {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

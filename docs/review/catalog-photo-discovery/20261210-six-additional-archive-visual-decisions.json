@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_visual_review_decisions_only",
+  "date": "2026-12-10",
+  "scope": "Actual six archive images decoded and visually inspected. Seven acquired archives contain 57 image occurrences and 53 distinct SHA-256 digests. Counts exclude the derived four-image ZIP. One additional front presentation pass only; no clinical or publication approvals. Full private library and reuse permissions not verified. Prior owner holds prevail.",
+  "rows": [
+    {
+      "productKey": "family:trulac-wheat-milk",
+      "artifactId": 15997643735,
+      "sha256": "3ec8a35a680d4248105b6a36a5cb61d85322643af1390b28d99f57f1660247f5",
+      "width": 600,
+      "height": 600,
+      "visualDecision": "pass_front_presentation_private_only",
+      "reason": "Persian wheat with milk Truelac front, 400 g visible, white background, no visible retailer watermark. Current catalog identity exists; manufacturer and full label remain unverified.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:biomil-2",
+      "artifactId": 15997643735,
+      "sha256": "dfe3664fa8041ba1603e3e30c03c1d41f0df610cbd0c800fb9070654a952be54",
+      "width": 700,
+      "height": 700,
+      "visualDecision": "hold",
+      "reason": "Visible repeated retailer watermark",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:aptamil-pepti-2",
+      "artifactId": 15995414148,
+      "sha256": "299adb761ac1ae038d7351bb4b9f66a0764820a70cff1638209a81bd6386d391",
+      "width": 700,
+      "height": 700,
+      "visualDecision": "hold",
+      "reason": "Visible repeated retailer watermark",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:aptamil-ha1-400",
+      "artifactId": 15995414148,
+      "sha256": "5a10c7761b796ca94f14773ca5b460040b19ca6f25078bab7c12e39cc847b294",
+      "width": 700,
+      "height": 700,
+      "visualDecision": "hold",
+      "reason": "Watermark and prior owner rejection of HA images preserved",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:pre-aptamil-400",
+      "artifactId": 15995414148,
+      "sha256": "0b36f3b06ba7c0df7a731bc59a2063a09891570597e8454593829e4dc1837001",
+      "width": 700,
+      "height": 700,
+      "visualDecision": "hold",
+      "reason": "Visible repeated retailer watermark",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:cerelac-nutribiscuit",
+      "artifactId": 15997643735,
+      "sha256": "9a796fd84d8c6109c7965826ce257e6975d0a70323dba48d31d8ab267fd365ac",
+      "width": 250,
+      "height": 250,
+      "visualDecision": "hold",
+      "reason": "Low resolution and small text not legible",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}

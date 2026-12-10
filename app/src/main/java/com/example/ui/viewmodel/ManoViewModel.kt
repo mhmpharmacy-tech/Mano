@@ -40,6 +40,7 @@ import com.example.domain.model.TreatmentMedicationItem
 import com.example.domain.model.TriageEvaluationResult
 import com.example.domain.model.VaccineRecord
 import com.example.domain.model.VaccineReminderSettings
+import com.example.domain.util.ChildG6pdStatus
 import com.example.domain.util.ClinicalNumberInput
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.LiquidDoseVisualizerEngine
@@ -127,6 +128,10 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     prefs.selectedAgeBand.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
   val localChildProfile: StateFlow<ChildProfileDemo?> =
     prefs.childProfile.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+  val childG6pdStatus: StateFlow<ChildG6pdStatus> =
+    prefs.childG6pdStatusId
+      .map { ChildG6pdStatus.fromId(it) }
+      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ChildG6pdStatus.UNKNOWN)
   val localFeverLogs: StateFlow<List<TimelineTempPoint>> =
     prefs.localFeverLogs.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
   val localDoseLogs: StateFlow<List<TimelineDosePoint>> =
@@ -898,6 +903,7 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     allergiesFa: String,
     currentMedsFa: String,
     consentGranted: Boolean,
+    pastMedicalHistoryFa: String = "",
   ): Pair<ChildProfileDemo, Long?>? {
     if (!consentGranted) {
       showToast("برای ذخیره پرونده کودک، تایید رضایت‌نامه والدین الزامی است.")
@@ -908,7 +914,11 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
       return null
     }
     val parsedBirthMs = VaccinationScheduleEngine.parseFlexibleDateToEpochMs(birthDateOrAgeFa)
-    val parsedAgeMonths = LiquidDoseVisualizerEngine.parseAgeMonthsFromText(birthDateOrAgeFa)
+    val parsedAgeMonths =
+      LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(
+        profile = null,
+        birthDateEpochMs = parsedBirthMs,
+      ) ?: LiquidDoseVisualizerEngine.parseAgeMonthsFromText(birthDateOrAgeFa)
     val profile =
       ChildProfileDemo(
         aliasFa = aliasFa.trim(),
@@ -920,6 +930,7 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
         currentMedsFa = currentMedsFa.trim(),
         consentGranted = true,
         ageMonthsExact = parsedAgeMonths,
+        pastMedicalHistoryFa = pastMedicalHistoryFa.trim(),
       )
     return profile to parsedBirthMs
   }
@@ -942,6 +953,7 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     allergiesFa: String,
     currentMedsFa: String,
     consentGranted: Boolean,
+    pastMedicalHistoryFa: String = "",
   ) {
     val resolved =
       resolveValidatedChildProfile(
@@ -953,6 +965,7 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
         allergiesFa,
         currentMedsFa,
         consentGranted,
+        pastMedicalHistoryFa,
       ) ?: return
     val (profile, parsedBirthMs) = resolved
     viewModelScope.launch {
@@ -960,6 +973,13 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
       prefs.setSelectedAgeBand(ageBand)
       if (parsedBirthMs != null) prefs.setChildBirthDateEpochMs(parsedBirthMs)
       showToast("پروفایل کودک روی دستگاه ذخیره شد.")
+    }
+  }
+
+  fun setChildG6pdStatus(status: ChildG6pdStatus) {
+    viewModelScope.launch {
+      prefs.setChildG6pdStatusId(status.id)
+      showToast("وضعیت فاویسم (G6PD) در برگه ویزیت به‌روزرسانی شد.")
     }
   }
 
@@ -984,8 +1004,14 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
   fun eraseLocalChildHealthData() {
     viewModelScope.launch {
       prefs.eraseAllLocalHealthData()
-      _uiState.update { it.copy(exportedProfileJson = null) }
-      showToast("تمام داده‌های سلامت محلی از دستگاه پاک شدند.")
+      _uiState.update {
+        it.copy(
+          exportedProfileJson = null,
+          symptomWizard = SymptomWizardState(selectedAgeBand = null),
+          askPharmacist = AskPharmacistState(),
+        )
+      }
+      showToast("سوابق آفلاین مانو در DataStore پاک شدند؛ داده‌های ابری و کش Firebase حذف نشده‌اند.")
     }
   }
 

@@ -33,3 +33,73 @@ firebase.web.generated.json
 
 # Generated from the canonical Android mascot during the web build.
 /public/assets/images/mano-orbit-transparent.png
+
+# Private review-only local image overlay; never commit third-party candidate bytes.
+/docs/review/packshots/20261206-bulkprivate/
+/docs/review/packshots/.bulkprivate-*/
+
+# V58 visual-match private overlay (legacy date prefix for native viewer compatibility).
+/docs/review/packshots/20261206-v58private/
+
+# V83 visual review only; keep candidate bytes private.
+/docs/review/packshots/20261207-v83private/
+/docs/review/packshots/.v83private-*/
+
+# V93 private reviewed packshots; never commit private bytes.
+/docs/review/packshots/20261206-v93private/
+/docs/review/packshots/.v93private-*/
+
+# V94 private packshot review only.
+/docs/review/packshots/20261206-v94private/
+/docs/review/packshots/.v94private-*/
+
+# V95 private packshot review only.
+/docs/review/packshots/20261206-v95private/
+/docs/review/packshots/.v95private-*/
+
+# V96 private packshot review only.
+/docs/review/packshots/20261206-v96private/
+/docs/review/packshots/.v96private-*/
+
+# V97 private packshot review only.
+/docs/review/packshots/20261206-v97private/
+/docs/review/packshots/.v97private-*/
+
+# V102 background-only private corrections.
+/docs/review/packshots/20261206-v102private/
+/docs/review/packshots/.v102private-*/
+
+# V103 private references.
+/docs/review/packshots/20261206-v103private/
+/docs/review/packshots/.v103private-*/
+
+# V105 private review overlay.
+/docs/review/packshots/20261206-v105private/
+/docs/review/packshots/.v105private-*/
+
+# V109 private processed references
+/docs/review/packshots/20261208-v109private/
+/docs/review/packshots/.v109private-*/
+
+# V112 batch private exact references only
+/docs/review/packshots/20261208-v112private/
+/docs/review/packshots/.v112private-*/
+
+# V113 private exact Sabular packshot
+/docs/review/packshots/20261208-v113private/
+/docs/review/packshots/.v113private-*/
+
+# V115 private exact Melatonight packshot
+/docs/review/packshots/20261208-v115private/
+/docs/review/packshots/.v115private-*/
+
+# V119 private exact references
+/docs/review/packshots/20261208-v119private/
+/docs/review/packshots/.v119private-*/
+
+# V121 private exact references
+/docs/review/packshots/20261208-v121private/
+/docs/review/packshots/.v121private-*/
+
+# Checksum-pinned local reference selection; never commit private image bytes.
+/docs/review/packshots/20261209-selectedprivate/

@@ -153,6 +153,23 @@
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
+      },
+      "latestSourceReview": {
+        "reviewDate": "2026-12-05",
+        "sourceUrls": [
+          "https://www.darooha.com/brands/tamavir-60-mg-5ml",
+          "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/"
+        ],
+        "reportedStrength": "60 mg/5 mL",
+        "reportedPresentationMl": 75,
+        "reportedCompany": "توسعه بازرگانی دارویی سبحان",
+        "waterToAddMl": null,
+        "afterPreparation": null,
+        "discard": null,
+        "exactPackshotAcquired": false,
+        "clinicalApproved": false,
+        "labelVerified": false,
+        "photoApproved": false
       }
     },
     {
@@ -424,10 +441,10 @@
         "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DA%A9-%D8%B6%D8%AF-%D8%B3%D8%B1%D9%81%D9%87-%D9%88-%D8%AE%D9%84/"
       ],
       "photoReference": null,
-      "referenceImageInspected": false,
+      "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "VISUAL_REFERENCE_INSPECTED_PACK_VOLUME_UNRESOLVED",
+      "status": "EXACT_VARIANT_REFERENCE_PRESERVED_REVIEW_ONLY",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "imageUrl": "https://darukala.ir/image/catalog/Brands/Iran%20Darouk/Thymex-Plus/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%AA%DB%8C%D9%85%DA%A9%D8%B3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DA%A9.jpg",
@@ -438,6 +455,24 @@
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
+      },
+      "visualEvidence": {
+        "reviewDate": "2026-12-06",
+        "sourceRole": "iranian_retail_reference",
+        "sourcePageUrl": "https://rx1.ir/product/شربت-تیمکس-پلاس-ایران-داروک-ضد-سرفه-و-خل/",
+        "imageUrl": "https://rx1.ir/wp-content/uploads/2026/10/out-7079-in00-hero-600x600.webp",
+        "observed": "Visible yellow-white Iran Darouk Thymex Plus carton and amber bottle with white cap; Persian Plus name, garden thyme, honey and 140 mL visible on both front labels. Retailer watermark visible; do not remove. Retailer image is not physical pack verification; retailer-served bytes now preserved and hash-pinned; no original camera-file claim.",
+        "originalAcquired": true,
+        "originalVisuallyInspected": true,
+        "candidatePrepared": false,
+        "assetImported": false,
+        "photoApproved": false,
+        "labelVerified": false,
+        "originalSha256": "2f5bafa7fe66bce500024b41f1f5fcdb6e9e8c56ab648883629e8b34c0bd01aa",
+        "width": 600,
+        "height": 600,
+        "sourceArtifact": 15976506457,
+        "preservedPath": "docs/review/packshots/20261206-batch7/thymex-plus-irandarouk-140.webp"
       }
     },
     {
@@ -484,6 +519,19 @@
         "height": 195,
         "sourceRun": 47344069785,
         "sourceArtifact": 15845813965
+      },
+      "leafletReview": {
+        "reviewDate": "2026-12-05",
+        "sourceImages": [
+          "https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet.Co_page-0001.jpg",
+          "https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet2.Co_page-0001.jpg"
+        ],
+        "manufacturerLeafletRead": true,
+        "reportedSachets": 28,
+        "reportedSachetMassGrams": 1.5,
+        "reportedConsumeWithinMinutes": 30,
+        "waterVolumeMl": null,
+        "note": "Read published manufacturer leaflet images, not physical pack. Wording for total water volume ambiguous. No photo approval or clinical activation."
       }
     },
     {
@@ -530,6 +578,19 @@
         "height": 243,
         "sourceRun": 47344069785,
         "sourceArtifact": 15845813965
+      },
+      "leafletReview": {
+        "reviewDate": "2026-12-05",
+        "sourceImages": [
+          "https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet.Co_page-0001.jpg",
+          "https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet2.Co_page-0001.jpg"
+        ],
+        "manufacturerLeafletRead": true,
+        "reportedSachets": 28,
+        "reportedSachetMassGrams": 3,
+        "reportedConsumeWithinMinutes": 30,
+        "waterVolumeMl": null,
+        "note": "Read published manufacturer leaflet images, not physical pack. Wording for total water volume ambiguous. No photo approval or clinical activation."
       }
     },
     {
@@ -680,7 +741,7 @@
       "referenceImageInspected": false,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "EXACT_CHOCOLATE_RETAIL_LISTINGS_FOUND_IMAGE_UNRESOLVED",
+      "status": "CHOCOLATE_RETAIL_WEIGHT_AND_LYSINE_BASIS_CONFLICT_EXACT_PACKSHOT_PENDING",
       "retrievalReview": {
         "reviewDate": "2026-12-04",
         "note": "Iran pharmacy lists chocolate 30 x 2 g sachets, bovine colostrum 200 mg and L-lysine (as hydrochloride) 200 mg per sachet. This is a reported table, not local label approval. Vanilla, banana and strawberry packaging not accepted as chocolate reference. Exact packshot not visually verified.",
@@ -688,6 +749,26 @@
         "assetImported": false,
         "photoApproved": false,
         "labelVerified": false
+      },
+      "latestSourceReview": {
+        "reviewDate": "2026-12-05",
+        "sources": [
+          "https://digionlinepharmacy.com/product/sam-health-2/",
+          "https://darunex.com/product/sachet-sam-hales-barsam-farmed/",
+          "https://ebneyamin.ir/Store/sam-health-colostrum-lysine-chocolate-sachets-30-count/"
+        ],
+        "reportedWeightsGrams": [
+          2,
+          10
+        ],
+        "secondWeightApproximate": true,
+        "reportedLysineBasisConflict": "L-lysine (as hydrochloride) per 2 g sachet versus lysine monohydrochloride per unspecified daily serving.",
+        "sourceLabelsVerified": false,
+        "referenceImageInspected": false,
+        "originalAcquired": false,
+        "photoApproved": false,
+        "clinicalApproved": false,
+        "note": "No verified current chocolate carton; do not borrow images from other flavours or Samfit. Keep existing reported 2 g identity provisional."
       }
     },
     {
@@ -711,19 +792,29 @@
       "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "MANUFACTURER_STRAWBERRY_REFERENCE_INSPECTED_PENDING_ACQUISITION",
+      "status": "ORIGINAL_ACQUIRED_FRONT_AND_STORAGE_PANEL_INSPECTED_NOT_IMPORTED",
       "visualEvidence": {
-        "reviewDate": "2026-12-04",
+        "reviewDate": "2026-12-05",
         "sourceRole": "manufacturer_reference",
         "imageUrl": "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",
         "sourcePageUrl": "https://ofoghdarou.com/supplements/fefol/fefolkids-immunity-syrup/",
-        "observed": "Strawberry-flavor Fefol Kids + Immunity syrup, pink/green carton and matching amber bottle, 120 mL, 24 servings, Intrapharm and Ofogh Darou; flavorless variant not interchangeable for image identification.",
-        "originalAcquired": false,
-        "originalVisuallyInspected": false,
+        "observed": "Manufacturer rendered front and Persian side panel: Fefol Kids + Immunity strawberry, 120 mL, 24 servings; Intrapharm and Ofogh Darou. Full quantitative composition and physical label remain unverified.",
+        "originalAcquired": true,
+        "originalVisuallyInspected": true,
         "candidatePrepared": false,
         "assetImported": false,
         "photoApproved": false,
-        "labelVerified": false
+        "labelVerified": false,
+        "originalSha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",
+        "originalFile": "fefol-kids-immunity-120.webp",
+        "originalBytes": 136484,
+        "width": 1090,
+        "height": 1438,
+        "sourceRun": 47494985507,
+        "sourceArtifact": 15922585445,
+        "archiveDigestVerified": true,
+        "storagePanelObserved": "Store dry and cool below 25 C, away from heat and light; protect from freezing; consume within a maximum of 30 days and refrigerate after opening. No numerical refrigerator range stated. Strawberry variant only.",
+        "archiveSha256": "1a34e570a2c45c0be442fdd5a3924ce1b4ec0eb4f6647df38666cfe24a1e075d"
       },
       "alternateManufacturerPage": "https://fefolfamily.com/products/%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D9%86%D8%B1/",
       "alternateReferenceNote": "صفحه رسمی برند نام Immuniner و بسته ۱۲۰ میلی‌لیتری را گزارش می‌کند؛ تطبیق با نام Immunity و تصویر واقعی نیازمند بازبینی. تصویر جایگزین هنوز مشاهده و وارد نشده است."
@@ -915,17 +1006,50 @@
       "referenceImageInspected": true,
       "photoApproved": false,
       "clinicalApproved": false,
-      "status": "EXACT_IRAN_MANUFACTURER_FRONT_INSPECTED_PENDING_ACQUISITION",
-      "visualEvidence": {
+      "status": "MANUFACTURER_REFERENCE_RECORDED_ORIGINAL_ACQUISITION_BLOCKED",
+      "retrievalReview": {
         "reviewDate": "2026-12-05",
-        "sourceRole": "manufacturer_reference",
-        "sourcePageUrl": "https://www.nestle.ir/fa/brands/nan-ar",
         "imageUrl": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
-        "observed": "Manufacturer-rendered front image inspected on 2026-12-05: white NAN EXPERTpro A.R. tin with blue accents, Persian front text and net weight 370 g legible. Manufacturer page identifies production in Iran and thickened starch-containing formula; exact physical label not verified.",
-        "webRenderedImageInspected": true,
+        "sourceRun": 47494013474,
+        "sourceArtifact": 15921533755,
+        "acquisitionStatus": "HTTP_403",
         "originalAcquired": false,
-        "originalVisuallyInspected": false,
-        "assetImported": false,
+        "sourceConflictAudit": "docs/review/nan-ar-source-conflict-20261205.json",
+        "note": "Prior manufacturer reference review; original not retrieved. Alternative Swiss listing is not established as the Iranian 370 g presentation. No new download attempt or approval."
+      }
+    },
+    {
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن میکروکپسوله (گزارش سازنده)",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
+        "authorizationHolder": null
+      },
+      "referenceCandidates": [
+        "https://www.dayonixpharma.com/irofix-forte/",
+        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+        "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3/",
+        "https://mer30daru.com/product/30151/dayonix-pharma-irofix-forte-drops/"
+      ],
+      "photoReference": null,
+      "referenceImageInspected": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "status": "HISTORICAL_RETAIL_FRONT_REFERENCE_RECORDED_CURRENT_PACK_UNVERIFIED",
+      "retrievalReview": {
+        "reviewDate": "2026-12-05",
+        "sourcePageUrl": "https://mer30daru.com/product/30151/dayonix-pharma-irofix-forte-drops/",
+        "imageUrl": "https://mer30daru.com/wp-content/uploads/2022/07/Mer30daru-%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3.jpg",
+        "sourceComment": "https://github.com/mhmpharmacy-tech/Mano/pull/109#issuecomment-7435106522",
+        "observed": "Prior PR review reported red carton, Persian name, 30 mL and tutti-frutti. Retailer mark visible; listing indicates changed packaging. Not current pack confirmation.",
+        "originalAcquired": false,
+        "referenceOnly": true,
         "photoApproved": false,
         "labelVerified": false
       }

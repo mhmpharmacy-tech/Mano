@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "catalogBase": "e00473520bfb9069b084f64bb994ca1890f6909c",
+  "catalogCount": 542,
+  "scope": "Reported active ingredient string matching only; not exhaustive market or clinical coverage. Existing catalog sources copied for follow-up, not independently reverified.",
+  "summary": {
+    "matchedRecords": 40,
+    "missingManufacturer": 30,
+    "missingHolder": 30,
+    "groupsWithoutMatchedRecords": [
+      "systemic-prednisolone",
+      "systemic-dexamethasone",
+      "beclometasone",
+      "terbutaline",
+      "ipratropium-single"
+    ]
+  },
+  "groups": [
+    {
+      "group": "acetaminophen-single",
+      "count": 10,
+      "missingManufacturer": 10,
+      "missingHolder": 10,
+      "missingPack": 0,
+      "items": [
+        {
+          "key": "family:tylofen-exir",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "120 mg/5mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-b161"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:minophen-minoo",
+          "form": "محلول خوراکی",
+          "strength": "120 mg/5mL",
+          "pack": "60 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-s020"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:volotil-kharazmi",
+          "form": "محلول خوراکی",
+          "strength": "120 mg/5mL",
+          "pack": "60 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-l3df"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:acetaminophen-shafa",
+          "form": "محلول خوراکی",
+          "strength": "120 mg/5mL",
+          "pack": "60 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-bawh"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:acetaminophen-soha",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "120 mg/5mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-quu7"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:acetaminophen-emad",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "120 mg/5mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-c8kf"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:acetaminophen-kharazmi-susp",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "120 mg/5mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-o6o5"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:sasfen-pharmachemi",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "120 mg/5mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-lmto"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:novafen-children-alhavi",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "120 mg/5mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-dl8m"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:acetaminophen-hakim",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "120 mg/5mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-u0ji"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        }
+      ]
+    },
+    {
+      "group": "ibuprofen",
+      "count": 4,
+      "missingManufacturer": 4,
+      "missingHolder": 4,
+      "missingPack": 0,
+      "items": [
+        {
+          "key": "family:adwikid-alhavi",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "100 mg/5 mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-94u6"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:ibukim-hakim",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "100 mg/5 mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-bbmc"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:ibuprofen-kharazmi",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "100 mg/5 mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-amd6"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:ibuprofen-daroupakhsh",
+          "form": "سوسپانسیون خوراکی",
+          "strength": "100 mg/5 mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-rvda"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        }
+      ]
+    },
+    {
+      "group": "salbutamol-single",
+      "count": 9,
+      "missingManufacturer": 7,
+      "missingHolder": 7,
+      "missingPack": 0,
+      "items": [
+        {
+          "key": "family:salbutamol-daroupakhsh-120",
+          "form": "شربت خوراکی",
+          "strength": "2 mg/5 mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-c72l"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:salbutamol-kharazmi-120",
+          "form": "شربت خوراکی",
+          "strength": "2 mg/5 mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-bemz"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:salbudic-caspian-120",
+          "form": "شربت خوراکی",
+          "strength": "2 mg/5 mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-gxg4"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:salbutamol-emad-120",
+          "form": "شربت خوراکی",
+          "strength": "2 mg/5 mL",
+          "pack": "120 میلی‌لیتر",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-b2bd"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:salbutamol-jaber-mdi-200",
+          "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+          "strength": "100 µg/dose",
+          "pack": "200 دوز",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-hrf3"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:asmasol-arang-mdi-200",
+          "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+          "strength": "100 µg/dose",
+          "pack": "200 دوز",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-dqzm"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:starix-pars-mdi-200",
+          "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+          "strength": "100 µg/dose",
+          "pack": "200 دوز",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-wdd8"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:salbutamol-ghazi-neb-2p5",
+          "form": "محلول استنشاقی نبولایزر",
+          "strength": "2.5 mg/2.5 mL",
+          "pack": "20 واحد در جعبه",
+          "manufacturer": "داروسازی شهید قاضی",
+          "authorizationHolder": "داروسازی شهید قاضی",
+          "source": [
+            "https://pillix.ir/medicine/med-zj13"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:astalin-rayan-neb-2p5",
+          "form": "محلول استنشاقی نبولایزر",
+          "strength": "2.5 mg/2.5 mL",
+          "pack": "40 واحد در جعبه",
+          "manufacturer": "Cipla Ltd",
+          "authorizationHolder": "رایان دارو ایرانیان",
+          "source": [
+            "https://pillix.ir/medicine/med-tzcb"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        }
+      ]
+    },
+    {
+      "group": "budesonide-single",
+      "count": 3,
+      "missingManufacturer": 2,
+      "missingHolder": 2,
+      "missingPack": 0,
+      "items": [
+        {
+          "key": "family:pulmicort-cobel-neb-05",
+          "form": "سوسپانسیون استنشاقی نبولایزر",
+          "strength": "0.5 mg/mL",
+          "pack": "2 میلی‌لیتر در واحد",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-3fk8"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:pulmicort-cobel-neb-025",
+          "form": "سوسپانسیون استنشاقی نبولایزر",
+          "strength": "0.25 mg/mL",
+          "pack": "2 میلی‌لیتر در واحد",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-9ugn"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:budecort-koushan-neb-05",
+          "form": "سوسپانسیون استنشاقی نبولایزر",
+          "strength": "0.5 mg/mL",
+          "pack": "2 میلی‌لیتر در واحد؛ 40 واحد در جعبه",
+          "manufacturer": "Cipla",
+          "authorizationHolder": "کوشان فارمد",
+          "source": [
+            "https://pillix.ir/medicine/med-49jj"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        }
+      ]
+    },
+    {
+      "group": "ipratropium-salbutamol",
+      "count": 2,
+      "missingManufacturer": 1,
+      "missingHolder": 1,
+      "missingPack": 0,
+      "items": [
+        {
+          "key": "family:iprasal-sina-neb-2p5",
+          "form": "محلول استنشاقی نبولایزر",
+          "strength": "200 µg + 1 mg/mL",
+          "pack": "2.5 میلی‌لیتر در واحد؛ 20 واحد در جعبه",
+          "manufacturer": "Vem Ilac Sanayi",
+          "authorizationHolder": "سینا پیشگام دارو نوین",
+          "source": [
+            "https://pillix.ir/medicine/med-5pn8"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:combiprasal-pars-neb-2p5",
+          "form": "محلول استنشاقی نبولایزر",
+          "strength": "200 µg + 1 mg/mL",
+          "pack": "2.5 میلی‌لیتر در واحد",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-xuit"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        }
+      ]
+    },
+    {
+      "group": "montelukast",
+      "count": 6,
+      "missingManufacturer": 0,
+      "missingHolder": 0,
+      "missingPack": 0,
+      "items": [
+        {
+          "key": "family:loterix-kimazi-4-gran",
+          "form": "گرانول خوراکی",
+          "strength": "4 mg",
+          "pack": "14 ساشه",
+          "manufacturer": "داروسازی طب مفید نیکان",
+          "authorizationHolder": "کیمیاکالای رازی",
+          "source": [
+            "https://pillix.ir/medicine/med-2cw3"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:actolukast-4-gran",
+          "form": "گرانول خوراکی",
+          "strength": "4 mg",
+          "pack": "30 ساشه",
+          "manufacturer": "اکتوورکو",
+          "authorizationHolder": "اکتوورکو",
+          "source": [
+            "https://pillix.ir/medicine/med-oude"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:montelukast-daroupakhsh-5-chew",
+          "form": "قرص جویدنی خوراکی",
+          "strength": "5 mg",
+          "pack": "30 قرص در بطری",
+          "manufacturer": "کارخانجات دارو پخش",
+          "authorizationHolder": "کارخانجات دارو پخش",
+          "source": [
+            "https://pillix.ir/medicine/med-fgu4"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:montex-aburaihan-5-chew",
+          "form": "قرص جویدنی خوراکی",
+          "strength": "5 mg",
+          "pack": "30 قرص",
+          "manufacturer": "داروسازی ابوریحان",
+          "authorizationHolder": "داروسازی ابوریحان",
+          "source": [
+            "https://pillix.ir/medicine/med-ht03"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:actolukast-5-chew",
+          "form": "قرص جویدنی خوراکی",
+          "strength": "5 mg",
+          "pack": "30 قرص",
+          "manufacturer": "اکتوورکو",
+          "authorizationHolder": "اکتوورکو",
+          "source": [
+            "https://pillix.ir/medicine/med-owmc"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:airokast-abidi-5-chew",
+          "form": "قرص جویدنی خوراکی",
+          "strength": "5 mg",
+          "pack": "30 قرص",
+          "manufacturer": "داروسازی دکتر عبیدی",
+          "authorizationHolder": "داروسازی دکتر عبیدی",
+          "source": [
+            "https://pillix.ir/medicine/med-2l8u"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        }
+      ]
+    },
+    {
+      "group": "fluticasone-single",
+      "count": 4,
+      "missingManufacturer": 4,
+      "missingHolder": 4,
+      "missingPack": 0,
+      "items": [
+        {
+          "key": "family:fluticomax-nasal-200",
+          "form": "اسپری بینی",
+          "strength": "50 µg/puff",
+          "pack": "200 پاف",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-bkqz"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:apo-fluticasone-osveh-nasal-120",
+          "form": "اسپری بینی",
+          "strength": "50 µg/puff",
+          "pack": "120 پاف",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-m9e4"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:flutizox-jaber-mdi-50",
+          "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+          "strength": "50 µg/dose",
+          "pack": "120 پاف",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-bv3b"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:flixotide-armad-mdi-125",
+          "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+          "strength": "125 µg/dose",
+          "pack": "120 پاف",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-tecc"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        }
+      ]
+    },
+    {
+      "group": "salmeterol-fluticasone",
+      "count": 2,
+      "missingManufacturer": 2,
+      "missingHolder": 2,
+      "missingPack": 0,
+      "items": [
+        {
+          "key": "family:catosin-plus-sina-mdi-25-125",
+          "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+          "strength": "25 µg + 125 µg/dose",
+          "pack": "120 دوز",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-buxr"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        },
+        {
+          "key": "family:seroflo-koushan-mdi-25-125",
+          "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+          "strength": "25 µg + 125 µg/dose",
+          "pack": "120 دوز",
+          "manufacturer": null,
+          "authorizationHolder": null,
+          "source": [
+            "https://pillix.ir/medicine/med-23sm"
+          ],
+          "photoApproved": false,
+          "clinicalApproved": false,
+          "labelVerified": false
+        }
+      ]
+    },
+    {
+      "group": "systemic-prednisolone",
+      "count": 0,
+      "missingManufacturer": 0,
+      "missingHolder": 0,
+      "missingPack": 0,
+      "items": []
+    },
+    {
+      "group": "systemic-dexamethasone",
+      "count": 0,
+      "missingManufacturer": 0,
+      "missingHolder": 0,
+      "missingPack": 0,
+      "items": []
+    },
+    {
+      "group": "beclometasone",
+      "count": 0,
+      "missingManufacturer": 0,
+      "missingHolder": 0,
+      "missingPack": 0,
+      "items": []
+    },
+    {
+      "group": "terbutaline",
+      "count": 0,
+      "missingManufacturer": 0,
+      "missingHolder": 0,
+      "missingPack": 0,
+      "items": []
+    },
+    {
+      "group": "ipratropium-single",
+      "count": 0,
+      "missingManufacturer": 0,
+      "missingHolder": 0,
+      "missingPack": 0,
+      "items": []
+    }
+  ],
+  "priorityLeads": [
+    {
+      "group": "acetaminophen",
+      "missingForm": "oral drops",
+      "note": "Seek exact Iranian strengths, manufacturer and pack; never equate drops to syrup."
+    },
+    {
+      "group": "systemic-prednisolone and dexamethasone",
+      "note": "Investigate exact locally available forms and pediatric relevance; do not infer indications from catalog."
+    },
+    {
+      "group": "inhaled medicines",
+      "note": "Verify device and route, concentration basis per mL vs per unit or delivered dose, exact formulation and manufacturer."
+    },
+    {
+      "group": "montelukast",
+      "note": "Review whether additional age-appropriate formulations are locally available; catalog listing does not imply suitability."
+    }
+  ],
+  "limitations": [
+    "External source retrieval unavailable in this session; no new product identity, preparation or clinical claims promoted.",
+    "Missing manufacturer and holder mean blank catalog fields, not absent market registration.",
+    "Zero matches under selected expressions are leads, not proof of absence in all possible aliases or formulations."
+  ],
+  "newCandidates": 0
+}

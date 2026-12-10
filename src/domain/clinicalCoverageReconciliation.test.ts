@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {unifiedProductReview,validateUnifiedProductReview} from './unifiedProductReview.ts';
+import {unifiedProductReview,validateUnifiedProductReview,ownerCatalogVisibleProducts,ownerScopedClinicalCoverage} from './unifiedProductReview.ts';
 import {ingredientReviewRegistry,ingredientReviewFor} from './ingredientClinicalReview.ts';
 
 test('coverage reconciliation queue exactly matches unlinked medicine, supplement and cough products',()=>{
@@ -209,4 +209,35 @@ test('supplementary source reviews cannot authorize local labels, clinical mappi
   }
  }
  assert.ok(count>=41,'Existing supplementary reviews must remain covered');
+});
+
+
+test('release blocker snapshot reconciles exact product keys across clinical, identity and preparation storage queues',()=>{
+ const doc=(name:string)=>JSON.parse(readFileSync(new URL('../../docs/review/'+name+'.json',import.meta.url),'utf8'));
+ const ledger=doc('release-blocker-reconciliation-20261205');
+ const pending=doc('clinical-coverage-reconciliation-20261203');
+ const prep=doc('oral-preparation-coverage-20261205');
+ const registry=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json',import.meta.url),'utf8'));
+ const dossiers=JSON.parse(readFileSync(new URL('../data/clinical-rules/international-clinical-dossiers.json',import.meta.url),'utf8'));
+ const expected=new Map<string,Set<string>>();
+ const add=(key:string,reason:string)=>{if(!expected.has(key))expected.set(key,new Set());expected.get(key)!.add(reason);};
+ for(const row of pending.items)add(row.productKey,row.status);
+ for(const row of registry.identityConflicts){assert.equal(row.status,'unresolved');add(row.key,'UNRESOLVED_PRODUCT_IDENTITY');assert.ok(!registry.brandGroups.some((g:{keys:string[]})=>g.keys.includes(row.key)));}
+ const states:Record<string,string>={NO_EXACT_STORAGE_RECORD:'NO_EXACT_STORAGE_RECORD',PROVISIONAL_OR_COMPARATOR_ONLY:'COMPARATOR_STORAGE_ONLY',MANUFACTURER_PUBLISHED_PREPARATION_LIMIT_PHYSICAL_PACK_PENDING:'PHYSICAL_PACK_STORAGE_PENDING'};
+ for(const row of prep.items){assert.ok(states[row.evidenceStatus],row.productKey);add(row.productKey,states[row.evidenceStatus]);}
+ const catalog=unifiedProductReview.items;
+ const byKey=new Map(catalog.map(p=>[p.key,p]));
+ assert.equal(ledger.mode,'internal_release_blocker_snapshot');assert.equal(ledger.queue.length,expected.size);assert.equal(new Set(ledger.queue.map((r:{productKey:string})=>r.productKey)).size,expected.size);
+ for(const row of ledger.queue){const p=byKey.get(row.productKey);assert.ok(p,row.productKey);assert.equal(row.group,p.group);assert.deepEqual(row.reasons,[...(expected.get(row.productKey)??[])].sort());assert.equal(row.priority,row.reasons.includes('UNRESOLVED_PRODUCT_IDENTITY')||row.reasons.includes('NO_EXACT_STORAGE_RECORD')?'P0_EXACT_IDENTITY_OR_STORAGE':'P1_RECONCILE_EVIDENCE');assert.equal(row.clinicalApproved,false);assert.equal(row.labelVerified,false);assert.equal(row.doseCalculationEligible,false);assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);}
+ assert.equal(ledger.counts.catalog,catalog.length);assert.equal(ledger.counts.priorityQueueUnique,expected.size);assert.equal(ledger.counts.ingredientLinked,ingredientReviewRegistry.profiles.flatMap(p=>p.productKeys).length);assert.equal(ledger.counts.dossierOnly,dossiers.dossiers.flatMap((p:{productKeys:string[]})=>p.productKeys).length);assert.equal(ledger.counts.clinicalReferenceCoverage,ledger.counts.ingredientLinked+ledger.counts.dossierOnly);assert.equal(ledger.counts.outsideIngredientDossierScope,catalog.length-ledger.counts.clinicalReferenceCoverage);assert.equal(ledger.counts.unresolvedIdentity,registry.identityConflicts.length);assert.equal(ledger.counts.storageRecords,registry.storage.length);assert.equal(ledger.counts.storageNoExactRecord,prep.items.filter((p:{evidenceStatus:string})=>p.evidenceStatus==='NO_EXACT_STORAGE_RECORD').length);assert.equal(ledger.counts.catalogClinicalApproved,catalog.filter(p=>p.clinicalApproved).length);assert.equal(ledger.counts.catalogLabelVerified,catalog.filter(p=>p.labelVerified).length);assert.equal(ledger.counts.catalogPhotoApproved,catalog.filter(p=>p.photoApproved).length);
+});
+
+
+test('owner-visible clinical coverage excludes hidden records without destroying source evidence',()=>{
+ const all=unifiedProductReview.items;
+ const visible=ownerCatalogVisibleProducts(all);
+ assert.equal(all.length,550);
+ assert.equal(visible.length,538);
+ assert.deepEqual(ownerScopedClinicalCoverage(),{sourceRecords:550,visibleRecords:538,excludedRecords:12,eligible:398,linked:319,pending:79,excludedLinked:8,excludedPending:4});
+ assert.equal(all.filter(p=>p.clinicalApproved||p.labelVerified||p.photoApproved).length,0);
 });

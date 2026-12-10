@@ -137,7 +137,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
       <ComplementaryFoodGuide />
       <form
         onSubmit={handleGenerate}
-        className="mano-card p-5 space-y-4"
+        className="mano-band-warm p-5 space-y-4"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
@@ -237,7 +237,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
               disabled={loading}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-60"
             >
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Utensils className="h-4 w-4" />}
+              {loading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Utensils className="h-4 w-4 shrink-0" />}
               <span>{loading ? 'در حال تنظیم نمونه‌های ایمن...' : 'دریافت نمونه‌های آموزشی تغذیه'}</span>
             </button>
             {loading ? (
@@ -246,7 +246,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
                 onClick={handleCancel}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-4 text-xs font-bold text-[var(--mano-danger)]"
               >
-                <XCircle className="h-4 w-4" />
+                <XCircle className="h-4 w-4 shrink-0" />
                 <span>لغو</span>
               </button>
             ) : null}
@@ -270,7 +270,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
 
       {activePlan && !isBlocked ? (
         <section className="space-y-4">
-          <div className="mano-card p-5 space-y-2">
+          <div className="mano-focal-anchor p-5 space-y-2">
             <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-success)]">
               {activePlan.planTitleFa}
             </h2>
@@ -291,7 +291,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
             {activePlan.meals.map((meal, idx) => (
               <article
                 key={idx}
-                className="mano-card p-5 space-y-2.5"
+                className="mano-band-sage p-5 space-y-2.5"
               >
                 <div className="text-xs font-bold text-[var(--mano-success)]">{meal.mealTypeFa}</div>
                 <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">{meal.titleFa}</h3>

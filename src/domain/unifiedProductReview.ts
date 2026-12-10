@@ -1,8 +1,11 @@
+import exactPhotoReferences from '../data/catalog-review/family-reference-photos.json';
+import ownerScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import data from '../data/clinical-rules/unified-product-review.json';
 import base from '../data/clinical-rules/iran-product-evidence.json';
 import { validReviewGroup, baseReportedIdentity } from './iranProductEvidence.ts';
 import family from '../data/clinical-rules/family-care-intake.json';
 import {ingredientReviewFor} from './ingredientClinicalReview.ts';
+import {readIdentityConflictKeys} from './identityConflictGate.ts';
 type CatalogRow = typeof data.items[number];
 type ReportedIdentity = Record<keyof NonNullable<CatalogRow['reportedIdentity']>, string | null>;
 export type UnifiedProduct = Omit<CatalogRow, 'reportedIdentity' | 'duplicateCandidates'> & {
@@ -10,6 +13,12 @@ export type UnifiedProduct = Omit<CatalogRow, 'reportedIdentity' | 'duplicateCan
  duplicateCandidates: string[];
 };
 export const unifiedProductReview: Omit<typeof data, 'items'> & {items: UnifiedProduct[]} = data;
+const ownerExcludedKeys = new Set<string>(ownerScope.excludedKeys);
+const ownerDisplayNames: Readonly<Record<string,string>> = ownerScope.displayNames;
+export const isOwnerCatalogVisible = (key:string):boolean => !ownerExcludedKeys.has(key);
+export function ownerCatalogDisplayProduct(p:UnifiedProduct):UnifiedProduct { const name=ownerDisplayNames[p.key]; return name ? {...p,name} : p; }
+export function ownerCatalogVisibleProducts(rows:readonly UnifiedProduct[]):UnifiedProduct[] { return rows.filter(p=>isOwnerCatalogVisible(p.key)).map(ownerCatalogDisplayProduct); }
+
 export const normalizeProductSearch=(s:string)=>s.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,x=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(x))).replace(/[٠-٩]/g,x=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(x))).replace(/[ـ\u200c\u200d]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
 export const sourceStatusLabels:Record<string,string>={pending:'منبع بررسی نشده',manufacturer_reference:'مرجع سازنده؛ اولیه',retail_reference:'مرجع فروشگاهی؛ اولیه',conflict:'تعارض منبع',market_reference:'مرجع بازار؛ اولیه'};
 const baseGroups:Record<string,string>={multivitamin:'supplement',iron:'supplement',zinc:'supplement',vitamin_ad:'supplement',probiotics:'supplement',omega3:'supplement',calcium_growth:'appetite_growth',sleep:'supplement',baby_care:'skin_care',infant_formula:'formula'};
@@ -90,9 +99,10 @@ export function searchUnifiedProducts(query:string,group:string,status:string,ph
 }
 // Comparison is an identity/evidence comparison only; never rank or substitute products.
 export function compareUnifiedProducts(keys:string[]):UnifiedProduct[]|null{
- if(!registryValid||keys.length!==2||keys[0]===keys[1])return null;
+ const conflicts=readIdentityConflictKeys(data.items);
+ if(!registryValid||!conflicts||keys.length!==2||keys[0]===keys[1]||keys.some(k=>conflicts.has(k)))return null;
  const x=data.items.find(p=>p.key===keys[0]),y=data.items.find(p=>p.key===keys[1]);
- return x&&y&&x.group===y.group&&x.sourceCategory===y.sourceCategory&&x.drugGroup===y.drugGroup &&
+ return x&&y&&x.sourceStatus!=='conflict'&&y.sourceStatus!=='conflict'&&x.group===y.group&&x.sourceCategory===y.sourceCategory&&x.drugGroup===y.drugGroup &&
   !['formula','special_formula','special_nutrition'].includes(x.group)&&
   (x.group!=='medicine'||(x.reportedIdentity?.active && x.reportedIdentity.active===y.reportedIdentity?.active))&&
   (x.group!=='medicine'||(x.reportedIdentity?.form?.trim()&&x.reportedIdentity.form===y.reportedIdentity?.form))?[x,y]:null;
@@ -118,6 +128,87 @@ export function productEvidenceLinks(sources: readonly string[], photo?: string|
 /** Related market records only; never evidence of therapeutic interchangeability. */
 export function relatedReportedMedicineBrands(p:UnifiedProduct, rows:readonly UnifiedProduct[]=unifiedProductReview.items):UnifiedProduct[]{
  const i=p.reportedIdentity;
- if(p.group!=='medicine'||p.sourceStatus==='conflict'||!p.company?.trim()||!i?.active?.trim()||!i.strength?.trim()||!i.form?.trim())return [];
- return rows.filter(q=>q.key!==p.key&&q.group==='medicine'&&q.sourceStatus!=='conflict'&&!!q.company?.trim()&&q.company!==p.company&&q.reportedIdentity?.active===i.active&&q.reportedIdentity?.strength===i.strength&&q.reportedIdentity?.form===i.form);
+ const conflicts=readIdentityConflictKeys(data.items);
+ if(!conflicts||conflicts.has(p.key)||p.group!=='medicine'||p.sourceStatus==='conflict'||!p.company?.trim()||!i?.active?.trim()||!i.strength?.trim()||!i.form?.trim())return [];
+ return rows.filter(q=>q.key!==p.key&&!conflicts.has(q.key)&&q.group==='medicine'&&q.sourceStatus!=='conflict'&&!!q.company?.trim()&&q.company!==p.company&&q.reportedIdentity?.active===i.active&&q.reportedIdentity?.strength===i.strength&&q.reportedIdentity?.form===i.form);
+}
+
+// Internal formulation inventory only. Equal reported fields are not proof of therapeutic equivalence.
+export function medicineFormulationGroups(rows:readonly UnifiedProduct[], extraConflicts:ReadonlySet<string>=new Set()){
+ const known=readIdentityConflictKeys(data.items);
+ const conflicts=new Set([...(known??[]),...extraConflicts]);
+ const groups=new Map<string,{key:string;active:string;form:string;strength:string;members:UnifiedProduct[]}>();
+ if(!known)return [];
+ const special=/فورت|پلاس|گات|forte|plus|\bgut\b|retard|آهسته|extended/i;
+ for(const p of rows){
+  if(p.group!=='medicine')continue;
+  const i=p.reportedIdentity;
+  if(!i?.active?.trim()||!i.form?.trim()||!i.strength?.trim())continue;
+  const separate=p.sourceStatus==='conflict'||conflicts.has(p.key)||special.test(p.name);
+  const key=JSON.stringify([i.active,i.form,i.strength,separate?p.key:null]);
+  const g=groups.get(key)??{key,active:i.active,form:i.form,strength:i.strength,members:[]};
+  g.members.push(p);groups.set(key,g);
+ }
+ return [...groups.values()].map(g=>({...g,verifiedBrands:g.members.filter(p=>p.labelVerified===true&&p.sourceStatus!=='conflict'&&!conflicts.has(p.key)&&!!p.reportedIdentity?.manufacturer?.trim())}));
+}
+
+// Display-only aggregation of exact formulation groups; never infer equivalence across strengths.
+export function compactMedicineCards(rows:readonly UnifiedProduct[],extraConflicts:ReadonlySet<string>=new Set()){
+ const groups=medicineFormulationGroups(rows,extraConflicts);
+ const cards=new Map<string,{key:string;title:string;active:string;form:string;strengths:typeof groups;additionalStrengths:typeof ownerScope.compactCatalogPolicy.additionalStrengthEvidence}>();
+ for(const g of groups){
+  const separate=JSON.parse(g.key)[3]!==null;
+  const key=JSON.stringify([g.active,g.form,separate?g.key:null]);
+  const alias=ownerScope.compactCatalogPolicy.displayAlias.find(a=>a.active===g.active&&a.form===g.form);
+  const card=cards.get(key)??{key,title:alias?.label??g.active+' ('+g.form+')',active:g.active,form:g.form,strengths:[],additionalStrengths:[]};
+  card.strengths.push(g);cards.set(key,card);
+  if(!separate)card.additionalStrengths=ownerScope.compactCatalogPolicy.additionalStrengthEvidence.filter(e=>e.active===g.active&&e.form===g.form&&!card.strengths.some(s=>s.strength===e.strength));
+ }
+ return [...cards.values()];
+}
+export function reportedBrandLabels(members:readonly UnifiedProduct[]):string[]{return [...new Set(members.map(p=>p.name.split(/ — |،/)[0].trim()).filter(Boolean))];}
+
+// Explicitly corroborated duplicate retail records share one display card, never one clinical identity.
+// Evidence: docs/review/catalog-photo-discovery/20261208-v106-calcicare-dedup.json.
+function calcicareDisplayPair(rows:readonly UnifiedProduct[],conflicts:ReadonlySet<string>):UnifiedProduct[] {
+ const a=rows.find(p=>p.key==='base:kharazmi-calcicare'),b=rows.find(p=>p.key==='family:kharazmi-calcicare-200');
+ if(!a||!b||[a,b].some(p=>p.group!=='supplement'||p.sourceStatus==='conflict'||conflicts.has(p.key)))return [];
+ const i=b.reportedIdentity;
+ if(a.company!=='داروسازی خوارزمی'||a.pack!=='200 mL'||b.company!=='خوارزمی'||i?.pack!=='200 میلی‌لیتر'||i.form!=='سوسپانسیون خوراکی'||i.active!=='کلسیم + منیزیم + زینک + ویتامین D3'||JSON.stringify(a.ingredients)!==JSON.stringify(['کلسیم','منیزیم','روی','ویتامین D3'])||!a.duplicateCandidates.includes(b.key)||!b.duplicateCandidates.includes(a.key))return [];
+ return [b,a];
+}
+// Every visible record belongs to exactly one display entry. Other non-drugs and incomplete identities remain independent.
+export type CompactCatalogEntry = {kind:'medicine';key:string;card:ReturnType<typeof compactMedicineCards>[number]}|{kind:'individual';key:string;product:UnifiedProduct;members:UnifiedProduct[]};
+export function compactCatalogEntries(rows:readonly UnifiedProduct[],extraConflicts:ReadonlySet<string>=new Set()):CompactCatalogEntry[]{
+ const visible=ownerCatalogVisibleProducts(rows);
+ const cards=compactMedicineCards(visible,extraConflicts);
+ const byMember=new Map<string,typeof cards[number]>();
+ for(const c of cards)for(const g of c.strengths)for(const p of g.members)byMember.set(p.key,c);
+ const seen=new Set<string>();const entries:CompactCatalogEntry[]=[];
+ const pair=calcicareDisplayPair(visible,extraConflicts);
+ for(const p of visible){const c=byMember.get(p.key);if(c){if(!seen.has(c.key)){seen.add(c.key);entries.push({kind:'medicine',key:'medicine:'+c.key,card:c});}}else if(pair.some(m=>m.key===p.key)){const key='individual:'+pair[0].key;if(!seen.has(key)){seen.add(key);entries.push({kind:'individual',key,product:pair[0],members:pair});}}else entries.push({kind:'individual',key:'individual:'+p.key,product:p,members:[p]});}
+ return entries;
+}
+
+// Only an exact, owner-attested reference can occupy the compact card's photo slot.
+// Preview decisions are intentionally not treated as file approvals.
+export function compactCardRepresentative(entry:CompactCatalogEntry):UnifiedProduct|undefined{
+ if(entry.kind!=='medicine')return undefined;
+ const members=entry.card.strengths.flatMap(g=>g.members);
+ const exact=members.filter(p=>p.origin==='family'&&exactPhotoReferences.entries.some(e=>e.category===p.sourceCategory&&e.id===p.id&&e.scope==='exact_product_reference_only'&&e.reusePermission==='owner_attested'&&!e.photoApproved&&!e.labelVerified&&!e.clinicalApproved));
+ const preferred=ownerScope.compactCatalogPolicy.preferredRepresentativeKeys;
+ return exact.find(p=>preferred.includes(p.key))??exact[0];
+}
+
+/** Clinical linkage counts for the owner-visible internal desk only, never approval counts. */
+export function ownerScopedClinicalCoverage() {
+ if(!registryValid)return null;
+ const rows=unifiedProductReview.items;
+ const visible=ownerCatalogVisibleProducts(rows);
+ const eligible=rows.filter(p=>['medicine','supplement','cough'].includes(p.group));
+ const active=eligible.filter(p=>isOwnerCatalogVisible(p.key));
+ const excluded=eligible.filter(p=>!isOwnerCatalogVisible(p.key));
+ const linked=active.filter(p=>ingredientReviewFor(p)!==null).length;
+ const excludedLinked=excluded.filter(p=>ingredientReviewFor(p)!==null).length;
+ return {sourceRecords:rows.length,visibleRecords:visible.length,excludedRecords:rows.length-visible.length,eligible:active.length,linked,pending:active.length-linked,excludedLinked,excludedPending:excluded.length-excludedLinked};
 }

@@ -134,12 +134,12 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
       </div>
 
       {tab === 'form' ? (
-        <section className="mano-card space-y-4 p-5">
-          <div className="flex items-center gap-3 rounded-2xl bg-[var(--mano-plum-soft)]/70 p-3.5 dark:bg-[var(--mano-plum-soft)]/65">
+        <section className="mano-band-warm space-y-4">
+          <div className="flex items-center gap-3.5 pb-1">
             <img
               src="/assets/images/img_pharmacist_avatar.jpg"
               alt="راهنمای داروساز کودک"
-              className="h-12 w-12 shrink-0 rounded-2xl object-cover border border-[var(--mano-border)] dark:border-[var(--mano-plum-border)]"
+              className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-[var(--mano-surface)]"
             />
             <div>
               <div className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
@@ -244,9 +244,9 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
             <button
               type="submit"
               disabled={!questionTextFa.trim()}
-              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-50"
+              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-50"
             >
-              <Send className="h-4 w-4" />
+              <Send className="h-[18px] w-[18px] shrink-0" />
               <span>ذخیره پرسش در این دستگاه</span>
             </button>
           </form>

@@ -31,11 +31,11 @@ export const GatewayMetaBanner: React.FC<GatewayMetaBannerProps> = ({ meta, poli
       <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
         <span className="inline-flex items-center gap-1.5">
           {meta.fallbackUsed ? (
-            <WifiOff className="h-3.5 w-3.5 shrink-0" />
+            <WifiOff className="h-4 w-4 shrink-0" />
           ) : isReview ? (
-            <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
+            <ShieldAlert className="h-4 w-4 shrink-0" />
           ) : (
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[var(--mano-primary)]" />
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
           )}
           <span>{badgeLabel}</span>
         </span>

@@ -23,10 +23,20 @@ class OfflineImportTest(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(json.dumps(obj), encoding="utf-8")
             p = {"id":"test", "category":"medicine", "name":"Test", "reportedIdentity":{"active":"a","form":"f","strength":"5 mg"}}
-            put(root / "src/data/clinical-rules/family-care-intake.json", {"products":[p]})
+            family_path = root / "src/data/clinical-rules/family-care-intake.json"
+            unified_path = root / "src/data/clinical-rules/unified-product-review.json"
+            conflict_path = root / "src/data/clinical-rules/catalog-storage-brand-review.json"
+            put(family_path, {"products":[p]})
+            items = [{"key":"family:test","sourceStatus":"market_reference"},{"key":"base:other","sourceStatus":"market_reference"}]
+            conflict = {"key":"base:other","status":"unresolved","clinicalApproved":False,"reason":"synthetic conflict","sources":["https://example.invalid/ref"]}
+            registry = {"schemaVersion":1,"mode":"review_only","identityConflicts":[conflict]}
+            put(unified_path, {"items":items})
+            put(conflict_path,registry)
             url = "https://example.invalid/image.png"
             page = "https://example.invalid/product"
-            put(root / "docs/review/iran-packshot-priority-20261204.json", {"items":[{"productKey":"family:test", "referenceImageInspected":True, "visualEvidence":{"imageUrl":url}, "referenceCandidates":[page]}]})
+            priority_path = root / "docs/review/iran-packshot-priority-20261204.json"
+            priority = {"items":[{"productKey":"family:test", "referenceImageInspected":True, "visualEvidence":{"imageUrl":url,"originalAcquired":True,"originalVisuallyInspected":True,"originalSha256":"a"*64}, "referenceCandidates":[page]}]}
+            put(priority_path,priority)
             put(d / mod.MANIFEST, {"schemaVersion":1,"status":"visual_review_only","candidates":[]})
             for file,key in (("photo-exclusions.json","blocked"),("photo-approvals.json","approved"),("photo-candidates.json","candidates"),("family-photo-library.json","entries")):
                 put(d / file, {key:[]})
@@ -42,6 +52,43 @@ class OfflineImportTest(unittest.TestCase):
                     z.writestr("README.txt","review only")
                     z.writestr("family-candidate-photos/medicine/test.webp",content+b"x" if corrupt else content)
                     if extra: z.writestr("../unexpected","x")
+            # A URL or an arbitrary checksum cannot stand in for acquired reference bytes.
+            evidence = priority["items"][0]["visualEvidence"]
+            evidence["originalAcquired"] = False
+            put(priority_path,priority)
+            write()
+            with self.assertRaisesRegex(ValueError, "original bytes"):
+                mod.stage(root,archive)
+            evidence["originalAcquired"] = True
+            put(priority_path,priority)
+            # A missing or empty conflict registry cannot be treated as clear.
+            put(conflict_path,{"schemaVersion":1,"mode":"review_only","identityConflicts":[]})
+            with self.assertRaisesRegex(ValueError,"identity conflict registry"):
+                mod.stage(root,archive)
+            # An equal-strength record with an unresolved identity blocks automatic sharing.
+            q = {**p,"id":"second","name":"Second"}
+            put(family_path,{"products":[p,q]})
+            put(unified_path,{"items":items+[{"key":"family:second","sourceStatus":"market_reference"}]})
+            put(conflict_path,{**registry,"identityConflicts":[{**conflict,"key":"family:second"}]})
+            with self.assertRaisesRegex(ValueError,"identity conflict in medicine representative group"):
+                mod.stage(root,archive)
+            # Special versions remain independent even if reported fields coincide.
+            put(family_path,{"products":[p,{**q,"name":"Second Plus"}]})
+            put(conflict_path,registry)
+            with self.assertRaisesRegex(ValueError,"special formulation"):
+                mod.stage(root,archive)
+            put(family_path,{"products":[p]})
+            put(unified_path,{"items":items})
+            row["imageOrigin"] = "real_photograph"
+            write()
+            with self.assertRaisesRegex(ValueError,"unchanged photograph"):
+                mod.stage(root,archive)
+            row["imageOrigin"] = "processed_photograph"
+            row["sourceSha256"] = "b"*64
+            write()
+            with self.assertRaisesRegex(ValueError, "source checksum does not match"):
+                mod.stage(root,archive)
+            row["sourceSha256"] = "a"*64
             write(corrupt=True)
             with self.assertRaises(ValueError): mod.stage(root,archive)
             write(extra=True)

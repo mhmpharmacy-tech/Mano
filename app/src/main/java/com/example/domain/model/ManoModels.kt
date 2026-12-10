@@ -269,6 +269,7 @@ data class ChildProfileDemo(
   val currentMedsFa: String,
   val consentGranted: Boolean,
   val ageMonthsExact: Int? = null,
+  val pastMedicalHistoryFa: String = "",
 )
 
 data class StaffInternalNote(

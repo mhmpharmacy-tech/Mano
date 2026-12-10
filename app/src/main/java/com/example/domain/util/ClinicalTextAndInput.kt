@@ -83,20 +83,20 @@ object PersianNormalizer {
 }
 
 object ClinicalNumberInput {
+  private val DECIMAL_PATTERN = Regex("^-?[0-9]+(?:\\.[0-9]+)?$")
+
   fun decimal(raw: String): Double? {
-    val clean = PersianNormalizer.toAsciiDigits(raw)
-      .trim()
-      .replace(" ", "")
-    if (clean.isEmpty()) return null
+    val clean = PersianNormalizer.toAsciiDigits(raw).trim()
+    // Never join separated digits or interpret exponent/hex notation as a clinical measurement.
+    if (!DECIMAL_PATTERN.matches(clean)) return null
     val parsed = clean.toDoubleOrNull() ?: return null
     return parsed.takeIf { it.isFinite() }
   }
 
   fun durationHours(raw: String): Int? {
-    val clean = PersianNormalizer.toAsciiDigits(raw)
-      .trim()
-      .replace(" ", "")
-    if (clean.isEmpty()) return null
-    return clean.toIntOrNull() ?: clean.toDoubleOrNull()?.toInt()
+    val parsed = decimal(raw) ?: return null
+    if (parsed < Int.MIN_VALUE.toDouble() || parsed > Int.MAX_VALUE.toDouble()) return null
+    // Preserve existing fractional duration handling.
+    return parsed.toInt()
   }
 }

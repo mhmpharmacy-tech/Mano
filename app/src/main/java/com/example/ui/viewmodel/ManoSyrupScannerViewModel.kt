@@ -117,8 +117,7 @@ class ManoSyrupScannerViewModel(
           val extracted = res.data
           val mg = extracted.mgAmount
           val perMl = extracted.perMlAmount
-          val mgPerMl =
-            extracted.mgPerMl ?: if (mg != null && mg > 0.0 && perMl != null && perMl > 0.0) mg / perMl else null
+          val mgPerMl = verifiedLabelRatio(mg, perMl, extracted.mgPerMl)
           val matched = matchCalibratedFormulation(extracted.activeIngredientKey, extracted.dosageForm, mgPerMl)
           val dosePreview =
             computeDosePreview(
@@ -189,7 +188,7 @@ class ManoSyrupScannerViewModel(
           activeIngredientKey = "UNKNOWN",
           dosageForm = "UNKNOWN",
           mgAmount = null,
-          perMlAmount = 5.0,
+          perMlAmount = null,
           mgPerMl = null,
           matchedFormulationId = "CUSTOM_UNVERIFIED",
           confidenceLevel = "REQUIRE_REVIEW",
@@ -254,8 +253,7 @@ class ManoSyrupScannerViewModel(
     childProfile: ChildProfileDemo?,
     birthDateEpochMs: Long?,
   ) {
-    val newMgPerMl =
-      if (newMg != null && newMg > 0.0 && newPerMl != null && newPerMl > 0.0) newMg / newPerMl else null
+    val newMgPerMl = verifiedLabelRatio(newMg, newPerMl)
     val matched = matchCalibratedFormulation(newIng, newForm, newMgPerMl)
     val (mixUpWarning, highRisk) = buildMixUpWarning(newIng, newForm, newMgPerMl, matched)
     _uiState.value =
@@ -326,7 +324,7 @@ class ManoSyrupScannerViewModel(
     val matched = LiquidFormulationId.entries.firstOrNull { it.id == current.matchedFormulationId }
     _uiState.value =
       SyrupScannerUiState.Review(
-        current.copy(dosePreview = computeDosePreview(matched, childProfile, birthDateEpochMs)),
+        current.copy(parentVerified = false, dosePreview = computeDosePreview(matched, childProfile, birthDateEpochMs)),
       )
   }
 
@@ -335,7 +333,7 @@ class ManoSyrupScannerViewModel(
     val mg = current.mgAmount ?: return null
     val perMl = current.perMlAmount ?: return null
     val mgPerMl = current.mgPerMl ?: return null
-    if (!current.parentVerified || mg <= 0.0 || perMl <= 0.0 || mgPerMl <= 0.0) return null
+    if (!current.parentVerified || verifiedLabelRatio(mg, perMl, mgPerMl) == null) return null
     val cleanConfidence =
       if (current.confidenceLevel in setOf("HIGH", "MEDIUM", "LOW")) current.confidenceLevel else "LOW"
     return SavedSyrupScan(
@@ -362,8 +360,9 @@ class ManoSyrupScannerViewModel(
     activeAnalysisJob?.cancel()
     activeAnalysisJob = null
     _capturedPreview.value = null
-    val matched = LiquidFormulationId.entries.firstOrNull { it.id == scan.matchedFormulationId }
-    val (mixUpWarning, highRisk) = buildMixUpWarning(scan.activeIngredientKey, scan.dosageForm, scan.mgPerMl, matched)
+    val ratio = verifiedLabelRatio(scan.mgAmount, scan.perMlAmount, scan.mgPerMl)
+    val matched = matchCalibratedFormulation(scan.activeIngredientKey, scan.dosageForm, ratio)
+    val (mixUpWarning, highRisk) = buildMixUpWarning(scan.activeIngredientKey, scan.dosageForm, ratio, matched)
     _uiState.value =
       SyrupScannerUiState.Review(
         SyrupScannerAnalysis(
@@ -372,10 +371,10 @@ class ManoSyrupScannerViewModel(
           dosageForm = scan.dosageForm,
           mgAmount = scan.mgAmount,
           perMlAmount = scan.perMlAmount,
-          mgPerMl = scan.mgPerMl,
-          matchedFormulationId = scan.matchedFormulationId,
+          mgPerMl = ratio,
+          matchedFormulationId = matched?.id ?: "CUSTOM_UNVERIFIED",
           confidenceLevel = scan.confidenceLevel,
-          concentrationDisplayFa = scan.concentrationDisplayFa,
+          concentrationDisplayFa = formatConcentration(scan.mgAmount, scan.perMlAmount),
           safetyNoteFa = scan.safetyNoteFa,
           parentVerified = false,
           dosePreview = computeDosePreview(matched, childProfile, birthDateEpochMs),
@@ -393,7 +392,7 @@ class ManoSyrupScannerViewModel(
   }
 
   private fun formatConcentration(mg: Double?, perMl: Double?): String =
-    if (mg != null && perMl != null && mg > 0.0 && perMl > 0.0) {
+    if (mg != null && perMl != null && verifiedLabelRatio(mg, perMl) != null) {
       "${FeverDoseTimelineEngine.formatDecimalFa(mg.toFloat())} mg / ${FeverDoseTimelineEngine.formatDecimalFa(perMl.toFloat())} mL"
     } else {
       "نامشخص"
@@ -420,16 +419,29 @@ class ManoSyrupScannerViewModel(
     return null to false
   }
 
+  // Require finite positive numerator and denominator; a separately read ratio must agree.
+  private fun verifiedLabelRatio(mg: Double?, ml: Double?, reported: Double? = null): Double? {
+    if (mg == null || ml == null || !mg.isFinite() || !ml.isFinite() || mg <= 0.0 || mg > 2000.0 || ml <= 0.0 || ml > 100.0) return null
+    val ratio = mg / ml
+    if (!ratio.isFinite() || ratio <= 0.0) return null
+    if (reported != null && (!reported.isFinite() || reported <= 0.0 || abs(reported - ratio) > 1e-9)) return null
+    return ratio
+  }
+
   private fun matchCalibratedFormulation(
     ingredientKey: String,
     dosageForm: String,
     mgPerMl: Double?,
   ): LiquidFormulationId? {
-    if (mgPerMl == null || ingredientKey == "UNKNOWN") return null
+    if (mgPerMl == null || !mgPerMl.isFinite() || mgPerMl <= 0.0) return null
     return LiquidFormulationId.entries.firstOrNull { f ->
-      f.ingredientKey == ingredientKey &&
-        (dosageForm != "DROPS" || f == LiquidFormulationId.ACETAMINOPHEN_DROPS_100) &&
-        abs(f.mgPerMl.toDouble() - mgPerMl) <= 1.2
+      val matchingForm = when (f) {
+        LiquidFormulationId.ACETAMINOPHEN_DROPS_100 -> dosageForm == "DROPS"
+        LiquidFormulationId.CETIRIZINE_SYRUP_5_5 -> dosageForm == "SYRUP"
+        else -> dosageForm == "SYRUP" || dosageForm == "SUSPENSION"
+      }
+      f.ingredientKey == ingredientKey && matchingForm &&
+        abs(f.mgPerMl.toDouble() - mgPerMl) <= 1e-9
     }
   }
 

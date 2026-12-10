@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "items": [
+    {
+      "productKey": "family:coamoxiclav-jaber",
+      "manufacturer": "داروسازی جابرابن حیان",
+      "authorizationHolder": "داروسازی جابرابن حیان",
+      "source": "https://pillix.ir/medicine/med-skpz",
+      "sourceType": "secondary registry mirror",
+      "reportedLicenseExpiryPersian": "1404/04/27",
+      "currentLicenseVerified": false,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null,
+      "physicalLabelVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clavicillin-kowsar",
+      "manufacturer": "داروسازی کوثر",
+      "authorizationHolder": "داروسازی کوثر",
+      "source": "https://pillix.ir/medicine/med-g30o",
+      "sourceType": "secondary registry mirror",
+      "reportedLicenseExpiryPersian": "1403/08/10",
+      "currentLicenseVerified": false,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null,
+      "physicalLabelVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zimexir-exir",
+      "manufacturer": "داروسازی اکسیر",
+      "authorizationHolder": "داروسازی اکسیر",
+      "source": "https://pillix.ir/medicine/med-0lic",
+      "sourceType": "secondary registry mirror",
+      "reportedLicenseExpiryPersian": "1403/08/18",
+      "currentLicenseVerified": false,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null,
+      "physicalLabelVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clavonate-arad",
+      "manufacturer": "Atabay Kimya Sanayi Ve Ticaret As",
+      "authorizationHolder": "سلامت سازان آراد دارو",
+      "source": "https://pillix.ir/medicine/med-f53m",
+      "sourceType": "secondary registry mirror",
+      "reportedLicenseExpiryPersian": "1402/03/18",
+      "currentLicenseVerified": false,
+      "storageBefore": null,
+      "storageAfter": null,
+      "discardDays": null,
+      "physicalLabelVerified": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "unresolved": [
+    {
+      "productKey": "family:cefixigen-behestan",
+      "source": "https://pillix.ir/medicine/med-wxp4",
+      "reason": "Direct source inaccessible; manufacturer not promoted."
+    }
+  ],
+  "policy": "Reported historical identities only; no current registration or local storage inferred."
+}

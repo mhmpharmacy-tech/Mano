@@ -462,6 +462,101 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       ),
       sourceLabelFa = "CDC Child Hygiene • WHO",
     ),
+    SupplementOrHygieneGuide(
+      id = "hyg_sun_eczema_scalp",
+      tab = CareGuideTab.HYGIENE,
+      shortTitleFa = "ضدآفتاب، اگزما و کلاهک سر",
+      titleFa = "ضدآفتاب کودک، پوست خشک/اگزمایی و کلاهک گهواره‌ای",
+      subtitleFa = "محافظت در برابر آفتاب، ترمیم سد پوست آتوپیک و کنترل شوره سر کودک",
+      ageLabelFa = "۶ ماه به بالا (اگزما از نوزادی)",
+      ageFilters = setOf(CareAgeFilter.UNDER_6M, CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
+      icon = Icons.Rounded.WbSunny,
+      iconKind = PediatricIconKind.DIAPER,
+      accentRole = TopicAccentRole.GOLD,
+      photoResId = R.drawable.img_hyg_babyfirst_sunscreen,
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "پیشگیری از آفتاب‌سوختگی با فیلترهای فیزیکی، کاهش خارش و خشکی پوست آتوپیک و کنترل ایمن پوسته‌ریزی یا کلاهک گهواره‌ای سر کودک.",
+      recommendedDosageFa = "ضدآفتاب فیزیکی SPF 30+: ۱۵ دقیقه پیش از خروج و تمدید هر ۲ ساعت (برای بالای ۶ ماه)؛ کرم اگزما/آتوپیک: روزی ۲ بار ظرف ۳ دقیقه پس از حمام.",
+      maxDoseTitleFa = "محدودیت سنی و تکرار ایمن",
+      maxDoseFa = "در شیرخواران زیر ۶ ماه اولویت با سایه، کلاه لبه‌دار و لباس نخی است و ضدآفتاب فقط در نواحی کوچک غیرقابل پوشش با نظر پزشک زده می‌شود.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "از ضدآفتاب‌های شیمیایی بزرگسالان، شامپوهای ضدشوره قوی بزرگسالان (مثل کتوکونازول بدون نسخه) و کندن خشک پوسته‌های کلاهک گهواره‌ای پرهیز کنید.",
+      shortHighlightFa = "کاربرد: ضدآفتاب فیزیکی + اگزما + کلاهک سر • بالای ۶ ماه",
+      howToUseTitleFa = "اصول ایمن مصرف در خانه",
+      howToUsePointsFa = listOf(
+        "برای کودکان بالای ۶ ماه: ضدآفتاب فیزیکی (تیتانیوم دی‌اکساید / زینک اکساید) بدون عطر را ۱۵ دقیقه پیش از آفتاب بزنید و هر ۲ ساعت یا پس از تعریق و آب‌بازی تمدید کنید.",
+        "برای پوست خشک و اگزمایی: بلافاصله پس از حمام ولرم کوتاه (قانون ۳ دقیقه)، کرم نرم‌کننده بدون عطر مثل آتوپیکس را روی پوست کمی مرطوب بمالید.",
+        "برای کلاهک گهواره‌ای (پوسته‌های چرب سر نوزاد): پیش از حمام پوست سر را ملایم نرم کرده و با شامپو ضدشوره ملایم مخصوص اطفال بشویید؛ هرگز پوسته‌ها را با ناخن نکنید.",
+      ),
+      cautionPointsFa = listOf(
+        "در صورت ترشح زرد، بوی نامطبوع یا گسترش قرمزی شدید روی پوست سر یا اگزما، برای بررسی عفونت ثانویه به پزشک مراجعه کنید.",
+      ),
+      sourceLabelFa = "AAP Sun Safety • AAD Pediatric Eczema",
+    ),
+    SupplementOrHygieneGuide(
+      id = "hyg_anti_lice",
+      tab = CareGuideTab.HYGIENE,
+      shortTitleFa = "ضدشپش ایمن کودکان",
+      titleFa = "درمان ایمن شپش سر و رشک کودکان",
+      subtitleFa = "محلول‌های فیزیکی غیرسمی (دایمتیکون) و شامپوی گیاهی همراه شانه‌کشی مرطوب",
+      ageLabelFa = "بالای ۲ سال (دایمتیکون) • بالای ۳ سال (گیاهی)",
+      ageFilters = setOf(CareAgeFilter.YEARS_2_6),
+      icon = Icons.Rounded.HealthAndSafety,
+      iconKind = PediatricIconKind.MEDICINE,
+      accentRole = TopicAccentRole.PLUM,
+      photoResId = R.drawable.img_hyg_prime_antilice,
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "حذف ایمن شپش بالغ و کمک به جداسازی رشک (تخم شپش) در کودکان مهدکودکی و مدرسه‌ای بدون استفاده از حشره‌کش‌های شیمیایی خشن.",
+      recommendedDosageFa = "آغشته‌کردن کامل ریشه تا ساقه موی خشک طبق بروشور محصول + شانه‌کشی دقیق با شانه فلزی دندانه‌ریز + تکرار الزامی در روز ۷ تا ۱۰.",
+      maxDoseTitleFa = "محدودیت سنی و نکات ایمنی",
+      maxDoseFa = "سرم دایمتیکون ۹۲٪ (پریم LS) برای کودکان بالای ۲ سال و شامپو گیاهی سیوند معمولاً برای بالای ۳ سال مجاز است؛ در زیر ۲ سال فقط با نظر پزشک.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "هرگز از حشره‌کش‌های خانگی، نفت، الکل، سس مایونز یا ترکیب هم‌زمان چند محلول شیمیایی ضدشپش (مثل پرمترین + لیندان) استفاده نکنید.",
+      shortHighlightFa = "مکانیسم فیزیکی غیرسمی • تکرار الزامی در روز ۷ تا ۱۰",
+      howToUseTitleFa = "پروتکل استاندارد درمان ایمن شپش",
+      howToUsePointsFa = listOf(
+        "سرم دایمتیکون ۹۲٪ را روی موی خشک به‌طور کامل از ریشه تا انتهای مو (به‌ویژه پشت گوش و پشت گردن) پخش کنید و طبق زمان بروشور صبر کنید.",
+        "مو را دسته‌بندی کرده و با شانه فلزی دندانه‌ریز، رشک‌ها را به‌آرامی از ریشه به نوک جدا کنید؛ سپس با شامپوی ملایم بشویید.",
+        "تکرار درمان در روز ۷ تا ۱۰ حیاتی است تا شپش‌هایی که از تخم‌های باقی‌مانده سر باز کرده‌اند پیش از تخم‌گذاری جدید از بین بروند.",
+        "روبالشی، کلاه، شانه و حوله کودک را با آب داغ (بالای ۵۵ درجه) بشویید و موهای سایر اعضای خانواده را هم بررسی کنید.",
+      ),
+      cautionPointsFa = listOf(
+        "محلول‌های حاوی دایمتیکون قابل اشتعال هستند؛ هنگام ماندن محلول روی مو از سشوار، شمع یا شعله کاملاً فاصله بگیرید. در زخم باز سر یا زیر ۲ سال فقط با نظر پزشک.",
+      ),
+      sourceLabelFa = "AAP Head Lice Clinical Report • CDC",
+    ),
+    SupplementOrHygieneGuide(
+      id = "hyg_feeding_baby_gear",
+      tab = CareGuideTab.HYGIENE,
+      shortTitleFa = "شیشه‌شیر و پستانک",
+      titleFa = "شیشه‌شیر آنتی‌کولیک، پستانک و لوازم مراقبت شیرخوار",
+      subtitleFa = "انتخاب سرشیشه مناسب سن، پستانک ایمن BPA-Free و شوینده اسباب‌بازی و لباس نوزاد",
+      ageLabelFa = "بدو تولد تا ۲ سال",
+      ageFilters = setOf(CareAgeFilter.UNDER_6M, CareAgeFilter.MONTHS_6_24),
+      icon = Icons.Rounded.ChildCare,
+      iconKind = PediatricIconKind.FORMULA,
+      accentRole = TopicAccentRole.TEAL,
+      photoResId = R.drawable.img_hyg_babyland_anticolic,
+      indicationTitleFa = "کاربرد مراقبتی",
+      indicationFa = "کاهش بلع هوا و نفخ شیرخوار با سیستم آنتی‌کولیک، انتخاب ایمن پستانک ارتودنسی و حفظ بهداشت لوازم دهانی و لباس نوزاد.",
+      recommendedDosageFa = "انتخاب جریان سرشیشه متناسب با سن (جریان آهسته ۰–۳ ماه، متوسط ۳–۶ ماه، سریع ۶+ ماه) + شست‌وشوی فوری پس از هر وعده.",
+      maxDoseTitleFa = "زمان تعویض و ایمنی",
+      maxDoseFa = "سرشیشه و پستانک سیلیکونی را هر ۴ تا ۸ هفته یا بلافاصله با کوچک‌ترین ترک، پارگی یا تغییررنگ تعویض کنید.",
+      commonInteractionsTitleFa = "تداخل‌ها و موارد پرهیز",
+      commonInteractionsFa = "هرگز پستانک را به عسل یا آب‌قند آغشته نکنید (خطر بوتولیسم زیر ۱ سال) و از بند بلند پستانک دور گردن نوزاد پرهیز کنید.",
+      shortHighlightFa = "بدون BPA • جریان سرشیشه بر اساس سن • تعویض هر ۱–۲ ماه",
+      howToUseTitleFa = "اصول ایمن انتخاب و نگهداری",
+      howToUsePointsFa = listOf(
+        "در شیرخواران دارای نفخ، شیشه‌شیر آنتی‌کولیک دارای دریچه هوا و بدنه پلی‌پروپیلن بدون BPA انتخاب کنید و حین شیردهی سرشیشه را پر از شیر نگه دارید.",
+        "در نوزادان شیرمادرخوار، شروع پستانک بهتر است پس از تثبیت کامل شیردهی (حدود ۳ تا ۴ هفتگی) انجام شود.",
+        "اسباب‌بازی‌های دهانی، دندان‌گیر و سطح میز کودک را با شوینده پایه گیاهی بدون عطر بشویید و کاملاً آبکشی کنید.",
+        "گوش‌پاک‌کن ایمن کودک (دارای برجستگی مانع) نیز صرفاً برای تمیز کردن لاله بیرونی گوش و ناف است و هرگز نباید وارد مجرای گوش شود.",
+      ),
+      cautionPointsFa = listOf(
+        "گرم‌کردن شیشه‌شیر پلاستیکی در مایکروویو می‌تواند نقاط داغ ایجاد کند؛ از آب گرم یا گرم‌کن استاندارد استفاده کنید و پیش از هر مصرف سلامت سیلیکون را با کشش ملایم بسنجید.",
+      ),
+      sourceLabelFa = "AAP Safe Infant Feeding • CDC",
+    ),
   )
 
 private data class DailyHygieneChecklistItem(
@@ -733,7 +828,10 @@ fun SupplementsHygieneScreen(
                 val topicIcon =
                   when (topic) {
                     HygieneTopicFilter.ALL -> Icons.Rounded.Apps
+                    HygieneTopicFilter.SUN_ECZEMA -> Icons.Rounded.WbSunny
+                    HygieneTopicFilter.ANTI_LICE -> Icons.Rounded.HealthAndSafety
                     HygieneTopicFilter.ORAL -> Icons.Rounded.SentimentSatisfiedAlt
+                    HygieneTopicFilter.FEEDING_GEAR -> Icons.Rounded.ChildCare
                     HygieneTopicFilter.SKIN_BATH -> Icons.Rounded.Bathtub
                     HygieneTopicFilter.DIAPER -> Icons.Rounded.BabyChangingStation
                     HygieneTopicFilter.EAR_NOSE -> Icons.Rounded.Hearing

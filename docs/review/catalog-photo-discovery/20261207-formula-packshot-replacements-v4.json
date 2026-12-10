@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_replacement_candidates",
+  "baseCommit": "04ad4c4d527e69459319fd4329fdb38bc013275d",
+  "baseline": {
+    "archive": "MANO-250-triaged-v4-review.zip",
+    "sha256": "5e0fa66fccc1f545eb569f319f4677e60ca2f97f623af81d34644fcb3f212d2b",
+    "count": 250,
+    "candidateReviewOnly": 217,
+    "held": 33
+  },
+  "rows": [
+    {
+      "productKey": "base:bebelac-1",
+      "scope": "Bebelac 1 400 g",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-۱-میلوپا-مناسب-از-بدو-تولد/",
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-1-bebelac-1-milk-powder/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "base:bebelac-2",
+      "scope": "Bebelac 2 400 g; not 200 g mini",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-ببلاک-۲-میلوپا-از-۶-تا-۱۲-ماهگی-۴/",
+        "https://rx1.ir/product/شیر-خشک-ببلاک2-400-گرمی/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:truvital-1-400",
+      "scope": "Truevital 1 400 g",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-تروویتال-1-truevital-1-milk-powder/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:truvital-2-400",
+      "scope": "Truevital 2 400 g",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-تروویتال-۲-مناسب-۶-ماه-به-بعد-۴۰/",
+        "https://khayyampharmacy.com/product/شیر-خشک-تروویتال-۲-مناسب-شیرخواران-۶-ما/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:truvital-3-400",
+      "scope": "Truevital 3 400 g",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-تروویتال-۳-از-۱۲-ماهگی-به-بعد-۴۰/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:biomil-ar-400",
+      "scope": "Biomil AR 400 g; not LF or ordinary",
+      "pages": [
+        "https://khayyampharmacy.com/product/شیر-خشک-بیومیل-ای-آر-فاسکا-۴۰۰-گرم/",
+        "https://daroohome.com/p/شیر-خشک-بیومیل-ای-آر-فاسکا/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:biomil-lf-400",
+      "scope": "Biomil LF 400 g; not AR or soy",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-بیومیل-ال-اف-biomil-lf-milk-powder/"
+      ],
+      "identityCheck": "Iranian market front pack, exact stage, size and formula; compare with held source. Reject visible retailer marks. Do not infer infant feeding recommendation.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "completedAcquisition": {
+    "artifactId": 16009116771,
+    "runId": 47700633268,
+    "attempted": 7,
+    "acquired": 5,
+    "replaced": 5,
+    "notAcquired": 2,
+    "reviewArchive": "MANO-250-triaged-v5-review.zip",
+    "sha256": "d84c2eeec537b02d4ef323a608be9c929fb991efb6d7bc9ca4d17da35a3430e6",
+    "bytes": 10133623,
+    "imageBytes": 8589318,
+    "count": 250,
+    "candidateReviewOnly": 222,
+    "held": 28,
+    "replacements": [
+      {
+        "key": "base:bebelac-1",
+        "sha256": "b8aa27fd6b764beb2e9ac9fcd5b56bd79cfa4a0fed7a32c6cd846327a9682232",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "base:bebelac-2",
+        "sha256": "1ae04e8ed730addeb84fe879e099e836165e41c9211193fc9b1a3c6b96ecf0c4",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:truvital-2-400",
+        "sha256": "83b096b444a3edc79ef5e810dacccdfb961a92b1779f8ee73002747d41460889",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:truvital-3-400",
+        "sha256": "54e400c23da9c399c257d35d93ef5f23eb1de15562ce95fbf2d0c4e873d448aa",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:biomil-ar-400",
+        "sha256": "ba8e36d7ac720de10fdc63c47bc58bbd8c08159918d2a2450a030bea5782198a",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      }
+    ],
+    "notAcquiredKeys": [
+      "family:truvital-1-400",
+      "family:biomil-lf-400"
+    ],
+    "limitations": "Independent front-pack review only. 400 g is source-page description, full label and reuse permission pending. Old bytes preserved as evidence, no runtime import or final approval."
+  }
+}

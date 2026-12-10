@@ -13,12 +13,12 @@ export default defineConfig(({ mode }) => {
     enforce: 'pre',
     resolveId(source, importer) {
       const review = loadEnv(mode, process.cwd(), 'VITE_').VITE_MANO_CATALOG_REVIEW === 'true';
-      if (!review && importer?.endsWith('/src/components/ApprovedPackagePhoto.tsx') && source === './reviewPhotoAssets.ts') {
+      if (!review && (importer?.endsWith('/src/components/ApprovedPackagePhoto.tsx') || importer?.endsWith('/src/components/PreservedPackshotEvidence.tsx')) && source === './reviewPhotoAssets.ts') {
         return '\0mano-empty-review-photo-assets';
       }
     },
     load(id) {
-      if (id === '\0mano-empty-review-photo-assets') return 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {};';
+      if (id === '\0mano-empty-review-photo-assets') return 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
     },
   }, react(), tailwindcss()],
   build: {

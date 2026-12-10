@@ -85,9 +85,57 @@ data class G6pdCabinetFlag(
   val bodyFa: String,
 )
 
+enum class G6pdAuditSeverity {
+  CRITICAL,
+  CAUTION,
+  UNKNOWN,
+  INFO,
+  STANDARD,
+}
+
+data class G6pdSavedMedicationAuditItem(
+  val id: String,
+  val medicationLabelFa: String,
+  val sourceLabelFa: String,
+  val tier: G6pdShieldRiskTier,
+  val severity: G6pdAuditSeverity,
+  val badgeFa: String,
+  val guidanceFa: String,
+)
+
 object G6pdActiveShieldEngine {
   private const val PREFS_NAME = "mano_g6pd_shield_prefs"
   private const val PREFS_KEY = "mano_g6pd_shield_enabled_v1"
+
+  private val PROFILE_G6PD_KEYWORDS = listOf(
+    "فاویسم",
+    "فاویزم",
+    "g6pd",
+    "g-6-pd",
+    "favism",
+    "باقلا",
+    "گلوکز ۶ فسفات",
+    "گلوکز 6 فسفات",
+  )
+
+  private val IGNORED_MED_TOKENS = setOf(
+    "",
+    "-",
+    "—",
+    "ندارد",
+    "نداریم",
+    "خیر",
+    "هیچ",
+    "هیچکدام",
+    "هیچ‌کدام",
+    "ثبت نشده",
+    "ثبت‌نشده",
+    "نامشخص",
+    "none",
+    "no",
+    "n/a",
+    "na",
+  )
 
   val QUICK_CHIPS_FA = listOf(
     "باقلا",
@@ -413,6 +461,113 @@ object G6pdActiveShieldEngine {
       }
     }
     return flags
+  }
+
+  fun detectProfileG6pdHint(allergiesFa: String?, currentMedsFa: String?): Boolean {
+    val combined = normalize("${allergiesFa.orEmpty()} ${currentMedsFa.orEmpty()}")
+    if (combined.isBlank()) return false
+    return PROFILE_G6PD_KEYWORDS.any { kw -> combined.contains(normalize(kw)) }
+  }
+
+  fun auditSavedMedications(
+    cabinetItems: List<HomeCabinetItem>,
+    treatmentPlanMedNamesFa: List<String>,
+    currentMedsFa: String?,
+  ): List<G6pdSavedMedicationAuditItem> {
+    val seen = linkedSetOf<String>()
+    val results = mutableListOf<G6pdSavedMedicationAuditItem>()
+
+    fun addCandidate(
+      id: String,
+      labelFa: String,
+      sourceLabelFa: String,
+      isColdCombo: Boolean = false,
+    ) {
+      val clean = labelFa.trim()
+      val norm = normalize(clean)
+      if (norm.isBlank() || norm in IGNORED_MED_TOKENS || !seen.add(norm)) return
+
+      val lookup = evaluateQuery(clean)
+      if (lookup.matchedEntry != null) {
+        val severity = when (lookup.tier) {
+          G6pdShieldRiskTier.HIGH_AVOID, G6pdShieldRiskTier.HOUSEHOLD_TRIGGER_AVOID -> G6pdAuditSeverity.CRITICAL
+          G6pdShieldRiskTier.CAUTION_REGIMEN_DEPENDENT -> G6pdAuditSeverity.CAUTION
+          G6pdShieldRiskTier.CPIC_LOW_TO_NO_REVIEW -> G6pdAuditSeverity.INFO
+          G6pdShieldRiskTier.STANDARD_ANTIPYRETIC_USUAL_DOSE -> G6pdAuditSeverity.STANDARD
+          G6pdShieldRiskTier.UNKNOWN_REQUIRE_REVIEW -> G6pdAuditSeverity.UNKNOWN
+        }
+        results.add(
+          G6pdSavedMedicationAuditItem(
+            id = id,
+            medicationLabelFa = clean,
+            sourceLabelFa = sourceLabelFa,
+            tier = lookup.tier,
+            severity = severity,
+            badgeFa = lookup.badgeFa,
+            guidanceFa = lookup.guidanceFa,
+          ),
+        )
+        return
+      }
+
+      if (isColdCombo) {
+        results.add(
+          G6pdSavedMedicationAuditItem(
+            id = id,
+            medicationLabelFa = clean,
+            sourceLabelFa = sourceLabelFa,
+            tier = G6pdShieldRiskTier.CAUTION_REGIMEN_DEPENDENT,
+            severity = G6pdAuditSeverity.CAUTION,
+            badgeFa = "شربت ترکیبی — بررسی برچسب",
+            guidanceFa = "شربت‌های ترکیبی سرماخوردگی چند ماده مؤثره دارند؛ در کودک مبتلا به فاویسم پیش از مصرف، تمام اجزا را با داروساز بررسی کنید.",
+          ),
+        )
+        return
+      }
+
+      results.add(
+        G6pdSavedMedicationAuditItem(
+          id = id,
+          medicationLabelFa = clean,
+          sourceLabelFa = sourceLabelFa,
+          tier = G6pdShieldRiskTier.UNKNOWN_REQUIRE_REVIEW,
+          severity = G6pdAuditSeverity.UNKNOWN,
+          badgeFa = "نامشخص — تأیید داروساز",
+          guidanceFa = lookup.guidanceFa,
+        ),
+      )
+    }
+
+    cabinetItems.forEach { item ->
+      addCandidate(
+        id = "cab_${item.id}",
+        labelFa = item.productNameFa,
+        sourceLabelFa = "کمد داروی خانگی",
+        isColdCombo = item.ingredientGroup == CabinetIngredientGroup.COLD_COMBINATION,
+      )
+    }
+
+    treatmentPlanMedNamesFa.forEachIndexed { idx, name ->
+      addCandidate(
+        id = "plan_$idx",
+        labelFa = name,
+        sourceLabelFa = "برنامه درمانی",
+      )
+    }
+
+    currentMedsFa.orEmpty()
+      .split(Regex("[،,;؛/+\\n]+"))
+      .map { it.trim() }
+      .filter { it.isNotEmpty() }
+      .forEachIndexed { idx, token ->
+        addCandidate(
+          id = "profile_$idx",
+          labelFa = token,
+          sourceLabelFa = "پرونده کودک",
+        )
+      }
+
+    return results.sortedBy { it.severity.ordinal }
   }
 
   fun isEnabled(context: Context): Boolean {

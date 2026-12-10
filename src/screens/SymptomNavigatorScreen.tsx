@@ -200,7 +200,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
           <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] font-bold underline">اصلاح سن در پرونده کودک</button>
         </SeverityAlert>
       ) : null}
-      <section className="mano-card p-5">
+      <section className="mano-editorial-open py-2">
         <h2 className="font-display-fa mb-3 text-sm font-extrabold text-[var(--mano-primary)]">
           ۱. علامت اصلی کودک را انتخاب کنید
         </h2>
@@ -273,7 +273,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
 
       {/* Step 2: Child Age Band, Temperature & Red Flags */}
       <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="mano-card space-y-4 p-5 lg:col-span-6">
+        <div className="mano-band-warm space-y-4 p-5 lg:col-span-6">
           <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
             ۲. سن کودک و بررسی نشانه‌های خطر
           </h2>
@@ -404,7 +404,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                     href="tel:115"
                     className="mano-btn-danger text-xs"
                   >
-                    <PhoneCall className="h-4 w-4" />
+                    <PhoneCall className="h-4 w-4 shrink-0" />
                     <span>تماس فوری با اورژانس ۱۱۵</span>
                   </a>
                 </div>
@@ -412,7 +412,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
             </SeverityAlert>
 
             {evaluation.canShowSelfCare ? (
-              <section className="mano-card p-5 space-y-3">
+              <section className="mano-focal-anchor p-5 space-y-3">
                 <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                   موارد نیازمند مراجعه و پیگیری پزشکی
                 </h3>
@@ -425,7 +425,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                 {flow.avoidActionsFa.length > 0 ? (
                   <div className="rounded-2xl border border-[var(--mano-gold-border)]/60 bg-[var(--mano-gold-soft)] p-3 text-xs leading-6 text-[var(--mano-gold-ink)]">
                     <div className="font-bold flex items-center gap-1.5">
-                      <AlertOctagon className="h-4 w-4" />
+                      <AlertOctagon className="h-4 w-4 shrink-0" />
                       <span>موارد پرهیز:</span>
                     </div>
                     <ul className="mt-1 list-disc pr-5">
@@ -443,7 +443,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                       onClick={() => navigate({ name: 'fever-dose' })}
                       className="mano-btn-primary text-xs"
                     >
-                      <Calculator className="h-4 w-4" />
+                      <Calculator className="h-4 w-4 shrink-0" />
                       <span>محاسبه دوز ایمن تب‌بر</span>
                     </button>
                   ) : null}
@@ -483,7 +483,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                             onClick={() => navigate({ name: 'medicine-detail', slug: med.slug })}
                             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-primary-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-primary)] hover:border-[var(--mano-primary)] dark:border-[var(--mano-border)]"
                           >
-                            <Pill className="h-3.5 w-3.5" />
+                            <Pill className="h-4 w-4 shrink-0" />
                             <span>{med.nameFa}</span>
                           </button>
                         );
@@ -500,7 +500,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
 
             {/* AI Safety Checklist Add-on (disabled during immediate emergency bypass) */}
             {canUseAi ? (
-              <section className="mano-card p-5 space-y-3">
+              <section className="mano-band-sage p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
@@ -518,7 +518,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                       onClick={handleRequestChecklist}
                       className="mano-btn-primary text-xs disabled:opacity-60"
                     >
-                      {aiLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+                      {aiLoading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Sparkles className="h-4 w-4 shrink-0" />}
                       <span>توضیح چک‌لیست ایمنی</span>
                     </button>
                     {aiLoading ? (
@@ -527,7 +527,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                         onClick={handleCancelChecklist}
                         className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3 text-xs font-bold text-[var(--mano-danger)]"
                       >
-                        <XCircle className="h-4 w-4" />
+                        <XCircle className="h-4 w-4 shrink-0" />
                         <span>لغو</span>
                       </button>
                     ) : null}

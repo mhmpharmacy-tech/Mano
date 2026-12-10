@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "entries": [
+    {
+      "productKey": "family:fefol-kids-immunity-120",
+      "file": "fefol-kids-immunity-120.webp",
+      "artifactId": 15922585445,
+      "archiveSha256": "1a34e570a2c45c0be442fdd5a3924ce1b4ec0eb4f6647df38666cfe24a1e075d",
+      "sha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",
+      "width": 1090,
+      "height": 1438,
+      "sourceImageUrl": "https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp",
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "limitation": "Manufacturer rendered packaging; formula and physical label unverified."
+    },
+    {
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "file": "dayonix-irofix-syrup-150.jpg",
+      "artifactId": 15918590709,
+      "archiveSha256": "30f352d4838261d4a6b180bcbf121f3356709400a3f84e1988dbd3689aacd54f",
+      "sha256": "db5fd9cff86cbbbeca33a548919a94d09fbf4ccd638f433d339ffdec1226f1f0",
+      "width": 720,
+      "height": 720,
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01KXWHW3XQ1Y0WMWSBWTTYA5T4/variants/product_main",
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "limitation": "Front shows Phoenix Irofix; exact manufacturer, concentration and age directions unverified."
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-tonic-200",
+      "file": "vitane-vitaglobin-tonic-200.jpg",
+      "artifactId": 15918590709,
+      "archiveSha256": "30f352d4838261d4a6b180bcbf121f3356709400a3f84e1988dbd3689aacd54f",
+      "sha256": "b19e2d270a5ce45d890367d32f91eab865c5011d75df346bc6b7f946fcc9e938",
+      "width": 720,
+      "height": 720,
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01KXWN2SBAFPVFG20GNG5S9MSJ/variants/product_main",
+      "reusePermission": "owner_attested",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "limitation": "Origin conflict and quantitative formula unverified."
+    }
+  ]
+}

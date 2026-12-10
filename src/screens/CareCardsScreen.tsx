@@ -215,10 +215,10 @@ const LegacyCareCardsScreen: React.FC = () => {
           {/* Card Builder */}
           <form
             onSubmit={handleGenerateCard}
-            className="mano-card no-print space-y-4 p-5"
+            className="mano-band-sage no-print space-y-4 p-5"
           >
             <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-info)]">
-              <QrCode className="h-5 w-5" />
+              <QrCode className="h-5 w-5 shrink-0" />
               <span>ساخت کارت مراقبت خودکار از پرونده فعلی</span>
             </div>
 
@@ -278,7 +278,7 @@ const LegacyCareCardsScreen: React.FC = () => {
               type="submit"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4 shrink-0" />
               <span>ساخت و ذخیره کارت</span>
             </button>
           </form>
@@ -289,14 +289,14 @@ const LegacyCareCardsScreen: React.FC = () => {
           {/* Saved Cards */}
           <section className="space-y-4">
             {careCards.length === 0 ? (
-              <div className="mano-card p-8 text-center text-xs text-[var(--mano-muted)]">
+              <div className="mano-editorial-open p-8 text-center text-xs text-[var(--mano-muted)]">
                 هنوز کارتی ساخته نشده است. با دکمه «ساخت و ذخیره کارت» اولین کارت خلاصه مراقبت را بسازید.
               </div>
             ) : (
               careCards.map((card) => (
                 <article
                   key={card.id}
-                  className="mano-card space-y-3 p-5"
+                  className="mano-focal-anchor space-y-3 p-5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--mano-border)] pb-3">
                     <div>
@@ -315,7 +315,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                         onClick={() => handleCopy(card)}
                         className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)]"
                       >
-                        <Copy className="h-3.5 w-3.5" />
+                        <Copy className="h-4 w-4 shrink-0" />
                         <span>کپی</span>
                       </button>
                       <button
@@ -324,7 +324,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                         onClick={() => handlePrintCard(card)}
                         className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-info)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)] hover:bg-[var(--mano-info-soft-hover)]"
                       >
-                        <Printer className="h-3.5 w-3.5" />
+                        <Printer className="h-4 w-4 shrink-0" />
                         <span>چاپ / PDF</span>
                       </button>
                       <button
@@ -333,7 +333,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                         aria-label="حذف کارت"
                         className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-danger-border)] text-[var(--mano-danger)]"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4 shrink-0" />
                       </button>
                     </div>
                   </div>
@@ -355,10 +355,10 @@ const LegacyCareCardsScreen: React.FC = () => {
           {/* Persistent Care Follow-Up History */}
           <section
             data-testid="care-followup-history"
-            className="mano-card no-print space-y-3 p-5"
+            className="mano-band-warm no-print space-y-3 p-5"
           >
             <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
-              <History className="h-4 w-4 text-[var(--mano-primary)]" />
+              <History className="h-5 w-5 shrink-0 text-[var(--mano-primary)]" />
               <span>تاریخچه پیگیری‌های منزل ({savedCareFollowUps.length})</span>
             </div>
 
@@ -383,7 +383,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                       </div>
                       {rec.sentToPharmacistQueue ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mano-plum-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-plum)]">
-                          <CheckCircle2 className="h-3 w-3" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0" />
                           <span>ارسال‌شده به صف داروساز</span>
                         </span>
                       ) : null}
@@ -412,7 +412,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                         }
                         className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
                       >
-                        <Printer className="h-3.5 w-3.5" />
+                        <Printer className="h-4 w-4 shrink-0" />
                         <span>چاپ / PDF</span>
                       </button>
                       <button
@@ -421,7 +421,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                         aria-label="حذف سابقه پیگیری"
                         className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-danger-border)] text-[var(--mano-danger)]"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4 shrink-0" />
                       </button>
                     </div>
                   </article>

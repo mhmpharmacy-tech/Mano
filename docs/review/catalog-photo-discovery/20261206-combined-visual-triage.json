@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "mode": "initial_visual_triage_unapproved",
+  "reviewedOn": "2026-12-06",
+  "archives": [
+    {
+      "id": 15982013319,
+      "runId": 47637213575,
+      "sha256": "a1ed9ecfd913fb5004247d5ec9804b091b77a2d266276bbb1feb3d6055aa990e",
+      "attempted": 81,
+      "acquired": 70
+    },
+    {
+      "id": 15982955094,
+      "runId": 47637521927,
+      "sha256": "11e654c9d23d24befa3e92a7defa886d447327ad9327c8bdb8e17a26b12a8567",
+      "attempted": 49,
+      "acquired": 45
+    }
+  ],
+  "combinedReviewPackage": {
+    "filename": "MANO-115-image-library-review.zip",
+    "sha256": "891251120f2f259c7208e4eb16f00bc8f68a82a0414b33fcf71fb227fe972e0d",
+    "bytes": 16914423,
+    "location": "local_review_package_not_committed",
+    "originals": 115,
+    "displayDerivatives": 103
+  },
+  "counts": {
+    "attempted": 130,
+    "filesAcquired": 115,
+    "uniqueOriginalDigests": 115,
+    "packshotCandidate": 103,
+    "hold": 10,
+    "excludeDisplay": 2,
+    "failed": 15,
+    "photoApproved": 0
+  },
+  "rule": "For the pinned original archives only: successful rows not listed as hold/exclude are preliminary package-visible candidates, never approved photos. Contact-sheet review performed on all 115 originals. Exact Iranian identity, full label and reuse rights remain unverified. Do not copy acquisition images into public runtime automatically.",
+  "hold": {
+    "base:biogaia-drops": "Foreign-looking English presentation; exact Iranian market carton not established.",
+    "base:pediabest-sleep": "Pack visible in retailer-branded promotional card; seek clean authorized original.",
+    "family:alhavi-zitokid-15": "Pack occupies small fraction of image; label cannot be read in overview.",
+    "family:behestan-prospan-cherry-100": "Prospan brand visible; cherry variant and local distributor not established.",
+    "family:cerelac-multigrain-fruit": "Exact cereal and fruit variant needs higher-detail front check.",
+    "family:dentikid-barij": "Very small product in frame; exact variant/label unreadable in overview.",
+    "family:farabiotic-atoflor-drops-5": "Promotional card with NEW badge; seek clean source.",
+    "family:farabiotic-sabular-sachet-10": "Wide image with small product panel; exact pack identity needs better detail.",
+    "family:pediabest-cough": "Product photographed on staged pedestal; clean source preferred.",
+    "family:rhinop-spray-065": "Narrow carton view; exact reported concentration and volume need detailed check."
+  },
+  "excludeDisplay": {
+    "family:farabiotic-ramnoflor-sachet-10": "Promotional banner with person; not isolated product photo.",
+    "family:ivoramy-kids-ahura": "Store placeholder explicitly stating product has no image."
+  },
+  "flags": {
+    "photoApproved": false,
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "runtimeImported": false
+  }
+}

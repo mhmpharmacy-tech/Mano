@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "stage": "V115",
+  "sourceArtifact": 16144251879,
+  "sourcePR": 258,
+  "attempted": 50,
+  "received": 37,
+  "visualMatch": 1,
+  "watermark": 23,
+  "printedHumanPhoto": 10,
+  "packLegibility": 3,
+  "noNewCandidate": 13,
+  "archive": "MANO-V115-batch01-accepted.zip",
+  "archiveSha256": "e41427453004e22b2c2b079cfb56596120ee6c8264c30355afc917e7d9fccb9d",
+  "acceptedKey": "base:vitaviva-melatonight",
+  "imageSha256": "5625dddb0d9d2f05f93b1cfdb16c1faada89a1a545099e33d4d09e89e639162a",
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "productionDisplayAllowed": false,
+  "runtimeImported": false,
+  "scope": "Visual review only; archive not staged; 49 first-batch cards remain."
+}

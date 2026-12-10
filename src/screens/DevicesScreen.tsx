@@ -26,10 +26,10 @@ export const DevicesScreen: React.FC = () => {
       />
 
       {/* Intro Banner */}
-      <section className="mano-card grid grid-cols-1 items-center gap-5 p-5 md:grid-cols-3">
+      <section className="mano-band-sage grid grid-cols-1 items-center gap-5 p-5 md:grid-cols-3">
         <div className="space-y-2.5 md:col-span-2">
           <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-info)]">
-            <Cpu className="h-5 w-5" />
+            <Cpu className="h-5 w-5 shrink-0" />
             <span>انتخاب وسیله درست، نیمی از ایمنی درمان خانگی است</span>
           </h2>
           <p className="text-xs leading-6 text-[var(--mano-muted)]">
@@ -44,7 +44,7 @@ export const DevicesScreen: React.FC = () => {
       </section>
 
       {/* Device Guides Selector & Active Card */}
-      <section className="mano-card space-y-4 p-5">
+      <section className="mano-focal-anchor space-y-4 p-5">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="انتخاب وسیله مراقبتی">
           {DEVICE_GUIDES.map((guide, idx) => (
             <button
@@ -79,7 +79,7 @@ export const DevicesScreen: React.FC = () => {
 
           <div className="rounded-2xl border border-[var(--mano-primary-border)]/60 bg-[var(--mano-surface-soft)] p-4 dark:border-[var(--mano-border)]">
             <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-primary)]">
-              <CheckCircle2 className="h-4 w-4" />
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>چک‌لیست استفاده اصولی:</span>
             </h4>
             <ul className="mt-2 list-disc space-y-1.5 pr-5 text-xs leading-6">
@@ -92,7 +92,7 @@ export const DevicesScreen: React.FC = () => {
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div className="rounded-2xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3.5 text-xs leading-6 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
               <div className="flex items-center gap-1.5 font-extrabold">
-                <ShieldAlert className="h-4 w-4" />
+                <ShieldAlert className="h-4 w-4 shrink-0" />
                 <span>خطای رایج والدین:</span>
               </div>
               <p className="mt-1">{activeGuide.commonMistakeFa}</p>
@@ -100,7 +100,7 @@ export const DevicesScreen: React.FC = () => {
 
             <div className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3.5 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]">
               <div className="flex items-center gap-1.5 font-extrabold text-[var(--mano-info)]">
-                <Wrench className="h-4 w-4" />
+                <Wrench className="h-4 w-4 shrink-0" />
                 <span>نگهداری و نظافت:</span>
               </div>
               <p className="mt-1">{activeGuide.cleaningStorageFa}</p>
@@ -114,7 +114,7 @@ export const DevicesScreen: React.FC = () => {
               onClick={() => navigate({ name: 'topic-detail', slug: activeGuide.relatedArticleSlug })}
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
             >
-              <BookOpen className="h-4 w-4" />
+              <BookOpen className="h-4 w-4 shrink-0" />
               <span>مطالعه مقاله مرتبط</span>
             </button>
           </div>

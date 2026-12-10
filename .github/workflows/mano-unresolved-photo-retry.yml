@@ -1,0 +1,31 @@
+name: MANO retry unresolved catalog photo sources
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/retry-unresolved-catalog-image-links.py'
+      - '.github/workflows/mano-unresolved-photo-retry.yml'
+permissions:
+  contents: read
+jobs:
+  retry:
+    if: github.head_ref == 'feature/complete-catalog-photo-library-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        offset: [0,80]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/photo-review/build-complete-image-queue.py --out "$RUNNER_TEMP/queue.json"
+      - run: python3 scripts/photo-review/retry-unresolved-catalog-image-links.py "$RUNNER_TEMP/queue.json" "$RUNNER_TEMP/retry.json" ${{ matrix.offset }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unresolved-catalog-photo-retry-${{ matrix.offset }}
+          path: ${{ runner.temp }}/retry.json
+          retention-days: 7
+          if-no-files-found: error

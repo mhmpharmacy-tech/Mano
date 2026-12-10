@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "mode": "targeted_unverified_image_sources",
+  "reviewedOn": "2026-12-06",
+  "scope": "Food and formula only; no medication or shared UI changes",
+  "rows": [
+    {
+      "productKey": "base:biomil-2",
+      "scope": "missing_source",
+      "pages": [
+        "https://payadaroo.com/product/شیر-خشک-بیومیل-2-قوطی-400-گرمی/"
+      ],
+      "identityCheck": "Biomil 2 regular 400 g, not Plus 2",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:aptamil-pepti-2",
+      "scope": "missing_source",
+      "pages": [
+        "https://daroomaroo.com/product/شیر-خشک-آپتامیل-پپتی-2-aptamil-pepti-2-milk-powder/"
+      ],
+      "identityCheck": "Pepti 2, not standard Aptamil 2 or Pepti Junior; package size must be confirmed",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:cerelac-nutribiscuit",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/nutribiscuit"
+      ],
+      "identityCheck": "Manufacturer describes 80 g and over one year; exact packaging and ingredient label to be checked",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:tru-vital-rice-milk",
+      "scope": "missing_source",
+      "pages": [
+        "https://sabads.com/product/غذای-مکمل-تروویتال-سرآل-با-طعم-برنج-به-همراه-شیر/"
+      ],
+      "identityCheck": "Rice with milk, not wheat; exact net weight and label pending",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/nan-ar"
+      ],
+      "identityCheck": "Iranian manufacturer 370 g reference; do not substitute foreign market pack",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:nan-comfort",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/nan-comfort"
+      ],
+      "identityCheck": "Comfort variant; exact local package weight and formulation must be verified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:nan-ha-2",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.nestle.ir/fa/brands/nan-ha2"
+      ],
+      "identityCheck": "HA stage 2; do not equate to therapeutic extensively hydrolyzed formula without clinical review",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "reviewNotes": [
+    "Do not merge Biomil 2 and Biomil Plus 2.",
+    "Do not use Aptamil Pepti Junior or regular Aptamil 2 as substitute for Pepti 2.",
+    "Nutribiscuit manufacturer page reports 80 g and over one year; product label and allergen declaration remain pending.",
+    "Manufacturer page images are candidates only; exact market identity, label, rights and batch status not approved."
+  ],
+  "limitations": "Seven exact-product source candidates; no image bytes acquired in this commit."
+}

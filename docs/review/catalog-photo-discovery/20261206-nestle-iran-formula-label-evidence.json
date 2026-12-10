@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "mode": "manufacturer_evidence_pending_label_review",
+  "reviewedOn": "2026-12-06",
+  "rows": [
+    {
+      "key": "family:nan-ar-iran-370",
+      "source": "https://www.nestle.ir/fa/brands/nan-ar",
+      "weightG": 370,
+      "manufacturer": "Nestlé Iran",
+      "category": "special medical purpose formula for regurgitation",
+      "contains": [
+        "milk",
+        "soy",
+        "lactose",
+        "starch"
+      ],
+      "afterOpeningDays": 21,
+      "storage": "cool dry place; close lid after use; observe expiry",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:nan-comfort",
+      "source": "https://www.nestle.ir/fa/brands/nan-comfort",
+      "weightG": 400,
+      "manufacturer": "Nestlé Iran",
+      "category": "special medical purpose formula for digestive discomfort",
+      "contains": [
+        "milk",
+        "soy",
+        "lactose"
+      ],
+      "afterOpeningDays": 21,
+      "storage": "cool dry place; close lid after use; observe expiry",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:nan-ha-2",
+      "source": "https://www.nestle.ir/fa/brands/nan-ha2",
+      "weightG": 400,
+      "manufacturer": "Nestlé Switzerland",
+      "afterOpeningDays": 21,
+      "storage": "cool dry place; close lid after use; observe expiry",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "limitations": "Manufacturer website evidence, not current batch label verification. No equivalence to AL110 or Expertpro LF inferred. No preparation temperature or autonomous selection instructions published."
+}

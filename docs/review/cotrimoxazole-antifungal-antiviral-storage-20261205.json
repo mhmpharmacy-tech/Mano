@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "catalogBase": "e00473520bfb9069b084f64bb994ca1890f6909c",
+  "comparators": [
+    {
+      "active": "sulfamethoxazole + trimethoprim",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=777da85a-a776-4681-976d-326ec421cfc9",
+      "market": "US",
+      "strengthMgPer5Ml": "200/40",
+      "storageMinC": 20,
+      "storageMaxC": 25,
+      "localApplicability": false
+    },
+    {
+      "active": "nystatin",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b25cbae5-eaf5-4501-b013-02c778ca4a4e",
+      "market": "US",
+      "form": "ready-to-use suspension",
+      "strengthIUPerMl": 100000,
+      "storageMinC": 20,
+      "storageMaxC": 25,
+      "avoidFreezing": true,
+      "localApplicability": false
+    },
+    {
+      "active": "fluconazole",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bf588f7e-89de-4b4e-8d33-c1ff2be1b34e",
+      "market": "US",
+      "form": "powder for suspension",
+      "dryMinC": 20,
+      "dryMaxC": 25,
+      "afterMinC": 5,
+      "afterMaxC": 25,
+      "avoidFreezing": true,
+      "discardDays": 14,
+      "localApplicability": false
+    },
+    {
+      "active": "fluconazole",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a3ba181-5baa-5942-e063-6294a90a82b2",
+      "market": "US",
+      "form": "powder for suspension",
+      "afterMinC": 5,
+      "afterMaxC": 30,
+      "discardDays": 14,
+      "localApplicability": false
+    },
+    {
+      "active": "acyclovir",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8208711c-18ba-4615-b932-3c0bb7e6efae",
+      "market": "US",
+      "form": "oral suspension",
+      "strengthMgPer5Ml": 200,
+      "storageMinC": 15,
+      "storageMaxC": 25,
+      "localApplicability": false
+    }
+  ],
+  "existingReview": [
+    {
+      "key": "family:nystatin-kimazi",
+      "source": "https://kimiakalarazi.com/nistatin/",
+      "note": "Official manufacturer page confirms powder form and general storage below 30 C, away from light and freezing. Preparation-specific storage and discard period not stated. Already documented in main; no duplicate rule."
+    },
+    {
+      "key": "family:zoviramin-amin-120",
+      "source": "https://pillix.ir/medicine/med-g8ss",
+      "form": "powder for suspension",
+      "note": "Do not apply storage of ready-made US acyclovir suspension."
+    },
+    {
+      "key": "family:cloviraz-razan-120",
+      "source": "https://pillix.ir/medicine/med-qot1",
+      "form": "oral suspension",
+      "note": "Registry confirms formulation category and reported manufacturer Rojin; no local storage leaflet."
+    }
+  ],
+  "additionalCotrimoxazoleCandidates": [
+    {
+      "reportedAuthorizationHolder": "صنعتی کیمیدارو",
+      "source": "https://pillix.ir/medicine/med-xtql",
+      "active": "sulfamethoxazole + trimethoprim",
+      "reportedStrengthMgPer5Ml": "200/40",
+      "reportedVolumeMl": 100,
+      "reportedForm": "oral suspension",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "localStorage": null
+    },
+    {
+      "reportedAuthorizationHolder": "داروئی و بهداشتی لقمان",
+      "source": "https://pillix.ir/medicine/med-38lp",
+      "active": "sulfamethoxazole + trimethoprim",
+      "reportedStrengthMgPer5Ml": "200/40",
+      "reportedVolumeMl": 100,
+      "reportedForm": "oral suspension",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "localStorage": null
+    },
+    {
+      "reportedAuthorizationHolder": "نیک سامان دارو",
+      "source": "https://pillix.ir/medicine/med-3u26",
+      "active": "sulfamethoxazole + trimethoprim",
+      "reportedStrengthMgPer5Ml": "200/40",
+      "reportedVolumeMl": 100,
+      "reportedForm": "oral suspension",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "localStorage": null
+    }
+  ],
+  "unresolved": [
+    {
+      "brand": "Cotrixole",
+      "source": "https://daroomaroo.com/product/%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%DA%A9%D9%88%D8%AA%D8%B1%DB%8C%DA%A9%D8%B3%D9%88%D9%84-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-cotrixole-120ml-susp/",
+      "note": "Retail listing reports 120 mL versus 100 mL registry record med-zg6b; no strength on retail page. Do not count as confirmed additional SKU."
+    },
+    {
+      "active": "fluconazole",
+      "note": "No verified Iranian oral suspension presentation established in current search."
+    }
+  ],
+  "policy": "Review-only; do not infer local storage, first-opening expiry or reconstitution instructions from foreign comparator. No active catalog, approval or runtime modifications."
+}

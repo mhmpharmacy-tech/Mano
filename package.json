@@ -1,9 +1,9 @@
 {
   "name": "mano-kid-care-home-web",
-  "version": "1.0.0",
+  "version": "18.0.0",
   "private": true,
   "type": "module",
-  "description": "MANO Kid premium RTL Care Home for Google AI Studio Build",
+  "description": "MANO Kid — Pediatric Care & Medication Safety Companion",
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node scripts/start-web.mjs",

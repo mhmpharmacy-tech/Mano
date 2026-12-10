@@ -11,6 +11,9 @@ export type HygieneTopicId =
   | 'hyg_oral_teeth'
   | 'hyg_bath_skin'
   | 'hyg_diaper'
+  | 'hyg_sun_eczema_scalp'
+  | 'hyg_anti_lice'
+  | 'hyg_feeding_baby_gear'
   | 'hyg_nose_eye_ear'
   | 'hyg_hands_nails_bottles';
 
@@ -27,6 +30,9 @@ export type HygieneTopicIconKey =
   | 'oral'
   | 'bath'
   | 'diaper'
+  | 'sun_skin'
+  | 'anti_lice'
+  | 'feeding'
   | 'ear_nose'
   | 'sanitation';
 
@@ -53,11 +59,14 @@ export const HYGIENE_TOPIC_FILTERS: readonly TopicFilterOption<
   HygieneTopicIconKey
 >[] = [
   { id: 'all', labelFa: 'همه موارد بهداشت', iconKey: 'all' },
-  { id: 'hyg_oral_teeth', labelFa: 'دهان و دندان', iconKey: 'oral' },
-  { id: 'hyg_bath_skin', labelFa: 'حمام و بند ناف', iconKey: 'bath' },
+  { id: 'hyg_sun_eczema_scalp', labelFa: 'ضدآفتاب و اگزما', iconKey: 'sun_skin' },
+  { id: 'hyg_anti_lice', labelFa: 'ضدشپش ایمن', iconKey: 'anti_lice' },
+  { id: 'hyg_oral_teeth', labelFa: 'دهان و مسواک', iconKey: 'oral' },
+  { id: 'hyg_feeding_baby_gear', labelFa: 'شیشه‌شیر و پستانک', iconKey: 'feeding' },
+  { id: 'hyg_bath_skin', labelFa: 'حمام و مو', iconKey: 'bath' },
   { id: 'hyg_diaper', labelFa: 'بهداشت پوشک', iconKey: 'diaper' },
   { id: 'hyg_nose_eye_ear', labelFa: 'بینی، چشم و گوش', iconKey: 'ear_nose' },
-  { id: 'hyg_hands_nails_bottles', labelFa: 'دست، ناخن و شیشه', iconKey: 'sanitation' },
+  { id: 'hyg_hands_nails_bottles', labelFa: 'وسایل و شست‌وشو', iconKey: 'sanitation' },
 ];
 
 export interface SupplementTimingScheduleSlot {

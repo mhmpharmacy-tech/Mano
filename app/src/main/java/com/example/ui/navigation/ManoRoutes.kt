@@ -42,6 +42,9 @@ data object MyChildRoute
 data object TreatmentPlanRoute
 
 @Serializable
+data object ClinicalVisitSheetRoute
+
+@Serializable
 data class TopicsRoute(
   val categoryId: String? = null,
   val query: String = "",

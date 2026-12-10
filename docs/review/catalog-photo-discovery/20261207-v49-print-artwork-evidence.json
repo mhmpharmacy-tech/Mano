@@ -1,0 +1,73 @@
+{
+  "stage": "V49",
+  "sourcePage": "https://boroshor.ir/drug/amoxicillin-trihydrate/",
+  "sourceType": "secondary registry artwork mirror; official provenance claimed by source, not independently established",
+  "rows": [
+    {
+      "key": "family:amoxicillin-kowsar",
+      "memberKey": "family:amorax-dana",
+      "brand": "Amorax Dana",
+      "strength": "250 mg/5 mL",
+      "url": "https://boroshor.ir/assets/registry/38445.png",
+      "observation": "Low-resolution printed label, not a photograph; blue and white panel.",
+      "state": "artwork_reference_only",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "bytesAcquired": false,
+      "fullLabelLegibility": false
+    },
+    {
+      "key": "family:amorax-dana-125",
+      "memberKey": "family:amorax-dana-125",
+      "brand": "Amorax Dana",
+      "strength": "125 mg/5 mL",
+      "url": "https://boroshor.ir/assets/registry/38444.png",
+      "observation": "Low-resolution unfolded carton artwork, burgundy and light green; not assembled box.",
+      "state": "artwork_reference_only",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "bytesAcquired": false,
+      "fullLabelLegibility": false
+    },
+    {
+      "key": "family:faramox-bd-200",
+      "memberKey": "family:faramox-bd-200",
+      "brand": "Faramox BD Farabi",
+      "strength": "200 mg/5 mL",
+      "url": "https://boroshor.ir/assets/registry/24431.png",
+      "observation": "Low-resolution unfolded green and white carton artwork, no complete legible front.",
+      "state": "artwork_reference_only",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "bytesAcquired": false,
+      "fullLabelLegibility": false
+    },
+    {
+      "key": "family:amoxicillin-kowsar",
+      "memberKey": "family:afamox-afachemi",
+      "brand": "Afamox Afa Chemie",
+      "strength": "250 mg/5 mL",
+      "url": "https://boroshor.ir/assets/registry/12458.png",
+      "observation": "Alternative printed green and white panel; do not make a second representative image for same scientific group.",
+      "state": "artwork_reference_only",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "bytesAcquired": false,
+      "fullLabelLegibility": false
+    }
+  ],
+  "groups": 3,
+  "assetsObserved": 4,
+  "rejectedImageUrls": [
+    {
+      "key": "family:olantin-sina-5",
+      "url": "https://darunet.com/wp-content/uploads/2024/04/Sterile-Olantin-Sinadaro-eye-drops-5-ml-750x500.jpg",
+      "reason": "Human eye photograph, not product"
+    }
+  ],
+  "rule": "Registry artwork remains separate from pack photograph pipeline; do not relax minimum resolution or generic artwork rejection; no synthetic packaging until readable exact artwork is available."
+}

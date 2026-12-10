@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-05",
+  "catalogBase": "c77c4c28a1a18d21731727315afb21c728b5f68b",
+  "scope": "Medicine records whose reportedIdentity.form matches oral-liquid preparation powder or oral granules; not an exhaustive audit of every medicine, injectable, formula, or food. Historical 37-record snapshot remains unchanged.",
+  "counts": {
+    "catalog": 550,
+    "scopedRecords": 42,
+    "powderForOralLiquid": 38,
+    "oralGranules": 4,
+    "storageRows": 14,
+    "MANUFACTURER_PUBLISHED_PREPARATION_LIMIT_PHYSICAL_PACK_PENDING": 3,
+    "PROVISIONAL_OR_COMPARATOR_ONLY": 11,
+    "NO_EXACT_STORAGE_RECORD": 28,
+    "physicalIranPackVerified": 0
+  },
+  "sourceAttempts": [
+    {
+      "keys": [
+        "family:amoxil-jaber"
+      ],
+      "source": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/114",
+      "leaflet": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png",
+      "result": "Manufacturer product page opened; original leaflet image inaccessible through web retrieval. No exact post-preparation storage conclusion."
+    },
+    {
+      "keys": [
+        "family:coamoxiclav-jaber"
+      ],
+      "source": "https://pillix.ir/medicine/med-skpz",
+      "result": "Market identity only; no verified manufacturer storage leaflet."
+    },
+    {
+      "keys": [
+        "family:clavicillin-kowsar"
+      ],
+      "source": "https://pillix.ir/medicine/med-g30o",
+      "result": "Exact reported strength and volume; no local storage verified."
+    },
+    {
+      "keys": [
+        "family:amoxicillin-farabi"
+      ],
+      "source": "https://pillix.ir/medicine/med-mys7",
+      "result": "Market identity, not exact storage."
+    },
+    {
+      "keys": [
+        "family:zimexir-exir"
+      ],
+      "source": "https://pillix.ir/medicine/med-0lic",
+      "result": "Market identity; general azithromycin monograph not specific to this brand."
+    },
+    {
+      "keys": [
+        "family:actolukast-4-gran"
+      ],
+      "source": "https://pillix.ir/medicine/med-oude",
+      "result": "Identity of 30 sachets only; Loterix storage cannot transfer."
+    },
+    {
+      "keys": [
+        "family:loterix-kimazi-4-gran"
+      ],
+      "source": "https://kimiakalarazi.com/%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%85%D9%88%D9%86%D8%AA%D9%87-%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA-4-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+      "result": "Direct manufacturer page supplies dry storage and 15-minute limit from opening, including unmixed granules. No individual dose or age approval."
+    },
+    {
+      "keys": [
+        "family:amorax-dana"
+      ],
+      "source": "https://pillix.ir/medicine/med-xlhx",
+      "result": "Directory identifies strength/volume, not exact preparation storage. Alternate ID med-w8rl not proof of unique SKU."
+    },
+    {
+      "keys": [
+        "family:amoxicillin-loghman"
+      ],
+      "source": "https://pillix.ir/medicine/med-e87x",
+      "result": "Secondary registry identity only; no original leaflet or storage verified."
+    },
+    {
+      "keys": [
+        "family:afaxim-afachemi"
+      ],
+      "source": "https://pillix.ir/medicine/med-5auk",
+      "result": "Exact reported 100 mg/5 mL 50 mL identity; no product-specific storage instructions."
+    },
+    {
+      "keys": [
+        "family:cefixime-tehranchemie"
+      ],
+      "source": "https://pillix.ir/medicine/med-csf6",
+      "result": "Secondary registry identity only; no original storage leaflet."
+    },
+    {
+      "keys": [
+        "family:nystat-jaber"
+      ],
+      "source": "https://pillix.ir/medicine/med-yrlx",
+      "result": "Reported 100000 IU/mL dry powder; volume not stated in this source; no local storage instructions."
+    },
+    {
+      "keys": [
+        "family:zoviramin-amin-120"
+      ],
+      "source": "https://pillix.ir/medicine/med-g8ss",
+      "result": "Secondary registry reports powder and 120 mL; no exact temperature or shelf life."
+    }
+  ],
+  "items": [
+    {
+      "productKey": "family:amoxicillin-kowsar",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "250 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-oo0p"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxicillin-farabi",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "250 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-mys7"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxicillin-loghman",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "250 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-1qgb"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amorax-dana",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "250 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-xlhx"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:afamox-afachemi",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "250 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-69x5"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxil-jaber",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "250 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-i6sn"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cefixime-tehranchemie",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "100 mg/5 mL",
+      "reportedPack": "50 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-csf6"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:afaxim-afachemi",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "100 mg/5 mL",
+      "reportedPack": "50 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-5auk"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:loprax-exir",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "100 mg/5 mL",
+      "reportedPack": "50 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-29kk"
+      ],
+      "storageSources": [
+        "https://mozdocs.kiev.ua/likiview.php?id=46470",
+        "https://darunet.com/drugs/%D9%84%D9%88%D9%BE%D8%B1%D8%A7%DA%A9%D8%B3/"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cefixigen-behestan",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "100 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-wxp4"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clavicillin-kowsar",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "400 mg + 57 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-g30o"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clavonate-arad",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "400 mg + 57 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-f53m"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:coamoxiclav-jaber",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "400 mg + 57 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-skpz"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zimexir-exir",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "200 mg/5 mL",
+      "reportedPack": "30 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-0lic"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:azithromycin-toliddaru",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "200 mg/5 mL",
+      "reportedPack": "30 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-bvdj"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:azithromycin-farabi",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "200 mg/5 mL",
+      "reportedPack": "30 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-wjia"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:famotidine-shayegan",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "40 mg/5 mL",
+      "reportedPack": "50 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-eq9s"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:nystat-jaber",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "100000 IU/mL",
+      "reportedPack": null,
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-yrlx"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:nystatin-emad",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "100000 IU/mL",
+      "reportedPack": "12 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://www.daroosazi.com/drug-brands/nystatin-emad-100000u-ml-12ml-for-susp/"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amorax-dana-125",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "125 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-wk0f"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxicillin-tehranchemie-125",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "125 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-wu33"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:coamoxiclav-tehranchemie-125",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "125 mg + 31.25 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-hy2i"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxicillin-loghman-125",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "125 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-ejo8"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:coamoxiclav-shafa-125",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "125 mg + 31.25 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-1kf5"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:coamoxiclav-afachemi-125",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "125 mg + 31.25 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-nped"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:faramox-bd-200",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "200 mg/5 mL",
+      "reportedPack": "70 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-98oj"
+      ],
+      "storageSources": [
+        "https://www.yadbegir.com/new/?p=71747",
+        "https://pillix.ir/medicine/med-98oj"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:loterix-kimazi-4-gran",
+      "reportedForm": "گرانول خوراکی",
+      "reportedStrength": "4 mg",
+      "reportedPack": "14 ساشه",
+      "category": "oral_granule",
+      "evidenceStatus": "MANUFACTURER_PUBLISHED_PREPARATION_LIMIT_PHYSICAL_PACK_PENDING",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-2cw3"
+      ],
+      "storageSources": [
+        "https://kimiakalarazi.com/%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%85%D9%88%D9%86%D8%AA%D9%87-%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA-4-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+        "https://kimiakalarazi.com/en/loterix-oral-granules-4-mg/"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:actolukast-4-gran",
+      "reportedForm": "گرانول خوراکی",
+      "reportedStrength": "4 mg",
+      "reportedPack": "30 ساشه",
+      "category": "oral_granule",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-oude"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zoviramin-amin-120",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "200 mg/5 mL",
+      "reportedPack": "120 میلی‌لیتر؛ یک ساشه",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-g8ss"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:oseltamivir-mahhakim-60",
+      "reportedForm": "پودر تهیه محلول خوراکی",
+      "reportedStrength": "30 mg/5 mL",
+      "reportedPack": "60 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-yo77"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-dana-125",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "125 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-r99p"
+      ],
+      "storageSources": [
+        "https://pillix.ir/medicine/med-r99p"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-dana-250",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "250 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-8z3x"
+      ],
+      "storageSources": [
+        "https://pillix.ir/medicine/med-8z3x"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-jaber-125",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "125 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-jlpu"
+      ],
+      "storageSources": [
+        "https://pillix.ir/medicine/med-jlpu"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-jaber-250",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "250 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-0suo"
+      ],
+      "storageSources": [
+        "https://pillix.ir/medicine/med-0suo"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-loghman-125",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "125 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-ugvl"
+      ],
+      "storageSources": [
+        "https://pillix.ir/medicine/med-ugvl"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-loghman-250",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "250 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-fwnt"
+      ],
+      "storageSources": [
+        "https://pillix.ir/medicine/med-fwnt"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-kowsar-125",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "125 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-mksd"
+      ],
+      "storageSources": [
+        "https://pillix.ir/medicine/med-mksd"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cephalexin-kowsar-250",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "250 mg/5 mL",
+      "reportedPack": "100 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://pillix.ir/medicine/med-nt4u"
+      ],
+      "storageSources": [
+        "https://pillix.ir/medicine/med-nt4u"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:nystatin-kimazi",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "100000 IU/mL",
+      "reportedPack": null,
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "PROVISIONAL_OR_COMPARATOR_ONLY",
+      "identitySources": [
+        "https://kimiakalarazi.com/nistatin/"
+      ],
+      "storageSources": [
+        "https://kimiakalarazi.com/nistatin/"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "reportedForm": "پودر تهیه سوسپانسیون خوراکی",
+      "reportedStrength": "60 mg/5 mL",
+      "reportedPack": "75 میلی‌لیتر",
+      "category": "powder_for_oral_liquid",
+      "evidenceStatus": "NO_EXACT_STORAGE_RECORD",
+      "identitySources": [
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AA%D8%A7%D9%85%D8%A7%D9%88%DB%8C%D8%B1-60-%D9%85%DB%8C%D9%84/"
+      ],
+      "storageSources": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "reportedForm": "گرانول انتریک کوتد خوراکی",
+      "reportedStrength": "5 mg",
+      "reportedPack": null,
+      "category": "oral_granule",
+      "evidenceStatus": "MANUFACTURER_PUBLISHED_PREPARATION_LIMIT_PHYSICAL_PACK_PENDING",
+      "identitySources": [
+        "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/"
+      ],
+      "storageSources": [
+        "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/",
+        "https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet.Co_page-0001.jpg",
+        "https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet2.Co_page-0001.jpg"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "reportedForm": "گرانول انتریک کوتد خوراکی",
+      "reportedStrength": "10 mg",
+      "reportedPack": null,
+      "category": "oral_granule",
+      "evidenceStatus": "MANUFACTURER_PUBLISHED_PREPARATION_LIMIT_PHYSICAL_PACK_PENDING",
+      "identitySources": [
+        "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/"
+      ],
+      "storageSources": [
+        "https://kimiakalarazi.com/%D8%B3%D8%A7%D8%B4%D9%87-%DA%AF%D8%B1%D8%A7%D9%86%D9%88%D9%84-%D8%A7%D8%B3-%D8%A7%D9%85%D9%BE%D8%B1%D8%A7%D8%B2%D9%88%D9%84-%DA%A9%DB%8C%D9%85%D9%88%D8%A8%D9%84%D8%A7%DA%A9-10-%D9%85%DB%8C/",
+        "https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet.Co_page-0001.jpg",
+        "https://kimiakalarazi.com/wp-content/uploads/2025/03/Leaflet2.Co_page-0001.jpg"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "policy": "Keep exact product storage, source, before/after, and discard stage separate. Do not copy generic or foreign comparator to local product. No clinical or physical-label approval.",
+  "followupSafetyReview20261205": {
+    "scope": "No storage status promoted; exact local evidence not retrieved.",
+    "comparator": {
+      "key": "family:actolukast-4-gran",
+      "source": "https://www.medicines.org.uk/emc/product/100604/smpc",
+      "market": "UK Milpharm 28-sachet granules, revised 2026-11-10, sections 4.2 and 6.4",
+      "result": "15-minute post-opening limit and protect from light apply to this comparator only; not Actover 30 sachets."
+    },
+    "conflictingGeneralGuidance": [
+      {
+        "sources": [
+          "https://www.daroosazi.com/drugs/cefixime/",
+          "https://daroosanj.com/drug/cefixime"
+        ],
+        "note": "General cefixime guidance disagrees on refrigeration; neither establishes exact Iranian brand storage."
+      }
+    ],
+    "warning": "پیش از آماده‌سازی یا تحویل، روش آماده‌سازی، مقدار آب (در صورت نیاز)، دما و مهلت مصرف یا دورریزی را از برچسب همین بسته و با داروساز تأیید کنید. یخچالی بودن را از نام ماده مؤثره نتیجه نگیرید.",
+    "policy": "Keep all 28 missing entries unknown, all 11 comparator/provisional entries non-final, and 3 manufacturer-published entries pending exact physical label."
+  }
+}

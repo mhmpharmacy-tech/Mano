@@ -80,3 +80,8 @@ jobs:
           docker exec -u postgres "$PG_CONTAINER" psql -d mano_care -v ON_ERROR_STOP=1 -c "CREATE ROLE mano_care_app LOGIN PASSWORD 'ci-care-only'"
           MANO_CARE_LIARA_REVIEW=true VITE_MANO_PRIVATE_CARE=true VITE_MANO_ONLINE_ENABLED=false npm run build --prefix ..
           node care/pilot.test.mjs
+      - name: Restore synthetic care backup into an isolated disposable container
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+          MANO_CARE_TEST_DISPOSABLE: 'true'
+        run: bash care/synthetic-restore-drill.sh

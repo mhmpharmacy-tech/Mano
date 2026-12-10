@@ -11,6 +11,7 @@ import {
 } from '../domain/liquidDoseVisualizerEngine.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
+import { validateActualLiquidAdministration, formatTimelineDateTimeInput, parseReportedLiquidLabel } from '../domain/timelineEntryInput.ts';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { VisualSyringeCanvas } from '../components/VisualSyringeCanvas.tsx';
@@ -19,7 +20,20 @@ import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 
-export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string }> = ({
+export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string }> = ({ prefillFormulationId }) => {
+  const { childProfile, vaccineBirthDateEpochMs } = useMano();
+  const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
+  // Remount the entire draft when the child, saved measurements or scanner prefill changes.
+  // A prior label or administration confirmation must never follow a different child.
+  const profileKey = JSON.stringify([
+    childProfile.id, childProfile.birthDateEpochMs, childProfile.birthDateOrAgeFa,
+    childProfile.ageMonthsExact, childProfile.weightKgText, vaccineBirthDateEpochMs,
+    profileAge.status, profileAge.ageMonths, prefillFormulationId,
+  ]);
+  return <FeverDoseCalculatorForProfile key={profileKey} prefillFormulationId={prefillFormulationId} />;
+};
+
+const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }> = ({
   prefillFormulationId,
 }) => {
   const { childProfile, vaccineBirthDateEpochMs, addDoseLog, navigate, notify } = useMano();
@@ -39,8 +53,17 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
     const inferred = initialWeightKgFromProfile(childProfile);
     return inferred === null ? '' : String(inferred);
   });
-  const [labelConfirmed, setLabelConfirmed] = useState(false);
+  const [confirmedInputKey, setConfirmedInputKey] = useState<string | null>(null);
   const [administeredConfirmed, setAdministeredConfirmed] = useState(false);
+  const [actualVolume, setActualVolume] = useState('');
+  const [actualTime, setActualTime] = useState('');
+  const [entryNowMs, setEntryNowMs] = useState(() => Date.now());
+  const clearAdministration = () => {
+    setAdministeredConfirmed(false);
+    setActualVolume('');
+    setActualTime('');
+    setEntryNowMs(Date.now());
+  };
   const ageMonths = profileAge.status === 'known' ? profileAge.ageMonths : parseClinicalDecimal(ageInput);
   const weightKg = parseClinicalDecimal(weightInput);
   const canAdjustAge = profileAge.status === 'unknown' && ageMonths !== null && ageMonths >= 0 && ageMonths <= 144;
@@ -48,13 +71,13 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
 
   const updateAge = (value: string) => {
     setAgeInput(value);
-    setLabelConfirmed(false);
-    setAdministeredConfirmed(false);
+    setConfirmedInputKey(null);
+    clearAdministration();
   };
   const updateWeight = (value: string) => {
     setWeightInput(value);
-    setLabelConfirmed(false);
-    setAdministeredConfirmed(false);
+    setConfirmedInputKey(null);
+    clearAdministration();
   };
 
   const result = useMemo(
@@ -62,23 +85,33 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
     [formulation, ageMonths, weightKg, profileAgeBlocked],
   );
 
-  const canRevealDose = labelConfirmed && !result.isBlocked;
+  const inputKey = JSON.stringify([formulation.id, ageMonths, weightKg]);
+  const labelConfirmed = confirmedInputKey === inputKey && !result.isBlocked;
+  const canRevealDose = labelConfirmed;
+  const setLabelConfirmed = (confirmed: boolean) => setConfirmedInputKey(confirmed ? inputKey : null);
 
+  const actualAdministration = validateActualLiquidAdministration(actualVolume, actualTime, entryNowMs);
   const handleSaveToTimeline = () => {
-    if (!canRevealDose || !administeredConfirmed) return;
+    const validated = validateActualLiquidAdministration(actualVolume, actualTime);
+    if (!canRevealDose || !administeredConfirmed || !validated) return;
+    const medicationSlug = formulation.key.startsWith('IBUPROFEN')
+      ? 'ibuprofen'
+      : formulation.key.startsWith('CETIRIZINE')
+        ? 'cetirizine'
+        : 'acetaminophen';
     addDoseLog({
-      medicationSlug: formulation.key.startsWith('IBUPROFEN')
-        ? 'ibuprofen'
-        : formulation.key.startsWith('CETIRIZINE')
-          ? 'cetirizine'
-          : 'acetaminophen',
+      medicationSlug,
       medicationNameFa: formulation.shortLabelFa,
       dosageFormFa: formulation.concentrationLabelFa,
-      volumeMlText: `${result.recommendedMl.toFixed(1)} mL (${Math.round(result.recommendedMg)} mg)`,
-      noteFa: 'ثبت از محاسبه‌گر وزن مانو کید با سرنگ مدرج',
-      administeredAtMs: Date.now(),
+      volumeMlText: validated.amountText,
+      // The label is caregiver-confirmed; current weight is not necessarily weight at administration.
+      reportedLiquidLabel: parseReportedLiquidLabel({
+        medication: medicationSlug, strengthMg: String(formulation.mgPerMl), perMl: '1', confirmed: labelConfirmed,
+      }),
+      noteFa: 'مقدار و زمان واقعی مصرف به گزارش مراقب؛ نه حجم پیشنهادی محاسبه‌گر',
+      administeredAtMs: validated.administeredAtMs,
     });
-    setAdministeredConfirmed(false);
+    clearAdministration();
   };
 
   const handleCopyCaregiverShare = async () => {
@@ -87,8 +120,8 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
       `نمایش آموزشی حجم داروی مایع — مانو کید`,
       `فرآورده: ${formulation.titleFa}`,
       `سن: ${formatAgeFa(ageMonths)} | وزن: ${formatKg(weightKg)}`,
-      `حجم پیشنهادی آموزشی: ${result.recommendedMl.toFixed(1)} mL (${Math.round(result.recommendedMg)} mg)`,
-      `بازه محاسبه‌شده بر پایه وزن: ${result.minSafeMl.toFixed(1)} تا ${result.maxSafeMl.toFixed(1)} mL`,
+      `حجم پیشنهادی آموزشی: ${result.recommendedMl.toFixed(1)} mL (${result.recommendedMg} mg)`,
+      `بازه محاسبه‌شده آموزشی: ${result.minSafeMl.toFixed(1)} تا ${result.maxSafeMl.toFixed(1)} mL`,
       `فاصله مصرف: ${formulation.intervalFa}`,
       `هشدار: فقط با سرنگ مدرج mL و پس از تطبیق برچسب دارو مصرف شود.`,
     ].join('\n');
@@ -110,12 +143,12 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {/* Step 1: Select Formulation */}
-      <section className="mano-card p-5 space-y-3">
+      {/* Step 1: Select Formulation — Open Editorial Canvas */}
+      <section className="mano-editorial-open space-y-3">
         <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
           ۱. نوع و غلظت دقیق دارو روی بطری را انتخاب کنید
         </h2>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {LIQUID_FORMULATION_LIST.map((item) => {
             const active = item.id === formulation.id;
             return (
@@ -125,13 +158,13 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
                 data-testid={`formulation-btn-${item.id}`}
                 onClick={() => {
                   setFormulation(item);
-                  setLabelConfirmed(false);
-                  setAdministeredConfirmed(false);
+                  setConfirmedInputKey(null);
+                  clearAdministration();
                 }}
-                className={`rounded-2xl border p-3.5 text-right transition-colors ${
+                className={`rounded-[18px] p-3.5 text-right transition-colors ${
                   active
-                    ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-surface-soft)]'
-                    : 'border-[var(--mano-border)] bg-[var(--mano-bg)]/60 hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
+                    ? 'bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
+                    : 'bg-[var(--mano-surface)]/80 hover:bg-[var(--mano-primary-soft)]/50'
                 }`}
               >
                 <div className="text-sm font-bold text-[var(--mano-ink)]">{item.shortLabelFa}</div>
@@ -144,14 +177,14 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
         </div>
       </section>
 
-      {/* Step 2: Age & Weight Inputs */}
+      {/* Step 2: Age & Weight Inputs — Soft Sage Organic Band */}
       {profileAgeBlocked ? (
         <SeverityAlert severity="caution" title="سن پرونده نیاز به اصلاح دارد" body={profileAge.messageFa ?? ''} testId="age-profile-conflict">
           <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] font-bold underline">اصلاح سن در پرونده کودک</button>
         </SeverityAlert>
       ) : null}
-      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="mano-card p-5 space-y-3">
+      <section className="mano-band-sage grid grid-cols-1 gap-6 md:grid-cols-2 md:divide-x md:divide-x-reverse md:divide-[var(--mano-hairline)]">
+        <div className="space-y-3 md:pl-6">
           <div className="flex items-center justify-between">
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">۲. سن دقیق کودک (به ماه)</h2>
             <span data-testid="dose-age-display" className="tabular-nums text-sm font-extrabold text-[var(--mano-primary)]">
@@ -167,9 +200,9 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               onClick={() => {
                 if (ageMonths !== null) updateAge(String(Math.max(0, ageMonths - 1)));
               }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <Minus className="h-4 w-4" />
+              <Minus className="h-[18px] w-[18px] shrink-0" />
             </button>
             <input
               type="text"
@@ -182,7 +215,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               aria-describedby="dose-age-help"
               placeholder="سن به ماه"
               onChange={(e) => updateAge(e.target.value)}
-              className="min-w-0 flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-center tabular-nums"
+              className="min-w-0 flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-center tabular-nums"
             />
             <button
               type="button"
@@ -192,9 +225,9 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               onClick={() => {
                 if (ageMonths !== null) updateAge(String(Math.min(144, ageMonths + 1)));
               }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-[18px] w-[18px] shrink-0" />
             </button>
           </div>
           <p id="dose-age-help" className="text-xs text-[var(--mano-muted)]">
@@ -203,7 +236,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
           {profileAge.status === 'known' ? <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] text-xs font-bold underline">اصلاح سن در پرونده کودک</button> : null}
         </div>
 
-        <div className="mano-card p-5 space-y-3">
+        <div className="space-y-3 md:pr-6">
           <div className="flex items-center justify-between">
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">۳. وزن واقعی کودک (کیلوگرم)</h2>
             <span data-testid="dose-weight-display" className="tabular-nums text-sm font-extrabold text-[var(--mano-primary)]">
@@ -219,9 +252,9 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               onClick={() => {
                 if (weightKg !== null) updateWeight(String(Math.max(3.0, Math.round((weightKg - 0.5) * 10) / 10)));
               }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <Minus className="h-4 w-4" />
+              <Minus className="h-[18px] w-[18px] shrink-0" />
             </button>
             <input
               type="text"
@@ -233,7 +266,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               aria-describedby="dose-weight-help"
               placeholder="وزن به کیلوگرم"
               onChange={(e) => updateWeight(e.target.value)}
-              className="min-w-0 flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-center tabular-nums"
+              className="min-w-0 flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-center tabular-nums"
             />
             <button
               type="button"
@@ -243,9 +276,9 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               onClick={() => {
                 if (weightKg !== null) updateWeight(String(Math.min(40.0, Math.round((weightKg + 0.5) * 10) / 10)));
               }}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-[18px] w-[18px] shrink-0" />
             </button>
           </div>
           <p id="dose-weight-help" className="text-xs text-[var(--mano-muted)]">
@@ -271,12 +304,12 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               checked={labelConfirmed}
               onChange={(e) => {
                 setLabelConfirmed(e.target.checked);
-                setAdministeredConfirmed(false);
+                clearAdministration();
               }}
               className="mt-1 h-5 w-5 shrink-0 accent-[var(--mano-primary)]"
             />
             <span>
-              برچسب روی بطری دارو را خوانده‌ام و مطمئن هستم دقیقاً برابر «{formulation.titleFa}» ({formulation.concentrationLabelFa}) است.
+              سن ({formatAgeFa(ageMonths)}) و وزن اندازه‌گیری‌شده ({formatKg(weightKg)}) کودک را تأیید می‌کنم. برچسب روی بطری را خوانده‌ام و مطمئن هستم دقیقاً برابر «{formulation.titleFa}» ({formulation.concentrationLabelFa}) است.
             </span>
           </label>
         </section>
@@ -292,22 +325,22 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
       {canRevealDose ? (
         <section
           data-testid="dose-calculated-result"
-          className="rounded-[18px] border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-5 space-y-4"
+          className="mano-focal-anchor border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-5 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-success)]">
-                <ShieldCheck className="h-4 w-4" />
+                <ShieldCheck className="h-4 w-4 shrink-0" />
                 <span>{result.alertTitleFa}</span>
               </div>
               <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[var(--mano-ink)]">
                 {toPersianDigits(result.recommendedMl.toFixed(1))} mL{' '}
                 <span className="text-sm font-semibold text-[var(--mano-muted)]">
-                  (معادل {toPersianDigits(Math.round(result.recommendedMg))} میلی‌گرم)
+                  (معادل {toPersianDigits(result.recommendedMg)} میلی‌گرم)
                 </span>
               </div>
               <div className="mt-1 text-xs text-[var(--mano-success-ink)]">
-                بازه مجاز بر پایه وزن: {toPersianDigits(result.minSafeMl.toFixed(1))} تا{' '}
+                بازه محاسبه‌شده آموزشی: {toPersianDigits(result.minSafeMl.toFixed(1))} تا{' '}
                 {toPersianDigits(result.maxSafeMl.toFixed(1))} mL · {formulation.intervalFa}
               </div>
             </div>
@@ -316,7 +349,7 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
               <button
                 type="button"
                 data-testid="dose-save-timeline-btn"
-                disabled={!administeredConfirmed}
+                disabled={!administeredConfirmed || !actualAdministration}
                 onClick={handleSaveToTimeline}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-40"
               >
@@ -334,13 +367,32 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
             </div>
           </div>
 
-          <label className="flex items-start gap-2 text-xs font-bold leading-6">
-            <input type="checkbox" data-testid="dose-administered-confirm" checked={administeredConfirmed} onChange={(e) => setAdministeredConfirmed(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--mano-primary)]" />
-            <span>این مقدار همین اکنون به کودک داده شده است؛ فقط مصرف انجام‌شده در خط زمانی ثبت شود.</span>
-          </label>
+          <div className="space-y-3 border-t border-[var(--mano-border)] pt-4">
+            <h3 className="text-sm font-bold">ثبت مصرف انجام‌شده (مستقل از محاسبه آموزشی)</h3>
+            <p className="text-xs leading-5">فقط مقدار واقعاً داده‌شده و زمان واقعی مصرف را وارد کنید؛ حتی اگر با مقدار محاسبه‌شده متفاوت باشد. ثبت مصرف به معنی تأیید ایمنی آن نیست.</p>
+            <label className="block space-y-1 text-xs font-bold">
+              <span>حجم واقعی مصرف‌شده (mL)</span>
+              <input data-testid="dose-actual-volume" type="text" inputMode="decimal" dir="ltr" value={actualVolume}
+                onChange={(e) => { setEntryNowMs(Date.now()); setActualVolume(e.target.value); setAdministeredConfirmed(false); }}
+                className="mano-input w-full min-w-0" placeholder="مقدار واقعی به میلی‌لیتر" />
+            </label>
+            <label className="block space-y-1 text-xs font-bold">
+              <span>تاریخ و ساعت واقعی مصرف (زمان محلی)</span>
+              <input data-testid="dose-actual-time" type="datetime-local" dir="ltr" value={actualTime}
+                max={formatTimelineDateTimeInput(entryNowMs)}
+                onFocus={() => setEntryNowMs(Date.now())}
+                onChange={(e) => { setEntryNowMs(Date.now()); setActualTime(e.target.value); setAdministeredConfirmed(false); }}
+                className="mano-input w-full min-w-0" />
+            </label>
+            <label className="flex items-start gap-2 text-xs font-bold leading-6">
+              <input type="checkbox" data-testid="dose-administered-confirm" checked={administeredConfirmed} disabled={!actualAdministration}
+                onChange={(e) => setAdministeredConfirmed(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--mano-primary)]" />
+              <span>تأیید می‌کنم این حجم در تاریخ و ساعت واردشده واقعاً به همین کودک داده شده است.</span>
+            </label>
+          </div>
 
           <p className="text-xs leading-5 text-[var(--mano-success-ink)]">
-            <CheckSquare className="ml-1 inline h-3.5 w-3.5" />
+            <CheckSquare className="ml-1 inline h-4 w-4 shrink-0" />
             {result.alertBodyFa}
           </p>
         </section>

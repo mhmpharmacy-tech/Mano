@@ -12,7 +12,7 @@ object PediatricHygieneCatalogData {
 
   val HYGIENE_DIAPER_BARRIER =
     PediatricSupplementUsageGuide(
-      formsBadgeFa = "کرم محافظ پای کودک (ایروکس، آردن، هیدرودرم بیبی)",
+      formsBadgeFa = "کرم محافظ پای کودک (ایروکس، آردن، هیدرودرم، اینستاهیل، سیوند)",
       timingHeadlineFa = "در هر تعویض پوشک روی پوست کاملاً خشک + نوبت‌های کوتاه هواخوری روزانه",
       timingDetailsFa =
         "پس از شست‌وشوی ملایم با آب ولرم و خشک‌کردن ضربه‌ای با حوله نخی، لایه‌ای نازک از کرم زینک اکساید بدون عطر ایجاد سد فیزیکی در برابر رطوبت و آنزیم‌های ادرار و مدفوع می‌کند.",
@@ -87,12 +87,12 @@ object PediatricHygieneCatalogData {
               "پس از باز شدن در تیوب محکم بسته شود؛ برای عفونت قارچی تاییدشده جایگزین ضدقارچ تجویزی پزشک نیست.",
             searchAliases = "هیدرودرم Hydroderm Baby کرم سوختگی پوشک پری بیوتیک",
           ),
-        ),
+        ) + PediatricHygieneExtendedCatalogData.EXTENDED_DIAPER_VARIANTS,
     )
 
   val HYGIENE_BATH_SHAMPOO =
     PediatricSupplementUsageGuide(
-      formsBadgeFa = "شامپو و شوینده کودک (فیروز، هیدرودرم بیبی، بیبی فرست)",
+      formsBadgeFa = "شامپو، سیندت، لوسیون و گره‌بازکن (فیروز، هیدرودرم، سیوند، ایروکس، الیوکس)",
       timingHeadlineFa = "حمام کوتاه ۵ تا ۱۰ دقیقه‌ای با آب ولرم ۳۷ درجه (۲ تا ۳ بار در هفته)",
       timingDetailsFa =
         "شوینده‌های سندت (Syndet) بدون سولفات و با pH خنثی حدود ۵٫۵ سد چربی پوست نوزاد را حفظ می‌کنند. ظرف ۳ دقیقه پس از خشک‌کردن ملایم، مرطوب‌کننده بدون عطر بزنید.",
@@ -165,12 +165,12 @@ object PediatricHygieneCatalogData {
               "هرگز کودک را حتی یک لحظه در وان تنها نگذارید و دمای آب را با پشت مچ دست تست کنید.",
             searchAliases = "بیبی فرست Baby First سی گل شامپو بدن کودک نوزاد",
           ),
-        ),
+        ) + PediatricHygieneExtendedCatalogData.EXTENDED_BATH_SKIN_VARIANTS,
     )
 
   val HYGIENE_ORAL_TEETH =
     PediatricSupplementUsageGuide(
-      formsBadgeFa = "خمیردندان و مراقبت دهان (فیروز، بیبی فرست / سی‌گل)",
+      formsBadgeFa = "خمیردندان، مسواک کودک و محافظ (فیروز، سی‌گل، بیبی‌لند)",
       timingHeadlineFa = "روزی ۲ بار (صبح و به‌ویژه شب پیش از خواب پس از آخرین وعده)",
       timingDetailsFa =
         "طبق راهنمای AAPD و AAP، با رویش اولین دندان شیری تا ۳ سالگی مقدار خمیردندان فلورایددار در حد «یک دانه برنج» و از ۳ تا ۶ سالگی «یک نخود کوچک» با نظارت والدین توصیه می‌شود.",
@@ -221,7 +221,7 @@ object PediatricHygieneCatalogData {
               "هرگز کودک را با شیشه‌شیر یا آبمیوه نخوابانید؛ این مهم‌ترین عامل پوسیدگی زودرس دندان‌های شیری است.",
             searchAliases = "سی گل بیبی فرست Seagull Baby First خمیردندان ژل دندان نوزاد زایلیتول",
           ),
-        ),
+        ) + PediatricHygieneExtendedCatalogData.EXTENDED_ORAL_TEETH_VARIANTS,
     )
 
   val HYGIENE_NOSE_EYE_EAR =

@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_only",
+  "archiveSha256": "fea34df17bd76f7c0e2f0fec504b8f2b1d1a9fb652d9a66223430039a9524997",
+  "groupCount": 15,
+  "memberCount": 42,
+  "additionalAliasCount": 27,
+  "uncoveredMedicineGroups": 81,
+  "groups": [
+    {
+      "identity": {
+        "active": "اس امپرازول (بصورت منیزیم)",
+        "form": "گرانول انتریک کوتد خوراکی",
+        "strength": "10 mg"
+      },
+      "representativeKey": "family:chymublock-kimazi-10",
+      "sha256": "680769a759d55bceb5bffa07199b236d0fb206d7c86ea8ea910290b144e77c35",
+      "members": [
+        {
+          "key": "family:chymublock-kimazi-10",
+          "name": "کیموبلاک — اس امپرازول گرانول انتریک کوتد 10 mg",
+          "company": "کیمیا کالای رازی",
+          "pack": null
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "اس امپرازول (بصورت منیزیم)",
+        "form": "گرانول انتریک کوتد خوراکی",
+        "strength": "5 mg"
+      },
+      "representativeKey": "family:chymublock-kimazi-5",
+      "sha256": "bb95ac32edffb3403bf7c4853621f1cf23c6cc88f7db236fca2e961060f86741",
+      "members": [
+        {
+          "key": "family:chymublock-kimazi-5",
+          "name": "کیموبلاک — اس امپرازول گرانول انتریک کوتد 5 mg",
+          "company": "کیمیا کالای رازی",
+          "pack": null
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "کتوکونازول",
+        "form": "شامپو موضعی",
+        "strength": "2%"
+      },
+      "representativeKey": "family:ketoconazole-behvazan-shampoo-100",
+      "sha256": "b5d7515489e25b9b53361cb926747096773bc34d33f098be6bf65f22e621b0dd",
+      "members": [
+        {
+          "key": "family:ketoconazole-behvazan-shampoo-100",
+          "name": "کتوزانول — کتوکونازول شامپو موضعی 2%، 100 میلی‌لیتر",
+          "company": "داروسازی بهوزان",
+          "pack": "100 میلی‌لیتر"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "دکسترومتورفان + گایافنزین + فنیل افرین",
+        "form": "شربت خوراکی",
+        "strength": "10 mg + 100 mg + 5 mg/5 mL"
+      },
+      "representativeKey": "family:stadex-raha-200",
+      "sha256": "d21d54469c7a91545152ba7fa72a69e6fba4b70f143c60021172d0151b8128b3",
+      "members": [
+        {
+          "key": "family:stadex-raha-200",
+          "name": "ستادکس — دکسترومتورفان + گایافنزین + فنیل افرین شربت خوراکی 10 mg + 100 mg + 5 mg/5 mL، 200 میلی‌لیتر",
+          "company": "داروسازی رها اصفهان",
+          "pack": "200 میلی‌لیتر"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+        "form": "شربت خوراکی",
+        "strength": "160 mg + 1 mg + 5 mg + 2.5 mg/5 mL"
+      },
+      "representativeKey": "family:stadin-dc-raha-200",
+      "sha256": "ff5b5247ed05bfa4758ea15c3d7791ba3eea80c4dee9e9900fddfd4370a07601",
+      "members": [
+        {
+          "key": "family:stadin-dc-raha-200",
+          "name": "ستادین دی‌سی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+          "company": "داروسازی رها اصفهان",
+          "pack": "200 میلی‌لیتر"
+        },
+        {
+          "key": "family:dextacold-c-amin-60",
+          "name": "دکستا کلد سی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 60 میلی‌لیتر",
+          "company": "داروسازی امین",
+          "pack": "60 میلی‌لیتر"
+        },
+        {
+          "key": "family:fourcold-tidi-120",
+          "name": "فور کلد تیدی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 120 میلی‌لیتر",
+          "company": "داروسازی تولید دارو",
+          "pack": "120 میلی‌لیتر"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "تاکرولیموس",
+        "form": "پماد موضعی",
+        "strength": "0.03%"
+      },
+      "representativeKey": "family:tacril-tehranchemie-003-30",
+      "sha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+      "members": [
+        {
+          "key": "family:tacril-tehranchemie-003-30",
+          "name": "تاکریل — تاکرولیموس پماد موضعی 0.03%، 30 گرم",
+          "company": "داروسازی تهران شیمی",
+          "pack": "30 گرم"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "تاکرولیموس",
+        "form": "پماد موضعی",
+        "strength": "0.1%"
+      },
+      "representativeKey": "family:tacril-tehranchemie-01-30",
+      "sha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+      "members": [
+        {
+          "key": "family:tacril-tehranchemie-01-30",
+          "name": "تاکریل — تاکرولیموس پماد موضعی 0.1%، 30 گرم",
+          "company": "داروسازی تهران شیمی",
+          "pack": "30 گرم"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "موپیروسین",
+        "form": "پماد موضعی",
+        "strength": "2%"
+      },
+      "representativeKey": "family:mupirocin-najo-oint-15",
+      "sha256": "b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16",
+      "members": [
+        {
+          "key": "family:afirocin-oint-15",
+          "name": "آفیروسین — موپیروسین پماد موضعی 2%، 15 گرم",
+          "company": "ایران آوند فر",
+          "pack": "15 گرم"
+        },
+        {
+          "key": "family:mupirocin-daroupakhsh-oint-15",
+          "name": "موپیروسین داروپخش — موپیروسین پماد موضعی 2%، 15 گرم",
+          "company": "کارخانجات دارو پخش",
+          "pack": "15 گرم"
+        },
+        {
+          "key": "family:mupirocin-najo-oint-15",
+          "name": "موپیروسین ناژو — موپیروسین پماد موضعی 2%، 15 گرم",
+          "company": "ایران ناژو",
+          "pack": "15 گرم"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "سفیکسیم",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL"
+      },
+      "representativeKey": "family:loprax-exir",
+      "sha256": "0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743",
+      "members": [
+        {
+          "key": "family:cefixime-tehranchemie",
+          "name": "سفیکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+          "company": "تهران شیمی",
+          "pack": "50 میلی‌لیتر"
+        },
+        {
+          "key": "family:afaxim-afachemi",
+          "name": "آفاکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+          "company": "آفا شیمی",
+          "pack": "50 میلی‌لیتر"
+        },
+        {
+          "key": "family:loprax-exir",
+          "name": "لوپراکس — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+          "company": "اکسیر",
+          "pack": "50 میلی‌لیتر"
+        },
+        {
+          "key": "family:cefixigen-behestan",
+          "name": "سفکسی ژن — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 100 میلی‌لیتر",
+          "company": "بهستان فارمد",
+          "pack": "100 میلی‌لیتر"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "ستیریزین",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/mL"
+      },
+      "representativeKey": "family:cetirizine-abidi-60",
+      "sha256": "16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead",
+      "members": [
+        {
+          "key": "family:cetirizine-amin",
+          "name": "ستیریزین — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+          "company": "امین",
+          "pack": "60 میلی‌لیتر"
+        },
+        {
+          "key": "family:cetirizine-daroupakhsh",
+          "name": "ستیریزین — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+          "company": "داروپخش",
+          "pack": "60 میلی‌لیتر"
+        },
+        {
+          "key": "family:cetirizine-nixada",
+          "name": "ستیریزین نیکسادا — ستیریزین هیدروکلراید شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+          "company": "نیک سامان دارو",
+          "pack": "60 میلی‌لیتر"
+        },
+        {
+          "key": "family:cetirizine-abidi-60",
+          "name": "ستیریزین عبیدی — شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+          "company": "داروسازی عبیدی",
+          "pack": "60 میلی‌لیتر"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "دس لوراتادین",
+        "form": "شربت خوراکی",
+        "strength": "2.5 mg/5 mL"
+      },
+      "representativeKey": "family:neotadine-abidi-120",
+      "sha256": "61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6",
+      "members": [
+        {
+          "key": "family:dezokid-alhavi-120",
+          "name": "دزوکید الحاوی — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 120 میلی‌لیتر",
+          "company": "الحاوی",
+          "pack": "120 میلی‌لیتر"
+        },
+        {
+          "key": "family:desloratadine-asa-60",
+          "name": "دس لوراتادین آسا دارو طوس — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 60 میلی‌لیتر",
+          "company": "آسا دارو طوس",
+          "pack": "60 میلی‌لیتر"
+        },
+        {
+          "key": "family:neotadine-abidi-120",
+          "name": "نئوتادین عبیدی — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 120 میلی‌لیتر",
+          "company": "داروسازی عبیدی",
+          "pack": "120 میلی‌لیتر"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "هیدروکورتیزون استات",
+        "form": "پماد موضعی",
+        "strength": "1%"
+      },
+      "representativeKey": "family:hydrocortisone-irandarou-oint-15",
+      "sha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f",
+      "members": [
+        {
+          "key": "family:hydrocortisone-jaber-oint-15",
+          "name": "هیدروکورتیزون جابر — هیدروکورتیزون استات پماد موضعی 1%، 15 گرم",
+          "company": "داروسازی جابرابن حیان",
+          "pack": "15 گرم"
+        },
+        {
+          "key": "family:hydrocortisone-irandarou-oint-15",
+          "name": "هیدروکورتیزون ایران دارو — هیدروکورتیزون استات پماد موضعی 1%، 15 گرم",
+          "company": "ایران دارو",
+          "pack": "15 گرم"
+        },
+        {
+          "key": "family:hydrocortisone-kharazmi-oint-15",
+          "name": "هیدروکورتیزون خوارزمی — هیدروکورتیزون استات پماد موضعی 1%، 15 گرم",
+          "company": "داروسازی خوارزمی",
+          "pack": "15 گرم"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL"
+      },
+      "representativeKey": "family:lactulose-kimazi-120",
+      "sha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "members": [
+        {
+          "key": "family:lactulose-exir",
+          "name": "لاکتولوز اکسیر — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+          "company": "اکسیر",
+          "pack": "240 میلی‌لیتر"
+        },
+        {
+          "key": "family:lactulose-shahrdaru",
+          "name": "لاکتولوز شهردارو — شربت خوراکی 10 g/15 mL، 250 میلی‌لیتر",
+          "company": "شهردارو",
+          "pack": "250 میلی‌لیتر"
+        },
+        {
+          "key": "family:lactulose-yarateb",
+          "name": "لاکتولوز یارا طب خاورمیانه — شربت خوراکی 10 g/15 mL، 200 میلی‌لیتر",
+          "company": "یارا طب خاورمیانه",
+          "pack": "200 میلی‌لیتر"
+        },
+        {
+          "key": "family:lactulose-razak",
+          "name": "لاکتولوز رازک — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+          "company": "رازک",
+          "pack": "240 میلی‌لیتر"
+        },
+        {
+          "key": "family:lactulose-asa",
+          "name": "لاکتولوز آسا دارو طوس — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+          "company": "آسا دارو طوس",
+          "pack": "240 میلی‌لیتر"
+        },
+        {
+          "key": "family:lactulose-alborz",
+          "name": "لاکتولوز البرز دارو — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+          "company": "البرز دارو",
+          "pack": "240 میلی‌لیتر"
+        },
+        {
+          "key": "family:lactulose-ramo",
+          "name": "لاکتولوز رامو فارمین — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+          "company": "رامو فارمین",
+          "pack": "240 میلی‌لیتر"
+        },
+        {
+          "key": "family:lactulose-kimazi-120",
+          "name": "لاکتولوز کیمازی — شربت خوراکی 10 g/15 mL، 120 میلی‌لیتر",
+          "company": "کیمیا کالای رازی (کیمازی)",
+          "pack": "120 میلی‌لیتر"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "نیستاتین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100000 IU/mL"
+      },
+      "representativeKey": "family:nystatin-kimazi",
+      "sha256": "1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315",
+      "members": [
+        {
+          "key": "family:nystat-jaber",
+          "name": "نیستات — نیستاتین پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم بسته نامعلوم",
+          "company": "جابرابن حیان",
+          "pack": null
+        },
+        {
+          "key": "family:nystatin-emad",
+          "name": "نیستاتین عماد — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL، حجم نهایی ۱۲ میلی‌لیتر",
+          "company": "عماد درمان پارس",
+          "pack": "12 میلی‌لیتر"
+        },
+        {
+          "key": "family:nystatin-kimazi",
+          "name": "نیستاتین کیمازی — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL؛ حجم بسته نامعلوم",
+          "company": "کیمیا کالای رازی (کیمازی)",
+          "pack": null
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    },
+    {
+      "identity": {
+        "active": "سدیم کلراید",
+        "form": "اسپری بینی",
+        "strength": "0.65%"
+      },
+      "representativeKey": "family:rhinop-spray-065",
+      "sha256": "90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166",
+      "members": [
+        {
+          "key": "family:saline-ani-spray-065",
+          "name": "سدیم کلراید — سدیم کلراید اسپری بینی 0.65%، 20 میلی‌لیتر",
+          "company": "آنی درمان",
+          "pack": "20 میلی‌لیتر"
+        },
+        {
+          "key": "family:normonix-jaber",
+          "name": "نورمونیکس — سدیم کلراید اسپری بینی 0.65%، 25 میلی‌لیتر",
+          "company": "جابرابن حیان",
+          "pack": "25 میلی‌لیتر"
+        },
+        {
+          "key": "family:soloride-kharazmi",
+          "name": "سولوراید — سدیم کلراید اسپری بینی 0.65%، 20 میلی‌لیتر",
+          "company": "خوارزمی",
+          "pack": "20 میلی‌لیتر"
+        },
+        {
+          "key": "family:db-saline-spray",
+          "name": "دی بی سالین — سدیم کلراید اسپری بینی 0.65%، 20 میلی‌لیتر",
+          "company": "دنیای بهداشت",
+          "pack": "20 میلی‌لیتر"
+        },
+        {
+          "key": "family:rhinop-spray-065",
+          "name": "راینوپ — سدیم کلراید اسپری بینی 0.65%، 20 میلی‌لیتر",
+          "company": "ایران آوند فر",
+          "pack": "20 میلی‌لیتر"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disclosureFa": "تصویر نماینده گروه دارویی برای بازبینی؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست."
+    }
+  ],
+  "identityResolution": {
+    "key": "family:lactulose-kimazi-120",
+    "source": "https://kimiakalarazi.com/لاکتولوز/",
+    "confirmed": "120 mL, 10 g/15 mL; front package and current manufacturer product page agree",
+    "clinicalApproval": false
+  },
+  "limitations": "Exact reported active/form/strength grouping only; representative bytes remain unapproved, label and reuse pending. No UI or runtime mapping applied."
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "mode": "review_only",
-  "revision": "2026-12-04.3",
-  "retrievedOn": "2026-12-02",
+  "revision": "2026-12-06.1",
+  "retrievedOn": "2026-12-05",
   "sources": {
     "feeding": "https://www.who.int/publications/i/item/9789240081864",
     "feedingSummary": "https://www.ncbi.nlm.nih.gov/books/NBK596430/",
@@ -278,8 +278,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی اکسیر",
+        "authorizationHolder": "داروسازی اکسیر"
       }
     },
     {
@@ -301,8 +301,8 @@
         "form": "محلول خوراکی",
         "strength": "120 mg/5mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروئی ارایشی وبهداشتی مینو",
+        "authorizationHolder": "داروئی ارایشی وبهداشتی مینو"
       }
     },
     {
@@ -324,8 +324,8 @@
         "form": "محلول خوراکی",
         "strength": "120 mg/5mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی"
       }
     },
     {
@@ -348,7 +348,7 @@
         "strength": "120 mg/5mL",
         "pack": "60 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "لابراتوار داروسازی و بهداشتی شفا"
       }
     },
     {
@@ -814,7 +814,7 @@
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "دارو سازی سها"
       }
     },
     {
@@ -836,8 +836,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "عماد درمان پارس",
+        "authorizationHolder": "عماد درمان پارس"
       }
     },
     {
@@ -860,7 +860,7 @@
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "داروسازی خوارزمی"
       }
     },
     {
@@ -882,8 +882,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
       }
     },
     {
@@ -905,8 +905,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "الحاوی"
       }
     },
     {
@@ -928,8 +928,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "120 mg/5mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "دارو سازی حکیم",
+        "authorizationHolder": "دارو سازی حکیم"
       }
     },
     {
@@ -974,8 +974,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": "100 mg/5 mL",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "دارو سازی حکیم",
+        "authorizationHolder": "دارو سازی حکیم"
       }
     },
     {
@@ -998,7 +998,7 @@
         "strength": "100 mg/5 mL",
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "داروسازی خوارزمی"
       }
     },
     {
@@ -1021,7 +1021,7 @@
         "strength": "100 mg/5 mL",
         "pack": "120 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "کارخانجات دارو پخش"
       }
     },
     {
@@ -1048,8 +1048,8 @@
         "form": "شربت خوراکی",
         "strength": "1 mg/mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی امین",
+        "authorizationHolder": "داروسازی امین"
       }
     },
     {
@@ -1071,8 +1071,8 @@
         "form": "شربت خوراکی",
         "strength": "1 mg/mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "کارخانجات دارو پخش",
+        "authorizationHolder": "کارخانجات دارو پخش"
       }
     },
     {
@@ -1094,8 +1094,8 @@
         "form": "شربت خوراکی",
         "strength": "1 mg/mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "نیک سامان دارو",
+        "authorizationHolder": "نیک سامان دارو"
       }
     },
     {
@@ -1260,8 +1260,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "250 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی کوثر",
+        "authorizationHolder": "داروسازی کوثر"
       }
     },
     {
@@ -1283,8 +1283,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "250 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "دارو سازی فارابی",
+        "authorizationHolder": "دارو سازی فارابی"
       }
     },
     {
@@ -1329,8 +1329,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "250 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی دانا",
+        "authorizationHolder": "داروسازی دانا"
       }
     },
     {
@@ -1352,8 +1352,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "250 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "آفا شیمی",
+        "authorizationHolder": "آفا شیمی"
       }
     },
     {
@@ -1398,8 +1398,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "100 mg/5 mL",
         "pack": "50 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "آفا شیمی",
+        "authorizationHolder": "داروسازی تهران شیمی"
       }
     },
     {
@@ -1421,8 +1421,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "100 mg/5 mL",
         "pack": "50 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "آفا شیمی",
+        "authorizationHolder": "آفا شیمی"
       }
     },
     {
@@ -1495,8 +1495,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "400 mg + 57 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی کوثر",
+        "authorizationHolder": "داروسازی کوثر"
       }
     },
     {
@@ -1518,8 +1518,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "400 mg + 57 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "Atabay Kimya Sanayi Ve Ticaret As",
+        "authorizationHolder": "سلامت سازان آراد دارو"
       }
     },
     {
@@ -1541,8 +1541,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "400 mg + 57 mg/5 mL",
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی جابرابن حیان",
+        "authorizationHolder": "داروسازی جابرابن حیان"
       }
     },
     {
@@ -1564,8 +1564,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "200 mg/5 mL",
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی اکسیر",
+        "authorizationHolder": "داروسازی اکسیر"
       }
     },
     {
@@ -2006,8 +2006,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "40 mg/5 mL",
         "pack": "50 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "تولید مواد داروئی درسا دارو",
+        "authorizationHolder": "دارو افشان شایگان"
       }
     },
     {
@@ -2121,8 +2121,8 @@
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "100000 IU/mL",
         "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی جابرابن حیان",
+        "authorizationHolder": "داروسازی جابرابن حیان"
       }
     },
     {
@@ -8702,7 +8702,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": "پروبیوتیک + پری‌بیوتیک؛ ترکیب دقیق نیازمند تطبیق",
+        "active": "پروبیوتیک؛ گونه، سویه، CFU و وجود پری‌بیوتیک تأیید نشده",
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "15 میلی‌لیتر",
@@ -10293,8 +10293,8 @@
         "form": "شربت خوراکی",
         "strength": "1 mg/mL",
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی دکتر عبیدی",
+        "authorizationHolder": "داروسازی دکتر عبیدی"
       }
     },
     {
@@ -10551,8 +10551,8 @@
         "form": "گرانول انتریک کوتد خوراکی",
         "strength": "5 mg",
         "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "کیهان دارو شیمی",
+        "authorizationHolder": "کیمیاکالای رازی"
       }
     },
     {
@@ -10806,6 +10806,213 @@
         "pack": "370 گرم",
         "manufacturer": "نستله ایران",
         "authorizationHolder": null
+      }
+    },
+    {
+      "id": "dayonix-irofix-forte-drops-30",
+      "category": "supplement",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "brand": "دایونیکس فارما",
+      "source": "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": null,
+      "reportedIdentity": {
+        "active": "آهن میکروکپسوله (گزارش سازنده)",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
+        "authorizationHolder": null
+      }
+    },
+    {
+      "id": "acetagrophen-drops-100",
+      "category": "medicine",
+      "name": "استاگروفن — استامینوفن قطره خوراکی 100 mg/mL، 15 میلی‌لیتر",
+      "brand": "زاگرس دارو پارسیان",
+      "source": "https://pillix.ir/medicine/med-ecmh",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "قطره خوراکی",
+        "strength": "100 mg/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "دارویی و نهاده های زاگرس دارو پارسیان",
+        "authorizationHolder": "دارویی و نهاده های زاگرس دارو پارسیان"
+      }
+    },
+    {
+      "id": "ibuprofen-kharazmi-40",
+      "category": "medicine",
+      "name": "ایبوپروفن خوارزمی — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+      "brand": "خوارزمی",
+      "source": "https://pillix.ir/medicine/med-qut1",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic",
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی"
+      }
+    },
+    {
+      "id": "ibuprofen-daroupakhsh-40",
+      "category": "medicine",
+      "name": "ایبوپروفن داروپخش — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+      "brand": "داروپخش",
+      "source": "https://pillix.ir/medicine/med-7frq",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic",
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "کارخانجات دارو پخش",
+        "authorizationHolder": "کارخانجات دارو پخش"
+      }
+    },
+    {
+      "id": "bropain-amin-40",
+      "category": "medicine",
+      "name": "بروپین — ایبوپروفن سوسپانسیون خوراکی 40 mg/mL، 30 میلی‌لیتر",
+      "brand": "امین",
+      "source": "https://pillix.ir/medicine/med-kcx1",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic",
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "داروسازی امین",
+        "authorizationHolder": "داروسازی امین"
+      }
+    },
+    {
+      "id": "ibuprofen-pharmachemi-100",
+      "category": "medicine",
+      "name": "ایبوپروفن فارماشیمی — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
+      "brand": "فارماشیمی",
+      "source": "https://pillix.ir/medicine/med-pwsq",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic",
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      }
+    },
+    {
+      "id": "acetaminophen-pharmachemi-rectal-125",
+      "category": "medicine",
+      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 125 mg، 5 عدد",
+      "brand": "فارماشیمی",
+      "source": "https://pillix.ir/medicine/med-qf07",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "125 mg",
+        "pack": "5 عدد",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      }
+    },
+    {
+      "id": "acetaminophen-pharmachemi-rectal-325",
+      "category": "medicine",
+      "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+      "brand": "فارماشیمی",
+      "source": "https://pillix.ir/medicine/med-eopu",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "325 mg",
+        "pack": "5 عدد",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      }
+    },
+    {
+      "id": "acetaminophen-daroupakhsh-rectal-325",
+      "category": "medicine",
+      "name": "استامینوفن داروپخش — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+      "brand": "داروپخش",
+      "source": "https://pillix.ir/medicine/med-9fmd",
+      "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
+      "irc": null,
+      "verifiedLabel": null,
+      "clinicalApproval": null,
+      "stock": "unknown",
+      "photoApproval": null,
+      "photoReference": null,
+      "drugGroup": "analgesic",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "شیاف مقعدی",
+        "strength": "325 mg",
+        "pack": "5 عدد",
+        "manufacturer": "کارخانجات دارو پخش",
+        "authorizationHolder": "کارخانجات دارو پخش"
       }
     }
   ]

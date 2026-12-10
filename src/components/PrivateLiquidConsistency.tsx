@@ -23,7 +23,7 @@ export function PrivateLiquidConsistency({ check }: { check: (data: Record<strin
   }
   return <details className="rounded-xl border p-3" data-testid="private-liquid-consistency">
     <summary className="cursor-pointer font-bold">کنترل محاسبات mg و mL</summary>
-    <p className="text-sm">ابزار آزمایشی ویژه داروساز؛ تنها سازگاری عددی را بررسی می‌کند. مناسب بودن دوز، وزن برای سن، فاصله مصرف و صحت غلظت روی محصول تأیید نمی‌شوند. اطلاعات ذخیره یا به خانواده ارسال نمی‌شود.</p>
+    <p className="text-sm">ابزار کمکی ویژه داروساز؛ تنها سازگاری عددی را بررسی می‌کند. مناسب بودن دوز، وزن برای سن، فاصله مصرف و صحت غلظت روی محصول تأیید نمی‌شوند. اطلاعات ذخیره یا به خانواده ارسال نمی‌شود.</p>
     <form onSubmit={submit} onChange={()=>{setResult(null);setError(false);}}>
       <fieldset disabled={busy} className="space-y-2">
         {fields.map(([name,label])=><label key={name} className="block text-sm">{label}

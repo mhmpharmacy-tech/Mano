@@ -44,10 +44,15 @@ import {
   type DosageFormFilterId,
   type MedicationClinicalCategoryId,
 } from '../domain/productDisambiguation.ts';
+import {
+  SAFETY_TIER_FILTERS,
+  getMedicationBridgeBySlug,
+  type MedicationSafetyTier,
+} from '../domain/medicationClinicalBridge.ts';
 
 function ClinicalCategoryIcon({
   categoryId,
-  className = 'h-3.5 w-3.5 shrink-0',
+  className = 'h-4 w-4 shrink-0',
 }: {
   categoryId: MedicationClinicalCategoryId;
   className?: string;
@@ -72,7 +77,7 @@ function ClinicalCategoryIcon({
 
 function DosageFormIcon({
   formId,
-  className = 'h-3.5 w-3.5 shrink-0',
+  className = 'h-4 w-4 shrink-0',
 }: {
   formId: DosageFormFilterId;
   className?: string;
@@ -98,25 +103,37 @@ export const MedicinesScreen: React.FC = () => {
   const [query, setQuery] = useState('');
   const [clinicalCategoryFilter, setClinicalCategoryFilter] = useState<MedicationClinicalCategoryId>('all');
   const [dosageFormFilter, setDosageFormFilter] = useState<DosageFormFilterId>('all');
+  const [safetyTierFilter, setSafetyTierFilter] = useState<'all' | MedicationSafetyTier>('all');
   const [firstSlug, setFirstSlug] = useState(ALL_MEDICATIONS[0].slug);
   const [secondSlug, setSecondSlug] = useState(ALL_MEDICATIONS[2].slug);
 
   const filteredMeds = useMemo(() => {
     return ALL_MEDICATIONS.filter((m) => {
+      const bridge = getMedicationBridgeBySlug(m.slug);
       if (
         clinicalCategoryFilter !== 'all' &&
         resolveMedicationClinicalCategory(m.categoryFa, m.slug) !== clinicalCategoryFilter
       ) {
         return false;
       }
+      if (safetyTierFilter !== 'all' && bridge?.safetyTier !== safetyTierFilter) {
+        return false;
+      }
       const formHaystack = `${m.nameFa} ${m.genericNameEn} ${m.categoryFa} ${m.shortSummaryFa} ${m.aliasesSearchTermsFa.join(' ')}`;
       if (!matchesDosageFormFilter(formHaystack, dosageFormFilter)) return false;
       if (!query.trim()) return true;
       return (
-        scoreMatch(query, [m.nameFa, m.genericNameEn, m.categoryFa, ...m.aliasesSearchTermsFa]) > 0
+        scoreMatch(query, [
+          m.nameFa,
+          m.genericNameEn,
+          m.categoryFa,
+          ...m.aliasesSearchTermsFa,
+          ...(bridge?.searchableKeywordsFa ?? []),
+          bridge?.canonicalId ?? '',
+        ]) > 0
       );
     });
-  }, [query, clinicalCategoryFilter, dosageFormFilter]);
+  }, [query, clinicalCategoryFilter, dosageFormFilter, safetyTierFilter]);
 
   const firstMed = ALL_MEDICATIONS.find((m) => m.slug === firstSlug) ?? ALL_MEDICATIONS[0];
   const secondMed = ALL_MEDICATIONS.find((m) => m.slug === secondSlug) ?? ALL_MEDICATIONS[1];
@@ -140,10 +157,12 @@ export const MedicinesScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {/* Pairwise Overlap Checker */}
-      <section className="mano-card space-y-4 p-5">
-        <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
-          <ArrowLeftRight className="h-5 w-5" />
+      {/* Pairwise Overlap Checker — Soft Sage Editorial Band */}
+      <section className="mano-band-sage space-y-4">
+        <div className="font-display-fa flex items-center gap-2.5 text-sm font-extrabold text-[var(--mano-primary)]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-surface)] text-[var(--mano-primary)]">
+            <ArrowLeftRight className="h-5 w-5 shrink-0" />
+          </span>
           <span>بررسی‌گر سریع هم‌پوشانی و تداخل دو دارو</span>
         </div>
 
@@ -153,7 +172,7 @@ export const MedicinesScreen: React.FC = () => {
             <select
               value={firstSlug}
               onChange={(e) => setFirstSlug(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
             >
               {ALL_MEDICATIONS.map((m) => (
                 <option key={m.slug} value={m.slug}>
@@ -167,7 +186,7 @@ export const MedicinesScreen: React.FC = () => {
             <select
               value={secondSlug}
               onChange={(e) => setSecondSlug(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
             >
               {ALL_MEDICATIONS.map((m) => (
                 <option key={m.slug} value={m.slug}>
@@ -186,10 +205,10 @@ export const MedicinesScreen: React.FC = () => {
         />
       </section>
 
-      {/* Calm Anti-Self-Medication Guard Banner */}
+      {/* Calm Anti-Self-Medication Editorial Note */}
       <div
         data-testid="parent-medication-guard-banner"
-        className="rounded-[18px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/55 p-4 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
+        className="border-r-[3px] border-[var(--mano-primary)] py-1 pr-4 text-xs leading-6 text-[var(--mano-ink)]"
       >
         <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
           <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -260,12 +279,31 @@ export const MedicinesScreen: React.FC = () => {
               </button>
             ))}
           </div>
+
+          <div className="flex flex-wrap gap-1.5" data-testid="medicines-safety-tier-filters">
+            {SAFETY_TIER_FILTERS.map((tier) => (
+              <button
+                key={tier.id}
+                type="button"
+                data-testid={`med-tier-filter-${tier.id}`}
+                onClick={() => setSafetyTierFilter(tier.id)}
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold transition-colors ${
+                  safetyTierFilter === tier.id
+                    ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
+                    : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:border-[var(--mano-info)]/50'
+                }`}
+              >
+                <span>{tier.labelFa}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {filteredMeds.map((med) => {
             const clinicalCategory = resolveMedicationClinicalCategory(med.categoryFa, med.slug);
             const provenance = resolveAssetProvenance(med.slug, med.photoPath);
+            const bridge = getMedicationBridgeBySlug(med.slug);
             const differentiators = extractVariantDifferentiators(
               `${med.nameFa} ${med.shortSummaryFa} ${med.aliasesSearchTermsFa.join(' ')}`,
             ).slice(0, 3);
@@ -275,6 +313,12 @@ export const MedicinesScreen: React.FC = () => {
                 : provenance.kind === 'EDUCATIONAL_ILLUSTRATION'
                   ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
                   : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]';
+            const tierBadgeClass =
+              bridge?.safetyTier === 'CRITICAL'
+                ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
+                : bridge?.safetyTier === 'CAUTION'
+                  ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+                  : 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]';
 
             return (
               <button
@@ -282,7 +326,7 @@ export const MedicinesScreen: React.FC = () => {
                 type="button"
                 data-testid={`med-card-${med.slug}`}
                 onClick={() => navigate({ name: 'medicine-detail', slug: med.slug })}
-                className="mano-card flex items-start justify-between gap-3 p-4 text-right transition-colors hover:border-[var(--mano-primary)]"
+                className="flex items-start justify-between gap-3 rounded-[20px] bg-[var(--mano-surface)]/80 p-4 text-right transition-colors hover:bg-[var(--mano-primary-soft)]/45"
               >
                 <div className="flex items-start gap-3">
                   {med.photoPath ? (
@@ -290,16 +334,17 @@ export const MedicinesScreen: React.FC = () => {
                       src={med.photoPath}
                       alt={`تصویر نمونه داروی ${med.nameFa}`}
                       loading="lazy"
-                      className="h-20 w-24 shrink-0 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] object-cover"
+                      decoding="async"
+                      className="h-20 w-24 shrink-0 rounded-2xl bg-[var(--mano-surface-soft)] object-cover"
                     />
                   ) : (
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
-                      <Pill className="h-5 w-5" />
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
+                      <Pill className="h-5 w-5 shrink-0" />
                     </span>
                   )}
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--mano-muted)]">
-                      <ClinicalCategoryIcon categoryId={clinicalCategory} className="h-3.5 w-3.5 shrink-0 text-[var(--mano-primary)]" />
+                      <ClinicalCategoryIcon categoryId={clinicalCategory} className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
                       <span>{med.categoryFa} · {med.genericNameEn}</span>
                     </div>
                     <h3 className="font-display-fa mt-1 text-base font-extrabold text-[var(--mano-ink)]">
@@ -327,6 +372,14 @@ export const MedicinesScreen: React.FC = () => {
                       >
                         {provenance.labelFa}
                       </span>
+                      {bridge ? (
+                        <span
+                          data-testid={`med-tier-badge-${med.slug}`}
+                          className={`rounded-md border px-2 py-0.5 text-xs font-bold ${tierBadgeClass}`}
+                        >
+                          {bridge.safetyTierLabelFa}
+                        </span>
+                      ) : null}
                       {differentiators.map((diff) => (
                         <span
                           key={diff.code}
@@ -342,7 +395,7 @@ export const MedicinesScreen: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                <ChevronLeft className="mt-1 h-5 w-5 shrink-0 text-[var(--mano-muted)]" />
+                <ChevronLeft className="mt-1 h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
               </button>
             );
           })}
@@ -358,6 +411,7 @@ export const MedicinesScreen: React.FC = () => {
               onClick={() => {
                 setClinicalCategoryFilter('all');
                 setDosageFormFilter('all');
+                setSafetyTierFilter('all');
                 setQuery('');
               }}
               className="mano-btn-primary text-xs"
@@ -377,12 +431,12 @@ export const MedicinesScreen: React.FC = () => {
       {/* Active G6PD / Favism Shield */}
       <G6pdActiveShieldCard />
 
-      {/* 8-Step Medication Safety Checklist */}
-      <section className="mano-card p-5 space-y-4">
+      {/* 8-Step Medication Safety Checklist — Warm Sand Organic Band */}
+      <section className="mano-band-warm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold">
-              <ShieldCheck className="h-5 w-5 text-[var(--mano-success)]" />
+              <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--mano-success)]" />
               <span>چک‌لیست ۸ مرحله‌ای ایمنی مصرف دارو</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
@@ -405,16 +459,14 @@ export const MedicinesScreen: React.FC = () => {
           {MEDICATION_CHECK_CATEGORIES.map((cat) => (
             <div key={cat.id} className="space-y-2">
               <h3 className="text-xs font-extrabold text-[var(--mano-primary)]">{cat.labelFa}</h3>
-              <div className="space-y-2">
+              <div className="divide-y divide-[var(--mano-hairline)]">
                 {MEDICATION_SAFETY_CHECKLIST_ITEMS.filter((i) => i.category === cat.id).map((item) => {
                   const checked = checkedMedSafetyIds.includes(item.id);
                   return (
                     <label
                       key={item.id}
-                      className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-3 text-xs leading-5 ${
-                        checked
-                          ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]'
-                          : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)]'
+                      className={`flex cursor-pointer items-start gap-3 rounded-xl px-2.5 py-3 text-xs leading-5 transition-colors ${
+                        checked ? 'bg-[var(--mano-success-soft)]/70' : 'hover:bg-[var(--mano-surface)]/55'
                       }`}
                     >
                       <input
@@ -425,7 +477,7 @@ export const MedicinesScreen: React.FC = () => {
                       />
                       <div>
                         <div className="font-bold text-[var(--mano-ink)]">
-                          <CheckSquare className="ml-1 inline h-3.5 w-3.5 text-[var(--mano-success)]" />
+                          <CheckSquare className="ml-1 inline h-4 w-4 shrink-0 text-[var(--mano-success)]" />
                           {item.stepNumberFa}: {item.titleFa}
                         </div>
                         <div className="mt-0.5 text-[var(--mano-muted)]">{item.detailTipFa}</div>

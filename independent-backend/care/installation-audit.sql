@@ -3,17 +3,17 @@
 WITH expected_tables(name) AS (
   VALUES ('pharmacies'),('accounts'),('invitations'),('credentials'),('challenges'),('sessions'),
     ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
-    ('lab_records'),('followup_records')
+    ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
 ), expected_rls(name) AS (
   VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
-    ('lab_records'),('followup_records')
+    ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
 ), required_table_grants(rel,priv) AS (
   VALUES ('eligible_accounts','SELECT'),('pharmacies','SELECT'),('credentials','SELECT'),
     ('invitations','SELECT'),('challenges','SELECT'),('challenges','INSERT'),
     ('challenges','DELETE'),('invitations','DELETE'),('credentials','INSERT'),
     ('children','SELECT'),('cases','SELECT'),('cards','SELECT'),('messages','SELECT'),
     ('card_recalls','SELECT'),('recall_receipts','SELECT'),('case_replacements','SELECT'),
-    ('lab_records','SELECT'),('followup_records','SELECT')
+    ('lab_records','SELECT'),('followup_records','SELECT'),('child_profile_revisions','SELECT'),('child_tracking_records','SELECT')
 ), required_columns(rel,col,priv) AS (
   VALUES ('credentials','counter','UPDATE'),('sessions','digest','INSERT'),('sessions','account_id','INSERT'),
     ('children','id','INSERT'),('children','family_id','INSERT'),('children','alias','INSERT'),('children','age_months','INSERT'),
@@ -30,7 +30,13 @@ WITH expected_tables(name) AS (
     ('lab_records','urgency','INSERT'),('lab_records','measured_date','INSERT'),
     ('followup_records','id','INSERT'),('followup_records','child_id','INSERT'),('followup_records','family_id','INSERT'),
     ('followup_records','case_id','INSERT'),('followup_records','symptom_trend','INSERT'),('followup_records','adherence','INSERT'),
-    ('followup_records','action_level','INSERT'),('followup_records','note_text','INSERT')
+    ('followup_records','action_level','INSERT'),('followup_records','note_text','INSERT'),
+    ('child_profile_revisions','id','INSERT'),('child_profile_revisions','child_id','INSERT'),('child_profile_revisions','family_id','INSERT'),
+    ('child_profile_revisions','profile_alias','INSERT'),('child_profile_revisions','birth_date','INSERT'),('child_profile_revisions','exact_age_months','INSERT'),
+    ('child_profile_revisions','weight_grams','INSERT'),('child_profile_revisions','weight_date','INSERT'),
+    ('child_profile_revisions','allergy_status','INSERT'),('child_profile_revisions','allergen','INSERT'),('child_profile_revisions','reaction','INSERT'),('child_profile_revisions','allergies','INSERT'),
+    ('child_profile_revisions','past_history_status','INSERT'),('child_profile_revisions','past_medical_history','INSERT'),
+    ('child_tracking_records','id','INSERT'),('child_tracking_records','child_id','INSERT'),('child_tracking_records','family_id','INSERT'),('child_tracking_records','kind','INSERT'),('child_tracking_records','event_date','INSERT'),('child_tracking_records','value_units','INSERT'),('child_tracking_records','vaccine_label','INSERT')
 ), actual_tables AS (
   SELECT c.relname::text AS name,c.relrowsecurity,c.relforcerowsecurity,c.relowner
   FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
@@ -43,11 +49,11 @@ SELECT check_name,passed FROM (
   UNION ALL SELECT '02_limited_role',EXISTS(SELECT 1 FROM runtime_role
     WHERE NOT(rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls)
     AND NOT EXISTS(SELECT 1 FROM pg_auth_members WHERE member=runtime_role.oid))
-  UNION ALL SELECT '03_exact_tables', (SELECT count(*) FROM actual_tables)=15
+  UNION ALL SELECT '03_exact_tables', (SELECT count(*) FROM actual_tables)=17
     AND NOT EXISTS(SELECT name FROM expected_tables EXCEPT SELECT name FROM actual_tables)
-  UNION ALL SELECT '04_rls_tables', (SELECT count(*) FROM actual_tables WHERE relrowsecurity)=9
+  UNION ALL SELECT '04_rls_tables', (SELECT count(*) FROM actual_tables WHERE relrowsecurity)=11
     AND NOT EXISTS(SELECT name FROM expected_rls EXCEPT SELECT name FROM actual_tables WHERE relrowsecurity)
-    AND (SELECT count(*) FROM actual_tables WHERE name IN ('lab_records','followup_records') AND relforcerowsecurity)=2
+    AND (SELECT count(*) FROM actual_tables WHERE name IN ('lab_records','followup_records','child_profile_revisions','child_tracking_records') AND relforcerowsecurity)=4
   UNION ALL SELECT '05_nonruntime_table_owners',NOT EXISTS(SELECT 1 FROM actual_tables t JOIN runtime_role r ON r.oid=t.relowner)
   UNION ALL SELECT '06_schema_usage',has_schema_privilege('mano_care_app','mano_care','USAGE')
   UNION ALL SELECT '07_no_schema_create',NOT has_schema_privilege('mano_care_app','mano_care','CREATE')
@@ -62,6 +68,8 @@ SELECT check_name,passed FROM (
     AND NOT has_table_privilege('mano_care_app','mano_care.cards','DELETE')
     AND NOT has_any_column_privilege('mano_care_app','mano_care.lab_records','UPDATE')
     AND NOT has_any_column_privilege('mano_care_app','mano_care.followup_records','UPDATE')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.child_profile_revisions','UPDATE')
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.child_tracking_records','UPDATE')
   UNION ALL SELECT '14_required_functions',NOT EXISTS (
     SELECT 1 FROM (VALUES ('actor'),('touch_session'),('logout'),('prune_expired')) f(name)
     WHERE NOT has_function_privilege('mano_care_app',format('mano_care.%I()',f.name),'EXECUTE'))

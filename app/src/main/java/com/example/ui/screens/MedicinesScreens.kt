@@ -99,17 +99,25 @@ import com.example.domain.model.MedicationMonograph
 import com.example.domain.model.MedicationSafetyCategory
 import com.example.domain.model.MedicationSafetyChecklistCatalog
 import com.example.domain.model.SymptomFlow
+import com.example.domain.model.StaffAccessStatus
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.MedicationClinicalBridge
+import com.example.domain.util.MedicationSafetyTier
 import com.example.domain.util.RecordedLiquidLabel
 import com.example.domain.util.parseReportedLiquidLabel
 import com.example.domain.util.parseActualDoseTimeMs
 import com.example.domain.util.isRecordedDoseAmountValid
+import com.example.domain.util.DevelopmentalPreVisitState
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.ManoDomainLinks
 import com.example.domain.util.DosageFormFilter
 import com.example.domain.util.MedicationOverlapEngine
 import com.example.domain.util.ProductDisambiguation
 import com.example.ui.auth.CloudSyncAuthCard
+import com.example.ui.components.MedicationSafetyTierPill
+import com.example.ui.components.MedicineAudienceTab
+import com.example.ui.components.MedicineAudienceTabRow
+import com.example.ui.components.PharmacistMedicationReferenceContent
 import com.example.ui.util.ManoLinkShareHelper
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.ClinicalBulletList
@@ -197,21 +205,59 @@ fun MedicinesScreen(
   onCloudAuthError: (String) -> Unit = {},
   onSignedOut: () -> Unit = {},
   openTemperatureEntry: Boolean = false,
+  developmentalPreVisit: DevelopmentalPreVisitState = DevelopmentalPreVisitState(),
 ) {
+  val context = LocalContext.current
+  val bridgeManifest = remember(context) {
+    MedicationClinicalBridge.loadManifest(
+      runCatching {
+        context.assets.open("medication-clinical-bridge.json").bufferedReader().use { it.readText() }
+      }.getOrNull(),
+    )
+  }
   val checklistProgress = remember(checkedMedSafetyIds) { MedicationSafetyChecklistCatalog.evaluateProgress(checkedMedSafetyIds) }
   var focusTemperatureEntry by rememberSaveable { mutableStateOf(openTemperatureEntry) }
   var selectedDosageFormId by rememberSaveable { mutableStateOf(DosageFormFilter.ALL.id) }
+  var selectedSafetyTierId by rememberSaveable { mutableStateOf("ALL") }
   val selectedDosageForm = remember(selectedDosageFormId) {
     DosageFormFilter.entries.firstOrNull { it.id == selectedDosageFormId } ?: DosageFormFilter.ALL
   }
-  val formFilteredMedications = remember(medications, selectedDosageForm) {
-    if (selectedDosageForm == DosageFormFilter.ALL) {
-      medications
-    } else {
-      medications.filter { med ->
-        val haystack = "${med.nameFa} ${med.genericNameEn} ${med.dosageFormAlertFa} ${med.treatsFa} ${med.aliasesSearchTermsFa.joinToString(" ")}"
-        ProductDisambiguation.matchesDosageFormFilter(haystack, selectedDosageForm)
+  val selectedSafetyTier = remember(selectedSafetyTierId) {
+    MedicationSafetyTier.entries.firstOrNull { it.id == selectedSafetyTierId }
+  }
+  val formFilteredMedications = remember(medications, allMedicationsCatalog, query, selectedCategory, selectedDosageForm, selectedSafetyTier, bridgeManifest) {
+    val basePool =
+      if (query.isNotBlank() && bridgeManifest != null) {
+        val q = query.trim().lowercase()
+        val bridgeMatches =
+          allMedicationsCatalog.filter { med ->
+            val catOk = selectedCategory == null || med.category == selectedCategory
+            val bridge = MedicationClinicalBridge.findBySlug(bridgeManifest, med.slug)
+            catOk && bridge != null && (
+              bridge.canonicalId.lowercase().contains(q) ||
+                bridge.searchableKeywordsFa.any { it.lowercase().contains(q) }
+              )
+          }
+        (medications + bridgeMatches).distinctBy { it.slug }
+      } else {
+        medications
       }
+
+    basePool.filter { med ->
+      val formOk =
+        if (selectedDosageForm == DosageFormFilter.ALL) {
+          true
+        } else {
+          val haystack = "${med.nameFa} ${med.genericNameEn} ${med.dosageFormAlertFa} ${med.treatsFa} ${med.aliasesSearchTermsFa.joinToString(" ")}"
+          ProductDisambiguation.matchesDosageFormFilter(haystack, selectedDosageForm)
+        }
+      val tierOk =
+        if (selectedSafetyTier == null) {
+          true
+        } else {
+          MedicationClinicalBridge.findBySlug(bridgeManifest, med.slug)?.resolvedSafetyTier() == selectedSafetyTier
+        }
+      formOk && tierOk
     }
   }
   var activeSubTab by rememberSaveable {
@@ -485,9 +531,33 @@ fun MedicinesScreen(
                 }
               }
 
+              LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth().testTag("medicines_safety_tier_chips"),
+              ) {
+                item {
+                  FilterChip(
+                    selected = selectedSafetyTier == null,
+                    onClick = { selectedSafetyTierId = "ALL" },
+                    label = { Text("همه سطوح ایمنی", style = MaterialTheme.typography.labelMedium) },
+                    colors = FilterChipDefaults.filterChipColors(containerColor = cardSurface),
+                    modifier = Modifier.minimumInteractiveComponentSize().testTag("med_tier_all"),
+                  )
+                }
+                items(MedicationSafetyTier.entries) { tier ->
+                  FilterChip(
+                    selected = selectedSafetyTier == tier,
+                    onClick = { selectedSafetyTierId = if (selectedSafetyTier == tier) "ALL" else tier.id },
+                    label = { Text(tier.labelFa, style = MaterialTheme.typography.labelMedium) },
+                    colors = FilterChipDefaults.filterChipColors(containerColor = cardSurface),
+                    modifier = Modifier.minimumInteractiveComponentSize().testTag("med_tier_${tier.id}"),
+                  )
+                }
+              }
+
               Text(
                 text =
-                  if (query.isBlank() && selectedCategory == null && selectedDosageForm == DosageFormFilter.ALL) {
+                  if (query.isBlank() && selectedCategory == null && selectedDosageForm == DosageFormFilter.ALL && selectedSafetyTier == null) {
                     "${formFilteredMedications.size} راهنمای ایمنی دارو در پایگاه دانش"
                   } else {
                     "${formFilteredMedications.size} نتیجه یافت شد"
@@ -513,6 +583,7 @@ fun MedicinesScreen(
                   onQueryChange("")
                   onCategorySelect(null)
                   selectedDosageFormId = DosageFormFilter.ALL.id
+                  selectedSafetyTierId = "ALL"
                 },
                 secondaryActionLabelFa = "پرسش از داروساز",
                 onSecondaryAction = onNavigateAskPharmacist,
@@ -695,6 +766,7 @@ fun MedicinesScreen(
               childProfile = childProfile,
               timelineSnapshot = timelineSnapshot,
               childBirthDateEpochMs = childBirthDateEpochMs,
+              developmentalPreVisit = developmentalPreVisit,
             )
           }
 
@@ -1053,12 +1125,16 @@ fun MedicinesScreen(
   }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MedicineDetailScreen(
   medication: MedicationMonograph?,
   onBack: () -> Unit,
   onNavigateAskPharmacist: () -> Unit,
   onShowFeedback: (String) -> Unit = {},
+  currentUser: FirebaseUser? = null,
+  staffAccess: StaffAccessStatus = StaffAccessStatus(),
+  onOpenPharmacistPortal: () -> Unit = onNavigateAskPharmacist,
 ) {
   if (medication == null) {
     Box(modifier = Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
@@ -1069,6 +1145,35 @@ fun MedicineDetailScreen(
 
   val context = LocalContext.current
   val canonicalUrl = ManoDomainLinks.medicineUrl(medication.slug)
+  val bridgeManifest = remember(context) {
+    MedicationClinicalBridge.loadManifest(
+      runCatching {
+        context.assets.open("medication-clinical-bridge.json").bufferedReader().use { it.readText() }
+      }.getOrNull(),
+    )
+  }
+  val bridgeEntry = remember(bridgeManifest, medication.slug) {
+    MedicationClinicalBridge.findBySlug(bridgeManifest, medication.slug)
+  }
+  val isVerifiedPharmacist = remember(currentUser?.uid, staffAccess) {
+    MedicationClinicalBridge.canAccessPharmacistReference(currentUser != null, staffAccess)
+  }
+  var activeAudienceTab by rememberSaveable(medication.slug, currentUser?.uid, isVerifiedPharmacist) {
+    mutableStateOf(MedicineAudienceTab.FAMILY)
+  }
+
+  val dosageSeverity =
+    when (bridgeEntry?.dosageFormAlertSeverity) {
+      "danger" -> AlertSeverity.DANGER
+      "info" -> AlertSeverity.INFO
+      else -> AlertSeverity.CAUTION
+    }
+  val warningsSeverity =
+    when (bridgeEntry?.avoidanceAlertSeverity) {
+      "danger" -> AlertSeverity.DANGER
+      "info" -> AlertSeverity.INFO
+      else -> AlertSeverity.CAUTION
+    }
 
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     LazyColumn(
@@ -1123,25 +1228,42 @@ fun MedicineDetailScreen(
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(medication.nameFa, style = MaterialTheme.typography.headlineMedium)
           LtrText(text = medication.genericNameEn, color = MaterialTheme.colorScheme.onSurfaceVariant)
-          Surface(
-            color =
-              if (medication.isPrescriptionOnly) ManoTheme.colors.coral.container
-              else ManoTheme.colors.sage.container,
-            shape = RoundedCornerShape(50),
-            modifier = Modifier.testTag("medicine_detail_rx_badge_${medication.slug}"),
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
           ) {
-            Text(
-              text =
-                if (medication.isPrescriptionOnly) "نیازمند نسخه پزشک"
-                else "حمایتی / مشورت با داروساز",
-              style = MaterialTheme.typography.labelMedium,
-              fontWeight = FontWeight.Bold,
+            Surface(
               color =
-                if (medication.isPrescriptionOnly) ManoTheme.colors.coral.accentInk
-                else ManoTheme.colors.sage.accentInk,
-              modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-            )
+                if (medication.isPrescriptionOnly) ManoTheme.colors.coral.container
+                else ManoTheme.colors.sage.container,
+              shape = RoundedCornerShape(50),
+              modifier = Modifier.testTag("medicine_detail_rx_badge_${medication.slug}"),
+            ) {
+              Text(
+                text =
+                  if (medication.isPrescriptionOnly) "نیازمند نسخه پزشک"
+                  else "حمایتی / مشورت با داروساز",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color =
+                  if (medication.isPrescriptionOnly) ManoTheme.colors.coral.accentInk
+                  else ManoTheme.colors.sage.accentInk,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+              )
+            }
+            if (bridgeEntry != null) {
+              MedicationSafetyTierPill(
+                tier = bridgeEntry.resolvedSafetyTier(),
+                labelFa = bridgeEntry.safetyTierLabelFa,
+                testTag = "medicine_detail_safety_tier_${medication.slug}",
+              )
+            }
           }
+          MedicineAudienceTabRow(
+            activeTab = activeAudienceTab,
+            isVerifiedPharmacist = isVerifiedPharmacist,
+            onSelectTab = { activeAudienceTab = it },
+          )
           Surface(
             color = manoCardSurface(),
             shape = RoundedCornerShape(12.dp),
@@ -1171,102 +1293,124 @@ fun MedicineDetailScreen(
         }
       }
 
-      if (medication.photoResId != null) {
+      if (activeAudienceTab == MedicineAudienceTab.PHARMACIST) {
         item {
-          val provenance =
-            remember(medication.slug) {
-              ProductDisambiguation.resolveAssetProvenance(
-                productIdOrSlug = medication.slug,
-                hasEducationalDrawable = true,
+          PharmacistMedicationReferenceContent(
+            slug = medication.slug,
+            medicationNameFa = medication.nameFa,
+            hasAuthenticatedUser = currentUser != null,
+            staffAccess = staffAccess,
+            bridgeManifest = bridgeManifest,
+            onOpenPharmacistPortal = onOpenPharmacistPortal,
+            onShowFeedback = onShowFeedback,
+          )
+        }
+      } else {
+        if (medication.photoResId != null) {
+          item {
+            val provenance =
+              remember(medication.slug) {
+                ProductDisambiguation.resolveAssetProvenance(
+                  productIdOrSlug = medication.slug,
+                  hasEducationalDrawable = true,
+                )
+              }
+            val (provBg, provInk) =
+              when (provenance.kind) {
+                com.example.domain.util.AssetProvenanceKind.VERIFIED_PACKAGING ->
+                  ManoTheme.colors.sage.container to ManoTheme.colors.sage.accentInk
+                com.example.domain.util.AssetProvenanceKind.EDUCATIONAL_ILLUSTRATION ->
+                  ManoTheme.colors.cyan.container to ManoTheme.colors.cyan.accentInk
+                com.example.domain.util.AssetProvenanceKind.PENDING_VERIFICATION ->
+                  ManoTheme.colors.gold.container to ManoTheme.colors.gold.accentInk
+              }
+            SectionCard(modifier = Modifier.testTag("medicine_detail_photo_card_${medication.slug}")) {
+              Image(
+                painter = androidx.compose.ui.res.painterResource(id = medication.photoResId),
+                contentDescription = "${provenance.labelFa} برای ${medication.nameFa}",
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier =
+                  Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(4f / 3f)
+                    .clip(RoundedCornerShape(16.dp))
+                    .testTag("medicine_detail_photo_${medication.slug}"),
               )
-            }
-          val (provBg, provInk) =
-            when (provenance.kind) {
-              com.example.domain.util.AssetProvenanceKind.VERIFIED_PACKAGING ->
-                ManoTheme.colors.sage.container to ManoTheme.colors.sage.accentInk
-              com.example.domain.util.AssetProvenanceKind.EDUCATIONAL_ILLUSTRATION ->
-                ManoTheme.colors.cyan.container to ManoTheme.colors.cyan.accentInk
-              com.example.domain.util.AssetProvenanceKind.PENDING_VERIFICATION ->
-                ManoTheme.colors.gold.container to ManoTheme.colors.gold.accentInk
-            }
-          SectionCard(modifier = Modifier.testTag("medicine_detail_photo_card_${medication.slug}")) {
-            Image(
-              painter = androidx.compose.ui.res.painterResource(id = medication.photoResId),
-              contentDescription = "${provenance.labelFa} برای ${medication.nameFa}",
-              contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-              modifier =
-                Modifier
-                  .fillMaxWidth()
-                  .aspectRatio(4f / 3f)
-                  .clip(RoundedCornerShape(16.dp))
-                  .testTag("medicine_detail_photo_${medication.slug}"),
-            )
-            Surface(
-              color = provBg,
-              shape = RoundedCornerShape(8.dp),
-              modifier = Modifier.testTag("medicine_detail_provenance_${medication.slug}"),
-            ) {
+              Surface(
+                color = provBg,
+                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.testTag("medicine_detail_provenance_${medication.slug}"),
+              ) {
+                Text(
+                  text = provenance.labelFa,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = FontWeight.Bold,
+                  color = provInk,
+                  modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                )
+              }
               Text(
-                text = provenance.labelFa,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                color = provInk,
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                text = "${provenance.detailFa} پیش از مصرف همیشه نام ژنریک انگلیسی و غلظت (mg/mL) روی شیشه واقعی خود را با داروساز تطبیق دهید.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
             }
-            Text(
-              text = "${provenance.detailFa} پیش از مصرف همیشه نام ژنریک انگلیسی و غلظت (mg/mL) روی شیشه واقعی خود را با داروساز تطبیق دهید.",
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
           }
         }
-      }
 
-      if (medication.parentPracticalTipFa.isNotBlank()) {
+        if (medication.parentPracticalTipFa.isNotBlank()) {
+          item {
+            SectionCard(modifier = Modifier.testTag("medicine_detail_practical_tip")) {
+              Text(
+                text = "خلاصه ساده و کاربردی برای والدین",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+              )
+              Text(
+                text = medication.parentPracticalTipFa,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+              )
+              Text(
+                text =
+                  if (medication.isPrescriptionOnly)
+                    "مصرف این گروه بدون نسخه پزشک مجاز نیست؛ بخش تخصصی فارماکولوژی فقط در تب «مرجع تخصصی داروساز» با احراز هویت داروساز قابل مرور است."
+                  else
+                    "برای انتخاب برند مناسب سن و محاسبه دقیق حجم، نام دارو روی بطری را با داروساز مطابقت دهید.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+          }
+        }
+
         item {
-          SectionCard(modifier = Modifier.testTag("medicine_detail_practical_tip")) {
-            Text(
-              text = "خلاصه ساده و کاربردی برای والدین",
-              style = MaterialTheme.typography.titleMedium,
-              color = MaterialTheme.colorScheme.primary,
-            )
-            Text(
-              text = medication.parentPracticalTipFa,
-              style = MaterialTheme.typography.bodyMedium,
-              color = MaterialTheme.colorScheme.onSurface,
-            )
-            Text(
-              text =
-                if (medication.isPrescriptionOnly)
-                  "مصرف این گروه بدون نسخه پزشک مجاز نیست؛ بخش تخصصی فارماکولوژی فقط در میز داروساز قابل مرور است."
-                else
-                  "برای انتخاب برند مناسب سن و محاسبه دقیق حجم، نام دارو روی بطری را با داروساز مطابقت دهید.",
-              style = MaterialTheme.typography.bodySmall,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          }
+          SeverityAlert(
+            severity = dosageSeverity,
+            title =
+              when (dosageSeverity) {
+                AlertSeverity.DANGER -> "هشدار حیاتی محدودیت سنی و شکل دارویی"
+                AlertSeverity.INFO -> "راهنمای آرام تشخیص شکل دارویی"
+                else -> "نکته دقت در شکل و غلظت دارو"
+              },
+            body = medication.dosageFormAlertFa,
+            modifier = Modifier.testTag("medicine_detail_concentration_alert"),
+          )
         }
-      }
 
-      item {
-        SeverityAlert(
-          severity = AlertSeverity.CAUTION,
-          title = "هشدار شکل و غلظت دارو",
-          body = medication.dosageFormAlertFa,
-          modifier = Modifier.testTag("medicine_detail_concentration_alert"),
-        )
-      }
-
-      item {
-        SeverityAlert(
-          severity = AlertSeverity.DANGER,
-          title = "چه مواردی را بدون ارزیابی پزشک نباید داد؟ (هشدار مصرف)",
-          body = medication.whatNotToGiveFa.joinToString("\n\n• ", prefix = "• "),
-          showCautionMascot = true,
-          modifier = Modifier.testTag("medicine_detail_warnings"),
-        )
-      }
+        item {
+          SeverityAlert(
+            severity = warningsSeverity,
+            title =
+              if (warningsSeverity == AlertSeverity.DANGER)
+                "چه مواردی را بدون ارزیابی پزشک نباید داد؟ (هشدار حیاتی)"
+              else
+                "نکات پرهیز و احتیاط پیش از مصرف",
+            body = medication.whatNotToGiveFa.joinToString("\n\n• ", prefix = "• "),
+            showCautionMascot = warningsSeverity == AlertSeverity.DANGER,
+            modifier = Modifier.testTag("medicine_detail_warnings"),
+          )
+        }
 
       item {
         SectionCard {
@@ -1376,6 +1520,7 @@ fun MedicineDetailScreen(
           sources = medication.sources,
           reviewStatus = medication.review.status,
         )
+      }
       }
     }
   }

@@ -163,6 +163,7 @@ import com.example.ui.theme.DeepTeal
 import com.example.ui.theme.DeepTealGlass
 import com.example.ui.theme.KidLime
 import com.example.ui.theme.LocalManoDarkTheme
+import com.example.ui.components.ManoIconScale
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.MetallicSilver
 import com.example.ui.theme.PureWhite
@@ -335,6 +336,9 @@ fun HomeScreen(
   // Opt-in from ManoApp; legacy home remains available for regression tests.
   useCareHomeDesign: Boolean = false,
   childProfile: ChildProfileDemo? = null,
+  g6pdShieldEnabled: Boolean? = null,
+  treatmentPlanMedNamesFa: List<String> = emptyList(),
+  onToggleG6pdShield: ((Boolean) -> Unit)? = null,
 ) {
   if (useCareHomeDesign) {
     ManoCareHomeScreen(
@@ -361,6 +365,9 @@ fun HomeScreen(
       onTreatmentPlan = onNavigateTreatmentPlan,
       onFaq = onNavigateFaq,
       onOpenGlobalSearch = onOpenGlobalSearch,
+      g6pdShieldEnabled = g6pdShieldEnabled,
+      treatmentPlanMedNamesFa = treatmentPlanMedNamesFa,
+      onToggleG6pdShield = onToggleG6pdShield,
       scrollToTopTrigger = scrollToTopTrigger,
     )
     return
@@ -736,7 +743,7 @@ private fun FeverDoseQuickEntryCard(
           imageVector = Icons.Rounded.DeviceThermostat,
           contentDescription = null,
           tint = MaterialTheme.colorScheme.primary,
-          modifier = Modifier.size(26.dp),
+          modifier = Modifier.size(ManoIconScale.Xl),
         )
       }
       Column(

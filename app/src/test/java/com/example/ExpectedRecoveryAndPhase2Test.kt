@@ -67,9 +67,26 @@ class ExpectedRecoveryAndPhase2Test {
   }
 
   @Test
+  fun recoveryTopicsRejectUnrelatedSubstringsAndNormalizePersian() {
+    listOf("تبدیل واحد","آهنگ کودک","horses","ironic","آنتی‌هیستامین","تبریک").forEach { assertTrue(ExpectedRecovery.suggestScenarioIds(it).isEmpty()) }
+    assertEquals(listOf(RecoveryScenarioId.ANTIBIOTIC_COURSE),ExpectedRecovery.suggestScenarioIds("آنتي‌بيوتيك"))
+    assertEquals(listOf(RecoveryScenarioId.ANTIPYRETIC_EXPECTATION),ExpectedRecovery.suggestScenarioIds("ibuprofen"))
+    val iron=ExpectedRecovery.GUIDES.first { it.id==RecoveryScenarioId.IRON_SUPPLEMENT_EXPECTATION }.expectedCourseFa.joinToString(" ")
+    assertTrue(iron.contains("داخل گونه"))
+    assertFalse(iron.contains("عقب دهان") || iron.contains("عقب زبان"))
+  }
+
+  @Test
   fun assetProvenanceAndMedscapeUrlsRemainConsistentWithClinicalSafety() {
     val verified = ProductDisambiguation.resolveAssetProvenance("var_iron_sideral")
     assertEquals(AssetProvenanceKind.VERIFIED_PACKAGING, verified.kind)
+
+    val quarantinedFerrofort = ProductDisambiguation.resolveAssetProvenance("var_iron_ferrofort", hasEducationalDrawable = true)
+    assertEquals(AssetProvenanceKind.PENDING_VERIFICATION, quarantinedFerrofort.kind)
+    assertTrue(quarantinedFerrofort.detailFa.contains("واترمارک"))
+
+    val quarantinedPediabest = ProductDisambiguation.resolveAssetProvenance("supp_iron_pediabest", hasEducationalDrawable = true)
+    assertEquals(AssetProvenanceKind.PENDING_VERIFICATION, quarantinedPediabest.kind)
 
     val educational =
       ProductDisambiguation.resolveAssetProvenance(
@@ -121,11 +138,20 @@ class ExpectedRecoveryAndPhase2Test {
   @Test
   fun supplementTopicFiltersTimingMatrixAndFormulaFiltersAreConsistent() {
     assertEquals(6, SupplementTopicFilter.entries.size)
-    assertEquals(6, HygieneTopicFilter.entries.size)
+    assertEquals(9, HygieneTopicFilter.entries.size)
     assertEquals(6, SupplementTopicFilter.entries.map { it.iconKey }.toSet().size)
-    assertEquals(6, HygieneTopicFilter.entries.map { it.iconKey }.toSet().size)
+    assertEquals(9, HygieneTopicFilter.entries.map { it.iconKey }.toSet().size)
     assertEquals(
-      setOf("hyg_oral_teeth", "hyg_bath_skin", "hyg_diaper", "hyg_nose_eye_ear", "hyg_hands_nails_bottles"),
+      setOf(
+        "hyg_sun_eczema_scalp",
+        "hyg_anti_lice",
+        "hyg_oral_teeth",
+        "hyg_feeding_baby_gear",
+        "hyg_bath_skin",
+        "hyg_diaper",
+        "hyg_nose_eye_ear",
+        "hyg_hands_nails_bottles",
+      ),
       HygieneTopicFilter.entries.filter { it != HygieneTopicFilter.ALL }.map { it.id }.toSet(),
     )
     assertEquals(4, SupplementTimingCatalog.DAILY_TIMING_SLOTS.size)

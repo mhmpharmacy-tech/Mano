@@ -72,16 +72,16 @@ export const TopicsScreen: React.FC = () => {
             key={article.slug}
             type="button"
             onClick={() => navigate({ name: 'topic-detail', slug: article.slug })}
-            className="mano-card group flex flex-col justify-between p-5 text-right transition-colors hover:border-[var(--mano-gold)]"
+            className="mano-band-warm group flex flex-col justify-between p-5 text-right transition-colors hover:opacity-95"
           >
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-xs text-[var(--mano-muted)]">
-                <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--mano-gold-soft)] text-[var(--mano-gold)]">
-                  <BookOpen className="h-3.5 w-3.5" />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--mano-gold-soft)] text-[var(--mano-gold)]">
+                  <BookOpen className="h-4 w-4 shrink-0" />
                 </span>
                 <span className="font-semibold">{article.categoryFa}</span>
                 <span>·</span>
-                <Clock className="h-3.5 w-3.5" />
+                <Clock className="h-4 w-4 shrink-0" />
                 <span className="tabular-nums">{toPersianDigits(article.readingTimeMin)} دقیقه مطالعه</span>
               </div>
               <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
@@ -92,7 +92,7 @@ export const TopicsScreen: React.FC = () => {
 
             <div className="mt-4 flex items-center justify-between text-xs font-bold text-[var(--mano-primary)]">
               <span>{article.ageRelevanceFa}</span>
-              <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+              <ChevronLeft className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />
             </div>
           </button>
         ))}

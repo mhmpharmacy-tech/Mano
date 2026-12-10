@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "mode": "identity_evidence_review_only",
+  "reviewDate": "2026-12-05",
+  "policy": "Reported secondary registry identity, not proof of current authorization, physical pack, stock, local storage or clinical approval. Earlier reported expiry dates are retained as historical evidence.",
+  "items": [
+    {
+      "productKey": "family:tylofen-exir",
+      "source": "https://pillix.ir/medicine/med-b161",
+      "sourceType": "secondary registry mirror",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "داروسازی اکسیر",
+        "authorizationHolder": "داروسازی اکسیر"
+      },
+      "reportedLicenseExpiryPersian": "1406/10/06",
+      "reportedCountry": "ایران",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:volotil-kharazmi",
+      "source": "https://pillix.ir/medicine/med-l3df",
+      "sourceType": "secondary registry mirror",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "محلول خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی"
+      },
+      "reportedLicenseExpiryPersian": "1404/09/10",
+      "reportedCountry": "ایران",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:sasfen-pharmachemi",
+      "source": "https://pillix.ir/medicine/med-lmto",
+      "sourceType": "secondary registry mirror",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "فارماشیمی",
+        "authorizationHolder": "فارماشیمی"
+      },
+      "reportedLicenseExpiryPersian": "1407/02/11",
+      "reportedCountry": "ایران",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:novafen-children-alhavi",
+      "source": "https://pillix.ir/medicine/med-dl8m",
+      "sourceType": "secondary registry mirror",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "الحاوی"
+      },
+      "reportedLicenseExpiryPersian": "1396/06/10",
+      "reportedCountry": "ایران",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:acetaminophen-hakim",
+      "source": "https://pillix.ir/medicine/med-u0ji",
+      "sourceType": "secondary registry mirror",
+      "reportedIdentity": {
+        "active": "استامینوفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "دارو سازی حکیم",
+        "authorizationHolder": "دارو سازی حکیم"
+      },
+      "reportedLicenseExpiryPersian": "1403/06/05",
+      "reportedCountry": "ایران",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    },
+    {
+      "productKey": "family:ibukim-hakim",
+      "source": "https://pillix.ir/medicine/med-bbmc",
+      "sourceType": "secondary registry mirror",
+      "reportedIdentity": {
+        "active": "ایبوپروفن",
+        "form": "سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "دارو سازی حکیم",
+        "authorizationHolder": "دارو سازی حکیم"
+      },
+      "reportedLicenseExpiryPersian": "1405/07/18",
+      "reportedCountry": "ایران",
+      "currentLicenseVerified": false,
+      "physicalLabelVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false,
+      "storage": null
+    }
+  ],
+  "unresolved": [
+    {
+      "productKey": "family:minophen-minoo",
+      "source": "https://pillix.ir/medicine/med-s020",
+      "status": "direct_page_unavailable",
+      "manufacturer": null,
+      "authorizationHolder": null
+    },
+    {
+      "productKey": "family:acetaminophen-shafa",
+      "source": "https://pillix.ir/medicine/med-bawh",
+      "status": "direct_page_unavailable",
+      "manufacturer": null,
+      "authorizationHolder": null
+    },
+    {
+      "productKey": "family:acetaminophen-soha",
+      "source": "https://pillix.ir/medicine/med-quu7",
+      "status": "direct_page_unavailable",
+      "manufacturer": null,
+      "authorizationHolder": null
+    },
+    {
+      "productKey": "family:acetaminophen-emad",
+      "source": "https://pillix.ir/medicine/med-c8kf",
+      "status": "direct_page_unavailable",
+      "manufacturer": null,
+      "authorizationHolder": null
+    },
+    {
+      "productKey": "family:acetaminophen-kharazmi-susp",
+      "source": "https://pillix.ir/medicine/med-o6o5",
+      "status": "direct_page_unavailable",
+      "manufacturer": null,
+      "authorizationHolder": null
+    },
+    {
+      "productKey": "family:adwikid-alhavi",
+      "source": "https://pillix.ir/medicine/med-94u6",
+      "status": "direct_page_unavailable",
+      "manufacturer": null,
+      "authorizationHolder": null
+    },
+    {
+      "productKey": "family:ibuprofen-kharazmi",
+      "source": "https://pillix.ir/medicine/med-amd6",
+      "status": "direct_page_unavailable",
+      "manufacturer": null,
+      "authorizationHolder": null
+    },
+    {
+      "productKey": "family:ibuprofen-daroupakhsh",
+      "source": "https://pillix.ir/medicine/med-rvda",
+      "status": "direct_page_unavailable",
+      "manufacturer": null,
+      "authorizationHolder": null
+    }
+  ]
+}

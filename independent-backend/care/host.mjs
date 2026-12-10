@@ -8,7 +8,7 @@ import { connectDatabase, verifyDatabase, transaction, setSession, requireValue,
 import { beginAuthentication, finishAuthentication } from './auth.mjs';
 import { createAuthLimiter } from './auth-limiter.mjs';
 import { careRequestAllowed, exactBodyFields } from './request-policy.mjs';
-import { addFollowupRecord, addChild, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
+import { addFollowupRecord, addChild, addChildProfileRevision, addChildTrackingRecord, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 
 export function careApp(pool, site, dist) {
@@ -56,13 +56,15 @@ export function careApp(pool, site, dist) {
     const {purpose,step}=req.params;
     requireValue(['login','register'].includes(purpose) && ['begin','finish'].includes(step),404,'NOT_FOUND');
     const fields=step==='finish'?['response']:purpose==='register'?['invitation']:[];
-    requireValue(exactBodyFields(req.body,fields),400,'INVALID_INPUT');
+    const role=req.body?.role;
+    const hasRole=Object.hasOwn(req.body??{},'role');
+    requireValue(exactBodyFields(req.body,hasRole?[...fields,'role']:fields) && (!hasRole || ['family','pharmacist'].includes(role)),400,'INVALID_INPUT');
     const flow=cookie(req,'__Host-mano-flow');
     if(step==='begin') {
-      const result=await beginAuthentication(pool,site,purpose,req.body.invitation,flow);
+      const result=await beginAuthentication(pool,site,purpose,req.body.invitation,flow,role);
       res.cookie('__Host-mano-flow',result.flow,{...cookieOptions,maxAge:180000}).json(result.options);
     } else {
-      const token=await finishAuthentication(pool,site,purpose,flow,req.body.response,cookie(req,'__Host-mano-care'));
+      const token=await finishAuthentication(pool,site,purpose,flow,req.body.response,cookie(req,'__Host-mano-care'),role);
       res.clearCookie('__Host-mano-flow',cookieOptions);
       if(token) res.cookie('__Host-mano-care',token,{...cookieOptions,maxAge:8*3600000});
       res.json({ok:true});
@@ -90,6 +92,8 @@ export function careApp(pool, site, dist) {
       }
       await client.query('SELECT mano_care.touch_session()');
       if(req.path==='/children') await addChild(client,actor,req.body);
+      else if(req.path==='/child-profile-revisions') await addChildProfileRevision(client,actor,req.body);
+      else if(req.path==='/child-tracking-records') await addChildTrackingRecord(client,actor,req.body);
       else if(req.path==='/cases') await requestCare(client,actor,req.body);
       else if(req.path==='/labs') await addLabRecord(client,actor,req.body);
       else if(req.path==='/followups') await addFollowupRecord(client,actor,req.body);

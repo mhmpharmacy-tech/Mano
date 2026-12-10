@@ -39,6 +39,7 @@ data class ManoLocalBackupSnapshot(
   val checkedMedSafetyIds: List<String> = emptyList(),
   val bookmarkedSlugs: List<String> = emptyList(),
   val growthHistory: List<GrowthMeasurement> = emptyList(),
+  val developmentalPreVisit: DevelopmentalPreVisitState = DevelopmentalPreVisitState(),
 )
 
 @Serializable
@@ -128,9 +129,13 @@ object ManoLocalBackupEngine {
     require(
       snapshot.checkedMilestones.size <= 1_000 &&
         snapshot.checkedMedSafetyIds.size <= 1_000 &&
-        snapshot.bookmarkedSlugs.size <= 1_000,
+        snapshot.bookmarkedSlugs.size <= 1_000 &&
+        snapshot.developmentalPreVisit.statuses.size <= 500,
     ) {
       "تعداد نشان‌ها یا موارد انتخابی از حد مجاز پشتیبان بیشتر است."
+    }
+    require(snapshot.developmentalPreVisit.parentNotesFa.length <= 2_000) {
+      "یادداشت تکامل در فایل پشتیبان طولانی‌تر از حد مجاز است."
     }
 
     snapshot.feverLogs.forEach { tp ->

@@ -83,6 +83,7 @@ class ManoCloudRepository(
                 profile = null,
                 birthDateEpochMs = VaccinationScheduleEngine.parseFlexibleDateToEpochMs(cloud.birthDateOrAgeFa),
               ) ?: LiquidDoseVisualizerEngine.parseAgeMonthsFromText(cloud.birthDateOrAgeFa),
+              pastMedicalHistoryFa = cloud.pastMedicalHistoryFa,
             )
           }
         }
@@ -104,36 +105,50 @@ class ManoCloudRepository(
     return try {
       withTimeout(6_000L) {
         val existingSnapshot = docRef.get().await()
-        if (existingSnapshot.exists()) {
-          val updates =
-            mapOf(
-              "aliasFa" to profile.aliasFa.take(60),
-              "birthDateOrAgeFa" to profile.birthDateOrAgeFa.take(60),
-              "ageBandId" to profile.ageBand.id,
-              "weightKgText" to profile.weightKgText.take(20),
-              "weightDateFa" to profile.weightDateFa.take(40),
-              "allergiesFa" to profile.allergiesFa.take(300),
-              "currentMedsFa" to profile.currentMedsFa.take(300),
-              "consentGranted" to profile.consentGranted,
-              "updatedAt" to FieldValue.serverTimestamp(),
-            )
-          docRef.update(updates).await()
-        } else {
-          val payload =
-            mapOf(
-              "userId" to uid,
-              "aliasFa" to profile.aliasFa.take(60),
-              "birthDateOrAgeFa" to profile.birthDateOrAgeFa.take(60),
-              "ageBandId" to profile.ageBand.id,
-              "weightKgText" to profile.weightKgText.take(20),
-              "weightDateFa" to profile.weightDateFa.take(40),
-              "allergiesFa" to profile.allergiesFa.take(300),
-              "currentMedsFa" to profile.currentMedsFa.take(300),
-              "consentGranted" to profile.consentGranted,
-              "createdAt" to FieldValue.serverTimestamp(),
-              "updatedAt" to FieldValue.serverTimestamp(),
-            )
-          docRef.set(payload).await()
+        val includeHistory = profile.pastMedicalHistoryFa.isNotBlank()
+        suspend fun writeProfile(withPastHistory: Boolean) {
+          if (existingSnapshot.exists()) {
+            val updates =
+              buildMap<String, Any> {
+                put("aliasFa", profile.aliasFa.take(60))
+                put("birthDateOrAgeFa", profile.birthDateOrAgeFa.take(60))
+                put("ageBandId", profile.ageBand.id)
+                put("weightKgText", profile.weightKgText.take(20))
+                put("weightDateFa", profile.weightDateFa.take(40))
+                put("allergiesFa", profile.allergiesFa.take(300))
+                put("currentMedsFa", profile.currentMedsFa.take(300))
+                if (withPastHistory) put("pastMedicalHistoryFa", profile.pastMedicalHistoryFa.take(400))
+                put("consentGranted", profile.consentGranted)
+                put("updatedAt", FieldValue.serverTimestamp())
+              }
+            docRef.update(updates).await()
+          } else {
+            val payload =
+              buildMap<String, Any> {
+                put("userId", uid)
+                put("aliasFa", profile.aliasFa.take(60))
+                put("birthDateOrAgeFa", profile.birthDateOrAgeFa.take(60))
+                put("ageBandId", profile.ageBand.id)
+                put("weightKgText", profile.weightKgText.take(20))
+                put("weightDateFa", profile.weightDateFa.take(40))
+                put("allergiesFa", profile.allergiesFa.take(300))
+                put("currentMedsFa", profile.currentMedsFa.take(300))
+                if (withPastHistory) put("pastMedicalHistoryFa", profile.pastMedicalHistoryFa.take(400))
+                put("consentGranted", profile.consentGranted)
+                put("createdAt", FieldValue.serverTimestamp())
+                put("updatedAt", FieldValue.serverTimestamp())
+              }
+            docRef.set(payload).await()
+          }
+        }
+        try {
+          writeProfile(withPastHistory = includeHistory)
+        } catch (permErr: FirebaseFirestoreException) {
+          if (includeHistory && permErr.code == FirebaseFirestoreException.Code.PERMISSION_DENIED) {
+            writeProfile(withPastHistory = false)
+          } else {
+            throw permErr
+          }
         }
       }
       Result.success(Unit)

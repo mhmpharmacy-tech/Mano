@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_medicine_candidates",
+  "baselineArchive": "MANO-254-triaged-v8-review.zip",
+  "sourceVerification": "Exact retailer product pages identified; manufacturer/formulation label confirmation pending. No image yet acquired.",
+  "rows": [
+    {
+      "productKey": "family:stadex-raha-200",
+      "scope": "Cetadex 200 mL; dextromethorphan 10 mg + guaifenesin 100 mg + phenylephrine 5 mg/5 mL",
+      "pages": [
+        "https://ebneyamin.ir/Store/شربت-ستادکس-رها-200-میلی-لیتر/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, all strengths, form and brand; no retailer mark; no approval or runtime import. Do not infer pediatric eligibility.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:stadin-dc-raha-200",
+      "scope": "Cetadin DC 200 mL; acetaminophen 160 mg + chlorpheniramine 1 mg + dextromethorphan 5 mg + phenylephrine 2.5 mg/5 mL",
+      "pages": [
+        "https://ebneyamin.ir/Store/cetadin-dc-syrup-200ml/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, all strengths, form and brand; no retailer mark; no approval or runtime import. Do not infer pediatric eligibility.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:ketoconazole-behvazan-shampoo-100",
+      "scope": "Behvazan ketoconazole 2% shampoo, 100 mL",
+      "pages": [
+        "https://ebneyamin.ir/Store/شامپو-کتوکونازول-2-درصد-بهوزان-100-میلی-لی/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, all strengths, form and brand; no retailer mark; no approval or runtime import. Do not infer pediatric eligibility.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "family:tacril-tehranchemie-003-30",
+      "scope": "Tehran Chemie Tacril 0.03% ointment, 30 g; not 0.1%",
+      "pages": [
+        "https://ebneyamin.ir/Store/tacril-003-30g/"
+      ],
+      "identityCheck": "Verify actual Iranian pack front, all strengths, form and brand; no retailer mark; no approval or runtime import. Do not infer pediatric eligibility.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    }
+  ],
+  "completedAcquisition": {
+    "artifactId": 16011641044,
+    "runId": 47706931432,
+    "attempted": 4,
+    "acquired": 4,
+    "added": 4,
+    "archive": "MANO-258-triaged-v9-review.zip",
+    "sha256": "59cfb988b6c76b366ef0f522bc1711aa31e156fe93374847bbc960e4368547f6",
+    "bytes": 11932270,
+    "imageBytes": 8915110,
+    "count": 258,
+    "candidateReviewOnly": 232,
+    "held": 26,
+    "uniqueDisplayHashes": 258,
+    "uniqueOriginalHashes": 257,
+    "addedEntries": [
+      {
+        "productKey": "family:stadex-raha-200",
+        "sha256": "d21d54469c7a91545152ba7fa72a69e6fba4b70f143c60021172d0151b8128b3",
+        "bytes": 20870,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:stadin-dc-raha-200",
+        "sha256": "ff5b5247ed05bfa4758ea15c3d7791ba3eea80c4dee9e9900fddfd4370a07601",
+        "bytes": 37370,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:ketoconazole-behvazan-shampoo-100",
+        "sha256": "b5d7515489e25b9b53361cb926747096773bc34d33f098be6bf65f22e621b0dd",
+        "bytes": 17934,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "family:tacril-tehranchemie-003-30",
+        "sha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+        "bytes": 48198,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "coverage": {
+      "sourceArtifactId": 16007179934,
+      "catalogProducts": 550,
+      "imageUnits": 395,
+      "candidateReviewOnly": 225,
+      "held": 26,
+      "absentFromArchive": 144,
+      "medicineUnits": 96,
+      "medicineCandidateUnits": 14,
+      "medicineAbsentFromArchive": 82
+    },
+    "limitations": "Front pack visual match only; small label text and reuse permission not fully confirmed. V9 is not supported yet by the V8 pinned local importer. No runtime import or deployment."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "stage": "V56",
+  "mode": "private_reconstruction_review",
+  "rows": [
+    {
+      "key": "family:nan-ar-iran-370",
+      "sourcePage": "https://www.nestle.ir/fa/brands/nan-ar",
+      "referenceUrl": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+      "sourceObservation": "Official Iran page specifies 370 g and locally produced. Official pack visually shows NAN Expertpro A.R., Persian text and weight 370 g. Local retrieval failed DNS; original bytes not available.",
+      "origin": "AI_reconstruction",
+      "generationId": "2bbd3676-b804-43a0-a1e3-629f22e8edcc",
+      "sha256": "f1889b34d9265561bbb7c44a774f424c6bb9600938d02bb204fcf5880673746f",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "decision": "hold_reference_mismatch",
+      "reason": "Correct model and weight, but brand sizing, panel placement, missing Lifelong Health and other small print differ from source.",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "rejectedReferences": [
+    {
+      "key": "family:fusidin-behestan-cream-15",
+      "url": "https://daroosanj.com/uploads/drugs/8574616555320152/1-b5b425c9-643b-4411-801d-0604ffb027a5.webp",
+      "reason": "Artwork explicitly labels Fucidin 15 g ointment (sodium fusidate), not fusidic acid cream; not an interchangeable pack reference."
+    }
+  ],
+  "counts": {
+    "realReferenceFiles": 65,
+    "artworkDocuments": 3,
+    "reconstructedGroups": 14,
+    "approvedReconstructions": 0,
+    "selected_private": 28,
+    "no_file": 84,
+    "identity_hold": 5,
+    "watermark_hold": 26
+  },
+  "archive": "MANO-V56-unified-review.zip",
+  "archiveStoredInRepository": false
+}

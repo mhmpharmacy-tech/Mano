@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "mode": "targeted_unverified_image_sources",
+  "reviewedOn": "2026-12-06",
+  "scope": "supplements only; do not modify medication module",
+  "rows": [
+    {
+      "productKey": "base:zisttakhmir-kidilact-zinc",
+      "scope": "missing_source",
+      "pages": [
+        "https://sabads.com/product/zist-takhmir-kidi-lact-zinc-15sachets/",
+        "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/"
+      ],
+      "identityCheck": "15 sachets with zinc, distinct from ordinary Kidilact; retailer refrigeration and immediate use after mixing reported; manufacturer label pending",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:parsilact-kidiflora",
+      "scope": "missing_source",
+      "pages": [
+        "https://www.parsilact.com/products/persilife/kidi-flora/",
+        "https://www.parsilact.com/product/kidiflora/",
+        "https://darunet.com/product/parsilact-kidiflora/"
+      ],
+      "identityCheck": "Manufacturer identifies L. reuteri 10^8 CFU per sachet; retail reports 20 sachets. Strain identity and current batch status unverified; no clinical equivalence or recommendation",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:magnum-immumax-200",
+      "scope": "missing_source",
+      "pages": [
+        "https://darunet.com/product/magnum-vitamins-immumax/",
+        "https://ebneyamin.ir/Store/immumax-magnum-vitamins-syrup-200-ml/"
+      ],
+      "identityCheck": "200 mL multivitamin/mineral syrup; exact composition and denominator pending",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:gmp-protect-pouya",
+      "scope": "missing_source",
+      "pages": [
+        "https://daroomaroo.com/product/قطره-پروتکت-پویا-15-میلی-لیتر-protect-pouya-15-ml-drop/"
+      ],
+      "identityCheck": "Protect Pouya 15 mL; distinguish from Prokid Pouya, historical batch recall of the latter must not be generalized",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:simorgh-ferrosomal-30",
+      "scope": "missing_source",
+      "pages": [
+        "https://daroomaroo.com/product/قطره-فروزومال-فروسومال-ferrosomal-drop/",
+        "https://www.davacenter.com/product/ferrosomal-drop-30ml/"
+      ],
+      "identityCheck": "30 mL; market listings include 11 mg and 15 mg versions; do not approve without exact strength match",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ],
+  "clinicalReviewNotes": [
+    {
+      "key": "base:zisttakhmir-kidilact-zinc",
+      "sources": [
+        "https://daroomaroo.com/product/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عدد/",
+        "https://digitandorost.com/product/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/"
+      ],
+      "note": "Retail sources report refrigeration before opening and immediate consumption after mixing. Exact temperature and formulation await manufacturer label. No new instructions published."
+    },
+    {
+      "key": "base:parsilact-kidiflora",
+      "sources": [
+        "https://www.parsilact.com/product/kidiflora/"
+      ],
+      "note": "Manufacturer states L. reuteri 10^8 CFU per sachet; do not extrapolate strain-specific studies. Current regulatory/batch status requires verification."
+    },
+    {
+      "key": "family:simorgh-ferrosomal-30",
+      "sources": [
+        "https://www.marketban.com/product/mkb-8000005768566/",
+        "https://www.daruland.shop/category/kids-anemia-1002"
+      ],
+      "note": "11 mg and 15 mg reported by market sources. Denominator and label unresolved; separate if exact strengths confirmed."
+    }
+  ],
+  "limitations": "Source links confirmed as product listings, not acquired or approved images. No changes to medicine records or dosing."
+}

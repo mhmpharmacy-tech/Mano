@@ -6,6 +6,12 @@ import { loadTrackedSuspensions } from '../domain/suspensionDiscardTracker.ts';
 import { loadHomeMedicineCabinet } from '../domain/homeMedicineCabinet.ts';
 import { loadLatestOrsAssessment } from '../domain/pediatricOrsEngine.ts';
 import { loadG6pdShieldEnabled } from '../domain/g6pdActiveShield.ts';
+import { resolveClinicalAge } from '../domain/clinicalAge.ts';
+import {
+  recommendCheckpointWindow,
+  summarizeWindowCheckpoints,
+} from '../domain/developmentalCheckpoints.ts';
+import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import {
   buildClinicVisitSheet,
   openPrintableClinicSheet,
@@ -18,8 +24,21 @@ interface PharmacyClinicSummaryCardProps {
 export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps> = ({
   compact = false,
 }) => {
-  const { childProfile, vaccineBirthDateEpochMs, timelineSnapshot, notify } = useMano();
+  const {
+    childProfile,
+    vaccineBirthDateEpochMs,
+    feverLogs,
+    doseLogs,
+    timelineSnapshot,
+    developmentalPreVisit,
+    notify,
+  } = useMano();
   const [copied, setCopied] = useState(false);
+  const [windowHours, setWindowHours] = useState<24 | 72>(24);
+  const [includeFeverAndDoses, setIncludeFeverAndDoses] = useState(true);
+  const [includeSuspensionsAndCabinet, setIncludeSuspensionsAndCabinet] = useState(true);
+  const [includeOrs, setIncludeOrs] = useState(true);
+  const [includeDevelopmental, setIncludeDevelopmental] = useState(true);
 
   const summary = useMemo(
     () =>
@@ -31,6 +50,17 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
     [childProfile, vaccineBirthDateEpochMs, timelineSnapshot],
   );
 
+  const developmentalSummary = useMemo(() => {
+    const hasAnyInput =
+      Object.keys(developmentalPreVisit.statuses).length > 0 ||
+      developmentalPreVisit.regressionConcern ||
+      developmentalPreVisit.parentNotesFa.trim().length > 0;
+    if (!hasAnyInput) return null;
+    const age = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
+    const recommendedWin = recommendCheckpointWindow(age.ageMonths);
+    return summarizeWindowCheckpoints(recommendedWin, developmentalPreVisit);
+  }, [childProfile, vaccineBirthDateEpochMs, developmentalPreVisit]);
+
   const visitSheet = useMemo(
     () =>
       buildClinicVisitSheet({
@@ -39,8 +69,28 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         cabinetItems: loadHomeMedicineCabinet(),
         latestOrs: loadLatestOrsAssessment(),
         g6pdShieldEnabled: loadG6pdShieldEnabled(),
+        tempPoints: feverLogs,
+        dosePoints: doseLogs,
+        developmentalSummary,
+        options: {
+          timeWindowHours: windowHours,
+          includeFeverAndDoses,
+          includeSuspensionsAndCabinet,
+          includeOrs,
+          includeDevelopmentalChecklist: includeDevelopmental,
+        },
       }),
-    [summary],
+    [
+      summary,
+      feverLogs,
+      doseLogs,
+      developmentalSummary,
+      windowHours,
+      includeFeverAndDoses,
+      includeSuspensionsAndCabinet,
+      includeOrs,
+      includeDevelopmental,
+    ],
   );
 
   const handleCopy = async () => {
@@ -94,7 +144,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
               کارت آماده تحویل به داروخانه و مطب
             </h3>
             <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
-              خلاصه یک‌نگاه سن، وزن، تب ۲۴س، سوسپانسیون‌ها، کمد خانگی و ORS (آفلاین و قابل چاپ/PDF)
+              گزارش یک‌نگاه و PDF با نمودار تب ({toPersianDigits(windowHours)} ساعته)، سوسپانسیون‌ها، کمد خانگی، ORS و چک‌لیست تکامل
             </p>
           </div>
         </div>
@@ -125,9 +175,81 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
             className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)] hover:opacity-90"
           >
             <Printer className="h-4 w-4" />
-            <span>چاپ / PDF</span>
+            <span>چاپ / PDF پیشرفته</span>
           </button>
         </div>
+      </div>
+
+      {/* Report Window & Section Inclusion Toggles */}
+      <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        <button
+          type="button"
+          data-testid="clinic-window-24h"
+          onClick={() => setWindowHours(24)}
+          className={`min-h-[36px] rounded-xl border px-2.5 font-bold transition-colors ${
+            windowHours === 24
+              ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+              : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
+          }`}
+        >
+          بازه ۲۴ ساعت
+        </button>
+        <button
+          type="button"
+          data-testid="clinic-window-72h"
+          onClick={() => setWindowHours(72)}
+          className={`min-h-[36px] rounded-xl border px-2.5 font-bold transition-colors ${
+            windowHours === 72
+              ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+              : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
+          }`}
+        >
+          بازه ۷۲ ساعت + نمودار تب
+        </button>
+        <button
+          type="button"
+          onClick={() => setIncludeFeverAndDoses((v) => !v)}
+          className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
+            includeFeverAndDoses
+              ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
+              : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
+          }`}
+        >
+          تب و دارو
+        </button>
+        <button
+          type="button"
+          onClick={() => setIncludeSuspensionsAndCabinet((v) => !v)}
+          className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
+            includeSuspensionsAndCabinet
+              ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
+              : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
+          }`}
+        >
+          سوسپانسیون و کمد
+        </button>
+        <button
+          type="button"
+          onClick={() => setIncludeOrs((v) => !v)}
+          className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
+            includeOrs
+              ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
+              : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
+          }`}
+        >
+          ORS
+        </button>
+        <button
+          type="button"
+          onClick={() => setIncludeDevelopmental((v) => !v)}
+          className={`min-h-[36px] rounded-xl border px-2.5 font-bold ${
+            includeDevelopmental
+              ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
+              : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
+          }`}
+        >
+          چک‌لیست تکامل
+        </button>
       </div>
 
       {visitSheet.g6pdWarningFa ? (
@@ -183,28 +305,40 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
 
       <div className="space-y-1.5 rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 p-3 text-xs leading-6">
         <div>
+          <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">سابقه بیماری‌های قبلی: </strong>
+          <span className="text-[var(--mano-ink)]">{summary.pastMedicalHistoryFa || 'ثبت‌نشده'}</span>
+        </div>
+        <div>
           <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">داروهای فعلی: </strong>
           <span className="text-[var(--mano-ink)]">{summary.currentMedsFa}</span>
         </div>
-        <div>
-          <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">تب ۲۴ ساعت اخیر: </strong>
-          <span className="text-[var(--mano-ink)]">
-            {summary.latestFeverLabelFa}
-            {summary.peakFeverLabelFa ? ` (بیشینه: ${summary.peakFeverLabelFa})` : ''}
-          </span>
-        </div>
-        <div>
-          <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">تب‌برهای ۲۴س: </strong>
-          {summary.recentDosesSummaryFa.length > 0 ? (
-            <ul className="mt-1 space-y-0.5 text-xs text-[var(--mano-muted)]">
-              {summary.recentDosesSummaryFa.map((line, i) => (
-                <li key={i}>• {line}</li>
-              ))}
-            </ul>
-          ) : (
-            <span className="text-[var(--mano-muted)]">در ۲۴ ساعت اخیر ثبت نشده</span>
-          )}
-        </div>
+        {includeFeverAndDoses ? (
+          <>
+            <div>
+              <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
+                تب {toPersianDigits(windowHours)} ساعت اخیر:{' '}
+              </strong>
+              <span className="text-[var(--mano-ink)]">
+                {summary.latestFeverLabelFa}
+                {summary.peakFeverLabelFa ? ` (بیشینه: ${summary.peakFeverLabelFa})` : ''}
+              </span>
+            </div>
+            <div>
+              <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
+                تب‌برهای {toPersianDigits(windowHours)}س:{' '}
+              </strong>
+              {summary.recentDosesSummaryFa.length > 0 ? (
+                <ul className="mt-1 space-y-0.5 text-xs text-[var(--mano-muted)]">
+                  {summary.recentDosesSummaryFa.map((line, i) => (
+                    <li key={i}>• {line}</li>
+                  ))}
+                </ul>
+              ) : (
+                <span className="text-[var(--mano-muted)]">در این بازه ثبت نشده</span>
+              )}
+            </div>
+          </>
+        ) : null}
         {visitSheet.suspensionLinesFa.length > 0 ? (
           <div className="border-t border-[var(--mano-border)]/70 pt-1.5">
             <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">سوسپانسیون‌های فعال: </strong>
@@ -221,7 +355,13 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
             <span className="text-[var(--mano-ink)]">{visitSheet.orsStatusLineFa}</span>
           </div>
         ) : null}
-        {summary.nextSafeDoseLinesFa.length > 0 ? (
+        {visitSheet.developmentalSummaryLinesFa.length > 0 ? (
+          <div className="border-t border-[var(--mano-border)]/70 pt-1.5 text-xs">
+            <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">چک‌لیست تکامل پیش از ویزیت: </strong>
+            <span className="text-[var(--mano-ink)]">{visitSheet.developmentalSummaryLinesFa[0]}</span>
+          </div>
+        ) : null}
+        {includeFeverAndDoses && summary.nextSafeDoseLinesFa.length > 0 ? (
           <div className="border-t border-[var(--mano-border)]/70 pt-1.5 text-xs font-bold text-[var(--mano-primary)]">
             {summary.nextSafeDoseLinesFa.map((line, idx) => (
               <div key={idx}>{line}</div>

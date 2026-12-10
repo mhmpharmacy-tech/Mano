@@ -16,6 +16,7 @@ export interface PharmacyClinicSummaryData {
   ageLabelFa: string;
   weightLabelFa: string;
   allergiesFa: string;
+  pastMedicalHistoryFa?: string;
   currentMedsFa: string;
   latestFeverLabelFa: string;
   peakFeverLabelFa: string | null;
@@ -47,6 +48,7 @@ export function buildPharmacyClinicSummary({
   const weightLabelFa = rawWeight ? `${toPersianDigits(rawWeight)} کیلوگرم` : 'ثبت‌نشده';
 
   const allergiesFa = childProfile?.allergiesFa?.trim() || 'موردی ثبت نشده (پیش از تجویز با والد چک شود)';
+  const pastMedicalHistoryFa = childProfile?.pastMedicalHistoryFa?.trim() || 'ثبت‌نشده';
   const currentMedsFa = childProfile?.currentMedsFa?.trim() || 'ثبت‌نشده';
 
   const latestTemp = timelineSnapshot.tempPoints[timelineSnapshot.tempPoints.length - 1] ?? null;
@@ -91,6 +93,7 @@ export function buildPharmacyClinicSummary({
     'کارت خلاصه تحویل به داروخانه و مطب — مانو کید',
     `کودک: ${childAliasFa} · سن: ${ageLabelFa} · وزن: ${weightLabelFa}`,
     `حساسیت دارویی: ${allergiesFa}`,
+    `سابقه بیماری‌های قبلی: ${pastMedicalHistoryFa}`,
     `داروهای مصرفی فعلی: ${currentMedsFa}`,
     `آخرین تب ۲۴س: ${latestFeverLabelFa}${peakFeverLabelFa ? ` (بیشینه ۲۴س: ${peakFeverLabelFa})` : ''}`,
   ];
@@ -119,6 +122,7 @@ export function buildPharmacyClinicSummary({
     ageLabelFa,
     weightLabelFa,
     allergiesFa,
+    pastMedicalHistoryFa,
     currentMedsFa,
     latestFeverLabelFa,
     peakFeverLabelFa,

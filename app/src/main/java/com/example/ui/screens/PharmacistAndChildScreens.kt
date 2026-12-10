@@ -54,6 +54,7 @@ import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.NoteAdd
+import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.Scale
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Straighten
@@ -114,6 +115,7 @@ import com.example.domain.util.AssetLinksCheckSeverity
 import com.example.domain.util.AssetLinksDomainReport
 import com.example.domain.util.AssetLinksVerifier
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.G6pdHouseholdAuditEngine
 import com.example.domain.util.ManoBackupSummary
 import com.example.domain.util.ManoDomainLinks
 import com.example.domain.util.ManoLocalBackupEngine
@@ -121,7 +123,14 @@ import com.example.domain.util.ManoLocalBackupSnapshot
 import com.example.domain.util.PersianNormalizer
 import com.example.domain.util.TimelineDosePoint
 import com.example.domain.util.TimelineTempPoint
+import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.VaccinationScheduleEngine
+import com.example.ui.components.G6pdActiveShieldEngine
+import com.example.ui.components.G6pdAuditSeverity
+import com.example.ui.components.G6pdHouseholdAuditModal
+import com.example.ui.components.G6pdQuickCheckModal
+import com.example.ui.components.HeroG6pdShieldStrip
+import com.example.ui.components.HomeMedicineCabinetEngine
 import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCarePageIntro
@@ -140,7 +149,9 @@ import com.example.ui.components.SourceBadge
 import com.example.ui.components.SymptomChip
 import com.example.ui.auth.CloudSyncAuthCard
 import com.example.ui.theme.AquaSurface
+import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.ManoColorFamily
+import com.example.ui.components.ManoIconScale
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.CautionAmber
 import com.example.ui.theme.CautionSurface
@@ -206,6 +217,7 @@ fun AskPharmacistScreen(
   onRetryOfflineSync: () -> Unit = {},
   onOpenCareCards: () -> Unit = {},
   onOpenPharmacistPortal: () -> Unit = {},
+  onOpenVisitSheet: () -> Unit = {},
 ) {
   if (BuildConfig.CARE_REVIEW_BUILD) {
     PrivateCareReviewScreen(PrivateCareDestination.DESK)
@@ -633,7 +645,7 @@ fun AskPharmacistScreen(
                       imageVector = Icons.Rounded.VerifiedUser,
                       contentDescription = null,
                       tint = MaterialTheme.colorScheme.primary,
-                      modifier = Modifier.size(14.dp),
+                      modifier = Modifier.size(ManoIconScale.Xs),
                     )
                     LtrText(
                       text =
@@ -679,6 +691,14 @@ fun AskPharmacistScreen(
               modifier = Modifier.testTag("ask_mode_followup"),
             )
           }
+          ManoButton(
+            text = "برگه قابل چاپ ویزیت (نشان G6PD و حساسیت)",
+            onClick = onOpenVisitSheet,
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.Print,
+            fullWidth = true,
+            testTag = "ask_pharmacist_open_visit_sheet_btn",
+          )
         }
       }
 
@@ -751,12 +771,58 @@ fun AskPharmacistScreen(
   }
 }
 
+private val CHILD_AGE_MONTH_PRESETS = listOf(2, 6, 12, 18, 24, 36, 60)
+private const val NO_ALLERGY_LABEL_FA = "فاقد حساسیت دارویی"
+private val CHILD_ALLERGY_QUICK_CHIPS =
+  listOf(
+    "پنی‌سیلین / آموکسی‌سیلین",
+    "ایبوپروفن (NSAID)",
+    "کوتریموکسازول / سولفا",
+    "فاویسم (G6PD)",
+    "پروتئین شیر گاو",
+    NO_ALLERGY_LABEL_FA,
+  )
+private const val NO_HISTORY_LABEL_FA = "بدون سابقه بیماری خاص"
+private val CHILD_PAST_HISTORY_QUICK_CHIPS =
+  listOf(
+    "تشنج تب‌دار قبلی",
+    "آسم یا خس‌خس مکرر",
+    "فاویسم (G6PD)",
+    "ریفلاکس / گوارشی",
+    "بیماری کلیوی یا کبدی",
+    "کم‌خونی / تالاسمی",
+    "تولد نارس",
+    NO_HISTORY_LABEL_FA,
+  )
+
+private fun splitChildTagsFa(raw: String): List<String> =
+  raw.split('،', ',', '\n').map { it.trim() }.filter { it.isNotEmpty() }
+
+private fun toggleChildProfileTagFa(current: String, tag: String, noneLabel: String): String {
+  val tokens = splitChildTagsFa(current)
+  if (tag == noneLabel) {
+    return if (tokens.size == 1 && tokens.first() == noneLabel) "" else noneLabel
+  }
+  val active = tokens.filter { it != noneLabel }
+  val updated = if (tag in active) active.filter { it != tag } else active + tag
+  return updated.joinToString("، ")
+}
+
+private fun childAgeBandFromMonths(months: Int): AgeBand =
+  when {
+    months < 3 -> AgeBand.NEWBORN
+    months < 12 -> AgeBand.INFANT_3_12M
+    months < 36 -> AgeBand.TODDLER_1_3Y
+    months < 72 -> AgeBand.PRESCHOOL_3_6Y
+    else -> AgeBand.SCHOOL_6_PLUS
+  }
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MyChildScreen(
   profile: ChildProfileDemo?,
   exportedJson: String?,
-  onSaveProfile: (String, String, AgeBand, String, String, String, String, Boolean) -> Unit,
+  onSaveProfile: (String, String, AgeBand, String, String, String, String, Boolean, String) -> Unit,
   onExportSummary: () -> Unit,
   onDeleteProfile: () -> Unit,
   onEraseLocalData: () -> Unit = {},
@@ -801,12 +867,17 @@ fun MyChildScreen(
   latestParentNoteBodyFa: String? = null,
   latestParentNoteDateFa: String? = null,
   onSaveParentNote: ((String, String) -> Unit)? = null,
+  onOpenVisitSheet: () -> Unit = {},
+  g6pdShieldEnabled: Boolean? = null,
+  treatmentPlanMedNamesFa: List<String> = emptyList(),
+  onToggleG6pdShield: ((Boolean) -> Unit)? = null,
 ) {
   if (BuildConfig.CARE_REVIEW_BUILD) {
     PrivateCareReviewScreen(PrivateCareDestination.PROFILE)
     return
   }
   val context = LocalContext.current
+  val isDark = LocalManoDarkTheme.current
   val backupScope = rememberCoroutineScope()
   val listState = rememberLazyListState()
   var alias by remember(profile) { mutableStateOf(profile?.aliasFa ?: "") }
@@ -816,14 +887,49 @@ fun MyChildScreen(
   var weightDate by remember(profile) { mutableStateOf(profile?.weightDateFa ?: "") }
   var allergies by remember(profile) { mutableStateOf(profile?.allergiesFa ?: "") }
   var currentMeds by remember(profile) { mutableStateOf(profile?.currentMedsFa ?: "") }
+  var pastMedicalHistory by remember(profile) { mutableStateOf(profile?.pastMedicalHistoryFa ?: "") }
   var consent by remember(profile) { mutableStateOf(profile?.consentGranted ?: false) }
   var weightErrorFa by remember(profile) { mutableStateOf<String?>(null) }
+  var birthOrAgeErrorFa by remember(profile) { mutableStateOf<String?>(null) }
   var showProfileDeleteConfirmation by remember { mutableStateOf(false) }
   var showLocalEraseConfirmation by remember { mutableStateOf(false) }
   var showArchiveDetails by remember { mutableStateOf(false) }
   var noteComposerOpen by remember { mutableStateOf(false) }
   var parentNoteTitleFa by remember { mutableStateOf("") }
   var parentNoteBodyFa by remember { mutableStateOf("") }
+
+  // Relocated G6PD Favism Safety Shield & Household Audit state
+  var showG6pdModal by remember { mutableStateOf(false) }
+  var showHouseholdAuditModal by remember { mutableStateOf(false) }
+  var localG6pdEnabled by remember { mutableStateOf(G6pdActiveShieldEngine.isEnabled(context)) }
+  val effectiveG6pdEnabled = g6pdShieldEnabled ?: localG6pdEnabled
+  val handleToggleG6pd: (Boolean) -> Unit = { next ->
+    localG6pdEnabled = next
+    G6pdActiveShieldEngine.setEnabled(context, next)
+    onToggleG6pdShield?.invoke(next)
+  }
+  var householdAuditStates by remember { mutableStateOf(G6pdHouseholdAuditEngine.loadAuditStates(context)) }
+  val homeReadinessSummary = remember(householdAuditStates) {
+    G6pdHouseholdAuditEngine.evaluateReadiness(householdAuditStates)
+  }
+  val profileG6pdHint = remember(profile?.allergiesFa, profile?.pastMedicalHistoryFa, profile?.currentMedsFa) {
+    G6pdActiveShieldEngine.detectProfileG6pdHint(
+      listOfNotNull(profile?.allergiesFa, profile?.pastMedicalHistoryFa).joinToString(" "),
+      profile?.currentMedsFa,
+    )
+  }
+  val flaggedSavedG6pdCount = remember(effectiveG6pdEnabled, profile?.currentMedsFa, treatmentPlanMedNamesFa) {
+    if (!effectiveG6pdEnabled) {
+      0
+    } else {
+      val cabinetItems = HomeMedicineCabinetEngine.loadFromPreferences(context)
+      G6pdActiveShieldEngine.auditSavedMedications(
+        cabinetItems = cabinetItems,
+        treatmentPlanMedNamesFa = treatmentPlanMedNamesFa,
+        currentMedsFa = profile?.currentMedsFa,
+      ).count { it.severity == G6pdAuditSeverity.CRITICAL || it.severity == G6pdAuditSeverity.CAUTION }
+    }
+  }
 
   // Encrypted local backup dialog & SAF state (passphrase never persisted)
   var backupDialogMode by remember { mutableStateOf<String?>(null) } // "export" | "import" | null
@@ -1140,7 +1246,7 @@ fun MyChildScreen(
       testTag = "local_erase_dialog",
     ) {
       Text(
-        text = "اطلاعات آفلاین مانو (DataStore) و خلاصه ویجت پاک می‌شوند، ولی کش داخلی Firebase ممکن است باقی بماند. برای پاک‌سازی کامل فضای ذخیره‌سازی اپ پس از خروج از حساب، از تنظیمات Android > برنامه‌ها > Manokid > فضای ذخیره‌سازی > پاک کردن داده‌ها استفاده کنید. پرونده ابری حذف نمی‌شود.",
+        text = "اطلاعات آفلاین مانو (DataStore) برای همه حساب‌های استفاده‌شده در این دستگاه و خلاصه ویجت پاک می‌شوند؛ یادآور واکسن غیرفعال می‌شود. کش داخلی Firebase ممکن است باقی بماند و اطلاعات ابری در صورت ورود دوباره همگام شوند. برای پاک‌سازی کامل فضای ذخیره‌سازی اپ پس از خروج از حساب، از تنظیمات Android > برنامه‌ها > Manokid > فضای ذخیره‌سازی > پاک کردن داده‌ها استفاده کنید. پرونده ابری حذف نمی‌شود.",
         style = MaterialTheme.typography.bodySmall,
       )
     }
@@ -1194,17 +1300,16 @@ fun MyChildScreen(
             Box(
               modifier =
                 Modifier
-                  .size(48.dp)
+                  .size(ManoIconScale.MedallionXl)
                   .clip(CircleShape)
-                  .background(ManoTheme.colors.sage.container)
-                  .border(1.dp, ManoTheme.colors.sage.border, CircleShape),
+                  .background(ManoTheme.colors.sage.container),
               contentAlignment = Alignment.Center,
             ) {
               Icon(
                 imageVector = Icons.Rounded.ChildCare,
                 contentDescription = null,
                 tint = ManoTheme.colors.sage.accent,
-                modifier = Modifier.size(26.dp),
+                modifier = Modifier.size(ManoIconScale.Xl),
               )
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -1225,10 +1330,9 @@ fun MyChildScreen(
               )
             }
             Surface(
-              onClick = { backupScope.launch { listState.animateScrollToItem(6) } },
+              onClick = { backupScope.launch { listState.animateScrollToItem(7) } },
               color = ManoTheme.colors.sage.container,
               shape = RoundedCornerShape(50),
-              border = BorderStroke(1.dp, ManoTheme.colors.sage.border),
               shadowElevation = 0.dp,
               modifier = Modifier.minimumInteractiveComponentSize().testTag("child_overview_edit_btn"),
             ) {
@@ -1241,7 +1345,7 @@ fun MyChildScreen(
                   imageVector = Icons.Rounded.Edit,
                   contentDescription = null,
                   tint = ManoTheme.colors.sage.accentInk,
-                  modifier = Modifier.size(15.dp),
+                  modifier = Modifier.size(ManoIconScale.Xs),
                 )
                 Text(
                   text = "ویرایش پروفایل",
@@ -1254,9 +1358,8 @@ fun MyChildScreen(
           }
 
           Surface(
-            color = ManoTheme.colors.background,
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.dp, manoBorderColor()),
+            color = ManoTheme.colors.elevated,
+            shape = RoundedCornerShape(16.dp),
             shadowElevation = 0.dp,
             modifier = Modifier.fillMaxWidth(),
           ) {
@@ -1289,10 +1392,35 @@ fun MyChildScreen(
               )
             }
           }
+
+          ManoButton(
+            text = "برگه قابل چاپ ویزیت پزشک (G6PD و حساسیت)",
+            onClick = onOpenVisitSheet,
+            variant = ManoButtonVariant.Primary,
+            leadingIcon = Icons.Rounded.Print,
+            fullWidth = true,
+            testTag = "child_open_visit_sheet_btn",
+          )
         }
       }
 
-      // 2. 2x2 Quick Care Hub (item index 2)
+      // 1b. Relocated G6PD Favism Safety Hub (Toggle + Drug Check + Home & Food Audit)
+      item(key = "child_g6pd_safety_hub") {
+        Box(modifier = Modifier.fillMaxWidth().testTag("child_g6pd_safety_hub")) {
+          HeroG6pdShieldStrip(
+            shieldEnabled = effectiveG6pdEnabled,
+            profileHintDetected = profileG6pdHint,
+            flaggedSavedCount = flaggedSavedG6pdCount,
+            isDark = isDark,
+            onToggleShield = handleToggleG6pd,
+            onOpenQuickCheck = { showG6pdModal = true },
+            homeReadinessSummary = homeReadinessSummary,
+            onOpenHouseholdAudit = { showHouseholdAuditModal = true },
+          )
+        }
+      }
+
+      // 2. 2x2 Quick Care Hub (item index 3)
       item {
         val medsSubtitle =
           if (treatmentPlanMedCount > 0) {
@@ -1301,7 +1429,7 @@ fun MyChildScreen(
             "داروها و یادآورها"
           }
         val allergySubtitle =
-          profile?.allergiesFa?.trim()?.takeIf { it.isNotEmpty() } ?: "حساسیت و سپر فاویسم"
+          profile?.allergiesFa?.trim()?.takeIf { it.isNotEmpty() } ?: "بررسی فوری دارو و فاویسم"
         val visitsSubtitle =
           "${PersianNormalizer.toPersianDigits(savedVisitDraftsCount.toString())} پیش‌نویس و رشد"
 
@@ -1326,7 +1454,7 @@ fun MyChildScreen(
               subtitleFa = allergySubtitle,
               icon = Icons.Rounded.WarningAmber,
               family = ManoTheme.colors.coral,
-              onClick = onOpenMedicines,
+              onClick = { showG6pdModal = true },
               modifier = Modifier.weight(1f).testTag("child_hub_allergies"),
             )
           }
@@ -1425,17 +1553,16 @@ fun MyChildScreen(
             Box(
               modifier =
                 Modifier
-                  .size(40.dp)
-                  .clip(RoundedCornerShape(12.dp))
-                  .background(ManoTheme.colors.olive.container)
-                  .border(1.dp, ManoTheme.colors.olive.border, RoundedCornerShape(12.dp)),
+                  .size(ManoIconScale.MedallionMd)
+                  .clip(CircleShape)
+                  .background(ManoTheme.colors.olive.container),
               contentAlignment = Alignment.Center,
             ) {
               Icon(
                 imageVector = Icons.Rounded.NoteAdd,
                 contentDescription = null,
                 tint = ManoTheme.colors.olive.accent,
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(ManoIconScale.Md),
               )
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -1461,7 +1588,6 @@ fun MyChildScreen(
               },
               color = ManoTheme.colors.olive.container,
               shape = RoundedCornerShape(50),
-              border = BorderStroke(1.dp, ManoTheme.colors.olive.border),
               shadowElevation = 0.dp,
               modifier = Modifier.minimumInteractiveComponentSize().testTag("child_parent_note_toggle_btn"),
             ) {
@@ -1474,7 +1600,7 @@ fun MyChildScreen(
                   imageVector = Icons.Rounded.Add,
                   contentDescription = null,
                   tint = ManoTheme.colors.olive.accentInk,
-                  modifier = Modifier.size(16.dp),
+                  modifier = Modifier.size(ManoIconScale.Xs),
                 )
                 Text(
                   text = if (noteComposerOpen) "بستن" else "ثبت جدید",
@@ -1488,9 +1614,8 @@ fun MyChildScreen(
 
           if (noteComposerOpen && onSaveParentNote != null) {
             Surface(
-              color = ManoTheme.colors.background,
-              shape = RoundedCornerShape(14.dp),
-              border = BorderStroke(1.dp, manoBorderColor()),
+              color = ManoTheme.colors.elevated,
+              shape = RoundedCornerShape(16.dp),
               shadowElevation = 0.dp,
               modifier = Modifier.fillMaxWidth(),
             ) {
@@ -1535,9 +1660,8 @@ fun MyChildScreen(
           }
 
           Surface(
-            color = ManoTheme.colors.background,
-            shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(1.dp, manoBorderColor()),
+            color = ManoTheme.colors.elevated,
+            shape = RoundedCornerShape(16.dp),
             shadowElevation = 0.dp,
             modifier = Modifier.fillMaxWidth(),
           ) {
@@ -1803,11 +1927,34 @@ fun MyChildScreen(
       }
 
       item {
-        SectionCard {
+        val normalizedBirthOrAgeForParse =
+          remember(birthOrAge) { birthOrAge.trim().replace("ماهه", "ماه") }
+        val parsedExactMonths =
+          remember(normalizedBirthOrAgeForParse, parsedBirthEpochMs) {
+            LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(
+              profile = null,
+              birthDateEpochMs = parsedBirthEpochMs,
+            ) ?: LiquidDoseVisualizerEngine.parseAgeMonthsFromText(normalizedBirthOrAgeForParse)
+          }
+        val allergyTokens = remember(allergies) { splitChildTagsFa(allergies).toSet() }
+        val pastHistoryTokens = remember(pastMedicalHistory) { splitChildTagsFa(pastMedicalHistory).toSet() }
+
+        SectionCard(modifier = Modifier.testTag("child_profile_form_card")) {
+          Text(
+            text = "فرم کامل پرونده پزشکی کودک",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.ExtraBold,
+            color = ManoTheme.colors.ink,
+          )
+          Text(
+            text = "ثبت سن دقیق، وزن، حساسیت‌های دارویی و سابقه بیماری‌های قبلی برای محاسبه ایمن دارو و گزارش پزشک",
+            style = MaterialTheme.typography.bodySmall,
+            color = ManoTheme.colors.muted,
+          )
           ManoInput(
             value = alias,
             onValueChange = { alias = it },
-            label = "نام مستعار کودک (مثلاً کودک ۱)",
+            label = "نام مستعار کودک (مثلاً مهراد)",
             testTag = "child_alias_input",
           )
           Text("گروه سنی:", style = MaterialTheme.typography.labelLarge)
@@ -1818,14 +1965,49 @@ fun MyChildScreen(
           }
           ManoInput(
             value = birthOrAge,
-            onValueChange = { birthOrAge = it },
-            label = "سن دقیق یا تاریخ تولد (مثلاً ۱۴۰۳/۰۵/۱۲ یا ۱۴ ماهه)",
-            supportingText = parsedBirthEpochMs?.let { epoch ->
-              "تاریخ تولد معتبر (${VaccinationScheduleEngine.formatPersianDate(epoch)}) — با تقویم واکسن و سرنگ mL همگام می‌شود."
+            onValueChange = { nextValue ->
+              birthOrAge = nextValue
+              birthOrAgeErrorFa = null
+              val nextBirthMs = VaccinationScheduleEngine.parseFlexibleDateToEpochMs(nextValue)
+              val nextMonths =
+                LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(
+                  profile = null,
+                  birthDateEpochMs = nextBirthMs,
+                ) ?: LiquidDoseVisualizerEngine.parseAgeMonthsFromText(nextValue.trim().replace("ماهه", "ماه"))
+              if (nextMonths != null) {
+                ageBand = childAgeBandFromMonths(nextMonths)
+              }
             },
-            isSuccess = parsedBirthEpochMs != null,
+            label = "سن دقیق یا تاریخ تولد (مثلاً ۱۴۰۳/۰۵/۱۲ یا ۱۴ ماه)",
+            supportingText =
+              when {
+                parsedBirthEpochMs != null ->
+                  "تاریخ تولد معتبر (${VaccinationScheduleEngine.formatPersianDate(parsedBirthEpochMs)}) — معادل ${
+                    parsedExactMonths?.let { "${PersianNormalizer.toPersianDigits(it.toString())} ماه" } ?: ""
+                  }"
+                parsedExactMonths != null ->
+                  "سن دقیق محاسبه‌شده: ${PersianNormalizer.toPersianDigits(parsedExactMonths.toString())} ماه (${childAgeBandFromMonths(parsedExactMonths).labelFa})"
+                else -> null
+              },
+            errorText = birthOrAgeErrorFa,
+            isSuccess = parsedBirthEpochMs != null || parsedExactMonths != null,
             testTag = "child_birth_or_age_input",
           )
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            CHILD_AGE_MONTH_PRESETS.forEach { months ->
+              val chipLabel = "${PersianNormalizer.toPersianDigits(months.toString())} ماه"
+              SymptomChip(
+                label = "${chipLabel}ه",
+                selected = parsedExactMonths == months,
+                onClick = {
+                  birthOrAge = chipLabel
+                  birthOrAgeErrorFa = null
+                  ageBand = childAgeBandFromMonths(months)
+                },
+                modifier = Modifier.testTag("child_age_preset_$months"),
+              )
+            }
+          }
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             ManoInput(
               value = weightKg,
@@ -1833,7 +2015,7 @@ fun MyChildScreen(
                 weightKg = PersianNormalizer.toAsciiDigits(raw).replace("٫", ".").replace(",", ".").filter { ch -> ch.isDigit() || ch == '.' }.take(5)
                 weightErrorFa = null
               },
-              label = "وزن (kg)",
+              label = "وزن دقیق (kg)",
               placeholder = "مثلاً 11.5",
               forceLtrValue = true,
               errorText = weightErrorFa,
@@ -1853,14 +2035,44 @@ fun MyChildScreen(
           ManoInput(
             value = allergies,
             onValueChange = { allergies = it },
-            label = "حساسیت‌های شناخته‌شده (اختیاری)",
+            label = "حساسیت‌های دارویی، غذایی یا فاویسم (اختیاری)",
+            placeholder = "مثلاً پنی‌سیلین، ایبوپروفن یا فاقد حساسیت دارویی",
             singleLine = false,
             testTag = "child_allergies_input",
           )
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            CHILD_ALLERGY_QUICK_CHIPS.forEach { tag ->
+              SymptomChip(
+                label = tag,
+                selected = tag in allergyTokens,
+                onClick = { allergies = toggleChildProfileTagFa(allergies, tag, NO_ALLERGY_LABEL_FA) },
+              )
+            }
+          }
+          ManoInput(
+            value = pastMedicalHistory,
+            onValueChange = { pastMedicalHistory = it },
+            label = "سابقه بیماری‌های قبلی، بستری یا شرایط زمینه‌ای (اختیاری)",
+            placeholder = "مثلاً تشنج تب‌دار، آسم/خس‌خس، فاویسم، ریفلاکس یا بدون سابقه بیماری خاص",
+            singleLine = false,
+            testTag = "child_past_history_input",
+          )
+          FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            CHILD_PAST_HISTORY_QUICK_CHIPS.forEach { tag ->
+              SymptomChip(
+                label = tag,
+                selected = tag in pastHistoryTokens,
+                onClick = {
+                  pastMedicalHistory = toggleChildProfileTagFa(pastMedicalHistory, tag, NO_HISTORY_LABEL_FA)
+                },
+              )
+            }
+          }
           ManoInput(
             value = currentMeds,
             onValueChange = { currentMeds = it },
-            label = "داروهای فعلی (اختیاری)",
+            label = "داروها و مکمل‌های مصرفی فعلی (اختیاری)",
+            placeholder = "مثلاً قطره آهن سیدرال، ویتامین D۳ یا اسپری سالبوتامول",
             singleLine = false,
             testTag = "child_meds_input",
           )
@@ -1873,8 +2085,13 @@ fun MyChildScreen(
           )
 
           ManoButton(
-            text = "ذخیره پروفایل کودک",
+            text = "ذخیره پرونده کامل کودک",
             onClick = {
+              val trimmedBirthOrAge = birthOrAge.trim()
+              if (trimmedBirthOrAge.isNotEmpty() && parsedBirthEpochMs == null && parsedExactMonths == null) {
+                birthOrAgeErrorFa = "فرمت معتبر وارد کنید: تاریخ تولد (مثلاً ۱۴۰۳/۰۵/۱۲) یا سن به ماه (مثلاً ۱۸ ماه)."
+                return@ManoButton
+              }
               val trimmedWeight = weightKg.trim()
               if (trimmedWeight.isNotEmpty()) {
                 val parsedKg = PersianNormalizer.normalize(trimmedWeight).replace("٫", ".").replace(",", ".").toDoubleOrNull()
@@ -1883,8 +2100,19 @@ fun MyChildScreen(
                   return@ManoButton
                 }
               }
+              birthOrAgeErrorFa = null
               weightErrorFa = null
-              onSaveProfile(alias, birthOrAge, ageBand, trimmedWeight, weightDate, allergies, currentMeds, consent)
+              onSaveProfile(
+                alias,
+                trimmedBirthOrAge,
+                ageBand,
+                trimmedWeight,
+                weightDate,
+                allergies,
+                currentMeds,
+                consent,
+                pastMedicalHistory,
+              )
             },
             variant = ManoButtonVariant.Primary,
             fullWidth = true,
@@ -2204,6 +2432,30 @@ fun MyChildScreen(
         }
       }
     }
+
+    if (showG6pdModal) {
+      G6pdQuickCheckModal(
+        shieldEnabled = effectiveG6pdEnabled,
+        childProfile = profile,
+        treatmentPlanMedNamesFa = treatmentPlanMedNamesFa,
+        onToggleShield = handleToggleG6pd,
+        onDismiss = { showG6pdModal = false },
+      )
+    }
+
+    if (showHouseholdAuditModal) {
+      G6pdHouseholdAuditModal(
+        auditStates = householdAuditStates,
+        readiness = homeReadinessSummary,
+        onSetItemState = { itemId, state ->
+          householdAuditStates = G6pdHouseholdAuditEngine.saveAuditItemState(context, itemId, state)
+        },
+        onResetAudit = {
+          householdAuditStates = G6pdHouseholdAuditEngine.resetAuditStates(context)
+        },
+        onDismiss = { showHouseholdAuditModal = false },
+      )
+    }
   }
 }
 
@@ -2216,9 +2468,8 @@ private fun ArchiveCounterTile(
 ) {
   val isEmpty = count <= 0
   Surface(
-    color = if (isEmpty) manoCardSurface() else accentColor.copy(alpha = 0.08f),
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(1.dp, if (isEmpty) manoBorderColor() else accentColor.copy(alpha = 0.35f)),
+    color = if (isEmpty) ManoTheme.colors.elevated else accentColor.copy(alpha = 0.09f),
+    shape = RoundedCornerShape(16.dp),
     modifier = modifier.semantics(mergeDescendants = true) {},
   ) {
     Column(
@@ -2261,7 +2512,7 @@ private fun ChildOverviewMetricColumn(
         imageVector = icon,
         contentDescription = null,
         tint = accentColor,
-        modifier = Modifier.size(14.dp),
+        modifier = Modifier.size(ManoIconScale.Xs),
       )
       Text(
         text = labelFa,
@@ -2292,9 +2543,8 @@ private fun ChildQuickHubTile(
 ) {
   Surface(
     onClick = onClick,
-    color = ManoTheme.colors.card,
-    shape = RoundedCornerShape(18.dp),
-    border = BorderStroke(1.dp, family.border),
+    color = ManoTheme.colors.elevated,
+    shape = RoundedCornerShape(20.dp),
     shadowElevation = 0.dp,
     modifier = modifier.minimumInteractiveComponentSize().heightIn(min = 82.dp),
   ) {
@@ -2306,8 +2556,8 @@ private fun ChildQuickHubTile(
       Box(
         modifier =
           Modifier
-            .size(38.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .size(ManoIconScale.MedallionMd)
+            .clip(CircleShape)
             .background(family.container),
         contentAlignment = Alignment.Center,
       ) {
@@ -2315,7 +2565,7 @@ private fun ChildQuickHubTile(
           imageVector = icon,
           contentDescription = null,
           tint = family.accent,
-          modifier = Modifier.size(20.dp),
+          modifier = Modifier.size(ManoIconScale.Md),
         )
       }
       Column(
@@ -2342,7 +2592,7 @@ private fun ChildQuickHubTile(
         imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
         contentDescription = null,
         tint = ManoTheme.colors.muted,
-        modifier = Modifier.size(18.dp),
+        modifier = Modifier.size(ManoIconScale.Sm),
       )
     }
   }

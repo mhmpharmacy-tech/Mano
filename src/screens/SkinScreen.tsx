@@ -92,10 +92,10 @@ export const SkinScreen: React.FC = () => {
       />
 
       {/* Quick Triage CTAs */}
-      <section className="mano-card grid grid-cols-1 items-center gap-5 p-5 md:grid-cols-3">
+      <section className="mano-band-coral grid grid-cols-1 items-center gap-5 p-5 md:grid-cols-3">
         <div className="space-y-3 md:col-span-2">
           <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-danger)]">
-            <Baby className="h-5 w-5" />
+            <Baby className="h-5 w-5 shrink-0" />
             <span>چهار اصل طلایی مراقبت از سد محافظتی پوست نوزاد و کودک</span>
           </h2>
           <ul className="list-disc space-y-1.5 pr-5 text-xs leading-6 text-[var(--mano-ink)]">
@@ -111,7 +111,7 @@ export const SkinScreen: React.FC = () => {
               onClick={() => navigate({ name: 'symptoms', initialFlowId: 'skin_rash' })}
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-danger-solid)] px-4 text-xs font-bold text-[var(--mano-on-danger)] transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
             >
-              <AlertTriangle className="h-4 w-4" />
+              <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>ارزیابی علائم بثورات پوستی</span>
             </button>
             <button
@@ -120,7 +120,7 @@ export const SkinScreen: React.FC = () => {
               onClick={() => navigate({ name: 'symptoms', initialFlowId: 'diaper_rash' })}
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
             >
-              <Stethoscope className="h-4 w-4" />
+              <Stethoscope className="h-4 w-4 shrink-0" />
               <span>بررسی سوختگی پوشک</span>
             </button>
           </div>
@@ -148,7 +148,7 @@ export const SkinScreen: React.FC = () => {
             <article
               key={item.id}
               data-testid={`skin-guide-card-${item.id}`}
-              className="mano-card flex flex-col overflow-hidden"
+              className="flex flex-col overflow-hidden rounded-[22px] border border-[var(--mano-border)]/50 bg-[var(--mano-surface-soft)]/65"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--mano-surface-soft)]">
                 <img
@@ -187,7 +187,7 @@ export const SkinScreen: React.FC = () => {
                   onClick={() => navigate({ name: 'symptoms', initialFlowId: item.symptomFlowId })}
                   className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[12px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/60 px-3 text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-primary-soft)]"
                 >
-                  <Stethoscope className="h-4 w-4" />
+                  <Stethoscope className="h-4 w-4 shrink-0" />
                   <span>بررسی نشانه‌های خطر مرتبط</span>
                 </button>
               </div>
@@ -207,10 +207,10 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'medicine-detail', slug: 'topical-zinc-vs-steroid-cream' })}
-          className="mano-card p-4 text-right transition-colors hover:border-[var(--mano-danger)]"
+          className="mano-band-warm p-4 text-right transition-colors hover:opacity-95"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-danger)]">
-            <ShieldCheck className="h-4 w-4" />
+            <ShieldCheck className="h-4 w-4 shrink-0" />
             <span>راهنمای دارویی</span>
           </div>
           <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[var(--mano-ink)]">
@@ -224,10 +224,10 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'medicine-detail', slug: 'cetirizine-antihistamine-pediatric' })}
-          className="mano-card p-4 text-right transition-colors hover:border-[var(--mano-primary)]"
+          className="mano-band-sage p-4 text-right transition-colors hover:opacity-95"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
-            <Pill className="h-4 w-4" />
+            <Pill className="h-4 w-4 shrink-0" />
             <span>راهنمای دارویی</span>
           </div>
           <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[var(--mano-ink)]">
@@ -241,10 +241,10 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'supplements-hygiene' })}
-          className="mano-card p-4 text-right transition-colors hover:border-[var(--mano-primary)]"
+          className="mano-band-warm p-4 text-right transition-colors hover:opacity-95"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
-            <Sparkles className="h-4 w-4" />
+            <Sparkles className="h-4 w-4 shrink-0" />
             <span>کاتالوگ محصولات ایران</span>
           </div>
           <h3 className="font-display-fa mt-1.5 text-sm font-extrabold text-[var(--mano-ink)]">

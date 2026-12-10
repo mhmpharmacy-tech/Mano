@@ -30,6 +30,78 @@ export async function addChild(client, actor, body) {
     VALUES ($1,$2,$3,$4) ON CONFLICT(id) DO NOTHING`, values);
   await matchesRetry(client, inserted, 'SELECT 1 FROM mano_care.children WHERE id=$1 AND family_id=$2 AND alias=$3 AND age_months=$4', values);
 }
+function optionalProfileDate(value) {
+  if (value === null) return null;
+  requireValue(typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value));
+  const date = new Date(value + 'T00:00:00Z');
+  const parts = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const today = ['year','month','day'].map(k => parts.find(p => p.type===k).value).join('-');
+  requireValue(Number.isFinite(date.getTime()) && date.toISOString().slice(0,10)===value && value >= '1900-01-01' && value <= today);
+  return value;
+}
+
+export async function addChildProfileRevision(client, actor, body) {
+  requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
+  fields(body, ['id','childId','profileAlias','birthDate','exactAgeMonths','weightGrams','weightDate','allergyStatus','allergies','pastHistoryStatus','pastMedicalHistory']);
+  const birth = optionalProfileDate(body.birthDate);
+  if (body.exactAgeMonths !== null) {
+    requireValue(Number.isInteger(body.exactAgeMonths) && body.exactAgeMonths >= 0 && body.exactAgeMonths <= 215);
+  }
+  const exactAgeMonths = body.exactAgeMonths;
+  const measured = optionalProfileDate(body.weightDate);
+  const grams = body.weightGrams;
+  requireValue((grams === null && measured === null) ||
+    (Number.isInteger(grams) && grams >= 1 && grams <= 300000 && measured !== null));
+  requireValue(!birth || !measured || measured >= birth);
+  requireValue(['unknown','none_reported','reported'].includes(body.allergyStatus));
+  requireValue(Array.isArray(body.allergies) && (body.allergyStatus === 'reported' ? body.allergies.length >= 1 && body.allergies.length <= 20 : body.allergies.length === 0));
+  const allergies = body.allergies.map(item=>{
+    fields(item,['allergen','reaction']);
+    return {allergen:textField(item.allergen,120),reaction:item.reaction === null ? null : textField(item.reaction,240)};
+  });
+  requireValue(new Set(allergies.map(item=>item.allergen.normalize('NFKC').toLocaleLowerCase('fa-IR'))).size===allergies.length);
+  requireValue(['unknown','none_reported','reported'].includes(body.pastHistoryStatus));
+  let pastMedicalHistory = null;
+  if (body.pastHistoryStatus === 'reported') {
+    pastMedicalHistory = textField(body.pastMedicalHistory, 600);
+  } else {
+    requireValue(body.pastMedicalHistory === null);
+  }
+  const allergen = allergies[0]?.allergen ?? null;
+  const reaction = allergies[0]?.reaction ?? null;
+  const values = [idField(body.id),idField(body.childId),actor.id,textField(body.profileAlias,80),birth,exactAgeMonths,grams,measured,body.allergyStatus,allergen,reaction,JSON.stringify(allergies),body.pastHistoryStatus,pastMedicalHistory];
+  const inserted = await client.query(`INSERT INTO mano_care.child_profile_revisions
+    (id,child_id,family_id,profile_alias,birth_date,exact_age_months,weight_grams,weight_date,allergy_status,allergen,reaction,allergies,past_history_status,past_medical_history)
+    SELECT $1,c.id,c.family_id,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13,$14 FROM mano_care.children c
+    WHERE c.id=$2 AND c.family_id=$3 ON CONFLICT(id) DO NOTHING`, values);
+  await matchesRetry(client,inserted,`SELECT 1 FROM mano_care.child_profile_revisions
+    WHERE id=$1 AND child_id=$2 AND family_id=$3 AND profile_alias=$4
+    AND birth_date IS NOT DISTINCT FROM $5::date AND exact_age_months IS NOT DISTINCT FROM $6::integer
+    AND weight_grams IS NOT DISTINCT FROM $7::integer
+    AND weight_date IS NOT DISTINCT FROM $8::date AND allergy_status=$9
+    AND allergen IS NOT DISTINCT FROM $10::text AND reaction IS NOT DISTINCT FROM $11::text AND allergies=$12::jsonb
+    AND past_history_status=$13 AND past_medical_history IS NOT DISTINCT FROM $14::text`,values);
+}
+
+export async function addChildTrackingRecord(client, actor, body) {
+  requireValue(actor.role === 'family',403,'NOT_ALLOWED');
+  fields(body,['id','childId','kind','eventDate','valueUnits','vaccineLabel']);
+  requireValue(['weight','height','vaccine'].includes(body.kind));
+  const eventDate=optionalProfileDate(body.eventDate);
+  requireValue(eventDate!==null);
+  const measurement=body.valueUnits;
+  const vaccine=body.kind==='vaccine';
+  requireValue(vaccine ? measurement===null : Number.isInteger(measurement) && measurement>=1 && measurement<=(body.kind==='weight'?300000:2500));
+  requireValue(vaccine || body.vaccineLabel===null);
+  const label=vaccine?textField(body.vaccineLabel,120):null;
+  const values=[idField(body.id),idField(body.childId),actor.id,body.kind,eventDate,measurement,label];
+  const inserted=await client.query(`INSERT INTO mano_care.child_tracking_records(id,child_id,family_id,kind,event_date,value_units,vaccine_label)
+    SELECT $1,c.id,c.family_id,$4,$5,$6,$7 FROM mano_care.children c WHERE c.id=$2 AND c.family_id=$3
+    ON CONFLICT(id) DO NOTHING`,values);
+  await matchesRetry(client,inserted,`SELECT 1 FROM mano_care.child_tracking_records WHERE id=$1 AND child_id=$2 AND family_id=$3
+    AND kind=$4 AND event_date=$5::date AND value_units IS NOT DISTINCT FROM $6::integer AND vaccine_label IS NOT DISTINCT FROM $7::text`,values);
+}
+
 export async function requestCare(client, actor, body) {
   requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
   fields(body, ['id','childId','pharmacyId','question','consent']);
@@ -172,10 +244,10 @@ export async function addFollowupRecord(client, actor, body) {
 export async function workspace(client, actor) {
   // Explicit application-level tenant scope in addition to PostgreSQL RLS.
   requireValue(actor?.role === 'family' || (actor?.role === 'pharmacist' && actor.pharmacy_id),403,'NOT_ALLOWED');
-  const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths"
+  const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths",created_at AS "ageRecordedAt"
     FROM mano_care.children WHERE family_id=$1 ORDER BY created_at DESC,id`,[actor.id])).rows : [];
   const pharmacies = actor.role === 'family' ? (await client.query('SELECT id,name FROM mano_care.pharmacies WHERE active ORDER BY name,id')).rows : [];
-  const { rows: cases } = await client.query(`SELECT c.id, c.child_id AS "childId", p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",
+  const { rows: cases } = await client.query(`SELECT c.id, c.child_id AS "childId", p.name AS pharmacy, h.alias, h.age_months AS "ageMonths",h.created_at AS "ageRecordedAt",
     c.question,c.consent_at AS "sharedAt",c.withdrawn_at IS NOT NULL AS withdrawn,
     incoming.next_case_id IS NOT NULL AS "isReplacement",
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
@@ -208,5 +280,21 @@ export async function workspace(client, actor) {
     WHERE ($1::text='family' AND r.family_id=$2::uuid)
        OR ($1::text='pharmacist' AND linked.pharmacy_id=$3::uuid AND linked.withdrawn_at IS NULL)
     ORDER BY r.created_at DESC,r.id DESC LIMIT 40`, [actor.role,actor.id,actor.pharmacy_id??null])).rows;
-  return { children, pharmacies, cases, labs, followups };
+  const profileRevisions = actor.role === 'family' ? (await client.query(`SELECT id,"childId","profileAlias","birthDate","exactAgeMonths","weightGrams","weightDate","allergyStatus",allergen,reaction,allergies,"legacyAllergySnapshot","pastHistoryStatus","pastMedicalHistory","createdAt"
+    FROM (SELECT id,child_id AS "childId",profile_alias AS "profileAlias",birth_date::text AS "birthDate",
+      exact_age_months AS "exactAgeMonths",
+      weight_grams AS "weightGrams",weight_date::text AS "weightDate",allergy_status AS "allergyStatus",allergen,reaction,
+      COALESCE(allergies,CASE WHEN allergy_status='reported' THEN jsonb_build_array(jsonb_build_object('allergen',allergen,'reaction',reaction)) ELSE '[]'::jsonb END) AS allergies,
+      allergies IS NULL AS "legacyAllergySnapshot",
+      past_history_status AS "pastHistoryStatus",
+      past_medical_history AS "pastMedicalHistory",
+      created_at AS "createdAt",row_number() OVER(PARTITION BY child_id ORDER BY created_at DESC,id DESC) AS rank
+      FROM mano_care.child_profile_revisions WHERE family_id=$1) recent
+    WHERE rank<=5 ORDER BY "createdAt" DESC,id DESC`,[actor.id])).rows : [];
+  const trackingRecords = actor.role==='family' ? (await client.query(`SELECT id,"childId",kind,"eventDate","valueUnits","vaccineLabel","createdAt"
+    FROM (SELECT id,child_id AS "childId",kind,event_date::text AS "eventDate",value_units AS "valueUnits",vaccine_label AS "vaccineLabel",
+      created_at AS "createdAt",row_number() OVER(PARTITION BY child_id ORDER BY created_at DESC,id DESC) AS rank
+      FROM mano_care.child_tracking_records WHERE family_id=$1) recent
+    WHERE rank<=30 ORDER BY "createdAt" DESC,id DESC`,[actor.id])).rows : [];
+  return { children, pharmacies, cases, labs, followups, profileRevisions, trackingRecords };
 }

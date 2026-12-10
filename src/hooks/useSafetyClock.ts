@@ -9,12 +9,14 @@ export function useSafetyClock(): number {
     window.addEventListener('focus', refresh);
     window.addEventListener('storage', refresh);
     window.addEventListener('mano-g6pd-shield-changed', refresh);
+    window.addEventListener('mano-g6pd-household-audit-changed', refresh);
     document.addEventListener('visibilitychange', refresh);
     return () => {
       window.clearInterval(timer);
       window.removeEventListener('focus', refresh);
       window.removeEventListener('storage', refresh);
       window.removeEventListener('mano-g6pd-shield-changed', refresh);
+      window.removeEventListener('mano-g6pd-household-audit-changed', refresh);
       document.removeEventListener('visibilitychange', refresh);
     };
   }, []);

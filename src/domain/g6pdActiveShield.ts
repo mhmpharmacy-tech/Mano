@@ -395,6 +395,168 @@ export function auditCabinetForG6pd(
   return flags;
 }
 
+export type G6pdSavedMedicationAuditSeverity =
+  | 'critical'
+  | 'caution'
+  | 'unknown'
+  | 'info'
+  | 'standard';
+
+export interface G6pdSavedMedicationAuditItem {
+  id: string;
+  medicationLabelFa: string;
+  sourceLabelFa: string;
+  tier: G6pdShieldRiskTier;
+  severity: G6pdSavedMedicationAuditSeverity;
+  badgeFa: string;
+  guidanceFa: string;
+}
+
+const PROFILE_G6PD_HINT_KEYWORDS = [
+  'فاویسم',
+  'فاویزم',
+  'g6pd',
+  'g-6-pd',
+  'favism',
+  'باقلا',
+  'گلوکز ۶ فسفات',
+  'گلوکز 6 فسفات',
+];
+
+const IGNORED_MED_TOKENS = new Set([
+  '',
+  '-',
+  '—',
+  'ندارد',
+  'نداریم',
+  'خیر',
+  'هیچ',
+  'هیچکدام',
+  'هیچ‌کدام',
+  'ثبت نشده',
+  'ثبت‌نشده',
+  'نامشخص',
+  'none',
+  'no',
+  'n/a',
+  'na',
+]);
+
+export function detectG6pdProfileHint(
+  allergiesFa?: string | null,
+  currentMedsFa?: string | null,
+): boolean {
+  const combined = normalizeG6pdText(`${allergiesFa ?? ''} ${currentMedsFa ?? ''}`);
+  if (!combined) return false;
+  return PROFILE_G6PD_HINT_KEYWORDS.some((kw) => combined.includes(normalizeG6pdText(kw)));
+}
+
+function severityOrder(severity: G6pdSavedMedicationAuditSeverity): number {
+  switch (severity) {
+    case 'critical':
+      return 0;
+    case 'caution':
+      return 1;
+    case 'unknown':
+      return 2;
+    case 'info':
+      return 3;
+    case 'standard':
+      return 4;
+  }
+}
+
+export function auditSavedMedicationsForG6pd(params: {
+  cabinetItems: HomeCabinetItem[];
+  treatmentMedNamesFa: string[];
+  currentMedsFa?: string | null;
+}): G6pdSavedMedicationAuditItem[] {
+  const seen = new Set<string>();
+  const results: G6pdSavedMedicationAuditItem[] = [];
+
+  const addCandidate = (
+    id: string,
+    labelFa: string,
+    sourceLabelFa: string,
+    isColdCombo = false,
+  ) => {
+    const clean = labelFa.trim();
+    const norm = normalizeG6pdText(clean);
+    if (!norm || IGNORED_MED_TOKENS.has(norm) || seen.has(norm)) return;
+    seen.add(norm);
+
+    const lookup = evaluateG6pdQuery(clean);
+    if (lookup.matchedEntry) {
+      const severity: G6pdSavedMedicationAuditSeverity =
+        lookup.tier === 'HIGH_AVOID' || lookup.tier === 'HOUSEHOLD_TRIGGER_AVOID'
+          ? 'critical'
+          : lookup.tier === 'CAUTION_REGIMEN_DEPENDENT'
+            ? 'caution'
+            : lookup.tier === 'CPIC_LOW_TO_NO_REVIEW'
+              ? 'info'
+              : 'standard';
+      results.push({
+        id,
+        medicationLabelFa: clean,
+        sourceLabelFa,
+        tier: lookup.tier,
+        severity,
+        badgeFa: lookup.badgeFa,
+        guidanceFa: lookup.guidanceFa,
+      });
+      return;
+    }
+
+    if (isColdCombo) {
+      results.push({
+        id,
+        medicationLabelFa: clean,
+        sourceLabelFa,
+        tier: 'CAUTION_REGIMEN_DEPENDENT',
+        severity: 'caution',
+        badgeFa: 'شربت ترکیبی — بررسی برچسب',
+        guidanceFa:
+          'شربت‌های ترکیبی سرماخوردگی چند ماده مؤثره دارند؛ در کودک مبتلا به فاویسم پیش از مصرف، تمام اجزا را با داروساز بررسی کنید.',
+      });
+      return;
+    }
+
+    results.push({
+      id,
+      medicationLabelFa: clean,
+      sourceLabelFa,
+      tier: 'UNKNOWN_REQUIRE_REVIEW',
+      severity: 'unknown',
+      badgeFa: 'نامشخص — تأیید داروساز',
+      guidanceFa: lookup.guidanceFa,
+    });
+  };
+
+  params.cabinetItems.forEach((item) => {
+    addCandidate(
+      `cab_${item.id}`,
+      item.productNameFa,
+      'کمد داروی خانگی',
+      item.ingredientGroup === 'cold_combination',
+    );
+  });
+
+  params.treatmentMedNamesFa.forEach((name, idx) => {
+    addCandidate(`plan_${idx}`, name, 'برنامه درمانی');
+  });
+
+  const rawProfileMeds = params.currentMedsFa ?? '';
+  rawProfileMeds
+    .split(/[،,;؛/+\n]+/)
+    .map((token) => token.trim())
+    .filter(Boolean)
+    .forEach((token, idx) => {
+      addCandidate(`profile_${idx}`, token, 'پرونده کودک');
+    });
+
+  return results.sort((a, b) => severityOrder(a.severity) - severityOrder(b.severity));
+}
+
 export function loadG6pdShieldEnabled(): boolean {
   if (typeof window === 'undefined' || !window.localStorage) return false;
   try {

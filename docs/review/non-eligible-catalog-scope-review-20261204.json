@@ -4,13 +4,13 @@
   "reviewDate": "2026-12-04",
   "purpose": "Category-specific clinical governance, conflict reconciliation, lactose-free formula reconciliation, Iranian storage boundary tracking, and specialized pediatric age-restriction audit for records outside the medicine/supplement/cough ingredient-linkage scope. Review-only; zero clinical approvals, zero verified labels, zero executable doses.",
   "counts": {
-    "totalCatalog": 541,
-    "ingredientLinkageEligible": 401,
+    "totalCatalog": 550,
+    "ingredientLinkageEligible": 410,
     "ingredientLinkageCompleted": 327,
-    "ingredientLinkagePending": 74,
+    "ingredientLinkagePending": 83,
     "nonEligibleReviewed": 140,
     "legacySpecialtyFormulasInStandardGroup": 7,
-    "nonEligibleSourceConflicts": 4,
+    "nonEligibleSourceConflicts": 1,
     "byGroup": {
       "appetite_growth": 7,
       "skin_care": 18,
@@ -81,16 +81,29 @@
   "iranStorageStatusSummary": {
     "evidencePaths": [
       "src/data/clinical-rules/catalog-storage-brand-review.json",
-      "docs/review/reconstitution-storage-review-20261204.md"
+      "docs/review/reconstitution-storage-review-20261204.md",
+      "docs/review/oral-preparation-coverage-20261205.json"
     ],
-    "provisionalStorageRecords": 56,
+    "provisionalStorageRecords": 59,
     "iranLeafletVerifiedStorageRecords": 0,
     "reconstitutionQueueTotal": 37,
     "reconstitutionWithoutIranManufacturerLeaflet": 26,
-    "policyRule": "International reference temperatures and post-reconstitution discard durations are comparators only and are never copied to Iranian SKUs. Unknown storage remains explicitly unknown until exact physical Iranian carton/leaflet verification.",
+    "policyRule": "International reference temperatures and post-reconstitution discard durations are comparators only and are never copied to Iranian SKUs. Exact manufacturer-published evidence can be documented provisionally; physical Iranian pack verification remains separate. Unknown storage remains explicitly unknown until exact Iranian product evidence is established.",
     "clinicalApproved": false,
     "labelVerified": false,
-    "reconstitutionCountScope": "Historical 520-record snapshot only; not a current exhaustive reconstitution audit. New Tamavir 60 mg/5 mL requires exact local preparation/storage review."
+    "reconstitutionCountScope": "Historical 520-record snapshot only; not a current exhaustive reconstitution audit. New Tamavir 60 mg/5 mL requires exact local preparation/storage review.",
+    "currentOralPreparationAudit": {
+      "path": "docs/review/oral-preparation-coverage-20261205.json",
+      "catalog": 550,
+      "scopedRecords": 42,
+      "powderForOralLiquid": 38,
+      "oralGranules": 4,
+      "storageRows": 14,
+      "MANUFACTURER_PUBLISHED_PREPARATION_LIMIT_PHYSICAL_PACK_PENDING": 3,
+      "PROVISIONAL_OR_COMPARATOR_ONLY": 11,
+      "NO_EXACT_STORAGE_RECORD": 28,
+      "physicalIranPackVerified": 0
+    }
   },
   "specializedAgeRestrictionSummary": {
     "evidencePaths": [
@@ -102,7 +115,8 @@
     "ingredientProfilesWithPediatricAgeWarnings": 103,
     "unresolvedAgeIdentityConflictKeys": [
       "family:arta-baby-synbiotic-30",
-      "family:vitabiotics-feroglobin-plus-liquid-200"
+      "family:vitabiotics-feroglobin-plus-liquid-200",
+      "family:acetaminophen-daroupakhsh-rectal-325"
     ],
     "sleepAndNighttimeBlockedKeys": [
       "base:pediabest-sleep",
@@ -162,13 +176,14 @@
     {
       "productKey": "base:irox-nappy-cream-20",
       "group": "skin_care",
-      "sourceStatus": "conflict",
+      "sourceStatus": "manufacturer_reference",
       "governanceTrack": "PEDIATRIC_TOPICAL_COSMETIC_AND_HYGIENE",
-      "ageRestrictionReviewGate": "SOURCE_CONFLICT_BLOCKED_PENDING_LABEL",
+      "ageRestrictionReviewGate": "TOPICAL_COSMETIC_SKIN_AGE_AND_SENSITIVITY_GATE",
       "legacyGroupNeedsSpecialtyReclassification": false,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "sourceConflictReconciliation": "V103 exact package/weight evidence only; full label and clinical approval remain pending."
     },
     {
       "productKey": "base:firooz-nappy-cream-calendula",
@@ -228,13 +243,14 @@
     {
       "productKey": "base:irox-baby-body-lotion",
       "group": "skin_care",
-      "sourceStatus": "conflict",
+      "sourceStatus": "retail_reference",
       "governanceTrack": "PEDIATRIC_TOPICAL_COSMETIC_AND_HYGIENE",
-      "ageRestrictionReviewGate": "SOURCE_CONFLICT_BLOCKED_PENDING_LABEL",
+      "ageRestrictionReviewGate": "TOPICAL_COSMETIC_SKIN_AGE_AND_SENSITIVITY_GATE",
       "legacyGroupNeedsSpecialtyReclassification": false,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "sourceConflictReconciliation": "V103 exact package/weight evidence only; full label and clinical approval remain pending."
     },
     {
       "productKey": "base:firooz-baby-lotion",
@@ -250,13 +266,14 @@
     {
       "productKey": "base:firooz-baby-moisturizing-cream",
       "group": "skin_care",
-      "sourceStatus": "conflict",
+      "sourceStatus": "retail_reference",
       "governanceTrack": "PEDIATRIC_TOPICAL_COSMETIC_AND_HYGIENE",
-      "ageRestrictionReviewGate": "SOURCE_CONFLICT_BLOCKED_PENDING_LABEL",
+      "ageRestrictionReviewGate": "TOPICAL_COSMETIC_SKIN_AGE_AND_SENSITIVITY_GATE",
       "legacyGroupNeedsSpecialtyReclassification": false,
       "clinicalApproved": false,
       "labelVerified": false,
-      "dose": null
+      "dose": null,
+      "sourceConflictReconciliation": "V103 exact package/weight evidence only; full label and clinical approval remain pending."
     },
     {
       "productKey": "base:seagull-kids-sunscreen-spf30",
@@ -1666,5 +1683,19 @@
       "labelVerified": false,
       "dose": null
     }
-  ]
+  ],
+  "reconciliationHistory": {
+    "stage": "V103",
+    "source": "docs/review/catalog-photo-discovery/20261207-v103-identity-corrections.json",
+    "priorNonEligibleSourceConflicts": 4,
+    "reconciledKeys": [
+      "base:irox-nappy-cream-20",
+      "base:irox-baby-body-lotion",
+      "base:firooz-baby-moisturizing-cream"
+    ],
+    "remainingNonEligibleSourceConflicts": 1,
+    "clinicalApproved": false,
+    "labelVerified": false,
+    "dose": null
+  }
 }

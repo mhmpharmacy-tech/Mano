@@ -9,15 +9,16 @@ import { unifiedProductReview } from './unifiedProductReview.ts';
 import { ingredientReviewFor } from './ingredientClinicalReview.ts';
 import { catalogIdentityConflict, productStorageEvidence } from './catalogStorageBrandReview.ts';
 
-test('74 pending keys have exactly one locked review-only dossier; 327 linked profiles are unchanged', () => {
+test('83 pending keys have exactly one locked review-only dossier; 327 linked profiles are unchanged', () => {
   assert.equal(validateInternationalDossierRegistry(), true);
   const queue = JSON.parse(readFileSync(new URL('../../docs/review/clinical-coverage-reconciliation-20261203.json', import.meta.url), 'utf8')) as { counts: { pending: number }; items: { productKey: string }[] };
   const expected = queue.items.map(x => x.productKey).sort();
   const actual = registry.dossiers.flatMap(d => d.productKeys).sort();
-  assert.equal(unifiedProductReview.items.length, 541);
-  assert.equal(queue.counts.pending, 74);
-  assert.equal(registry.dossiers.length, 29);
-  assert.equal(new Set(actual).size, 74);
+  assert.equal(unifiedProductReview.items.length, 550);
+  assert.equal(queue.counts.pending, 83);
+  assert.equal(registry.dossiers.length, 33);
+  assert.equal(new Set(actual).size, 83);
+  assert.ok(registry.policy.includes(`${new Set(actual).size} pending product keys, ${registry.dossiers.length} draft dossiers.`));
   assert.deepEqual(actual, expected);
   assert.equal(unifiedProductReview.items.filter(p => ingredientReviewFor(p) !== null).length, 327);
   const pending = new Set(expected);
@@ -32,7 +33,7 @@ test('74 pending keys have exactly one locked review-only dossier; 327 linked pr
     assert.ok(dossier.sources.length >= 2);
     assert.ok(dossier.warningsFa.length >= 2);
   }
-  assert.equal(unifiedProductReview.items.filter(p => internationalDossierFor(p)).length, 74);
+  assert.equal(unifiedProductReview.items.filter(p => internationalDossierFor(p)).length, 83);
 });
 
 test('tampering with approvals, URL, source count or exact key invalidates the complete registry', () => {
@@ -230,6 +231,93 @@ test('final ten supplement dossiers retain evidence boundaries and iron ingestio
  for(const i of [0,3,4,6,7,8,9])assert.ok(ds[i]?.warningsFa.some(w=>w.includes('مقدار نامشخص')&&w.includes('رفع موقت علائم')));
  assert.ok(ds[2]?.warningsFa.some(w=>w.includes('۳۰۰ mcg/day')&&w.includes('DFE')));
  assert.ok(ds[4]?.scopeFa.includes('۲۰ mg در ۵ mL'));assert.ok(ds[4]?.scopeFa.includes('غلظت فعال'));
- assert.ok(ds[6]?.warningsFa.some(w=>w.includes('در دسترس نبود')&&w.includes('دوزینگ منتقل نشود')));
+ assert.ok(ds[6]?.warningsFa.some(w=>w.includes('بدون طعم')&&w.includes('توت‌فرنگی')&&w.includes('دوزینگ منتقل نشود')));
  assert.ok(ds[7]?.scopeFa.includes('آهن ۱۰ mg'));assert.ok(ds[9]?.warningsFa.some(w=>w.includes('برای کودکان نامناسب')));
+});
+
+test('Fefol strawberry storage does not propagate to drops or resolve the formula conflict', () => {
+  const key = 'family:fefol-kids-immunity-120';
+  const storage = productStorageEvidence(key);
+  assert.ok(storage);
+  assert.match(storage.before, /۲۵ درجه/);
+  assert.match(storage.after, /توت‌فرنگی.*۱۲۰ میلی‌لیتر.*یخچال/);
+  assert.match(storage.discard, /۳۰ روز/);
+  assert.match(storage.after, /سایر طعم‌ها/);
+  assert.ok(storage.sources.includes('https://ofoghdarou.com/_m/a6b41bdb9f5e2c53.webp'));
+  const drops = productStorageEvidence('base:intrapharm-fefol-kids');
+  assert.ok(drops);
+  assert.match(drops.discard, /۱۵ روز/);
+  assert.notEqual(drops.discard, storage.discard);
+  assert.equal(catalogIdentityConflict(key)?.status, 'unresolved');
+  assert.equal(catalogIdentityConflict(key)?.clinicalApproved, false);
+});
+
+test('manufacturer evidence does not promote unmatched Fefol or Irofix strengths to usable doses', () => {
+  const keys = [
+    'family:fefol-kids-immunity-120',
+    'family:dayonix-irofix-drops-30',
+    'family:dayonix-irofix-syrup-150',
+  ];
+  for (const key of keys) {
+    const product = unifiedProductReview.items.find(p => p.key === key);
+    assert.ok(product);
+    assert.equal(product.reportedIdentity?.strength, null);
+    const dossier = internationalDossierFor(product);
+    assert.ok(dossier);
+    assert.equal(dossier.iranLabelVerified, false);
+    assert.equal(dossier.clinicalApproved, false);
+    assert.equal(dossier.doseCalculationEligible, false);
+  }
+  const drops = registry.dossiers.find(d => d.id === 'iran_irofix_drops_iron_d3_review');
+  const syrup = registry.dossiers.find(d => d.id === 'iran_irofix_syrup_review');
+  assert.ok(drops && syrup);
+  assert.match(drops.scopeFa, /۷ mg.*۲٫۵ mcg.*۱۰۰ IU.*هر mL/);
+  assert.match(syrup.scopeFa, /۲۰ mg در ۵ mL.*۳ mg در ۵ mL.*۲٫۵ mcg در ۵ mL/);
+  assert.match(drops.classNameFa, /میکروکپسوله/);
+  assert.ok(drops.warningsFa.some(w => w.includes('لیپوزومال') && w.includes('معادل')));
+  assert.match(productStorageEvidence(keys[1])?.after ?? '', /یخچال/);
+  assert.match(productStorageEvidence(keys[2])?.after ?? '', /تعارض/);
+});
+
+
+test('Irofix Forte stays a separate non-executable 15 mg/mL reference',()=>{
+ const p=unifiedProductReview.items.find(x=>x.key==='family:dayonix-irofix-forte-drops-30');assert.ok(p);assert.equal(p.reportedIdentity?.strength,null);assert.equal(p.photoApproved,false);assert.equal(ingredientReviewFor(p),null);const d=internationalDossierFor(p);assert.ok(d);assert.deepEqual(d.productKeys,['family:dayonix-irofix-forte-drops-30']);assert.match(d.scopeFa,/۱۵ mg.*۱ mL/);assert.equal(d.doseCalculationEligible,false);assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.match(productStorageEvidence(p.key)?.after??'',/تأیید نشده/);
+ const conflict=catalogIdentityConflict(p.key);assert.ok(conflict);assert.equal(conflict.status,'unresolved');assert.equal(conflict.clinicalApproved,false);assert.match(conflict.reason,/ویتامین D.*توت‌فرنگی.*توتی‌فروتی/);assert.ok(d.warningsFa.some(w=>w.includes('تعارض منبع بازار')));
+});
+
+test('Peliom Plus retail age and composition disagreements remain non-executable',()=>{
+ const p=registry.dossiers.find(x=>x.id==='iran_peliom_plus_pelargonium_ivy_review');assert.ok(p);assert.ok(p.warningsFa.some(w=>w.includes('زیر یک سال')&&w.includes('زیر دو سال')&&w.includes('۱۰۰ mL')&&w.includes('دوزینگ منتقل نشود')));assert.ok(p.sources.some(s=>s.url==='https://baladdaroo.com/product/peliom-plus-syrup-behshad-darou/'));assert.ok(p.sources.some(s=>s.url==='https://ebneyamin.ir/Store/behshad-peliom-syrup-120-ml/'));assert.equal(p.clinicalApproved,false);assert.equal(p.iranLabelVerified,false);assert.equal(p.doseCalculationEligible,false);
+});
+
+test('Feroglobin market-specific strengths and age warnings and Vitaglobin inconsistent units remain locked',()=>{
+ const f=registry.dossiers.find(x=>x.id==='iran_feroglobin_liquid_b12_review');const p=registry.dossiers.find(x=>x.id==='iran_feroglobin_liquid_plus_review');const v=registry.dossiers.find(x=>x.id==='iran_vitaglobin_tonic_review');assert.ok(f&&p&&v);assert.match(f.scopeFa,/۱۴ mg.*۱۰ mL.*۲۰ mg.*۱۰ mL/);assert.match(p.scopeFa,/۱۴ mg.*۱۰ mL.*۲۴ mg.*۱۰ mL/);assert.match(p.ageRestrictionFa,/زیر ۱۸ سال/);assert.match(p.administrationFa,/۳ ماه.*۸ هفته/);assert.ok(v.warningsFa.some(w=>w.includes('۱۰۰ mcg')&&w.includes('۲ mg')&&w.includes('بدون مبنای حجمی روشن')));for(const d of [f,p,v]){assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);const row=unifiedProductReview.items.find(x=>x.key===d.productKeys[0]);assert.ok(row);assert.equal(row.reportedIdentity?.strength,null);}
+});
+
+test('Sam Health chocolate preserves conflicting sachet weights and lysine reporting bases',()=>{
+ const p=registry.dossiers.find(x=>x.id==='iran_sam_health_colostrum_lysine_review');assert.ok(p);assert.match(p.scopeFa,/۲ گرمی.*۱۰ گرم/);assert.match(p.scopeFa,/هر وعده روزانه.*بدون تعیین تعداد ساشه/);assert.ok(p.warningsFa.some(w=>w.includes('لایزین آزاد')&&w.includes('۱۰ گرم')));assert.match(p.administrationFa,/محلول آماده تعیین نشده/);assert.equal(p.clinicalApproved,false);assert.equal(p.iranLabelVerified,false);assert.equal(p.doseCalculationEligible,false);const row=unifiedProductReview.items.find(x=>x.key===p.productKeys[0]);assert.ok(row);assert.equal(row.reportedIdentity?.strength,null);assert.equal(row.photoApproved,false);
+});
+
+test('Chymublock Iranian leaflet supports 30 minutes but does not authorize a water volume or Tamavir preparation',()=>{
+ const p=registry.dossiers.find(x=>x.id==='pediatric_esomeprazole_enteric_granules');const o=registry.dossiers.find(x=>x.id==='pediatric_oseltamivir_iran_12mg_ml_review');assert.ok(p&&o);assert.equal(p.productKeys.length,2);assert.match(p.scopeFa,/۲۸ ساشه/);assert.match(p.administrationFa,/۳۰ دقیقه/);assert.match(p.administrationFa,/حجم عددی آب برای استفاده عملیاتی تعیین نشود/);assert.match(o.administrationFa,/از بروشور اختصاصی تأیید نشده/);for(const d of [p,o]){assert.equal(d.clinicalApproved,false);assert.equal(d.iranLabelVerified,false);assert.equal(d.doseCalculationEligible,false);}
+});
+
+
+test('antipyretic safety dossiers distinguish exact strengths, prevent dose transfer and preserve emergency warnings',()=>{
+ const oral=registry.dossiers.find(x=>x.id==='iran_acetaminophen_concentrated_drops_review');
+ const rectal=registry.dossiers.find(x=>x.id==='iran_acetaminophen_rectal_review');
+ const ibu=registry.dossiers.find(x=>x.id==='iran_ibuprofen_suspension_concentrations_review');
+ assert.ok(oral&&rectal&&ibu);
+ for(const d of [oral,rectal]){
+  assert.ok(d.warningsFa.some(w=>w.includes('بیماری کبدی')));
+  assert.ok(d.warningsFa.some(w=>w.includes('بدون علامت اولیه')&&w.includes('فوری')));
+  assert.ok(d.warningsFa.some(w=>w.includes('تاول')&&w.includes('مصرف قطع')));
+  assert.ok(d.interactionsFa.some(w=>w.includes('وارفارین')));
+ }
+ assert.match(oral.scopeFa,/۱۶۰ mg\/5 mL.*۱۰۰ mg\/mL.*قابل انتقال نیست/);
+ assert.ok(rectal.warningsFa.some(w=>w.includes('۱۲۰ میلی‌گرم')&&w.includes('۱۲۵ میلی‌گرم ایرانی')&&w.includes('قابل انتقال نیست')));
+ assert.ok(ibu.warningsFa.some(w=>w.includes('مدفوع سیاه')&&w.includes('استفراغ خونی')));
+ assert.ok(ibu.warningsFa.some(w=>w.includes('۴۰ mg/mL')&&w.includes('۲۰ mg/mL')));
+ assert.match(ibu.administrationFa,/وسیله مدرج.*کالیبراسیون/);
+ for(const d of [oral,rectal,ibu]){assert.equal(d.iranLabelVerified,false);assert.equal(d.clinicalApproved,false);assert.equal(d.doseCalculationEligible,false);}
+ assert.equal(validateInternationalDossierRegistry(),true);
 });

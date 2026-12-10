@@ -3,6 +3,8 @@ package com.example.ui.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,17 +14,22 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AssignmentTurnedIn
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.WarningAmber
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,19 +38,25 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.ChildProfileDemo
+import com.example.domain.util.CLINICAL_RULE_NOTICE_FA
 import com.example.domain.util.ClinicalNumberInput
+import com.example.domain.util.DevelopmentalCheckpoints
+import com.example.domain.util.DevelopmentalPreVisitState
 import com.example.domain.util.FeverDoseCalculatorEngine
 import com.example.domain.util.FeverDoseTimelineEngine
-import com.example.domain.util.formatRecordedMassFa
-import com.example.domain.util.formatRecordedWeightMassFa
-import com.example.domain.util.CLINICAL_RULE_NOTICE_FA
 import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.PersianNormalizer
+import com.example.domain.util.formatRecordedMassFa
+import com.example.domain.util.formatRecordedWeightMassFa
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
 import com.example.ui.util.ManoLinkShareHelper
+import com.example.ui.util.VisitDraftPdfHelper
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class PharmacyClinicSummaryData(
   val childAliasFa: String,
@@ -57,6 +70,7 @@ data class PharmacyClinicSummaryData(
   val nextSafeDoseLinesFa: List<String>,
   val redFlagNoticeFa: String?,
   val plainTextFa: String,
+  val pastMedicalHistoryFa: String = "ثبت‌نشده",
 )
 
 object PharmacyClinicSummaryBuilder {
@@ -89,6 +103,7 @@ object PharmacyClinicSummaryBuilder {
     val allergies =
       childProfile?.allergiesFa?.trim()?.takeIf { it.isNotEmpty() }
         ?: "موردی ثبت نشده (پیش از تجویز با والد چک شود)"
+    val pastMedicalHistory = childProfile?.pastMedicalHistoryFa?.trim()?.takeIf { it.isNotEmpty() } ?: "ثبت‌نشده"
     val currentMeds = childProfile?.currentMedsFa?.trim()?.takeIf { it.isNotEmpty() } ?: "ثبت‌نشده"
 
     val latestTemp = timelineSnapshot.tempPoints.lastOrNull()
@@ -134,6 +149,7 @@ object PharmacyClinicSummaryBuilder {
       add("کارت خلاصه تحویل به داروخانه و مطب — مانو کید")
       add("کودک: $alias • سن: $ageLabel • وزن: $weightLabel")
       add("حساسیت دارویی: $allergies")
+      add("سابقه بیماری‌های قبلی: $pastMedicalHistory")
       add("داروهای مصرفی فعلی: $currentMeds")
       add("آخرین تب ۲۴س: $latestFeverLabel${if (peakLabel != null) " (بیشینه ۲۴س: $peakLabel)" else ""}")
       if (recentDoses.isNotEmpty()) {
@@ -165,10 +181,12 @@ object PharmacyClinicSummaryBuilder {
       nextSafeDoseLinesFa = nextSafeLines,
       redFlagNoticeFa = redFlag,
       plainTextFa = lines.joinToString("\n"),
+      pastMedicalHistoryFa = pastMedicalHistory,
     )
   }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PharmacyClinicSummaryCard(
   childProfile: ChildProfileDemo?,
@@ -176,10 +194,18 @@ fun PharmacyClinicSummaryCard(
   childBirthDateEpochMs: Long? = null,
   onShowFeedback: (String) -> Unit = {},
   modifier: Modifier = Modifier,
+  developmentalPreVisit: DevelopmentalPreVisitState = DevelopmentalPreVisitState(),
 ) {
   val context = LocalContext.current
   val colors = ManoTheme.colors
+  val scope = rememberCoroutineScope()
   var copied by remember { mutableStateOf(false) }
+  var exportingPdf by remember { mutableStateOf(false) }
+  var windowHours by rememberSaveable { mutableIntStateOf(24) }
+  var includeFeverAndDoses by rememberSaveable { mutableStateOf(true) }
+  var includeSuspensionsAndCabinet by rememberSaveable { mutableStateOf(true) }
+  var includeOrs by rememberSaveable { mutableStateOf(true) }
+  var includeDevelopmental by rememberSaveable { mutableStateOf(true) }
 
   val summary = remember(childProfile, childBirthDateEpochMs, timelineSnapshot) {
     PharmacyClinicSummaryBuilder.build(
@@ -189,13 +215,53 @@ fun PharmacyClinicSummaryCard(
     )
   }
 
-  val visitSheet = remember(summary) {
+  val developmentalSummary = remember(childProfile, childBirthDateEpochMs, developmentalPreVisit) {
+    val hasInput =
+      developmentalPreVisit.statuses.isNotEmpty() ||
+        developmentalPreVisit.regressionConcern ||
+        developmentalPreVisit.parentNotesFa.isNotBlank()
+    if (!hasInput) {
+      null
+    } else {
+      val ageMonths =
+        if (childProfile != null) {
+          LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(childProfile, childBirthDateEpochMs)?.toDouble()
+        } else {
+          null
+        }
+      DevelopmentalCheckpoints.summarize(
+        DevelopmentalCheckpoints.recommendWindow(ageMonths),
+        developmentalPreVisit,
+      )
+    }
+  }
+
+  val visitSheet = remember(
+    summary,
+    timelineSnapshot,
+    developmentalSummary,
+    windowHours,
+    includeFeverAndDoses,
+    includeSuspensionsAndCabinet,
+    includeOrs,
+    includeDevelopmental,
+  ) {
     ClinicVisitSheetExporter.build(
       summary = summary,
       suspensions = SuspensionDiscardTrackerEngine.loadFromPreferences(context),
       cabinetItems = HomeMedicineCabinetEngine.loadFromPreferences(context),
       latestOrs = PediatricOrsEngine.loadLatestFromPreferences(context),
       g6pdShieldEnabled = G6pdActiveShieldEngine.isEnabled(context),
+      tempPoints = timelineSnapshot.tempPoints72h,
+      dosePoints = timelineSnapshot.dosePoints72h,
+      developmentalSummary = developmentalSummary,
+      options = ClinicVisitSheetOptions(
+        windowHours = windowHours,
+        includeFeverAndDoses = includeFeverAndDoses,
+        includeSuspensionsAndCabinet = includeSuspensionsAndCabinet,
+        includeOrs = includeOrs,
+        includeDevelopmentalChecklist = includeDevelopmental,
+      ),
     )
   }
 
@@ -234,11 +300,50 @@ fun PharmacyClinicSummaryCard(
             color = colors.ink,
           )
           Text(
-            text = "خلاصه یک‌نگاه سن، وزن، تب ۲۴س، سوسپانسیون‌ها، کمد خانگی و ORS (قابل چاپ/PDF)",
+            text = "گزارش یک‌نگاه و PDF با نمودار تب (${PersianNormalizer.toPersianDigits(windowHours.toString())}س)، سوسپانسیون، کمد خانگی، ORS و تکامل",
             style = MaterialTheme.typography.labelSmall,
             color = colors.muted,
           )
         }
+      }
+
+      FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier.fillMaxWidth(),
+      ) {
+        FilterChip(
+          selected = windowHours == 24,
+          onClick = { windowHours = 24 },
+          label = { Text("بازه ۲۴ ساعت") },
+          modifier = Modifier.testTag("clinic_window_24h"),
+        )
+        FilterChip(
+          selected = windowHours == 72,
+          onClick = { windowHours = 72 },
+          label = { Text("بازه ۷۲ ساعت + نمودار") },
+          modifier = Modifier.testTag("clinic_window_72h"),
+        )
+        FilterChip(
+          selected = includeFeverAndDoses,
+          onClick = { includeFeverAndDoses = !includeFeverAndDoses },
+          label = { Text("تب و دارو") },
+        )
+        FilterChip(
+          selected = includeSuspensionsAndCabinet,
+          onClick = { includeSuspensionsAndCabinet = !includeSuspensionsAndCabinet },
+          label = { Text("سوسپانسیون و کمد") },
+        )
+        FilterChip(
+          selected = includeOrs,
+          onClick = { includeOrs = !includeOrs },
+          label = { Text("ORS") },
+        )
+        FilterChip(
+          selected = includeDevelopmental,
+          onClick = { includeDevelopmental = !includeDevelopmental },
+          label = { Text("چک‌لیست تکامل") },
+        )
       }
 
       if (visitSheet.g6pdWarningFa != null) {
@@ -348,31 +453,38 @@ fun PharmacyClinicSummaryCard(
             color = colors.ink,
           )
           Text(
-            text = "داروهای فعلی: ${summary.currentMedsFa}",
+            text = "سابقه بیماری‌های قبلی: ${summary.pastMedicalHistoryFa}",
             style = MaterialTheme.typography.bodySmall,
             color = colors.ink,
           )
           Text(
-            text = "تب ۲۴س: ${summary.latestFeverLabelFa}" +
-              (summary.peakFeverLabelFa?.let { " (بیشینه: $it)" } ?: ""),
+            text = "داروهای فعلی: ${summary.currentMedsFa}",
             style = MaterialTheme.typography.bodySmall,
-            color = colors.sky.accentInk,
-            fontWeight = FontWeight.SemiBold,
+            color = colors.ink,
           )
-          if (summary.recentDosesSummaryFa.isNotEmpty()) {
-            summary.recentDosesSummaryFa.forEach { doseLine ->
+          if (includeFeverAndDoses) {
+            Text(
+              text = "تب ${PersianNormalizer.toPersianDigits(windowHours.toString())}س: ${summary.latestFeverLabelFa}" +
+                (summary.peakFeverLabelFa?.let { " (بیشینه: $it)" } ?: ""),
+              style = MaterialTheme.typography.bodySmall,
+              color = colors.sky.accentInk,
+              fontWeight = FontWeight.SemiBold,
+            )
+            if (summary.recentDosesSummaryFa.isNotEmpty()) {
+              summary.recentDosesSummaryFa.forEach { doseLine ->
+                Text(
+                  text = "• $doseLine",
+                  style = MaterialTheme.typography.labelSmall,
+                  color = colors.muted,
+                )
+              }
+            } else {
               Text(
-                text = "• $doseLine",
+                text = "تب‌بر: در این بازه ثبت نشده",
                 style = MaterialTheme.typography.labelSmall,
                 color = colors.muted,
               )
             }
-          } else {
-            Text(
-              text = "تب‌بر ۲۴س: در ۲۴ ساعت اخیر ثبت نشده",
-              style = MaterialTheme.typography.labelSmall,
-              color = colors.muted,
-            )
           }
           if (visitSheet.suspensionLinesFa.isNotEmpty()) {
             Text(
@@ -405,7 +517,15 @@ fun PharmacyClinicSummaryCard(
               color = colors.sky.accentInk,
             )
           }
-          if (summary.nextSafeDoseLinesFa.isNotEmpty()) {
+          if (visitSheet.developmentalSummaryLinesFa.isNotEmpty()) {
+            Text(
+              text = "چک‌لیست تکامل پیش از ویزیت: ${visitSheet.developmentalSummaryLinesFa.first()}",
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = FontWeight.SemiBold,
+              color = colors.cyan.accentInk,
+            )
+          }
+          if (includeFeverAndDoses && summary.nextSafeDoseLinesFa.isNotEmpty()) {
             summary.nextSafeDoseLinesFa.forEach { safeLine ->
               Text(
                 text = safeLine,
@@ -459,11 +579,11 @@ fun PharmacyClinicSummaryCard(
           testTag = "pharmacy_clinic_share_btn",
         )
         ManoButton(
-          text = "چاپ / PDF",
+          text = "چاپ / وب",
           onClick = {
             val ok = ClinicVisitSheetExporter.printHtmlAsPdf(context, visitSheet.printableHtmlFa)
             onShowFeedback(
-              if (ok) "برگه راست‌به‌چپ برای چاپ یا ذخیره PDF آماده شد."
+              if (ok) "برگه راست‌به‌چپ برای چاپ آماده شد."
               else "امکان باز کردن سرویس چاپ سیستم نبود."
             )
           },
@@ -473,6 +593,35 @@ fun PharmacyClinicSummaryCard(
           testTag = "pharmacy_clinic_print_btn",
         )
       }
+
+      ManoButton(
+        text = if (exportingPdf) "در حال ساخت فایل PDF..." else "خروجی PDF رسمی A4 + اشتراک",
+        onClick = {
+          if (!exportingPdf) {
+            exportingPdf = true
+            scope.launch {
+              val res = withContext(Dispatchers.IO) {
+                ClinicVisitSheetExporter.exportNativePdfFile(context, visitSheet, summary)
+              }
+              exportingPdf = false
+              res.onSuccess { cached ->
+                VisitDraftPdfHelper.shareCachedPdf(context, cached, "گزارش ویزیت مانوکید — ${summary.childAliasFa}")
+                  .onFailure {
+                    onShowFeedback("فایل PDF ساخته شد (${cached.fileName}).")
+                  }
+              }.onFailure {
+                onShowFeedback("امکان ساخت مستقیم فایل PDF نبود؛ از گزینه چاپ استفاده کنید.")
+              }
+            }
+          }
+        },
+        variant = ManoButtonVariant.Outlined,
+        fullWidth = true,
+        loading = exportingPdf,
+        enabled = !exportingPdf,
+        leadingIcon = Icons.Rounded.PictureAsPdf,
+        testTag = "pharmacy_clinic_native_pdf_btn",
+      )
     }
   }
 }

@@ -1,0 +1,73 @@
+{
+  "stage": "V74",
+  "scope": "Owner visual feedback on final 24-card review; approval is for preview only, not a stored file",
+  "approved": [
+    {
+      "name": "Alfamino",
+      "key": "family:alfamino-400-recall-review",
+      "recallGateUnchanged": true
+    },
+    {
+      "name": "Pulmicort",
+      "keys": [
+        "family:pulmicort-cobel-neb-025",
+        "family:pulmicort-cobel-neb-05"
+      ],
+      "preserveStrengths": true
+    }
+  ],
+  "backgroundOnly": [
+    {
+      "number": 57,
+      "product": "Metromax",
+      "instruction": "white background; original bottle only"
+    },
+    {
+      "number": 76,
+      "product": "Salbutamol",
+      "instruction": "isolate original package; white background"
+    },
+    {
+      "number": 83,
+      "product": "Mahbaflu",
+      "instruction": "white background, remove promotional elements outside package"
+    },
+    {
+      "number": 95,
+      "product": "Parakid",
+      "instruction": "white background"
+    },
+    {
+      "number": 7,
+      "product": "Acetaminophen drops",
+      "instruction": "white background"
+    }
+  ],
+  "rejectedNumbers": [
+    65,
+    79,
+    9,
+    20,
+    27,
+    34,
+    40,
+    41,
+    43,
+    54,
+    56,
+    59,
+    66,
+    67,
+    94,
+    42,
+    44
+  ],
+  "rejectedUnnumbered": [
+    "BB Cold"
+  ],
+  "generatedDraftsNotEligible": true,
+  "reason": "Generated examples altered package design, including label/manufacturer/volume or added artwork; not exact background edits.",
+  "approvedImageFiles": 0,
+  "clinicalApprovalChanged": false,
+  "productionDisplayAllowed": false
+}

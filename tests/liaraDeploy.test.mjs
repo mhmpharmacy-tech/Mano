@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { runHostPreflight } from '../scripts/preflight-host.mjs';
 import {
   evaluateHealthPayload,
+  evaluateAndroidAssetLinks,
   evaluatePharmacistCsp,
   runLiaraVerification,
   validateVerifyTargetUrl,
@@ -95,6 +96,19 @@ test('liara-verify.mjs validates URLs, strict Pharmacist CSP, secret redaction, 
   assert.equal(evaluatePharmacistCsp("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'").ok, true);
   assert.equal(evaluatePharmacistCsp("default-src 'self'; script-src 'self' 'unsafe-inline'").ok, false);
 
+  const releaseFingerprint = Array(32).fill('AB').join(':');
+  const otherFingerprint = Array(32).fill('CD').join(':');
+  const statement = { relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: 'com.aistudio.manokids.rnkvpx', sha256_cert_fingerprints: [releaseFingerprint] } };
+  let assetLinks = [statement];
+  assert.equal(evaluateAndroidAssetLinks(JSON.stringify(assetLinks),releaseFingerprint).ok,true);
+  assert.equal(evaluateAndroidAssetLinks(JSON.stringify(assetLinks)).ok,false);
+  assert.equal(evaluateAndroidAssetLinks(JSON.stringify(assetLinks),otherFingerprint).ok,false);
+  assert.equal(evaluateAndroidAssetLinks(JSON.stringify(assetLinks),'REPLACE_WITH').ok,false);
+  assert.equal(evaluateAndroidAssetLinks('{}',releaseFingerprint).ok,false);
+  assert.equal(evaluateAndroidAssetLinks(JSON.stringify([{relation:statement.relation}]),releaseFingerprint).ok,false);
+  assert.equal(evaluateAndroidAssetLinks(JSON.stringify([{...statement,target:{...statement.target,sha256_cert_fingerprints:[releaseFingerprint,otherFingerprint]}}]),releaseFingerprint).ok,false);
+  assert.equal(evaluateAndroidAssetLinks(JSON.stringify([{...statement,target:{...statement.target,package_name:'com.aistudio.manokids.rnkvpx.review'}}]),releaseFingerprint).ok,false);
+  let carePayload = { ready: true, contract: 'mano-care-v1', databaseTls: true };
   // Spin up ephemeral local HTTP server simulating a compliant Liara dual-app deployment
   const server = http.createServer((req, res) => {
     const url = req.url || '/';
@@ -140,12 +154,12 @@ test('liara-verify.mjs validates URLs, strict Pharmacist CSP, secret redaction, 
     }
     if (url === '/.well-known/assetlinks.json') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify([{ relation: ['delegate_permission/common.handle_all_urls'] }]));
+      res.end(JSON.stringify(assetLinks));
       return;
     }
     if (url === '/api/care/ready' && req.headers['x-mano-care'] === '1') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ ready: true, contract: 'mano-care-v1', databaseTls: true }));
+      res.end(JSON.stringify(carePayload));
       return;
     }
     res.writeHead(404);
@@ -160,6 +174,30 @@ test('liara-verify.mjs validates URLs, strict Pharmacist CSP, secret redaction, 
     const report = await runLiaraVerification({ webUrl: baseUrl, careUrl: baseUrl });
     assert.equal(report.ok, true, `Expected verification pass, got failures: ${report.failed.join('; ')}`);
     assert.ok(report.passed.some((p) => p.includes('Independent Care Backend ready')));
+    assert.equal(report.reviewOnly, false);
+    assert.ok(report.warnings.some(p=>p.includes('fingerprint has not been independently supplied')));
+    const noFingerprint = await runLiaraVerification({webUrl:baseUrl,requireAndroidRelease:true});
+    assert.equal(noFingerprint.ok,false);
+    const signed = await runLiaraVerification({webUrl:baseUrl,androidReleaseFingerprint:releaseFingerprint});
+    assert.equal(signed.ok,true);
+    assert.ok(signed.passed.some(p=>p.includes('match supplied release signing certificate')));
+    assetLinks = [{...statement,target:{...statement.target,sha256_cert_fingerprints:[releaseFingerprint,'REPLACE_WITH']}}];
+    const placeholder = await runLiaraVerification({webUrl:baseUrl,androidReleaseFingerprint:releaseFingerprint});
+    assert.equal(placeholder.ok,false);
+    assetLinks = [statement];
+    carePayload = { ready: true, contract: 'mano-care-v1', databaseTls: false };
+    const blocked = await runLiaraVerification({ webUrl: baseUrl, careUrl: baseUrl });
+    assert.equal(blocked.ok, false);
+    assert.ok(blocked.failed.some(p => p.includes('database TLS absent')));
+    const review = await runLiaraVerification({ webUrl: baseUrl, careUrl: baseUrl, allowReviewWithoutDatabaseTls: true });
+    assert.equal(review.ok, true);
+    assert.equal(review.reviewOnly, true);
+    assert.ok(review.warnings.some(p => p.includes('SYNTHETIC REVIEW ONLY')));
+    assert.ok(!review.passed.some(p => p.includes('Independent Care Backend ready')));
+    carePayload = { ready: true, contract: 'mano-care-v1', databaseTls: 'true', private: 'SYNTHETIC_SECRET_MARKER' };
+    const malformed = await runLiaraVerification({ webUrl: baseUrl, careUrl: baseUrl, allowReviewWithoutDatabaseTls: true });
+    assert.equal(malformed.ok, false);
+    assert.doesNotMatch(JSON.stringify(malformed), /SYNTHETIC_SECRET_MARKER/);
   } finally {
     server.close();
   }

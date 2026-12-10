@@ -1,4 +1,5 @@
 import centralRegistry from '../data/catalog-review/central-asset-registry.json';
+import photoReview from '../../docs/product-photo-review.json';
 
 export type DosageFormFilterId =
   | 'all'
@@ -223,6 +224,15 @@ export function resolveAssetProvenance(
     ? REGISTRY_ASSETS.find((entry) => entry.webPath === photoPath)
     : undefined;
   const entry = byProductId;
+  // A later watermark finding overrides historical packaging approval, including aliases and shared paths.
+  const flaggedReview = photoReview.records.find((record) => {
+    const audit = (record as typeof record & { watermarkAudit?: { status?: string } }).watermarkAudit;
+    return audit?.status === 'retail-watermark-flagged' &&
+      (record.id === canonicalId || record.id === entry?.productId || Boolean(photoPath && record.localPath === photoPath));
+  });
+  if (flaggedReview) {
+    return { kind: 'PENDING_VERIFICATION', labelFa: 'در انتظار تأیید تصویر', detailFa: 'تصویر دارای گزارش واترمارک فروشگاهی است؛ عکس تمیز تولیدکننده باید تأیید شود.', assetId: flaggedReview.id };
+  }
   if (photoPath && ((byPath && !entry) || (entry?.webPath && entry.webPath !== photoPath))) {
     return { kind: 'PENDING_VERIFICATION', labelFa: 'در انتظار تأیید تصویر', detailFa: 'شناسه محصول و مسیر تصویر تطابق ندارند.', assetId: null };
   }

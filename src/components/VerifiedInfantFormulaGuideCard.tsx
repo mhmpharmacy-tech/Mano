@@ -21,11 +21,11 @@ import { formatChildAgeLabelFa } from '../domain/supplementAgeContext.ts';
 function FormulaFilterIcon({ id }: { id: FormulaCategoryFilterId }) {
   switch (id) {
     case 'all':
-      return <LayoutGrid className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+      return <LayoutGrid className="h-4 w-4 shrink-0" aria-hidden="true" />;
     case 'base_1_3':
-      return <Baby className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+      return <Baby className="h-4 w-4 shrink-0" aria-hidden="true" />;
     case 'specialty':
-      return <Stethoscope className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+      return <Stethoscope className="h-4 w-4 shrink-0" aria-hidden="true" />;
   }
 }
 
@@ -42,23 +42,23 @@ function FormulaGroupIcon({
   let glyph: React.ReactNode;
   switch (id) {
     case 'stage_1_0_6m':
-      glyph = <Baby className="h-4 w-4" aria-hidden="true" />;
+      glyph = <Baby className="h-4 w-4 shrink-0" aria-hidden="true" />;
       break;
     case 'stage_2_6_12m':
-      glyph = <Utensils className="h-4 w-4" aria-hidden="true" />;
+      glyph = <Utensils className="h-4 w-4 shrink-0" aria-hidden="true" />;
       break;
     case 'stage_3_12m_plus':
-      glyph = <TrendingUp className="h-4 w-4" aria-hidden="true" />;
+      glyph = <TrendingUp className="h-4 w-4 shrink-0" aria-hidden="true" />;
       break;
     case 'specialty_reflux_comfort':
-      glyph = <ShieldCheck className="h-4 w-4" aria-hidden="true" />;
+      glyph = <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />;
       break;
     case 'specialty_allergy_lf_soy':
-      glyph = <Stethoscope className="h-4 w-4" aria-hidden="true" />;
+      glyph = <Stethoscope className="h-4 w-4 shrink-0" aria-hidden="true" />;
       break;
   }
   return (
-    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] ${toneClass}`}>
+    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${toneClass}`}>
       {glyph}
     </span>
   );
@@ -80,12 +80,12 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
   return (
     <section
       data-testid="verified-infant-formula-guide-card"
-      className="mano-card space-y-4 p-5"
+      className="mano-band-sage space-y-4 p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]">
-            <Baby className="h-5 w-5" />
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--mano-surface)] text-[var(--mano-success)]">
+            <Baby className="h-5 w-5 shrink-0" />
           </span>
           <div>
             <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
@@ -96,6 +96,13 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
             </p>
           </div>
         </div>
+        <span
+          data-testid="formula-pending-packshot-notice"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mano-gold-soft)] px-3 py-1.5 text-xs font-bold text-[var(--mano-gold-ink)]"
+        >
+          <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0" />
+          <span>تصویر بسته‌بندی برخی اقلام (مانند ببلاک ۳ و سوپرامیل ۲) در انتظار تأیید رسمی است</span>
+        </span>
       </div>
 
       <div className="flex flex-wrap gap-1.5" data-testid="formula-category-filters">
@@ -105,10 +112,10 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
             type="button"
             data-testid={`formula-filter-${f.id}`}
             onClick={() => setCategoryFilter(f.id)}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold transition-colors ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-xs font-bold transition-colors ${
               categoryFilter === f.id
-                ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
-                : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-success)]/50'
+                ? 'bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+                : 'bg-[var(--mano-surface)] text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
             }`}
           >
             <FormulaFilterIcon id={f.id} />
@@ -120,7 +127,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
       {recommendedGroupId && childAgeMonths !== null ? (
         <div
           data-testid="formula-child-stage-highlight"
-          className="flex items-center gap-2 rounded-[12px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/75 px-3.5 py-2 text-xs font-bold text-[var(--mano-info-ink)]"
+          className="flex items-center gap-2 rounded-[16px] bg-[var(--mano-info-soft)]/80 px-4 py-2.5 text-xs font-bold text-[var(--mano-info-ink)]"
         >
           <Info className="h-4 w-4 shrink-0" />
           <span>
@@ -136,14 +143,14 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
             <article
               key={group.id}
               data-testid={`formula-group-${group.id}`}
-              className={`space-y-2.5 rounded-[16px] border p-4 transition-colors ${
+              className={`space-y-2.5 p-4 transition-colors ${
                 isMatch
-                  ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)]/55'
-                  : 'border-[var(--mano-border)] bg-[var(--mano-bg)]/65 dark:bg-[var(--mano-surface-soft)]/50'
+                  ? 'mano-focal-anchor'
+                  : 'rounded-[20px] bg-[var(--mano-surface)]/85'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2.5">
                   <FormulaGroupIcon id={group.id} requiresClinicianOrder={group.requiresClinicianOrder} />
                   <h3
                     className={`font-display-fa text-sm font-extrabold ${
@@ -154,7 +161,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
                   </h3>
                 </div>
                 <span
-                  className={`shrink-0 rounded-[8px] px-2 py-0.5 text-xs font-bold ${
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${
                     group.requiresClinicianOrder
                       ? 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)]'
                       : 'bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
@@ -170,7 +177,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
                 {group.exampleBrandsFa.map((brand, idx) => (
                   <span
                     key={idx}
-                    className="rounded-[8px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-2 py-0.5 text-xs font-semibold text-[var(--mano-ink)]"
+                    className="rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--mano-ink)]"
                   >
                     {brand}
                   </span>
@@ -186,7 +193,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
         })}
       </div>
 
-      <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]/70 p-3.5 text-xs leading-6 text-[var(--mano-ink)]">
+      <div className="mano-band-warm space-y-1.5 p-4 text-xs leading-6 text-[var(--mano-ink)]">
         <div className="font-extrabold text-[var(--mano-gold-ink)]">اصول عمومی ایمنی آماده‌سازی و نگهداری پودر شیرخشک</div>
         <ul className="space-y-1 text-xs">
           {FORMULA_UNIVERSAL_SAFETY_RULES_FA.map((rule, idx) => (

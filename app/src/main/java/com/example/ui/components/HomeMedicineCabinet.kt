@@ -59,11 +59,11 @@ enum class CabinetIngredientGroup(
   val defaultProductFa: String,
   val isIranianStandardDosing: Boolean,
 ) {
-  ACETAMINOPHEN("acetaminophen", "استامینوفن", "قطره یا شربت استامینوفن ایرانی", true),
-  IBUPROFEN("ibuprofen", "ایبوپروفن", "شربت ایبوپروفن ۱۰۰/۵", true),
-  VITAMIN_D3("vitamin_d3", "قطره ویتامین D3", "قطره ویتامین D3 (۴۰۰ واحد)", true),
-  IRON("iron", "قطره/شربت آهن", "قطره آهن کودکان (۱۵ میلی‌گرم/سی‌سی)", true),
-  CETIRIZINE("cetirizine", "شربت ستیریزین", "شربت ستیریزین ۵/۵", true),
+  ACETAMINOPHEN("acetaminophen", "استامینوفن", "قطره یا شربت استامینوفن ایرانی", false),
+  IBUPROFEN("ibuprofen", "ایبوپروفن", "شربت ایبوپروفن ۱۰۰/۵", false),
+  VITAMIN_D3("vitamin_d3", "قطره ویتامین D3", "قطره ویتامین D3 (۴۰۰ واحد)", false),
+  IRON("iron", "قطره/شربت آهن", "قطره آهن کودکان (۱۵ میلی‌گرم/سی‌سی)", false),
+  CETIRIZINE("cetirizine", "شربت ستیریزین", "شربت ستیریزین ۵/۵", false),
   ZINC_SUPPLEMENT("zinc_supplement", "شربت روی (زینک)", "شربت زینک کودکان", false),
   MULTIVITAMIN("multivitamin", "مولتی‌ویتامین", "قطره یا شربت مولتی‌ویتامین کودک", false),
   COLD_COMBINATION("cold_combination", "سرماخوردگی ترکیبی", "شربت ترکیبی سرماخوردگی", false),
@@ -226,11 +226,7 @@ object HomeMedicineCabinetEngine {
       reason = "کمتر از ۲ ماه تا پایان تاریخ انقضا ($expiryLabelFa) باقی است."
     }
 
-    val dosingBadge = if (item.ingredientGroup.isIranianStandardDosing) {
-      "دوز استاندارد محصول ایرانی — بدون نیاز به تأیید داروساز"
-    } else {
-      "نیازمند بررسی برچسب یا نظر داروساز"
-    }
+    val dosingBadge = "ثبت خانگی؛ دوز و غلظت نیازمند تطبیق برچسب و نظر داروساز است."
 
     return CabinetItemEvaluation(
       item = item,
@@ -611,7 +607,7 @@ fun HomeMedicineCabinetCard(modifier: Modifier = Modifier) {
                     Text(
                       text = eval.dosingBadgeFa,
                       style = MaterialTheme.typography.labelSmall,
-                      color = if (eval.item.ingredientGroup.isIranianStandardDosing) colors.sage.accentInk else colors.muted,
+                      color = colors.muted,
                     )
                   }
                   Surface(color = bg, shape = RoundedCornerShape(8.dp)) {

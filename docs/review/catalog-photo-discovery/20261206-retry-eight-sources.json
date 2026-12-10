@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_retry_discovery_sources",
+  "provenance": {
+    "artifactId": 15985855647,
+    "runId": 47644105909,
+    "archiveSha256": "b2fbeef3760a47bbbed96d677ca9df9fd276162d36957c2c16780c059bb4fe99"
+  },
+  "rows": [
+    {
+      "productKey": "base:bsk-liposofer",
+      "page": "https://bsk.ir/products/قطره-لیپوزوفر/",
+      "url": "https://bsk.ir/wp-content/uploads/2025/10/liposofer-iron.png",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:firooz-nappy-cream-calendula",
+      "page": "https://darumika.com/product/کرم-محافظ-پای-کودک-حاوی-عصاره-کالندولا/",
+      "url": "https://darumika.com/wp-content/uploads/2024/04/Firooz-Baby-Nappy-Cream.webp",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "page": "https://darunet.com/product/شربت-کیندر-مولتی-ویتامین-یوروویتال-۲۰/",
+      "url": "https://darunet.com/wp-content/uploads/2023/10/شربت-کیندر-مولتی-ویتامین-یوروویتال.jpg",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:zisttakhmir-kidiguard",
+      "page": "https://darunet.com/product/ساشه-کیدی-گارد-زیست-تخمیر/",
+      "url": "https://darunet.com/wp-content/uploads/2024/02/ساشه-کیدی-گارد-زیست-تخمیر-15-عددی-1.jpg",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:supramil-1",
+      "page": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-1/",
+      "url": "https://payadaroo.com/wp-content/uploads/2021/11/سوپرامیل-1-شیر-خشک-Supramil-1-Milk-Powder-1.jpg",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:kharazmi-meldox",
+      "page": "https://sabads.com/product/kharazmi-melatonin-vitamin-b6/",
+      "url": "https://sabads.com/api/v1/media/01KXWH200KWBNRT78D1WCC4YRV/variants/product_main",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:vivakids-ad-drops",
+      "page": "https://sabads.com/product/viva-kids-vitamin-a-d/",
+      "url": "https://sabads.com/api/v1/media/01M6X1C7354R2T1CE8KHM907B1/variants/product_main/06c7b49183084fb0c42f4d31a51ed629",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "base:kimiakala-lipiferr-forte",
+      "page": "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-forte/",
+      "url": "https://www.davacenter.com/wp-content/uploads/2022/07/79.jpg",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    }
+  ]
+}

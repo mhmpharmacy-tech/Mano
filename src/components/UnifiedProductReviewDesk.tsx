@@ -1,8 +1,10 @@
-import {reportedBrandGroup,productStorageEvidence,catalogIdentityConflict} from '../domain/catalogStorageBrandReview.ts';
+import {reportedBrandGroup,productStorageEvidence,catalogIdentityConflict,requiresPreparationStorageReview} from '../domain/catalogStorageBrandReview.ts';
+import {readIdentityConflictKeys} from '../domain/identityConflictGate.ts';
 import overlapRegistry from '../data/clinical-rules/ingredient-overlap-review.json';
 import quantitativeComparison from '../data/clinical-rules/quantitative-comparison-review.json';
 import quantitativeEvidence from '../data/clinical-rules/quantitative-evidence-display.json';
 import {ApprovedPackagePhoto} from './ApprovedPackagePhoto.tsx';
+import {PreservedPackshotEvidence,PrivateCompactPackshot} from './PreservedPackshotEvidence.tsx';
 import {manufacturerEvidenceFor} from '../domain/familyCareIntake.ts';
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
@@ -11,7 +13,7 @@ import {internationalDossierFor} from '../domain/internationalClinicalDossiers.t
 import {iranianStandardDosingMatch} from '../domain/iranianStandardDosingMatch.ts';
 import {InlineIranianSyringeCalculator,CatalogHiddenOverlapPanel} from './IranianDosingAndOverlapPanels.tsx';
 import {recallNotices,checkHistoricalRecall,recallLabels} from '../domain/recallReview.ts';
-import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
+import {unifiedProductReview as data,validateUnifiedProductReview,searchUnifiedProducts,compareUnifiedProducts,sourceStatusLabels,reviewGapLabels,productEvidenceLinks,compactCatalogEntries,compactCardRepresentative,reportedBrandLabels,ownerCatalogVisibleProducts,isOwnerCatalogVisible,ownerCatalogDisplayProduct,ownerScopedClinicalCoverage,type UnifiedProduct} from '../domain/unifiedProductReview.ts';
 const field='mano-input';
 const missing='نامشخص — نیازمند تطبیق';
 function RecallReview({productKey}:{productKey:string}){
@@ -96,7 +98,7 @@ function QuantitativeEvidenceReview({productKey}:{productKey:string}){
 }
 function ProductEvidence({p}:{p:UnifiedProduct}){
  const facts=manufacturerEvidenceFor(p.key);
- const related=reportedBrandGroup(p);
+ const related=ownerCatalogVisibleProducts(reportedBrandGroup(p));
  const representative=related[0]??p;
  const storage=productStorageEvidence(p.key);
  const conflict=catalogIdentityConflict(p.key);
@@ -106,6 +108,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  {conflict&&<section role="alert" data-testid="product-identity-conflict" className="space-y-1 rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]"><h5 className="font-bold">هشدار تعارض هویت، غلظت یا فرمولاسیون — تأیید نشده</h5><p className="leading-6">{conflict.reason}</p><p className="font-bold">تا تطبیق فیزیکی بسته ایران، مقایسه، جایگزینی و توصیه مصرف قفل است.</p>{conflict.sources.map((url,i)=><a key={url} className="block underline break-all" href={url} target="_blank" rel="noopener noreferrer">مرجع تعارض {i+1}</a>)}</section>}
  {standardDosing&&<section data-testid="iranian-standard-dosing-ready" className="space-y-1 rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 text-xs text-[var(--mano-ink)]"><h5 className="font-bold text-[var(--mano-primary)]">مرجع دوز استاندارد — کنترل بالینی و برچسب الزامی</h5><p className="font-semibold">{standardDosing.titleFa} · غلظت: {standardDosing.concentrationFa}</p><p className="leading-6">{standardDosing.dosingRuleFa}</p><p className="leading-6">فاصله مصرف: {standardDosing.intervalFa}</p><p className="leading-6">حد سنی: {standardDosing.ageLimitFa}</p><p className="leading-6 opacity-90">{standardDosing.safetyNoteFa}</p>{standardDosing.calibratedFormulation&&<InlineIranianSyringeCalculator formulation={standardDosing.calibratedFormulation}/>}</section>}
  <ApprovedPackagePhoto category={p.sourceCategory} productId={p.id} name={p.name} family={p.origin==='family'} identity={p.reportedIdentity}/>
+  <PreservedPackshotEvidence productKey={p.key}/>
  {related.length>1&&<section className="space-y-1 text-xs" data-testid="related-reported-brands">
  <h5 className="font-bold">نماینده پیشنهادی گروه (در انتظار تطبیق عکس): {representative.name}</h5>
  <p>سایر نام‌های تجاری و شرکت‌های گزارش‌شده:</p>
@@ -114,6 +117,7 @@ function ProductEvidence({p}:{p:UnifiedProduct}){
  </section>}
  {['medicine','supplement','cough'].includes(p.group)&&<section className="space-y-1 border-t py-2 text-xs" data-testid="product-storage-review">
  <h5 className="font-bold">شرایط نگهداری اختصاصی فرآورده انتخاب‌شده</h5>
+ {requiresPreparationStorageReview(p)&&<p className="font-medium" data-testid="exact-preparation-storage-review">پیش از آماده‌سازی یا تحویل، روش آماده‌سازی، مقدار آب (در صورت نیاز)، دما و مهلت مصرف یا دورریزی را از برچسب همین بسته و با داروساز تأیید کنید. یخچالی بودن را از نام ماده مؤثره نتیجه نگیرید.</p>}
  <p>پیش از باز کردن یا آماده‌سازی: {storage?.before??'هنوز از برچسب همین فرآورده تأیید نشده.'}</p>
  <p>پس از باز کردن یا آماده‌سازی: {storage?.after??'دما، نیاز به یخچال و مدت مصرف هنوز تأیید نشده‌اند.'}</p>
  <p>مهلت مصرف یا دورریزی: {storage?.discard??'نامعلوم؛ برچسب همین بسته بررسی شود.'}</p>
@@ -216,25 +220,43 @@ function IngredientOverlapReview({keys}:{keys:string[]}){
 }
 export function UnifiedProductReviewDesk(){
  const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[status,setStatus]=useState('all'),[photo,setPhoto]=useState('all'),[gap,setGap]=useState('all'),[page,setPage]=useState(0),[selected,setSelected]=useState<string[]>([]),[detail,setDetail]=useState('');
+ const [formulationView,setFormulationView]=useState(true);
  const valid=useMemo(()=>validateUnifiedProductReview(),[]);
- const results=useMemo(()=>searchUnifiedProducts(query,group,status,photo,gap),[query,group,status,photo,gap]);
- const conflictSelection=selected.some(k=>!!catalogIdentityConflict(k));
- const pair=useMemo(()=>conflictSelection?null:compareUnifiedProducts(selected),[selected,conflictSelection]);
+ const clinicalCoverage=useMemo(()=>ownerScopedClinicalCoverage(),[]);
+ const results=useMemo(()=>ownerCatalogVisibleProducts(searchUnifiedProducts(query,group,status,photo,gap)),[query,group,status,photo,gap]);
+ const identityRegistryReady=useMemo(()=>readIdentityConflictKeys(data.items)!==null,[]);
+ const conflictSelection=!identityRegistryReady||selected.some(k=>!isOwnerCatalogVisible(k)||!!catalogIdentityConflict(k)||data.items.find(p=>p.key===k)?.sourceStatus==='conflict');
+ const pair=useMemo(()=>{if(conflictSelection)return null;const p=compareUnifiedProducts(selected);return p?p.map(ownerCatalogDisplayProduct):null;},[selected,conflictSelection]);
  const reset=()=>{setPage(0);setDetail('');};
  const current=results.slice(page*12,page*12+12);
+ const exactLookup=results.some(p=>p.id.toLowerCase()===query.trim().toLowerCase());
+ const compactVisible=formulationView&&identityRegistryReady&&!exactLookup;
+ const choice=(p:UnifiedProduct)=><label className="flex min-h-[44px] items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={!identityRegistryReady||p.sourceStatus==='conflict'||!!catalogIdentityConflict(p.key)||(selected.length>=2&&!selected.includes(p.key))} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات</label>;
+ const formulations=useMemo(()=>compactCatalogEntries(results,new Set(results.filter(p=>catalogIdentityConflict(p.key)).map(p=>p.key))),[results]);
  return <details className="mano-card space-y-4 p-4" data-testid="unified-product-review">
  <summary className="cursor-pointer font-bold">بانک یکپارچه فرآورده‌های ایران — بازبینی داروساز</summary>
  {!valid?<p role="alert">تطبیق دو رجیستر ناموفق است؛ نمایش متوقف شد.</p>:<>
- <p className="text-sm leading-6">{data.items.length.toLocaleString('fa-IR')} رکورد منبع، نه محصول یکتای تأییدشده. هویت و اطلاعات علمی همچنان نیازمند بررسی است.</p>
+ <p className="text-sm leading-6">{ownerCatalogVisibleProducts(data.items).length.toLocaleString('fa-IR')} رکورد نمایشی، نه محصول یکتای تأییدشده. هویت و اطلاعات علمی همچنان نیازمند بررسی است.</p>
+ {clinicalCoverage&&<p className="text-xs leading-6" data-testid="owner-scoped-clinical-coverage">دامنه نمایشی دارو، مکمل و سرفه: {clinicalCoverage.linked.toLocaleString('fa-IR')} از {clinicalCoverage.eligible.toLocaleString('fa-IR')} رکورد دارای اتصال علمی؛ {clinicalCoverage.pending.toLocaleString('fa-IR')} در صف تکمیل اتصال. {clinicalCoverage.excludedRecords.toLocaleString('fa-IR')} رکورد خارج از نمایش، در سوابق منبع حفظ شده‌اند. اتصال علمی به معنی تأیید بالینی نیست.</p>}
  <div className="grid gap-2 sm:grid-cols-2"><label className="text-xs">جست‌وجو<input className={field} maxLength={100} placeholder="نام، ترکیب، غلظت، شرکت" value={query} onChange={e=>{setQuery(e.target.value);reset();}}/></label><label className="text-xs">گروه<select className={field} value={group} onChange={e=>{setGroup(e.target.value);reset();}}><option value="all">همه</option>{Object.entries(data.groups).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label className="text-xs">شواهد<select className={field} value={status} onChange={e=>{setStatus(e.target.value);reset();}}><option value="all">همه</option>{Object.entries(sourceStatusLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label className="text-xs">مرجع عکس<select className={field} value={photo} onChange={e=>{setPhoto(e.target.value);reset();}}><option value="all">همه</option><option value="linked">مرجع ثبت‌شده</option><option value="missing">بدون مرجع ثبت‌شده</option></select></label><label className="text-xs">صف بازبینی<select className={field} value={gap} onChange={e=>{setGap(e.target.value);reset();}}>{Object.entries(reviewGapLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label></div>
  <p className="text-xs leading-6">صف بازبینی فقط نواقص داده را مشخص می‌کند؛ ثبت نام تجاری یا شرکت معادل تأیید تولیدکننده نیست. IRC و GTIN اختیاری‌اند؛ برای هر محصول یک عکس واقعی کافی است. عکس نمایندهٔ دارو فقط با تطابق ماده، شکل و غلظت و عنوان صریح نماینده قابل استفاده است.</p>
- <p role="status" className="text-xs">{results.length.toLocaleString('fa-IR')} نتیجه · تصاویر این نما تأیید انتشار ندارند</p>
- {results.length===0&&<p className="text-sm">رکوردی با این فیلترها پیدا نشد.</p>}
- {selected.length>0&&<div className="space-y-1 text-xs"><p>انتخاب فعلی: {selected.map(k=>data.items.find(p=>p.key===k)?.name??k).join(' / ')}</p><button type="button" className="min-h-[44px] underline" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>}
+ {!identityRegistryReady&&<p role="alert">رجیستر تعارض هویت در دسترس یا معتبر نیست؛ گروه‌بندی، مقایسه و هم‌پوشانی متوقف شده‌اند.</p>}
+ <button type="button" className="mano-btn-outline" disabled={!identityRegistryReady||exactLookup} aria-pressed={compactVisible} onClick={()=>{setFormulationView(v=>!v);setSelected([]);reset();}}>{compactVisible?'نمای کامل رکوردهای منبع':'نمای فشرده همه دسته‌ها'}</button>
+ {selected.length>0&&<div className="space-y-1 text-xs"><p>انتخاب فعلی: {selected.map(k=>ownerCatalogVisibleProducts(data.items).find(p=>p.key===k)?.name??k).join(' / ')}</p><button type="button" className="min-h-[44px] underline" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>}
  {conflictSelection?<p role="alert">مقایسه و هم‌پوشانی متوقف شد: تعارض هویت فرآورده باید رفع شود.</p>:<><IngredientOverlapReview keys={selected}/><CatalogHiddenOverlapPanel products={selected.map(k=>data.items.find(p=>p.key===k)).filter((p):p is UnifiedProduct=>Boolean(p))}/></>}
  {selected.length===2 && !conflictSelection && (pair?<EvidenceComparison pair={pair}/>:<p role="status">مقایسه مجاز نیست: شیرخشک و غذای ویژه پزشکی تا بررسی بالینی فقط جداگانه نمایش داده می‌شوند؛ برای دارو نیز دسته، ماده مؤثره و شکل لازم باید مطابق باشد.</p>)}
- <div className="divide-y divide-[var(--mano-border)]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex min-h-[44px] items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={!!catalogIdentityConflict(p.key)||(selected.length>=2&&!selected.includes(p.key))} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات</label>{detail===p.key&&<ProductEvidence key={p.key} p={p}/>}</article>)}</div>
+ {compactVisible?<section className="space-y-3" data-testid="medicine-formulation-review"><p className="text-xs">{formulations.length.toLocaleString('fa-IR')} کارت در فیلتر فعلی؛ داروها گروه‌بندی شده‌اند؛ رکوردهای تکراریِ تطبیق‌یافته یک کارت دارند. فقط برای بازبینی.</p>{formulations.length===0&&<p role="status">رکوردی با این فیلترها پیدا نشد.</p>}
+ {formulations.slice(page*12,page*12+12).map(entry=>{
+ if(entry.kind==='individual'){const p=entry.product;return <article key={entry.key} className="border-b py-3 space-y-2"><button type="button" className="w-full text-right font-bold min-h-[44px]" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]}</p>{identityRegistryReady&&p.sourceStatus!=='conflict'&&!catalogIdentityConflict(p.key)&&<PrivateCompactPackshot members={[p]} quiet/>}{choice(p)}{detail===p.key&&<ProductEvidence key={p.key} p={p}/>} {entry.members.length>1&&<div data-testid="compact-duplicate-source-records" className="space-y-2"><p className="text-xs">یک بسته نمایشی؛ رکوردهای منبع مستقل و تأیید علمی جداگانه محفوظ‌اند.</p>{entry.members.filter(m=>m.key!==p.key).map(m=><div key={m.key}><button type="button" className="min-h-[44px] text-right" aria-expanded={detail===m.key} onClick={()=>setDetail(detail===m.key?'':m.key)}>{m.name}</button>{choice(m)}{detail===m.key&&<ProductEvidence key={m.key} p={m}/>}</div>)}</div>}</article>;}
+ const g=entry.card;const representative=compactCardRepresentative(entry);
+ return <article key={entry.key} className="border-b py-3 space-y-2"><h4 className="font-bold">{g.title}</h4>{representative?<div className="flex items-start gap-2"><ApprovedPackagePhoto category={representative.sourceCategory} productId={representative.id} name={representative.name} family={representative.origin==='family'} identity={representative.reportedIdentity}/><p className="text-xs">مرجع بسته نماینده: <bdi>{representative.reportedIdentity?.strength}</bdi> · {representative.name}؛ نه تصویر تمام قدرت‌ها.</p></div>:<PrivateCompactPackshot members={g.strengths.flatMap(v=>v.members).filter(p=>p.sourceStatus!=='conflict'&&!catalogIdentityConflict(p.key))}/>} {g.strengths.map(v=><div key={v.key} className="text-xs"><p className="min-h-[32px]"><bdi>{v.strength}</bdi> — {reportedBrandLabels(v.members).join('، ')}</p>{v.members.map(p=><div key={p.key}><button type="button" className="min-h-[44px] text-right" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button>{choice(p)}{detail===p.key&&<ProductEvidence key={p.key} p={p}/>}</div>)}</div>)}{g.additionalStrengths.map(v=><p key={v.strength} className="text-xs"><bdi>{v.strength}</bdi> · {v.brand} — <a href={v.source} target="_blank" rel="noopener noreferrer">مرجع سازنده؛ هنوز رکورد مستقل مانو نیست</a></p>)}<p className="text-xs">قدرت‌ها و برندها هم‌ارز تلقی نمی‌شوند.</p></article>;
+ })}
+ <div className="flex gap-2"><button type="button" disabled={page===0} onClick={()=>setPage(p=>p-1)}>قبلی</button><button type="button" disabled={(page+1)*12>=formulations.length} onClick={()=>setPage(p=>p+1)}>بعدی</button></div></section>:<>
+ <p role="status" className="text-xs">{results.length.toLocaleString('fa-IR')} نتیجه · تصاویر این نما تأیید انتشار ندارند</p>
+ {results.length===0&&<p className="text-sm">رکوردی با این فیلترها پیدا نشد.</p>}
+ <div className="divide-y divide-[var(--mano-border)]">{current.map(p=><article key={p.key} className="space-y-2 py-3"><button type="button" className="min-h-[44px] w-full text-right font-bold text-sm" aria-expanded={detail===p.key} onClick={()=>setDetail(detail===p.key?'':p.key)}>{p.name}</button><p className="text-xs">{sourceStatusLabels[p.sourceStatus]} · {p.photoReference?'مرجع عکس دارد':'بدون مرجع عکس'}</p><label className="flex min-h-[44px] items-center gap-2 text-xs"><input type="checkbox" checked={selected.includes(p.key)} disabled={!identityRegistryReady||p.sourceStatus==='conflict'||!!catalogIdentityConflict(p.key)||(selected.length>=2&&!selected.includes(p.key))} onChange={e=>setSelected(s=>e.target.checked?[...s,p.key]:s.filter(k=>k!==p.key))}/>انتخاب برای بازبینی هم‌پوشانی / مقایسه مستندات</label>{detail===p.key&&<ProductEvidence key={p.key} p={p}/>}</article>)}</div>
  <div className="flex flex-wrap gap-2"><button type="button" disabled={page===0} className="mano-btn-outline disabled:opacity-40" onClick={()=>setPage(p=>p-1)}>قبلی</button><button type="button" disabled={(page+1)*12>=results.length} className="mano-btn-outline disabled:opacity-40" onClick={()=>setPage(p=>p+1)}>بعدی</button><button type="button" className="mano-btn-outline" onClick={()=>setSelected([])}>پاک کردن انتخاب</button></div>
+ </>}
  </>}
  </details>;
 }

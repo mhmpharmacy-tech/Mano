@@ -188,13 +188,25 @@ test('Phase 1-3 Web, Android, and Independent Backend files uphold safety, priva
 test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence, and formula-safety integrity checks', () => {
   const report = validateCentralAssetRegistry({ rootDir: ROOT });
   assert.equal(report.ok, true, `Asset registry errors: ${report.errors.join('; ')}`);
-  assert.equal(report.verifiedCount, 7);
-  assert.equal(report.pendingCount, 3);
+  assert.equal(report.verifiedCount, 15);
+  assert.equal(report.pendingCount, 5);
 
   // Verify Bebelac 3 & Supramil 2 remain blocked from erroneous reconstructions
   const registry = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'catalog-review', 'central-asset-registry.json'), 'utf8'),
   );
+  const photoReview = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'product-photo-review.json'), 'utf8'));
+  const flagged = photoReview.records.filter((record) => record.watermarkAudit?.status === 'retail-watermark-flagged');
+  assert.ok(flagged.length >= 2);
+  for (const record of flagged) {
+    const asset = registry.assets.find((entry) => entry.productId === record.id);
+    assert.ok(asset, `Missing quarantined asset ${record.id}`);
+    assert.equal(asset.displayAllowed, false);
+    assert.equal(asset.confidenceTier, 'review_candidate');
+    // Preserve the exact identity of the archived, rejected image.
+    assert.equal(asset.sha256, record.approvedSha256);
+    assert.equal(asset.webPath, record.localPath);
+  }
   for (const formulaId of ['bebelac-3', 'supramil-2']) {
     const rec = registry.assets.find((a) => a.productId === formulaId);
     assert.ok(rec, `Missing formula record ${formulaId}`);
@@ -240,4 +252,14 @@ test('validateCentralAssetRegistry rejects hotlinks, equivalence claims, and for
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('approved SiderAL packshot is mapped to identical Android and Web source bytes', () => {
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/catalog-review/central-asset-registry.json'), 'utf8'));
+  const record = registry.assets.find(a => a.productId === 'var_iron_sideral');
+  assert.equal(record.androidAssetPath, 'app/src/main/res/drawable-nodpi/pack_sideral_gocce.webp');
+  assert.deepEqual(fs.readFileSync(path.join(ROOT, record.androidAssetPath)), fs.readFileSync(path.join(ROOT, 'public', record.webPath.replace(/^\/+/, ''))));
+  const nativeCatalog = fs.readFileSync(path.join(ROOT, 'app/src/main/java/com/example/ui/components/PediatricSupplementCatalog.kt'), 'utf8');
+  const variant = nativeCatalog.split('id = "var_iron_sideral",')[1].split('PediatricPharmacyProductVariant(')[0];
+  assert.match(variant, /photoResId = R\.drawable\.pack_sideral_gocce,/);
 });

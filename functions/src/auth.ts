@@ -192,6 +192,7 @@ export async function verifyLivePharmacistAccess(
   staff: StaffDirectoryDoc;
 }> {
   const authed = assertPharmacistClaims(caller, pharmacyId);
+  await assertAccountActive(store, authed);
 
   const [pharmacy, staffRecord] = await Promise.all([
     store.get<PharmacyRegistryDoc>(`pharmacies/${pharmacyId}`),
@@ -218,6 +219,7 @@ export async function verifyPharmacistAccessInTransaction(
   staff: StaffDirectoryDoc;
 }> {
   const authed = assertPharmacistClaims(caller, pharmacyId);
+  await assertAccountActiveInTransaction(tx, authed.uid);
 
   const pharmacy = await tx.get<PharmacyRegistryDoc>(`pharmacies/${pharmacyId}`);
   const staffRecord = await tx.get<StaffDirectoryDoc>(

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_manufacturer_reference_review",
+  "date": "2026-12-07",
+  "sourceHead": "92ada34f847102138eb9847898c48f6ef8663981",
+  "sourceRun": 47763910719,
+  "artifactId": 16035368241,
+  "artifactSha256": "f71a52bd34d81f4abd7ec6308e2074ea8a64b9cd3b28b98bd1bfe46bae483ea9",
+  "manufacturerPage": "https://www.alhavipharma.com/kids/",
+  "baseline": "MANO-V17-complete-review-library.zip",
+  "baselineAssetsCompared": 301,
+  "sourceLimit": "Manufacturer page lists names and supplies renders; strength and volume are corroborated by secondary registry-derived pages, not fully readable on the render. Not independent proof of physical package, current authorization or availability.",
+  "coverageChangeClaimed": false,
+  "rows": [
+    {
+      "productKey": "family:adwikid-alhavi",
+      "reportedIdentity": {
+        "active": "Ibuprofen",
+        "strength": "100 mg/5 mL",
+        "form": "oral suspension",
+        "volumeMl": 120,
+        "manufacturer": "Alhavi"
+      },
+      "identitySources": [
+        "https://pillix.ir/medicine/med-9jtg",
+        "https://www.darooha.com/brands/advikid-100-mg-5ml"
+      ],
+      "manufacturerImage": "https://www.alhavipharma.com/wp-content/uploads/2025/06/Advikid-final-1.png",
+      "width": 469,
+      "height": 294,
+      "sha256": "294f9d7ea9e4dcdfd21310fba18ef5522c8f5450ff3297ef0dbcb28d0d855bf0",
+      "brandVisuallyMatched": true,
+      "activeVisuallyMatched": true,
+      "exactDuplicateInBaseline": false,
+      "sourceIdentityCorroborated": true,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disposition": "private_candidate_needs_exact_pack_label"
+    },
+    {
+      "productKey": "family:zadikid-alhavi",
+      "reportedIdentity": {
+        "active": "Ketotifen (as fumarate)",
+        "strength": "1 mg/5 mL",
+        "form": "oral syrup",
+        "volumeMl": 120,
+        "manufacturer": "Alhavi"
+      },
+      "identitySources": [
+        "https://pillix.ir/medicine/med-4thj"
+      ],
+      "manufacturerImage": "https://www.alhavipharma.com/wp-content/uploads/2025/06/zadikid-final-cover-1.png",
+      "width": 471,
+      "height": 295,
+      "sha256": "8c1911f5de1de6d504683f9f1de2bc67fa0ae28bac4811f0dc3f8bee0a979087",
+      "brandVisuallyMatched": true,
+      "activeVisuallyMatched": true,
+      "exactDuplicateInBaseline": false,
+      "sourceIdentityCorroborated": true,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disposition": "private_candidate_needs_exact_pack_label"
+    },
+    {
+      "productKey": "family:kidofast-alhavi-120",
+      "reportedIdentity": {
+        "active": "Fexofenadine hydrochloride",
+        "strength": "30 mg/5 mL",
+        "form": "oral suspension",
+        "volumeMl": 120,
+        "manufacturer": "Alhavi"
+      },
+      "identitySources": [
+        "https://pillix.ir/medicine/med-ij99",
+        "https://pillix.ir/medicine/med-t6fx",
+        "https://www.darooha.com/brands/kidofast-30-mg-5ml"
+      ],
+      "manufacturerImage": "https://www.alhavipharma.com/wp-content/uploads/2025/06/Kidofast-final-cover-1.png",
+      "width": 471,
+      "height": 293,
+      "sha256": "9401fab527445033913913b5bc7498e758779decd07a2f8320d04dfc0e1b244e",
+      "brandVisuallyMatched": true,
+      "activeVisuallyMatched": true,
+      "exactDuplicateInBaseline": false,
+      "sourceIdentityCorroborated": true,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified",
+      "disposition": "private_candidate_needs_exact_pack_label"
+    }
+  ]
+}

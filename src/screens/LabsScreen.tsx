@@ -190,10 +190,10 @@ export const LabsScreen: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-7">
           {/* Step 1: Select Pediatric Lab Panel */}
-          <section className="mano-card space-y-3 p-5">
+          <section className="mano-editorial-open space-y-3 py-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-info)]">
-                <FlaskConical className="h-5 w-5" />
+                <FlaskConical className="h-5 w-5 shrink-0" />
                 <span>گام ۱ · انتخاب نوع آزمایش کودک</span>
               </div>
               <button
@@ -201,7 +201,7 @@ export const LabsScreen: React.FC = () => {
                 onClick={handleReset}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] px-3 text-xs font-bold text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)]"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-4 w-4 shrink-0" />
                 <span>پاک کردن فرم</span>
               </button>
             </div>
@@ -250,9 +250,9 @@ export const LabsScreen: React.FC = () => {
           </section>
 
           {/* Step 2: Urgent Red-Flag Screening */}
-          <section className="space-y-3 rounded-[18px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/60 p-5">
+          <section className="mano-band-coral space-y-3 p-5">
             <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-danger)]">
-              <ShieldAlert className="h-5 w-5" />
+              <ShieldAlert className="h-5 w-5 shrink-0" />
               <span>گام ۲ · غربالگری نشانه‌های خطر (مقدم بر اعداد برگه آزمایش)</span>
             </div>
             <p className="text-xs leading-5 text-[var(--mano-danger-ink)]">
@@ -288,7 +288,7 @@ export const LabsScreen: React.FC = () => {
           </section>
 
           {/* Step 3: Enter Printed Values & Printed Lab Reference Range */}
-          <section className="mano-card space-y-4 p-5">
+          <section className="mano-band-warm space-y-4 p-5">
             <div>
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 گام ۳ · ثبت دقیق عدد و بازه مرجع چاپ‌شده روی برگه آزمایش ({panel.titleFa})
@@ -430,9 +430,9 @@ export const LabsScreen: React.FC = () => {
                     {evalItem && evalItem.comparison !== 'INCOMPLETE' ? (
                       <div className="flex items-start gap-1.5 text-xs leading-5 text-[var(--mano-muted)]">
                         {evalItem.comparison === 'WITHIN_LAB_REF' ? (
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--mano-success)]" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-success)]" />
                         ) : (
-                          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--mano-gold)]" />
+                          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mano-gold)]" />
                         )}
                         <span>{evalItem.noteFa}</span>
                       </div>
@@ -446,7 +446,7 @@ export const LabsScreen: React.FC = () => {
 
         {/* Sticky Right Column on Tablet/Desktop: Deterministic Summary + Save + Print + History */}
         <div className="space-y-6 lg:col-span-5">
-          <section className="mano-card space-y-4 p-5 lg:sticky lg:top-4">
+          <section className="mano-focal-anchor space-y-4 p-5 lg:sticky lg:top-4">
             <SeverityAlert
               severity={urgencySeverity}
               title={reviewResult.headlineFa}
@@ -465,7 +465,7 @@ export const LabsScreen: React.FC = () => {
                   onClick={handleSaveToChildRecord}
                   className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-3 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
                 >
-                  <BookmarkCheck className="h-4 w-4" />
+                  <BookmarkCheck className="h-4 w-4 shrink-0" />
                   <span>ذخیره در پرونده کودک</span>
                 </button>
                 <button
@@ -474,7 +474,7 @@ export const LabsScreen: React.FC = () => {
                   onClick={() => handlePrintSheet(`گزارش آزمایش ${panel.titleFa}`, briefText, 'گزارش آزمایش کودک')}
                   className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-[var(--mano-info)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)] hover:bg-[var(--mano-info-soft-hover)]"
                 >
-                  <Printer className="h-4 w-4" />
+                  <Printer className="h-4 w-4 shrink-0" />
                   <span>چاپ / خروجی PDF</span>
                 </button>
                 <button
@@ -483,7 +483,7 @@ export const LabsScreen: React.FC = () => {
                   onClick={handleCopyBrief}
                   className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-bg)] px-3 text-xs font-bold text-[var(--mano-ink)] hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
                 >
-                  <ClipboardCopy className="h-4 w-4" />
+                  <ClipboardCopy className="h-4 w-4 shrink-0" />
                   <span>کپی خلاصه</span>
                 </button>
                 <button
@@ -491,7 +491,7 @@ export const LabsScreen: React.FC = () => {
                   onClick={() => navigate({ name: 'ask-pharmacist', initialTopic: 'symptoms' })}
                   className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-bg)] px-3 text-xs font-bold text-[var(--mano-ink)] hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
                 >
-                  <Stethoscope className="h-4 w-4" />
+                  <Stethoscope className="h-4 w-4 shrink-0" />
                   <span>سؤال از داروساز</span>
                 </button>
               </div>
@@ -507,11 +507,11 @@ export const LabsScreen: React.FC = () => {
           {/* Persistent Child Lab History */}
           <section
             data-testid="lab-saved-history"
-            className="mano-card space-y-3 p-5"
+            className="mano-band-sage space-y-3 p-5"
           >
             <div className="font-display-fa flex items-center justify-between gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
               <span className="flex items-center gap-2">
-                <History className="h-4 w-4 text-[var(--mano-info)]" />
+                <History className="h-5 w-5 shrink-0 text-[var(--mano-info)]" />
                 <span>تاریخچه آزمایش‌های ذخیره‌شده ({savedLabReviews.length})</span>
               </span>
             </div>
@@ -556,7 +556,7 @@ export const LabsScreen: React.FC = () => {
                         onClick={() => handlePrintSheet(`گزارش آزمایش ${item.panelTitleFa}`, item.summaryTextFa, 'سابقه آزمایش کودک')}
                         className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
                       >
-                        <Printer className="h-3.5 w-3.5" />
+                        <Printer className="h-4 w-4 shrink-0" />
                         <span>چاپ / PDF</span>
                       </button>
                       <button
@@ -571,7 +571,7 @@ export const LabsScreen: React.FC = () => {
                         }}
                         className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
                       >
-                        <ClipboardCopy className="h-3.5 w-3.5" />
+                        <ClipboardCopy className="h-4 w-4 shrink-0" />
                         <span>کپی</span>
                       </button>
                       <button
@@ -580,7 +580,7 @@ export const LabsScreen: React.FC = () => {
                         aria-label="حذف گزارش آزمایش"
                         className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-danger-border)] text-[var(--mano-danger)]"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4 shrink-0" />
                       </button>
                     </div>
                   </article>
