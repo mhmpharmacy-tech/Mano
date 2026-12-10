@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
     name: 'exclude-review-photo-assets',
     enforce: 'pre',
     resolveId(source, importer) {
-      const review = loadEnv(mode, process.cwd(), 'VITE_').VITE_MANO_CATALOG_REVIEW === 'true';
+      const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
       if (!review && (importer?.endsWith('/src/components/ApprovedPackagePhoto.tsx') || importer?.endsWith('/src/components/PreservedPackshotEvidence.tsx')) && source === './reviewPhotoAssets.ts') {
         return '\0mano-empty-review-photo-assets';
       }
