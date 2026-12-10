@@ -1,5 +1,6 @@
 // Review-only photo bytes must not enter a regular production build.
 const reviewMode = import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true';
+export const approvedFiles = reviewMode ? import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' }) : {};
 export const candidateFiles = reviewMode ? import.meta.glob<string>('../data/catalog-review/candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }) : {};
 export const familyApprovedFiles = reviewMode ? import.meta.glob<string>('../data/catalog-review/family-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }) : {};
 export const familyFiles = reviewMode ? import.meta.glob<string>('../data/catalog-review/family-candidate-photos/*/*.webp', { eager: true, query: '?url', import: 'default' }) : {};
