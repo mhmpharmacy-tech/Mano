@@ -11,17 +11,13 @@ export default defineConfig(({ mode }) => {
   plugins: [{
     name: 'exclude-review-photo-assets',
     enforce: 'pre',
-    transform(_code, id) {
+    resolveId(source) {
       const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
-      const normalizedId = id.split('?')[0].replace(/\\\\/g, '/');
-      const emptyReviewModule = 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
-      if (!review && normalizedId.endsWith('reviewPhotoAssets.ts')) {
-        return { code: emptyReviewModule, map: null };
-      }
-      if (!review && normalizedId.endsWith('ApprovedPackagePhoto.tsx')) {
-        const code = _code.replace(/^const files = .*;$/m, 'const files = {};');
-        if (code === _code) throw new Error('Could not exclude direct review photo glob from regular build');
-        return { code, map: null };
+      if (!review && source.endsWith('reviewPhotoAssets.ts')) return '\0mano-empty-review-photo-assets';
+    },
+    load(id) {
+      if (id === '\0mano-empty-review-photo-assets') {
+        return 'export const approvedFiles = {}, candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
       }
     },
   }, react(), tailwindcss()],
