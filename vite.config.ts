@@ -20,8 +20,15 @@ export default defineConfig(({ mode }) => {
     },
     transform(_code, id) {
       const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
-      if (!review && id.replaceAll('\\\\', '/').endsWith('/src/components/reviewPhotoAssets.ts')) {
-        return { code: 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};', map: null };
+      const normalizedId = id.replaceAll('\\\\', '/');
+      const emptyReviewModule = 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
+      if (!review && normalizedId.endsWith('/src/components/reviewPhotoAssets.ts')) {
+        return { code: emptyReviewModule, map: null };
+      }
+      if (!review && normalizedId.endsWith('/src/components/ApprovedPackagePhoto.tsx')) {
+        const code = _code.replace(/^const files = .*?;$/m, 'const files = {};');
+        if (code === _code) throw new Error('Could not exclude direct review photo glob from regular build');
+        return { code, map: null };
       }
     },
   }, react(), tailwindcss()],
