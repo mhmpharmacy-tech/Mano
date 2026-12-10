@@ -138,7 +138,7 @@ object PediatricHygieneExtendedCatalogData {
         brandMakerFa = "ایران آوندفر (ایروکس) • ایران",
         dosageFormFa = "شامپو سر و بدن بدون سولفات و پارابن",
         ageRangeFa = "نوزادی تا ۶ سال",
-        photoResId = R.drawable.pack_irox_sweet_sleep_shampoo,
+        photoResId = 0,
         servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
         ingredients =
           listOf(
@@ -268,7 +268,7 @@ object PediatricHygieneExtendedCatalogData {
         brandMakerFa = "ایران آوندفر (ایروکس) • ایران (۱۰۰ میلی‌لیتر)",
         dosageFormFa = "لوسیون مرطوب‌کننده سبک بدن کودک",
         ageRangeFa = "نوزادان و کودکان (بدو تولد+)",
-        photoResId = R.drawable.pack_irox_baby_body_lotion_100,
+        photoResId = 0,
         servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
         ingredients =
           listOf(
@@ -286,7 +286,7 @@ object PediatricHygieneExtendedCatalogData {
         brandMakerFa = "ماتیلدا (Matilda) • عرضه داروخانه‌ای ایران (۲۰۰ میلی‌لیتر)",
         dosageFormFa = "شامپو سر و موی ملایم بدون اشک کودک",
         ageRangeFa = "نوزادان و کودکان",
-        photoResId = R.drawable.pack_matilda_baby_gentle_shampoo_200,
+        photoResId = 0,
         servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
         ingredients =
           listOf(
@@ -395,7 +395,7 @@ object PediatricHygieneExtendedCatalogData {
         brandMakerFa = "میسویک (Misswake) • ایران",
         dosageFormFa = "خمیردندان ژلی/کرمی کودک",
         ageRangeFa = "کودکان (میزان مصرف و فلوراید مطابق سن و برچسب)",
-        photoResId = R.drawable.pack_misswake_kids_toothpaste_strawberry,
+        photoResId = 0,
         servingUnitFa = "ویژگی‌های بهداشت دهان کودک",
         ingredients =
           listOf(
@@ -510,7 +510,7 @@ object PediatricHygieneExtendedCatalogData {
             brandMakerFa = "پارس حیان (هیدرودرم) • ایران",
             dosageFormFa = "کرم ضدآفتاب کودکان SPF 30",
             ageRangeFa = "کودکان ۶ ماه به بالا",
-            photoResId = R.drawable.pack_hydroderm_children_sunblock_spf30,
+            photoResId = 0,
             servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
             ingredients =
               listOf(
@@ -528,7 +528,7 @@ object PediatricHygieneExtendedCatalogData {
             brandMakerFa = "پارس حیان (هیدرودرم) • ایران",
             dosageFormFa = "اسپری ضدآفتاب کودک SPF 30",
             ageRangeFa = "کودکان ۶ ماه به بالا (با احتیاط عدم استنشاق)",
-            photoResId = R.drawable.pack_hydroderm_baby_sunblock_spray_spf30,
+            photoResId = 0,
             servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
             ingredients =
               listOf(
@@ -546,7 +546,7 @@ object PediatricHygieneExtendedCatalogData {
             brandMakerFa = "ماتیلدا (Matilda) • عرضه داروخانه‌ای ایران",
             dosageFormFa = "رول‌آن ضدآفتاب کودک SPF 50",
             ageRangeFa = "کودکان ۶ ماه به بالا",
-            photoResId = R.drawable.pack_matilda_baby_sun_rollon_spf50,
+            photoResId = 0,
             servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
             ingredients =
               listOf(
@@ -564,7 +564,7 @@ object PediatricHygieneExtendedCatalogData {
             brandMakerFa = "پارس حیان (آردن سولاریس) • ایران (۱۰۰ میلی‌لیتر)",
             dosageFormFa = "لوسیون ضدآفتاب کودک SPF 50",
             ageRangeFa = "کودکان ۶ ماه به بالا",
-            photoResId = R.drawable.pack_ardene_solaris_kids_spf50_100,
+            photoResId = 0,
             servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
             ingredients =
               listOf(
@@ -582,7 +582,7 @@ object PediatricHygieneExtendedCatalogData {
             brandMakerFa = "ماتیلدا (Matilda) • عرضه داروخانه‌ای ایران (۲۰۰ میلی‌لیتر)",
             dosageFormFa = "کرم شوینده غیرصابونی پوست خشک و مستعد اگزما",
             ageRangeFa = "نوزادان و کودکان با پوست خشک و آتوپیک",
-            photoResId = R.drawable.pack_matilda_atopic_cleansing_cream_200,
+            photoResId = 0,
             servingUnitFa = "ترکیبات کلیدی در فرمولاسیون",
             ingredients =
               listOf(
