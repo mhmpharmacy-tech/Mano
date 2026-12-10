@@ -54,6 +54,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
@@ -943,12 +944,22 @@ private fun VerifiedNutritionPackshotTile(
         modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
       ) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-          Image(
-            painter = painterResource(id = item.photoResId),
-            contentDescription = item.titleFa,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(6.dp)),
-          )
+          if (item.photoResId != 0) {
+            Image(
+              painter = painterResource(id = item.photoResId),
+              contentDescription = item.titleFa,
+              contentScale = ContentScale.Fit,
+              modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(6.dp)),
+            )
+          } else {
+            Text(
+              text = "تصویر دقیق بسته‌بندی در کتابخانه موجود نیست",
+              style = MaterialTheme.typography.labelSmall,
+              color = colors.muted,
+              textAlign = TextAlign.Center,
+              modifier = Modifier.padding(8.dp),
+            )
+          }
         }
       }
       Text(
