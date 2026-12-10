@@ -18,6 +18,9 @@ import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { loadG6pdShieldEnabled } from '../domain/g6pdActiveShield.ts';
 import { useSafetyClock } from '../hooks/useSafetyClock.ts';
 import { FEATURES, FEATURE_GROUPS, type FeatureId } from '../navigation/featureCatalog.ts';
+import { RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS } from '../data/supplementsHygiene.ts';
+import { ManoSupplementGlyph } from '../components/ManoSupplementGlyph.tsx';
+import { HomeActiveSafetyDigestCard } from '../components/HomeActiveSafetyDigestCard.tsx';
 import { ManoFeatureGlyph } from '../components/ManoFeatureGlyph.tsx';
 import { getFeatureTheme } from '../components/featureTheme.ts';
 import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
@@ -26,37 +29,34 @@ import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
 import { PharmacyClinicSummaryCard } from '../components/PharmacyClinicSummaryCard.tsx';
 import { OrbitCareSidebarCard } from '../components/OrbitCareDashboardSections.tsx';
 
-// 6 high-frequency core tools visible immediately on Home.
-const CORE_TOOL_IDS: readonly FeatureId[] = [
+// Core tasks read as a continuous list rather than independent cards.
+const PRACTICAL_TOOL_IDS: readonly FeatureId[] = [
   'symptoms',
   'fever-dose',
   'syrup-scanner',
-  'medicines',
   'treatment-plan',
   'vaccines',
-];
-
-const SECONDARY_TOOL_IDS: readonly FeatureId[] = [
   'growth',
-  'supplements-hygiene',
   'nutrition',
+  'medicines',
   'faq',
+  'supplements-hygiene',
+  'ask-pharmacist',
 ];
 
-const CORE_AND_SECONDARY_SET = new Set<FeatureId>([
-  'my-child',
-  ...CORE_TOOL_IDS,
-  ...SECONDARY_TOOL_IDS,
-]);
-
-const EXTRA_GUIDE_IDS: readonly FeatureId[] = FEATURE_GROUPS.flatMap((group) =>
-  group.featureIds.filter((id) => !CORE_AND_SECONDARY_SET.has(id)),
+const VISIBLE_FEATURE_IDS = new Set<FeatureId>(['my-child', ...PRACTICAL_TOOL_IDS]);
+const MORE_TOOL_IDS: readonly FeatureId[] = FEATURE_GROUPS.flatMap((group) =>
+  group.featureIds.filter((id) => !VISIBLE_FEATURE_IDS.has(id)),
 );
 
-const MORE_TOOL_IDS: readonly FeatureId[] = [
-  ...SECONDARY_TOOL_IDS,
-  ...EXTRA_GUIDE_IDS,
-];
+const SUPPLEMENT_HIGHLIGHTS = RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter((p) => p.group === 'supplements');
+const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
+  rec_vit_d3: 'supp_vit_ad_d3',
+  rec_iron_drops: 'supp_iron',
+  rec_zinc_multi: 'supp_zinc_multi',
+  rec_probiotic: 'supp_probiotic',
+  rec_omega3: 'supp_omega3',
+};
 
 export const HomeScreen: React.FC = () => {
   const {
@@ -178,7 +178,7 @@ export const HomeScreen: React.FC = () => {
                   </div>
                 </div>
                 <p className="max-w-xl text-xs leading-6 text-[var(--mano-family-hero-muted)] sm:text-sm sm:leading-6">
-                  بررسی علائم، نمایش آموزشی حجم تب‌بر و پیگیری منظم مراقبت کودک در کنار پزشک و داروساز.
+                  مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.
                 </p>
               </div>
 
@@ -235,7 +235,7 @@ export const HomeScreen: React.FC = () => {
                         : `${ageLabel}${childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}`}
                     </span>
                   </span>
-                  {g6pdShieldEnabled ? (
+                  {!privateCareEnabled && g6pdShieldEnabled ? (
                     <span
                       data-testid="home-child-g6pd-indicator"
                       className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-danger-ink)]"
@@ -290,6 +290,8 @@ export const HomeScreen: React.FC = () => {
           </button>
         )}
 
+        {!privateCareEnabled && <HomeActiveSafetyDigestCard />}
+
         {/* 2. Focused Core Daily Tools (6 key items + collapsed drawer) + Fever Timeline Focal Anchor */}
         <div className="mano-editorial-open grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
           <section aria-labelledby="home-daily-tools-heading" className="min-w-0 space-y-4 lg:col-span-8">
@@ -311,7 +313,7 @@ export const HomeScreen: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-              {CORE_TOOL_IDS.map(renderFeature)}
+              {PRACTICAL_TOOL_IDS.map(renderFeature)}
             </div>
 
             {/* Collapsed drawer for secondary tools & guides */}
@@ -398,6 +400,61 @@ export const HomeScreen: React.FC = () => {
 
           <PharmacyClinicSummaryCard compact />
         </section>
+        <section
+          aria-labelledby="home-supplements-heading"
+          data-testid="home-supplements-card"
+          className="mano-band-warm min-w-0 space-y-4 p-5 sm:p-6 "
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
+                <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5 shrink-0" />
+              </span>
+              <div>
+                <h2 id="home-supplements-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
+                  مکمل‌های پرمصرف و بهداشت کودک
+                </h2>
+                <p className="text-xs text-[var(--mano-muted)]">
+                  زمان و نحوه مصرف قطره و شربت‌های رایج (پدی‌لاکت، بایوکید، پروکید، آهن، مولتی‌ویتامین)
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate({ name: 'supplements-hygiene' })}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[var(--mano-surface)]/85 px-4 text-xs font-bold text-[var(--mano-gold-ink)] transition-colors hover:bg-[var(--mano-surface)] dark:text-[var(--mano-gold)]"
+            >
+              <span>اطلاعات بیشتر</span>
+              <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+            {SUPPLEMENT_HIGHLIGHTS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                data-testid={`home-supplement-${item.id}`}
+                onClick={() =>
+                  navigate({
+                    name: 'supplements-hygiene',
+                    initialTab: 'supplements',
+                    initialGuideId: SUPPLEMENT_HIGHLIGHT_GUIDE_IDS[item.id],
+                  })
+                }
+                className="group flex min-h-[60px] min-w-0 items-center gap-3 border-b border-[var(--mano-hairline)] px-1.5 py-2.5 text-right transition-colors hover:bg-[var(--mano-surface)]/55"
+              >
+                <ManoSupplementGlyph productId={item.id} />
+                <div className="min-w-0 flex-1">
+                  <div className="break-words text-xs font-extrabold leading-[1.45] text-[var(--mano-ink)]">{item.categoryTagFa}</div>
+                  <div className="mt-0.5 break-words text-xs leading-[1.55] text-[var(--mano-muted)]">{item.ageHintFa}</div>
+                </div>
+                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-hover:-translate-x-0.5" />
+              </button>
+            ))}
+          </div>
+        </section>
+
       </div>
 
       <NonDrugFeverCareSheet open={comfortSheetOpen} onClose={() => setComfortSheetOpen(false)} />
