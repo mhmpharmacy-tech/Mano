@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "mode": "incremental_nonmedicine_visual_review",
+  "sourceArtifacts": [
+    {
+      "id": 15991494530,
+      "run": 47660701202
+    },
+    {
+      "id": 15994481037,
+      "run": 47664863779
+    }
+  ],
+  "reviewPackage": {
+    "name": "MANO-six-nonmedicine-webp-review.zip",
+    "sha256": "86e992f97e7c06182e6d4667b6d1bda0b4e4d2b7ee1deb162e712778e2aae934",
+    "bytes": 260446
+  },
+  "counts": {
+    "attempted": 11,
+    "acquired": 9,
+    "candidates": 6,
+    "hold": 3,
+    "notAcquired": 2
+  },
+  "originalAcceptedBytes": 685558,
+  "optimizedBytes": 258618,
+  "entries": [
+    {
+      "productKey": "base:zisttakhmir-kidilact-zinc",
+      "reviewFile": "images/base--zisttakhmir-kidilact-zinc.webp",
+      "reviewSha256": "cb1318cf12d724979bb19402e8fba57ff7afd1cb6e3dee7f3f5bdfd1af19a0ac",
+      "reviewBytes": 38604,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "base:parsilact-kidiflora",
+      "reviewFile": "images/base--parsilact-kidiflora.webp",
+      "reviewSha256": "088da745a68ab498d4a6a09313915ac3724afe002a24344e6158ed7917b75654",
+      "reviewBytes": 33640,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:magnum-immumax-200",
+      "reviewFile": "images/family--magnum-immumax-200.webp",
+      "reviewSha256": "b787c3b1a3cb8165ce24f6c9b53c8afc562b27d43f6bee7b260c242490fc0cd0",
+      "reviewBytes": 82038,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:cerelac-rice-milk",
+      "reviewFile": "images/family--cerelac-rice-milk.webp",
+      "reviewSha256": "2c254544b8a513ef3b4fbc37defa63f24bd0e92266e1fb6ed3ac3d486bd76eac",
+      "reviewBytes": 59450,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:majan-wheat-135",
+      "reviewFile": "images/family--majan-wheat-135.webp",
+      "reviewSha256": "e72914a0674b67c2c657add0eeaa11e6da8f03f776eea5c806515ec32d30fe9e",
+      "reviewBytes": 21914,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    },
+    {
+      "productKey": "family:majan-almond-135",
+      "reviewFile": "images/family--majan-almond-135.webp",
+      "reviewSha256": "502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71",
+      "reviewBytes": 22972,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "reusePermission": "not_verified"
+    }
+  ],
+  "held": [
+    {
+      "productKey": "family:cerelac-wheat-date-milk",
+      "reason": "retailer watermark and reflection"
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-pieces",
+      "reason": "retailer watermark"
+    },
+    {
+      "productKey": "family:simorgh-ferrosomal-30",
+      "reason": "retailer watermark and unresolved iron concentration"
+    }
+  ],
+  "notAcquired": [
+    "base:gmp-protect-pouya",
+    "family:pre-nan-400"
+  ],
+  "limitations": "Separate six-image private review increment, not a merged full library. No previous archive byte comparison or runtime import. Kidi Flora has human figures printed on actual package, not added stock images. Source permissions and label verification pending."
+}
