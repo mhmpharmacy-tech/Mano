@@ -200,6 +200,12 @@ object SupplementAgeContext {
         badgeFa = "زیر ۶ ماه: مصرف شربت زینک تنها با تجویز پزشک",
       )
     }
+    if ((variantId == "var_iron_irofix_syrup" || variantId == "var_iron_vitaglobin_tonic" || variantId == "var_multi_fefol_kids_immunity") && ageMonths < 12) {
+      return SupplementVariantAgeSuitability(
+        status = SupplementVariantAgeStatus.CAUTION,
+        badgeFa = "زیر ۱ سال: مصرف این شربت تنها با تأیید پزشک و بررسی دقیق برچسب جعبه",
+      )
+    }
     return SupplementVariantAgeSuitability(
       status = SupplementVariantAgeStatus.SUITABLE,
       badgeFa = "متناسب با محدوده سنی پرونده کودک (برچسب را چک کنید)",
@@ -321,6 +327,30 @@ object PediatricSupplementCatalog {
             searchAliases = "لیپوزوفر Liposofer قطره آهن شربت آهن لیپوزومال تافی",
           ),
           PediatricPharmacyProductVariant(
+            id = "var_iron_liposofer_forte",
+            nameFa = "قطره آهن لیپوزوفر فورت (Liposofer Fort — بنیان سلامت کسری)",
+            brandMakerFa = "بنیان سلامت کسری (BSK) • ایران (۳۰ میلی‌لیتر)",
+            dosageFormFa = "قطره سوسپانسیون خوراکی",
+            ageRangeFa = "۶ تا ۲۴ ماه (و کودکان با نظر پزشک)",
+            photoResId = R.drawable.pack_liposofer_forte,
+            servingUnitFa = "در هر ۱ میلی‌لیتر",
+            elementalPerMlFa = "۱۴ mg آهن خالص در ۱ mL",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("آهن المنتال لیپوزومال", "۱۴ میلی‌گرم", "دو برابر غلظت لیپوزوفر پایه (۱۴ در برابر ۷ mg/mL) با جذب ملایم"),
+                PediatricIngredientRow("بسته‌بندی ۳۰ میلی‌لیتری با قطره‌چکان", "قطره خوراکی کودکان", "تکان‌دادن کامل شیشه پیش از هر نوبت ضروری است"),
+              ),
+            highlightsFa = listOf("۱۴ mg آهن در ۱ mL", "مدل Fort (غلظت دو برابر ساده)", "تصویر اصلی تاییدشده"),
+            howToUseFa =
+              "شیشه را پیش از مصرف به‌خوبی تکان دهید و دقیقاً مطابق دوز تجویزی پزشک با قطره‌چکان مدرج داخل جعبه به سمت داخل گونه کودک بدهید.",
+            timingFa = "در ساعت ثابت روز؛ فرم لیپوزومال تحمل گوارشی بالاتری دارد ولی فاصله کوتاه از لبنیات به جذب کمک می‌کند.",
+            storageOrSafetyNoteFa =
+              "در دمای اتاق زیر ۲۵ درجه، دور از نور و کاملاً دور از دسترس کودک نگهداری شود.",
+            overlapWarningFa =
+              "تمایز حیاتی غلظت: لیپوزوفر فورت ۱۴ mg/mL آهن دارد، در حالی که لیپوزوفر پایه ۷ mg/mL است. حجم قطره این دو نسخه را یکسان نگیرید.",
+            searchAliases = "لیپوزوفر فورت Liposofer Fort BSK ۱۴ میلی گرم بنیان سلامت کسری قطره آهن",
+          ),
+          PediatricPharmacyProductVariant(
             id = "var_iron_ferrofort",
             nameFa = "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
             brandMakerFa = "داروسازی دکتر عبیدی • ایران",
@@ -390,6 +420,48 @@ object PediatricSupplementCatalog {
               "در دمای زیر ۲۵ درجه و دور از دسترس کودک نگهداری شود.",
             overlapWarningFa = "هشدار سنی و هم‌پوشانی: به دلیل وجود عسل برای زیر ۱ سال ممنوع است و با مولتی‌ویتامین آهن‌دار/زینک جداگانه هم‌زمان نشود.",
             searchAliases = "فروگلوبین Feroglobin شربت آهن کودکان ویتابیوتیکس عسل",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "var_iron_irofix_syrup",
+            nameFa = "شربت آهن آیروفیکس (Irofix Syrup — ۱۵۰ میلی‌لیتر)",
+            brandMakerFa = "فینیکس / دایونیکس • عرضه داروخانه‌ای ایران (۱۵۰ میلی‌لیتر)",
+            dosageFormFa = "شربت خوراکی آهن",
+            ageRangeFa = "کودکان بالای ۱ سال (مطابق برچسب و نظر پزشک)",
+            photoResId = R.drawable.pack_irofix_syrup_150,
+            servingUnitFa = "میزان و واحد مصرف مطابق برچسب همان بطری",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("آهن خوراکی + ویتامین‌های همراه (برچسب جعبه چک شود)", "مطابق جدول پشت جعبه", "پیش از مصرف، مقدار دقیق آهن المنتال هر میلی‌لیتر روی کارتن بررسی شود"),
+              ),
+            highlightsFa = listOf("شربت ۱۵۰ میلی‌لیتری", "تطبیق دقیق غلظت با برچسب", "اندازه‌گیری فقط با پیمانه مدرج"),
+            howToUseFa =
+              "پیش از هر بار مصرف بطری را تکان دهید و مقدار تجویزی را تنها با پیمانه یا سرنگ مدرج (نه قاشق خانگی) اندازه بگیرید؛ بروشور محصول را برای سن مجاز بخوانید.",
+            timingFa = "طبق دستور پزشک؛ ترجیحاً بعد از غذا یا با فاصله ۱ ساعته از لبنیات و چای.",
+            storageOrSafetyNoteFa =
+              "در جای خشک و خنک (زیر ۲۵ درجه) و کاملاً دور از دسترس کودک نگهداری شود.",
+            overlapWarningFa = "با قطره آهن یا مولتی‌ویتامین آهن‌دار دیگر هم‌زمان مصرف نشود؛ پیش از مصرف برچسب ترکیبات را با داروساز تطبیق دهید.",
+            searchAliases = "آیروفیکس Irofix Phoenix Dayonix شربت آهن ۱۵۰ میل",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "var_iron_vitaglobin_tonic",
+            nameFa = "تونیک مایع ویتاگلوبین ویتان (Vitaglobin Liquid Tonic — ۲۰۰ میلی‌لیتر)",
+            brandMakerFa = "ویتان (Vitane) • داروخانه‌ای ایران (۲۰۰ میلی‌لیتر)",
+            dosageFormFa = "مایع خوراکی آهن و ویتامین‌ها",
+            ageRangeFa = "کودکان بالای ۱ تا ۲ سال (مطابق برچسب و نظر پزشک)",
+            photoResId = R.drawable.pack_vitaglobin_tonic_200,
+            servingUnitFa = "میزان و واحد مصرف مطابق برچسب همان بطری",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("آهن + مجموعه ویتامین‌ها و مواد معدنی", "مطابق جدول پشت جعبه", "بررسی دقیق میزان آهن و ویتامین‌های گروه B و اسید فولیک از روی بسته‌بندی الزامی است"),
+              ),
+            highlightsFa = listOf("بطری ۲۰۰ میلی‌لیتری", "تطبیق جدول ترکیبات با داروساز", "پرهیز از هم‌پوشانی با شربت آهن دیگر"),
+            howToUseFa =
+              "بطری را تکان دهید و تنها با پیمانه مدرج استاندارد مطابق دستور پزشک و جدول سنی روی جعبه مصرف کنید؛ در کودکان زیر ۱ سال بدون نظر پزشک داده نشود.",
+            timingFa = "همراه یا بلافاصله پس از وعده اصلی غذا برای کاهش ناراحتی معده.",
+            storageOrSafetyNoteFa =
+              "در جای خشک و خنک، دور از نور مستقیم و دسترس کودکان نگهداری شود.",
+            overlapWarningFa = "از مصرف هم‌زمان با فروگلوبین، قطره آهن یا سایر مولتی‌ویتامین‌های آهن‌دار و زینک‌دار پرهیز کنید.",
+            searchAliases = "ویتاگلوبین ویتان Vitaglobin Vitane شربت تونیک آهن ۲۰۰ میل",
           ),
         ),
     )
@@ -494,6 +566,48 @@ object PediatricSupplementCatalog {
             storageOrSafetyNoteFa = "در جای خشک و خنک (زیر ۲۵ درجه) نگهداری شود.",
             overlapWarningFa = "هشدار هم‌پوشانی: میم اورنج هم آهن و هم زینک دارد؛ هم‌زمان با فروگلوبین یا شربت زینک مصرف نشود.",
             searchAliases = "میم اورنج Mim Orange شربت ویتابیوتیکس آهن زینک",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "var_multi_vivakids_drops",
+            nameFa = "قطره مولتی‌ویتامین ویواکیدز (VivaKids Multivitamin Drops — ۳۰ میلی‌لیتر)",
+            brandMakerFa = "ویواکیدز (VivaKids) • داروخانه‌ای ایران (۳۰ میلی‌لیتر)",
+            dosageFormFa = "قطره خوراکی مولتی‌ویتامین",
+            ageRangeFa = "شیرخواران و کودکان (طبق برچسب و نظر پزشک)",
+            photoResId = R.drawable.pack_vivakids_multivitamin_drops_30,
+            servingUnitFa = "میزان و واحد مصرف مطابق برچسب همان بطری",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("مجموعه ویتامین‌های پایه کودک", "مطابق جدول پشت جعبه", "پیش از مصرف مقدار ویتامین A و D3 در هر میلی‌لیتر یا قطره را بررسی کنید"),
+              ),
+            highlightsFa = listOf("قطره ۳۰ میلی‌لیتری", "مصرف صبح یا ظهر همراه غذا", "بررسی هم‌پوشانی با قطره A+D"),
+            howToUseFa =
+              "پیش از مصرف شیشه را آرام تکان دهید و دوز دقیق را فقط با قطره‌چکان مدرج داخل جعبه طبق دستور پزشک اندازه بگیرید.",
+            timingFa = "صبح یا ظهر همراه یا بلافاصله پس از شیر یا غذا.",
+            storageOrSafetyNoteFa =
+              "در جای خشک و خنک (زیر ۲۵ درجه) و دور از نور نگهداری شود.",
+            overlapWarningFa = "در صورت داشتن ویتامین A و D3 در ترکیب این محصول، هم‌زمان با قطره A+D یا D3 جداگانه مصرف نشود.",
+            searchAliases = "ویواکیدز ویوا کیدز VivaKids قطره مولتی ویتامین ۳۰ میل",
+          ),
+          PediatricPharmacyProductVariant(
+            id = "var_multi_fefol_kids_immunity",
+            nameFa = "شربت ففول کیدز + ایمیونیتی (Fefol Kids + Immunity — ۱۲۰ میلی‌لیتر)",
+            brandMakerFa = "اینترافارم / افق دارو • ایران (۱۲۰ میلی‌لیتر)",
+            dosageFormFa = "شربت مولتی‌ویتامین و ایمنی کودک",
+            ageRangeFa = "کودکان بالای ۱ سال (طبق برچسب و نظر پزشک)",
+            photoResId = R.drawable.pack_fefol_kids_immunity_120,
+            servingUnitFa = "میزان و واحد مصرف مطابق برچسب همان بطری",
+            ingredients =
+              listOf(
+                PediatricIngredientRow("ویتامین‌ها و ریزمغذی‌های حمایت ایمنی (برچسب جعبه چک شود)", "مطابق جدول پشت جعبه", "وجود یا مقدار آهن و ویتامین D را پیش از مصرف روی جعبه بررسی کنید"),
+              ),
+            highlightsFa = listOf("شربت ۱۲۰ میلی‌لیتری", "کنترل جدول پشت بسته برای آهن/ویتامین D", "مصرف روزانه با پیمانه مدرج"),
+            howToUseFa =
+              "بطری را پیش از مصرف تکان دهید و تنها با پیمانه یا سرنگ مدرج مطابق رده سنی درج‌شده روی جعبه و نظر پزشک یا داروساز مصرف کنید.",
+            timingFa = "همراه یا پس از وعده غذایی اصلی (ترجیحاً صبح یا ظهر).",
+            storageOrSafetyNoteFa =
+              "در دمای زیر ۲۵ درجه و دور از دسترس کودک نگهداری شود.",
+            overlapWarningFa = "پیش از مصرف هم‌زمان با مکمل‌های آهن یا مولتی‌ویتامین دیگر، جدول کامل ترکیبات این شربت را با داروساز چک کنید.",
+            searchAliases = "ففول کیدز ایمیونیتی Fefol Kids Immunity افق دارو اینترافارم شربت ۱۲۰ میل",
           ),
           PediatricPharmacyProductVariant(
             id = "var_zinc_sulfate_syrup",
@@ -853,7 +967,7 @@ fun PediatricPharmacyProductVariantsCard(
                   )
                 } else {
                   Text(
-                    text = "تصویر در انتظار تأیید",
+                    text = "بدون تصویر بسته",
                     style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier.padding(8.dp),
                   )

@@ -106,6 +106,9 @@ const PRODUCT_ID_ALIASES: Record<string, string> = {
   supp_iron_sideral: 'var_iron_sideral',
   supp_iron_ferrofort: 'var_iron_ferrofort',
   supp_iron_pediabest: 'var_iron_pediabest',
+  supp_iron_liposofer: 'var_iron_liposofer',
+  supp_prob_pedilact: 'var_prob_pedilact',
+  var_prob_biogaia: 'biogaia-protectis-baby',
   formula_bebelac_3: 'bebelac-3',
   formula_supramil_2: 'supramil-2',
 };
@@ -231,10 +234,10 @@ export function resolveAssetProvenance(
       (record.id === canonicalId || record.id === entry?.productId || Boolean(photoPath && record.localPath === photoPath));
   });
   if (flaggedReview) {
-    return { kind: 'PENDING_VERIFICATION', labelFa: 'در انتظار تأیید تصویر', detailFa: 'تصویر دارای گزارش واترمارک فروشگاهی است؛ عکس تمیز تولیدکننده باید تأیید شود.', assetId: flaggedReview.id };
+    return { kind: 'PENDING_VERIFICATION', labelFa: 'بدون تصویر بسته', detailFa: 'تصویر قبلی به دلیل وجود واترمارک فروشگاهی نمایش داده نمی‌شود؛ مشخصات را از روی برچسب بسته بخوانید.', assetId: flaggedReview.id };
   }
   if (photoPath && ((byPath && !entry) || (entry?.webPath && entry.webPath !== photoPath))) {
-    return { kind: 'PENDING_VERIFICATION', labelFa: 'در انتظار تأیید تصویر', detailFa: 'شناسه محصول و مسیر تصویر تطابق ندارند.', assetId: null };
+    return { kind: 'PENDING_VERIFICATION', labelFa: 'بدون تصویر بسته', detailFa: 'تصویر با مشخصات این محصول هماهنگ نیست؛ نام و غلظت را از روی جعبه بررسی کنید.', assetId: null };
   }
 
   if (entry) {
@@ -249,7 +252,7 @@ export function resolveAssetProvenance(
       return {
         kind: 'VERIFIED_PACKAGING',
         labelFa: 'بسته‌بندی اصلی تأییدشده',
-        detailFa: 'تطبیق‌شده در ثبت مرکزی تصاویر با اثرانگشت SHA-256 — نام و غلظت بطری خود را جداگانه بررسی کنید.',
+        detailFa: 'تصویر بسته‌بندی اصلی بررسی و تأیید شده است — نام و غلظت بطری خود را جداگانه بررسی کنید.',
         assetId: entry.productId,
       };
     }
@@ -269,10 +272,10 @@ export function resolveAssetProvenance(
     if (entry.displayAllowed === false || entry.confidenceTier === 'review_candidate') {
       return {
         kind: 'PENDING_VERIFICATION',
-        labelFa: 'در انتظار تأیید تصویر',
+        labelFa: 'بدون تصویر بسته',
         detailFa:
           entry.representativeMapping?.disclosureFa ||
-          'تصویر بسته‌بندی اصلی هنوز تأیید نشده است؛ به متن نام و غلظت بسنده کنید.',
+          'تصویر اختصاصی این بسته هنوز ثبت نشده است؛ به متن نام و غلظت روی جعبه بسنده کنید.',
         assetId: entry.productId,
       };
     }
@@ -292,8 +295,8 @@ export function resolveAssetProvenance(
 
   return {
     kind: 'PENDING_VERIFICATION',
-    labelFa: 'در انتظار تأیید تصویر',
-    detailFa: 'مرجع تصویری بسته‌بندی اصلی این محصول هنوز ثبت یا تأیید نشده است.',
+    labelFa: 'بدون تصویر بسته',
+    detailFa: 'تصویر اختصاصی بسته‌بندی این محصول هنوز ثبت نشده است؛ برچسب واقعی بسته را بررسی کنید.',
     assetId: null,
   };
 }

@@ -79,7 +79,14 @@ export function evaluateVariantAgeSuitability(
 ): VariantAgeSuitability | null {
   if (ageMonths === null || !Number.isFinite(ageMonths) || ageMonths < 0) return null;
 
-  if ((variantId === 'var_iron_feroglobin' || variantId === 'var_zinc_sanostol') && ageMonths < 12) {
+  if (
+    (variantId === 'var_iron_feroglobin' ||
+      variantId === 'var_zinc_sanostol' ||
+      variantId === 'var_multi_sanostol' ||
+      variantId === 'var_multi_sanostol_plus_zinc' ||
+      variantId === 'var_multi_eurhovital_kinder') &&
+    ageMonths < 12
+  ) {
     return {
       status: 'avoid_under_12m',
       badgeFa:
@@ -96,24 +103,77 @@ export function evaluateVariantAgeSuitability(
     };
   }
 
-  if (variantId === 'var_omega3_syrup' && ageMonths < 24) {
+  if (variantId === 'var_prob_yomogi_caps' && ageMonths < 72) {
     return {
       status: 'caution',
-      badgeFa: 'زیر ۲ سال: مصرف شربت امگا-۳ تنها با نظر پزشک کودک',
+      badgeFa: 'زیر ۶ سال: بلع کپسول درسته ممنوع (خطر خفگی) — فقط با دستور پزشک',
     };
   }
 
-  if (variantId === 'var_prob_kidilact_sachet' && ageMonths < 12) {
+  if (
+    (variantId === 'var_omega3_syrup' || variantId === 'var_omega3_eurhovital') &&
+    ageMonths < 24
+  ) {
     return {
       status: 'caution',
-      badgeFa: 'شیرخوار زیر ۱ سال: قطره پدی‌لاکت یا پروکید معمولاً ساده‌تر از ساشه است',
+      badgeFa:
+        variantId === 'var_omega3_eurhovital'
+          ? 'زیر ۲ سال: روغن کبد ماهی (دارای ویتامین A+D) تنها با نظر پزشک'
+          : 'زیر ۲ سال: مصرف شربت امگا-۳ تنها با نظر پزشک کودک',
     };
   }
 
-  if (variantId === 'var_zinc_syrup' && ageMonths < 6) {
+  if (
+    (variantId === 'var_prob_kidilact_sachet' ||
+      variantId === 'var_prob_prokid_kidilact_sachet' ||
+      variantId === 'var_prob_kidilact_zinc' ||
+      variantId === 'var_prob_kidiguard_k12' ||
+      variantId === 'var_prob_prokid_sachets' ||
+      variantId === 'var_prob_kidiflora_sachets') &&
+    ageMonths < 12
+  ) {
+    return {
+      status: 'caution',
+      badgeFa: 'شیرخوار زیر ۱ سال: قطره پدی‌لاکت، بایوگایا یا پروکید معمولاً ساده‌تر از ساشه است',
+    };
+  }
+
+  if (variantId === 'var_zinc_razak_10mg_syrup') {
+    return {
+      status: 'caution',
+      badgeFa: 'دوز ۱۰ mg در ۵ mL (دو برابر شربت ۵ میلی‌گرمی) — مصرف دقیق فقط با دستور پزشک',
+    };
+  }
+
+  if (
+    (variantId === 'var_zinc_syrup' ||
+      variantId === 'var_zinc_sulfate_syrup' ||
+      variantId === 'var_zinc_alborz_5mg_syrup' ||
+      variantId === 'var_zinc_neozinc_syrup' ||
+      variantId === 'var_zinc_liqozinc_syrup' ||
+      variantId === 'var_zinc_vivakids_plus' ||
+      variantId === 'var_zinc_sandrous_syrup') &&
+    ageMonths < 6
+  ) {
     return {
       status: 'caution',
       badgeFa: 'زیر ۶ ماه: مصرف شربت زینک تنها با تجویز پزشک',
+    };
+  }
+
+  if (
+    (variantId === 'var_iron_irofix_syrup' ||
+      variantId === 'var_iron_vitaglobin_tonic' ||
+      variantId === 'var_iron_vivakids_ferosis' ||
+      variantId === 'var_multi_vivakids_liquid' ||
+      variantId === 'var_multi_fefol_kids_immunity' ||
+      variantId === 'var_zinc_vivakids_plus' ||
+      variantId === 'var_zinc_sandrous_syrup') &&
+    ageMonths < 12
+  ) {
+    return {
+      status: 'caution',
+      badgeFa: 'زیر ۱ سال: مصرف این شربت تنها با تأیید پزشک و بررسی دقیق برچسب جعبه',
     };
   }
 

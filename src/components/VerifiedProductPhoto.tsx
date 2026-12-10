@@ -73,10 +73,10 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
         </span>
         <span className="text-xs font-bold leading-4 opacity-90">
           {watermarkFlagged
-            ? 'در انتظار عکس تمیز تولیدکننده'
+            ? 'تصویر بسته ثبت نشده — برچسب را بررسی کنید'
             : review?.status === 'requires-exact-variant'
-              ? 'بسته‌بندی وابسته به برند • در انتظار تایید'
-              : 'نشان برند • در انتظار تایید عکس'}
+              ? 'ظاهر بسته وابسته به برند است'
+              : 'نشان راهنمای محصول'}
         </span>
       </div>
     );

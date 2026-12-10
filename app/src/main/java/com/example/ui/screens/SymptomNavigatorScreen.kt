@@ -635,7 +635,7 @@ private fun GeminiPediatricianSafetyChecklistCard(
               .background(sageAccent)
         )
         Column {
-          LtrText(text = "MANO Safety • Gemini Pediatrician Checklist", color = sageAccent)
+          Text(text = "چک‌لیست هوشمند ویزیت کودک", style = MaterialTheme.typography.labelLarge, color = sageAccent)
           Text(
             text = "چک‌لیست هوشمند زمان مراجعه به پزشک متخصص کودکان",
             style = MaterialTheme.typography.titleMedium,

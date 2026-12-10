@@ -101,7 +101,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
           className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mano-gold-soft)] px-3 py-1.5 text-xs font-bold text-[var(--mano-gold-ink)]"
         >
           <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0" />
-          <span>تصویر بسته‌بندی برخی اقلام (مانند ببلاک ۳ و سوپرامیل ۲) در انتظار تأیید رسمی است</span>
+          <span>تصویر اختصاصی برخی شیرخشک‌ها (مانند ببلاک ۳ و سوپرامیل ۲) فعلاً نمایش داده نمی‌شود؛ همیشه نام و مرحله روی قوطی را بررسی کنید</span>
         </span>
       </div>
 

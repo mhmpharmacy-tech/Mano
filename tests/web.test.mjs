@@ -59,9 +59,18 @@ test('canonical orbital mascot restores the missing cap and lower body while pre
 });
 
 
-test('dedicated iron packaging photos are installed before release', async () => {
+test('dedicated packaging photos are installed with valid WebP headers before release', async () => {
   const catalog=await readFile(new URL('../src/data/iranianPediatricCatalog.ts',import.meta.url),'utf8');
-  const products={"var_iron_sideral":"sideral-gocce","var_iron_ferrofort":"ferro-fort-children","var_iron_pediabest":"pediabest-iron"};
+  const products={
+    "var_iron_sideral":"sideral-gocce",
+    "var_iron_ferrofort":"ferro-fort-children",
+    "var_iron_pediabest":"pediabest-iron",
+    "var_iron_liposofer_forte":"liposofer-forte",
+    "var_iron_irofix_syrup":"irofix-syrup-150",
+    "var_iron_vitaglobin_tonic":"vitaglobin-tonic-200",
+    "var_multi_vivakids_drops":"vivakids-multivitamin-drops-30",
+    "var_multi_fefol_kids_immunity":"fefol-kids-immunity-120",
+  };
   for(const [id,name] of Object.entries(products)){
     const path='/assets/images/products/'+name+'.webp';
     const segment=catalog.slice(catalog.indexOf("id: '"+id+"'"));

@@ -356,7 +356,7 @@ fun MedicinesScreen(
                 accentColor = MaterialTheme.colorScheme.primary,
               )
               Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                LtrText(text = "MANO Safety", color = MaterialTheme.colorScheme.primary)
+                Text(text = "ایمنی مصرف دارو", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Text("داروهای کودک و ایمنی مصرف", style = MaterialTheme.typography.headlineSmall)
                 Text(
                   text = "پایگاه دانش داروها، بررسی هشدارهای دارویی، مقایسه علمی محصولات سلامت و سرنگ mL.",

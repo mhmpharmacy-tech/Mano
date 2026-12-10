@@ -188,13 +188,20 @@ test('Phase 1-3 Web, Android, and Independent Backend files uphold safety, priva
 test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence, and formula-safety integrity checks', () => {
   const report = validateCentralAssetRegistry({ rootDir: ROOT });
   assert.equal(report.ok, true, `Asset registry errors: ${report.errors.join('; ')}`);
-  assert.equal(report.verifiedCount, 15);
+  assert.equal(report.verifiedCount, 20);
   assert.equal(report.pendingCount, 5);
 
   // Verify Bebelac 3 & Supramil 2 remain blocked from erroneous reconstructions
   const registry = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'catalog-review', 'central-asset-registry.json'), 'utf8'),
   );
+  for (const asset of registry.assets) {
+    if (asset.displayAllowed && asset.webPath && asset.androidAssetPath) {
+      const webBytes = fs.readFileSync(path.join(ROOT, 'public', asset.webPath.replace(/^\/+/, '')));
+      const androidBytes = fs.readFileSync(path.join(ROOT, asset.androidAssetPath));
+      assert.deepEqual(webBytes, androidBytes, `Web/Android bytes mismatch for ${asset.productId}`);
+    }
+  }
   const photoReview = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'product-photo-review.json'), 'utf8'));
   const flagged = photoReview.records.filter((record) => record.watermarkAudit?.status === 'retail-watermark-flagged');
   assert.ok(flagged.length >= 2);

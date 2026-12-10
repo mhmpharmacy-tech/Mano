@@ -34,6 +34,11 @@ object ProductDisambiguation {
     mapOf(
       "supp_iron_sideral" to "asset-sideral-gocce-pack",
       "var_iron_sideral" to "asset-sideral-gocce-pack",
+      "var_iron_liposofer_forte" to "asset-liposofer-forte-pack",
+      "var_iron_irofix_syrup" to "asset-irofix-syrup-150-pack",
+      "var_iron_vitaglobin_tonic" to "asset-vitaglobin-tonic-200-pack",
+      "var_multi_vivakids_drops" to "asset-vivakids-multivitamin-drops-30-pack",
+      "var_multi_fefol_kids_immunity" to "asset-fefol-kids-immunity-120-pack",
     )
 
   private val WATERMARK_QUARANTINED_IDS: Map<String, String> =
@@ -207,7 +212,7 @@ object ProductDisambiguation {
       return AssetProvenanceBadge(
         kind = AssetProvenanceKind.VERIFIED_PACKAGING,
         labelFa = "بسته‌بندی اصلی تأییدشده",
-        detailFa = "تطبیق‌شده در ثبت مرکزی تصاویر با اثرانگشت SHA-256 — نام و غلظت بطری خود را جداگانه بررسی کنید.",
+        detailFa = "تصویر بسته‌بندی اصلی بررسی و تأیید شده است — نام و غلظت روی بطری خود را جداگانه بررسی کنید.",
         assetId = verifiedAssetId,
       )
     }
@@ -215,8 +220,8 @@ object ProductDisambiguation {
     if (quarantinedAssetId != null) {
       return AssetProvenanceBadge(
         kind = AssetProvenanceKind.PENDING_VERIFICATION,
-        labelFa = "در انتظار عکس تمیز",
-        detailFa = "تصویر فعلی به دلیل وجود واترمارک فروشگاهی مخفی شده است؛ در انتظار عکس بدون واترمارک تولیدکننده.",
+        labelFa = "بدون تصویر بسته",
+        detailFa = "تصویر قبلی به دلیل وجود واترمارک فروشگاهی نمایش داده نمی‌شود؛ مشخصات را از روی برچسب بسته بخوانید.",
         assetId = quarantinedAssetId,
       )
     }
@@ -224,8 +229,8 @@ object ProductDisambiguation {
     if (pendingAssetId != null) {
       return AssetProvenanceBadge(
         kind = AssetProvenanceKind.PENDING_VERIFICATION,
-        labelFa = "در انتظار تأیید تصویر",
-        detailFa = "تصویر بسته‌بندی اصلی هنوز تأیید نشده است؛ به متن نام و غلظت بسنده کنید.",
+        labelFa = "بدون تصویر بسته",
+        detailFa = "تصویر اختصاصی این بسته هنوز ثبت نشده است؛ به متن نام و غلظت روی جعبه بسنده کنید.",
         assetId = pendingAssetId,
       )
     }
@@ -248,8 +253,8 @@ object ProductDisambiguation {
     }
     return AssetProvenanceBadge(
       kind = AssetProvenanceKind.PENDING_VERIFICATION,
-      labelFa = "در انتظار تأیید تصویر",
-      detailFa = "مرجع تصویری بسته‌بندی اصلی این محصول هنوز ثبت یا تأیید نشده است.",
+      labelFa = "بدون تصویر بسته",
+      detailFa = "تصویر اختصاصی بسته‌بندی این محصول هنوز ثبت نشده است؛ برچسب واقعی بسته را بررسی کنید.",
       assetId = null,
     )
   }

@@ -173,7 +173,7 @@ export const LabsScreen: React.FC = () => {
     <div className="space-y-6" data-testid="labs-screen">
       <ManoPageHeader
         accentTone="emerald"
-        eyebrowFa="MANO Labs · بررسی ساختاریافته آزمایش کودک"
+        eyebrowFa="آزمایش‌های کودک · ثبت و آماده‌سازی برای پزشک"
         titleFa="سازمان‌دهی و مرور ساختاریافته آزمایش‌های کودک"
         descriptionFa="ثبت دقیق مقادیر و بازه مرجع چاپ‌شده آزمایشگاه برای آماده‌سازی خلاصه شفاف جهت بررسی پزشک اطفال و داروساز — بدون تشخیص خودکار"
         onBackHome={() => navigate({ name: 'home' })}

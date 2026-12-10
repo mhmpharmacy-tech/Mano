@@ -12,12 +12,12 @@ export const GatewayMetaBanner: React.FC<GatewayMetaBannerProps> = ({ meta, poli
   const isReview = meta.verificationState === 'REQUIRE_REVIEW' || meta.fallbackUsed;
 
   const badgeLabel = isUnknown
-    ? 'نامشخص / نیازمند اطلاعات بیشتر (UNKNOWN)'
+    ? 'نیازمند اطلاعات بیشتر'
     : isReview
       ? meta.fallbackUsed
-        ? 'نسخه ایمن آفلاین — نیازمند بررسی (REQUIRE_REVIEW)'
-        : 'نیازمند بررسی دقیق والد یا پزشک (REQUIRE_REVIEW)'
-      : 'پیش‌نویس دستیار — نیازمند تایید (ASSISTANT_DRAFT)';
+        ? 'پاسخ ایمن آفلاین — نیازمند بررسی والد یا پزشک'
+        : 'نیازمند بررسی دقیق والد یا پزشک'
+      : 'پیش‌نویس راهنما — نیازمند تأیید';
 
   const containerStyle = isUnknown || isReview
     ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-banner-ink)]'
@@ -39,8 +39,8 @@ export const GatewayMetaBanner: React.FC<GatewayMetaBannerProps> = ({ meta, poli
           )}
           <span>{badgeLabel}</span>
         </span>
-        <span className="font-mono text-[10px] opacity-80" dir="ltr">
-          Audit: {meta.auditId} · {meta.modelUsed === 'NONE' ? 'OFFLINE_ENGINE' : meta.modelUsed}
+        <span className="text-[11px] opacity-80">
+          شناسه پیگیری: <span dir="ltr">{meta.auditId}</span> · {meta.modelUsed === 'NONE' ? 'حالت آفلاین' : 'کمک‌یار هوشمند'}
         </span>
       </div>
 

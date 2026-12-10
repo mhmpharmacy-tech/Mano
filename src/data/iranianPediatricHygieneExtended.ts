@@ -64,6 +64,24 @@ export const EXTENDED_DIAPER_VARIANTS: IranianPharmacyProductVariant[] = [
     storageOrSafetyNoteFa: 'نیازی به پاک‌کردن کامل لایه باقی‌مانده سالم در هر تعویض نیست تا به پوست ملتهب آسیب نرسد.',
     searchAliases: 'ایروکس وازلین زینک ۲۰ درصد Irox Vaseline Zinc Oxide سوختگی شدید پای نوزاد',
   },
+  {
+    id: 'hyg_irox_pre_nappy_20',
+    nameFa: 'کرم پای کودک ایروکس پلاس حاوی ۲۰٪ زینک اکساید (Irox Pre-Nappy Cream 20% — ۹۰ میلی‌لیتر)',
+    brandMakerFa: 'ایران آوندفر (ایروکس) • ایران (۹۰ میلی‌لیتر)',
+    dosageFormFa: 'کرم محافظ ۲۰٪ زینک اکساید (تیوب ۹۰ mL)',
+    ageRangeFa: 'بدو تولد تا ۳ سال',
+    photoPath: '/assets/images/products/irox-pre-nappy-cream-90.webp',
+    servingUnitFa: 'ترکیبات کلیدی در فرمولاسیون',
+    ingredients: [
+      { nameFa: 'زینک اکساید (Zinc Oxide)', amountPerDoseFa: '۲۰٪ (قدرت محافظت بالا)', roleOrNoteFa: 'ایجاد سد محافظ ضخیم‌تر در برابر رطوبت و ادرارسوختگی مقاوم' },
+      { nameFa: 'پایه نرم‌کننده و التیام‌بخش بدون پارابن', amountPerDoseFa: 'مخصوص ناحیه پوشک', roleOrNoteFa: 'جدا از کرم سوختگی استاندارد ۱۰۰ میلی‌لیتری ایروکس' },
+    ],
+    highlightsFa: ['زینک اکساید ۲۰٪ (قدرت بالا)', 'تیوب ۹۰ میلی‌لیتری سفید-سبز', 'مناسب شب و قرمزی مقاوم'],
+    howToUseFa: 'پس از شست‌وشوی ملایم و خشک‌کردن کامل پوست، لایه نازک و یکنواخت روی ناحیه پوشک بمالید.',
+    timingFa: 'در هر تعویض پوشک و به‌خصوص پیش از خواب شبانه.',
+    storageOrSafetyNoteFa: 'فقط برای مصرف خارجی؛ در صورت ضایعات قارچی یا عدم بهبود طی ۳ روز با پزشک مشورت کنید.',
+    searchAliases: 'ایروکس پلاس ۲۰ درصد کرم پای نوزاد Irox Pre Nappy Cream 20% 90ml',
+  },
 ];
 
 export const EXTENDED_BATH_SKIN_VARIANTS: IranianPharmacyProductVariant[] = [
@@ -91,7 +109,7 @@ export const EXTENDED_BATH_SKIN_VARIANTS: IranianPharmacyProductVariant[] = [
     brandMakerFa: 'ایران آوندفر (ایروکس) • ایران',
     dosageFormFa: 'شامپو سر و بدن بدون سولفات و پارابن',
     ageRangeFa: 'نوزادی تا ۶ سال',
-    photoPath: '/assets/images/img_hyg_irox_sweet_sleep.jpg',
+    photoPath: '/assets/images/products/irox-sweet-sleep-shampoo.webp',
     servingUnitFa: 'ترکیبات کلیدی در فرمولاسیون',
     ingredients: [
       { nameFa: 'فرمول ۰٪ سولفات، ۰٪ پارابن، ۰٪ نمک', amountPerDoseFa: 'pH متعادل پوست کودک', roleOrNoteFa: 'شست‌وشوی بسیار ملایم بدون سوزش چشم و خشکی پوست' },
@@ -172,6 +190,40 @@ export const EXTENDED_BATH_SKIN_VARIANTS: IranianPharmacyProductVariant[] = [
     storageOrSafetyNoteFa: 'هنگام اسپری‌کردن مراقب چشم و دهان کودک باشید و از پاشیدن مستقیم روی کف زمین (خطر لغزندگی) خودداری کنید.',
     searchAliases: 'فیروز اسپری گره باز کن نرم کننده مو کودک Firooz Detangling Spray آبی سبز ۳۰۰ میل',
   },
+  {
+    id: 'hyg_irox_body_lotion_100',
+    nameFa: 'لوسیون مرطوب‌کننده بدن کودک ایروکس (Irox Baby Body Lotion — ۱۰۰ میلی‌لیتر)',
+    brandMakerFa: 'ایران آوندفر (ایروکس) • ایران (۱۰۰ میلی‌لیتر)',
+    dosageFormFa: 'لوسیون مرطوب‌کننده پوست بدن کودک',
+    ageRangeFa: 'بدو تولد تا ۶ سال',
+    photoPath: '/assets/images/products/irox-baby-body-lotion-100.webp',
+    servingUnitFa: 'ترکیبات کلیدی در فرمولاسیون',
+    ingredients: [
+      { nameFa: 'مجموعه مرطوب‌کننده و نرم‌کننده بدون پارابن', amountPerDoseFa: 'تیوب ۱۰۰ میلی‌لیتری', roleOrNoteFa: 'کمک به حفظ رطوبت و لطافت پوست پس از حمام' },
+    ],
+    highlightsFa: ['جذب سبک و سریع روی پوست بدن', 'مناسب استفاده ظرف ۳ دقیقه پس از حمام', 'بدون چربی سنگین'],
+    howToUseFa: 'پس از حمام ولرم و خشک‌کردن ضربه‌ای پوست، مقدار مناسبی را روی پوست تمیز بدن کودک به‌آرامی ماساژ دهید.',
+    timingFa: 'روزانه پس از حمام یا در هوای خشک.',
+    storageOrSafetyNoteFa: 'فقط برای مصرف خارجی؛ از تماس با چشم و زخم باز خودداری شود.',
+    searchAliases: 'لوسیون بدن کودک ایروکس Irox Baby Body Lotion 100ml مرطوب کننده',
+  },
+  {
+    id: 'hyg_firooz_face_body_cream_75',
+    nameFa: 'کرم مرطوب‌کننده صورت و بدن کودک فیروز (Firooz Baby Face & Body Cream — ۷۵ میلی‌لیتر)',
+    brandMakerFa: 'گروه بهداشتی فیروز • ایران (۷۵ میلی‌لیتر)',
+    dosageFormFa: 'کرم نرم‌کننده صورت و بدن (حاوی ویتامین E و بیزابولول)',
+    ageRangeFa: 'بدو تولد تا ۶ سال',
+    photoPath: '/assets/images/products/firooz-face-body-cream-75.webp',
+    servingUnitFa: 'ترکیبات کلیدی در فرمولاسیون',
+    ingredients: [
+      { nameFa: 'ویتامین E و بیزابولول + روغن‌های نرم‌کننده', amountPerDoseFa: 'تیوب ۷۵ میلی‌لیتری', roleOrNoteFa: 'محافظت از پوست لطیف صورت و بدن کودک در برابر خشکی و سرما' },
+    ],
+    highlightsFa: ['مناسب صورت و بدن کودک', 'حاوی ویتامین E و بیزابولول', 'کاهش خشکی گونه‌ها در هوای سرد'],
+    howToUseFa: 'مقدار کمی را روی پوست تمیز صورت و نواحی خشک بدن به‌آرامی ماساژ دهید (اطراف چشم و دهان خیلی کم زده شود).',
+    timingFa: 'پس از شست‌وشوی صورت یا حمام و پیش از خروج در هوای سرد و باد.',
+    storageOrSafetyNoteFa: 'فقط برای مصرف خارجی و دور از دسترس کودکان نگهداری شود.',
+    searchAliases: 'کرم مرطوب کننده صورت بدن کودک فیروز ۷۵ میل Firooz Baby Face Body Cream',
+  },
 ];
 
 export const EXTENDED_ORAL_TEETH_VARIANTS: IranianPharmacyProductVariant[] = [
@@ -247,7 +299,7 @@ export const EXTENDED_HYGIENE_CATALOGS: Record<
         brandMakerFa: 'لابراتوار اخوی (سی‌گل) • ایران',
         dosageFormFa: 'کرم ضدآفتاب فیزیکی کودک (UVA/UVB/IR)',
         ageRangeFa: 'کودکان ۶ ماه به بالا',
-        photoPath: '/assets/images/img_hyg_babyfirst_sunscreen.jpg',
+        photoPath: '/assets/images/products/babyfirst-sun-cream-spf30-50.webp',
         servingUnitFa: 'ترکیبات کلیدی در فرمولاسیون',
         ingredients: [
           { nameFa: 'فیلتر فیزیکی تیتانیوم دی‌اکساید (TiO2)', amountPerDoseFa: 'SPF 30 طیف وسیع UVA/UVB/IR', roleOrNoteFa: 'بازتاب فیزیکی نور خورشید با حداقل جذب پوستی و کمترین تحریک' },
@@ -258,6 +310,23 @@ export const EXTENDED_HYGIENE_CATALOGS: Record<
         timingFa: 'پیش از خروج در ساعات آفتابی (به‌ویژه ۱۰ صبح تا ۴ عصر) با تمدید هر ۲ ساعت.',
         storageOrSafetyNoteFa: 'در نوزادان زیر ۶ ماه، اولویت اصلی سایه، کلاه لبه‌دار و لباس نخی پوشیده است و استفاده از ضدآفتاب در این سن فقط در نواحی محدود و با مشورت پزشک توصیه می‌شود.',
         searchAliases: 'ضدآفتاب کودک بیبی فرست سی گل Baby First Sunscreen SPF 30 آفتاب نوزاد',
+      },
+      {
+        id: 'hyg_babyfirst_sun_spray_spf50',
+        nameFa: 'لوسیون اسپری ضدآفتاب کودک بیبی فرست SPF 50+ (Baby First Kids Sun Spray — ۲۰۰ میلی‌لیتر)',
+        brandMakerFa: 'لابراتوار اخوی (سی‌گل / بیبی فرست) • ایران (۲۰۰ میلی‌لیتر)',
+        dosageFormFa: 'اسپری لوسیون ضدآفتاب SPF 50+',
+        ageRangeFa: 'کودکان ۱ سال به بالا (زیر ۶ ماه ممنوع)',
+        photoPath: '/assets/images/products/babyfirst-sun-spray-spf50-200.webp',
+        servingUnitFa: 'مشخصات محافظتی در فرمولاسیون',
+        ingredients: [
+          { nameFa: 'سیستم محافظتی UVA/UVB/IR با SPF 50+', amountPerDoseFa: 'بطری اسپری ۲۰۰ mL', roleOrNoteFa: 'پخش آسان روی دست‌ها، پاها و تنه کودکان پرتحرک؛ مقاوم در برابر آب' },
+        ],
+        highlightsFa: ['SPF 50+ ویژه کودکان • ۲۰۰ mL', 'تطبیق با کرم ۵۰ mL SPF 30', 'اسپری مستقیم به صورت کودک ممنوع'],
+        howToUseFa: '۲۰ دقیقه قبل از آفتاب روی دست‌ها و بدن اسپری و با دست پخش کنید؛ برای صورت کودک ابتدا روی کف دست خودتان اسپری کرده و سپس روی گونه و بینی بزنید.',
+        timingFa: 'پیش از خروج در آفتاب و تمدید هر ۲ ساعت یا بعد از شنا.',
+        storageOrSafetyNoteFa: 'هشدار مهم ایمنی: هرگز اسپری ضدآفتاب را مستقیماً به سمت صورت کودک نپاشید تا وارد چشم و ریه نشود.',
+        searchAliases: 'اسپری ضدآفتاب کودک بیبی فرست SPF 50 سی گل Baby First Kids Sun Spray 200mL',
       },
       {
         id: 'hyg_irox_atopix',

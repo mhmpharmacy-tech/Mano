@@ -151,7 +151,7 @@ export const MedicinesScreen: React.FC = () => {
     <div className="space-y-6" data-testid="medicines-screen">
       <ManoPageHeader
         accentTone="emerald"
-        eyebrowFa="MANO Safety · دارونامه و سوسپانسیون‌ها"
+        eyebrowFa="ایمنی مصرف · دارونامه و سوسپانسیون‌ها"
         titleFa="دارونامه اطفال، سوسپانسیون‌ها، بررسی تداخل و چک‌لیست ایمنی"
         descriptionFa="۱۰ راهنمای تخصصی داروی کودک همراه با مرجع سوسپانسیون‌های رایج، بررسی‌گر تداخل و ۸ گام ایمنی پیش از خوراندن دارو"
         onBackHome={() => navigate({ name: 'home' })}

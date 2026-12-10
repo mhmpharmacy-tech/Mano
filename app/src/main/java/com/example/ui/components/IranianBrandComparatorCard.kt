@@ -527,7 +527,7 @@ private fun CompareProductHeaderTile(
           )
         } else {
           Text(
-            text = "تصویر در انتظار تأیید",
+            text = "بدون تصویر بسته",
             style = MaterialTheme.typography.labelSmall,
             modifier = Modifier.padding(8.dp),
           )

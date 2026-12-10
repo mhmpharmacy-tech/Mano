@@ -78,8 +78,17 @@ class ExpectedRecoveryAndPhase2Test {
 
   @Test
   fun assetProvenanceAndMedscapeUrlsRemainConsistentWithClinicalSafety() {
-    val verified = ProductDisambiguation.resolveAssetProvenance("var_iron_sideral")
-    assertEquals(AssetProvenanceKind.VERIFIED_PACKAGING, verified.kind)
+    listOf(
+      "var_iron_sideral",
+      "var_iron_liposofer_forte",
+      "var_iron_irofix_syrup",
+      "var_iron_vitaglobin_tonic",
+      "var_multi_vivakids_drops",
+      "var_multi_fefol_kids_immunity",
+    ).forEach { id ->
+      val verified = ProductDisambiguation.resolveAssetProvenance(id)
+      assertEquals("Expected VERIFIED_PACKAGING for $id", AssetProvenanceKind.VERIFIED_PACKAGING, verified.kind)
+    }
 
     val quarantinedFerrofort = ProductDisambiguation.resolveAssetProvenance("var_iron_ferrofort", hasEducationalDrawable = true)
     assertEquals(AssetProvenanceKind.PENDING_VERIFICATION, quarantinedFerrofort.kind)

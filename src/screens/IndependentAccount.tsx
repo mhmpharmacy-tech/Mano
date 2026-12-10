@@ -454,7 +454,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       titleFa={titles[surface]}
       descriptionFa={surfaceDescriptions[surface]}
       accentTone={surface === 'cards' ? 'emerald' : 'lavender'}
-      eyebrowFa="MANO Care • حساب مستقل مراقبت"
+      eyebrowFa="مراقبت مستقل • پرونده خصوصی کودک"
       onBackHome={() => navigate({ name: 'home' })}
       withMascot={false}
       className="no-print"

@@ -45,6 +45,51 @@
       "approvedSha256": null
     },
     {
+      "id": "var_iron_liposofer_forte",
+      "name": "قطره آهن لیپوزوفر فورت (Liposofer Fort — بنیان سلامت کسری)",
+      "status": "approved",
+      "localPath": "/assets/images/products/liposofer-forte.webp",
+      "candidateSource": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/",
+      "notes": "BSK clean manufacturer packshot (600x572 WebP, zero watermark); box reads Liposofer Fort 14 mg/mL (30 mL). Strictly distinct from 7 mg/mL standard var_iron_liposofer.",
+      "approvedSha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
+      "expectedImportSha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
+      "photoApproval": {
+        "date": "2026-12-10",
+        "basis": "Owner-attested clean packaging photograph verified free of retail watermarks",
+        "scope": "Packaging identification photo for Liposofer Fort 14 mg/mL only; not clinical dose authorization"
+      }
+    },
+    {
+      "id": "var_iron_irofix_syrup",
+      "name": "شربت آهن آیروفیکس (Irofix Syrup — ۱۵۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/irofix-syrup-150.webp",
+      "candidateSource": "https://medicib.com/product/2645/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
+      "notes": "Clean watermark-free Phoenix Irofix Syrup 150 mL bottle and carton converted losslessly to WebP; exact concentration and age dosing deferred to bottle label and clinician.",
+      "approvedSha256": "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19",
+      "expectedImportSha256": "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19",
+      "photoApproval": {
+        "date": "2026-12-10",
+        "basis": "Owner-attested clean packaging photograph verified free of retail watermarks",
+        "scope": "Packaging photo only; parents confirm batch strength on carton"
+      }
+    },
+    {
+      "id": "var_iron_vitaglobin_tonic",
+      "name": "تونیک مایع ویتاگلوبین ویتان (Vitaglobin Liquid Tonic — ۲۰۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/vitaglobin-tonic-200.webp",
+      "candidateSource": "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/",
+      "notes": "Clean watermark-free Vitane Vitaglobin Liquid Tonic 200 mL carton and bottle converted to WebP; parents check carton ingredients for iron and vitamin overlap.",
+      "approvedSha256": "49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740",
+      "expectedImportSha256": "49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740",
+      "photoApproval": {
+        "date": "2026-12-10",
+        "basis": "Owner-attested clean packaging photograph verified free of retail watermarks",
+        "scope": "Packaging photo only; confirm quantitative formula on carton"
+      }
+    },
+    {
       "id": "var_iron_ferrofort",
       "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
       "status": "approved",
@@ -128,6 +173,24 @@
       "candidateSource": "https://digionlinepharmacy.com/product/mimorange-liquid/",
       "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
       "approvedSha256": null
+    },
+    {
+      "id": "var_multi_vivakids_drops",
+      "name": "قطره مولتی‌ویتامین ویواکیدز (VivaKids Multivitamin Drops — ۳۰ mL)",
+      "status": "approved",
+      "localPath": "/assets/images/products/vivakids-multivitamin-drops-30.webp",
+      "candidateSource": "owner-submitted clean packshot (vivakids-multivitamin-drops-30.webp)",
+      "notes": "Watermark-free front packshot verified; 30 mL pediatric drops. Numeric vitamin amounts depend on the printed Nutrition/Supplement Facts panel.",
+      "approvedSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070"
+    },
+    {
+      "id": "var_multi_fefol_kids_immunity",
+      "name": "شربت ففول کیدز + ایمنی توت‌فرنگی (Fefol Kids + Immunity — ۱۲۰ mL)",
+      "status": "approved",
+      "localPath": "/assets/images/products/fefol-kids-immunity-120.webp",
+      "candidateSource": "owner-submitted clean packshot (fefol-kids-immunity-120.webp)",
+      "notes": "Watermark-free front packshot verified; 120 mL strawberry syrup with Iron, Folic Acid, Vitamins D & C and Zinc. Verify child age and side-panel amounts on the bottle.",
+      "approvedSha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c"
     },
     {
       "id": "var_zinc_sulfate_syrup",
