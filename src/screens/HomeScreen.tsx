@@ -45,9 +45,10 @@ const PRACTICAL_TOOL_IDS: readonly FeatureId[] = [
 ];
 
 const VISIBLE_FEATURE_IDS = new Set<FeatureId>(['my-child', ...PRACTICAL_TOOL_IDS]);
-const MORE_TOOL_IDS: readonly FeatureId[] = FEATURE_GROUPS.flatMap((group) =>
-  group.featureIds.filter((id) => !VISIBLE_FEATURE_IDS.has(id)),
-);
+const GUIDE_GROUPS = FEATURE_GROUPS.map((group) => ({
+  ...group,
+  featureIds: group.featureIds.filter((id) => !VISIBLE_FEATURE_IDS.has(id)),
+})).filter((group) => group.featureIds.length > 0);
 
 const SUPPLEMENT_HIGHLIGHTS = RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS.filter((p) => p.group === 'supplements');
 const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
@@ -68,7 +69,6 @@ export const HomeScreen: React.FC = () => {
   } = useMano();
   const [comfortSheetOpen, setComfortSheetOpen] = useState(false);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
-  const [moreToolsOpen, setMoreToolsOpen] = useState(false);
   const safetyTick = useSafetyClock();
   const g6pdShieldEnabled = useMemo(() => loadG6pdShieldEnabled(), [safetyTick]);
 
@@ -341,34 +341,21 @@ export const HomeScreen: React.FC = () => {
               {PRACTICAL_TOOL_IDS.map(renderFeature)}
             </div>
 
-            {/* Collapsed drawer for secondary tools & guides */}
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => setMoreToolsOpen((prev) => !prev)}
-                aria-expanded={moreToolsOpen}
-                data-testid="home-more-tools-toggle"
-                className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-4 py-2.5 text-right text-xs font-bold text-[var(--mano-ink)] transition-colors hover:bg-[var(--mano-band-sage)]/55"
-              >
-                <span>
-                  {moreToolsOpen
-                    ? 'بستن سایر ابزارها و راهنماها'
-                    : `ابزارها و راهنماهای بیشتر (${toPersianDigits(MORE_TOOL_IDS.length)} بخش)`}
-                </span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={`h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform duration-200 ${moreToolsOpen ? 'rotate-180' : ''}`}
-                />
-              </button>
-
-              {moreToolsOpen ? (
-                <div
-                  data-testid="home-more-tools-panel"
-                  className="mt-2 grid grid-cols-1 gap-x-6 sm:grid-cols-2"
-                >
-                  {MORE_TOOL_IDS.map(renderFeature)}
-                </div>
-              ) : null}
+            {/* Native disclosure groups preserve keyboard and reduced-motion behavior. */}
+            <div className="space-y-2 pt-1" data-testid="home-more-tools-panel">
+              <h3 className="text-xs font-bold text-[var(--mano-muted)]">ابزارها و راهنماهای بیشتر</h3>
+              {GUIDE_GROUPS.map((group) => (
+                <details key={group.id} data-testid={`home-guide-group-${group.id}`} className="group min-w-0">
+                  <summary
+                    data-testid={group.id === 'care' ? 'home-more-tools-toggle' : undefined}
+                    className="flex min-h-[50px] cursor-pointer list-none items-center justify-between gap-3 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-4 py-3 text-sm font-bold text-[var(--mano-ink)] marker:content-none [&::-webkit-details-marker]:hidden"
+                  >
+                    <span>{group.titleFa}</span>
+                    <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+                  </summary>
+                  <div className="grid min-w-0 grid-cols-1 gap-x-6 pb-4 pt-1 sm:grid-cols-2">{group.featureIds.map(renderFeature)}</div>
+                </details>
+              ))}
             </div>
           </section>
 
