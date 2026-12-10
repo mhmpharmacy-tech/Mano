@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
     enforce: 'pre',
     resolveId(source) {
       const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
-      if (!review && source.endsWith('reviewPhotoAssets.ts')) return '\0mano-empty-review-photo-assets';
+      if (!review && source.includes('reviewPhotoAssets')) return '\0mano-empty-review-photo-assets';
     },
     load(id) {
       if (id === '\0mano-empty-review-photo-assets') {
