@@ -10,7 +10,7 @@ import atlasRaw from '../data/catalog-review/form-atlas.json?raw';
 const atlasUrl = (() => { try { return import.meta.glob<string>('../data/catalog-review/form-atlas.webp', { eager: true, query: '?url', import: 'default' })['../data/catalog-review/form-atlas.webp']; } catch { return undefined; } })();
 const atlas = (typeof atlasRaw === 'string' ? JSON.parse(atlasRaw) : atlasRaw) as {schemaVersion:number;kind:string;width:number;height:number;forms:Record<string,string>;regions:Record<string,[number,number,number,number]>};
 
-const files = (() => { try { return import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' }); } catch { return {} as Record<string,string>; } })();
+const files = import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' ? import.meta.glob<string>('../data/catalog-review/photos/*/*.webp', { eager: true, query: '?url', import: 'default' }) : {};
 import { resolveDosageFormIllustration } from '../domain/dosageFormIllustration.ts';
 import { candidateFiles, familyApprovedFiles, familyFiles, familyReferenceFiles } from './reviewPhotoAssets.ts';
 type Entry = {category: string; id: string; sha256: string; imageOrigin?: 'real_photograph' | 'processed_photograph' | 'reference_reconstruction'};
