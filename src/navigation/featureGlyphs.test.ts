@@ -18,7 +18,7 @@ test('shared feature and navigation glyphs cover every destination consistently'
   }
   const androidHome = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt', import.meta.url), 'utf8');
   const androidKeys = [...androidHome.matchAll(/glyphKey = "([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(androidKeys.slice().sort(), ['NotebookPen', 'Stethoscope', 'Calculator', 'ScanLine', 'Pill', 'ClipboardList', 'Syringe', 'Scale', 'Droplets', 'Utensils', 'Sparkles', 'FileText', 'HelpCircle'].sort());
+  assert.deepEqual(androidKeys.slice().sort(), ['NotebookPen', 'Stethoscope', 'Calculator', 'ScanLine', 'Pill', 'ClipboardList', 'Syringe', 'Scale', 'Droplets', 'Utensils', 'Shield', 'FileText', 'HelpCircle'].sort());
   assert.ok(androidKeys.every(k => Object.hasOwn(spec.icons,k)));
   assert.match(androidHome, /CoreCareToolList\(coreTools, glyphs\)/);
   assert.match(androidHome, /MoreToolsExpandableSection\(/);
