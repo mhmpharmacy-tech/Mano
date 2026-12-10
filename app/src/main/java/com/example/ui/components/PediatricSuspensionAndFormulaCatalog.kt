@@ -298,7 +298,7 @@ object PediatricSuspensionAndFormulaCatalog {
           id = "biomil-plus-1",
           titleFa = "بیومیل پلاس ۱",
           stageOrAgeFa = "۰ تا ۶ ماه",
-          photoResId = R.drawable.pack_biomil_plus_1,
+          photoResId = 0,
         ),
       ),
       "stage_2_6_12m" to listOf(
@@ -306,13 +306,13 @@ object PediatricSuspensionAndFormulaCatalog {
           id = "aptamil-2",
           titleFa = "آپتامیل ۲",
           stageOrAgeFa = "۶ تا ۱۲ ماه",
-          photoResId = R.drawable.pack_aptamil_2,
+          photoResId = 0,
         ),
         VerifiedNutritionPackshotItem(
           id = "supramil-2",
           titleFa = "سوپرامیل ۲",
           stageOrAgeFa = "۶ تا ۱۲ ماه",
-          photoResId = R.drawable.pack_supramil_2,
+          photoResId = 0,
         ),
       ),
       "stage_3_12m_plus" to listOf(
@@ -320,33 +320,33 @@ object PediatricSuspensionAndFormulaCatalog {
           id = "aptakid-3-plus",
           titleFa = "آپتاکید ۳ پلاس",
           stageOrAgeFa = "۱۲ ماه+",
-          photoResId = R.drawable.pack_aptakid_3_plus,
+          photoResId = 0,
         ),
         VerifiedNutritionPackshotItem(
           id = "truevital-3",
           titleFa = "تروویتال ۳",
           stageOrAgeFa = "۱۲ ماه+",
-          photoResId = R.drawable.pack_truevital_3,
+          photoResId = 0,
         ),
       ),
     )
 
   val VERIFIED_BABY_CEREAL_PACKSHOTS: List<VerifiedNutritionPackshotItem> =
     listOf(
-      VerifiedNutritionPackshotItem("cerelac-rice", "سرلاک برنج (فرنی)", "۶ ماه به بالا", R.drawable.pack_cerelac_rice),
-      VerifiedNutritionPackshotItem("cerelac-almond", "سرلاک بادام", "۶ ماه به بالا", R.drawable.pack_cerelac_almond),
-      VerifiedNutritionPackshotItem("truevital-cereal-rice-milk", "سرلاک برنج و شیر تروویتال", "۶ ماه به بالا", R.drawable.pack_truevital_cereal_rice_milk),
-      VerifiedNutritionPackshotItem("cerelac-wheat", "سرلاک گندم", "۶ ماه به بالا", R.drawable.pack_cerelac_wheat),
-      VerifiedNutritionPackshotItem("cerelac-wheat-apple", "سرلاک گندم و سیب", "۸ ماه به بالا", R.drawable.pack_cerelac_wheat_apple),
+      VerifiedNutritionPackshotItem("cerelac-rice", "سرلاک برنج (فرنی)", "۶ ماه به بالا", 0),
+      VerifiedNutritionPackshotItem("cerelac-almond", "سرلاک بادام", "۶ ماه به بالا", 0),
+      VerifiedNutritionPackshotItem("truevital-cereal-rice-milk", "سرلاک برنج و شیر تروویتال", "۶ ماه به بالا", 0),
+      VerifiedNutritionPackshotItem("cerelac-wheat", "سرلاک گندم", "۶ ماه به بالا", 0),
+      VerifiedNutritionPackshotItem("cerelac-wheat-apple", "سرلاک گندم و سیب", "۸ ماه به بالا", 0),
       VerifiedNutritionPackshotItem(
         id = "cerelac-wheat-honey",
         titleFa = "سرلاک گندم و عسل",
         stageOrAgeFa = "ممنوع زیر ۱۲ ماه (عسل)",
-        photoResId = R.drawable.pack_cerelac_wheat_honey,
+        photoResId = 0,
         honeyUnder12mBlocked = true,
       ),
-      VerifiedNutritionPackshotItem("cerelac-multigrain-fruits", "سرلاک چندغله و میوه", "۱۲ ماه به بالا", R.drawable.pack_cerelac_multigrain_fruits),
-      VerifiedNutritionPackshotItem("cerelac-nutribiscuit-wheat", "نوتری‌بیسکویت گندمی سرلاک", "۱۲ ماه به بالا", R.drawable.pack_cerelac_nutribiscuit_wheat),
+      VerifiedNutritionPackshotItem("cerelac-multigrain-fruits", "سرلاک چندغله و میوه", "۱۲ ماه به بالا", 0),
+      VerifiedNutritionPackshotItem("cerelac-nutribiscuit-wheat", "نوتری‌بیسکویت گندمی سرلاک", "۱۲ ماه به بالا", 0),
     )
 
   fun recommendFormulaGroupId(ageMonths: Int?): String? =
