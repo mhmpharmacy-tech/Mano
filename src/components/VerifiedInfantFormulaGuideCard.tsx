@@ -64,6 +64,112 @@ function FormulaGroupIcon({
   );
 }
 
+interface VerifiedFormulaPackshot {
+  id: string;
+  nameFa: string;
+  stageTagFa: string;
+  photoPath: string;
+}
+
+const STAGE_VERIFIED_PACKSHOTS: Partial<Record<VerifiedInfantFormulaGroup['id'], readonly VerifiedFormulaPackshot[]>> = {
+  stage_1_0_6m: [
+    {
+      id: 'biomil-plus-1',
+      nameFa: 'بیومیل پلاس ۱',
+      stageTagFa: 'بدو تولد تا ۶ ماه',
+      photoPath: '/assets/images/products/biomil-plus-1.webp',
+    },
+  ],
+  stage_2_6_12m: [
+    {
+      id: 'aptamil-2',
+      nameFa: 'آپتامیل ۲',
+      stageTagFa: '۶ تا ۱۲ ماه',
+      photoPath: '/assets/images/products/aptamil-2.webp',
+    },
+    {
+      id: 'supramil-2',
+      nameFa: 'سوپرامیل ۲',
+      stageTagFa: '۶ تا ۱۲ ماه',
+      photoPath: '/assets/images/products/supramil-2.webp',
+    },
+  ],
+  stage_3_12m_plus: [
+    {
+      id: 'aptakid-3-plus',
+      nameFa: 'آپتاکید ۳+',
+      stageTagFa: 'بالای ۳ سال',
+      photoPath: '/assets/images/products/aptakid-3-plus.webp',
+    },
+    {
+      id: 'truevital-3',
+      nameFa: 'تروویتال ۳',
+      stageTagFa: '۱۲ ماه به بالا',
+      photoPath: '/assets/images/products/truevital-3.webp',
+    },
+  ],
+};
+
+interface VerifiedBabyCerealItem {
+  id: string;
+  nameFa: string;
+  ageBadgeFa: string;
+  photoPath: string;
+  cautionFa?: string;
+}
+
+const VERIFIED_BABY_CEREALS: readonly VerifiedBabyCerealItem[] = [
+  {
+    id: 'cerelac-rice',
+    nameFa: 'سرلاک فرنی برنج نستله',
+    ageBadgeFa: 'از پایان ۶ ماهگی',
+    photoPath: '/assets/images/products/cerelac-rice.webp',
+  },
+  {
+    id: 'cerelac-almond',
+    nameFa: 'سرلاک حریره بادام نستله',
+    ageBadgeFa: 'از پایان ۶ ماهگی',
+    photoPath: '/assets/images/products/cerelac-almond.webp',
+  },
+  {
+    id: 'truevital-cereal-rice-milk',
+    nameFa: 'غذای کمکی برنج و شیر تروویتال',
+    ageBadgeFa: 'از پایان ۶ ماهگی',
+    photoPath: '/assets/images/products/truevital-cereal-rice-milk.webp',
+  },
+  {
+    id: 'cerelac-wheat',
+    nameFa: 'سرلاک گندم نستله',
+    ageBadgeFa: 'از پایان ۷ ماهگی',
+    photoPath: '/assets/images/products/cerelac-wheat.webp',
+  },
+  {
+    id: 'cerelac-wheat-apple',
+    nameFa: 'سرلاک گندم و سیب نستله',
+    ageBadgeFa: 'از پایان ۷ ماهگی',
+    photoPath: '/assets/images/products/cerelac-wheat-apple.webp',
+  },
+  {
+    id: 'cerelac-wheat-honey',
+    nameFa: 'سرلاک گندم و عسل نستله',
+    ageBadgeFa: 'از پایان ۱۲ ماهگی',
+    photoPath: '/assets/images/products/cerelac-wheat-honey.webp',
+    cautionFa: 'حاوی عسل — برای شیرخوار زیر ۱۲ ماه ممنوع',
+  },
+  {
+    id: 'cerelac-multigrain-fruits',
+    nameFa: 'سرلاک چندغله و چندمیوه نستله',
+    ageBadgeFa: 'از پایان ۱۲ ماهگی',
+    photoPath: '/assets/images/products/cerelac-multigrain-fruits.webp',
+  },
+  {
+    id: 'cerelac-nutribiscuit-wheat',
+    nameFa: 'نوتری‌بیسکویت گندمی سرلاک',
+    ageBadgeFa: 'از پایان ۱۲ ماهگی',
+    photoPath: '/assets/images/products/cerelac-nutribiscuit-wheat.webp',
+  },
+];
+
 interface VerifiedInfantFormulaGuideCardProps {
   childAgeMonths?: number | null;
   childAliasFa?: string;
@@ -89,10 +195,10 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
           </span>
           <div>
             <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
-              راهنمای رده‌های شیرخشک (نمونه‌ها نیازمند تطبیق برچسب ایران)
+              راهنمای رده‌های شیرخشک و غلات کمکی (با تصاویر تأییدشده بسته‌بندی)
             </h2>
             <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
-              تفکیک بالینی پایه‌های ۱ تا ۳ و شیرخشک‌های تخصصی AR، کامفورت و ضدحساسیت با اصول آماده‌سازی ایمن
+              تفکیک بالینی پایه‌های ۱ تا ۳، شیرخشک‌های تخصصی AR/حساسیت و غلات کمکی با اصول آماده‌سازی ایمن
             </p>
           </div>
         </div>
@@ -101,7 +207,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
           className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mano-gold-soft)] px-3 py-1.5 text-xs font-bold text-[var(--mano-gold-ink)]"
         >
           <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0" />
-          <span>تصویر اختصاصی برخی شیرخشک‌ها (مانند ببلاک ۳ و سوپرامیل ۲) فعلاً نمایش داده نمی‌شود؛ همیشه نام و مرحله روی قوطی را بررسی کنید</span>
+          <span>تصاویر تأییدشده تنها برای تطبیق ظاهری است؛ قوطی‌های فاقد تصویر تأییدشده (مانند ببلاک ۳) نمایش داده نمی‌شوند — همیشه مرحله روی قوطی را بررسی کنید</span>
         </span>
       </div>
 
@@ -139,6 +245,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         {visibleGroups.map((group) => {
           const isMatch = group.id === recommendedGroupId;
+          const packshots = STAGE_VERIFIED_PACKSHOTS[group.id] ?? [];
           return (
             <article
               key={group.id}
@@ -171,6 +278,36 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
                 </span>
               </div>
 
+              {packshots.length > 0 ? (
+                <div
+                  data-testid={`formula-stage-packshots-${group.id}`}
+                  className="grid grid-cols-2 gap-2 pt-1"
+                >
+                  {packshots.map((pack) => (
+                    <a
+                      key={pack.id}
+                      href={pack.photoPath}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid={`formula-packshot-${pack.id}`}
+                      className="flex flex-col items-center gap-1.5 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2 text-center transition-colors hover:border-[var(--mano-primary)]"
+                    >
+                      <img
+                        src={pack.photoPath}
+                        alt={pack.nameFa}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-24 w-full object-contain"
+                      />
+                      <span className="text-xs font-extrabold text-[var(--mano-ink)]">{pack.nameFa}</span>
+                      <span className="rounded-full bg-[var(--mano-success-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-success)]">
+                        {pack.stageTagFa}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+
               <p className="text-xs leading-5 text-[var(--mano-ink)]">{group.clinicalRoleFa}</p>
 
               <div className="flex flex-wrap gap-1.5">
@@ -191,6 +328,55 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
             </article>
           );
         })}
+      </div>
+
+      {/* Verified Complementary Baby Cereals Strip */}
+      <div
+        data-testid="verified-baby-cereals-gallery"
+        className="space-y-3 rounded-[20px] bg-[var(--mano-surface)]/90 p-4"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
+              غذای کمکی و سرلاک‌های تأییدشده (تفکیک بر اساس سن شروع)
+            </h3>
+            <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
+              شروع غذای کمکی از پایان ۶ ماهگی با هماهنگی پزشک؛ فرآورده‌های حاوی عسل تا پایان ۱۲ ماهگی کاملاً ممنوع هستند.
+            </p>
+          </div>
+          <span className="rounded-full bg-[var(--mano-success-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-success)]">
+            ۸ بسته‌بندی تأییدشده
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {VERIFIED_BABY_CEREALS.map((cereal) => (
+            <a
+              key={cereal.id}
+              href={cereal.photoPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid={`cereal-packshot-${cereal.id}`}
+              className="flex flex-col items-center justify-between gap-1.5 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5 text-center transition-colors hover:border-[var(--mano-primary)]"
+            >
+              <img
+                src={cereal.photoPath}
+                alt={cereal.nameFa}
+                loading="lazy"
+                decoding="async"
+                className="h-24 w-full object-contain"
+              />
+              <span className="text-xs font-extrabold leading-4 text-[var(--mano-ink)]">{cereal.nameFa}</span>
+              <span className="rounded-full bg-[var(--mano-info-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-info-ink)]">
+                {cereal.ageBadgeFa}
+              </span>
+              {cereal.cautionFa ? (
+                <span className="rounded-md bg-[var(--mano-danger-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-danger-ink)]">
+                  {cereal.cautionFa}
+                </span>
+              ) : null}
+            </a>
+          ))}
+        </div>
       </div>
 
       <div className="mano-band-warm space-y-1.5 p-4 text-xs leading-6 text-[var(--mano-ink)]">

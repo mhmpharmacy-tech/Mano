@@ -425,6 +425,110 @@ export const MedicinesScreen: React.FC = () => {
       {/* Pediatric Suspensions & Post-Reconstitution Shelf-Life Reference */}
       <PediatricSuspensionReferenceCard />
 
+      {/* Verified Pediatric OTC & Pharmacy Packaging Reference */}
+      <section
+        data-testid="verified-otc-packaging-gallery"
+        className="mano-card space-y-3 p-4 sm:p-5"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
+              مرجع تصویری بسته‌بندی فرآورده‌های داروخانه‌ای کودک (۷ بسته‌بندی تأییدشده)
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
+              صرفاً جهت آشنایی با ظاهر بسته‌بندی اصلی؛ این تصاویر به معنای توصیه مصرف یا تعیین دوز نیستند و فرآورده‌های نسخه‌ای فقط با تجویز پزشک مصرف می‌شوند.
+            </p>
+          </div>
+          <span className="rounded-full bg-[var(--mano-success-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-success)]">
+            بسته‌بندی اصلی تأییدشده
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {[
+            {
+              id: 'zingavish-syrup',
+              nameFa: 'شربت زینگاویش آرتیمان (۱۲۰ mL)',
+              noteFa: 'فرآورده گیاهی گوارشی/ضدتهوع • مشورت با داروساز',
+              rx: false,
+              photoPath: '/assets/images/products/zingavish-syrup-120.webp',
+            },
+            {
+              id: 'goldaru-tussian-kids',
+              nameFa: 'شربت توسیان اطفال گل‌دارو (۶۰ mL)',
+              noteFa: 'شربت گیاهی سرفه اطفال • کنترل سن مجاز روی جعبه',
+              rx: false,
+              photoPath: '/assets/images/products/goldaru-tussian-kids-60.webp',
+            },
+            {
+              id: 'pediabest-colic-drops',
+              nameFa: 'قطره کولیک پدیابست زیر ۲ سال (۳۰ mL)',
+              noteFa: 'کمک به آرامش نفخ و کولیک شیرخوار • با نظر پزشک',
+              rx: false,
+              photoPath: '/assets/images/products/pediabest-colic-drops-30.webp',
+            },
+            {
+              id: 'vitaviva-melatonight',
+              nameFa: 'قطره ملاتونایت ویتاویوا (۳۰ mL)',
+              noteFa: 'مکمل تنظیم خواب • مصرف در کودکان فقط با نظر پزشک',
+              rx: false,
+              photoPath: '/assets/images/products/vitaviva-melatonight-drops-30.webp',
+            },
+            {
+              id: 'restanex-mometasone-spray',
+              nameFa: 'اسپری بینی رستانکس مومتازون ۰٫۰۵٪',
+              noteFa: 'کورتون موضعی بینی سینادارو • صرفاً با نسخه پزشک',
+              rx: true,
+              photoPath: '/assets/images/products/restanex-mometasone-spray-20.webp',
+            },
+            {
+              id: 'hydrocortisone-1-ointment',
+              nameFa: 'پماد هیدروکورتیزون ۱٪ ایران‌دارو (۱۵g)',
+              noteFa: 'کورتون موضعی ضعیف • دوره کوتاه صرفاً با نظر پزشک',
+              rx: true,
+              photoPath: '/assets/images/products/hydrocortisone-1-ointment-15g.webp',
+            },
+            {
+              id: 'cetadin-dc-solution',
+              nameFa: 'محلول خوراکی ستادین-دی‌سی (۲۰۰ mL)',
+              noteFa: 'محلول دارویی • صرفاً مطابق نسخه و دستور پزشک',
+              rx: true,
+              photoPath: '/assets/images/products/cetadin-dc-solution-200.webp',
+            },
+          ].map((item) => (
+            <a
+              key={item.id}
+              href={item.photoPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid={`otc-packshot-${item.id}`}
+              className="flex flex-col justify-between gap-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-right transition-colors hover:border-[var(--mano-primary)]"
+            >
+              <img
+                src={item.photoPath}
+                alt={item.nameFa}
+                loading="lazy"
+                decoding="async"
+                className="h-28 w-full rounded-xl bg-[var(--mano-surface-soft)]/50 p-1 object-contain"
+              />
+              <div className="space-y-1">
+                <span
+                  className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                    item.rx
+                      ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)]'
+                      : 'bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
+                  }`}
+                >
+                  {item.rx ? 'نیازمند نسخه پزشک' : 'مرجع داروخانه‌ای / مشورت داروساز'}
+                </span>
+                <div className="text-xs font-extrabold leading-4 text-[var(--mano-ink)]">{item.nameFa}</div>
+                <p className="text-[11px] leading-4 text-[var(--mano-muted)]">{item.noteFa}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
       {/* Home Pediatric Medicine Cabinet & Overlap Auditor */}
       <HomeMedicineCabinetCard />
 
