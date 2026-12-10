@@ -53,6 +53,7 @@ def wait_for_device_ready():
     # A boot-completed property alone does not establish UI readiness.
     deadline = time.monotonic() + 90
     stable = 0
+    launcher_anr_retries = 0
     while time.monotonic() < deadline:
         try:
             boot = adb("shell", "getprop", "sys.boot_completed", timeout=8).strip()
@@ -79,15 +80,17 @@ def wait_for_device_ready():
                           if n.get("package") == "android"
                           and n.get("resource-id") == "android:id/aerr_wait"
                           and n.get("clickable") == "true"]
-            if title == "Pixel Launcher isn't responding" and wait_nodes:
-                bounds = re.fullmatch(r"\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]",
+            if (title == "Pixel Launcher isn't responding" and wait_nodes
+                    and launcher_anr_retries < 2):
+                bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",
                                       wait_nodes[0].get("bounds", ""))
                 if bounds:
                     x1, y1, x2, y2 = map(int, bounds.groups())
                     adb("shell", "input", "tap", str((x1 + x2) // 2),
                         str((y1 + y2) // 2), timeout=8)
-                    print("Transient Pixel Launcher ANR: selected Android Wait; retrying readiness",
-                          flush=True)
+                    launcher_anr_retries += 1
+                    print("Transient Pixel Launcher ANR: selected Android Wait; retrying readiness "
+                          + str(launcher_anr_retries) + "/2", flush=True)
                     time.sleep(3)
                     stable = 0
                     continue
