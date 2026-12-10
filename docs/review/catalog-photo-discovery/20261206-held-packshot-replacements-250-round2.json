@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "mode": "unverified_replacement_candidates",
+  "baseCommit": "04ad4c4d527e69459319fd4329fdb38bc013275d",
+  "baseline": {
+    "archive": "MANO-250-triaged-v2-review.zip",
+    "sha256": "d080f4987265de72969608aa9ae930f3b35e9b3a3689d310c21dae0d6916fbb5",
+    "count": 250,
+    "candidateReviewOnly": 212,
+    "held": 38
+  },
+  "rows": [
+    {
+      "productKey": "base:eurhovital-baby-juice",
+      "scope": "BabyJuice Eurho Vital drops; exact pack volume and label",
+      "pages": [
+        "https://hakimanteb.com/en/products/babyjuice-drops/"
+      ],
+      "identityCheck": "Exact model, formulation and volume; no visible retailer marks. Preserve the existing held image and source if replacement does not pass visual review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "base:zisttakhmir-pedilact",
+      "scope": "Zist Takhmir PediLact oral drops 15 mL; confirm flavor",
+      "pages": [
+        "https://ebneyamin.ir/Store/قطره-پدی-لاکت-زیست-تخمیر-15-میلی-لیتر/"
+      ],
+      "identityCheck": "Exact model, formulation and volume; no visible retailer marks. Preserve the existing held image and source if replacement does not pass visual review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "scope": "Multi Sanostol iron syrup 155 mL; not zinc or plain",
+      "pages": [
+        "https://daroohome.com/p/شربت-مولتی-سانستول-آهن/"
+      ],
+      "identityCheck": "Exact model, formulation and volume; no visible retailer marks. Preserve the existing held image and source if replacement does not pass visual review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": false
+    },
+    {
+      "productKey": "family:alhavi-zitokid-15",
+      "scope": "Alhavi Zitokid oral drops 15 mL; no reflective product background if possible",
+      "pages": [
+        "https://daroomaroo.com/product/قطره-زیتو-کید-الحاوی-۱۵-میلی-لیتر/",
+        "https://darunet.com/product/قطره-زیتوکید-الحاوی-۱۵-میلی-لیتری/"
+      ],
+      "identityCheck": "Exact model, formulation and volume; no visible retailer marks. Preserve the existing held image and source if replacement does not pass visual review.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true
+    }
+  ],
+  "completedAcquisition": {
+    "artifactId": 16007902680,
+    "runId": 47699294426,
+    "attempted": 4,
+    "acquired": 3,
+    "replaced": 3,
+    "notAcquired": 1,
+    "reviewArchive": "MANO-250-triaged-v3-review.zip",
+    "sha256": "0609c475dbb85105bdea6da48377562b3c527ca15ecffcc5b9d574327ab3bf17",
+    "bytes": 9934291,
+    "imageBytes": 8597096,
+    "count": 250,
+    "candidateReviewOnly": 215,
+    "held": 35,
+    "replacements": [
+      {
+        "key": "base:eurhovital-baby-juice",
+        "sha256": "41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "base:zisttakhmir-pedilact",
+        "sha256": "dce1ddd07519078a89e8db970810d9dac29b768b54155a98a86f6509868c0aa0",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      },
+      {
+        "key": "family:alhavi-zitokid-15",
+        "sha256": "a9add5016ea54c207dede9f1e9d966d3ed17e4235f0185567dcdf6df1b699b33",
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "runtimeImported": false
+      }
+    ],
+    "notAcquiredKeys": [
+      "base:sanostol-plus-iron"
+    ],
+    "limitations": "Review only. Old bytes preserved. Zitokid carton not shown. Reuse permission, full label verification and runtime import pending. Android build failed resolving Kotlin Compose compiler plugin 2.2.10; no merge."
+  },
+  "followupVisualReview": {
+    "archive": "MANO-250-triaged-v4-review.zip",
+    "sha256": "5e0fa66fccc1f545eb569f319f4677e60ca2f97f623af81d34644fcb3f212d2b",
+    "bytes": 9950510,
+    "imageBytes": 8597096,
+    "count": 250,
+    "candidateReviewOnly": 217,
+    "held": 33,
+    "retailerMarks": 32,
+    "registryHolds": 2,
+    "designHolds": 0,
+    "reclassified": [
+      {
+        "key": "family:farabiotic-atoflor-drops-5",
+        "sha256": "7473590b63fb316ffc0b324660cccd59dd487e7fd11345d50d03b91795cb01f9"
+      },
+      {
+        "key": "family:farabiotic-ramnoflor-sachet-10",
+        "sha256": "93d2b2dc7c71bd90544e5bda728fcf14f5c577d163671f24451f19da9c1b26f0"
+      }
+    ],
+    "reason": "Full-size review: manufacturer-colored backgrounds without visible retailer marks. Exact image bytes preserved, review-candidate status only.",
+    "approvalBoundary": "No photo, label, clinical, reuse or production approval."
+  }
+}
