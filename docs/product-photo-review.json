@@ -595,10 +595,10 @@
     {
       "id": "hyg_irox_diaper",
       "name": "کرم محافظ پای کودک ایروکس (Irox Diaper Cream)",
-      "status": "candidate-source-found",
+      "status": "requires-exact-variant",
       "localPath": null,
-      "candidateSource": "https://iroxcare.com/shop/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "candidateSource": "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/",
+      "notes": "Official Irox/Iran Avandfar catalog confirms multiple distinct child diaper-area creams (pink, green, yellow) plus a separate pre-protective cream. The current record does not identify which exact variant/pack is intended; keep image unapproved until SKU, pack size and label are reconciled. Official catalog is identity evidence only; no image reuse permission or clean local asset established.",
       "approvedSha256": null
     },
     {
