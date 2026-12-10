@@ -34,12 +34,24 @@ def verify(mode, require_fixtures=False):
             for encoded in re.findall(rb'data:image/(?:webp|png|jpe?g);base64,([A-Za-z0-9+/=]+)', content):
                 bundled.setdefault(hashlib.sha256(base64.b64decode(encoded)).hexdigest(), []).append(str(path) + ' (data URL)')
     present = set(hashes) & set(bundled)
-    if mode == 'production' and present:
-        details = '; '.join(f'{source}:{key} {digest} -> {", ".join(bundled[digest])}' for source, key, digest in records if digest in present)
-        raise ValueError('Review-only image bytes present in regular web build: ' + details)
+    central = json.loads((root / 'central-asset-registry.json').read_text())
+    production_allowed = {
+        asset['sha256'] for asset in central.get('assets', [])
+        if asset.get('displayAllowed') is True
+        and asset.get('imageOrigin') == 'original_packaging'
+        and asset.get('confidenceTier') == 'approved_original'
+        and isinstance(asset.get('webPath'), str)
+        and asset['webPath'].startswith('/assets/images/products/')
+        and re.fullmatch(r'[a-f0-9]{64}', asset.get('sha256', ''))
+    }
+    if mode == 'production':
+        leaked = present - production_allowed
+        if leaked:
+            details = '; '.join(f'{source}:{key} {digest} -> {", ".join(bundled[digest])}' for source, key, digest in records if digest in leaked)
+            raise ValueError('Review-only image bytes present in regular web build: ' + details)
     if mode == 'review' and present != set(hashes):
         raise ValueError('Review-only image bytes missing from review web build')
-    print(f'{mode}: {len(present)} of {len(hashes)} review-only images in bundle')
+    print(f'{mode}: {len(present)} of {len(hashes)} registered review/reference images in bundle')
 
 
 if __name__ == '__main__':
