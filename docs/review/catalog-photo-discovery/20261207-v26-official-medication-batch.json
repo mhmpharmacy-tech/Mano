@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_review_only",
+  "policy": "One reference per exact active, route, formulation and strength. No placeholder icons. Group-only references held pending source-brand mapping.",
+  "rejected": [
+    {
+      "key": "family:ciplex-sina-5",
+      "page": "https://www.dppharma.com/products/detail/ciprofloxacin-ophthalmic-drops-0.3-/",
+      "reason": "Only generic dropper icon."
+    },
+    {
+      "key": "family:betazone-caspian-oint-15",
+      "page": "https://www.dppharma.com/products/detail/betamethasone-ointment/",
+      "reason": "Only generic tube icon."
+    }
+  ],
+  "rows": [
+    {
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "page": "https://www.dppharma.com/products/detail/ketoconazole-cream2-/",
+      "url": "https://www.dppharma.com/content/uploads/images/%DA%A9%D8%B1%D9%85%20%DA%A9%D8%AA%D9%88%DA%A9%D9%88%D9%86%D8%A7%D8%B2%D9%88%D9%84.jpg",
+      "expected": "Ketoconazole topical cream 2%, 30g, Darou Pakhsh, exact group member",
+      "scope": "exact_member",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "priorFailure": "Non-www endpoint returned HTTP 404; official www product page links exact image"
+    },
+    {
+      "key": "family:metronidazole-emad",
+      "page": "https://www.dppharma.com/products/detail/metronidazole-bottle-120ml/",
+      "url": "https://www.dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D8%B6%D8%AF%20%D8%B9%D9%81%D9%88%D9%86%D8%AA%20%D9%88%20%D8%A7%D9%86%DA%AF%D9%84%2FMetronidazole%20Oral%20Sus%20copy.png",
+      "expected": "Metronidazole oral suspension 125mg/5mL 120mL; verify salt and brand membership, no brand attribution to Emad",
+      "scope": "group_reference_only",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "acquiredOriginalSha256": "3d455e1b017351188e4afa4d1870c71aadd5f3d676cb11e16845645bfb048de3"
+    },
+    {
+      "key": "family:tylofen-exir",
+      "page": "https://www.alhavipharma.com/kids/",
+      "url": "https://www.alhavipharma.com/wp-content/uploads/2025/06/Parakid-syr-final-cover-1.png",
+      "expected": "Higher resolution candidate of already acquired official 300x187 Parakid card; do not infer identity or count as extra group",
+      "scope": "replace_existing_hold",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "acquiredOriginalSha256": "9e75893591cddf5a983d3791f3ee88866fe771939665dfb4d9a2c8947f7e2f39"
+    }
+  ]
+}

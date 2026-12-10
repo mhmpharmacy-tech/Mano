@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "stage": "V30",
+  "sourceRun": 47804881490,
+  "sourceArtifact": 16053377320,
+  "reviewedHead": "6669810ad6c766ba64996cf78998b6b7aaebd72c",
+  "counts": {
+    "targetGroups": 47,
+    "groupsWithBytes": 20,
+    "images": 21,
+    "verifiedSha256": 21,
+    "decodable": 21,
+    "uniqueSha256": 21,
+    "missingGroups": 27,
+    "groupsHeldForVisibleExternalMark": 20,
+    "approvedPhotos": 0,
+    "runtimeImported": 0
+  },
+  "review": [
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:aptamil-ha2-400",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:aptamil-pdf-400",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:aptamil-pepti-junior-400",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:similac-neosure-400",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "NeoSure brand visible, unresolved 370/400 g package identity; external watermark.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:aptamil-1",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:bebelac-3",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:bebelac-ar",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:guigoz-1",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:supramil-2",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:sma-pro-2-400",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:arsham-baby-sleep",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:sanostol-plus-iron",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:bebjunior-400",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:cerelac-wheat-fruit-milk",
+      "decision": "hold_external_watermark",
+      "imageCount": 2,
+      "observed": "Two views of same product, external DAVACENTER mark; select front only if a clean independently sourced reference is available.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:supramil-3-400",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "family:kidssi-appetite",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "key": "base:sudocrem-125g",
+      "decision": "hold_external_watermark",
+      "imageCount": 1,
+      "observed": "Product-like packshot, visible repeated external mark; exact small-print label/volume not certified from contact sheet.",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ],
+  "policy": "No watermark alteration; seek clean manufacturer packshots or independently taken product-only photos. Preserve original bytes as private evidence. Exact duplicate check restricted to this artifact, not global library; no approval or coverage increment."
+}
