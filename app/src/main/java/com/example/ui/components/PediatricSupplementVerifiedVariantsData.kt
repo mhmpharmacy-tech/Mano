@@ -17,7 +17,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "ویواکیدز (VivaKids) • داروخانه‌ای ایران (۳۰ میلی‌لیتر)",
         dosageFormFa = "قطره خوراکی A+D",
         ageRangeFa = "نوزادان و شیرخواران (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_vivakids_ad_drops_30,
+        photoResId = 0,
         servingUnitFa = "حجم و میزان واحد IU مطابق جدول برچسب همان بطری",
         ingredients =
           listOf(
@@ -36,7 +36,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "کم‌ویت (Camvit) • عرضه داروخانه‌ای ایران (۳۰ میلی‌لیتر)",
         dosageFormFa = "قطره خوراکی A+D",
         ageRangeFa = "نوزادان و شیرخواران (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_camvit_ad_drops_30,
+        photoResId = 0,
         servingUnitFa = "حجم و میزان واحد IU مطابق جدول برچسب همان بطری",
         ingredients =
           listOf(
@@ -55,7 +55,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "یوروویتال (Eurho Vital) • ایران (۳۰ میلی‌لیتر)",
         dosageFormFa = "قطره خوراکی A+D",
         ageRangeFa = "نوزادان و شیرخواران (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_eurhovital_ad_drops_30,
+        photoResId = 0,
         servingUnitFa = "حجم و میزان واحد IU مطابق جدول برچسب همان بطری",
         ingredients =
           listOf(
@@ -74,7 +74,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "دیر بر (Dear Bear) • داروخانه‌ای ایران (۶۰ عدد)",
         dosageFormFa = "پاستیل جویدنی ویتامین D3",
         ageRangeFa = "کودکان بالای ۳ سال (با توانایی کامل جویدن)",
-        photoResId = R.drawable.pack_dearbear_vitd3_gummies_60,
+        photoResId = 0,
         servingUnitFa = "مقدار IU هر عدد پاستیل مطابق جدول برچسب همان قوطی",
         ingredients =
           listOf(
@@ -93,7 +93,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "ویتان (Vitane) • داروخانه‌ای ایران (۳۰ میلی‌لیتر)",
         dosageFormFa = "قطره خوراکی A+D+C",
         ageRangeFa = "شیرخواران و کودکان (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_vitane_kids_plus_adc_30,
+        photoResId = 0,
         servingUnitFa = "میزان ویتامین‌های A، D و C در هر دوز مطابق برچسب همان بطری",
         ingredients =
           listOf(
@@ -116,7 +116,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "های‌هلث (HiHealth) • داروخانه‌ای ایران",
         dosageFormFa = "قطره سوسپانسیون آهن لیپوزومال (مدل Fort)",
         ageRangeFa = "۶ ماه به بالا (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_hihealth_felip_fort_children,
+        photoResId = 0,
         servingUnitFa = "مقدار آهن المنتال در هر میلی‌لیتر مطابق برچسب همان بطری",
         ingredients =
           listOf(
@@ -135,7 +135,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "بنیان سلامت کسری (BSK) • ایران (۳۰ میلی‌لیتر)",
         dosageFormFa = "قطره خوراکی آهن (همراه ویتامین‌ها طبق برچسب)",
         ageRangeFa = "۶ تا ۲۴ ماه (و کودکان با نظر پزشک)",
-        photoResId = R.drawable.pack_bsk_adzofer_drops_30,
+        photoResId = 0,
         servingUnitFa = "میزان آهن و ویتامین‌ها در هر میلی‌لیتر مطابق برچسب همان بطری",
         ingredients =
           listOf(
@@ -154,7 +154,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "بنیان سلامت کسری (BSK) • ایران (۳۰ میلی‌لیتر)",
         dosageFormFa = "قطره ترکیبی مولتی‌ویتامین + آهن لیپوزومال",
         ageRangeFa = "۶ تا ۲۴ ماه (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_bsk_liposofer_multi_drops_30,
+        photoResId = 0,
         servingUnitFa = "مقدار آهن و ویتامین‌ها در هر میلی‌لیتر مطابق برچسب همان بطری",
         ingredients =
           listOf(
@@ -177,7 +177,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "یوروویتال (Eurho Vital) • ایران (۳۰ میلی‌لیتر)",
         dosageFormFa = "قطره خوراکی مولتی‌ویتامین کودک",
         ageRangeFa = "شیرخواران و کودکان (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_eurhovital_babyjuice_drops_30,
+        photoResId = 0,
         servingUnitFa = "مقدار ویتامین‌ها در هر دوز مطابق برچسب همان بطری",
         ingredients =
           listOf(
@@ -196,7 +196,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "پدیابست (PediaBest) • داروخانه‌ای ایران (۱۵۰ میلی‌لیتر)",
         dosageFormFa = "شربت مولتی‌ویتامین کودکان",
         ageRangeFa = "کودکان بالای ۲ سال (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_pediabest_multivitamin_syrup_150,
+        photoResId = 0,
         servingUnitFa = "مقدار هر ویتامین در هر ۵ میلی‌لیتر مطابق برچسب همان بطری",
         ingredients =
           listOf(
@@ -215,7 +215,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "دیر بر (Dear Bear) • داروخانه‌ای ایران (۶۰ عدد)",
         dosageFormFa = "پاستیل جویدنی مولتی‌ویتامین",
         ageRangeFa = "کودکان بالای ۳ سال (با توانایی کامل جویدن)",
-        photoResId = R.drawable.pack_dearbear_multivitamin_gummies_60,
+        photoResId = 0,
         servingUnitFa = "ترکیبات در هر عدد پاستیل مطابق جدول برچسب همان قوطی",
         ingredients =
           listOf(
@@ -234,7 +234,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "کواترکیدز (QuatreKids) • داروخانه‌ای ایران (۳۰ میلی‌لیتر)",
         dosageFormFa = "قطره خوراکی فولات + زینک + ویتامین C",
         ageRangeFa = "شیرخواران و کودکان (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_quatrekids_folate_zinc_c_drops_30,
+        photoResId = 0,
         servingUnitFa = "مقدار زینک، فولات و ویتامین C در هر دوز مطابق برچسب همان بطری",
         ingredients =
           listOf(
@@ -253,7 +253,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "کورال (Coral) • داروخانه‌ای ایران (۱۸۰ میلی‌لیتر)",
         dosageFormFa = "سوسپانسیون/شربت کلسیم سیترات + D3",
         ageRangeFa = "کودکان (رده سنی و مقدار مطابق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_coral_citrate_calcium_d3_180,
+        photoResId = 0,
         servingUnitFa = "مقدار کلسیم المنتال و D3 در هر ۵ میلی‌لیتر مطابق برچسب",
         ingredients =
           listOf(
@@ -272,7 +272,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "ویتابیوتیکس (Vitabiotics) • داروخانه‌ای ایران",
         dosageFormFa = "سوسپانسیون مایع کلسیم، منیزیم، زینک و D3",
         ageRangeFa = "کودکان بالای ۳ سال (یا رده سنی درج‌شده روی جعبه با نظر پزشک)",
-        photoResId = R.drawable.pack_vitabiotics_osteocare_liquid,
+        photoResId = 0,
         servingUnitFa = "مقدار کلسیم، منیزیم، زینک و D3 مطابق جدول برچسب همان بطری",
         ingredients =
           listOf(
@@ -291,7 +291,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "هلث اید (HealthAid) • داروخانه‌ای ایران (۲۵۰ میلی‌لیتر)",
         dosageFormFa = "شربت ال-آرژینین و ویتامین‌های رشد",
         ageRangeFa = "کودکان (فقط مطابق رده سنی برچسب و نظر پزشک اطفال)",
-        photoResId = R.drawable.pack_healthaid_argitall_syrup_250,
+        photoResId = 0,
         servingUnitFa = "مقدار ال-آرژینین و ویتامین‌ها در هر پیمانه مطابق برچسب",
         ingredients =
           listOf(
@@ -310,7 +310,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "اسمارتی‌مکس (SmartyMax) • داروخانه‌ای ایران (۱۵۰ میلی‌لیتر)",
         dosageFormFa = "شربت آمینواسید و ریزمغذی کودک",
         ageRangeFa = "کودکان (مطابق رده سنی برچسب و نظر پزشک اطفال)",
-        photoResId = R.drawable.pack_smartymax_arginine_lysine_150,
+        photoResId = 0,
         servingUnitFa = "مقدار ال-آرژینین، ال-لیزین و ویتامین‌ها مطابق برچسب",
         ingredients =
           listOf(
@@ -333,7 +333,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "آردی‌پارم / عرضه داروخانه‌ای ایران (۲۰ کپسول)",
         dosageFormFa = "کپسول مخمر ساکارومایسس بولاردی ۲۵۰ mg",
         ageRangeFa = "کودکان و بزرگسالان (فقط مطابق رده سنی برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_yomogi_250mg_20_caps,
+        photoResId = 0,
         servingUnitFa = "در هر ۱ کپسول ۲۵۰ میلی‌گرمی",
         elementalPerMlFa = "۲۵۰ mg ساکارومایسس بولاردی در ۱ کپسول",
         ingredients =
@@ -353,7 +353,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "زیست‌تخمیر / پروزیست (Prozist) • ایران",
         dosageFormFa = "ساشه/مکمل پروبیوتیک اختصاصی پوست آتوپیک",
         ageRangeFa = "کودکان (رده سنی و نحوه مصرف مطابق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_prozist_wellgut_eczema,
+        photoResId = 0,
         servingUnitFa = "سویه و شمارش CFU در هر دوز مطابق برچسب همان جعبه",
         ingredients =
           listOf(
@@ -372,7 +372,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "زیست‌تخمیر / پروزیست (Prozist) • ایران",
         dosageFormFa = "مکمل پروبیوتیک حاوی سویه LGG",
         ageRangeFa = "کودکان (رده سنی و نحوه مصرف مطابق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_prozist_wellgut_gg,
+        photoResId = 0,
         servingUnitFa = "شمارش CFU سویه لاکتوباسیلوس رامنوسوس GG مطابق برچسب",
         ingredients =
           listOf(
@@ -394,7 +394,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "یوروویتال (Eurho Vital) • ایران (۲۰۰ میلی‌لیتر)",
         dosageFormFa = "شربت امگا-۳ (EPA/DHA) + زینک و ویتامین‌ها",
         ageRangeFa = "کودکان بالای ۲ تا ۳ سال (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_eurhovital_omega3_zink_kids_200,
+        photoResId = 0,
         servingUnitFa = "مقدار EPA، DHA و زینک در هر پیمانه مطابق برچسب همان بطری",
         openedShelfLifeFa = "پس از باز شدن: نگهداری در یخچال طبق برچسب",
         ingredients =
@@ -415,7 +415,7 @@ object PediatricSupplementVerifiedVariantsData {
         brandMakerFa = "نواهلث (NovaHealth) • داروخانه‌ای ایران (۱۲۰ میلی‌لیتر)",
         dosageFormFa = "شربت امگا-۳ لیپوزومال",
         ageRangeFa = "کودکان بالای ۲ تا ۳ سال (طبق برچسب و نظر پزشک)",
-        photoResId = R.drawable.pack_novahealth_liposomeg_omega3_120,
+        photoResId = 0,
         servingUnitFa = "مقدار DHA و EPA در هر پیمانه مطابق برچسب همان بطری",
         openedShelfLifeFa = "پس از باز شدن: نگهداری در یخچال طبق برچسب",
         ingredients =
