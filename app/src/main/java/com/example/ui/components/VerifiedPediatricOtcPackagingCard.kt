@@ -55,7 +55,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "فرآورده گیاهی تسکین سرفه • تطبیق سن روی جعبه",
         safetyBadgeFa = "مشورت با داروساز / پزشک",
         requiresPrescription = false,
-        photoResId = R.drawable.pack_zingavish_syrup_120,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "goldaru-tussian-kids",
@@ -63,7 +63,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "فرآورده گیاهی آویشن کودکان • بررسی سن مجاز روی برچسب",
         safetyBadgeFa = "مشورت با داروساز / پزشک",
         requiresPrescription = false,
-        photoResId = R.drawable.pack_goldaru_tussian_kids_60,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "pediabest-colic-drops",
@@ -71,7 +71,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "ضدنفخ و کولیک شیرخواران • استفاده با قطره‌چکان اختصاصی",
         safetyBadgeFa = "مشورت با داروساز / پزشک",
         requiresPrescription = false,
-        photoResId = R.drawable.pack_pediabest_colic_drops_30,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "vitaviva-melatonight",
@@ -79,7 +79,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "مکمل خواب کودک • هرگز بدون بررسی پزشک اطفال مصرف نشود",
         safetyBadgeFa = "فقط با نظر پزشک اطفال",
         requiresPrescription = false,
-        photoResId = R.drawable.pack_vitaviva_melatonight_drops_30,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "restanex-mometasone-spray",
@@ -87,7 +87,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "کورتیکواستروئید موضعی بینی • رینیت آلرژیک با تجویز پزشک",
         safetyBadgeFa = "نیازمند نسخه پزشک (Rx)",
         requiresPrescription = true,
-        photoResId = R.drawable.pack_restanex_mometasone_spray_20,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "hydrocortisone-1-ointment",
@@ -95,7 +95,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "کورتون موضعی ضعیف • مصرف کوتاه‌مدت و محدود با تجویز پزشک",
         safetyBadgeFa = "نیازمند نسخه پزشک (Rx)",
         requiresPrescription = true,
-        photoResId = R.drawable.pack_hydrocortisone_1_ointment_15g,
+        photoResId = 0,
       ),
       VerifiedPediatricOtcPackagingItem(
         id = "cetadin-dc-solution",
@@ -103,7 +103,7 @@ object VerifiedPediatricOtcPackagingData {
         subtitleFa = "محلول موضعی/پاک‌کننده درماتولوژیک • مصرف دقیقاً طبق نسخه",
         safetyBadgeFa = "نیازمند نسخه پزشک (Rx)",
         requiresPrescription = true,
-        photoResId = R.drawable.pack_cetadin_dc_solution_200,
+        photoResId = 0,
       ),
     )
 }
