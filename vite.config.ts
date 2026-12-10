@@ -16,8 +16,10 @@ export default defineConfig(({ mode }) => {
       if (!review && source.includes('reviewPhotoAssets')) return '\0mano-empty-review-photo-assets';
     },
     load(id) {
-      if (id === '\0mano-empty-review-photo-assets') {
-        return 'export const approvedFiles = {}, candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
+      const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
+      const emptyReviewModule = 'export const approvedFiles = {}, candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
+      if (!review && (id === '\0mano-empty-review-photo-assets' || id.includes('reviewPhotoAssets.ts'))) {
+        return emptyReviewModule;
       }
     },
   }, react(), tailwindcss()],
