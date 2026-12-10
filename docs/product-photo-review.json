@@ -353,6 +353,348 @@
       "candidateSource": null,
       "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
       "approvedSha256": null
+    },
+    {
+      "id": "var_calc_coral_citrate",
+      "name": "شربت کلسیم سیترات + ویتامین D3 کورال (Coral Citrate — ۱۸۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_calc_osteocare_liquid",
+      "name": "شربت استئوکر ویتابیوتیکس (Vitabiotics Osteocare Liquid)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_growth_argitall_syrup",
+      "name": "شربت آرژیتال هلث اید (HealthAid Argitall L-Arginine — ۲۵۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_growth_smartymax_arginine",
+      "name": "شربت ال-آرژینین و لیزین اسمارتی‌مکس (Smarty Max — ۱۵۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_iron_adzofer",
+      "name": "قطره آدزوفر ب‌اس‌کا (BSK Adzofer A+D+Zinc+Iron — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_iron_felip_fort",
+      "name": "مکمل آهن فلیپ فورت کودک های‌هلث (HiHealth Felip Fort)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_iron_lipiferr_forte",
+      "name": "قطره آهن لیپوزومال لیپیفر فورت (Lipiferr Forte — رازی ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_iron_lipoferrous",
+      "name": "قطره آهن لیپوفروس (LipoFerrous Drops — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_iron_liposofer_multi",
+      "name": "قطره مولتی‌ویتامین و آهن لیپوزوفر مولتی (BSK Liposofer Multi — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_iron_vivakids_ferosis",
+      "name": "شربت آهن لیپوزومال فروسیس ویواکیدز (VivaKids Ferosis Liquid — ۲۰۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_multi_dearbear_gummies",
+      "name": "پاستیل مولتی‌ویتامین کودکان دیر بر (Dear Bear Multivitamin — ۶۰ عدد)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_multi_eurhovital_babyjuice",
+      "name": "قطره مولتی‌ویتامین بیبی‌جویس یوروویتال (EuRho Vital BabyJuice — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_multi_eurhovital_kinder",
+      "name": "شربت مولتی‌ویتامین کیندر یوروویتال (EuRho Vital Kinder Multivitamin — ۲۰۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_multi_pediabest_syrup",
+      "name": "شربت مولتی‌ویتامین پدیابست بالای ۲ سال (PediaBest Multivitamin Syrup — ۱۵۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_multi_sanostol_plus_zinc",
+      "name": "شربت مولتی سانستول پلاس زینک (Multi-Sanostol Plus Zinc)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_multi_vitokid_drops",
+      "name": "قطره مولتی‌ویتامین ویتوکید (VitoKid Multivitamin Drops — ۱۵ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_multi_vivakids_liquid",
+      "name": "شربت مولتی‌ویتامین ویواکیدز (VivaKids Multivitamin Liquid — ۲۰۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_omega3_eurhovital_kids_zink",
+      "name": "شربت امگا-۳ پلاس زینک کیدز یوروویتال (EuRho Vital Omega-3 + Zink KIDS — ۲۰۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_omega3_liposomeg",
+      "name": "شربت امگا-۳ لیپوزومال لیپوزومگ (Nova Health Liposomeg — ۱۲۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_prob_wellgut_eczema",
+      "name": "پروبیوتیک ول‌گات اگزما پرزیست (Prozist Wellgut Eczema — زیست‌تخمیر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_prob_wellgut_gg",
+      "name": "پروبیوتیک ول‌گات GG پرزیست (Prozist Wellgut Gum & Gut — زیست‌تخمیر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_prob_yomogi_caps",
+      "name": "کپسول پروبیوتیک یوموگی ۲۵۰ میلی‌گرم (Yomogi Saccharomyces boulardii — ۲۰ کپسول)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_vit_ad_adokid",
+      "name": "قطره ویتامین آ+د آدوکید (Adokid A+D — الحاوی ۱۵ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_vit_ad_camvit",
+      "name": "قطره ویتامین آ+د کم‌ویت (Camvit A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_vit_ad_dayonix",
+      "name": "قطره ویتامین آ+د کیدزسی دایونیکس (Dayonix Kidssi A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_vit_ad_eurhovital",
+      "name": "قطره ویتامین آ+د یوروویتال (EuRho Vital A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_vit_ad_hph",
+      "name": "قطره ویتامین آ+د اچ‌پی‌اچ (HPH Vitamin A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_vit_ad_pediabest",
+      "name": "قطره ویتامین آ+د پدیابست (PediaBest A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_vit_ad_vivakids",
+      "name": "قطره ویتامین آ+د ویواکیدز (VivaKids A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_vit_adc_vitane_kidsplus",
+      "name": "قطره کیدز پلاس A+D+C ویتان (Vitane Kids Plus — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_vit_d3_dearbear",
+      "name": "پاستیل ویتامین D3 دیر بر (Dear Bear Vitamin D3 — ۶۰ عدد)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_zinc_alborz_5mg_syrup",
+      "name": "شربت زینک سولفات ۵ میلی‌گرم/۵ میلی‌لیتر البرز دارو (Alborz Zinc 5 mg/5 mL — ۱۲۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_zinc_liqozinc_syrup",
+      "name": "شربت لایکوزینک (Liqozinc Zinc Supplement — ۲۵۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_zinc_neozinc_syrup",
+      "name": "شربت نئوزینک الحاوی (NeoZinc Zinc Gluconate — ۱۲۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_zinc_quatrekids_drops",
+      "name": "قطره کاترکیدز فولات + زینک + ویتامین C (QuatreKids — ۳۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_zinc_razak_10mg_syrup",
+      "name": "شربت زینک سولفات ۱۰ میلی‌گرم/۵ میلی‌لیتر رازک (Razak Zinc 10 mg/5 mL — ۱۲۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_zinc_sandrous_syrup",
+      "name": "شربت مولتی‌ویتامین زینک پلاس کلسیم و آهن سندروس (Sandrous Plus Zinc — شکلاتی)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_zinc_vivakids_plus",
+      "name": "شربت زینک پلاس ویواکیدز (VivaKids Zinc Plus Liquid — ۲۰۰ میلی‌لیتر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "No exact, owner-approved product photograph and verified reuse permission recorded yet. Keep emblem fallback; do not infer identity, strength, pack size, clinical approval, or publication permission from another brand or variant.",
+      "approvedSha256": null
     }
   ]
 }
