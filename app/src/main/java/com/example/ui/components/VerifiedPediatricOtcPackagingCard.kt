@@ -109,7 +109,8 @@ object VerifiedPediatricOtcPackagingData {
 }
 
 /**
- * Educational gallery of 7 verified watermark-free pediatric OTC & prescription packaging photos.
+ * Educational catalog of pediatric OTC and prescription products.
+ * Exact packaging photos appear only when a verified local asset exists; missing images remain explicit.
  * Strictly visual identification aid — never recommends or calculates doses from packaging photos.
  */
 @Composable
@@ -150,7 +151,7 @@ fun VerifiedPediatricOtcPackagingCard(modifier: Modifier = Modifier) {
             color = colors.ink,
           )
           Text(
-            text = "تصاویر بسته‌بندی اصلی تأییدشده برای کاهش خطای انتخاب در داروخانه و منزل",
+            text = "تصویر بسته‌بندی فقط در صورت وجود مرجع دقیق و تأییدشده نمایش داده می‌شود.",
             style = MaterialTheme.typography.labelSmall,
             color = colors.muted,
           )
@@ -180,12 +181,22 @@ fun VerifiedPediatricOtcPackagingCard(modifier: Modifier = Modifier) {
                   modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
                 ) {
                   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Image(
-                      painter = painterResource(id = item.photoResId),
-                      contentDescription = item.nameFa,
-                      contentScale = ContentScale.Fit,
-                      modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(6.dp)),
-                    )
+                    if (item.photoResId != 0) {
+                      Image(
+                        painter = painterResource(id = item.photoResId),
+                        contentDescription = item.nameFa,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(6.dp)),
+                      )
+                    } else {
+                      Text(
+                        text = "تصویر دقیق بسته‌بندی موجود نیست",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = colors.muted,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        modifier = Modifier.padding(8.dp),
+                      )
+                    }
                   }
                 }
                 Text(
