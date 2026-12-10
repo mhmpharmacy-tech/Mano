@@ -3,8 +3,17 @@
   "policy": "Actual packaging only; no generated medical labels, no third-party hotlinks. Candidate pages are not verified photos or permission grants. A photo may render in brand cards only after a reviewer approves the exact product, permission and file hash.",
   "records": [
     {
-      "id": "var_vit_ad_drops",
-      "name": "قطره ویتامین A+D نوزادان (الحاوی / داروپخش / شهاب)",
+      "id": "hyg_ardene_diaper",
+      "name": "کرم محافظ پای کودک آردن بیبی (Ardene Baby)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://www.davacenter.com/product/ardene-nappy-cream/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
+    },
+    {
+      "id": "hyg_babyfirst_bottle_wash",
+      "name": "مایع شیشه‌شوی و شوینده دست ملایم بیبی فرست (Baby First)",
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
@@ -12,8 +21,71 @@
       "approvedSha256": null
     },
     {
-      "id": "var_vit_d3_drops",
-      "name": "قطره ویتامین D3 خالص کودک (پدیابست / ویتان / دانا)",
+      "id": "hyg_babyfirst_wash",
+      "name": "شامپو سر و بدن ملایم بیبی فرست (Baby First — سی‌گل)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://mer30daru.com/product/86668/seagull-new-born-foam-shampoo/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
+    },
+    {
+      "id": "hyg_firooz_bottle_wash",
+      "name": "مایع شست‌وشوی شیشه‌شیر و پستانک فیروز (Firooz Bottle Wash)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Do not assign disinfectant packaging or instructions to this record.",
+      "approvedSha256": null
+    },
+    {
+      "id": "hyg_firooz_shampoo",
+      "name": "شامپو بچه فیروز (Firooz Baby Shampoo)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": "https://www.davacenter.com/product/firooz-vitamin-shampoo-300ml/",
+      "notes": "Exact standard Firooz Baby Shampoo SKU is not yet resolved. Retail listings distinguish standard 200/300/500/750 mL packs and separate aloe-vera, lavender and wheat-protein variants; do not select one packshot for this generic record until the intended volume/formula is confirmed. Retail pages are identity leads only; no clean local asset or reuse permission established.",
+      "approvedSha256": null
+    },
+    {
+      "id": "hyg_firooz_toothpaste",
+      "name": "خمیردندان ژله‌ای کودک فیروز (Firooz Kids Toothpaste)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": null,
+      "notes": "Exact Firooz gel toothpaste SKU and fluoride strength not established; similar names from other brands are not substitutes.",
+      "approvedSha256": null
+    },
+    {
+      "id": "hyg_hydroderm_diaper",
+      "name": "کرم سوختگی پای هیدرودرم بیبی (Hydroderm Baby)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://mer30daru.com/product/12807/hydroderm-baby-diaper-rash-cream/",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
+    },
+    {
+      "id": "hyg_hydroderm_wash",
+      "name": "شامپو سر و بدن هیدرودرم بیبی (Hydroderm Baby 2-in-1)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://www.ramin24.com/products/79320",
+      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "approvedSha256": null
+    },
+    {
+      "id": "hyg_irox_diaper",
+      "name": "کرم محافظ پای کودک ایروکس (Irox Diaper Cream)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/",
+      "notes": "Official Irox/Iran Avandfar catalog confirms multiple distinct child diaper-area creams (pink, green, yellow) plus a separate pre-protective cream. The current record does not identify which exact variant/pack is intended; keep image unapproved until SKU, pack size and label are reconciled. Official catalog is identity evidence only; no image reuse permission or clean local asset established.",
+      "approvedSha256": null
+    },
+    {
+      "id": "hyg_saline_drops",
+      "name": "قطره بینی کلرید سدیم ۰٫۹٪ استریل (داروپخش / سینادارو)",
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
@@ -21,450 +93,22 @@
       "approvedSha256": null
     },
     {
-      "id": "var_vit_ad_adokid",
-      "name": "قطره ویتامین آ+د آدوکید (Adokid A+D — الحاوی ۱۵ میلی‌لیتر)",
-      "status": "source-required",
+      "id": "hyg_saline_spray",
+      "name": "اسپری بینی ایزوتونیک کودک (رینوسالتین / نوزالین / سپتومار)",
+      "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_vit_ad_vivakids",
-      "name": "قطره ویتامین آ+د ویواکیدز (VivaKids A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vivakids-ad-drops-30.webp",
-      "candidateSource": "owner-submitted clean packshot (vivakids-ad-drops-30.webp)",
-      "notes": "Clean watermark-free VivaKids A+D Drops 30 mL original packaging WebP verified on Web and Android.",
-      "approvedSha256": "2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18"
-    },
-    {
-      "id": "var_vit_ad_camvit",
-      "name": "قطره ویتامین آ+د کم‌ویت (Camvit A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/camvit-ad-drops-30.webp",
-      "candidateSource": "owner-submitted clean packshot (camvit-ad-drops-30.webp)",
-      "notes": "Clean watermark-free Camvit A+D Drops 30 mL original packaging WebP verified on Web and Android.",
-      "approvedSha256": "51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9"
-    },
-    {
-      "id": "var_vit_ad_pediabest",
-      "name": "قطره ویتامین آ+د پدیابست (PediaBest A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_vit_ad_dayonix",
-      "name": "قطره ویتامین آ+د کیدزسی دایونیکس (Dayonix Kidssi A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_vit_ad_hph",
-      "name": "قطره ویتامین آ+د اچ‌پی‌اچ (HPH Vitamin A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_vit_ad_eurhovital",
-      "name": "قطره ویتامین آ+د یوروویتال (EuRho Vital A+D Drops — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/eurhovital-ad-drops-30.webp",
-      "candidateSource": "owner-submitted clean packshot (eurhovital-ad-drops-30.webp)",
-      "notes": "Clean watermark-free EuRho Vital A+D Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c"
-    },
-    {
-      "id": "var_vit_d3_dearbear",
-      "name": "پاستیل ویتامین D3 دیر بر (Dear Bear Vitamin D3 — ۶۰ عدد)",
-      "status": "approved",
-      "localPath": "/assets/images/products/dearbear-vitd3-gummies-60.webp",
-      "candidateSource": "owner-submitted clean packshot (dearbear-vitd3-gummies-60.webp)",
-      "notes": "Clean watermark-free Dear Bear Vitamin D3 Gummies packshot verified on Web and Android.",
-      "approvedSha256": "2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b"
-    },
-    {
-      "id": "var_vit_adc_vitane_kidsplus",
-      "name": "قطره کیدز پلاس A+D+C ویتان (Vitane Kids Plus — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vitane-kids-plus-adc-30.webp",
-      "candidateSource": "owner-submitted clean packshot (vitane-kids-plus-adc-30.webp)",
-      "notes": "Clean watermark-free Vitane Kids Plus A+D+C Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "38cfc847908d5578848ea061857359269d979b124e8cb82d67f841f38fbd351f"
-    },
-    {
-      "id": "var_iron_sideral",
-      "name": "قطره آهن سیدرال گوچه (SiderAL Gocce)",
-      "status": "approved",
-      "localPath": "/assets/images/products/sideral-gocce.webp",
-      "candidateSource": null,
-      "notes": "User-supplied original packaging prepared as lossless WebP; Git blob verified against prepared file.",
-      "approvedSha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
-      "expectedImportSha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
-      "photoApproval": {
-        "date": "2026-12-01",
-        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
-        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
-      }
-    },
-    {
-      "id": "var_iron_liposofer",
-      "name": "قطره آهن لیپوزوفر (Liposofer)",
-      "status": "candidate-source-found",
-      "localPath": null,
-      "candidateSource": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
-      "notes": "Primary manufacturer source (BSK) confirms Liposofer oral drops, 30 mL, liposomal iron 7 mg/mL. Manufacturer page contains product imagery, but explicit redistribution permission and exact clean asset file are not established; no local image approved.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_iron_liposofer_forte",
-      "name": "قطره آهن لیپوزوفر فورت (Liposofer Fort — بنیان سلامت کسری)",
-      "status": "approved",
-      "localPath": "/assets/images/products/liposofer-forte.webp",
-      "candidateSource": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/",
-      "notes": "BSK clean manufacturer packshot (zero watermark); box reads Liposofer Fort 14 mg/mL (30 mL).",
-      "approvedSha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
-      "expectedImportSha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
-      "photoApproval": {
-        "date": "2026-12-10",
-        "basis": "Owner-attested clean packaging photograph verified free of retail watermarks",
-        "scope": "Packaging identification photo for Liposofer Fort 14 mg/mL only; not clinical dose authorization"
-      }
-    },
-    {
-      "id": "var_iron_ferrofort",
-      "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
-      "status": "rejected-watermark-quarantined",
-      "localPath": "/assets/images/products/ferro-fort-children.webp",
-      "candidateSource": null,
-      "notes": "Archived file quarantined due to BABYDAROO.COM retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image.",
-      "approvedSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
-      "expectedImportSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
-      "photoApproval": {
-        "date": "2026-12-01",
-        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
-        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
-      },
-      "watermarkAudit": {
-        "status": "retail-watermark-flagged",
-        "detectedWatermark": "BABYDAROO.COM",
-        "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
-      },
-      "productionDisplayAllowed": false,
-      "photoApproved": false
-    },
-    {
-      "id": "var_iron_pediabest",
-      "name": "قطره آهن پدیابست (PediaBest Iron)",
-      "status": "rejected-watermark-quarantined",
-      "localPath": "/assets/images/products/pediabest-iron.webp",
-      "candidateSource": null,
-      "notes": "Archived file quarantined due to DARUTAMIN retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image.",
-      "approvedSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
-      "expectedImportSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
-      "photoApproval": {
-        "date": "2026-12-01",
-        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
-        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
-      },
-      "watermarkAudit": {
-        "status": "retail-watermark-flagged",
-        "detectedWatermark": "DARUTAMIN",
-        "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
-      },
-      "productionDisplayAllowed": false,
-      "photoApproved": false
-    },
-    {
-      "id": "var_iron_feroglobin",
-      "name": "شربت آهن فروگلوبین (Feroglobin — ویتابیوتیکس)",
-      "status": "candidate-source-found",
-      "localPath": null,
-      "candidateSource": "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/",
       "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
       "approvedSha256": null
     },
     {
-      "id": "var_iron_irofix_syrup",
-      "name": "شربت آهن آیروفیکس (Irofix Syrup — ۱۵۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/irofix-syrup-150.webp",
-      "candidateSource": "https://medicib.com/product/2645/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
-      "notes": "Clean watermark-free Phoenix Irofix Syrup 150 mL packshot verified on Web and Android.",
-      "approvedSha256": "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19",
-      "expectedImportSha256": "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19",
-      "photoApproval": {
-        "date": "2026-12-10",
-        "basis": "Owner-attested clean packaging photograph verified free of retail watermarks",
-        "scope": "Packaging photo only; parents confirm batch strength on carton"
-      }
-    },
-    {
-      "id": "var_iron_vitaglobin_tonic",
-      "name": "تونیک مایع ویتاگلوبین ویتان (Vitaglobin Liquid Tonic — ۲۰۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vitaglobin-tonic-200.webp",
-      "candidateSource": "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/",
-      "notes": "Clean watermark-free Vitane Vitaglobin Liquid Tonic 200 mL packshot verified on Web and Android.",
-      "approvedSha256": "49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740",
-      "expectedImportSha256": "49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740",
-      "photoApproval": {
-        "date": "2026-12-10",
-        "basis": "Owner-attested clean packaging photograph verified free of retail watermarks",
-        "scope": "Packaging photo only; confirm quantitative formula on carton"
-      }
-    },
-    {
-      "id": "var_iron_vivakids_ferosis",
-      "name": "شربت آهن لیپوزومال فروسیس ویواکیدز (VivaKids Ferosis Liquid — ۲۰۰ میلی‌لیتر)",
-      "status": "source-required",
+      "id": "hyg_seagull_toothpaste",
+      "name": "ژل دندان نوزاد و خمیردندان بیبی فرست / سی‌گل (Baby First)",
+      "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_iron_lipiferr_forte",
-      "name": "قطره آهن لیپوزومال لیپیفر فورت (Lipiferr Forte — رازی ۳۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_iron_lipoferrous",
-      "name": "قطره آهن لیپوفروس (LipoFerrous Drops — ۳۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_iron_felip_fort",
-      "name": "مکمل آهن فلیپ فورت کودک های‌هلث (HiHealth Felip Fort)",
-      "status": "approved",
-      "localPath": "/assets/images/products/hihealth-felip-fort-children.webp",
-      "candidateSource": "owner-submitted clean packshot (hihealth-felip-fort-children.webp)",
-      "notes": "Clean watermark-free HiHealth Felip Fort packshot verified on Web and Android.",
-      "approvedSha256": "2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae"
-    },
-    {
-      "id": "var_iron_adzofer",
-      "name": "قطره آدزوفر ب‌اس‌کا (BSK Adzofer A+D+Zinc+Iron — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/bsk-adzofer-drops-30.webp",
-      "candidateSource": "owner-submitted clean packshot (bsk-adzofer-drops-30.webp)",
-      "notes": "Clean watermark-free BSK Adzofer Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2"
-    },
-    {
-      "id": "var_iron_liposofer_multi",
-      "name": "قطره مولتی‌ویتامین و آهن لیپوزوفر مولتی (BSK Liposofer Multi — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/bsk-liposofer-multi-drops-30.webp",
-      "candidateSource": "owner-submitted clean packshot (bsk-liposofer-multi-drops-30.webp)",
-      "notes": "Clean watermark-free BSK Liposofer Multi Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495"
-    },
-    {
-      "id": "var_multi_pediabest_drops",
-      "name": "قطره مولتی‌ویتامین پدیابست (PediaBest Multivitamin)",
-      "status": "candidate-source-found",
-      "localPath": null,
-      "candidateSource": "https://www.pediabest.com/multivitamin-drop/",
-      "notes": "Primary brand source confirms PediaBest Multivitamin Drops, 30 mL, and stated age range. Use for exact product identity only; image redistribution permission and a verified local asset are not established.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_multi_adzir",
-      "name": "قطره آدزیر (Adzir — ویتان)",
-      "status": "candidate-source-found",
-      "localPath": null,
-      "candidateSource": "https://www.vitanepharma.com/products/adzir-drops/",
-      "notes": "Primary manufacturer source confirms Adzir oral drops and 30 mL pack size. Use for exact product identity only; image redistribution permission and a verified local asset are not established.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_multi_sanostol",
-      "name": "شربت مولتی‌ویتامین سانستول (Sanostol)",
-      "status": "candidate-source-found",
-      "localPath": null,
-      "candidateSource": "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C%E2%80%8C%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF/",
       "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
       "approvedSha256": null
-    },
-    {
-      "id": "var_multi_mim_zinc",
-      "name": "شربت میم اورنج (Mim Orange — دکتر مایر ۲۰۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/mimorange-liquid-200.webp",
-      "candidateSource": "owner-submitted clean packshot (mimorange-liquid-200.webp)",
-      "notes": "Clean watermark-free MIM Orange Liquid 200 mL packshot verified on Web and Android.",
-      "approvedSha256": "5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c"
-    },
-    {
-      "id": "var_multi_vivakids_drops",
-      "name": "قطره مولتی‌ویتامین ویواکیدز (VivaKids Multivitamin Drops — ۳۰ mL)",
-      "status": "approved",
-      "localPath": "/assets/images/products/vivakids-multivitamin-drops-30.webp",
-      "candidateSource": "owner-submitted clean packshot (vivakids-multivitamin-drops-30.webp)",
-      "notes": "Watermark-free front packshot verified; 30 mL pediatric drops.",
-      "approvedSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070"
-    },
-    {
-      "id": "var_multi_fefol_kids_immunity",
-      "name": "شربت ففول کیدز + ایمنی توت‌فرنگی (Fefol Kids + Immunity — ۱۲۰ mL)",
-      "status": "approved",
-      "localPath": "/assets/images/products/fefol-kids-immunity-120.webp",
-      "candidateSource": "owner-submitted clean packshot (fefol-kids-immunity-120.webp)",
-      "notes": "Watermark-free front packshot verified; 120 mL strawberry syrup.",
-      "approvedSha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c"
-    },
-    {
-      "id": "var_zinc_sulfate_syrup",
-      "name": "شربت زینک سولفات ۵ میلی‌گرم/۵ میلی‌لیتر رازک (Razak Zinc 5 mg/5 mL — ۱۲۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/razak-zinc-sulfate-5mg-120.webp",
-      "candidateSource": "owner-submitted clean packshot (razak-zinc-sulfate-5mg-120.webp)",
-      "notes": "Clean watermark-free Razak Zinc Sulfate 5mg/5mL 120 mL packshot verified on Web and Android.",
-      "approvedSha256": "40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0"
-    },
-    {
-      "id": "var_multi_sanostol_plus_zinc",
-      "name": "شربت مولتی سانستول پلاس زینک (Multi-Sanostol Plus Zinc)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_multi_vivakids_liquid",
-      "name": "شربت مولتی‌ویتامین ویواکیدز (VivaKids Multivitamin Liquid — ۲۰۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_multi_vitokid_drops",
-      "name": "قطره مولتی‌ویتامین ویتوکید (VitoKid Multivitamin Drops — ۱۵ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_multi_eurhovital_kinder",
-      "name": "شربت مولتی‌ویتامین کیندر یوروویتال (EuRho Vital Kinder Multivitamin — ۲۰۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_multi_eurhovital_babyjuice",
-      "name": "قطره مولتی‌ویتامین بیبی‌جویس یوروویتال (EuRho Vital BabyJuice — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/eurhovital-babyjuice-drops-30.webp",
-      "candidateSource": "owner-submitted clean packshot (eurhovital-babyjuice-drops-30.webp)",
-      "notes": "Clean watermark-free EuRho Vital BabyJuice Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db"
-    },
-    {
-      "id": "var_zinc_razak_10mg_syrup",
-      "name": "شربت زینک سولفات ۱۰ میلی‌گرم/۵ میلی‌لیتر رازک (Razak Zinc 10 mg/5 mL — ۱۲۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_zinc_alborz_5mg_syrup",
-      "name": "شربت زینک سولفات ۵ میلی‌گرم/۵ میلی‌لیتر البرز دارو (Alborz Zinc 5 mg/5 mL — ۱۲۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_zinc_neozinc_syrup",
-      "name": "شربت نئوزینک الحاوی (NeoZinc Zinc Gluconate — ۱۲۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_zinc_liqozinc_syrup",
-      "name": "شربت لایکوزینک (Liqozinc Zinc Supplement — ۲۵۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_zinc_vivakids_plus",
-      "name": "شربت زینک پلاس ویواکیدز (VivaKids Zinc Plus Liquid — ۲۰۰ میلی‌لیتر)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_zinc_sandrous_syrup",
-      "name": "شربت مولتی‌ویتامین زینک پلاس کلسیم و آهن سندروس (Sandrous Plus Zinc — شکلاتی)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Awaiting clean watermark-free local WebP packshot.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_multi_pediabest_syrup",
-      "name": "شربت مولتی‌ویتامین پدیابست بالای ۲ سال (PediaBest Multivitamin Syrup — ۱۵۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/pediabest-multivitamin-syrup-150.webp",
-      "candidateSource": "owner-submitted clean packshot (pediabest-multivitamin-syrup-150.webp)",
-      "notes": "Clean watermark-free PediaBest Multivitamin Syrup 150 mL packshot verified on Web and Android.",
-      "approvedSha256": "30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa"
-    },
-    {
-      "id": "var_multi_dearbear_gummies",
-      "name": "پاستیل مولتی‌ویتامین کودکان دیر بر (Dear Bear Multivitamin — ۶۰ عدد)",
-      "status": "approved",
-      "localPath": "/assets/images/products/dearbear-multivitamin-gummies-60.webp",
-      "candidateSource": "owner-submitted clean packshot (dearbear-multivitamin-gummies-60.webp)",
-      "notes": "Clean watermark-free Dear Bear Multivitamin Gummies packshot verified on Web and Android.",
-      "approvedSha256": "393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7"
-    },
-    {
-      "id": "var_zinc_quatrekids_drops",
-      "name": "قطره کاترکیدز فولات + زینک + ویتامین C (QuatreKids — ۳۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/quatrekids-folate-zinc-c-drops-30.webp",
-      "candidateSource": "owner-submitted clean packshot (quatrekids-folate-zinc-c-drops-30.webp)",
-      "notes": "Clean watermark-free QuatreKids Folate+Zinc+Vitamin C Drops 30 mL packshot verified on Web and Android.",
-      "approvedSha256": "310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1"
     },
     {
       "id": "var_calc_coral_citrate",
@@ -503,76 +147,297 @@
       "approvedSha256": "2ca2e7acc1394eac337042f41b79e815e2823ddfbe69b7722b06b3d51eda0018"
     },
     {
-      "id": "var_prob_pedilact",
-      "name": "قطره پروبیوتیک پدی‌لاکت (PediLact — زیست‌تخمیر)",
-      "status": "requires-exact-variant",
-      "localPath": null,
-      "candidateSource": "https://ebneyamin.ir/Store/pedilact-3-plus-zist-takhmir-15ml/",
-      "notes": "Retail listing identifies a PediLact 3 Plus 15 mL oral-drop SKU with three probiotic strains and FOS. Confirm whether the intended catalog item is this 3 Plus variant or the earlier generic PediLact listing before matching a packshot. Identity evidence only; no verified clean local image or redistribution permission.",
-      "approvedSha256": null
+      "id": "var_iron_adzofer",
+      "name": "قطره آدزوفر ب‌اس‌کا (BSK Adzofer A+D+Zinc+Iron — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/bsk-adzofer-drops-30.webp",
+      "candidateSource": "owner-submitted clean packshot (bsk-adzofer-drops-30.webp)",
+      "notes": "Clean watermark-free BSK Adzofer Drops 30 mL packshot verified on Web and Android.",
+      "approvedSha256": "2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2"
     },
     {
-      "id": "var_prob_prokid_drop",
-      "name": "قطره پروبیوتیک پروکید (ProKid Drop)",
+      "id": "var_iron_felip_fort",
+      "name": "مکمل آهن فلیپ فورت کودک های‌هلث (HiHealth Felip Fort)",
+      "status": "approved",
+      "localPath": "/assets/images/products/hihealth-felip-fort-children.webp",
+      "candidateSource": "owner-submitted clean packshot (hihealth-felip-fort-children.webp)",
+      "notes": "Clean watermark-free HiHealth Felip Fort packshot verified on Web and Android.",
+      "approvedSha256": "2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae"
+    },
+    {
+      "id": "var_iron_feroglobin",
+      "name": "شربت آهن فروگلوبین (Feroglobin — ویتابیوتیکس)",
       "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/",
+      "candidateSource": "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/",
       "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
       "approvedSha256": null
     },
     {
-      "id": "var_prob_biokid",
-      "name": "ساشه پروبیوتیک بایوکید (BioKid — تک‌ژن زیست)",
+      "id": "var_iron_ferrofort",
+      "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
+      "status": "rejected-watermark-quarantined",
+      "localPath": "/assets/images/products/ferro-fort-children.webp",
+      "candidateSource": null,
+      "notes": "Archived file quarantined due to BABYDAROO.COM retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image.",
+      "approvedSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "expectedImportSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "photoApproval": {
+        "date": "2026-12-01",
+        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
+        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
+      },
+      "watermarkAudit": {
+        "status": "retail-watermark-flagged",
+        "detectedWatermark": "BABYDAROO.COM",
+        "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
+      },
+      "productionDisplayAllowed": false,
+      "photoApproved": false
+    },
+    {
+      "id": "var_iron_irofix_syrup",
+      "name": "شربت آهن آیروفیکس (Irofix Syrup — ۱۵۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/irofix-syrup-150.webp",
+      "candidateSource": "https://medicib.com/product/2645/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
+      "notes": "Clean watermark-free Phoenix Irofix Syrup 150 mL packshot verified on Web and Android.",
+      "approvedSha256": "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19",
+      "expectedImportSha256": "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19",
+      "photoApproval": {
+        "date": "2026-12-10",
+        "basis": "Owner-attested clean packaging photograph verified free of retail watermarks",
+        "scope": "Packaging photo only; parents confirm batch strength on carton"
+      }
+    },
+    {
+      "id": "var_iron_lipiferr_forte",
+      "name": "قطره آهن لیپوزومال لیپیفر فورت (Lipiferr Forte — رازی ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/lipiferr-forte-razi-30.webp",
+      "candidateSource": "Owner-submitted clean Lipiferr Forte Razi 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548"
+    },
+    {
+      "id": "var_iron_lipoferrous",
+      "name": "قطره آهن لیپوفروس (LipoFerrous Drops — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/lipoferrous-drops-30.webp",
+      "candidateSource": "Owner-submitted clean LipoFerrous Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "7102fa5577504741b7479ae819beed05013e0339966f2283afdf633f4865bdde"
+    },
+    {
+      "id": "var_iron_liposofer",
+      "name": "قطره آهن لیپوزوفر (Liposofer)",
       "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": "https://digitandorost.com/product/%D8%B3%D8%A7%D8%B4%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%DA%A9%DB%8C%D8%AF-%D8%AA%DA%A9-%DA%98%D9%86/",
+      "candidateSource": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
+      "notes": "Primary manufacturer source (BSK) confirms Liposofer oral drops, 30 mL, liposomal iron 7 mg/mL. Manufacturer page contains product imagery, but explicit redistribution permission and exact clean asset file are not established; no local image approved.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_iron_liposofer_forte",
+      "name": "قطره آهن لیپوزوفر فورت (Liposofer Fort — بنیان سلامت کسری)",
+      "status": "approved",
+      "localPath": "/assets/images/products/liposofer-forte.webp",
+      "candidateSource": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/",
+      "notes": "BSK clean manufacturer packshot (zero watermark); box reads Liposofer Fort 14 mg/mL (30 mL).",
+      "approvedSha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
+      "expectedImportSha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
+      "photoApproval": {
+        "date": "2026-12-10",
+        "basis": "Owner-attested clean packaging photograph verified free of retail watermarks",
+        "scope": "Packaging identification photo for Liposofer Fort 14 mg/mL only; not clinical dose authorization"
+      }
+    },
+    {
+      "id": "var_iron_liposofer_multi",
+      "name": "قطره مولتی‌ویتامین و آهن لیپوزوفر مولتی (BSK Liposofer Multi — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/bsk-liposofer-multi-drops-30.webp",
+      "candidateSource": "owner-submitted clean packshot (bsk-liposofer-multi-drops-30.webp)",
+      "notes": "Clean watermark-free BSK Liposofer Multi Drops 30 mL packshot verified on Web and Android.",
+      "approvedSha256": "256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495"
+    },
+    {
+      "id": "var_iron_pediabest",
+      "name": "قطره آهن پدیابست (PediaBest Iron)",
+      "status": "rejected-watermark-quarantined",
+      "localPath": "/assets/images/products/pediabest-iron.webp",
+      "candidateSource": null,
+      "notes": "Archived file quarantined due to DARUTAMIN retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image.",
+      "approvedSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
+      "expectedImportSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
+      "photoApproval": {
+        "date": "2026-12-01",
+        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
+        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
+      },
+      "watermarkAudit": {
+        "status": "retail-watermark-flagged",
+        "detectedWatermark": "DARUTAMIN",
+        "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
+      },
+      "productionDisplayAllowed": false,
+      "photoApproved": false
+    },
+    {
+      "id": "var_iron_sideral",
+      "name": "قطره آهن سیدرال گوچه (SiderAL Gocce)",
+      "status": "approved",
+      "localPath": "/assets/images/products/sideral-gocce.webp",
+      "candidateSource": null,
+      "notes": "User-supplied original packaging prepared as lossless WebP; Git blob verified against prepared file.",
+      "approvedSha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
+      "expectedImportSha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
+      "photoApproval": {
+        "date": "2026-12-01",
+        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
+        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
+      }
+    },
+    {
+      "id": "var_iron_vitaglobin_tonic",
+      "name": "تونیک مایع ویتاگلوبین ویتان (Vitaglobin Liquid Tonic — ۲۰۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/vitaglobin-tonic-200.webp",
+      "candidateSource": "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/",
+      "notes": "Clean watermark-free Vitane Vitaglobin Liquid Tonic 200 mL packshot verified on Web and Android.",
+      "approvedSha256": "49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740",
+      "expectedImportSha256": "49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740",
+      "photoApproval": {
+        "date": "2026-12-10",
+        "basis": "Owner-attested clean packaging photograph verified free of retail watermarks",
+        "scope": "Packaging photo only; confirm quantitative formula on carton"
+      }
+    },
+    {
+      "id": "var_iron_vivakids_ferosis",
+      "name": "شربت آهن لیپوزومال فروسیس ویواکیدز (VivaKids Ferosis Liquid — ۲۰۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/vivakids-ferosis-liquid-200.webp",
+      "candidateSource": "Owner-submitted clean VivaKids Ferosis Liquid 200 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec"
+    },
+    {
+      "id": "var_multi_adzir",
+      "name": "قطره آدزیر (Adzir — ویتان)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://www.vitanepharma.com/products/adzir-drops/",
+      "notes": "Primary manufacturer source confirms Adzir oral drops and 30 mL pack size. Use for exact product identity only; image redistribution permission and a verified local asset are not established.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_multi_dearbear_gummies",
+      "name": "پاستیل مولتی‌ویتامین کودکان دیر بر (Dear Bear Multivitamin — ۶۰ عدد)",
+      "status": "approved",
+      "localPath": "/assets/images/products/dearbear-multivitamin-gummies-60.webp",
+      "candidateSource": "owner-submitted clean packshot (dearbear-multivitamin-gummies-60.webp)",
+      "notes": "Clean watermark-free Dear Bear Multivitamin Gummies packshot verified on Web and Android.",
+      "approvedSha256": "393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7"
+    },
+    {
+      "id": "var_multi_eurhovital_babyjuice",
+      "name": "قطره مولتی‌ویتامین بیبی‌جویس یوروویتال (EuRho Vital BabyJuice — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/eurhovital-babyjuice-drops-30.webp",
+      "candidateSource": "owner-submitted clean packshot (eurhovital-babyjuice-drops-30.webp)",
+      "notes": "Clean watermark-free EuRho Vital BabyJuice Drops 30 mL packshot verified on Web and Android.",
+      "approvedSha256": "41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db"
+    },
+    {
+      "id": "var_multi_eurhovital_kinder",
+      "name": "شربت مولتی‌ویتامین کیندر یوروویتال (EuRho Vital Kinder Multivitamin — ۲۰۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/eurhovital-kinder-multivitamin-200.webp",
+      "candidateSource": "Owner-submitted clean EuRho Vital Kinder Multivitamin 200 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "7881b1cec66c488781992a6256b54de37f0aa14aae247f6acb9bcd74cafe4628"
+    },
+    {
+      "id": "var_multi_fefol_kids_immunity",
+      "name": "شربت ففول کیدز + ایمنی توت‌فرنگی (Fefol Kids + Immunity — ۱۲۰ mL)",
+      "status": "approved",
+      "localPath": "/assets/images/products/fefol-kids-immunity-120.webp",
+      "candidateSource": "owner-submitted clean packshot (fefol-kids-immunity-120.webp)",
+      "notes": "Watermark-free front packshot verified; 120 mL strawberry syrup.",
+      "approvedSha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c"
+    },
+    {
+      "id": "var_multi_mim_zinc",
+      "name": "شربت میم اورنج (Mim Orange — دکتر مایر ۲۰۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/mimorange-liquid-200.webp",
+      "candidateSource": "owner-submitted clean packshot (mimorange-liquid-200.webp)",
+      "notes": "Clean watermark-free MIM Orange Liquid 200 mL packshot verified on Web and Android.",
+      "approvedSha256": "5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c"
+    },
+    {
+      "id": "var_multi_pediabest_drops",
+      "name": "قطره مولتی‌ویتامین پدیابست (PediaBest Multivitamin)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://www.pediabest.com/multivitamin-drop/",
+      "notes": "Primary brand source confirms PediaBest Multivitamin Drops, 30 mL, and stated age range. Use for exact product identity only; image redistribution permission and a verified local asset are not established.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_multi_pediabest_syrup",
+      "name": "شربت مولتی‌ویتامین پدیابست بالای ۲ سال (PediaBest Multivitamin Syrup — ۱۵۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/pediabest-multivitamin-syrup-150.webp",
+      "candidateSource": "owner-submitted clean packshot (pediabest-multivitamin-syrup-150.webp)",
+      "notes": "Clean watermark-free PediaBest Multivitamin Syrup 150 mL packshot verified on Web and Android.",
+      "approvedSha256": "30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa"
+    },
+    {
+      "id": "var_multi_sanostol",
+      "name": "شربت مولتی‌ویتامین سانستول (Sanostol)",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "https://rx1.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C%E2%80%8C%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF/",
       "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
       "approvedSha256": null
     },
     {
-      "id": "var_prob_prokid_kidilact_sachet",
-      "name": "ساشه سین‌بیوتیک کیدی‌لاکت (KidiLact — زیست‌تخمیر)",
-      "status": "candidate-source-found",
-      "localPath": null,
-      "candidateSource": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%DA%A9%DB%8C%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
-      "approvedSha256": null
+      "id": "var_multi_sanostol_plus_zinc",
+      "name": "شربت مولتی سانستول پلاس زینک (Multi-Sanostol Plus Zinc)",
+      "status": "approved",
+      "localPath": "/assets/images/products/sanostol-plus-zinc-syrup.webp",
+      "candidateSource": "Owner-submitted clean Multi-Sanostol Plus Zinc packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "f38188e7e05264f5e44a75438af2c2d836584c6fd99420cb6222bbbcb6b114a2"
     },
     {
-      "id": "var_prob_yomogi_caps",
-      "name": "کپسول پروبیوتیک یوموگی ۲۵۰ میلی‌گرم (Yomogi Saccharomyces boulardii — ۲۰ کپسول)",
+      "id": "var_multi_vitokid_drops",
+      "name": "قطره مولتی‌ویتامین ویتوکید (VitoKid Multivitamin Drops — ۱۵ میلی‌لیتر)",
       "status": "approved",
-      "localPath": "/assets/images/products/yomogi-250mg-20-caps.webp",
-      "candidateSource": "owner-submitted clean packshot (yomogi-250mg-20-caps.webp)",
-      "notes": "Clean watermark-free Yomogi 250mg 20 Capsules packshot verified on Web and Android.",
-      "approvedSha256": "31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296"
+      "localPath": "/assets/images/products/vitokid-multivitamin-drops-15.webp",
+      "candidateSource": "Owner-submitted clean VitoKid Multivitamin Drops 15 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "9207c7a8e43d37c957d7c58ed43d71dbad2c11bae8e10f2654b71d5ccbb6ff87"
     },
     {
-      "id": "var_prob_wellgut_eczema",
-      "name": "پروبیوتیک ول‌گات اگزما پرزیست (Prozist Wellgut Eczema — زیست‌تخمیر)",
+      "id": "var_multi_vivakids_drops",
+      "name": "قطره مولتی‌ویتامین ویواکیدز (VivaKids Multivitamin Drops — ۳۰ mL)",
       "status": "approved",
-      "localPath": "/assets/images/products/prozist-wellgut-eczema.webp",
-      "candidateSource": "owner-submitted clean packshot (prozist-wellgut-eczema.webp)",
-      "notes": "Clean watermark-free Prozist Wellgut Eczema packshot verified on Web and Android.",
-      "approvedSha256": "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66"
+      "localPath": "/assets/images/products/vivakids-multivitamin-drops-30.webp",
+      "candidateSource": "owner-submitted clean packshot (vivakids-multivitamin-drops-30.webp)",
+      "notes": "Watermark-free front packshot verified; 30 mL pediatric drops.",
+      "approvedSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070"
     },
     {
-      "id": "var_prob_wellgut_gg",
-      "name": "پروبیوتیک ول‌گات GG پرزیست (Prozist Wellgut Gum & Gut — زیست‌تخمیر)",
+      "id": "var_multi_vivakids_liquid",
+      "name": "شربت مولتی‌ویتامین ویواکیدز (VivaKids Multivitamin Liquid — ۲۰۰ میلی‌لیتر)",
       "status": "approved",
-      "localPath": "/assets/images/products/prozist-wellgut-gg.webp",
-      "candidateSource": "owner-submitted clean packshot (prozist-wellgut-gg.webp)",
-      "notes": "Clean watermark-free Prozist Wellgut GG packshot verified on Web and Android.",
-      "approvedSha256": "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d"
-    },
-    {
-      "id": "var_omega3_syrup",
-      "name": "شربت امگا-۳ و DHA کودک پدیابست (PediaBest Omega-3 +3y — ۱۵۰ میلی‌لیتر)",
-      "status": "approved",
-      "localPath": "/assets/images/products/pediabest-omega3-150.webp",
-      "candidateSource": "owner-submitted clean packshot (pediabest-omega3-150.webp)",
-      "notes": "Clean watermark-free PediaBest Omega-3 Syrup 150 mL packshot verified on Web and Android.",
-      "approvedSha256": "4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526"
+      "localPath": "/assets/images/products/vivakids-multivitamin-liquid-200.webp",
+      "candidateSource": "Owner-submitted clean VivaKids Multivitamin Liquid 200 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "72231eed3abe12068ad76330315ea5ee0f4dcbf37df7be3188a665a0e3e4a1f4"
     },
     {
       "id": "var_omega3_eurhovital_kids_zink",
@@ -593,71 +458,107 @@
       "approvedSha256": "4b72f3fd1ba52d3c11632ddee31d85f6e2072f2a6fe5900e041faaba238f902a"
     },
     {
-      "id": "hyg_irox_diaper",
-      "name": "کرم محافظ پای کودک ایروکس (Irox Diaper Cream)",
-      "status": "requires-exact-variant",
-      "localPath": null,
-      "candidateSource": "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/",
-      "notes": "Official Irox/Iran Avandfar catalog confirms multiple distinct child diaper-area creams (pink, green, yellow) plus a separate pre-protective cream. The current record does not identify which exact variant/pack is intended; keep image unapproved until SKU, pack size and label are reconciled. Official catalog is identity evidence only; no image reuse permission or clean local asset established.",
-      "approvedSha256": null
+      "id": "var_omega3_syrup",
+      "name": "شربت امگا-۳ و DHA کودک پدیابست (PediaBest Omega-3 +3y — ۱۵۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/pediabest-omega3-150.webp",
+      "candidateSource": "owner-submitted clean packshot (pediabest-omega3-150.webp)",
+      "notes": "Clean watermark-free PediaBest Omega-3 Syrup 150 mL packshot verified on Web and Android.",
+      "approvedSha256": "4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526"
     },
     {
-      "id": "hyg_ardene_diaper",
-      "name": "کرم محافظ پای کودک آردن بیبی (Ardene Baby)",
+      "id": "var_prob_biokid",
+      "name": "ساشه پروبیوتیک بایوکید (BioKid — تک‌ژن زیست)",
       "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": "https://www.davacenter.com/product/ardene-nappy-cream/",
+      "candidateSource": "https://digitandorost.com/product/%D8%B3%D8%A7%D8%B4%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%DA%A9%DB%8C%D8%AF-%D8%AA%DA%A9-%DA%98%D9%86/",
       "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
       "approvedSha256": null
     },
     {
-      "id": "hyg_hydroderm_diaper",
-      "name": "کرم سوختگی پای هیدرودرم بیبی (Hydroderm Baby)",
+      "id": "var_prob_pedilact",
+      "name": "قطره پروبیوتیک پدی‌لاکت (PediLact — زیست‌تخمیر)",
+      "status": "requires-exact-variant",
+      "localPath": null,
+      "candidateSource": "https://ebneyamin.ir/Store/pedilact-3-plus-zist-takhmir-15ml/",
+      "notes": "Retail listing identifies a PediLact 3 Plus 15 mL oral-drop SKU with three probiotic strains and FOS. Confirm whether the intended catalog item is this 3 Plus variant or the earlier generic PediLact listing before matching a packshot. Identity evidence only; no verified clean local image or redistribution permission.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_prob_prokid_drop",
+      "name": "قطره پروبیوتیک پروکید (ProKid Drop)",
       "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": "https://mer30daru.com/product/12807/hydroderm-baby-diaper-rash-cream/",
+      "candidateSource": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/",
       "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
       "approvedSha256": null
     },
     {
-      "id": "hyg_firooz_shampoo",
-      "name": "شامپو بچه فیروز (Firooz Baby Shampoo)",
-      "status": "requires-exact-variant",
-      "localPath": null,
-      "candidateSource": "https://www.davacenter.com/product/firooz-vitamin-shampoo-300ml/",
-      "notes": "Exact standard Firooz Baby Shampoo SKU is not yet resolved. Retail listings distinguish standard 200/300/500/750 mL packs and separate aloe-vera, lavender and wheat-protein variants; do not select one packshot for this generic record until the intended volume/formula is confirmed. Retail pages are identity leads only; no clean local asset or reuse permission established.",
-      "approvedSha256": null
-    },
-    {
-      "id": "hyg_hydroderm_wash",
-      "name": "شامپو سر و بدن هیدرودرم بیبی (Hydroderm Baby 2-in-1)",
+      "id": "var_prob_prokid_kidilact_sachet",
+      "name": "ساشه سین‌بیوتیک کیدی‌لاکت (KidiLact — زیست‌تخمیر)",
       "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": "https://www.ramin24.com/products/79320",
+      "candidateSource": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%DA%A9%DB%8C%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1/",
       "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
       "approvedSha256": null
     },
     {
-      "id": "hyg_babyfirst_wash",
-      "name": "شامپو سر و بدن ملایم بیبی فرست (Baby First — سی‌گل)",
-      "status": "candidate-source-found",
-      "localPath": null,
-      "candidateSource": "https://mer30daru.com/product/86668/seagull-new-born-foam-shampoo/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
-      "approvedSha256": null
+      "id": "var_prob_wellgut_eczema",
+      "name": "پروبیوتیک ول‌گات اگزما پرزیست (Prozist Wellgut Eczema — زیست‌تخمیر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/prozist-wellgut-eczema.webp",
+      "candidateSource": "owner-submitted clean packshot (prozist-wellgut-eczema.webp)",
+      "notes": "Clean watermark-free Prozist Wellgut Eczema packshot verified on Web and Android.",
+      "approvedSha256": "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66"
     },
     {
-      "id": "hyg_firooz_toothpaste",
-      "name": "خمیردندان ژله‌ای کودک فیروز (Firooz Kids Toothpaste)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Exact Firooz gel toothpaste SKU and fluoride strength not established; similar names from other brands are not substitutes.",
-      "approvedSha256": null
+      "id": "var_prob_wellgut_gg",
+      "name": "پروبیوتیک ول‌گات GG پرزیست (Prozist Wellgut Gum & Gut — زیست‌تخمیر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/prozist-wellgut-gg.webp",
+      "candidateSource": "owner-submitted clean packshot (prozist-wellgut-gg.webp)",
+      "notes": "Clean watermark-free Prozist Wellgut GG packshot verified on Web and Android.",
+      "approvedSha256": "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d"
     },
     {
-      "id": "hyg_seagull_toothpaste",
-      "name": "ژل دندان نوزاد و خمیردندان بیبی فرست / سی‌گل (Baby First)",
+      "id": "var_prob_yomogi_caps",
+      "name": "کپسول پروبیوتیک یوموگی ۲۵۰ میلی‌گرم (Yomogi Saccharomyces boulardii — ۲۰ کپسول)",
+      "status": "approved",
+      "localPath": "/assets/images/products/yomogi-250mg-20-caps.webp",
+      "candidateSource": "owner-submitted clean packshot (yomogi-250mg-20-caps.webp)",
+      "notes": "Clean watermark-free Yomogi 250mg 20 Capsules packshot verified on Web and Android.",
+      "approvedSha256": "31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296"
+    },
+    {
+      "id": "var_vit_ad_adokid",
+      "name": "قطره ویتامین آ+د آدوکید (Adokid A+D — الحاوی ۱۵ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/adokid-alhavi-ad-drops-15.webp",
+      "candidateSource": "Owner-submitted clean Adokid A+D Drops 15 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "9c5baa395a2c9f5bf7f24308d7a29c215b20cd89eefddc50ac22dc3241203304"
+    },
+    {
+      "id": "var_vit_ad_camvit",
+      "name": "قطره ویتامین آ+د کم‌ویت (Camvit A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/camvit-ad-drops-30.webp",
+      "candidateSource": "owner-submitted clean packshot (camvit-ad-drops-30.webp)",
+      "notes": "Clean watermark-free Camvit A+D Drops 30 mL original packaging WebP verified on Web and Android.",
+      "approvedSha256": "51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9"
+    },
+    {
+      "id": "var_vit_ad_dayonix",
+      "name": "قطره ویتامین آ+د کیدزسی دایونیکس (Dayonix Kidssi A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/dayonix-kidssi-ad-drops-30.webp",
+      "candidateSource": "Owner-submitted clean Dayonix Kidssi A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70"
+    },
+    {
+      "id": "var_vit_ad_drops",
+      "name": "قطره ویتامین A+D نوزادان (الحاوی / داروپخش / شهاب)",
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
@@ -665,8 +566,62 @@
       "approvedSha256": null
     },
     {
-      "id": "hyg_saline_drops",
-      "name": "قطره بینی کلرید سدیم ۰٫۹٪ استریل (داروپخش / سینادارو)",
+      "id": "var_vit_ad_eurhovital",
+      "name": "قطره ویتامین آ+د یوروویتال (EuRho Vital A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/eurhovital-ad-drops-30.webp",
+      "candidateSource": "owner-submitted clean packshot (eurhovital-ad-drops-30.webp)",
+      "notes": "Clean watermark-free EuRho Vital A+D Drops 30 mL packshot verified on Web and Android.",
+      "approvedSha256": "41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c"
+    },
+    {
+      "id": "var_vit_ad_hph",
+      "name": "قطره ویتامین آ+د اچ‌پی‌اچ (HPH Vitamin A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/hph-ad-drops-30.webp",
+      "candidateSource": "Owner-submitted clean HPH Vitamin A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5"
+    },
+    {
+      "id": "var_vit_ad_pediabest",
+      "name": "قطره ویتامین آ+د پدیابست (PediaBest A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/pediabest-ad-drops-30.webp",
+      "candidateSource": "Owner-submitted clean PediaBest A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "73b1f5d13ab09cf738af778aa187cb48ef613dad24a06e5628d09050e935b817"
+    },
+    {
+      "id": "var_vit_ad_vivakids",
+      "name": "قطره ویتامین آ+د ویواکیدز (VivaKids A+D Drops — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/vivakids-ad-drops-30.webp",
+      "candidateSource": "owner-submitted clean packshot (vivakids-ad-drops-30.webp)",
+      "notes": "Clean watermark-free VivaKids A+D Drops 30 mL original packaging WebP verified on Web and Android.",
+      "approvedSha256": "2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18"
+    },
+    {
+      "id": "var_vit_adc_vitane_kidsplus",
+      "name": "قطره کیدز پلاس A+D+C ویتان (Vitane Kids Plus — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/vitane-kids-plus-adc-30.webp",
+      "candidateSource": "owner-submitted clean packshot (vitane-kids-plus-adc-30.webp)",
+      "notes": "Clean watermark-free Vitane Kids Plus A+D+C Drops 30 mL packshot verified on Web and Android.",
+      "approvedSha256": "38cfc847908d5578848ea061857359269d979b124e8cb82d67f841f38fbd351f"
+    },
+    {
+      "id": "var_vit_d3_dearbear",
+      "name": "پاستیل ویتامین D3 دیر بر (Dear Bear Vitamin D3 — ۶۰ عدد)",
+      "status": "approved",
+      "localPath": "/assets/images/products/dearbear-vitd3-gummies-60.webp",
+      "candidateSource": "owner-submitted clean packshot (dearbear-vitd3-gummies-60.webp)",
+      "notes": "Clean watermark-free Dear Bear Vitamin D3 Gummies packshot verified on Web and Android.",
+      "approvedSha256": "2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b"
+    },
+    {
+      "id": "var_vit_d3_drops",
+      "name": "قطره ویتامین D3 خالص کودک (پدیابست / ویتان / دانا)",
       "status": "requires-exact-variant",
       "localPath": null,
       "candidateSource": null,
@@ -674,31 +629,76 @@
       "approvedSha256": null
     },
     {
-      "id": "hyg_saline_spray",
-      "name": "اسپری بینی ایزوتونیک کودک (رینوسالتین / نوزالین / سپتومار)",
-      "status": "requires-exact-variant",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
-      "approvedSha256": null
+      "id": "var_zinc_alborz_5mg_syrup",
+      "name": "شربت زینک سولفات ۵ میلی‌گرم/۵ میلی‌لیتر البرز دارو (Alborz Zinc 5 mg/5 mL — ۱۲۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/alborz-zinc-sulfate-5mg-120.webp",
+      "candidateSource": "Owner-submitted clean Alborz Darou Zinc Sulfate 5mg/5mL 120 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "c6b1d1949af48f63a3bd1181e62cfca83e0ca7967cabb2c44e01187098a488ad"
     },
     {
-      "id": "hyg_firooz_bottle_wash",
-      "name": "مایع شست‌وشوی شیشه‌شیر و پستانک فیروز (Firooz Bottle Wash)",
-      "status": "source-required",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Do not assign disinfectant packaging or instructions to this record.",
-      "approvedSha256": null
+      "id": "var_zinc_liqozinc_syrup",
+      "name": "شربت لایکوزینک (Liqozinc Zinc Supplement — ۲۵۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/liqozinc-syrup-250.webp",
+      "candidateSource": "Owner-submitted clean Liqozinc Syrup 250 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "a9ce68580abd0dafb7a5754468c7d332407a41dbcdf52493b5223c5f3531ccf1"
     },
     {
-      "id": "hyg_babyfirst_bottle_wash",
-      "name": "مایع شیشه‌شوی و شوینده دست ملایم بیبی فرست (Baby First)",
-      "status": "requires-exact-variant",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
-      "approvedSha256": null
+      "id": "var_zinc_neozinc_syrup",
+      "name": "شربت نئوزینک الحاوی (NeoZinc Zinc Gluconate — ۱۲۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/neozinc-alhavi-syrup-120.webp",
+      "candidateSource": "Owner-submitted clean NeoZinc Alhavi Syrup 120 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "4d66c903e5fda78a7a6341309020c93011c0b8d8091e17a1bffccd1101fefa43"
+    },
+    {
+      "id": "var_zinc_quatrekids_drops",
+      "name": "قطره کاترکیدز فولات + زینک + ویتامین C (QuatreKids — ۳۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/quatrekids-folate-zinc-c-drops-30.webp",
+      "candidateSource": "owner-submitted clean packshot (quatrekids-folate-zinc-c-drops-30.webp)",
+      "notes": "Clean watermark-free QuatreKids Folate+Zinc+Vitamin C Drops 30 mL packshot verified on Web and Android.",
+      "approvedSha256": "310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1"
+    },
+    {
+      "id": "var_zinc_razak_10mg_syrup",
+      "name": "شربت زینک سولفات ۱۰ میلی‌گرم/۵ میلی‌لیتر رازک (Razak Zinc 10 mg/5 mL — ۱۲۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/razak-zinc-sulfate-10mg-120.webp",
+      "candidateSource": "Owner-submitted clean Razak Zinc Sulfate 10mg/5mL 120 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "49b9f00a953747974ece100e07d96520c51b2ed8bf42e72dbb1daf62bb2bf1f6"
+    },
+    {
+      "id": "var_zinc_sandrous_syrup",
+      "name": "شربت مولتی‌ویتامین زینک پلاس کلسیم و آهن سندروس (Sandrous Plus Zinc — شکلاتی)",
+      "status": "approved",
+      "localPath": "/assets/images/products/sandrous-plus-zinc-chocolate.webp",
+      "candidateSource": "Owner-submitted clean Sandrous Plus Zinc Chocolate packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "cd12f845dec0f0ce4d3920f7b2d3a850d7b9321d07fbac1a38bdf64c2a721f0f"
+    },
+    {
+      "id": "var_zinc_sulfate_syrup",
+      "name": "شربت زینک سولفات ۵ میلی‌گرم/۵ میلی‌لیتر رازک (Razak Zinc 5 mg/5 mL — ۱۲۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/razak-zinc-sulfate-5mg-120.webp",
+      "candidateSource": "owner-submitted clean packshot (razak-zinc-sulfate-5mg-120.webp)",
+      "notes": "Clean watermark-free Razak Zinc Sulfate 5mg/5mL 120 mL packshot verified on Web and Android.",
+      "approvedSha256": "40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0"
+    },
+    {
+      "id": "var_zinc_vivakids_plus",
+      "name": "شربت زینک پلاس ویواکیدز (VivaKids Zinc Plus Liquid — ۲۰۰ میلی‌لیتر)",
+      "status": "approved",
+      "localPath": "/assets/images/products/vivakids-zinc-plus-liquid-200.webp",
+      "candidateSource": "Owner-submitted clean VivaKids Zinc Plus Liquid 200 mL packshot (synced Web + Android, 2026-12-10)",
+      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim.",
+      "approvedSha256": "1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376"
     }
   ]
 }
