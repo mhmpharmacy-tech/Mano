@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "mode": "exact_source_candidates_not_approval",
+  "baseCommit": "10da9fc89c924811e66ef9e5d82245ef76f1b919",
+  "priorIrcAttempt": {
+    "run": 47684582614,
+    "artifact": 16002043046,
+    "attempted": 6,
+    "acquired": 0,
+    "reason": "timeout for all six attachment requests"
+  },
+  "rows": [
+    {
+      "productKey": "hyg_sivand_cz_cream",
+      "scope": "Sivand C-Z cream, 10% zinc oxide, 30 mL",
+      "identityCheck": "Not liquid syndet or lotion; confirm 30 mL on carton; some retailers report grams. Source page title mentions SPF20; front label C-Z cream 10% zinc oxide 30 mL visible; reconcile page title against exact package before approval.",
+      "pages": [
+        "https://www.davacenter.com/product/sivand-c-z-cream-30ml/",
+        "https://ebneyamin.ir/Store/sivand-calendula-cream-30ml/",
+        "https://sabads.com/product/sivand-calendula-cream/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front C-Z, zinc oxide 10%, 30 mL; page title now matches."
+    },
+    {
+      "productKey": "hyg_sivand_syndet",
+      "scope": "Sivand Baby Liquid Syndet, 150 mL, zinc oxide 3%",
+      "identityCheck": "Not C-Z cream or lotion; confirm exact front label and 150 mL.",
+      "pages": [
+        "https://ebneyamin.ir/Store/sivand-baby-liquid-syndet-for-face-and-body-150ml/",
+        "https://www.davacenter.com/product/sivand-baby-liquid-150ml/",
+        "https://www.ramin24.com/products/86349"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front Baby Liquid Syndet, 150 mL; zinc 3% not confirmed by front label."
+    },
+    {
+      "productKey": "hyg_irox_vaseline_zinc",
+      "scope": "Irox Enriched Vaseline, 20% zinc oxide, 80 g",
+      "identityCheck": "Not Atopix or 10% diaper cream. Verify cream/ointment terminology against manufacturer.",
+      "pages": [
+        "https://ebneyamin.ir/Store/وازلین-ویتامینه-20-حاوی-زینک-اکساید-80گرم/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front 20% zinc oxide, 80 g."
+    },
+    {
+      "productKey": "hyg_irox_atopix",
+      "scope": "Irox Atopix Eucerin, 3% urea, 75 g",
+      "identityCheck": "Not zinc vaseline. Manufacturer confirms 75 g; do not infer mL. 75 g not visible in front view.",
+      "pages": [
+        "https://iroxcare.com/product/کرم-آتوپیکس-اوسرین-3-درصد-اوره-ایروکس/",
+        "https://www.davacenter.com/product/irox-atopix-cream-urea-75g/",
+        "https://ebneyamin.ir/Store/atopix-eucerine-ure-3/"
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "bytesAcquired": true,
+      "reviewStatus": "packshot_candidate_original_verified",
+      "latestVisualNote": "Front 3% urea and Eucerin; 75 g from source page."
+    }
+  ],
+  "completedAcquisition": {
+    "artifactId": 16005440364,
+    "runId": 47690603338,
+    "sourceArtifactSha256": "7447f3d8d7641fff4e6a05614e2f306b5760e84f844db642895598c09262af93",
+    "reviewArchive": "MANO-sivand-irox-four-review.zip",
+    "reviewArchiveSha256": "12606e30b59ef9c1dc667b6dcb1c1c00050eb76e4bddb1ac64002ac0115e6dca",
+    "validated": 4,
+    "imageBytes": 163128,
+    "entries": [
+      {
+        "productKey": "hyg_sivand_cz_cream",
+        "originalSha256": "ed07ddaa9928f4be710b54d583abefcdea6fb2ea73727e511dd5a193e6b6a6e0",
+        "reviewWebpSha256": "901d69b2a522d8ffe430e5b03fbaed66181afdf83be9ee41e74d0b19b6a6fcd4",
+        "note": "Front C-Z, zinc oxide 10%, 30 mL; page title now matches.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "hyg_sivand_syndet",
+        "originalSha256": "a1bd32103f103865008c354f99a0cdc3e5125b9dc805e94f96ca1125c9578d7e",
+        "reviewWebpSha256": "c2dc2b7eafa58fe3bd33455559c478d1a56dba310480be80d9973a60a4fb9d7b",
+        "note": "Front Baby Liquid Syndet, 150 mL; zinc 3% not confirmed by front label.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "hyg_irox_vaseline_zinc",
+        "originalSha256": "7951dd7ec75dd11fd07d4178f8cb8c3e52ec38431bac479466b03e309dfebacc",
+        "reviewWebpSha256": "106d54d120a915230ee02941f531fdd4143b0fa2a4d16b7a14a9786aee439803",
+        "note": "Front 20% zinc oxide, 80 g.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "hyg_irox_atopix",
+        "originalSha256": "2bfc7fcc3f87802bb2bfba99d38f2be69b550f4d05f7847acac5beb55b1f0330",
+        "reviewWebpSha256": "55906ed8b0252ae77078ccd5c14c7060719406250b58c37df825d1f11b1e0f11",
+        "note": "Front 3% urea and Eucerin; 75 g from source page.",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "missing": []
+  },
+  "previousAcquisition": {
+    "artifactId": 16004149827,
+    "runId": 47689523748,
+    "archiveSha256": "f56397af80e466f9012e794a87827faf8f36994ba1af587644d28f40c1361326",
+    "reviewArchive": "MANO-sivand-irox-three-review.zip",
+    "entries": [
+      {
+        "productKey": "hyg_sivand_cz_cream",
+        "originalSha256": "a178cd86e949c9cfcf3a5fde56eb47b1f51edbc90df684aae2861d3d9feeee20",
+        "reviewWebpSha256": "46d748d17695e7dc6970e257d98d43fd740cc4e833bea0937fbcfbd662737b57",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "hyg_irox_vaseline_zinc",
+        "originalSha256": "7951dd7ec75dd11fd07d4178f8cb8c3e52ec38431bac479466b03e309dfebacc",
+        "reviewWebpSha256": "106d54d120a915230ee02941f531fdd4143b0fa2a4d16b7a14a9786aee439803",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      },
+      {
+        "productKey": "hyg_irox_atopix",
+        "originalSha256": "3e2cd2182257e02b456681f11ecf676a67dfcf681c31d1faf4624608ac7023d1",
+        "reviewWebpSha256": "d836277b9943e486809de386ef9d4f29a4a3a44747dc6d0caab5d1feccd008ae",
+        "photoApproved": false,
+        "labelVerified": false,
+        "runtimeImported": false,
+        "reusePermission": "not_verified"
+      }
+    ],
+    "missing": [
+      "hyg_sivand_syndet"
+    ]
+  }
+}
