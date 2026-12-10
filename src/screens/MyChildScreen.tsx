@@ -1,6 +1,6 @@
 import {LabRangeWorksheet} from '../components/FamilyCareIntake.tsx';
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   AlertOctagon,
   Baby,
@@ -195,7 +195,19 @@ const LegacyMyChildScreen: React.FC = () => {
     notify('چک‌لیست پایش محرک‌های خانگی بازنشانی شد.', 'info');
   };
 
-  useEffect(() => {
+  // Reset only when the saved profile fields change, not on unrelated store renders.
+  // A guarded render-phase adjustment keeps the editor in sync before children render.
+  const savedProfileKey = JSON.stringify([
+    childProfile.id, childProfile.aliasFa, childProfile.ageMonthsExact,
+    activeBirthEpochMs, childProfile.sex, childProfile.weightKgText,
+    childProfile.allergiesFa, childProfile.pastMedicalHistoryFa, childProfile.currentMedsFa,
+  ]);
+  const [previousProfileKey, setPreviousProfileKey] = useState(savedProfileKey);
+  if (savedProfileKey !== previousProfileKey) {
+    setPreviousProfileKey(savedProfileKey);
+    setClearBirthDate(false);
+    setAgeError(null);
+    setWeightError(null);
     setAliasFa(childProfile.aliasFa);
     setAgeMonthsStr(
       childProfile.ageMonthsExact !== null && childProfile.ageMonthsExact !== undefined
@@ -208,7 +220,7 @@ const LegacyMyChildScreen: React.FC = () => {
     setAllergiesFa(childProfile.allergiesFa);
     setPastMedicalHistoryFa(childProfile.pastMedicalHistoryFa ?? '');
     setCurrentMedsFa(childProfile.currentMedsFa ?? '');
-  }, [childProfile, activeBirthEpochMs]);
+  }
 
   const currentAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
   const hasBirthDate = childProfile.birthDateEpochMs != null || vaccineBirthDateEpochMs != null;
@@ -897,7 +909,7 @@ const LegacyMyChildScreen: React.FC = () => {
           className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-6 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
         >
           <Save className="h-4 w-4" />
-          <span>ذخیره پرونده کامل کودک</span>
+          <span>ذخیره مشخصات کودک</span>
         </button>
       </form>
 
@@ -1075,7 +1087,7 @@ const LegacyMyChildScreen: React.FC = () => {
       <G6pdQuickCheckModal
         open={g6pdModalOpen}
         shieldEnabled={g6pdShieldEnabled}
-        currentMedsFa={childProfile.currentMedsFa}
+        currentMedsFa={childProfile.currentMedsFa ?? ''}
         treatmentMedNamesFa={treatmentMedNamesFa}
         onToggleShield={handleToggleG6pdShield}
         onClose={() => setG6pdModalOpen(false)}

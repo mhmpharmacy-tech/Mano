@@ -90,6 +90,7 @@ import com.example.ui.components.ManoEditorialBand
 import com.example.ui.components.ManoEditorialBandTone
 import com.example.ui.components.ManoIconScale
 import com.example.ui.components.OfflineEmergencyDialog
+import com.example.ui.components.SupplementsHygieneRecommendedCard
 import com.example.ui.components.PharmacyClinicSummaryCard
 import com.example.ui.components.rememberManoFeatureGlyphs
 import com.example.ui.theme.LocalManoDarkTheme
@@ -161,6 +162,16 @@ fun ManoCareHomeScreen(
   }
 
   val coreTools = listOf(
+    HomeCareToolItem(
+      titleFa = "پرسش دارویی",
+      subtitleFa = "ثبت پیش‌نویس پرسش برای داروساز یا پزشک",
+      icon = Icons.Rounded.LocalPharmacy,
+      glyphKey = "NotebookPen",
+      group = "ابزارهای کلیدی",
+      family = colors.lavender,
+      testTag = "home_ask_pharmacist",
+      onClick = onAskPharmacist,
+    ),
     HomeCareToolItem(
       titleFa = "بررسی علائم",
       subtitleFa = "مرور آموزشی علائم و نشانه‌های خطر",
@@ -248,7 +259,7 @@ fun ManoCareHomeScreen(
         glyphKey = "Droplets",
         group = "بیشتر",
         family = colors.gold,
-        testTag = "supplements_home_card",
+        testTag = "home_supplements_link",
         onClick = onOpenSupplementsHygiene,
       )
     )
@@ -269,23 +280,11 @@ fun ManoCareHomeScreen(
         titleFa = "مراقبت پوست کودک",
         subtitleFa = "ادرارسوختگی، خشکی پوست و ضدآفتاب",
         icon = Icons.Rounded.Spa,
-        glyphKey = "Sparkles",
+        glyphKey = "Shield",
         group = "بیشتر",
         family = colors.coral,
         testTag = "home_menu_skin",
         onClick = onSkin,
-      )
-    )
-    add(
-      HomeCareToolItem(
-        titleFa = "پرسش دارویی",
-        subtitleFa = "ثبت پیش‌نویس پرسش برای داروساز یا پزشک",
-        icon = Icons.Rounded.LocalPharmacy,
-        glyphKey = "NotebookPen",
-        group = "بیشتر",
-        family = colors.lavender,
-        testTag = "home_ask_pharmacist",
-        onClick = onAskPharmacist,
       )
     )
     if (onOpenCareCards != null) {
@@ -505,6 +504,33 @@ fun ManoCareHomeScreen(
         }
       }
 
+      // 5. Warm Sand Organic Band: Supplements & Pediatric Hygiene
+      item {
+        ManoEditorialBand(
+          tone = ManoEditorialBandTone.WarmSandWash,
+          isExpanded = isExpanded,
+          contentMaxWidth = contentMaxWidth,
+          showTopHairline = true,
+          showBottomHairline = true,
+          verticalPadding = 20.dp,
+        ) {
+          Box(
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .testTag("supplements_home_card"),
+          ) {
+            SupplementsHygieneRecommendedCard(
+              onAskPharmacist = onAskPharmacistCategory,
+              onOpenAllGuides = onOpenSupplementsHygiene,
+              onNavigateSkinCare = onSkin,
+              onNavigateNutrition = onNutrition,
+              modifier = Modifier.fillMaxWidth(),
+            )
+          }
+        }
+      }
+
       // 3. Compact Calm Coral Safety & Clinic Summary Band
       item {
         ManoEditorialBand(
@@ -679,7 +705,7 @@ private fun BespokeIllustratedHeroBanner(
                 color = primaryText,
               )
               Text(
-                text = "بررسی علائم، نمایش آموزشی حجم تب‌بر و پیگیری منظم مراقبت کودک در کنار پزشک و داروساز.",
+                text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = secondaryText,
               )
