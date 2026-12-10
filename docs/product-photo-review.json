@@ -122,7 +122,7 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "notes": "Primary manufacturer source (BSK) confirms Liposofer oral drops, 30 mL, liposomal iron 7 mg/mL. Manufacturer page contains product imagery, but explicit redistribution permission and exact clean asset file are not established; no local image approved.",
       "approvedSha256": null
     },
     {
@@ -143,10 +143,10 @@
     {
       "id": "var_iron_ferrofort",
       "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
-      "status": "approved",
+      "status": "rejected-watermark-quarantined",
       "localPath": "/assets/images/products/ferro-fort-children.webp",
       "candidateSource": null,
-      "notes": "Archived file quarantined due to BABYDAROO.COM retail watermark; display disabled.",
+      "notes": "Archived file quarantined due to BABYDAROO.COM retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image.",
       "approvedSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
       "expectedImportSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
       "photoApproval": {
@@ -158,15 +158,17 @@
         "status": "retail-watermark-flagged",
         "detectedWatermark": "BABYDAROO.COM",
         "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
-      }
+      },
+      "productionDisplayAllowed": false,
+      "photoApproved": false
     },
     {
       "id": "var_iron_pediabest",
       "name": "قطره آهن پدیابست (PediaBest Iron)",
-      "status": "approved",
+      "status": "rejected-watermark-quarantined",
       "localPath": "/assets/images/products/pediabest-iron.webp",
       "candidateSource": null,
-      "notes": "Archived file quarantined due to DARUTAMIN retail watermark; display disabled.",
+      "notes": "Archived file quarantined due to DARUTAMIN retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image.",
       "approvedSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
       "expectedImportSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
       "photoApproval": {
@@ -178,7 +180,9 @@
         "status": "retail-watermark-flagged",
         "detectedWatermark": "DARUTAMIN",
         "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
-      }
+      },
+      "productionDisplayAllowed": false,
+      "photoApproved": false
     },
     {
       "id": "var_iron_feroglobin",
@@ -278,8 +282,8 @@
       "name": "قطره مولتی‌ویتامین پدیابست (PediaBest Multivitamin)",
       "status": "candidate-source-found",
       "localPath": null,
-      "candidateSource": "https://sabads.com/product/pedia-best-multivitamin-drops/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "candidateSource": "https://www.pediabest.com/multivitamin-drop/",
+      "notes": "Primary brand source confirms PediaBest Multivitamin Drops, 30 mL, and stated age range. Use for exact product identity only; image redistribution permission and a verified local asset are not established.",
       "approvedSha256": null
     },
     {
@@ -288,7 +292,7 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://www.vitanepharma.com/products/adzir-drops/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "notes": "Primary manufacturer source confirms Adzir oral drops and 30 mL pack size. Use for exact product identity only; image redistribution permission and a verified local asset are not established.",
       "approvedSha256": null
     },
     {
@@ -591,10 +595,10 @@
     {
       "id": "hyg_irox_diaper",
       "name": "کرم محافظ پای کودک ایروکس (Irox Diaper Cream)",
-      "status": "candidate-source-found",
+      "status": "requires-exact-variant",
       "localPath": null,
-      "candidateSource": "https://iroxcare.com/shop/",
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
+      "candidateSource": "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/",
+      "notes": "Official Irox/Iran Avandfar catalog confirms multiple distinct child diaper-area creams (pink, green, yellow) plus a separate pre-protective cream. The current record does not identify which exact variant/pack is intended; keep image unapproved until SKU, pack size and label are reconciled. Official catalog is identity evidence only; no image reuse permission or clean local asset established.",
       "approvedSha256": null
     },
     {
