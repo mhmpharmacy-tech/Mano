@@ -63,6 +63,7 @@ export const HomeScreen: React.FC = () => {
     navigate,
     childProfile,
     vaccineBirthDateEpochMs,
+    vaccineSummary,
     setSearchOpen,
   } = useMano();
   const [comfortSheetOpen, setComfortSheetOpen] = useState(false);
@@ -291,6 +292,30 @@ export const HomeScreen: React.FC = () => {
         )}
 
         {!privateCareEnabled && <HomeActiveSafetyDigestCard />}
+
+        <section aria-label="پیگیری و واکسیناسیون" className="mano-band-sage min-w-0 space-y-3 p-4 sm:p-5">
+          <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">پیگیری مراقبت کودک</h2>
+          {!privateCareEnabled && (
+            <button type="button" onClick={() => navigate({ name: 'vaccines' })} className="flex min-h-[44px] w-full min-w-0 items-center justify-between gap-2 text-right">
+              <span data-testid="home-vaccine-next-summary" className="min-w-0 text-xs leading-6 text-[var(--mano-muted)] [overflow-wrap:anywhere]">
+                {vaccineBirthDateEpochMs == null
+                  ? 'تاریخ تولد کودک را برای زمان‌بندی واکسن‌ها ثبت کنید.'
+                  : vaccineSummary.nextUpcoming?.definition.titleFa
+                    ? `موعد بعدی: ${vaccineSummary.nextUpcoming.definition.titleFa}`
+                    : 'در جدول فعلی نوبت آینده‌ای نمایش داده نمی‌شود.'}
+              </span>
+              <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </button>
+          )}
+          {privateCareEnabled && (
+            <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] text-right text-xs font-bold text-[var(--mano-primary)]">
+              مشاهده سوابق ثبت‌شده واکسن در حساب خانواده
+            </button>
+          )}
+          <p data-testid="home-follow-up-safety" className="text-xs leading-6 text-[var(--mano-ink)]">
+            در صورت بروز علائم خطر فوراً به اورژانس مراجعه کنید؛ برای تداوم یا تشدید علائم با پزشک مشورت کنید.
+          </p>
+        </section>
 
         {/* 2. Focused Core Daily Tools (6 key items + collapsed drawer) + Fever Timeline Focal Anchor */}
         <div className="mano-editorial-open grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
