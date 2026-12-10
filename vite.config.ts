@@ -13,12 +13,12 @@ export default defineConfig(({ mode }) => {
     enforce: 'pre',
     transform(_code, id) {
       const review = env.VITE_MANO_CATALOG_REVIEW === 'true';
-      const normalizedId = id.split('?')[0].replaceAll('\\\\', '/');
+      const normalizedId = id.split('?')[0].replace(/\\\\/g, '/');
       const emptyReviewModule = 'export const candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {};';
-      if (!review && normalizedId.includes('/src/components/reviewPhotoAssets.ts')) {
+      if (!review && normalizedId.endsWith('reviewPhotoAssets.ts')) {
         return { code: emptyReviewModule, map: null };
       }
-      if (!review && normalizedId.includes('/src/components/ApprovedPackagePhoto.tsx')) {
+      if (!review && normalizedId.endsWith('ApprovedPackagePhoto.tsx')) {
         const code = _code.replace(/^const files = .*;$/m, 'const files = {};');
         if (code === _code) throw new Error('Could not exclude direct review photo glob from regular build');
         return { code, map: null };
