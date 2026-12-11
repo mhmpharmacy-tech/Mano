@@ -138,6 +138,9 @@ export function validateCentralAssetRegistry(options = {}) {
 
       verified.push(`${id} (${asset.imageOrigin}, sha256=${actualHash.slice(0, 12)}...)`);
     } else {
+      if (asset.webPath != null || asset.androidAssetPath != null || asset.sha256 != null) {
+        errors.push(`${id}: non-displayable asset must not retain active runtime paths or sha256; preserve prior values only under historical evidence fields.`);
+      }
       warnings.push(`${id}: staged/pending review (displayAllowed=false).`);
     }
   }
