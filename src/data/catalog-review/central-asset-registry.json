@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026-12-11.6",
+  "registryVersion": "2026-12-11.7",
   "policy": {
     "noHotlinks": true,
     "noWatermarkOrOverlayTextOnImage": true,
@@ -475,12 +475,12 @@
       "productId": "var_vit_ad_camvit",
       "displayNameFa": "قطره ویتامین آ+د کم‌ویت (Camvit A+D Drops — ۳۰ میلی‌لیتر)",
       "category": "vitamins",
-      "webPath": "/assets/images/products/camvit-ad-drops-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_camvit_ad_drops_30.webp",
-      "sha256": "51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Camvit A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Camvit A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -488,20 +488,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/camvit-ad-drops-30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_camvit_ad_drops_30.webp",
+        "sha256": "51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_vit_ad_vivakids",
       "displayNameFa": "قطره ویتامین آ+د ویواکیدز (VivaKids A+D Drops — ۳۰ میلی‌لیتر)",
       "category": "vitamins",
-      "webPath": "/assets/images/products/vivakids-ad-drops-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vivakids_ad_drops_30.webp",
-      "sha256": "2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean VivaKids A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean VivaKids A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -509,20 +515,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/vivakids-ad-drops-30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vivakids_ad_drops_30.webp",
+        "sha256": "2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_vit_ad_eurhovital",
       "displayNameFa": "قطره ویتامین آ+د یوروویتال (EuRho Vital A+D Drops — ۳۰ میلی‌لیتر)",
       "category": "vitamins",
-      "webPath": "/assets/images/products/eurhovital-ad-drops-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_eurhovital_ad_drops_30.webp",
-      "sha256": "41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean EuRho Vital A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean EuRho Vital A+D Drops 30 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -530,20 +542,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/eurhovital-ad-drops-30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_eurhovital_ad_drops_30.webp",
+        "sha256": "41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_vit_d3_dearbear",
       "displayNameFa": "پاستیل ویتامین D3 دیر بر (Dear Bear Vitamin D3 — ۶۰ عدد)",
       "category": "vitamins",
-      "webPath": "/assets/images/products/dearbear-vitd3-gummies-60.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_dearbear_vitd3_gummies_60.webp",
-      "sha256": "2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Dear Bear Vitamin D3 Gummies 60 packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Dear Bear Vitamin D3 Gummies 60 packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -551,20 +569,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/dearbear-vitd3-gummies-60.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_dearbear_vitd3_gummies_60.webp",
+        "sha256": "2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_vit_adc_vitane_kidsplus",
       "displayNameFa": "قطره کیدز پلاس A+D+C ویتان (Vitane Kids Plus — ۳۰ میلی‌لیتر)",
       "category": "vitamins",
-      "webPath": "/assets/images/products/vitane-kids-plus-adc-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vitane_kids_plus_adc_30.webp",
-      "sha256": "38cfc847908d5578848ea061857359269d979b124e8cb82d67f841f38fbd351f",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Vitane Kids Plus A+D+C Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Vitane Kids Plus A+D+C Drops 30 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -572,20 +596,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/vitane-kids-plus-adc-30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vitane_kids_plus_adc_30.webp",
+        "sha256": "38cfc847908d5578848ea061857359269d979b124e8cb82d67f841f38fbd351f"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_iron_felip_fort",
       "displayNameFa": "مکمل آهن فلیپ فورت کودک های‌هلث (HiHealth Felip Fort)",
       "category": "iron",
-      "webPath": "/assets/images/products/hihealth-felip-fort-children.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hihealth_felip_fort_children.webp",
-      "sha256": "2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean HiHealth Felip Fort Children packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean HiHealth Felip Fort Children packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -593,20 +623,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/hihealth-felip-fort-children.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hihealth_felip_fort_children.webp",
+        "sha256": "2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_iron_adzofer",
       "displayNameFa": "قطره آدزوفر ب‌اس‌کا (BSK Adzofer A+D+Zinc+Iron — ۳۰ میلی‌لیتر)",
       "category": "iron",
-      "webPath": "/assets/images/products/bsk-adzofer-drops-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_bsk_adzofer_drops_30.webp",
-      "sha256": "2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean BSK Adzofer Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean BSK Adzofer Drops 30 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -614,20 +650,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/bsk-adzofer-drops-30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_bsk_adzofer_drops_30.webp",
+        "sha256": "2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_iron_liposofer_multi",
       "displayNameFa": "قطره مولتی‌ویتامین و آهن لیپوزوفر مولتی (BSK Liposofer Multi — ۳۰ میلی‌لیتر)",
       "category": "iron",
-      "webPath": "/assets/images/products/bsk-liposofer-multi-drops-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_bsk_liposofer_multi_drops_30.webp",
-      "sha256": "256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean BSK Liposofer Multi Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean BSK Liposofer Multi Drops 30 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -635,20 +677,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/bsk-liposofer-multi-drops-30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_bsk_liposofer_multi_drops_30.webp",
+        "sha256": "256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_multi_mim_zinc",
       "displayNameFa": "شربت میم اورنج (Mim Orange — دکتر مایر ۲۰۰ میلی‌لیتر)",
       "category": "multivitamin",
-      "webPath": "/assets/images/products/mimorange-liquid-200.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_mimorange_liquid_200.webp",
-      "sha256": "5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean MIM Orange Liquid 200 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean MIM Orange Liquid 200 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -656,20 +704,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/mimorange-liquid-200.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_mimorange_liquid_200.webp",
+        "sha256": "5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_zinc_sulfate_syrup",
       "displayNameFa": "شربت زینک سولفات ۵ میلی‌گرم/۵ میلی‌لیتر رازک (Razak Zinc 5 mg/5 mL — ۱۲۰ میلی‌لیتر)",
       "category": "zinc",
-      "webPath": "/assets/images/products/razak-zinc-sulfate-5mg-120.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_razak_zinc_sulfate_5mg_120.webp",
-      "sha256": "40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Razak Zinc Sulfate 5mg/5mL 120 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Razak Zinc Sulfate 5mg/5mL 120 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -677,20 +731,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/razak-zinc-sulfate-5mg-120.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_razak_zinc_sulfate_5mg_120.webp",
+        "sha256": "40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_multi_eurhovital_babyjuice",
       "displayNameFa": "قطره مولتی‌ویتامین بیبی‌جویس یوروویتال (EuRho Vital BabyJuice — ۳۰ میلی‌لیتر)",
       "category": "multivitamin",
-      "webPath": "/assets/images/products/eurhovital-babyjuice-drops-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_eurhovital_babyjuice_drops_30.webp",
-      "sha256": "41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean EuRho Vital BabyJuice Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean EuRho Vital BabyJuice Drops 30 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -698,20 +758,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/eurhovital-babyjuice-drops-30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_eurhovital_babyjuice_drops_30.webp",
+        "sha256": "41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_multi_pediabest_syrup",
       "displayNameFa": "شربت مولتی‌ویتامین پدیابست بالای ۲ سال (PediaBest Multivitamin Syrup — ۱۵۰ میلی‌لیتر)",
       "category": "multivitamin",
-      "webPath": "/assets/images/products/pediabest-multivitamin-syrup-150.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_multivitamin_syrup_150.webp",
-      "sha256": "30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean PediaBest Multivitamin Syrup 150 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean PediaBest Multivitamin Syrup 150 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -719,20 +785,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/pediabest-multivitamin-syrup-150.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_multivitamin_syrup_150.webp",
+        "sha256": "30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_multi_dearbear_gummies",
       "displayNameFa": "پاستیل مولتی‌ویتامین کودکان دیر بر (Dear Bear Multivitamin — ۶۰ عدد)",
       "category": "multivitamin",
-      "webPath": "/assets/images/products/dearbear-multivitamin-gummies-60.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_dearbear_multivitamin_gummies_60.webp",
-      "sha256": "393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Dear Bear Multivitamin Gummies 60 packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Dear Bear Multivitamin Gummies 60 packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -740,20 +812,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/dearbear-multivitamin-gummies-60.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_dearbear_multivitamin_gummies_60.webp",
+        "sha256": "393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_zinc_quatrekids_drops",
       "displayNameFa": "قطره کاترکیدز فولات + زینک + ویتامین C (QuatreKids — ۳۰ میلی‌لیتر)",
       "category": "zinc",
-      "webPath": "/assets/images/products/quatrekids-folate-zinc-c-drops-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_quatrekids_folate_zinc_c_drops_30.webp",
-      "sha256": "310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean QuatreKids Folate+Zinc+Vitamin C Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean QuatreKids Folate+Zinc+Vitamin C Drops 30 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -761,20 +839,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/quatrekids-folate-zinc-c-drops-30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_quatrekids_folate_zinc_c_drops_30.webp",
+        "sha256": "310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_calc_coral_citrate",
       "displayNameFa": "شربت کلسیم سیترات + ویتامین D3 کورال (Coral Citrate — ۱۸۰ میلی‌لیتر)",
       "category": "multivitamin",
-      "webPath": "/assets/images/products/coral-citrate-calcium-d3-180.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_coral_citrate_calcium_d3_180.webp",
-      "sha256": "35627a3ab73baac835a7ff49463bc31c1bc0dc9f1fdbd233c427f7fe995dd702",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Coral Citrate Calcium+D3 180 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Coral Citrate Calcium+D3 180 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -782,20 +866,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/coral-citrate-calcium-d3-180.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_coral_citrate_calcium_d3_180.webp",
+        "sha256": "35627a3ab73baac835a7ff49463bc31c1bc0dc9f1fdbd233c427f7fe995dd702"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_calc_osteocare_liquid",
       "displayNameFa": "شربت استئوکر ویتابیوتیکس (Vitabiotics Osteocare Liquid)",
       "category": "multivitamin",
-      "webPath": "/assets/images/products/vitabiotics-osteocare-liquid.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vitabiotics_osteocare_liquid.webp",
-      "sha256": "5199344e3d9de3682cd7b263204e651566caf8057f538d5ea279fb4aa772813c",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Vitabiotics Osteocare Liquid packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Vitabiotics Osteocare Liquid packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -803,20 +893,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/vitabiotics-osteocare-liquid.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vitabiotics_osteocare_liquid.webp",
+        "sha256": "5199344e3d9de3682cd7b263204e651566caf8057f538d5ea279fb4aa772813c"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_growth_argitall_syrup",
       "displayNameFa": "شربت آرژیتال هلث اید (HealthAid Argitall L-Arginine — ۲۵۰ میلی‌لیتر)",
       "category": "multivitamin",
-      "webPath": "/assets/images/products/healthaid-argitall-syrup-250.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_healthaid_argitall_syrup_250.webp",
-      "sha256": "3bacbe20ee30a169606fdc2307e8ef82467ad0b3f703b1f4aef2c788727f6108",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean HealthAid Argitall Syrup 250 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean HealthAid Argitall Syrup 250 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -824,20 +920,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/healthaid-argitall-syrup-250.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_healthaid_argitall_syrup_250.webp",
+        "sha256": "3bacbe20ee30a169606fdc2307e8ef82467ad0b3f703b1f4aef2c788727f6108"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_growth_smartymax_arginine",
       "displayNameFa": "شربت ال-آرژینین و لیزین اسمارتی‌مکس (Smarty Max — ۱۵۰ میلی‌لیتر)",
       "category": "multivitamin",
-      "webPath": "/assets/images/products/smartymax-arginine-lysine-150.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_smartymax_arginine_lysine_150.webp",
-      "sha256": "2ca2e7acc1394eac337042f41b79e815e2823ddfbe69b7722b06b3d51eda0018",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Smarty Max Arginine+Lysine 150 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Smarty Max Arginine+Lysine 150 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -845,20 +947,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/smartymax-arginine-lysine-150.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_smartymax_arginine_lysine_150.webp",
+        "sha256": "2ca2e7acc1394eac337042f41b79e815e2823ddfbe69b7722b06b3d51eda0018"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_prob_yomogi_caps",
       "displayNameFa": "کپسول پروبیوتیک یوموگی ۲۵۰ میلی‌گرم (Yomogi — ۲۰ کپسول)",
       "category": "probiotics",
-      "webPath": "/assets/images/products/yomogi-250mg-20-caps.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_yomogi_250mg_20_caps.webp",
-      "sha256": "31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Yomogi 250mg 20 Capsules packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Yomogi 250mg 20 Capsules packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -866,20 +974,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/yomogi-250mg-20-caps.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_yomogi_250mg_20_caps.webp",
+        "sha256": "31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_prob_wellgut_eczema",
       "displayNameFa": "پروبیوتیک ول‌گات اگزما پرزیست (Prozist Wellgut Eczema — زیست‌تخمیر)",
       "category": "probiotics",
-      "webPath": "/assets/images/products/prozist-wellgut-eczema.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_prozist_wellgut_eczema.webp",
-      "sha256": "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Prozist Wellgut Eczema packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Prozist Wellgut Eczema packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -887,20 +1001,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/prozist-wellgut-eczema.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_prozist_wellgut_eczema.webp",
+        "sha256": "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_prob_wellgut_gg",
       "displayNameFa": "پروبیوتیک ول‌گات GG پرزیست (Prozist Wellgut GG — زیست‌تخمیر)",
       "category": "probiotics",
-      "webPath": "/assets/images/products/prozist-wellgut-gg.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_prozist_wellgut_gg.webp",
-      "sha256": "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Prozist Wellgut GG packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Prozist Wellgut GG packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -908,20 +1028,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/prozist-wellgut-gg.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_prozist_wellgut_gg.webp",
+        "sha256": "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_omega3_syrup",
       "displayNameFa": "شربت امگا-۳ و DHA کودک پدیابست (PediaBest Omega-3 +3y — ۱۵۰ میلی‌لیتر)",
       "category": "omega3",
-      "webPath": "/assets/images/products/pediabest-omega3-150.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_omega3_150.webp",
-      "sha256": "4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean PediaBest Omega-3 Syrup 150 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean PediaBest Omega-3 Syrup 150 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -929,20 +1055,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/pediabest-omega3-150.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_omega3_150.webp",
+        "sha256": "4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_omega3_eurhovital_kids_zink",
       "displayNameFa": "شربت امگا-۳ پلاس زینک کیدز یوروویتال (EuRho Vital Omega-3 + Zink KIDS — ۲۰۰ میلی‌لیتر)",
       "category": "omega3",
-      "webPath": "/assets/images/products/eurhovital-omega3-zink-kids-200.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_eurhovital_omega3_zink_kids_200.webp",
-      "sha256": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean EuRho Vital Omega-3+Zink KIDS 200 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean EuRho Vital Omega-3+Zink KIDS 200 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -950,20 +1082,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/eurhovital-omega3-zink-kids-200.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_eurhovital_omega3_zink_kids_200.webp",
+        "sha256": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "var_omega3_liposomeg",
       "displayNameFa": "شربت امگا-۳ لیپوزومال لیپوزومگ (Nova Health Liposomeg — ۱۲۰ میلی‌لیتر)",
       "category": "omega3",
-      "webPath": "/assets/images/products/novahealth-liposomeg-omega3-120.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_novahealth_liposomeg_omega3_120.webp",
-      "sha256": "4b72f3fd1ba52d3c11632ddee31d85f6e2072f2a6fe5900e041faaba238f902a",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Nova Health Liposomeg Omega-3 120 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Nova Health Liposomeg Omega-3 120 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -971,20 +1109,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/novahealth-liposomeg-omega3-120.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_novahealth_liposomeg_omega3_120.webp",
+        "sha256": "4b72f3fd1ba52d3c11632ddee31d85f6e2072f2a6fe5900e041faaba238f902a"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "hyg_irox_sweet_sleep",
       "displayNameFa": "شامپو سر و بدن سوئیت اسلیپ ایروکس (Irox Sweet Sleep 2-in-1)",
       "category": "hygiene",
-      "webPath": "/assets/images/products/irox-sweet-sleep-shampoo.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_irox_sweet_sleep_shampoo.webp",
-      "sha256": "54e6d53069d87ec218ae187cc94c94450fd3c74c64534f4496e0d1e7d2f67a0e",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Irox Sweet Sleep Shampoo packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Irox Sweet Sleep Shampoo packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -992,20 +1136,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/irox-sweet-sleep-shampoo.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_irox_sweet_sleep_shampoo.webp",
+        "sha256": "54e6d53069d87ec218ae187cc94c94450fd3c74c64534f4496e0d1e7d2f67a0e"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "hyg_irox_body_lotion_100",
       "displayNameFa": "لوسیون مرطوب‌کننده بدن کودک ایروکس (Irox Baby Body Lotion — ۱۰۰ میلی‌لیتر)",
       "category": "hygiene",
-      "webPath": "/assets/images/products/irox-baby-body-lotion-100.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_irox_baby_body_lotion_100.webp",
-      "sha256": "274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Irox Baby Body Lotion 100 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Irox Baby Body Lotion 100 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1013,20 +1163,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/irox-baby-body-lotion-100.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_irox_baby_body_lotion_100.webp",
+        "sha256": "274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "hyg_matilda_gentle_shampoo",
       "displayNameFa": "شامپو ملایم بچه ماتیلدا (Matilda Baby Gentle Shampoo — ۲۰۰ میلی‌لیتر)",
       "category": "hygiene",
-      "webPath": "/assets/images/products/matilda-baby-gentle-shampoo-200.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_matilda_baby_gentle_shampoo_200.webp",
-      "sha256": "302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Matilda Baby Gentle Shampoo 200 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Matilda Baby Gentle Shampoo 200 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1034,20 +1190,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/matilda-baby-gentle-shampoo-200.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_matilda_baby_gentle_shampoo_200.webp",
+        "sha256": "302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "hyg_misswake_kids_toothpaste",
       "displayNameFa": "خمیردندان کودک میسویک طعم توت‌فرنگی (Misswake For Kids)",
       "category": "hygiene",
-      "webPath": "/assets/images/products/misswake-kids-toothpaste-strawberry.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_misswake_kids_toothpaste_strawberry.webp",
-      "sha256": "433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Misswake Kids Strawberry Toothpaste packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Misswake Kids Strawberry Toothpaste packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1055,20 +1217,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/misswake-kids-toothpaste-strawberry.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_misswake_kids_toothpaste_strawberry.webp",
+        "sha256": "433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "hyg_hydroderm_sunblock_cream",
       "displayNameFa": "کرم ضدآفتاب کودکان هیدرودرم SPF 30 (Hydroderm Children Sunblock)",
       "category": "hygiene",
-      "webPath": "/assets/images/products/hydroderm-children-sunblock-spf30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hydroderm_children_sunblock_spf30.webp",
-      "sha256": "369779206ef8a58bb336a257541b5d721472819f6a7b114d43c8047877bb4da8",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Hydroderm Children Sunblock SPF 30 packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Hydroderm Children Sunblock SPF 30 packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1076,20 +1244,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/hydroderm-children-sunblock-spf30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hydroderm_children_sunblock_spf30.webp",
+        "sha256": "369779206ef8a58bb336a257541b5d721472819f6a7b114d43c8047877bb4da8"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "hyg_hydroderm_sunblock_spray",
       "displayNameFa": "اسپری ضدآفتاب کودک هیدرودرم بیبی SPF 30 (Hydroderm Baby Spray)",
       "category": "hygiene",
-      "webPath": "/assets/images/products/hydroderm-baby-sunblock-spray-spf30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hydroderm_baby_sunblock_spray_spf30.webp",
-      "sha256": "d8bef8706e8632b0826193e06ec3afb087730cec61abefed651c8fb6c049b797",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Hydroderm Baby Sunblock Spray SPF 30 packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Hydroderm Baby Sunblock Spray SPF 30 packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1097,20 +1271,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/hydroderm-baby-sunblock-spray-spf30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hydroderm_baby_sunblock_spray_spf30.webp",
+        "sha256": "d8bef8706e8632b0826193e06ec3afb087730cec61abefed651c8fb6c049b797"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "hyg_matilda_sun_rollon",
       "displayNameFa": "لوسیون ضدآفتاب رولی کودک ماتیلدا SPF 50+ (Matilda Baby Sun Roll-on)",
       "category": "hygiene",
-      "webPath": "/assets/images/products/matilda-baby-sun-rollon-spf50.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_matilda_baby_sun_rollon_spf50.webp",
-      "sha256": "418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Matilda Baby Sun Roll-on SPF 50 packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Matilda Baby Sun Roll-on SPF 50 packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1118,20 +1298,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/matilda-baby-sun-rollon-spf50.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_matilda_baby_sun_rollon_spf50.webp",
+        "sha256": "418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "hyg_ardene_solaris_kids",
       "displayNameFa": "شیر ضدآفتاب کودک آردن سولاریس SPF 50+ (Ardene Solaris Milk — ۱۰۰ میلی‌لیتر)",
       "category": "hygiene",
-      "webPath": "/assets/images/products/ardene-solaris-kids-spf50-100.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_ardene_solaris_kids_spf50_100.webp",
-      "sha256": "f707bc1997b93e3e22db8f2ea7a9367f02caa138bec6a5a1896254c04d5b17c3",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Ardene Solaris Kids SPF 50 Milk 100 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Ardene Solaris Kids SPF 50 Milk 100 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1139,20 +1325,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/ardene-solaris-kids-spf50-100.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_ardene_solaris_kids_spf50_100.webp",
+        "sha256": "f707bc1997b93e3e22db8f2ea7a9367f02caa138bec6a5a1896254c04d5b17c3"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "hyg_matilda_atopic_cleansing",
       "displayNameFa": "کرم شوینده پوست آتوپیک کودک ماتیلدا (Matilda Baby Atopic Cleansing Cream)",
       "category": "hygiene",
-      "webPath": "/assets/images/products/matilda-atopic-cleansing-cream-200.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_matilda_atopic_cleansing_cream_200.webp",
-      "sha256": "474f4e44027cff7bc3e7c530ff0797a3b33c848b5c9f9560f9636a8a12e86330",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Matilda Baby Atopic Cleansing Cream 200 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Matilda Baby Atopic Cleansing Cream 200 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1160,20 +1352,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/matilda-atopic-cleansing-cream-200.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_matilda_atopic_cleansing_cream_200.webp",
+        "sha256": "474f4e44027cff7bc3e7c530ff0797a3b33c848b5c9f9560f9636a8a12e86330"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "biomil-plus-1",
       "displayNameFa": "شیرخشک بیومیل پلاس ۱ (Biomil Plus 1 — ۰ تا ۶ ماه)",
       "category": "infant_formula",
-      "webPath": "/assets/images/products/biomil-plus-1.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_biomil_plus_1.webp",
-      "sha256": "36e2a880ff0a9c34983e9597d7cdae8224ffdcc22bf0b4a2b8ebda5910ca84f2",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Biomil Plus 1 original tin packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Biomil Plus 1 original tin packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1181,20 +1379,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/biomil-plus-1.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_biomil_plus_1.webp",
+        "sha256": "36e2a880ff0a9c34983e9597d7cdae8224ffdcc22bf0b4a2b8ebda5910ca84f2"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "aptamil-2",
       "displayNameFa": "شیرخشک آپتامیل ۲ (Aptamil 2 — ۶ تا ۱۲ ماه)",
       "category": "infant_formula",
-      "webPath": "/assets/images/products/aptamil-2.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_aptamil_2.webp",
-      "sha256": "462bbea113d89044d06488bcc90f7ad63ef4f3805141b2d41625738f4266cf7a",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Aptamil 2 original tin packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Aptamil 2 original tin packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1202,20 +1406,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/aptamil-2.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_aptamil_2.webp",
+        "sha256": "462bbea113d89044d06488bcc90f7ad63ef4f3805141b2d41625738f4266cf7a"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "supramil-2",
       "displayNameFa": "شیرخشک سوپرامیل ۲ (Supramil 2 — ۶ تا ۱۲ ماه)",
       "category": "infant_formula",
-      "webPath": "/assets/images/products/supramil-2.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_supramil_2.webp",
-      "sha256": "ef7d4f63c4a9878cfe8ba53c9b763428aa856e3bd9742b4ae3ca59ca4805c74c",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Supramil 2 original tin packshot replacing earlier blocked reconstruction (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Supramil 2 original tin packshot replacing earlier blocked reconstruction (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1223,20 +1433,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/supramil-2.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_supramil_2.webp",
+        "sha256": "ef7d4f63c4a9878cfe8ba53c9b763428aa856e3bd9742b4ae3ca59ca4805c74c"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "aptakid-3-plus",
       "displayNameFa": "شیر رشد آپتاکید +۳ (Aptakid 3+ — کودک بالای ۱ سال)",
       "category": "infant_formula",
-      "webPath": "/assets/images/products/aptakid-3-plus.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_aptakid_3_plus.webp",
-      "sha256": "248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Aptakid 3+ original tin packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Aptakid 3+ original tin packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1244,20 +1460,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/aptakid-3-plus.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_aptakid_3_plus.webp",
+        "sha256": "248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "truevital-3",
       "displayNameFa": "شیرخشک تروویتال ۳ (Truevital 3 — ۱۲ ماه به بالا)",
       "category": "infant_formula",
-      "webPath": "/assets/images/products/truevital-3.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_truevital_3.webp",
-      "sha256": "54e400c23da9c399c257d35d93ef5f23eb1de15562ce95fbf2d0c4e873d448aa",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Truevital 3 original tin packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Truevital 3 original tin packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1265,20 +1487,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/truevital-3.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_truevital_3.webp",
+        "sha256": "54e400c23da9c399c257d35d93ef5f23eb1de15562ce95fbf2d0c4e873d448aa"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "cerelac-rice",
       "displayNameFa": "سرلاک فرنی برنج نستله (Cerelac Rice — از پایان ۶ ماهگی)",
       "category": "baby_cereal",
-      "webPath": "/assets/images/products/cerelac-rice.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_rice.webp",
-      "sha256": "2c254544b8a513ef3b4fbc37defa63f24bd0e92266e1fb6ed3ac3d486bd76eac",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Nestle Cerelac Rice packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Nestle Cerelac Rice packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1286,20 +1514,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/cerelac-rice.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_rice.webp",
+        "sha256": "2c254544b8a513ef3b4fbc37defa63f24bd0e92266e1fb6ed3ac3d486bd76eac"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "cerelac-almond",
       "displayNameFa": "سرلاک حریره بادام نستله (Cerelac Almond — از پایان ۶ ماهگی)",
       "category": "baby_cereal",
-      "webPath": "/assets/images/products/cerelac-almond.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_almond.webp",
-      "sha256": "4c7529d06451e84ed2a76ab320878183a3a7b025b2f15b33a083045f0523b70d",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Nestle Cerelac Almond packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Nestle Cerelac Almond packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1307,20 +1541,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/cerelac-almond.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_almond.webp",
+        "sha256": "4c7529d06451e84ed2a76ab320878183a3a7b025b2f15b33a083045f0523b70d"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "truevital-cereal-rice-milk",
       "displayNameFa": "غذای کمکی برنج و شیر تروویتال (Truevital Rice & Milk — ۶ ماه+)",
       "category": "baby_cereal",
-      "webPath": "/assets/images/products/truevital-cereal-rice-milk.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_truevital_cereal_rice_milk.webp",
-      "sha256": "d296a493731598567162fa4db9f08205b1b8fc9a4615030c37598c53e6059fe4",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Truevital Rice & Milk Cereal packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Truevital Rice & Milk Cereal packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1328,20 +1568,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/truevital-cereal-rice-milk.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_truevital_cereal_rice_milk.webp",
+        "sha256": "d296a493731598567162fa4db9f08205b1b8fc9a4615030c37598c53e6059fe4"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "cerelac-wheat",
       "displayNameFa": "سرلاک گندم نستله (Cerelac Wheat — از پایان ۶ ماهگی)",
       "category": "baby_cereal",
-      "webPath": "/assets/images/products/cerelac-wheat.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_wheat.webp",
-      "sha256": "c260bbb8ec0f9ae9f9246f2a0e9f4833bc764c685f50fb9e3ce1c5f3de659a69",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Nestle Cerelac Wheat packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Nestle Cerelac Wheat packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1349,20 +1595,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/cerelac-wheat.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_wheat.webp",
+        "sha256": "c260bbb8ec0f9ae9f9246f2a0e9f4833bc764c685f50fb9e3ce1c5f3de659a69"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "cerelac-wheat-apple",
       "displayNameFa": "سرلاک گندم و سیب نستله (Cerelac Wheat & Apple — از پایان ۶ ماهگی)",
       "category": "baby_cereal",
-      "webPath": "/assets/images/products/cerelac-wheat-apple.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_wheat_apple.webp",
-      "sha256": "404be29f9935bfc4d3d72ec9dd4e336cd2d1783404900266ace1ce7c3075e299",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Nestle Cerelac Wheat & Apple packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Nestle Cerelac Wheat & Apple packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1370,20 +1622,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/cerelac-wheat-apple.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_wheat_apple.webp",
+        "sha256": "404be29f9935bfc4d3d72ec9dd4e336cd2d1783404900266ace1ce7c3075e299"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "cerelac-wheat-honey",
       "displayNameFa": "سرلاک گندم و عسل نستله (Cerelac Wheat & Honey — فقط بالای ۱۲ ماه!)",
       "category": "baby_cereal",
-      "webPath": "/assets/images/products/cerelac-wheat-honey.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_wheat_honey.webp",
-      "sha256": "48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Nestle Cerelac Wheat & Honey packshot — displays mandatory <12m honey prohibition badge (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Nestle Cerelac Wheat & Honey packshot — displays mandatory <12m honey prohibition badge (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1391,20 +1649,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/cerelac-wheat-honey.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_wheat_honey.webp",
+        "sha256": "48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "cerelac-multigrain-fruits",
       "displayNameFa": "سرلاک چند غله و چند میوه نستله (Cerelac Multi Grains & Fruits — بالای ۱۲ ماه)",
       "category": "baby_cereal",
-      "webPath": "/assets/images/products/cerelac-multigrain-fruits.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_multigrain_fruits.webp",
-      "sha256": "268c18fbed776cba8014b76782da120c17727d1c2be1fedfedafbd6e44fc2e8c",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Nestle Cerelac Multi Grains & Fruits packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Nestle Cerelac Multi Grains & Fruits packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1412,20 +1676,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/cerelac-multigrain-fruits.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_multigrain_fruits.webp",
+        "sha256": "268c18fbed776cba8014b76782da120c17727d1c2be1fedfedafbd6e44fc2e8c"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "cerelac-nutribiscuit-wheat",
       "displayNameFa": "نوتری‌بیسکویت گندمی سرلاک نستله (Cerelac NutriBiscuit Wheat — بالای ۱۲ ماه)",
       "category": "baby_cereal",
-      "webPath": "/assets/images/products/cerelac-nutribiscuit-wheat.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_nutribiscuit_wheat.webp",
-      "sha256": "383a277234f6430b22480109f8a505201da3bceab1421eb8161d8f6274aeb00c",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Nestle Cerelac NutriBiscuit Wheat packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Nestle Cerelac NutriBiscuit Wheat packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1433,20 +1703,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/cerelac-nutribiscuit-wheat.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cerelac_nutribiscuit_wheat.webp",
+        "sha256": "383a277234f6430b22480109f8a505201da3bceab1421eb8161d8f6274aeb00c"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "zingavish-syrup",
       "displayNameFa": "شربت گیاهی زینگاویش (Zingavish Syrup — ۱۲۰ میلی‌لیتر)",
       "category": "pediatric_medication",
-      "webPath": "/assets/images/products/zingavish-syrup-120.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_zingavish_syrup_120.webp",
-      "sha256": "2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Zingavish Syrup 120 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Zingavish Syrup 120 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1454,20 +1730,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/zingavish-syrup-120.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_zingavish_syrup_120.webp",
+        "sha256": "2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "goldaru-tussian-kids",
       "displayNameFa": "شربت توسیان اطفال گل‌دارو (Goldaru Children's Tussian — ۶۰ میلی‌لیتر)",
       "category": "pediatric_medication",
-      "webPath": "/assets/images/products/goldaru-tussian-kids-60.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_goldaru_tussian_kids_60.webp",
-      "sha256": "30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Goldaru Children's Tussian 60 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Goldaru Children's Tussian 60 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1475,20 +1757,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/goldaru-tussian-kids-60.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_goldaru_tussian_kids_60.webp",
+        "sha256": "30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "pediabest-colic-drops",
       "displayNameFa": "قطره کولیک پدیابست (PediaBest Colic Drops — ۳۰ میلی‌لیتر)",
       "category": "pediatric_medication",
-      "webPath": "/assets/images/products/pediabest-colic-drops-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_colic_drops_30.webp",
-      "sha256": "3a06a9bbfec07c62d864dcad72ccdda4937d33450cb92aa660b9a00db859a254",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean PediaBest Colic Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean PediaBest Colic Drops 30 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1496,20 +1784,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/pediabest-colic-drops-30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_colic_drops_30.webp",
+        "sha256": "3a06a9bbfec07c62d864dcad72ccdda4937d33450cb92aa660b9a00db859a254"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "vitaviva-melatonight",
       "displayNameFa": "قطره ملاتونایت ویتاویوا (Vitaviva Melatonight Drops — ۳۰ میلی‌لیتر)",
       "category": "pediatric_medication",
-      "webPath": "/assets/images/products/vitaviva-melatonight-drops-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vitaviva_melatonight_drops_30.webp",
-      "sha256": "5625dddb0d9d2f05f93b1cfdb16c1faada89a1a545099e33d4d09e89e639162a",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Vitaviva Melatonight Drops 30 mL packshot (synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Vitaviva Melatonight Drops 30 mL packshot (synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1517,20 +1811,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/vitaviva-melatonight-drops-30.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_vitaviva_melatonight_drops_30.webp",
+        "sha256": "5625dddb0d9d2f05f93b1cfdb16c1faada89a1a545099e33d4d09e89e639162a"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "restanex-mometasone-spray",
       "displayNameFa": "اسپری بینی مومتازون رستانکس (Restanex Mometasone 50 mcg — نیازمند نسخه)",
       "category": "pediatric_medication",
-      "webPath": "/assets/images/products/restanex-mometasone-spray-20.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_restanex_mometasone_spray_20.webp",
-      "sha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Restanex Mometasone Nasal Spray packshot (Rx only, synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Restanex Mometasone Nasal Spray packshot (Rx only, synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1538,20 +1838,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/restanex-mometasone-spray-20.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_restanex_mometasone_spray_20.webp",
+        "sha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "hydrocortisone-1-ointment",
       "displayNameFa": "پماد موضعی هیدروکورتیزون ۱٪ (Hydrocortisone 1% 15g — نیازمند نسخه)",
       "category": "pediatric_medication",
-      "webPath": "/assets/images/products/hydrocortisone-1-ointment-15g.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hydrocortisone_1_ointment_15g.webp",
-      "sha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Hydrocortisone 1% Ointment 15g packshot (Rx only, synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Hydrocortisone 1% Ointment 15g packshot (Rx only, synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1559,20 +1865,26 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/hydrocortisone-1-ointment-15g.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_hydrocortisone_1_ointment_15g.webp",
+        "sha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "cetadin-dc-solution",
       "displayNameFa": "محلول سیتادین دی‌سی (Cetadin-DC 200 mL — نیازمند نسخه)",
       "category": "pediatric_medication",
-      "webPath": "/assets/images/products/cetadin-dc-solution-200.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cetadin_dc_solution_200.webp",
-      "sha256": "afe2a2e1d01ce8d2ba0abc2f490eae99e2b4e2db9d3558c0671f97787cb46cf9",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean Cetadin-DC Solution 200 mL packshot (Rx only, synced Web + Android, 2026-12-10)",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied clean Cetadin-DC Solution 200 mL packshot (Rx only, synced Web + Android, 2026-12-10) | Reconciliation 2026-12-11: referenced Web/Android binaries are absent from main; historical paths/hash retained in historicalRuntimeReference; not displayable until exact binaries are restored and SHA-256 verified.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1580,9 +1892,15 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-10.2",
-      "reviewedAt": "2026-12-10",
-      "displayAllowed": true
+      "reviewVersion": "2026-12-11.7",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": false,
+      "historicalRuntimeReference": {
+        "webPath": "/assets/images/products/cetadin-dc-solution-200.webp",
+        "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_cetadin_dc_solution_200.webp",
+        "sha256": "afe2a2e1d01ce8d2ba0abc2f490eae99e2b4e2db9d3558c0671f97787cb46cf9"
+      },
+      "quarantineReason": "runtime_binary_missing_from_main_2026-12-11"
     },
     {
       "productId": "abidi-ferro-fort-children",
