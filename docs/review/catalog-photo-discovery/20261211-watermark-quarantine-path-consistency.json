@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "reportId": "20261211-watermark-quarantine-path-consistency",
+  "reviewedMainSha": "781610ff3d8016353c67e596516e3c84af0e2ad8",
+  "scope": "metadata-only reconciliation after PR #338",
+  "findings": [
+    {
+      "productId": "var_iron_ferrofort",
+      "decision": "rejected-watermark-quarantined",
+      "watermark": "BABYDAROO.COM",
+      "removedPath": "public/assets/images/products/ferro-fort-children.webp",
+      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "currentWebPath": null,
+      "currentAndroidPath": null,
+      "displayAllowed": false,
+      "clinicalApproval": false,
+      "redistributionPermission": false
+    },
+    {
+      "productId": "var_iron_pediabest",
+      "decision": "rejected-watermark-quarantined",
+      "watermark": "DARUTAMIN",
+      "removedPath": "public/assets/images/products/pediabest-iron.webp",
+      "historicalSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
+      "currentWebPath": null,
+      "currentAndroidPath": null,
+      "displayAllowed": false,
+      "clinicalApproval": false,
+      "redistributionPermission": false
+    }
+  ],
+  "visualApproved": [],
+  "rejected": [
+    "var_iron_ferrofort",
+    "var_iron_pediabest"
+  ],
+  "redistributionPermissionMissing": [
+    "var_iron_ferrofort",
+    "var_iron_pediabest"
+  ],
+  "note": "Historical hashes identify removed binaries only; they are not hashes of current files. No replacement asset acquired."
+}
