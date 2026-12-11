@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026-12-11.4",
+  "registryVersion": "2026-12-11.5",
   "policy": {
     "noHotlinks": true,
     "noWatermarkOrOverlayTextOnImage": true,
@@ -1606,27 +1606,6 @@
       "displayAllowed": true
     },
     {
-      "productId": "pediabest-iron",
-      "displayNameFa": "قطره آهن پدیابست آیرون فورت (PediaBest Iron Forte، ۳۰ میلی‌لیتر، برچسب ۶ ماه تا ۲ سال)",
-      "category": "supplement",
-      "webPath": "/assets/images/products/pediabest-iron-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_iron_30.webp",
-      "sha256": "179635d42075597445de9c19fc2ced627d451c0338e8289711ed849c69f06280",
-      "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean product photograph; label visually confirms PediaBest Iron Forte, 30 mL, Nutella flavor, labelled 6 months to 2 years.",
-      "representativeMapping": {
-        "isRepresentative": false,
-        "sharedWithProductIds": [],
-        "therapeuticEquivalenceClaim": false,
-        "bioequivalenceClaim": false,
-        "disclosureFa": null
-      },
-      "reviewVersion": "2026-12-11.3",
-      "reviewedAt": "2026-12-11",
-      "displayAllowed": true
-    },
-    {
       "productId": "pediabest-iron-forte",
       "displayNameFa": "قطره آهن پدیابست آیرون فورت (PediaBest Iron Forte، ۳۰ میلی‌لیتر، برچسب ۶ ماه تا ۲ سال)",
       "category": "iron",
@@ -1643,7 +1622,7 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-11.4",
+      "reviewVersion": "2026-12-11.5",
       "reviewedAt": "2026-12-11",
       "displayAllowed": true
     }
