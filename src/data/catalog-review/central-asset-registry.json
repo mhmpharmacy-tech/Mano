@@ -1906,12 +1906,12 @@
       "productId": "abidi-ferro-fort-children",
       "displayNameFa": "قطره آهن فروفورت کودکان عبیدی",
       "category": "iron",
-      "webPath": "/assets/images/products/ferrofort-kids-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_ferrofort_kids_30.webp",
-      "sha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
-      "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean product photograph; label visually confirms FerroFort Children, liposomal iron drops 15 mg/mL, strawberry flavor, 30 mL, Abidi.",
+      "webPath": null,
+      "androidAssetPath": null,
+      "sha256": null,
+      "imageOrigin": "owner_submitted_candidate",
+      "confidenceTier": "review_candidate",
+      "sourceReference": "Owner-supplied 150×100 WebP candidate; historical candidate SHA-256 2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423. Too low-resolution for exact label verification; bytes removed from repository. Not cleared for display or redistribution.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -1919,9 +1919,14 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-11.2",
+      "reviewVersion": "2026-12-11.3",
       "reviewedAt": "2026-12-11",
-      "displayAllowed": true
+      "displayAllowed": false,
+      "candidateSha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
+      "candidateDimensions": {
+        "width": 150,
+        "height": 100
+      }
     },
     {
       "productId": "pediabest-iron-forte",
