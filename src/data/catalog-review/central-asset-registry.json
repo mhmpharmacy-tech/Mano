@@ -1911,7 +1911,7 @@
       "sha256": null,
       "imageOrigin": "original_packaging",
       "confidenceTier": "review_candidate",
-      "sourceReference": "Owner-submitted original packaging candidate; historical candidate SHA-256 2478ead487ea2733d2d71077773f277f8bdfebf1. Source bytes were 150×100 and are removed from repository; insufficient resolution for exact label verification. Not cleared for display or redistribution.",
+      "sourceReference": "Owner-submitted original packaging candidate; historical candidate SHA-256 2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423. Source bytes were 150×100 and are removed from repository; insufficient resolution for exact label verification. Not cleared for display or redistribution.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
