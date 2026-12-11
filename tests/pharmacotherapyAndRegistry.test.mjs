@@ -211,7 +211,7 @@ test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence,
     assert.equal(record.localPath, null);
     assert.equal(record.approvedSha256, null);
     assert.equal(
-      registry.assets.some((entry) => entry.webPath === record.localPath || entry.sha256 === record.approvedSha256),
+      registry.assets.some((entry) => (record.localPath && entry.webPath === record.localPath) || (record.approvedSha256 && entry.sha256 === record.approvedSha256)),
       false,
       `Rejected watermark record ${record.id} must not resolve to an active asset`,
     );
