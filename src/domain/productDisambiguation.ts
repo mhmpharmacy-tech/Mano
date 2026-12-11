@@ -242,8 +242,7 @@ export function resolveAssetProvenance(
       historicalRejectedAsset?: { status?: string; detectedWatermark?: string };
     }).historicalRejectedAsset;
     return (record.id === canonicalId || record.id === productIdOrSlug) &&
-      history?.status === 'rejected-watermark-quarantined' &&
-      Boolean(photoPath && entry?.webPath && photoPath !== entry.webPath);
+      history?.status === 'rejected-watermark-quarantined';
   });
   if (historicalRejection) {
     const history = (historicalRejection as typeof historicalRejection & {
