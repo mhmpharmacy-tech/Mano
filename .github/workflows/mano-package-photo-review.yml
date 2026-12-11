@@ -51,6 +51,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Validate central asset registry against real Web and Android binaries
+        run: |
+          npm run validate:assets
+          node --test --test-name-pattern="central-asset-registry" tests/pharmacotherapyAndRegistry.test.mjs
       - name: Build web with persistent source assets
         env:
           VITE_MANO_CATALOG_REVIEW: 'true'
