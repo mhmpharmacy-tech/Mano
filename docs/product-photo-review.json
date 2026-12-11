@@ -176,21 +176,22 @@
     {
       "id": "var_iron_ferrofort",
       "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
-      "status": "rejected-watermark-quarantined",
-      "localPath": null,
+      "status": "approved",
+      "localPath": "/assets/images/products/ferrofort-kids-30.webp",
       "candidateSource": null,
-      "notes": "Archived file quarantined due to BABYDAROO.COM retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image. Binary removed from main in PR #338 on 2026-12-10; historical digest retained separately, no current local asset or display approval.",
-      "approvedSha256": null,
+      "notes": "The historical BABYDAROO.COM-watermarked binary remains rejected and is preserved only as provenance. The active packshot is a separate owner-supplied clean Abidi FerroFort Children image at /assets/images/products/ferrofort-kids-30.webp; central registry SHA-256 2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423. Exact label confirms liposomal iron 15 mg/mL, strawberry flavor and 30 mL. Packaging-photo approval only; no clinical, dosage or third-party redistribution permission is inferred.",
+      "approvedSha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
       "expectedImportSha256": null,
       "photoApproval": null,
-      "watermarkAudit": {
-        "status": "retail-watermark-flagged",
+      "productionDisplayAllowed": true,
+      "photoApproved": true,
+      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "historicalRejectedAsset": {
+        "status": "rejected-watermark-quarantined",
         "detectedWatermark": "BABYDAROO.COM",
-        "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
-      },
-      "productionDisplayAllowed": false,
-      "photoApproved": false,
-      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87"
+        "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+        "productionDisplayAllowed": false
+      }
     },
     {
       "id": "var_iron_irofix_syrup",
