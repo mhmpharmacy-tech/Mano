@@ -236,6 +236,26 @@ export function resolveAssetProvenance(
   if (flaggedReview) {
     return { kind: 'PENDING_VERIFICATION', labelFa: 'بدون تصویر بسته', detailFa: 'تصویر قبلی به دلیل وجود واترمارک فروشگاهی نمایش داده نمی‌شود؛ مشخصات را از روی برچسب بسته بخوانید.', assetId: flaggedReview.id };
   }
+  const historicalRejection = photoReview.records.find((record) => {
+    const history = (record as typeof record & {
+      historicalRejectedAsset?: { status?: string; detectedWatermark?: string };
+    }).historicalRejectedAsset;
+    return record.id === canonicalId &&
+      history?.status === 'rejected-watermark-quarantined' &&
+      Boolean(photoPath && entry?.webPath && photoPath !== entry.webPath);
+  });
+  if (historicalRejection) {
+    const history = (historicalRejection as typeof historicalRejection & {
+      historicalRejectedAsset?: { detectedWatermark?: string };
+    }).historicalRejectedAsset;
+    const watermark = history?.detectedWatermark || 'واترمارک فروشگاهی';
+    return {
+      kind: 'PENDING_VERIFICATION',
+      labelFa: 'بدون تصویر بسته',
+      detailFa: `تصویر تاریخی به دلیل وجود ${watermark} رد و قرنطینه شده است؛ از تصویر جایگزین تأییدشده استفاده کنید.`,
+      assetId: historicalRejection.id,
+    };
+  }
   if (photoPath && ((byPath && !entry) || (entry?.webPath && entry.webPath !== photoPath))) {
     return { kind: 'PENDING_VERIFICATION', labelFa: 'بدون تصویر بسته', detailFa: 'تصویر با مشخصات این محصول هماهنگ نیست؛ نام و غلظت را از روی جعبه بررسی کنید.', assetId: null };
   }
