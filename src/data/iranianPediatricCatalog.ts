@@ -342,7 +342,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         brandMakerFa: 'داروسازی دکتر عبیدی • ایران',
         dosageFormFa: 'قطره لیپوزومال + ویتامین C',
         ageRangeFa: '۶ تا ۲۴ ماه',
-        photoPath: '/assets/images/products/ferro-fort-children.webp',
+        photoPath: '/assets/images/products/ferrofort-kids-30.webp',
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
         elementalPerMlFa: '۱۵ mg آهن خالص در ۱ mL',
         ingredients: [
