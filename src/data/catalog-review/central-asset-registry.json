@@ -1606,11 +1606,11 @@
       "displayAllowed": true
     },
     {
-      "productId": "pediabest-iron-forte",
+      "productId": "pediabest-iron",
       "displayNameFa": "قطره آهن پدیابست آیرون فورت (PediaBest Iron Forte، ۳۰ میلی‌لیتر، برچسب ۶ ماه تا ۲ سال)",
-      "category": "iron",
-      "webPath": "/assets/images/products/pediabest-iron-forte-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_iron_forte_30.webp",
+      "category": "supplement",
+      "webPath": "/assets/images/products/pediabest-iron-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_iron_30.webp",
       "sha256": "179635d42075597445de9c19fc2ced627d451c0338e8289711ed849c69f06280",
       "imageOrigin": "original_packaging",
       "confidenceTier": "approved_original",
@@ -1622,7 +1622,7 @@
         "bioequivalenceClaim": false,
         "disclosureFa": null
       },
-      "reviewVersion": "2026-12-11.2",
+      "reviewVersion": "2026-12-11.3",
       "reviewedAt": "2026-12-11",
       "displayAllowed": true
     }
