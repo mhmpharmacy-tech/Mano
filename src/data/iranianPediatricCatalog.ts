@@ -363,6 +363,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         brandMakerFa: 'پدیابست • داروخانه‌ای ایران',
         dosageFormFa: 'قطره لیپوزومال',
         ageRangeFa: '۶ تا ۲۴ ماه',
+        photoPath: '', // Rejected watermark-bearing packshot; no verified replacement.
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
         elementalPerMlFa: '۷ mg آهن خالص در ۱ mL',
         ingredients: [
