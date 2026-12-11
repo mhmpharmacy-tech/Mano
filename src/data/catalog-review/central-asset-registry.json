@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026-12-11.2",
+  "registryVersion": "2026-12-11.3",
   "policy": {
     "noHotlinks": true,
     "noWatermarkOrOverlayTextOnImage": true,
@@ -134,50 +134,6 @@
       "reviewVersion": "2026-12-10.1",
       "reviewedAt": "2026-12-10",
       "displayAllowed": true
-    },
-    {
-      "productId": "var_iron_ferrofort",
-      "displayNameFa": "قطره آهن فروفورت کودکان (FerroFort Children — دکتر عبیدی، ۱۵ mg/mL، ۳۰ mL)",
-      "category": "iron",
-      "webPath": "/assets/images/products/ferrofort-kids-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_ferrofort_kids_30.webp",
-      "sha256": "35e0f169c626367f59824397e43aa1305e6dea2c9ea7b4d997ae0d48b85f6c15",
-      "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean package photograph (IMG_6193.jpeg); visible label confirms FerroFort Children liposomal iron drops 15 mg/mL, strawberry flavor, 30 mL, Abidi. Clinical approval supplied by pharmacy owner; image provenance is owner-supplied.",
-      "representativeMapping": {
-        "isRepresentative": false,
-        "sharedWithProductIds": [],
-        "therapeuticEquivalenceClaim": false,
-        "bioequivalenceClaim": false,
-        "disclosureFa": null
-      },
-      "reviewVersion": "2026-12-11.1",
-      "reviewedAt": "2026-12-11",
-      "displayAllowed": true,
-      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87"
-    },
-    {
-      "productId": "var_iron_pediabest",
-      "displayNameFa": "قطره آهن پدیابست آیرون فورت (PediaBest Iron Forte — ۳۰ mL، ۶ ماه تا ۲ سال)",
-      "category": "iron",
-      "webPath": "/assets/images/products/pediabest-iron-forte-30.webp",
-      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_iron_forte_30.webp",
-      "sha256": "2d491af57262fa83ba83c4255d7cd8edcdeb7b7dfca6d1c159323b2f1aa7250c",
-      "imageOrigin": "original_packaging",
-      "confidenceTier": "approved_original",
-      "sourceReference": "Owner-supplied clean package photograph (IMG_6192.jpeg); visible label confirms PediaBest Iron Forte, 30 mL, Nutella flavor, labelled 6 months to 2 years. Clinical approval supplied by pharmacy owner; image provenance is owner-supplied.",
-      "representativeMapping": {
-        "isRepresentative": false,
-        "sharedWithProductIds": [],
-        "therapeuticEquivalenceClaim": false,
-        "bioequivalenceClaim": false,
-        "disclosureFa": null
-      },
-      "reviewVersion": "2026-12-11.1",
-      "reviewedAt": "2026-12-11",
-      "displayAllowed": true,
-      "historicalSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8"
     },
     {
       "productId": "guide_abdominal_pain",
@@ -1626,6 +1582,48 @@
       },
       "reviewVersion": "2026-12-10.2",
       "reviewedAt": "2026-12-10",
+      "displayAllowed": true
+    },
+    {
+      "productId": "abidi-ferro-fort-children",
+      "displayNameFa": "قطره آهن فروفورت کودکان عبیدی",
+      "category": "iron",
+      "webPath": "/assets/images/products/ferrofort-kids-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_ferrofort_kids_30.webp",
+      "sha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
+      "imageOrigin": "original_packaging",
+      "confidenceTier": "approved_original",
+      "sourceReference": "Owner-supplied clean product photograph; label visually confirms FerroFort Children, liposomal iron drops 15 mg/mL, strawberry flavor, 30 mL, Abidi.",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": null
+      },
+      "reviewVersion": "2026-12-11.2",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": true
+    },
+    {
+      "productId": "pediabest-iron-forte",
+      "displayNameFa": "قطره آهن پدیابست آیرون فورت (PediaBest Iron Forte، ۳۰ میلی‌لیتر، برچسب ۶ ماه تا ۲ سال)",
+      "category": "iron",
+      "webPath": "/assets/images/products/pediabest-iron-forte-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_iron_forte_30.webp",
+      "sha256": "179635d42075597445de9c19fc2ced627d451c0338e8289711ed849c69f06280",
+      "imageOrigin": "original_packaging",
+      "confidenceTier": "approved_original",
+      "sourceReference": "Owner-supplied clean product photograph; label visually confirms PediaBest Iron Forte, 30 mL, Nutella flavor, labelled 6 months to 2 years.",
+      "representativeMapping": {
+        "isRepresentative": false,
+        "sharedWithProductIds": [],
+        "therapeuticEquivalenceClaim": false,
+        "bioequivalenceClaim": false,
+        "disclosureFa": null
+      },
+      "reviewVersion": "2026-12-11.2",
+      "reviewedAt": "2026-12-11",
       "displayAllowed": true
     }
   ]

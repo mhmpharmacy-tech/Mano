@@ -8,13 +8,13 @@
     },
     {
       "category": "iron",
-      "id": "var_iron_ferrofort",
-      "sha256": "35e0f169c626367f59824397e43aa1305e6dea2c9ea7b4d997ae0d48b85f6c15"
+      "id": "abidi-ferro-fort-children",
+      "sha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423"
     },
     {
       "category": "iron",
-      "id": "var_iron_pediabest",
-      "sha256": "2d491af57262fa83ba83c4255d7cd8edcdeb7b7dfca6d1c159323b2f1aa7250c"
+      "id": "pediabest-iron-forte",
+      "sha256": "179635d42075597445de9c19fc2ced627d451c0338e8289711ed849c69f06280"
     }
   ]
 }
