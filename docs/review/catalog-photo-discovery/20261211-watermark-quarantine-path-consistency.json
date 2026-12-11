@@ -2,28 +2,30 @@
   "schemaVersion": 1,
   "reportId": "20261211-watermark-quarantine-path-consistency",
   "reviewedMainSha": "781610ff3d8016353c67e596516e3c84af0e2ad8",
-  "scope": "exact package-photo and quarantine path reconciliation; metadata plus tracked-file verification",
+  "scope": "exact package-photo quarantine and low-resolution candidate reconciliation",
   "findings": [
     {
       "productId": "var_iron_ferrofort",
-      "decision": "clean_owner_supplied_replacement_visually_verified",
+      "decision": "hold_low_resolution_owner_supplied_candidate",
       "historicalRejectedAsset": {
         "status": "rejected-watermark-quarantined",
         "watermark": "BABYDAROO.COM",
         "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
         "removedPath": "public/assets/images/products/ferro-fort-children.webp"
       },
-      "currentAsset": {
-        "path": "public/assets/images/products/ferrofort-kids-30.webp",
-        "registryPath": "/assets/images/products/ferrofort-kids-30.webp",
-        "sha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
-        "source": "owner-supplied clean product photograph",
-        "labelObserved": "FerroFort Children; liposomal iron drops 15 mg/mL; strawberry flavor; 30 mL",
-        "visualIdentityApproved": true,
-        "photoApproved": true,
+      "candidate": {
+        "source": "owner-supplied",
+        "historicalCandidateSha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
+        "dimensions": "150x100",
+        "previouslyObservedLabel": "FerroFort Children; liposomal iron 15 mg/mL; strawberry; 30 mL",
+        "visualDecision": "insufficient_resolution_to_reverify_exact_text",
+        "currentPublicPath": null,
+        "currentRepositoryPrivatePath": null,
+        "photoApproved": false,
         "clinicalApproval": false,
-        "redistributionPermission": "owner-supplied asset; no third-party redistribution permission inferred",
-        "displayAllowed": true
+        "redistributionPermission": "no third-party permission inferred",
+        "displayAllowed": false,
+        "privateLibraryStored": false
       }
     },
     {
@@ -42,16 +44,17 @@
       "displayAllowed": false
     }
   ],
-  "visualApproved": [
-    "var_iron_ferrofort"
-  ],
+  "visualApproved": [],
   "rejected": [
-    "var_iron_pediabest",
-    "historical:var_iron_ferrofort"
+    "historical:var_iron_ferrofort",
+    "var_iron_pediabest"
   ],
   "redistributionPermissionMissing": [
     "var_iron_pediabest"
   ],
-  "note": "FerroFort current clean owner-supplied packshot is distinct from the rejected historical BABYDAROO.COM binary. This is packaging-photo identity approval only, not clinical approval. PediaBest DARUTAMIN-marked binary is removed from the PR tree and remains blocked pending a clean exact image and rights. No public image of a third-party source is added.",
-  "reviewedHeadSha": "b6b847ed304bcdb60e440366240e489bd5c8f24e"
+  "note": "No product photo is approved in this report revision. The 150x100 FerroFort owner-supplied candidate is too small for independent reading of exact package text; its bytes were removed from the public tree and repository-side folder. The historical BABYDAROO.COM and DARUTAMIN binaries remain rejected. Clinical approval is separate and unchanged. Private-library storage was not available through the connected repository tools.",
+  "reviewedHeadSha": "8aa07ae45ed57d5eb5a3fd126cc3eff9d0515e83",
+  "visualVerificationHold": [
+    "var_iron_ferrofort"
+  ]
 }
