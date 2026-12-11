@@ -188,10 +188,10 @@ test('Phase 1-3 Web, Android, and Independent Backend files uphold safety, priva
 test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence, and formula-safety integrity checks', () => {
   const report = validateCentralAssetRegistry({ rootDir: ROOT });
   assert.equal(report.ok, true, `Asset registry errors: ${report.errors.join('; ')}`);
-  assert.equal(report.verifiedCount, 73);
-  assert.equal(report.pendingCount, 4);
+  assert.equal(report.verifiedCount, 21);
+  assert.equal(report.pendingCount, 56);
 
-  // Verify Bebelac 3 remains blocked while Supramil 2 uses verified original packaging (never reconstruction)
+  // Keep Bebelac 3 blocked; Supramil 2 remains non-displayable until its exact binary is restored.
   const registry = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'src', 'data', 'catalog-review', 'central-asset-registry.json'), 'utf8'),
   );
@@ -221,9 +221,14 @@ test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence,
 
   const supramil2 = registry.assets.find((a) => a.productId === 'supramil-2');
   assert.ok(supramil2, 'Missing formula record supramil-2');
-  assert.equal(supramil2.displayAllowed, true);
+  assert.equal(supramil2.displayAllowed, false);
   assert.equal(supramil2.imageOrigin, 'original_packaging');
-  assert.equal(supramil2.confidenceTier, 'approved_original');
+  assert.equal(supramil2.confidenceTier, 'review_candidate');
+  assert.equal(supramil2.webPath, null);
+  assert.equal(supramil2.androidAssetPath, null);
+  assert.equal(supramil2.sha256, null);
+  assert.equal(supramil2.quarantineReason, 'runtime_binary_missing_from_main_2026-12-11');
+  assert.ok(supramil2.historicalRuntimeReference?.sha256);
 });
 
 test('validateCentralAssetRegistry rejects hotlinks, equivalence claims, and formula reconstructions', () => {
