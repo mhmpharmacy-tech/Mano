@@ -176,10 +176,10 @@
     {
       "id": "var_iron_ferrofort",
       "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
-      "status": "candidate-source-found",
+      "status": "source-required",
       "localPath": null,
-      "candidateSource": "Owner-supplied FerroFort Children candidate; historical binary SHA-256 2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423 (150×100 WebP; removed from repository pending high-resolution exact-label verification).",
-      "notes": "The previous BABYDAROO.COM-watermarked binary remains rejected (historical SHA-256 7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87). A separate owner-supplied candidate was found, but the available WebP is only 150×100 pixels; exact package text, concentration and 30 mL volume cannot be independently read at this resolution. Candidate bytes were removed from the public repository and repository-side review folder. Keep blocked until a high-resolution original is supplied and visually reconciled. No clinical approval or third-party reuse permission is inferred.",
+      "candidateSource": "Owner-supplied 150×100 WebP candidate retained as provenance only; historical SHA-256 2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423. Not a usable exact-label source.",
+      "notes": "The previous BABYDAROO.COM-watermarked binary remains rejected (historical SHA-256 7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87). The separate owner-supplied candidate is only 150×100 pixels; exact package text, concentration and 30 mL volume cannot be independently read. Candidate bytes are absent from the repository and review folder. No usable high-resolution original, local binary, or redistribution permission is verified. Keep blocked from display until a legible original is supplied and reconciled. No clinical approval or third-party reuse permission is inferred.",
       "approvedSha256": null,
       "expectedImportSha256": null,
       "photoApproval": null,
