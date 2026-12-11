@@ -177,23 +177,20 @@
       "id": "var_iron_ferrofort",
       "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
       "status": "rejected-watermark-quarantined",
-      "localPath": "/assets/images/products/ferro-fort-children.webp",
+      "localPath": null,
       "candidateSource": null,
-      "notes": "Archived file quarantined due to BABYDAROO.COM retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image.",
-      "approvedSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
-      "expectedImportSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
-      "photoApproval": {
-        "date": "2026-12-01",
-        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
-        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
-      },
+      "notes": "Archived file quarantined due to BABYDAROO.COM retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image. Binary removed from main in PR #338 on 2026-12-10; historical digest retained separately, no current local asset or display approval.",
+      "approvedSha256": null,
+      "expectedImportSha256": null,
+      "photoApproval": null,
       "watermarkAudit": {
         "status": "retail-watermark-flagged",
         "detectedWatermark": "BABYDAROO.COM",
         "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
       },
       "productionDisplayAllowed": false,
-      "photoApproved": false
+      "photoApproved": false,
+      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87"
     },
     {
       "id": "var_iron_irofix_syrup",
@@ -265,23 +262,20 @@
       "id": "var_iron_pediabest",
       "name": "قطره آهن پدیابست (PediaBest Iron)",
       "status": "rejected-watermark-quarantined",
-      "localPath": "/assets/images/products/pediabest-iron.webp",
+      "localPath": null,
       "candidateSource": null,
-      "notes": "Archived file quarantined due to DARUTAMIN retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image.",
-      "approvedSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
-      "expectedImportSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
-      "photoApproval": {
-        "date": "2026-12-01",
-        "basis": "Project owner explicitly approved the supplied images and authorized transfer",
-        "scope": "Packaging photo only; not a new verification of clinical claims, dosage, strength, or licensing"
-      },
+      "notes": "Archived file quarantined due to DARUTAMIN retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image. Binary removed from main in PR #338 on 2026-12-10; historical digest retained separately, no current local asset or display approval.",
+      "approvedSha256": null,
+      "expectedImportSha256": null,
+      "photoApproval": null,
       "watermarkAudit": {
         "status": "retail-watermark-flagged",
         "detectedWatermark": "DARUTAMIN",
         "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
       },
       "productionDisplayAllowed": false,
-      "photoApproved": false
+      "photoApproved": false,
+      "historicalSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8"
     },
     {
       "id": "var_iron_sideral",
