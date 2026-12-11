@@ -213,7 +213,7 @@
       "status": "source-required",
       "localPath": null,
       "candidateSource": "Owner-submitted clean Lipiferr Forte Razi 30 mL packshot (synced Web + Android, 2026-12-10)",
-      "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/lipiferr-forte-razi-30.webp is absent from this repository revision; prior hash 8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "notes": "Manufacturer/owner source not yet independently verified in this review. Do not infer identity or strength from the similar Liposofer Forte name. Existing owner-submitted candidate binary is absent from this repository revision; historical hash is audit-only. Keep source-required and do not display until exact Razi SKU, label, bytes and SHA-256 are re-established.",
       "approvedSha256": null
     },
     {
@@ -231,7 +231,7 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
-      "notes": "Primary manufacturer source (BSK) confirms Liposofer oral drops, 30 mL, liposomal iron 7 mg/mL. Manufacturer page contains product imagery, but explicit redistribution permission and exact clean asset file are not established; no local image approved.",
+      "notes": "Manufacturer evidence (BSK): official product page confirms Liposofer oral suspension drops, 30 mL, liposomal iron 7 mg/mL. This is the standard Liposofer SKU; do not share its packshot with Forte (14 mg/mL) or Liposofer Multi. Official identity/specification source: https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/ . Manufacturer imagery is not cleared for redistribution; no local binary or SHA-256 verified. Keep as source-found candidate, not photo-approved.",
       "approvedSha256": null
     },
     {
@@ -255,7 +255,7 @@
       "status": "source-required",
       "localPath": null,
       "candidateSource": "owner-submitted clean packshot (bsk-liposofer-multi-drops-30.webp)",
-      "notes": "Clean watermark-free BSK Liposofer Multi Drops 30 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/bsk-liposofer-multi-drops-30.webp is absent from this repository revision; prior hash 256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "notes": "Manufacturer evidence (BSK): official Liposofer Multi page confirms a distinct 30 mL oral drops formulation combining liposomal iron with vitamins A, D3, E and B-complex. It is not interchangeable with standard Liposofer 7 mg/mL or Liposofer Forte 14 mg/mL and must retain its own product/image identity. Official identity source: https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/ . Earlier candidate binary is absent from this repository revision; historical hash is audit-only. No current local binary or redistribution permission verified; keep blocked from display.",
       "approvedSha256": null
     },
     {
@@ -322,7 +322,7 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://www.vitanepharma.com/products/adzir-drops/",
-      "notes": "Primary manufacturer source confirms Adzir oral drops and 30 mL pack size. Use for exact product identity only; image redistribution permission and a verified local asset are not established.",
+      "notes": "Manufacturer evidence (BSK): official Adzofer page confirms 30 mL oral suspension drops; each mL contains vitamin A 1500 IU, vitamin D3 400 IU, liposomal iron 15 mg and zinc gluconate 5 mg. This multi-ingredient formulation is a distinct product and must not share a representative image with iron-only drops or other multivitamins. Official identity/specification source: https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D8%AF%D8%B2%D9%88%D9%81%D8%B1/ . No clean local image binary or redistribution permission verified; keep as candidate only.",
       "approvedSha256": null
     },
     {
