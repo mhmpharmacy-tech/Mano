@@ -176,21 +176,26 @@
     {
       "id": "var_iron_ferrofort",
       "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
-      "status": "approved",
-      "localPath": "/assets/images/products/ferrofort-kids-30.webp",
-      "candidateSource": null,
-      "notes": "The historical BABYDAROO.COM-watermarked binary remains rejected and is preserved only as provenance. The active packshot is a separate owner-supplied clean Abidi FerroFort Children image at /assets/images/products/ferrofort-kids-30.webp; central registry SHA-256 2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423. Exact label confirms liposomal iron 15 mg/mL, strawberry flavor and 30 mL. Packaging-photo approval only; no clinical, dosage or third-party redistribution permission is inferred.",
-      "approvedSha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
+      "status": "candidate-source-found",
+      "localPath": null,
+      "candidateSource": "Owner-supplied FerroFort Children candidate; historical binary SHA-256 2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423 (150×100 WebP; removed from repository pending high-resolution exact-label verification).",
+      "notes": "The previous BABYDAROO.COM-watermarked binary remains rejected (historical SHA-256 7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87). A separate owner-supplied candidate was found, but the available WebP is only 150×100 pixels; exact package text, concentration and 30 mL volume cannot be independently read at this resolution. Candidate bytes were removed from the public repository and repository-side review folder. Keep blocked until a high-resolution original is supplied and visually reconciled. No clinical approval or third-party reuse permission is inferred.",
+      "approvedSha256": null,
       "expectedImportSha256": null,
       "photoApproval": null,
-      "productionDisplayAllowed": true,
-      "photoApproved": true,
+      "productionDisplayAllowed": false,
+      "photoApproved": false,
       "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
       "historicalRejectedAsset": {
         "status": "rejected-watermark-quarantined",
         "detectedWatermark": "BABYDAROO.COM",
         "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
         "productionDisplayAllowed": false
+      },
+      "candidateSha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
+      "candidateDimensions": {
+        "width": 150,
+        "height": 100
       }
     },
     {
