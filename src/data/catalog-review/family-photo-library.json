@@ -1,15 +1,5 @@
 {
   "schemaVersion": 1,
-  "entries": [
-    {
-      "category": "supplement",
-      "id": "pediabest-iron",
-      "sha256": "179635d42075597445de9c19fc2ced627d451c0338e8289711ed849c69f06280",
-      "sourceReference": "Owner-supplied photograph; visible PediaBest Iron Forte label, 30 mL, 6 months to 2 years.",
-      "photoApproved": true,
-      "labelVerified": true,
-      "clinicalApproved": true
-    }
-  ],
+  "entries": [],
   "representatives": {}
 }
