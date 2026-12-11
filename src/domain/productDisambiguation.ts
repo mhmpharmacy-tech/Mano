@@ -253,7 +253,7 @@ export function resolveAssetProvenance(
     return {
       kind: 'PENDING_VERIFICATION',
       labelFa: 'بدون تصویر بسته',
-      detailFa: `تصویر تاریخی به دلیل وجود ${watermark} رد و قرنطینه شده است؛ از تصویر جایگزین تأییدشده استفاده کنید.`,
+      detailFa: `تصویر تاریخی به دلیل واترمارک ${watermark} رد و قرنطینه شده است؛ از تصویر جایگزین تأییدشده استفاده کنید.`,
       assetId: historicalRejection.id,
     };
   }
