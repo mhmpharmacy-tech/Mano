@@ -104,7 +104,8 @@ const REGISTRY_ASSETS: readonly RegistryAsset[] =
 
 const PRODUCT_ID_ALIASES: Record<string, string> = {
   supp_iron_sideral: 'var_iron_sideral',
-  supp_iron_ferrofort: 'var_iron_ferrofort',
+  supp_iron_ferrofort: 'abidi-ferro-fort-children',
+  var_iron_ferrofort: 'abidi-ferro-fort-children',
   supp_iron_pediabest: 'var_iron_pediabest',
   supp_iron_liposofer: 'var_iron_liposofer',
   supp_prob_pedilact: 'var_prob_pedilact',
@@ -240,7 +241,7 @@ export function resolveAssetProvenance(
     const history = (record as typeof record & {
       historicalRejectedAsset?: { status?: string; detectedWatermark?: string };
     }).historicalRejectedAsset;
-    return record.id === canonicalId &&
+    return (record.id === canonicalId || record.id === productIdOrSlug) &&
       history?.status === 'rejected-watermark-quarantined' &&
       Boolean(photoPath && entry?.webPath && photoPath !== entry.webPath);
   });
