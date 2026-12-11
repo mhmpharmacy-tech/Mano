@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026-12-10.2",
+  "registryVersion": "2026-12-11.1",
   "policy": {
     "noHotlinks": true,
     "noWatermarkOrOverlayTextOnImage": true,
@@ -139,12 +139,12 @@
       "productId": "var_iron_ferrofort",
       "displayNameFa": "قطره آهن فروفورت کودکان (FerroFort — دکتر عبیدی)",
       "category": "iron",
-      "webPath": "/assets/images/products/ferro-fort-children.webp",
+      "webPath": null,
       "androidAssetPath": null,
-      "sha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "review_candidate",
-      "sourceReference": "Quarantined due to BABYDAROO.COM retail watermark flagged in docs/product-photo-review.json; display disabled pending clean replacement",
+      "confidenceTier": "quarantined",
+      "sourceReference": "Quarantined due to BABYDAROO.COM retail watermark flagged in docs/product-photo-review.json; display disabled pending clean replacement Binary removed from main in PR #338; historical SHA-256 retained separately; no current asset.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -154,18 +154,19 @@
       },
       "reviewVersion": "2026-12-01.quarantined",
       "reviewedAt": "2026-12-01",
-      "displayAllowed": false
+      "displayAllowed": false,
+      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87"
     },
     {
       "productId": "var_iron_pediabest",
       "displayNameFa": "قطره آهن پدیابست (PediaBest Iron)",
       "category": "iron",
-      "webPath": "/assets/images/products/pediabest-iron.webp",
+      "webPath": null,
       "androidAssetPath": null,
-      "sha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8",
+      "sha256": null,
       "imageOrigin": "original_packaging",
-      "confidenceTier": "review_candidate",
-      "sourceReference": "Quarantined due to DARUTAMIN retail watermark flagged in docs/product-photo-review.json; display disabled pending clean replacement",
+      "confidenceTier": "quarantined",
+      "sourceReference": "Quarantined due to DARUTAMIN retail watermark flagged in docs/product-photo-review.json; display disabled pending clean replacement Binary removed from main in PR #338; historical SHA-256 retained separately; no current asset.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
@@ -175,7 +176,8 @@
       },
       "reviewVersion": "2026-12-01.quarantined",
       "reviewedAt": "2026-12-01",
-      "displayAllowed": false
+      "displayAllowed": false,
+      "historicalSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8"
     },
     {
       "productId": "guide_abdominal_pain",
