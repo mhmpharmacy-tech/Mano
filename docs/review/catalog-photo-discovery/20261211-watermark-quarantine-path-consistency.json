@@ -25,7 +25,10 @@
         "clinicalApproval": false,
         "redistributionPermission": "no third-party permission inferred",
         "displayAllowed": false,
-        "privateLibraryStored": false
+        "privateLibraryStored": false,
+        "currentAndroidPath": null,
+        "removedAndroidCandidatePath": "app/src/main/res/drawable-nodpi/pack_ferrofort_kids_30.webp",
+        "repositoryBytesPresent": false
       }
     },
     {
@@ -52,8 +55,8 @@
   "redistributionPermissionMissing": [
     "var_iron_pediabest"
   ],
-  "note": "No product photo is approved in this report revision. The 150x100 FerroFort owner-supplied candidate is too small for independent reading of exact package text; its bytes were removed from the public tree and repository-side folder. The historical BABYDAROO.COM and DARUTAMIN binaries remain rejected. Clinical approval is separate and unchanged. Private-library storage was not available through the connected repository tools.",
-  "reviewedHeadSha": "8aa07ae45ed57d5eb5a3fd126cc3eff9d0515e83",
+  "note": "No product photo is approved in this report revision. The 150x100 FerroFort owner-supplied candidate was too small for independent reading of exact package text; its public, Android and repository-review copies were removed. The historical BABYDAROO.COM and DARUTAMIN binaries remain rejected. Clinical approval is separate and unchanged. Private-library storage was not available through the connected repository tools.",
+  "reviewedHeadSha": "1242980f1ed8217feb0a6bf0fc9eb58142f0f9d8",
   "visualVerificationHold": [
     "var_iron_ferrofort"
   ]
