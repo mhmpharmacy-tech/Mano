@@ -63,7 +63,7 @@ test('dedicated packaging photos are installed with valid WebP headers before re
   const catalog=await readFile(new URL('../src/data/iranianPediatricCatalog.ts',import.meta.url),'utf8');
   const products={
     "var_iron_sideral":"sideral-gocce",
-    "var_iron_ferrofort":"ferro-fort-children",
+    "var_iron_ferrofort":"ferrofort-kids-30",
     "var_iron_pediabest":"pediabest-iron",
     "var_iron_liposofer_forte":"liposofer-forte",
     "var_iron_irofix_syrup":"irofix-syrup-150",
