@@ -75,15 +75,19 @@ test('dedicated packaging photos are installed with valid WebP headers before re
   for(const [id,name] of Object.entries(products)){
     const path='/assets/images/products/'+name+'.webp';
     const segment=catalog.slice(catalog.indexOf("id: '"+id+"'"));
-    assert.ok(segment.slice(0,segment.indexOf('servingUnitFa')).includes(path), 'Wrong packaging association: '+id);
+    const productSegment=segment.slice(0,segment.indexOf('servingUnitFa'));
     const record=review.records.find(r=>r.id===id);
     assert.ok(record, 'Missing photo-review record: '+id);
     if(record.status!=='approved'){
       assert.equal(record.photoApproved,false, 'Unapproved photo must not be approved: '+id);
       assert.equal(record.productionDisplayAllowed,false, 'Unapproved photo must not be displayable: '+id);
+      assert.ok(!productSegment.includes(path), 'Unapproved packshot must not be associated with catalog variant: '+id);
+      assert.equal(productSegment.match(/photoPath:\s*['"][^'"]+['"]/)?.[0] ?? null, null,
+        'Unapproved variant must have an empty photoPath: '+id);
       await assert.rejects(access(new URL('../public'+path,import.meta.url)), {code:'ENOENT'}, 'Unapproved packshot must be absent from public assets: '+id);
       continue;
     }
+    assert.ok(productSegment.includes(path), 'Wrong packaging association: '+id);
     const bytes=await readFile(new URL('../public'+path,import.meta.url));
     assert.equal(bytes.subarray(0,4).toString(),'RIFF');
     assert.equal(bytes.subarray(8,12).toString(),'WEBP');
