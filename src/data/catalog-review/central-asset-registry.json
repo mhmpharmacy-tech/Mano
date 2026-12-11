@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "registryVersion": "2026-12-11.1",
+  "registryVersion": "2026-12-11.2",
   "policy": {
     "noHotlinks": true,
     "noWatermarkOrOverlayTextOnImage": true,
@@ -137,46 +137,46 @@
     },
     {
       "productId": "var_iron_ferrofort",
-      "displayNameFa": "قطره آهن فروفورت کودکان (FerroFort — دکتر عبیدی)",
+      "displayNameFa": "قطره آهن فروفورت کودکان (FerroFort Children — دکتر عبیدی، ۱۵ mg/mL، ۳۰ mL)",
       "category": "iron",
-      "webPath": null,
-      "androidAssetPath": null,
-      "sha256": null,
+      "webPath": "/assets/images/products/ferrofort-kids-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_ferrofort_kids_30.webp",
+      "sha256": "35e0f169c626367f59824397e43aa1305e6dea2c9ea7b4d997ae0d48b85f6c15",
       "imageOrigin": "original_packaging",
-      "confidenceTier": "quarantined",
-      "sourceReference": "Quarantined due to BABYDAROO.COM retail watermark flagged in docs/product-photo-review.json; display disabled pending clean replacement Binary removed from main in PR #338; historical SHA-256 retained separately; no current asset.",
+      "confidenceTier": "approved_original",
+      "sourceReference": "Owner-supplied clean package photograph (IMG_6193.jpeg); visible label confirms FerroFort Children liposomal iron drops 15 mg/mL, strawberry flavor, 30 mL, Abidi. Clinical approval supplied by pharmacy owner; image provenance is owner-supplied.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
         "therapeuticEquivalenceClaim": false,
         "bioequivalenceClaim": false,
-        "disclosureFa": "تصویر به دلیل وجود واترمارک فروشگاهی نمایش داده نمی‌شود."
+        "disclosureFa": null
       },
-      "reviewVersion": "2026-12-01.quarantined",
-      "reviewedAt": "2026-12-01",
-      "displayAllowed": false,
+      "reviewVersion": "2026-12-11.1",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": true,
       "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87"
     },
     {
       "productId": "var_iron_pediabest",
-      "displayNameFa": "قطره آهن پدیابست (PediaBest Iron)",
+      "displayNameFa": "قطره آهن پدیابست آیرون فورت (PediaBest Iron Forte — ۳۰ mL، ۶ ماه تا ۲ سال)",
       "category": "iron",
-      "webPath": null,
-      "androidAssetPath": null,
-      "sha256": null,
+      "webPath": "/assets/images/products/pediabest-iron-forte-30.webp",
+      "androidAssetPath": "app/src/main/res/drawable-nodpi/pack_pediabest_iron_forte_30.webp",
+      "sha256": "2d491af57262fa83ba83c4255d7cd8edcdeb7b7dfca6d1c159323b2f1aa7250c",
       "imageOrigin": "original_packaging",
-      "confidenceTier": "quarantined",
-      "sourceReference": "Quarantined due to DARUTAMIN retail watermark flagged in docs/product-photo-review.json; display disabled pending clean replacement Binary removed from main in PR #338; historical SHA-256 retained separately; no current asset.",
+      "confidenceTier": "approved_original",
+      "sourceReference": "Owner-supplied clean package photograph (IMG_6192.jpeg); visible label confirms PediaBest Iron Forte, 30 mL, Nutella flavor, labelled 6 months to 2 years. Clinical approval supplied by pharmacy owner; image provenance is owner-supplied.",
       "representativeMapping": {
         "isRepresentative": false,
         "sharedWithProductIds": [],
         "therapeuticEquivalenceClaim": false,
         "bioequivalenceClaim": false,
-        "disclosureFa": "تصویر به دلیل وجود واترمارک فروشگاهی نمایش داده نمی‌شود."
+        "disclosureFa": null
       },
-      "reviewVersion": "2026-12-01.quarantined",
-      "reviewedAt": "2026-12-01",
-      "displayAllowed": false,
+      "reviewVersion": "2026-12-11.1",
+      "reviewedAt": "2026-12-11",
+      "displayAllowed": true,
       "historicalSha256": "d549716e00a465d851ee2b35722fe20f79cb5d684fa760fc76ad3b2baf1d15c8"
     },
     {

@@ -5,6 +5,16 @@
       "category": "iron",
       "id": "pharmanutra-sideral-gocce",
       "sha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324"
+    },
+    {
+      "category": "iron",
+      "id": "var_iron_ferrofort",
+      "sha256": "35e0f169c626367f59824397e43aa1305e6dea2c9ea7b4d997ae0d48b85f6c15"
+    },
+    {
+      "category": "iron",
+      "id": "var_iron_pediabest",
+      "sha256": "2d491af57262fa83ba83c4255d7cd8edcdeb7b7dfca6d1c159323b2f1aa7250c"
     }
   ]
 }
