@@ -206,14 +206,22 @@ test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence,
   const flagged = photoReview.records.filter((record) => record.watermarkAudit?.status === 'retail-watermark-flagged');
   assert.ok(flagged.length >= 2);
   for (const record of flagged) {
-    const asset = registry.assets.find((entry) => entry.productId === record.id);
-    assert.ok(asset, `Missing quarantined asset ${record.id}`);
-    assert.equal(asset.displayAllowed, false);
-    assert.equal(asset.confidenceTier, 'review_candidate');
-    // Preserve the exact identity of the archived, rejected image.
-    assert.equal(asset.sha256, record.approvedSha256);
-    assert.equal(asset.webPath, record.localPath);
+    // The rejected retail-watermarked binaries are removed; their old IDs are not
+    // necessarily the canonical IDs of a later, independently supplied package.
+    assert.equal(record.localPath, null);
+    assert.equal(record.approvedSha256, null);
+    assert.equal(
+      registry.assets.some((entry) => entry.webPath === record.localPath || entry.sha256 === record.approvedSha256),
+      false,
+      `Rejected watermark record ${record.id} must not resolve to an active asset`,
+    );
   }
+  const quarantinedPediaBest = registry.assets.find((entry) => entry.productId === 'pediabest-iron-forte');
+  assert.ok(quarantinedPediaBest, 'Missing PediaBest Iron Forte quarantine record');
+  assert.equal(quarantinedPediaBest.displayAllowed, false);
+  assert.equal(quarantinedPediaBest.confidenceTier, 'review_candidate');
+  assert.equal(quarantinedPediaBest.webPath, null);
+  assert.equal(quarantinedPediaBest.androidAssetPath, null);
   const bebelac3 = registry.assets.find((a) => a.productId === 'bebelac-3');
   assert.ok(bebelac3, 'Missing formula record bebelac-3');
   assert.equal(bebelac3.displayAllowed, false);
