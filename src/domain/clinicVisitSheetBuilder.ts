@@ -36,10 +36,19 @@ export interface ClinicVisitSheetInput {
   options?: ClinicVisitSheetOptions;
 }
 
+export interface ClinicSafetyBadge {
+  kind: 'danger' | 'warn' | 'safe';
+  codeEn: 'G6PD ALERT' | 'ALLERGY ALERT' | 'ALLERGY UNKNOWN' | 'NKDA SELF-REPORT';
+  labelFa: string;
+  detailFa: string;
+}
+
 export interface ClinicVisitSheetBundle {
   generatedJalaliFa: string;
   windowHours: 24 | 72;
   g6pdWarningFa: string | null;
+  g6pdBadge: ClinicSafetyBadge | null;
+  allergyBadge: ClinicSafetyBadge;
   suspensionLinesFa: string[];
   cabinetSummaryLinesFa: string[];
   overlapWarningLinesFa: string[];
@@ -48,6 +57,71 @@ export interface ClinicVisitSheetBundle {
   feverCurveSvg: string;
   fullPlainTextFa: string;
   printableHtmlFa: string;
+}
+
+export function classifyAllergyWarningBadge(allergiesFa: string): ClinicSafetyBadge {
+  const trimmed = (allergiesFa ?? '').trim();
+  const normalized = trimmed.replace(/\u200c/g, ' ').toLowerCase();
+
+  if (
+    !normalized ||
+    normalized === '-' ||
+    normalized === '—' ||
+    normalized.includes('ثبت نشده') ||
+    normalized.includes('نامشخص') ||
+    normalized.includes('unknown')
+  ) {
+    return {
+      kind: 'warn',
+      codeEn: 'ALLERGY UNKNOWN',
+      labelFa: 'حساسیت دارویی ثبت نشده',
+      detailFa: 'پیش از تجویز یا تحویل دارو، وضعیت حساسیت از والد پرسیده شود.',
+    };
+  }
+
+  if (
+    normalized === 'ندارد' ||
+    normalized.includes('ندارد') ||
+    normalized.includes('بدون حساسیت') ||
+    normalized.includes('nkda') ||
+    normalized === 'none' ||
+    normalized === 'no'
+  ) {
+    return {
+      kind: 'safe',
+      codeEn: 'NKDA SELF-REPORT',
+      labelFa: 'بدون حساسیت ثبت‌شده (خوداظهاری والد)',
+      detailFa: 'والد تا این لحظه حساسیت دارویی شناخته‌شده‌ای گزارش نکرده است.',
+    };
+  }
+
+  return {
+    kind: 'danger',
+    codeEn: 'ALLERGY ALERT',
+    labelFa: 'هشدار حساسیت دارویی ثبت‌شده',
+    detailFa: trimmed,
+  };
+}
+
+export function resolveG6pdWarningBadge(
+  g6pdShieldEnabled?: boolean,
+  summary?: PharmacyClinicSummaryData,
+): ClinicSafetyBadge | null {
+  const history = `${summary?.pastMedicalHistoryFa ?? ''} ${summary?.allergiesFa ?? ''}`.toLowerCase();
+  const inferred =
+    history.includes('g6pd') ||
+    history.includes('فاویسم') ||
+    history.includes('favism') ||
+    history.includes('باقلا');
+
+  if (!g6pdShieldEnabled && !inferred) return null;
+
+  return {
+    kind: 'danger',
+    codeEn: 'G6PD ALERT',
+    labelFa: 'هشدار حیاتی فاویسم (کمبود آنزیم G6PD)',
+    detailFa: 'کودک دارای پرچم فاویسم است — پیش از تجویز یا تحویل هر دارو فهرست منع مصرف G6PD بررسی شود.',
+  };
 }
 
 export function escapeHtml(raw: string): string {
@@ -222,7 +296,10 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
       ? input.developmentalSummary.summaryLinesFa
       : [];
 
-  const g6pdWarningFa = input.g6pdShieldEnabled
+  const g6pdBadge = resolveG6pdWarningBadge(input.g6pdShieldEnabled, input.summary);
+  const allergyBadge = classifyAllergyWarningBadge(input.summary.allergiesFa);
+
+  const g6pdWarningFa = g6pdBadge
     ? 'هشدار حیاتی فاویسم (کمبود آنزیم G6PD): کودک مبتلا به فاویسم است — پیش از تجویز هر دارو بررسی شود.'
     : null;
 
@@ -285,6 +362,14 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
     return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
   };
 
+  const renderBadgeHtml = (badge: ClinicSafetyBadge) =>
+    `<div class="safety-badge ${badge.kind}">
+      <div class="safety-badge-head"><strong>${escapeHtml(badge.labelFa)}</strong><span class="safety-code" dir="ltr">${escapeHtml(badge.codeEn)}</span></div>
+      <p>${escapeHtml(badge.detailFa)}</p>
+    </div>`;
+
+  const badgesGridHtml = `<div class="badges-grid">${g6pdBadge ? renderBadgeHtml(g6pdBadge) : ''}${renderBadgeHtml(allergyBadge)}</div>`;
+
   const g6pdHtml = g6pdWarningFa
     ? `<div class="alert danger"><strong>هشدار حیاتی فاویسم (G6PD):</strong> ${escapeHtml(g6pdWarningFa)}</div>`
     : '';
@@ -340,7 +425,9 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
   <meta charset="utf-8" />
   <title>کارت خلاصه کودک مانوکید — ${escapeHtml(input.summary.childAliasFa)}</title>
   <style>
-    body { font-family: Tahoma, Arial, sans-serif; color: #162B2A; background: #ffffff; margin: 20px; line-height: 1.7; font-size: 13px; }
+    @font-face { font-family: "Vazirmatn"; src: url("/fonts/vazirmatn.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Vazirmatn"; src: url("/fonts/vazirmatn_bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+    body { font-family: "Vazirmatn", system-ui, -apple-system, sans-serif; color: #162B2A; background: #ffffff; margin: 20px; line-height: 1.75; font-size: 13px; }
     header { border-bottom: 2px solid #17675B; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: baseline; }
     h1 { margin: 0; font-size: 18px; color: #17675B; }
     h2 { margin: 0 0 6px; font-size: 14px; color: #0F5148; }
@@ -352,6 +439,14 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
     .alert { border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
     .alert.danger { border: 1px solid #D94E4E; background: #FFF2F2; color: #9E1F1F; }
     .alert.warn { border: 1px solid #D69E2E; background: #FFFBEA; color: #7C4D00; }
+    .badges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .safety-badge { border-radius: 10px; padding: 9px 11px; border: 1px solid #D3E2DF; background: #F7FBFA; }
+    .safety-badge.danger { border-color: #D94E4E; background: #FFF2F2; color: #9E1F1F; }
+    .safety-badge.warn { border-color: #D69E2E; background: #FFFBEA; color: #7C4D00; }
+    .safety-badge.safe { border-color: #17675B; background: #EEF7F5; color: #0F5148; }
+    .safety-badge-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; font-size: 12px; }
+    .safety-code { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.72); border: 1px solid currentColor; }
+    .safety-badge p { margin: 0; font-size: 11.5px; }
     ul { margin: 4px 0 0; padding-right: 18px; }
     .muted { color: #64748B; margin: 0; }
     footer { margin-top: 14px; border-top: 1px dashed #CBD5E1; padding-top: 8px; font-size: 11px; color: #64748B; }
@@ -363,6 +458,7 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
     <h1>کارت خلاصه تحویل به پزشک و داروخانه — مانوکید</h1>
     <span class="meta">تاریخ تنظیم: ${escapeHtml(generatedJalaliFa)} · بازه ${toPersianDigits(windowHours)} ساعته</span>
   </header>
+  ${badgesGridHtml}
   ${g6pdHtml}
   ${redFlagHtml}
   ${regressionHtml}
@@ -387,6 +483,8 @@ export function buildClinicVisitSheet(input: ClinicVisitSheetInput): ClinicVisit
     generatedJalaliFa,
     windowHours,
     g6pdWarningFa,
+    g6pdBadge,
+    allergyBadge,
     suspensionLinesFa,
     cabinetSummaryLinesFa,
     overlapWarningLinesFa,

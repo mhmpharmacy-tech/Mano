@@ -87,7 +87,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
   return (
     <header
       data-testid={testId}
-      className={`-mx-3 sm:-mx-4 border-b border-[var(--mano-hairline)] ${tone.gradientClass} px-4 py-5 sm:px-6 sm:py-6 ${className}`}
+      className={`mano-card-reveal rounded-[24px] border ${tone.borderClass} ${tone.gradientClass} px-4 py-4 shadow-[var(--mano-shadow-glass)] backdrop-blur-lg sm:px-6 sm:py-5 ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-3.5">
@@ -96,7 +96,7 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
           {withMascot ? (
             <span
               aria-hidden="true"
-              className={`hidden h-12 w-12 shrink-0 items-center justify-center rounded-full p-2 sm:flex ${tone.mascotBoxClass}`}
+              className={`hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border p-2 sm:flex ${tone.mascotBoxClass}`}
             >
               <img
                 src="/assets/images/mano-orbit-transparent.png"
@@ -109,12 +109,16 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
 
           <div className="min-w-0 flex-1">
             {eyebrowFa ? (
-              <div className={`text-xs font-extrabold ${tone.eyebrowClass}`}>{eyebrowFa}</div>
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="font-semibold text-[var(--mano-muted)]">مانو کید</span>
+                <span aria-hidden="true" className="text-[var(--mano-muted)]/60">/</span>
+                <span className={`font-extrabold ${tone.eyebrowClass}`}>{eyebrowFa}</span>
+              </div>
             ) : null}
-            <h1 className="font-display-fa text-lg font-bold text-[var(--mano-ink)] sm:text-xl">
+            <h1 className="font-display-fa mt-0.5 text-lg font-bold text-[var(--mano-ink)] sm:text-xl">
               {titleFa}
             </h1>
-            <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">{descriptionFa}</p>
+            <p className="mt-1 text-xs leading-6 text-[var(--mano-muted)]">{descriptionFa}</p>
           </div>
         </div>
 

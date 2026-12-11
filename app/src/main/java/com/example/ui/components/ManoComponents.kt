@@ -1610,22 +1610,31 @@ fun SectionCard(
 ) {
   val isDark = LocalManoDarkTheme.current
   val colors = ManoTheme.colors
-  val shape = RoundedCornerShape(20.dp)
+  val shape = RoundedCornerShape(22.dp)
   val tonalBg =
     if (isDark) colors.card.copy(alpha = 0.88f)
-    else colors.card.copy(alpha = 0.78f)
+    else PureWhite.copy(alpha = 0.84f)
+  val glassRimBrush =
+    Brush.verticalGradient(
+      colors =
+        if (isDark) {
+          listOf(PureWhite.copy(alpha = 0.14f), colors.border.copy(alpha = 0.62f))
+        } else {
+          listOf(PureWhite.copy(alpha = 0.95f), colors.border.copy(alpha = 0.68f))
+        },
+    )
   Surface(
     shape = shape,
     color = tonalBg,
-    border = BorderStroke(0.75.dp, colors.border.copy(alpha = if (isDark) 0.65f else 0.58f)),
-    shadowElevation = 0.dp,
-    modifier = modifier.fillMaxWidth(),
+    border = BorderStroke(1.dp, glassRimBrush),
+    shadowElevation = if (isDark) 2.dp else 5.dp,
+    modifier = modifier.fillMaxWidth().manoSmoothEntrance(staggerIndex = 0, distanceDp = 12.dp),
   ) {
     Column(
       modifier =
         Modifier
           .fillMaxWidth()
-          .padding(horizontal = 16.dp, vertical = 14.dp),
+          .padding(horizontal = 16.dp, vertical = 15.dp),
       verticalArrangement = Arrangement.spacedBy(ManoTheme.spacing.cardItemGap),
       content = content,
     )

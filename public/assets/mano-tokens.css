@@ -1,13 +1,5 @@
 /* MANO Kid Shared Design Tokens (1:1 Parity with Android ColorTheme.kt & Type.kt) */
 @font-face {
-  font-family: "Readex Pro";
-  src: url("/fonts/readex_pro.ttf") format("truetype");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Vazirmatn";
   src: url("/fonts/vazirmatn.ttf") format("truetype");
   font-weight: 400;
@@ -35,6 +27,14 @@
   font-family: "Vazirmatn";
   src: url("/fonts/vazirmatn_bold.ttf") format("truetype");
   font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn_extrabold.ttf") format("truetype");
+  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
@@ -86,9 +86,9 @@
   --mano-plum: #5B458B;
   --mano-plum-border: #D5CBEA;
 
-  /* Typography & Hierarchy — Dual-Font Pairing (Readex Pro Display + Vazirmatn Clinical Body) */
-  --mano-font-display: "Readex Pro", "Vazirmatn", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
-  --mano-font-sans: "Vazirmatn", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+  /* Typography & Hierarchy — Unified Vazirmatn Clinical Typography */
+  --mano-font-display: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mano-font-sans: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --mano-line-reading: 1.75;
   --mano-line-heading: 1.42;
 

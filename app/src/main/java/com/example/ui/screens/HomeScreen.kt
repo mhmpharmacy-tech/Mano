@@ -132,6 +132,7 @@ import com.example.ui.components.OrbitalMenuItem
 import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.TopicAccentRole
 import com.example.ui.components.manoFloatingGlass
+import com.example.ui.components.manoSmoothEntrance
 import com.example.ui.components.resolveAccentColor
 import com.example.ui.theme.CalmAquaSurface
 import com.example.ui.theme.ConciergeDarkMid
@@ -600,97 +601,114 @@ fun HomeScreen(
           onOpenGrowth = onNavigateGrowth,
           onOpenMedicationSafety = onOpenMedicationChecklist,
           onOpenFeverTimeline = onOpenFeverTimeline,
+          modifier = Modifier.manoSmoothEntrance(staggerIndex = 3),
         )
       }
 
-      // 3. Compact Supplementary Care Tools neatly below the unified centerpiece
+      // 3. Clean Soft-Glass Tray for Supplementary Care Tools neatly tucked below the core actions
       item {
-        Column(
+        val trayBg = if (isDark) DarkSurface.copy(alpha = 0.86f) else PureWhite.copy(alpha = 0.82f)
+        val trayRim =
+          Brush.verticalGradient(
+            colors =
+              if (isDark) listOf(PureWhite.copy(alpha = 0.12f), DarkBorder.copy(alpha = 0.65f))
+              else listOf(PureWhite.copy(alpha = 0.95f), HairlineBorder.copy(alpha = 0.72f)),
+          )
+        Surface(
+          color = trayBg,
+          shape = RoundedCornerShape(22.dp),
+          border = BorderStroke(1.dp, trayRim),
+          shadowElevation = if (isDark) 2.dp else 4.dp,
           modifier =
             Modifier
               .fillMaxWidth()
-              .padding(horizontal = spacing.screenHorizontal, vertical = spacing.sectionGap)
+              .padding(horizontal = spacing.screenHorizontal, vertical = spacing.sm)
+              .manoSmoothEntrance(staggerIndex = 4)
               .testTag("home_specialized_strip"),
-          verticalArrangement = Arrangement.spacedBy(spacing.cardItemGap),
         ) {
-          Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing.xs),
+          Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing.cardPadding, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing.cardItemGap),
           ) {
-            Box(
-              modifier =
-                Modifier
-                  .width(3.5.dp)
-                  .height(16.dp)
-                  .clip(RoundedCornerShape(50))
-                  .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.78f))
-            )
-            Text(
-              text = "ابزارهای تکمیلی مراقبت",
-              style = ManoTheme.typeScale.sectionHeader,
-              color = if (isDark) DarkTextPrimary else DarkInk,
-            )
-            HorizontalDivider(
-              modifier = Modifier.weight(1f).padding(start = spacing.xs),
-              thickness = 0.75.dp,
-              color = (if (isDark) DarkBorder else HairlineBorder).copy(alpha = 0.70f),
-            )
-          }
-          FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(spacing.chipGap),
-            verticalArrangement = Arrangement.spacedBy(spacing.chipGap),
-          ) {
-            specializedQuickLinks.forEach { tool ->
-              val accent = tool.accentRole.resolveAccentColor()
-              val iconChipBg =
-                lerp(
-                  start = if (isDark) DarkSurfaceHigh else PureWhite,
-                  stop = accent,
-                  fraction = if (isDark) 0.16f else 0.10f,
-                )
-              Surface(
-                onClick = tool.onClick,
-                color = if (isDark) DarkSurface else PureWhite,
-                shape = RoundedCornerShape(16.dp),
-                border =
-                  BorderStroke(
-                    0.9.dp,
-                    if (isDark) DarkBorder else HairlineBorder.copy(alpha = 0.85f),
-                  ),
-                shadowElevation = 0.dp,
-                modifier = Modifier.minimumInteractiveComponentSize().testTag(tool.tag),
-              ) {
-                Row(
-                  modifier = Modifier.padding(horizontal = spacing.sm, vertical = spacing.xs),
-                  verticalAlignment = Alignment.CenterVertically,
-                  horizontalArrangement = Arrangement.spacedBy(spacing.xs),
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(spacing.xs),
+            ) {
+              Box(
+                modifier =
+                  Modifier
+                    .width(3.5.dp)
+                    .height(16.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.82f))
+              )
+              Text(
+                text = "ابزارهای تکمیلی مراقبت",
+                style = ManoTheme.typeScale.sectionHeader,
+                color = if (isDark) DarkTextPrimary else DarkInk,
+              )
+              HorizontalDivider(
+                modifier = Modifier.weight(1f).padding(start = spacing.xs),
+                thickness = 0.75.dp,
+                color = (if (isDark) DarkBorder else HairlineBorder).copy(alpha = 0.65f),
+              )
+            }
+            FlowRow(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.spacedBy(spacing.chipGap),
+              verticalArrangement = Arrangement.spacedBy(spacing.chipGap),
+            ) {
+              specializedQuickLinks.forEach { tool ->
+                val accent = tool.accentRole.resolveAccentColor()
+                val iconChipBg =
+                  lerp(
+                    start = if (isDark) DarkSurfaceHigh else PureWhite,
+                    stop = accent,
+                    fraction = if (isDark) 0.16f else 0.10f,
+                  )
+                Surface(
+                  onClick = tool.onClick,
+                  color = if (isDark) DarkSurfaceHigh.copy(alpha = 0.82f) else PureWhite.copy(alpha = 0.90f),
+                  shape = RoundedCornerShape(16.dp),
+                  border =
+                    BorderStroke(
+                      0.9.dp,
+                      if (isDark) DarkBorder.copy(alpha = 0.75f) else accent.copy(alpha = 0.18f),
+                    ),
+                  shadowElevation = if (isDark) 1.dp else 2.dp,
+                  modifier = Modifier.minimumInteractiveComponentSize().testTag(tool.tag),
                 ) {
-                  Box(
-                    contentAlignment = Alignment.Center,
-                    modifier =
-                      Modifier
-                        .size(28.dp)
-                        .clip(RoundedCornerShape(9.dp))
-                        .background(iconChipBg)
-                        .border(0.75.dp, accent.copy(alpha = if (isDark) 0.28f else 0.18f), RoundedCornerShape(9.dp)),
+                  Row(
+                    modifier = Modifier.padding(horizontal = spacing.sm, vertical = spacing.xs),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(spacing.xs),
                   ) {
-                    Icon(
-                      imageVector = tool.icon,
-                      contentDescription = null,
-                      tint = accent,
-                      modifier = Modifier.size(16.dp),
+                    Box(
+                      contentAlignment = Alignment.Center,
+                      modifier =
+                        Modifier
+                          .size(28.dp)
+                          .clip(RoundedCornerShape(9.dp))
+                          .background(iconChipBg)
+                          .border(0.75.dp, accent.copy(alpha = if (isDark) 0.28f else 0.18f), RoundedCornerShape(9.dp)),
+                    ) {
+                      Icon(
+                        imageVector = tool.icon,
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(16.dp),
+                      )
+                    }
+                    Text(
+                      text = tool.labelFa,
+                      style = MaterialTheme.typography.labelLarge,
+                      fontWeight = FontWeight.SemiBold,
+                      color = if (isDark) DarkTextPrimary else DarkInk,
+                      maxLines = 1,
+                      overflow = TextOverflow.Ellipsis,
                     )
                   }
-                  Text(
-                    text = tool.labelFa,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = if (isDark) DarkTextPrimary else DarkInk,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                  )
                 }
               }
             }
@@ -709,20 +727,29 @@ private fun FeverDoseQuickEntryCard(
   onClick: () -> Unit,
 ) {
   val spacing = ManoTheme.spacing
-  val borderColor =
-    if (isDark) TealGlow.copy(alpha = 0.42f) else SeaGreen.copy(alpha = 0.34f)
+  val rimBrush =
+    Brush.verticalGradient(
+      colors =
+        if (isDark) {
+          listOf(TealGlow.copy(alpha = 0.45f), DarkBorder.copy(alpha = 0.72f))
+        } else {
+          listOf(PureWhite.copy(alpha = 0.96f), SeaGreen.copy(alpha = 0.28f))
+        },
+    )
   val cardBg =
-    if (isDark) DarkSurfaceHigh else CalmAquaSurface.copy(alpha = 0.72f)
+    if (isDark) DarkSurfaceHigh.copy(alpha = 0.90f)
+    else CalmAquaSurface.copy(alpha = 0.82f)
   Surface(
     onClick = onClick,
     color = cardBg,
     shape = ManoComponentDefaults.CardShape,
-    border = BorderStroke(1.2.dp, borderColor),
-    shadowElevation = 0.dp,
+    border = BorderStroke(1.1.dp, rimBrush),
+    shadowElevation = if (isDark) 3.dp else 6.dp,
     modifier =
       Modifier
         .fillMaxWidth()
         .padding(horizontal = spacing.screenHorizontal, vertical = spacing.xs)
+        .manoSmoothEntrance(staggerIndex = 2)
         .minimumInteractiveComponentSize()
         .testTag("home_fever_dose_quick_card"),
   ) {
@@ -1246,10 +1273,17 @@ private fun OrbitalCareNode(
           .semantics { contentDescription = item.contentDescriptionFa }
           .testTag(item.testTag),
     ) {
+      val orbRimBrush =
+        Brush.verticalGradient(
+          colors =
+            if (isDark) listOf(PureWhite.copy(alpha = 0.28f), orbBorderColor)
+            else listOf(PureWhite.copy(alpha = 0.96f), orbBorderColor),
+        )
       Surface(
-        color = orbSurface,
+        color = orbSurface.copy(alpha = if (isDark) 0.92f else 0.90f),
         shape = CircleShape,
-        border = BorderStroke(1.dp, orbBorderColor),
+        border = BorderStroke(1.2.dp, orbRimBrush),
+        shadowElevation = if (isDark) 2.dp else 6.dp,
         modifier = Modifier.size(medallionSize),
       ) {
         Box(
@@ -1303,18 +1337,24 @@ private fun PharmacistConciergeDock(
   val scheme = MaterialTheme.colorScheme
   val colors = ManoTheme.colors
   val spacing = ManoTheme.spacing
-  val dockBg = colors.card
-  val dockBorder = if (isDark) DarkBorder else colors.border
+  val dockBg = colors.card.copy(alpha = if (isDark) 0.90f else 0.86f)
+  val dockRimBrush =
+    Brush.verticalGradient(
+      colors =
+        if (isDark) listOf(PureWhite.copy(alpha = 0.16f), DarkBorder.copy(alpha = 0.74f))
+        else listOf(PureWhite.copy(alpha = 0.96f), colors.sage.border.copy(alpha = 0.80f)),
+    )
 
   Surface(
     color = dockBg,
-    shape = RoundedCornerShape(18.dp),
-    border = BorderStroke(1.dp, dockBorder),
-    shadowElevation = 0.dp,
+    shape = RoundedCornerShape(22.dp),
+    border = BorderStroke(1.dp, dockRimBrush),
+    shadowElevation = if (isDark) 3.dp else 7.dp,
     modifier =
       Modifier
         .fillMaxWidth()
         .padding(start = spacing.screenHorizontal, end = spacing.screenHorizontal, top = 0.dp, bottom = spacing.xs)
+        .manoSmoothEntrance(staggerIndex = 1)
         .testTag("home_pharmacist_hero_card"),
   ) {
     Column(

@@ -85,6 +85,13 @@ class ExpectedRecoveryAndPhase2Test {
       "var_iron_vitaglobin_tonic",
       "var_multi_vivakids_drops",
       "var_multi_fefol_kids_immunity",
+      "abidi-ferro-fort-children",
+    ).forEach { id ->
+      val verified = ProductDisambiguation.resolveAssetProvenance(id)
+      assertEquals("Expected VERIFIED_PACKAGING for $id", AssetProvenanceKind.VERIFIED_PACKAGING, verified.kind)
+    }
+
+    listOf(
       "var_vit_ad_camvit",
       "var_vit_ad_vivakids",
       "var_vit_d3_dearbear",
@@ -103,8 +110,8 @@ class ExpectedRecoveryAndPhase2Test {
       "zingavish-syrup",
       "restanex-mometasone-spray",
     ).forEach { id ->
-      val verified = ProductDisambiguation.resolveAssetProvenance(id)
-      assertEquals("Expected VERIFIED_PACKAGING for $id", AssetProvenanceKind.VERIFIED_PACKAGING, verified.kind)
+      val unbundled = ProductDisambiguation.resolveAssetProvenance(id)
+      assertEquals("Expected PENDING_VERIFICATION for unbundled $id", AssetProvenanceKind.PENDING_VERIFICATION, unbundled.kind)
     }
 
     val quarantinedFerrofort = ProductDisambiguation.resolveAssetProvenance("var_iron_ferrofort", hasEducationalDrawable = true)

@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--portal-bg);
   color: var(--portal-ink);
-  font-family: Vazirmatn, Tahoma, sans-serif;
+  font-family: var(--mano-font-sans, "Vazirmatn", system-ui, -apple-system, sans-serif);
   line-height: 1.75;
 }
 

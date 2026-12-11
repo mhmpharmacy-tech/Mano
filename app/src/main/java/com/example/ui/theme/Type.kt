@@ -14,26 +14,14 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 
 /**
- * MANO Kid Dual-Font Typography System (Type.kt)
+ * MANO Kid Unified Vazirmatn Typography System (Type.kt)
  *
- * - Display & Headings: Bundled local IBM Plex Sans Arabic (full-Persian geometric display voice
- *   with genuine 400/500/600/700 weights — exported as ReadexProFontFamily for token parity).
- * - Body, Clinical Prose & Forms: Bundled local Vazirmatn (ultra-legible Persian clinical body
- *   text with genuine 400/500/600/700/800 weights).
+ * - Unified Display, Headings, Body & Forms: Bundled local Vazirmatn (400/500/600/700/800)
+ *   for 1:1 visual parity with the MANO Kid web platform.
  * - Explicit RTL paragraph handling, LineHeightStyle.Trim.None to prevent Persian diacritic
  *   clipping, tabular numerals ("tnum") for dosages/timelines, and LTR preservation for Latin
  *   generic drug monographs and concentration units.
  */
-val IbmPlexArabicFamily: FontFamily = FontFamily(
-  Font(R.font.ibm_plex_sans_arabic, FontWeight.Normal),
-  Font(R.font.ibm_plex_sans_arabic_medium, FontWeight.Medium),
-  Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.SemiBold),
-  Font(R.font.ibm_plex_sans_arabic_bold, FontWeight.Bold),
-  Font(R.font.vazirmatn_extrabold, FontWeight.ExtraBold),
-)
-
-val ReadexProFontFamily: FontFamily = IbmPlexArabicFamily
-
 val VazirmatnFontFamily: FontFamily = FontFamily(
   Font(R.font.vazirmatn, FontWeight.Normal),
   Font(R.font.vazirmatn_medium, FontWeight.Medium),
@@ -42,8 +30,10 @@ val VazirmatnFontFamily: FontFamily = FontFamily(
   Font(R.font.vazirmatn_extrabold, FontWeight.ExtraBold),
 )
 
+val IbmPlexArabicFamily: FontFamily = VazirmatnFontFamily
+val ReadexProFontFamily: FontFamily = VazirmatnFontFamily
 val VazirmatnClinicalFontFamily: FontFamily = VazirmatnFontFamily
-val DisplayLalezarFamily: FontFamily = ReadexProFontFamily
+val DisplayLalezarFamily: FontFamily = VazirmatnFontFamily
 
 private val PersianLineHeightStyle = LineHeightStyle(
   alignment = LineHeightStyle.Alignment.Center,

@@ -829,7 +829,7 @@ fun VerifiedInfantFormulaGuideCard(
         }
       }
 
-      // Verified Baby Cereals Gallery (8 approved packshots)
+      // Baby Cereals Reference Gallery
       Surface(
         color = manoCardSurface(),
         shape = RoundedCornerShape(18.dp),
@@ -858,7 +858,7 @@ fun VerifiedInfantFormulaGuideCard(
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
               Text(
-                text = "غلات کمکی کودک (بسته‌بندی‌های تأییدشده)",
+                text = "غلات کمکی کودک (مرجع آموزشی)",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.ExtraBold,
                 color = colors.ink,

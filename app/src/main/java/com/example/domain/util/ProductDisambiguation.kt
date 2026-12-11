@@ -29,10 +29,9 @@ data class VariantDifferentiatorBadge(
 )
 
 object ProductDisambiguation {
-  // Mirrors the SHA-256 verified active packaging entries in src/data/catalog-review/central-asset-registry.json
+  // Mirrors the 7 active SHA-256 verified original_packaging entries in src/data/catalog-review/central-asset-registry.json
   private val VERIFIED_PACKAGING_IDS: Map<String, String> =
     mapOf(
-      // Existing 6 verified supplement packshots
       "supp_iron_sideral" to "asset-sideral-gocce-pack",
       "var_iron_sideral" to "asset-sideral-gocce-pack",
       "var_iron_liposofer_forte" to "asset-liposofer-forte-pack",
@@ -40,69 +39,7 @@ object ProductDisambiguation {
       "var_iron_vitaglobin_tonic" to "asset-vitaglobin-tonic-200-pack",
       "var_multi_vivakids_drops" to "asset-vivakids-multivitamin-drops-30-pack",
       "var_multi_fefol_kids_immunity" to "asset-fefol-kids-immunity-120-pack",
-      // Vitamins (5)
-      "var_vit_ad_camvit" to "asset-camvit-ad-drops-30-pack",
-      "var_vit_ad_vivakids" to "asset-vivakids-ad-drops-30-pack",
-      "var_vit_ad_eurhovital" to "asset-eurhovital-ad-drops-30-pack",
-      "var_vit_d3_dearbear" to "asset-dearbear-vitd3-gummies-60-pack",
-      "var_vit_adc_vitane_kidsplus" to "asset-vitane-kids-plus-adc-30-pack",
-      // Iron (3)
-      "var_iron_felip_fort" to "asset-hihealth-felip-fort-children-pack",
-      "var_iron_adzofer" to "asset-bsk-adzofer-drops-30-pack",
-      "var_iron_liposofer_multi" to "asset-bsk-liposofer-multi-drops-30-pack",
-      // Multivitamin, Zinc, Calcium & Growth (10)
-      "var_multi_mim_zinc" to "asset-mimorange-liquid-200-pack",
-      "var_zinc_sulfate_syrup" to "asset-razak-zinc-sulfate-5mg-120-pack",
-      "var_multi_eurhovital_babyjuice" to "asset-eurhovital-babyjuice-drops-30-pack",
-      "var_multi_pediabest_syrup" to "asset-pediabest-multivitamin-syrup-150-pack",
-      "var_multi_dearbear_gummies" to "asset-dearbear-multivitamin-gummies-60-pack",
-      "var_zinc_quatrekids_drops" to "asset-quatrekids-folate-zinc-c-drops-30-pack",
-      "var_calc_coral_citrate" to "asset-coral-citrate-calcium-d3-180-pack",
-      "var_calc_osteocare_liquid" to "asset-vitabiotics-osteocare-liquid-pack",
-      "var_growth_argitall_syrup" to "asset-healthaid-argitall-syrup-250-pack",
-      "var_growth_smartymax_arginine" to "asset-smartymax-arginine-lysine-150-pack",
-      // Probiotics (3)
-      "var_prob_yomogi_caps" to "asset-yomogi-250mg-20-caps-pack",
-      "var_prob_wellgut_eczema" to "asset-prozist-wellgut-eczema-pack",
-      "var_prob_wellgut_gg" to "asset-prozist-wellgut-gg-pack",
-      // Omega-3 (3)
-      "var_omega3_syrup" to "asset-pediabest-omega3-150-pack",
-      "var_omega3_eurhovital_kids_zink" to "asset-eurhovital-omega3-zink-kids-200-pack",
-      "var_omega3_liposomeg" to "asset-novahealth-liposomeg-omega3-120-pack",
-      // Hygiene & Skin (9)
-      "hyg_irox_sweet_sleep" to "asset-irox-sweet-sleep-shampoo-pack",
-      "hyg_irox_body_lotion_100" to "asset-irox-baby-body-lotion-100-pack",
-      "hyg_matilda_gentle_shampoo" to "asset-matilda-baby-gentle-shampoo-200-pack",
-      "hyg_misswake_kids_toothpaste" to "asset-misswake-kids-toothpaste-strawberry-pack",
-      "hyg_hydroderm_sunblock_cream" to "asset-hydroderm-children-sunblock-spf30-pack",
-      "hyg_hydroderm_sunblock_spray" to "asset-hydroderm-baby-sunblock-spray-spf30-pack",
-      "hyg_matilda_sun_rollon" to "asset-matilda-baby-sun-rollon-spf50-pack",
-      "hyg_ardene_solaris_kids" to "asset-ardene-solaris-kids-spf50-100-pack",
-      "hyg_matilda_atopic_cleansing" to "asset-matilda-atopic-cleansing-cream-200-pack",
-      // Infant Formula Stages (5 + legacy alias)
-      "biomil-plus-1" to "asset-biomil-plus-1-pack",
-      "aptamil-2" to "asset-aptamil-2-pack",
-      "supramil-2" to "asset-supramil-2-pack",
-      "formula_supramil_2" to "asset-supramil-2-pack",
-      "aptakid-3-plus" to "asset-aptakid-3-plus-pack",
-      "truevital-3" to "asset-truevital-3-pack",
-      // Baby Cereals (8)
-      "cerelac-rice" to "asset-cerelac-rice-pack",
-      "cerelac-almond" to "asset-cerelac-almond-pack",
-      "truevital-cereal-rice-milk" to "asset-truevital-cereal-rice-milk-pack",
-      "cerelac-wheat" to "asset-cerelac-wheat-pack",
-      "cerelac-wheat-apple" to "asset-cerelac-wheat-apple-pack",
-      "cerelac-wheat-honey" to "asset-cerelac-wheat-honey-pack",
-      "cerelac-multigrain-fruits" to "asset-cerelac-multigrain-fruits-pack",
-      "cerelac-nutribiscuit-wheat" to "asset-cerelac-nutribiscuit-wheat-pack",
-      // Pediatric OTC & Rx Packaging Reference (7)
-      "zingavish-syrup" to "asset-zingavish-syrup-120-pack",
-      "goldaru-tussian-kids" to "asset-goldaru-tussian-kids-60-pack",
-      "pediabest-colic-drops" to "asset-pediabest-colic-drops-30-pack",
-      "vitaviva-melatonight" to "asset-vitaviva-melatonight-drops-30-pack",
-      "restanex-mometasone-spray" to "asset-restanex-mometasone-spray-20-pack",
-      "hydrocortisone-1-ointment" to "asset-hydrocortisone-1-ointment-15g-pack",
-      "cetadin-dc-solution" to "asset-cetadin-dc-solution-200-pack",
+      "abidi-ferro-fort-children" to "asset-ferrofort-kids-30-pack",
     )
 
   private val WATERMARK_QUARANTINED_IDS: Map<String, String> =

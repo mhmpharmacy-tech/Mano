@@ -19,10 +19,12 @@ import {
 
 interface PharmacyClinicSummaryCardProps {
   compact?: boolean;
+  testId?: string;
 }
 
 export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps> = ({
   compact = false,
+  testId = 'pharmacy-clinic-summary-card',
 }) => {
   const {
     childProfile,
@@ -129,7 +131,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
 
   return (
     <section
-      data-testid="pharmacy-clinic-summary-card"
+      data-testid={testId}
       className={`rounded-[18px] border border-[var(--mano-info-border)]/85 bg-[var(--mano-surface-soft)]/70 dark:bg-[var(--mano-info-soft)]/55 ${
         compact ? 'mano-compact-summary space-y-2.5 p-3.5' : 'space-y-3 p-4 sm:p-5'
       }`}
@@ -262,6 +264,28 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </div>
       ) : null}
 
+      <div
+        data-testid="pharmacy-clinic-allergy-badge"
+        className={`flex flex-wrap items-center justify-between gap-2 rounded-[12px] border px-3 py-2 text-xs ${
+          visitSheet.allergyBadge.kind === 'danger'
+            ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
+            : visitSheet.allergyBadge.kind === 'warn'
+              ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)]'
+              : 'border-[var(--mano-border)] bg-[var(--mano-primary-soft)]/50 text-[var(--mano-primary)]'
+        }`}
+      >
+        <div className="min-w-0 flex-1">
+          <span className="font-extrabold">{visitSheet.allergyBadge.labelFa}: </span>
+          <span className="font-semibold">{visitSheet.allergyBadge.detailFa}</span>
+        </div>
+        <span
+          dir="ltr"
+          className="shrink-0 rounded-full border border-current/30 bg-[var(--mano-surface)]/80 px-2 py-0.5 text-[10px] font-extrabold tracking-wide"
+        >
+          {visitSheet.allergyBadge.codeEn}
+        </span>
+      </div>
+
       {summary.redFlagNoticeFa ? (
         <div
           data-testid="pharmacy-clinic-redflag"
@@ -282,7 +306,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-0 sm:grid-cols-3 sm:gap-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         <div className="rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 px-3 py-2">
           <div className="text-xs text-[var(--mano-muted)]">کودک و سن</div>
           <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-ink)]">

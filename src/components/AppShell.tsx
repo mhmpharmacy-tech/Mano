@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import {
   AlertOctagon,
+  CheckCircle2,
   ExternalLink,
+  Info,
   LayoutGrid,
   Moon,
   Search,
@@ -24,8 +26,9 @@ import { DayNightCapsule } from './DayNightCapsule.tsx';
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
     route, navigate, theme, toggleTheme, searchOpen, setSearchOpen, toasts,
-    persistenceIssue, onboardingSeen, activeHighFeverAlert,
+    persistenceIssue, onboardingSeen, activeHighFeverAlert, childProfile,
   } = useMano();
+  const childHeaderName = childProfile.aliasFa?.trim();
   const [hubOpen, setHubOpen] = useState(false);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [previewNoticeDismissed, setPreviewNoticeDismissed] = useState(false);
@@ -121,10 +124,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const isNavActive = (name: AppRoute['name']) => route.name === name;
 
   const navLinkClass = (active: boolean) =>
-    `whitespace-nowrap shrink-0 rounded-[12px] px-3.5 py-2 text-sm font-semibold transition-all ${
+    `whitespace-nowrap shrink-0 rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-150 ${
       active
-        ? 'border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
-        : 'border border-transparent text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
+        ? 'border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/90 text-[var(--mano-primary)] shadow-[var(--mano-shadow-card)]'
+        : 'border border-transparent text-[var(--mano-muted)] hover:bg-[var(--mano-glass-bg)] hover:text-[var(--mano-ink)]'
     }`;
 
   return (
@@ -141,8 +144,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         رفتن به محتوای اصلی
       </a>
 
-      {/* Editorial Top Header Bar */}
-      <header ref={headerRef} className="sticky top-0 z-30 border-b border-[var(--mano-border)]/85 bg-[var(--mano-bg)]/95 backdrop-blur-lg">
+      {/* Luminous Frosted Soft-Glass Top Header Bar */}
+      <header ref={headerRef} className="mano-glass-bar sticky top-0 z-30 border-b">
         <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
           {/* Brand Lockup: Balanced 36px MANO Mascot + Wordmark */}
           <button
@@ -172,6 +175,9 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <button type="button" onClick={() => navigate({ name: 'fever-dose' })} aria-current={isNavActive('fever-dose') ? 'page' : undefined} className={navLinkClass(isNavActive('fever-dose'))}>
               محاسبه‌گر تب
             </button>
+            <button type="button" onClick={() => navigate({ name: 'supplements-hygiene' })} aria-current={isNavActive('supplements-hygiene') ? 'page' : undefined} className={navLinkClass(isNavActive('supplements-hygiene'))}>
+              مکمل و بهداشت
+            </button>
             <button type="button" onClick={() => navigate({ name: 'vaccines' })} aria-current={isNavActive('vaccines') ? 'page' : undefined} className={navLinkClass(isNavActive('vaccines'))}>
               واکسیناسیون
             </button>
@@ -180,8 +186,25 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             </button>
           </nav>
 
-          {/* End Actions: Persistent Sun/Moon Day/Night Capsule + Hub Pill + Profile */}
-          <div className="flex min-w-0 max-w-full items-center gap-2">
+          {/* End Actions: Persistent Search + Sun/Moon Capsule + Hub Pill + Profile */}
+          <div className="flex min-w-0 max-w-full items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              data-testid="header-search-btn"
+              aria-label="جست‌وجوی سریع (Ctrl+K)"
+              className="inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)]/90 px-2.5 text-xs font-bold text-[var(--mano-muted)] transition-colors hover:border-[var(--mano-primary-border)] hover:bg-[var(--mano-primary-soft)]/50 hover:text-[var(--mano-ink)] md:px-3.5"
+            >
+              <Search aria-hidden="true" className="h-[17px] w-[17px] shrink-0 text-[var(--mano-primary)]" />
+              <span className="hidden md:inline">جست‌وجو</span>
+              <kbd
+                dir="ltr"
+                className="hidden rounded-md border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--mano-muted)] xl:inline-block"
+              >
+                Ctrl K
+              </kbd>
+            </button>
+
             <DayNightCapsule theme={theme} onToggle={toggleTheme} />
 
             <button
@@ -202,10 +225,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               type="button"
               onClick={() => navigate({ name: 'my-child' })}
               data-testid="header-profile-btn"
-              aria-label="پرونده کودک"
-              className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)] transition-colors hover:bg-[var(--mano-plum-soft-hover)] sm:inline-flex"
+              aria-label={childHeaderName ? `پرونده ${childHeaderName}` : 'پرونده کودک'}
+              className="hidden h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-3 text-xs font-bold text-[var(--mano-plum)] transition-colors hover:bg-[var(--mano-plum-soft-hover)] sm:inline-flex"
             >
-              <User className="h-[18px] w-[18px] shrink-0" />
+              <User aria-hidden="true" className="h-[17px] w-[17px] shrink-0" />
+              {childHeaderName ? (
+                <span className="max-w-[96px] truncate">{childHeaderName}</span>
+              ) : null}
             </button>
           </div>
         </div>
@@ -248,13 +274,71 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       ) : null}
 
       {/* Main Content Container */}
-      <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-24 pt-5 outline-none sm:px-6 md:pb-12">{children}</main>
+      <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-12 pt-6 outline-none sm:px-6">{children}</main>
 
-      {/* Mobile Bottom Tab Bar — 5 Curated Tabs with Harmonic Active Pills & Top Indicator */}
+      {/* Calm Frosted Soft-Glass Site Footer */}
+      <footer
+        aria-label="پاورقی مانو کید"
+        className="no-print border-t border-[var(--mano-glass-edge)] bg-[var(--mano-glass-bg)] pb-24 pt-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] backdrop-blur-xl md:pb-8"
+      >
+        <div className="mx-auto max-w-6xl space-y-5 px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div className="flex items-center gap-3">
+              <img
+                src="/assets/images/mano-orbit-transparent.png"
+                alt=""
+                aria-hidden="true"
+                className="h-9 w-9 shrink-0 object-contain"
+                referrerPolicy="no-referrer"
+              />
+              <div>
+                <div className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">
+                  مانو کید — همراه علمی و آرام مراقبت کودک
+                </div>
+                <p className="mt-0.5 text-xs leading-6 text-[var(--mano-muted)]">
+                  اطلاعات آموزشی در کنار پزشک و داروساز؛ جایگزین معاینه حضوری، نسخه رسمی یا اورژانس ۱۱۵ نیست.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setEmergencyOpen(true)}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 text-xs font-bold text-[var(--mano-danger-ink)] transition-colors hover:bg-[var(--mano-danger-soft-hover)]"
+              >
+                <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-danger)]" />
+                <span>علائم خطر و ۱۱۵</span>
+              </button>
+              <a
+                href="/pharmacist/"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-3.5 text-xs font-bold text-[var(--mano-plum)] transition-colors hover:bg-[var(--mano-plum-soft-hover)]"
+              >
+                <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0" />
+                <span>پرتال داروسازان</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[var(--mano-hairline)] pt-4 text-xs text-[var(--mano-muted)]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <button type="button" onClick={() => navigate({ name: 'symptoms' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">بررسی علائم</button>
+              <button type="button" onClick={() => navigate({ name: 'fever-dose' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">محاسبه‌گر تب‌بر</button>
+              <button type="button" onClick={() => navigate({ name: 'supplements-hygiene' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">مکمل و بهداشت</button>
+              <button type="button" onClick={() => navigate({ name: 'vaccines' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">واکسیناسیون</button>
+              <button type="button" onClick={() => navigate({ name: 'faq' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">پرسش‌های متداول</button>
+              <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">پرونده کودک</button>
+            </div>
+            <span className="text-[11px]">حریم خصوصی: سوابق کودک فقط روی همین دستگاه ذخیره می‌شوند.</span>
+          </div>
+        </div>
+      </footer>
+
+      {/* Mobile Soft-Glass Bottom Tab Bar — 5 Curated Tabs with Harmonic Active Pills & Top Indicator */}
       <nav
         ref={mobileNavRef}
         aria-label="ناوبری موبایل"
-        className="fixed bottom-0 left-0 right-0 z-30 rounded-t-[20px] border-t border-[var(--mano-border)]/85 bg-[var(--mano-surface)]/95 px-1.5 shadow-[var(--mano-shadow-nav)] backdrop-blur-lg md:hidden"
+        className="mano-glass-bar fixed bottom-0 left-0 right-0 z-30 rounded-t-[24px] border-t px-1.5 shadow-[var(--mano-shadow-nav)] md:hidden"
       >
         <div className="grid min-h-[70px] grid-cols-5 gap-1 py-1.5">
           {[
@@ -316,8 +400,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           describedBy="mano-tools-description"
           onClose={() => setHubOpen(false)}
           closeOnBackdrop
-          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[var(--mano-overlay)]/72 backdrop-blur-sm"
-          panelClassName="flex h-full w-full max-w-md flex-col border-r border-[var(--mano-border)] bg-[var(--mano-surface)] outline-none"
+          backdropClassName="fixed inset-0 z-50 flex justify-end bg-[var(--mano-overlay)]/65 backdrop-blur-md"
+          panelClassName="mano-drawer-enter flex h-full w-full max-w-md flex-col border-r border-[var(--mano-glass-edge)] bg-[var(--mano-glass-strong)] shadow-[var(--mano-shadow-focal)] backdrop-blur-2xl outline-none"
         >
             <div className="flex items-center justify-between border-b border-[var(--mano-border)] px-5 py-4">
               <div>
@@ -453,15 +537,22 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto max-w-md rounded-2xl border px-4 py-2.5 text-xs font-bold shadow-[var(--mano-shadow-elevated)] ${
+            className={`mano-screen-enter pointer-events-auto flex max-w-md items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-bold shadow-[var(--mano-shadow-elevated)] backdrop-blur-md ${
               t.tone === 'danger'
-                ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
+                ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/95 text-[var(--mano-danger)]'
                 : t.tone === 'success'
-                  ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
-                  : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
+                  ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]/95 text-[var(--mano-success)]'
+                  : 'border-[var(--mano-border)] bg-[var(--mano-surface)]/95 text-[var(--mano-ink)]'
             }`}
           >
-            {t.text}
+            {t.tone === 'danger' ? (
+              <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
+            ) : t.tone === 'success' ? (
+              <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0" />
+            ) : (
+              <Info aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
+            )}
+            <span>{t.text}</span>
           </div>
         ))}
       </div>

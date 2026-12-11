@@ -39,9 +39,11 @@ export function openSafePrintableClinicalSheet(docModel: PrintableClinicalDocume
 
   const style = d.createElement('style');
   style.textContent = `
+    @font-face { font-family: "Vazirmatn"; src: url("/fonts/vazirmatn.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Vazirmatn"; src: url("/fonts/vazirmatn_bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
     * { box-sizing: border-box; }
     body {
-      font-family: Vazirmatn, Tahoma, system-ui, -apple-system, sans-serif;
+      font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       color: #16302B;
       background: #FFFFFF;
       margin: 0;

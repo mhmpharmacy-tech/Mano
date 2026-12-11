@@ -1,4 +1,39 @@
 /* MANO Kid — Central Semantic Design Tokens: Editorial Pediatric Sanctuary & Midnight Lagoon Dark Mode. */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn_medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn_semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn_extrabold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
 
@@ -440,11 +475,11 @@ html{scroll-behavior:smooth}
 body{
   background:var(--body-bg);
   color:var(--ink);
-  font-family:Vazirmatn,'Noto Sans Arabic UI','Noto Sans Arabic',Tahoma,Arial,sans-serif;
+  font-family:"Vazirmatn",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
   line-height:1.75;
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3,.welcome,.hero-title,.brand{font-family:'Readex Pro',Vazirmatn,'Noto Sans Arabic UI',Tahoma,Arial,sans-serif}
+h1,h2,h3,.welcome,.hero-title,.brand{font-family:"Vazirmatn",system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
 [hidden]{display:none!important}
 button,input,select,textarea{font:inherit}
 button{touch-action:manipulation}
@@ -522,7 +557,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   color:var(--teal);cursor:pointer;font-size:21px;box-shadow:var(--shadow-soft);
 }
 .heading-copy{flex:1;min-width:0}
-.screen-eyebrow{direction:ltr;text-align:right;color:var(--teal);font:700 10px/1.6 Arial,sans-serif;letter-spacing:.5px}
+.screen-eyebrow{direction:ltr;text-align:right;color:var(--teal);font:700 10px/1.6 "Vazirmatn",system-ui,sans-serif;letter-spacing:.5px}
 .screen-heading h1{color:var(--ink);font-size:23px;line-height:1.6;margin:1px 0 2px;font-weight:800}
 .screen-heading p{font-size:12.5px;color:var(--muted);line-height:1.85;margin:0}
 .detail-card{

@@ -1,7 +1,7 @@
 import { loadPersistedState, type PersistedState, type HomeViewStyle } from './persistedState.ts';
 import { createEncryptedLocalBackup, prepareLocalBackupForRestore, type LocalBackupSnapshot } from '../domain/localBackup.ts';
 import { checkedChecklistItemsToday, toggleChecklistItemToday } from '../domain/dailyChecklist.ts';
-import { parseHashToRoute, routeToHash, type AppRoute } from '../navigation/routes.ts';
+import { getRouteTitleFa, parseHashToRoute, routeToHash, type AppRoute } from '../navigation/routes.ts';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CareCardEntry,
@@ -253,10 +253,17 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, []);
 
+  // Sync browser document title with active Persian route
+  useEffect(() => {
+    document.title = getRouteTitleFa(route);
+  }, [route]);
+
   // Listen to browser hash navigation
   useEffect(() => {
     const onHashChange = () => {
       setRoute(parseHashToRoute(window.location.hash));
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -278,7 +285,8 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       window.location.hash = targetHash;
     }
     setRoute(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }, []);
 
   const toggleTheme = useCallback(() => {

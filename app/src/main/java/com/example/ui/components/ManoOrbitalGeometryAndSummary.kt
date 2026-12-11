@@ -218,11 +218,13 @@ private fun SummaryMetricTile(
   testTag: String,
   modifier: Modifier = Modifier,
 ) {
-  val shape = RoundedCornerShape(16.dp)
+  val isDark = ManoTheme.colors.isDark
+  val shape = RoundedCornerShape(18.dp)
   Surface(
-    color = manoCardSurface(),
+    color = manoCardSurface().copy(alpha = if (isDark) 0.86f else 0.88f),
     shape = shape,
-    border = BorderStroke(1.dp, manoBorderColor()),
+    border = BorderStroke(1.dp, accentColor.copy(alpha = if (isDark) 0.28f else 0.18f)),
+    shadowElevation = if (isDark) 1.dp else 2.dp,
     modifier =
       modifier
         .clip(shape)

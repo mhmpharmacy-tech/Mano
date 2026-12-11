@@ -10,9 +10,15 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -1076,7 +1082,7 @@ fun ManoApp(
               TopAppBar(
                 colors =
                   TopAppBarDefaults.topAppBarColors(
-                    containerColor = colors.background,
+                    containerColor = colors.background.copy(alpha = if (isDark) 0.92f else 0.88f),
                     titleContentColor = colors.ink,
                   ),
                 navigationIcon = {
@@ -1305,7 +1311,28 @@ fun ManoApp(
             }
 
           Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-            NavHost(navController = navController, startDestination = HomeRoute) {
+            NavHost(
+              navController = navController,
+              startDestination = HomeRoute,
+              enterTransition = {
+                fadeIn(animationSpec = tween(240, easing = FastOutSlowInEasing)) +
+                  slideInHorizontally(animationSpec = tween(280, easing = FastOutSlowInEasing)) { -it / 10 } +
+                  scaleIn(animationSpec = tween(280, easing = FastOutSlowInEasing), initialScale = 0.985f)
+              },
+              exitTransition = {
+                fadeOut(animationSpec = tween(180, easing = FastOutSlowInEasing)) +
+                  scaleOut(animationSpec = tween(220, easing = FastOutSlowInEasing), targetScale = 0.99f)
+              },
+              popEnterTransition = {
+                fadeIn(animationSpec = tween(230, easing = FastOutSlowInEasing)) +
+                  slideInHorizontally(animationSpec = tween(260, easing = FastOutSlowInEasing)) { it / 12 } +
+                  scaleIn(animationSpec = tween(260, easing = FastOutSlowInEasing), initialScale = 0.99f)
+              },
+              popExitTransition = {
+                fadeOut(animationSpec = tween(170, easing = FastOutSlowInEasing)) +
+                  slideOutHorizontally(animationSpec = tween(220, easing = FastOutSlowInEasing)) { -it / 10 }
+              },
+            ) {
               composable<CareCardsRoute> {
                 CareCardsScreen(
                   uid = currentUser?.uid,
@@ -2642,11 +2669,21 @@ private fun ManoFloatingBottomNavBar(
   val colors = ManoTheme.colors
   val spacing = ManoTheme.spacing
 
+  val glassRimBrush =
+    Brush.verticalGradient(
+      colors =
+        if (colors.isDark) {
+          listOf(PureWhite.copy(alpha = 0.14f), colors.border.copy(alpha = 0.72f))
+        } else {
+          listOf(PureWhite.copy(alpha = 0.96f), colors.border.copy(alpha = 0.68f))
+        },
+    )
+
   Surface(
-    color = colors.card,
-    shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
-    border = BorderStroke(1.dp, colors.border.copy(alpha = if (colors.isDark) 0.9f else 0.78f)),
-    shadowElevation = if (colors.isDark) 0.dp else 4.dp,
+    color = colors.card.copy(alpha = if (colors.isDark) 0.92f else 0.90f),
+    shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+    border = BorderStroke(1.dp, glassRimBrush),
+    shadowElevation = if (colors.isDark) 4.dp else 10.dp,
     modifier = Modifier.fillMaxWidth(),
   ) {
     Row(

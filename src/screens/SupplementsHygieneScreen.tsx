@@ -298,15 +298,25 @@ export const SupplementsHygieneScreen: React.FC<{
             ))}
           </div>
 
-          <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute right-3 top-4 h-4 w-4 text-[var(--mano-muted)]" />
+          <div className="relative w-full sm:w-72">
+            <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mano-muted)]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="جست‌وجو: سیدرال، پدی‌لاکت، فیروز، ایروکس، هیدرودرم..."
-              className="mano-input pr-9 pl-3 text-xs"
+              className="mano-input pr-9 pl-9 text-xs"
             />
+            {query.trim() ? (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="پاک کردن جست‌وجو"
+                className="absolute left-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            ) : null}
           </div>
         </div>
 

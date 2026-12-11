@@ -126,3 +126,49 @@ export function parseHashToRoute(hash: string): AppRoute {
   }
 }
 
+const BASE_SITE_TITLE_FA = 'مانو کید';
+
+export function getRouteTitleFa(route: AppRoute): string {
+  switch (route.name) {
+    case 'home':
+      return `${BASE_SITE_TITLE_FA} — همراه سلامت و مراقبت کودک`;
+    case 'symptoms':
+      return `بررسی علائم و هشدارهای خطر | ${BASE_SITE_TITLE_FA}`;
+    case 'fever-dose':
+      return `نمایش آموزشی حجم داروی مایع و تب‌بر | ${BASE_SITE_TITLE_FA}`;
+    case 'syrup-scanner':
+      return `اسکن و تطبیق برچسب شربت | ${BASE_SITE_TITLE_FA}`;
+    case 'vaccines':
+      return `جدول و پیگیری واکسیناسیون | ${BASE_SITE_TITLE_FA}`;
+    case 'growth':
+      return `نمودار رشد و تکامل کودک | ${BASE_SITE_TITLE_FA}`;
+    case 'nutrition':
+      return `راهنمای تغذیه کودک | ${BASE_SITE_TITLE_FA}`;
+    case 'treatment-plan':
+      return `برنامه مراقبت و مصرف دارو | ${BASE_SITE_TITLE_FA}`;
+    case 'medicines':
+      return `بانک راهنمای داروها و تداخلات | ${BASE_SITE_TITLE_FA}`;
+    case 'medicine-detail':
+      return `جزئیات و ایمنی دارو | ${BASE_SITE_TITLE_FA}`;
+    case 'topics':
+      return `کتابخانه مقالات علمی کودک | ${BASE_SITE_TITLE_FA}`;
+    case 'topic-detail':
+      return `مطالعه مقاله علمی | ${BASE_SITE_TITLE_FA}`;
+    case 'faq':
+      return `پرسش‌های متداول و پاسخ مستند | ${BASE_SITE_TITLE_FA}`;
+    case 'supplements-hygiene':
+      return `راهنمای مکمل‌ها و بهداشت کودک | ${BASE_SITE_TITLE_FA}`;
+    case 'skin':
+      return `اطلس مشکلات پوستی کودک | ${BASE_SITE_TITLE_FA}`;
+    case 'devices':
+      return `راهنمای ابزارهای مراقبت خانگی | ${BASE_SITE_TITLE_FA}`;
+    case 'ask-pharmacist':
+      return `پرسش و مشاوره با داروساز | ${BASE_SITE_TITLE_FA}`;
+    case 'care-cards':
+      return `کارت مراقبت داروخانه | ${BASE_SITE_TITLE_FA}`;
+    case 'labs':
+      return `ثبت و مرور آزمایش‌های کودک | ${BASE_SITE_TITLE_FA}`;
+    case 'my-child':
+      return `پرونده کودک و تنظیمات | ${BASE_SITE_TITLE_FA}`;
+  }
+}

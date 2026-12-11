@@ -1,5 +1,7 @@
 package com.example.ui.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,11 +29,16 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -41,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.ManoIdentityPalette
 import com.example.ui.theme.ManoTheme
+import kotlinx.coroutines.delay
 
 enum class ManoButtonVariant {
   Primary,
@@ -62,13 +70,41 @@ enum class ManoCardTone {
 }
 
 object ManoComponentDefaults {
-  val ButtonShape: RoundedCornerShape = RoundedCornerShape(14.dp)
-  val CardShape: RoundedCornerShape = RoundedCornerShape(18.dp)
-  val BadgeShape: RoundedCornerShape = RoundedCornerShape(10.dp)
+  val ButtonShape: RoundedCornerShape = RoundedCornerShape(16.dp)
+  val CardShape: RoundedCornerShape = RoundedCornerShape(22.dp)
+  val BadgeShape: RoundedCornerShape = RoundedCornerShape(12.dp)
   val SubtleBorderWidth: Dp = 1.dp
   val ButtonMinHeight: Dp = 48.dp
   val ButtonContentPadding: PaddingValues = PaddingValues(horizontal = 18.dp, vertical = 12.dp)
   val CardContentPadding: PaddingValues = PaddingValues(16.dp)
+}
+
+/**
+ * Fluid GPU-composited spring entrance for soft-glass cards and page sections.
+ * Keeps nodes in layout & semantics immediately while floating cleanly into place.
+ */
+fun Modifier.manoSmoothEntrance(
+  staggerIndex: Int = 0,
+  distanceDp: Dp = 14.dp,
+): Modifier = composed {
+  val progress = remember { Animatable(0f) }
+  val distancePx = with(LocalDensity.current) { distanceDp.toPx() }
+  LaunchedEffect(Unit) {
+    val staggerDelayMs = (staggerIndex.coerceIn(0, 5) * 45L)
+    if (staggerDelayMs > 0L) delay(staggerDelayMs)
+    progress.animateTo(
+      targetValue = 1f,
+      animationSpec = spring(dampingRatio = 0.84f, stiffness = 360f),
+    )
+  }
+  graphicsLayer {
+    val p = progress.value
+    alpha = p.coerceIn(0f, 1f)
+    translationY = (1f - p) * distancePx
+    val s = 0.982f + (0.018f * p)
+    scaleX = s
+    scaleY = s
+  }
 }
 
 private data class ManoButtonVisualTokens(
@@ -288,15 +324,25 @@ fun ManoCard(
   testTag: String = "mano_card",
   content: @Composable ColumnScope.() -> Unit = {},
 ) {
+  val isDark = LocalManoDarkTheme.current
   val tokens = resolveCardTokens(tone)
-  val borderStroke = BorderStroke(width = borderWidth, color = tokens.borderColor)
+  val frostedContainer =
+    when (tone) {
+      ManoCardTone.Surface -> tokens.containerColor.copy(alpha = if (isDark) 0.88f else 0.86f)
+      ManoCardTone.Background -> tokens.containerColor.copy(alpha = if (isDark) 0.84f else 0.82f)
+      else -> tokens.containerColor.copy(alpha = if (isDark) 0.90f else 0.88f)
+    }
+  val borderStroke = BorderStroke(
+    width = borderWidth,
+    color = tokens.borderColor.copy(alpha = if (isDark) 0.72f else 0.78f),
+  )
   val cardColors = CardDefaults.cardColors(
-    containerColor = tokens.containerColor,
+    containerColor = frostedContainer,
     contentColor = tokens.contentColor,
   )
   val cardElevation = CardDefaults.cardElevation(
-    defaultElevation = 0.dp,
-    pressedElevation = 0.dp,
+    defaultElevation = if (isDark) 2.dp else 4.dp,
+    pressedElevation = 1.dp,
   )
 
   val innerContent: @Composable ColumnScope.() -> Unit = {
@@ -330,6 +376,7 @@ fun ManoCard(
       elevation = cardElevation,
       modifier = modifier
         .fillMaxWidth()
+        .manoSmoothEntrance(staggerIndex = 0, distanceDp = 10.dp)
         .minimumInteractiveComponentSize()
         .testTag(testTag),
       content = innerContent,
@@ -342,6 +389,7 @@ fun ManoCard(
       elevation = cardElevation,
       modifier = modifier
         .fillMaxWidth()
+        .manoSmoothEntrance(staggerIndex = 0, distanceDp = 10.dp)
         .testTag(testTag),
       content = innerContent,
     )

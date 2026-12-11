@@ -7,6 +7,7 @@ import {
   Search,
   Sparkles,
   Stethoscope,
+  X,
   XCircle,
 } from 'lucide-react';
 import { ALL_FAQS } from '../data/contentRepository.ts';
@@ -30,7 +31,21 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
   const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>('همه');
   const [selectedAgeBand, setSelectedAgeBand] = useState<AgeBandId | 'ALL'>('ALL');
-  const [expandedId, setExpandedId] = useState<string | null>(ALL_FAQS[0]?.id ?? null);
+  const [expandedId, setExpandedId] = useState<string | null>(() => {
+    if (initialQuery.trim()) {
+      const firstMatch = ALL_FAQS.find(
+        (faq) =>
+          scoreMatch(initialQuery, [
+            faq.questionFa,
+            faq.shortAnswerFa,
+            faq.clinicalDetailFa,
+            ...faq.keywords,
+          ]) > 0,
+      );
+      if (firstMatch) return firstMatch.id;
+    }
+    return ALL_FAQS[0]?.id ?? null;
+  });
 
   // Documented AI Q&A state
   const [aiQuestion, setAiQuestion] = useState('');
@@ -261,8 +276,18 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`جست‌وجو در ${toPersianDigits(ALL_FAQS.length)} پرسش و پاسخ: تب، دندان، واکسن، آهن، عسل...`}
-              className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] pr-9 pl-3 text-sm text-[var(--mano-ink)] focus:border-[var(--mano-primary)] focus:outline-none"
+              className="mano-input min-h-[44px] pr-9 pl-10 text-sm"
             />
+            {query.trim() ? (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="پاک کردن جست‌وجو"
+                className="absolute left-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            ) : null}
           </div>
           <select
             value={selectedAgeBand}
@@ -312,8 +337,24 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
         </div>
 
         {filteredFaqs.length === 0 ? (
-          <div className="mano-editorial-open p-8 text-center text-sm text-[var(--mano-muted)]">
-            موردی با فیلترهای انتخابی پیدا نشد. عبارت جست‌وجو یا رده سنی را تغییر دهید.
+          <div className="mano-card space-y-3 p-8 text-center">
+            <p className="text-sm font-bold text-[var(--mano-ink)]">
+              موردی با فیلترهای انتخابی پیدا نشد.
+            </p>
+            <p className="text-xs text-[var(--mano-muted)]">
+              عبارت جست‌وجو، دسته‌بندی یا رده سنی را تغییر دهید.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setSelectedCategory('همه');
+                setSelectedAgeBand('ALL');
+              }}
+              className="mano-btn-primary rounded-full text-xs"
+            >
+              نمایش همه پرسش‌ها
+            </button>
           </div>
         ) : (
           filteredFaqs.map((faq) => {

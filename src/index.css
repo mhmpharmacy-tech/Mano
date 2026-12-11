@@ -1,12 +1,9 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@font-face {
-  font-family: "Readex Pro";
-  src: url("/fonts/readex_pro.ttf") format("truetype");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @font-face {
@@ -45,46 +42,6 @@
   font-family: "Vazirmatn";
   src: url("/fonts/vazirmatn_extrabold.ttf") format("truetype");
   font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Lalezar";
-  src: url("/fonts/lalezar.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  src: url("/fonts/ibm_plex_sans_arabic.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  src: url("/fonts/ibm_plex_sans_arabic_medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  src: url("/fonts/ibm_plex_sans_arabic_semibold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans Arabic";
-  src: url("/fonts/ibm_plex_sans_arabic_bold.ttf") format("truetype");
-  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -158,16 +115,30 @@
   --mano-radius-hero: 20px;
   --mano-radius-dock: 20px;
   --mano-touch-min: 48px;
-  --mano-shadow-card: 0 1px 2px rgba(18, 43, 42, 0.03);
-  --mano-shadow-elevated: 0 4px 16px rgba(15, 92, 88, 0.07);
-  --mano-shadow-focal: 0 12px 32px -8px rgba(15, 92, 88, 0.13), 0 2px 6px rgba(18, 43, 42, 0.04);
-  --mano-shadow-nav: 0 -1px 8px rgba(18, 43, 42, 0.05);
+  --mano-shadow-card: 0 2px 10px -2px rgba(15, 76, 73, 0.055), 0 1px 2px rgba(18, 43, 42, 0.035);
+  --mano-shadow-elevated: 0 10px 28px -8px rgba(15, 92, 88, 0.11), 0 2px 8px -2px rgba(18, 43, 42, 0.045);
+  --mano-shadow-focal: 0 18px 42px -12px rgba(15, 92, 88, 0.16), 0 4px 12px -2px rgba(18, 43, 42, 0.05);
+  --mano-shadow-nav: 0 -6px 24px -6px rgba(15, 76, 73, 0.09);
+  /* Modern Soft-Glass Layer Tokens (Day — Luminous Frosted Porcelain) */
+  --mano-glass-bg: rgba(255, 255, 255, 0.78);
+  --mano-glass-strong: rgba(255, 255, 255, 0.88);
+  --mano-glass-tint-sage: rgba(237, 247, 244, 0.76);
+  --mano-glass-tint-warm: rgba(251, 245, 232, 0.78);
+  --mano-glass-tint-coral: rgba(253, 242, 238, 0.80);
+  --mano-glass-border: rgba(255, 255, 255, 0.72);
+  --mano-glass-edge: rgba(15, 92, 88, 0.11);
+  --mano-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --mano-shadow-glass: 0 8px 26px -10px rgba(15, 92, 88, 0.10), 0 2px 6px -1px rgba(18, 43, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  --mano-shadow-glass-hover: 0 14px 34px -10px rgba(15, 92, 88, 0.16), 0 4px 10px -2px rgba(18, 43, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  /* Modern Emphasized-Decelerate & Spring Motion Curves */
+  --mano-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --mano-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   /* Editorial Organic Band Surfaces (Day) */
   --mano-band-sage: #EDF6F3;
   --mano-band-warm: #F6F0E4;
   --mano-band-coral: #FBF1EE;
   --mano-band-lavender: #F3EFFA;
-  --mano-hairline: rgba(18, 43, 42, 0.10);
+  --mano-hairline: rgba(18, 43, 42, 0.09);
   /* Calibrated Optical Icon Scale Tokens */
   --mano-icon-xs: 16px;
   --mano-icon-sm: 18px;
@@ -239,31 +210,46 @@
   --mano-plum-soft-hover: #2E2842;
   --mano-plum-border: #423861;
   --mano-overlay: #0F1413;
-  --mano-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.16);
-  --mano-shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.28);
-  --mano-shadow-focal: 0 14px 36px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(88, 191, 179, 0.16);
-  --mano-shadow-nav: 0 -1px 8px rgba(0, 0, 0, 0.32);
+  --mano-shadow-card: 0 2px 10px -2px rgba(0, 0, 0, 0.24);
+  --mano-shadow-elevated: 0 12px 30px -8px rgba(0, 0, 0, 0.42);
+  --mano-shadow-focal: 0 18px 42px -12px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(88, 191, 179, 0.18);
+  --mano-shadow-nav: 0 -6px 24px -6px rgba(0, 0, 0, 0.42);
+  /* Modern Soft-Glass Layer Tokens (Night — Low-Glare Smoked Obsidian) */
+  --mano-glass-bg: rgba(23, 31, 30, 0.78);
+  --mano-glass-strong: rgba(25, 35, 34, 0.88);
+  --mano-glass-tint-sage: rgba(19, 34, 32, 0.80);
+  --mano-glass-tint-warm: rgba(29, 28, 22, 0.80);
+  --mano-glass-tint-coral: rgba(36, 23, 22, 0.82);
+  --mano-glass-border: rgba(255, 255, 255, 0.08);
+  --mano-glass-edge: rgba(88, 191, 179, 0.16);
+  --mano-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --mano-shadow-glass: 0 10px 30px -10px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --mano-shadow-glass-hover: 0 16px 38px -10px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   /* Editorial Organic Band Surfaces (Night — Low-Glare Midnight Pine) */
   --mano-band-sage: #13201E;
   --mano-band-warm: #1A1B16;
   --mano-band-coral: #211615;
   --mano-band-lavender: #1A1726;
-  --mano-hairline: rgba(234, 230, 220, 0.11);
+  --mano-hairline: rgba(234, 230, 220, 0.10);
 }
 
 @layer base {
   html {
     direction: rtl;
-    font-family: "Vazirmatn", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--mano-bg);
     color: var(--mano-ink);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scroll-padding-block: 6rem;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
+    font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.72;
     background-color: var(--mano-bg);
     background-image:
       radial-gradient(ellipse 72% 44% at 14% 6%, rgba(225, 243, 240, 0.78) 0%, transparent 66%),
@@ -286,7 +272,16 @@
   h2,
   h3,
   h4 {
-    font-family: "IBM Plex Sans Arabic", "Vazirmatn", system-ui, sans-serif;
+    font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.42;
+    letter-spacing: -0.01em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
   }
 
   :focus-visible {
@@ -296,10 +291,6 @@
 
   :is(button, a, input, select, textarea, summary, [tabindex]) {
     scroll-margin-block: 0;
-  }
-
-  html {
-    scroll-padding-block: 6rem;
   }
 
   button:disabled {
@@ -317,13 +308,101 @@
 }
 
 .font-display-fa {
-  font-family: "IBM Plex Sans Arabic", "Vazirmatn", system-ui, sans-serif;
+  font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes mano-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mano-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mano-drawer-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mano-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.mano-screen-enter {
+  animation: mano-page-enter 340ms var(--mano-ease-out-expo) both;
+  will-change: opacity, transform;
+}
+
+.mano-card-reveal {
+  animation: mano-card-enter 380ms var(--mano-ease-out-expo) both;
+  will-change: opacity, transform;
+}
+
+.mano-drawer-enter {
+  animation: mano-drawer-enter 280ms var(--mano-ease-out-expo) both;
+  will-change: opacity, transform;
+}
+
+.mano-stagger-1 { animation-delay: 45ms; }
+.mano-stagger-2 { animation-delay: 90ms; }
+.mano-stagger-3 { animation-delay: 135ms; }
+.mano-stagger-4 { animation-delay: 180ms; }
+.mano-stagger-5 { animation-delay: 225ms; }
+
+.mano-stagger-grid > * {
+  animation: mano-card-enter 360ms var(--mano-ease-out-expo) both;
+}
+.mano-stagger-grid > *:nth-child(1) { animation-delay: 40ms; }
+.mano-stagger-grid > *:nth-child(2) { animation-delay: 85ms; }
+.mano-stagger-grid > *:nth-child(3) { animation-delay: 130ms; }
+.mano-stagger-grid > *:nth-child(4) { animation-delay: 175ms; }
+.mano-stagger-grid > *:nth-child(5) { animation-delay: 210ms; }
+.mano-stagger-grid > *:nth-child(6) { animation-delay: 240ms; }
+
+details[open] > *:not(summary) {
+  animation: mano-card-enter 260ms var(--mano-ease-out-expo) both;
+}
+
+.mano-skeleton {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--mano-border) 42%, transparent) 25%,
+    color-mix(in srgb, var(--mano-surface-soft) 92%, var(--mano-surface)) 50%,
+    color-mix(in srgb, var(--mano-border) 42%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: mano-shimmer 1.5s ease-in-out infinite;
 }
 
 .mano-surface-card {
@@ -362,8 +441,10 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
@@ -408,7 +489,44 @@
 @media (min-width: 1024px) { .mano-flow-band > .mano-flow-section + .mano-flow-section { border-inline-start: 1px solid var(--mano-hairline); } }
 @media (prefers-reduced-motion: reduce) { .mano-flow-page * { scroll-behavior: auto; } }
 
-/* Editorial Organic Full-Width Surfaces (Breaking Box-After-Box Monotony) */
+/* Modern Soft-Glass Surfaces (Frosted Depth + Specular Top Rim + Gentle Ambient Shadows) */
+.mano-glass-panel {
+  border-radius: 26px;
+  background-color: var(--mano-glass-bg);
+  border: 1px solid var(--mano-glass-edge);
+  box-shadow: var(--mano-shadow-glass);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+}
+
+.mano-glass-card {
+  border-radius: 20px;
+  background-color: var(--mano-glass-bg);
+  border: 1px solid var(--mano-glass-edge);
+  box-shadow: var(--mano-shadow-glass);
+  backdrop-filter: blur(14px) saturate(1.14);
+  -webkit-backdrop-filter: blur(14px) saturate(1.14);
+  transition: transform 240ms var(--mano-ease-out-expo), box-shadow 260ms var(--mano-ease-out-expo), border-color 200ms ease, background-color 200ms ease;
+}
+
+.mano-glass-card:hover {
+  background-color: var(--mano-glass-strong);
+  border-color: var(--mano-primary-border);
+  box-shadow: var(--mano-shadow-glass-hover);
+}
+
+.mano-glass-card:active {
+  transform: scale(0.988);
+}
+
+.mano-glass-bar {
+  background-color: var(--mano-glass-strong);
+  border-color: var(--mano-glass-edge);
+  box-shadow: var(--mano-shadow-card), var(--mano-glass-rim);
+  backdrop-filter: blur(20px) saturate(1.22);
+  -webkit-backdrop-filter: blur(20px) saturate(1.22);
+}
+
 .mano-editorial-open {
   background: transparent;
   border: 0;
@@ -418,36 +536,49 @@
 
 .mano-band-sage {
   border-radius: 24px;
-  background-color: var(--mano-band-sage);
-  border: 1px solid color-mix(in srgb, var(--mano-primary-border) 55%, transparent);
+  background-color: var(--mano-glass-tint-sage);
+  border: 1px solid color-mix(in srgb, var(--mano-primary-border) 62%, transparent);
+  box-shadow: var(--mano-shadow-glass);
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
 }
 
 .mano-band-warm {
   border-radius: 24px;
-  background-color: var(--mano-band-warm);
-  border: 1px solid color-mix(in srgb, var(--mano-gold-border) 52%, transparent);
+  background-color: var(--mano-glass-tint-warm);
+  border: 1px solid color-mix(in srgb, var(--mano-gold-border) 58%, transparent);
+  box-shadow: var(--mano-shadow-glass);
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
 }
 
 .mano-band-coral {
   border-radius: 24px;
-  background-color: var(--mano-band-coral);
-  border: 1px solid color-mix(in srgb, var(--mano-danger-border) 60%, transparent);
+  background-color: var(--mano-glass-tint-coral);
+  border: 1px solid color-mix(in srgb, var(--mano-danger-border) 62%, transparent);
+  box-shadow: var(--mano-shadow-glass);
+  backdrop-filter: blur(14px) saturate(1.12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
 }
 
 .mano-focal-anchor {
-  border-radius: 22px;
-  border: 1px solid var(--mano-primary-border);
-  background-color: var(--mano-surface);
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--mano-primary-border) 78%, transparent);
+  background-color: var(--mano-glass-strong);
   color: var(--mano-ink);
-  box-shadow: var(--mano-shadow-focal);
+  box-shadow: var(--mano-shadow-focal), var(--mano-glass-rim);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
 }
 
 .mano-card {
-  border-radius: 20px;
-  border: 1px solid color-mix(in srgb, var(--mano-border) 72%, transparent);
-  background-color: color-mix(in srgb, var(--mano-surface) 88%, var(--mano-bg));
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--mano-border) 75%, transparent);
+  background-color: var(--mano-glass-bg);
   color: var(--mano-ink);
-  box-shadow: none;
+  box-shadow: var(--mano-shadow-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .mano-input {
@@ -465,6 +596,7 @@
 .mano-input:focus {
   border-color: var(--mano-primary);
   background-color: var(--mano-surface);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mano-primary) 16%, transparent);
   outline: none;
 }
 
@@ -480,7 +612,13 @@
   padding: 0.5rem 1rem;
   font-size: 0.8125rem;
   font-weight: 700;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.mano-btn-primary:active:not(:disabled),
+.mano-btn-outline:active:not(:disabled),
+.mano-btn-danger:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .mano-btn-primary {

@@ -86,8 +86,20 @@ const RouteView: React.FC = () => {
   }
 };
 
+const RouteLoadingSkeleton: React.FC = () => (
+  <div role="status" aria-live="polite" className="space-y-5 py-2">
+    <span className="sr-only">در حال بازکردن بخش…</span>
+    <div className="mano-skeleton h-28 w-full rounded-[24px]" />
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="mano-skeleton h-40 w-full rounded-[20px]" />
+      <div className="mano-skeleton h-40 w-full rounded-[20px]" />
+    </div>
+    <div className="mano-skeleton h-24 w-full rounded-[20px]" />
+  </div>
+);
+
 const AppContent: React.FC = () => {
-  const { dataGeneration } = useMano();
+  const { dataGeneration, route } = useMano();
   const previousGeneration = React.useRef(dataGeneration);
   React.useLayoutEffect(() => {
     if (previousGeneration.current !== dataGeneration) {
@@ -95,10 +107,16 @@ const AppContent: React.FC = () => {
       previousGeneration.current = dataGeneration;
     }
   }, [dataGeneration]);
+  const routeTransitionKey =
+    route.name === 'medicine-detail' || route.name === 'topic-detail'
+      ? `${route.name}:${route.slug}`
+      : route.name;
   return (
     <AppShell key={dataGeneration}>
-      <React.Suspense fallback={<p role="status" className="py-8 text-center text-sm">در حال بازکردن بخش…</p>}>
-        <RouteView />
+      <React.Suspense fallback={<RouteLoadingSkeleton />}>
+        <div key={routeTransitionKey} className="mano-screen-enter">
+          <RouteView />
+        </div>
       </React.Suspense>
     </AppShell>
   );
