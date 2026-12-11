@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_supplied_reference_review_only",
+  "entries": [
+    {
+      "id": "pediabest-iron-forte-owner-supplied",
+      "productKey": "family:pediabest-iron",
+      "file": "pediabest-iron-forte-owner-supplied.webp",
+      "sourceImageUrl": "owner-supplied-chat-attachment",
+      "sha256": "179635d42075597445de9c19fc2ced627d451c0338e8289711ed849c69f06280",
+      "bytes": 1234,
+      "width": 128,
+      "height": 128,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "currentPackVerified": false,
+      "limitation": "Owner-supplied image. Visible front label identifies PediaBest Iron Forte, 30 mL and 6 months to 2 years. Full ingredient/strength/manufacturer/authorization identity and separate image reuse permission remain unverified; archived for review only."
+    }
+  ]
+}
