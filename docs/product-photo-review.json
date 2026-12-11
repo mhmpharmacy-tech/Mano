@@ -1,5 +1,5 @@
 {
-  "reviewDate": "2026-12-10",
+  "reviewDate": "2026-12-11",
   "policy": "Actual packaging only; no generated medical labels, no third-party hotlinks. Candidate pages are not verified photos or permission grants. A photo may render in brand cards only after a reviewer approves the exact product, permission and file hash.",
   "records": [
     {
@@ -151,8 +151,8 @@
       "name": "قطره آدزوفر ب‌اس‌کا (BSK Adzofer A+D+Zinc+Iron — ۳۰ میلی‌لیتر)",
       "status": "source-required",
       "localPath": null,
-      "candidateSource": "owner-submitted clean packshot (bsk-adzofer-drops-30.webp)",
-      "notes": "Clean watermark-free BSK Adzofer Drops 30 mL packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/bsk-adzofer-drops-30.webp is absent from this repository revision; prior hash 2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "candidateSource": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D8%AF%D8%B2%D9%88%D9%81%D8%B1/",
+      "notes": "Manufacturer evidence (BSK): the official Adzofer page confirms 30 mL oral suspension drops; each mL contains vitamin A 1500 IU, vitamin D3 400 IU, liposomal iron 15 mg and zinc gluconate 5 mg. This verifies product identity/specification only. The previously owner-submitted packshot binary is absent from the current repository tree; its historical SHA-256 is audit-only. No current local image bytes or redistribution permission are verified. Keep source-required and do not display until the exact package, local file hash and usage permission are independently re-established.",
       "approvedSha256": null
     },
     {
@@ -322,7 +322,7 @@
       "status": "candidate-source-found",
       "localPath": null,
       "candidateSource": "https://www.vitanepharma.com/products/adzir-drops/",
-      "notes": "Manufacturer evidence (BSK): official Adzofer page confirms 30 mL oral suspension drops; each mL contains vitamin A 1500 IU, vitamin D3 400 IU, liposomal iron 15 mg and zinc gluconate 5 mg. This multi-ingredient formulation is a distinct product and must not share a representative image with iron-only drops or other multivitamins. Official identity/specification source: https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D8%AF%D8%B2%D9%88%D9%81%D8%B1/ . No clean local image binary or redistribution permission verified; keep as candidate only.",
+      "notes": "Manufacturer evidence (Vitane): the official Adzir Drops page identifies a 30 mL oral-drop product and lists, per 0.5 mL, vitamin A 225 mcg, vitamin D 5 mcg, zinc 2.5 mg and iron 7.5 mg. This is Vitane Adzir, not BSK Adzofer; do not transfer BSK product identity, iron-form claims or packaging between them. The manufacturer page is identity/specification evidence only and does not establish redistribution permission. No verified local image binary or SHA-256 is present; keep candidate-only and do not display.",
       "approvedSha256": null
     },
     {
