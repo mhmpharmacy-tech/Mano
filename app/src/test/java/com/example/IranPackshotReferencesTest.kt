@@ -3,6 +3,8 @@ package com.example
 import android.app.Application
 import android.graphics.Bitmap
 import com.example.ui.components.isPreservedPackshotFolder
+import com.example.ui.components.applyIranVisualDecisions
+import com.example.ui.components.iranVisualLabel
 import com.example.ui.components.validatedIranPackshots
 import java.io.ByteArrayOutputStream
 import java.math.BigInteger
@@ -102,4 +104,46 @@ class IranPackshotReferencesTest {
             assertFalse(valid(pins = registry(pin()).apply { getJSONArray("entries").put(extra) }))
         }
     }
+    private fun visualReview(approved: Boolean = true, kind: String = "photographic_reference"): JSONObject {
+        val reviewRow = pin().put("visualMatchApproved", approved).put("visualKind", kind)
+            .put("noteFa", "Synthetic visual decision").put("sourcePage", "https://example.invalid/page")
+            .put("sourceImage", "https://example.invalid/image.png")
+        flags.forEach { reviewRow.put(it, false) }
+        return registry(reviewRow).put("mode", "private_visual_review_only")
+            .put("criteriaSource", "docs/catalog-package-photos.md").put("reviewedBy", "Synthetic fixture")
+            .put("reviewedOn", "2026-12-12").put("criteria", JSONArray().put("synthetic"))
+            .apply { flags.forEach { put(it, false) } }
+    }
+
+    @Test fun visualAcceptancePreservesClinicalGatesAndImageClassification() {
+        val raw = validatedIranPackshots(manifest(), registry(pin()), setOf(key)) { image }
+        for (kind in listOf("photographic_reference", "manufacturer_visual")) {
+            val result = applyIranVisualDecisions(raw, visualReview(kind = kind)).single()
+            assertTrue(result.getBoolean("visualMatchApproved"))
+            flags.forEach { assertEquals(false, result.opt(it)) }
+            assertEquals(sha, result.getString("sha256"))
+            assertTrue(iranVisualLabel(result).contains(if(kind == "manufacturer_visual") "تصویر سازنده" else "عکس بسته‌بندی"))
+        }
+        assertFalse(raw.single().has("visualMatchApproved"))
+        val held = applyIranVisualDecisions(raw, visualReview(false, "held")).single()
+        assertFalse(held.getBoolean("visualMatchApproved"))
+        assertEquals("در انتظار تطبیق", iranVisualLabel(held))
+    }
+
+    @Test fun changedVisualDecisionsNeverAuthorizeAnotherMemberOrOpenGates() {
+        val raw = validatedIranPackshots(manifest(), registry(pin()), setOf(key)) { image }
+        val bad = listOf(
+            visualReview().put("clinicalApproved", true),
+            visualReview().put("mode", "public_display"),
+            visualReview(kind = "real_photograph"),
+            visualReview(false, "photographic_reference"),
+            visualReview().apply { getJSONArray("entries").getJSONObject(0).put("sha256", "0".repeat(64)) },
+            visualReview().apply { getJSONArray("entries").getJSONObject(0).put("productKey", "family:other") },
+            visualReview().apply { getJSONArray("entries").getJSONObject(0).put("photoApproved", true) },
+            visualReview().apply { getJSONArray("entries").getJSONObject(0).put("visualMatchApproved", "true") },
+            visualReview().apply { getJSONArray("entries").put(getJSONArray("entries").getJSONObject(0)) }
+        )
+        bad.forEach { assertTrue(applyIranVisualDecisions(raw, it).isEmpty()) }
+    }
+
 }

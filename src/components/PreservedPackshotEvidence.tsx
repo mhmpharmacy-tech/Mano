@@ -2,7 +2,7 @@ import ownerScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import type {UnifiedProduct} from '../domain/unifiedProductReview.ts';
 import {preservedManifests,preservedFiles,iranPackshots} from './reviewPhotoAssets.ts';
 import exactRegistry from '../data/catalog-review/family-reference-photos.json';
-type Evidence = {productKey:string|null;sha256?:string;historicalStatus?:string;processingMethod?:string;originalSha256?:string;origin?:string;ownerVisualApproved?:boolean;visualMatchApproved?:boolean;file:string;sourceImageUrl?:string;width:number;height:number;photoApproved:boolean;labelVerified:boolean;clinicalApproved:boolean;runtimeImported:boolean;productionDisplayAllowed?:boolean;representativeFor?:string[];representativeName?:string};
+type Evidence = {visualKind?:string;noteFa?:string;productKey:string|null;sha256?:string;historicalStatus?:string;processingMethod?:string;originalSha256?:string;origin?:string;ownerVisualApproved?:boolean;visualMatchApproved?:boolean;file:string;sourceImageUrl?:string;width:number;height:number;photoApproved:boolean;labelVerified:boolean;clinicalApproved:boolean;runtimeImported:boolean;productionDisplayAllowed?:boolean;representativeFor?:string[];representativeName?:string};
 type Manifest = {schemaVersion:number;mode:string;entries:Evidence[];sourceArchiveSha256?:string;installedFromArchiveSha256?:string;catalogBlob?:string;ownerScopeBlob?:string};
 const flags = (r:Evidence) => r.photoApproved===false && r.labelVerified===false && r.clinicalApproved===false && r.runtimeImported===false;
 const selectedPath='../../docs/review/packshots/20261209-selectedprivate/manifest.json';
@@ -50,15 +50,17 @@ export function PreservedPackshotEvidence({productKey}:{productKey:string}){
   const exact=found.filter(row=>!row.alias);
   const rows=exact.length?exact:found.filter(row=>row.alias);
   if(!rows.length)return null;
+  const visualLabel=(r:Evidence)=>r.origin==='iran_package_reference'?(r.visualMatchApproved?'تطبیق بصری تأییدشده · '+(r.visualKind==='manufacturer_visual'?'تصویر سازنده':'عکس بسته‌بندی'):'در انتظار تطبیق'): 'در انتظار تطبیق';
   return <details key={productKey} className="space-y-2 rounded-[14px] border border-[var(--mano-border)] p-3" data-testid="preserved-packshot-evidence">
     <summary className="cursor-pointer font-bold text-sm">مراجع تصویری برای تطبیق ({rows.length})</summary>
-    <p className="text-xs leading-6">فقط بازبینی داخلی داروساز؛ این تصاویر ممکن است تاریخی، کم‌وضوح یا مربوط به نسخه متفاوت بسته باشند. عکس تأییدشده محصول یا مدرک دوز و مصرف نیستند.</p>
+    <p className="text-xs leading-6">{iran?'فقط بازبینی داخلی داروساز؛ تطبیق بصری برای شناسایی بسته است. تأیید برچسب، دوز و مصرف نیازمند بررسی جداگانه است.':'فقط بازبینی داخلی داروساز؛ این تصاویر ممکن است تاریخی، کم‌وضوح یا مربوط به نسخه متفاوت بسته باشند. عکس تأییدشده محصول یا مدرک دوز و مصرف نیستند.'}</p>
     {rows.map(({r,src,mode,alias})=><figure key={src} className="space-y-1 border-t border-[var(--mano-border)] py-2">
       <div className="flex items-center justify-center rounded-xl bg-[var(--mano-packshot-bg)] p-3" data-testid="packshot-neutral-frame">
-        <img src={src} alt="مرجع تصویری تأییدنشده برای تطبیق بسته" loading="lazy" decoding="async" className="mx-auto max-h-[360px] max-w-full object-contain"/>
+        <img src={src} alt={r.visualMatchApproved?"مرجع با تطبیق بصری تأییدشده":"مرجع تصویری برای تطبیق بسته"} loading="lazy" decoding="async" className="mx-auto max-h-[360px] max-w-full object-contain"/>
       </div>
       {alias&&<p className="text-xs" data-testid="preserved-representative-warning">تصویر نماینده: {r.representativeName}؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست.</p>}
-      <figcaption className="text-xs">در انتظار تطبیق · {r.width} × {r.height}{r.origin==='iran_package_reference'?' · مرجع بسته‌بندی ایران، بدون تأیید انتشار':r.origin==='historical_visual_match_private'?' · تطبیق بصری تاریخی؛ فقط بازبینی داخلی':r.origin==='owner_approved_processed_preview'?' · پیش‌نمایش پردازش‌شده پذیرفته‌شده قبلی؛ نه تأیید برچسب':r.origin==='owner_approved_reconstruction_preview'?' · بازسازی تصویری؛ عکس واقعی نیست':r.origin==='processed_source_candidate'?' · مرجع پردازش‌شده؛ نیازمند تطبیق':r.origin==='archived_source_candidate'?' · تطبیق بصری داخلی؛ تأیید انتشار ندارد':''}{mode==='historical_review_only'?' · مرجع تاریخی':mode==='thumbnail_review_only'?' · تصویر کم‌وضوح':mode==='launch_press_review_only'?' · تصویر رونمایی':mode==='identification_only'?' · صرفاً شناسایی':''}</figcaption>
+      <figcaption className="text-xs" data-testid={r.origin==='iran_package_reference'?'iran-visual-review-status':undefined}>{visualLabel(r)} · {r.width} × {r.height}{r.origin==='iran_package_reference'?' · مرجع بسته‌بندی ایران، بدون تأیید انتشار':r.origin==='historical_visual_match_private'?' · تطبیق بصری تاریخی؛ فقط بازبینی داخلی':r.origin==='owner_approved_processed_preview'?' · پیش‌نمایش پردازش‌شده پذیرفته‌شده قبلی؛ نه تأیید برچسب':r.origin==='owner_approved_reconstruction_preview'?' · بازسازی تصویری؛ عکس واقعی نیست':r.origin==='processed_source_candidate'?' · مرجع پردازش‌شده؛ نیازمند تطبیق':r.origin==='archived_source_candidate'?' · تطبیق بصری داخلی؛ تأیید انتشار ندارد':''}{mode==='historical_review_only'?' · مرجع تاریخی':mode==='thumbnail_review_only'?' · تصویر کم‌وضوح':mode==='launch_press_review_only'?' · تصویر رونمایی':mode==='identification_only'?' · صرفاً شناسایی':''}</figcaption>
+      {r.origin==='iran_package_reference'&&r.noteFa&&<p className="text-xs">{r.noteFa}</p>}
     </figure>)}
   </details>;
 }
@@ -73,11 +75,11 @@ export function PrivateCompactPackshot({members,quiet=false}:{members:readonly U
   return m.entries.filter(r=>(path===selectedPath?selectedEligible(r,m):path===v83Path?v83Eligible(r):path===v102Path?v102Eligible(r):path===v109Path?m.mode==='private_bulk_packshot_review_only'&&v109Eligible(r):path===v112Path?m.mode==='private_bulk_packshot_review_only'&&v112Eligible(r):path===v113Path?m.mode==='private_bulk_packshot_review_only'&&v113Eligible(r):path===v115Path?m.mode==='private_bulk_packshot_review_only'&&v115Eligible(r):path===v119Path?m.mode==='private_bulk_packshot_review_only'&&v119Eligible(r):path===v121Path?m.mode==='private_bulk_packshot_review_only'&&v121Eligible(r):v93Eligible(r))&&members.some(p=>p.key===r.productKey)&&Boolean(preservedFiles[path.replace(/manifest\.json$/,r.file)])).map(r=>({r,src:preservedFiles[path.replace(/manifest\.json$/,r.file)]}));
  });
  for(const photo of iranPackshots){
-  if(members.some(p=>p.key===photo.r.productKey))rows.push(photo);
+  if(photo.r.visualMatchApproved&&members.some(p=>p.key===photo.r.productKey))rows.push(photo);
  }
  const chosen=ownerScope.compactCatalogPolicy.preferredRepresentativeKeys.map(k=>rows.find(x=>x.r.productKey===k)).find(Boolean)??rows[0];
  if(!chosen)return empty;
  const p=members.find(p=>p.key===chosen.r.productKey)!;
- const origin=chosen.r.origin==='iran_package_reference'?'مرجع بسته‌بندی ایران، در انتظار تطبیق':chosen.r.origin==='historical_visual_match_private'?'تطبیق بصری تاریخی؛ فقط بازبینی داخلی':chosen.r.origin==='owner_approved_processed_preview'?'پیش‌نمایش پردازش‌شده پذیرفته‌شده قبلی؛ نه تأیید برچسب':chosen.r.origin==='owner_approved_reconstruction_preview'?'بازسازی تصویری؛ عکس واقعی نیست':chosen.r.origin==='archived_source_candidate'?'تطبیق بصری داخلی؛ تأیید انتشار ندارد':'مرجع پردازش‌شده؛ نیازمند تطبیق';
+ const origin=chosen.r.origin==='iran_package_reference'?'تطبیق بصری تأییدشده · '+(chosen.r.visualKind==='manufacturer_visual'?'تصویر سازنده':'عکس بسته‌بندی'):chosen.r.origin==='historical_visual_match_private'?'تطبیق بصری تاریخی؛ فقط بازبینی داخلی':chosen.r.origin==='owner_approved_processed_preview'?'پیش‌نمایش پردازش‌شده پذیرفته‌شده قبلی؛ نه تأیید برچسب':chosen.r.origin==='owner_approved_reconstruction_preview'?'بازسازی تصویری؛ عکس واقعی نیست':chosen.r.origin==='archived_source_candidate'?'تطبیق بصری داخلی؛ تأیید انتشار ندارد':'مرجع پردازش‌شده؛ نیازمند تطبیق';
  return <figure className="flex items-start gap-2" data-testid="private-compact-packshot"><img src={chosen.src} alt="مرجع تصویری برای بازبینی داروساز" className="w-20 h-20 object-contain bg-white" loading="lazy"/><figcaption className="text-xs">{origin} · {p.name} · فقط برای بازبینی، نه تصویر سایر قدرت‌ها یا تأیید مصرف.</figcaption></figure>;
 }

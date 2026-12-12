@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / 'src/data/catalog-review'
-fixed = ('iran-packshot-pins.json', 'form-atlas.json', 'form-atlas.webp', 'photo-approvals.json',
+fixed = ('iran-visual-decisions.json', 'iran-packshot-pins.json', 'form-atlas.json', 'form-atlas.webp', 'photo-approvals.json',
          'photo-candidates.json', 'family-photo-candidates.json', 'family-photo-library.json', 'family-reference-photos.json', 'photo-exclusions.json')
 registries = (('photo-approvals.json', 'approved', 'photos'),
               ('photo-candidates.json', 'candidates', 'candidate-photos'),

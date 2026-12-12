@@ -72,5 +72,45 @@ internal fun validatedIranPackshots(
 
 internal fun AssetManager.iranPackshots(manifest: JSONObject, keys: Set<String>): List<JSONObject> {
     val pins = open("iran-packshot-pins.json").bufferedReader().use { JSONObject(it.readText()) }
-    return validatedIranPackshots(manifest, pins, keys) { path -> open(path).use { it.readBytes() } }
+    val review = open("iran-visual-decisions.json").bufferedReader().use { JSONObject(it.readText()) }
+    return applyIranVisualDecisions(
+        validatedIranPackshots(manifest, pins, keys) { path -> open(path).use { it.readBytes() } }, review
+    )
+}
+
+/** Apply a visual acceptance only to the same already byte-verified member. */
+internal fun applyIranVisualDecisions(records: List<JSONObject>, review: JSONObject): List<JSONObject> = runCatching {
+    require(review.opt("mode") == "private_visual_review_only" && review.isPrivateReference())
+    require(review.opt("criteriaSource") == "docs/catalog-package-photos.md")
+    require(review.opt("reviewedBy") is String && review.optString("reviewedBy").isNotBlank() &&
+        review.opt("reviewedOn") is String &&
+        review.optString("reviewedOn").matches(Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}")))
+    require(review.getJSONArray("criteria").length() > 0)
+    val decisions = review.uniqueEntries()
+    decisions.values.forEach { row ->
+        val approved = row.opt("visualMatchApproved")
+        val kind = row.optString("visualKind")
+        require(row.isPrivateReference() && row.opt("noteFa") is String && row.optString("noteFa").isNotBlank() &&
+            !row.getString("productKey").contains("recall") &&
+            digestPattern.matches(row.getString("sha256")) &&
+            row.optString("sourcePage").startsWith("https://") && row.optString("sourceImage").startsWith("https://"))
+        require((approved == true && kind in setOf("photographic_reference", "manufacturer_visual")) ||
+            (approved == false && kind == "held"))
+    }
+    records.map { row ->
+        require(row.isPrivateReference() && row.opt("origin") == iranReferenceOrigin)
+        val decision = decisions[row.getString("productKey")]
+        require(decision != null && decision.getString("sha256") == row.getString("sha256"))
+        JSONObject(row.toString()).apply {
+            put("visualMatchApproved", decision.getBoolean("visualMatchApproved"))
+            put("visualKind", decision.getString("visualKind"))
+            put("noteFa", decision.getString("noteFa"))
+        }
+    }
+}.getOrDefault(emptyList())
+
+internal fun iranVisualLabel(row: JSONObject): String = when {
+    row.opt("visualMatchApproved") != true -> "در انتظار تطبیق"
+    row.opt("visualKind") == "manufacturer_visual" -> "تطبیق بصری تأییدشده · تصویر سازنده"
+    else -> "تطبیق بصری تأییدشده · عکس بسته‌بندی"
 }

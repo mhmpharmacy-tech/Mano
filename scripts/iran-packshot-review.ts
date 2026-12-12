@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { lstatSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
+import { readIranVisualReviews, type IranVisualDecision } from './iran-visual-review.ts';
 import { readIdentityConflictKeys } from '../src/domain/identityConflictGate.ts';
 import catalog from '../src/data/clinical-rules/unified-product-review.json';
 import scope from '../src/data/clinical-rules/owner-catalog-scope-v71.json';
@@ -12,7 +13,7 @@ const flags = {
 } as const;
 const fields = ['productKey', 'sha256', 'file', 'width', 'height'] as const;
 type Pin = { productKey: string; sha256: string; file: string; width: number; height: number };
-export type IranReference = Pin & typeof flags & { origin: 'iran_package_reference' };
+export type IranReference = Pin & typeof flags & { origin: 'iran_package_reference'; visualMatchApproved: boolean; visualKind: IranVisualDecision['visualKind']; noteFa: string };
 
 function requireValid(valid: unknown, reason: string): asserts valid {
   if (!valid) throw new Error('Invalid private Iran references: ' + reason);
@@ -64,6 +65,7 @@ export function readIranReferences(root: string): IranReference[] {
     seen.add(sha256);
     byKey.set(productKey, { productKey, sha256, file, width, height });
   }
+  const decisions = readIranVisualReviews(root);
   const references: IranReference[] = [];
   for (const entry of manifest.entries) {
     exactFields(entry, [...fields, 'origin', ...Object.keys(flags)]);
@@ -71,7 +73,9 @@ export function readIranReferences(root: string): IranReference[] {
     requireValid(pin && fields.every(key => entry[key] === pin[key]) &&
       entry.origin === 'iran_package_reference' && closed(entry), 'unmatched or unsafe entry');
     requireValid(createHash('sha256').update(readFile(pin.file)).digest('hex') === pin.sha256, 'checksum');
-    references.push({ ...pin, origin: entry.origin, ...flags });
+    const decision = decisions.get(pin.productKey);
+    requireValid(decision?.sha256 === pin.sha256, 'visual decision does not match the bytes');
+    references.push({ ...pin, origin: entry.origin, ...flags, visualMatchApproved: decision.visualMatchApproved, visualKind: decision.visualKind, noteFa: decision.noteFa });
   }
   requireValid(names.size === 0, 'unlisted files');
   return references;
