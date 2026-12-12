@@ -76,10 +76,14 @@ def parse(page,html):
         out.append(dict(url=url,sourceKind=kind,reportedProductName=name,photoApproved=False,labelVerified=False,clinicalApproved=False,bytesAcquired=False))
     return dict(pageTitle=m.title.strip()[:300],candidates=out[:6])
 
+def request_url(page):
+    """Match the actual HTTP request, including encoded Persian paths and no fragment."""
+    parts=urlsplit(page)
+    return urlunsplit((parts.scheme,parts.netloc,quote(parts.path,safe="/%:@!$&'()*+,;=-._~"),quote(parts.query,safe="%=&/:?+,-._~"),""))
+
 def fetch(page):
     if not valid_url(page) or urlparse(page).hostname not in HOSTS:raise ValueError("unapproved page")
-    parts=urlsplit(page)
-    encoded=urlunsplit((parts.scheme,parts.netloc,quote(parts.path,safe="/%:@!$&'()*+,;=-._~"),quote(parts.query,safe="%=&/:?+,-._~"),""))
+    encoded=request_url(page)
     req=Request(encoded,headers={"User-Agent":"MANO catalog reference audit/1.0","Accept":"text/html,application/xhtml+xml"})
     with build_opener(NoRedirect()).open(req,timeout=12) as res:
         if res.headers.get_content_type() not in ("text/html","application/xhtml+xml"):raise ValueError("not a product HTML page")

@@ -139,7 +139,7 @@ export const HomeScreen: React.FC = () => {
         <section
           aria-labelledby="home-heading"
           data-testid="home-hero-banner"
-          className="mano-card-reveal relative isolate overflow-clip rounded-[28px] border border-[var(--mano-glass-border)] bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] p-5 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-focal),var(--mano-glass-rim)] sm:p-7"
+          className="mano-card-reveal relative isolate overflow-hidden rounded-[28px] border border-[var(--mano-glass-border)] bg-gradient-to-br from-[var(--mano-family-hero-start)] via-[var(--mano-family-hero-mid)] to-[var(--mano-family-hero-end)] p-5 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-focal),var(--mano-glass-rim)] sm:p-7"
         >
           <img
             src="/assets/images/img_mano_hero_banner.jpg"
