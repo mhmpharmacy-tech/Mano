@@ -1,0 +1,53 @@
+name: MANO active medicine package gallery recovery
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/recover-active-medicine-galleries.py'
+      - '.github/workflows/mano-active-medicine-gallery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'fix/active-medicine-gallery-recovery-20261212'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        offset: [0, 20, 40, 60]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/photo-review/test-acquire-v16-irc-gallery.py
+      - run: python scripts/photo-review/build-complete-image-queue.py --out "$RUNNER_TEMP/queue.json"
+      - run: python scripts/photo-review/recover-active-medicine-galleries.py "$RUNNER_TEMP/queue.json" "$RUNNER_TEMP/gallery" --offset ${{ matrix.offset }}
+      - name: Validate candidate files and closed approval gates
+        run: |
+          python - "$RUNNER_TEMP/gallery" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); d=json.loads((p/"report.json").read_text())
+          assert d["approvedPhotos"]==0
+          assert len(d["rows"])==d["attemptedGroups"]
+          for r in d["rows"]:
+              assert all(r[k] is False for k in ("photoApproved","labelVerified","clinicalApproved","runtimeImported","productionDisplayAllowed"))
+              assert all(a["productKey"] in r["activeKeys"] for a in r["attempts"])
+              if "file" in r:
+                  f=(p/r["file"]).resolve()
+                  assert f.parent==p/"originals"
+                  assert hashlib.sha256(f.read_bytes()).hexdigest()==r["sha256"]
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: medicine-gallery-review-${{ matrix.offset }}
+          path: ${{ runner.temp }}/gallery/
+          retention-days: 1
+          if-no-files-found: error
