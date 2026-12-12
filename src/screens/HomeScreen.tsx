@@ -377,9 +377,9 @@ export const HomeScreen: React.FC = () => {
                 <details key={group.id} data-testid={`home-guide-group-${group.id}`} className="group min-w-0">
                   <summary
                     data-testid={group.id === 'care' ? 'home-more-tools-toggle' : undefined}
-                    className="mano-glass-card flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-bold text-[var(--mano-ink)] marker:content-none [&::-webkit-details-marker]:hidden"
+                    className="mano-glass-card grid w-full min-w-0 min-h-[52px] cursor-pointer list-none grid-cols-[minmax(0,1fr)_20px] items-center gap-2 px-[12px] py-[12px] text-sm font-bold leading-[1.4] text-[var(--mano-ink)] marker:content-none [&::-webkit-details-marker]:hidden"
                   >
-                    <span>{group.titleFa}</span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{group.titleFa}</span>
                     <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-open:rotate-180 motion-reduce:transition-none" />
                   </summary>
                   <div className="grid min-w-0 grid-cols-1 gap-2.5 pb-3 pt-2.5 sm:grid-cols-2">{group.featureIds.map(renderFeature)}</div>
@@ -440,10 +440,10 @@ export const HomeScreen: React.FC = () => {
           </div>
 
           <details className="group min-w-0">
-            <summary className="mano-glass-card flex min-h-[50px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-xs font-bold text-[var(--mano-ink)] marker:content-none [&::-webkit-details-marker]:hidden">
-              <span className="flex items-center gap-2">
+            <summary className="mano-glass-card grid w-full min-w-0 min-h-[50px] cursor-pointer list-none grid-cols-[minmax(0,1fr)_20px] items-center gap-2 px-[12px] py-[10px] text-xs font-bold leading-[1.4] text-[var(--mano-ink)] marker:content-none [&::-webkit-details-marker]:hidden">
+              <span className="flex min-w-0 items-center gap-2">
                 <ClipboardList aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
-                <span>باز کردن کارت آماده تحویل به داروخانه و مطب (چاپ / PDF)</span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">باز کردن کارت آماده تحویل به داروخانه و مطب (چاپ / PDF)</span>
               </span>
               <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-open:rotate-180 motion-reduce:transition-none" />
             </summary>
