@@ -109,3 +109,7 @@ firebase.web.generated.json
 
 # Python reference validation cache.
 __pycache__/
+
+# Owner-reviewed V16 private display overlay; never commit image bytes.
+/docs/review/packshots/20261212-v16display/
+/docs/review/packshots/.v16display-*/

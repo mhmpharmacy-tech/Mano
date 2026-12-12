@@ -30,6 +30,17 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
 @Composable internal fun PreservedPackshotEvidence(productKey:String) {
     if (!BuildConfig.CARE_REVIEW_BUILD) return
     val context=LocalContext.current
+    val v16=remember(context,productKey) { context.assets.v16Display(setOf(productKey)).firstOrNull() }
+    if(v16!=null){
+        val bitmap=remember(context,v16){runCatching{context.assets.open("$v16DisplayFolder/"+v16.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}}.getOrNull()}
+        if(bitmap!=null){
+            Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
+                Image(bitmap=bitmap,contentDescription=v16DisplayLabel(v16),modifier=Modifier.fillMaxWidth().heightIn(max=320.dp),contentScale=ContentScale.Fit)
+                Text(v16DisplayLabel(v16)+" · فقط برای بازبینی داخلی داروساز، نه تأیید دوز یا مصرف.",style=MaterialTheme.typography.bodySmall)
+            }
+            return
+        }
+    }
     val refs=remember(context,productKey) {
         runCatching {
             val exact=context.assets.open("family-reference-photos.json").bufferedReader().use{JSONObject(it.readText())}.getJSONArray("entries")
@@ -113,6 +124,8 @@ private fun eligibleV109(r:JSONObject):Boolean = r.opt("productKey") is String &
  val context=LocalContext.current
  val selected=remember(context,members,preferredKeys){
   if(!BuildConfig.CARE_REVIEW_BUILD)null else {
+   val v16Rows=context.assets.v16Display(members.map { it.getString("key") }.toSet())
+   val v16=preferredKeys.firstNotNullOfOrNull { key -> v16Rows.firstOrNull { it.optString("productKey")==key } } ?: v16Rows.firstOrNull()
    val rows=privateCompactPackshotFolders.flatMap{folder->
     runCatching{
      val m=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
@@ -126,7 +139,8 @@ private fun eligibleV109(r:JSONObject):Boolean = r.opt("productKey") is String &
     }.getOrDefault(emptyList())
    }
    val chosen=preferredKeys.firstNotNullOfOrNull{k->rows.firstOrNull{it.second.optString("productKey")==k}}?:rows.firstOrNull()
-   chosen?.let{(folder,r)->
+   val v16Bitmap=v16?.let{r->runCatching{context.assets.open("$v16DisplayFolder/"+r.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}?.let{Triple(it,v16DisplayLabel(r),r.getString("displayTitle"))}}.getOrNull()}
+   v16Bitmap ?: chosen?.let{(folder,r)->
     val p=members.first{it.optString("key")==r.optString("productKey")}
     runCatching{context.assets.open("$folder/"+r.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}?.let{Triple(it,if(folder==iranPrivateFolder)iranVisualLabel(r) else originLabel(r.optString("origin")).removePrefix(" · "),p.optString("name"))}}.getOrNull()
    }
