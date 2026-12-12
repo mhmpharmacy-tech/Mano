@@ -531,9 +531,9 @@ test('identity conflict registry rejects absent, empty, duplicate, malformed and
   assert.ok(keys?.has(key),key);
   const product=d.items.find(p=>p.key===key);
   assert.ok(product,key);
-  const expectedPack=key==='family:similac-neosure-400'?'400 گرم':'360 گرم';
+  const expectedPack=key==='family:similac-neosure-400'?'370 گرم':'360 گرم';
   assert.equal(product.reportedIdentity?.pack,expectedPack);
-  assert.match(product.name,key==='family:similac-neosure-400'?/۴۰۰ گرم/:/۳۶۰ گرم/);
+  assert.match(product.name,key==='family:similac-neosure-400'?/۳۷۰ گرم/:/۳۶۰ گرم/);
   assert.equal(product.photoApproved,false);
   assert.equal(product.labelVerified,false);
   assert.equal(product.clinicalApproved,false);
