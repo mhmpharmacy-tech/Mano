@@ -20,11 +20,13 @@ import { GatewayMetaBanner } from './GatewayMetaBanner.tsx';
 interface VisitDraftStudioPanelProps {
   defaultComplaintFa?: string;
   selectedSymptomsFa?: string[];
+  embedded?: boolean;
 }
 
 export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
   defaultComplaintFa = '',
   selectedSymptomsFa = [],
+  embedded = false,
 }) => {
   const { childProfile, vaccineBirthDateEpochMs, timelineSnapshot, developmentalPreVisit, saveVisitDraft, notify } = useMano();
   const [complaint, setComplaint] = useState(defaultComplaintFa);
@@ -115,7 +117,7 @@ export const VisitDraftStudioPanel: React.FC<VisitDraftStudioPanelProps> = ({
   };
 
   return (
-    <section className="mano-card p-5">
+    <section className={embedded ? '' : 'mano-card p-5'}>
       <div className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-ink)]">
         <FileText className="h-5 w-5 text-[var(--mano-primary)]" />
         <span>استودیو ساخت پیش‌نویس ویزیت پزشک یا داروساز</span>

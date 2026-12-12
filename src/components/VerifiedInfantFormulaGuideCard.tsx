@@ -173,11 +173,13 @@ const VERIFIED_BABY_CEREALS: readonly VerifiedBabyCerealItem[] = [
 interface VerifiedInfantFormulaGuideCardProps {
   childAgeMonths?: number | null;
   childAliasFa?: string;
+  embedded?: boolean;
 }
 
 export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuideCardProps> = ({
   childAgeMonths = null,
   childAliasFa = '',
+  embedded = false,
 }) => {
   const [categoryFilter, setCategoryFilter] = useState<FormulaCategoryFilterId>('all');
   const recommendedGroupId = recommendFormulaGroupByAgeMonths(childAgeMonths);
@@ -186,7 +188,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
   return (
     <section
       data-testid="verified-infant-formula-guide-card"
-      className="mano-band-sage space-y-4 p-5 sm:p-6"
+      className={embedded ? 'space-y-4' : 'mano-band-sage space-y-4 p-5 sm:p-6'}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -242,7 +244,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+      <div className={embedded ? 'mano-list-divided border-t border-[var(--mano-hairline)]' : 'grid grid-cols-1 gap-3 lg:grid-cols-2'}>
         {visibleGroups.map((group) => {
           const isMatch = group.id === recommendedGroupId;
           const packshots = STAGE_VERIFIED_PACKSHOTS[group.id] ?? [];
@@ -250,11 +252,15 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
             <article
               key={group.id}
               data-testid={`formula-group-${group.id}`}
-              className={`space-y-2.5 p-4 transition-colors ${
-                isMatch
-                  ? 'mano-focal-anchor'
-                  : 'rounded-[20px] bg-[var(--mano-surface)]/85'
-              }`}
+              className={
+                embedded
+                  ? `space-y-2.5 py-4 ${isMatch ? 'border-r-[3px] border-r-[var(--mano-success)] pr-3' : ''}`
+                  : `space-y-2.5 p-4 transition-colors ${
+                      isMatch
+                        ? 'mano-focal-anchor'
+                        : 'rounded-[20px] bg-[var(--mano-surface)]/85'
+                    }`
+              }
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
@@ -333,7 +339,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
       {/* Verified Complementary Baby Cereals Strip */}
       <div
         data-testid="verified-baby-cereals-gallery"
-        className="space-y-3 rounded-[20px] bg-[var(--mano-surface)]/90 p-4"
+        className={embedded ? 'space-y-3 border-t border-[var(--mano-hairline)] pt-4' : 'space-y-3 rounded-[20px] bg-[var(--mano-surface)]/90 p-4'}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -379,7 +385,7 @@ export const VerifiedInfantFormulaGuideCard: React.FC<VerifiedInfantFormulaGuide
         </div>
       </div>
 
-      <div className="mano-band-warm space-y-1.5 p-4 text-xs leading-6 text-[var(--mano-ink)]">
+      <div className={embedded ? 'border-t border-[var(--mano-hairline)] pt-4 space-y-1.5 text-xs leading-6 text-[var(--mano-ink)]' : 'mano-band-warm space-y-1.5 p-4 text-xs leading-6 text-[var(--mano-ink)]'}>
         <div className="font-extrabold text-[var(--mano-gold-ink)]">اصول عمومی ایمنی آماده‌سازی و نگهداری پودر شیرخشک</div>
         <ul className="space-y-1 text-xs">
           {FORMULA_UNIVERSAL_SAFETY_RULES_FA.map((rule, idx) => (

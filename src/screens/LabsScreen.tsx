@@ -30,6 +30,8 @@ import { openSafePrintableClinicalSheet } from '../domain/printExport.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
+import { toPersianDigits } from '../domain/persianNormalizer.ts';
 
 function createInitialInputs(panelId: PediatricLabPanelId): Record<string, LabParameterEntryInput> {
   const panel = getPediatricLabPanel(panelId);
@@ -170,8 +172,9 @@ export const LabsScreen: React.FC = () => {
         : 'success';
 
   return (
-    <div className="space-y-6" data-testid="labs-screen">
+    <div className="mano-sheet" data-testid="labs-screen">
       <ManoPageHeader
+        variant="sheet"
         accentTone="emerald"
         eyebrowFa="آزمایش‌های کودک · ثبت و آماده‌سازی برای پزشک"
         titleFa="سازمان‌دهی و مرور ساختاریافته آزمایش‌های کودک"
@@ -180,17 +183,19 @@ export const LabsScreen: React.FC = () => {
       />
 
       {/* Non-diagnostic Clinical Safety Banner */}
-      <SeverityAlert
-        severity="caution"
-        title="ابزار ساختاریافته — جایگزین تفسیر پزشک نیست"
-        body={reviewResult.nonDiagnosticDisclaimerFa}
-      />
+      <div className="mano-sheet-section mano-sheet-band-warm py-3.5">
+        <SeverityAlert
+          severity="caution"
+          title="ابزار ساختاریافته — جایگزین تفسیر پزشک نیست"
+          body={reviewResult.nonDiagnosticDisclaimerFa}
+        />
+      </div>
 
-      {/* Responsive 2-column layout on tablet/desktop (lg:grid-cols-12) */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-7">
+      {/* Connected 2-column split on desktop */}
+      <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] lg:grid-cols-12 lg:divide-x lg:divide-x-reverse lg:divide-y-0">
+        <div className="mano-list-divided lg:col-span-7">
           {/* Step 1: Select Pediatric Lab Panel */}
-          <section className="mano-editorial-open space-y-3 py-1">
+          <section className="mano-sheet-section space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-info)]">
                 <FlaskConical className="h-5 w-5 shrink-0" />
@@ -228,12 +233,12 @@ export const LabsScreen: React.FC = () => {
               })}
             </div>
 
-            {/* Collapsible Age Context Guidance (keeps mobile uncluttered) */}
-            <div className="rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/70">
+            {/* Collapsible Age Context Guidance */}
+            <div className="border-t border-[var(--mano-hairline)] pt-2">
               <button
                 type="button"
                 onClick={() => setShowAgeContext((v) => !v)}
-                className="flex min-h-[48px] w-full items-center justify-between gap-2 px-3 py-2 text-right text-xs font-extrabold text-[var(--mano-info-ink)]"
+                className="flex min-h-[44px] w-full items-center justify-between gap-2 text-right text-xs font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]"
               >
                 <span className="flex items-center gap-2">
                   <Info className="h-4 w-4 shrink-0" />
@@ -242,15 +247,15 @@ export const LabsScreen: React.FC = () => {
                 {showAgeContext ? <ChevronUp className="h-4 w-4 shrink-0" /> : <ChevronDown className="h-4 w-4 shrink-0" />}
               </button>
               {showAgeContext ? (
-                <div className="border-t border-[var(--mano-info-border)]/60 px-3 py-2.5 text-xs leading-6 text-[var(--mano-info-ink)]">
+                <div className="pt-1 text-xs leading-6 text-[var(--mano-muted)]">
                   {panel.ageContextWarningFa}
                 </div>
               ) : null}
             </div>
           </section>
 
-          {/* Step 2: Urgent Red-Flag Screening */}
-          <section className="mano-band-coral space-y-3 p-5">
+          {/* Step 2: Urgent Red-Flag Screening — Always visible */}
+          <section className="mano-sheet-section mano-sheet-band-coral space-y-3">
             <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-danger)]">
               <ShieldAlert className="h-5 w-5 shrink-0" />
               <span>گام ۲ · غربالگری نشانه‌های خطر (مقدم بر اعداد برگه آزمایش)</span>
@@ -267,7 +272,7 @@ export const LabsScreen: React.FC = () => {
                     className={`flex min-h-[48px] cursor-pointer items-start gap-3 rounded-[14px] border p-3 text-xs leading-5 ${
                       checked
                         ? 'border-[var(--mano-danger)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:bg-[var(--mano-danger-soft-hover)]'
-                        : 'border-[var(--mano-danger-border)]/80 bg-[var(--mano-surface)] text-[var(--mano-ink)]'
+                        : 'border-[var(--mano-danger-border)]/70 bg-[var(--mano-surface)] text-[var(--mano-ink)]'
                     }`}
                   >
                     <input
@@ -288,7 +293,7 @@ export const LabsScreen: React.FC = () => {
           </section>
 
           {/* Step 3: Enter Printed Values & Printed Lab Reference Range */}
-          <section className="mano-band-warm space-y-4 p-5">
+          <section className="mano-sheet-section mano-sheet-band-warm space-y-4">
             <div>
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 گام ۳ · ثبت دقیق عدد و بازه مرجع چاپ‌شده روی برگه آزمایش ({panel.titleFa})
@@ -309,7 +314,7 @@ export const LabsScreen: React.FC = () => {
                   value={labDateFa}
                   onChange={(e) => setLabDateFa(e.target.value)}
                   placeholder="مثلاً ۱۴۰۵/۰۹/۱۲"
-                  className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs"
+                  className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs"
                 />
               </div>
               <div>
@@ -322,12 +327,12 @@ export const LabsScreen: React.FC = () => {
                   value={samplingOrNotesFa}
                   onChange={(e) => setSamplingOrNotesFa(e.target.value)}
                   placeholder="مثلاً نمونه ادرار با کیسه، یا مصرف قطره آهن"
-                  className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs"
+                  className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs"
                 />
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="mano-list-divided">
               {panel.parameters.map((param) => {
                 const entry = entriesByParam[param.id] ?? {
                   parameterId: param.id,
@@ -350,7 +355,7 @@ export const LabsScreen: React.FC = () => {
                   <div
                     key={param.id}
                     data-testid={`lab-param-${param.id}`}
-                    className="space-y-2.5 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3.5"
+                    className="space-y-2.5 py-4 first:pt-1 last:pb-0"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
@@ -444,9 +449,9 @@ export const LabsScreen: React.FC = () => {
           </section>
         </div>
 
-        {/* Sticky Right Column on Tablet/Desktop: Deterministic Summary + Save + Print + History */}
-        <div className="space-y-6 lg:col-span-5">
-          <section className="mano-focal-anchor space-y-4 p-5 lg:sticky lg:top-4">
+        {/* Sticky Right Column: Deterministic Summary + Save + Print + History */}
+        <div className="mano-list-divided lg:col-span-5">
+          <section className="mano-sheet-section space-y-4 lg:sticky lg:top-4">
             <SeverityAlert
               severity={urgencySeverity}
               title={reviewResult.headlineFa}
@@ -497,7 +502,7 @@ export const LabsScreen: React.FC = () => {
               </div>
               <pre
                 data-testid="lab-brief-preview"
-                className="whitespace-pre-wrap rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3.5 font-sans text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-bg)]"
+                className="whitespace-pre-wrap rounded-[14px] border border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)] p-3.5 font-sans text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-bg)]"
               >
                 {briefText}
               </pre>
@@ -505,28 +510,25 @@ export const LabsScreen: React.FC = () => {
           </section>
 
           {/* Persistent Child Lab History */}
-          <section
-            data-testid="lab-saved-history"
-            className="mano-band-sage space-y-3 p-5"
+          <DisclosureSection
+            testId="lab-saved-history"
+            titleFa="تاریخچه آزمایش‌های ذخیره‌شده"
+            badgeFa={`${toPersianDigits(savedLabReviews.length)} مورد`}
+            icon={<History className="h-4 w-4" />}
+            defaultOpen={savedLabReviews.length > 0}
+            tone="sage"
           >
-            <div className="font-display-fa flex items-center justify-between gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
-              <span className="flex items-center gap-2">
-                <History className="h-5 w-5 shrink-0 text-[var(--mano-info)]" />
-                <span>تاریخچه آزمایش‌های ذخیره‌شده ({savedLabReviews.length})</span>
-              </span>
-            </div>
-
             {savedLabReviews.length === 0 ? (
-              <p className="rounded-xl bg-[var(--mano-surface-soft)] p-3 text-xs text-[var(--mano-muted)]">
+              <p className="text-xs text-[var(--mano-muted)]">
                 هنوز گزارش آزمایشی در پرونده ذخیره نشده است. با دکمه «ذخیره در پرونده کودک»، سوابق آزمایش برای پیگیری و ویزیت‌های بعدی محفوظ می‌ماند.
               </p>
             ) : (
-              <div className="space-y-2.5">
+              <div className="mano-list-divided">
                 {savedLabReviews.map((item) => (
                   <article
                     key={item.id}
                     data-testid={`saved-lab-item-${item.id}`}
-                    className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3.5 text-xs"
+                    className="space-y-2 py-3 first:pt-0 last:pb-0 text-xs"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
@@ -587,7 +589,7 @@ export const LabsScreen: React.FC = () => {
                 ))}
               </div>
             )}
-          </section>
+          </DisclosureSection>
         </div>
       </div>
     </div>

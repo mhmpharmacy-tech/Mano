@@ -26,17 +26,18 @@ export const TopicsScreen: React.FC = () => {
   }, [query, selectedCategory]);
 
   return (
-    <div className="space-y-6" data-testid="topics-screen">
+    <div className="mano-sheet" data-testid="topics-screen">
       <ManoPageHeader
         eyebrowFa="کتابخانه علمی مانو کید"
         titleFa="کتابخانه مقالات و راهنماهای علمی کودک"
         descriptionFa="مطالب مستند با خلاصه نکات کلیدی، اشتباهات رایج والدین و نشانه‌های مراجعه به پزشک"
         accentTone="gold"
+        variant="sheet"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {categories.map((cat) => (
             <button
@@ -66,13 +67,15 @@ export const TopicsScreen: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {visible.map((article) => (
+      <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] md:grid-cols-2 md:divide-y-0">
+        {visible.map((article, idx) => (
           <button
             key={article.slug}
             type="button"
             onClick={() => navigate({ name: 'topic-detail', slug: article.slug })}
-            className="mano-band-warm group flex flex-col justify-between p-5 text-right transition-colors hover:opacity-95"
+            className={`mano-subrow group flex flex-col justify-between rounded-none p-5 text-right ${
+              idx % 2 === 1 ? 'md:border-s md:border-[var(--mano-hairline)]' : ''
+            } ${idx >= 2 ? 'md:border-t md:border-[var(--mano-hairline)]' : ''}`}
           >
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-xs text-[var(--mano-muted)]">

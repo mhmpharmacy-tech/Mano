@@ -34,6 +34,7 @@ import { PediatricSuspensionReferenceCard } from '../components/PediatricSuspens
 import { HomeMedicineCabinetCard } from '../components/HomeMedicineCabinetCard.tsx';
 import { G6pdActiveShieldCard } from '../components/G6pdActiveShieldCard.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 import {
   DOSAGE_FORM_FILTERS,
   MEDICATION_CLINICAL_CATEGORIES,
@@ -148,8 +149,9 @@ export const MedicinesScreen: React.FC = () => {
   );
 
   return (
-    <div className="space-y-6" data-testid="medicines-screen">
+    <div className="mano-sheet" data-testid="medicines-screen">
       <ManoPageHeader
+        variant="sheet"
         accentTone="emerald"
         eyebrowFa="ایمنی مصرف · دارونامه و سوسپانسیون‌ها"
         titleFa="دارونامه اطفال، سوسپانسیون‌ها، بررسی تداخل و چک‌لیست ایمنی"
@@ -157,58 +159,10 @@ export const MedicinesScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {/* Pairwise Overlap Checker — Soft Sage Editorial Band */}
-      <section className="mano-band-sage space-y-4">
-        <div className="font-display-fa flex items-center gap-2.5 text-sm font-extrabold text-[var(--mano-primary)]">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-surface)] text-[var(--mano-primary)]">
-            <ArrowLeftRight className="h-5 w-5 shrink-0" />
-          </span>
-          <span>بررسی‌گر سریع هم‌پوشانی و تداخل دو دارو</span>
-        </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div>
-            <label className="block text-xs font-bold">داروی اول</label>
-            <select
-              value={firstSlug}
-              onChange={(e) => setFirstSlug(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
-            >
-              {ALL_MEDICATIONS.map((m) => (
-                <option key={m.slug} value={m.slug}>
-                  {m.nameFa}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs font-bold">داروی دوم</label>
-            <select
-              value={secondSlug}
-              onChange={(e) => setSecondSlug(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
-            >
-              {ALL_MEDICATIONS.map((m) => (
-                <option key={m.slug} value={m.slug}>
-                  {m.nameFa}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <SeverityAlert
-          severity={overlapResult.severity}
-          title={overlapResult.titleFa}
-          body={overlapResult.summaryFa}
-          bullets={overlapResult.actionStepsFa}
-        />
-      </section>
-
       {/* Calm Anti-Self-Medication Editorial Note */}
       <div
         data-testid="parent-medication-guard-banner"
-        className="border-r-[3px] border-[var(--mano-primary)] py-1 pr-4 text-xs leading-6 text-[var(--mano-ink)]"
+        className="mano-sheet-section mano-sheet-band-sage text-xs leading-6 text-[var(--mano-ink)]"
       >
         <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
           <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -223,8 +177,8 @@ export const MedicinesScreen: React.FC = () => {
         </p>
       </div>
 
-      {/* Searchable 10 Medications Grid */}
-      <section className="space-y-3">
+      {/* Searchable 10 Medications List */}
+      <section className="mano-sheet-section space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
             فهرست داروهای کودک ({toPersianDigits(filteredMeds.length)})
@@ -299,7 +253,7 @@ export const MedicinesScreen: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className="mano-list-divided border-t border-[var(--mano-hairline)]">
           {filteredMeds.map((med) => {
             const clinicalCategory = resolveMedicationClinicalCategory(med.categoryFa, med.slug);
             const provenance = resolveAssetProvenance(med.slug, med.photoPath);
@@ -326,7 +280,7 @@ export const MedicinesScreen: React.FC = () => {
                 type="button"
                 data-testid={`med-card-${med.slug}`}
                 onClick={() => navigate({ name: 'medicine-detail', slug: med.slug })}
-                className="flex items-start justify-between gap-3 rounded-[20px] bg-[var(--mano-surface)]/80 p-4 text-right transition-colors hover:bg-[var(--mano-primary-soft)]/45"
+                className="mano-subrow flex w-full items-start justify-between gap-3 px-2 py-4 text-right"
               >
                 <div className="flex items-start gap-3">
                   {med.photoPath ? (
@@ -401,7 +355,7 @@ export const MedicinesScreen: React.FC = () => {
           })}
         </div>
         {filteredMeds.length === 0 ? (
-          <div className="mano-card space-y-2 p-5 text-center">
+          <div className="space-y-2 border-t border-[var(--mano-hairline)] py-6 text-center">
             <p className="text-xs font-bold text-[var(--mano-ink)]">
               دارویی با این ترکیب گروه بالینی و شکل دارویی پیدا نشد.
             </p>
@@ -422,178 +376,221 @@ export const MedicinesScreen: React.FC = () => {
         ) : null}
       </section>
 
-      {/* Pediatric Suspensions & Post-Reconstitution Shelf-Life Reference */}
-      <PediatricSuspensionReferenceCard />
+      {/* Active G6PD / Favism Shield — permanent safety shield band */}
+      <G6pdActiveShieldCard embedded />
 
-      {/* Verified Pediatric OTC & Pharmacy Packaging Reference */}
-      <section
-        data-testid="verified-otc-packaging-gallery"
-        className="mano-card space-y-3 p-4 sm:p-5"
+      {/* Progressive Disclosure Tools */}
+      <DisclosureSection
+        titleFa="بررسی‌گر سریع هم‌پوشانی و تداخل دو دارو"
+        subtitleFa="مقایسه دو داروی کودک برای کشف تداخل یا مصرف هم‌زمان ماده مؤثره یکسان"
+        icon={<ArrowLeftRight className="h-4 w-4" />}
+        tone="sage"
       >
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
-              مرجع تصویری بسته‌بندی فرآورده‌های داروخانه‌ای کودک (۷ بسته‌بندی تأییدشده)
-            </h2>
-            <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
-              صرفاً جهت آشنایی با ظاهر بسته‌بندی اصلی؛ این تصاویر به معنای توصیه مصرف یا تعیین دوز نیستند و فرآورده‌های نسخه‌ای فقط با تجویز پزشک مصرف می‌شوند.
-            </p>
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-bold">داروی اول</label>
+              <select
+                value={firstSlug}
+                onChange={(e) => setFirstSlug(e.target.value)}
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
+              >
+                {ALL_MEDICATIONS.map((m) => (
+                  <option key={m.slug} value={m.slug}>
+                    {m.nameFa}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-bold">داروی دوم</label>
+              <select
+                value={secondSlug}
+                onChange={(e) => setSecondSlug(e.target.value)}
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm"
+              >
+                {ALL_MEDICATIONS.map((m) => (
+                  <option key={m.slug} value={m.slug}>
+                    {m.nameFa}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
-          <span className="rounded-full bg-[var(--mano-success-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-success)]">
-            بسته‌بندی اصلی تأییدشده
-          </span>
-        </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {[
-            {
-              id: 'zingavish-syrup',
-              nameFa: 'شربت زینگاویش آرتیمان (۱۲۰ mL)',
-              noteFa: 'فرآورده گیاهی گوارشی/ضدتهوع • مشورت با داروساز',
-              rx: false,
-              photoPath: '/assets/images/products/zingavish-syrup-120.webp',
-            },
-            {
-              id: 'goldaru-tussian-kids',
-              nameFa: 'شربت توسیان اطفال گل‌دارو (۶۰ mL)',
-              noteFa: 'شربت گیاهی سرفه اطفال • کنترل سن مجاز روی جعبه',
-              rx: false,
-              photoPath: '/assets/images/products/goldaru-tussian-kids-60.webp',
-            },
-            {
-              id: 'pediabest-colic-drops',
-              nameFa: 'قطره کولیک پدیابست زیر ۲ سال (۳۰ mL)',
-              noteFa: 'کمک به آرامش نفخ و کولیک شیرخوار • با نظر پزشک',
-              rx: false,
-              photoPath: '/assets/images/products/pediabest-colic-drops-30.webp',
-            },
-            {
-              id: 'vitaviva-melatonight',
-              nameFa: 'قطره ملاتونایت ویتاویوا (۳۰ mL)',
-              noteFa: 'مکمل تنظیم خواب • مصرف در کودکان فقط با نظر پزشک',
-              rx: false,
-              photoPath: '/assets/images/products/vitaviva-melatonight-drops-30.webp',
-            },
-            {
-              id: 'restanex-mometasone-spray',
-              nameFa: 'اسپری بینی رستانکس مومتازون ۰٫۰۵٪',
-              noteFa: 'کورتون موضعی بینی سینادارو • صرفاً با نسخه پزشک',
-              rx: true,
-              photoPath: '/assets/images/products/restanex-mometasone-spray-20.webp',
-            },
-            {
-              id: 'hydrocortisone-1-ointment',
-              nameFa: 'پماد هیدروکورتیزون ۱٪ ایران‌دارو (۱۵g)',
-              noteFa: 'کورتون موضعی ضعیف • دوره کوتاه صرفاً با نظر پزشک',
-              rx: true,
-              photoPath: '/assets/images/products/hydrocortisone-1-ointment-15g.webp',
-            },
-            {
-              id: 'cetadin-dc-solution',
-              nameFa: 'محلول خوراکی ستادین-دی‌سی (۲۰۰ mL)',
-              noteFa: 'محلول دارویی • صرفاً مطابق نسخه و دستور پزشک',
-              rx: true,
-              photoPath: '/assets/images/products/cetadin-dc-solution-200.webp',
-            },
-          ].map((item) => (
-            <a
-              key={item.id}
-              href={item.photoPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid={`otc-packshot-${item.id}`}
-              className="flex flex-col justify-between gap-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-right transition-colors hover:border-[var(--mano-primary)]"
-            >
-              <img
-                src={item.photoPath}
-                alt={item.nameFa}
-                loading="lazy"
-                decoding="async"
-                className="h-28 w-full rounded-xl bg-[var(--mano-surface-soft)]/50 p-1 object-contain"
-              />
-              <div className="space-y-1">
-                <span
-                  className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-bold ${
-                    item.rx
-                      ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)]'
-                      : 'bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
-                  }`}
-                >
-                  {item.rx ? 'نیازمند نسخه پزشک' : 'مرجع داروخانه‌ای / مشورت داروساز'}
-                </span>
-                <div className="text-xs font-extrabold leading-4 text-[var(--mano-ink)]">{item.nameFa}</div>
-                <p className="text-[11px] leading-4 text-[var(--mano-muted)]">{item.noteFa}</p>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* Home Pediatric Medicine Cabinet & Overlap Auditor */}
-      <HomeMedicineCabinetCard />
-
-      {/* Active G6PD / Favism Shield */}
-      <G6pdActiveShieldCard />
-
-      {/* 8-Step Medication Safety Checklist — Warm Sand Organic Band */}
-      <section className="mano-band-warm space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-[var(--mano-success)]" />
-              <span>چک‌لیست ۸ مرحله‌ای ایمنی مصرف دارو</span>
-            </h2>
-            <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
-              {checklistProgress.statusHeadlineFa} — {checklistProgress.statusSublineFa}
-            </p>
-          </div>
-          <span className="tabular-nums text-sm font-extrabold text-[var(--mano-success)]">
-            {toPersianDigits(checklistProgress.checkedCount)} از {toPersianDigits(checklistProgress.totalCount)}
-          </span>
-        </div>
-
-        <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--mano-border)]">
-          <div
-            className="h-full bg-[var(--mano-success)] transition-all"
-            style={{ width: `${Math.round(checklistProgress.progressFraction * 100)}%` }}
+          <SeverityAlert
+            severity={overlapResult.severity}
+            title={overlapResult.titleFa}
+            body={overlapResult.summaryFa}
+            bullets={overlapResult.actionStepsFa}
           />
         </div>
+      </DisclosureSection>
 
+      <DisclosureSection
+        titleFa="مرجع سوسپانسیون‌های رایج اطفال و عمر یخچالی"
+        subtitleFa="ردیاب تاریخ دورریزی شیشه آماده‌شده و مقایسه غلظت‌های رایج"
+        icon={<FlaskConical className="h-4 w-4" />}
+        tone="default"
+      >
+        <PediatricSuspensionReferenceCard embedded />
+      </DisclosureSection>
+
+      <DisclosureSection
+        titleFa="کمد داروی خانگی کودک و ممیز هم‌پوشانی"
+        subtitleFa="ثبت تاریخ انقضای شمسی، مهلت پس از بازشدن در و بررسی هم‌پوشانی"
+        tone="default"
+      >
+        <HomeMedicineCabinetCard embedded />
+      </DisclosureSection>
+
+      <DisclosureSection
+        titleFa="مرجع تصویری بسته‌بندی فرآورده‌های داروخانه‌ای کودک"
+        subtitleFa="صرفاً جهت آشنایی با ظاهر بسته‌بندی اصلی؛ به معنای توصیه مصرف یا تعیین دوز نیست"
+        badgeFa="۷ بسته‌بندی تأییدشده"
+        tone="default"
+      >
+        <section
+          data-testid="verified-otc-packaging-gallery"
+          className="space-y-3"
+        >
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {[
+              {
+                id: 'zingavish-syrup',
+                nameFa: 'شربت زینگاویش آرتیمان (۱۲۰ mL)',
+                noteFa: 'فرآورده گیاهی گوارشی/ضدتهوع • مشورت با داروساز',
+                rx: false,
+                photoPath: '/assets/images/products/zingavish-syrup-120.webp',
+              },
+              {
+                id: 'goldaru-tussian-kids',
+                nameFa: 'شربت توسیان اطفال گل‌دارو (۶۰ mL)',
+                noteFa: 'شربت گیاهی سرفه اطفال • کنترل سن مجاز روی جعبه',
+                rx: false,
+                photoPath: '/assets/images/products/goldaru-tussian-kids-60.webp',
+              },
+              {
+                id: 'pediabest-colic-drops',
+                nameFa: 'قطره کولیک پدیابست زیر ۲ سال (۳۰ mL)',
+                noteFa: 'کمک به آرامش نفخ و کولیک شیرخوار • با نظر پزشک',
+                rx: false,
+                photoPath: '/assets/images/products/pediabest-colic-drops-30.webp',
+              },
+              {
+                id: 'vitaviva-melatonight',
+                nameFa: 'قطره ملاتونایت ویتاویوا (۳۰ mL)',
+                noteFa: 'مکمل تنظیم خواب • مصرف در کودکان فقط با نظر پزشک',
+                rx: false,
+                photoPath: '/assets/images/products/vitaviva-melatonight-drops-30.webp',
+              },
+              {
+                id: 'restanex-mometasone-spray',
+                nameFa: 'اسپری بینی رستانکس مومتازون ۰٫۰۵٪',
+                noteFa: 'کورتون موضعی بینی سینادارو • صرفاً با نسخه پزشک',
+                rx: true,
+                photoPath: '/assets/images/products/restanex-mometasone-spray-20.webp',
+              },
+              {
+                id: 'hydrocortisone-1-ointment',
+                nameFa: 'پماد هیدروکورتیزون ۱٪ ایران‌دارو (۱۵g)',
+                noteFa: 'کورتون موضعی ضعیف • دوره کوتاه صرفاً با نظر پزشک',
+                rx: true,
+                photoPath: '/assets/images/products/hydrocortisone-1-ointment-15g.webp',
+              },
+              {
+                id: 'cetadin-dc-solution',
+                nameFa: 'محلول خوراکی ستادین-دی‌سی (۲۰۰ mL)',
+                noteFa: 'محلول دارویی • صرفاً مطابق نسخه و دستور پزشک',
+                rx: true,
+                photoPath: '/assets/images/products/cetadin-dc-solution-200.webp',
+              },
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={item.photoPath}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid={`otc-packshot-${item.id}`}
+                className="flex flex-col justify-between gap-2 rounded-2xl border border-[var(--mano-hairline)] bg-[var(--mano-surface)] p-3 text-right transition-colors hover:border-[var(--mano-primary)]"
+              >
+                <img
+                  src={item.photoPath}
+                  alt={item.nameFa}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-28 w-full rounded-xl bg-[var(--mano-surface-soft)]/50 p-1 object-contain"
+                />
+                <div className="space-y-1">
+                  <span
+                    className={`inline-block rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                      item.rx
+                        ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)]'
+                        : 'bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]'
+                    }`}
+                  >
+                    {item.rx ? 'نیازمند نسخه پزشک' : 'مرجع داروخانه‌ای / مشورت داروساز'}
+                  </span>
+                  <div className="text-xs font-extrabold leading-4 text-[var(--mano-ink)]">{item.nameFa}</div>
+                  <p className="text-[11px] leading-4 text-[var(--mano-muted)]">{item.noteFa}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      </DisclosureSection>
+
+      <DisclosureSection
+        titleFa="چک‌لیست ۸ مرحله‌ای ایمنی مصرف دارو"
+        subtitleFa={`${checklistProgress.statusHeadlineFa} — ${checklistProgress.statusSublineFa}`}
+        badgeFa={`${toPersianDigits(checklistProgress.checkedCount)} از ${toPersianDigits(checklistProgress.totalCount)}`}
+        icon={<ShieldCheck className="h-4 w-4" />}
+        tone="warm"
+      >
         <div className="space-y-4">
-          {MEDICATION_CHECK_CATEGORIES.map((cat) => (
-            <div key={cat.id} className="space-y-2">
-              <h3 className="text-xs font-extrabold text-[var(--mano-primary)]">{cat.labelFa}</h3>
-              <div className="divide-y divide-[var(--mano-hairline)]">
-                {MEDICATION_SAFETY_CHECKLIST_ITEMS.filter((i) => i.category === cat.id).map((item) => {
-                  const checked = checkedMedSafetyIds.includes(item.id);
-                  return (
-                    <label
-                      key={item.id}
-                      className={`flex cursor-pointer items-start gap-3 rounded-xl px-2.5 py-3 text-xs leading-5 transition-colors ${
-                        checked ? 'bg-[var(--mano-success-soft)]/70' : 'hover:bg-[var(--mano-surface)]/55'
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => toggleMedSafetyItem(item.id)}
-                        className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--mano-primary)]"
-                      />
-                      <div>
-                        <div className="font-bold text-[var(--mano-ink)]">
-                          <CheckSquare className="ml-1 inline h-4 w-4 shrink-0 text-[var(--mano-success)]" />
-                          {item.stepNumberFa}: {item.titleFa}
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--mano-border)]">
+            <div
+              className="h-full bg-[var(--mano-success)] transition-all"
+              style={{ width: `${Math.round(checklistProgress.progressFraction * 100)}%` }}
+            />
+          </div>
+
+          <div className="space-y-4">
+            {MEDICATION_CHECK_CATEGORIES.map((cat) => (
+              <div key={cat.id} className="space-y-2">
+                <h3 className="text-xs font-extrabold text-[var(--mano-primary)]">{cat.labelFa}</h3>
+                <div className="mano-list-divided">
+                  {MEDICATION_SAFETY_CHECKLIST_ITEMS.filter((i) => i.category === cat.id).map((item) => {
+                    const checked = checkedMedSafetyIds.includes(item.id);
+                    return (
+                      <label
+                        key={item.id}
+                        className={`flex cursor-pointer items-start gap-3 px-2 py-3 text-xs leading-5 transition-colors ${
+                          checked ? 'bg-[var(--mano-success-soft)]/50' : 'hover:bg-[var(--mano-surface-soft)]/55'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleMedSafetyItem(item.id)}
+                          className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--mano-primary)]"
+                        />
+                        <div>
+                          <div className="font-bold text-[var(--mano-ink)]">
+                            <CheckSquare className="ml-1 inline h-4 w-4 shrink-0 text-[var(--mano-success)]" />
+                            {item.stepNumberFa}: {item.titleFa}
+                          </div>
+                          <div className="mt-0.5 text-[var(--mano-muted)]">{item.detailTipFa}</div>
                         </div>
-                        <div className="mt-0.5 text-[var(--mano-muted)]">{item.detailTipFa}</div>
-                      </div>
-                    </label>
-                  );
-                })}
+                      </label>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </section>
+      </DisclosureSection>
     </div>
   );
 };

@@ -26,11 +26,13 @@ import { MedicationVerificationAuditCard } from './MedicationVerificationAuditCa
 interface PharmacistMedicationReferenceTabProps {
   slug: string;
   medicationNameFa: string;
+  embedded?: boolean;
 }
 
 export const PharmacistMedicationReferenceTab: React.FC<PharmacistMedicationReferenceTabProps> = ({
   slug,
   medicationNameFa,
+  embedded = false,
 }) => {
   const { session } = useOnline();
   const { navigate } = useMano();
@@ -43,7 +45,7 @@ export const PharmacistMedicationReferenceTab: React.FC<PharmacistMedicationRefe
     return (
       <section
         data-testid="med-pharmacist-tab-locked"
-        className="mano-card space-y-4 border border-[var(--mano-border)] p-5"
+        className={embedded ? 'mano-sheet-section space-y-4' : 'mano-card space-y-4 border border-[var(--mano-border)] p-5'}
       >
         <div className="flex items-start gap-3">
           <span
@@ -90,7 +92,7 @@ export const PharmacistMedicationReferenceTab: React.FC<PharmacistMedicationRefe
   };
 
   return (
-    <div className="space-y-4" data-testid="med-pharmacist-tab-unlocked">
+    <div className={embedded ? 'mano-sheet-section space-y-5' : 'space-y-4'} data-testid="med-pharmacist-tab-unlocked">
       <SeverityAlert
         severity="info"
         testId="med-pharmacist-governance-banner"
@@ -108,11 +110,11 @@ export const PharmacistMedicationReferenceTab: React.FC<PharmacistMedicationRefe
         </div>
 
         {bundle.pharmacotherapyEntries.length === 0 ? (
-          <div className="mano-card p-4 text-xs leading-6 text-[var(--mano-muted)]">
+          <div className="rounded-xl bg-[var(--mano-surface-soft)] p-4 text-xs leading-6 text-[var(--mano-muted)]">
             برای این گروه غیر‌دارویی/حمایتی مونوگراف نسخه‌ای مجزایی در پایگاه ۳۰ داروی فارماکوتراپی ثبت نشده است؛ نکات ایمنی پایه در راهنمای خانواده و پرونده‌های مرتبط قابل مرور است.
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="mano-list-divided">
             {bundle.pharmacotherapyEntries.map(({ entry, medscapeUrl }) => {
               const fingerprint = computePharmacotherapyEntryFingerprint(entry);
               const safeEvidenceUrl = isSafeClinicalEvidenceUrl(entry.evidenceSource.url)
@@ -124,7 +126,7 @@ export const PharmacistMedicationReferenceTab: React.FC<PharmacistMedicationRefe
                 <article
                   key={entry.id}
                   data-testid={`med-pharmacist-kb-card-${entry.id}`}
-                  className="mano-card space-y-3 p-4"
+                  className={embedded ? 'space-y-3 py-4 first:pt-1 last:pb-0' : 'mano-card space-y-3 p-4'}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
@@ -244,12 +246,12 @@ export const PharmacistMedicationReferenceTab: React.FC<PharmacistMedicationRefe
             </h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="mano-list-divided">
             {bundle.iranianDossiers.map((dossier) => (
               <article
                 key={dossier.id}
                 data-testid={`med-pharmacist-dossier-${dossier.id}`}
-                className="mano-card space-y-2.5 border-[var(--mano-gold-border)] p-4"
+                className={embedded ? 'space-y-2.5 py-4 first:pt-1 last:pb-0' : 'mano-card space-y-2.5 border-[var(--mano-gold-border)] p-4'}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">

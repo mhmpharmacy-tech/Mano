@@ -13,6 +13,7 @@ interface WhoGrowthChartCardProps {
   sex: ChildSexId;
   assessment: WhoGrowthAssessment | null;
   historyPoints: GrowthMeasurementEntry[];
+  embedded?: boolean;
 }
 
 export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
@@ -20,6 +21,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
   sex,
   assessment,
   historyPoints,
+  embedded = false,
 }) => {
   // Separate supine length and standing height so no line or band bridges the method change.
   const segments = metricId === 'height_for_age'
@@ -75,7 +77,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
   return (
     <div
       data-testid="who-growth-chart-card"
-      className="mano-card p-5"
+      className={embedded ? '' : 'mano-card p-5'}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -220,14 +222,17 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
       </div>
 
       {assessment ? (
-        <div data-testid="who-growth-assessment" className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-3">
+        <div
+          data-testid="who-growth-assessment"
+          className="mt-4 grid grid-cols-1 divide-y divide-[var(--mano-hairline)] border-t border-b border-[var(--mano-hairline)] sm:grid-cols-3 sm:divide-x sm:divide-x-reverse sm:divide-y-0"
+        >
+          <div className="bg-[var(--mano-success-soft)]/55 p-3">
             <div className="text-xs text-[var(--mano-muted)]">محدوده روی نمودار WHO</div>
             <div className="mt-1 text-sm font-extrabold text-[var(--mano-success)]">
               {assessment.bandLabelFa}
             </div>
           </div>
-          <div className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3">
+          <div className="p-3">
             <div className="text-xs text-[var(--mano-muted)]">صدک تقریبی</div>
             <div className="mt-1 tabular-nums text-sm font-extrabold text-[var(--mano-ink)]">
               {Math.abs(assessment.zScore) >= 3
@@ -235,7 +240,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
                 : `حدود صدک ${toPersianDigits(assessment.percentile.toFixed(0))}`}
             </div>
           </div>
-          <div className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3">
+          <div className="p-3">
             <div className="text-xs text-[var(--mano-muted)]">میانه سن (P50)</div>
             <div className="mt-1 tabular-nums text-sm font-bold text-[var(--mano-ink)]">
               {toPersianDigits(assessment.p50.toFixed(1))} {assessment.metric.unitFa}

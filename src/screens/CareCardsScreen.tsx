@@ -10,6 +10,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PharmacyClinicSummaryCard } from '../components/PharmacyClinicSummaryCard.tsx';
 import { CareFollowUpCard, type CareFollowUpDraftPayload } from '../components/CareFollowUpCard.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
 export const CareCardsScreen: React.FC = () => privateCareEnabled ? <PrivateCareScreen surface="cards"/> : <LegacyCareCardsScreen/>;
 const LegacyCareCardsScreen: React.FC = () => {
@@ -177,45 +178,51 @@ const LegacyCareCardsScreen: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6" data-testid="care-cards-screen">
+    <div className="mano-sheet" data-testid="care-cards-screen">
       <ManoPageHeader
         titleFa="کارت‌های مراقبت و تحویل کودک"
         descriptionFa="ساخت خلاصه یک‌صفحه‌ای و قابل چاپ از آخرین تب، دوز دارو و حساسیت کودک برای مراقب دوم، داروخانه یا مطب"
         accentTone="sky"
+        variant="sheet"
         className="mano-page-intro no-print"
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      <PharmacyClinicSummaryCard />
+      <div className="mano-sheet-section mano-sheet-band-info">
+        <PharmacyClinicSummaryCard embedded />
+      </div>
 
-      {/* Responsive 2-column grid on tablets & desktop */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-7">
-          <CareFollowUpCard
-            context={{
-              childAliasFa: childProfile.aliasFa,
-              childAgeLabelFa: ageLabel,
-              childWeightKgText: childProfile.weightKgText,
-              activeCareCardTitleFa: careCards[0]?.titleFa ?? '',
-              latestTempSummaryFa:
-                timelineSnapshot.tempPoints.length > 0
-                  ? `${formatTempC(timelineSnapshot.tempPoints[timelineSnapshot.tempPoints.length - 1].tempCelsius)} (${timelineSnapshot.tempPoints[timelineSnapshot.tempPoints.length - 1].timeLabelFa})`
-                  : '',
-              latestDoseSummaryFa:
-                timelineSnapshot.dosePoints.length > 0
-                  ? `${timelineSnapshot.dosePoints[timelineSnapshot.dosePoints.length - 1].medicationNameFa} (${timelineSnapshot.dosePoints[timelineSnapshot.dosePoints.length - 1].volumeMlText})`
-                  : '',
-            }}
-            onCopySuccess={(msg) => notify(msg, 'success')}
-            onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'otc' })}
-            onSaveFollowUp={(draft) => handleSaveFollowUp(draft, false)}
-            onSendToPharmacistQueue={handleSendFollowUpToQueue}
-          />
+      {/* Connected 2-column hairline layout on tablets & desktop */}
+      <div className="mano-split-grid">
+        <div className="mano-list-divided">
+          <div className="mano-sheet-section">
+            <CareFollowUpCard
+              embedded
+              context={{
+                childAliasFa: childProfile.aliasFa,
+                childAgeLabelFa: ageLabel,
+                childWeightKgText: childProfile.weightKgText,
+                activeCareCardTitleFa: careCards[0]?.titleFa ?? '',
+                latestTempSummaryFa:
+                  timelineSnapshot.tempPoints.length > 0
+                    ? `${formatTempC(timelineSnapshot.tempPoints[timelineSnapshot.tempPoints.length - 1].tempCelsius)} (${timelineSnapshot.tempPoints[timelineSnapshot.tempPoints.length - 1].timeLabelFa})`
+                    : '',
+                latestDoseSummaryFa:
+                  timelineSnapshot.dosePoints.length > 0
+                    ? `${timelineSnapshot.dosePoints[timelineSnapshot.dosePoints.length - 1].medicationNameFa} (${timelineSnapshot.dosePoints[timelineSnapshot.dosePoints.length - 1].volumeMlText})`
+                    : '',
+              }}
+              onCopySuccess={(msg) => notify(msg, 'success')}
+              onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'otc' })}
+              onSaveFollowUp={(draft) => handleSaveFollowUp(draft, false)}
+              onSendToPharmacistQueue={handleSendFollowUpToQueue}
+            />
+          </div>
 
           {/* Card Builder */}
           <form
             onSubmit={handleGenerateCard}
-            className="mano-band-sage no-print space-y-4 p-5"
+            className="mano-sheet-section mano-sheet-band-sage no-print space-y-4"
           >
             <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-info)]">
               <QrCode className="h-5 w-5 shrink-0" />
@@ -256,7 +263,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                   value={customTitle}
                   onChange={(e) => setCustomTitle(e.target.value)}
                   placeholder="مثلاً کارت مراقبت شبانه"
-                  className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+                  className="mano-input mt-1"
                 />
               </div>
               <div>
@@ -269,14 +276,14 @@ const LegacyCareCardsScreen: React.FC = () => {
                   value={customNotes}
                   onChange={(e) => setCustomNotes(e.target.value)}
                   placeholder="مثلاً نوبت بعدی قطره ساعت ۱۸ است"
-                  className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+                  className="mano-input mt-1"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
+              className="mano-btn-primary"
             >
               <Plus className="h-4 w-4 shrink-0" />
               <span>ساخت و ذخیره کارت</span>
@@ -284,95 +291,98 @@ const LegacyCareCardsScreen: React.FC = () => {
           </form>
         </div>
 
-        {/* Right Column: Saved Care Cards + Persistent Follow-Up History */}
-        <div className="space-y-6 lg:col-span-5">
-          {/* Saved Cards */}
-          <section className="space-y-4">
+        {/* Second Column: Saved Care Cards + Collapsible Follow-Up History */}
+        <div className="mano-list-divided">
+          <section className="mano-sheet-section space-y-4">
+            <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
+              کارت‌های مراقبت ذخیره‌شده
+            </h2>
+
             {careCards.length === 0 ? (
-              <div className="mano-editorial-open p-8 text-center text-xs text-[var(--mano-muted)]">
+              <div className="py-6 text-center text-xs text-[var(--mano-muted)]">
                 هنوز کارتی ساخته نشده است. با دکمه «ساخت و ذخیره کارت» اولین کارت خلاصه مراقبت را بسازید.
               </div>
             ) : (
-              careCards.map((card) => (
-                <article
-                  key={card.id}
-                  className="mano-focal-anchor space-y-3 p-5"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--mano-border)] pb-3">
-                    <div>
-                      <div className="text-xs font-bold text-[var(--mano-info)]">
-                        {card.badgeFa} · {card.createdAtLabelFa}
+              <div className="mano-list-divided">
+                {careCards.map((card) => (
+                  <article
+                    key={card.id}
+                    className="space-y-3 py-4 first:pt-0 last:pb-0"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--mano-hairline)] pb-3">
+                      <div>
+                        <div className="text-xs font-bold text-[var(--mano-info)]">
+                          {card.badgeFa} · {card.createdAtLabelFa}
+                        </div>
+                        <h3 className="font-display-fa mt-0.5 text-base font-extrabold text-[var(--mano-ink)]">
+                          {card.titleFa}
+                        </h3>
+                        <p className="text-xs text-[var(--mano-muted)]">{card.subtitleFa}</p>
                       </div>
-                      <h2 className="font-display-fa mt-0.5 text-base font-extrabold text-[var(--mano-ink)]">
-                        {card.titleFa}
-                      </h2>
-                      <p className="text-xs text-[var(--mano-muted)]">{card.subtitleFa}</p>
+
+                      <div className="no-print flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(card)}
+                          className="mano-btn-outline min-h-[44px] px-3 text-xs"
+                        >
+                          <Copy className="h-4 w-4 shrink-0" />
+                          <span>کپی</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-testid={`care-card-print-${card.id}`}
+                          onClick={() => handlePrintCard(card)}
+                          className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-info)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)] hover:bg-[var(--mano-info-soft-hover)]"
+                        >
+                          <Printer className="h-4 w-4 shrink-0" />
+                          <span>چاپ / PDF</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => deleteCareCard(card.id)}
+                          aria-label="حذف کارت"
+                          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-danger-border)] text-[var(--mano-danger)]"
+                        >
+                          <Trash2 className="h-4 w-4 shrink-0" />
+                        </button>
+                      </div>
                     </div>
 
-                    <div className="no-print flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(card)}
-                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)]"
-                      >
-                        <Copy className="h-4 w-4 shrink-0" />
-                        <span>کپی</span>
-                      </button>
-                      <button
-                        type="button"
-                        data-testid={`care-card-print-${card.id}`}
-                        onClick={() => handlePrintCard(card)}
-                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-info)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)] hover:bg-[var(--mano-info-soft-hover)]"
-                      >
-                        <Printer className="h-4 w-4 shrink-0" />
-                        <span>چاپ / PDF</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => deleteCareCard(card.id)}
-                        aria-label="حذف کارت"
-                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--mano-danger-border)] text-[var(--mano-danger)]"
-                      >
-                        <Trash2 className="h-4 w-4 shrink-0" />
-                      </button>
+                    <ul className="space-y-1.5 text-xs leading-6 text-[var(--mano-ink)]">
+                      {card.summaryLinesFa.map((line, idx) => (
+                        <li key={idx}>• {line}</li>
+                      ))}
+                    </ul>
+
+                    <div className="rounded-xl bg-[var(--mano-surface-soft)] px-3 py-2.5 text-xs font-semibold text-[var(--mano-muted)]">
+                      {card.footerNoteFa}
                     </div>
-                  </div>
-
-                  <ul className="space-y-1.5 text-xs leading-6 text-[var(--mano-ink)]">
-                    {card.summaryLinesFa.map((line, idx) => (
-                      <li key={idx}>• {line}</li>
-                    ))}
-                  </ul>
-
-                  <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3 text-xs font-semibold text-[var(--mano-muted)]">
-                    {card.footerNoteFa}
-                  </div>
-                </article>
-              ))
+                  </article>
+                ))}
+              </div>
             )}
           </section>
 
-          {/* Persistent Care Follow-Up History */}
-          <section
-            data-testid="care-followup-history"
-            className="mano-band-warm no-print space-y-3 p-5"
+          <DisclosureSection
+            testId="care-followup-history"
+            className="no-print"
+            tone="warm"
+            icon={<History className="h-4 w-4 shrink-0" />}
+            titleFa={`تاریخچه پیگیری‌های منزل (${savedCareFollowUps.length})`}
+            subtitleFa="گزارش‌های ذخیره‌شده برای بازبینی داروساز و پزشک"
           >
-            <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
-              <History className="h-5 w-5 shrink-0 text-[var(--mano-primary)]" />
-              <span>تاریخچه پیگیری‌های منزل ({savedCareFollowUps.length})</span>
-            </div>
-
             {savedCareFollowUps.length === 0 ? (
-              <p className="rounded-xl bg-[var(--mano-surface-soft)] p-3 text-xs text-[var(--mano-muted)]">
+              <p className="text-xs leading-6 text-[var(--mano-muted)]">
                 هنوز گزارش پیگیری ذخیره نشده است. با ثبت پیگیری در بخش کنار، روند بهبود کودک برای بازبینی داروساز و پزشک محفوظ می‌ماند.
               </p>
             ) : (
-              <div className="space-y-2.5">
+              <div className="mano-list-divided">
                 {savedCareFollowUps.map((rec) => (
                   <article
                     key={rec.id}
                     data-testid={`saved-followup-item-${rec.id}`}
-                    className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3.5 text-xs"
+                    className="space-y-2 py-3.5 text-xs first:pt-0 last:pb-0"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
@@ -410,7 +420,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                             disclaimerFa: 'گزارش پیگیری ثبت‌شده در پرونده مانو کید — غیرتشخیصی.',
                           })
                         }
-                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold hover:bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-surface-soft)]"
+                        className="mano-btn-outline min-h-[44px] px-3 text-xs"
                       >
                         <Printer className="h-4 w-4 shrink-0" />
                         <span>چاپ / PDF</span>
@@ -428,7 +438,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                 ))}
               </div>
             )}
-          </section>
+          </DisclosureSection>
         </div>
       </div>
     </div>

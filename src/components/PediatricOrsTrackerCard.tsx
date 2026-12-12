@@ -18,7 +18,7 @@ import { toPersianDigits } from '../domain/suspensionDiscardTracker.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { initialAgeMonthsFromProfile, initialWeightKgFromProfile } from '../domain/liquidDoseVisualizerEngine.ts';
 
-export const PediatricOrsTrackerCard: React.FC = () => {
+export const PediatricOrsTrackerCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { childProfile, vaccineBirthDateEpochMs, notify } = useMano();
   const [weightInput, setWeightInput] = useState<string>(() => {
     const weight = initialWeightKgFromProfile(childProfile);
@@ -94,7 +94,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
   return (
     <section
       data-testid="pediatric-ors-tracker-card"
-      className="mano-card space-y-4 border-[var(--mano-info-border)] p-5"
+      className={embedded ? 'mano-sheet-section space-y-4' : 'mano-card space-y-4 border-[var(--mano-info-border)] p-5'}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -169,8 +169,8 @@ export const PediatricOrsTrackerCard: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/60 p-3">
+      <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] border-y border-[var(--mano-hairline)] py-1 sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:divide-x-reverse">
+        <div className="space-y-1.5 py-3 sm:pl-3">
           <div className="text-xs font-bold text-[var(--mano-ink)]">پوشک خیس در ۸ ساعت اخیر</div>
           <div className="flex flex-wrap gap-1.5">
             {[0, 1, 2, 3].map((val) => (
@@ -191,7 +191,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
           </div>
         </div>
 
-        <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/60 p-3">
+        <div className="space-y-1.5 py-3 sm:px-3">
           <div className="text-xs font-bold text-[var(--mano-ink)]">نوبت استفراغ در ۲۴ ساعت</div>
           <div className="flex flex-wrap gap-1.5">
             {[
@@ -217,7 +217,7 @@ export const PediatricOrsTrackerCard: React.FC = () => {
           </div>
         </div>
 
-        <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/60 p-3">
+        <div className="space-y-1.5 py-3 sm:pr-3">
           <div className="text-xs font-bold text-[var(--mano-ink)]">نوبت اسهال در ۲۴ ساعت</div>
           <div className="flex flex-wrap gap-1.5">
             {[

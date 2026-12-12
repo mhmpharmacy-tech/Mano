@@ -11,7 +11,7 @@ import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { VisualSyringeCanvas } from './VisualSyringeCanvas.tsx';
 import { SeverityAlert } from './SeverityAlert.tsx';
 
-export const InteractiveOralSyringeLabCard: React.FC = () => {
+export const InteractiveOralSyringeLabCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [formulation, setFormulation] = useState<LiquidFormulation>(LIQUID_FORMULATION_LIST[1]);
   const [ageMonths, setAgeMonths] = useState(18);
   const [weightKg, setWeightKg] = useState(11);
@@ -20,16 +20,18 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
   const result = evaluateLiquidDose(formulation, ageMonths, weightKg);
 
   return (
-    <section className="mano-card p-5">
-      <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
-        <SlidersHorizontal className="h-4 w-4 text-[var(--mano-primary)]" />
-        <span>آزمایشگاه بصری سرنگ خوراکی و غلظت مایعات</span>
+    <section className={embedded ? 'space-y-4' : 'mano-card space-y-4 p-5'}>
+      <div>
+        <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
+          <SlidersHorizontal className="h-4 w-4 text-[var(--mano-primary)]" />
+          <span>آزمایشگاه بصری سرنگ خوراکی و غلظت مایعات</span>
+        </div>
+        <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
+          تفاوت چشمگیر حجم در قطره غلیظ و شربت‌ها را روی سرنگ مدرج مقایسه کنید.
+        </p>
       </div>
-      <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">
-        تفاوت چشمگیر حجم در قطره غلیظ و شربت‌ها را روی سرنگ مدرج مقایسه کنید.
-      </p>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2">
         {LIQUID_FORMULATION_LIST.map((f) => (
           <button
             key={f.key}
@@ -49,8 +51,8 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
         ))}
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3.5">
+      <div className="mano-split-grid border-t border-b border-[var(--mano-hairline)]">
+        <div className="py-3 lg:pe-4">
           <div className="flex items-center justify-between text-xs font-bold">
             <span>سن تمرینی:</span>
             <span className="tabular-nums text-[var(--mano-primary)]">{formatAgeFa(ageMonths)}</span>
@@ -70,7 +72,7 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
           />
         </div>
 
-        <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3.5">
+        <div className="py-3 lg:ps-4">
           <div className="flex items-center justify-between text-xs font-bold">
             <span>وزن تمرینی:</span>
             <span className="tabular-nums text-[var(--mano-primary)]">{formatKg(weightKg)}</span>
@@ -91,7 +93,7 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
         </div>
       </div>
 
-      <label className="mt-4 flex min-h-[48px] items-center gap-2.5 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 text-xs font-semibold text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]">
+      <label className="flex min-h-[48px] items-center gap-2.5 rounded-xl bg-[var(--mano-band-warm)] px-3.5 py-2.5 text-xs font-semibold text-[var(--mano-ink)]">
         <input
           type="checkbox"
           checked={confirmedLabel}
@@ -103,11 +105,12 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
         </span>
       </label>
 
-      <div className="mt-4 space-y-3">
+      <div className="space-y-3">
         <VisualSyringeCanvas
           formulation={formulation}
           result={result}
           showExactValues={confirmedLabel}
+          embedded={embedded}
         />
         {confirmedLabel ? (
           <SeverityAlert severity={result.alertSeverity} title={result.alertTitleFa} body={result.alertBodyFa} />
@@ -117,7 +120,7 @@ export const InteractiveOralSyringeLabCard: React.FC = () => {
   );
 };
 
-export const InteractiveThermometerLabCard: React.FC = () => {
+export const InteractiveThermometerLabCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [temp, setTemp] = useState(38.1);
   const [under3Months, setUnder3Months] = useState(false);
 
@@ -125,13 +128,13 @@ export const InteractiveThermometerLabCard: React.FC = () => {
   const isHighFever = temp >= 39.0;
 
   return (
-    <section className="mano-card p-5">
+    <section className={embedded ? 'space-y-3' : 'mano-card space-y-3 p-5'}>
       <div className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
         <Thermometer className="h-4 w-4 text-[var(--mano-gold)]" />
         <span>آزمایشگاه خوانش دماسنج و آستانه سن</span>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[var(--mano-surface-soft)] p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-hairline)] pb-3">
         <div>
           <span className="text-xs text-[var(--mano-muted)]">دمای شبیه‌سازی‌شده:</span>
           <div className="font-display-fa tabular-nums text-2xl font-extrabold text-[var(--mano-ink)]">
@@ -157,10 +160,10 @@ export const InteractiveThermometerLabCard: React.FC = () => {
         value={temp}
         aria-label="دمای تمرینی"
         onChange={(e) => setTemp(Number(e.target.value))}
-        className="mt-3 w-full accent-[var(--mano-gold)]"
+        className="w-full accent-[var(--mano-gold)]"
       />
 
-      <div className="mt-3">
+      <div>
         {isUrgentNewborn ? (
           <SeverityAlert
             severity="danger"

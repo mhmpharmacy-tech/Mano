@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, CheckCircle2, Cpu, ShieldAlert, Wrench } from 'lucide-react';
+import { BookOpen, CheckCircle2, Cpu, ShieldAlert, SlidersHorizontal, Thermometer, Wrench } from 'lucide-react';
 import { DEVICE_GUIDES } from '../data/contentRepository.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
@@ -7,6 +7,7 @@ import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { InteractiveOralSyringeLabCard, InteractiveThermometerLabCard } from '../components/PediatricLabComponents.tsx';
 import { ProductComparisonSection } from '../components/ProductComparisonSection.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
 export const DevicesScreen: React.FC = () => {
   const { navigate } = useMano();
@@ -15,18 +16,19 @@ export const DevicesScreen: React.FC = () => {
   const activeGuide = DEVICE_GUIDES.find((d) => d.id === selectedId) ?? DEVICE_GUIDES[0];
 
   return (
-    <div className="space-y-6" data-testid="devices-screen">
+    <div className="mano-sheet" data-testid="devices-screen">
       <ManoPageHeader
         eyebrowFa="آزمایشگاه تجهیزات خانگی"
         titleFa="تجهیزات پایش و مراقبت خانگی کودک"
         descriptionFa="اصول علمی استفاده از دماسنج دیجیتال، سرنگ خوراکی، اسپیسر، نبولایزر، بخور سرد و ترازوی رشد"
         accentTone="sky"
+        variant="sheet"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
       />
 
       {/* Intro Banner */}
-      <section className="mano-band-sage grid grid-cols-1 items-center gap-5 p-5 md:grid-cols-3">
+      <section className="mano-sheet-section mano-sheet-band-sage grid grid-cols-1 items-center gap-5 md:grid-cols-3">
         <div className="space-y-2.5 md:col-span-2">
           <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-info)]">
             <Cpu className="h-5 w-5 shrink-0" />
@@ -43,8 +45,8 @@ export const DevicesScreen: React.FC = () => {
         />
       </section>
 
-      {/* Device Guides Selector & Active Card */}
-      <section className="mano-focal-anchor space-y-4 p-5">
+      {/* Device Guides Selector & Active Panel */}
+      <section className="mano-sheet-section space-y-4">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="انتخاب وسیله مراقبتی">
           {DEVICE_GUIDES.map((guide, idx) => (
             <button
@@ -64,7 +66,7 @@ export const DevicesScreen: React.FC = () => {
           ))}
         </div>
 
-        <div className="space-y-4 border-t border-[var(--mano-border)] pt-4">
+        <div className="space-y-4 border-t border-[var(--mano-hairline)] pt-4">
           <div>
             <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
               {activeGuide.titleFa}
@@ -72,12 +74,12 @@ export const DevicesScreen: React.FC = () => {
             <p className="mt-1 text-xs leading-6 text-[var(--mano-muted)]">{activeGuide.subtitleFa}</p>
           </div>
 
-          <div className="rounded-2xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3.5 text-xs leading-6 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
+          <div className="rounded-xl bg-[var(--mano-band-warm)] px-4 py-3 text-xs leading-6 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
             <strong>نکته تفکیک کلیدی: </strong>
             {activeGuide.distinctionNoteFa}
           </div>
 
-          <div className="rounded-2xl border border-[var(--mano-primary-border)]/60 bg-[var(--mano-surface-soft)] p-4 dark:border-[var(--mano-border)]">
+          <div>
             <h4 className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-primary)]">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>چک‌لیست استفاده اصولی:</span>
@@ -89,8 +91,8 @@ export const DevicesScreen: React.FC = () => {
             </ul>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div className="rounded-2xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3.5 text-xs leading-6 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
+          <div className="mano-split-grid border-t border-b border-[var(--mano-hairline)]">
+            <div className="bg-[var(--mano-danger-soft)]/45 p-3.5 text-xs leading-6 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
               <div className="flex items-center gap-1.5 font-extrabold">
                 <ShieldAlert className="h-4 w-4 shrink-0" />
                 <span>خطای رایج والدین:</span>
@@ -98,7 +100,7 @@ export const DevicesScreen: React.FC = () => {
               <p className="mt-1">{activeGuide.commonMistakeFa}</p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3.5 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]">
+            <div className="p-3.5 text-xs leading-6 text-[var(--mano-ink)]">
               <div className="flex items-center gap-1.5 font-extrabold text-[var(--mano-info)]">
                 <Wrench className="h-4 w-4 shrink-0" />
                 <span>نگهداری و نظافت:</span>
@@ -112,7 +114,7 @@ export const DevicesScreen: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate({ name: 'topic-detail', slug: activeGuide.relatedArticleSlug })}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
+              className="mano-btn-primary"
             >
               <BookOpen className="h-4 w-4 shrink-0" />
               <span>مطالعه مقاله مرتبط</span>
@@ -121,10 +123,33 @@ export const DevicesScreen: React.FC = () => {
         </div>
       </section>
 
-      {/* Interactive Practice Labs */}
-      <InteractiveOralSyringeLabCard />
-      <InteractiveThermometerLabCard />
-      <ProductComparisonSection />
+      {/* Collapsible Interactive Practice Labs & Scientific Comparison */}
+      <DisclosureSection
+        titleFa="آزمایشگاه بصری سرنگ خوراکی و غلظت مایعات"
+        subtitleFa="تمرین تبدیل سن، وزن و غلظت قطره یا شربت روی سرنگ مدرج"
+        tone="sage"
+        icon={<SlidersHorizontal className="h-4 w-4 shrink-0" />}
+        defaultOpen
+      >
+        <InteractiveOralSyringeLabCard embedded />
+      </DisclosureSection>
+
+      <DisclosureSection
+        titleFa="آزمایشگاه انتخاب دماسنج و روش صحیح تب‌سنجی"
+        subtitleFa="بررسی روش استاندارد اندازه‌گیری تب متناسب با سن کودک"
+        tone="info"
+        icon={<Thermometer className="h-4 w-4 shrink-0" />}
+      >
+        <InteractiveThermometerLabCard embedded />
+      </DisclosureSection>
+
+      <DisclosureSection
+        titleFa="مقایسه علمی تجهیزات و اشکال دارویی کودک"
+        subtitleFa="مقایسه بی‌طرفانه ابزارهای اندازه‌گیری، دماسنج و وسایل تنفسی"
+        tone="warm"
+      >
+        <ProductComparisonSection embedded />
+      </DisclosureSection>
     </div>
   );
 };

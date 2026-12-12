@@ -64,8 +64,8 @@ const AccountForm: React.FC = () => {
             <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(async () => { await controller.refreshUser(); if (isCurrent()) setNotice('وضعیت حساب تازه شد.'); })}>تازه‌کردن وضعیت حساب</button>
             <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(() => controller.signOut())} data-testid="online-signout-btn">خروج از حساب آنلاین</button>
           </div>
-          <details className="rounded-2xl border border-[var(--mano-danger-border)] p-3">
-            <summary className="min-h-[44px] cursor-pointer text-sm font-bold">درخواست حذف حساب آنلاین</summary>
+          <details className="mano-disclosure border-t border-[var(--mano-danger-border)]/70 pt-2">
+            <summary className="min-h-[44px] cursor-pointer text-sm font-bold text-[var(--mano-danger)]">درخواست حذف حساب آنلاین</summary>
             <div className="space-y-3 pt-3">
               <p className="text-xs leading-6">حذف حساب آنلاین با پاک‌کردن همین مرورگر فرق دارد. ابتدا سیاست نگهداری و امکان حذف را بررسی کنید. سوابق حرفه‌ای ممکن است تا زمان مشخصی نگه داشته شوند؛ حذف حساب، وعدهٔ پاک‌شدن فوری تمام نسخه‌های پشتیبان نیست.</p>
               <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(async () => { const next = parseDeletionPolicy(await controller.call<unknown>('getAccountDeletionPolicy', {})); if (isCurrent()) { setPolicy(next); setReceipt(null); setReceiptSaved(false); setRetentionAccepted(false); } })}>بررسی شرایط حذف حساب</button>
@@ -112,7 +112,7 @@ const AccountForm: React.FC = () => {
           </div>
         </form>
       )}
-      <details className="rounded-2xl border border-[var(--mano-border)] p-3">
+      <details className="mano-disclosure border-t border-[var(--mano-hairline)] pt-2">
         <summary className="min-h-[44px] cursor-pointer text-sm font-bold">پیگیری حذف با رسید خصوصی</summary>
         <label className="block pt-2 text-xs leading-6">فایل رسید ذخیره‌شده را انتخاب کنید؛ از این فایل فقط برای خواندن وضعیت همان درخواست استفاده می‌شود. اگر حساب پیش‌تر حذف یا غیرفعال شده ولی هنوز وارد آن هستید، ابتدا از حساب خارج شوید.
           <input type="file" accept="application/json,.json" disabled={busy} className="mt-2 block max-w-full text-xs" onChange={event => {
@@ -144,9 +144,9 @@ const AccountForm: React.FC = () => {
   );
 };
 
-export const OnlineAccountPanel: React.FC = () => {
+export const OnlineAccountPanel: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { enabled, session } = useOnline();
-  return <section className="space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5" data-testid="online-account-panel">
+  return <section className={embedded ? 'space-y-3' : 'space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5'} data-testid="online-account-panel">
     <h2 className="text-base font-extrabold">حساب آنلاین</h2>
     {enabled ? <AccountForm key={session.generation} /> : <p role="note" className="text-xs leading-6" data-testid="online-unavailable-note">همگام‌سازی آنلاین در حالت آفلاین فعلی غیرفعال است؛ تمام ابزارهای مراقبتی و یادداشت‌های کودک به‌صورت کامل و خصوصی روی همین دستگاه در دسترس هستند.</p>}
   </section>;

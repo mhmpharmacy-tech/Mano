@@ -34,7 +34,7 @@ const JALALI_MONTH_QUICK_OPTIONS = [
   { m: 12, label: 'اسفند' },
 ];
 
-export const HomeMedicineCabinetCard: React.FC = () => {
+export const HomeMedicineCabinetCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [items, setItems] = useState<HomeCabinetItem[]>(() => loadHomeMedicineCabinet());
   const [showForm, setShowForm] = useState<boolean>(() => loadHomeMedicineCabinet().length === 0);
   const [group, setGroup] = useState<CabinetIngredientGroup>('acetaminophen');
@@ -94,7 +94,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
   return (
     <section
       data-testid="home-medicine-cabinet-card"
-      className="mano-card space-y-4 p-5"
+      className={embedded ? 'space-y-4' : 'mano-card space-y-4 p-5'}
     >
       <button
         type="button"
@@ -167,7 +167,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
       ) : null}
 
       {audit.evaluations.length > 0 ? (
-        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+        <div className={embedded ? 'mano-list-divided border-t border-[var(--mano-hairline)]' : 'grid grid-cols-1 gap-2.5 md:grid-cols-2'}>
           {audit.evaluations.map((ev) => {
             const isExpired = ev.status === 'expired';
             const isSoon = ev.status === 'expiring_soon';
@@ -175,13 +175,17 @@ export const HomeMedicineCabinetCard: React.FC = () => {
               <div
                 key={ev.item.id}
                 data-testid={`cabinet-item-${ev.item.id}`}
-                className={`space-y-2 rounded-[14px] border bg-[var(--mano-bg)]/65 p-3.5 ${
-                  isExpired
-                    ? 'border-[var(--mano-danger-border)]'
-                    : isSoon
-                      ? 'border-[var(--mano-gold-border)]'
-                      : 'border-[var(--mano-success-border)]'
-                }`}
+                className={
+                  embedded
+                    ? 'space-y-2 py-3'
+                    : `space-y-2 rounded-[14px] border bg-[var(--mano-bg)]/65 p-3.5 ${
+                        isExpired
+                          ? 'border-[var(--mano-danger-border)]'
+                          : isSoon
+                            ? 'border-[var(--mano-gold-border)]'
+                            : 'border-[var(--mano-success-border)]'
+                      }`
+                }
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -236,7 +240,7 @@ export const HomeMedicineCabinetCard: React.FC = () => {
       ) : null}
 
       {showForm ? (
-        <div className="space-y-3 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/60 p-4">
+        <div className={embedded ? 'space-y-3 border-t border-[var(--mano-hairline)] pt-4' : 'space-y-3 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/60 p-4'}>
           <div className="space-y-2">
             <div className="text-xs font-bold text-[var(--mano-ink)]">۱) دسته ماده مؤثره دارو</div>
             <div className="flex flex-wrap gap-1.5">

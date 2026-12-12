@@ -124,10 +124,17 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const isNavActive = (name: AppRoute['name']) => route.name === name;
 
   const navLinkClass = (active: boolean) =>
-    `whitespace-nowrap shrink-0 rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-150 ${
+    `whitespace-nowrap shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold transition-all duration-150 ${
       active
-        ? 'border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/90 text-[var(--mano-primary)] shadow-[var(--mano-shadow-card)]'
-        : 'border border-transparent text-[var(--mano-muted)] hover:bg-[var(--mano-glass-bg)] hover:text-[var(--mano-ink)]'
+        ? 'border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/95 text-[var(--mano-primary)]'
+        : 'border border-transparent text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
+    }`;
+
+  const pharmacistNavClass = (active: boolean) =>
+    `whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-all duration-150 ${
+      active
+        ? 'border border-[var(--mano-plum)] bg-[var(--mano-plum)] text-[var(--mano-on-plum)]'
+        : 'border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/80 text-[var(--mano-plum)] hover:bg-[var(--mano-plum-soft)]'
     }`;
 
   return (
@@ -164,7 +171,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <span className="font-display-fa text-lg font-bold tracking-tight text-[var(--mano-primary)] sm:text-xl dark:text-[var(--mano-ink)]">مانو کید</span>
           </button>
 
-          {/* Desktop Quick Nav Links */}
+          {/* Decluttered Desktop Navigation (5 Core Destinations + Pharmacist Consultation) */}
           <nav aria-label="ناوبری اصلی" className="hidden min-w-0 flex-wrap items-center justify-center gap-1 lg:flex">
             <button type="button" onClick={() => navigate({ name: 'home' })} aria-current={isNavActive('home') ? 'page' : undefined} className={navLinkClass(isNavActive('home'))}>
               خانه
@@ -173,36 +180,38 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               بررسی علائم
             </button>
             <button type="button" onClick={() => navigate({ name: 'fever-dose' })} aria-current={isNavActive('fever-dose') ? 'page' : undefined} className={navLinkClass(isNavActive('fever-dose'))}>
-              محاسبه‌گر تب
+              تب‌بر و دوز
             </button>
-            <button type="button" onClick={() => navigate({ name: 'supplements-hygiene' })} aria-current={isNavActive('supplements-hygiene') ? 'page' : undefined} className={navLinkClass(isNavActive('supplements-hygiene'))}>
-              مکمل و بهداشت
+            <button
+              type="button"
+              onClick={() => navigate({ name: 'medicines' })}
+              aria-current={isNavActive('medicines') || isNavActive('medicine-detail') || isNavActive('supplements-hygiene') ? 'page' : undefined}
+              className={navLinkClass(isNavActive('medicines') || isNavActive('medicine-detail') || isNavActive('supplements-hygiene'))}
+            >
+              دارو و مکمل
             </button>
-            <button type="button" onClick={() => navigate({ name: 'vaccines' })} aria-current={isNavActive('vaccines') ? 'page' : undefined} className={navLinkClass(isNavActive('vaccines'))}>
-              واکسیناسیون
-            </button>
-            <button type="button" onClick={() => navigate({ name: 'medicines' })} aria-current={isNavActive('medicines') || isNavActive('medicine-detail') ? 'page' : undefined} className={navLinkClass(isNavActive('medicines') || isNavActive('medicine-detail'))}>
-              دارو و راهنما
+            <button
+              type="button"
+              onClick={() => navigate({ name: 'ask-pharmacist' })}
+              data-testid="header-pharmacist-btn"
+              aria-current={isNavActive('ask-pharmacist') ? 'page' : undefined}
+              className={pharmacistNavClass(isNavActive('ask-pharmacist'))}
+            >
+              مشاوره با دکتر داروساز
             </button>
           </nav>
 
-          {/* End Actions: Persistent Search + Sun/Moon Capsule + Hub Pill + Profile */}
-          <div className="flex min-w-0 max-w-full items-center gap-1.5 sm:gap-2">
+          {/* Compact End Actions: Search + Day/Night + Hub + Child Profile */}
+          <div className="flex min-w-0 max-w-full items-center gap-1.5">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               data-testid="header-search-btn"
               aria-label="جست‌وجوی سریع (Ctrl+K)"
-              className="inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)]/90 px-2.5 text-xs font-bold text-[var(--mano-muted)] transition-colors hover:border-[var(--mano-primary-border)] hover:bg-[var(--mano-primary-soft)]/50 hover:text-[var(--mano-ink)] md:px-3.5"
+              className="inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)]/90 px-2.5 text-xs font-bold text-[var(--mano-muted)] transition-colors hover:border-[var(--mano-primary-border)] hover:text-[var(--mano-ink)] md:px-3"
             >
               <Search aria-hidden="true" className="h-[17px] w-[17px] shrink-0 text-[var(--mano-primary)]" />
-              <span className="hidden md:inline">جست‌وجو</span>
-              <kbd
-                dir="ltr"
-                className="hidden rounded-md border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--mano-muted)] xl:inline-block"
-              >
-                Ctrl K
-              </kbd>
+              <span className="hidden xl:inline">جست‌وجو</span>
             </button>
 
             <DayNightCapsule theme={theme} onToggle={toggleTheme} />
@@ -214,11 +223,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               aria-haspopup="dialog"
               aria-expanded={Boolean(hubVisible)}
               aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2 rounded-full bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)] sm:px-4"
+              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
             >
-              <LayoutGrid aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
-              <span className="hidden min-w-0 sm:inline">ابزارها و پرونده</span>
-              <span className="min-w-0 sm:hidden">ابزارها</span>
+              <LayoutGrid aria-hidden="true" className="h-[17px] w-[17px] shrink-0" />
+              <span>ابزارها</span>
             </button>
 
             <button
@@ -230,38 +238,32 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             >
               <User aria-hidden="true" className="h-[17px] w-[17px] shrink-0" />
               {childHeaderName ? (
-                <span className="max-w-[96px] truncate">{childHeaderName}</span>
+                <span className="max-w-[90px] truncate">{childHeaderName}</span>
               ) : null}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Dismissible Warm Honey-Amber Educational Preview Banner */}
+      {/* Slim Dismissible Educational Safety Notice */}
       {!previewNoticeDismissed ? (
         <div
           data-testid="preview-notice-banner"
-          className="border-b border-[var(--mano-banner-border)] bg-[var(--mano-banner-bg)] px-4 py-2 text-[var(--mano-banner-ink)]"
+          className="border-b border-[var(--mano-banner-border)]/70 bg-[var(--mano-banner-bg)]/85 px-4 py-1 text-[var(--mano-banner-ink)]"
           role="note"
         >
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-            <div className="flex-1 text-center text-xs font-medium leading-5">
-              <span>همراه آموزشی مراقبت کودک مانو کید؛ جایگزین معاینه پزشک، نسخه رسمی یا اورژانس ۱۱۵ نیست. </span>
-              <details className="inline-block">
-                <summary className="cursor-pointer font-bold underline underline-offset-4">راهنمای استفاده ایمن</summary>
-                <p className="mx-auto max-w-2xl pt-1 text-xs leading-5 opacity-90">
-                  سوابق و یادداشت‌های کودک به‌صورت خصوصی روی همین دستگاه ذخیره می‌شوند. این ابزار آموزشی جایگزین معاینه پزشک یا اورژانس ۱۱۵ نیست.
-                </p>
-              </details>
-            </div>
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
+            <p className="flex-1 truncate text-center text-[11px] font-medium leading-5 sm:whitespace-normal">
+              مانو کید همراه آموزشی مراقبت کودک است و جایگزین معاینه پزشک، نسخه رسمی یا اورژانس ۱۱۵ نیست.
+            </p>
             <button
               type="button"
               onClick={() => setPreviewNoticeDismissed(true)}
               data-testid="dismiss-preview-banner-btn"
               aria-label="بستن پیام آموزشی"
-              className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-[14px] text-[var(--mano-banner-ink)] transition-colors hover:bg-[var(--mano-banner-border)]/60"
+              className="flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-full text-[var(--mano-banner-ink)] transition-colors hover:bg-[var(--mano-banner-border)]/50"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
@@ -274,7 +276,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       ) : null}
 
       {/* Main Content Container */}
-      <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-12 pt-6 outline-none sm:px-6">{children}</main>
+      <main ref={mainRef} id="mano-main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-12 pt-5 outline-none sm:px-6">{children}</main>
 
       {/* Calm Frosted Soft-Glass Site Footer */}
       <footer
@@ -310,11 +312,18 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-danger)]" />
                 <span>علائم خطر و ۱۱۵</span>
               </button>
-              <a
-                href="/pharmacist/"
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'ask-pharmacist' })}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-3.5 text-xs font-bold text-[var(--mano-plum)] transition-colors hover:bg-[var(--mano-plum-soft-hover)]"
               >
-                <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0" />
+                <span>مشاوره با دکتر داروساز</span>
+              </button>
+              <a
+                href="/pharmacist/"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-plum-border)] hover:text-[var(--mano-plum)]"
+              >
+                <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
                 <span>پرتال داروسازان</span>
               </a>
             </div>
@@ -323,10 +332,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[var(--mano-hairline)] pt-4 text-xs text-[var(--mano-muted)]">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <button type="button" onClick={() => navigate({ name: 'symptoms' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">بررسی علائم</button>
-              <button type="button" onClick={() => navigate({ name: 'fever-dose' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">محاسبه‌گر تب‌بر</button>
+              <button type="button" onClick={() => navigate({ name: 'fever-dose' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">تب‌بر و دوز</button>
+              <button type="button" onClick={() => navigate({ name: 'medicines' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">داروها</button>
               <button type="button" onClick={() => navigate({ name: 'supplements-hygiene' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">مکمل و بهداشت</button>
               <button type="button" onClick={() => navigate({ name: 'vaccines' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">واکسیناسیون</button>
-              <button type="button" onClick={() => navigate({ name: 'faq' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">پرسش‌های متداول</button>
+              <button type="button" onClick={() => navigate({ name: 'ask-pharmacist' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-plum)]">مشاوره داروساز</button>
               <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">پرونده کودک</button>
             </div>
             <span className="text-[11px]">حریم خصوصی: سوابق کودک فقط روی همین دستگاه ذخیره می‌شوند.</span>

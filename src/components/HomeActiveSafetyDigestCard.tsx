@@ -25,7 +25,7 @@ import { FEATURES } from '../navigation/featureCatalog.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { useSafetyClock } from '../hooks/useSafetyClock.ts';
 
-export const HomeActiveSafetyDigestCard: React.FC = () => {
+export const HomeActiveSafetyDigestCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { navigate } = useMano();
 
   const now = useSafetyClock();
@@ -142,18 +142,25 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
     navigate(target === 'medicines' ? FEATURES.medicines.route : FEATURES.symptoms.route);
   };
 
+  const toneClass =
+    digest.urgentItems.length > 0
+      ? embedded
+        ? 'bg-[var(--mano-danger-soft)]/55'
+        : 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/55'
+      : digest.cautionItems.length > 0
+        ? embedded
+          ? 'bg-[var(--mano-gold-soft)]/45'
+          : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]/45'
+        : embedded
+          ? 'bg-transparent'
+          : 'border-[var(--mano-border)] bg-[var(--mano-surface)]';
+
   return (
     <section
       data-testid="home-active-safety-digest"
-      className={`rounded-[18px] border ${
-        hasAlerts ? 'space-y-3 p-4 sm:p-5' : 'space-y-2.5 px-4 py-3.5'
-      } ${
-        digest.urgentItems.length > 0
-          ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/55'
-          : digest.cautionItems.length > 0
-            ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]/45'
-            : 'border-[var(--mano-border)] bg-[var(--mano-surface)]'
-      }`}
+      className={`${embedded ? 'mano-sheet-section' : 'rounded-[18px] border'} ${
+        hasAlerts ? (embedded ? 'space-y-3' : 'space-y-3 p-4 sm:p-5') : embedded ? 'space-y-2' : 'space-y-2.5 px-4 py-3.5'
+      } ${toneClass}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
@@ -189,7 +196,7 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
             type="button"
             onClick={() => openTarget('medicines')}
             data-testid="home-digest-open-medicines"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary-border)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)]/90 px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary-border)]"
           >
             <BriefcaseMedical className="h-3.5 w-3.5 text-[var(--mano-primary)]" />
             <span>کمد و سوسپانسیون</span>
@@ -198,7 +205,7 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
             type="button"
             onClick={() => openTarget('symptoms')}
             data-testid="home-digest-open-ors"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)] transition-colors hover:bg-[var(--mano-info-soft-hover)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3.5 text-xs font-bold text-[var(--mano-info-ink)] transition-colors hover:bg-[var(--mano-info-soft-hover)]"
           >
             <Droplets className="h-3.5 w-3.5" />
             <span>ارزیاب کم‌آبی / ORS</span>
@@ -207,13 +214,13 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
       </div>
 
       {hasAlerts ? (
-        <div className="space-y-1.5">
+        <div className="mano-list-divided rounded-[14px] border border-[var(--mano-hairline)] bg-[var(--mano-surface)]/80">
           {digest.urgentItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => openTarget(item.target)}
-              className="flex min-h-[44px] w-full items-center gap-2 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-surface)] px-3 py-2 text-right text-xs font-extrabold text-[var(--mano-danger)]"
+              className="flex min-h-[44px] w-full items-center gap-2.5 px-3.5 py-2.5 text-right text-xs font-extrabold text-[var(--mano-danger)] transition-colors hover:bg-[var(--mano-danger-soft)]/50"
             >
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>{item.textFa}</span>
@@ -224,7 +231,7 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
               key={item.id}
               type="button"
               onClick={() => openTarget(item.target)}
-              className="flex min-h-[44px] w-full items-center gap-2 rounded-[12px] border border-[var(--mano-gold-border)] bg-[var(--mano-surface)] px-3 py-2 text-right text-xs font-bold text-[var(--mano-gold-ink)]"
+              className="flex min-h-[44px] w-full items-center gap-2.5 px-3.5 py-2.5 text-right text-xs font-bold text-[var(--mano-gold-ink)] transition-colors hover:bg-[var(--mano-gold-soft)]/50"
             >
               <CalendarClock className="h-4 w-4 shrink-0" />
               <span>{item.textFa}</span>
@@ -235,7 +242,7 @@ export const HomeActiveSafetyDigestCard: React.FC = () => {
               key={item.id}
               type="button"
               onClick={() => openTarget(item.target)}
-              className="flex min-h-[44px] w-full items-center gap-2 rounded-[12px] border border-[var(--mano-success-border)] bg-[var(--mano-surface)] px-3 py-2 text-right text-xs font-semibold text-[var(--mano-success-ink)]"
+              className="flex min-h-[44px] w-full items-center gap-2.5 px-3.5 py-2.5 text-right text-xs font-semibold text-[var(--mano-success-ink)] transition-colors hover:bg-[var(--mano-success-soft)]/50"
             >
               <CalendarClock className="h-4 w-4 shrink-0" />
               <span>{item.textFa}</span>

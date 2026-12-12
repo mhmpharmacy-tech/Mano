@@ -8,6 +8,7 @@ interface VisualSyringeCanvasProps {
   result: LiquidDoseVisualizationResult | null;
   confirmedDoseMl?: number | null;
   showExactValues: boolean;
+  embedded?: boolean;
 }
 
 export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
@@ -15,6 +16,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   result,
   confirmedDoseMl,
   showExactValues,
+  embedded = false,
 }) => {
   const maxScale = formulation.maxSyringeScaleMl;
   const displayMl = showExactValues
@@ -39,7 +41,7 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   return (
     <div
       data-testid="visual-syringe-canvas"
-      className="rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface-soft)] p-4"
+      className={embedded ? 'mano-sheet-section space-y-3' : 'rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface-soft)] p-4'}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
@@ -159,22 +161,22 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
         </svg>
       </div>
 
-      <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs">
-        <div className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5">
+      <div className="mt-2 grid grid-cols-1 divide-y divide-[var(--mano-hairline)] border-t border-[var(--mano-hairline)] pt-2 text-xs sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:divide-x-reverse">
+        <div className="py-2 sm:pl-3">
           <div className="text-[var(--mano-muted)]">حجم نمایش‌داده‌شده روی سرنگ</div>
           <div className="mt-0.5 tabular-nums text-base font-extrabold text-[var(--mano-primary)]">
             {showExactValues ? `${toPersianDigits(displayMl.toFixed(1))} سی‌سی (mL)` : 'منتظر تأیید برچسب'}
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5">
+        <div className="py-2 sm:px-3">
           <div className="text-[var(--mano-muted)]">واحد نمایش</div>
           <div className="mt-0.5 tabular-nums text-sm font-bold text-[var(--mano-ink)]">
             حجم mL را به تعداد قطره تبدیل نکنید؛ اندازه قطره به فرآورده و قطره‌چکان وابسته است.
           </div>
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5">
+        <div className="flex items-center gap-2 py-2 sm:pr-3">
           <Eye className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
           <span className="leading-5 text-[var(--mano-muted)]">
             سرنگ را در سطح چشم بگیرید و خط زیرین منیسک مایع را بخوانید.

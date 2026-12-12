@@ -90,7 +90,20 @@ const ConsultationForm: React.FC = () => {
     </form>
     {error && <p role="alert" className="text-xs leading-6 text-[var(--mano-danger)]">{error}</p>}
     {notice && <p role="status" className="text-xs leading-6">{notice}</p>}
-    {cases.length > 0 && <div className="space-y-3"><h3 className="text-sm font-bold">سوابق آنلاین همین حساب</h3>{cases.map(item => <article key={`${item.pharmacyId}-${item.caseId}`} className="space-y-2 rounded-2xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-6"><p>{CASE_STATUS_LABELS[item.status]}</p><p className="whitespace-pre-wrap break-words">{item.questionSummaryFa}</p>{item.parentResponse ? <p className="whitespace-pre-wrap break-words">پاسخ داروساز: {item.parentResponse.replyTextFa}</p> : <p>هنوز پاسخی برای مراقب منتشر نشده است.</p>}</article>)}</div>}
+    {cases.length > 0 && (
+      <div className="space-y-2 border-t border-[var(--mano-hairline)] pt-3">
+        <h3 className="text-sm font-bold">سوابق آنلاین همین حساب</h3>
+        <div className="mano-list-divided">
+          {cases.map(item => (
+            <article key={`${item.pharmacyId}-${item.caseId}`} className="space-y-1.5 py-3 text-xs leading-6">
+              <p className="font-bold text-[var(--mano-primary)]">{CASE_STATUS_LABELS[item.status]}</p>
+              <p className="whitespace-pre-wrap break-words">{item.questionSummaryFa}</p>
+              {item.parentResponse ? <p className="whitespace-pre-wrap break-words font-semibold text-[var(--mano-success-ink)]">پاسخ داروساز: {item.parentResponse.replyTextFa}</p> : <p className="text-[var(--mano-muted)]">هنوز پاسخی برای مراقب منتشر نشده است.</p>}
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
   </div>;
 };
 
@@ -142,7 +155,7 @@ const PharmacistDesk: React.FC = () => {
     })}>دریافت درخواست‌های داروخانهٔ من</button>
     <ClinicalRuleReviewDesk />
     <MedicationVerificationAuditCard compact />
-    <div className="space-y-3">{cases.map(item => <article key={staffCaseDraftKey(item)} className="space-y-3 rounded-2xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-6">
+    <div className="mano-list-divided">{cases.map(item => <article key={staffCaseDraftKey(item)} className="space-y-3 py-3 text-xs leading-6">
       <p className="font-bold">{CASE_STATUS_LABELS[item.status]}</p><p className="whitespace-pre-wrap break-words">{item.questionSummaryFa}</p>
       {item.status === 'PENDING' && <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(() => updateCase(item, false))}>ثبت دریافت این پرسش</button>}
       {item.status === 'RECEIVED' && selected !== staffCaseDraftKey(item) && <button type="button" className={buttonClass} disabled={busy} onClick={() => { setSelected(staffCaseDraftKey(item)); setReply(''); setNote(''); setAttested(false); }}>نوشتن پاسخ برای این پرسش</button>}
@@ -160,10 +173,10 @@ const PharmacistDesk: React.FC = () => {
   </div>;
 };
 
-export const OnlineConsultationPanel: React.FC = () => {
+export const OnlineConsultationPanel: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { enabled, session } = useOnline();
-  return <section className="space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5" data-testid="online-consultation-panel">
-    <h2 className="text-base font-extrabold">پرسش آنلاین غیرفوری</h2>
-    {!enabled ? <p className="text-xs leading-6">ارسال آنلاین در این نسخه فعال نیست؛ یادداشت محلیِ پایین برای مراجعهٔ حضوری است و برای داروساز ارسال نمی‌شود.</p> : session.pending ? <p role="status" className="text-xs leading-6">در حال بررسی دسترسی حساب؛ پرونده‌های قبلی نمایش داده نمی‌شوند.</p> : !session.user ? <p className="text-xs leading-6">برای استفاده از این بخش، از «پرونده کودک» وارد حساب آنلاین شوید. اطلاعات محلی به‌صورت خودکار ارسال نمی‌شود.</p> : !session.user.emailVerified ? <p className="text-xs leading-6">ایمیل را در بخش حساب تأیید کنید و وضعیت را تازه کنید. تا آن زمان اطلاعات مراقبتی ارسال نمی‌شود.</p> : session.user.staffRole ? session.user.staffRole === 'pharmacist' && session.user.staffVerified && session.user.pharmacyId ? <PharmacistDesk key={JSON.stringify([session.generation,session.user.uid,session.user.pharmacyId])} /> : <p className="text-xs leading-6">دسترسی بالینی این حساب کارکنان تأیید نشده است. حساب مدیریتی نیز نمی‌تواند پاسخ بالینی را تأیید کند.</p> : <ConsultationForm key={session.generation} />}
+  return <section className={embedded ? 'mano-sheet-section space-y-3' : 'space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5'} data-testid="online-consultation-panel">
+    <h2 className="text-base font-extrabold">پرسش آنلاین غیرفوری با دکتر داروساز</h2>
+    {!enabled ? <p className="text-xs leading-6">ارسال آنلاین در این نسخه فعال نیست؛ می‌توانید یادداشت ساختارمند زیر را برای مراجعهٔ حضوری آماده کنید یا با داروساز داروخانه هماهنگ شوید.</p> : session.pending ? <p role="status" className="text-xs leading-6">در حال بررسی دسترسی حساب؛ پرونده‌های قبلی نمایش داده نمی‌شوند.</p> : !session.user ? <p className="text-xs leading-6">برای ارسال پرسش آنلاین، از «پرونده کودک» وارد حساب آنلاین شوید. اطلاعات محلی به‌صورت خودکار ارسال نمی‌شود.</p> : !session.user.emailVerified ? <p className="text-xs leading-6">ایمیل را در بخش حساب تأیید کنید و وضعیت را تازه کنید. تا آن زمان اطلاعات مراقبتی ارسال نمی‌شود.</p> : session.user.staffRole ? session.user.staffRole === 'pharmacist' && session.user.staffVerified && session.user.pharmacyId ? <PharmacistDesk key={JSON.stringify([session.generation,session.user.uid,session.user.pharmacyId])} /> : <p className="text-xs leading-6">دسترسی بالینی این حساب کارکنان تأیید نشده است. حساب مدیریتی نیز نمی‌تواند پاسخ بالینی را تأیید کند.</p> : <ConsultationForm key={session.generation} />}
   </section>;
 };

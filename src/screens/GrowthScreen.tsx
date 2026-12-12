@@ -16,6 +16,7 @@ import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { WhoGrowthChartCard } from '../components/WhoGrowthChartCard.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
 export const GrowthScreen: React.FC<{ initialTab?: 'chart' | 'milestones' }> = ({ initialTab = 'chart' }) => {
   const { childProfile, vaccineBirthDateEpochMs } = useMano();
@@ -102,20 +103,9 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
   };
 
   return (
-    <div className="space-y-6" data-testid="growth-screen">
-      {privateCareEnabled && <aside className="mano-card p-4 space-y-2 text-sm" data-testid="local-tracking-separation">
-        <p>این ابزار آموزشی از ثبت محلی استفاده می‌کند و به فرزند حساب آنلاین متصل نیست. در این مسیر فقط داده ساختگی وارد کنید.</p>
-        <button type="button" className="mano-btn-outline" onClick={()=>navigate({name:'my-child'})}>ثبت خصوصی در پرونده فرزند انتخاب‌شده</button>
-      </aside>}
-      {ageConflict ? (
-        <SeverityAlert
-          severity="caution"
-          title="سن پرونده نیاز به اصلاح دارد"
-          body={profileAge.messageFa || 'پیش از ثبت اندازه‌گیری، سن پرونده کودک را اصلاح کنید.'}
-          testId="growth-age-conflict"
-        />
-      ) : null}
+    <div className="mano-sheet" data-testid="growth-screen">
       <ManoPageHeader
+        variant="sheet"
         titleFa="پایش رشد WHO و نقاط عطف تکامل کودک"
         descriptionFa="تقریب آموزشی جداول ماهانه سازمان جهانی بهداشت (۰ تا ۶۰ ماه) و چک‌لیست تکاملی برای گفت‌وگو با پزشک"
         accentTone="sky"
@@ -123,12 +113,32 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
         onBackHome={() => navigate({ name: 'home' })}
       />
 
+      {privateCareEnabled && (
+        <aside className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3 text-sm" data-testid="local-tracking-separation">
+          <p>این ابزار آموزشی از ثبت محلی استفاده می‌کند و به فرزند حساب آنلاین متصل نیست. در این مسیر فقط داده ساختگی وارد کنید.</p>
+          <button type="button" className="mano-btn-outline" onClick={() => navigate({ name: 'my-child' })}>
+            ثبت خصوصی در پرونده فرزند انتخاب‌شده
+          </button>
+        </aside>
+      )}
+
+      {ageConflict ? (
+        <div className="mano-sheet-section">
+          <SeverityAlert
+            severity="caution"
+            title="سن پرونده نیاز به اصلاح دارد"
+            body={profileAge.messageFa || 'پیش از ثبت اندازه‌گیری، سن پرونده کودک را اصلاح کنید.'}
+            testId="growth-age-conflict"
+          />
+        </div>
+      ) : null}
+
       {/* Tab Switcher */}
-      <div className="flex gap-2">
+      <div className="mano-sheet-section flex flex-wrap gap-2 py-3">
         <button
           type="button"
           onClick={() => setActiveTab('chart')}
-          className={`min-h-[44px] rounded-xl border px-4 text-xs font-bold transition-colors ${
+          className={`min-h-[44px] rounded-full border px-4 text-xs font-bold transition-colors ${
             activeTab === 'chart'
               ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
               : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
@@ -139,7 +149,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
         <button
           type="button"
           onClick={() => setActiveTab('milestones')}
-          className={`min-h-[44px] rounded-xl border px-4 text-xs font-bold transition-colors ${
+          className={`min-h-[44px] rounded-full border px-4 text-xs font-bold transition-colors ${
             activeTab === 'milestones'
               ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
               : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
@@ -150,11 +160,11 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
       </div>
 
       {activeTab === 'chart' ? (
-        <div className="space-y-5">
+        <div className="mano-list-divided">
           {/* Measurement Form */}
           <form
             onSubmit={handleRecordMeasurement}
-            className="mano-band-sage p-5 space-y-4"
+            className="mano-sheet-section mano-sheet-band-sage space-y-4"
           >
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
@@ -285,44 +295,49 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
             ) : null}
           </form>
 
-          {!selectedSex ? (
-            <SeverityAlert
-              severity="info"
-              title="جنسیت کودک هنوز انتخاب نشده است"
-              body="برای نمایش دقیق منحنی رشد استاندارد سازمان جهانی بهداشت (WHO) بدون پیش‌فرض تصادفی، ابتدا جنسیت کودک را در بالا انتخاب کنید."
-              testId="growth-sex-required-alert"
-            />
-          ) : (
-            <>
-              <WhoGrowthChartCard
-                metricId={metricId}
-                sex={selectedSex}
-                assessment={currentAssessment}
-                historyPoints={growthMeasurements}
+          <div className="mano-sheet-section space-y-4">
+            {!selectedSex ? (
+              <SeverityAlert
+                severity="info"
+                title="جنسیت کودک هنوز انتخاب نشده است"
+                body="برای نمایش دقیق منحنی رشد استاندارد سازمان جهانی بهداشت (WHO) بدون پیش‌فرض تصادفی، ابتدا جنسیت کودک را در بالا انتخاب کنید."
+                testId="growth-sex-required-alert"
               />
-
-              {currentAssessment ? (
-                <SeverityAlert
-                  severity={currentAssessment.needsPediatricReview ? 'caution' : 'success'}
-                  title={`تفسیر آموزشی: ${currentAssessment.bandLabelFa}`}
-                  body={currentAssessment.guidanceFa}
+            ) : (
+              <>
+                <WhoGrowthChartCard
+                  embedded
+                  metricId={metricId}
+                  sex={selectedSex}
+                  assessment={currentAssessment}
+                  historyPoints={growthMeasurements}
                 />
-              ) : null}
-            </>
-          )}
+
+                {currentAssessment ? (
+                  <SeverityAlert
+                    severity={currentAssessment.needsPediatricReview ? 'caution' : 'success'}
+                    title={`تفسیر آموزشی: ${currentAssessment.bandLabelFa}`}
+                    body={currentAssessment.guidanceFa}
+                  />
+                ) : null}
+              </>
+            )}
+          </div>
 
           {/* Recorded Growth History */}
-          <section className="mano-band-warm p-5 space-y-3">
-            <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
-              <Scale className="h-5 w-5 shrink-0 text-[var(--mano-info)]" />
-              <span>تاریخچه اندازه‌گیری‌های ثبت‌شده ({toPersianDigits(growthMeasurements.length)})</span>
-            </h2>
+          <DisclosureSection
+            titleFa="تاریخچه اندازه‌گیری‌های ثبت‌شده"
+            badgeFa={`${toPersianDigits(growthMeasurements.length)} مورد`}
+            icon={<Scale className="h-4 w-4" />}
+            defaultOpen={growthMeasurements.length > 0}
+            tone="warm"
+          >
             {growthMeasurements.length === 0 ? (
               <p className="text-xs text-[var(--mano-muted)]">
                 هنوز اندازه‌گیری ثبت نشده است. با فرم بالا اولین وزن یا قد کودک را ثبت کنید تا روند رشد شکل بگیرد.
               </p>
             ) : (
-              <ul className="divide-y divide-[var(--mano-border)]">
+              <ul className="divide-y divide-[var(--mano-hairline)]">
                 {growthMeasurements.map((entry) => (
                   <li key={entry.id} className="flex items-center justify-between gap-2 py-2.5 text-xs">
                     <div>
@@ -347,23 +362,25 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                 ))}
               </ul>
             )}
-          </section>
+          </DisclosureSection>
         </div>
       ) : (
-        <div className="space-y-4">
-          <SeverityAlert
-            severity="info"
-            title="چک‌لیست نقاط عطف تکامل (ابزار گفت‌وگو با پزشک)"
-            body="این موارد تشخیص یا غربالگری قطعی نیستند؛ در صورت از دست رفتن مهارتی که کودک قبلاً داشته یا نگرانی درباره گفتار و حرکت، موضوع را با پزشک اطفال مطرح کنید."
-          />
+        <div className="mano-list-divided">
+          <div className="mano-sheet-section">
+            <SeverityAlert
+              severity="info"
+              title="چک‌لیست نقاط عطف تکامل (ابزار گفت‌وگو با پزشک)"
+              body="این موارد تشخیص یا غربالگری قطعی نیستند؛ در صورت از دست رفتن مهارتی که کودک قبلاً داشته یا نگرانی درباره گفتار و حرکت، موضوع را با پزشک اطفال مطرح کنید."
+            />
+          </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="mano-list-divided">
             {DEVELOPMENTAL_MILESTONES.map((ms) => {
               const checked = checkedMilestones.includes(ms.id);
               return (
                 <article
                   key={ms.id}
-                  className="mano-band-warm p-5 space-y-3"
+                  className="mano-sheet-section space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -394,7 +411,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                     ))}
                   </ul>
 
-                  <div className="rounded-2xl border border-[var(--mano-gold-border)]/60 bg-[var(--mano-gold-soft)] p-3 text-xs text-[var(--mano-gold-ink)] dark:border-[var(--mano-gold-border)]">
+                  <div className="border-t border-[var(--mano-hairline)] pt-2 text-xs text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
                     <span className="font-bold">چه زمانی با پزشک مطرح شود: </span>
                     {ms.whenToDiscussFa}
                   </div>
@@ -405,7 +422,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
         </div>
       )}
 
-      <section className="mano-band-sage space-y-2.5 p-5">
+      <section className="mano-sheet-section mano-sheet-band-sage">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-primary)]">
@@ -428,7 +445,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
         </div>
       </section>
 
-      <SourceBadge sourceIds={['who_growth', 'cdc_milestones', 'nelson8_growth', 'nelson8_development']} />
+      <SourceBadge embedded sourceIds={['who_growth', 'cdc_milestones', 'nelson8_growth', 'nelson8_development']} />
     </div>
   );
 };

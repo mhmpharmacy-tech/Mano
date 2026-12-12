@@ -14,6 +14,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { OnlineConsultationPanel } from '../components/OnlineConsultationPanel.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
 const TOPIC_OPTIONS: { id: string; labelFa: string }[] = [
   { id: 'fever', labelFa: 'تب و انتخاب/تنظیم تب‌بر' },
@@ -92,49 +93,75 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
   };
 
   return (
-    <div className="space-y-6" data-testid="ask-pharmacist-screen">
+    <div className="mano-sheet" data-testid="ask-pharmacist-screen">
       <ManoPageHeader
-        titleFa="ثبت پرسش مراقبتی و میز راهنمای داروساز"
-        descriptionFa="تنظیم یادداشت ساختارمند سوال دارویی برای مراجعه به داروخانه یا پزشک، به همراه پرونده‌های آموزشی نمونه"
+        variant="sheet"
+        titleFa="مشاوره با دکتر داروساز و تنظیم پرسش دارویی"
+        descriptionFa="مسیر روشن ارتباط با دکتر داروساز برای پرسش‌های غیرفوری و آماده‌سازی یادداشت مراجعه به داروخانه"
         accentTone="lavender"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      <OnlineConsultationPanel />
+      {/* Concise 3-Way Pathway Orientation Strip */}
+      <section aria-label="مسیرهای مشاوره و ایمنی" className="mano-sheet-band-sage grid grid-cols-1 divide-y divide-[var(--mano-hairline)] sm:grid-cols-3 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
+        <div className="px-4 py-3 text-xs leading-5">
+          <div className="font-extrabold text-[var(--mano-danger)]">۱. علائم خطر و اورژانس</div>
+          <p className="mt-0.5 text-[var(--mano-muted)]">در تنگی نفس، تشنج، بی‌حالی شدید یا تب نوزاد زیر ۳ ماه معطل نمانید و با ۱۱۵ تماس بگیرید.</p>
+        </div>
+        <div className="px-4 py-3 text-xs leading-5">
+          <div className="font-extrabold text-[var(--mano-plum)]">۲. پرسش آنلاین غیرفوری</div>
+          <p className="mt-0.5 text-[var(--mano-muted)]">ارسال ساختارمند پرسش دارویی به داروخانه پذیرنده در صورت فعال‌بودن حساب آنلاین.</p>
+        </div>
+        <div className="px-4 py-3 text-xs leading-5">
+          <div className="font-extrabold text-[var(--mano-primary)]">۳. یادداشت آماده داروخانه</div>
+          <p className="mt-0.5 text-[var(--mano-muted)]">تنظیم خلاصه دوز، وزن و برچسب بطری روی همین دستگاه برای ارائه به دکتر داروساز.</p>
+        </div>
+      </section>
 
-      {/* Local notes stay independent of the optional online account. */}
-      <SeverityAlert
-        severity="info"
-        title="یادداشت محلی برای مراجعهٔ حضوری"
-        body="پرسش‌ها و یادداشت‌های بخش محلیِ پایین فقط در همین مرورگر می‌مانند و برای داروساز ارسال نمی‌شوند. این یادداشت‌ها مستقل از حساب و سوابق آنلاین‌اند. در شرایط فوری یا برای نسخه، به داروخانه یا پزشک مراجعه کنید."
-      />
-
-      {/* Clean 2-Tab Family Bar */}
-      <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="تب‌های پرسش والدین">
-        {[
-          { id: 'form', label: 'ثبت پرسش جدید والدین' },
-          { id: 'history', label: `سابقه و نمونه‌ها (${toPersianDigits(pharmacistConsultations.length)})` },
-        ].map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.id}
-            onClick={() => setTab(t.id as typeof tab)}
-            className={`min-h-[44px] rounded-2xl border px-3 text-xs font-extrabold transition-colors ${
-              tab === t.id
-                ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
-                : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
+      {/* Clean Connected Segmented Control */}
+      <div className="mano-sheet-section flex flex-wrap items-center justify-between gap-3">
+        <div className="grid w-full grid-cols-2 gap-1.5 rounded-2xl bg-[var(--mano-surface-soft)] p-1 sm:w-auto sm:min-w-[340px]" role="tablist" aria-label="تب‌های پرسش والدین">
+          {[
+            { id: 'form', label: 'ثبت پرسش و مشاوره' },
+            { id: 'history', label: `صف و سابقه (${toPersianDigits(pharmacistConsultations.length)})` },
+          ].map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id as typeof tab)}
+              className={`min-h-[44px] rounded-xl px-4 text-xs font-extrabold transition-colors ${
+                tab === t.id
+                  ? 'bg-[var(--mano-primary)] text-[var(--mano-on-primary)] shadow-[var(--mano-shadow-card)]'
+                  : 'text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <span className="text-xs text-[var(--mano-muted)]">
+          رده پرونده: <strong className="text-[var(--mano-ink)]">{ageBandLabel}</strong>
+          {childProfile.allergiesFa ? ` · آلرژی: ${childProfile.allergiesFa}` : ''}
+        </span>
       </div>
 
       {tab === 'form' ? (
-        <section className="mano-band-warm space-y-4">
+        <>
+          <OnlineConsultationPanel embedded />
+
+          {/* Local notes stay independent of the optional online account. */}
+          <div className="mano-sheet-section mano-sheet-band-info">
+            <SeverityAlert
+              severity="info"
+              title="یادداشت محلی برای مراجعهٔ حضوری به داروخانه"
+              body="پرسش‌ها و یادداشت‌های بخش زیر فقط در همین مرورگر می‌مانند و برای داروساز ارسال نمی‌شوند. در شرایط فوری یا برای نسخه، به داروخانه یا پزشک مراجعه کنید."
+            />
+          </div>
+
+          <section className="mano-sheet-section mano-sheet-band-warm space-y-4">
           <div className="flex items-center gap-3.5 pb-1">
             <img
               src="/assets/images/img_pharmacist_avatar.jpg"
@@ -251,11 +278,12 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
             </button>
           </form>
         </section>
+        </>
       ) : null}
 
       {tab === 'history' ? (
-        <div className="space-y-5">
-          <section className="space-y-3">
+        <>
+          <section className="mano-sheet-section space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 صف پرسش‌ها و پیگیری‌های ذخیره‌شده ({toPersianDigits(pharmacistConsultations.length)})
@@ -274,7 +302,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                     type="button"
                     data-testid={`queue-filter-${f.id}`}
                     onClick={() => setQueueFilter(f.id)}
-                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
+                    className={`min-h-[44px] rounded-full border px-3.5 text-xs font-bold transition-colors ${
                       queueFilter === f.id
                         ? 'border-[var(--mano-plum)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]'
@@ -301,89 +329,96 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
 
               if (filteredQueue.length === 0) {
                 return (
-                  <div className="mano-card p-6 text-center text-xs text-[var(--mano-muted)]">
+                  <div className="border-t border-[var(--mano-hairline)] py-6 text-center text-xs text-[var(--mano-muted)]">
                     موردی در این فیلتر یافت نشد.
                   </div>
                 );
               }
-              return filteredQueue.map((c) => (
-                <article
-                  key={c.id}
-                  data-testid={`queue-item-${c.id}`}
-                  className="mano-card space-y-2.5 p-5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-extrabold text-[var(--mano-plum)]">{c.topicFa}</span>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                          c.urgencyLevel === 'EMERGENCY_BYPASS'
-                            ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
-                            : c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY'
-                              ? 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
-                              : 'bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
-                        }`}
-                      >
-                        {c.urgencyLevel === 'EMERGENCY_BYPASS'
-                          ? 'فوری (اورژانس)'
-                          : c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY'
-                            ? 'اولویت بالا'
-                            : 'روتین داروساز'}
-                      </span>
-                    </div>
-                    <span className="text-[var(--mano-muted)]">
-                      {c.createdAtLabelFa} · {c.statusFa}
-                    </span>
-                  </div>
-                  <p className="whitespace-pre-wrap text-sm leading-6 text-[var(--mano-ink)]">{c.questionTextFa}</p>
-                  <div className="text-xs text-[var(--mano-muted)]">
-                    وزن: {c.weightKgText}
-                    {c.symptomsSelectedFa.length > 0 ? ` · علائم: ${c.symptomsSelectedFa.join('، ')}` : ''}
-                  </div>
-                  {c.pharmacistReplyFa ? (
-                    <div className="rounded-2xl border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-3 text-xs leading-6 text-[var(--mano-success)]">
-                      <strong>یادداشت پاسخ ({c.repliedAtLabelFa}): </strong>
-                      {c.pharmacistReplyFa}
-                    </div>
-                  ) : null}
-                </article>
-              ));
+              return (
+                <div className="mano-list-divided border-t border-[var(--mano-hairline)]">
+                  {filteredQueue.map((c) => (
+                    <article
+                      key={c.id}
+                      data-testid={`queue-item-${c.id}`}
+                      className="space-y-2 py-4"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-extrabold text-[var(--mano-plum)]">{c.topicFa}</span>
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                              c.urgencyLevel === 'EMERGENCY_BYPASS'
+                                ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
+                                : c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY'
+                                  ? 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+                                  : 'bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                            }`}
+                          >
+                            {c.urgencyLevel === 'EMERGENCY_BYPASS'
+                              ? 'فوری (اورژانس)'
+                              : c.urgencyLevel === 'NEEDS_PHYSICIAN_TODAY'
+                                ? 'اولویت بالا'
+                                : 'روتین داروساز'}
+                          </span>
+                        </div>
+                        <span className="text-[var(--mano-muted)]">
+                          {c.createdAtLabelFa} · {c.statusFa}
+                        </span>
+                      </div>
+                      <p className="whitespace-pre-wrap text-sm leading-6 text-[var(--mano-ink)]">{c.questionTextFa}</p>
+                      <div className="text-xs text-[var(--mano-muted)]">
+                        وزن: {c.weightKgText}
+                        {c.symptomsSelectedFa.length > 0 ? ` · علائم: ${c.symptomsSelectedFa.join('، ')}` : ''}
+                      </div>
+                      {c.pharmacistReplyFa ? (
+                        <div className="rounded-xl bg-[var(--mano-success-soft)] p-3 text-xs leading-6 text-[var(--mano-success)]">
+                          <strong>یادداشت پاسخ ({c.repliedAtLabelFa}): </strong>
+                          {c.pharmacistReplyFa}
+                        </div>
+                      ) : null}
+                    </article>
+                  ))}
+                </div>
+              );
             })()}
           </section>
 
-          <section className="space-y-3">
-            <h2 className="font-display-fa flex items-center gap-2 text-sm font-extrabold text-[var(--mano-ink)]">
-              <Info className="h-4 w-4 text-[var(--mano-gold)]" />
-              <span>نمونه‌های آموزشی (داده‌های آزمایشی غیرواقعی)</span>
-            </h2>
-            {DEMO_PHARMACIST_CASES.map((demo) => (
-              <article
-                key={demo.id}
-                className="mano-card space-y-2 p-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <strong className="font-extrabold text-[var(--mano-ink)]">{demo.aliasFa}</strong>
-                  <span className="text-[var(--mano-muted)]">
-                    {demo.categoryFa} · {demo.statusFa}
-                  </span>
-                </div>
-                <p className="text-xs leading-6 text-[var(--mano-muted)]">{demo.parentNoteFa}</p>
-                <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-6">
-                  {demo.suggestedReplyFa}
-                </div>
-                <div className="text-xs text-[var(--mano-muted)]">
-                  پیگیری: {demo.followUpScheduleFa} · {demo.referenceTitle}
-                </div>
-              </article>
-            ))}
-          </section>
-        </div>
+          <DisclosureSection
+            titleFa="نمونه‌های آموزشی (داده‌های آزمایشی غیرواقعی)"
+            subtitleFa="نمونه تنظیم سوال والدین و پاسخ داروساز برای آشنایی با ساختار برگه پرسش"
+            badgeFa={`${toPersianDigits(DEMO_PHARMACIST_CASES.length)} نمونه`}
+            icon={<Info className="h-4 w-4 text-[var(--mano-gold)]" />}
+          >
+            <div className="mano-list-divided">
+              {DEMO_PHARMACIST_CASES.map((demo) => (
+                <article
+                  key={demo.id}
+                  className="space-y-2 py-3.5 first:pt-0 last:pb-0"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <strong className="font-extrabold text-[var(--mano-ink)]">{demo.aliasFa}</strong>
+                    <span className="text-[var(--mano-muted)]">
+                      {demo.categoryFa} · {demo.statusFa}
+                    </span>
+                  </div>
+                  <p className="text-xs leading-6 text-[var(--mano-muted)]">{demo.parentNoteFa}</p>
+                  <div className="rounded-xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-6">
+                    {demo.suggestedReplyFa}
+                  </div>
+                  <div className="text-xs text-[var(--mano-muted)]">
+                    پیگیری: {demo.followUpScheduleFa} · {demo.referenceTitle}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </DisclosureSection>
+        </>
       ) : null}
 
       {/* Distinct Entry for Verified Pharmacists — Strictly Separated from Family UI */}
       <section
         data-testid="open-pharmacist-portal-banner"
-        className="flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/75 p-5 dark:bg-[var(--mano-plum-soft)]/65"
+        className="mano-sheet-section mano-sheet-band-lavender flex flex-wrap items-center justify-between gap-4"
       >
         <div className="flex items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--mano-plum)] text-[var(--mano-on-plum)]">
@@ -401,7 +436,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
         <a
           href="/pharmacist/"
           data-testid="open-pharmacist-portal-cta"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-plum)] px-4 text-xs font-bold text-[var(--mano-on-plum)] transition-opacity hover:opacity-90"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--mano-plum)] px-4 text-xs font-bold text-[var(--mano-on-plum)] transition-opacity hover:opacity-90"
         >
           <span>ورود به پرتال اختصاصی داروسازان</span>
           <ExternalLink className="h-4 w-4" />

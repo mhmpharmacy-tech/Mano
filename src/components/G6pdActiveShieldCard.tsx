@@ -17,7 +17,7 @@ import {
 } from '../domain/g6pdActiveShield.ts';
 import { useMano } from '../state/ManoStore.tsx';
 
-export const G6pdActiveShieldCard: React.FC = () => {
+export const G6pdActiveShieldCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { notify } = useMano();
   const [shieldEnabled, setShieldEnabled] = useState<boolean>(() => loadG6pdShieldEnabled());
   const [query, setQuery] = useState<string>('');
@@ -60,9 +60,13 @@ export const G6pdActiveShieldCard: React.FC = () => {
   return (
     <section
       data-testid="g6pd-active-shield-card"
-      className={`mano-card space-y-4 p-5 ${
-        shieldEnabled ? 'border-[var(--mano-plum)]' : 'border-[var(--mano-plum-border)]'
-      }`}
+      className={
+        embedded
+          ? 'mano-sheet-section mano-sheet-band-lavender space-y-4'
+          : `mano-card space-y-4 p-5 ${
+              shieldEnabled ? 'border-[var(--mano-plum)]' : 'border-[var(--mano-plum-border)]'
+            }`
+      }
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">

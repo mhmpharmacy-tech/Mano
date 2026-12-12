@@ -23,9 +23,10 @@ import { PharmacyClinicSummaryCard } from './PharmacyClinicSummaryCard.tsx';
 
 interface FeverDoseTimelineCardProps {
   compact?: boolean;
+  embedded?: boolean;
 }
 
-export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ compact = false }) => {
+export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ compact = false, embedded = false }) => {
   const {
     timelineSnapshot,
     childProfile,
@@ -148,7 +149,7 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
   return (
     <section
       data-testid="fever-dose-timeline-card"
-      className={compact ? "mano-flow-section min-w-0 p-3 sm:p-5" : "mano-card min-w-0 p-5"}
+      className={embedded ? "min-w-0 p-4 sm:p-5" : compact ? "mano-flow-section min-w-0 p-3 sm:p-5" : "mano-card min-w-0 p-5"}
     >
       <div className="space-y-3">
         <div>
@@ -343,8 +344,8 @@ export const FeverDoseTimelineCard: React.FC<FeverDoseTimelineCardProps> = ({ co
       </div>
 
       {!compact ? (
-        <div className="mt-4">
-          <PharmacyClinicSummaryCard />
+        <div className="mt-5 border-t border-[var(--mano-hairline)] pt-5">
+          <PharmacyClinicSummaryCard embedded />
         </div>
       ) : null}
 

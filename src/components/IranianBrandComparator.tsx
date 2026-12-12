@@ -16,12 +16,14 @@ interface IranianBrandComparatorProps {
   preferredCategoryId?: string | null;
   preferredLeftVariantId?: string | null;
   defaultHygiene?: boolean;
+  embedded?: boolean;
 }
 
 export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
   preferredCategoryId = null,
   preferredLeftVariantId = null,
   defaultHygiene = false,
+  embedded = false,
 }) => {
   const preferredCategory = IRANIAN_COMPARE_CATEGORIES.find(
     (category) => category.id === preferredCategoryId && category.variants.length >= 2,
@@ -75,7 +77,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
     <section
       id="mano-iranian-brand-comparator"
       data-testid="iranian-brand-comparator"
-      className="mano-card space-y-4 p-5"
+      className={embedded ? 'space-y-4' : 'mano-card space-y-4 p-5'}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -123,8 +125,8 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
       </div>
 
       {/* Brand Selectors */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]">
+      <div className={embedded ? 'mano-split-grid border-y border-[var(--mano-hairline)]' : 'grid grid-cols-1 gap-3 md:grid-cols-2'}>
+        <div className={embedded ? 'space-y-1.5 py-3 lg:pl-4' : 'space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]'}>
           <div className="text-xs font-extrabold text-[var(--mano-primary)]">
             انتخاب برند اول (ستون راست):
           </div>
@@ -157,7 +159,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
           </div>
         </div>
 
-        <div className="space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]">
+        <div className={embedded ? 'space-y-1.5 py-3 lg:pr-4' : 'space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]'}>
           <div className="text-xs font-extrabold text-[var(--mano-info)]">
             انتخاب برند دوم (ستون چپ):
           </div>
@@ -201,14 +203,18 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
         </div>
       ) : null}
       {/* Side-by-Side Comparison Panels */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className={embedded ? 'mano-split-grid border-t border-[var(--mano-hairline)]' : 'grid grid-cols-1 gap-3 md:grid-cols-2'}>
         {[
           { variant: leftVariant, accentBorder: 'border-[var(--mano-primary)]/35', label: 'برند اول' },
           { variant: rightVariant, accentBorder: 'border-[var(--mano-info)]/35', label: 'برند دوم' },
-        ].map(({ variant, accentBorder, label }) => (
+        ].map(({ variant, accentBorder, label }, colIdx) => (
           <div
             key={`${label}-${variant.id}`}
-            className={`space-y-3 rounded-[16px] border ${accentBorder} bg-[var(--mano-bg)] p-4 dark:bg-[var(--mano-surface-soft)]`}
+            className={
+              embedded
+                ? `space-y-3 py-4 ${colIdx === 0 ? 'lg:pl-5' : 'lg:pr-5'}`
+                : `space-y-3 rounded-[16px] border ${accentBorder} bg-[var(--mano-bg)] p-4 dark:bg-[var(--mano-surface-soft)]`
+            }
           >
             <div className="flex items-start gap-3">
               <VerifiedProductPhoto variant={variant} />

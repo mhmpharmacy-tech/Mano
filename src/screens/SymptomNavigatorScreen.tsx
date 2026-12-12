@@ -30,6 +30,7 @@ import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
 import { ExpectedRecoveryCard } from '../components/ExpectedRecoveryCard.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
 export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ initialFlowId }) => {
   const { childProfile, vaccineBirthDateEpochMs, navigate } = useMano();
@@ -172,219 +173,225 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
   const selectedFlagLabels = flow.redFlags.filter((r) => checkedFlags.has(r.id)).map((r) => r.labelFa);
 
   return (
-    <div className="space-y-6" data-testid="symptom-navigator-screen">
-      <ManoPageHeader
-        accentTone="coral"
-        eyebrowFa="غربالگری و هشدارهای خطر"
-        titleFa="راهنمای بررسی علائم و نشانه‌های خطر کودک"
-        descriptionFa="غربالگری علائم فوری پیش از هر توصیه مراقبت خانگی · ابزار تشخیصی نیست"
-        onBackHome={() => navigate({ name: 'home' })}
-        backLabelFa="بازگشت به خانه"
-        actions={
-          <button
-            type="button"
-            onClick={() => setEmergencyOpen(true)}
-            data-testid="symptom-emergency-guide-btn"
-            aria-haspopup="dialog"
-            className="mano-btn-danger text-xs font-extrabold"
-          >
-            <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
-            <span>راهنمای فوری بحران و ۱۱۵</span>
-          </button>
-        }
-      />
+    <div data-testid="symptom-navigator-screen">
+      <div className="mano-sheet">
+        <ManoPageHeader
+          variant="sheet"
+          accentTone="coral"
+          eyebrowFa="غربالگری و هشدارهای خطر"
+          titleFa="راهنمای بررسی علائم و نشانه‌های خطر کودک"
+          descriptionFa="غربالگری علائم فوری پیش از هر توصیه مراقبت خانگی · ابزار تشخیصی نیست"
+          onBackHome={() => navigate({ name: 'home' })}
+          backLabelFa="بازگشت به خانه"
+          actions={
+            <button
+              type="button"
+              onClick={() => setEmergencyOpen(true)}
+              data-testid="symptom-emergency-guide-btn"
+              aria-haspopup="dialog"
+              className="mano-btn-danger text-xs font-extrabold"
+            >
+              <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
+              <span>راهنمای فوری بحران و ۱۱۵</span>
+            </button>
+          }
+        />
 
-      {/* Step 1: Choose Symptom Flow */}
-      {profileAgeBlocked ? (
-        <SeverityAlert severity="caution" title="سن پرونده نیاز به اصلاح دارد" body={profileAge.messageFa ?? ''} testId="age-profile-conflict">
-          <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] font-bold underline">اصلاح سن در پرونده کودک</button>
-        </SeverityAlert>
-      ) : null}
-      <section className="mano-editorial-open py-2">
-        <h2 className="font-display-fa mb-3 text-sm font-extrabold text-[var(--mano-primary)]">
-          ۱. علامت اصلی کودک را انتخاب کنید
-        </h2>
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          {SYMPTOM_FLOWS.map((f) => {
-            const active = f.id === flow.id;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                data-testid={`symptom-flow-btn-${f.id}`}
-                onClick={() => {
-                  resetChecklist();
-                  setSelectedFlowId(f.id);
-                  setCheckedFlags(new Set());
-                }}
-                className={`flex items-start gap-3 rounded-2xl border p-3.5 text-right transition-colors ${
-                  active
-                    ? 'border-[var(--mano-danger)] bg-[var(--mano-danger-soft)]'
-                    : 'border-[var(--mano-border)] bg-[var(--mano-bg)]/60 hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
-                }`}
-              >
-                <Stethoscope className={`mt-0.5 h-5 w-5 shrink-0 ${active ? 'text-[var(--mano-danger)]' : 'text-[var(--mano-primary)]'}`} />
-                <div className="min-w-0">
-                  <div className="text-sm font-bold text-[var(--mano-ink)]">{f.titleFa}</div>
-                  <div className="mt-0.5 line-clamp-2 text-xs text-[var(--mano-muted)]">
-                    {f.shortDescFa}
+        {profileAgeBlocked ? (
+          <div className="mano-sheet-section mano-sheet-band-warm">
+            <SeverityAlert severity="caution" title="سن پرونده نیاز به اصلاح دارد" body={profileAge.messageFa ?? ''} testId="age-profile-conflict">
+              <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] font-bold underline">اصلاح سن در پرونده کودک</button>
+            </SeverityAlert>
+          </div>
+        ) : null}
+
+        {/* Step 1: Choose Symptom Flow */}
+        <section className="mano-sheet-section space-y-4">
+          <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
+            ۱. علامت اصلی کودک را انتخاب کنید
+          </h2>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {SYMPTOM_FLOWS.map((f) => {
+              const active = f.id === flow.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  data-testid={`symptom-flow-btn-${f.id}`}
+                  onClick={() => {
+                    resetChecklist();
+                    setSelectedFlowId(f.id);
+                    setCheckedFlags(new Set());
+                  }}
+                  className={`flex items-start gap-3 rounded-[16px] p-3.5 text-right transition-colors ${
+                    active
+                      ? 'bg-[var(--mano-danger-soft)] ring-1 ring-[var(--mano-danger)]'
+                      : 'bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/40'
+                  }`}
+                >
+                  <Stethoscope className={`mt-0.5 h-5 w-5 shrink-0 ${active ? 'text-[var(--mano-danger)]' : 'text-[var(--mano-primary)]'}`} />
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-[var(--mano-ink)]">{f.titleFa}</div>
+                    <div className="mt-0.5 line-clamp-2 text-xs text-[var(--mano-muted)]">
+                      {f.shortDescFa}
+                    </div>
                   </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
         {flow.heroImageKey ? (
-          <div
-            data-testid={`symptom-visual-guide-${flow.id}`}
-            className="mt-4 grid grid-cols-1 items-center gap-4 rounded-2xl border border-[var(--mano-primary-border)]/80 bg-[var(--mano-surface-soft)]/80 p-4 sm:grid-cols-12"
+          <DisclosureSection
+            titleFa={`${flow.titleFa} — نکات دیداری و راهنمای تصویری والدین`}
+            badgeFa="تصویر کمکی"
+            tone="default"
           >
-            <div className="overflow-hidden rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] sm:col-span-5">
-              <img
-                src={flow.heroImageKey}
-                alt={`راهنمای تصویری ${flow.titleFa}`}
-                className="aspect-[4/3] w-full object-cover"
-              />
+            <div
+              data-testid={`symptom-visual-guide-${flow.id}`}
+              className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12"
+            >
+              <div className="overflow-hidden rounded-2xl bg-[var(--mano-surface-soft)] sm:col-span-5">
+                <img
+                  src={flow.heroImageKey}
+                  alt={`راهنمای تصویری ${flow.titleFa}`}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              <div className="space-y-2 sm:col-span-7">
+                <p className="text-xs leading-6 text-[var(--mano-muted)]">
+                  {flow.guideImageCaptionFa ?? flow.shortDescFa}
+                </p>
+                {flow.id === 'skin_rash' ? (
+                  <button
+                    type="button"
+                    onClick={() => navigate({ name: 'skin' })}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-primary)]/30 bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]"
+                  >
+                    <span>مشاهده اطلس تصویری ۵ مشکل پوستی رایج</span>
+                  </button>
+                ) : null}
+              </div>
             </div>
-            <div className="space-y-2 sm:col-span-7">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)]">
-                راهنمای تصویری کمکی والدین
-              </span>
-              <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
-                {flow.titleFa} — نکات دیداری بررسی اولیه
-              </h3>
-              <p className="text-xs leading-6 text-[var(--mano-muted)]">
-                {flow.guideImageCaptionFa ?? flow.shortDescFa}
+          </DisclosureSection>
+        ) : null}
+
+        {/* Step 2 & 3: Connected Split Panel (Inputs & Red Flags | Clinical Evaluation Outcome) */}
+        <section className="mano-split-grid">
+          <div className="mano-sheet-section mano-sheet-band-warm space-y-4">
+            <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
+              ۲. سن کودک و بررسی نشانه‌های خطر
+            </h2>
+
+            <div>
+              <label className="block text-xs font-bold text-[var(--mano-ink)]">بازه سنی کودک</label>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {AGE_BANDS.map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    data-testid={`triage-age-${b.id}`}
+                    aria-pressed={ageBand === b.id}
+                    disabled={profileAgeMonths !== null || profileAgeBlocked}
+                    onClick={() => {
+                      resetChecklist();
+                      setAgeBand(b.id);
+                    }}
+                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
+                      ageBand === b.id
+                        ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
+                        : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+                    }`}
+                  >
+                    {b.labelFa}
+                  </button>
+                ))}
+              </div>
+              <p data-testid="triage-age-status" className="mt-2 text-xs text-[var(--mano-muted)]">
+                {profileAgeMonths !== null
+                  ? `سن واقعی ثبت‌شده در پرونده (${profileAgeMonths} ماه) برای ارزیابی استفاده می‌شود.`
+                  : ageBand === null
+                    ? 'سن کودک ثبت نشده است؛ بازه سنی واقعی را انتخاب کنید.'
+                    : 'بازه سنی انتخاب‌شده برای این ارزیابی استفاده می‌شود.'}
               </p>
-              {flow.id === 'skin_rash' ? (
-                <button
-                  type="button"
-                  onClick={() => navigate({ name: 'skin' })}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-primary)]/30 bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]"
-                >
-                  <span>مشاهده اطلس تصویری ۵ مشکل پوستی رایج</span>
+              {profileAgeMonths !== null ? (
+                <button type="button" onClick={() => navigate({ name: 'my-child' })} className="mt-1 min-h-[44px] text-xs font-bold text-[var(--mano-primary)]">
+                  اصلاح سن در پرونده کودک
                 </button>
               ) : null}
             </div>
-          </div>
-        ) : null}
-      </section>
 
-      {/* Step 2: Child Age Band, Temperature & Red Flags */}
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="mano-band-warm space-y-4 p-5 lg:col-span-6">
-          <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
-            ۲. سن کودک و بررسی نشانه‌های خطر
-          </h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {flow.asksTemperature ? (
+                <div>
+                  <label htmlFor="triage-temp-input" className="block text-xs font-bold">
+                    دمای ثبت‌شده (°C)
+                  </label>
+                  <input
+                    id="triage-temp-input"
+                    data-testid="triage-temp-input"
+                    type="text"
+                    inputMode="decimal"
+                    value={tempText}
+                    onChange={(e) => {
+                      resetChecklist();
+                      setTempText(e.target.value);
+                    }}
+                    placeholder="مثلاً 38.3"
+                    className="mano-input mt-1.5 tabular-nums"
+                  />
+                </div>
+              ) : null}
 
-          <div>
-            <label className="block text-xs font-bold text-[var(--mano-ink)]">بازه سنی کودک</label>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {AGE_BANDS.map((b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  data-testid={`triage-age-${b.id}`}
-                  aria-pressed={ageBand === b.id}
-                  disabled={profileAgeMonths !== null || profileAgeBlocked}
-                  onClick={() => {
-                    resetChecklist();
-                    setAgeBand(b.id);
-                  }}
-                  className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
-                    ageBand === b.id
-                      ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
-                      : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
-                  }`}
-                >
-                  {b.labelFa}
-                </button>
-              ))}
-            </div>
-            <p data-testid="triage-age-status" className="mt-2 text-xs text-[var(--mano-muted)]">
-              {profileAgeMonths !== null
-                ? `سن واقعی ثبت‌شده در پرونده (${profileAgeMonths} ماه) برای ارزیابی استفاده می‌شود.`
-                : ageBand === null
-                  ? 'سن کودک ثبت نشده است؛ بازه سنی واقعی را انتخاب کنید.'
-                  : 'بازه سنی انتخاب‌شده برای این ارزیابی استفاده می‌شود.'}
-            </p>
-            {profileAgeMonths !== null ? (
-              <button type="button" onClick={() => navigate({ name: 'my-child' })} className="mt-2 min-h-[44px] text-xs font-bold text-[var(--mano-primary)]">
-                اصلاح سن در پرونده کودک
-              </button>
-            ) : null}
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {flow.asksTemperature ? (
               <div>
-                <label htmlFor="triage-temp-input" className="block text-xs font-bold">
-                  دمای ثبت‌شده (°C)
+                <label htmlFor="triage-duration-input" className="block text-xs font-bold">
+                  مدت زمان علامت (ساعت)
                 </label>
                 <input
-                  id="triage-temp-input"
-                  data-testid="triage-temp-input"
+                  id="triage-duration-input"
+                  data-testid="triage-duration-input"
                   type="text"
-                  inputMode="decimal"
-                  value={tempText}
+                  inputMode="numeric"
+                  value={durationHoursText}
                   onChange={(e) => {
                     resetChecklist();
-                    setTempText(e.target.value);
+                    setDurationHoursText(e.target.value);
                   }}
-                  placeholder="مثلاً 38.3"
+                  placeholder="مثلاً 12"
                   className="mano-input mt-1.5 tabular-nums"
                 />
               </div>
-            ) : null}
+            </div>
 
-            <div>
-              <label htmlFor="triage-duration-input" className="block text-xs font-bold">
-                مدت زمان علامت (ساعت)
-              </label>
-              <input
-                id="triage-duration-input"
-                data-testid="triage-duration-input"
-                type="text"
-                inputMode="numeric"
-                value={durationHoursText}
-                onChange={(e) => {
-                  resetChecklist();
-                  setDurationHoursText(e.target.value);
-                }}
-                placeholder="مثلاً 12"
-                className="mano-input mt-1.5 tabular-nums"
-              />
+            <div className="space-y-2 border-t border-[var(--mano-hairline)] pt-3">
+              <div className="text-xs font-bold text-[var(--mano-danger)]">
+                آیا هیچ‌یک از این نشانه‌ها وجود دارد؟ (در صورت مشاهده تیک بزنید)
+              </div>
+              <div className="mano-list-divided">
+                {flow.redFlags.map((rf) => (
+                  <label
+                    key={rf.id}
+                    className="flex cursor-pointer items-start gap-2.5 py-2.5 text-xs leading-5"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checkedFlags.has(rf.id)}
+                      onChange={() => toggleFlag(rf.id)}
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--mano-danger)]"
+                    />
+                    <div>
+                      <div className="font-bold text-[var(--mano-ink)]">{rf.labelFa}</div>
+                      <div className="text-[var(--mano-muted)]">{rf.detailFa}</div>
+                    </div>
+                  </label>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="space-y-2 pt-2 border-t border-[var(--mano-border)]">
-            <div className="text-xs font-bold text-[var(--mano-danger)]">
-              آیا هیچ‌یک از این نشانه‌ها وجود دارد؟ (در صورت مشاهده تیک بزنید)
-            </div>
-            {flow.redFlags.map((rf) => (
-              <label
-                key={rf.id}
-                className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)]/60 p-3 text-xs leading-5 dark:bg-[var(--mano-surface-soft)]"
-              >
-                <input
-                  type="checkbox"
-                  checked={checkedFlags.has(rf.id)}
-                  onChange={() => toggleFlag(rf.id)}
-                  className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--mano-danger)]"
-                />
-                <div>
-                  <div className="font-bold text-[var(--mano-ink)]">{rf.labelFa}</div>
-                  <div className="text-[var(--mano-muted)]">{rf.detailFa}</div>
-                </div>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {/* Step 3: Real-time Clinical Evaluation Outcome */}
-        <div className="space-y-4 lg:col-span-6">
-          <div data-testid="triage-outcome-panel" className="space-y-4">
+          {/* Step 3: Real-time Clinical Evaluation Outcome */}
+          <div data-testid="triage-outcome-panel" className="mano-sheet-section space-y-4">
             <SeverityAlert
               severity={
                 evaluation.outcome === 'URGENT_EMERGENCY'
@@ -412,7 +419,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
             </SeverityAlert>
 
             {evaluation.canShowSelfCare ? (
-              <section className="mano-focal-anchor p-5 space-y-3">
+              <div className="space-y-3 border-t border-[var(--mano-hairline)] pt-4">
                 <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                   موارد نیازمند مراجعه و پیگیری پزشکی
                 </h3>
@@ -423,8 +430,8 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                 </ul>
 
                 {flow.avoidActionsFa.length > 0 ? (
-                  <div className="rounded-2xl border border-[var(--mano-gold-border)]/60 bg-[var(--mano-gold-soft)] p-3 text-xs leading-6 text-[var(--mano-gold-ink)]">
-                    <div className="font-bold flex items-center gap-1.5">
+                  <div className="rounded-2xl bg-[var(--mano-gold-soft)] p-3 text-xs leading-6 text-[var(--mano-gold-ink)]">
+                    <div className="flex items-center gap-1.5 font-bold">
                       <AlertOctagon className="h-4 w-4 shrink-0" />
                       <span>موارد پرهیز:</span>
                     </div>
@@ -436,7 +443,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                   </div>
                 ) : null}
 
-                <div className="flex flex-wrap gap-2 pt-2">
+                <div className="flex flex-wrap gap-2 pt-1">
                   {flow.id === 'fever' && ageBand !== 'NEWBORN' ? (
                     <button
                       type="button"
@@ -468,7 +475,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                 </div>
 
                 {flow.relatedMedicationSlugs.length > 0 ? (
-                  <div className="border-t border-[var(--mano-border)] pt-3">
+                  <div className="border-t border-[var(--mano-hairline)] pt-3">
                     <div className="mb-2 text-xs font-bold text-[var(--mano-muted)]">
                       داروها و راهنماهای دارویی مرتبط (با عکس نمونه‌های ایران):
                     </div>
@@ -491,96 +498,114 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                     </div>
                   </div>
                 ) : null}
-              </section>
-            ) : null}
-
-            {evaluation.outcome !== 'URGENT_EMERGENCY' ? (
-              <ExpectedRecoveryCard contextHint={`${flow.id} ${flow.titleFa}`} />
-            ) : null}
-
-            {/* AI Safety Checklist Add-on (disabled during immediate emergency bypass) */}
-            {canUseAi ? (
-              <section className="mano-band-sage p-5 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
-                      چک‌لیست پایش ایمنی هوشمند
-                    </h3>
-                    <p className="text-xs text-[var(--mano-muted)]">
-                      تهیه فهرست پایش خانگی و پرسش‌های مطب با هوش مصنوعی
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      data-testid="triage-ai-checklist-btn"
-                      disabled={aiLoading}
-                      onClick={handleRequestChecklist}
-                      className="mano-btn-primary text-xs disabled:opacity-60"
-                    >
-                      {aiLoading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Sparkles className="h-4 w-4 shrink-0" />}
-                      <span>توضیح چک‌لیست ایمنی</span>
-                    </button>
-                    {aiLoading ? (
-                      <button
-                        type="button"
-                        onClick={handleCancelChecklist}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3 text-xs font-bold text-[var(--mano-danger)]"
-                      >
-                        <XCircle className="h-4 w-4 shrink-0" />
-                        <span>لغو</span>
-                      </button>
-                    ) : null}
-                  </div>
-                </div>
-
-                {aiError ? <SeverityAlert severity="caution" title="یادآوری" body={aiError} /> : null}
-                {gatewayMeta ? <GatewayMetaBanner meta={gatewayMeta} policyError={policyError} /> : null}
-
-                {aiChecklist ? (
-                  <div className="space-y-3 rounded-2xl bg-[var(--mano-surface-soft)] p-4 text-xs leading-6">
-                    <div className="font-extrabold text-[var(--mano-primary)]">
-                      {aiChecklist.checklistTitleFa}
-                    </div>
-                    <p>{aiChecklist.urgencySummaryFa}</p>
-                    <div>
-                      <div className="font-bold">نکات پایش در منزل:</div>
-                      <ul className="list-disc pr-5">
-                        {aiChecklist.homeMonitoringChecklistFa.map((item, idx) => (
-                          <li key={idx}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <div className="font-bold">پرسش‌های پیشنهادی برای پزشک:</div>
-                      <ul className="list-disc pr-5">
-                        {aiChecklist.questionsForPediatricianFa.map((item, idx) => (
-                          <li key={idx}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <p className="text-xs text-[var(--mano-muted)]">
-                      {aiChecklist.clinicalSourceCitationFa}
-                    </p>
-                  </div>
-                ) : null}
-              </section>
-            ) : null}
-
-            {canUseAi && profileAgeMonths !== null ? (
-              <VisitDraftStudioPanel
-                key={`${flow.id}:${ageBand}:${tempText}:${durationHoursText}:${selectedFlagLabels.join('|')}`}
-                defaultComplaintFa={flow.titleFa}
-                selectedSymptomsFa={selectedFlagLabels}
-              />
+              </div>
             ) : null}
           </div>
+        </section>
 
-          <SourceBadge sourceIds={flow.sourceIds} reviewStatus={flow.reviewStatus} />
-        </div>
-      </section>
+        {evaluation.outcome !== 'URGENT_EMERGENCY' ? (
+          <DisclosureSection
+            titleFa="مسیر بهبودی و علائم قابل انتظار پس از شروع درمان"
+            subtitleFa="راهنمای عمومی زمان بهبودی و نشانه‌های بازگشت به پزشک"
+            tone="default"
+          >
+            <ExpectedRecoveryCard embedded contextHint={`${flow.id} ${flow.titleFa}`} />
+          </DisclosureSection>
+        ) : null}
 
-      <PediatricOrsTrackerCard />
+        {canUseAi ? (
+          <DisclosureSection
+            titleFa="چک‌لیست پایش ایمنی هوشمند"
+            subtitleFa="تهیه فهرست پایش خانگی و پرسش‌های مطب با هوش مصنوعی (غیرتشخیصی)"
+            icon={<Sparkles className="h-4 w-4" />}
+            tone="sage"
+          >
+            <div className="space-y-3">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-testid="triage-ai-checklist-btn"
+                  disabled={aiLoading}
+                  onClick={handleRequestChecklist}
+                  className="mano-btn-primary text-xs disabled:opacity-60"
+                >
+                  {aiLoading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Sparkles className="h-4 w-4 shrink-0" />}
+                  <span>توضیح چک‌لیست ایمنی</span>
+                </button>
+                {aiLoading ? (
+                  <button
+                    type="button"
+                    onClick={handleCancelChecklist}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3 text-xs font-bold text-[var(--mano-danger)]"
+                  >
+                    <XCircle className="h-4 w-4 shrink-0" />
+                    <span>لغو</span>
+                  </button>
+                ) : null}
+              </div>
+
+              {aiError ? <SeverityAlert severity="caution" title="یادآوری" body={aiError} /> : null}
+              {gatewayMeta ? <GatewayMetaBanner meta={gatewayMeta} policyError={policyError} /> : null}
+
+              {aiChecklist ? (
+                <div className="space-y-3 border-t border-[var(--mano-hairline)] pt-3 text-xs leading-6">
+                  <div className="font-extrabold text-[var(--mano-primary)]">
+                    {aiChecklist.checklistTitleFa}
+                  </div>
+                  <p>{aiChecklist.urgencySummaryFa}</p>
+                  <div>
+                    <div className="font-bold">نکات پایش در منزل:</div>
+                    <ul className="list-disc pr-5">
+                      {aiChecklist.homeMonitoringChecklistFa.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <div className="font-bold">پرسش‌های پیشنهادی برای پزشک:</div>
+                    <ul className="list-disc pr-5">
+                      {aiChecklist.questionsForPediatricianFa.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <p className="text-xs text-[var(--mano-muted)]">
+                    {aiChecklist.clinicalSourceCitationFa}
+                  </p>
+                </div>
+              ) : null}
+            </div>
+          </DisclosureSection>
+        ) : null}
+
+        {canUseAi && profileAgeMonths !== null ? (
+          <DisclosureSection
+            titleFa="استودیو ساخت پیش‌نویس ویزیت پزشک یا داروساز"
+            subtitleFa="خلاصه‌سازی منظم علائم و سوابق برای ویزیت حضوری"
+            tone="default"
+          >
+            <VisitDraftStudioPanel
+              embedded
+              key={`${flow.id}:${ageBand}:${tempText}:${durationHoursText}:${selectedFlagLabels.join('|')}`}
+              defaultComplaintFa={flow.titleFa}
+              selectedSymptomsFa={selectedFlagLabels}
+            />
+          </DisclosureSection>
+        ) : null}
+
+        <DisclosureSection
+          titleFa="ارزیاب کم‌آبی و راهنمای محلول ORS اطفال (WHO / AAP)"
+          subtitleFa="پایش پوشک خیس، استفراغ و اسهال و هدف حجم محلول ORS"
+          badgeFa={flow.id === 'vomiting_diarrhea' ? 'پیشنهادی برای این علامت' : undefined}
+          defaultOpen={flow.id === 'vomiting_diarrhea'}
+          tone="info"
+          bodyClassName="!p-0"
+        >
+          <PediatricOrsTrackerCard embedded />
+        </DisclosureSection>
+
+        <SourceBadge embedded sourceIds={flow.sourceIds} reviewStatus={flow.reviewStatus} />
+      </div>
 
       <OfflineEmergencyModal open={emergencyOpen} onClose={() => setEmergencyOpen(false)} />
     </div>

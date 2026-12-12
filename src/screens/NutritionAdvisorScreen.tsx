@@ -125,19 +125,21 @@ export const NutritionAdvisorScreen: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6" data-testid="nutrition-screen">
+    <div className="mano-sheet" data-testid="nutrition-screen">
       <ManoPageHeader
         accentTone="olive"
         eyebrowFa="تغذیه ایمن و متناسب با سن"
         titleFa="راهنمای آموزشی تغذیه بومی کودک"
         descriptionFa="ساده‌سازی نمونه‌های آموزشی تغذیه ۶ ماه به بالا با قفل‌های ایمنی قطعی سن، آلرژی و پیشگیری از خفگی (تجویز بالینی نیست)"
+        variant="sheet"
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      <ComplementaryFoodGuide />
+      <ComplementaryFoodGuide embedded />
+
       <form
         onSubmit={handleGenerate}
-        className="mano-band-warm p-5 space-y-4"
+        className="mano-sheet-section mano-sheet-band-warm space-y-4"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
@@ -154,7 +156,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
                 setAgeMonthsText(e.target.value);
               }}
               placeholder="سن واقعی به ماه"
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm tabular-nums"
+              className="mano-input mt-1.5 tabular-nums"
             />
             {ageResolution.status === 'known' ? (
               <p className="mt-1 text-xs text-[var(--mano-muted)]">سن از پرونده کودک خوانده شده است؛ برای اصلاح آن پرونده را ویرایش کنید.</p>
@@ -170,7 +172,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
                 setWeightKg(e.target.value);
               }}
               placeholder="مثلاً 9.5"
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm tabular-nums"
+              className="mano-input mt-1.5 tabular-nums"
             />
           </div>
           <div>
@@ -183,7 +185,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
                 setAllergiesFa(e.target.value);
               }}
               placeholder="ندارد (یا نام حساسیت)"
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+              className="mano-input mt-1.5"
             />
           </div>
         </div>
@@ -197,7 +199,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
               resetRequest();
               setDietGoalFa(e.target.value);
             }}
-            className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm"
+            className="mano-input mt-1.5"
           />
         </div>
 
@@ -235,7 +237,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
               type="submit"
               data-testid="nutrition-generate-btn"
               disabled={loading}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-60"
+              className="mano-btn-primary disabled:opacity-60"
             >
               {loading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Utensils className="h-4 w-4 shrink-0" />}
               <span>{loading ? 'در حال تنظیم نمونه‌های ایمن...' : 'دریافت نمونه‌های آموزشی تغذیه'}</span>
@@ -253,7 +255,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
           </div>
         )}
 
-        <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] text-xs font-bold text-[var(--mano-primary)]">
+        <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] text-xs font-bold text-[var(--mano-primary)] hover:underline">
           بررسی و اصلاح سن در پرونده کودک
         </button>
 
@@ -262,41 +264,41 @@ export const NutritionAdvisorScreen: React.FC = () => {
       </form>
 
       {!isBlocked && ageMonths !== null && ageMonths < 12 ? (
-        <div className="flex items-center gap-2 rounded-2xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-xs font-bold text-[var(--mano-danger)]">
+        <div className="mano-sheet-section mano-sheet-band-danger flex items-center gap-2 text-xs font-bold">
           <ShieldAlert className="h-4 w-4 shrink-0" />
           <span>محدودیت زیر ۱۲ ماه: عسل، شیر گاو به عنوان نوشیدنی، نمک افزوده، انگور و آجیل کامل اکیداً ممنوع هستند.</span>
         </div>
       ) : null}
 
       {activePlan && !isBlocked ? (
-        <section className="space-y-4">
-          <div className="mano-focal-anchor p-5 space-y-2">
+        <section className="mano-list-divided">
+          <div className="mano-sheet-section mano-sheet-band-sage space-y-2">
             <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-success)]">
               {activePlan.planTitleFa}
             </h2>
             <p className="text-sm leading-6 text-[var(--mano-ink)]">{activePlan.overviewFa}</p>
-            <div className="grid grid-cols-1 gap-2 pt-2 text-xs sm:grid-cols-2">
-              <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3">
-                <span className="font-bold">تمرکز رشد: </span>
+            <div className="mano-split-grid border-t border-[var(--mano-hairline)] pt-2 text-xs">
+              <div className="py-2 lg:pe-4">
+                <span className="font-bold text-[var(--mano-primary)]">تمرکز رشد: </span>
                 {activePlan.growthNutritionFocusFa}
               </div>
-              <div className="rounded-2xl bg-[var(--mano-surface-soft)] p-3">
-                <span className="font-bold">آبرسانی: </span>
+              <div className="py-2 lg:ps-4">
+                <span className="font-bold text-[var(--mano-info)]">آبرسانی: </span>
                 {activePlan.hydrationTipFa}
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] md:grid-cols-2 md:divide-y-0">
             {activePlan.meals.map((meal, idx) => (
               <article
                 key={idx}
-                className="mano-band-sage p-5 space-y-2.5"
+                className={`mano-sheet-section space-y-2.5 ${idx % 2 === 1 ? 'md:border-s md:border-[var(--mano-hairline)]' : ''} ${idx >= 2 ? 'md:border-t md:border-[var(--mano-hairline)]' : ''}`}
               >
                 <div className="text-xs font-bold text-[var(--mano-success)]">{meal.mealTypeFa}</div>
                 <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">{meal.titleFa}</h3>
                 <p className="text-xs leading-5 text-[var(--mano-muted)]">{meal.whySuitableFa}</p>
-                <div className="rounded-xl bg-[var(--mano-surface-soft)] p-2.5 text-xs">
+                <div className="rounded-xl bg-[var(--mano-surface-soft)] px-3 py-2 text-xs">
                   <span className="font-bold">بافت و اندازه سهم: </span>
                   {meal.textureAndPortionFa}
                 </div>
@@ -324,7 +326,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
         </section>
       ) : null}
 
-      <SourceBadge sourceIds={['nelson8_growth']} />
+      <SourceBadge sourceIds={['nelson8_growth']} embedded />
     </div>
   );
 };

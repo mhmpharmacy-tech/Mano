@@ -7,6 +7,7 @@ interface SourceBadgeProps {
   sourceIds?: string[];
   reviewStatus?: ReviewStatus;
   compact?: boolean;
+  embedded?: boolean;
   className?: string;
 }
 
@@ -14,6 +15,7 @@ export const SourceBadge: React.FC<SourceBadgeProps> = ({
   sourceIds = [],
   reviewStatus = 'NEEDS_CLINICAL_REVIEW',
   compact = false,
+  embedded = false,
   className = '',
 }) => {
   const sources = sourceIds.map((id) => getSourceById(id)).filter((s): s is NonNullable<typeof s> => Boolean(s));
@@ -37,9 +39,13 @@ export const SourceBadge: React.FC<SourceBadgeProps> = ({
   return (
     <section
       aria-label="منابع علمی و وضعیت بررسی"
-      className={`rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-4 ${className}`}
+      className={`${
+        embedded
+          ? 'bg-[var(--mano-surface-soft)]/55 px-4 py-4 sm:px-6'
+          : 'rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-4'
+      } ${className}`}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--mano-border)] pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--mano-hairline)] pb-2">
         <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
           <BookOpenCheck className="h-4 w-4 shrink-0" />
           <span>منابع علمی و شفافیت بالینی</span>

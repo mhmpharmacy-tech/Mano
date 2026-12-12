@@ -4,7 +4,7 @@ import { PEDIATRIC_SUSPENSION_GUIDES, SUSPENSION_REFERENCE_LABELS } from '../dat
 import { scoreMatch } from '../domain/persianNormalizer.ts';
 import { SuspensionDiscardTrackerCard } from './SuspensionDiscardTrackerCard.tsx';
 
-export const PediatricSuspensionReferenceCard: React.FC = () => {
+export const PediatricSuspensionReferenceCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [query, setQuery] = useState('');
 
   const visible = useMemo(() => {
@@ -24,7 +24,7 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
   return (
     <section
       data-testid="pediatric-suspension-reference-card"
-      className="mano-card space-y-4 p-5"
+      className={embedded ? 'space-y-4' : 'mano-card space-y-4 p-5'}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -42,7 +42,7 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
         </div>
       </div>
 
-      <SuspensionDiscardTrackerCard />
+      <SuspensionDiscardTrackerCard embedded={embedded} />
 
       <div className="relative">
         <Search className="pointer-events-none absolute right-3.5 top-3.5 h-4 w-4 text-[var(--mano-muted)]" />
@@ -66,12 +66,16 @@ export const PediatricSuspensionReferenceCard: React.FC = () => {
         ) : null}
       </div>
 
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+      <div className={embedded ? 'mano-list-divided' : 'grid grid-cols-1 gap-3 lg:grid-cols-2'}>
         {visible.map((item) => (
           <article
             key={item.id}
             data-testid={`suspension-guide-${item.id}`}
-            className="flex flex-col justify-between space-y-3 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/65 p-4 dark:bg-[var(--mano-surface-soft)]/50"
+            className={
+              embedded
+                ? 'flex flex-col justify-between space-y-3 py-4 first:pt-1 last:pb-0'
+                : 'flex flex-col justify-between space-y-3 rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)]/65 p-4 dark:bg-[var(--mano-surface-soft)]/50'
+            }
           >
             <div className="space-y-2.5">
               <div className="flex items-start justify-between gap-2">

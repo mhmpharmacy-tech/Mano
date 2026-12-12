@@ -143,19 +143,20 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
   };
 
   return (
-    <div className="space-y-6" data-testid="faq-screen">
+    <div className="mano-sheet" data-testid="faq-screen">
       <ManoPageHeader
         eyebrowFa="دانشنامه بالینی مرور‌شده"
         titleFa="پرسش‌های متداول مراقبت از کودک و پاسخ مستند"
         descriptionFa={`${toPersianDigits(ALL_FAQS.length)} پرسش و پاسخ بالینی مرور‌شده بر پایه منابع معتبر اطفال`}
         accentTone="gold"
+        variant="sheet"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {/* Grounded Documented AI Q&A Card */}
-      <section className="mano-band-sage overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-border)]/70 px-5 py-4">
+      {/* Grounded Documented AI Q&A Band */}
+      <section className="mano-sheet-section mano-sheet-band-sage space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-hairline)] pb-3.5">
           <div className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary)] text-[var(--mano-on-primary)]">
               <Sparkles className="h-5 w-5 shrink-0" />
@@ -174,7 +175,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
           </span>
         </div>
 
-        <form onSubmit={handleDocumentedQaSubmit} className="space-y-3 p-5">
+        <form onSubmit={handleDocumentedQaSubmit} className="space-y-3">
           <label htmlFor="documented-qa-input" className="block text-xs font-bold text-[var(--mano-ink)]">
             پرسش خود را بنویسید (مثال: برای تب ۳۹ درجه چه زمانی باید به پزشک مراجعه کرد؟)
           </label>
@@ -185,12 +186,12 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
               value={aiQuestion}
               onChange={(e) => setAiQuestion(e.target.value)}
               placeholder="سوال درباره تب، قطره آهن، واکسن، یبوست یا سرفه..."
-              className="min-h-[44px] flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3.5 text-sm text-[var(--mano-ink)] placeholder:text-[var(--mano-muted)]/70 focus:border-[var(--mano-primary)] focus:outline-none"
+              className="mano-input flex-1"
             />
             <button
               type="submit"
               disabled={aiLoading || !aiQuestion.trim()}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)] disabled:opacity-50"
+              className="mano-btn-primary disabled:opacity-50"
             >
               {aiLoading ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Sparkles className="h-4 w-4 shrink-0" />}
               <span>{aiLoading ? 'در حال جست‌وجو و تنظیم...' : 'دریافت پاسخ مستند'}</span>
@@ -226,7 +227,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
           {gatewayMeta ? <GatewayMetaBanner meta={gatewayMeta} policyError={policyError} /> : null}
 
           {aiResult ? (
-            <div className="space-y-3 rounded-2xl border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-4">
+            <div className="space-y-3 rounded-xl bg-[var(--mano-success-soft)] p-4">
               <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-success)]">خلاصه پاسخ مستند</h3>
               <p className="text-sm leading-6 text-[var(--mano-ink)]">{aiResult.directAnswerFa}</p>
 
@@ -267,10 +268,10 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
       </section>
 
       {/* Search & Filters */}
-      <section className="mano-editorial-open space-y-3 py-1">
+      <section className="mano-sheet-section space-y-3">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <div className="relative md:col-span-2">
-            <Search className="pointer-events-none absolute right-3 top-3 h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
+            <Search className="pointer-events-none absolute right-3 top-3.5 h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
             <input
               type="search"
               value={query}
@@ -293,7 +294,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
             value={selectedAgeBand}
             onChange={(e) => setSelectedAgeBand(e.target.value as AgeBandId | 'ALL')}
             aria-label="فیلتر رده سنی"
-            className="min-h-[44px] rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-ink)]"
+            className="mano-input text-xs font-bold"
           >
             <option value="ALL">همه رده‌های سنی</option>
             {AGE_BANDS.map((band) => (
@@ -320,11 +321,8 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
             </button>
           ))}
         </div>
-      </section>
 
-      {/* Accordion FAQ List */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between text-xs text-[var(--mano-muted)]">
+        <div className="flex items-center justify-between border-t border-[var(--mano-hairline)] pt-2.5 text-xs text-[var(--mano-muted)]">
           <span>نتایج یافت‌شده: {toPersianDigits(filteredFaqs.length)} پرسش</span>
           <button
             type="button"
@@ -335,9 +333,12 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
             <span>طرح پرسش در بخش داروساز</span>
           </button>
         </div>
+      </section>
 
+      {/* Connected Hairline Accordion FAQ List */}
+      <section>
         {filteredFaqs.length === 0 ? (
-          <div className="mano-card space-y-3 p-8 text-center">
+          <div className="mano-sheet-section space-y-3 py-8 text-center">
             <p className="text-sm font-bold text-[var(--mano-ink)]">
               موردی با فیلترهای انتخابی پیدا نشد.
             </p>
@@ -357,81 +358,83 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
             </button>
           </div>
         ) : (
-          filteredFaqs.map((faq) => {
-            const isOpen = expandedId === faq.id;
-            return (
-              <article
-                key={faq.id}
-                className={`${isOpen ? 'mano-focal-anchor' : 'rounded-[20px] bg-[var(--mano-surface-soft)]/70 border border-[var(--mano-border)]/45'} overflow-hidden transition-colors`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setExpandedId(isOpen ? null : faq.id)}
-                  className="flex min-h-[60px] w-full items-center justify-between gap-3 px-5 py-4 text-right transition-colors hover:bg-[var(--mano-surface-soft)]/70"
+          <div className="mano-list-divided">
+            {filteredFaqs.map((faq) => {
+              const isOpen = expandedId === faq.id;
+              return (
+                <article
+                  key={faq.id}
+                  className={isOpen ? 'bg-[var(--mano-band-sage)]/45 transition-colors' : 'transition-colors'}
                 >
-                  <div className="flex items-start gap-3">
-                    <span
-                      className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                        faq.isHighRisk
-                          ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
-                          : 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold)]'
-                      }`}
-                    >
-                      <HelpCircle className="h-4 w-4 shrink-0" />
-                    </span>
-                    <div>
-                      <div className="text-xs font-semibold text-[var(--mano-muted)]">
-                        {faq.categoryFa} · {faq.ageRelevanceFa}
-                      </div>
-                      <h3 className="font-display-fa mt-0.5 text-sm font-extrabold leading-6 text-[var(--mano-ink)]">
-                        {faq.questionFa}
-                      </h3>
-                    </div>
-                  </div>
-                  {isOpen ? (
-                    <ChevronUp className="h-5 w-5 shrink-0 text-[var(--mano-muted)]" />
-                  ) : (
-                    <ChevronDown className="h-5 w-5 shrink-0 text-[var(--mano-muted)]" />
-                  )}
-                </button>
-
-                {isOpen ? (
-                  <div className="space-y-4 border-t border-[var(--mano-border)] px-5 py-4">
-                    <p className="text-sm font-semibold leading-6 text-[var(--mano-primary)]">
-                      {faq.shortAnswerFa}
-                    </p>
-                    <p className="text-xs leading-6 text-[var(--mano-ink)]">
-                      {faq.clinicalDetailFa}
-                    </p>
-
-                    {faq.whatToDoFa.length > 0 ? (
-                      <div className="rounded-2xl border border-[var(--mano-primary-border)]/60 bg-[var(--mano-surface-soft)] p-3.5 dark:border-[var(--mano-border)]">
-                        <div className="text-xs font-extrabold text-[var(--mano-primary)]">
-                          اقدامات عملی ایمن:
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setExpandedId(isOpen ? null : faq.id)}
+                    className="mano-subrow flex min-h-[60px] w-full items-center justify-between gap-3 rounded-none px-4 py-4 text-right sm:px-6"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span
+                        className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
+                          faq.isHighRisk
+                            ? 'bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
+                            : 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold)]'
+                        }`}
+                      >
+                        <HelpCircle className="h-4 w-4 shrink-0" />
+                      </span>
+                      <div>
+                        <div className="text-xs font-semibold text-[var(--mano-muted)]">
+                          {faq.categoryFa} · {faq.ageRelevanceFa}
                         </div>
-                        <ul className="mt-1.5 list-disc space-y-1 pr-5 text-xs leading-6">
-                          {faq.whatToDoFa.map((item, idx) => (
-                            <li key={idx}>{item}</li>
-                          ))}
-                        </ul>
+                        <h3 className="font-display-fa mt-0.5 text-sm font-extrabold leading-6 text-[var(--mano-ink)]">
+                          {faq.questionFa}
+                        </h3>
                       </div>
-                    ) : null}
+                    </div>
+                    {isOpen ? (
+                      <ChevronUp className="h-5 w-5 shrink-0 text-[var(--mano-muted)]" />
+                    ) : (
+                      <ChevronDown className="h-5 w-5 shrink-0 text-[var(--mano-muted)]" />
+                    )}
+                  </button>
 
-                    {faq.whenToSeeDoctorFa.length > 0 ? (
-                      <SeverityAlert
-                        severity={faq.isHighRisk ? 'danger' : 'caution'}
-                        title="چه زمانی مراجعه حضوری به پزشک یا اورژانس ضروری است؟"
-                        bullets={faq.whenToSeeDoctorFa}
-                      />
-                    ) : null}
+                  {isOpen ? (
+                    <div className="space-y-4 border-t border-[var(--mano-hairline)] px-4 py-4 sm:px-6">
+                      <p className="text-sm font-semibold leading-6 text-[var(--mano-primary)]">
+                        {faq.shortAnswerFa}
+                      </p>
+                      <p className="text-xs leading-6 text-[var(--mano-ink)]">
+                        {faq.clinicalDetailFa}
+                      </p>
 
-                    <SourceBadge sourceIds={faq.sourceIds} reviewStatus="VERIFIED" compact />
-                  </div>
-                ) : null}
-              </article>
-            );
-          })
+                      {faq.whatToDoFa.length > 0 ? (
+                        <div className="border-s-2 border-[var(--mano-primary)] ps-3.5">
+                          <div className="text-xs font-extrabold text-[var(--mano-primary)]">
+                            اقدامات عملی ایمن:
+                          </div>
+                          <ul className="mt-1.5 list-disc space-y-1 pr-5 text-xs leading-6">
+                            {faq.whatToDoFa.map((item, idx) => (
+                              <li key={idx}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
+
+                      {faq.whenToSeeDoctorFa.length > 0 ? (
+                        <SeverityAlert
+                          severity={faq.isHighRisk ? 'danger' : 'caution'}
+                          title="چه زمانی مراجعه حضوری به پزشک یا اورژانس ضروری است؟"
+                          bullets={faq.whenToSeeDoctorFa}
+                        />
+                      ) : null}
+
+                      <SourceBadge sourceIds={faq.sourceIds} reviewStatus="VERIFIED" compact />
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
+          </div>
         )}
       </section>
     </div>

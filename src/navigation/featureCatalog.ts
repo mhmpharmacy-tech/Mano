@@ -134,8 +134,8 @@ export const FEATURES: FeatureCatalog = {
     availability: 'local',
   },
   'ask-pharmacist': {
-    labelFa: 'یادداشت پرسش دارویی',
-    descriptionFa: 'ذخیره پیش‌نویس در این دستگاه؛ برای داروساز ارسال نمی‌شود',
+    labelFa: 'مشاوره با دکتر داروساز',
+    descriptionFa: 'آماده‌سازی یادداشت دارویی برای مشاوره با دکتر داروساز؛ آنلاین ارسال نمی‌شود',
     route: { name: 'ask-pharmacist' },
     iconKey: 'NotebookPen',
     group: 'learn',

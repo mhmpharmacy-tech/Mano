@@ -15,6 +15,7 @@ import { DEFAULT_PRINT_DISCLAIMER_FA, openSafePrintableClinicalSheet } from '../
 import { currentTimeFa } from '../domain/treatmentPlan.ts';
 import { SeverityAlert } from './SeverityAlert.tsx';
 import { ExpectedRecoveryCard } from './ExpectedRecoveryCard.tsx';
+import { DisclosureSection } from './DisclosureSection.tsx';
 
 export interface CareFollowUpDraftPayload {
   symptomTrend: SymptomTrendId;
@@ -32,6 +33,7 @@ interface CareFollowUpCardProps {
   onAskPharmacist: () => void;
   onSaveFollowUp?: (draft: CareFollowUpDraftPayload) => void;
   onSendToPharmacistQueue?: (draft: CareFollowUpDraftPayload) => void;
+  embedded?: boolean;
 }
 
 export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
@@ -40,6 +42,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
   onAskPharmacist,
   onSaveFollowUp,
   onSendToPharmacistQueue,
+  embedded = false,
 }) => {
   const [symptomTrend, setSymptomTrend] = useState<SymptomTrendId>('IMPROVING');
   const [adherence, setAdherence] = useState<MedicationAdherenceId>('TAKEN_AS_DIRECTED');
@@ -126,7 +129,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
   return (
     <section
       data-testid="care-followup-panel"
-      className="no-print mano-card space-y-4 p-5"
+      className={embedded ? 'no-print space-y-4' : 'no-print mano-card space-y-4 p-5'}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -252,7 +255,18 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
         bullets={evaluation.nextStepsFa as string[]}
       />
 
-      <ExpectedRecoveryCard contextHint={context.activeCareCardTitleFa} />
+      {embedded ? (
+        <DisclosureSection
+          titleFa="مسیر بهبودی و علائم قابل انتظار"
+          subtitleFa="نشانه‌های معمول پس از شروع مراقبت و زمان مراجعه مجدد"
+          tone="sage"
+          className="border-t border-b border-[var(--mano-hairline)] -mx-4 sm:-mx-6"
+        >
+          <ExpectedRecoveryCard embedded contextHint={context.activeCareCardTitleFa} />
+        </DisclosureSection>
+      ) : (
+        <ExpectedRecoveryCard contextHint={context.activeCareCardTitleFa} />
+      )}
 
       <div className="space-y-3">
         <pre

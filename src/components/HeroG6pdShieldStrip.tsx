@@ -11,6 +11,7 @@ interface HeroG6pdShieldStripProps {
   onToggleShield: (next: boolean) => void;
   onOpenQuickCheck: () => void;
   onOpenHouseholdAudit?: () => void;
+  embedded?: boolean;
 }
 
 function readinessBadgeClasses(summary: HomeReadinessSummary): string {
@@ -34,6 +35,7 @@ export const HeroG6pdShieldStrip: React.FC<HeroG6pdShieldStripProps> = ({
   onToggleShield,
   onOpenQuickCheck,
   onOpenHouseholdAudit,
+  embedded = false,
 }) => {
   const hasHouseholdDanger = homeReadinessSummary?.status === 'ACTION_REQUIRED';
 
@@ -42,10 +44,16 @@ export const HeroG6pdShieldStrip: React.FC<HeroG6pdShieldStripProps> = ({
     return (
       <div
         data-testid="hero-g6pd-active-banner"
-        className={`space-y-2.5 rounded-[18px] border-2 p-3.5 transition-all ${
-          hasFlags
-            ? 'border-[var(--mano-danger)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
-            : 'border-[var(--mano-plum)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum-ink)] dark:text-[var(--mano-plum)]'
+        className={`space-y-2.5 transition-all ${
+          embedded
+            ? hasFlags
+              ? 'mano-sheet-section mano-sheet-band-danger'
+              : 'mano-sheet-section mano-sheet-band-lavender text-[var(--mano-plum-ink)] dark:text-[var(--mano-plum)]'
+            : `rounded-[18px] border-2 p-3.5 ${
+                hasFlags
+                  ? 'border-[var(--mano-danger)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
+                  : 'border-[var(--mano-plum)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum-ink)] dark:text-[var(--mano-plum)]'
+              }`
         }`}
       >
         <div className="flex items-start justify-between gap-2.5">
@@ -156,12 +164,20 @@ export const HeroG6pdShieldStrip: React.FC<HeroG6pdShieldStripProps> = ({
   return (
     <div
       data-testid="hero-g6pd-compact-pill"
-      className={`space-y-2 rounded-[16px] border px-3 py-2.5 backdrop-blur-sm transition-all ${
-        hasHouseholdDanger
-          ? 'border-[var(--mano-danger)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
-          : profileHintDetected
-            ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)]'
-            : 'border-[var(--mano-primary-border)]/70 bg-[var(--mano-surface)]/80 text-[var(--mano-family-hero-ink)] dark:border-white/20 dark:bg-white/10'
+      className={`space-y-2 transition-all ${
+        embedded
+          ? hasHouseholdDanger
+            ? 'mano-sheet-section mano-sheet-band-danger'
+            : profileHintDetected
+              ? 'mano-sheet-section mano-sheet-band-warm text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+              : 'mano-sheet-section mano-sheet-band-lavender text-[var(--mano-ink)]'
+          : `rounded-[16px] border px-3 py-2.5 backdrop-blur-sm ${
+              hasHouseholdDanger
+                ? 'border-[var(--mano-danger)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]'
+                : profileHintDetected
+                  ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)]'
+                  : 'border-[var(--mano-primary-border)]/70 bg-[var(--mano-surface)]/80 text-[var(--mano-family-hero-ink)] dark:border-white/20 dark:bg-white/10'
+            }`
       }`}
     >
       <div className="flex items-center justify-between gap-2">

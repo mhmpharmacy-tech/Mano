@@ -19,11 +19,13 @@ import {
 
 interface PharmacyClinicSummaryCardProps {
   compact?: boolean;
+  embedded?: boolean;
   testId?: string;
 }
 
 export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps> = ({
   compact = false,
+  embedded = false,
   testId = 'pharmacy-clinic-summary-card',
 }) => {
   const {
@@ -132,8 +134,12 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
   return (
     <section
       data-testid={testId}
-      className={`rounded-[18px] border border-[var(--mano-info-border)]/85 bg-[var(--mano-surface-soft)]/70 dark:bg-[var(--mano-info-soft)]/55 ${
-        compact ? 'mano-compact-summary space-y-2.5 p-3.5' : 'space-y-3 p-4 sm:p-5'
+      className={`${
+        embedded
+          ? 'bg-transparent'
+          : 'rounded-[18px] border border-[var(--mano-info-border)]/85 bg-[var(--mano-surface-soft)]/70 dark:bg-[var(--mano-info-soft)]/55'
+      } ${
+        compact ? 'mano-compact-summary space-y-2.5 p-3.5' : embedded ? 'space-y-3' : 'space-y-3 p-4 sm:p-5'
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2.5">
@@ -306,20 +312,20 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </div>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        <div className="rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 px-3 py-2">
+      <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] border-t border-b border-[var(--mano-hairline)] sm:grid-cols-3 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
+        <div className="py-2.5 sm:px-3">
           <div className="text-xs text-[var(--mano-muted)]">کودک و سن</div>
           <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-ink)]">
             {summary.childAliasFa} · {summary.ageLabelFa}
           </div>
         </div>
-        <div className="rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 px-3 py-2">
+        <div className="py-2.5 sm:px-3">
           <div className="text-xs text-[var(--mano-muted)]">وزن ثبت‌شده</div>
           <div className="mt-0.5 text-xs font-extrabold text-[var(--mano-primary)]">
             {summary.weightLabelFa}
           </div>
         </div>
-        <div className="rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 px-3 py-2">
+        <div className="py-2.5 sm:px-3">
           <div className="text-xs text-[var(--mano-muted)]">حساسیت دارویی</div>
           <div className="mt-0.5 text-xs font-bold text-[var(--mano-ink)]">
             {summary.allergiesFa}
@@ -327,7 +333,7 @@ export const PharmacyClinicSummaryCard: React.FC<PharmacyClinicSummaryCardProps>
         </div>
       </div>
 
-      <div className="space-y-1.5 rounded-[12px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/95 p-3 text-xs leading-6">
+      <div className="space-y-1.5 pt-1 text-xs leading-6">
         <div>
           <strong className="font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">سابقه بیماری‌های قبلی: </strong>
           <span className="text-[var(--mano-ink)]">{summary.pastMedicalHistoryFa || 'ثبت‌نشده'}</span>

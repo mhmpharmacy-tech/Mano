@@ -9,6 +9,7 @@ import {
 interface SupplementTimingSummaryCardProps {
   selectedTopicId: SupplementTopicId;
   onSelectTopic: (topicId: SupplementTopicId) => void;
+  embedded?: boolean;
 }
 
 function TimingSlotIcon({ iconKey }: { iconKey: SupplementTimingScheduleSlot['iconKey'] }) {
@@ -43,11 +44,16 @@ function TimingSlotIcon({ iconKey }: { iconKey: SupplementTimingScheduleSlot['ic
 export const SupplementTimingSummaryCard: React.FC<SupplementTimingSummaryCardProps> = ({
   selectedTopicId,
   onSelectTopic,
+  embedded = false,
 }) => {
   return (
     <section
       data-testid="supplement-daily-timing-card"
-      className="space-y-3 rounded-[18px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/55 p-4 dark:bg-[var(--mano-surface)]"
+      className={
+        embedded
+          ? 'space-y-3'
+          : 'space-y-3 rounded-[18px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/55 p-4 dark:bg-[var(--mano-surface)]'
+      }
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">

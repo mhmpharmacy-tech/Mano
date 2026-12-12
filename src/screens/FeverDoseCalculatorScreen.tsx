@@ -134,8 +134,9 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   };
 
   return (
-    <div className="space-y-6" data-testid="fever-dose-screen">
+    <div className="mano-sheet" data-testid="fever-dose-screen">
       <ManoPageHeader
+        variant="sheet"
         accentTone="emerald"
         eyebrowFa="سرنگ دوز وزن/سن · کنترل برچسب"
         titleFa="نمایش آموزشی حجم داروی مایع کودک"
@@ -143,12 +144,12 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      {/* Step 1: Select Formulation — Open Editorial Canvas */}
-      <section className="mano-editorial-open space-y-3">
+      {/* Step 1: Select Formulation */}
+      <section className="mano-sheet-section space-y-3">
         <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
           ۱. نوع و غلظت دقیق دارو روی بطری را انتخاب کنید
         </h2>
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {LIQUID_FORMULATION_LIST.map((item) => {
             const active = item.id === formulation.id;
             return (
@@ -161,10 +162,10 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
                   setConfirmedInputKey(null);
                   clearAdministration();
                 }}
-                className={`rounded-[18px] p-3.5 text-right transition-colors ${
+                className={`min-h-[56px] rounded-[16px] p-3.5 text-right transition-colors ${
                   active
                     ? 'bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
-                    : 'bg-[var(--mano-surface)]/80 hover:bg-[var(--mano-primary-soft)]/50'
+                    : 'bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/45'
                 }`}
               >
                 <div className="text-sm font-bold text-[var(--mano-ink)]">{item.shortLabelFa}</div>
@@ -177,14 +178,17 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </div>
       </section>
 
-      {/* Step 2: Age & Weight Inputs — Soft Sage Organic Band */}
+      {/* Step 2: Age & Weight Inputs */}
       {profileAgeBlocked ? (
-        <SeverityAlert severity="caution" title="سن پرونده نیاز به اصلاح دارد" body={profileAge.messageFa ?? ''} testId="age-profile-conflict">
-          <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] font-bold underline">اصلاح سن در پرونده کودک</button>
-        </SeverityAlert>
+        <div className="mano-sheet-section mano-sheet-band-warm">
+          <SeverityAlert severity="caution" title="سن پرونده نیاز به اصلاح دارد" body={profileAge.messageFa ?? ''} testId="age-profile-conflict">
+            <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] font-bold underline">اصلاح سن در پرونده کودک</button>
+          </SeverityAlert>
+        </div>
       ) : null}
-      <section className="mano-band-sage grid grid-cols-1 gap-6 md:grid-cols-2 md:divide-x md:divide-x-reverse md:divide-[var(--mano-hairline)]">
-        <div className="space-y-3 md:pl-6">
+
+      <section className="mano-sheet-band-sage mano-split-grid">
+        <div className="mano-sheet-section space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">۲. سن دقیق کودک (به ماه)</h2>
             <span data-testid="dose-age-display" className="tabular-nums text-sm font-extrabold text-[var(--mano-primary)]">
@@ -236,7 +240,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
           {profileAge.status === 'known' ? <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] text-xs font-bold underline">اصلاح سن در پرونده کودک</button> : null}
         </div>
 
-        <div className="space-y-3 md:pr-6">
+        <div className="mano-sheet-section space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">۳. وزن واقعی کودک (کیلوگرم)</h2>
             <span data-testid="dose-weight-display" className="tabular-nums text-sm font-extrabold text-[var(--mano-primary)]">
@@ -289,14 +293,16 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
 
       {/* Step 3: Age Lock or Mandatory Label Confirmation */}
       {result.isBlocked ? (
-        <SeverityAlert
-          severity={result.alertSeverity}
-          title={result.alertTitleFa}
-          body={result.alertBodyFa}
-          testId="dose-blocked-alert"
-        />
+        <div className="mano-sheet-section">
+          <SeverityAlert
+            severity={result.alertSeverity}
+            title={result.alertTitleFa}
+            body={result.alertBodyFa}
+            testId="dose-blocked-alert"
+          />
+        </div>
       ) : (
-        <section className="rounded-[18px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-5">
+        <section className="mano-sheet-section bg-[var(--mano-gold-soft)]">
           <label className="flex cursor-pointer items-start gap-3 text-sm font-bold text-[var(--mano-gold-ink)]">
             <input
               type="checkbox"
@@ -320,12 +326,13 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         formulation={formulation}
         result={result}
         showExactValues={canRevealDose}
+        embedded
       />
 
       {canRevealDose ? (
         <section
           data-testid="dose-calculated-result"
-          className="mano-focal-anchor border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] p-5 space-y-4"
+          className="mano-sheet-section bg-[var(--mano-success-soft)]/55 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -367,23 +374,25 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
             </div>
           </div>
 
-          <div className="space-y-3 border-t border-[var(--mano-border)] pt-4">
+          <div className="space-y-3 border-t border-[var(--mano-hairline)] pt-4">
             <h3 className="text-sm font-bold">ثبت مصرف انجام‌شده (مستقل از محاسبه آموزشی)</h3>
             <p className="text-xs leading-5">فقط مقدار واقعاً داده‌شده و زمان واقعی مصرف را وارد کنید؛ حتی اگر با مقدار محاسبه‌شده متفاوت باشد. ثبت مصرف به معنی تأیید ایمنی آن نیست.</p>
-            <label className="block space-y-1 text-xs font-bold">
-              <span>حجم واقعی مصرف‌شده (mL)</span>
-              <input data-testid="dose-actual-volume" type="text" inputMode="decimal" dir="ltr" value={actualVolume}
-                onChange={(e) => { setEntryNowMs(Date.now()); setActualVolume(e.target.value); setAdministeredConfirmed(false); }}
-                className="mano-input w-full min-w-0" placeholder="مقدار واقعی به میلی‌لیتر" />
-            </label>
-            <label className="block space-y-1 text-xs font-bold">
-              <span>تاریخ و ساعت واقعی مصرف (زمان محلی)</span>
-              <input data-testid="dose-actual-time" type="datetime-local" dir="ltr" value={actualTime}
-                max={formatTimelineDateTimeInput(entryNowMs)}
-                onFocus={() => setEntryNowMs(Date.now())}
-                onChange={(e) => { setEntryNowMs(Date.now()); setActualTime(e.target.value); setAdministeredConfirmed(false); }}
-                className="mano-input w-full min-w-0" />
-            </label>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block space-y-1 text-xs font-bold">
+                <span>حجم واقعی مصرف‌شده (mL)</span>
+                <input data-testid="dose-actual-volume" type="text" inputMode="decimal" dir="ltr" value={actualVolume}
+                  onChange={(e) => { setEntryNowMs(Date.now()); setActualVolume(e.target.value); setAdministeredConfirmed(false); }}
+                  className="mano-input w-full min-w-0" placeholder="مقدار واقعی به میلی‌لیتر" />
+              </label>
+              <label className="block space-y-1 text-xs font-bold">
+                <span>تاریخ و ساعت واقعی مصرف (زمان محلی)</span>
+                <input data-testid="dose-actual-time" type="datetime-local" dir="ltr" value={actualTime}
+                  max={formatTimelineDateTimeInput(entryNowMs)}
+                  onFocus={() => setEntryNowMs(Date.now())}
+                  onChange={(e) => { setEntryNowMs(Date.now()); setActualTime(e.target.value); setAdministeredConfirmed(false); }}
+                  className="mano-input w-full min-w-0" />
+              </label>
+            </div>
             <label className="flex items-start gap-2 text-xs font-bold leading-6">
               <input type="checkbox" data-testid="dose-administered-confirm" checked={administeredConfirmed} disabled={!actualAdministration}
                 onChange={(e) => setAdministeredConfirmed(e.target.checked)} className="mt-1 h-5 w-5 accent-[var(--mano-primary)]" />
@@ -398,9 +407,9 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </section>
       ) : null}
 
-      <FeverDoseTimelineCard />
+      <FeverDoseTimelineCard embedded />
 
-      <SourceBadge sourceIds={['aap_med_safety', 'aap_fever', 'applied12_medication']} />
+      <SourceBadge embedded sourceIds={['aap_med_safety', 'aap_fever', 'applied12_medication']} />
     </div>
   );
 };

@@ -7,6 +7,7 @@ import type { AppRoute } from '../navigation/routes.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
 function resolveNextStepRoute(routeKey?: string): AppRoute | null {
   if (!routeKey) return null;
@@ -40,15 +41,17 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
 
   if (!article) {
     return (
-      <div className="space-y-4">
-        <SeverityAlert severity="caution" title="مقاله یافت نشد" body="لطفاً از فهرست کتابخانه مطلب دیگری را باز کنید." />
-        <button
-          type="button"
-          onClick={() => navigate({ name: 'topics' })}
-          className="min-h-[44px] rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
-        >
-          بازگشت به کتابخانه
-        </button>
+      <div className="mano-sheet" data-testid="topic-detail-screen">
+        <div className="mano-sheet-section space-y-4">
+          <SeverityAlert severity="caution" title="مقاله یافت نشد" body="لطفاً از فهرست کتابخانه مطلب دیگری را باز کنید." />
+          <button
+            type="button"
+            onClick={() => navigate({ name: 'topics' })}
+            className="mano-btn-primary"
+          >
+            بازگشت به کتابخانه
+          </button>
+        </div>
       </div>
     );
   }
@@ -60,13 +63,13 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
     .filter((rel): rel is Article => Boolean(rel));
 
   return (
-    <article className="space-y-6" data-testid="topic-detail-screen">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-gold-border)]/80 bg-gradient-to-l from-[var(--mano-gold-soft)] via-[var(--mano-bg)] to-[var(--mano-surface)] p-4 dark:border-[var(--mano-gold-border)]/80 dark:from-[var(--mano-gold-soft)]/70 dark:via-[var(--mano-surface)] dark:to-[var(--mano-surface)]">
-        <div>
+    <article className="mano-sheet" data-testid="topic-detail-screen">
+      <header className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 flex-1">
           <div className="text-xs font-semibold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
             {article.categoryFa} · {article.ageRelevanceFa} · {toPersianDigits(article.readingTimeMin)} دقیقه
           </div>
-          <h1 className="font-display-fa mt-1 text-xl font-extrabold text-[var(--mano-ink)]">
+          <h1 className="font-display-fa mt-1 text-lg font-extrabold text-[var(--mano-ink)] sm:text-xl">
             {article.titleFa}
           </h1>
         </div>
@@ -74,7 +77,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
           <button
             type="button"
             onClick={() => toggleBookmark(article.slug)}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-xs font-bold transition-colors ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-colors ${
               bookmarked
                 ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
                 : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]'
@@ -86,89 +89,100 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
           <button
             type="button"
             onClick={() => navigate({ name: 'topics' })}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
+            className="mano-btn-outline rounded-full text-xs"
           >
             <ArrowRight className="h-4 w-4 shrink-0" />
             <span>مقالات</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      <SeverityAlert
-        severity="success"
-        title="نکات کلیدی مقاله در یک نگاه"
-        bullets={article.keyTakeawaysFa}
-      />
-
-      <div className="mano-editorial-open divide-y divide-[var(--mano-border)]/70">
-        {article.sections.map((sec, idx) => (
-          <section
-            key={idx}
-            className="space-y-2.5 py-5 first:pt-1 last:pb-1"
-          >
-            <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-primary)]">
-              {sec.headingFa}
-            </h2>
-            <p className="text-sm leading-7 text-[var(--mano-ink)]">{sec.bodyFa}</p>
-            {sec.bulletsFa && sec.bulletsFa.length > 0 ? (
-              <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[var(--mano-ink)]">
-                {sec.bulletsFa.map((b, bIdx) => (
-                  <li key={bIdx}>{b}</li>
-                ))}
-              </ul>
-            ) : null}
-            {sec.warningBoxFa ? (
-              <SeverityAlert severity="caution" title="هشدار ایمنی" body={sec.warningBoxFa} />
-            ) : null}
-          </section>
-        ))}
-      </div>
-
-      {article.caregiverMistakesFa.length > 0 ? (
+      <div className="mano-sheet-section">
         <SeverityAlert
-          severity="caution"
-          title="اشتباهات رایج که باید از آن‌ها پرهیز کرد"
-          bullets={article.caregiverMistakesFa}
+          severity="success"
+          title="نکات کلیدی مقاله در یک نگاه"
+          bullets={article.keyTakeawaysFa}
         />
-      ) : null}
+      </div>
 
-      <SeverityAlert
-        severity="danger"
-        title="پرچم‌های قرمز نیازمند ویزیت فوری پزشک"
-        bullets={article.redFlagsBoxFa}
-      />
+      <div className="mano-sheet-section">
+        <div className="mano-editorial-open !border-t-0 !py-0 divide-y divide-[var(--mano-hairline)]">
+          {article.sections.map((sec, idx) => (
+            <section
+              key={idx}
+              className="space-y-2.5 py-5 first:pt-1 last:pb-1"
+            >
+              <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-primary)]">
+                {sec.headingFa}
+              </h2>
+              <p className="text-sm leading-7 text-[var(--mano-ink)]">{sec.bodyFa}</p>
+              {sec.bulletsFa && sec.bulletsFa.length > 0 ? (
+                <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[var(--mano-ink)]">
+                  {sec.bulletsFa.map((b, bIdx) => (
+                    <li key={bIdx}>{b}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {sec.warningBoxFa ? (
+                <SeverityAlert severity="caution" title="هشدار ایمنی" body={sec.warningBoxFa} />
+              ) : null}
+            </section>
+          ))}
+        </div>
+      </div>
 
-      <SourceBadge sourceIds={article.sourceIds} reviewStatus={article.reviewStatus} />
+      <div className="mano-sheet-section space-y-4">
+        {article.caregiverMistakesFa.length > 0 ? (
+          <SeverityAlert
+            severity="caution"
+            title="اشتباهات رایج که باید از آن‌ها پرهیز کرد"
+            bullets={article.caregiverMistakesFa}
+          />
+        ) : null}
+
+        <SeverityAlert
+          severity="danger"
+          title="پرچم‌های قرمز نیازمند ویزیت فوری پزشک"
+          bullets={article.redFlagsBoxFa}
+        />
+      </div>
+
+      <SourceBadge sourceIds={article.sourceIds} reviewStatus={article.reviewStatus} embedded />
 
       {nextStepRoute && article.nextStepCtaLabelFa ? (
-        <button
-          type="button"
-          onClick={() => navigate(nextStepRoute)}
-          data-testid="topic-detail-next-cta"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[14px] bg-[var(--mano-primary)] px-5 text-sm font-extrabold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
-        >
-          <span>{article.nextStepCtaLabelFa}</span>
-          <ArrowLeft className="h-4 w-4 shrink-0" />
-        </button>
+        <div className="mano-sheet-section">
+          <button
+            type="button"
+            onClick={() => navigate(nextStepRoute)}
+            data-testid="topic-detail-next-cta"
+            className="mano-btn-primary min-h-[48px] w-full text-sm font-extrabold"
+          >
+            <span>{article.nextStepCtaLabelFa}</span>
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+          </button>
+        </div>
       ) : null}
 
       {relatedArticles.length > 0 ? (
-        <section
-          aria-labelledby="topic-related-heading"
-          data-testid="topic-detail-related"
-          className="mano-band-warm space-y-3 p-5"
+        <DisclosureSection
+          testId="topic-detail-related"
+          titleFa="مطالب مرتبط برای مطالعه بیشتر"
+          badgeFa={toPersianDigits(relatedArticles.length)}
+          tone="warm"
+          icon={<BookOpen className="h-4 w-4 shrink-0" />}
+          defaultOpen
+          bodyClassName="!p-0"
         >
-          <h2 id="topic-related-heading" className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
-            مطالب مرتبط
-          </h2>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {relatedArticles.map((rel) => (
+          <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] sm:grid-cols-2 sm:divide-y-0">
+            {relatedArticles.map((rel, idx) => (
               <button
                 key={rel.slug}
                 type="button"
                 onClick={() => navigate({ name: 'topic-detail', slug: rel.slug })}
                 data-testid={`topic-related-${rel.slug}`}
-                className="flex flex-col items-start justify-between gap-2 rounded-[16px] border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/85 p-4 text-right transition-colors hover:border-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]"
+                className={`mano-subrow flex flex-col items-start justify-between gap-2 rounded-none p-4 text-right ${
+                  idx % 2 === 1 ? 'sm:border-s sm:border-[var(--mano-hairline)]' : ''
+                } ${idx >= 2 ? 'sm:border-t sm:border-[var(--mano-hairline)]' : ''}`}
               >
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--mano-primary)]">
                   <BookOpen className="h-4 w-4 shrink-0" />
@@ -183,7 +197,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
               </button>
             ))}
           </div>
-        </section>
+        </DisclosureSection>
       ) : null}
     </article>
   );

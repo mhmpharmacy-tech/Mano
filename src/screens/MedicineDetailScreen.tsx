@@ -82,8 +82,9 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
       : 'text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]';
 
   return (
-    <div className="space-y-6" data-testid="medicine-detail-screen">
+    <div className="mano-sheet" data-testid="medicine-detail-screen">
       <ManoPageHeader
+        variant="sheet"
         eyebrowFa={`${med.categoryFa} · ${med.genericNameEn}`}
         titleFa={med.nameFa}
         descriptionFa={
@@ -126,55 +127,57 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
       />
 
       {/* Dual-Audience Role-Gated Tab Switcher */}
-      <div
-        role="tablist"
-        aria-label="نمای پرونده دارویی"
-        data-testid="med-detail-audience-tabs"
-        className="grid grid-cols-2 gap-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-1.5"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'family'}
-          data-testid="med-detail-tab-family"
-          onClick={() => setActiveTab('family')}
-          className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 text-xs font-extrabold transition-colors ${
-            activeTab === 'family'
-              ? 'bg-[var(--mano-surface)] text-[var(--mano-primary)] shadow-sm'
-              : 'text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
-          }`}
+      <div className="mano-sheet-section py-3">
+        <div
+          role="tablist"
+          aria-label="نمای پرونده دارویی"
+          data-testid="med-detail-audience-tabs"
+          className="grid grid-cols-2 gap-2 rounded-2xl bg-[var(--mano-surface-soft)] p-1.5"
         >
-          <HeartHandshake className="h-4 w-4 shrink-0" />
-          <span>راهنمای خانواده</span>
-        </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'family'}
+            data-testid="med-detail-tab-family"
+            onClick={() => setActiveTab('family')}
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 text-xs font-extrabold transition-colors ${
+              activeTab === 'family'
+                ? 'bg-[var(--mano-surface)] text-[var(--mano-primary)] shadow-sm'
+                : 'text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
+            }`}
+          >
+            <HeartHandshake className="h-4 w-4 shrink-0" />
+            <span>راهنمای خانواده</span>
+          </button>
 
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'pharmacist'}
-          data-testid="med-detail-tab-pharmacist"
-          onClick={() => setActiveTab('pharmacist')}
-          className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 text-xs font-extrabold transition-colors ${
-            activeTab === 'pharmacist'
-              ? 'bg-[var(--mano-surface)] text-[var(--mano-primary)] shadow-sm'
-              : 'text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
-          }`}
-        >
-          {isVerifiedPharmacist ? (
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--mano-success)]" />
-          ) : (
-            <Lock className="h-4 w-4 shrink-0" />
-          )}
-          <span>مرجع تخصصی داروساز</span>
-        </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'pharmacist'}
+            data-testid="med-detail-tab-pharmacist"
+            onClick={() => setActiveTab('pharmacist')}
+            className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 text-xs font-extrabold transition-colors ${
+              activeTab === 'pharmacist'
+                ? 'bg-[var(--mano-surface)] text-[var(--mano-primary)] shadow-sm'
+                : 'text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
+            }`}
+          >
+            {isVerifiedPharmacist ? (
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--mano-success)]" />
+            ) : (
+              <Lock className="h-4 w-4 shrink-0" />
+            )}
+            <span>مرجع تخصصی داروساز</span>
+          </button>
+        </div>
       </div>
 
       {activeTab === 'pharmacist' ? (
-        <PharmacistMedicationReferenceTab slug={med.slug} medicationNameFa={med.nameFa} />
+        <PharmacistMedicationReferenceTab embedded slug={med.slug} medicationNameFa={med.nameFa} />
       ) : (
         <>
           {med.photoPath ? (
-            <section className="mano-band-sage grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
+            <section className="mano-sheet-section mano-sheet-band-sage grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
               <div className="overflow-hidden rounded-2xl bg-[var(--mano-surface)] sm:col-span-5">
                 {!imageFailed ? (
                   <img
@@ -218,38 +221,40 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
             </section>
           ) : null}
 
-          {med.parentPracticalTipFa ? (
-            <section
-              data-testid="med-detail-practical-tip"
-              className="border-r-[3px] border-[var(--mano-primary)] py-1 pr-4 text-xs leading-6 text-[var(--mano-ink)]"
-            >
-              <div className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
-                خلاصه ساده و کاربردی برای والدین
-              </div>
-              <p className="mt-1">{med.parentPracticalTipFa}</p>
-              <p className="mt-1.5 text-xs text-[var(--mano-muted)]">
-                {med.prescriptionClass === 'RX_REQUIRED'
-                  ? 'مصرف این گروه بدون نسخه پزشک مجاز نیست؛ بخش تخصصی فارماکولوژی فقط در تب «مرجع تخصصی داروساز» با احراز هویت داروساز قابل مرور است.'
-                  : 'برای انتخاب برند مناسب سن و محاسبه دقیق حجم، نام دارو روی بطری را با داروساز مطابقت دهید.'}
-              </p>
-            </section>
-          ) : null}
+          <div className="mano-sheet-section space-y-4">
+            {med.parentPracticalTipFa ? (
+              <section
+                data-testid="med-detail-practical-tip"
+                className="border-r-[3px] border-[var(--mano-primary)] py-1 pr-4 text-xs leading-6 text-[var(--mano-ink)]"
+              >
+                <div className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
+                  خلاصه ساده و کاربردی برای والدین
+                </div>
+                <p className="mt-1">{med.parentPracticalTipFa}</p>
+                <p className="mt-1.5 text-xs text-[var(--mano-muted)]">
+                  {med.prescriptionClass === 'RX_REQUIRED'
+                    ? 'مصرف این گروه بدون نسخه پزشک مجاز نیست؛ بخش تخصصی فارماکولوژی فقط در تب «مرجع تخصصی داروساز» با احراز هویت داروساز قابل مرور است.'
+                    : 'برای انتخاب برند مناسب سن و محاسبه دقیق حجم، نام دارو روی بطری را با داروساز مطابقت دهید.'}
+                </p>
+              </section>
+            ) : null}
 
-          <SeverityAlert
-            severity={dosageAlertSeverity}
-            testId={`med-detail-dosage-alert-${med.slug}`}
-            title={
-              dosageAlertSeverity === 'danger'
-                ? 'هشدار حیاتی محدودیت سنی و شکل دارویی'
-                : dosageAlertSeverity === 'caution'
-                  ? 'نکته دقت در شکل دارویی و غلظت'
-                  : 'راهنمای آرام آماده‌سازی و تشخیص شکل دارویی'
-            }
-            body={med.dosageFormAlertFa}
-          />
+            <SeverityAlert
+              severity={dosageAlertSeverity}
+              testId={`med-detail-dosage-alert-${med.slug}`}
+              title={
+                dosageAlertSeverity === 'danger'
+                  ? 'هشدار حیاتی محدودیت سنی و شکل دارویی'
+                  : dosageAlertSeverity === 'caution'
+                    ? 'نکته دقت در شکل دارویی و غلظت'
+                    : 'راهنمای آرام آماده‌سازی و تشخیص شکل دارویی'
+              }
+              body={med.dosageFormAlertFa}
+            />
+          </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <section className="mano-card space-y-2.5 p-5">
+          <div className="mano-split-grid">
+            <section className="mano-sheet-section space-y-2.5">
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
                 کاربرد و رده سنی مجاز
               </h2>
@@ -263,7 +268,7 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
               </div>
             </section>
 
-            <section className="mano-card space-y-2.5 p-5">
+            <section className="mano-sheet-section space-y-2.5">
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
                 اشکال دارویی و روش اندازه‌گیری
               </h2>
@@ -276,8 +281,10 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
                 {med.measurementGuidanceFa}
               </p>
             </section>
+          </div>
 
-            <section className="mano-card space-y-2 p-5">
+          <div className="mano-split-grid">
+            <section className="mano-sheet-section space-y-2">
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">
                 نکات ایمنی کلیدی
               </h2>
@@ -288,7 +295,7 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
               </ul>
             </section>
 
-            <section className="mano-card space-y-2 p-5">
+            <section className="mano-sheet-section space-y-2">
               <h2 className={`font-display-fa text-sm font-extrabold ${avoidanceHeadingClass}`}>
                 موارد پرهیز و تداخل
               </h2>
@@ -301,17 +308,19 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
           </div>
 
           {med.slug === 'acetaminophen-pediatric' || med.slug === 'ibuprofen-pediatric' ? (
-            <button
-              type="button"
-              onClick={() => navigate({ name: 'fever-dose' })}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
-            >
-              <Calculator className="h-4 w-4" />
-              <span>محاسبه حجم ایمن با وزن کودک</span>
-            </button>
+            <div className="mano-sheet-section">
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'fever-dose' })}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-5 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
+              >
+                <Calculator className="h-4 w-4" />
+                <span>محاسبه حجم ایمن با وزن کودک</span>
+              </button>
+            </div>
           ) : null}
 
-          <SourceBadge sourceIds={med.sourceIds} />
+          <SourceBadge embedded sourceIds={med.sourceIds} />
         </>
       )}
     </div>

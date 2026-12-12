@@ -8,9 +8,10 @@ import {
 
 interface ExpectedRecoveryCardProps {
   contextHint?: string;
+  embedded?: boolean;
 }
 
-export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ contextHint }) => {
+export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ contextHint, embedded = false }) => {
   const suggestedIds = useMemo(() => resolveSuggestedRecoveryIds(contextHint), [contextHint]);
   const [selection, setSelection] = useState<{ hint?: string; id: RecoveryScenarioId } | null>(null);
   if (suggestedIds.length === 0) return null;
@@ -21,7 +22,7 @@ export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ cont
   return (
     <section
       data-testid="expected-recovery-card"
-      className="mano-card no-print space-y-4 p-5"
+      className={embedded ? 'no-print space-y-4' : 'mano-card no-print space-y-4 p-5'}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
@@ -66,7 +67,7 @@ export const ExpectedRecoveryCard: React.FC<ExpectedRecoveryCardProps> = ({ cont
         })}
       </div>
 
-      <div className="space-y-3 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)]/60 p-4">
+      <div className="space-y-3 border-t border-[var(--mano-hairline)] pt-4">
         <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
           {activeGuide.titleFa}
         </h3>

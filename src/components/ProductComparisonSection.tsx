@@ -3,14 +3,14 @@ import { ArrowLeftRight, CheckCircle2, Shield, AlertTriangle, Verified } from 'l
 import { SCIENTIFIC_PRODUCT_COMPARISONS } from '../data/productComparison.ts';
 import { CLINICAL_REVIEWER_IDENTITY_FA } from '../data/contentRepository.ts';
 
-export const ProductComparisonSection: React.FC = () => {
+export const ProductComparisonSection: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const activeCategory = SCIENTIFIC_PRODUCT_COMPARISONS[selectedIdx] ?? SCIENTIFIC_PRODUCT_COMPARISONS[0];
 
   return (
     <section
       data-testid="scientific-product-comparison-section"
-      className="mano-card space-y-4 p-5"
+      className={embedded ? 'space-y-4' : 'mano-card space-y-4 p-5'}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -47,7 +47,7 @@ export const ProductComparisonSection: React.FC = () => {
         ))}
       </div>
 
-      <div className="border-t border-[var(--mano-border)] pt-3">
+      <div className="border-t border-[var(--mano-hairline)] pt-3">
         <h3 className="text-sm font-bold text-[var(--mano-primary)]">{activeCategory.titleFa}</h3>
         <p className="mt-1 text-xs leading-5 text-[var(--mano-muted)]">{activeCategory.summaryFa}</p>
         <div className="mt-1.5 text-xs text-[var(--mano-muted)]">
@@ -55,17 +55,17 @@ export const ProductComparisonSection: React.FC = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="mano-split-grid border-t border-[var(--mano-hairline)]">
         {activeCategory.options.map((option, idx) => {
           const isDanger = option.prosFa.length === 0;
-          const borderStyle = option.isGoldStandard
-            ? 'border-[var(--mano-success-border)] bg-[var(--mano-surface-soft)] dark:bg-[var(--mano-success-soft)]'
+          const toneStyle = option.isGoldStandard
+            ? 'bg-[var(--mano-success-soft)]/40'
             : isDanger
-              ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]'
-              : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]';
+              ? 'bg-[var(--mano-danger-soft)]/50'
+              : 'bg-[var(--mano-gold-soft)]/40';
 
           return (
-            <div key={idx} className={`rounded-2xl border p-4 space-y-2.5 ${borderStyle}`}>
+            <div key={idx} className={`space-y-2.5 p-4 ${toneStyle}`}>
               <div className="flex items-start gap-2">
                 {option.isGoldStandard ? (
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mano-primary)]" />

@@ -96,6 +96,12 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
       onClick: () => onNavigate({ name: 'growth' }),
     },
     {
+      id: 'pharmacist',
+      labelFa: 'مشاوره با دکتر داروساز',
+      icon: <MessageCircleHeart aria-hidden="true" className="h-[18px] w-[18px]" />,
+      onClick: () => onNavigate({ name: 'ask-pharmacist' }),
+    },
+    {
       id: 'settings',
       labelFa: 'پرونده و تنظیمات',
       icon: <Settings aria-hidden="true" className="h-[18px] w-[18px]" />,
@@ -107,65 +113,64 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
     <aside
       aria-label="پرونده‌های کودک و دسترسی سریع"
       data-testid="orbit-care-sidebar"
-      className="mano-glass-panel sticky top-24 hidden space-y-4 p-4 xl:block"
+      className="mano-sheet sticky top-24 hidden xl:block"
     >
-      <div className="flex items-center justify-between gap-2 px-1">
-        <span className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">پرونده‌های کودک</span>
-        <FolderHeart aria-hidden="true" className="h-5 w-5 shrink-0 text-[var(--mano-primary)]" />
+      <div className="mano-sheet-band-sage px-4 py-4">
+        <div className="flex items-center justify-between gap-2 pb-3">
+          <span className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">پرونده کودک</span>
+          <FolderHeart aria-hidden="true" className="h-5 w-5 shrink-0 text-[var(--mano-primary)]" />
+        </div>
+
+        {/* Active Child Profile Row */}
+        <button
+          type="button"
+          onClick={() => onNavigate({ name: 'my-child' })}
+          data-testid="orbit-sidebar-child-card"
+          className="flex min-h-[60px] w-full items-center gap-3 rounded-[16px] bg-[var(--mano-surface)]/80 px-3 py-2.5 text-right transition-colors hover:bg-[var(--mano-surface)]"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary)] text-[var(--mano-on-primary)]">
+            <Sparkles aria-hidden="true" className="h-5 w-5" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="font-display-fa block truncate text-sm font-bold text-[var(--mano-ink)]">
+              {privateCareEnabled ? 'حساب خانواده' : hasProfileDetails ? (childAliasFa.trim() || 'کودک من') : 'ثبت مشخصات کودک'}
+            </span>
+            <span className="mt-0.5 block truncate text-xs font-medium text-[var(--mano-muted)]">
+              {privateCareEnabled ? 'ایجاد و مرور پرونده در حساب مستقل' : `${ageLabel}${weightKgText.trim() ? ` · ${toPersianDigits(weightKgText.trim())} کیلو` : ''}`}
+            </span>
+            {!privateCareEnabled && g6pdShieldEnabled ? (
+              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[var(--mano-danger-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--mano-danger-ink)]">
+                <ShieldAlert aria-hidden="true" className="h-3 w-3 shrink-0 text-[var(--mano-danger)]" />
+                <span>سپر فاویسم فعال</span>
+              </span>
+            ) : null}
+          </span>
+          <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate({ name: 'my-child' })}
+          data-testid="orbit-sidebar-edit-child"
+          className="mt-2.5 flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full bg-[var(--mano-surface)]/75 px-3 py-1.5 text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-surface)]"
+        >
+          <Plus aria-hidden="true" className="h-4 w-4 shrink-0" />
+          <span>{privateCareEnabled ? 'ورود یا ایجاد پرونده کودک' : 'ویرایش پرونده کودک'}</span>
+        </button>
       </div>
 
-      {/* Active Child Profile Card */}
-      <button
-        type="button"
-        onClick={() => onNavigate({ name: 'my-child' })}
-        data-testid="orbit-sidebar-child-card"
-        className="flex min-h-[64px] w-full items-center gap-3 rounded-[18px] border border-[var(--mano-primary-border)]/80 bg-[var(--mano-primary-soft)]/75 p-3 text-right shadow-[var(--mano-shadow-card)] transition-all hover:border-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]"
-      >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary)] text-[var(--mano-on-primary)]">
-          <Sparkles aria-hidden="true" className="h-5 w-5" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="font-display-fa block truncate text-sm font-bold text-[var(--mano-ink)]">
-            {privateCareEnabled ? 'حساب خانواده' : hasProfileDetails ? (childAliasFa.trim() || 'کودک من') : 'ثبت مشخصات کودک'}
-          </span>
-          <span className="mt-0.5 block truncate text-xs font-medium text-[var(--mano-muted)]">
-            {privateCareEnabled ? 'ایجاد و مرور پرونده در حساب مستقل' : `${ageLabel}${weightKgText.trim() ? ` · ${toPersianDigits(weightKgText.trim())} کیلو` : ''}`}
-          </span>
-          {!privateCareEnabled && g6pdShieldEnabled ? (
-            <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--mano-danger-ink)]">
-              <ShieldAlert aria-hidden="true" className="h-3 w-3 shrink-0 text-[var(--mano-danger)]" />
-              <span>سپر فاویسم فعال</span>
-            </span>
-          ) : null}
-        </span>
-        <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
-      </button>
-
-      {/* Edit / Add Child Profile Pill */}
-      <button
-        type="button"
-        onClick={() => onNavigate({ name: 'my-child' })}
-        data-testid="orbit-sidebar-edit-child"
-        className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--mano-border)] bg-[var(--mano-bg)]/80 px-3 py-2 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-primary-border)] hover:bg-[var(--mano-primary-soft)]/50 hover:text-[var(--mano-primary)]"
-      >
-        <Plus aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
-        <span>{privateCareEnabled ? 'ورود یا ایجاد پرونده کودک' : 'ویرایش پرونده کودک'}</span>
-      </button>
-
-      <hr className="border-[var(--mano-border)]/80" />
-
       {/* Section Navigation */}
-      <nav aria-label="بخش‌های پنل مراقبت" className="space-y-1">
+      <nav aria-label="بخش‌های پنل مراقبت" className="mano-list-divided p-2">
         {navItems.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={item.onClick}
             data-testid={`orbit-sidebar-nav-${item.id}`}
-            className={`flex min-h-[44px] w-full items-center gap-3 rounded-[15px] px-3 py-2 text-right text-xs font-bold transition-all ${
+            className={`flex min-h-[44px] w-full items-center gap-3 rounded-[12px] px-3 py-2 text-right text-xs font-bold transition-colors ${
               item.active
-                ? 'border border-[var(--mano-primary-border)]/70 bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
-                : 'border border-transparent text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
+                ? 'bg-[var(--mano-primary-soft)]/80 text-[var(--mano-primary)]'
+                : 'text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
             }`}
           >
             <span className={item.active ? 'text-[var(--mano-primary)]' : 'text-[var(--mano-muted)]'}>
@@ -179,14 +184,16 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
         ))}
       </nav>
 
-      <button
-        type="button"
-        onClick={onOpenSearch}
-        className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[14px] border border-dashed border-[var(--mano-border)] px-3 py-2 text-xs font-bold text-[var(--mano-muted)] transition-colors hover:border-[var(--mano-primary-border)] hover:text-[var(--mano-primary)]"
-      >
-        <span>جست‌وجوی سریع دارو و علائم</span>
-        <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-      </button>
+      <div className="p-2.5">
+        <button
+          type="button"
+          onClick={onOpenSearch}
+          className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[12px] px-3 py-2 text-xs font-bold text-[var(--mano-muted)] transition-colors hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-primary)]"
+        >
+          <span>جست‌وجوی سریع دارو و علائم</span>
+          <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </button>
+      </div>
     </aside>
   );
 };

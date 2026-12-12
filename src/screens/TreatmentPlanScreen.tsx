@@ -22,6 +22,8 @@ import { TreatmentPlanEditorModal } from '../components/TreatmentPlanEditorSheet
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { ExpectedRecoveryCard } from '../components/ExpectedRecoveryCard.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
+import { Activity } from 'lucide-react';
 
 export const TreatmentPlanScreen: React.FC = () => {
   const {
@@ -52,218 +54,232 @@ export const TreatmentPlanScreen: React.FC = () => {
     }
   };
 
+  const medContextHint = treatmentPlan.medications.map((m) => m.nameWithStrengthFa).join(' ');
+
   return (
-    <div className="space-y-6" data-testid="treatment-plan-screen">
-      <ManoPageHeader
-        accentTone="lavender"
-        eyebrowFa="یادآور و هماهنگی بین والدین"
-        titleFa="یادداشت دارویی و ثبت نوبت‌های امروز"
-        descriptionFa="ثبت نوبت‌های دارویی امروز برای پیشگیری از فراموشی یا دوباره‌کاری بین والدین"
-        onBackHome={() => navigate({ name: 'home' })}
-        className="no-print"
-        actions={
-          <>
-            <button
-              type="button"
-              onClick={() => {
-                setEditingItem(null);
-                setEditorOpen(true);
-              }}
-              data-testid="treatment-add-med-btn"
-              className="mano-btn-primary text-xs"
-            >
-              <Plus className="h-4 w-4 shrink-0" />
-              <span>افزودن دارو</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="mano-btn-outline text-xs"
-            >
-              <ClipboardCopy className="h-4 w-4 shrink-0" />
-              <span>کپی برنامه</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="mano-btn-outline text-xs"
-            >
-              <Printer className="h-4 w-4 shrink-0" />
-              <span>چاپ</span>
-            </button>
-          </>
-        }
-      />
+    <div data-testid="treatment-plan-screen">
+      <div className="mano-sheet">
+        <ManoPageHeader
+          variant="sheet"
+          accentTone="lavender"
+          eyebrowFa="یادآور و هماهنگی بین والدین"
+          titleFa="یادداشت دارویی و ثبت نوبت‌های امروز"
+          descriptionFa="ثبت نوبت‌های دارویی امروز برای پیشگیری از فراموشی یا دوباره‌کاری بین والدین"
+          onBackHome={() => navigate({ name: 'home' })}
+          className="no-print"
+          actions={
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingItem(null);
+                  setEditorOpen(true);
+                }}
+                data-testid="treatment-add-med-btn"
+                className="mano-btn-primary text-xs"
+              >
+                <Plus className="h-4 w-4 shrink-0" />
+                <span>افزودن دارو</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="mano-btn-outline text-xs"
+              >
+                <ClipboardCopy className="h-4 w-4 shrink-0" />
+                <span>کپی برنامه</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="mano-btn-outline text-xs"
+              >
+                <Printer className="h-4 w-4 shrink-0" />
+                <span>چاپ</span>
+              </button>
+            </>
+          }
+        />
 
-      {legacyRows.length > 0 ? (
-        <aside data-testid="treatment-legacy-notice" className="rounded-2xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-4 text-xs leading-6 text-[var(--mano-gold-ink)]">
-          <p className="font-bold">نمونه‌های دارویی قدیمی از برنامه فعال کنار گذاشته شدند.</p>
-          <p>این موارد دستور مصرف شما یا نسخه تأییدشده نیستند. اطلاعات قبلی برای بازبینی نگهداری شده و در نوبت‌های امروز محاسبه نمی‌شود.</p>
-          <details className="mt-2">
-            <summary className="cursor-pointer font-bold">مشاهده اطلاعات قدیمی ({toPersianDigits(legacyRows.length)} مورد)</summary>
-            <ul className="mt-2 space-y-2">
-              {legacyRows.map((med, index) => (
-                <li key={`${med.id}-${index}`} className="rounded-xl border border-current/20 p-3">
-                  <p className="font-bold">{med.nameWithStrengthFa}</p>
-                  <p>متن قبلی مقدار: {med.doseAmountFa}</p>
-                  <p>متن قبلی زمان‌بندی: {med.scheduleLabelFa}</p>
-                  {med.foodRelationFa ? <p>متن قبلی درباره غذا: {med.foodRelationFa}</p> : null}
-                  {med.counselingNoteFa ? <p>یادداشت قبلی: {med.counselingNoteFa}</p> : null}
-                </li>
-              ))}
-            </ul>
-          </details>
-        </aside>
-      ) : null}
+        {legacyRows.length > 0 ? (
+          <aside data-testid="treatment-legacy-notice" className="mano-sheet-section mano-sheet-band-warm text-xs leading-6 text-[var(--mano-gold-ink)]">
+            <p className="font-bold">نمونه‌های دارویی قدیمی از برنامه فعال کنار گذاشته شدند.</p>
+            <p>این موارد دستور مصرف شما یا نسخه تأییدشده نیستند. اطلاعات قبلی برای بازبینی نگهداری شده و در نوبت‌های امروز محاسبه نمی‌شود.</p>
+            <details className="mt-2">
+              <summary className="cursor-pointer font-bold">مشاهده اطلاعات قدیمی ({toPersianDigits(legacyRows.length)} مورد)</summary>
+              <ul className="mt-2 mano-list-divided">
+                {legacyRows.map((med, index) => (
+                  <li key={`${med.id}-${index}`} className="py-2.5">
+                    <p className="font-bold">{med.nameWithStrengthFa}</p>
+                    <p>متن قبلی مقدار: {med.doseAmountFa}</p>
+                    <p>متن قبلی زمان‌بندی: {med.scheduleLabelFa}</p>
+                    {med.foodRelationFa ? <p>متن قبلی درباره غذا: {med.foodRelationFa}</p> : null}
+                    {med.counselingNoteFa ? <p>یادداشت قبلی: {med.counselingNoteFa}</p> : null}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </aside>
+        ) : null}
 
-      <section className="rx-paper mano-focal-anchor rounded-[22px] p-6 space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <div className="text-xs font-bold opacity-80">
-              ثبت شخصی مراقب · بدون تأیید پزشک یا داروساز
+        <section className="rx-paper mano-sheet-section space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div className="text-xs font-bold opacity-80">
+                ثبت شخصی مراقب · بدون تأیید پزشک یا داروساز
+              </div>
+              <h2 className="font-display-fa mt-1 text-lg font-extrabold">{childSummary}</h2>
+              <p className="text-xs opacity-80">{treatmentPlan.prescriptionDateFa}</p>
             </div>
-            <h2 className="font-display-fa mt-1 text-lg font-extrabold">{childSummary}</h2>
-            <p className="text-xs opacity-80">{treatmentPlan.prescriptionDateFa}</p>
+
+            <div className="text-left">
+              <div className="text-xs font-semibold opacity-80">پیشرفت نوبت‌های امروز</div>
+              <div data-testid="treatment-progress-counter" className="font-display-fa tabular-nums text-2xl font-extrabold">
+                {toPersianDigits(counts.completedTodaySlots)} / {toPersianDigits(counts.totalDailySlots)}
+              </div>
+            </div>
           </div>
 
-          <div className="text-left">
-            <div className="text-xs font-semibold opacity-80">پیشرفت نوبت‌های امروز</div>
-            <div data-testid="treatment-progress-counter" className="font-display-fa tabular-nums text-2xl font-extrabold">
-              {toPersianDigits(counts.completedTodaySlots)} / {toPersianDigits(counts.totalDailySlots)}
-            </div>
+          <div className="rx-gold-rule h-px w-full" />
+
+          {/* Controls Strip */}
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 text-xs">
+            <label className="flex items-center gap-2 font-bold">
+              <input
+                type="checkbox"
+                checked={false}
+                disabled
+                className="h-4 w-4 accent-[var(--mano-primary)]"
+              />
+              <Bell className="h-4 w-4 shrink-0" />
+              <span>یادآور خودکار در دسترس نیست؛ ثبت نوبت‌ها دستی است.</span>
+            </label>
+            <button
+              type="button"
+              onClick={resetTreatmentToday}
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-bold hover:underline"
+            >
+              <RotateCcw className="h-4 w-4 shrink-0" />
+              <span>بازنشانی تیک‌های امروز</span>
+            </button>
           </div>
-        </div>
 
-        <div className="rx-gold-rule h-px w-full" />
+          {/* Medications List */}
+          <div className="mano-list-divided border-t border-[var(--mano-hairline)]">
+            {treatmentPlan.medications.length === 0 ? (
+              <div data-testid="treatment-empty-state" className="py-8 text-center">
+                <h3 className="font-display-fa text-base font-extrabold">هنوز دارویی ثبت نکرده‌اید</h3>
+                <p className="mt-2 text-sm leading-7 opacity-80">پس از دریافت دستور مکتوب پزشک یا برچسب داروخانه، اطلاعات دارو را خودتان وارد کنید.</p>
+                <p className="mt-1 text-xs leading-6 opacity-80">این یادداشت محلی، نسخه یا پیشنهاد درمان نیست.</p>
+              </div>
+            ) : null}
+            {treatmentPlan.medications.map((med) => {
+              const formLabel = TREATMENT_DOSAGE_FORMS.find((f) => f.id === med.form)?.labelFa ?? med.form;
+              const slots = Array.from({ length: Math.min(6, Math.max(1, med.dailyDoseSlots)) }, (_, i) => i + 1);
 
-        {/* Controls Strip */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-3 text-xs">
-          <label className="flex items-center gap-2 font-bold">
-            <input
-              type="checkbox"
-              checked={false}
-              disabled
-              className="h-4 w-4 accent-[var(--mano-primary)]"
-            />
-            <Bell className="h-4 w-4 shrink-0" />
-            <span>یادآور خودکار در دسترس نیست؛ ثبت نوبت‌ها دستی است.</span>
-          </label>
-          <button
-            type="button"
-            onClick={resetTreatmentToday}
-            className="inline-flex min-h-[44px] items-center gap-1.5 font-bold hover:underline"
-          >
-            <RotateCcw className="h-4 w-4 shrink-0" />
-            <span>بازنشانی تیک‌های امروز</span>
-          </button>
-        </div>
+              return (
+                <article
+                  key={med.id}
+                  data-testid={`treatment-med-${med.id}`}
+                  className="space-y-3 py-4"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <span className="text-xs font-bold opacity-75">{formLabel} · {med.scheduleLabelFa}</span>
+                      <h3 className="font-display-fa text-base font-extrabold">{med.nameWithStrengthFa}</h3>
+                      <div className="mt-1 text-sm font-bold text-[var(--mano-primary)]">
+                        مقدار مصرف: {med.doseAmountFa}
+                      </div>
+                      {med.foodRelationFa ? <div className="text-xs opacity-80">دستور ثبت‌شده درباره غذا: {med.foodRelationFa}</div> : null}
+                    </div>
 
-        {/* Medications List */}
-        <div className="space-y-4">
-          {treatmentPlan.medications.length === 0 ? (
-            <div data-testid="treatment-empty-state" className="rounded-2xl border border-dashed border-[var(--mano-border)] bg-[var(--mano-surface)]/75 p-6 text-center dark:bg-[var(--mano-surface-soft)]">
-              <h3 className="font-display-fa text-base font-extrabold">هنوز دارویی ثبت نکرده‌اید</h3>
-              <p className="mt-2 text-sm leading-7 opacity-80">پس از دریافت دستور مکتوب پزشک یا برچسب داروخانه، اطلاعات دارو را خودتان وارد کنید.</p>
-              <p className="mt-1 text-xs leading-6 opacity-80">این یادداشت محلی، نسخه یا پیشنهاد درمان نیست.</p>
+                    <div className="no-print flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingItem(med);
+                          setEditorOpen(true);
+                        }}
+                        aria-label={`ویرایش ${med.nameWithStrengthFa}`}
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-[var(--mano-border)]"
+                      >
+                        <Edit3 className="h-4 w-4 shrink-0" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteTreatmentMedication(med.id)}
+                        aria-label={`حذف ${med.nameWithStrengthFa}`}
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-[var(--mano-border)] text-[var(--mano-danger)]"
+                      >
+                        <Trash2 className="h-4 w-4 shrink-0" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {med.counselingNoteFa ? (
+                    <p className="rounded-xl bg-[var(--mano-gold-soft)] p-3 text-xs leading-5 text-[var(--mano-gold-ink)]">
+                      {med.counselingNoteFa}
+                    </p>
+                  ) : null}
+
+                  {/* Daily Dose Slot Buttons */}
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <span className="text-xs font-bold">ثبت نوبت‌های امروز:</span>
+                    {slots.map((slotNum) => {
+                      const doneTime = med.completedSlotTimesFa?.[slotNum];
+                      return (
+                        <button
+                          key={slotNum}
+                          type="button"
+                          data-testid={`treatment-slot-${med.id}-${slotNum}`}
+                          onClick={() => toggleTreatmentSlot(med.id, slotNum)}
+                          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold tabular-nums transition-colors ${
+                            doneTime
+                              ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+                              : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] hover:border-[var(--mano-primary)]'
+                          }`}
+                        >
+                          <CheckCircle2 className="h-4 w-4 shrink-0" />
+                          <span>
+                            نوبت {toPersianDigits(slotNum)}
+                            {doneTime ? ` (${doneTime})` : ''}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {treatmentPlan.storageInstructionFa ? (
+            <div className="border-t border-[var(--mano-hairline)] pt-3 text-xs leading-6">
+              <span className="font-bold">شرایط نگهداری ثبت‌شده: </span>
+              {treatmentPlan.storageInstructionFa}
             </div>
           ) : null}
-          {treatmentPlan.medications.map((med) => {
-            const formLabel = TREATMENT_DOSAGE_FORMS.find((f) => f.id === med.form)?.labelFa ?? med.form;
-            const slots = Array.from({ length: Math.min(6, Math.max(1, med.dailyDoseSlots)) }, (_, i) => i + 1);
+        </section>
 
-            return (
-              <article
-                key={med.id}
-                data-testid={`treatment-med-${med.id}`}
-                className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)]/90 p-4 space-y-3 dark:bg-[var(--mano-surface-soft)]"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <span className="text-xs font-bold opacity-75">{formLabel} · {med.scheduleLabelFa}</span>
-                    <h3 className="font-display-fa text-base font-extrabold">{med.nameWithStrengthFa}</h3>
-                    <div className="mt-1 text-sm font-bold text-[var(--mano-primary)]">
-                      مقدار مصرف: {med.doseAmountFa}
-                    </div>
-                    {med.foodRelationFa ? <div className="text-xs opacity-80">دستور ثبت‌شده درباره غذا: {med.foodRelationFa}</div> : null}
-                  </div>
-
-                  <div className="no-print flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditingItem(med);
-                        setEditorOpen(true);
-                      }}
-                      aria-label={`ویرایش ${med.nameWithStrengthFa}`}
-                      className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-[var(--mano-border)]"
-                    >
-                      <Edit3 className="h-4 w-4 shrink-0" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => deleteTreatmentMedication(med.id)}
-                      aria-label={`حذف ${med.nameWithStrengthFa}`}
-                      className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-[var(--mano-border)] text-[var(--mano-danger)]"
-                    >
-                      <Trash2 className="h-4 w-4 shrink-0" />
-                    </button>
-                  </div>
-                </div>
-
-                {med.counselingNoteFa ? (
-                  <p className="rounded-xl border border-[var(--mano-gold-border)]/60 bg-[var(--mano-gold-soft)] p-3 text-xs leading-5 text-[var(--mano-gold-ink)] dark:border-[var(--mano-gold-border)]">
-                    {med.counselingNoteFa}
-                  </p>
-                ) : null}
-
-                {/* Daily Dose Slot Buttons */}
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <span className="text-xs font-bold">ثبت نوبت‌های امروز:</span>
-                  {slots.map((slotNum) => {
-                    const doneTime = med.completedSlotTimesFa?.[slotNum];
-                    return (
-                      <button
-                        key={slotNum}
-                        type="button"
-                        data-testid={`treatment-slot-${med.id}-${slotNum}`}
-                        onClick={() => toggleTreatmentSlot(med.id, slotNum)}
-                        className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-xs font-bold tabular-nums transition-colors ${
-                          doneTime
-                            ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
-                            : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)] hover:border-[var(--mano-primary)]'
-                        }`}
-                      >
-                        <CheckCircle2 className="h-4 w-4 shrink-0" />
-                        <span>
-                          نوبت {toPersianDigits(slotNum)}
-                          {doneTime ? ` (${doneTime})` : ''}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </article>
-            );
-          })}
+        <div className="mano-sheet-section mano-sheet-band-warm py-4">
+          <SeverityAlert
+            severity="caution"
+            title="این کارت جایگزین نسخه پزشک نیست"
+            body="همیشه مقدار دارو را پیش از مصرف با دستور مکتوب پزشک یا برچسب داروخانه تطبیق دهید و از سرنگ مدرج mL استفاده کنید."
+          />
         </div>
 
-        {treatmentPlan.storageInstructionFa ? (
-          <div className="rounded-2xl border border-[var(--mano-border)]/70 bg-[var(--mano-surface)]/70 p-4 text-xs leading-6 dark:border-[var(--mano-border)]">
-            <span className="font-bold">شرایط نگهداری ثبت‌شده: </span>
-            {treatmentPlan.storageInstructionFa}
-          </div>
+        {medContextHint ? (
+          <DisclosureSection
+            titleFa="مسیر بهبودی و علائم قابل انتظار"
+            subtitleFa="راهنمای آموزشی زمان معمول بهبودی و نشانه‌های نیازمند مراجعه مجدد"
+            icon={<Activity className="h-4 w-4" />}
+            tone="sage"
+          >
+            <ExpectedRecoveryCard embedded contextHint={medContextHint} />
+          </DisclosureSection>
         ) : null}
-      </section>
-
-      <SeverityAlert
-        severity="caution"
-        title="این کارت جایگزین نسخه پزشک نیست"
-        body="همیشه مقدار دارو را پیش از مصرف با دستور مکتوب پزشک یا برچسب داروخانه تطبیق دهید و از سرنگ مدرج mL استفاده کنید."
-      />
-
-      <ExpectedRecoveryCard
-        contextHint={treatmentPlan.medications.map((m) => m.nameWithStrengthFa).join(' ')}
-      />
+      </div>
 
       {editorOpen ? (
         <TreatmentPlanEditorModal

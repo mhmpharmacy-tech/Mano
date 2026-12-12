@@ -49,8 +49,8 @@ const surfaceDescriptions: Record<CareSurface, string> = {
   cards: 'مرور کارت‌های مراقبت صادرشده، خلاصه آزمایش‌ها و پیگیری ساختارمند منزل',
 };
 const button = 'inline-flex items-center justify-center gap-1.5 min-h-11 rounded-xl border border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] px-3.5 text-sm font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft-hover)]';
-const section = 'space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4';
-const inputStyle = 'mt-1 block w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-2.5 text-sm text-[var(--mano-ink)] focus:border-[var(--mano-primary)] focus:outline-none';
+const section = 'mano-sheet-section space-y-3';
+const inputStyle = 'mano-input mt-1';
 const labels = { alias: 'لقب کودک', ageMonths: 'سن هنگام ثبت (ماه)', question: 'پرسش غیرفوری', medicine: 'نام دارو', strength: 'غلظت یا قدرت', instructions: 'دستور مصرف', followUp: 'برنامه پیگیری', text: 'متن پیام', reason: 'علت ابطال و اقدام بعدی', panelLabel: 'عنوان آزمایش یا پنل', measuredDate: 'تاریخ انجام آزمایش', summaryText: 'خلاصه مقادیر و مشاهده والد', noteText: 'یادداشت پیگیری در منزل' };
 const cardFields = ['medicine', 'strength', 'instructions', 'followUp'] as const;
 const labPanelLabels: Record<LabRecord['panelId'], string> = { cbc: 'CBC / خون‌شناسی', crp: 'CRP / التهاب', urine: 'آزمایش و کشت ادرار', electrolytes: 'الکترولیت‌ها', bilirubin: 'بیلی‌روبین نوزاد', thyroid: 'تیروئید (TSH/T4)', other: 'سایر آزمایش‌ها' };
@@ -449,23 +449,26 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const family = user?.role === 'family';
   const labs = data?.labs ?? [];
   const followups = data?.followups ?? [];
-  return <section className="space-y-4" aria-label={titles[surface]} data-testid={'private-care-' + surface}>
+  return <section className="mano-sheet" aria-label={titles[surface]} data-testid={'private-care-' + surface}>
     <ManoPageHeader
       titleFa={titles[surface]}
       descriptionFa={surfaceDescriptions[surface]}
       accentTone={surface === 'cards' ? 'emerald' : 'lavender'}
       eyebrowFa="مراقبت مستقل • پرونده خصوصی کودک"
+      variant="sheet"
       onBackHome={() => navigate({ name: 'home' })}
       withMascot={false}
       className="no-print"
     />
-    <div className={section}>
-    <p className="no-print flex items-start gap-2 rounded-xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-3 py-2 text-xs font-semibold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]" role="note"><ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /><span>پایلوت خصوصی؛ فقط با داده‌های آزمایشی. برای درمان یا ثبت اطلاعات واقعی بیمار استفاده نشود.</span></p>
-    {notice && <p role="status" className="no-print rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3 py-2 text-xs font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">{notice}</p>}
-    <fieldset disabled={busy} className="space-y-4">
-      {!user ? <>
+    <div className="mano-list-divided">
+    <div className="mano-sheet-section space-y-3">
+      <p className="no-print flex items-start gap-2 rounded-xl bg-[var(--mano-band-warm)] px-3 py-2 text-xs font-semibold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]" role="note"><ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /><span>پایلوت خصوصی؛ فقط با داده‌های آزمایشی. برای درمان یا ثبت اطلاعات واقعی بیمار استفاده نشود.</span></p>
+      {notice && <p role="status" className="no-print rounded-xl bg-[var(--mano-info-soft)] px-3 py-2 text-xs font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">{notice}</p>}
+    </div>
+    <fieldset disabled={busy} className="mano-list-divided">
+      {!user ? <div className={section}>
         {sessionCheck === 'checking' && <p role="status" data-testid="private-session-checking">در حال بررسی وضعیت حساب…</p>}
-        {sessionCheck === 'unavailable' && <div className={section} data-testid="private-session-unavailable"><p role="status" className="text-sm leading-6">وضعیت حساب از سرور تأیید نشد. این به معنی خروج از حساب یا حذف پرونده نیست.</p><button type="button" className={button} onClick={() => { setSessionCheck('checking'); void run(load); }}>بررسی دوباره وضعیت حساب</button></div>}
+        {sessionCheck === 'unavailable' && <div className="space-y-2" data-testid="private-session-unavailable"><p role="status" className="text-sm leading-6">وضعیت حساب از سرور تأیید نشد. این به معنی خروج از حساب یا حذف پرونده نیست.</p><button type="button" className={button} onClick={() => { setSessionCheck('checking'); void run(load); }}>بررسی دوباره وضعیت حساب</button></div>}
         <div className="space-y-2">
           <h3 className="text-base font-extrabold">نوع حساب خود را انتخاب کنید</h3>
           <div role="group" aria-label="نوع حساب" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -475,26 +478,30 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <h4 className="text-sm font-bold">{entryRole === 'family' ? 'ورود یا فعال‌سازی حساب خانواده' : 'ورود یا فعال‌سازی حساب داروساز'}</h4>
           <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان؛ کد دعوت آزمایشی را از داروخانه دریافت کنید.' : 'فقط حساب داروساز دارای مجوز دعوت از اپراتور؛ انتخاب این مسیر به‌تنهایی دسترسی حرفه‌ای ایجاد نمی‌کند.'}</p>
         </div>
-        <button type="button" disabled={sessionCheck !== 'signed-out'} className={'no-print ' + button} onClick={() => void run(login)}>ورود با کلید عبور</button>
-        <form key={entryRole} onSubmit={register} className="no-print">
-          <label>{entryRole === 'family' ? 'کد دعوت داروخانه' : 'کد دعوت داروساز'}<input name="invitation" disabled={sessionCheck !== 'signed-out'} required autoComplete="off" className={inputStyle} /></label>
+        <div className="no-print flex flex-wrap items-center gap-2">
+          <button type="button" disabled={sessionCheck !== 'signed-out'} className={button} onClick={() => void run(login)}>ورود با کلید عبور</button>
+        </div>
+        <form key={entryRole} onSubmit={register} className="no-print space-y-2.5 border-t border-[var(--mano-hairline)] pt-3">
+          <label className="block text-sm font-bold">{entryRole === 'family' ? 'کد دعوت داروخانه' : 'کد دعوت داروساز'}<input name="invitation" disabled={sessionCheck !== 'signed-out'} required autoComplete="off" className={inputStyle} /></label>
           <button disabled={sessionCheck !== 'signed-out'} className={button}>ثبت کلید عبور</button>
         </form>
-      </> : <>
-        <p className="font-bold">{family ? 'حساب بیمار و خانواده' : 'پنل داروخانه و داروساز'} · {user.label}</p>
-        <div className="no-print flex flex-wrap gap-2">
-          <button className={button} onClick={() => void run(refresh)}>به‌روزرسانی پرونده‌ها</button>
-          <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
+      </div> : <>
+        <div className="mano-sheet-section flex flex-wrap items-center justify-between gap-2">
+          <p className="font-bold">{family ? 'حساب بیمار و خانواده' : 'پنل داروخانه و داروساز'} · {user.label}</p>
+          <div className="no-print flex flex-wrap gap-2">
+            <button className={button} onClick={() => void run(refresh)}>به‌روزرسانی پرونده‌ها</button>
+            <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
+          </div>
         </div>
-        {surface === 'desk' && !family && data && <UnifiedProductReviewDesk />}
-        {surface === 'desk' && !family && data && <PrivateLiquidConsistency key={user.context}
-          check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/>}
-        {surface === 'profile' && family && !data && <p role="status" className="text-sm leading-6">فهرست پرونده‌ها هنوز از سرور تأیید نشده است. برای جلوگیری از ثبت تکراری، ابتدا اتصال را بررسی و پرونده‌ها را به‌روزرسانی کنید.</p>}
+        {surface === 'desk' && !family && data && <div className={section}><UnifiedProductReviewDesk /></div>}
+        {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={user.context}
+          check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
+        {surface === 'profile' && family && !data && <p role="status" className="mano-sheet-section text-sm leading-6">فهرست پرونده‌ها هنوز از سرور تأیید نشده است. برای جلوگیری از ثبت تکراری، ابتدا اتصال را بررسی و پرونده‌ها را به‌روزرسانی کنید.</p>}
         {surface === 'profile' && family && data && <>
-          <details className="text-xs leading-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p>در این پایلوت برای تمام فیلدها، از جمله تاریخ تولد، وزن و حساسیت، فقط اطلاعات کاملاً ساختگی وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
+          <details className="mano-disclosure px-4 py-3.5 text-xs leading-6 sm:px-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p className="mt-2">در این پایلوت برای تمام فیلدها، از جمله تاریخ تولد، وزن و حساسیت، فقط اطلاعات کاملاً ساختگی وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
           <section aria-label="فرزندان حساب خانواده" className={section}>
             <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">سن نمایش‌داده‌شده مربوط به زمان ایجاد پرونده است، نه سن فعلی. برای هر ارزیابی، سن و وزن فعلی باید جداگانه تأیید شود.</p>
-            {data.children.length > 0 ? <ul className="space-y-2">{data.children.map(c => <li key={c.id} className="break-words rounded-xl border border-[var(--mano-border)] p-3"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span><p className="mt-1 text-xs text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}</p></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
+            {data.children.length > 0 ? <ul className="mano-list-divided">{data.children.map(c => <li key={c.id} className="break-words py-2.5"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span><p className="mt-1 text-xs text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}</p></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
           </section>
           <form data-testid="private-child-create-form" key={user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
             <h3 className="text-base font-extrabold">{data.children.length ? 'افزودن فرزند دیگر' : 'ایجاد اولین پرونده کودک'}</h3>
@@ -502,17 +509,17 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <Field name="alias" max={80} placeholder="مثلاً کودک آزمایشی یک" /><Field name="ageMonths" max={3} placeholder="مثلاً ۱۸" />
             <button type="submit" className={button}>ثبت کودک در حساب</button>
           </form>
-          {data.children.length > 0 && Array.isArray(data.profileRevisions) && <ChildProfileRevisionPanel key={user.context} children={data.children} revisions={data.profileRevisions} onSubmit={e=>send(e,'child-profile-revisions')} />}
-          {data.children.length > 0 && Array.isArray(data.trackingRecords) && <ChildTrackingPanel key={user.context} children={data.children} records={data.trackingRecords} onSubmit={e=>send(e,'child-tracking-records')} />}
-          <LabRangeWorksheet key={user.context} />
+          {data.children.length > 0 && Array.isArray(data.profileRevisions) && <div className={section}><ChildProfileRevisionPanel key={user.context} children={data.children} revisions={data.profileRevisions} onSubmit={e=>send(e,'child-profile-revisions')} /></div>}
+          {data.children.length > 0 && Array.isArray(data.trackingRecords) && <div className={section}><ChildTrackingPanel key={user.context} children={data.children} records={data.trackingRecords} onSubmit={e=>send(e,'child-tracking-records')} /></div>}
+          <LabRangeWorksheet key={user.context} embedded />
         </>}
-        <div className="no-print flex flex-wrap gap-2">
+        <div className="mano-sheet-section no-print flex flex-wrap gap-2">
           {surface !== 'desk' && <button className={button} onClick={() => navigate({ name: 'ask-pharmacist' })}>{family ? 'درخواست از داروخانه' : 'ورود به میز داروساز'}</button>}
           {surface !== 'cards' && <button className={button} onClick={() => navigate({ name: 'care-cards' })}>مشاهده کارت‌ها و پیگیری</button>}
         </div>
         {surface === 'desk' && family && data && (data.children.length === 0 ?
-          <button className={button} onClick={() => navigate({ name: 'my-child' })}>ثبت کودک برای درخواست مراقبت</button> :
-          data.pharmacies.length === 0 ? <p>در حال حاضر داروخانه‌ای برای پذیرش درخواست در دسترس نیست.</p> :
+          <div className={section}><button className={button} onClick={() => navigate({ name: 'my-child' })}>ثبت کودک برای درخواست مراقبت</button></div> :
+          data.pharmacies.length === 0 ? <p className={section}>در حال حاضر داروخانه‌ای برای پذیرش درخواست در دسترس نیست.</p> :
           <form className={section} onSubmit={e => send(e, 'cases')}>
             <label>کودک <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} key={data.children.map(c => c.id).join(',')}><option value="">انتخاب کودک</option>{data.children.map(c => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}</select></label>
             <label>داروخانه <select required name="pharmacyId" defaultValue=""><option value="">انتخاب داروخانه</option>{data.pharmacies.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
@@ -523,8 +530,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           </form>
         )}
         {surface !== 'profile' && data && <>
-          <h3>{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
-          {data.cases.length === 0 && <p>هنوز درخواستی ثبت نشده است.</p>}
+          <div className="mano-sheet-section space-y-2">
+            <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
+            {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
+          </div>
           {data.cases.map(c => <article className={section} key={c.id}>
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p><p>{c.question}</p>
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
@@ -660,16 +669,16 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             {family && data.children.length > 0 && showFollowupForm &&
               <FollowupRecordForm children={data.children} cases={data.cases} onSubmit={(e) => send(e, 'followups')} />}
 
-            <div className={family ? "grid gap-3 md:grid-cols-2" : "grid gap-3"}>
-              {family && <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]/60">
+            <div className={family ? 'mano-split-grid border-t border-[var(--mano-hairline)]' : 'border-t border-[var(--mano-hairline)]'}>
+              {family && <div className="space-y-2 py-3 lg:pe-4">
                 <h4 className="flex items-center gap-1.5 text-xs font-extrabold">
                   <FlaskConical className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
                   <span>سوابق آزمایش ({labs.length.toLocaleString('fa-IR')})</span>
                 </h4>
                 {labs.length === 0 ? (
                   <p className="text-xs text-[var(--mano-muted)]">هنوز خلاصه آزمایشی ثبت نشده است.</p>
-                ) : labs.map((lab) => (
-                  <article key={lab.id} className="space-y-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5 text-xs">
+                ) : <div className="mano-list-divided">{labs.map((lab) => (
+                  <article key={lab.id} className="space-y-1.5 py-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">
                       <span>{lab.alias} · {lab.panelLabel}</span>
                       <span className="rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-0.5 text-xs text-[var(--mano-primary)]">{labPanelLabels[lab.panelId]}</span>
@@ -689,18 +698,18 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                       </span>
                     </div>
                   </article>
-                ))}
+                ))}</div>}
               </div>}
 
-              <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]/60">
+              <div className={`space-y-2 py-3 ${family ? 'lg:ps-4' : ''}`}>
                 <h4 className="flex items-center gap-1.5 text-xs font-extrabold">
                   <ClipboardCheck className="h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
                   <span>پیگیری‌های منزل ({followups.length.toLocaleString('fa-IR')})</span>
                 </h4>
                 {followups.length === 0 ? (
                   <p className="text-xs text-[var(--mano-muted)]">هنوز پیگیری ساختارمندی ثبت نشده است.</p>
-                ) : followups.map((item) => (
-                  <article key={item.id} className="space-y-1.5 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5 text-xs">
+                ) : <div className="mano-list-divided">{followups.map((item) => (
+                  <article key={item.id} className="space-y-1.5 py-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">
                       <span>{item.alias}</span>
                       <div className="flex flex-wrap items-center gap-1">
@@ -720,7 +729,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                       {dateFormat.format(new Date(item.createdAt))}
                     </time>
                   </article>
-                ))}
+                ))}</div>}
               </div>
             </div>
           </section>

@@ -25,7 +25,7 @@ import {
 } from '../domain/suspensionDiscardTracker.ts';
 import { useSafetyClock } from '../hooks/useSafetyClock.ts';
 
-export const SuspensionDiscardTrackerCard: React.FC = () => {
+export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [bottles, setBottles] = useState<TrackedSuspensionBottle[]>(() => loadTrackedSuspensions());
   const [showForm, setShowForm] = useState<boolean>(() => loadTrackedSuspensions().length === 0);
   const [selectedDrug, setSelectedDrug] = useState<string>(COMMON_SUSPENSION_PRESETS_FA[0]);
@@ -77,7 +77,11 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
   return (
     <div
       data-testid="suspension-discard-tracker-card"
-      className="space-y-3 rounded-[18px] border border-[var(--mano-info-border)] bg-[var(--mano-bg)]/80 p-4 dark:bg-[var(--mano-surface-soft)]/70"
+      className={
+        embedded
+          ? 'space-y-3 rounded-[16px] bg-[var(--mano-info-soft)]/45 p-4'
+          : 'space-y-3 rounded-[18px] border border-[var(--mano-info-border)] bg-[var(--mano-bg)]/80 p-4 dark:bg-[var(--mano-surface-soft)]/70'
+      }
     >
       <button
         type="button"
@@ -206,7 +210,7 @@ export const SuspensionDiscardTrackerCard: React.FC = () => {
       ) : null}
 
       {showForm ? (
-        <div className="space-y-3 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3.5">
+        <div className={embedded ? 'space-y-3 border-t border-[var(--mano-hairline)] pt-3' : 'space-y-3 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3.5'}>
           <div className="space-y-2">
             <div className="text-xs font-bold text-[var(--mano-ink)]">
               ۱) انتخاب یا نوشتن نام سوسپانسیون

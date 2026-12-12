@@ -37,6 +37,7 @@ import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
 const INGREDIENT_OPTIONS: ReadonlyArray<{ key: SyrupIngredientKey; labelFa: string }> = [
   { key: 'ACETAMINOPHEN', labelFa: 'استامینوفن' },
@@ -341,16 +342,7 @@ const SyrupScannerForProfile: React.FC = () => {
 
 
   return (
-    <div className="space-y-6" data-testid="syrup-scanner-screen">
-      <ManoPageHeader
-        accentTone="sky"
-        eyebrowFa="تطبیق تصویری و دستی برچسب"
-        titleFa="اسکنر برچسب شربت و قطره"
-        descriptionFa="از بخش mg و mL بطری عکس بگیرید و غلظت آن را پیش از محاسبهٔ دوز با چشم خودتان تطبیق دهید. در نسخهٔ مرورگر عکس فقط روی دستگاه شما نمایش داده می‌شود و به سرور ارسال نمی‌شود."
-        onBackHome={() => navigate({ name: 'home' })}
-      />
-
-      {/* Hidden single file input (supports both camera capture and gallery while keeping test selectors unambiguous) */}
+    <div data-testid="syrup-scanner-screen">
       <input
         ref={fileInputRef}
         type="file"
@@ -360,270 +352,285 @@ const SyrupScannerForProfile: React.FC = () => {
         className="sr-only"
       />
 
-      {/* Step 1: Focused Camera-First Capture Card */}
-      <section className="mano-band-sage space-y-4 p-5">
-        <div className="relative rounded-2xl border border-dashed border-[var(--mano-info-border)] bg-[var(--mano-surface)]/80 p-5 text-center dark:bg-[var(--mano-surface-soft)]/70">
-          <div className="mx-auto flex max-w-md flex-col items-center gap-2.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--mano-info-soft)] text-[var(--mano-info)]">
-              <Camera className="h-6 w-6 shrink-0" />
+      <div className="mano-sheet">
+        <ManoPageHeader
+          variant="sheet"
+          accentTone="sky"
+          eyebrowFa="تطبیق تصویری و دستی برچسب"
+          titleFa="اسکنر برچسب شربت و قطره"
+          descriptionFa="از بخش mg و mL بطری عکس بگیرید و غلظت آن را پیش از محاسبهٔ دوز با چشم خودتان تطبیق دهید. در نسخهٔ مرورگر عکس فقط روی دستگاه شما نمایش داده می‌شود و به سرور ارسال نمی‌شود."
+          onBackHome={() => navigate({ name: 'home' })}
+        />
+
+        {/* Step 1: Focused Camera-First Capture */}
+        <section className="mano-sheet-section mano-sheet-band-sage space-y-4">
+          <div className="relative rounded-2xl border border-dashed border-[var(--mano-info-border)] bg-[var(--mano-surface)]/80 p-5 text-center dark:bg-[var(--mano-surface-soft)]/70">
+            <div className="mx-auto flex max-w-md flex-col items-center gap-2.5">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--mano-info-soft)] text-[var(--mano-info)]">
+                <Camera className="h-6 w-6 shrink-0" />
+              </div>
+              <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
+                ۱. عکاسی از برچسب بطری دارو
+              </h2>
+              <p className="text-xs leading-6 text-[var(--mano-muted)]">
+                روی عدد <span dir="ltr" className="font-bold">mg / mL</span> بطری فوکوس کنید تا عکس آن را دقیقاً کنار فرم تطبیق ببینید. استخراج خودکار با دوربین در اپلیکیشن اندروید فعال است.
+              </p>
+              <div className="mt-1 flex w-full flex-col gap-2 sm:flex-row">
+                <button
+                  type="button"
+                  data-testid="scanner-camera-capture-btn"
+                  onClick={() => openFilePicker(true)}
+                  className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
+                >
+                  <Camera className="h-4 w-4 shrink-0" />
+                  <span>عکس با دوربین</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="scanner-pick-photo-btn"
+                  onClick={() => openFilePicker(false)}
+                  className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-surface)] px-4 text-xs font-bold text-[var(--mano-info)] hover:bg-[var(--mano-info-soft)]"
+                >
+                  <ImageIcon className="h-4 w-4 shrink-0" />
+                  <span>انتخاب از گالری</span>
+                </button>
+              </div>
             </div>
-            <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
-              ۱. عکاسی از برچسب بطری دارو
-            </h2>
-            <p className="text-xs leading-6 text-[var(--mano-muted)]">
-              روی عدد <span dir="ltr" className="font-bold">mg / mL</span> بطری فوکوس کنید تا عکس آن را دقیقاً کنار فرم تطبیق ببینید. استخراج خودکار با دوربین در اپلیکیشن اندروید فعال است.
-            </p>
-            <div className="mt-1 flex w-full flex-col gap-2 sm:flex-row">
-              <button
-                type="button"
-                data-testid="scanner-camera-capture-btn"
-                onClick={() => openFilePicker(true)}
-                className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
-              >
-                <Camera className="h-4 w-4 shrink-0" />
-                <span>عکس با دوربین</span>
-              </button>
-              <button
-                type="button"
-                data-testid="scanner-pick-photo-btn"
-                onClick={() => openFilePicker(false)}
-                className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-surface)] px-4 text-xs font-bold text-[var(--mano-info)] hover:bg-[var(--mano-info-soft)]"
-              >
-                <ImageIcon className="h-4 w-4 shrink-0" />
-                <span>انتخاب از گالری</span>
-              </button>
-            </div>
+
+            {scanning ? (
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                <span className="inline-flex items-center gap-2 text-xs font-bold text-[var(--mano-info)]">
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                  <span>در حال آماده‌سازی تصویر برچسب...</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCancelScan}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 text-xs font-bold text-[var(--mano-danger)]"
+                >
+                  <XCircle className="h-4 w-4 shrink-0" />
+                  <span>لغو اسکن تصویر</span>
+                </button>
+              </div>
+            ) : null}
           </div>
 
-          {scanning ? (
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-              <span className="inline-flex items-center gap-2 text-xs font-bold text-[var(--mano-info)]">
-                <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-                <span>در حال آماده‌سازی تصویر برچسب...</span>
-              </span>
-              <button
-                type="button"
-                onClick={handleCancelScan}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 text-xs font-bold text-[var(--mano-danger)]"
-              >
-                <XCircle className="h-4 w-4 shrink-0" />
-                <span>لغو اسکن تصویر</span>
-              </button>
-            </div>
-          ) : null}
-        </div>
+          {/* Collapsible secondary fallback */}
+          <div className="border-t border-[var(--mano-hairline)] pt-2">
+            <button
+              type="button"
+              data-testid="scanner-manual-fallback-toggle"
+              aria-expanded={showManualFallback}
+              onClick={() => setShowManualFallback((prev) => !prev)}
+              className="flex min-h-[46px] w-full items-center justify-between px-2 py-2 text-xs font-bold text-[var(--mano-muted)]"
+            >
+              <span>دوربین ندارید؟ ورود دستی یا انتخاب غلظت استاندارد</span>
+              {showManualFallback ? <ChevronUp className="h-4 w-4 shrink-0" /> : <ChevronDown className="h-4 w-4 shrink-0" />}
+            </button>
 
-        {/* Collapsible secondary fallback so scanner does not look like a drug library */}
-        <div className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)]">
-          <button
-            type="button"
-            data-testid="scanner-manual-fallback-toggle"
-            aria-expanded={showManualFallback}
-            onClick={() => setShowManualFallback((prev) => !prev)}
-            className="flex min-h-[46px] w-full items-center justify-between px-4 py-2.5 text-xs font-bold text-[var(--mano-muted)]"
-          >
-            <span>دوربین ندارید؟ ورود دستی یا انتخاب غلظت استاندارد</span>
-            {showManualFallback ? <ChevronUp className="h-4 w-4 shrink-0" /> : <ChevronDown className="h-4 w-4 shrink-0" />}
-          </button>
-
-          {showManualFallback ? (
-            <div className="space-y-3 border-t border-[var(--mano-border)] p-4">
-              <button
-                type="button"
-                data-testid="scanner-manual-btn"
-                onClick={() => startManualEntry(false)}
-                className="mano-btn-outline w-full text-xs"
-              >
-                <Edit3 className="h-4 w-4 shrink-0" />
-                <span>ورود دستی عدد mg و mL</span>
-              </button>
-              <div className="text-xs font-bold text-[var(--mano-muted)]">
-                انتخاب سریع غلظت‌های کالیبرهٔ تب‌بر و آلرژی:
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {LIQUID_FORMULATION_LIST.map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    data-testid={`scanner-preset-${f.id}`}
-                    onClick={() => applyPreset(f)}
-                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
-                      presetOverride?.id === f.id
-                        ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
-                        : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
-                    }`}
-                  >
-                    {f.shortLabelFa}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : null}
-        </div>
-      </section>
-
-      {scanError ? <SeverityAlert severity="caution" title="وضعیت بررسی تصویر در مرورگر" body={scanError} /> : null}
-      {gatewayMeta ? <GatewayMetaBanner meta={gatewayMeta} policyError={policyError} /> : null}
-
-      {/* Step 2 & 3: Active Label Review + Side-by-Side Photo + Mandatory Parent Verification */}
-      {!hasActiveReview ? (
-        <SeverityAlert
-          severity="info"
-          title="آمادهٔ بررسی برچسب بطری"
-          body="پس از گرفتن عکس برچسب یا باز کردن بخش ورود دستی، می‌توانید غلظت بطری را با مقادیر کالیبره تطبیق دهید و پس از تأیید مستقیم به محاسبه‌گر سرنگ بروید."
-        />
-      ) : (
-        <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Editable Fields + Local Photo Reference */}
-          <div className="mano-editorial-open space-y-4 py-1 lg:col-span-6">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
-                ۲. تطبیق و ویرایش مقادیر برچسب
-              </h2>
-              <button
-                type="button"
-                onClick={resetScanner}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-muted)]"
-              >
-                <RotateCcw className="h-4 w-4 shrink-0" />
-                <span>اسکن جدید</span>
-              </button>
-            </div>
-
-            {previewUrl ? (
-              <div className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3">
-                <div className="flex items-center justify-between text-xs font-bold text-[var(--mano-muted)]">
-                  <span>تصویر محلی بطری (فقط روی دستگاه شما)</span>
-                  <button
-                    type="button"
-                    onClick={() => setZoomPreview((z) => !z)}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-ink)]"
-                  >
-                    {zoomPreview ? <ZoomOut className="h-4 w-4 shrink-0" /> : <ZoomIn className="h-4 w-4 shrink-0" />}
-                    <span>{zoomPreview ? 'نمای عادی' : 'بزرگ‌نمایی'}</span>
-                  </button>
+            {showManualFallback ? (
+              <div className="space-y-3 border-t border-[var(--mano-hairline)] pt-3">
+                <button
+                  type="button"
+                  data-testid="scanner-manual-btn"
+                  onClick={() => startManualEntry(false)}
+                  className="mano-btn-outline w-full text-xs"
+                >
+                  <Edit3 className="h-4 w-4 shrink-0" />
+                  <span>ورود دستی عدد mg و mL</span>
+                </button>
+                <div className="text-xs font-bold text-[var(--mano-muted)]">
+                  انتخاب سریع غلظت‌های کالیبرهٔ تب‌بر و آلرژی:
                 </div>
-                <div className="overflow-auto rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)]">
-                  <img
-                    src={previewUrl}
-                    alt="پیش‌نمایش برچسب شربت برای مقایسه چشمی"
-                    className={`w-full object-contain transition-transform ${zoomPreview ? 'max-h-96 scale-125 origin-top' : 'max-h-52'}`}
-                  />
+                <div className="flex flex-wrap gap-2">
+                  {LIQUID_FORMULATION_LIST.map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      data-testid={`scanner-preset-${f.id}`}
+                      onClick={() => applyPreset(f)}
+                      className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
+                        presetOverride?.id === f.id
+                          ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
+                          : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
+                      }`}
+                    >
+                      {f.shortLabelFa}
+                    </button>
+                  ))}
                 </div>
               </div>
             ) : null}
-
-            <div>
-              <label htmlFor="scanner-drug-name-input" className="block text-xs font-bold text-[var(--mano-ink)]">
-                نام دارو روی بطری
-              </label>
-              <input
-                id="scanner-drug-name-input"
-                type="text"
-                value={drugNameFa}
-                placeholder="مثلاً قطره استامینوفن یا شربت ایبوپروفن"
-                onChange={(e) => {
-                  setDrugNameFa(e.target.value);
-                  setPresetOverride(null);
-                  setParentVerified(false);
-                }}
-                className="mano-input mt-1"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <div className="text-xs font-bold text-[var(--mano-ink)]">مادهٔ مؤثره:</div>
-              <div className="flex flex-wrap gap-2">
-                {INGREDIENT_OPTIONS.map((item) => (
-                  <button
-                    key={item.key}
-                    type="button"
-                    onClick={() => {
-                      setIngredientKey(item.key);
-                      setPresetOverride(null);
-                      setParentVerified(false);
-                    }}
-                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
-                      ingredientKey === item.key
-                        ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
-                        : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
-                    }`}
-                  >
-                    {item.labelFa}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="text-xs font-bold text-[var(--mano-ink)]">شکل دارویی:</div>
-              <div className="flex flex-wrap gap-2">
-                {DOSAGE_FORM_OPTIONS.map((item) => (
-                  <button
-                    key={item.key}
-                    type="button"
-                    onClick={() => {
-                      setDosageForm(item.key);
-                      setPresetOverride(null);
-                      setParentVerified(false);
-                    }}
-                    className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
-                      dosageForm === item.key
-                        ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
-                        : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
-                    }`}
-                  >
-                    {item.labelFa}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 border-t border-[var(--mano-border)] pt-3 sm:grid-cols-2">
-              <div>
-                <label htmlFor="scanner-mg-input" className="block text-xs font-bold">
-                  مقدار ماده مؤثره (mg)
-                </label>
-                <input
-                  id="scanner-mg-input"
-                  type="text"
-                  inputMode="decimal"
-                  dir="ltr"
-                  placeholder="مثلاً 120"
-                  value={mgAmountText}
-                  onChange={(e) => {
-                    setMgAmountText(e.target.value);
-                    setPresetOverride(null);
-                    setParentVerified(false);
-                  }}
-                  className="mano-input mt-1 tabular-nums"
-                />
-              </div>
-              <div>
-                <label htmlFor="scanner-perml-input" className="block text-xs font-bold">
-                  در هر حجم (mL)
-                </label>
-                <input
-                  id="scanner-perml-input"
-                  type="text"
-                  inputMode="decimal"
-                  dir="ltr"
-                  placeholder="مثلاً 5"
-                  value={perMlAmountText}
-                  onChange={(e) => {
-                    setPerMlAmountText(e.target.value);
-                    setPresetOverride(null);
-                    setParentVerified(false);
-                  }}
-                  className="mano-input mt-1 tabular-nums"
-                />
-              </div>
-            </div>
           </div>
+        </section>
 
-          {/* Step 3: Verification, Mix-Up Warnings & Syringe Preview */}
-          <div className="space-y-4 lg:col-span-6">
-            <div className="mano-focal-anchor space-y-4 p-5">
+        {scanError || gatewayMeta ? (
+          <div className="mano-sheet-section space-y-3">
+            {scanError ? <SeverityAlert severity="caution" title="وضعیت بررسی تصویر در مرورگر" body={scanError} /> : null}
+            {gatewayMeta ? <GatewayMetaBanner meta={gatewayMeta} policyError={policyError} /> : null}
+          </div>
+        ) : null}
+
+        {/* Step 2 & 3: Active Label Review + Side-by-Side Photo + Mandatory Parent Verification */}
+        {!hasActiveReview ? (
+          <div className="mano-sheet-section">
+            <SeverityAlert
+              severity="info"
+              title="آمادهٔ بررسی برچسب بطری"
+              body="پس از گرفتن عکس برچسب یا باز کردن بخش ورود دستی، می‌توانید غلظت بطری را با مقادیر کالیبره تطبیق دهید و پس از تأیید مستقیم به محاسبه‌گر سرنگ بروید."
+            />
+          </div>
+        ) : (
+          <section className="mano-split-grid">
+            {/* Editable Fields + Local Photo Reference */}
+            <div className="mano-sheet-section space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
+                  ۲. تطبیق و ویرایش مقادیر برچسب
+                </h2>
+                <button
+                  type="button"
+                  onClick={resetScanner}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-xs font-bold text-[var(--mano-muted)]"
+                >
+                  <RotateCcw className="h-4 w-4 shrink-0" />
+                  <span>اسکن جدید</span>
+                </button>
+              </div>
+
+              {previewUrl ? (
+                <div className="space-y-2 rounded-2xl bg-[var(--mano-surface-soft)] p-3">
+                  <div className="flex items-center justify-between text-xs font-bold text-[var(--mano-muted)]">
+                    <span>تصویر محلی بطری (فقط روی دستگاه شما)</span>
+                    <button
+                      type="button"
+                      onClick={() => setZoomPreview((z) => !z)}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-xs font-bold text-[var(--mano-ink)]"
+                    >
+                      {zoomPreview ? <ZoomOut className="h-4 w-4 shrink-0" /> : <ZoomIn className="h-4 w-4 shrink-0" />}
+                      <span>{zoomPreview ? 'نمای عادی' : 'بزرگ‌نمایی'}</span>
+                    </button>
+                  </div>
+                  <div className="overflow-auto rounded-xl bg-[var(--mano-surface)]">
+                    <img
+                      src={previewUrl}
+                      alt="پیش‌نمایش برچسب شربت برای مقایسه چشمی"
+                      className={`w-full object-contain transition-transform ${zoomPreview ? 'max-h-96 scale-125 origin-top' : 'max-h-52'}`}
+                    />
+                  </div>
+                </div>
+              ) : null}
+
+              <div>
+                <label htmlFor="scanner-drug-name-input" className="block text-xs font-bold text-[var(--mano-ink)]">
+                  نام دارو روی بطری
+                </label>
+                <input
+                  id="scanner-drug-name-input"
+                  type="text"
+                  value={drugNameFa}
+                  placeholder="مثلاً قطره استامینوفن یا شربت ایبوپروفن"
+                  onChange={(e) => {
+                    setDrugNameFa(e.target.value);
+                    setPresetOverride(null);
+                    setParentVerified(false);
+                  }}
+                  className="mano-input mt-1"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <div className="text-xs font-bold text-[var(--mano-ink)]">مادهٔ مؤثره:</div>
+                <div className="flex flex-wrap gap-2">
+                  {INGREDIENT_OPTIONS.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => {
+                        setIngredientKey(item.key);
+                        setPresetOverride(null);
+                        setParentVerified(false);
+                      }}
+                      className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
+                        ingredientKey === item.key
+                          ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
+                          : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+                      }`}
+                    >
+                      {item.labelFa}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <div className="text-xs font-bold text-[var(--mano-ink)]">شکل دارویی:</div>
+                <div className="flex flex-wrap gap-2">
+                  {DOSAGE_FORM_OPTIONS.map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => {
+                        setDosageForm(item.key);
+                        setPresetOverride(null);
+                        setParentVerified(false);
+                      }}
+                      className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
+                        dosageForm === item.key
+                          ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
+                          : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+                      }`}
+                    >
+                      {item.labelFa}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 border-t border-[var(--mano-hairline)] pt-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="scanner-mg-input" className="block text-xs font-bold">
+                    مقدار ماده مؤثره (mg)
+                  </label>
+                  <input
+                    id="scanner-mg-input"
+                    type="text"
+                    inputMode="decimal"
+                    dir="ltr"
+                    placeholder="مثلاً 120"
+                    value={mgAmountText}
+                    onChange={(e) => {
+                      setMgAmountText(e.target.value);
+                      setPresetOverride(null);
+                      setParentVerified(false);
+                    }}
+                    className="mano-input mt-1 tabular-nums"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="scanner-perml-input" className="block text-xs font-bold">
+                    در هر حجم (mL)
+                  </label>
+                  <input
+                    id="scanner-perml-input"
+                    type="text"
+                    inputMode="decimal"
+                    dir="ltr"
+                    placeholder="مثلاً 5"
+                    value={perMlAmountText}
+                    onChange={(e) => {
+                      setPerMlAmountText(e.target.value);
+                      setPresetOverride(null);
+                      setParentVerified(false);
+                    }}
+                    className="mano-input mt-1 tabular-nums"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Step 3: Verification, Mix-Up Warnings & Forward CTA */}
+            <div className="mano-sheet-section mano-sheet-band-warm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                   {reconciled.drugNameFa}
@@ -676,43 +683,44 @@ const SyrupScannerForProfile: React.FC = () => {
                 <span>تأیید و انتقال به محاسبه‌گر سرنگ</span>
               </button>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      {savedSyrupScans.length > 0 ? (
-        <section className="mano-band-warm space-y-2 p-5">
-          <h3 className="text-xs font-extrabold text-[var(--mano-muted)]">
-            آخرین بطری‌های تأییدشدهٔ کودک
-          </h3>
-          <div className="divide-y divide-[var(--mano-border)]">
-            {savedSyrupScans.slice(0, 5).map((s) => (
-              <div key={s.id} className="flex items-center justify-between gap-2 py-2 text-xs">
-                <div className="min-w-0">
-                  <div className="truncate font-bold text-[var(--mano-ink)]">{s.detectedDrugNameFa}</div>
-                  <div className="tabular-nums text-xs text-[var(--mano-muted)]">
-                    {s.mgAmount} mg / {s.perMlAmount} mL • {dosageFormLabelFa(s.dosageForm)}
+        {savedSyrupScans.length > 0 ? (
+          <DisclosureSection
+            titleFa="آخرین بطری‌های تأییدشدهٔ کودک"
+            badgeFa={String(savedSyrupScans.slice(0, 5).length)}
+            tone="warm"
+          >
+            <div className="mano-list-divided">
+              {savedSyrupScans.slice(0, 5).map((s) => (
+                <div key={s.id} className="flex items-center justify-between gap-2 py-2.5 text-xs first:pt-0 last:pb-0">
+                  <div className="min-w-0">
+                    <div className="truncate font-bold text-[var(--mano-ink)]">{s.detectedDrugNameFa}</div>
+                    <div className="tabular-nums text-xs text-[var(--mano-muted)]">
+                      {s.mgAmount} mg / {s.perMlAmount} mL • {dosageFormLabelFa(s.dosageForm)}
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => loadSavedBottle(s)}
+                    className="min-h-[44px] shrink-0 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3.5 text-xs font-bold text-[var(--mano-ink)]"
+                  >
+                    بازبینی
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => loadSavedBottle(s)}
-                  className="min-h-[44px] shrink-0 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3.5 text-xs font-bold text-[var(--mano-ink)]"
-                >
-                  بازبینی
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
+              ))}
+            </div>
+          </DisclosureSection>
+        ) : null}
 
-      <div className="flex items-center gap-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-xs text-[var(--mano-muted)]">
-        <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--mano-gold)]" />
-        <span>هیچ تصویر اسکن‌شده‌ای جایگزین خواندن مستقیم برچسب دارو توسط والد یا داروساز نیست.</span>
+        <div className="mano-sheet-section flex items-center gap-2 text-xs text-[var(--mano-muted)]">
+          <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--mano-gold)]" />
+          <span>هیچ تصویر اسکن‌شده‌ای جایگزین خواندن مستقیم برچسب دارو توسط والد یا داروساز نیست.</span>
+        </div>
+
+        <SourceBadge embedded sourceIds={['aap_med_safety', 'applied12_medication']} />
       </div>
-
-      <SourceBadge sourceIds={['aap_med_safety', 'applied12_medication']} />
     </div>
   );
 };

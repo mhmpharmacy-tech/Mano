@@ -5,6 +5,7 @@ import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { ProductComparisonSection } from '../components/ProductComparisonSection.tsx';
+import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
 interface SkinGuideCard {
   id: string;
@@ -81,18 +82,19 @@ export const SkinScreen: React.FC = () => {
   const { navigate } = useMano();
 
   return (
-    <div className="space-y-6" data-testid="skin-screen">
+    <div className="mano-sheet" data-testid="skin-screen">
       <ManoPageHeader
         eyebrowFa="راهنمای تصویری پوست کودک"
         titleFa="مشکلات پوستی رایج، تست لیوان و مراقبت پوشک"
         descriptionFa="آموزش تصویری اگزما، کهیر، عرق‌سوز، آزمون لیوان شیشه‌ای، سوختگی پوشک و مقایسه کرم‌های محافظ بازار ایران"
         accentTone="coral"
+        variant="sheet"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
       />
 
       {/* Quick Triage CTAs */}
-      <section className="mano-band-coral grid grid-cols-1 items-center gap-5 p-5 md:grid-cols-3">
+      <section className="mano-sheet-section mano-sheet-band-coral grid grid-cols-1 items-center gap-5 md:grid-cols-3">
         <div className="space-y-3 md:col-span-2">
           <h2 className="font-display-fa flex items-center gap-2 text-base font-extrabold text-[var(--mano-danger)]">
             <Baby className="h-5 w-5 shrink-0" />
@@ -109,7 +111,7 @@ export const SkinScreen: React.FC = () => {
               type="button"
               data-testid="skin-triage-rash-btn"
               onClick={() => navigate({ name: 'symptoms', initialFlowId: 'skin_rash' })}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-danger-solid)] px-4 text-xs font-bold text-[var(--mano-on-danger)] transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
+              className="mano-btn-danger"
             >
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>ارزیابی علائم بثورات پوستی</span>
@@ -118,7 +120,7 @@ export const SkinScreen: React.FC = () => {
               type="button"
               data-testid="skin-triage-diaper-btn"
               onClick={() => navigate({ name: 'symptoms', initialFlowId: 'diaper_rash' })}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
+              className="mano-btn-primary"
             >
               <Stethoscope className="h-4 w-4 shrink-0" />
               <span>بررسی سوختگی پوشک</span>
@@ -135,20 +137,20 @@ export const SkinScreen: React.FC = () => {
         </div>
       </section>
 
-      {/* Parent-Friendly Visual Guide Grid */}
-      <section className="space-y-3" data-testid="skin-visual-atlas">
-        <div className="flex items-center justify-between gap-2">
+      {/* Parent-Friendly Visual Guide Connected Grid */}
+      <section data-testid="skin-visual-atlas">
+        <div className="mano-sheet-section border-b border-[var(--mano-hairline)]">
           <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
             اطلس تصویری مشکلات پوستی رایج کودکان (آموزشی، غیرتشخیصی)
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {PEDIATRIC_SKIN_GUIDES.map((item) => (
+        <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] md:grid-cols-2 md:divide-y-0">
+          {PEDIATRIC_SKIN_GUIDES.map((item, idx) => (
             <article
               key={item.id}
               data-testid={`skin-guide-card-${item.id}`}
-              className="flex flex-col overflow-hidden rounded-[22px] border border-[var(--mano-border)]/50 bg-[var(--mano-surface-soft)]/65"
+              className={`flex flex-col ${idx % 2 === 1 ? 'md:border-s md:border-[var(--mano-hairline)]' : ''} ${idx >= 2 ? 'md:border-t md:border-[var(--mano-hairline)]' : ''}`}
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--mano-surface-soft)]">
                 <img
@@ -162,21 +164,21 @@ export const SkinScreen: React.FC = () => {
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between space-y-3 p-4">
+              <div className="mano-sheet-section flex flex-1 flex-col justify-between space-y-3">
                 <div className="space-y-2.5">
                   <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                     {item.titleFa}
                   </h3>
                   <ul className="list-disc space-y-1 pr-4 text-xs leading-5 text-[var(--mano-muted)]">
-                    {item.keySignsFa.map((sign, idx) => (
-                      <li key={idx}>{sign}</li>
+                    {item.keySignsFa.map((sign, sIdx) => (
+                      <li key={sIdx}>{sign}</li>
                     ))}
                   </ul>
-                  <div className="rounded-xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-5 text-[var(--mano-ink)]">
+                  <div className="border-t border-[var(--mano-hairline)] pt-2.5 text-xs leading-5 text-[var(--mano-ink)]">
                     <span className="font-bold text-[var(--mano-primary)]">مراقبت حمایتی: </span>
                     {item.homeCareFa}
                   </div>
-                  <div className="rounded-xl border border-[var(--mano-danger-border)]/70 bg-[var(--mano-danger-soft)]/70 p-3 text-xs leading-5 text-[var(--mano-danger-ink)] dark:border-[var(--mano-danger-border)] dark:bg-[var(--mano-danger-soft)]/60 dark:text-[var(--mano-danger)]">
+                  <div className="rounded-xl bg-[var(--mano-danger-soft)]/70 px-3 py-2.5 text-xs leading-5 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
                     <span className="font-bold">زمان مراجعه پزشکی: </span>
                     {item.whenToSeeDoctorFa}
                   </div>
@@ -185,7 +187,7 @@ export const SkinScreen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate({ name: 'symptoms', initialFlowId: item.symptomFlowId })}
-                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[12px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/60 px-3 text-xs font-bold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-primary-soft)]"
+                  className="mano-btn-outline w-full text-xs text-[var(--mano-primary)]"
                 >
                   <Stethoscope className="h-4 w-4 shrink-0" />
                   <span>بررسی نشانه‌های خطر مرتبط</span>
@@ -196,18 +198,20 @@ export const SkinScreen: React.FC = () => {
         </div>
       </section>
 
-      <SeverityAlert
-        severity="danger"
-        title="هشدار حیاتی: ممنوعیت مصرف خودسرانه کورتون‌های قوی زیر پوشک و روی صورت"
-        body="پوست مرطوب و پوشیده‌شده زیر پوشک یا پوست نازک صورت جذب کورتون موضعی (مانند بتامتازون، کلوبتازول یا تریامسینولون N.N) را چند برابر می‌کند و می‌تواند به نازک شدن پوست، تشدید عفونت قارچی یا عوارض هورمونی منجر شود. استفاده از پودر تالک نیز به دلیل خطر استنشاق ریوی در نوزادان ممنوع است."
-      />
+      <div className="mano-sheet-section">
+        <SeverityAlert
+          severity="danger"
+          title="هشدار حیاتی: ممنوعیت مصرف خودسرانه کورتون‌های قوی زیر پوشک و روی صورت"
+          body="پوست مرطوب و پوشیده‌شده زیر پوشک یا پوست نازک صورت جذب کورتون موضعی (مانند بتامتازون، کلوبتازول یا تریامسینولون N.N) را چند برابر می‌کند و می‌تواند به نازک شدن پوست، تشدید عفونت قارچی یا عوارض هورمونی منجر شود. استفاده از پودر تالک نیز به دلیل خطر استنشاق ریوی در نوزادان ممنوع است."
+        />
+      </div>
 
-      {/* Validated Medication & Hygiene Shortcuts */}
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      {/* Connected Medication & Hygiene Shortcuts */}
+      <section className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] sm:grid-cols-3 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
         <button
           type="button"
           onClick={() => navigate({ name: 'medicine-detail', slug: 'topical-zinc-vs-steroid-cream' })}
-          className="mano-band-warm p-4 text-right transition-colors hover:opacity-95"
+          className="mano-subrow rounded-none p-4 text-right sm:p-5"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-danger)]">
             <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -224,7 +228,7 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'medicine-detail', slug: 'cetirizine-antihistamine-pediatric' })}
-          className="mano-band-sage p-4 text-right transition-colors hover:opacity-95"
+          className="mano-subrow rounded-none p-4 text-right sm:p-5"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
             <Pill className="h-4 w-4 shrink-0" />
@@ -241,7 +245,7 @@ export const SkinScreen: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ name: 'supplements-hygiene' })}
-          className="mano-band-warm p-4 text-right transition-colors hover:opacity-95"
+          className="mano-subrow rounded-none p-4 text-right sm:p-5"
         >
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
             <Sparkles className="h-4 w-4 shrink-0" />
@@ -256,9 +260,16 @@ export const SkinScreen: React.FC = () => {
         </button>
       </section>
 
-      <ProductComparisonSection />
+      <DisclosureSection
+        titleFa="مقایسه علمی محصولات و ابزارهای مراقبت کودک"
+        subtitleFa="مقایسه بی‌طرفانه بر پایه دستورالعمل‌های AAP، WHO و FDA"
+        tone="sage"
+        icon={<Sparkles className="h-4 w-4 shrink-0" />}
+      >
+        <ProductComparisonSection embedded />
+      </DisclosureSection>
 
-      <SourceBadge sourceIds={['applied12_diaper', 'nelson_22_general']} reviewStatus="VERIFIED" />
+      <SourceBadge sourceIds={['applied12_diaper', 'nelson_22_general']} reviewStatus="VERIFIED" embedded />
     </div>
   );
 };

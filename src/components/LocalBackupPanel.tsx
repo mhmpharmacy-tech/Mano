@@ -7,10 +7,14 @@ import { AccessibleDialog } from './AccessibleDialog.tsx';
 const fieldClass = 'mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 py-2 text-sm';
 const actionClass = 'min-h-[44px] rounded-xl bg-[var(--mano-primary)] px-4 py-2 text-sm font-bold text-[var(--mano-on-primary)] disabled:opacity-50';
 
-export const LocalBackupPanel: React.FC = () => {
+export const LocalBackupPanel: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [mode, setMode] = useState<'export' | 'import' | null>(null);
   return (
-    <section data-testid="local-backup-panel" aria-labelledby="local-backup-title" className="space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5">
+    <section
+      data-testid="local-backup-panel"
+      aria-labelledby="local-backup-title"
+      className={embedded ? 'space-y-3' : 'space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5'}
+    >
       <h2 id="local-backup-title" className="flex items-center gap-2 text-base font-extrabold"><LockKeyhole aria-hidden="true" className="h-5 w-5" />پشتیبان رمزدار و بازیابی</h2>
       <p className="text-sm leading-7 text-[var(--mano-muted)]">یک فایل رمزدار از ثبت‌های این مرورگر بگیرید و در جای امن نگه دارید. فایل و گذرواژه به سرور ارسال نمی‌شوند. بدون گذرواژه، بازیابی فایل امکان‌پذیر نیست.</p>
       <div className="flex flex-wrap gap-2">

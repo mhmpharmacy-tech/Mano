@@ -66,6 +66,7 @@ interface ManoPageHeaderProps {
   backLabelFa?: string;
   actions?: React.ReactNode;
   withMascot?: boolean;
+  variant?: 'standalone' | 'sheet';
   className?: string;
   testId?: string;
 }
@@ -79,15 +80,20 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
   backLabelFa = 'خانه',
   actions,
   withMascot = true,
+  variant = 'standalone',
   className = '',
   testId,
 }) => {
   const tone = TONE_MAP[accentTone];
+  const containerClass =
+    variant === 'sheet'
+      ? `mano-page-intro-sheet border-b border-[var(--mano-hairline)] ${tone.gradientClass} px-4 py-4 sm:px-6 sm:py-5 ${className}`
+      : `mano-card-reveal rounded-[24px] border ${tone.borderClass} ${tone.gradientClass} px-4 py-4 shadow-[var(--mano-shadow-glass)] backdrop-blur-lg sm:px-6 sm:py-5 ${className}`;
 
   return (
     <header
       data-testid={testId}
-      className={`mano-card-reveal rounded-[24px] border ${tone.borderClass} ${tone.gradientClass} px-4 py-4 shadow-[var(--mano-shadow-glass)] backdrop-blur-lg sm:px-6 sm:py-5 ${className}`}
+      className={containerClass}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-center gap-3.5">

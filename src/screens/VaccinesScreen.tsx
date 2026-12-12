@@ -57,12 +57,9 @@ export const VaccinesScreen: React.FC = () => {
   }, [vaccineSummary.items, filter]);
 
   return (
-    <div className="space-y-6" data-testid="vaccines-screen">
-      {privateCareEnabled && <aside className="mano-card p-4 space-y-2 text-sm" data-testid="local-tracking-separation">
-        <p>این ابزار آموزشی از ثبت محلی استفاده می‌کند و به فرزند حساب آنلاین متصل نیست. در این مسیر فقط داده ساختگی وارد کنید.</p>
-        <button type="button" className="mano-btn-outline" onClick={()=>navigate({name:'my-child'})}>ثبت خصوصی در پرونده فرزند انتخاب‌شده</button>
-      </aside>}
+    <div className="mano-sheet" data-testid="vaccines-screen">
       <ManoPageHeader
+        variant="sheet"
         accentTone="olive"
         eyebrowFa="برنامه ایمن‌سازی کشوری"
         titleFa="جدول واکسیناسیون کشوری کودکان"
@@ -70,11 +67,20 @@ export const VaccinesScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
+      {privateCareEnabled && (
+        <aside className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3 text-sm" data-testid="local-tracking-separation">
+          <p>این ابزار آموزشی از ثبت محلی استفاده می‌کند و به فرزند حساب آنلاین متصل نیست. در این مسیر فقط داده ساختگی وارد کنید.</p>
+          <button type="button" className="mano-btn-outline" onClick={() => navigate({ name: 'my-child' })}>
+            ثبت خصوصی در پرونده فرزند انتخاب‌شده
+          </button>
+        </aside>
+      )}
+
       {/* Birth Date Input & Summary KPIs */}
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <section className="mano-split-grid">
         <form
           onSubmit={handleApplyBirthDate}
-          className="mano-band-sage p-5 space-y-3 lg:col-span-5"
+          className="mano-sheet-section mano-sheet-band-sage space-y-3"
         >
           <label htmlFor="vaccine-birthdate-input" className="font-display-fa flex items-center gap-2 text-sm font-extrabold">
             <Calendar className="h-4 w-4 shrink-0 text-[var(--mano-success)]" />
@@ -88,7 +94,7 @@ export const VaccinesScreen: React.FC = () => {
               value={birthDateInput}
               onChange={(e) => setBirthDateInput(e.target.value)}
               placeholder="مثال: 1403/06/15"
-              className="min-h-[44px] flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 text-sm tabular-nums"
+              className="min-h-[44px] flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm tabular-nums"
             />
             <button
               type="submit"
@@ -104,7 +110,7 @@ export const VaccinesScreen: React.FC = () => {
             </p>
           ) : null}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--mano-border)] pt-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--mano-hairline)] pt-3 text-xs">
             <label className="flex items-center gap-2 font-bold">
               <input
                 type="checkbox"
@@ -123,7 +129,7 @@ export const VaccinesScreen: React.FC = () => {
                 setVaccineReminders({ ...vaccineReminders, leadDaysBefore: Number(e.target.value) })
               }
               aria-label="تعداد روز یادآور پیش از موعد"
-              className="rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-2 py-1 text-xs"
+              className="rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface)] px-2 py-1 text-xs"
             >
               <option value={1}>۱ روز قبل</option>
               <option value={3}>۳ روز قبل</option>
@@ -132,26 +138,26 @@ export const VaccinesScreen: React.FC = () => {
           </div>
         </form>
 
-        <div className="mano-band-warm grid grid-cols-2 gap-4 p-5 sm:grid-cols-4 lg:col-span-7">
-          <div className="space-y-1">
+        <div className="mano-sheet-band-warm grid grid-cols-2 divide-x divide-x-reverse divide-y divide-[var(--mano-hairline)] sm:grid-cols-4 sm:divide-y-0">
+          <div className="space-y-1 p-4">
             <div className="text-xs text-[var(--mano-muted)]">تزریق‌شده</div>
             <div className="font-display-fa tabular-nums text-2xl font-extrabold text-[var(--mano-success)]">
               {toPersianDigits(vaccineSummary.administeredCoreCount)} / {toPersianDigits(vaccineSummary.totalCoreCount)}
             </div>
           </div>
-          <div className="space-y-1">
+          <div className="space-y-1 p-4">
             <div className="text-xs text-[var(--mano-muted)]">نزدیک موعد</div>
             <div className="font-display-fa tabular-nums text-2xl font-extrabold text-[var(--mano-gold-ink)]">
               {toPersianDigits(vaccineSummary.dueSoonCount)}
             </div>
           </div>
-          <div className="space-y-1">
+          <div className="space-y-1 p-4">
             <div className="text-xs text-[var(--mano-muted)]">عقب‌افتاده</div>
             <div className="font-display-fa tabular-nums text-2xl font-extrabold text-[var(--mano-danger)]">
               {toPersianDigits(vaccineSummary.overdueCount)}
             </div>
           </div>
-          <div className="space-y-1">
+          <div className="space-y-1 p-4">
             <div className="text-xs text-[var(--mano-muted)]">نوبت بعدی</div>
             <div className="text-xs font-extrabold leading-5 text-[var(--mano-ink)]">
               {vaccineSummary.nextUpcoming ? vaccineSummary.nextUpcoming.definition.titleFa : 'کامل / نامشخص'}
@@ -161,13 +167,13 @@ export const VaccinesScreen: React.FC = () => {
       </section>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap gap-2">
+      <div className="mano-sheet-section flex flex-wrap gap-2 py-3">
         {FILTER_OPTIONS.map((opt) => (
           <button
             key={opt.id}
             type="button"
             onClick={() => setFilter(opt.id)}
-            className={`min-h-[44px] rounded-[12px] border px-3.5 text-xs font-bold transition-colors ${
+            className={`min-h-[44px] rounded-full border px-3.5 text-xs font-bold transition-colors ${
               filter === opt.id
                 ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
                 : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
@@ -178,8 +184,8 @@ export const VaccinesScreen: React.FC = () => {
         ))}
       </div>
 
-      {/* Vaccine Cards */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {/* Connected Vaccine List */}
+      <div className="mano-list-divided">
         {filteredItems.map((item) => {
           const badgeColors =
             item.status === 'ADMINISTERED'
@@ -203,13 +209,20 @@ export const VaccinesScreen: React.FC = () => {
                     ? 'تعویق موقت با نظر پزشک'
                     : 'پیش رو';
 
+          const rowToneClass =
+            item.status === 'OVERDUE'
+              ? 'mano-sheet-band-coral'
+              : item.status === 'DUE_SOON'
+                ? 'mano-sheet-band-warm'
+                : '';
+
           return (
             <article
               key={item.definition.id}
               data-testid={`vaccine-card-${item.definition.id}`}
-              className={`${item.status === 'OVERDUE' || item.status === 'DUE_SOON' ? 'mano-focal-anchor' : 'rounded-[22px] bg-[var(--mano-surface-soft)]/70 border border-[var(--mano-border)]/50'} p-5 space-y-3`}
+              className={`mano-sheet-section space-y-3 ${rowToneClass}`}
             >
-              <div className="flex items-start justify-between gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <div className="text-xs font-semibold text-[var(--mano-muted)]">
                     {item.definition.milestoneLabelFa}
@@ -221,24 +234,25 @@ export const VaccinesScreen: React.FC = () => {
                     {item.definition.titleFa}
                   </h2>
                 </div>
-                <Syringe className="h-5 w-5 shrink-0 text-[var(--mano-success)]" />
+                <div className={`flex items-center gap-1.5 text-xs font-bold ${badgeColors}`}>
+                  {item.status === 'ADMINISTERED' ? (
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                  ) : (
+                    <Clock className="h-4 w-4 shrink-0" />
+                  )}
+                  <span>{statusText}</span>
+                </div>
               </div>
 
-              <div className={`flex items-center gap-1.5 text-xs font-bold ${badgeColors}`}>
-                {item.status === 'ADMINISTERED' ? (
-                  <CheckCircle2 className="h-4 w-4 shrink-0" />
-                ) : (
-                  <Clock className="h-4 w-4 shrink-0" />
-                )}
-                <span>{statusText}</span>
-              </div>
-
-              <div className="rounded-2xl bg-[var(--mano-surface)]/75 p-3 text-xs leading-6 dark:bg-[var(--mano-surface-soft)]">
-                <div className="font-bold">واکسن‌های شامل‌شده: {item.definition.vaccinesIncludedFa}</div>
-                <div className="mt-1 text-[var(--mano-muted)]">
+              <div className="space-y-1 text-xs leading-6">
+                <div className="flex items-center gap-1.5 font-bold">
+                  <Syringe className="h-4 w-4 shrink-0 text-[var(--mano-success)]" />
+                  <span>واکسن‌های شامل‌شده: {item.definition.vaccinesIncludedFa}</span>
+                </div>
+                <div className="text-[var(--mano-muted)]">
                   روش تجویز: {item.definition.administrationMethodFa}
                 </div>
-                <p className="mt-1 text-[var(--mano-muted)]">{item.definition.careNotesFa}</p>
+                <p className="text-[var(--mano-muted)]">{item.definition.careNotesFa}</p>
               </div>
 
               <div className="flex flex-wrap gap-2 pt-1">
@@ -278,7 +292,7 @@ export const VaccinesScreen: React.FC = () => {
         })}
       </div>
 
-      <SourceBadge sourceIds={['cdc_milestones']} />
+      <SourceBadge embedded sourceIds={['cdc_milestones']} />
     </div>
   );
 };

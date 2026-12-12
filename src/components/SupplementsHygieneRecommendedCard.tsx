@@ -26,6 +26,7 @@ import { AccessibleDialog } from './AccessibleDialog.tsx';
 interface SupplementsHygieneRecommendedCardProps {
   onAskPharmacist: (categoryId: string) => void;
   onOpenAllGuides?: () => void;
+  embedded?: boolean;
 }
 
 function ProductIcon({ kind }: { kind: RecommendedChildCareProduct['iconKind'] }) {
@@ -48,6 +49,7 @@ function ProductIcon({ kind }: { kind: RecommendedChildCareProduct['iconKind'] }
 export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecommendedCardProps> = ({
   onAskPharmacist,
   onOpenAllGuides,
+  embedded = false,
 }) => {
   const [activeGroup, setActiveGroup] = useState<'supplements' | 'hygiene'>('supplements');
   const [selectedProduct, setSelectedProduct] = useState<RecommendedChildCareProduct | null>(null);
@@ -58,9 +60,9 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
   return (
     <section
       data-testid="supplements-hygiene-recommended-card"
-      className="mano-flow-section overflow-hidden"
+      className={embedded ? 'overflow-hidden' : 'mano-flow-section overflow-hidden'}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-border)] px-3 py-4 sm:px-5">
+      <div className={embedded ? 'flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-hairline)] pb-3' : 'flex flex-wrap items-center justify-between gap-3 border-b border-[var(--mano-border)] px-3 py-4 sm:px-5'}>
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[var(--mano-primary)]/15 text-[var(--mano-primary)]">
             <Sparkles className="h-5 w-5" />
