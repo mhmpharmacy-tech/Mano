@@ -24,6 +24,17 @@ REJECTED={
 "a3f54de3f533eba889da976a6e6e635f4179f1b68f71e1f2ef11514be747eec1",
 "fba4582f4f3d30dcbd9e6b29279a07c797391d730a6a93377a52bd9a8eb7e74f",
 "35311e1f44b66cedb249d46b8734253e4501b595cdc8a8170e67c92cfc0c0c87"}
+# Byte-pinned visual decisions from artifact 16604259140.
+REJECTED.update({
+    "3a43ff1a1cf0ba1c806d13d60f356ac3632717d32f96753df60a36650096fcb8",
+    "a254b0bb849b26e9916ed491913c0bd55fdad4e9ec5e28d7f6fdd79e3daef00f",
+    "67126ed3b71d544dc7e307b2eb65a1ce4aac4ee70f640f0ab0c875e3513f8c56",
+    "d1f9f1ed0a64a6602fb9626a0237a6d08490c6353505021ad320ad43d26e56f3",
+    "0a17e1d0fb326ee5c5100e9c156629d180d1a7f53332a35a6f2da156c993e1df",
+    "f236d31787dde8ed7f016e4f044ba2c02659adb1f0902f6c50b3ef6ae9b80584",
+    "2028e4dd1544c2d7b183f970b464f86976976623f9fdf4912459c6ce862622fc",
+    "b981f4aeeebc8bad33be79330cf1704b24deddd658e3839339236c73d8f120ee",
+})
 ROWS=[
 ("family:nan-ar-iran-370","370 g","https://www.nestle.ir/fa/brands/nan-ar","https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png"),
 ("base:bebelac-ar","400 g","https://rotbe1.ir/shop/شیر-خشک-ببلاک-ای-آر- -400-گرم/product_10390510",None),
