@@ -211,6 +211,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await checklist.getByRole("checkbox").first().isChecked(), true, "An explicitly checked routine must survive reopening its dialog");
   await page.keyboard.press("Escape");
 
+  await openChildDisclosure(page, "مرور سریع مکمل‌ها و محصولات بهداشتی داروخانه‌ای ایران (۱۰ دسته)");
   const productTrigger = page.locator('[data-testid^="supplement-product-"]').first();
   await productTrigger.click();
   const product = page.locator("#mano-supplement-product-dialog");
