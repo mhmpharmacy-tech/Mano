@@ -10,6 +10,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.example.ui.components.ManoRoleWelcome
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.example.domain.util.configureAppCheck
@@ -34,7 +36,13 @@ class MainActivity : ComponentActivity() {
     setContent {
       ManoKidsTheme(darkTheme = isSystemInDarkTheme()) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-          ManoApp(
+          var entry by rememberSaveable { mutableStateOf("") }
+          val directLaunch = openTimelineOnLaunch || openVaccinesOnLaunch || openTreatmentPlanOnLaunch || pendingDeepLinkUri != null
+          if (entry.isEmpty() && !directLaunch) {
+            ManoRoleWelcome { pharmacist -> entry = if (pharmacist) "pharmacist" else "family" }
+          } else ManoApp(
+            openPharmacistOnLaunch = entry == "pharmacist",
+            onConsumedPharmacistLaunch = { entry = "family" },
             openTimelineOnLaunch = openTimelineOnLaunch,
             onConsumedTimelineLaunch = { openTimelineOnLaunch = false },
             openVaccinesOnLaunch = openVaccinesOnLaunch,
