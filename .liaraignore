@@ -45,6 +45,7 @@ firebase.web.generated.json
 node_modules/
 independent-backend/node_modules/
 dist/
+dist-care-review/
 web-artifacts/
 
 # Non-runtime documentation, previews & test suites

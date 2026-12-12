@@ -4,7 +4,9 @@ const require=createRequire(new URL('../package.json',import.meta.url));
 
 const step=process.argv[2];
 if(!['prepare','finish'].includes(step)) throw Error('Unknown build step');
-const marker=new URL('../dist/.mano-care-review.json',import.meta.url);
+const outDir=process.env.MANO_CARE_BUILD_OUT_DIR??'dist';
+if(!['dist','dist-care-review'].includes(outDir))throw Error('Invalid care build output directory');
+const marker=new URL('../'+outDir+'/.mano-care-review.json',import.meta.url);
 if(process.env.MANO_CARE_LIARA_REVIEW!=='true'){
   // Do not allow a stale marker to authorize a later review launch.
   if(step==='finish')rmSync(marker,{force:true});

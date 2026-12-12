@@ -1,5 +1,6 @@
 import http from 'node:http';
 import { once } from 'node:events';
+import { resolveReviewBuild, safeCareStartupCode } from './care-review-build.mjs';
 
 // Route only the care API to the independently verified handler.
 // Never fall through to the public app for an unavailable care request.
@@ -26,7 +27,9 @@ export async function startSharedLiaraReview(env=process.env){
   const port=Number(env.PORT??'3000');
   if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid application port');
   const runtimeState={shuttingDown:false};
-  const publicApp=await createApp({runtimeState,env:{...env,MANO_CLINICAL_SERVICE_ENABLED:'false',VITE_MANO_ONLINE_ENABLED:'false'}});
+  let reviewDist;
+  try { reviewDist=resolveReviewBuild(); } catch { /* public fallback stays online */ }
+  const publicApp=await createApp({runtimeState,productionDistDir:reviewDist,env:{...env,MANO_CLINICAL_SERVICE_ENABLED:'false',VITE_MANO_ONLINE_ENABLED:'false'}});
   const router=createSharedReviewRouter(publicApp);
   const server=http.createServer(router.handler);
   server.listen(port,'0.0.0.0');
@@ -41,8 +44,8 @@ export async function startSharedLiaraReview(env=process.env){
         router.enable(care.handler);
         console.log(JSON.stringify({careReview:true,databaseTls:care.databaseTls}));
       }
-    } catch {
-      console.error('MANO care review unavailable; public web remains online. Verify review build, database and ingress.');
+    } catch(error) {
+      console.error(JSON.stringify({careReview:false,publicWeb:true,code:safeCareStartupCode(error)}));
     }
   })();
   const stop=async()=>{

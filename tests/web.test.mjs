@@ -231,3 +231,38 @@ test('care runtime dependencies are locked production dependencies of the root d
   assert.equal(typeof prepareLiaraReview,'function');
   assert.throws(()=>readLiaraReviewConfig({}),/Private review configuration required/);
 });
+
+test('Liara selects only a valid isolated review bundle and never fabricates a marker', async () => {
+  const {mkdtemp,mkdir,writeFile,rm}=await import('node:fs/promises');
+  const {tmpdir}=await import('node:os');
+  const {join}=await import('node:path');
+  const {resolveReviewBuild,safeCareStartupCode}=await import('../scripts/care-review-build.mjs');
+  const root=await mkdtemp(join(tmpdir(),'mano-build-'));
+  try {
+    await mkdir(join(root,'dist'));
+    await writeFile(join(root,'dist','index.html'),'public');
+    assert.throws(()=>resolveReviewBuild(root),/CARE_BUILD_MISSING/);
+    await mkdir(join(root,'dist-care-review'));
+    const dir=join(root,'dist-care-review');
+    const marker=join(dir,'.mano-care-review.json');
+    await writeFile(marker,JSON.stringify({mode:'private-care-review',version:1}));
+    assert.throws(()=>resolveReviewBuild(root),/CARE_BUILD_INVALID/);
+    await writeFile(join(dir,'index.html'),'review');
+    assert.equal(resolveReviewBuild(root),dir);
+    await writeFile(marker,'invalid');
+    assert.throws(()=>resolveReviewBuild(root),/CARE_BUILD_INVALID/);
+    assert.equal(safeCareStartupCode(new Error('secret-password')), 'CARE_INITIALIZATION_FAILED');
+    assert.equal(safeCareStartupCode(new Error('CARE_BUILD_MISSING')), 'CARE_BUILD_MISSING');
+    await rm(dir,{recursive:true});
+    await writeFile(join(root,'dist','.mano-care-review.json'),JSON.stringify({mode:'private-care-review',version:1}));
+    assert.equal(resolveReviewBuild(root),join(root,'dist'));
+  } finally {await rm(root,{recursive:true,force:true});}
+});
+
+test('Liara post-build uses explicit review flags and keeps the public dist separate', async () => {
+  const hook=await readFile(new URL('../liara_post_build.sh',import.meta.url),'utf8');
+  assert.match(hook,/MANO_CARE_LIARA_REVIEW=true VITE_MANO_PRIVATE_CARE=true VITE_MANO_ONLINE_ENABLED=false/);
+  assert.match(hook,/MANO_CARE_BUILD_OUT_DIR=dist-care-review npm run build -- --outDir dist-care-review/);
+  const marker=await readFile(new URL('../scripts/prepare-care-build.mjs',import.meta.url),'utf8');
+  assert.match(marker,/MANO_CARE_BUILD_OUT_DIR/);
+});
