@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "iran_market_package_reference_review_only",
-  "baselineMain": "28d60c2aeb2191d4205ba1b92eac74bd55ef6e69",
+  "baselineMain": "5b4b068dec6cb2d716541a04d9818a10f0901c83",
   "reviewedDate": "2026-12-12",
   "targetGroups": 80,
   "activeProducts": 147,
@@ -3856,7 +3856,7 @@
       "runtimeImported": false,
       "productionDisplayAllowed": false,
       "decision": "identity_conflict",
-      "reason": "Similac Total Comfort 1 source visibly says 360 g against catalog 400 g and has retailer watermark."
+      "reason": "Main PR #350 corrected the documented package weight to 360 g while preserving the historical key. The unresolved full-label, image authenticity and redistribution gates remain closed. Acquired retail reference has watermark."
     },
     {
       "targetKey": "family:similac-total-comfort-2-400",
@@ -3885,7 +3885,7 @@
       "runtimeImported": false,
       "productionDisplayAllowed": false,
       "decision": "identity_conflict",
-      "reason": "Similac Total Comfort 2 source visibly says 360 g against catalog 400 g and has retailer watermark."
+      "reason": "Main PR #350 corrected the documented package weight to 360 g while preserving the historical key. The unresolved full-label, image authenticity and redistribution gates remain closed. Acquired retail reference has watermark."
     },
     {
       "targetKey": "family:sinatears-sina-10",

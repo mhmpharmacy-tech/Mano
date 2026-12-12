@@ -1,6 +1,6 @@
 # MANO Iranian package review
 
-The review covers all 80 pinned groups and 147 active members at main commit 28d60c2aeb2191d4205ba1b92eac74bd55ef6e69. Each group has one outcome and source evidence in [the review register](catalog-photo-discovery/20261212-iran-package-review.json).
+The review covers all 80 pinned groups and 147 active members at main commit 5b4b068dec6cb2d716541a04d9818a10f0901c83. Each group has one outcome and source evidence in [the review register](catalog-photo-discovery/20261212-iran-package-review.json).
 
 | Outcome | Groups |
 | --- | ---: |
@@ -35,8 +35,10 @@ The importer verifies the full archive, decoded pixels, current exact-member pin
 
 Offline review validation and integrity regression tests run in photo-library CI. Web tests cover exact pins, missing/changed files, recall, owner exclusions, identity conflicts, aliases and opened gates. Android has four Robolectric tests using a synthetic image for the matching native checks. Existing browser, packaging and Android build workflows run on the pull request.
 
-Local baseline checks passed 455 application tests, 12 Web tests, Chromium browser checks, 48 Functions tests, 11 backend tests and synthetic PostgreSQL isolation/consent/revocation integration. Initial local Android tests ran 220 tests with three failures caused by an incomplete isolated copy missing public Web files. The copy was repaired before rerunning. Firefox initially failed to launch in the sandbox. Final revision CI and local follow-up results should be read alongside these baseline results.
+Local checks passed 456 application tests, 12 Web tests, Chromium browser checks, 48 Functions tests, 11 backend tests and synthetic PostgreSQL isolation/consent/revocation integration. Initial local Android tests ran 220 tests with three failures caused by an incomplete isolated copy missing public Web files. The repaired copy passed all 220 tests, with one skipped, and produced the debug APK. The regular Web build and standard APK excluded the private references. A real Chromium component check decoded all eight reference images, verified their hashes and dimensions, and confirmed that the Ciplex 10 mL image does not appear on the 5 mL product. Firefox ran outside the sandbox after an initial launch restriction and exposed horizontal overflow at 200% root text size. The hero now contains its decorative glows using overflow-hidden. The existing browser test covers this regression. Final CI results are attached to the pull request.
 
 ## Patient information
 
 All tests use synthetic configuration and records. No real patient records were accessed or published. The production environment was not provided or security-verified. Existing production and clinical release gates remain closed. Successful development tests do not establish production authorization, consent, retention, backup or access-control evidence.
+
+The Similac Total Comfort weights were concurrently corrected to 360 g on main in PR #350. Those changes are included here. Existing identity review holds remain closed pending complete label and image verification.

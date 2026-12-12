@@ -106,3 +106,6 @@ firebase.web.generated.json
 
 # Iran-market references for internal Web and Android review only.
 /docs/review/packshots/20261212-iranprivate/
+
+# Python reference validation cache.
+__pycache__/
