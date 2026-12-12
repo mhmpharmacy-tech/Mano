@@ -32,16 +32,38 @@ export function readLiaraReviewConfig(env=process.env){
 
 // The edge must have been verified to terminate HTTPS and overwrite forwarded
 // scheme headers. Never trust a header from a peer outside the exact allowlist.
-export function createLiaraReviewServer(pool,site,dist,peers){
+export function createLiaraReviewHandler(pool,site,dist,peers){
   const app=careApp(pool,site,dist);
-  return http.createServer((req,res)=>{
+  return (req,res)=>{
     if(!peers.has(peerAddress(req.socket.remoteAddress))||
       req.headers.host!==site.host||req.headers['x-forwarded-proto']!=='https'){
       res.writeHead(403,{'Cache-Control':'no-store','Content-Type':'text/plain; charset=utf-8'});
       res.end('Forbidden');return;
     }
     app(req,res);
-  });
+  };
+}
+
+export function createLiaraReviewServer(pool,site,dist,peers){
+  return http.createServer(createLiaraReviewHandler(pool,site,dist,peers));
+}
+
+// Initialize only the guarded care request handler, never a second public listener.
+export async function prepareLiaraReview(env=process.env){
+  const {site,peers}=readLiaraReviewConfig(env);
+  const marker=JSON.parse(readFileSync(new URL('../../dist/.mano-care-review.json',import.meta.url),'utf8'));
+  if(marker.mode!=='private-care-review'||marker.version!==1)throw Error('Review build required');
+  const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE,false,env);
+  try {
+    const status=await verifyDatabase(pool);
+    const handler=createLiaraReviewHandler(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),peers);
+    const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);
+    timer.unref();
+    return {handler,databaseTls:status.databaseTls,close:async()=>{clearInterval(timer);await pool.end();}};
+  } catch(error){
+    await pool.end().catch(()=>{});
+    throw error;
+  }
 }
 
 export async function startLiaraReview(env=process.env){

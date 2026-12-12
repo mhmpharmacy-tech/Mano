@@ -182,3 +182,32 @@ test('unapproved product photos render branded dosage-form emblem cards instead 
   assert.match(photo, /data-testid="product-photo-unavailable"/);
   assert.match(photo, /data-testid="product-photo-approved"/);
 });
+
+test('shared Liara review keeps public health online and fails closed for unavailable care', async () => {
+  const {createSharedReviewRouter}=await import('../scripts/liara-shared-review.mjs');
+  const http=await import('node:http');
+  const {once}=await import('node:events');
+  let publicHits=0,careHits=0;
+  const router=createSharedReviewRouter((_req,res)=>{publicHits++;res.end('public');});
+  const server=http.createServer(router.handler);
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const url='http://127.0.0.1:'+server.address().port;
+  try {
+    assert.equal(await (await fetch(url+'/api/health')).text(),'public');
+    for(const route of ['/api/care','/api/care/ready','/API/CARE/session','/api/care?probe=1']){
+      const r=await fetch(url+route);
+      assert.equal(r.status,503);
+      assert.equal(r.headers.get('cache-control'),'no-store');
+      assert.equal(r.headers.get('set-cookie'),null);
+      assert.deepEqual(await r.json(),{code:'CARE_UNAVAILABLE'});
+    }
+    assert.equal(publicHits,1);
+    router.enable((req,res)=>{careHits++;res.statusCode=403;res.end('guarded');});
+    assert.equal((await fetch(url+'/api/care/session')).status,403);
+    assert.equal(careHits,1);
+    assert.equal(await (await fetch(url+'/api/ready')).text(),'public');
+    router.disable();
+    assert.equal((await fetch(url+'/api/care/session')).status,503);
+    assert.equal(careHits,1);
+  } finally {server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+});

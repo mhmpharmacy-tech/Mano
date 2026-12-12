@@ -26,13 +26,13 @@ function resolveServerExecArgs(serverPath) {
   }
 }
 
-// Existing website remains the default. No automatic fallback from a failed care launch.
+// Public web remains available even if the opt-in care API cannot initialize.
 if (process.env.MANO_CARE_LIARA_REVIEW === 'true') {
   try {
-    const { startLiaraReview } = await import('../independent-backend/care/liara-host.mjs');
-    await startLiaraReview();
+    const { startSharedLiaraReview } = await import('./liara-shared-review.mjs');
+    await startSharedLiaraReview();
   } catch {
-    console.error('MANO care review startup refused; verify build, private database and trusted ingress configuration.');
+    console.error('MANO shared web startup failed.');
     process.exitCode = 1;
   }
 } else {
