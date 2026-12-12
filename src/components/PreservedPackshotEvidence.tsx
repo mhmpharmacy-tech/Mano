@@ -1,6 +1,6 @@
 import ownerScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import type {UnifiedProduct} from '../domain/unifiedProductReview.ts';
-import {preservedManifests,preservedFiles,iranPackshots} from './reviewPhotoAssets.ts';
+import {preservedManifests,preservedFiles,iranPackshots,v16Packshots} from './reviewPhotoAssets.ts';
 import exactRegistry from '../data/catalog-review/family-reference-photos.json';
 type Evidence = {visualKind?:string;noteFa?:string;productKey:string|null;sha256?:string;historicalStatus?:string;processingMethod?:string;originalSha256?:string;origin?:string;ownerVisualApproved?:boolean;visualMatchApproved?:boolean;file:string;sourceImageUrl?:string;width:number;height:number;photoApproved:boolean;labelVerified:boolean;clinicalApproved:boolean;runtimeImported:boolean;productionDisplayAllowed?:boolean;representativeFor?:string[];representativeName?:string};
 type Manifest = {schemaVersion:number;mode:string;entries:Evidence[];sourceArchiveSha256?:string;installedFromArchiveSha256?:string;catalogBlob?:string;ownerScopeBlob?:string};
@@ -35,8 +35,18 @@ const v119Eligible=(r:Evidence)=>v93Eligible(r)&&["base:razak-zinc-sulfate-10","
 const v115Eligible=(r:Evidence)=>v93Eligible(r)&&r.productKey==='base:vitaviva-melatonight'&&!r.representativeFor;
 const v113Eligible=(r:Evidence)=>v93Eligible(r)&&r.productKey==='family:farabiotic-sabular-sachet-10'&&!r.representativeFor;
 const exactIds = new Set(exactRegistry.entries.map(e=>'family:'+e.id));
+const v16Label=(origin:string)=>origin==='v16_owner_approved_illustration'?'بازسازی تصویری تأییدشده؛ عکس واقعی نیست':'مرجع تصویری منتخب؛ اصالت بسته و برچسب تأیید نشده';
+function V16Display({photo,compact=false}:{photo:(typeof v16Packshots)[number];compact?:boolean}){
+ return <figure className={compact?'flex items-start gap-2':'space-y-2 rounded-[14px] border border-[var(--mano-border)] p-3'} data-testid="v16-private-packshot">
+  <img src={photo.src} alt={v16Label(photo.r.origin)} className={compact?'w-20 h-20 object-contain bg-white':'mx-auto max-h-[360px] max-w-full object-contain bg-white'} loading="lazy" decoding="async"/>
+  <figcaption className="text-xs">{v16Label(photo.r.origin)} · {photo.r.displayTitle} · فقط برای بازبینی داخلی داروساز، نه تأیید دوز یا مصرف.</figcaption>
+ </figure>;
+}
 export function PreservedPackshotEvidence({productKey}:{productKey:string}){
-  if(import.meta.env.VITE_MANO_CATALOG_REVIEW!=='true'||exactIds.has(productKey))return null;
+  if(import.meta.env.VITE_MANO_CATALOG_REVIEW!=='true')return null;
+  const v16=v16Packshots.find(({r})=>r.productKey===productKey);
+  if(v16)return <V16Display photo={v16}/>;
+  if(exactIds.has(productKey))return null;
   const found=Object.entries(preservedManifests).flatMap(([path,value])=>{
     const m=value as Manifest;
     if(m.schemaVersion!==1||!Array.isArray(m.entries)||m.mode==='private_iran_reference_review_only')return [];
@@ -69,6 +79,9 @@ export function PreservedPackshotEvidence({productKey}:{productKey:string}){
 export function PrivateCompactPackshot({members,quiet=false}:{members:readonly UnifiedProduct[];quiet?:boolean}){
  const empty=quiet?null:<p className="text-xs">تصویر نماینده در انتظار تطبیق</p>;
  if(import.meta.env.VITE_MANO_CATALOG_REVIEW!=='true')return empty;
+ const v16Rows=v16Packshots.filter(({r})=>members.some(p=>p.key===r.productKey));
+ const v16=ownerScope.compactCatalogPolicy.preferredRepresentativeKeys.map(k=>v16Rows.find(x=>x.r.productKey===k)).find(Boolean)??v16Rows[0];
+ if(v16)return <V16Display photo={v16} compact/>;
  const rows=[selectedPath,v83Path,v93Path,v94Path,v95Path,v96Path,v97Path,v102Path,v103Path,v105Path,v109Path,v112Path,v113Path,v115Path,v119Path,v121Path].flatMap(path=>{
   const m=preservedManifests[path] as Manifest|undefined;
   if(!m||m.schemaVersion!==1||(path===selectedPath?!selectedManifest(m):m.mode!=='private_bulk_packshot_review_only')||!Array.isArray(m.entries))return [];
