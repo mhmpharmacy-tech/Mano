@@ -14,7 +14,25 @@
       "currentAndroidPath": null,
       "displayAllowed": false,
       "clinicalApproval": false,
-      "redistributionPermission": false
+      "redistributionPermission": false,
+      "canonicalProductId": "abidi-ferro-fort-children",
+      "candidateReview": {
+        "status": "source-required",
+        "historicalSha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
+        "dimensions": {
+          "width": 150,
+          "height": 100
+        },
+        "source": "owner-supplied; historical metadata from PR #345 and #346",
+        "visualVerification": "insufficient_resolution_to_reverify_exact_label",
+        "localPath": null,
+        "webPath": null,
+        "androidAssetPath": null,
+        "repositoryReviewPath": null,
+        "photoApproved": false,
+        "productionDisplayAllowed": false,
+        "redistributionPermissionVerified": false
+      }
     },
     {
       "productId": "var_iron_pediabest",
@@ -38,5 +56,7 @@
     "var_iron_ferrofort",
     "var_iron_pediabest"
   ],
-  "note": "Historical hashes identify removed binaries only; they are not hashes of current files. No replacement asset acquired."
+  "note": "Historical hashes identify removed binaries only; they are not hashes of current files. No replacement asset acquired. Reconciliation after #346: distinct low-resolution candidate remains source-required and is recorded only as historical metadata; no new asset or approval. Original reviewedMainSha and watermark decision are retained.",
+  "reconciledMainSha": "2aa281675e4e49a0135ad4fcd880af10eb59f0df",
+  "reconciledDate": "2026-12-12"
 }
