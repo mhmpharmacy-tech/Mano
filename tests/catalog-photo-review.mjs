@@ -241,7 +241,7 @@ try {
           assert.equal(row.runtimeImported,false);
           if(exactRegistry.entries.some(e=>'family:'+e.id===row.productKey))continue;
           const refs=evidenceByKey.get(row.productKey)??[];
-          refs.push({...row,mode:manifest.mode});
+          if(!refs.some(r=>r.sha256===row.sha256)) refs.push({...row,mode:manifest.mode});
           evidenceByKey.set(row.productKey,refs);
         }
       }

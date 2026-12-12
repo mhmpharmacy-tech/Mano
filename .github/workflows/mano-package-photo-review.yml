@@ -13,6 +13,7 @@ on:
       - 'src/components/**'
       - 'src/domain/**'
       - 'tests/catalog-photo-review.mjs'
+      - 'tests/iran-packshots.mjs'
       - 'tests/fixtures/photo-review*'
       - 'app/**'
       - 'vite.config.ts'
@@ -38,6 +39,7 @@ jobs:
           python3 scripts/test-family-photo-library.py
           python3 scripts/verify-family-photo-library.py
           python3 -m pip install Pillow==12.1.1
+          python3 scripts/photo-review/verify-accepted-iran-library.py
           python3 scripts/photo-review/iran_references.py
           python3 scripts/photo-review/test_iran_references.py
           python3 scripts/photo-review/test_family_packshot_coverage.py
@@ -64,27 +66,23 @@ jobs:
           VITE_MANO_CATALOG_REVIEW: 'true'
         run: npm run build
       - name: Verify actual photo bytes in web build
-        run: |
-          python3 - <<'PY'
-          import base64,hashlib,json,re
-          from pathlib import Path
-          root=Path('src/data/catalog-review')
-          files=list(Path('dist').rglob('*'))
-          hashes={hashlib.sha256(p.read_bytes()).hexdigest() for p in files if p.is_file() and p.suffix=='.webp'}
-          for p in files:
-              if p.is_file() and p.suffix in {'.js','.html','.css'}:
-                  for encoded in re.findall(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',p.read_text(encoding='utf8')):
-                      hashes.add(hashlib.sha256(base64.b64decode(encoded)).hexdigest())
-          manifests=(('family-photo-library.json','entries'),('photo-approvals.json','approved'),
-                     ('photo-candidates.json','candidates'),('family-photo-candidates.json','candidates'),('family-reference-photos.json','entries'))
-          for name,field in manifests:
-              entries=json.loads((root/name).read_text())[field]
-              missing=[r['id'] for r in entries if r['sha256'] not in hashes]
-              if missing: raise SystemExit('Missing images in web build '+name+': '+', '.join(missing))
-              print(name,':',len(entries),'actual registered assets present in web build')
-          if not json.loads((root/'family-photo-library.json').read_text())['entries']:
-              print('COVERAGE: no verified family packshots; no product image has been approved by this check.')
-          PY
+        run: python3 scripts/photo-review/verify-web-photo-bundle.py review
+
+  persistent-iran-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox
+      - name: Decode and verify the actual committed images without optional archives
+        run: node tests/iran-packshots.mjs
 
   synthetic-review-ui:
     runs-on: ubuntu-24.04

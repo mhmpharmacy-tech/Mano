@@ -58,6 +58,7 @@ class IranPackshotReferencesTest {
 
     @Test fun detailAndCompactOnlyAcceptThePinnedMemberAndFile() {
         assertTrue(isPreservedPackshotFolder("20261212-iranprivate"))
+        assertTrue(isPreservedPackshotFolder("20261212-accepted-iran"))
         assertFalse(isPreservedPackshotFolder("../20261212-iranprivate"))
         val reads = mutableListOf<String>()
         val entries = validatedIranPackshots(manifest(), registry(pin()), setOf("family:other", key)) {
@@ -73,6 +74,17 @@ class IranPackshotReferencesTest {
         val recall = "family:synthetic-recall-review"
         assertFalse(valid(manifest(row().put("productKey", recall)),
             registry(pin().put("productKey", recall)), setOf(recall)))
+    }
+
+    @Test fun persistentLibraryUsesItsOwnAssetsAndRejectsArbitraryFolders() {
+        val reads = mutableListOf<String>()
+        val result = validatedIranPackshots(manifest(), registry(pin()), setOf(key), "20261212-accepted-iran") {
+            reads.add(it)
+            image
+        }
+        assertEquals(listOf("20261212-accepted-iran/$sha.png"), reads)
+        assertEquals(key, result.single().getString("productKey"))
+        assertTrue(validatedIranPackshots(manifest(), registry(pin()), setOf(key), "../other") { image }.isEmpty())
     }
 
     @Test fun closedReviewFlagsAndSchemaAreRequired() {
