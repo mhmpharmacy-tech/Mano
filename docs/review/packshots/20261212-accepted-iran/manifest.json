@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "mode": "private_iran_reference_review_only",
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false,
+  "entries": [
+    {
+      "productKey": "base:kharazmi-adsol",
+      "sha256": "1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594",
+      "width": 1000,
+      "height": 1000,
+      "file": "1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594.jpg",
+      "origin": "iran_package_reference",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:ciplex-sina-10",
+      "sha256": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114",
+      "width": 750,
+      "height": 800,
+      "file": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp",
+      "origin": "iran_package_reference",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:clavicillin-kowsar",
+      "sha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
+      "width": 442,
+      "height": 661,
+      "file": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
+      "origin": "iran_package_reference",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:mixacort-sina-5",
+      "sha256": "61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5",
+      "width": 703,
+      "height": 800,
+      "file": "61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5.webp",
+      "origin": "iran_package_reference",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "sha256": "7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b",
+      "width": 512,
+      "height": 512,
+      "file": "7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b.png",
+      "origin": "iran_package_reference",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:nan-ha-2",
+      "sha256": "f4957d5c4f00684d0ec0639715ed5c86820560ef4c1a18244afddb550d59404d",
+      "width": 512,
+      "height": 512,
+      "file": "f4957d5c4f00684d0ec0639715ed5c86820560ef4c1a18244afddb550d59404d.png",
+      "origin": "iran_package_reference",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:otisept-sina-10",
+      "sha256": "1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732",
+      "width": 703,
+      "height": 800,
+      "file": "1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732.webp",
+      "origin": "iran_package_reference",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}
