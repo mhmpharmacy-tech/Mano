@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'node_modules', 'app', 'gradle', 'functions', 'web-tools', 'scripts', 'tests'],
+    ignores: ['dist', 'dist-care-review', 'node_modules', 'app', 'gradle', 'functions', 'web-tools', 'scripts', 'tests'],
   },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],

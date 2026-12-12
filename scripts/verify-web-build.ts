@@ -1,7 +1,9 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 
-const dist = path.resolve('dist');
+const outputDirectory = process.argv[2] ?? 'dist';
+if (!['dist', 'dist-care-review'].includes(outputDirectory)) throw new Error('Invalid web build output directory');
+const dist = path.resolve(outputDirectory);
 const entries = ['index.html', 'preview/index.html', 'care/index.html', 'pharmacist/index.html'];
 for (const entry of entries) {
   const html = await readFile(path.join(dist, entry), 'utf8');

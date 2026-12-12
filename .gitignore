@@ -27,6 +27,7 @@ debug.keystore
 *-debug.log
 node_modules/
 dist/
+dist-care-review/
 web-artifacts/
 firebase.web.generated.json
 
