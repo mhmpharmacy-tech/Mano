@@ -342,7 +342,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         brandMakerFa: 'داروسازی دکتر عبیدی • ایران',
         dosageFormFa: 'قطره لیپوزومال + ویتامین C',
         ageRangeFa: '۶ تا ۲۴ ماه',
-        photoPath: '/assets/images/products/ferro-fort-children.webp',
+        photoPath: '', // No displayable packshot; the 150×100 owner candidate remains quarantined.
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
         elementalPerMlFa: '۱۵ mg آهن خالص در ۱ mL',
         ingredients: [
@@ -363,7 +363,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         brandMakerFa: 'پدیابست • داروخانه‌ای ایران',
         dosageFormFa: 'قطره لیپوزومال',
         ageRangeFa: '۶ تا ۲۴ ماه',
-        photoPath: '/assets/images/products/pediabest-iron.webp',
+        photoPath: '', // Rejected watermark-bearing packshot; no verified replacement.
         servingUnitFa: 'در هر ۱ میلی‌لیتر',
         elementalPerMlFa: '۷ mg آهن خالص در ۱ mL',
         ingredients: [

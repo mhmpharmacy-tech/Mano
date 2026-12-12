@@ -188,8 +188,8 @@ test('Phase 1-3 Web, Android, and Independent Backend files uphold safety, priva
 test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence, and formula-safety integrity checks', () => {
   const report = validateCentralAssetRegistry({ rootDir: ROOT });
   assert.equal(report.ok, true, `Asset registry errors: ${report.errors.join('; ')}`);
-  assert.equal(report.verifiedCount, 21);
-  assert.equal(report.pendingCount, 56);
+  assert.equal(report.verifiedCount, 20); // One historical watermark-rejected asset remains quarantined.
+  assert.equal(report.pendingCount, 57);
 
   // Keep Bebelac 3 blocked; Supramil 2 remains non-displayable until its exact binary is restored.
   const registry = JSON.parse(

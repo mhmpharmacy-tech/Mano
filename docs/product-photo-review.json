@@ -176,21 +176,27 @@
     {
       "id": "var_iron_ferrofort",
       "name": "قطره آهن فروفورت (FerroFort — دکتر عبیدی)",
-      "status": "rejected-watermark-quarantined",
+      "status": "source-required",
       "localPath": null,
-      "candidateSource": null,
-      "notes": "Archived file quarantined due to BABYDAROO.COM retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image. Binary removed from main in PR #338 on 2026-12-10; historical digest retained separately, no current local asset or display approval.",
+      "candidateSource": "Owner-supplied 150×100 WebP candidate retained as provenance only; historical SHA-256 2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423. Not a usable exact-label source.",
+      "notes": "The previous BABYDAROO.COM-watermarked binary remains rejected (historical SHA-256 7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87). The separate owner-supplied candidate is only 150×100 pixels; exact package text, concentration and 30 mL volume cannot be independently read. Candidate bytes are absent from the repository and review folder. No usable high-resolution original, local binary, or redistribution permission is verified. Keep blocked from display until a legible original is supplied and reconciled. No clinical approval or third-party reuse permission is inferred.",
       "approvedSha256": null,
       "expectedImportSha256": null,
       "photoApproval": null,
-      "watermarkAudit": {
-        "status": "retail-watermark-flagged",
-        "detectedWatermark": "BABYDAROO.COM",
-        "recommendation": "Replace with clean manufacturer packaging photograph when available while preserving current SHA-256 continuity."
-      },
       "productionDisplayAllowed": false,
       "photoApproved": false,
-      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87"
+      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "historicalRejectedAsset": {
+        "status": "rejected-watermark-quarantined",
+        "detectedWatermark": "BABYDAROO.COM",
+        "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+        "productionDisplayAllowed": false
+      },
+      "candidateSha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
+      "candidateDimensions": {
+        "width": 150,
+        "height": 100
+      }
     },
     {
       "id": "var_iron_irofix_syrup",
