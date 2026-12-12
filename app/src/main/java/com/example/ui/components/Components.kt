@@ -71,7 +71,7 @@ enum class ManoCardTone {
 
 object ManoComponentDefaults {
   val ButtonShape: RoundedCornerShape = RoundedCornerShape(16.dp)
-  val CardShape: RoundedCornerShape = RoundedCornerShape(22.dp)
+  val CardShape = com.example.ui.theme.ManoShapes.medium // Shared 18dp card token; matches Web 18px.
   val BadgeShape: RoundedCornerShape = RoundedCornerShape(12.dp)
   val SubtleBorderWidth: Dp = 1.dp
   val ButtonMinHeight: Dp = 48.dp

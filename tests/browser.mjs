@@ -735,7 +735,8 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await onboardingPage.goto(origin, { waitUntil: "networkidle" });
   const onboarding = onboardingPage.locator("#mano-onboarding-dialog");
   await onboarding.waitFor();
-  assert.equal(await onboarding.getByRole("heading", { name: "آشنایی با مانو کید", exact: true }).evaluate(element => element === document.activeElement), true, "Onboarding must focus its heading");
+  assert.equal(await onboarding.getAttribute("aria-label"), "آشنایی با مانو کید", "Onboarding dialog must retain its accessible name");
+  assert.equal(await onboarding.getByRole("heading", { name: "به مانو کید خوش آمدید", exact: true }).evaluate(element => element === document.activeElement), true, "Onboarding must focus its actual first-slide heading");
   const onboardingRect = await onboarding.boundingBox();
   assert.ok(onboardingRect.y >= 0 && onboardingRect.y + onboardingRect.height <= 481, "Short-screen onboarding must fit within the viewport");
   assert.equal(await onboarding.evaluate(element => element.scrollHeight > element.clientHeight), true, "Long onboarding content must scroll rather than clip");

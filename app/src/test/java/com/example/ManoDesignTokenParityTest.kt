@@ -147,10 +147,12 @@ class ManoDesignTokenParityTest {
       "--mano-touch-min: 48px",
       "--mano-radius-card: 18px",
       "--mano-radius-control: 14px",
-      "font-family: \"Readex Pro\"",
-      "url(\"/fonts/readex_pro.ttf\")",
       "font-family: \"Vazirmatn\"",
       "url(\"/fonts/vazirmatn.ttf\")",
+      "url(\"/fonts/vazirmatn_medium.ttf\")",
+      "url(\"/fonts/vazirmatn_semibold.ttf\")",
+      "url(\"/fonts/vazirmatn_bold.ttf\")",
+      "url(\"/fonts/vazirmatn_extrabold.ttf\")",
       "@media (prefers-reduced-motion: reduce)",
     )
     requiredMappings.forEach { expected ->
@@ -170,8 +172,8 @@ class ManoDesignTokenParityTest {
       "--mano-surface: #171F1E",
       "--mano-primary: #58BFB3",
       "--mano-ink: #EAE6DC",
-      "\"Readex Pro\"",
-      "\"Vazirmatn\"",
+      "--font-sans: \"Vazirmatn\"",
+      "--font-display: \"Vazirmatn\"",
     ).forEach { expected ->
       assertTrue("src/index.css missing unified token: $expected", indexCss.contains(expected))
     }
@@ -197,11 +199,16 @@ class ManoDesignTokenParityTest {
       assertTrue("mano-tokens.css missing dark token: $expected", css.contains(expected))
     }
 
-    // Verify local Readex Pro font and bespoke hero illustration exist on both Android & Web
-    val webFont = File(root, "public/fonts/readex_pro.ttf")
-    val androidFont = File(root, "app/src/main/res/font/readex_pro.ttf")
-    assertTrue("Missing web Readex Pro font: ${webFont.path}", webFont.exists() && webFont.length() > 0L)
-    assertTrue("Missing Android Readex Pro font: ${androidFont.path}", androidFont.exists() && androidFont.length() > 0L)
+    // Both platforms deliberately use the unified local Vazirmatn type system.
+    listOf("vazirmatn", "vazirmatn_medium", "vazirmatn_semibold", "vazirmatn_bold", "vazirmatn_extrabold").forEach { name ->
+      val webFont = File(root, "public/fonts/$name.ttf")
+      val androidFont = File(root, "app/src/main/res/font/$name.ttf")
+      assertTrue("Missing web Vazirmatn font: ${webFont.path}", webFont.exists() && webFont.length() > 0L)
+      assertTrue("Missing Android Vazirmatn font: ${androidFont.path}", androidFont.exists() && androidFont.length() > 0L)
+      assertTrue("Web must declare local font $name", indexCss.contains("url(\"/fonts/$name.ttf\")"))
+    }
+    assertEquals(com.example.ui.theme.VazirmatnFontFamily, com.example.ui.theme.ReadexProFontFamily)
+    assertEquals(com.example.ui.theme.VazirmatnFontFamily, com.example.ui.theme.VazirmatnClinicalFontFamily)
 
     val webHero = File(root, "public/assets/images/img_mano_hero_banner.jpg")
     val androidHero = File(root, "app/src/main/res/drawable/img_mano_hero_banner.jpg")

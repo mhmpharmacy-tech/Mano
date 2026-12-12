@@ -29,7 +29,7 @@ data class VariantDifferentiatorBadge(
 )
 
 object ProductDisambiguation {
-  // Mirrors the 7 active SHA-256 verified original_packaging entries in src/data/catalog-review/central-asset-registry.json
+  // Mirrors the active SHA-256 verified original_packaging entries in src/data/catalog-review/central-asset-registry.json
   private val VERIFIED_PACKAGING_IDS: Map<String, String> =
     mapOf(
       "supp_iron_sideral" to "asset-sideral-gocce-pack",
@@ -39,7 +39,6 @@ object ProductDisambiguation {
       "var_iron_vitaglobin_tonic" to "asset-vitaglobin-tonic-200-pack",
       "var_multi_vivakids_drops" to "asset-vivakids-multivitamin-drops-30-pack",
       "var_multi_fefol_kids_immunity" to "asset-fefol-kids-immunity-120-pack",
-      "abidi-ferro-fort-children" to "asset-ferrofort-kids-30-pack",
     )
 
   private val WATERMARK_QUARANTINED_IDS: Map<String, String> =
@@ -52,6 +51,7 @@ object ProductDisambiguation {
 
   private val PENDING_LOCKED_IDS: Map<String, String> =
     mapOf(
+      "abidi-ferro-fort-children" to "asset-pending-ferrofort-kids-30",
       "formula_bebelac_3" to "asset-pending-bebelac-3",
       "bebelac-3" to "asset-pending-bebelac-3",
       "biogaia-protectis-baby" to "asset-pending-biogaia-protectis",
