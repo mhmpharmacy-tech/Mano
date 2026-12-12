@@ -92,3 +92,43 @@ test('bounded local limiter enforces peer/global quotas, capacity and expiry',()
  now=101;assert.equal(allow('c'),true);assert.equal(allow('d'),true);assert.equal(allow('e'),false);
  now=202;assert.equal(allow('e'),true);
 });
+
+import {checkEmailDelivery,sendCareInvitation,issueReviewEmailAccount} from './care/email-invitations.mjs';
+const mailEnv={MANO_CARE_EMAIL_REVIEW_ENABLED:'true',MANO_CARE_MAIL_SERVER_ID:'a'.repeat(24),
+  MANO_CARE_MAIL_API_TOKEN:'test-token-not-real-123456789',MANO_CARE_MAIL_FROM:'auth@manokid.com'};
+const invitationCode='b'.repeat(32);
+test('Liara email delivery is explicit, fixed HTTPS, single recipient, never returns code',async()=>{
+  assert.throws(()=>checkEmailDelivery('a@example.com',{}));
+  assert.throws(()=>checkEmailDelivery('a@example.com,b@example.com',mailEnv));
+  assert.throws(()=>checkEmailDelivery('a@example.com\r\nBcc: b@example.com',mailEnv));
+  assert.throws(()=>checkEmailDelivery('auth@manokid.com',mailEnv));
+  const sent=await sendCareInvitation('a@example.com',invitationCode,mailEnv,async(url,options)=>{
+    assert.equal(url,'https://mail-service.iran.liara.ir/api/v1/mails/'+'a'.repeat(24)+'/messages');
+    assert.equal(options.redirect,'error');
+    assert.equal(options.headers.Authorization,'Bearer '+mailEnv.MANO_CARE_MAIL_API_TOKEN);
+    const body=JSON.parse(options.body);
+    assert.equal(body.to,'a@example.com');assert.equal(body.from,'auth@manokid.com');
+    assert.ok(body.text.includes(invitationCode));assert.ok(!body.text.includes(mailEnv.MANO_CARE_MAIL_API_TOKEN));
+    return {status:201};
+  });
+  assert.deepEqual(sent,{acceptedByProvider:true});
+  await assert.rejects(sendCareInvitation('a@example.com',invitationCode,mailEnv,async()=>{throw Error('secret '+invitationCode)}),
+    {message:'Care email provider acceptance not confirmed'});
+  await assert.rejects(sendCareInvitation('a@example.com',invitationCode,mailEnv,async()=>({status:429})));
+});
+test('review invitation failure disables the issued account; invalid input never provisions',async()=>{
+  const calls=[];
+  const operate=async(kind,data)=>{calls.push({kind,data});return {accountId:'demo-id',invitation:invitationCode,expiresAt:'test'};};
+  const common={kind:'family',env:mailEnv,operate};
+  await assert.rejects(issueReviewEmailAccount({...common,data:{label:'real label',email:'a@example.com'}}));
+  assert.equal(calls.length,0);
+  await assert.rejects(issueReviewEmailAccount({...common,data:{label:'demo-family',email:'a@example.com'},send:async()=>({status:500})}));
+  assert.deepEqual(calls,[{kind:'family',data:{label:'demo-family'}},{kind:'disable',data:{accountId:'demo-id'}}]);
+  calls.length=0;
+  const accepted=await issueReviewEmailAccount({...common,data:{label:'demo-family',email:'a@example.com'},send:async()=>({status:201})});
+  assert.deepEqual(accepted,{accountId:'demo-id',acceptedByProvider:true,expiresAt:'test'});
+  assert.equal(calls.length,1);
+  await assert.rejects(issueReviewEmailAccount({kind:'pharmacist',env:mailEnv,operate,
+    data:{label:'demo-pharmacist',email:'a@example.com',pharmacyId:'id',verificationRef:'unverified'}}));
+  assert.equal(calls.length,1);
+});
