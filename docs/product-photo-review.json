@@ -179,7 +179,7 @@
       "status": "rejected-watermark-quarantined",
       "localPath": null,
       "candidateSource": null,
-      "notes": "Archived file quarantined due to BABYDAROO.COM retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image. Binary removed from main in PR #338 on 2026-12-10; historical digest retained separately, no current local asset or display approval.",
+      "notes": "Archived file quarantined due to BABYDAROO.COM retail watermark; display disabled. Status corrected on 2026-12-10: retail-watermarked archive is quarantined and must not be displayed; retain path and SHA-256 solely for provenance/audit. Replace only with clean, exact manufacturer/owner-authorized image. Binary removed from main in PR #338 on 2026-12-10; historical digest retained separately, no current local asset or display approval. Separate owner-supplied 150x100 candidate is also held, not the historical watermark-bearing binary. Its digest is historical only; exact label is not independently readable and active copies are absent on reviewed main. No display, clinical or redistribution approval inferred.",
       "approvedSha256": null,
       "expectedImportSha256": null,
       "photoApproval": null,
@@ -190,7 +190,25 @@
       },
       "productionDisplayAllowed": false,
       "photoApproved": false,
-      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87"
+      "historicalSha256": "7d11e9ab18a4f3d468b4940d63b343dcffba62ca01aacd2630a8ec1e5d45ef87",
+      "canonicalProductId": "abidi-ferro-fort-children",
+      "candidateReview": {
+        "status": "source-required",
+        "historicalSha256": "2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423",
+        "dimensions": {
+          "width": 150,
+          "height": 100
+        },
+        "source": "owner-supplied; historical metadata from PR #345 and #346",
+        "visualVerification": "insufficient_resolution_to_reverify_exact_label",
+        "localPath": null,
+        "webPath": null,
+        "androidAssetPath": null,
+        "repositoryReviewPath": null,
+        "photoApproved": false,
+        "productionDisplayAllowed": false,
+        "redistributionPermissionVerified": false
+      }
     },
     {
       "id": "var_iron_irofix_syrup",
