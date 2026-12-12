@@ -24,7 +24,7 @@ export const HARMONIC_FAMILIES: Record<HarmonicFamilyKey, HarmonicFamilyTokens> 
   emerald: {
     key: 'emerald',
     iconTileClass:
-      'border border-[var(--mano-primary-border)] bg-gradient-to-br from-[var(--mano-primary-soft)] to-[var(--mano-primary-soft)]/70 text-[var(--mano-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-none transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-primary-soft-hover)]',
+      'border border-[var(--mano-primary-border)] bg-gradient-to-br from-[var(--mano-primary-soft)] via-[var(--mano-primary-soft)]/85 to-[var(--mano-primary-soft)]/60 text-[var(--mano-primary)] shadow-[inset_0_1px_0_rgba(255,255,255,0.82),0_3px_8px_-3px_rgba(15,92,88,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-primary-soft-hover)]',
     cardHoverClass:
       'hover:border-[var(--mano-primary)] hover:bg-[var(--mano-surface-soft)]/85',
     badgeClass:
@@ -36,7 +36,7 @@ export const HARMONIC_FAMILIES: Record<HarmonicFamilyKey, HarmonicFamilyTokens> 
   lagoon: {
     key: 'lagoon',
     iconTileClass:
-      'border border-[var(--mano-info-border)] bg-gradient-to-br from-[var(--mano-info-soft)] to-[var(--mano-info-soft)]/70 text-[var(--mano-info)] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-none transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-info-soft-hover)]',
+      'border border-[var(--mano-info-border)] bg-gradient-to-br from-[var(--mano-info-soft)] via-[var(--mano-info-soft)]/85 to-[var(--mano-info-soft)]/60 text-[var(--mano-info)] shadow-[inset_0_1px_0_rgba(255,255,255,0.82),0_3px_8px_-3px_rgba(22,94,125,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-info-soft-hover)]',
     cardHoverClass:
       'hover:border-[var(--mano-info)] hover:bg-[var(--mano-info-soft)]/60',
     badgeClass:
@@ -48,7 +48,7 @@ export const HARMONIC_FAMILIES: Record<HarmonicFamilyKey, HarmonicFamilyTokens> 
   coral: {
     key: 'coral',
     iconTileClass:
-      'border border-[var(--mano-danger-border)] bg-gradient-to-br from-[var(--mano-danger-soft)] to-[var(--mano-danger-soft)]/70 text-[var(--mano-danger)] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-none transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-danger-soft-hover)]',
+      'border border-[var(--mano-danger-border)] bg-gradient-to-br from-[var(--mano-danger-soft)] via-[var(--mano-danger-soft)]/85 to-[var(--mano-danger-soft)]/60 text-[var(--mano-danger)] shadow-[inset_0_1px_0_rgba(255,255,255,0.82),0_3px_8px_-3px_rgba(180,68,52,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-danger-soft-hover)]',
     cardHoverClass:
       'hover:border-[var(--mano-danger)] hover:bg-[var(--mano-danger-soft)]/60',
     badgeClass:
@@ -60,7 +60,7 @@ export const HARMONIC_FAMILIES: Record<HarmonicFamilyKey, HarmonicFamilyTokens> 
   honey: {
     key: 'honey',
     iconTileClass:
-      'border border-[var(--mano-gold-border)] bg-gradient-to-br from-[var(--mano-gold-soft)] to-[var(--mano-gold-soft)]/70 text-[var(--mano-gold)] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-none transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-gold-soft-hover)]',
+      'border border-[var(--mano-gold-border)] bg-gradient-to-br from-[var(--mano-gold-soft)] via-[var(--mano-gold-soft)]/85 to-[var(--mano-gold-soft)]/60 text-[var(--mano-gold)] shadow-[inset_0_1px_0_rgba(255,255,255,0.82),0_3px_8px_-3px_rgba(165,115,32,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-gold-soft-hover)]',
     cardHoverClass:
       'hover:border-[var(--mano-gold)] hover:bg-[var(--mano-gold-soft)]/60',
     badgeClass:
@@ -72,7 +72,7 @@ export const HARMONIC_FAMILIES: Record<HarmonicFamilyKey, HarmonicFamilyTokens> 
   olive: {
     key: 'olive',
     iconTileClass:
-      'border border-[var(--mano-success-border)] bg-gradient-to-br from-[var(--mano-success-soft)] to-[var(--mano-success-soft)]/70 text-[var(--mano-success)] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-none transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-success-soft-hover)]',
+      'border border-[var(--mano-success-border)] bg-gradient-to-br from-[var(--mano-success-soft)] via-[var(--mano-success-soft)]/85 to-[var(--mano-success-soft)]/60 text-[var(--mano-success)] shadow-[inset_0_1px_0_rgba(255,255,255,0.82),0_3px_8px_-3px_rgba(38,107,69,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-success-soft-hover)]',
     cardHoverClass:
       'hover:border-[var(--mano-success)] hover:bg-[var(--mano-success-soft)]/60',
     badgeClass:
@@ -84,7 +84,7 @@ export const HARMONIC_FAMILIES: Record<HarmonicFamilyKey, HarmonicFamilyTokens> 
   iris: {
     key: 'iris',
     iconTileClass:
-      'border border-[var(--mano-plum-border)] bg-gradient-to-br from-[var(--mano-plum-soft)] to-[var(--mano-plum-soft)]/70 text-[var(--mano-plum)] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-none transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-plum-soft-hover)]',
+      'border border-[var(--mano-plum-border)] bg-gradient-to-br from-[var(--mano-plum-soft)] via-[var(--mano-plum-soft)]/85 to-[var(--mano-plum-soft)]/60 text-[var(--mano-plum)] shadow-[inset_0_1px_0_rgba(255,255,255,0.82),0_3px_8px_-3px_rgba(91,69,139,0.16)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-transform duration-150 group-hover:scale-[1.04] group-hover:bg-[var(--mano-plum-soft-hover)]',
     cardHoverClass:
       'hover:border-[var(--mano-plum)] hover:bg-[var(--mano-plum-soft)]/60',
     badgeClass:
@@ -102,14 +102,14 @@ const FEATURE_FAMILY_MAP: Record<FeatureId, HarmonicFamilyKey> = {
   'treatment-plan': 'emerald',
   vaccines: 'lagoon',
   growth: 'olive',
-  medicines: 'iris',
+  medicines: 'lagoon',
   faq: 'iris',
   'supplements-hygiene': 'honey',
   nutrition: 'olive',
   skin: 'coral',
   devices: 'lagoon',
   topics: 'iris',
-  'ask-pharmacist': 'emerald',
+  'ask-pharmacist': 'iris',
   'care-cards': 'honey',
   labs: 'lagoon',
   'my-child': 'iris',

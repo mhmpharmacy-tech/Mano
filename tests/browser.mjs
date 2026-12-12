@@ -1049,8 +1049,10 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
   await openRoute(page, "symptoms", "symptom-navigator-screen");
   await page.getByTestId("triage-temp-input").fill("38.1");
   await page.getByTestId("triage-duration-input").fill("12");
+  await openChildDisclosure(page, "چک‌لیست پایش ایمنی هوشمند");
   await page.getByTestId("triage-ai-checklist-btn").click();
   await page.getByText(localAiError).first().waitFor();
+  await openChildDisclosure(page, "استودیو ساخت پیش‌نویس ویزیت پزشک یا داروساز");
   await page.getByTestId("visit-draft-generate-btn").click();
   assert.equal(await page.getByText(localAiError).count(), 2, "Both safety checklist and visit draft must report local rejection");
 

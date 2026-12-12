@@ -2,35 +2,30 @@ import React from 'react';
 import {
   Activity,
   AlertOctagon,
-  Apple,
   BookOpen,
-  BriefcaseMedical,
   CalendarClock,
   Check,
   CheckCircle2,
   ChevronLeft,
-  ClipboardList,
-  Droplets,
-  FileHeart,
   Flag,
-  FlaskConical,
   FolderHeart,
   LayoutGrid,
   MessageCircleHeart,
   Pill,
   Plus,
   ScanLine,
-  Settings,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
   Stethoscope,
-  Syringe,
   Wind,
   Zap,
 } from 'lucide-react';
 import type { AppRoute } from '../navigation/routes.ts';
+import type { FeatureIconKey } from '../navigation/featureCatalog.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
+import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
+import { HARMONIC_FAMILIES, type HarmonicFamilyKey } from './featureTheme.ts';
 
 export interface OrbitCareSidebarProps {
   childAliasFa: string;
@@ -61,50 +56,58 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
     id: string;
     labelFa: string;
     active?: boolean;
-    icon: React.ReactNode;
+    iconKey: FeatureIconKey;
+    familyKey: HarmonicFamilyKey;
     onClick: () => void;
   }> = [
     {
       id: 'summary',
       labelFa: 'خلاصه مراقبت',
       active: true,
-      icon: <FileHeart aria-hidden="true" className="h-[18px] w-[18px]" />,
+      iconKey: 'Home',
+      familyKey: 'emerald',
       onClick: () => onNavigate({ name: 'home' }),
     },
     {
       id: 'visits',
       labelFa: privateCareEnabled ? 'کارت مراقبت و ویزیت' : 'برنامه و ویزیت‌ها',
-      icon: <ClipboardList aria-hidden="true" className="h-[18px] w-[18px]" />,
+      iconKey: privateCareEnabled ? 'FileText' : 'ClipboardList',
+      familyKey: privateCareEnabled ? 'honey' : 'emerald',
       onClick: () => onNavigate(privateCareEnabled ? { name: 'care-cards' } : { name: 'treatment-plan' }),
     },
     {
       id: 'medicines',
       labelFa: 'داروها و مکمل‌ها',
-      icon: <Pill aria-hidden="true" className="h-[18px] w-[18px]" />,
+      iconKey: 'Pill',
+      familyKey: 'lagoon',
       onClick: () => onNavigate({ name: 'medicines' }),
     },
     {
       id: 'labs',
       labelFa: 'آزمایش‌ها و نتایج',
-      icon: <FlaskConical aria-hidden="true" className="h-[18px] w-[18px]" />,
+      iconKey: 'ClipboardList',
+      familyKey: 'lagoon',
       onClick: () => onNavigate({ name: 'labs' }),
     },
     {
       id: 'growth',
       labelFa: 'رشد و تغذیه',
-      icon: <Apple aria-hidden="true" className="h-[18px] w-[18px]" />,
+      iconKey: 'Scale',
+      familyKey: 'olive',
       onClick: () => onNavigate({ name: 'growth' }),
     },
     {
       id: 'pharmacist',
       labelFa: 'مشاوره با دکتر داروساز',
-      icon: <MessageCircleHeart aria-hidden="true" className="h-[18px] w-[18px]" />,
+      iconKey: 'NotebookPen',
+      familyKey: 'iris',
       onClick: () => onNavigate({ name: 'ask-pharmacist' }),
     },
     {
       id: 'settings',
       labelFa: 'پرونده و تنظیمات',
-      icon: <Settings aria-hidden="true" className="h-[18px] w-[18px]" />,
+      iconKey: 'Baby',
+      familyKey: 'iris',
       onClick: () => onNavigate({ name: 'my-child' }),
     },
   ];
@@ -161,27 +164,37 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
 
       {/* Section Navigation */}
       <nav aria-label="بخش‌های پنل مراقبت" className="mano-list-divided p-2">
-        {navItems.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={item.onClick}
-            data-testid={`orbit-sidebar-nav-${item.id}`}
-            className={`flex min-h-[44px] w-full items-center gap-3 rounded-[12px] px-3 py-2 text-right text-xs font-bold transition-colors ${
-              item.active
-                ? 'bg-[var(--mano-primary-soft)]/80 text-[var(--mano-primary)]'
-                : 'text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
-            }`}
-          >
-            <span className={item.active ? 'text-[var(--mano-primary)]' : 'text-[var(--mano-muted)]'}>
-              {item.icon}
-            </span>
-            <span className="flex-1 truncate">{item.labelFa}</span>
-            {item.active ? (
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
-            ) : null}
-          </button>
-        ))}
+        {navItems.map((item) => {
+          const isPharmacist = item.id === 'pharmacist';
+          const family = HARMONIC_FAMILIES[item.familyKey];
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={item.onClick}
+              data-testid={`orbit-sidebar-nav-${item.id}`}
+              className={`group flex min-h-[44px] w-full items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-right text-xs transition-colors ${
+                item.active
+                  ? 'bg-[var(--mano-primary-soft)]/80 font-bold text-[var(--mano-primary)]'
+                  : isPharmacist
+                    ? 'my-1 border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] font-extrabold text-[var(--mano-plum-ink)] hover:bg-[var(--mano-plum-soft-hover)]'
+                    : 'font-bold text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
+              }`}
+            >
+              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] ${family.iconTileClass}`}>
+                <ManoFeatureGlyph iconKey={item.iconKey} className="h-[16px] w-[16px] shrink-0" />
+              </span>
+              <span className="flex-1 truncate">{item.labelFa}</span>
+              {item.active ? (
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--mano-primary)]" aria-hidden="true" />
+              ) : isPharmacist ? (
+                <span className="rounded-full bg-[var(--mano-plum)] px-2 py-0.5 text-[10px] font-bold text-[var(--mano-on-plum)]">
+                  ارتباط
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
       </nav>
 
       <div className="p-2.5">
@@ -580,7 +593,7 @@ export const OrbitCareTopicCategoryBar: React.FC<OrbitCareTopicCategoryBarProps>
     {
       id: 'meds-supplements',
       labelFa: 'داروها و مکمل‌ها',
-      icon: <BriefcaseMedical aria-hidden="true" className="h-5 w-5" />,
+      icon: <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5" />,
       route: { name: 'supplements-hygiene' },
     },
     {
@@ -598,19 +611,19 @@ export const OrbitCareTopicCategoryBar: React.FC<OrbitCareTopicCategoryBarProps>
     {
       id: 'vaccines',
       labelFa: 'ایمنی و واکسن',
-      icon: <Syringe aria-hidden="true" className="h-5 w-5" />,
+      icon: <ManoFeatureGlyph iconKey="Syringe" className="h-5 w-5" />,
       route: { name: 'vaccines' },
     },
     {
       id: 'nutrition-growth',
       labelFa: 'تغذیه و رشد',
-      icon: <Apple aria-hidden="true" className="h-5 w-5" />,
+      icon: <ManoFeatureGlyph iconKey="Scale" className="h-5 w-5" />,
       route: { name: 'growth' },
     },
     {
       id: 'skin-allergy',
       labelFa: 'پوست و حساسیت',
-      icon: <Droplets aria-hidden="true" className="h-5 w-5" />,
+      icon: <ManoFeatureGlyph iconKey="Shield" className="h-5 w-5" />,
       route: { name: 'skin' },
     },
     {

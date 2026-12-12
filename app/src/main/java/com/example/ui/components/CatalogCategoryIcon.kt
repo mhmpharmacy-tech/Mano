@@ -52,13 +52,22 @@ internal fun rememberCatalogCategoryIcons(): Map<String, CatalogIconSpec> {
   }
 }
 
-/** Decorative duotone glyph. The parent chip's text and selected semantics remain authoritative. */
+/** Decorative layered duotone glyph matching the web SVG renderer. */
 @Composable
 internal fun CatalogCategoryIcon(spec: CatalogIconSpec, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
   Canvas(modifier = modifier) {
     scale(scaleX = size.width / spec.viewBox, scaleY = size.height / spec.viewBox, pivot = Offset.Zero) {
-      spec.filledPaths.forEach { path ->
-        drawPath(path, tint.copy(alpha = 0.14f))
+      val baseBrush = Brush.linearGradient(
+        colors = listOf(tint.copy(alpha = 0.24f), tint.copy(alpha = 0.09f)),
+        start = Offset(2f, 2f),
+        end = Offset(22f, 22f),
+      )
+      spec.filledPaths.forEachIndexed { index, path ->
+        if (index == 0) {
+          drawPath(path, baseBrush)
+        } else {
+          drawPath(path, tint.copy(alpha = 0.26f))
+        }
       }
       spec.paths.forEach { path ->
         drawPath(path, tint, style = Stroke(width = spec.strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round))
