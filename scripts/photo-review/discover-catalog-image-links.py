@@ -91,8 +91,9 @@ def run(queue,limit,offset=0):
     # At most one page per product group per pass; choose existing non-directory pages first.
     pages=defaultdict(list)
     for unit in queue["units"]:
-        if unit["status"]!="needs_source":continue
-        choices=[(member["key"],u) for member in unit["members"] for u in member["productPages"]
+        if unit.get("activeStatus",unit["status"])!="needs_source":continue
+        allowed=set(unit.get("activeReviewKeys",[m["key"] for m in unit["members"]]))
+        choices=[(member["key"],u) for member in unit["members"] if member["key"] in allowed for u in member["productPages"]
                  if valid_url(u) and urlparse(u).hostname in HOSTS and urlparse(u).path not in ("","/")]
         choices.sort(key=lambda t:(urlparse(t[1]).hostname=="pillix.ir",t[0],t[1]))
         if choices:
