@@ -1,0 +1,4402 @@
+{
+  "schemaVersion": 1,
+  "mode": "iran_market_package_reference_review_only",
+  "baselineMain": "28d60c2aeb2191d4205ba1b92eac74bd55ef6e69",
+  "reviewedDate": "2026-12-12",
+  "targetGroups": 80,
+  "activeProducts": 147,
+  "counts": {
+    "rejected": 8,
+    "verification_hold": 30,
+    "private_reference": 8,
+    "identity_conflict": 4,
+    "source_required": 29,
+    "recall_hold": 1
+  },
+  "privateReferenceImages": 8,
+  "photographicReferences": 5,
+  "manufacturerReferencesCaptureUnverified": 3,
+  "clinicalRelease": false,
+  "productionEnvironmentSecurityVerified": false,
+  "realPatientDataUsed": false,
+  "privateArchiveUploadedToPublicRepository": false,
+  "photoApproved": false,
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false,
+  "rows": [
+    {
+      "targetKey": "base:aptamil-1",
+      "group": [
+        "individual",
+        "base:aptamil-1"
+      ],
+      "activeKeys": [
+        "base:aptamil-1"
+      ],
+      "productKey": "base:aptamil-1",
+      "probes": [
+        {
+          "productKey": "base:aptamil-1",
+          "page": "https://digionlinepharmacy.com/product/aptamil-1-infant-milk-formula/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://digionlinepharmacy.com/wp-content/uploads/2021/06/Aptamil-1-Infant-Milk-Front.jpg"
+          ]
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "rejected",
+      "reason": "Retailer watermark over Aptamil 1 front; alternate front does not independently establish 400 g."
+    },
+    {
+      "targetKey": "base:aptamil-pepti-2",
+      "group": [
+        "individual",
+        "base:aptamil-pepti-2"
+      ],
+      "activeKeys": [
+        "base:aptamil-pepti-2"
+      ],
+      "productKey": "base:aptamil-pepti-2",
+      "probes": [],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Pepti 2 candidates visibly say SYNEO. Exact Iranian formulation equivalence to the canonical record is unresolved."
+    },
+    {
+      "targetKey": "base:bebelac-ar",
+      "group": [
+        "individual",
+        "base:bebelac-ar"
+      ],
+      "activeKeys": [
+        "base:bebelac-ar"
+      ],
+      "productKey": "base:bebelac-ar",
+      "probes": [
+        {
+          "productKey": "base:bebelac-ar",
+          "page": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-ببلاک-ای-آر-Bebelac-AR-Milk-Powder-1.jpg"
+          ]
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Iranian Bebelac AR artwork found, but exact package weight unreadable; other source has a retail watermark."
+    },
+    {
+      "targetKey": "base:bebelac-comfort",
+      "group": [
+        "individual",
+        "base:bebelac-comfort"
+      ],
+      "activeKeys": [
+        "base:bebelac-comfort"
+      ],
+      "productKey": "base:bebelac-comfort",
+      "probes": [
+        {
+          "productKey": "base:bebelac-comfort",
+          "page": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+          "outcome": "HTTPError",
+          "httpStatus": 403,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "base:bebelac-comfort",
+          "page": "https://www.daroosazi.com/drug-brands/bebelac-comfort-milk-powder/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Clean Bebelac Comfort Iranian front located; 400 g is not independently readable."
+    },
+    {
+      "targetKey": "base:bebelac-lf",
+      "group": [
+        "individual",
+        "base:bebelac-lf"
+      ],
+      "activeKeys": [
+        "base:bebelac-lf"
+      ],
+      "productKey": "base:bebelac-lf",
+      "probes": [
+        {
+          "productKey": "base:bebelac-lf",
+          "page": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%D9%84-%D8%A7%D9%81/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-ببلاک-ال-اف-Bebelac-LF-Milk-Powder-For-Infants-From-Birth-Onwards-1.jpg"
+          ]
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "rejected",
+      "reason": "Bebelac LF sources carry retail watermark; clean alternate does not establish exact weight."
+    },
+    {
+      "targetKey": "base:biomil-2",
+      "group": [
+        "individual",
+        "base:biomil-2"
+      ],
+      "activeKeys": [
+        "base:biomil-2"
+      ],
+      "productKey": "base:biomil-2",
+      "probes": [],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "rejected",
+      "reason": "Biomil 2 images carry retailer watermarks; other related images include different stages. No exact clean 400 g photo accepted."
+    },
+    {
+      "targetKey": "base:kharazmi-adsol",
+      "group": [
+        "individual",
+        "base:kharazmi-adsol"
+      ],
+      "activeKeys": [
+        "base:kharazmi-adsol"
+      ],
+      "productKey": "base:kharazmi-adsol",
+      "probes": [
+        {
+          "productKey": "base:kharazmi-adsol",
+          "page": "https://daroomaroo.com/product/%D8%A2%D8%AF-%D9%88%D9%8A%D8%AA%D8%A7%D9%85%D9%8A%D9%86-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%D9%8A/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "base:kharazmi-adsol",
+          "page": "https://witalife.com/product/%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2-%D8%AF-%D8%A2%D8%AF%D8%B3%D9%88%D9%84-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "base:kharazmi-adsol",
+          "page": "https://kharazmipharm.com/product/adsol-vitaminad-30ml/",
+          "image": "https://kharazmipharm.com/wp-content/uploads/2024/11/%D8%A7%D8%AF%D8%B3%D9%88%D9%84-30-jpg-front.jpg",
+          "outcome": "bytes_decoded_and_visually_inspected"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "private_reference",
+      "reason": "Manufacturer-hosted ADSOL Vitamin A+D 30 mL package reference. Brand, form and volume visible; capture method not independently established.",
+      "sourcePage": "https://kharazmipharm.com/product/adsol-vitaminad-30ml/",
+      "sourceImage": "https://kharazmipharm.com/wp-content/uploads/2024/11/%D8%A7%D8%AF%D8%B3%D9%88%D9%84-30-jpg-front.jpg",
+      "pixelSha256": "effa1d943c2fad485b6049ef98194d9364fa7eba692b02b0f6bf64ead4581522",
+      "sourceKind": "manufacturer_package_reference_capture_unverified",
+      "sha256": "1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594",
+      "width": 1000,
+      "height": 1000,
+      "file": "1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594.jpg"
+    },
+    {
+      "targetKey": "base:nan-al110",
+      "group": [
+        "individual",
+        "base:nan-al110"
+      ],
+      "activeKeys": [
+        "base:nan-al110"
+      ],
+      "productKey": "base:nan-al110",
+      "probes": [
+        {
+          "productKey": "base:nan-al110",
+          "page": "https://daroohome.com/c/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-6-%D9%85%D8%A7%D9%87-%D8%AA%D8%A7-1-%D8%B3%D8%A7%D9%84/",
+          "outcome": "HTTPError",
+          "httpStatus": 403,
+          "candidateUrls": []
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "identity_conflict",
+      "reason": "NAN AL110 is held by the catalog identity conflict registry; legacy AL110 cannot be substituted with Expertpro LF."
+    },
+    {
+      "targetKey": "family:acetagrophen-drops-100",
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "قطره خوراکی",
+        "100 mg/mL"
+      ],
+      "activeKeys": [
+        "family:acetagrophen-drops-100"
+      ],
+      "productKey": "family:acetagrophen-drops-100",
+      "probes": [
+        {
+          "productKey": "family:acetagrophen-drops-100",
+          "page": "https://pillix.ir/medicine/med-ecmh",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:acetagrophen-drops-100",
+          "page": "https://zagrosdarou.com/fa/محصولات/استاگروفن/استامینوفن-استاگروفن",
+          "image": "https://fastcdn.pro/FileGallery/zagrosdarou.com/محصولات-اختصاصی-اطفال/box-3D-Oral-Acetami.png",
+          "outcome": "visual_hold"
+        },
+        {
+          "productKey": "family:acetagrophen-drops-100",
+          "page": "https://pillix.ir/medicine/med-ecmh",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=acff6471-6145-4b85-894f-3b942edaaab0",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0dd2e613-e34e-4283-bba9-914a933b9ef7",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=02b7f443-49c4-4d55-aa1e-be84b8912cec"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=acff6471-6145-4b85-894f-3b942edaaab0",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0dd2e613-e34e-4283-bba9-914a933b9ef7",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Manufacturer Acetagrophen 100 mg/mL 15 mL artwork was acquired. File is a 3D packaging render; no independently established photograph."
+    },
+    {
+      "targetKey": "family:acetaminophen-pharmachemi-rectal-125",
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "شیاف مقعدی",
+        "125 mg"
+      ],
+      "activeKeys": [
+        "family:acetaminophen-pharmachemi-rectal-125"
+      ],
+      "productKey": "family:acetaminophen-pharmachemi-rectal-125",
+      "probes": [
+        {
+          "productKey": "family:acetaminophen-pharmachemi-rectal-125",
+          "page": "https://pillix.ir/medicine/med-qf07",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:acetaminophen-pharmachemi-rectal-125",
+          "page": "https://pillix.ir/medicine/med-qf07",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:albendazole-cipla-400",
+      "group": [
+        "medicine",
+        "آلبندازول",
+        "قرص جویدنی خوراکی",
+        "400 mg"
+      ],
+      "activeKeys": [
+        "family:albendazole-cipla-400",
+        "family:alenda-sina-400",
+        "family:kingazole-rayan-400"
+      ],
+      "productKey": "family:albendazole-cipla-400",
+      "probes": [
+        {
+          "productKey": "family:albendazole-cipla-400",
+          "page": "https://pillix.ir/medicine/med-vc0m",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:alenda-sina-400",
+          "page": "https://pillix.ir/medicine/med-giof",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:albendazole-cipla-400",
+          "page": "https://pillix.ir/medicine/med-vc0m",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:alenda-sina-400",
+          "page": "https://pillix.ir/medicine/med-giof",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=69b2f26b-cb0a-4a69-9752-12714b05e3cb",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4f2e3d62-83cb-4e69-9aa4-a8ae084e5b75",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=23fbe9c8-55f0-46ea-99b4-b78cbbae2476"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=69b2f26b-cb0a-4a69-9752-12714b05e3cb",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4f2e3d62-83cb-4e69-9aa4-a8ae084e5b75",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:alfamino-400-recall-review",
+      "group": [
+        "individual",
+        "family:alfamino-400-recall-review"
+      ],
+      "activeKeys": [
+        "family:alfamino-400-recall-review"
+      ],
+      "productKey": "family:alfamino-400-recall-review",
+      "probes": [],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "recall_hold",
+      "reason": "Lot-specific Alfamino recall review remains closed. No product image acquisition or safety release."
+    },
+    {
+      "targetKey": "family:aptamil-fms",
+      "group": [
+        "individual",
+        "family:aptamil-fms"
+      ],
+      "activeKeys": [
+        "family:aptamil-fms"
+      ],
+      "productKey": "family:aptamil-fms",
+      "probes": [
+        {
+          "productKey": "family:aptamil-fms",
+          "page": "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://daroomaroo.com/wp-content/uploads/2022/01/MILK-APTAMIL-FMS-200G-POWDER.jpg"
+          ]
+        },
+        {
+          "productKey": "family:aptamil-fms",
+          "page": "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "FMS German/French front has no readable 200 g and Iranian artwork is not established."
+    },
+    {
+      "targetKey": "family:aptamil-ha1-400",
+      "group": [
+        "individual",
+        "family:aptamil-ha1-400"
+      ],
+      "activeKeys": [
+        "family:aptamil-ha1-400"
+      ],
+      "productKey": "family:aptamil-ha1-400",
+      "probes": [
+        {
+          "productKey": "family:aptamil-ha1-400",
+          "page": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/",
+          "outcome": "HTTPError",
+          "httpStatus": 403,
+          "candidateUrls": []
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Aptamil HA1 candidates mix PROSYNEO and older Hypo-Allergenic artwork. Exact current formulation and 400 g require verification."
+    },
+    {
+      "targetKey": "family:aptamil-ha2-400",
+      "group": [
+        "individual",
+        "family:aptamil-ha2-400"
+      ],
+      "activeKeys": [
+        "family:aptamil-ha2-400"
+      ],
+      "productKey": "family:aptamil-ha2-400",
+      "probes": [
+        {
+          "productKey": "family:aptamil-ha2-400",
+          "page": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-2/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://payadaroo.com/wp-content/uploads/2021/11/آپتامیل-اچ-آ-2-Aptamil-HA-2-1.jpg"
+          ]
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "rejected",
+      "reason": "Aptamil HA2 retail image has a watermark; no clean exact current package accepted."
+    },
+    {
+      "targetKey": "family:bb-cold-goldaru",
+      "group": [
+        "individual",
+        "family:bb-cold-goldaru"
+      ],
+      "activeKeys": [
+        "family:bb-cold-goldaru"
+      ],
+      "productKey": "family:bb-cold-goldaru",
+      "probes": [],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Goldaru BB Cold box reads 28 g against 30 g catalog. Owner-rejected Sabads source is excluded."
+    },
+    {
+      "targetKey": "family:bebelac-ha-400",
+      "group": [
+        "individual",
+        "family:bebelac-ha-400"
+      ],
+      "activeKeys": [
+        "family:bebelac-ha-400"
+      ],
+      "productKey": "family:bebelac-ha-400",
+      "probes": [
+        {
+          "productKey": "family:bebelac-ha-400",
+          "page": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DA%86-%D8%A2-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+          "outcome": "HTTPError",
+          "httpStatus": 403,
+          "candidateUrls": []
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Bebelac HA Iranian artwork is visible; package weight cannot be independently read."
+    },
+    {
+      "targetKey": "family:bebjunior-400",
+      "group": [
+        "individual",
+        "family:bebjunior-400"
+      ],
+      "activeKeys": [
+        "family:bebjunior-400"
+      ],
+      "productKey": "family:bebjunior-400",
+      "probes": [
+        {
+          "productKey": "family:bebjunior-400",
+          "page": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-ببجونیور-Bebejunior-Milk-Powder-1.jpg"
+          ]
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "rejected",
+      "reason": "Bebejunior sources display retailer watermarks; store logo placeholders are excluded."
+    },
+    {
+      "targetKey": "family:betamethasone-aburaihan-cream-15",
+      "group": [
+        "medicine",
+        "بتامتازون والرات",
+        "کرم موضعی",
+        "0.1%"
+      ],
+      "activeKeys": [
+        "family:betamethasone-aburaihan-cream-15",
+        "family:betamethasone-behsa-cream-15"
+      ],
+      "productKey": "family:betamethasone-aburaihan-cream-15",
+      "probes": [
+        {
+          "productKey": "family:betamethasone-aburaihan-cream-15",
+          "page": "https://pillix.ir/medicine/med-ojo5",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:betamethasone-aburaihan-cream-15",
+          "page": "https://pillix.ir/medicine/med-ovcd",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:betamethasone-behsa-cream-15",
+          "page": "https://behsapharma.ir/fa/products/betamethasone-topical-cream",
+          "image": "https://cms.behsapharma.ir/api/media/file/23-1080x1080.webp",
+          "outcome": "visual_hold"
+        },
+        {
+          "productKey": "family:betamethasone-behsa-cream-15",
+          "page": "https://pillix.ir/medicine/med-f760",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:betamethasone-aburaihan-cream-15",
+          "page": "https://pillix.ir/medicine/med-ovcd",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=62bb0fed-db84-45d7-b0b6-1d243e41780e",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a6a00cc2-da6b-4c22-aceb-65eb86ce84f7"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=62bb0fed-db84-45d7-b0b6-1d243e41780e",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a6a00cc2-da6b-4c22-aceb-65eb86ce84f7",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Behsa betamethasone cream 0.1% 15 g manufacturer render found; no independent photograph. Aburaihan ointment artwork is a different dosage form."
+    },
+    {
+      "targetKey": "family:betazone-caspian-oint-15",
+      "group": [
+        "medicine",
+        "بتامتازون والرات",
+        "پماد موضعی",
+        "0.1%"
+      ],
+      "activeKeys": [
+        "family:betamethasone-behsa-oint-15",
+        "family:betazone-caspian-oint-15"
+      ],
+      "productKey": "family:betazone-caspian-oint-15",
+      "probes": [
+        {
+          "productKey": "family:betazone-caspian-oint-15",
+          "page": "https://pillix.ir/medicine/med-6b6o",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:betamethasone-behsa-oint-15",
+          "page": "https://pillix.ir/medicine/med-yy4s",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:betamethasone-behsa-oint-15",
+          "page": "https://behsapharma.ir/fa/products/betamethasone-topical-ointment",
+          "image": "https://cms.behsapharma.ir/api/media/file/24-1080x1080.webp",
+          "outcome": "visual_hold"
+        },
+        {
+          "productKey": "family:betazone-caspian-oint-15",
+          "page": "https://pillix.ir/medicine/med-6b6o",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:betamethasone-behsa-oint-15",
+          "page": "https://pillix.ir/medicine/med-yy4s",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f7909a98-0cb4-4468-b735-91947a4288cf",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=29d8c6da-c781-49f7-8024-eda9cea3d84b"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f7909a98-0cb4-4468-b735-91947a4288cf",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=29d8c6da-c781-49f7-8024-eda9cea3d84b",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Behsa betamethasone ointment 0.1% 15 g manufacturer render found; no independent photograph."
+    },
+    {
+      "targetKey": "family:biomil-lf-400",
+      "group": [
+        "individual",
+        "family:biomil-lf-400"
+      ],
+      "activeKeys": [
+        "family:biomil-lf-400"
+      ],
+      "productKey": "family:biomil-lf-400",
+      "probes": [
+        {
+          "productKey": "family:biomil-lf-400",
+          "page": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%D9%84-%D8%A7%D9%81/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-بیومیل-ال-اف-Biomil-LF-Milk-Formula-1.jpg"
+          ]
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "rejected",
+      "reason": "Biomil LF sources carry retailer watermarks or omit independently readable weight."
+    },
+    {
+      "targetKey": "family:bromhexine-kharazmi-60",
+      "group": [
+        "medicine",
+        "برم هگزین هیدروکلراید",
+        "محلول خوراکی",
+        "4 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:bromhexine-kharazmi-120",
+        "family:bromhexine-kharazmi-60",
+        "family:bromhexine-ramo-60",
+        "family:bromosil-daroupakhsh-60",
+        "family:mucolin-toliddaru-60"
+      ],
+      "productKey": "family:bromhexine-kharazmi-60",
+      "probes": [
+        {
+          "productKey": "family:bromhexine-kharazmi-60",
+          "page": "https://pillix.ir/medicine/med-31ci",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:bromhexine-kharazmi-120",
+          "page": "https://pillix.ir/medicine/med-6tna",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:bromhexine-kharazmi-60",
+          "page": "https://pillix.ir/medicine/med-31ci",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:bromhexine-kharazmi-120",
+          "page": "https://pillix.ir/medicine/med-6tna",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d22bd1ef-7ba9-46f7-9009-391071d7186e",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=375b3c62-f308-4de0-a19a-7bfd7f9d2fb9",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=1dfd4296-758e-4186-b981-d3b475065699"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d22bd1ef-7ba9-46f7-9009-391071d7186e",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=375b3c62-f308-4de0-a19a-7bfd7f9d2fb9",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:carbomer-sina-gel-10",
+      "group": [
+        "medicine",
+        "کربومر",
+        "ژل چشمی",
+        "0.2%"
+      ],
+      "activeKeys": [
+        "family:carbomer-sina-gel-10"
+      ],
+      "productKey": "family:carbomer-sina-gel-10",
+      "probes": [
+        {
+          "productKey": "family:carbomer-sina-gel-10",
+          "page": "https://pillix.ir/medicine/med-k9cy",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:carbomer-sina-gel-10",
+          "page": "https://pillix.ir/medicine/med-k9cy",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=42435893-c9af-425a-aeed-49baf16d5165",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=9861b7cd-a92a-474e-9ed3-56a00ac9d3a8"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=42435893-c9af-425a-aeed-49baf16d5165",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=9861b7cd-a92a-474e-9ed3-56a00ac9d3a8",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:catosin-plus-sina-mdi-25-125",
+      "group": [
+        "medicine",
+        "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "25 µg + 125 µg/dose"
+      ],
+      "activeKeys": [
+        "family:catosin-plus-sina-mdi-25-125",
+        "family:seroflo-koushan-mdi-25-125"
+      ],
+      "productKey": "family:catosin-plus-sina-mdi-25-125",
+      "probes": [
+        {
+          "productKey": "family:catosin-plus-sina-mdi-25-125",
+          "page": "https://pillix.ir/medicine/med-buxr",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:seroflo-koushan-mdi-25-125",
+          "page": "https://pillix.ir/medicine/med-23sm",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:catosin-plus-sina-mdi-25-125",
+          "page": "https://pillix.ir/medicine/med-buxr",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=015a37f3-dd06-47e1-a841-0064aabc2672",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a9ade0a1-953f-42a7-a5c7-58c93f02c0bb",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2c6f53b3-4860-4e5b-b88e-7a0885d8ee80"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=015a37f3-dd06-47e1-a841-0064aabc2672",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a9ade0a1-953f-42a7-a5c7-58c93f02c0bb",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:seroflo-koushan-mdi-25-125",
+          "page": "https://pillix.ir/medicine/med-23sm",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Catosin Plus 25/125 and Seroflo 25/125 sources are flat print sheets; no package photograph accepted."
+    },
+    {
+      "targetKey": "family:cephalexin-dana-125",
+      "group": [
+        "medicine",
+        "سفالکسین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "125 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:cephalexin-dana-125",
+        "family:cephalexin-jaber-125",
+        "family:cephalexin-kowsar-125",
+        "family:cephalexin-loghman-125"
+      ],
+      "productKey": "family:cephalexin-dana-125",
+      "probes": [
+        {
+          "productKey": "family:cephalexin-dana-125",
+          "page": "https://pillix.ir/medicine/med-r99p",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:cephalexin-jaber-125",
+          "page": "https://pillix.ir/medicine/med-jlpu",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:cephalexin-jaber-125",
+          "page": "https://pillix.ir/medicine/med-jlpu",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a1c67e52-af28-4212-abde-170fe5bdf5d9",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=aa81d1a3-d98d-4364-a5ec-305f9d73fd94",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=06ef0c3c-8a46-4e12-aa5a-fb61d0d1dfb8"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a1c67e52-af28-4212-abde-170fe5bdf5d9",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=aa81d1a3-d98d-4364-a5ec-305f9d73fd94",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:cephalexin-kowsar-125",
+          "page": "https://pillix.ir/medicine/med-mksd",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8968fb63-0fcd-477e-b067-5ef9930cc866"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8968fb63-0fcd-477e-b067-5ef9930cc866",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Kephalex 125 mg/5 mL Jaber source is flat print artwork, not the Dana member. Manufacturer gallery photograph is capsules, not suspension."
+    },
+    {
+      "targetKey": "family:cephalexin-dana-250",
+      "group": [
+        "medicine",
+        "سفالکسین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "250 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:cephalexin-dana-250",
+        "family:cephalexin-jaber-250",
+        "family:cephalexin-kowsar-250",
+        "family:cephalexin-loghman-250"
+      ],
+      "productKey": "family:cephalexin-dana-250",
+      "probes": [
+        {
+          "productKey": "family:cephalexin-dana-250",
+          "page": "https://pillix.ir/medicine/med-8z3x",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:cephalexin-jaber-250",
+          "page": "https://pillix.ir/medicine/med-0suo",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:cephalexin-jaber-250",
+          "page": "https://pillix.ir/medicine/med-0suo",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=21899165-fbbb-4352-a472-91646bb0f05d",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=5cbfeb55-073e-4c5b-a1cf-ab2fbef9592f",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8d75b27f-8736-4042-a80f-f885dd914656"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=21899165-fbbb-4352-a472-91646bb0f05d",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=5cbfeb55-073e-4c5b-a1cf-ab2fbef9592f",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:cephalexin-kowsar-250",
+          "page": "https://pillix.ir/medicine/med-nt4u",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=138b4251-747f-4a50-a07e-36d49c0cb688",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=30ef3332-ae88-4917-a8f4-89adfb4f29ec"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=138b4251-747f-4a50-a07e-36d49c0cb688",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=30ef3332-ae88-4917-a8f4-89adfb4f29ec",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Kephalex 250 mg/5 mL Jaber source is flat print artwork. No photographed exact suspension package accepted."
+    },
+    {
+      "targetKey": "family:ciplex-sina-5",
+      "group": [
+        "medicine",
+        "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "محلول قطره چشمی",
+        "0.3%"
+      ],
+      "activeKeys": [
+        "family:ciplex-sina-10",
+        "family:ciplex-sina-5",
+        "family:ciprofloxacin-dana-unitdose-05"
+      ],
+      "productKey": "family:ciplex-sina-10",
+      "probes": [
+        {
+          "productKey": "family:ciplex-sina-5",
+          "page": "https://www.daroosazi.com/drug-brands/ciplex-oph-drop/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:ciplex-sina-5",
+          "page": "https://pillix.ir/medicine/med-ldf7",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:ciplex-sina-10",
+          "page": "https://daroosanj.com/drug/ciprofloxacin/ciplex-solution",
+          "image": "https://daroosanj.com/uploads/drugs/8670309602030613/2-9298f011-7426-49ae-b5d0-de2cdd6f49b4.webp",
+          "outcome": "bytes_decoded_and_visually_inspected"
+        },
+        {
+          "productKey": "family:ciplex-sina-10",
+          "page": "https://pillix.ir/medicine/med-d5hp",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=ac84e1c2-c77f-4512-93ed-b5340769a60f"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=ac84e1c2-c77f-4512-93ed-b5340769a60f",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:ciprofloxacin-dana-unitdose-05",
+          "page": "https://pillix.ir/medicine/med-i7zs",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8ea240fb-3656-4ef4-a837-07b353847106",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=df2ef508-01e4-4440-a582-1de83d5734bc",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=7d17e7be-b1f4-42a1-8451-59bbcae88efb"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8ea240fb-3656-4ef4-a837-07b353847106",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=df2ef508-01e4-4440-a582-1de83d5734bc",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "private_reference",
+      "reason": "Ciplex 0.3% ophthalmic 10 mL, Sina Darou Tehran-Iran visible. This reference belongs only to the 10 mL member.",
+      "sourcePage": "https://daroosanj.com/drug/ciprofloxacin/ciplex-solution",
+      "sourceImage": "https://daroosanj.com/uploads/drugs/8670309602030613/2-9298f011-7426-49ae-b5d0-de2cdd6f49b4.webp",
+      "pixelSha256": "940d22be6851d03c2acb53dd8c86115f04211ab4455e71e7ce206269224054b6",
+      "sourceKind": "photographic_package_reference",
+      "sha256": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114",
+      "width": 750,
+      "height": 800,
+      "file": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp"
+    },
+    {
+      "targetKey": "family:ciprosonate-sina-otic",
+      "group": [
+        "medicine",
+        "سیپروفلوکساسین + دگزامتازون",
+        "سوسپانسیون قطره گوشی",
+        "0.3% + 0.1%"
+      ],
+      "activeKeys": [
+        "family:ciprosonate-sina-otic"
+      ],
+      "productKey": "family:ciprosonate-sina-otic",
+      "probes": [
+        {
+          "productKey": "family:ciprosonate-sina-otic",
+          "page": "https://pillix.ir/medicine/med-s139",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:ciprosonate-sina-otic",
+          "page": "https://pillix.ir/medicine/med-s139",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=dab2070e-807f-4cbb-ab57-87eb0a7c94c8"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=dab2070e-807f-4cbb-ab57-87eb0a7c94c8",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:clavicillin-kowsar",
+      "group": [
+        "medicine",
+        "آموکسی‌سیلین + کلاوولانات",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "400 mg + 57 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:clavicillin-kowsar",
+        "family:clavonate-arad",
+        "family:coamoxiclav-jaber"
+      ],
+      "productKey": "family:clavicillin-kowsar",
+      "probes": [
+        {
+          "productKey": "family:clavicillin-kowsar",
+          "page": "https://pillix.ir/medicine/med-g30o",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:clavonate-arad",
+          "page": "https://pillix.ir/medicine/med-f53m",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:clavicillin-kowsar",
+          "page": "https://daroosanj.com/drug/co-amoxiclav/clavicillin-powder/suspension-400mg-57mg",
+          "image": "https://daroosanj.com/uploads/drugs/7560765229787858/2-f3f39d03-b776-4260-84ff-1c117fff173c.webp",
+          "outcome": "bytes_decoded_and_visually_inspected"
+        },
+        {
+          "productKey": "family:clavonate-arad",
+          "page": "https://pillix.ir/medicine/med-f53m",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=70ce67b8-f85d-4742-895b-0135d7e882e5",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f8edd404-6a17-4117-b770-06fa97de1345",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=82ee7c36-1aff-4f71-97d5-6310ba4b20ab"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=70ce67b8-f85d-4742-895b-0135d7e882e5",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f8edd404-6a17-4117-b770-06fa97de1345",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:coamoxiclav-jaber",
+          "page": "https://pillix.ir/medicine/med-skpz",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=73f4da54-42cd-40a0-9ce6-3196406f6cae",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=7981c720-ed0b-4eea-91e1-6bb5314b828a",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d14e3be2-2d4b-446d-a53b-c28bffdc57da"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=73f4da54-42cd-40a0-9ce6-3196406f6cae",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=7981c720-ed0b-4eea-91e1-6bb5314b828a",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "private_reference",
+      "reason": "Clavicillin 400/57 per 5 mL, powder for 100 mL oral suspension, Cosar Tehran-Iran visible.",
+      "sourcePage": "https://daroosanj.com/drug/co-amoxiclav/clavicillin-powder/suspension-400mg-57mg",
+      "sourceImage": "https://daroosanj.com/uploads/drugs/7560765229787858/2-f3f39d03-b776-4260-84ff-1c117fff173c.webp",
+      "pixelSha256": "6d554ac7e4a18cbce5627fdac0acd3572a438517f6b68f343ea33f9c18da2ed0",
+      "sourceKind": "photographic_package_reference",
+      "sha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
+      "width": 442,
+      "height": 661,
+      "file": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp"
+    },
+    {
+      "targetKey": "family:clobiotic-sina-5",
+      "group": [
+        "medicine",
+        "کلرامفنیکل",
+        "محلول قطره چشمی",
+        "0.5%"
+      ],
+      "activeKeys": [
+        "family:clobiotic-sina-10",
+        "family:clobiotic-sina-5"
+      ],
+      "productKey": "family:clobiotic-sina-5",
+      "probes": [
+        {
+          "productKey": "family:clobiotic-sina-5",
+          "page": "https://daroomaroo.com/product/قطره-چشمی-کلوبیوتیک-chlobiotic-0-5-oph-drop/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:clobiotic-sina-5",
+          "page": "https://pillix.ir/medicine/med-2isl",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:clobiotic-sina-10",
+          "page": "https://pillix.ir/medicine/med-b54k",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:clobiotic-sina-5",
+          "page": "https://pillix.ir/medicine/med-2isl",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=96e11ece-4bcf-411c-8159-1018265c51ca",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f4327e89-956f-4c8e-bd70-6067b307b24c",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=928240e2-5f17-4895-a25e-f8c35882a774"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=96e11ece-4bcf-411c-8159-1018265c51ca",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f4327e89-956f-4c8e-bd70-6067b307b24c",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:clotrimazole-betamethasone-caspian-15",
+      "group": [
+        "medicine",
+        "کلوتریمازول + بتامتازون دی‌پروپیونات",
+        "کرم موضعی",
+        "1% + 0.05%"
+      ],
+      "activeKeys": [
+        "family:clotrimazole-betamethasone-caspian-15"
+      ],
+      "productKey": "family:clotrimazole-betamethasone-caspian-15",
+      "probes": [
+        {
+          "productKey": "family:clotrimazole-betamethasone-caspian-15",
+          "page": "https://pillix.ir/medicine/med-iikw",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:clotrimazole-betamethasone-caspian-15",
+          "page": "https://pillix.ir/medicine/med-iikw",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=da9c2a75-4324-4943-884f-3a22a2ae6517",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=468eb977-dd38-490c-93a1-7cf9d55ead74",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=5ddd79fa-2a60-4904-823c-bb41f79d72c1"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=da9c2a75-4324-4943-884f-3a22a2ae6517",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=468eb977-dd38-490c-93a1-7cf9d55ead74",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Clotrimazole/betamethasone sources are flat print artwork, not an actual package photograph."
+    },
+    {
+      "targetKey": "family:clotrimazole-hydrocortisone-tolid-15",
+      "group": [
+        "medicine",
+        "کلوتریمازول + هیدروکورتیزون استات",
+        "کرم موضعی",
+        "1% + 1%"
+      ],
+      "activeKeys": [
+        "family:clotrimazole-hydrocortisone-tolid-15"
+      ],
+      "productKey": "family:clotrimazole-hydrocortisone-tolid-15",
+      "probes": [
+        {
+          "productKey": "family:clotrimazole-hydrocortisone-tolid-15",
+          "page": "https://pillix.ir/medicine/med-keqt",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:clotrimazole-hydrocortisone-tolid-15",
+          "page": "https://pillix.ir/medicine/med-keqt",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=fad71e14-74e5-4330-856c-a1370eebbf4f"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=fad71e14-74e5-4330-856c-a1370eebbf4f",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:clotrimazole-pakdaru-sol-20",
+      "group": [
+        "medicine",
+        "کلوتریمازول",
+        "محلول موضعی",
+        "1%"
+      ],
+      "activeKeys": [
+        "family:clotrimazole-pakdaru-sol-20"
+      ],
+      "productKey": "family:clotrimazole-pakdaru-sol-20",
+      "probes": [
+        {
+          "productKey": "family:clotrimazole-pakdaru-sol-20",
+          "page": "https://pillix.ir/medicine/med-do9i",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:clotrimazole-pakdaru-sol-20",
+          "page": "https://pillix.ir/medicine/med-do9i",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=ed90acbc-5c7e-40c6-aa29-a480914e2a00",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=12197f16-9136-4fe7-b823-b082d4e566a8",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=276fe529-3c24-4073-84e6-cfd4055b43c1"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=ed90acbc-5c7e-40c6-aa29-a480914e2a00",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=12197f16-9136-4fe7-b823-b082d4e566a8",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:clotrimazole-tehranchemie-cream-15",
+      "group": [
+        "medicine",
+        "کلوتریمازول",
+        "کرم موضعی",
+        "1%"
+      ],
+      "activeKeys": [
+        "family:clotrimazole-parsdaru-cream-15",
+        "family:clotrimazole-tehranchemie-cream-15"
+      ],
+      "productKey": "family:clotrimazole-tehranchemie-cream-15",
+      "probes": [
+        {
+          "productKey": "family:clotrimazole-tehranchemie-cream-15",
+          "page": "https://pillix.ir/medicine/med-8s95",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:clotrimazole-parsdaru-cream-15",
+          "page": "https://pillix.ir/medicine/med-p6jp",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:clotrimazole-parsdaru-cream-15",
+          "page": "https://parsdarou.ir/portfolio/clotrimazole/",
+          "image": "https://parsdarou.ir/wp-content/uploads/2024/10/کلوتریمازول-1-درصد-scaled.jpg",
+          "outcome": "visual_hold"
+        },
+        {
+          "productKey": "family:clotrimazole-tehranchemie-cream-15",
+          "page": "https://pillix.ir/medicine/med-8s95",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:clotrimazole-parsdaru-cream-15",
+          "page": "https://pillix.ir/medicine/med-p6jp",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d9cd2524-4844-49f4-87b6-73f28a7ba1ba"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d9cd2524-4844-49f4-87b6-73f28a7ba1ba",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Pars Darou 1% clotrimazole manufacturer package reference located; capture method unestablished. Tehran Chemie source is flat artwork."
+    },
+    {
+      "targetKey": "family:cloviraz-razan-120",
+      "group": [
+        "medicine",
+        "آسیکلوویر",
+        "سوسپانسیون خوراکی",
+        "200 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:cloviraz-razan-120"
+      ],
+      "productKey": "family:cloviraz-razan-120",
+      "probes": [
+        {
+          "productKey": "family:cloviraz-razan-120",
+          "page": "https://pillix.ir/medicine/med-qot1",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:cloviraz-razan-120",
+          "page": "https://razanpharmed.com/products/cloviraz/",
+          "image": "https://razanpharmed.com/wp-content/uploads/2025/09/10-1.webp",
+          "outcome": "visual_hold"
+        },
+        {
+          "productKey": "family:cloviraz-razan-120",
+          "page": "https://pillix.ir/medicine/med-qot1",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=460c10d0-98c8-482c-8528-3a4ed8cef785",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e87d7e83-37de-49be-b36e-5e77658fefc5",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=3a864626-751f-4787-a3be-b9e18fc90dce"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=460c10d0-98c8-482c-8528-3a4ed8cef785",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e87d7e83-37de-49be-b36e-5e77658fefc5",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Clovyraz 200 mg/5 mL 120 mL manufacturer artwork found on colored background; independent photo capture not established."
+    },
+    {
+      "targetKey": "family:tobradex-reza-5",
+      "group": [
+        "medicine",
+        "توبرامایسین + دگزامتازون",
+        "سوسپانسیون قطره چشمی",
+        "0.3% + 0.1%"
+      ],
+      "activeKeys": [
+        "family:tobradex-reza-5"
+      ],
+      "productKey": "family:tobradex-reza-5",
+      "probes": [
+        {
+          "productKey": "family:tobradex-reza-5",
+          "page": "https://pillix.ir/medicine/med-c5vo",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:tobradex-reza-5",
+          "page": "https://pillix.ir/medicine/med-c5vo",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=08650d16-8c1f-4910-88d9-14dfe704f6f0"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=08650d16-8c1f-4910-88d9-14dfe704f6f0",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:dextromethorphan-exir-60",
+      "group": [
+        "medicine",
+        "دکسترومتورفان هیدروبروماید",
+        "شربت خوراکی",
+        "15 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:dex-debet-alhavi-120",
+        "family:dex-debet-alhavi-60",
+        "family:dextromethorphan-amin-60",
+        "family:dextromethorphan-exir-120",
+        "family:dextromethorphan-exir-60"
+      ],
+      "productKey": "family:dextromethorphan-exir-60",
+      "probes": [
+        {
+          "productKey": "family:dextromethorphan-exir-60",
+          "page": "https://pillix.ir/medicine/med-1t5s",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:dextromethorphan-exir-120",
+          "page": "https://pillix.ir/medicine/med-1z8e",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:dextromethorphan-exir-60",
+          "page": "https://exir.co.ir/product/dextromethorphan/",
+          "image": "https://exir.co.ir/wp-content/uploads/2025/05/Dextromethorphan-1000x705.jpg",
+          "outcome": "visual_hold"
+        },
+        {
+          "productKey": "family:dextromethorphan-exir-60",
+          "page": "https://pillix.ir/medicine/med-1t5s",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=25717830-423b-43dc-916c-2cfda4421609",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=15e981fb-8045-42f3-b3b6-e33075d39eb8"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=25717830-423b-43dc-916c-2cfda4421609",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=15e981fb-8045-42f3-b3b6-e33075d39eb8",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:dex-debet-alhavi-120",
+          "page": "https://pillix.ir/medicine/med-mytw",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e9aa509f-6985-4b66-b15f-14c64ed1d332",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=abdb2f19-2a04-4391-942f-e983515fe5c9"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e9aa509f-6985-4b66-b15f-14c64ed1d332",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=abdb2f19-2a04-4391-942f-e983515fe5c9",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Dex DiBet source is flat 120 mL print artwork. Exir photograph includes promotional border and multiple bottles; no clean exact photo accepted."
+    },
+    {
+      "targetKey": "family:domperidone-sinapishgam-120",
+      "group": [
+        "medicine",
+        "دومپریدون",
+        "سوسپانسیون خوراکی",
+        "1 mg/mL"
+      ],
+      "activeKeys": [
+        "family:domperidone-nona-100",
+        "family:domperidone-ofogh-200",
+        "family:domperidone-sinapishgam-120",
+        "family:motilomid-omid-100"
+      ],
+      "productKey": "family:domperidone-sinapishgam-120",
+      "probes": [
+        {
+          "productKey": "family:domperidone-sinapishgam-120",
+          "page": "https://pillix.ir/medicine/med-rax7",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:domperidone-ofogh-200",
+          "page": "https://pillix.ir/medicine/med-2tvv",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:domperidone-sinapishgam-120",
+          "page": "https://pillix.ir/medicine/med-rax7",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6d65035c-bf76-4929-af44-2f4e6a65678c",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f06cff62-620d-40af-9e07-303d3f0653bd"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6d65035c-bf76-4929-af44-2f4e6a65678c",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f06cff62-620d-40af-9e07-303d3f0653bd",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:domperidone-nona-100",
+          "page": "https://pillix.ir/medicine/med-zcvn",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6c15caed-f89b-4eed-92aa-b8762a3dfe77",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=33cda3de-022e-4473-8374-d5f7c2968544"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6c15caed-f89b-4eed-92aa-b8762a3dfe77",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=33cda3de-022e-4473-8374-d5f7c2968544",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:exidel-aburaihan-cream-30",
+      "group": [
+        "medicine",
+        "پیمکرولیموس",
+        "کرم موضعی",
+        "1%"
+      ],
+      "activeKeys": [
+        "family:exidel-aburaihan-cream-30",
+        "family:pimoderm-tehranchemie-cream-15",
+        "family:pimoderm-tehranchemie-cream-30"
+      ],
+      "productKey": "family:exidel-aburaihan-cream-30",
+      "probes": [
+        {
+          "productKey": "family:exidel-aburaihan-cream-30",
+          "page": "https://pillix.ir/medicine/med-5tq6",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:exidel-aburaihan-cream-30",
+          "page": "https://pillix.ir/medicine/med-krg5",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:exidel-aburaihan-cream-30",
+          "page": "https://www.aburaihan.com/products/اگزیدل/",
+          "image": "https://www.aburaihan.com/wp-content/uploads/2026/01/اگزیدل.webp",
+          "outcome": "visual_hold"
+        },
+        {
+          "productKey": "family:exidel-aburaihan-cream-30",
+          "page": "https://pillix.ir/medicine/med-krg5",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:pimoderm-tehranchemie-cream-15",
+          "page": "https://pillix.ir/medicine/med-qjty",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=82c0a734-a8ad-4424-aecc-1696de46112d",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=3f42f370-42c2-4d1e-81bc-3a37b2346126"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=82c0a734-a8ad-4424-aecc-1696de46112d",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=3f42f370-42c2-4d1e-81bc-3a37b2346126",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Exidel Aburaihan and Pimoderm Tehran Chemie package images are manufacturer renders; no independent package photograph."
+    },
+    {
+      "targetKey": "family:famotidine-shayegan",
+      "group": [
+        "medicine",
+        "فاموتیدین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "40 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:famotidine-shayegan"
+      ],
+      "productKey": "family:famotidine-shayegan",
+      "probes": [
+        {
+          "productKey": "family:famotidine-shayegan",
+          "page": "https://pillix.ir/medicine/med-eq9s",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:famotidine-shayegan",
+          "page": "https://pillix.ir/medicine/med-eq9s",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:flixotide-armad-mdi-125",
+      "group": [
+        "medicine",
+        "فلوتیکازون پروپیونات",
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "125 µg/dose"
+      ],
+      "activeKeys": [
+        "family:flixotide-armad-mdi-125"
+      ],
+      "productKey": "family:flixotide-armad-mdi-125",
+      "probes": [
+        {
+          "productKey": "family:flixotide-armad-mdi-125",
+          "page": "https://pillix.ir/medicine/med-tecc",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:flixotide-armad-mdi-125",
+          "page": "https://pillix.ir/medicine/med-tecc",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:fluticomax-nasal-200",
+      "group": [
+        "medicine",
+        "فلوتیکازون پروپیونات",
+        "اسپری بینی",
+        "50 µg/puff"
+      ],
+      "activeKeys": [
+        "family:apo-fluticasone-osveh-nasal-120",
+        "family:fluticomax-nasal-200"
+      ],
+      "productKey": "family:fluticomax-nasal-200",
+      "probes": [
+        {
+          "productKey": "family:fluticomax-nasal-200",
+          "page": "https://pillix.ir/medicine/med-bkqz",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:apo-fluticasone-osveh-nasal-120",
+          "page": "https://pillix.ir/medicine/med-m9e4",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:fluticomax-nasal-200",
+          "page": "https://pillix.ir/medicine/med-bkqz",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=827c83c1-1f53-4e08-963d-c662fcbe7b64"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=827c83c1-1f53-4e08-963d-c662fcbe7b64",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:apo-fluticasone-osveh-nasal-120",
+          "page": "https://pillix.ir/medicine/med-m9e4",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=b749bb53-3911-4008-920e-95e3f8e0e242"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=b749bb53-3911-4008-920e-95e3f8e0e242",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:flutizox-jaber-mdi-50",
+      "group": [
+        "medicine",
+        "فلوتیکازون پروپیونات",
+        "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "50 µg/dose"
+      ],
+      "activeKeys": [
+        "family:flutizox-jaber-mdi-50"
+      ],
+      "productKey": "family:flutizox-jaber-mdi-50",
+      "probes": [
+        {
+          "productKey": "family:flutizox-jaber-mdi-50",
+          "page": "https://pillix.ir/medicine/med-bv3b",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:flutizox-jaber-mdi-50",
+          "page": "https://pillix.ir/medicine/med-bv3b",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=c97d3c35-8f9f-47b2-bb79-9befc7ad3d46",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a97a57ee-85ce-4586-849a-d06508f52742",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=157d8ad5-0bf4-4259-9e22-f94c74bad93c"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=c97d3c35-8f9f-47b2-bb79-9befc7ad3d46",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a97a57ee-85ce-4586-849a-d06508f52742",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Flutizox 50 manufacturer photograph is inside a promotional border; preserve source only, without cropping or removing marks."
+    },
+    {
+      "targetKey": "family:guaiaphax-kharazmi-60",
+      "group": [
+        "medicine",
+        "گایافنزین",
+        "شربت خوراکی",
+        "100 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:guaiaphax-kharazmi-60",
+        "family:guaifenesin-amin-60",
+        "family:guaifenesin-ramo-60",
+        "family:guaifenesin-shahrdaru-60"
+      ],
+      "productKey": "family:guaiaphax-kharazmi-60",
+      "probes": [
+        {
+          "productKey": "family:guaiaphax-kharazmi-60",
+          "page": "https://pillix.ir/medicine/med-l4pp",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:guaifenesin-amin-60",
+          "page": "https://pillix.ir/medicine/med-4xuz",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:guaiaphax-kharazmi-60",
+          "page": "https://pillix.ir/medicine/med-l4pp",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:guaifenesin-amin-60",
+          "page": "https://pillix.ir/medicine/med-4xuz",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=9f598098-fd91-4dac-818d-0b1720376e9b",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d8da6f76-e8b2-4779-97e7-16357527ebe8",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e6541562-12d1-4c09-bed7-763565d51857"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=9f598098-fd91-4dac-818d-0b1720376e9b",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d8da6f76-e8b2-4779-97e7-16357527ebe8",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Kharazmi Guaifex 60 mL manufacturer images are identified as mockups; not counted as real photographs."
+    },
+    {
+      "targetKey": "family:hydrocortisone-irandarou-cream-15",
+      "group": [
+        "medicine",
+        "هیدروکورتیزون استات",
+        "کرم موضعی",
+        "1%"
+      ],
+      "activeKeys": [
+        "family:dermid-pouber-cream-15",
+        "family:hydrocortisone-irandarou-cream-15",
+        "family:hydrocortisone-toliddaru-cream-15"
+      ],
+      "productKey": "family:hydrocortisone-irandarou-cream-15",
+      "probes": [
+        {
+          "productKey": "family:hydrocortisone-irandarou-cream-15",
+          "page": "https://pillix.ir/medicine/med-e6fp",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:dermid-pouber-cream-15",
+          "page": "https://pillix.ir/medicine/med-kr8z",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:hydrocortisone-irandarou-cream-15",
+          "page": "https://pillix.ir/medicine/med-e6fp",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f9c723e2-7750-4597-afd8-1448ebcc6717"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f9c723e2-7750-4597-afd8-1448ebcc6717",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:dermid-pouber-cream-15",
+          "page": "https://pillix.ir/medicine/med-kr8z",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:combiprasal-pars-neb-2p5",
+      "group": [
+        "medicine",
+        "ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات)",
+        "محلول استنشاقی نبولایزر",
+        "200 µg + 1 mg/mL"
+      ],
+      "activeKeys": [
+        "family:combiprasal-pars-neb-2p5"
+      ],
+      "productKey": "family:combiprasal-pars-neb-2p5",
+      "probes": [
+        {
+          "productKey": "family:combiprasal-pars-neb-2p5",
+          "page": "https://pillix.ir/medicine/med-xuit",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:combiprasal-pars-neb-2p5",
+          "page": "https://pillix.ir/medicine/med-xuit",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=01b13eb2-a2f5-4b2f-8e2d-045a831d513a"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=01b13eb2-a2f5-4b2f-8e2d-045a831d513a",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:ketoconazole-daroupakhsh-lotion-20",
+      "group": [
+        "medicine",
+        "کتوکونازول",
+        "لوسیون موضعی",
+        "2%"
+      ],
+      "activeKeys": [
+        "family:ketoconazole-daroupakhsh-lotion-20"
+      ],
+      "productKey": "family:ketoconazole-daroupakhsh-lotion-20",
+      "probes": [
+        {
+          "productKey": "family:ketoconazole-daroupakhsh-lotion-20",
+          "page": "https://pillix.ir/medicine/med-3u5i",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:ketoconazole-daroupakhsh-lotion-20",
+          "page": "https://pillix.ir/medicine/med-3u5i",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=c01a8358-aa81-4176-b5cb-a952c5da46f8",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=313339b4-99ab-49f4-a813-aff83271df54",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=00ec2fac-11d3-4d48-8e85-e57d51b695b8"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=c01a8358-aa81-4176-b5cb-a952c5da46f8",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=313339b4-99ab-49f4-a813-aff83271df54",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:ketoftalmic-sina-5",
+      "group": [
+        "medicine",
+        "کتوتیفن (به صورت فومارات)",
+        "محلول قطره چشمی",
+        "0.025%"
+      ],
+      "activeKeys": [
+        "family:ketoftalmic-sina-5",
+        "family:ketozifen-behvazan-5",
+        "family:ketson-toliddaru-5"
+      ],
+      "productKey": "family:ketoftalmic-sina-5",
+      "probes": [
+        {
+          "productKey": "family:ketoftalmic-sina-5",
+          "page": "https://daroomaroo.com/product/قطره-کتوفتالمیک-0-25-میلی-گرم-میلی-لیتر-5-می/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:ketoftalmic-sina-5",
+          "page": "https://pillix.ir/medicine/med-z20e",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:ketozifen-behvazan-5",
+          "page": "https://pillix.ir/medicine/med-zvmf",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:ketson-toliddaru-5",
+          "page": "https://pillix.ir/medicine/med-h9zf",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:loratadine-tehranchemie-60",
+      "group": [
+        "medicine",
+        "لوراتادین",
+        "شربت خوراکی",
+        "5 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:loratadine-nixada-60",
+        "family:loratadine-tehranchemie-60"
+      ],
+      "productKey": "family:loratadine-tehranchemie-60",
+      "probes": [
+        {
+          "productKey": "family:loratadine-tehranchemie-60",
+          "page": "https://pillix.ir/medicine/med-kjdm",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:loratadine-nixada-60",
+          "page": "https://pillix.ir/medicine/med-36h8",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:loratadine-tehranchemie-60",
+          "page": "https://pillix.ir/medicine/med-kjdm",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=3497a26b-9c87-4ff8-a94e-b391ff85aa23",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=687ed631-2bec-44d5-9a13-cecafd5ac164"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=3497a26b-9c87-4ff8-a94e-b391ff85aa23",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=687ed631-2bec-44d5-9a13-cecafd5ac164",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:loratadine-nixada-60",
+          "page": "https://pillix.ir/medicine/med-36h8",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=27677cb4-8fbd-4525-8694-233b1e446ccd"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=27677cb4-8fbd-4525-8694-233b1e446ccd",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:mebendazole-mehr-100",
+      "group": [
+        "medicine",
+        "مبندازول",
+        "قرص جویدنی خوراکی",
+        "100 mg"
+      ],
+      "activeKeys": [
+        "family:mebendazole-mehr-100",
+        "family:mebendazole-modava-100",
+        "family:mebendazole-nikan-100",
+        "family:mebendazole-rouz-100"
+      ],
+      "productKey": "family:mebendazole-mehr-100",
+      "probes": [
+        {
+          "productKey": "family:mebendazole-mehr-100",
+          "page": "https://pillix.ir/medicine/med-s1qd",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:mebendazole-modava-100",
+          "page": "https://pillix.ir/medicine/med-18nx",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:mebendazole-mehr-100",
+          "page": "https://pillix.ir/medicine/med-s1qd",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0019e2f8-cad5-4c4c-b414-b09999c50fd1"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0019e2f8-cad5-4c4c-b414-b09999c50fd1",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:mebendazole-modava-100",
+          "page": "https://pillix.ir/medicine/med-18nx",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:metoclopramide-daroupakhsh-15",
+      "group": [
+        "medicine",
+        "متوکلوپرامید هیدروکلراید",
+        "قطره خوراکی",
+        "4 mg/mL"
+      ],
+      "activeKeys": [
+        "family:metoclopramide-amin-15",
+        "family:metoclopramide-behsa-15",
+        "family:metoclopramide-daroupakhsh-15",
+        "family:metoclopramide-hakim-15",
+        "family:plamid-gut-kharazmi-15",
+        "family:plazilin-zahravi-15"
+      ],
+      "productKey": "family:metoclopramide-daroupakhsh-15",
+      "probes": [
+        {
+          "productKey": "family:metoclopramide-daroupakhsh-15",
+          "page": "https://pillix.ir/medicine/med-yhfw",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:metoclopramide-hakim-15",
+          "page": "https://pillix.ir/medicine/med-0lzg",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:metoclopramide-amin-15",
+          "page": "https://pillix.ir/medicine/med-e8n7",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=471b9d71-618c-452d-a7de-876978352289",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f21feffc-125a-4e30-9b73-a1d534cd9133",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8a4e4881-ee10-4d59-ac82-c546350fb1e5"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=471b9d71-618c-452d-a7de-876978352289",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f21feffc-125a-4e30-9b73-a1d534cd9133",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:metoclopramide-behsa-15",
+          "page": "https://pillix.ir/medicine/med-7zia",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2e329d9b-70b3-476f-a74f-c53b41ab5d32",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f42eccbd-bced-4709-b7b1-d4a9a5c4b61a"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2e329d9b-70b3-476f-a74f-c53b41ab5d32",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f42eccbd-bced-4709-b7b1-d4a9a5c4b61a",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:minophen-minoo",
+      "group": [
+        "medicine",
+        "استامینوفن",
+        "محلول خوراکی",
+        "120 mg/5mL"
+      ],
+      "activeKeys": [
+        "family:acetaminophen-shafa",
+        "family:minophen-minoo",
+        "family:volotil-kharazmi"
+      ],
+      "productKey": "family:minophen-minoo",
+      "probes": [
+        {
+          "productKey": "family:minophen-minoo",
+          "page": "https://pillix.ir/medicine/med-s020",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:acetaminophen-shafa",
+          "page": "https://pillix.ir/medicine/med-bawh",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:minophen-minoo",
+          "page": "https://pillix.ir/medicine/med-s020",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=1c25ac72-a781-4cb3-9ee8-7f8350a8ee91",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f9dcccad-e38b-4f11-bf38-d381a3622e86"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=1c25ac72-a781-4cb3-9ee8-7f8350a8ee91",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f9dcccad-e38b-4f11-bf38-d381a3622e86",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:acetaminophen-shafa",
+          "page": "https://pillix.ir/medicine/med-bawh",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Kharazmi Velotyl images include 15 mL, 60 mL and 120 mL, manufacturer mockups and historic bottles. No substitution across package sizes accepted."
+    },
+    {
+      "targetKey": "family:mixacort-sina-5",
+      "group": [
+        "medicine",
+        "پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون",
+        "سوسپانسیون قطره گوشی",
+        "10000 IU + 5 mg + 10 mg/mL"
+      ],
+      "activeKeys": [
+        "family:mixacort-sina-5"
+      ],
+      "productKey": "family:mixacort-sina-5",
+      "probes": [
+        {
+          "productKey": "family:mixacort-sina-5",
+          "page": "https://pillix.ir/medicine/med-joij",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:mixacort-sina-5",
+          "page": "https://daroosanj.com/drug/polymyxin-b-neomycin-hydrocortisone/myxacort",
+          "image": "https://daroosanj.com/uploads/drugs/6351195170657814/2-ab943f85-9812-48a5-a43a-94b563ab3d5e.webp",
+          "outcome": "bytes_decoded_and_visually_inspected"
+        },
+        {
+          "productKey": "family:mixacort-sina-5",
+          "page": "https://pillix.ir/medicine/med-joij",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a444e963-4b56-495a-a808-965fec3ff239"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a444e963-4b56-495a-a808-965fec3ff239",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "private_reference",
+      "reason": "Myxacort Sina Darou 5 mL otic suspension, polymyxin B 10000 IU, neomycin 5 mg and hydrocortisone 10 mg per mL visible.",
+      "sourcePage": "https://daroosanj.com/drug/polymyxin-b-neomycin-hydrocortisone/myxacort",
+      "sourceImage": "https://daroosanj.com/uploads/drugs/6351195170657814/2-ab943f85-9812-48a5-a43a-94b563ab3d5e.webp",
+      "pixelSha256": "46970324ae020f86c7a5e0e789d140850b2c71097d1f6c988831795e03b5ba92",
+      "sourceKind": "photographic_package_reference",
+      "sha256": "61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5",
+      "width": 703,
+      "height": 800,
+      "file": "61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5.webp"
+    },
+    {
+      "targetKey": "family:mometasone-irandarou-cream-15",
+      "group": [
+        "medicine",
+        "مومتازون فوروآت",
+        "کرم موضعی",
+        "0.1%"
+      ],
+      "activeKeys": [
+        "family:mometasone-irandarou-cream-15"
+      ],
+      "productKey": "family:mometasone-irandarou-cream-15",
+      "probes": [
+        {
+          "productKey": "family:mometasone-irandarou-cream-15",
+          "page": "https://pillix.ir/medicine/med-gnlr",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:mometasone-irandarou-cream-15",
+          "page": "https://pillix.ir/medicine/med-gnlr",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d120694d-a245-4e7b-82bc-8af5533a0f55"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d120694d-a245-4e7b-82bc-8af5533a0f55",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:montelukast-daroupakhsh-5-chew",
+      "group": [
+        "medicine",
+        "مونته لوکاست (به صورت سدیم)",
+        "قرص جویدنی خوراکی",
+        "5 mg"
+      ],
+      "activeKeys": [
+        "family:actolukast-5-chew",
+        "family:airokast-abidi-5-chew",
+        "family:montelukast-daroupakhsh-5-chew",
+        "family:montex-aburaihan-5-chew"
+      ],
+      "productKey": "family:actolukast-5-chew",
+      "probes": [
+        {
+          "productKey": "family:actolukast-5-chew",
+          "page": "https://daroomaroo.com/product/قرص-جویدنی-اکتولوکاست-5-میلی-گرم-actolukast-5mg/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:montelukast-daroupakhsh-5-chew",
+          "page": "https://pillix.ir/medicine/med-fgu4",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:actolukast-5-chew",
+          "page": "https://daroosanj.com/drug/montelukast/actolukast/tablet-5mg",
+          "image": "https://daroosanj.com/uploads/drugs/2414166347323052/2-8e668861-901e-410f-8691-b8fcf115ffc2.webp",
+          "outcome": "bytes_decoded_and_visually_inspected"
+        },
+        {
+          "productKey": "family:montelukast-daroupakhsh-5-chew",
+          "page": "https://pillix.ir/medicine/med-fgu4",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=bf890b46-1986-4201-9253-4d903c41b584"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=bf890b46-1986-4201-9253-4d903c41b584",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:actolukast-5-chew",
+          "page": "https://pillix.ir/medicine/med-owmc",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0e4c1526-2788-41aa-b71e-81ae928136e4",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6a3488cd-d5b2-408f-8577-b64be35e1fe1"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0e4c1526-2788-41aa-b71e-81ae928136e4",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6a3488cd-d5b2-408f-8577-b64be35e1fe1",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "private_reference",
+      "reason": "Actolukast 5 mg Actover carton photographed on a wooden surface. Exact 5 mg member only; package count and current artwork require pharmacist confirmation.",
+      "sourcePage": "https://daroosanj.com/drug/montelukast/actolukast/tablet-5mg",
+      "sourceImage": "https://daroosanj.com/uploads/drugs/2414166347323052/2-8e668861-901e-410f-8691-b8fcf115ffc2.webp",
+      "pixelSha256": "a6636590011e32d70960ad33986ca9af8a4b599b4e7654bdd95449f0ef52a0de",
+      "sourceKind": "photographic_package_reference",
+      "sha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "width": 800,
+      "height": 450,
+      "file": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp"
+    },
+    {
+      "targetKey": "family:nan-ar-iran-370",
+      "group": [
+        "individual",
+        "family:nan-ar-iran-370"
+      ],
+      "activeKeys": [
+        "family:nan-ar-iran-370"
+      ],
+      "productKey": "family:nan-ar-iran-370",
+      "probes": [
+        {
+          "productKey": "family:nan-ar-iran-370",
+          "page": "https://www.nestle.ir/fa/brands/nan-ar",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:nan-ar-iran-370",
+          "page": "https://www.nestle.ir/fa/brands/nan-ar",
+          "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+          "outcome": "bytes_decoded_and_visually_inspected"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "private_reference",
+      "reason": "Nestle Iran manufacturer-hosted NAN Expertpro AR with Persian artwork and 370 g visible. Official pack artwork reference; capture method not independently established.",
+      "sourcePage": "https://www.nestle.ir/fa/brands/nan-ar",
+      "sourceImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+      "pixelSha256": "1843b39b3f8df3a24da9baec1db66f6c7e0bf31dcf1e45f7031814f521635470",
+      "sourceKind": "manufacturer_package_reference_capture_unverified",
+      "sha256": "7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b",
+      "width": 512,
+      "height": 512,
+      "file": "7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b.png"
+    },
+    {
+      "targetKey": "family:nan-expertpro-lf",
+      "group": [
+        "individual",
+        "family:nan-expertpro-lf"
+      ],
+      "activeKeys": [
+        "family:nan-expertpro-lf"
+      ],
+      "productKey": "family:nan-expertpro-lf",
+      "probes": [
+        {
+          "productKey": "family:nan-expertpro-lf",
+          "page": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%A9%D8%B3%D9%BE%D8%B1%D8%AA-%D9%BE%D8%B1%D9%88-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Official legacy NAN LF source is a combined image; exact Expertpro LF package is not independently established."
+    },
+    {
+      "targetKey": "family:nan-ha-2",
+      "group": [
+        "individual",
+        "family:nan-ha-2"
+      ],
+      "activeKeys": [
+        "family:nan-ha-2"
+      ],
+      "productKey": "family:nan-ha-2",
+      "probes": [
+        {
+          "productKey": "family:nan-ha-2",
+          "page": "https://www.daroosazi.com/drug-brands/nan-ha2-nestle-milk-powder/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:nan-ha-2",
+          "page": "https://www.nestle.ir/fa/brands/nan-ha2",
+          "image": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-h2.png",
+          "outcome": "bytes_decoded_and_visually_inspected"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "private_reference",
+      "reason": "Nestle Iran manufacturer-hosted NAN Expertpro HA2 reference with Persian artwork and 400 g visible. Canonical record still has incomplete manufacturer/pack fields; no clinical identity fields inferred.",
+      "sourcePage": "https://www.nestle.ir/fa/brands/nan-ha2",
+      "sourceImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-h2.png",
+      "pixelSha256": "bf0806984e1da9099ea5a74954ba3086d6262fb2bed015e885fa4b52b0226224",
+      "sourceKind": "manufacturer_package_reference_capture_unverified",
+      "sha256": "f4957d5c4f00684d0ec0639715ed5c86820560ef4c1a18244afddb550d59404d",
+      "width": 512,
+      "height": 512,
+      "file": "f4957d5c4f00684d0ec0639715ed5c86820560ef4c1a18244afddb550d59404d.png"
+    },
+    {
+      "targetKey": "family:ondansetron-exir",
+      "group": [
+        "medicine",
+        "اندانسترون",
+        "محلول خوراکی",
+        "4 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:ondansetron-asa",
+        "family:ondansetron-daroupakhsh",
+        "family:ondansetron-exir"
+      ],
+      "productKey": "family:ondansetron-exir",
+      "probes": [
+        {
+          "productKey": "family:ondansetron-exir",
+          "page": "https://pillix.ir/medicine/med-1qy5",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:ondansetron-asa",
+          "page": "https://pillix.ir/medicine/med-0mij",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:ondansetron-asa",
+          "page": "https://pillix.ir/medicine/med-0mij",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=08f8d4f6-deb8-46fa-94ff-5780a5df2d75",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=046c3920-14c6-4805-b501-e76dec6ae9a8"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=08f8d4f6-deb8-46fa-94ff-5780a5df2d75",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=046c3920-14c6-4805-b501-e76dec6ae9a8",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:ondansetron-daroupakhsh",
+          "page": "https://pillix.ir/medicine/med-ur14",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=16c92244-8110-4197-b4f8-84a44840c62f",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=287c9c3c-8589-4192-a5e9-aa32c99a547c"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=16c92244-8110-4197-b4f8-84a44840c62f",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=287c9c3c-8589-4192-a5e9-aa32c99a547c",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Ondamin 4 mg/5 mL oral solution source consists of flat print artwork. No actual package photo accepted."
+    },
+    {
+      "targetKey": "family:oseltamivir-mahhakim-60",
+      "group": [
+        "medicine",
+        "اسلتامیویر (به صورت فسفات)",
+        "پودر تهیه محلول خوراکی",
+        "30 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:oseltamivir-mahhakim-60"
+      ],
+      "productKey": "family:oseltamivir-mahhakim-60",
+      "probes": [
+        {
+          "productKey": "family:oseltamivir-mahhakim-60",
+          "page": "https://pillix.ir/medicine/med-yo77",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:oseltamivir-mahhakim-60",
+          "page": "https://pillix.ir/medicine/med-yo77",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=1cb402a2-a6bc-41d1-9557-03f1a1599d3b",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=9e512e68-8a4a-41f1-b738-1cc7b3f19001"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=1cb402a2-a6bc-41d1-9557-03f1a1599d3b",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=9e512e68-8a4a-41f1-b738-1cc7b3f19001",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:otisept-sina-10",
+      "group": [
+        "medicine",
+        "هیدروکورتیزون + استیک اسید",
+        "محلول قطره گوشی",
+        "1% + 2%"
+      ],
+      "activeKeys": [
+        "family:otisept-sina-10"
+      ],
+      "productKey": "family:otisept-sina-10",
+      "probes": [
+        {
+          "productKey": "family:otisept-sina-10",
+          "page": "https://pillix.ir/medicine/med-41a9",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:otisept-sina-10",
+          "page": "https://daroosanj.com/drug/hydrocortisone-acetic-acid/oticept-solution",
+          "image": "https://daroosanj.com/uploads/drugs/4774260666951522/2-2023d4ee-de17-4501-8682-cdcd6f5ea959.webp",
+          "outcome": "bytes_decoded_and_visually_inspected"
+        },
+        {
+          "productKey": "family:otisept-sina-10",
+          "page": "https://pillix.ir/medicine/med-41a9",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=794fba3f-4f82-46a5-9dca-4ca9d240b93f"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=794fba3f-4f82-46a5-9dca-4ca9d240b93f",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "private_reference",
+      "reason": "Oticept Sina Darou 10 mL otic solution, hydrocortisone 1% and acetic acid 2% visible.",
+      "sourcePage": "https://daroosanj.com/drug/hydrocortisone-acetic-acid/oticept-solution",
+      "sourceImage": "https://daroosanj.com/uploads/drugs/4774260666951522/2-2023d4ee-de17-4501-8682-cdcd6f5ea959.webp",
+      "pixelSha256": "55c38a8b6a4358966926606d0a8ba75974b114999c73754108c40fa10f2e8dd6",
+      "sourceKind": "photographic_package_reference",
+      "sha256": "1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732",
+      "width": 703,
+      "height": 800,
+      "file": "1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732.webp"
+    },
+    {
+      "targetKey": "family:phenolglycerin-kimiagar-10",
+      "group": [
+        "medicine",
+        "فنل + گلیسرین",
+        "محلول قطره گوشی",
+        "6.4 g / 93.6 g"
+      ],
+      "activeKeys": [
+        "family:phenolglycerin-hannan-10",
+        "family:phenolglycerin-kimiagar-10"
+      ],
+      "productKey": "family:phenolglycerin-kimiagar-10",
+      "probes": [
+        {
+          "productKey": "family:phenolglycerin-kimiagar-10",
+          "page": "https://pillix.ir/medicine/med-ih96",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:phenolglycerin-hannan-10",
+          "page": "https://pillix.ir/medicine/med-j12w",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:phenolglycerin-kimiagar-10",
+          "page": "https://pillix.ir/medicine/med-ih96",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f0a4ab38-c8f3-4a83-84aa-9284e04daec5",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f0aba0da-810c-4f20-b95f-de15f193860f"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f0a4ab38-c8f3-4a83-84aa-9284e04daec5",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f0aba0da-810c-4f20-b95f-de15f193860f",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:phenolglycerin-hannan-10",
+          "page": "https://pillix.ir/medicine/med-j12w",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=3ca44cec-42d8-43ed-b5c6-979218cc747b",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=95f2e4d6-1dc7-4981-bdbf-ac161619370a"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=3ca44cec-42d8-43ed-b5c6-979218cc747b",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=95f2e4d6-1dc7-4981-bdbf-ac161619370a",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:picolaxin-behsa-15",
+      "group": [
+        "medicine",
+        "سدیم پیکوسولفات",
+        "قطره خوراکی",
+        "7.5 mg/mL"
+      ],
+      "activeKeys": [
+        "family:picodrop-nona-15",
+        "family:picolaxin-behsa-15"
+      ],
+      "productKey": "family:picolaxin-behsa-15",
+      "probes": [
+        {
+          "productKey": "family:picolaxin-behsa-15",
+          "page": "https://pillix.ir/medicine/med-pyq9",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:picodrop-nona-15",
+          "page": "https://pillix.ir/medicine/med-50al",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:picolaxin-behsa-15",
+          "page": "https://pillix.ir/medicine/med-pyq9",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=df24feda-a48c-454a-a413-0131728dc9d0",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=7c9297bf-8dc7-4031-824c-c032b3c8fb26"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=df24feda-a48c-454a-a413-0131728dc9d0",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=7c9297bf-8dc7-4031-824c-c032b3c8fb26",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:picodrop-nona-15",
+          "page": "https://pillix.ir/medicine/med-50al",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=96ae998a-6334-494e-b4f1-79efaeffc75d",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=b3d2b28a-7da4-4283-b84a-b2098eda7523",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=79426630-ef2d-4196-8da9-ea9dfce243c9"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=96ae998a-6334-494e-b4f1-79efaeffc75d",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=b3d2b28a-7da4-4283-b84a-b2098eda7523",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Behsa Picolaxine 15 mL 7.5 mg/mL manufacturer render and flat artwork found; no independently established photograph."
+    },
+    {
+      "targetKey": "family:pre-aptamil-400",
+      "group": [
+        "individual",
+        "family:pre-aptamil-400"
+      ],
+      "activeKeys": [
+        "family:pre-aptamil-400"
+      ],
+      "productKey": "family:pre-aptamil-400",
+      "probes": [
+        {
+          "productKey": "family:pre-aptamil-400",
+          "page": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D8%B1%D9%87-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/",
+          "outcome": "HTTPError",
+          "httpStatus": 403,
+          "candidateUrls": []
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "rejected",
+      "reason": "Pre Aptamil retail source has watermark; clean exact Iranian 400 g photograph not acquired."
+    },
+    {
+      "targetKey": "family:pulmicort-cobel-neb-025",
+      "group": [
+        "medicine",
+        "بودزوناید",
+        "سوسپانسیون استنشاقی نبولایزر",
+        "0.25 mg/mL"
+      ],
+      "activeKeys": [
+        "family:pulmicort-cobel-neb-025"
+      ],
+      "productKey": "family:pulmicort-cobel-neb-025",
+      "probes": [
+        {
+          "productKey": "family:pulmicort-cobel-neb-025",
+          "page": "https://pillix.ir/medicine/med-9ugn",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:pulmicort-cobel-neb-025",
+          "page": "https://pillix.ir/medicine/med-9ugn",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:pulmicort-cobel-neb-05",
+      "group": [
+        "medicine",
+        "بودزوناید",
+        "سوسپانسیون استنشاقی نبولایزر",
+        "0.5 mg/mL"
+      ],
+      "activeKeys": [
+        "family:budecort-koushan-neb-05",
+        "family:pulmicort-cobel-neb-05"
+      ],
+      "productKey": "family:pulmicort-cobel-neb-05",
+      "probes": [
+        {
+          "productKey": "family:pulmicort-cobel-neb-05",
+          "page": "https://pillix.ir/medicine/med-3fk8",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:budecort-koushan-neb-05",
+          "page": "https://pillix.ir/medicine/med-49jj",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:pulmicort-cobel-neb-05",
+          "page": "https://pillix.ir/medicine/med-3fk8",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:budecort-koushan-neb-05",
+          "page": "https://pillix.ir/medicine/med-49jj",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2b334c0f-b045-4394-96db-d6912da84390"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2b334c0f-b045-4394-96db-d6912da84390",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Budecort gallery image is an ampoule strip without independently readable strength and outer pack. No 0.5 mg/mL package assignment accepted."
+    },
+    {
+      "targetKey": "family:salbutamol-daroupakhsh-120",
+      "group": [
+        "medicine",
+        "سالبوتامول (به صورت سولفات)",
+        "شربت خوراکی",
+        "2 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:salbudic-caspian-120",
+        "family:salbutamol-daroupakhsh-120",
+        "family:salbutamol-emad-120",
+        "family:salbutamol-kharazmi-120"
+      ],
+      "productKey": "family:salbutamol-daroupakhsh-120",
+      "probes": [
+        {
+          "productKey": "family:salbutamol-daroupakhsh-120",
+          "page": "https://pillix.ir/medicine/med-c72l",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:salbutamol-emad-120",
+          "page": "https://pillix.ir/medicine/med-b2bd",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:salbudic-caspian-120",
+          "page": "https://pillix.ir/medicine/med-gxg4",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:salbutamol-emad-120",
+          "page": "https://pillix.ir/medicine/med-b2bd",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=b243632f-98d6-404e-b9dd-68bb5873ebc4"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=b243632f-98d6-404e-b9dd-68bb5873ebc4",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Kharazmi Salbutamol 120 mL sources include manufacturer mockup and older sugar-free bottles. Exact current photograph not established."
+    },
+    {
+      "targetKey": "family:salbutamol-ghazi-neb-2p5",
+      "group": [
+        "medicine",
+        "سالبوتامول (به صورت سولفات)",
+        "محلول استنشاقی نبولایزر",
+        "2.5 mg/2.5 mL"
+      ],
+      "activeKeys": [
+        "family:astalin-rayan-neb-2p5",
+        "family:salbutamol-ghazi-neb-2p5"
+      ],
+      "productKey": "family:salbutamol-ghazi-neb-2p5",
+      "probes": [
+        {
+          "productKey": "family:salbutamol-ghazi-neb-2p5",
+          "page": "https://pillix.ir/medicine/med-zj13",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:astalin-rayan-neb-2p5",
+          "page": "https://pillix.ir/medicine/med-tzcb",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:salbutamol-ghazi-neb-2p5",
+          "page": "https://pillix.ir/medicine/med-zj13",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=47267855-f88a-4ef6-980a-403a667e782c",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=70b32bcd-84a8-4dd3-8197-b25d048bda0a"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=47267855-f88a-4ef6-980a-403a667e782c",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=70b32bcd-84a8-4dd3-8197-b25d048bda0a",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:astalin-rayan-neb-2p5",
+          "page": "https://pillix.ir/medicine/med-tzcb",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2ce1409a-d800-4341-a617-463c3e95edb2",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a5510d49-5e30-4c0e-821c-5b765bb218a8",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=ef034c7f-2f47-4d27-8b8d-61f47b14d0c7"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2ce1409a-d800-4341-a617-463c3e95edb2",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a5510d49-5e30-4c0e-821c-5b765bb218a8",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:similac-neosure-400",
+      "group": [
+        "individual",
+        "family:similac-neosure-400"
+      ],
+      "activeKeys": [
+        "family:similac-neosure-400"
+      ],
+      "productKey": "family:similac-neosure-400",
+      "probes": [
+        {
+          "productKey": "family:similac-neosure-400",
+          "page": "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D9%86%D8%A6%D9%88%D8%B4%D9%88%D8%B1/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://payadaroo.com/wp-content/uploads/2021/11/سیمیلاک-نئوشور-Similac-Neosure-1.jpg"
+          ]
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "identity_conflict",
+      "reason": "Similac NeoSure identity is held in the existing conflict registry. A clean-looking image cannot clear the conflict."
+    },
+    {
+      "targetKey": "family:similac-total-comfort-1-400",
+      "group": [
+        "individual",
+        "family:similac-total-comfort-1-400"
+      ],
+      "activeKeys": [
+        "family:similac-total-comfort-1-400"
+      ],
+      "productKey": "family:similac-total-comfort-1-400",
+      "probes": [
+        {
+          "productKey": "family:similac-total-comfort-1-400",
+          "page": "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://payadaroo.com/wp-content/uploads/2021/11/سیمیلاک-توتال-کامفورت-1-Similac-Total-Comfort-1-1.jpg"
+          ]
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "identity_conflict",
+      "reason": "Similac Total Comfort 1 source visibly says 360 g against catalog 400 g and has retailer watermark."
+    },
+    {
+      "targetKey": "family:similac-total-comfort-2-400",
+      "group": [
+        "individual",
+        "family:similac-total-comfort-2-400"
+      ],
+      "activeKeys": [
+        "family:similac-total-comfort-2-400"
+      ],
+      "productKey": "family:similac-total-comfort-2-400",
+      "probes": [
+        {
+          "productKey": "family:similac-total-comfort-2-400",
+          "page": "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://payadaroo.com/wp-content/uploads/2021/11/سیمیلاک-توتال-کامفورت-2-Similac-Total-Comfort-2-1.jpg"
+          ]
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "identity_conflict",
+      "reason": "Similac Total Comfort 2 source visibly says 360 g against catalog 400 g and has retailer watermark."
+    },
+    {
+      "targetKey": "family:sinatears-sina-10",
+      "group": [
+        "medicine",
+        "پلی وینیل الکل",
+        "محلول قطره چشمی",
+        "14 mg/mL"
+      ],
+      "activeKeys": [
+        "family:sinatears-sina-10"
+      ],
+      "productKey": "family:sinatears-sina-10",
+      "probes": [
+        {
+          "productKey": "family:sinatears-sina-10",
+          "page": "https://pillix.ir/medicine/med-2n8k",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:sinatears-sina-10",
+          "page": "https://pillix.ir/medicine/med-2n8k",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d50369b7-c4f2-4e29-9ac3-2879539f4b47"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d50369b7-c4f2-4e29-9ac3-2879539f4b47",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:sma-pro-1-400",
+      "group": [
+        "individual",
+        "family:sma-pro-1-400"
+      ],
+      "activeKeys": [
+        "family:sma-pro-1-400"
+      ],
+      "productKey": "family:sma-pro-1-400",
+      "probes": [
+        {
+          "productKey": "family:sma-pro-1-400",
+          "page": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%A7%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84%D8%AF-sma-pro/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": [
+            "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-مخصوص-شیرخواران-از-بدو-تولد-اس-ام-ای-پرو-SMA-Pro-First-Infant-Milk-From-Birth-1.jpg"
+          ]
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "rejected",
+      "reason": "SMA Pro 1 source has retailer watermark; no clean exact Iranian 400 g photo accepted."
+    },
+    {
+      "targetKey": "family:stadin-d-raha-200",
+      "group": [
+        "medicine",
+        "استامینوفن + دیفن هیدرامین + فنیل افرین",
+        "شربت خوراکی",
+        "160 mg + 12.5 mg + 2.5 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:stadin-d-raha-200"
+      ],
+      "productKey": "family:stadin-d-raha-200",
+      "probes": [
+        {
+          "productKey": "family:stadin-d-raha-200",
+          "page": "https://pillix.ir/medicine/med-sf57",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:stadin-d-raha-200",
+          "page": "https://pillix.ir/medicine/med-sf57",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=613c91ec-3572-48cb-bb75-28bc7102cd09",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e0fe0475-a9ec-4ecd-acf8-6066b3accb4f"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=613c91ec-3572-48cb-bb75-28bc7102cd09",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e0fe0475-a9ec-4ecd-acf8-6066b3accb4f",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Raha Cetadin D manufacturer artwork found. Independent photograph and full formulation/200 mL package match remain unverified."
+    },
+    {
+      "targetKey": "family:stadin-g-raha-200",
+      "group": [
+        "medicine",
+        "استامینوفن + گایافنزین + فنیل افرین",
+        "شربت خوراکی",
+        "125 mg + 50 mg + 2.5 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:stadin-g-raha-200",
+        "family:tidiflu-toliddaru-120"
+      ],
+      "productKey": "family:stadin-g-raha-200",
+      "probes": [
+        {
+          "productKey": "family:stadin-g-raha-200",
+          "page": "https://daroomaroo.com/product/شربت-ستادین-جی-200-میلی-لیتر-cetadin-g-200-ml-syrup/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:stadin-g-raha-200",
+          "page": "https://pillix.ir/medicine/med-20sw",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:stadin-g-raha-200",
+          "page": "https://pillix.ir/medicine/med-20sw",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f3aa1475-209c-4668-9d7e-0cb0175320fa",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f08f4210-bb2f-425f-bd98-0f436b010a4d",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e377834b-4f90-4ae2-85f1-266f0bc8e3ee"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f3aa1475-209c-4668-9d7e-0cb0175320fa",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f08f4210-bb2f-425f-bd98-0f436b010a4d",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:tidiflu-toliddaru-120",
+          "page": "https://pillix.ir/medicine/med-8keb",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6347c0fd-af83-488e-905e-faa82064b525"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=6347c0fd-af83-488e-905e-faa82064b525",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Raha Cetadin G source artwork and Tidi Flu flat artwork do not establish an independent 200 mL photograph."
+    },
+    {
+      "targetKey": "family:tamiflu-rojin-30",
+      "group": [
+        "medicine",
+        "اسلتامیویر (به صورت فسفات)",
+        "کپسول خوراکی",
+        "30 mg"
+      ],
+      "activeKeys": [
+        "family:flubaan-tehrandaru-30",
+        "family:mahbaflu-30",
+        "family:tamiflu-rojin-30"
+      ],
+      "productKey": "family:tamiflu-rojin-30",
+      "probes": [
+        {
+          "productKey": "family:tamiflu-rojin-30",
+          "page": "https://pillix.ir/medicine/med-bjsu",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:flubaan-tehrandaru-30",
+          "page": "https://pillix.ir/medicine/med-jcdp",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:tamiflu-rojin-30",
+          "page": "https://pillix.ir/medicine/med-bjsu",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:flubaan-tehrandaru-30",
+          "page": "https://pillix.ir/medicine/med-jcdp",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=804a7dbe-aace-4efc-893f-9d69fdd92b0c"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=804a7dbe-aace-4efc-893f-9d69fdd92b0c",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:triamcinolone-irandarou-oint-15",
+      "group": [
+        "medicine",
+        "تریامسینولون استوناید",
+        "پماد موضعی",
+        "0.1%"
+      ],
+      "activeKeys": [
+        "family:triamcinolone-irandarou-oint-15",
+        "family:trimizan-behvazan-oint-15"
+      ],
+      "productKey": "family:triamcinolone-irandarou-oint-15",
+      "probes": [
+        {
+          "productKey": "family:triamcinolone-irandarou-oint-15",
+          "page": "https://pillix.ir/medicine/med-hsfq",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:trimizan-behvazan-oint-15",
+          "page": "https://pillix.ir/medicine/med-3ilw",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:triamcinolone-irandarou-oint-15",
+          "page": "https://pillix.ir/medicine/med-hsfq",
+          "outcome": "not_acquired",
+          "candidateUrls": [],
+          "errors": [],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:trimizan-behvazan-oint-15",
+          "page": "https://pillix.ir/medicine/med-3ilw",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8082b6e0-d9b7-48d1-82c3-113cc9fd4974",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=16d3fcaa-803c-4366-b59f-cc4b231e8238",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e6bacd96-35ad-4947-a6c5-f0f734aab1b2"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8082b6e0-d9b7-48d1-82c3-113cc9fd4974",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=16d3fcaa-803c-4366-b59f-cc4b231e8238",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:truvital-ar",
+      "group": [
+        "individual",
+        "family:truvital-ar"
+      ],
+      "activeKeys": [
+        "family:truvital-ar"
+      ],
+      "productKey": "family:truvital-ar",
+      "probes": [
+        {
+          "productKey": "family:truvital-ar",
+          "page": "https://www.daroosazi.com/drug-brands/truevital-ar-milk-powder/",
+          "outcome": "metadata_parsed",
+          "httpStatus": null,
+          "candidateUrls": []
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "source_required",
+      "reason": "The bounded source pass did not establish a readable, clean photograph of an exact active Iranian package. Existing pages have no eligible product image or failed retrieval; source URLs remain evidence only."
+    },
+    {
+      "targetKey": "family:zimexir-exir",
+      "group": [
+        "medicine",
+        "آزیترومایسین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "200 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:azithromycin-farabi",
+        "family:azithromycin-toliddaru",
+        "family:zimexir-exir"
+      ],
+      "productKey": "family:zimexir-exir",
+      "probes": [
+        {
+          "productKey": "family:zimexir-exir",
+          "page": "https://pillix.ir/medicine/med-0lic",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:azithromycin-toliddaru",
+          "page": "https://pillix.ir/medicine/med-bvdj",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:zimexir-exir",
+          "page": "https://pillix.ir/medicine/med-0lic",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=81bed064-6574-4730-9659-1db46674163f",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2fa06b7e-4535-428a-bfb8-a50eac65d7e8",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=4140d272-7297-4ebc-8ac8-c315f8b80201"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=81bed064-6574-4730-9659-1db46674163f",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=2fa06b7e-4535-428a-bfb8-a50eac65d7e8",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        },
+        {
+          "productKey": "family:azithromycin-farabi",
+          "page": "https://pillix.ir/medicine/med-wjia",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=fe0a991e-68db-4784-91af-d3cc9426fe8b",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a4875ae2-babe-4bca-bcba-d73030fcd6d9"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=fe0a991e-68db-4784-91af-d3cc9426fe8b",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a4875ae2-babe-4bca-bcba-d73030fcd6d9",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Zimexir gallery is flat 200 mg/5 mL artwork and manufacturer promotional composition; no clean exact bottle photo accepted."
+    },
+    {
+      "targetKey": "family:zoviramin-amin-120",
+      "group": [
+        "medicine",
+        "آسیکلوویر",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "200 mg/5 mL"
+      ],
+      "activeKeys": [
+        "family:zoviramin-amin-120"
+      ],
+      "productKey": "family:zoviramin-amin-120",
+      "probes": [
+        {
+          "productKey": "family:zoviramin-amin-120",
+          "page": "https://pillix.ir/medicine/med-g8ss",
+          "outcome": "HTTPError",
+          "httpStatus": 404,
+          "candidateUrls": []
+        },
+        {
+          "productKey": "family:zoviramin-amin-120",
+          "page": "https://pillix.ir/medicine/med-g8ss",
+          "outcome": "not_acquired",
+          "candidateUrls": [
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0d7d3fdc-2e8c-45e7-a251-3cbe4c41f395",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=03dd005e-6f2f-41fb-a36c-73dc9b123c5c",
+            "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a465f8e1-49a3-4e9e-9028-b20c16debca2"
+          ],
+          "errors": [
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0d7d3fdc-2e8c-45e7-a251-3cbe4c41f395",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            },
+            {
+              "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=03dd005e-6f2f-41fb-a36c-73dc9b123c5c",
+              "errorType": "URLError",
+              "httpStatus": null,
+              "reason": "<urlopen error timed out>"
+            }
+          ],
+          "ciEvidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+        }
+      ],
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "decision": "verification_hold",
+      "reason": "Amin Zoviramin 120 mL 200 mg/5 mL manufacturer artwork located; independent photography not established."
+    }
+  ],
+  "archiveSha256": "cdcf5cca3f314af8425869af1f9fb8696482dcdeac4d6af087aba402ac4f8b0e",
+  "archiveBytes": 620462,
+  "galleryRecoveryRun": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/48954889332"
+}

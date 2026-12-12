@@ -48,6 +48,8 @@ def source_evidence():
             key = row.get("productKey") or row.get("key")
             if not key or REJECTED.search(str(row.get("decision", ""))): continue
             scope = str(row.get("scope", ""))
+            if filename.startswith("20261207-v26-") and scope not in {"exact_member", "catalog_member"}:
+                continue
             if "group_only" in scope or "not_catalog_member" in scope: continue
             pages = row.get("pages") or row.get("sources") or [row.get("page") or row.get("sourcePage")]
             direct = row.get("directImage") or row.get("sourceImageUrl") or row.get("url")
@@ -75,7 +77,7 @@ def plan(queue, targets):
     for key in keys:
         unit = by_key[key]
         active = set(unit["activeReviewKeys"])
-        pages, direct = [], []
+        pages, direct = [], {}
         for member in unit["members"]:
             mk = member["key"]
             if mk not in active: continue
@@ -86,8 +88,11 @@ def plan(queue, targets):
                 for url in e["pages"]:
                     pages.append((mk, url, e["report"]))
                 if e["direct"]:
-                    direct.append(dict(productKey=mk, url=e["direct"], evidence=e["report"],
-                                       bytesAcquired=False, photoApproved=False))
+                    lead = direct.setdefault((mk, discovery.request_url(e["direct"])),
+                        dict(productKey=mk, url=e["direct"], evidence=e["report"],
+                             reports=[], bytesAcquired=False, photoApproved=False))
+                    if e["report"] not in lead["reports"]:
+                        lead["reports"].append(e["report"])
         # Prefer manufacturer pages, then distinct hosts, then distinct member URLs.
         pages.sort(key=lambda x: (urlparse(x[1]).hostname not in OFFICIAL,
                                   urlparse(x[1]).hostname == "pillix.ir", x[0] != key, x[1]))
@@ -96,14 +101,15 @@ def plan(queue, targets):
         for distinct_hosts in (True, False):
             for mk, url, origin in unique:
                 host = urlparse(url).hostname
-                if url in seen_urls or (distinct_hosts and host in seen_hosts): continue
+                request = discovery.request_url(url)
+                if request in seen_urls or (distinct_hosts and host in seen_hosts): continue
                 if len(chosen) == 2: break
                 chosen.append(dict(productKey=mk, page=url, source=origin))
-                seen_urls.add(url); seen_hosts.add(host)
+                seen_urls.add(request); seen_hosts.add(host)
         # Recall case must not acquire an image from a news report or unlock a safety gate.
         recall = key == "family:alfamino-400-recall-review"
         result.append(dict(targetKey=key, group=unit["group"], activeKeys=sorted(active),
-                           pages=[] if recall else chosen, directLeads=[] if recall else direct,
+                           pages=[] if recall else chosen, directLeads=[] if recall else list(direct.values()),
                            recallGatePreserved=recall, activeStatus=unit.get("activeStatus"),
                            photoApproved=False, labelVerified=False, clinicalApproved=False,
                            productionDisplayAllowed=False, runtimeImported=False))

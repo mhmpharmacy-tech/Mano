@@ -103,3 +103,6 @@ firebase.web.generated.json
 
 # Checksum-pinned local reference selection; never commit private image bytes.
 /docs/review/packshots/20261209-selectedprivate/
+
+# Iran-market references for internal Web and Android review only.
+/docs/review/packshots/20261212-iranprivate/

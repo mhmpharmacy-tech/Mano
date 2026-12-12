@@ -16,6 +16,7 @@ on:
       - 'tests/fixtures/photo-review*'
       - 'app/**'
       - 'vite.config.ts'
+      - 'scripts/iran-packshot-review.ts'
       - '.github/workflows/mano-package-photo-review.yml'
   workflow_dispatch:
 permissions:
@@ -36,6 +37,8 @@ jobs:
           python3 scripts/test-family-photo-library.py
           python3 scripts/verify-family-photo-library.py
           python3 -m pip install Pillow==12.1.1
+          python3 scripts/photo-review/iran_references.py
+          python3 scripts/photo-review/test_iran_references.py
           python3 scripts/photo-review/test_family_packshot_coverage.py
           python3 scripts/photo-review/test_offline_iran_packshot_import.py
           python3 scripts/photo-review/test_recover_review_archive.py

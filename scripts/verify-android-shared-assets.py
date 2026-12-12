@@ -2,12 +2,13 @@
 """Verify internal-review APK assets against the exact shared catalog source bytes."""
 import hashlib
 import json
+import re
 import sys
 import zipfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1] / 'src/data/catalog-review'
-fixed = ('form-atlas.json', 'form-atlas.webp', 'photo-approvals.json',
+fixed = ('iran-packshot-pins.json', 'form-atlas.json', 'form-atlas.webp', 'photo-approvals.json',
          'photo-candidates.json', 'family-photo-candidates.json', 'family-photo-library.json', 'family-reference-photos.json', 'photo-exclusions.json')
 registries = (('photo-approvals.json', 'approved', 'photos'),
               ('photo-candidates.json', 'candidates', 'candidate-photos'),
@@ -72,7 +73,7 @@ def verify_standard(apk, source):
             name = info.filename
             if info.is_dir():
                 continue
-            if name.startswith('assets/20261206') or name in {'assets/' + p for p in fixed} or any(
+            if re.match(r'assets/202[0-9]{5}[^/]*/', name) or name in {'assets/' + p for p in fixed} or any(
                 name.startswith('assets/' + folder + '/') for _, _, folder in registries
             ):
                 raise ValueError(f'Review-only asset leaked into standard APK: {name}')
