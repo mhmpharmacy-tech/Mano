@@ -188,8 +188,8 @@ test('Phase 1-3 Web, Android, and Independent Backend files uphold safety, priva
 test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence, and formula-safety integrity checks', () => {
   const report = validateCentralAssetRegistry({ rootDir: ROOT });
   assert.equal(report.ok, true, `Asset registry errors: ${report.errors.join('; ')}`);
-  assert.equal(report.verifiedCount, 21);
-  assert.equal(report.pendingCount, 56);
+  assert.equal(report.verifiedCount, 20);
+  assert.equal(report.pendingCount, 57);
 
   // Keep Bebelac 3 blocked; Supramil 2 remains non-displayable until its exact binary is restored.
   const registry = JSON.parse(
@@ -216,6 +216,16 @@ test('central-asset-registry.json passes SHA-256, zero-hotlink, non-equivalence,
       `Rejected watermark record ${record.id} must not resolve to an active asset`,
     );
   }
+  // A low-resolution candidate must never inherit the historical runtime approval.
+  const quarantinedFerroFort = registry.assets.find((entry) => entry.productId === 'abidi-ferro-fort-children');
+  assert.ok(quarantinedFerroFort, 'Missing FerroFort quarantine record');
+  assert.equal(quarantinedFerroFort.displayAllowed, false);
+  assert.equal(quarantinedFerroFort.confidenceTier, 'review_candidate');
+  assert.equal(quarantinedFerroFort.webPath, null);
+  assert.equal(quarantinedFerroFort.androidAssetPath, null);
+  assert.equal(quarantinedFerroFort.sha256, null);
+  assert.equal(quarantinedFerroFort.historicalRuntimeReference?.sha256, '2478ead487ea273b7a14118a1bb5f336f925b2f448b5b01e19cdea6459345423');
+  assert.equal(quarantinedFerroFort.quarantineReason, 'owner_review_hold_low_resolution_150x100_2026-12-12');
   const quarantinedPediaBest = registry.assets.find((entry) => entry.productId === 'pediabest-iron-forte');
   assert.ok(quarantinedPediaBest, 'Missing PediaBest Iron Forte quarantine record');
   assert.equal(quarantinedPediaBest.displayAllowed, false);
