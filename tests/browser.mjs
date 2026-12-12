@@ -68,6 +68,17 @@ async function openRoute(page, routeName, testId) {
   if (testId) await page.getByTestId(testId).waitFor({ state: "visible" });
 }
 
+// Open the actual accessible disclosure, not a hidden control or forced click.
+async function openChildDisclosure(page, title) {
+  const summary = page.locator("details > summary").filter({ hasText: title });
+  await summary.waitFor({ state: "visible" });
+  assert.equal(await summary.count(), 1, "Expected a single child-data disclosure");
+  if (!(await summary.evaluate(element => element.parentElement.open))) {
+    await summary.click();
+  }
+  assert.equal(await summary.evaluate(element => element.parentElement.open), true);
+}
+
 async function savedSnapshot(page) {
   return page.evaluate(() => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null"));
 }
@@ -312,6 +323,7 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   const original = await savedSnapshot(page);
 
   await openRoute(page, "my-child", "my-child-screen");
+  await openChildDisclosure(page, "پشتیبان رمزدار و بازیابی فایل");
   const exportTrigger = page.getByTestId("backup-export-open");
   await exportTrigger.click();
   const dialog = page.locator("#mano-local-backup-dialog");
@@ -338,6 +350,7 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await dialog.waitFor({ state: "hidden" });
   assert.equal(await exportTrigger.evaluate(element => element === document.activeElement), true);
   const openBackupReview = async () => {
+    await openChildDisclosure(page, "پشتیبان رمزدار و بازیابی فایل");
     await page.getByTestId("backup-import-open").click();
     await page.getByTestId("backup-file-input").setInputFiles({ name: download.suggestedFilename(), mimeType: "application/json", buffer: encryptedFile });
     await page.getByTestId("backup-passphrase").fill(passphrase);
@@ -425,6 +438,7 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   // Deletion in another tab must destroy an already-decrypted review and any
   // staged restore, so an old confirmation cannot bring deleted data back.
   await openBackupReview();
+  await openChildDisclosure(normalTab, "حریم خصوصی و مدیریت داده‌های این مرورگر");
   await normalTab.getByRole("button", { name: "پاک‌سازی کامل داده‌های محلی", exact: true }).click();
   await normalTab.getByRole("button", { name: "تایید حذف همه‌چیز", exact: true }).click();
   await dialog.waitFor({ state: "hidden" });
@@ -460,6 +474,7 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await page.getByRole("button", { name: "بستن منو", exact: true }).click();
   assert.ok(await recoveryWarning.isVisible(), "Ordinary settings changes must not clear the recovery lock");
   assert.equal(await page.evaluate(() => localStorage.getItem("mano_kid_v2_store")), corruptObject, "A theme edit must not overwrite a corrupt snapshot with display defaults");
+  await openChildDisclosure(page, "پشتیبان رمزدار و بازیابی فایل");
   await page.getByTestId("backup-export-open").click();
   await page.getByTestId("backup-passphrase").fill(passphrase);
   await page.getByTestId("backup-confirm-passphrase").fill(passphrase);
@@ -992,6 +1007,7 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
   assert.equal(await tabB.locator("#child-alias").inputValue(), originalAlias);
   await tabB.locator("#child-alias").fill("qa-unsaved-child-alias-B");
   await tabB.locator("#child-allergies").fill("qa-unsaved-allergy-B");
+  await openChildDisclosure(page, "حریم خصوصی و مدیریت داده‌های این مرورگر");
   await page.getByRole("button", { name: "پاک‌سازی کامل داده‌های محلی", exact: true }).click();
   await page.getByRole("button", { name: "تایید حذف همه‌چیز", exact: true }).click();
   for (const tab of [page, tabB]) {
