@@ -1057,7 +1057,7 @@ fun MyChildScreen(
     val backupConfirmLabel =
       when {
         isExportMode -> if (backupBusy) "در حال رمزگذاری..." else "ادامه و انتخاب محل ذخیره"
-        importedCandidate == null -> if (backupBusy) "در حال رمزگشایی..." else "رمزگشایی و پیش‌نمایش"
+        importedCandidate == null -> if (backupBusy) "در حال رمزگشایی..." else "رمزگشایی و بررسی فایل"
         else -> "تایید و جایگزینی اطلاعات دستگاه"
       }
     val backupConfirmEnabled =
@@ -1191,7 +1191,7 @@ fun MyChildScreen(
             modifier = Modifier.fillMaxWidth().testTag("android_backup_review"),
           ) {
             Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-              Text("پیش‌نمایش فایل رمزگشایی‌شده", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+              Text("خلاصه فایل رمزگشایی‌شده", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
               Text("• نام مستعار کودک: ${summary.childAliasFa}", style = MaterialTheme.typography.bodySmall)
               Text(
                 "• سوابق: ${PersianNormalizer.toPersianDigits(summary.feverCount.toString())} تب، ${PersianNormalizer.toPersianDigits(summary.doseCount.toString())} دارو، ${PersianNormalizer.toPersianDigits(summary.syrupScanCount.toString())} اسکن بطری، ${PersianNormalizer.toPersianDigits(summary.visitDraftCount.toString())} پیش‌نویس ویزیت",
@@ -2645,7 +2645,7 @@ fun InfoScreen(
         ) {
           listOf(
             "about" to "ماموریت و تحریریه",
-            "release" to "تنظیمات و انتشار",
+            "release" to "تنظیمات و معرفی",
             "domain" to "دامنه و لینک‌ها",
             "sources" to "منابع علمی",
             "privacy" to "حریم خصوصی و امنیت",
@@ -2696,7 +2696,7 @@ fun InfoScreen(
                 color = MaterialTheme.colorScheme.onSurface,
               )
               ManoButton(
-                text = "تست لرزش روی دستگاه",
+                text = "امتحان لرزش روی دستگاه",
                 onClick = {
                   ManoHaptics.perform(context, hostView, hapticIntensity, isPrimaryInteraction = true)
                   onShowFeedback(
@@ -2717,13 +2717,13 @@ fun InfoScreen(
               val sageAccent = manoSemanticAccent(SageCare, DarkSage)
               Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Rounded.Tune, contentDescription = null, tint = sageAccent)
-                Text("آماده‌سازی انتشار و تجربه ورود اول", style = MaterialTheme.typography.titleMedium, color = sageAccent)
+                Text("معرفی ۳ مرحله‌ای و راهنمای دسترسی", style = MaterialTheme.typography.titleMedium, color = sageAccent)
               }
               listOf(
-                "مرور نهایی متن‌های فارسی راهنما، هشدارهای نوزاد زیر ۳ ماه و ارجاع اورژانس ۱۱۵",
-                "بررسی زنده فایل /.well-known/assetlinks.json روی manokid.ir و manokid.com بدون ریدایرکت",
-                "جایگزینی اثر انگشت SHA-256 کلید انتشار (Play App Signing) روی سرور دامنه",
-                "بررسی عملکرد ماشین‌حساب ۶ مرحله‌ای تب‌بر و ذخیره‌سازی آفلاین پرونده کودک در حالت قطع اینترنت",
+                "مرور سریع راهنماهای فارسی، هشدارهای نوزاد زیر ۳ ماه و ارجاع فوری اورژانس ۱۱۵",
+                "تنظیم پروفایل خصوصی کودک روی همین دستگاه و همگام‌سازی اختیاری با حساب امن",
+                "دسترسی آفلاین و فوری به ماشین‌حساب آموزشی حجم داروی مایع، اسکنر بطری و تقویم واکسن",
+                "مشاهده وضعیت اتصال دامنه‌های رسمی manokid.ir و manokid.com در بخش دامنه",
               ).forEach { checklistItem ->
                 Text("• $checklistItem", style = MaterialTheme.typography.bodySmall)
               }
@@ -2813,7 +2813,7 @@ fun InfoScreen(
             SectionCard {
               Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Icon(Icons.Rounded.Link, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Text("مسیرهای مستقیم پشتیبانی‌شده و تست فوری", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                Text("مسیرهای مستقیم پشتیبانی‌شده", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
               }
               val sampleRoutes =
                 listOf(
@@ -2836,7 +2836,7 @@ fun InfoScreen(
                     LtrText(text = sampleUrl, color = MaterialTheme.colorScheme.onSurfaceVariant)
                   }
                   ManoButton(
-                    text = "تست مسیر",
+                    text = "باز کردن مسیر",
                     onClick = { onTestDeepLink(sampleUrl) },
                     variant = ManoButtonVariant.Outlined,
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),

@@ -263,7 +263,7 @@ fun ManoOnboardingOverlay(
                 when (step) {
                   0 -> "معرفی و نام مستعار"
                   1 -> "تاریخ تولد و وزن کودک"
-                  else -> "پیش‌نمایش شخصی‌سازی و شروع"
+                  else -> "مرور خلاصه شخصی‌سازی و شروع"
                 },
               style = MaterialTheme.typography.labelMedium,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -690,7 +690,7 @@ fun ManoOnboardingOverlay(
             text =
               when (step) {
                 0 -> "ادامه (تولد و وزن)"
-                1 -> "مشاهده پیش‌نمایش شخصی‌سازی"
+                1 -> "مرور خلاصه و ادامه"
                 else -> "ذخیره و شروع با مانو کید"
               },
             onClick = {

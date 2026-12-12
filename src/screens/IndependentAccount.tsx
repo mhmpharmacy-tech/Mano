@@ -44,7 +44,7 @@ type FollowupRecord = {
 type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
-  profile: 'مدیریت لقب کودک، کلید عبور و ارتباط مستقیم پرونده در محیط مستقل آزمایشی',
+  profile: 'مدیریت پرونده کودک، کلید عبور و ارتباط مستقیم با داروخانه',
   desk: 'ثبت درخواست غیرفوری، بررسی ایمنی غلظت داروساز و پیگیری پاسخ',
   cards: 'مرور کارت‌های مراقبت صادرشده، خلاصه آزمایش‌ها و پیگیری ساختارمند منزل',
 };
@@ -342,7 +342,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       const age = Number(rawAge);
       const alias = String(body.alias ?? '').trim();
       if (!rawAge || !Number.isInteger(age) || age < 0 || age > 215 || !alias || alias.length > 80) {
-        setNotice('لقب آزمایشی و سن صحیح از ۰ تا ۲۱۵ ماه را وارد کنید.');
+        setNotice('نام مستعار کودک و سن صحیح از ۰ تا ۲۱۵ ماه را وارد کنید.');
         return;
       }
       body.ageMonths = age;
@@ -462,7 +462,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     />
     <div className="mano-list-divided">
     <div className="mano-sheet-section space-y-3">
-      <p className="no-print flex items-start gap-2 rounded-xl bg-[var(--mano-band-warm)] px-3 py-2 text-xs font-semibold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]" role="note"><ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /><span>پایلوت خصوصی؛ فقط با داده‌های آزمایشی. برای درمان یا ثبت اطلاعات واقعی بیمار استفاده نشود.</span></p>
+      <p className="no-print flex items-start gap-2 rounded-xl bg-[var(--mano-band-warm)] px-3 py-2 text-xs font-semibold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]" role="note"><ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /><span>حساب خصوصی مراقبت داروخانه؛ اطلاعات ثبت‌شده برای هماهنگی غیرفوری با داروخانه است و جایگزین معاینه حضوری یا اورژانس ۱۱۵ نیست.</span></p>
       {notice && <p role="status" className="no-print rounded-xl bg-[var(--mano-info-soft)] px-3 py-2 text-xs font-bold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">{notice}</p>}
     </div>
     <fieldset disabled={busy} className="mano-list-divided">
@@ -476,7 +476,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <button type="button" aria-pressed={entryRole === 'pharmacist'} data-testid="care-entry-pharmacy" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'pharmacist' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { setEntryRole('pharmacist'); setNotice(''); }}><span>ورود داروخانه و داروساز</span><span className="text-xs font-normal">صندوق درخواست‌ها و صدور کارت</span></button>
           </div>
           <h4 className="text-sm font-bold">{entryRole === 'family' ? 'ورود یا فعال‌سازی حساب خانواده' : 'ورود یا فعال‌سازی حساب داروساز'}</h4>
-          <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان؛ کد دعوت آزمایشی را از داروخانه دریافت کنید.' : 'فقط حساب داروساز دارای مجوز دعوت از اپراتور؛ انتخاب این مسیر به‌تنهایی دسترسی حرفه‌ای ایجاد نمی‌کند.'}</p>
+          <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان؛ کد دعوت را از داروخانه طرف قرارداد دریافت کنید.' : 'فقط حساب داروساز دارای مجوز دعوت از اپراتور؛ انتخاب این مسیر به‌تنهایی دسترسی حرفه‌ای ایجاد نمی‌کند.'}</p>
         </div>
         <div className="no-print flex flex-wrap items-center gap-2">
           <button type="button" disabled={sessionCheck !== 'signed-out'} className={button} onClick={() => void run(login)}>ورود با کلید عبور</button>
@@ -498,15 +498,15 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
         {surface === 'profile' && family && !data && <p role="status" className="mano-sheet-section text-sm leading-6">فهرست پرونده‌ها هنوز از سرور تأیید نشده است. برای جلوگیری از ثبت تکراری، ابتدا اتصال را بررسی و پرونده‌ها را به‌روزرسانی کنید.</p>}
         {surface === 'profile' && family && data && <>
-          <details className="mano-disclosure px-4 py-3.5 text-xs leading-6 sm:px-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p className="mt-2">در این پایلوت برای تمام فیلدها، از جمله تاریخ تولد، وزن و حساسیت، فقط اطلاعات کاملاً ساختگی وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
+          <details className="mano-disclosure px-4 py-3.5 text-xs leading-6 sm:px-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p className="mt-2">برای حفظ حریم خصوصی خانواده، از نام مستعار برای کودک استفاده کنید و از وارد کردن کد ملی، شماره تماس، آدرس یا تصویر مدارک شناسایی خودداری کنید.</p><p>لغو دسترسی داروخانه، دسترسی داروخانه به پرونده را متوقف می‌کند اما سوابق و پیام‌های ثبت‌شده را به‌طور خودکار حذف نمی‌کند.</p></details>
           <section aria-label="فرزندان حساب خانواده" className={section}>
             <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">سن نمایش‌داده‌شده مربوط به زمان ایجاد پرونده است، نه سن فعلی. برای هر ارزیابی، سن و وزن فعلی باید جداگانه تأیید شود.</p>
             {data.children.length > 0 ? <ul className="mano-list-divided">{data.children.map(c => <li key={c.id} className="break-words py-2.5"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span><p className="mt-1 text-xs text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}</p></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
           </section>
           <form data-testid="private-child-create-form" key={user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
             <h3 className="text-base font-extrabold">{data.children.length ? 'افزودن فرزند دیگر' : 'ایجاد اولین پرونده کودک'}</h3>
-            <p className="text-xs leading-6 text-[var(--mano-muted)]">فقط لقب ساختگی و سن هنگام ثبت را وارد کنید. پس از ثبت کودک، می‌توانید سن دقیق، وزن، حساسیت‌های دارویی و سابقه بیماری‌های قبلی را در بخش پرونده تکمیلی پایین ثبت کنید.</p>
-            <Field name="alias" max={80} placeholder="مثلاً کودک آزمایشی یک" /><Field name="ageMonths" max={3} placeholder="مثلاً ۱۸" />
+            <p className="text-xs leading-6 text-[var(--mano-muted)]">نام مستعار و سن کودک را در زمان ثبت وارد کنید. پس از ثبت کودک، می‌توانید سن دقیق، وزن، حساسیت‌های دارویی و سابقه بیماری‌های قبلی را در بخش پرونده تکمیلی پایین ثبت کنید.</p>
+            <Field name="alias" max={80} placeholder="مثلاً نازنین یا کودک اول" /><Field name="ageMonths" max={3} placeholder="مثلاً ۱۸" />
             <button type="submit" className={button}>ثبت کودک در حساب</button>
           </form>
           {data.children.length > 0 && Array.isArray(data.profileRevisions) && <div className={section}><ChildProfileRevisionPanel key={user.context} children={data.children} revisions={data.profileRevisions} onSubmit={e=>send(e,'child-profile-revisions')} /></div>}
@@ -524,7 +524,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <label>کودک <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} key={data.children.map(c => c.id).join(',')}><option value="">انتخاب کودک</option>{data.children.map(c => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}</select></label>
             <label>داروخانه <select required name="pharmacyId" defaultValue=""><option value="">انتخاب داروخانه</option>{data.pharmacies.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
             <Field name="question" max={600} />
-            <p className="text-xs leading-6">فقط پرسش و اطلاعات آزمایشی وارد کنید؛ لغو دسترسی در آینده سوابق ثبت‌شده را حذف نمی‌کند.</p>
+            <p className="text-xs leading-6">پرسش غیرفوری خود را روشن و دقیق بنویسید؛ لغو دسترسی داروخانه در آینده سوابق ثبت‌شده را حذف نمی‌کند.</p>
             <label><input required type="checkbox" name="consent" value="care-v1" /> با ارسال لقب، سن و پرسش به داروخانهٔ انتخابی موافقم.</label>
             <button className={button}>ارسال درخواست مراقبت</button>
           </form>
@@ -641,7 +641,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             {family && data.children.length > 0 && showLabForm && (
               <form className={'no-print ' + section} data-testid="private-lab-form" onSubmit={(e) => send(e, 'labs')}>
                 <h4 className="text-xs font-extrabold">ثبت خلاصه جدید آزمایش کودک</h4>
-                <p className="text-xs text-[var(--mano-muted)]">خلاصه در حساب خانواده می‌ماند. فقط دادهٔ آزمایشی وارد کنید.</p>
+                <p className="text-xs text-[var(--mano-muted)]">خلاصه آزمایش در حساب خانواده می‌ماند و مبنای تشخیص خودکار نیست.</p>
                 <label className="block text-sm">کودک
                   <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} className={inputStyle}>
                     <option value="">انتخاب کودک</option>
@@ -676,7 +676,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   <span>سوابق آزمایش ({labs.length.toLocaleString('fa-IR')})</span>
                 </h4>
                 {labs.length === 0 ? (
-                  <p className="text-xs text-[var(--mano-muted)]">هنوز خلاصه آزمایشی ثبت نشده است.</p>
+                  <p className="text-xs text-[var(--mano-muted)]">هنوز خلاصه آزمایش ثبت نشده است.</p>
                 ) : <div className="mano-list-divided">{labs.map((lab) => (
                   <article key={lab.id} className="space-y-1.5 py-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">

@@ -200,7 +200,7 @@ fun VaccinesScreen(
               )
             }
             ManoButton(
-              text = "ارسال اعلان آزمایشی",
+              text = "ارسال نمونه یادآور واکسن",
               onClick = onSendPreviewReminder,
               variant = ManoButtonVariant.Secondary,
               leadingIcon = Icons.Rounded.NotificationsActive,

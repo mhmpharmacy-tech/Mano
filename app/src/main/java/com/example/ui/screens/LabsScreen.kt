@@ -280,7 +280,7 @@ fun LabsScreen(
         }
         if (savedLabReviews.isEmpty()) {
           Text(
-            text = "هنوز گزارش آزمایشی در پرونده ذخیره نشده است. با دکمه «ذخیره در پرونده» سوابق آزمایش را برای مراجعات بعدی نگه دارید.",
+            text = "هنوز گزارش آزمایش در پرونده ذخیره نشده است. با دکمه «ذخیره در پرونده» سوابق آزمایش را برای مراجعات بعدی نگه دارید.",
             style = MaterialTheme.typography.bodySmall,
             color = colors.muted,
           )

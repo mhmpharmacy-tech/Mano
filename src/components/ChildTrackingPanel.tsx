@@ -20,7 +20,7 @@ function Entry({child,onSubmit}:{child:Child;onSubmit:React.FormEventHandler<HTM
     <label className="block space-y-1 text-sm">تاریخ رویداد (میلادی)
       <input type="date" name="eventDate" required className={inputClass}/>
     </label>
-    {kind==='vaccine' ? <label className="block space-y-1 text-sm">نام دقیق یک واکسن و نوبت طبق کارت (نمونه آزمایشی)
+    {kind==='vaccine' ? <label className="block space-y-1 text-sm">نام دقیق واکسن و نوبت طبق کارت واکسیناسیون
       <input name="vaccineLabel" required maxLength={120} className={inputClass}/>
     </label> : <label className="block space-y-1 text-sm">{kind==='weight'?'وزن (کیلوگرم)':'قد / طول بدن (سانتی‌متر)'}
       <input key={kind} name="measurement" type="number" min={kind==='weight'?'0.001':'0.1'} max={kind==='weight'?'300':'250'} step={kind==='weight'?'0.001':'0.1'} required className={inputClass}/>
@@ -34,7 +34,7 @@ export function ChildTrackingPanel({children,records,onSubmit}:{children:Child[]
   const history=child?records.filter(r=>r.childId===child.id):[];
   return <section className="no-print space-y-4 rounded-2xl border border-[var(--mano-border)] p-4" data-testid="private-tracking-panel">
     <h3 className="font-extrabold">سوابق خصوصی رشد و واکسن</h3>
-    <p className="text-xs leading-6 text-[var(--mano-muted)]">فقط داده کاملاً ساختگی. ثبت‌ها خوداظهاری و مستقل از ابزارهای محلی هستند؛ نه تأیید تزریق، نه تعیین موعد واکسن، نه ارزیابی رشد یا دوز. هر رویداد جدید به تاریخچه افزوده می‌شود و ثبت پیشین را حذف نمی‌کند.</p>
+    <p className="text-xs leading-6 text-[var(--mano-muted)]">ثبت‌ها بر پایه خوداظهاری والد و مستقل از ابزارهای محلی هستند؛ نه تأیید تزریق، نه تعیین موعد واکسن و نه ارزیابی رشد یا دوز محسوب می‌شوند. هر رویداد جدید به تاریخچه افزوده می‌شود و ثبت پیشین را حذف نمی‌کند.</p>
     <label className="block space-y-1 text-sm">انتخاب فرزند برای ثبت و مرور رویداد
       <select data-testid="private-tracking-child" className={inputClass} value={child?.id??''} onChange={e=>setSelected(e.target.value)}>
         <option value="">انتخاب کنید</option>

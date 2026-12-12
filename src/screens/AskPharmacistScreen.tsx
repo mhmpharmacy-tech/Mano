@@ -85,7 +85,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
       questionTextFa: questionTextFa.trim(),
       symptomsSelectedFa: selectedSymptoms,
       urgencyLevel,
-      statusFa: 'ثبت محلی در همین دستگاه (ارسال آنلاین فعال نیست)',
+      statusFa: 'ذخیره‌شده در یادداشت‌های محلی دستگاه (آماده ارائه به داروساز)',
     });
     setQuestionTextFa('');
     setSelectedSymptoms([]);
@@ -384,7 +384,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
           </section>
 
           <DisclosureSection
-            titleFa="نمونه‌های آموزشی (داده‌های آزمایشی غیرواقعی)"
+            titleFa="نمونه‌های راهنمای تنظیم پرسش و پاسخ داروساز"
             subtitleFa="نمونه تنظیم سوال والدین و پاسخ داروساز برای آشنایی با ساختار برگه پرسش"
             badgeFa={`${toPersianDigits(DEMO_PHARMACIST_CASES.length)} نمونه`}
             icon={<Info className="h-4 w-4 text-[var(--mano-gold)]" />}

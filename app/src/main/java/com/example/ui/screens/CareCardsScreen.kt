@@ -815,7 +815,7 @@ private fun CareCardPresentation(
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
           ManoButton(
-            text = if (showQrSharePreview) "بستن کارت اشتراک" else "پیش‌نمایش کارت اشتراک",
+            text = if (showQrSharePreview) "بستن کارت اشتراک" else "نمایش کارت اشتراک",
             onClick = { showQrSharePreview = !showQrSharePreview },
             variant = ManoButtonVariant.Secondary,
             leadingIcon = Icons.Rounded.QrCode2,

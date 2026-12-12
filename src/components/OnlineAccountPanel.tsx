@@ -148,6 +148,6 @@ export const OnlineAccountPanel: React.FC<{ embedded?: boolean }> = ({ embedded 
   const { enabled, session } = useOnline();
   return <section className={embedded ? 'space-y-3' : 'space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5'} data-testid="online-account-panel">
     <h2 className="text-base font-extrabold">حساب آنلاین</h2>
-    {enabled ? <AccountForm key={session.generation} /> : <p role="note" className="text-xs leading-6" data-testid="online-unavailable-note">همگام‌سازی آنلاین در حالت آفلاین فعلی غیرفعال است؛ تمام ابزارهای مراقبتی و یادداشت‌های کودک به‌صورت کامل و خصوصی روی همین دستگاه در دسترس هستند.</p>}
+    {enabled ? <AccountForm key={session.generation} /> : <p role="note" className="text-xs leading-6" data-testid="online-unavailable-note">پیکربندی این نسخه روی ذخیره کاملاً محلی و خصوصی تنظیم شده است؛ تمام ابزارهای مراقبتی و یادداشت‌های کودک به‌صورت کامل روی همین دستگاه در دسترس هستند.</p>}
   </section>;
 };
