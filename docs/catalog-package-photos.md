@@ -58,3 +58,7 @@ python3 scripts/photo-review/recover-review-archive.py --stage-candidates --revi
 This opt-in path pins both audit and candidate-manifest SHA-256 digests, verifies each asset and private reconstruction reference, and permits archived visual sources only for existing products with no current photo reference and no source conflict. It never changes clinical evidence or approvals; a changed current reference still blocks staging. Use `--allow-subset` only when intentionally quarantining individual mismatches. Standard staging remains strict by default.
 
 Batch categories: 18 formula, 12 probiotics, 8 iron, 8 multivitamin, 8 vitamins A+D, 7 baby care, 6 calcium/growth, 6 zinc, 5 omega-3, 2 sleep. This is coverage for private visual review only, not production coverage. The archive is not a CI dependency.
+
+## Persistent accepted Iranian references — 2026-12-12
+
+The seven visually accepted references in `docs/review/packshots/20261212-accepted-iran` are now committed source assets for both opt-in review builds. They are validated against the independent pins and visual decisions, so a fresh checkout does not need the optional private ZIP. The Actolukast hold is excluded. Four photographic references and three manufacturer visuals retain their distinct captions and closed clinical/publication gates. This folder contains publicly reviewable project source; enabling internal review does not make repository files private. See `docs/review/MANO_PERSISTENT_IMAGE_FIX_2026-12-12.md` for scope and checks.

@@ -12,8 +12,10 @@ const flags = {
   runtimeImported: false, productionDisplayAllowed: false,
 } as const;
 const fields = ['productKey', 'sha256', 'file', 'width', 'height'] as const;
+export const acceptedIranFolder = '20261212-accepted-iran';
+export const legacyIranFolder = '20261212-iranprivate';
 type Pin = { productKey: string; sha256: string; file: string; width: number; height: number };
-export type IranReference = Pin & typeof flags & { origin: 'iran_package_reference'; visualMatchApproved: boolean; visualKind: IranVisualDecision['visualKind']; noteFa: string };
+export type IranReference = Pin & typeof flags & { origin: 'iran_package_reference'; visualMatchApproved: boolean; visualKind: IranVisualDecision['visualKind']; noteFa: string; folder: typeof acceptedIranFolder | typeof legacyIranFolder };
 
 function requireValid(valid: unknown, reason: string): asserts valid {
   if (!valid) throw new Error('Invalid private Iran references: ' + reason);
@@ -31,22 +33,11 @@ function closed(value: Record<string, unknown>) {
 // Called by Vite only for the private review. The offline importer checks decoded
 // pixels. Re-check the exact bytes and pins here even for a hand-copied folder.
 export function readIranReferences(root: string): IranReference[] {
-  const folder = join(root, 'docs/review/packshots/20261212-iranprivate');
-  const stat = lstatSync(folder, { throwIfNoEntry: false });
-  if (!stat) return [];
-  requireValid(stat.isDirectory() && realpathSync(folder) === folder, 'unsafe folder');
-  const names = new Set(readdirSync(folder));
-  const readFile = (name: string) => {
-    const path = join(folder, name);
-    requireValid(names.delete(name) && lstatSync(path).isFile(), 'missing or unsafe file');
-    return readFileSync(path);
-  };
-  const manifest: unknown = JSON.parse(readFile('manifest.json').toString('utf8'));
+  const folders = ([acceptedIranFolder, legacyIranFolder] as const).filter(name => lstatSync(join(root, 'docs/review/packshots', name), { throwIfNoEntry: false }));
+  if (!folders.length) return [];
   const pins: unknown = JSON.parse(readFileSync(join(root, 'src/data/catalog-review/iran-packshot-pins.json'), 'utf8'));
-  exactFields(manifest, ['schemaVersion', 'mode', 'entries', ...Object.keys(flags)]);
   exactFields(pins, ['schemaVersion', 'entries']);
-  requireValid(manifest.schemaVersion === 1 && manifest.mode === 'private_iran_reference_review_only' &&
-    closed(manifest) && Array.isArray(manifest.entries) && pins.schemaVersion === 1 && Array.isArray(pins.entries), 'manifest');
+  requireValid(pins.schemaVersion === 1 && Array.isArray(pins.entries), 'pins');
 
   const conflicts = readIdentityConflictKeys(catalog.items);
   requireValid(conflicts, 'identity registry');
@@ -67,16 +58,39 @@ export function readIranReferences(root: string): IranReference[] {
   }
   const decisions = readIranVisualReviews(root);
   const references: IranReference[] = [];
-  for (const entry of manifest.entries) {
-    exactFields(entry, [...fields, 'origin', ...Object.keys(flags)]);
-    const pin = typeof entry.productKey === 'string' && byKey.get(entry.productKey);
-    requireValid(pin && fields.every(key => entry[key] === pin[key]) &&
-      entry.origin === 'iran_package_reference' && closed(entry), 'unmatched or unsafe entry');
-    requireValid(createHash('sha256').update(readFile(pin.file)).digest('hex') === pin.sha256, 'checksum');
-    const decision = decisions.get(pin.productKey);
-    requireValid(decision?.sha256 === pin.sha256, 'visual decision does not match the bytes');
-    references.push({ ...pin, origin: entry.origin, ...flags, visualMatchApproved: decision.visualMatchApproved, visualKind: decision.visualKind, noteFa: decision.noteFa });
+  const resolved = new Set<string>();
+  for (const name of folders) {
+    const folder = join(root, 'docs/review/packshots', name);
+    requireValid(lstatSync(folder).isDirectory() && realpathSync(folder) === folder, 'unsafe folder');
+    const names = new Set(readdirSync(folder));
+    const readFile = (file: string) => {
+      const path = join(folder, file);
+      requireValid(names.delete(file) && lstatSync(path).isFile(), 'missing or unsafe file');
+      return readFileSync(path);
+    };
+    const manifest: unknown = JSON.parse(readFile('manifest.json').toString('utf8'));
+    exactFields(manifest, ['schemaVersion', 'mode', 'entries', ...Object.keys(flags)]);
+    requireValid(manifest.schemaVersion === 1 && manifest.mode === 'private_iran_reference_review_only' &&
+      closed(manifest) && Array.isArray(manifest.entries), 'manifest');
+    const keys = new Set<string>();
+    for (const entry of manifest.entries) {
+      exactFields(entry, [...fields, 'origin', ...Object.keys(flags)]);
+      const pin = typeof entry.productKey === 'string' && byKey.get(entry.productKey);
+      requireValid(pin && fields.every(key => entry[key] === pin[key]) &&
+        entry.origin === 'iran_package_reference' && closed(entry), 'unmatched or unsafe entry');
+      requireValid(createHash('sha256').update(readFile(pin.file)).digest('hex') === pin.sha256, 'checksum');
+      requireValid(!keys.has(pin.productKey), 'duplicate member');
+      keys.add(pin.productKey);
+      const decision = decisions.get(pin.productKey);
+      requireValid(decision?.sha256 === pin.sha256, 'visual decision does not match the bytes');
+      if (name === acceptedIranFolder) requireValid(decision.visualMatchApproved, 'held image cannot enter the accepted library');
+      if (!resolved.has(pin.productKey)) {
+        references.push({ ...pin, origin: entry.origin, ...flags, visualMatchApproved: decision.visualMatchApproved, visualKind: decision.visualKind, noteFa: decision.noteFa, folder: name });
+        resolved.add(pin.productKey);
+      }
+    }
+    requireValid(names.size === 0, 'unlisted files');
+    if (name === acceptedIranFolder) requireValid(keys.size === [...decisions.values()].filter(d => d.visualMatchApproved).length, 'accepted images missing');
   }
-  requireValid(names.size === 0, 'unlisted files');
   return references;
 }

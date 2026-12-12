@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, cpSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readIranVisualReviews } from '../../scripts/iran-visual-review.ts';
@@ -81,4 +81,40 @@ test('MANO visual decisions classify seven accepted references and retain one ho
   assert.equal(decisions.filter(d => d.visualKind === 'photographic_reference').length, 4);
   assert.equal(decisions.filter(d => d.visualKind === 'manufacturer_visual').length, 3);
   assert.equal(decisions.find(d => d.productKey === 'family:actolukast-5-chew')?.visualMatchApproved, false);
+});
+
+
+test('a fresh checkout displays all accepted original bytes without the optional private archive', () => {
+  const root = mkdtempSync(join(tmpdir(), 'mano-accepted-iran-'));
+  try {
+    const source = 'docs/review/packshots/20261212-accepted-iran';
+    const registry = 'src/data/catalog-review';
+    cpSync(source, join(root, source), { recursive: true });
+    mkdirSync(join(root, registry), { recursive: true });
+    for (const file of ['iran-packshot-pins.json', 'iran-visual-decisions.json']) {
+      cpSync(join(registry, file), join(root, registry, file));
+    }
+    const refs = readIranReferences(root);
+    assert.equal(refs.length, 7);
+    assert.ok(refs.every(r => r.folder === '20261212-accepted-iran' && r.visualMatchApproved));
+    assert.equal(new Set(refs.map(r => r.sha256)).size, 7);
+    for (const ref of refs) {
+      const bytes = readFileSync(join(root, source, ref.file));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), ref.sha256);
+      assert.equal(ref.productionDisplayAllowed, false);
+    }
+    const first = refs[0];
+    const file = join(root, source, first.file);
+    const original = readFileSync(file);
+    writeFileSync(file, 'damaged');
+    assert.throws(() => readIranReferences(root), /checksum/);
+    writeFileSync(file, original);
+    // An imported legacy copy may coexist but must not duplicate the seven cards.
+    cpSync(join(root, source), join(root, 'docs/review/packshots/20261212-iranprivate'), { recursive: true });
+    assert.equal(readIranReferences(root).length, 7);
+    unlinkSync(file);
+    assert.throws(() => readIranReferences(root), /missing/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
