@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ArrowLeft, ArrowRight, ShieldCheck, Stethoscope, Users } from 'lucide-react';
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 

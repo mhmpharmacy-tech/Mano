@@ -189,6 +189,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [showFollowupForm, setShowFollowupForm] = useState(false);
   const active = useRef(true);
   const current = useRef('');
+  const confirmedRole = useRef<Account['role'] | null>(null);
   const revision = useRef(0);
   const pending = useRef(false);
   const refreshSequence = useRef(0);
@@ -197,6 +198,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   function clear() {
     revision.current++;
     current.current = '';
+    confirmedRole.current = null;
     setUser(null);
     setData(null);
     setSessionCheck('signed-out');
@@ -231,6 +233,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
 
   async function refresh() {
+    if (fixedRole && confirmedRole.current !== fixedRole) return;
     const ctx = current.current;
     const version = revision.current;
     const sequence = ++refreshSequence.current;
@@ -266,6 +269,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       setShowFollowupForm(false);
     }
     current.current = account.context;
+    confirmedRole.current = account.role;
+    if (fixedRole && account.role !== fixedRole) setData(null);
     setUser(account);
     setSessionCheck('confirmed');
     if (!fixedRole || account.role === fixedRole) await refresh();
@@ -280,7 +285,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     };
     document.addEventListener('visibilitychange', check);
     const interval = window.setInterval(() => {
-      if (document.visibilityState === 'visible' && current.current) void load().catch(() => {});
+      if (document.visibilityState === 'visible' && current.current) void refresh().catch(() => {});
     }, 30000);
     const offline = () => { revision.current++; setData(null); if (!current.current) setSessionCheck('unavailable'); setNotice('اتصال قطع است؛ اعتبار کارت مراقبت قابل بررسی نیست.'); };
     const online = () => { if (document.visibilityState === 'visible') { if (current.current) void refresh().catch(() => {}); else void load().catch(() => {}); } };

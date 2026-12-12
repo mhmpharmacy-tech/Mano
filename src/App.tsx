@@ -123,8 +123,20 @@ const AppContent: React.FC = () => {
   );
 };
 
+function subscribeEntry(listener: () => void) {
+  window.addEventListener('hashchange', listener);
+  window.addEventListener('popstate', listener);
+  return () => {
+    window.removeEventListener('hashchange', listener);
+    window.removeEventListener('popstate', listener);
+  };
+}
+function readWelcomeEntry() {
+  return typeof window !== 'undefined' && isWelcomeEntry(window.location.pathname, window.location.hash, window.location.search);
+}
 export const App: React.FC = () => {
-  if (typeof window !== 'undefined' && isWelcomeEntry(window.location.pathname, window.location.hash, window.location.search)) return <WelcomeScreen />;
+  const welcome = React.useSyncExternalStore(subscribeEntry, readWelcomeEntry, () => false);
+  if (welcome) return <WelcomeScreen />;
   return (
     <OnlineProvider>
       <ManoProvider>

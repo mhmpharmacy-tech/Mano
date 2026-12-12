@@ -36,21 +36,21 @@ class MainActivity : ComponentActivity() {
     setContent {
       ManoKidsTheme(darkTheme = isSystemInDarkTheme()) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-          var entry by rememberSaveable { mutableStateOf("") }
           val directLaunch = openTimelineOnLaunch || openVaccinesOnLaunch || openTreatmentPlanOnLaunch || pendingDeepLinkUri != null
+          var entry by rememberSaveable { mutableStateOf(if (directLaunch) "family" else "") }
           if (entry.isEmpty() && !directLaunch) {
             ManoRoleWelcome { pharmacist -> entry = if (pharmacist) "pharmacist" else "family" }
           } else ManoApp(
             openPharmacistOnLaunch = entry == "pharmacist",
             onConsumedPharmacistLaunch = { entry = "family" },
             openTimelineOnLaunch = openTimelineOnLaunch,
-            onConsumedTimelineLaunch = { openTimelineOnLaunch = false },
+            onConsumedTimelineLaunch = { if (entry.isEmpty()) entry = "family"; openTimelineOnLaunch = false },
             openVaccinesOnLaunch = openVaccinesOnLaunch,
-            onConsumedVaccinesLaunch = { openVaccinesOnLaunch = false },
+            onConsumedVaccinesLaunch = { if (entry.isEmpty()) entry = "family"; openVaccinesOnLaunch = false },
             openTreatmentPlanOnLaunch = openTreatmentPlanOnLaunch,
-            onConsumedTreatmentPlanLaunch = { openTreatmentPlanOnLaunch = false },
+            onConsumedTreatmentPlanLaunch = { if (entry.isEmpty()) entry = "family"; openTreatmentPlanOnLaunch = false },
             pendingDeepLinkUri = pendingDeepLinkUri,
-            onConsumedDeepLinkUri = { pendingDeepLinkUri = null },
+            onConsumedDeepLinkUri = { if (entry.isEmpty()) entry = "family"; pendingDeepLinkUri = null },
           )
         }
       }
