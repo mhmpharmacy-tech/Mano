@@ -7506,14 +7506,14 @@
       "key": "family:similac-total-comfort-1-400",
       "id": "similac-total-comfort-1-400",
       "origin": "family",
-      "name": "شیر خشک سیمیلاک توتال کامفورت ۱، ۴۰۰ گرم",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۱، ۳۶۰ گرم",
       "group": "special_formula",
       "sourceCategory": "special_formula",
       "company": "ابوت",
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-1/"
+        "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
@@ -7531,7 +7531,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": "400 گرم",
+        "pack": "360 گرم",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -7540,14 +7540,14 @@
       "key": "family:similac-total-comfort-2-400",
       "id": "similac-total-comfort-2-400",
       "origin": "family",
-      "name": "شیر خشک سیمیلاک توتال کامفورت ۲، ۴۰۰ گرم",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۲، ۳۶۰ گرم",
       "group": "special_formula",
       "sourceCategory": "special_formula",
       "company": "ابوت",
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://payadaroo.com/product/%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D8%AA%D9%88%D8%AA%D8%A7%D9%84-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-2/"
+        "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
@@ -7565,7 +7565,7 @@
         "active": null,
         "form": null,
         "strength": null,
-        "pack": "400 گرم",
+        "pack": "360 گرم",
         "manufacturer": null,
         "authorizationHolder": null
       }
