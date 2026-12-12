@@ -1,0 +1,50 @@
+name: MANO V13 33 held exact-source candidates
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/recover-held33-v13.py'
+      - 'docs/review/catalog-photo-discovery/20261212-v13-held33-recovery-plan.json'
+      - '.github/workflows/mano-v13-held33-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  recovery:
+    if: github.head_ref == 'fix/mano-33-held-exact-replacements-20261212'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/photo-review/recover-held33-v13.py "$RUNNER_TEMP/held33-review"
+      - name: Validate artifact gates and integrity
+        run: |
+          python - "$RUNNER_TEMP/held33-review" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          d=json.loads((p/"report.json").read_text())
+          flags=("photoApproved","labelVerified","clinicalApproved","runtimeImported","productionDisplayAllowed")
+          assert d["attemptedGroups"]==33==len(d["rows"])
+          assert all(d[k] is False for k in flags)
+          files=set()
+          for r in d["rows"]:
+              assert all(r[k] is False for k in flags)
+              if "file" in r:
+                  f=(p/r["file"]).resolve()
+                  assert f.parent==p/"originals"
+                  assert hashlib.sha256(f.read_bytes()).hexdigest()==r.get("storedSha256",r["sha256"])
+                  files.add(f)
+          assert len(files)==d["uniqueFiles"]==len(list((p/"originals").iterdir()))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v13-held33-public-source-candidates
+          path: ${{ runner.temp }}/held33-review/
+          retention-days: 1
+          if-no-files-found: error
