@@ -75,15 +75,22 @@ test('dedicated packaging photos are installed with valid WebP headers before re
   for(const [id,name] of Object.entries(products)){
     const path='/assets/images/products/'+name+'.webp';
     const segment=catalog.slice(catalog.indexOf("id: '"+id+"'"));
-    assert.ok(segment.slice(0,segment.indexOf('servingUnitFa')).includes(path), 'Wrong packaging association: '+id);
+    const productSegment=segment.slice(0,segment.indexOf('servingUnitFa'));
     const record=review.records.find(r=>r.id===id);
     assert.ok(record, 'Missing photo-review record: '+id);
     if(record.status==='rejected-watermark-quarantined'){
+      assert.match(productSegment, /photoPath:\s*''/, 'Quarantined variant must have no active photo path: '+id);
       assert.equal(record.photoApproved,false, 'Quarantined photo must not be approved: '+id);
       assert.equal(record.productionDisplayAllowed,false, 'Quarantined photo must not be displayable: '+id);
       await assert.rejects(access(new URL('../public'+path,import.meta.url)), {code:'ENOENT'}, 'Quarantined packshot must be absent from public assets: '+id);
+      if (id === 'var_iron_ferrofort') {
+        await assert.rejects(access(new URL('../public/assets/images/products/ferrofort-kids-30.webp',import.meta.url)), {code:'ENOENT'});
+        await assert.rejects(access(new URL('../app/src/main/res/drawable-nodpi/pack_ferrofort_kids_30.webp',import.meta.url)), {code:'ENOENT'});
+        await assert.rejects(access(new URL('../src/data/catalog-review/photos/iron/abidi-ferro-fort-children.webp',import.meta.url)), {code:'ENOENT'});
+      }
       continue;
     }
+    assert.ok(productSegment.includes(path), 'Wrong packaging association: '+id);
     const bytes=await readFile(new URL('../public'+path,import.meta.url));
     assert.equal(bytes.subarray(0,4).toString(),'RIFF');
     assert.equal(bytes.subarray(8,12).toString(),'WEBP');
