@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { chromium, firefox } from 'playwright';
 import { setTimeout as sleep } from 'node:timers/promises';
 
+const ownerNames = JSON.parse(await readFile('src/data/clinical-rules/owner-catalog-scope-v71.json', 'utf8')).displayNames;
 const initialApprovals = JSON.parse(await readFile('src/data/catalog-review/photo-approvals.json', 'utf8'));
 const origin = 'http://127.0.0.1:4173';
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { stdio: 'inherit' });
@@ -199,7 +200,7 @@ try {
           assert.equal(product.photoApproved,false);
         }
         await exactView.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(id);
-        await exactView.getByRole('button', {name:product.name,exact:true}).click();
+        await exactView.getByRole('button', {name:ownerNames[product.key]??product.name,exact:true}).click();
         const detail = exactView.getByTestId('unified-detail-family:' + id);
         const thumb = detail.getByTestId('intake-photo-' + id);
         await thumb.waitFor();
@@ -254,7 +255,7 @@ try {
         assert.equal(product.labelVerified,false);
         assert.equal(product.clinicalApproved,false);
         await exactView.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(product.id);
-        await exactView.getByRole('button',{name:product.name,exact:true}).click();
+        await exactView.getByRole('button',{name:ownerNames[product.key]??product.name,exact:true}).click();
         const detail=exactView.getByTestId('unified-detail-'+key);
         const archived=detail.getByTestId('preserved-packshot-evidence');
         await archived.waitFor();
@@ -302,7 +303,7 @@ try {
         const product=exactCatalog.items.find(p=>p.key===key);
         assert.ok(product);
         await exactView.getByPlaceholder('نام، ترکیب، غلظت، شرکت').fill(product.id);
-        await exactView.getByRole('button',{name:product.name,exact:true}).click();
+        await exactView.getByRole('button',{name:ownerNames[product.key]??product.name,exact:true}).click();
         const detail=exactView.getByTestId('unified-detail-'+key);
         const archive=detail.getByTestId('preserved-packshot-evidence');
         await archive.waitFor();
