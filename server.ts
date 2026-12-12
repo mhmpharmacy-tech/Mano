@@ -81,6 +81,7 @@ function sendGatewayResult<T>(res: Response, result: GatewayHttpResult<T>) {
 export interface CreateAppOptions {
   gateway?: AiGatewayService;
   serveStatic?: boolean;
+  productionDistDir?: string;
   accessPolicy?: GatewayAccessPolicy;
   runtimeState?: WebRuntimeState;
   env?: Record<string, string | undefined>;
@@ -238,7 +239,7 @@ export async function createApp(options?: CreateAppOptions) {
 
   if (serveStatic) {
     if (process.env.NODE_ENV === 'production') {
-      const distDir = path.resolve(__dirname, 'dist');
+      const distDir = options?.productionDistDir ?? path.resolve(__dirname, 'dist');
       serveProductionWeb(app, distDir);
     } else {
       const { createServer: createViteServer } = await import('vite');

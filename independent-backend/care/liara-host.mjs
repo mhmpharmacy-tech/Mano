@@ -1,8 +1,7 @@
 import http from 'node:http';
 import { isIP } from 'node:net';
 import { once } from 'node:events';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { resolveReviewBuild } from '../../scripts/care-review-build.mjs';
 import { careApp } from './host.mjs';
 import { checkedOrigin } from './connection-preflight.mjs';
 import { connectDatabase,verifyDatabase } from './database.mjs';
@@ -51,12 +50,11 @@ export function createLiaraReviewServer(pool,site,dist,peers){
 // Initialize only the guarded care request handler, never a second public listener.
 export async function prepareLiaraReview(env=process.env){
   const {site,peers}=readLiaraReviewConfig(env);
-  const marker=JSON.parse(readFileSync(new URL('../../dist/.mano-care-review.json',import.meta.url),'utf8'));
-  if(marker.mode!=='private-care-review'||marker.version!==1)throw Error('Review build required');
+  const dist=resolveReviewBuild();
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE,false,env);
   try {
     const status=await verifyDatabase(pool);
-    const handler=createLiaraReviewHandler(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),peers);
+    const handler=createLiaraReviewHandler(pool,site,dist,peers);
     const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);
     timer.unref();
     return {handler,databaseTls:status.databaseTls,close:async()=>{clearInterval(timer);await pool.end();}};
@@ -68,13 +66,12 @@ export async function prepareLiaraReview(env=process.env){
 
 export async function startLiaraReview(env=process.env){
   const {site,peers,port}=readLiaraReviewConfig(env);
-  const marker=JSON.parse(readFileSync(new URL('../../dist/.mano-care-review.json',import.meta.url),'utf8'));
-  if(marker.mode!=='private-care-review'||marker.version!==1)throw Error('Review build required');
+  const dist=resolveReviewBuild();
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE,false,env);
   let server,timer,stopping=false;
   try {
     const status=await verifyDatabase(pool);
-    server=createLiaraReviewServer(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),peers);
+    server=createLiaraReviewServer(pool,site,dist,peers);
     server.listen(port,'0.0.0.0');
     await once(server,'listening');
     console.log(JSON.stringify({careReview:true,databaseTls:status.databaseTls,port}));
