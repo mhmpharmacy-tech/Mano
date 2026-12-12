@@ -1,0 +1,149 @@
+"""Single pass over all 80 active MANO private-library gaps.
+Metadata only. No approval, runtime import, remote binary download or public image upload.
+"""
+import argparse
+import importlib.util
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlparse
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = Path(__file__).resolve().parents[2]
+REPORTS = ROOT / "docs/review/catalog-photo-discovery"
+TARGETS = REPORTS / "20261212-active-private-gap-targets.json"
+spec = importlib.util.spec_from_file_location("discovery", Path(__file__).with_name("discover-catalog-image-links.py"))
+discovery = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(discovery)
+OFFICIAL = {"www.nestle.ir", "dppharma.com", "www.dppharma.com", "kimiakalarazi.com",
+            "www.alhavipharma.com", "alhavipharma.com", "iranavandfarpharma.com",
+            "www.tehrandarou.com", "bsk.ir"}
+discovery.HOSTS.update(OFFICIAL | {"witalife.com", "www.darooha.com"})
+NONPRODUCT = re.compile(r"/(?:product-category|category|brand)/|(?:^|/)(?:news|search)(?:/|$)", re.I)
+REJECTED = re.compile(r"reject|mismatch|wrong|placeholder|generic.icon|watermark", re.I)
+
+def load(p):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+def safe_page(url):
+    return (isinstance(url, str) and discovery.valid_url(url)
+            and urlparse(url).hostname in discovery.HOSTS
+            and urlparse(url).path not in ("", "/")
+            and not NONPRODUCT.search(urlparse(url).path))
+
+def source_evidence():
+    """Only explicit, exact-key source leads. Never import historical decision flags."""
+    out = {}
+    files = [
+        ("20261207-v12-manufacturer-formula-direct.json", "rows"),
+        ("20261207-v12-nutrition-hygiene-sources.json", "rows"),
+        ("20261207-v16-medicine-packshots.json", "rows"),
+        ("20261207-v26-official-medication-batch.json", "rows"),
+        ("20261207-v26-all-medication-groups.json", "explicitSources"),
+        ("20261207-v36-special-formula-source-notes.json", "rows"),
+        ("20261207-v61-held-official-evidence.json", "rows"),
+    ]
+    for filename, field in files:
+        for row in load(REPORTS / filename)[field]:
+            key = row.get("productKey") or row.get("key")
+            if not key or REJECTED.search(str(row.get("decision", ""))): continue
+            scope = str(row.get("scope", ""))
+            if "group_only" in scope or "not_catalog_member" in scope: continue
+            pages = row.get("pages") or row.get("sources") or [row.get("page") or row.get("sourcePage")]
+            direct = row.get("directImage") or row.get("sourceImageUrl") or row.get("url")
+            out.setdefault(key, []).append({"report": filename,
+                "pages": [p for p in pages if safe_page(p)],
+                "direct": direct if isinstance(direct, str) and discovery.valid_url(direct)
+                    and urlparse(direct).hostname in OFFICIAL
+                    and not discovery.PLACEHOLDER.search(urlparse(direct).path) else None})
+    return out
+
+def plan(queue, targets):
+    keys = targets["groupRepresentativeKeys"]
+    assert len(keys) == targets["expectedGroups"] == len(set(keys)) == 80
+    by_key = {}
+    for unit in queue["units"]:
+        active = set(unit["activeReviewKeys"])
+        for member in unit["members"]:
+            if member["key"] in active:
+                assert member["key"] not in by_key
+                by_key[member["key"]] = unit
+    assert all(key in by_key for key in keys), "target is absent or owner-excluded"
+    assert len({tuple(by_key[k]["group"]) for k in keys}) == 80, "duplicate image groups"
+    evidence = source_evidence()
+    result = []
+    for key in keys:
+        unit = by_key[key]
+        active = set(unit["activeReviewKeys"])
+        pages, direct = [], []
+        for member in unit["members"]:
+            mk = member["key"]
+            if mk not in active: continue
+            for url in member["productPages"]:
+                if safe_page(url):
+                    pages.append((mk, url, "catalog"))
+            for e in evidence.get(mk, []):
+                for url in e["pages"]:
+                    pages.append((mk, url, e["report"]))
+                if e["direct"]:
+                    direct.append(dict(productKey=mk, url=e["direct"], evidence=e["report"],
+                                       bytesAcquired=False, photoApproved=False))
+        # Prefer manufacturer pages, then distinct hosts, then distinct member URLs.
+        pages.sort(key=lambda x: (urlparse(x[1]).hostname not in OFFICIAL,
+                                  urlparse(x[1]).hostname == "pillix.ir", x[0] != key, x[1]))
+        unique = list(dict.fromkeys(pages))
+        chosen, seen_urls, seen_hosts = [], set(), set()
+        for distinct_hosts in (True, False):
+            for mk, url, origin in unique:
+                host = urlparse(url).hostname
+                if url in seen_urls or (distinct_hosts and host in seen_hosts): continue
+                if len(chosen) == 2: break
+                chosen.append(dict(productKey=mk, page=url, source=origin))
+                seen_urls.add(url); seen_hosts.add(host)
+        # Recall case must not acquire an image from a news report or unlock a safety gate.
+        recall = key == "family:alfamino-400-recall-review"
+        result.append(dict(targetKey=key, group=unit["group"], activeKeys=sorted(active),
+                           pages=[] if recall else chosen, directLeads=[] if recall else direct,
+                           recallGatePreserved=recall, activeStatus=unit.get("activeStatus"),
+                           photoApproved=False, labelVerified=False, clinicalApproved=False,
+                           productionDisplayAllowed=False, runtimeImported=False))
+    assert len(result) == 80
+    return result
+
+def discover_one(row):
+    attempts = []
+    for p in row["pages"]:
+        try:
+            parsed = discovery.parse(p["page"], discovery.fetch(p["page"]))
+        except (OSError, ValueError, LookupError) as exc:
+            parsed = {"errorType": type(exc).__name__, "httpStatus": getattr(exc,"code",None),
+                      "candidates": []}
+        attempts.append(dict(**p, **parsed))
+    return dict(**row, attempts=attempts,
+                outcome="recall_hold" if row["recallGatePreserved"] else
+                "metadata_candidate" if row["directLeads"] or any(a["candidates"] for a in attempts)
+                else "no_candidate", bytesAcquired=False)
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("queue", type=Path)
+    p.add_argument("out", type=Path)
+    p.add_argument("--plan-only", action="store_true")
+    p.add_argument("--offset", type=int, default=0)
+    p.add_argument("--limit", type=int, default=80)
+    a=p.parse_args()
+    assert 0 <= a.offset < 80 and 1 <= a.limit <= 80
+    rows=plan(load(a.queue), load(TARGETS))[a.offset:a.offset+a.limit]
+    if not a.plan_only:
+        # Two workers bound requests; no redirects, max page size and request timeout
+        # enforced by the existing discovery fetch implementation.
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            rows=list(pool.map(discover_one, rows))
+    report=dict(schemaVersion=1, mode="metadata_only", planOnly=a.plan_only, offset=a.offset,
+                expectedTotal=80, coveredGroups=len(rows), bytesAcquired=0, newPhotoApprovals=0,
+                groupsWithCandidateLinks=sum(r.get("outcome")=="metadata_candidate" for r in rows),
+                rows=rows)
+    a.out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({k:v for k,v in report.items() if k!="rows"},indent=2))
+
+if __name__=="__main__": main()

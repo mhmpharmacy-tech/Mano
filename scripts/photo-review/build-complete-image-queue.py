@@ -137,9 +137,33 @@ def build(root=ROOT):
                "screened_link" if any(r["visuallyScreened"] for r in links) else
                "unreviewed_link" if links else "needs_source")
         rows.append(dict(group=list(group),members=[dict(key=p["key"],name=p["name"],category=p["group"],company=p.get("company"),productPages=list(dict.fromkeys(u for u in p["sources"] if https(u) and urlparse(u).hostname!="github.com")),sourceImage=sources[p["key"]],archiveFiles=archives.get(p["key"],[]),privateArchiveReports=private_reports.get(p["key"],[])) for p in members],status=state,imageLinks=links))
+    # Keep the complete historical inventory, but mark the owner's active review scope.
+    scope=read(data/"clinical-rules/owner-catalog-scope-v71.json")
+    exclusions=scope["excludedKeys"]
+    require(len(exclusions)==len(set(exclusions)), "duplicate owner exclusion")
+    excluded=set(exclusions)
+    require(excluded<=set(keys), "owner exclusion not in canonical inventory")
+    for row in rows:
+        row["ownerExcludedKeys"]=[m["key"] for m in row["members"] if m["key"] in excluded]
+        row["activeReviewKeys"]=[m["key"] for m in row["members"] if m["key"] not in excluded]
+        row["ownerScope"]="excluded" if not row["activeReviewKeys"] else "partial" if row["ownerExcludedKeys"] else "active"
+    active_rows=[r for r in rows if r["activeReviewKeys"]]
+    require(sum(len(r["activeReviewKeys"]) for r in rows)==len(items)-len(excluded), "active owner scope mismatch")
+    for row in rows:
+        ids=row["activeReviewKeys"]
+        links=[link for link in row["imageLinks"] if link["productKey"] in ids]
+        row["activeStatus"]=(None if not ids else
+            "approved_asset" if any(k in approved for k in ids) else
+            "exact_review_asset" if any(k in exact for k in ids) else
+            "candidate_asset" if any(k in candidate for k in ids) else
+            "archived_reference" if any(k in archives for k in ids) else
+            "screened_link" if any(link["visuallyScreened"] for link in links) else
+            "unreviewed_link" if links else "needs_source")
+    active_counts=Counter(r["activeStatus"] for r in active_rows)
+    require(sum(active_counts.values())==len(active_rows), "active status count mismatch")
     counts=Counter(r["status"] for r in rows)
     require(sum(len(r["members"]) for r in rows)==len(items),"missing product")
-    return dict(schemaVersion=1,mode="source_acquisition_review_only",coverageScope="Registered and locally verified archive assets plus source links only; not total historical private image library coverage. needs_source means no source in these registries, not proof of no image.",privateReportedProducts=len(private_reports),privateReportedUnits=sum(any(p["key"] in private_reports for p in members) for members in groups.values()),privateReportedUnresolvedUnits=sum(r["status"]=="needs_source" and any(p["privateArchiveReports"] for p in r["members"]) for r in rows),catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
+    return dict(schemaVersion=1,ownerScope=dict(source="src/data/clinical-rules/owner-catalog-scope-v71.json",excludedProducts=len(excluded),excludedUnits=len(rows)-len(active_rows),partialUnits=sum(r["ownerScope"]=="partial" for r in rows),activeProducts=len(items)-len(excluded),activeUnits=len(active_rows),activeCounts=dict(active_counts)),mode="source_acquisition_review_only",coverageScope="Registered and locally verified archive assets plus source links only; not total historical private image library coverage. needs_source means no source in these registries, not proof of no image.",privateReportedProducts=len(private_reports),privateReportedUnits=sum(any(p["key"] in private_reports for p in members) for members in groups.values()),privateReportedUnresolvedUnits=sum(r["status"]=="needs_source" and any(p["privateArchiveReports"] for p in r["members"]) for r in rows),catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
