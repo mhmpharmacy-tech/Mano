@@ -47,6 +47,14 @@ ROWS=[
 ("family:similac-total-comfort-1-400","400 g","https://payadaroo.com/product/سیمیلاک-توتال-کامفورت-1/","https://payadaroo.com/wp-content/uploads/2021/11/سیمیلاک-توتال-کامفورت-1-Similac-Total-Comfort-1-1.jpg"),
 ("family:similac-total-comfort-2-400","400 g","https://payadaroo.com/product/سیمیلاک-توتال-کامفورت-2/","https://payadaroo.com/wp-content/uploads/2021/11/سیمیلاک-توتال-کامفورت-2-Similac-Total-Comfort-2-1.jpg"),
 ("family:sma-pro-1-400","400 g","https://payadaroo.com/product/شیر-خشک-اس-ام-ای-پرو-1/","https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-مخصوص-شیرخواران-از-بدو-تولد-اس-ام-ای-پرو-SMA-Pro-First-Infant-Milk-From-Birth-1.jpg")]
+# Independently located product-specific pages; not proof of package weight.
+ALTERNATES={
+    "base:bebelac-ar": "https://daroomaroo.com/product/شیر-خشک-ببلاک-ا-آر-bebelac-ar-milk-powder/",
+    "base:bebelac-lf": "https://daroomaroo.com/product/شیر-خشک-ببلاک-ال-اف-bebelac-lf-milk-powder/",
+    "family:bebjunior-400": "https://daroomaroo.com/product/پودر-ببجونیور-400-گ-bebejunior-400-g-powd/",
+    "family:aptamil-ha2-400": "https://daroomaroo.com/product/شیر-خشک-آپتامیل-اچ-آ-2-aptamil-ha-2-milk-powder/",
+    "family:biomil-lf-400": "https://daroomaroo.com/product/شیر-خشک-بیومیل-ال-اف-biomil-lf-milk-powder/"
+}
 def run(out):
     assert out!=ROOT and ROOT not in out.parents
     out.mkdir(parents=True,exist_ok=False)
@@ -59,11 +67,13 @@ def run(out):
     results=[]; seen={}
     for key,weight,page,direct in ROWS:
         assert key in catalog and key in targets and key not in excluded
+        if key in ALTERNATES:
+            page, direct = ALTERNATES[key], None
         host=urlparse(page).hostname
         r=dict(productKey=key,expectedPackageWeight=weight,sourcePage=page,status="not_acquired",attempts=[],photoApproved=False,labelVerified=False,clinicalApproved=False,runtimeImported=False,productionDisplayAllowed=False,reusePermission="not_verified")
         if key.startswith("family:similac-"):r["weightConflictRequiresVisualCheck"]=True
         try:
-            urls=[direct] if direct else [c["url"] for c in d.parse(page,d.fetch(page))["candidates"]][:2]
+            urls=[direct] if direct else [c["url"] for c in d.parse(page,d.fetch(page))["candidates"]][:4]
         except (OSError,ValueError,LookupError) as e:
             urls=[];r["attempts"].append(dict(errorType=type(e).__name__,httpStatus=getattr(e,"code",None)))
         for url in urls:
