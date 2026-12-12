@@ -16,7 +16,16 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
+        // Fallback for the exact pinned Compose plugin when Maven Central is unavailable.
+        // Do not change Kotlin versions or expose other dependency coordinates to this mirror.
         mavenCentral()
+        maven {
+            name = "PinnedComposeCentralMirror"
+            url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+            content {
+                includeVersion("org.jetbrains.kotlin", "compose-compiler-gradle-plugin", "2.2.10")
+            }
+        }
         gradlePluginPortal()
     }
 }
