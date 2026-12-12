@@ -1,18 +1,13 @@
-# MANO Care — simpler sign-in and email enrollment
+# MANO Care — email and family password sign-in
 
-Status: first implementation slice only; not a release approval. Current pilot DB connection is plaintext; no real patient records.
+Family password sign-in is implemented behind a server-side default-off gate. See [the Persian setup and activation guide](FAMILY_EMAIL_PASSWORD_SETUP_FA.md).
 
-## Intended user flow
-- Family: verified invitation to email; choose a password; complete an authenticator setup (TOTP) or optional Passkey. A verified family account can sign in without device-specific Passkey support. Email can carry invitation/verification and notification codes but is not proof of possession of a separate authenticator.
-- Pharmacist: verified operator-approved staff account linked to an active pharmacy. Email invitation only after independent professional identity and recipient address verification; password + TOTP or verified Passkey for subsequent login. Role selection never grants professional rights.
-- Recovery: independently verify identity, revoke existing sessions/authenticators and issue a fresh enrollment invitation. No email-only recovery of privileged accounts. Never include medical data in email.
-- Persian form: simple email input, password field, verification code, explicit resend/expiry, accessible errors, optional Passkey. No manual SQL for routine enrollment after approved operator UI is built.
+An operator binds a recipient to a new synthetic family account and sends a single-use invitation using dedicated SMTPS credentials. The family chooses a password, then signs in with email, password and an eight-digit email code. Existing Passkeys and staff professional-role checks are preserved. Email is not an independent authenticator for an AAL2 or phishing-resistant MFA claim; TOTP and an operator web UI are outside this change.
 
-## Next implementation and required review
-1. Add additive migration for verified identity binding, password hashes (memory-hard KDF with unique salts), encrypted TOTP seeds with separate key custody, replay-resistant counter and bounded persistent throttles. Runtime role cannot grant roles or alter account identity. Migration and rollback reviewed in disposable PostgreSQL.
-2. Add gated enrollment/login endpoints preserving exact Host, Origin, same-site session cookies, rate limits, consent/RLS, role binding, session rotation/revocation and audit. Default off; do not authorize based on email alone. Existing Passkeys unchanged.
-3. Implement family and verified staff UI, operator issuance/revocation UI, anti-enumeration and account recovery. Verify password policy and breach screening, email proofing, secret handling, accessibility and translated error cases.
-4. Test wrong/expired/reused codes, resend throttling, concurrent attempts, wrong role/tenant, replay, disabled accounts, recovery invalidation, cross-origin, no secret logs/bundles; test physical Android and Windows without Passkey.
-5. Verify provider delivery, DNS/SPF/DKIM/DMARC and scoped credentials without sending clinical information. No paid service or deployment without authorization.
+Salted scrypt hashes, account-bound AES-256-GCM recipient encryption, keyed email lookup, persistent account throttles, code expiry/attempt bounds, secure cookies and session rotation are implemented. Recovery and disable revoke both old and new credentials. Restore quarantine removes the added authentication records. Incomplete optional setup disables only this login method and preserves existing Care availability.
 
-NIST SP 800-63B-4 does not treat email as an acceptable out-of-band authenticator (https://pages.nist.gov/800-63-4/sp800-63b.html). The invitation transport in this PR does not implement new login factors, self-service registration or delivery confirmation. All production patient-data gates remain unchanged.
+Disposable PostgreSQL and mobile Chromium checks cover invitation, password enrollment, wrong/expired/replayed codes, concurrent consumption, cooldowns, mail failures, recovery, disabled accounts, role isolation, same-origin secure cookies and absence of credentials from browser storage. Existing two-role Passkey and clinical-history browser tests are retained.
+
+The owner confirmed that no mail service is active. No real mail was sent, no production database was migrated and no DNS or paid service was created. Activation requires verified provider DNS, a dedicated SMTP account, a separate identity key, the additive migration and intentional inbox testing. The current database transport and real-patient-data restrictions remain unchanged. Physical device checks and stronger production password screening remain necessary before a clinical production release.
+
+NIST SP 800-63B-4 does not treat email as an acceptable out-of-band authenticator: https://pages.nist.gov/800-63-4/sp800-63b.html

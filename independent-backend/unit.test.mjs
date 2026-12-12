@@ -103,7 +103,7 @@ test('Liara email delivery is explicit, fixed HTTPS, single recipient, never ret
   assert.throws(()=>checkEmailDelivery('a@example.com\r\nBcc: b@example.com',mailEnv));
   assert.throws(()=>checkEmailDelivery('auth@manokid.com',mailEnv));
   const sent=await sendCareInvitation('a@example.com',invitationCode,mailEnv,async(url,options)=>{
-    assert.equal(url,'https://mail-service.iran.liara.ir/api/v1/mails/'+'a'.repeat(24)+'/messages');
+    assert.equal(url,'https://mail-service.liara.ir/api/v1/mails/'+'a'.repeat(24)+'/messages');
     assert.equal(options.redirect,'error');
     assert.equal(options.headers.Authorization,'Bearer '+mailEnv.MANO_CARE_MAIL_API_TOKEN);
     const body=JSON.parse(options.body);

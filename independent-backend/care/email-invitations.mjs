@@ -1,7 +1,7 @@
 // Operator-only delivery of an existing single-use enrollment credential.
 // Never import this module into a browser or expose it as an anonymous HTTP endpoint.
 // Official Liara HTTP mail API; the operator token is never stored in the web app.
-const endpoint = 'https://mail-service.iran.liara.ir/api/v1/mails/';
+const endpoint = 'https://mail-service.liara.ir/api/v1/mails/';
 const address = value => typeof value === 'string' && value.length <= 254 &&
   /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/.test(value) &&
   value.split('@')[0].length <= 64 && !value.includes('..');
