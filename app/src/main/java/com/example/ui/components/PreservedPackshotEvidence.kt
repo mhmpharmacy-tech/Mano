@@ -19,7 +19,7 @@ private const val selectedPrivateFolder = "20261209-selectedprivate"
 private val selectedPrivateHoldKeys = setOf("base:biogaia-drops","base:supramil-2","base:nan-ha-1","base:bebelac-3","base:aptamil-pepti-1")
 private fun selectedManifest(m:JSONObject):Boolean = m.optString("mode")=="private_selected_reference_review_only" && m.optString("installedFromArchiveSha256")=="bca5c6c530e370c36905bfc7ae710cbf782849c608a902d2f6967f2a76f02a31" && m.optString("sourceArchiveSha256")=="2a4170b9b763a0ad453bfadc4c738d7e03cbd8df9e2c413c138f4162b6b6afc0" && m.optString("catalogBlob")=="ae9c3ceb611aac14d79939e80cccdf5376fca4c3" && m.optString("ownerScopeBlob")=="6220c216c50ab7848ad97031c3ad12ef84248ad7"
 private fun eligibleSelected(r:JSONObject,m:JSONObject):Boolean = selectedManifest(m) && r.opt("productKey") is String && r.optString("productKey") !in selectedPrivateHoldKeys && !r.optString("productKey").contains("recall") && listOf("photoApproved","labelVerified","clinicalApproved","runtimeImported","productionDisplayAllowed").all{r.opt(it)==false} && !r.has("representativeFor") && r.optString("sha256").matches(Regex("[a-f0-9]{64}")) && r.optString("file").matches(Regex("[a-f0-9]{64}[.](webp|jpg|jpeg|png)")) && r.optString("file").substringBefore(".")==r.optString("sha256") && r.optInt("width") in 250..4096 && r.optInt("height") in 250..4096 && ((r.optString("origin")=="historical_visual_match_private" && r.optString("historicalStatus")=="historical_visual_match") || (r.optString("origin")=="owner_approved_processed_preview" && r.optString("historicalStatus")=="owner_preview_only"))
-private val privateCompactPackshotFolders = listOf(iranPrivateFolder,selectedPrivateFolder,"20261207-v83private","20261206-v93private","20261206-v94private","20261206-v95private","20261206-v96private","20261206-v97private","20261206-v102private","20261206-v103private","20261206-v105private","20261208-v109private","20261208-v112private","20261208-v113private","20261208-v115private","20261208-v119private","20261208-v121private")
+private val privateCompactPackshotFolders = listOf(acceptedIranFolder,iranPrivateFolder,selectedPrivateFolder,"20261207-v83private","20261206-v93private","20261206-v94private","20261206-v95private","20261206-v96private","20261206-v97private","20261206-v102private","20261206-v103private","20261206-v105private","20261208-v109private","20261208-v112private","20261208-v113private","20261208-v115private","20261208-v119private","20261208-v121private")
 
 // Explicitly include vetted newer private overlays; retain historical December 6 discovery.
 internal fun isPreservedPackshotFolder(folder: String): Boolean =
@@ -49,8 +49,8 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                 runCatching references@{
                     val manifest=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
                     require(manifest.getInt("schemaVersion")==1)
-                    if (folder == iranPrivateFolder) {
-                        return@references context.assets.iranPackshots(manifest, setOf(productKey)).map { row ->
+                    if (folder == iranPrivateFolder || folder == acceptedIranFolder) {
+                        return@references context.assets.iranPackshots(manifest, setOf(productKey), folder).map { row ->
                             ArchiveReference(
                                 "$folder/${row.getString("file")}", row.getInt("width"), row.getInt("height"),
                                 manifest.getString("mode"), origin = iranReferenceOrigin,
@@ -129,9 +129,9 @@ private fun eligibleV109(r:JSONObject):Boolean = r.opt("productKey") is String &
    val rows=privateCompactPackshotFolders.flatMap{folder->
     runCatching{
      val m=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
-     if (folder == iranPrivateFolder) {
+     if (folder == iranPrivateFolder || folder == acceptedIranFolder) {
          val keys = members.map { it.getString("key") }.toSet()
-         return@runCatching context.assets.iranPackshots(m, keys).filter { it.opt("visualMatchApproved") == true }.map { folder to it }
+         return@runCatching context.assets.iranPackshots(m, keys, folder).filter { it.opt("visualMatchApproved") == true }.map { folder to it }
      }
      require(m.getInt("schemaVersion")==1&&(if(folder==selectedPrivateFolder)selectedManifest(m) else m.getString("mode")=="private_bulk_packshot_review_only"))
      val entries=m.getJSONArray("entries")
@@ -142,7 +142,7 @@ private fun eligibleV109(r:JSONObject):Boolean = r.opt("productKey") is String &
    val v16Bitmap=v16?.let{r->runCatching{context.assets.open("$v16DisplayFolder/"+r.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}?.let{Triple(it,v16DisplayLabel(r),r.getString("displayTitle"))}}.getOrNull()}
    v16Bitmap ?: chosen?.let{(folder,r)->
     val p=members.first{it.optString("key")==r.optString("productKey")}
-    runCatching{context.assets.open("$folder/"+r.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}?.let{Triple(it,if(folder==iranPrivateFolder)iranVisualLabel(r) else originLabel(r.optString("origin")).removePrefix(" · "),p.optString("name"))}}.getOrNull()
+    runCatching{context.assets.open("$folder/"+r.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}?.let{Triple(it,if(folder==iranPrivateFolder||folder==acceptedIranFolder)iranVisualLabel(r) else originLabel(r.optString("origin")).removePrefix(" · "),p.optString("name"))}}.getOrNull()
    }
   }
  }

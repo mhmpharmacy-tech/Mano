@@ -11,6 +11,7 @@ export const familyReferenceFiles = reviewMode ? import.meta.glob<string>('../da
 export const preservedManifests = reviewMode ? import.meta.glob<unknown>([
   '../../docs/review/packshots/*/manifest.json',
   '!../../docs/review/packshots/20261212-iranprivate/manifest.json',
+  '!../../docs/review/packshots/20261212-accepted-iran/manifest.json',
   '!../../docs/review/packshots/20261212-v16display/manifest.json',
 ], { eager: true, import: 'default' }) : {};
 export const preservedFiles = reviewMode ? import.meta.glob<string>('../../docs/review/packshots/*/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' }) : {};
@@ -18,7 +19,7 @@ export const preservedFiles = reviewMode ? import.meta.glob<string>('../../docs/
 // Never let this overlay fall through to the legacy representative-photo logic.
 declare const __MANO_IRAN_PACKSHOTS__: readonly IranReference[];
 export const iranPackshots = reviewMode ? __MANO_IRAN_PACKSHOTS__.flatMap(r => {
-  const src = preservedFiles['../../docs/review/packshots/20261212-iranprivate/' + r.file];
+  const src = preservedFiles['../../docs/review/packshots/' + r.folder + '/' + r.file];
   return src ? [{ r, src }] : [];
 }) : [];
 

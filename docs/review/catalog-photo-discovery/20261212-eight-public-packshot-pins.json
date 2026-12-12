@@ -1,0 +1,70 @@
+{
+  "mode": "public-source-byte-recovery-review-only",
+  "sourceReviewHead": "875b0f5e64fc39796926b60767892216d0cf7d4c",
+  "rows": [
+    {
+      "productKey": "base:kharazmi-adsol",
+      "sourceImage": "https://kharazmipharm.com/wp-content/uploads/2024/11/%D8%A7%D8%AF%D8%B3%D9%88%D9%84-30-jpg-front.jpg",
+      "sha256": "1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594",
+      "width": 1000,
+      "height": 1000,
+      "file": "1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594.jpg"
+    },
+    {
+      "productKey": "family:ciplex-sina-10",
+      "sourceImage": "https://daroosanj.com/uploads/drugs/8670309602030613/2-9298f011-7426-49ae-b5d0-de2cdd6f49b4.webp",
+      "sha256": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114",
+      "width": 750,
+      "height": 800,
+      "file": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp"
+    },
+    {
+      "productKey": "family:clavicillin-kowsar",
+      "sourceImage": "https://daroosanj.com/uploads/drugs/7560765229787858/2-f3f39d03-b776-4260-84ff-1c117fff173c.webp",
+      "sha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
+      "width": 442,
+      "height": 661,
+      "file": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp"
+    },
+    {
+      "productKey": "family:mixacort-sina-5",
+      "sourceImage": "https://daroosanj.com/uploads/drugs/6351195170657814/2-ab943f85-9812-48a5-a43a-94b563ab3d5e.webp",
+      "sha256": "61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5",
+      "width": 703,
+      "height": 800,
+      "file": "61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5.webp"
+    },
+    {
+      "productKey": "family:actolukast-5-chew",
+      "sourceImage": "https://daroosanj.com/uploads/drugs/2414166347323052/2-8e668861-901e-410f-8691-b8fcf115ffc2.webp",
+      "sha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "width": 800,
+      "height": 450,
+      "file": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp"
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "sourceImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-AR.png",
+      "sha256": "7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b",
+      "width": 512,
+      "height": 512,
+      "file": "7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b.png"
+    },
+    {
+      "productKey": "family:nan-ha-2",
+      "sourceImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/nan-h2.png",
+      "sha256": "f4957d5c4f00684d0ec0639715ed5c86820560ef4c1a18244afddb550d59404d",
+      "width": 512,
+      "height": 512,
+      "file": "f4957d5c4f00684d0ec0639715ed5c86820560ef4c1a18244afddb550d59404d.png"
+    },
+    {
+      "productKey": "family:otisept-sina-10",
+      "sourceImage": "https://daroosanj.com/uploads/drugs/4774260666951522/2-2023d4ee-de17-4501-8682-cdcd6f5ea959.webp",
+      "sha256": "1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732",
+      "width": 703,
+      "height": 800,
+      "file": "1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732.webp"
+    }
+  ]
+}

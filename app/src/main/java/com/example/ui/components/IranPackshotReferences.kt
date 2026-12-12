@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory
 import java.security.MessageDigest
 import org.json.JSONObject
 
+internal const val acceptedIranFolder = "20261212-accepted-iran"
 internal const val iranPrivateFolder = "20261212-iranprivate"
 internal const val iranReferenceOrigin = "iran_package_reference"
 private const val iranReferenceMode = "private_iran_reference_review_only"
@@ -38,8 +39,10 @@ internal fun validatedIranPackshots(
     manifest: JSONObject,
     pins: JSONObject,
     memberKeys: Set<String>,
+    folder: String = iranPrivateFolder,
     load: (String) -> ByteArray
 ): List<JSONObject> = runCatching {
+    require(folder in setOf(acceptedIranFolder, iranPrivateFolder))
     require(manifest.opt("mode") == iranReferenceMode && manifest.isPrivateReference())
     val byKey = pins.uniqueEntries()
     manifest.uniqueEntries().mapNotNull { (key, row) ->
@@ -59,7 +62,7 @@ internal fun validatedIranPackshots(
             row.opt("sha256") != sha || row.opt("width") != width || row.opt("height") != height
         ) return@mapNotNull null
 
-        val bytes = load("$iranPrivateFolder/$file")
+        val bytes = load("$folder/$file")
         val actual = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
         if (actual != sha) return@mapNotNull null
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -70,12 +73,17 @@ internal fun validatedIranPackshots(
     }
 }.getOrDefault(emptyList())
 
-internal fun AssetManager.iranPackshots(manifest: JSONObject, keys: Set<String>): List<JSONObject> {
+internal fun AssetManager.iranPackshots(manifest: JSONObject, keys: Set<String>, folder: String = iranPrivateFolder): List<JSONObject> {
     val pins = open("iran-packshot-pins.json").bufferedReader().use { JSONObject(it.readText()) }
     val review = open("iran-visual-decisions.json").bufferedReader().use { JSONObject(it.readText()) }
-    return applyIranVisualDecisions(
-        validatedIranPackshots(manifest, pins, keys) { path -> open(path).use { it.readBytes() } }, review
+    val rows = applyIranVisualDecisions(
+        validatedIranPackshots(manifest, pins, keys, folder) { path -> open(path).use { it.readBytes() } }, review
     )
+    return when (folder) {
+        acceptedIranFolder -> rows.filter { it.opt("visualMatchApproved") == true }
+        iranPrivateFolder -> if (list(acceptedIranFolder).orEmpty().isNotEmpty()) rows.filter { it.opt("visualMatchApproved") != true } else rows
+        else -> emptyList()
+    }
 }
 
 /** Apply a visual acceptance only to the same already byte-verified member. */
