@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { readIranVisualReviews } from '../../scripts/iran-visual-review.ts';
 import { readIranReferences } from '../../scripts/iran-packshot-review.ts';
 
 test('private Iran references require exact independent pins, closed gates and intact bytes', () => {
@@ -23,10 +24,29 @@ test('private Iran references require exact independent pins, closed gates and i
     const save = (m: unknown = manifest, p: unknown = pin) => {
       writeFileSync(join(folder, 'manifest.json'), JSON.stringify(m));
       writeFileSync(join(registry, 'iran-packshot-pins.json'), JSON.stringify({ schemaVersion: 1, entries: [p] }));
+      const reviewPin = p as typeof pin;
+      writeFileSync(join(registry, 'iran-visual-decisions.json'), JSON.stringify({
+        schemaVersion: 1, mode: 'private_visual_review_only', criteriaSource: 'docs/catalog-package-photos.md',
+        reviewedBy: 'Synthetic fixture', reviewedOn: '2026-12-12', criteria: ['synthetic'], ...flags,
+        entries: [{ productKey: reviewPin.productKey, sha256: reviewPin.sha256, visualMatchApproved: true,
+          visualKind: 'photographic_reference', noteFa: 'synthetic', sourcePage: 'https://example.invalid/page',
+          sourceImage: 'https://example.invalid/image.png', ...flags }],
+      }));
       writeFileSync(join(folder, pin.file), bytes);
     };
     save();
     assert.equal(readIranReferences(root)[0].productKey, pin.productKey);
+    assert.equal(readIranReferences(root)[0].visualMatchApproved, true);
+    const reviewPath = join(registry, 'iran-visual-decisions.json');
+    const validReview = JSON.parse(readFileSync(reviewPath, 'utf8'));
+    for (const patch of [
+      { visualKind: 'real_photograph' }, { visualMatchApproved: 'true' }, { clinicalApproved: true },
+      { sha256: '0'.repeat(64) }, { visualMatchApproved: false }, { representativeFor: [pin.productKey] },
+    ]) {
+      writeFileSync(reviewPath, JSON.stringify({ ...validReview, entries: [{ ...validReview.entries[0], ...patch }] }));
+      assert.throws(() => readIranReferences(root));
+    }
+    save();
     for (const flag of Object.keys(flags)) {
       save({ ...manifest, [flag]: true });
       assert.throws(() => readIranReferences(root));
@@ -52,4 +72,13 @@ test('private Iran references require exact independent pins, closed gates and i
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('MANO visual decisions classify seven accepted references and retain one hold', () => {
+  const decisions = [...readIranVisualReviews(process.cwd()).values()];
+  assert.equal(decisions.length, 8);
+  assert.equal(decisions.filter(d => d.visualMatchApproved).length, 7);
+  assert.equal(decisions.filter(d => d.visualKind === 'photographic_reference').length, 4);
+  assert.equal(decisions.filter(d => d.visualKind === 'manufacturer_visual').length, 3);
+  assert.equal(decisions.find(d => d.productKey === 'family:actolukast-5-chew')?.visualMatchApproved, false);
 });

@@ -25,7 +25,7 @@ private val privateCompactPackshotFolders = listOf(iranPrivateFolder,selectedPri
 internal fun isPreservedPackshotFolder(folder: String): Boolean =
     folder in privateCompactPackshotFolders || folder.matches(Regex("20261206(?:-[a-zA-Z0-9]+)?"))
 
-private data class ArchiveReference(val path:String,val width:Int,val height:Int,val mode:String,val representativeName:String?=null,val origin:String="")
+private data class ArchiveReference(val path:String,val width:Int,val height:Int,val mode:String,val representativeName:String?=null,val origin:String="",val visualLabel:String="",val visualNote:String="")
 
 @Composable internal fun PreservedPackshotEvidence(productKey:String) {
     if (!BuildConfig.CARE_REVIEW_BUILD) return
@@ -42,7 +42,8 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                         return@references context.assets.iranPackshots(manifest, setOf(productKey)).map { row ->
                             ArchiveReference(
                                 "$folder/${row.getString("file")}", row.getInt("width"), row.getInt("height"),
-                                manifest.getString("mode"), origin = iranReferenceOrigin
+                                manifest.getString("mode"), origin = iranReferenceOrigin,
+                                visualLabel = iranVisualLabel(row), visualNote = row.optString("noteFa")
                             )
                         }
                     }
@@ -76,11 +77,12 @@ private data class ArchiveReference(val path:String,val width:Int,val height:Int
                     })?.asImageBitmap()}
                 }.getOrNull()}
                 if(bitmap!=null) Surface(color=WarmIvory,shape=RoundedCornerShape(12.dp),modifier=Modifier.fillMaxWidth()) {
-                    Image(bitmap=bitmap,contentDescription="مرجع تصویری تأییدنشده برای تطبیق بسته",modifier=Modifier.padding(12.dp).fillMaxWidth().heightIn(max=320.dp),contentScale=ContentScale.Fit)
+                    Image(bitmap=bitmap,contentDescription="مرجع تصویری برای تطبیق بسته",modifier=Modifier.padding(12.dp).fillMaxWidth().heightIn(max=320.dp),contentScale=ContentScale.Fit)
                 }
                 else Text("تصویر در دسترس نیست",style=MaterialTheme.typography.bodySmall)
                 ref.representativeName?.let{Text("تصویر نماینده: "+it+"؛ برند و حجم بسته ممکن است متفاوت باشد. به معنی تأیید هم‌ارزی درمانی یا قابلیت جایگزینی نیست.",style=MaterialTheme.typography.bodySmall)}
-                Text("در انتظار تطبیق · "+ref.width+" × "+ref.height+originLabel(ref.origin)+when(ref.mode){"historical_review_only"->" · مرجع تاریخی";"thumbnail_review_only"->" · تصویر کم‌وضوح";"launch_press_review_only"->" · تصویر رونمایی";"identification_only"->" · صرفاً شناسایی";else->""},style=MaterialTheme.typography.labelSmall)
+                Text(ref.visualLabel.ifBlank { "در انتظار تطبیق" }+" · "+ref.width+" × "+ref.height+originLabel(ref.origin)+when(ref.mode){"historical_review_only"->" · مرجع تاریخی";"thumbnail_review_only"->" · تصویر کم‌وضوح";"launch_press_review_only"->" · تصویر رونمایی";"identification_only"->" · صرفاً شناسایی";else->""},style=MaterialTheme.typography.labelSmall)
+                if(ref.visualNote.isNotBlank())Text(ref.visualNote,style=MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -116,7 +118,7 @@ private fun eligibleV109(r:JSONObject):Boolean = r.opt("productKey") is String &
      val m=context.assets.open("$folder/manifest.json").bufferedReader().use{JSONObject(it.readText())}
      if (folder == iranPrivateFolder) {
          val keys = members.map { it.getString("key") }.toSet()
-         return@runCatching context.assets.iranPackshots(m, keys).map { folder to it }
+         return@runCatching context.assets.iranPackshots(m, keys).filter { it.opt("visualMatchApproved") == true }.map { folder to it }
      }
      require(m.getInt("schemaVersion")==1&&(if(folder==selectedPrivateFolder)selectedManifest(m) else m.getString("mode")=="private_bulk_packshot_review_only"))
      val entries=m.getJSONArray("entries")
@@ -126,7 +128,7 @@ private fun eligibleV109(r:JSONObject):Boolean = r.opt("productKey") is String &
    val chosen=preferredKeys.firstNotNullOfOrNull{k->rows.firstOrNull{it.second.optString("productKey")==k}}?:rows.firstOrNull()
    chosen?.let{(folder,r)->
     val p=members.first{it.optString("key")==r.optString("productKey")}
-    runCatching{context.assets.open("$folder/"+r.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}?.let{Triple(it,r.optString("origin"),p.optString("name"))}}.getOrNull()
+    runCatching{context.assets.open("$folder/"+r.getString("file")).use{BitmapFactory.decodeStream(it)?.asImageBitmap()}?.let{Triple(it,if(folder==iranPrivateFolder)iranVisualLabel(r) else originLabel(r.optString("origin")).removePrefix(" · "),p.optString("name"))}}.getOrNull()
    }
   }
  }
@@ -134,5 +136,5 @@ private fun eligibleV109(r:JSONObject):Boolean = r.opt("productKey") is String &
  Surface(color=androidx.compose.ui.graphics.Color.White,shape=RoundedCornerShape(8.dp)){
   Image(bitmap=selected.first,contentDescription="مرجع تصویری برای بازبینی داروساز",modifier=Modifier.size(80.dp),contentScale=ContentScale.Fit)
  }
- Text(originLabel(selected.second).removePrefix(" · ")+" · "+selected.third+"؛ فقط برای بازبینی، نه تصویر سایر قدرت‌ها یا تأیید مصرف.",style=MaterialTheme.typography.bodySmall)
+ Text(selected.second+" · "+selected.third+"؛ فقط برای بازبینی، نه تصویر سایر قدرت‌ها یا تأیید مصرف.",style=MaterialTheme.typography.bodySmall)
 }

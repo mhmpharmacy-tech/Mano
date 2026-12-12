@@ -17,6 +17,7 @@ on:
       - 'app/**'
       - 'vite.config.ts'
       - 'scripts/iran-packshot-review.ts'
+      - 'scripts/iran-visual-review.ts'
       - '.github/workflows/mano-package-photo-review.yml'
   workflow_dispatch:
 permissions:

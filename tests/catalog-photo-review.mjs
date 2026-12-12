@@ -260,7 +260,11 @@ try {
         await archived.waitFor();
         assert.equal(await archived.evaluate(el=>el.open),false,'Archive initially collapsed');
         await archived.locator('summary').click();
-        assert.match(await archived.textContent(),/عکس تأییدشده محصول یا مدرک دوز و مصرف نیستند/);
+        if(refs.some(r=>r.mode==='private_iran_reference_review_only')){
+          assert.match(await archived.textContent(),/تأیید برچسب، دوز و مصرف نیازمند بررسی جداگانه است/);
+        }else{
+          assert.match(await archived.textContent(),/عکس تأییدشده محصول یا مدرک دوز و مصرف نیستند/);
+        }
         const images=archived.locator('img');
         assert.equal(await images.count(),refs.length,'Archive image count mismatch '+key);
         const expected=new Map(refs.map(r=>[r.sha256,r]));
