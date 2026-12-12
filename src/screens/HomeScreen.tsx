@@ -3,17 +3,13 @@ import React, { useMemo, useState } from 'react';
 import {
   AlertOctagon,
   ArrowLeft,
-  Calculator,
   ChevronDown,
   ChevronLeft,
   ClipboardList,
-  MessageCircleHeart,
   Search,
   Shield,
   ShieldAlert,
   Sparkles,
-  Stethoscope,
-  Syringe,
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import { initialAgeMonthsFromProfile } from '../domain/liquidDoseVisualizerEngine.ts';
@@ -25,7 +21,7 @@ import { RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS } from '../data/supplementsHyg
 import { ManoSupplementGlyph } from '../components/ManoSupplementGlyph.tsx';
 import { HomeActiveSafetyDigestCard } from '../components/HomeActiveSafetyDigestCard.tsx';
 import { ManoFeatureGlyph } from '../components/ManoFeatureGlyph.tsx';
-import { getFeatureTheme } from '../components/featureTheme.ts';
+import { getFeatureTheme, HARMONIC_FAMILIES } from '../components/featureTheme.ts';
 import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
@@ -205,7 +201,9 @@ export const HomeScreen: React.FC = () => {
                   data-testid="home-cta-symptoms"
                   className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2 rounded-[18px] bg-[var(--mano-primary)] px-4 py-3 text-xs font-bold text-[var(--mano-on-primary)] shadow-[var(--mano-shadow-elevated)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[var(--mano-primary-hover)] sm:text-sm"
                 >
-                  <Stethoscope aria-hidden="true" className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/16">
+                    <ManoFeatureGlyph iconKey="Stethoscope" className="h-[18px] w-[18px] shrink-0" />
+                  </span>
                   <span>بررسی علائم کودک</span>
                 </button>
 
@@ -215,7 +213,9 @@ export const HomeScreen: React.FC = () => {
                   data-testid="home-cta-fever-dose"
                   className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2 rounded-[18px] border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-4 py-3 text-xs font-bold text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[var(--mano-surface)] dark:border-white/20 dark:bg-white/12 dark:hover:bg-white/18 sm:text-sm"
                 >
-                  <Calculator aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-glow)] sm:h-5 sm:w-5" />
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-white/15 dark:text-[var(--mano-hero-glow)]">
+                    <ManoFeatureGlyph iconKey="Calculator" className="h-[18px] w-[18px] shrink-0" />
+                  </span>
                   <span>نمایش حجم تب‌بر</span>
                 </button>
 
@@ -223,10 +223,12 @@ export const HomeScreen: React.FC = () => {
                   type="button"
                   onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
                   data-testid="home-tool-ask-pharmacist"
-                  className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2 rounded-[18px] border border-[var(--mano-plum-border)]/80 bg-[var(--mano-plum-soft)]/85 px-4 py-3 text-xs font-bold text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[var(--mano-plum-soft)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] dark:hover:bg-white/16 sm:text-sm"
+                  className="group flex min-h-[54px] min-w-0 items-center justify-center gap-2 rounded-[18px] border border-[var(--mano-plum)] bg-[var(--mano-plum)] px-4 py-3 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-elevated)] transition-all duration-150 hover:-translate-y-0.5 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-plum)] sm:text-sm"
                 >
-                  <MessageCircleHeart aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-plum)] dark:text-[var(--mano-hero-halo)] sm:h-5 sm:w-5" />
-                  <span>مشاوره با دکتر داروساز</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/18">
+                    <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
+                  </span>
+                  <span>ارتباط با داروساز</span>
                 </button>
               </div>
 
@@ -317,11 +319,48 @@ export const HomeScreen: React.FC = () => {
         <div className="mano-sheet">
           {!privateCareEnabled && <HomeActiveSafetyDigestCard embedded />}
 
+          {/* Bold Pharmacist Connection Spotlight */}
+          <section
+            aria-labelledby="home-pharmacist-heading"
+            data-testid="home-pharmacist-spotlight"
+            className="mano-sheet-section mano-sheet-band-lavender min-w-0"
+          >
+            <div className="flex flex-col justify-between gap-3.5 sm:flex-row sm:items-center">
+              <div className="flex min-w-0 items-start gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-[var(--mano-plum-border)]/45 bg-[var(--mano-plum)] text-[var(--mano-on-plum)] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_-3px_rgba(91,69,139,0.35)]">
+                  <ManoFeatureGlyph iconKey="NotebookPen" className="h-[22px] w-[22px] shrink-0" />
+                </span>
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 id="home-pharmacist-heading" className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
+                      ارتباط و مشاوره با دکتر داروساز
+                    </h2>
+                    <span className="rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-surface)]/85 px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-plum-ink)]">
+                      آماده‌سازی پرسش دارویی
+                    </span>
+                  </div>
+                  <p className="text-xs leading-6 text-[var(--mano-muted)]">
+                    پرسش درباره دوز شربت، تداخل دارویی، فاویسم یا مکمل کودک را منظم ثبت کنید تا در گفتگو با دکتر داروساز مرور شود.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
+                data-testid="home-pharmacist-spotlight-btn"
+                className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--mano-plum)] px-5 py-2.5 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-elevated)] transition-all hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-plum)] sm:text-sm"
+              >
+                <span>شروع ارتباط با داروساز</span>
+                <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </button>
+            </div>
+          </section>
+
           <section aria-label="پیگیری و واکسیناسیون" className="mano-sheet-section mano-sheet-band-sage min-w-0 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-surface)]/90 text-[var(--mano-primary)] dark:bg-[var(--mano-primary-soft)]">
-                  <Syringe aria-hidden="true" className="h-4 w-4 shrink-0" />
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] ${HARMONIC_FAMILIES.lagoon.iconTileClass}`}>
+                  <ManoFeatureGlyph iconKey="Syringe" className="h-[18px] w-[18px] shrink-0" />
                 </span>
                 <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">پیگیری مراقبت و واکسیناسیون کودک</h2>
               </div>
@@ -483,7 +522,7 @@ export const HomeScreen: React.FC = () => {
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] ${HARMONIC_FAMILIES.honey.iconTileClass}`}>
                   <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5 shrink-0" />
                 </span>
                 <div>

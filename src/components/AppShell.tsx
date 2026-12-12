@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   ExternalLink,
   Info,
-  LayoutGrid,
   Moon,
   Search,
   ShieldCheck,
@@ -131,10 +130,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     }`;
 
   const pharmacistNavClass = (active: boolean) =>
-    `whitespace-nowrap shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-all duration-150 ${
+    `inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-[13px] font-extrabold transition-all duration-150 ${
       active
-        ? 'border border-[var(--mano-plum)] bg-[var(--mano-plum)] text-[var(--mano-on-plum)]'
-        : 'border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/80 text-[var(--mano-plum)] hover:bg-[var(--mano-plum-soft)]'
+        ? 'border border-[var(--mano-plum)] bg-[var(--mano-plum)] text-[var(--mano-on-plum)] ring-2 ring-[var(--mano-plum-border)] shadow-[var(--mano-shadow-elevated)]'
+        : 'border border-[var(--mano-plum)] bg-[var(--mano-plum)] text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-card)] hover:opacity-95'
     }`;
 
   return (
@@ -197,7 +196,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               aria-current={isNavActive('ask-pharmacist') ? 'page' : undefined}
               className={pharmacistNavClass(isNavActive('ask-pharmacist'))}
             >
-              مشاوره با دکتر داروساز
+              <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
+              <span>مشاوره با دکتر داروساز</span>
             </button>
           </nav>
 
@@ -225,7 +225,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
               className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
             >
-              <LayoutGrid aria-hidden="true" className="h-[17px] w-[17px] shrink-0" />
+              <ManoFeatureGlyph iconKey="GridView" className="h-[17px] w-[17px] shrink-0" />
               <span>ابزارها</span>
             </button>
 
@@ -315,9 +315,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               <button
                 type="button"
                 onClick={() => navigate({ name: 'ask-pharmacist' })}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-3.5 text-xs font-bold text-[var(--mano-plum)] transition-colors hover:bg-[var(--mano-plum-soft-hover)]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-plum)] bg-[var(--mano-plum)] px-4 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-card)] transition-opacity hover:opacity-95"
               >
-                <span>مشاوره با دکتر داروساز</span>
+                <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
+                <span>ارتباط با دکتر داروساز</span>
               </button>
               <a
                 href="/pharmacist/"
@@ -491,7 +492,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                     }}
                     className={`group flex min-h-[48px] items-start gap-2.5 rounded-[16px] p-3 text-right transition-colors hover:bg-[var(--mano-primary-soft)]/60 dark:hover:bg-[var(--mano-surface-soft)] ${family.cardHoverClass}`}
                   >
-                    <span className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${family.iconTileClass}`}>
+                    <span className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] transition-colors ${family.iconTileClass}`}>
                       <ManoFeatureGlyph iconKey={dest.iconKey} className="h-5 w-5 shrink-0" />
                     </span>
                     <div className="min-w-0">

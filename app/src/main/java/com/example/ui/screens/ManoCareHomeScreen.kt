@@ -163,7 +163,7 @@ fun ManoCareHomeScreen(
 
   val coreTools = listOf(
     HomeCareToolItem(
-      titleFa = "پرسش دارویی",
+      titleFa = "ارتباط با داروساز",
       subtitleFa = "ثبت پیش‌نویس پرسش برای داروساز یا پزشک",
       icon = Icons.Rounded.LocalPharmacy,
       glyphKey = "NotebookPen",
@@ -222,7 +222,7 @@ fun ManoCareHomeScreen(
       icon = Icons.AutoMirrored.Rounded.Assignment,
       glyphKey = "ClipboardList",
       group = "اصلی",
-      family = colors.lavender,
+      family = colors.sage,
       testTag = "care_tool_treatment_plan",
       onClick = onTreatmentPlan,
     ),
@@ -232,7 +232,7 @@ fun ManoCareHomeScreen(
       icon = Icons.Rounded.Vaccines,
       glyphKey = "Syringe",
       group = "اصلی",
-      family = colors.lavender,
+      family = colors.sky,
       testTag = "home_tool_vaccines",
       onClick = onVaccines,
     ),
@@ -308,7 +308,7 @@ fun ManoCareHomeScreen(
         icon = Icons.AutoMirrored.Rounded.Help,
         glyphKey = "HelpCircle",
         group = "بیشتر",
-        family = colors.gold,
+        family = colors.lavender,
         testTag = "care_tool_faq",
         onClick = onFaq,
       )
@@ -336,9 +336,22 @@ fun ManoCareHomeScreen(
           contentMaxWidth = contentMaxWidth,
           isDark = isDark,
           g6pdShieldEnabled = effectiveG6pdEnabled,
+          glyphs = glyphs,
           onCheckSymptoms = onCheckSymptoms,
           onFeverCalculator = onFeverCalculator,
+          onAskPharmacist = onAskPharmacist,
           onOpenChild = onOpenChild,
+        )
+      }
+
+      // Bold Pharmacist Consultation Spotlight Band
+      item {
+        PharmacistSpotlightBand(
+          isExpanded = isExpanded,
+          contentMaxWidth = contentMaxWidth,
+          isDark = isDark,
+          pharmacistGlyph = glyphs["NotebookPen"],
+          onAskPharmacist = onAskPharmacist,
         )
       }
 
@@ -637,8 +650,10 @@ private fun BespokeIllustratedHeroBanner(
   contentMaxWidth: androidx.compose.ui.unit.Dp,
   isDark: Boolean,
   g6pdShieldEnabled: Boolean,
+  glyphs: Map<String, CatalogIconSpec>,
   onCheckSymptoms: () -> Unit,
   onFeverCalculator: () -> Unit,
+  onAskPharmacist: () -> Unit,
   onOpenChild: () -> Unit,
 ) {
   val colors = ManoTheme.colors
@@ -715,15 +730,23 @@ private fun BespokeIllustratedHeroBanner(
               ) {
                 HeroPrimaryActionButton(
                   isDark = isDark,
+                  glyph = glyphs["Stethoscope"],
                   onClick = onCheckSymptoms,
                   modifier = Modifier.weight(1f),
                 )
                 HeroSecondaryGlassButton(
                   isDark = isDark,
+                  glyph = glyphs["Calculator"],
                   onClick = onFeverCalculator,
                   modifier = Modifier.weight(1f),
                 )
               }
+              HeroPharmacistActionButton(
+                isDark = isDark,
+                glyph = glyphs["NotebookPen"],
+                onClick = onAskPharmacist,
+                modifier = Modifier.fillMaxWidth(),
+              )
               HeroGlassChildProfileStrip(
                 childProfile = childProfile,
                 isDark = isDark,
@@ -823,15 +846,24 @@ private fun BespokeIllustratedHeroBanner(
             ) {
               HeroPrimaryActionButton(
                 isDark = isDark,
+                glyph = glyphs["Stethoscope"],
                 onClick = onCheckSymptoms,
                 modifier = Modifier.weight(1f),
               )
               HeroSecondaryGlassButton(
                 isDark = isDark,
+                glyph = glyphs["Calculator"],
                 onClick = onFeverCalculator,
                 modifier = Modifier.weight(1f),
               )
             }
+
+            HeroPharmacistActionButton(
+              isDark = isDark,
+              glyph = glyphs["NotebookPen"],
+              onClick = onAskPharmacist,
+              modifier = Modifier.fillMaxWidth(),
+            )
 
             HeroGlassChildProfileStrip(
               childProfile = childProfile,
@@ -881,15 +913,17 @@ private fun HeroKickerBadge(isDark: Boolean) {
 @Composable
 private fun HeroPrimaryActionButton(
   isDark: Boolean,
+  glyph: CatalogIconSpec?,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
+  val fg = if (isDark) colors.heroDeepStart else colors.onPrimary
   Surface(
     onClick = onClick,
     shape = ManoComponentDefaults.ButtonShape,
     color = if (isDark) colors.heroOnDark else colors.sage.accent,
-    contentColor = if (isDark) colors.heroDeepStart else colors.onPrimary,
+    contentColor = fg,
     shadowElevation = 0.dp,
     modifier =
       modifier
@@ -898,15 +932,28 @@ private fun HeroPrimaryActionButton(
         .testTag("home_menu_fever"),
   ) {
     Row(
-      modifier = Modifier.padding(horizontal = 18.dp, vertical = 13.dp),
+      modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.Center,
     ) {
-      Icon(
-        imageVector = Icons.Rounded.HealthAndSafety,
-        contentDescription = null,
-        modifier = Modifier.size(20.dp),
-      )
+      Box(
+        modifier =
+          Modifier
+            .size(28.dp)
+            .clip(RoundedCornerShape(9.dp))
+            .background(fg.copy(alpha = 0.14f)),
+        contentAlignment = Alignment.Center,
+      ) {
+        if (glyph != null) {
+          CatalogCategoryIcon(glyph, Modifier.size(18.dp), tint = fg)
+        } else {
+          Icon(
+            imageVector = Icons.Rounded.HealthAndSafety,
+            contentDescription = null,
+            modifier = Modifier.size(18.dp),
+          )
+        }
+      }
       Spacer(Modifier.width(8.dp))
       Text(
         text = "بررسی علائم کودک",
@@ -920,15 +967,18 @@ private fun HeroPrimaryActionButton(
 @Composable
 private fun HeroSecondaryGlassButton(
   isDark: Boolean,
+  glyph: CatalogIconSpec?,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
+  val fg = if (isDark) colors.heroOnDark else colors.ink
+  val iconTint = if (isDark) colors.heroGlow else colors.sage.accent
   Surface(
     onClick = onClick,
     shape = ManoComponentDefaults.ButtonShape,
     color = if (isDark) colors.heroGlass else colors.card.copy(alpha = 0.88f),
-    contentColor = if (isDark) colors.heroOnDark else colors.ink,
+    contentColor = fg,
     border = BorderStroke(1.dp, if (isDark) colors.heroGlassBorder else colors.sage.border),
     modifier =
       modifier
@@ -937,15 +987,29 @@ private fun HeroSecondaryGlassButton(
         .testTag("home_fever_dose_quick_card"),
   ) {
     Row(
-      modifier = Modifier.padding(horizontal = 18.dp, vertical = 13.dp),
+      modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.Center,
     ) {
-      Icon(
-        imageVector = Icons.Rounded.Calculate,
-        contentDescription = null,
-        modifier = Modifier.size(20.dp),
-      )
+      Box(
+        modifier =
+          Modifier
+            .size(28.dp)
+            .clip(RoundedCornerShape(9.dp))
+            .background(if (isDark) colors.heroGlassBorder.copy(alpha = 0.35f) else colors.sage.container),
+        contentAlignment = Alignment.Center,
+      ) {
+        if (glyph != null) {
+          CatalogCategoryIcon(glyph, Modifier.size(18.dp), tint = iconTint)
+        } else {
+          Icon(
+            imageVector = Icons.Rounded.Calculate,
+            contentDescription = null,
+            tint = iconTint,
+            modifier = Modifier.size(18.dp),
+          )
+        }
+      }
       Spacer(Modifier.width(8.dp))
       Text(
         text = "نمایش حجم تب‌بر",
@@ -953,6 +1017,186 @@ private fun HeroSecondaryGlassButton(
         fontWeight = FontWeight.Bold,
       )
     }
+  }
+}
+
+@Composable
+private fun HeroPharmacistActionButton(
+  isDark: Boolean,
+  glyph: CatalogIconSpec?,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val colors = ManoTheme.colors
+  val containerColor = colors.lavender.accent
+  val textColor = if (isDark) colors.heroDeepStart else Color.White
+  Surface(
+    onClick = onClick,
+    shape = ManoComponentDefaults.ButtonShape,
+    color = containerColor,
+    contentColor = textColor,
+    shadowElevation = if (isDark) 0.dp else 2.dp,
+    modifier =
+      modifier
+        .heightIn(min = ManoComponentDefaults.ButtonMinHeight)
+        .minimumInteractiveComponentSize()
+        .testTag("home_pharmacist_hero_cta"),
+  ) {
+    Row(
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 11.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        Box(
+          modifier =
+            Modifier
+              .size(28.dp)
+              .clip(RoundedCornerShape(9.dp))
+              .background(textColor.copy(alpha = 0.16f)),
+          contentAlignment = Alignment.Center,
+        ) {
+          if (glyph != null) {
+            CatalogCategoryIcon(glyph, Modifier.size(18.dp), tint = textColor)
+          } else {
+            Icon(
+              imageVector = Icons.Rounded.LocalPharmacy,
+              contentDescription = null,
+              modifier = Modifier.size(18.dp),
+            )
+          }
+        }
+        Text(
+          text = "ارتباط با دکتر داروساز",
+          style = MaterialTheme.typography.titleSmall,
+          fontWeight = FontWeight.ExtraBold,
+        )
+      }
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+      ) {
+        Text(
+          text = "آماده‌سازی پرسش",
+          style = MaterialTheme.typography.labelMedium,
+          fontWeight = FontWeight.Bold,
+          color = textColor.copy(alpha = 0.88f),
+        )
+        Icon(
+          imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+          contentDescription = null,
+          modifier = Modifier.size(18.dp),
+        )
+      }
+    }
+  }
+}
+
+@Composable
+private fun PharmacistSpotlightBand(
+  isExpanded: Boolean,
+  contentMaxWidth: androidx.compose.ui.unit.Dp,
+  isDark: Boolean,
+  pharmacistGlyph: CatalogIconSpec?,
+  onAskPharmacist: () -> Unit,
+) {
+  val colors = ManoTheme.colors
+  val buttonTextColor = if (isDark) colors.heroDeepStart else Color.White
+  Column(
+    modifier =
+      Modifier
+        .fillMaxWidth()
+        .background(colors.lavender.container.copy(alpha = if (isDark) 0.52f else 0.72f))
+        .testTag("home_pharmacist_spotlight"),
+    horizontalAlignment = Alignment.CenterHorizontally,
+  ) {
+    Box(
+      modifier =
+        Modifier
+          .fillMaxWidth()
+          .widthIn(max = contentMaxWidth)
+          .padding(horizontal = if (isExpanded) 24.dp else 16.dp, vertical = 14.dp),
+    ) {
+      Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+          Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = colors.lavender.accent,
+            border = BorderStroke(0.75.dp, colors.lavender.border.copy(alpha = 0.65f)),
+            shadowElevation = if (isDark) 0.dp else 2.dp,
+            modifier = Modifier.size(44.dp),
+          ) {
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+              if (pharmacistGlyph != null) {
+                CatalogCategoryIcon(pharmacistGlyph, Modifier.size(22.dp), tint = buttonTextColor)
+              } else {
+                Icon(
+                  imageVector = Icons.Rounded.LocalPharmacy,
+                  contentDescription = null,
+                  tint = buttonTextColor,
+                  modifier = Modifier.size(22.dp),
+                )
+              }
+            }
+          }
+          Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+              text = "ارتباط و مشاوره با دکتر داروساز",
+              style = MaterialTheme.typography.titleMedium,
+              fontWeight = FontWeight.ExtraBold,
+              color = colors.ink,
+            )
+            Text(
+              text = "ثبت پرسش غیرفوری درباره دوز دارو، تداخل‌ها، فاویسم و مکمل‌ها پیش از گفتگو با داروساز",
+              style = MaterialTheme.typography.bodySmall,
+              color = colors.muted,
+              maxLines = 2,
+              overflow = TextOverflow.Ellipsis,
+            )
+          }
+        }
+        Surface(
+          onClick = onAskPharmacist,
+          shape = RoundedCornerShape(50),
+          color = colors.lavender.accent,
+          contentColor = buttonTextColor,
+          modifier =
+            Modifier
+              .fillMaxWidth()
+              .minimumInteractiveComponentSize()
+              .testTag("home_pharmacist_spotlight_cta"),
+        ) {
+          Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+          ) {
+            Text(
+              text = "شروع ارتباط با داروساز",
+              style = MaterialTheme.typography.labelLarge,
+              fontWeight = FontWeight.ExtraBold,
+            )
+            Spacer(Modifier.width(6.dp))
+            Icon(
+              imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+              contentDescription = null,
+              modifier = Modifier.size(18.dp),
+            )
+          }
+        }
+      }
+    }
+    HorizontalDivider(thickness = 0.75.dp, color = colors.lavender.border.copy(alpha = 0.75f))
   }
 }
 
@@ -1217,11 +1461,16 @@ private fun PracticalCareToolCard(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
+  val isPharmacistTile = tool.testTag == "home_ask_pharmacist"
   Surface(
     onClick = tool.onClick,
-    color = colors.elevated,
+    color = if (isPharmacistTile) colors.lavender.container.copy(alpha = if (colors.isDark) 0.72f else 0.90f) else colors.elevated,
     shape = RoundedCornerShape(16.dp),
-    border = BorderStroke(0.75.dp, colors.border.copy(alpha = if (colors.isDark) 0.55f else 0.72f)),
+    border =
+      BorderStroke(
+        width = if (isPharmacistTile) 1.25.dp else 0.75.dp,
+        color = if (isPharmacistTile) colors.lavender.border else colors.border.copy(alpha = if (colors.isDark) 0.55f else 0.72f),
+      ),
     modifier = modifier.heightIn(min = 76.dp).minimumInteractiveComponentSize().testTag(tool.testTag),
   ) {
     Column(
@@ -1233,23 +1482,37 @@ private fun PracticalCareToolCard(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
       ) {
-        Box(
-          modifier =
-            Modifier
-              .size(36.dp)
-              .clip(RoundedCornerShape(11.dp))
-              .background(tool.family.container),
-          contentAlignment = Alignment.Center,
+        Surface(
+          shape = RoundedCornerShape(12.dp),
+          color = Color.Transparent,
+          border = BorderStroke(0.75.dp, tool.family.border.copy(alpha = if (colors.isDark) 0.55f else 0.72f)),
+          shadowElevation = if (colors.isDark) 0.dp else 1.5.dp,
+          modifier = Modifier.size(38.dp),
         ) {
-          if (glyph != null) {
-            CatalogCategoryIcon(glyph, Modifier.size(18.dp), tint = tool.family.accent)
-          } else {
-            Icon(
-              imageVector = tool.icon,
-              contentDescription = null,
-              tint = tool.family.accent,
-              modifier = Modifier.size(18.dp),
-            )
+          Box(
+            modifier =
+              Modifier
+                .fillMaxSize()
+                .background(
+                  Brush.linearGradient(
+                    colors = listOf(
+                      tool.family.container,
+                      tool.family.container.copy(alpha = 0.72f),
+                    ),
+                  ),
+                ),
+            contentAlignment = Alignment.Center,
+          ) {
+            if (glyph != null) {
+              CatalogCategoryIcon(glyph, Modifier.size(19.dp), tint = tool.family.accent)
+            } else {
+              Icon(
+                imageVector = tool.icon,
+                contentDescription = null,
+                tint = tool.family.accent,
+                modifier = Modifier.size(19.dp),
+              )
+            }
           }
         }
         Icon(
