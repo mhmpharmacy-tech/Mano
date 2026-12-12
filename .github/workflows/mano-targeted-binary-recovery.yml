@@ -1,0 +1,50 @@
+name: MANO targeted packshot binary recovery
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/recover-active-gap-binaries.py'
+      - '.github/workflows/mano-targeted-binary-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'fix/packshot-binary-recovery-20261212'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - run: python scripts/photo-review/recover-active-gap-binaries.py "$RUNNER_TEMP/packshot-candidates"
+      - name: Validate review-only outputs
+        run: |
+          python - "$RUNNER_TEMP/packshot-candidates" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          d=json.loads((p/"report.json").read_text())
+          assert d["attemptedGroups"]==11==len(d["rows"])
+          assert d["photoApprovals"]==0
+          seen=set()
+          for r in d["rows"]:
+              assert all(r[k] is False for k in ("photoApproved","labelVerified","clinicalApproved","runtimeImported","productionDisplayAllowed"))
+              if "file" in r:
+                  f=(p/r["file"]).resolve()
+                  assert f.parent==p/"originals"
+                  assert hashlib.sha256(f.read_bytes()).hexdigest()==r["sha256"]
+                  assert r["sha256"] not in seen
+                  seen.add(r["sha256"])
+          assert len(seen)==d["acquired"]
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packshot-candidates-unverified
+          path: ${{ runner.temp }}/packshot-candidates/
+          retention-days: 1
+          if-no-files-found: error
