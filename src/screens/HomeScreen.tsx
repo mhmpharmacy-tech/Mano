@@ -35,9 +35,11 @@ import {
   OrbitCareSidebarCard,
 } from '../components/OrbitCareDashboardSections.tsx';
 
-// Curated 4 high-frequency daily essentials (Hero already spotlights Symptoms, Fever Dose & Ask Pharmacist).
+// Curated 6 high-frequency daily essentials (Hero already spotlights Symptoms, Fever Dose & Ask Pharmacist).
 const PRACTICAL_TOOL_IDS: readonly FeatureId[] = [
   'syrup-scanner',
+  'medicines',
+  'treatment-plan',
   'vaccines',
   'supplements-hygiene',
   'faq',
@@ -84,6 +86,11 @@ export const HomeScreen: React.FC = () => {
     Boolean(childProfile.weightKgText.trim()) ||
     Boolean(childProfile.allergiesFa.trim());
 
+  const remainingToolCount = useMemo(
+    () => GUIDE_GROUPS.reduce((total, group) => total + group.featureIds.length, 0),
+    [],
+  );
+
   const renderFeature = (id: FeatureId) => {
     const feature = FEATURES[id];
     const family = getFeatureTheme(id);
@@ -92,24 +99,23 @@ export const HomeScreen: React.FC = () => {
         key={id}
         type="button"
         onClick={() => navigate(feature.route)}
+        title={feature.descriptionFa}
+        aria-label={`${feature.labelFa} — ${feature.descriptionFa}`}
         data-testid={`home-tool-${id}`}
-        className="mano-subrow group grid min-h-[68px] w-full min-w-0 grid-cols-[44px_minmax(0,1fr)_20px] items-center gap-3 px-3 py-3 text-right focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]"
+        className="group flex min-h-[76px] w-full min-w-0 flex-col items-start justify-between gap-2 rounded-[16px] border border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)]/60 p-3 text-right transition-all duration-150 hover:border-[var(--mano-primary-border)] hover:bg-[var(--mano-primary-soft)]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]"
       >
-        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] transition-transform duration-150 group-hover:scale-105 ${family.iconTileClass}`}>
-          <ManoFeatureGlyph iconKey={feature.iconKey} className="h-5 w-5 shrink-0" />
-        </span>
-        <span className="min-w-0 [overflow-wrap:anywhere]">
-          <span className="font-display-fa block text-sm font-bold leading-[1.42] text-[var(--mano-ink)] group-hover:text-[var(--mano-primary)]">
-            {feature.labelFa}
+        <div className="flex w-full items-center justify-between gap-2">
+          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] transition-transform duration-150 group-hover:scale-105 ${family.iconTileClass}`}>
+            <ManoFeatureGlyph iconKey={feature.iconKey} className="h-[18px] w-[18px] shrink-0" />
           </span>
-          <span className="mt-0.5 block text-xs leading-[1.52] text-[var(--mano-muted)]">
-            {feature.descriptionFa}
-          </span>
+          <ChevronLeft
+            aria-hidden="true"
+            className="h-3.5 w-3.5 shrink-0 text-[var(--mano-muted)]/75 transition-transform group-hover:-translate-x-0.5 group-hover:text-[var(--mano-primary)]"
+          />
+        </div>
+        <span className="font-display-fa line-clamp-2 w-full min-w-0 text-xs font-bold leading-[1.45] text-[var(--mano-ink)] [overflow-wrap:anywhere] group-hover:text-[var(--mano-primary)]">
+          {feature.labelFa}
         </span>
-        <ChevronLeft
-          aria-hidden="true"
-          className="h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-hover:-translate-x-1 group-hover:text-[var(--mano-primary)]"
-        />
       </button>
     );
   };
@@ -369,26 +375,38 @@ export const HomeScreen: React.FC = () => {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] border-t border-b border-[var(--mano-hairline)] sm:grid-cols-2 sm:gap-x-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {PRACTICAL_TOOL_IDS.map(renderFeature)}
               </div>
 
-              <div className="mano-list-divided pt-1" data-testid="home-more-tools-panel">
-                <h3 className="pb-2 text-xs font-bold text-[var(--mano-muted)]">سایر ابزارها و راهنماها (بازشونده)</h3>
-                {GUIDE_GROUPS.map((group) => (
-                  <details key={group.id} data-testid={`home-guide-group-${group.id}`} className="mano-disclosure group min-w-0">
-                    <summary
-                      data-testid={group.id === 'care' ? 'home-more-tools-toggle' : undefined}
-                      className="flex min-h-[48px] w-full min-w-0 cursor-pointer list-none items-center justify-between gap-2 px-1 py-2.5 text-sm font-bold leading-[1.4] text-[var(--mano-ink)] transition-colors hover:text-[var(--mano-primary)]"
-                    >
-                      <span className="min-w-0 [overflow-wrap:anywhere]">{group.titleFa}</span>
-                      <ChevronDown aria-hidden="true" className="mano-disclosure-chevron h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
-                    </summary>
-                    <div className="grid min-w-0 grid-cols-1 divide-y divide-[var(--mano-hairline)] border-t border-[var(--mano-hairline)] pb-3 pt-1 sm:grid-cols-2 sm:gap-x-4">
-                      {group.featureIds.map(renderFeature)}
-                    </div>
-                  </details>
-                ))}
+              <div className="pt-1" data-testid="home-more-tools-panel">
+                <details
+                  data-testid="home-more-tools-disclosure"
+                  className="mano-disclosure group min-w-0 border-t border-[var(--mano-hairline)] pt-1.5"
+                >
+                  <summary
+                    data-testid="home-more-tools-toggle"
+                    className="flex min-h-[48px] w-full min-w-0 cursor-pointer list-none items-center justify-between gap-2 rounded-[14px] px-2 py-2 text-xs font-bold leading-[1.4] text-[var(--mano-ink)] transition-colors hover:bg-[var(--mano-surface-soft)]/70 hover:text-[var(--mano-primary)]"
+                  >
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="min-w-0 [overflow-wrap:anywhere]">سایر ابزارها و راهنماها</span>
+                      <span className="rounded-full bg-[var(--mano-band-sage)] px-2 py-0.5 text-[11px] font-bold text-[var(--mano-primary)]">
+                        {toPersianDigits(remainingToolCount)}
+                      </span>
+                    </span>
+                    <ChevronDown aria-hidden="true" className="mano-disclosure-chevron h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
+                  </summary>
+                  <div className="space-y-3 border-t border-[var(--mano-hairline)] pb-1 pt-3">
+                    {GUIDE_GROUPS.map((group) => (
+                      <div key={group.id} data-testid={`home-guide-group-${group.id}`} className="space-y-1.5">
+                        <p className="px-0.5 text-[11px] font-bold text-[var(--mano-muted)]">{group.titleFa}</p>
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                          {group.featureIds.map(renderFeature)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </details>
               </div>
             </section>
 

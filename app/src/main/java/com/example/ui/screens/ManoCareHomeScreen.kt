@@ -1118,17 +1118,30 @@ private fun HomeSectionHeader(
 
 @Composable
 private fun CoreCareToolList(tools: List<HomeCareToolItem>, glyphs: Map<String, CatalogIconSpec>) {
-  val colors = ManoTheme.colors
-  Column(modifier = Modifier.fillMaxWidth()) {
-    tools.forEachIndexed { index, tool ->
-      if (index > 0) {
-        HorizontalDivider(
-          thickness = 0.75.dp,
-          color = colors.border.copy(alpha = if (colors.isDark) 0.45f else 0.55f),
-          modifier = Modifier.padding(horizontal = 4.dp),
-        )
+  BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+    val columns = if (maxWidth >= 520.dp) 3 else 2
+    val rows = tools.chunked(columns)
+    Column(
+      modifier = Modifier.fillMaxWidth(),
+      verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      rows.forEach { rowTools ->
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          rowTools.forEach { tool ->
+            PracticalCareToolCard(
+              tool = tool,
+              glyph = glyphs[tool.glyphKey],
+              modifier = Modifier.weight(1f),
+            )
+          }
+          repeat(columns - rowTools.size) {
+            Spacer(modifier = Modifier.weight(1f))
+          }
+        }
       }
-      PracticalCareToolCard(tool, glyphs[tool.glyphKey], Modifier.fillMaxWidth())
     }
   }
 }
@@ -1144,9 +1157,9 @@ private fun MoreToolsExpandableSection(
   Column(modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
     Surface(
       onClick = onToggle,
-      shape = RoundedCornerShape(16.dp),
+      shape = RoundedCornerShape(14.dp),
       color = colors.elevated,
-      border = BorderStroke(0.75.dp, colors.border),
+      border = BorderStroke(0.75.dp, colors.border.copy(alpha = if (colors.isDark) 0.55f else 0.72f)),
       modifier =
         Modifier
           .fillMaxWidth()
@@ -1154,16 +1167,33 @@ private fun MoreToolsExpandableSection(
           .testTag("home_more_tools_toggle"),
     ) {
       Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
       ) {
-        Text(
-          text = if (expanded) "بستن سایر ابزارها و راهنماها" else "ابزارها و راهنماهای بیشتر (${toPersianDigitsHome(tools.size)})",
-          style = MaterialTheme.typography.labelLarge,
-          fontWeight = FontWeight.Bold,
-          color = colors.ink,
-        )
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          Text(
+            text = if (expanded) "بستن سایر ابزارها و راهنماها" else "سایر ابزارها و راهنماها",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = colors.ink,
+          )
+          Surface(
+            shape = RoundedCornerShape(50),
+            color = colors.sage.container,
+          ) {
+            Text(
+              text = toPersianDigitsHome(tools.size),
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = FontWeight.Bold,
+              color = colors.sage.accent,
+              modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+            )
+          }
+        }
         Icon(
           imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
           contentDescription = if (expanded) "بستن" else "نمایش بیشتر",
@@ -1189,57 +1219,53 @@ private fun PracticalCareToolCard(
   val colors = ManoTheme.colors
   Surface(
     onClick = tool.onClick,
-    color = Color.Transparent,
-    shape = RoundedCornerShape(14.dp),
-    modifier = modifier.minimumInteractiveComponentSize().testTag(tool.testTag),
+    color = colors.elevated,
+    shape = RoundedCornerShape(16.dp),
+    border = BorderStroke(0.75.dp, colors.border.copy(alpha = if (colors.isDark) 0.55f else 0.72f)),
+    modifier = modifier.heightIn(min = 76.dp).minimumInteractiveComponentSize().testTag(tool.testTag),
   ) {
-    Row(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 10.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(12.dp),
+    Column(
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-      Box(
-        modifier =
-          Modifier
-            .size(ManoIconScale.MedallionMd)
-            .clip(CircleShape)
-            .background(tool.family.container),
-        contentAlignment = Alignment.Center,
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
       ) {
-        if (glyph != null) {
-          CatalogCategoryIcon(glyph, Modifier.size(ManoIconScale.Md), tint = tool.family.accent)
-        } else {
-          Icon(
-            imageVector = tool.icon,
-            contentDescription = null,
-            tint = tool.family.accent,
-            modifier = Modifier.size(ManoIconScale.Md),
-          )
+        Box(
+          modifier =
+            Modifier
+              .size(36.dp)
+              .clip(RoundedCornerShape(11.dp))
+              .background(tool.family.container),
+          contentAlignment = Alignment.Center,
+        ) {
+          if (glyph != null) {
+            CatalogCategoryIcon(glyph, Modifier.size(18.dp), tint = tool.family.accent)
+          } else {
+            Icon(
+              imageVector = tool.icon,
+              contentDescription = null,
+              tint = tool.family.accent,
+              modifier = Modifier.size(18.dp),
+            )
+          }
         }
-      }
-      Column(
-        modifier = Modifier.weight(1f),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-      ) {
-        Text(
-          text = tool.titleFa,
-          style = MaterialTheme.typography.titleSmall,
-          fontWeight = FontWeight.Bold,
-          color = colors.ink,
-        )
-        Text(
-          text = tool.subtitleFa,
-          style = MaterialTheme.typography.bodySmall,
-          color = colors.muted,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
+        Icon(
+          imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+          contentDescription = null,
+          tint = colors.muted.copy(alpha = 0.75f),
+          modifier = Modifier.size(16.dp),
         )
       }
-      Icon(
-        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
-        contentDescription = null,
-        tint = colors.muted,
-        modifier = Modifier.size(ManoIconScale.Xs),
+      Text(
+        text = tool.titleFa,
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.Bold,
+        color = colors.ink,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
       )
     }
   }

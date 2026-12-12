@@ -678,14 +678,15 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await assessment.count(), 0);
 
   await openRoute(page, "home", "home-screen");
-  for (const group of ["care", "tracking", "learn"]) {
-    const details = page.getByTestId(`home-guide-group-${group}`);
-    assert.equal(await details.getAttribute("open"), null, "Secondary guide groups should initially reduce visual load");
-    await details.locator("summary").click();
-    assert.equal(await details.evaluate(element => element.open), true);
-  }
   assert.ok(await page.getByTestId("home-tool-faq").isVisible());
-  const reduced = await page.getByTestId("home-guide-group-care").locator("summary svg").evaluate(element => ({
+  const moreToolsDetails = page.getByTestId("home-more-tools-disclosure");
+  assert.equal(await moreToolsDetails.getAttribute("open"), null, "Secondary tools drawer should initially reduce visual load");
+  await page.getByTestId("home-more-tools-toggle").click();
+  assert.equal(await moreToolsDetails.evaluate(element => element.open), true);
+  for (const group of ["care", "tracking", "learn"]) {
+    assert.ok(await page.getByTestId(`home-guide-group-${group}`).isVisible());
+  }
+  const reduced = await moreToolsDetails.locator("summary svg").evaluate(element => ({
     matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
     duration: getComputedStyle(element).transitionDuration,
   }));
