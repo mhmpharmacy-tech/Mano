@@ -31,6 +31,20 @@ const disable=id=>operate(admin,'disable',{accountId:id});
 let server,browser,tlsServer;
 try{
   await admin.query(readFileSync(new URL('family-password.sql',import.meta.url),'utf8'));
+  const installationSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
+  const installation=(await admin.query(installationSql)).rows;
+  assert.equal(installation.length,19);assert.ok(installation.every(row=>row.passed));
+  const auditClient=await admin.connect();
+  try{
+    await auditClient.query('BEGIN');
+    await auditClient.query('CREATE TABLE mano_care.unexpected_auth_table(id integer)');
+    assert.equal((await auditClient.query(installationSql)).rows.find(row=>row.check_name==='03_exact_tables').passed,false);
+    await auditClient.query('ROLLBACK');
+    await auditClient.query('BEGIN');
+    await auditClient.query('ALTER TABLE mano_care.family_passwords RENAME TO missing_password_migration');
+    assert.equal((await auditClient.query(installationSql)).rows.find(row=>row.check_name==='03_exact_tables').passed,false);
+    await auditClient.query('ROLLBACK');
+  }finally{await auditClient.query('ROLLBACK');auditClient.release();}
   assert.equal(await createFamilyAuth(pool,{}),null);
   await assert.rejects(createFamilyAuth(admin,authEnv,mail)); // Owner may not serve as runtime.
   const auth=await createFamilyAuth(pool,authEnv,mail);
