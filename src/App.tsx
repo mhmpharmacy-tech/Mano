@@ -3,6 +3,7 @@ import { ManoProvider, useMano } from './state/ManoStore.tsx';
 import { AppShell } from './components/AppShell.tsx';
 import { HomeScreen } from './screens/HomeScreen.tsx';
 import { OnlineProvider } from './online/OnlineProvider.tsx';
+import { WelcomeScreen, isWelcomeEntry } from './screens/WelcomeScreen.tsx';
 const SymptomNavigatorScreen = React.lazy(() => import('./screens/SymptomNavigatorScreen.tsx').then((module) => ({ default: module.SymptomNavigatorScreen })));
 const FeverDoseCalculatorScreen = React.lazy(() => import('./screens/FeverDoseCalculatorScreen.tsx').then((module) => ({ default: module.FeverDoseCalculatorScreen })));
 const SyrupScannerScreen = React.lazy(() => import('./screens/SyrupScannerScreen.tsx').then((module) => ({ default: module.SyrupScannerScreen })));
@@ -122,7 +123,20 @@ const AppContent: React.FC = () => {
   );
 };
 
+function subscribeEntry(listener: () => void) {
+  window.addEventListener('hashchange', listener);
+  window.addEventListener('popstate', listener);
+  return () => {
+    window.removeEventListener('hashchange', listener);
+    window.removeEventListener('popstate', listener);
+  };
+}
+function readWelcomeEntry() {
+  return typeof window !== 'undefined' && isWelcomeEntry(window.location.pathname, window.location.hash, window.location.search);
+}
 export const App: React.FC = () => {
+  const welcome = React.useSyncExternalStore(subscribeEntry, readWelcomeEntry, () => false);
+  if (welcome) return <WelcomeScreen />;
   return (
     <OnlineProvider>
       <ManoProvider>

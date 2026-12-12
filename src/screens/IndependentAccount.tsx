@@ -178,7 +178,9 @@ function FollowupRecordForm({ children, cases, onSubmit }: {
 export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const { navigate } = useMano();
   const [user, setUser] = useState<Account | null>(null);
-  const [entryRole, setEntryRole] = useState<Account['role']>('family');
+  const requestedRole = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('entry');
+  const fixedRole = requestedRole === 'family' || requestedRole === 'pharmacist' ? requestedRole : null;
+  const [entryRole, setEntryRole] = useState<Account['role']>(fixedRole ?? 'family');
   const [data, setData] = useState<Workspace | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -187,6 +189,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [showFollowupForm, setShowFollowupForm] = useState(false);
   const active = useRef(true);
   const current = useRef('');
+  const confirmedRole = useRef<Account['role'] | null>(null);
   const revision = useRef(0);
   const pending = useRef(false);
   const refreshSequence = useRef(0);
@@ -195,6 +198,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   function clear() {
     revision.current++;
     current.current = '';
+    confirmedRole.current = null;
     setUser(null);
     setData(null);
     setSessionCheck('signed-out');
@@ -229,6 +233,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
 
   async function refresh() {
+    if (fixedRole && confirmedRole.current !== fixedRole) return;
     const ctx = current.current;
     const version = revision.current;
     const sequence = ++refreshSequence.current;
@@ -264,9 +269,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       setShowFollowupForm(false);
     }
     current.current = account.context;
+    confirmedRole.current = account.role;
+    if (fixedRole && account.role !== fixedRole) setData(null);
     setUser(account);
     setSessionCheck('confirmed');
-    await refresh();
+    if (!fixedRole || account.role === fixedRole) await refresh();
   }
 
   useEffect(() => {
@@ -472,8 +479,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         <div className="space-y-2">
           <h3 className="text-base font-extrabold">نوع حساب خود را انتخاب کنید</h3>
           <div role="group" aria-label="نوع حساب" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <button type="button" aria-pressed={entryRole === 'family'} data-testid="care-entry-family" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'family' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { setEntryRole('family'); setNotice(''); }}><span>ورود بیمار و خانواده</span><span className="text-xs font-normal">پرونده فرزندان و کارت مراقبت</span></button>
-            <button type="button" aria-pressed={entryRole === 'pharmacist'} data-testid="care-entry-pharmacy" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'pharmacist' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { setEntryRole('pharmacist'); setNotice(''); }}><span>ورود داروخانه و داروساز</span><span className="text-xs font-normal">صندوق درخواست‌ها و صدور کارت</span></button>
+            <button type="button" aria-pressed={entryRole === 'family'} data-testid="care-entry-family" disabled={sessionCheck !== 'signed-out' || fixedRole === 'pharmacist'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'family' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { setEntryRole('family'); setNotice(''); }}><span>ورود بیمار و خانواده</span><span className="text-xs font-normal">پرونده فرزندان و کارت مراقبت</span></button>
+            <button type="button" aria-pressed={entryRole === 'pharmacist'} data-testid="care-entry-pharmacy" disabled={sessionCheck !== 'signed-out' || fixedRole === 'family'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'pharmacist' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { setEntryRole('pharmacist'); setNotice(''); }}><span>ورود داروخانه و داروساز</span><span className="text-xs font-normal">صندوق درخواست‌ها و صدور کارت</span></button>
           </div>
           <h4 className="text-sm font-bold">{entryRole === 'family' ? 'ورود یا فعال‌سازی حساب خانواده' : 'ورود یا فعال‌سازی حساب داروساز'}</h4>
           <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان؛ کد دعوت آزمایشی را از داروخانه دریافت کنید.' : 'فقط حساب داروساز دارای مجوز دعوت از اپراتور؛ انتخاب این مسیر به‌تنهایی دسترسی حرفه‌ای ایجاد نمی‌کند.'}</p>
@@ -485,7 +492,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <label className="block text-sm font-bold">{entryRole === 'family' ? 'کد دعوت داروخانه' : 'کد دعوت داروساز'}<input name="invitation" disabled={sessionCheck !== 'signed-out'} required autoComplete="off" className={inputStyle} /></label>
           <button disabled={sessionCheck !== 'signed-out'} className={button}>ثبت کلید عبور</button>
         </form>
-      </div> : <>
+      </div> : fixedRole && user.role !== fixedRole ? <div className={section} data-testid="care-entry-role-mismatch"><p role="status">حساب فعال با مسیر انتخاب‌شده متفاوت است. ابتدا از حساب مستقل خارج شوید.</p><button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button></div> : <>
         <div className="mano-sheet-section flex flex-wrap items-center justify-between gap-2">
           <p className="font-bold">{family ? 'حساب بیمار و خانواده' : 'پنل داروخانه و داروساز'} · {user.label}</p>
           <div className="no-print flex flex-wrap gap-2">

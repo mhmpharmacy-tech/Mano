@@ -314,6 +314,8 @@ fun ManoApp(
   pendingDeepLinkUri: String? = null,
   onConsumedDeepLinkUri: () -> Unit = {},
   forceShowOnboarding: Boolean = false,
+  openPharmacistOnLaunch: Boolean = false,
+  onConsumedPharmacistLaunch: () -> Unit = {},
 ) {
   val context = LocalContext.current
   val navGlyphs = rememberManoFeatureGlyphs()
@@ -618,6 +620,13 @@ fun ManoApp(
 
     navController.navigate(resolution.route) { launchSingleTop = true }
     resolution.fallbackNoticeFa?.let { notice -> viewModel.showToast(notice) }
+  }
+
+  LaunchedEffect(openPharmacistOnLaunch) {
+    if (openPharmacistOnLaunch) {
+      navController.navigate(PharmacistPortalRoute) { launchSingleTop = true }
+      onConsumedPharmacistLaunch()
+    }
   }
 
   LaunchedEffect(openTimelineOnLaunch) {
