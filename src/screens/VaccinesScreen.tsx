@@ -69,7 +69,7 @@ export const VaccinesScreen: React.FC = () => {
 
       {privateCareEnabled && (
         <aside className="mano-sheet-section mano-sheet-band-warm flex flex-wrap items-center justify-between gap-3 text-sm" data-testid="local-tracking-separation">
-          <p>این ابزار آموزشی از ثبت محلی استفاده می‌کند و به فرزند حساب آنلاین متصل نیست. در این مسیر فقط داده ساختگی وارد کنید.</p>
+          <p>این ابزار از ثبت محلی همین دستگاه استفاده می‌کند و به پرونده حساب آنلاین متصل نیست.</p>
           <button type="button" className="mano-btn-outline" onClick={() => navigate({ name: 'my-child' })}>
             ثبت خصوصی در پرونده فرزند انتخاب‌شده
           </button>

@@ -124,7 +124,7 @@ object VaccineNotificationHelper {
     val first = dueItems.first()
     val childPrefix = childAliasFa?.takeIf { it.isNotBlank() }?.let { "$it: " }.orEmpty()
     val title =
-      if (isPreview) "${childPrefix}پیش‌نمایش یادآور واکسن"
+      if (isPreview) "${childPrefix}نمونه یادآور واکسن"
       else "${childPrefix}یادآور واکسن ${first.definition.milestoneLabelFa}"
     val body =
       if (dueItems.size == 1) {

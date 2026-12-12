@@ -140,7 +140,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         accentTone="emerald"
         eyebrowFa="سرنگ دوز وزن/سن · کنترل برچسب"
         titleFa="نمایش آموزشی حجم داروی مایع کودک"
-        descriptionFa="نمایش حجم بر پایه اطلاعات واردشده؛ این پیش‌نمایش، توصیه مصرف یا جایگزین نسخه نیست."
+        descriptionFa="نمایش حجم بر پایه اطلاعات واردشده؛ این محاسبه صرفاً آموزشی است و توصیه مصرف یا جایگزین نسخه نیست."
         onBackHome={() => navigate({ name: 'home' })}
       />
 
