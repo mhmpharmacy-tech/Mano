@@ -1,6 +1,6 @@
-import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { writeFileSync,rmSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+const require=createRequire(new URL('../package.json',import.meta.url));
 
 const step=process.argv[2];
 if(!['prepare','finish'].includes(step)) throw Error('Unknown build step');
@@ -13,10 +13,9 @@ if(process.env.MANO_CARE_LIARA_REVIEW!=='true'){
     throw Error('Review build requires private care and excludes the legacy online account path');
   }
   if(step==='prepare'){
-    const result=spawnSync(process.platform==='win32'?'npm.cmd':'npm',
-      ['ci','--prefix','independent-backend','--omit=dev','--ignore-scripts','--no-audit','--no-fund'],
-      {cwd:fileURLToPath(new URL('../',import.meta.url)),stdio:'inherit'});
-    if(result.error||result.status!==0)throw Error('Care dependency installation failed');
+    // Liara preserves the root production node_modules, not necessarily a nested
+    // npm installation. Verify the root dependencies installed by npm ci.
+    for(const name of ['pg','@simplewebauthn/server'])require.resolve(name);
   } else {
     writeFileSync(marker,JSON.stringify({mode:'private-care-review',version:1}),{flag:'w'});
   }
