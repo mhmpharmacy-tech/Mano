@@ -211,3 +211,23 @@ test('shared Liara review keeps public health online and fails closed for unavai
     assert.equal(careHits,1);
   } finally {server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });
+
+test('care runtime dependencies are locked production dependencies of the root deployment', async () => {
+  const {createRequire}=await import('node:module');
+  const require=createRequire(new URL('../package.json',import.meta.url));
+  const root=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
+  const lock=JSON.parse(await readFile(new URL('../package-lock.json',import.meta.url),'utf8'));
+  const backend=JSON.parse(await readFile(new URL('../independent-backend/package.json',import.meta.url),'utf8'));
+  for(const [name,version] of Object.entries(backend.dependencies)){
+    assert.equal(root.dependencies[name],version);
+    assert.equal(lock.packages[''].dependencies[name],version);
+    assert.equal(lock.packages['node_modules/'+name].version,version);
+    assert.notEqual(lock.packages['node_modules/'+name].dev,true);
+    assert.ok(require.resolve(name).includes('node_modules'));
+  }
+  // This imports the real care entry, including pg and WebAuthn, without
+  // starting a listener, making a DB connection, or creating records.
+  const {readLiaraReviewConfig,prepareLiaraReview}=await import('../independent-backend/care/liara-host.mjs');
+  assert.equal(typeof prepareLiaraReview,'function');
+  assert.throws(()=>readLiaraReviewConfig({}),/Private review configuration required/);
+});
