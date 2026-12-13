@@ -377,10 +377,20 @@ try{
   await issueForm.waitFor({state:'visible'});
   assert.equal(await issueForm.count(),1);
   const attest=async form=>{for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested']) await form.locator('[name='+name+']').check();};
-  for(const name of ['medicine','strength','instructions','followUp'])await issueForm.locator('[name='+name+']').fill('نمونه '+name);
+  const fillCareInstructions=async(form,prefix)=>{
+    for(const name of ['medicine','strength','followUp'])await form.locator('[name='+name+']').fill(prefix+' '+name);
+    for(const [key,value] of Object.entries({form:'سوسپانسیون',route:'خوراکی',frequency:'روزی دو بار',food:'همراه غذا'}))await form.locator('[name=care_'+key+']').selectOption(value);
+    await form.locator('[name=care_dose]').fill('۲٫۵ میلی‌لیتر');
+    await form.locator('[name=care_duration]').fill('مدت آزمایشی');
+    await form.locator('[name=care_extra]').fill(prefix+' instructions');
+  };
+  await fillCareInstructions(issueForm,'نمونه');
   await issueForm.locator('[name=reviewMode]').selectOption('liquid');
   await issueForm.locator('[name=reviewSource]').fill('Synthetic fixture reference v1');
   for(const [name,value] of Object.entries({weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'25'})) await issueForm.locator('[name=review_'+name+']').fill(value);
+  await attest(issueForm);
+  await issueForm.locator('[name=care_flag_shake]').check();
+  for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested'])assert.equal(await issueForm.locator('[name='+name+']').isChecked(),false);
   await attest(issueForm);
   await issueForm.getByRole('button',{name:'صدور کارت مراقبت'}).click();
   await desk.getByText(/صدور کارت متوقف شد/).waitFor();
@@ -394,7 +404,7 @@ try{
   await desk.locator('[name=text]').waitFor();
   await f.goto(site.origin+'/?autostart=1#/');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
-  await cards.getByText('نمونه instructions',{exact:true}).waitFor();
+  await cards.getByText(/دستور اختصاصی: نمونه instructions/).waitFor();
   assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
   const history = cards.getByTestId('private-care-labs-followups');
   await history.getByTestId('private-lab-toggle-btn').click();
@@ -530,7 +540,7 @@ try{
   await desk.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
   await refresh(cards);
   await cards.getByText('بازبینی ایمنی آزمایشی',{exact:true}).waitFor();
-  await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
+  await cards.getByText(/دستور اختصاصی: نمونه instructions/).waitFor({state:'hidden'});
   await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});
   const stored=await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls');
   assert.deepEqual(stored.rows[0],{cards:1,recalls:1});
@@ -575,14 +585,14 @@ try{
   assert.equal(await callReplacement(f,previousId,{id:candidate,question:'duplicate',consent:'care-v1'}),409);
   await refresh(desk);
   const correction=desk.locator('article').filter({has:s.getByText('درخواست اصلاح آزمایشی',{exact:true})});
-  for(const name of ['medicine','strength','instructions','followUp'])await correction.locator('[name='+name+']').fill('اصلاح آزمایشی '+name);
+  await fillCareInstructions(correction,'اصلاح آزمایشی');
   await correction.locator('[name=reviewMode]').selectOption('other');
   await correction.locator('[name=reviewSource]').fill('Synthetic fixture reference v2');
   await attest(correction);
   await correction.getByRole('button',{name:'صدور کارت مراقبت'}).click();
-  await correction.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor();
-  await refresh(cards);await cards.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor();
-  await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
+  await correction.getByText(/دستور اختصاصی: اصلاح آزمایشی instructions/).waitFor();
+  await refresh(cards);await cards.getByText(/دستور اختصاصی: اصلاح آزمایشی instructions/).waitFor();
+  await cards.getByText(/دستور اختصاصی: نمونه instructions/).waitFor({state:'hidden'});
   await oldCard.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
   const counts=(await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls')).rows[0];
   assert.deepEqual(counts,{cards:2,recalls:1});
@@ -608,7 +618,7 @@ try{
   f.once('dialog',d=>d.accept());
   await issued.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();
   await issued.getByText('اعتبار دستور قبلی پس از لغو دسترسی قابل بررسی نیست.',{exact:true}).waitFor();
-  await issued.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor({state:'hidden'});
+  await issued.getByText(/دستور اختصاصی: اصلاح آزمایشی instructions/).waitFor({state:'hidden'});
   await f.reload();
   await issued.getByText('اعتبار دستور قبلی پس از لغو دسترسی قابل بررسی نیست.',{exact:true}).waitFor();
   const withdrawn=await f.evaluate(async()=>{
