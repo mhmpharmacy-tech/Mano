@@ -8,6 +8,33 @@ const options=read('src/data/catalog-review/care-card-photo-options.json').entri
 const excluded=new Set(read('src/data/clinical-rules/owner-catalog-scope-v71.json').excludedKeys);
 const conflicts=new Set(read('src/data/clinical-rules/catalog-storage-brand-review.json').identityConflicts.map(x=>x.key));
 const fields=['active','form','strength','pack','manufacturer'];
+const identityReview=read('src/data/catalog-review/care-identity-manufacturer-review.json');
+assert.equal(identityReview.schemaVersion,1);
+assert.equal(identityReview.scope,'reported_manufacturer_not_package_verification');
+assert.equal(new Set(identityReview.entries.map(e=>e.key)).size,identityReview.entries.length);
+for(const e of identityReview.entries){
+ const row=catalog.find(c=>c.key===e.key);
+ assert(row&&row.sourceStatus!=='conflict'&&!excluded.has(e.key)&&!conflicts.has(e.key));
+ assert(typeof e.manufacturer==='string'&&e.manufacturer.trim());
+ assert(['secondary_registry_report','manufacturer_product_page'].includes(e.sourceType));
+ const source=new URL(e.source);
+ assert.equal(source.protocol,'https:');
+ assert.equal(e.packageMatched,false);
+ assert.equal(e.labelVerified,false);
+ assert.equal(e.clinicalApproved,false);
+ if(e.identity){
+   assert.equal(e.sourceType,'manufacturer_product_page');
+   assert.equal(e.identity.manufacturer,e.manufacturer);
+   for(const k of fields)assert(typeof e.identity[k]==='string'&&e.identity[k].trim());
+ }
+ if(e.reportedAmounts){
+   assert(Array.isArray(e.reportedAmounts)&&e.reportedAmounts.every(v=>typeof v==='string'&&v.trim()));
+   assert(typeof e.amountBasis==='string'&&e.amountBasis.trim());
+ }
+ // A reported company is not evidence that the actual package photo matches.
+ assert(!options.some(o=>o.key===e.key));
+}
+
 const byKey=new Map(published.map(x=>[x.productKey,x]));
 const exact=new Set(options.map(x=>x.key));
 const rows=catalog.map(c=>{
