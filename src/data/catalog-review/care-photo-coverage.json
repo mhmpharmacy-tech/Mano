@@ -7,22 +7,22 @@
     "card-reference": 13,
     "visual-only": 265,
     "reconstruction": 4,
-    "missing-photo": 240,
-    "identity-conflict": 22,
+    "missing-photo": 239,
+    "identity-conflict": 23,
     "excluded": 12
   },
   "identityProgress": {
-    "inScope": 522,
-    "completeReported": 122,
-    "incompleteReported": 400,
+    "inScope": 521,
+    "completeReported": 123,
+    "incompleteReported": 398,
     "missingByField": {
       "active": 151,
       "form": 98,
       "strength": 259,
       "pack": 118,
-      "manufacturer": 385
+      "manufacturer": 383
     },
-    "reviewedSourceReports": 44
+    "reviewedSourceReports": 45
   },
   "rows": [
     {
@@ -2167,7 +2167,7 @@
       "key": "family:lactulose-exir",
       "name": "لاکتولوز اکسیر — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
       "group": "medicine",
-      "state": "missing-photo",
+      "state": "identity-conflict",
       "missingIdentity": [
         "manufacturer"
       ]
@@ -2200,9 +2200,7 @@
       "name": "لاکتولوز آسا دارو طوس — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:lactulose-alborz",
