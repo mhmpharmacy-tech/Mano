@@ -222,12 +222,7 @@ export const HomeScreen: React.FC = () => {
                   className="flex min-h-[50px] w-full min-w-0 flex-1 items-center gap-3 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-3.5 py-2 text-right text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/15 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] md:w-auto md:min-w-[260px]"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary-soft)]/85 p-1.5 dark:bg-white/15">
-                    <img
-                      src="/assets/images/mano-orbit-transparent.png"
-                      alt=""
-                      className="h-6 w-6 object-contain"
-                      referrerPolicy="no-referrer"
-                    />
+                    <ManoFeatureGlyph iconKey="Baby" className="h-6 w-6 text-[var(--mano-primary)]" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-xs font-bold text-[var(--mano-family-hero-ink)]">
