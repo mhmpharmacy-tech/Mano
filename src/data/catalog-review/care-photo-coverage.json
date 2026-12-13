@@ -13,16 +13,16 @@
   },
   "identityProgress": {
     "inScope": 522,
-    "completeReported": 114,
-    "incompleteReported": 408,
+    "completeReported": 122,
+    "incompleteReported": 400,
     "missingByField": {
       "active": 151,
       "form": 98,
       "strength": 259,
       "pack": 118,
-      "manufacturer": 393
+      "manufacturer": 385
     },
-    "reviewedSourceReports": 36
+    "reviewedSourceReports": 44
   },
   "rows": [
     {
@@ -2100,18 +2100,14 @@
       "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:ondansetron-daroupakhsh",
       "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:simethicone-amin",
@@ -2181,9 +2177,7 @@
       "name": "لاکتولوز شهردارو — شربت خوراکی 10 g/15 mL، 250 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:lactulose-yarateb",
@@ -2199,9 +2193,7 @@
       "name": "لاکتولوز رازک — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:lactulose-asa",
@@ -2217,18 +2209,14 @@
       "name": "لاکتولوز البرز دارو — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:lactulose-ramo",
       "name": "لاکتولوز رامو فارمین — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:famotidine-shayegan",
@@ -2260,9 +2248,7 @@
       "name": "متروماکس — مترونیدازول (بنزوات)، سوسپانسیون خوراکی 125 mg/5 mL، ۱۲۰ میلی‌لیتر",
       "group": "medicine",
       "state": "reconstruction",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/f78a9755de7a9fb1c939b0c4574dd925749fa15e43ca74f79e55a1bd7276d054.png",
       "kind": "reference_reconstruction",
       "sha256": "f78a9755de7a9fb1c939b0c4574dd925749fa15e43ca74f79e55a1bd7276d054"
@@ -2290,9 +2276,7 @@
       "name": "نیستاتین عماد — پودر تهیه سوسپانسیون خوراکی 100000 IU/mL، حجم نهایی ۱۲ میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:saline-ani-spray-065",
