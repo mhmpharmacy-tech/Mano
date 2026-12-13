@@ -138,4 +138,20 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
 $$;
 REVOKE ALL ON FUNCTION mano_care.record_notice_email_proof(),mano_care.notice_email_preference(),mano_care.set_notice_email_preference(boolean),mano_care.notice_case_status() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION mano_care.record_notice_email_proof(),mano_care.notice_email_preference(),mano_care.set_notice_email_preference(boolean),mano_care.notice_case_status() TO mano_care_app;
+-- Email address recovery/rotation must never revive an earlier verified binding
+-- or consent, even if an old address is subsequently restored.
+CREATE FUNCTION mano_care.invalidate_notice_binding() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+BEGIN
+ IF TG_OP='UPDATE' AND NEW.email_lookup=OLD.email_lookup AND NEW.email_cipher=OLD.email_cipher THEN
+   RETURN NEW;
+ END IF;
+ DELETE FROM mano_care.notice_email_consent WHERE account_id=OLD.account_id;
+ DELETE FROM mano_care.notice_verified_binding WHERE account_id=OLD.account_id;
+ IF TG_OP='DELETE' THEN RETURN OLD; END IF;
+ RETURN NEW;
+END $$;
+REVOKE ALL ON FUNCTION mano_care.invalidate_notice_binding() FROM PUBLIC,mano_care_app;
+CREATE TRIGGER notice_binding_invalidate BEFORE UPDATE OF email_lookup,email_cipher OR DELETE ON mano_care.family_email_bindings
+ FOR EACH ROW EXECUTE FUNCTION mano_care.invalidate_notice_binding();
 COMMIT;
