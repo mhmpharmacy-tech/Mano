@@ -59,7 +59,8 @@ export function createOwnerGateway({origin,internalOrigin,internalToken,salt,has
     const input=await body(req);
     if(!input||Object.keys(input).length!==2||typeof input.password!=='string'||!/^[0-9]{6}$/.test(input.otp??''))return json(res,401,{ok:false});
     const step=Math.floor(clock()/30000);
-    const accepted=[step-1,step,step+1].find(t=>t>lastStep&&same(totp(totpSecret,t),input.otp));
+    // Reject future codes: a code accepted before restart must never be valid after restart.
+    const accepted=[step-1,step].find(t=>t>lastStep&&same(totp(totpSecret,t),input.otp));
     const correct=await matchPassword(input.password,{salt,hash});
     if(!correct||accepted===undefined)return json(res,401,{ok:false});
     lastStep=accepted;attempts=0;windowAt=clock();
