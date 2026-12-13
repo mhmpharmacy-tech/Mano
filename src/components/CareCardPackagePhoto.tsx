@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import registry from '../data/catalog-review/care-card-photo-options.json';
+import { CareCardPhotoCoverage } from './CareCardPhotoCoverage.tsx';
 type PhotoBinding={key:string;sha256:string};
 export function CareCardPhotoSelect(){
   const [key,setKey]=useState('');
@@ -7,6 +8,7 @@ export function CareCardPhotoSelect(){
   const option=registry.entries.find(e=>e.key===key);
   return <fieldset className="space-y-2 rounded-xl border border-[var(--mano-hairline)] p-3" data-testid="care-card-photo-select">
     <legend className="font-bold">تصویر بسته دارو (اختیاری)</legend>
+    <CareCardPhotoCoverage/>
     <label className="block text-sm">انتخاب دقیق فرآورده<select className="mano-input mt-1" name="care_photoKey" value={key} onChange={e=>{setKey(e.target.value);setConfirmed(false);}}>
       <option value="">بدون عکس</option>{registry.entries.map(e=><option key={e.key} value={e.key}>{e.name}</option>)}
     </select></label>
