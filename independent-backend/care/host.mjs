@@ -13,7 +13,7 @@ import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { validateMultiMedicineDraft, prepareMultiMedicineCard } from './multi-medicine-draft.mjs';
 import { currentCareReminderCount } from './current-care-reminders.mjs';
 import { digest } from '../policy.mjs';
-import { validatePushSubscription, sealPushSubscription } from './push-subscription.mjs';
+import { validatePushSubscription, sealPushSubscription, validPushPublicKey } from './push-subscription.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 
@@ -159,6 +159,16 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, optio
       if(req.method==='GET' && req.path==='/workspace') {
         const data=await workspace(client,actor);
         if(actor.role==='pharmacist' && multiCardEnabled)data.multiCardIssuanceEnabled=true;
+        if(actor.role==='family'){
+          const {rows:[pushSchema]}=await client.query("SELECT to_regprocedure('mano_care.notice_push_device_status()') IS NOT NULL AS ready");
+          if(pushSchema.ready){
+            const {rows:[row]}=await client.query('SELECT mano_care.notice_push_device_status() AS registered');
+            if(row.registered||(pushRegistrationEnabled&&validPushPublicKey(options.pushPublicKey))){
+              data.pushDevice={registered:row.registered,registrationEnabled:pushRegistrationEnabled&&validPushPublicKey(options.pushPublicKey),deliveryEnabled:false,
+                ...(pushRegistrationEnabled&&validPushPublicKey(options.pushPublicKey)?{publicKey:options.pushPublicKey}:{})};
+            }
+          }
+        }
         const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.notice_email_preference()') IS NOT NULL AS ready");
         if(!schema.ready)return data;
         if(actor.role==='family'){
