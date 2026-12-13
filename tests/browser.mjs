@@ -70,13 +70,18 @@ async function openRoute(page, routeName, testId) {
 
 // Open the actual accessible disclosure, not a hidden control or forced click.
 async function openChildDisclosure(page, title) {
-  const summary = page.locator("details > summary").filter({ hasText: title });
+  const summary = page.locator("details > summary, button[aria-expanded][aria-controls]").filter({ hasText: title });
   await summary.waitFor({ state: "visible" });
   assert.equal(await summary.count(), 1, "Expected a single child-data disclosure");
-  if (!(await summary.evaluate(element => element.parentElement.open))) {
-    await summary.click();
+  const isOpen = () => summary.evaluate(element => element.tagName === "SUMMARY" ? element.parentElement.open : element.getAttribute("aria-expanded") === "true");
+  if (!(await isOpen())) await summary.click();
+  assert.equal(await isOpen(), true);
+  if (await summary.getAttribute("aria-controls")) {
+    assert.equal(await summary.evaluate(element => {
+      const content = document.getElementById(element.getAttribute("aria-controls"));
+      return !!content && !content.inert && content.getAttribute("aria-hidden") === "false";
+    }), true, "Expanded disclosure content must be accessible");
   }
-  assert.equal(await summary.evaluate(element => element.parentElement.open), true);
 }
 
 async function savedSnapshot(page) {
