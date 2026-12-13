@@ -5,7 +5,7 @@ export function CurrentCareReminders({context,check,onOpen}:{context:string;chec
   const [count,setCount]=useState<number|null>(null);
   const [unavailable,setUnavailable]=useState(false);
   const latest=useRef(check);
-  latest.current=check;
+  useEffect(()=>{latest.current=check;},[check]);
   useEffect(()=>{
     if(!enabled)return;
     let active=true;
