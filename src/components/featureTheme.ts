@@ -110,7 +110,6 @@ const FEATURE_FAMILY_MAP: Record<FeatureId, HarmonicFamilyKey> = {
   devices: 'lagoon',
   topics: 'iris',
   'ask-pharmacist': 'iris',
-  'pharmacist-portal': 'iris',
   'care-cards': 'honey',
   labs: 'lagoon',
   'my-child': 'iris',

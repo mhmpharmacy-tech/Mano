@@ -19,8 +19,6 @@ pluginManagement {
                 includeVersion("org.jetbrains.intellij.deps", "trove4j", "1.0.20200330")
                 includeVersion("org.jetbrains", "annotations", "13.0")
                 includeVersion("org.jetbrains", "annotations", "23.0.0")
-                includeVersion("com.google.code.gson", "gson", "2.11.0")
-                includeVersion("com.google.code.gson", "gson-parent", "2.11.0")
             }
         }
         mavenCentral()

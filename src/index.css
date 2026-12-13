@@ -863,3 +863,27 @@ details[open] > *:not(summary) {
   }
 }
 
+
+/* Let narrow toolbox rows reflow when text grows, preserving every label. */
+.mano-toolbox-cabinet { container-type: inline-size; }
+@container (max-width: 14rem) {
+  .mano-toolbox-trigger {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .mano-toolbox-trigger > div:first-child {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .mano-toolbox-trigger > div:first-child > span { width: 44px; height: 44px; }
+  .mano-toolbox-trigger > div:last-child {
+    align-self: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mano-toolbox-trigger > div:last-child > span { padding: 4px 8px; }
+  .mano-toolbox-trigger > div:last-child > span:last-child { width: 32px; height: 32px; padding: 0; }
+}

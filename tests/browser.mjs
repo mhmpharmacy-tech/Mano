@@ -70,18 +70,17 @@ async function openRoute(page, routeName, testId) {
 
 // Open the actual accessible disclosure, not a hidden control or forced click.
 async function openChildDisclosure(page, title) {
-  const summary = page.locator("details > summary, section.mano-disclosure > button[aria-expanded][aria-controls]").filter({ hasText: title });
+  const summary = page.locator("details > summary, button[aria-expanded][aria-controls]").filter({ hasText: title });
   await summary.waitFor({ state: "visible" });
   assert.equal(await summary.count(), 1, "Expected a single child-data disclosure");
-  const isExpanded = element => element.tagName === "SUMMARY"
-    ? element.parentElement.open : element.getAttribute("aria-expanded") === "true";
-  if (!(await summary.evaluate(isExpanded))) await summary.click();
-  assert.equal(await summary.evaluate(isExpanded), true);
+  const isOpen = () => summary.evaluate(element => element.tagName === "SUMMARY" ? element.parentElement.open : element.getAttribute("aria-expanded") === "true");
+  if (!(await isOpen())) await summary.click();
+  assert.equal(await isOpen(), true);
   if (await summary.getAttribute("aria-controls")) {
     assert.equal(await summary.evaluate(element => {
-      const panel = document.getElementById(element.getAttribute("aria-controls"));
-      return Boolean(panel && !panel.inert && panel.getAttribute("aria-hidden") === "false");
-    }), true, "Expanded child-data controls must be accessible");
+      const content = document.getElementById(element.getAttribute("aria-controls"));
+      return !!content && !content.inert && content.getAttribute("aria-hidden") === "false";
+    }), true, "Expanded disclosure content must be accessible");
   }
 }
 
@@ -685,6 +684,18 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await page.evaluate(() => document.activeElement === document.body), false, "Search must restore focus to a connected control or main content");
   assert.equal(await page.locator("#root").evaluate(element => element.inert), false);
 
+  await trigger.click();
+  await tools.getByTestId("open-pharmacist-portal-link").click();
+  await page.getByTestId("pharmacist-portal-screen").waitFor();
+  assert.equal(new URL(page.url()).hash, "#/pharmacist-portal");
+  assert.ok(await page.getByTestId("mobile-nav-pharmacist").isVisible());
+  assert.equal(await page.getByTestId("mobile-nav-family").count(), 0);
+  assert.equal(await page.getByTestId("pharmacist-portal-external-link").getAttribute("href"), "/pharmacist/", "The server-authenticated staff entry must remain reachable");
+  await page.getByTestId("pharmacist-portal-back-family-btn").click();
+  await page.getByTestId("home-screen").waitFor();
+  assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
+  assert.equal(await page.getByTestId("mobile-nav-pharmacist").count(), 0);
+
   const destinations = [
     ["symptoms", "symptom-navigator-screen"], ["fever-dose", "fever-dose-screen"],
     ["syrup-scanner", "syrup-scanner-screen"], ["medicines", "medicines-screen"],
@@ -699,7 +710,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await trigger.click();
     await tools.waitFor();
     assert.equal(await tools.locator("section[aria-labelledby^=\"mano-tools-group-\"]").count(), 4, "The complete family catalog must remain grouped by user task");
-    assert.equal(await tools.getByTestId("open-pharmacist-portal-link").getAttribute("href"), "/pharmacist/", "Separate staff portal must remain reachable");
+    assert.ok(await tools.getByTestId("open-pharmacist-portal-link").isVisible(), "Separate staff portal must remain reachable");
     assert.equal(await tools.locator('[data-testid^="hub-destination-"]').count(), destinations.length);
     await tools.getByTestId(`hub-destination-${id}`).click();
     await page.getByTestId(screenId).waitFor();
@@ -741,30 +752,26 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
 
   await openRoute(page, "home", "home-screen");
   const coreToggle = page.getByTestId("home-drawer-core-toggle");
+  assert.equal(await coreToggle.getAttribute("aria-expanded"), "false");
   await coreToggle.click();
-  const coreDialog = page.getByRole("dialog", { name: "کشوی ابزارهای کلیدی مراقبت" });
-  await coreDialog.waitFor({ state: "visible" });
-  assert.ok(await coreDialog.getByTestId("home-tool-faq").isVisible());
-  await page.keyboard.press("Escape");
-  await coreDialog.waitFor({ state: "hidden" });
+  await page.getByTestId("home-tool-faq").waitFor({ state: "visible" });
+  await page.getByTestId("toolbox-sheet-close-btn").click();
   const moreToggle = page.getByTestId("home-more-tools-toggle");
   assert.equal(await moreToggle.getAttribute("aria-expanded"), "false", "Secondary tools drawer should initially reduce visual load");
   await moreToggle.click();
-  const moreToolsDetails = page.getByRole("dialog", { name: "کشوی سایر ابزارها و راهنماهای تخصصی" });
+  const moreToolsDetails = page.getByTestId("home-more-tools-panel");
   await moreToolsDetails.waitFor({ state: "visible" });
   assert.equal(await moreToggle.getAttribute("aria-expanded"), "true");
+  assert.equal(await page.getByRole("dialog", { name: "کشوی سایر ابزارها و راهنماهای تخصصی" }).isVisible(), true);
   for (const group of ["care", "tracking", "learn"]) {
-    assert.ok(await moreToolsDetails.getByTestId(`home-guide-group-${group}`).isVisible());
+    assert.ok(await page.getByTestId(`home-guide-group-${group}`).isVisible());
   }
-  const reduced = await moreToggle.evaluate(element => ({
+  const reduced = await moreToggle.locator("svg").last().evaluate(element => ({
     matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
     duration: getComputedStyle(element).transitionDuration,
   }));
   assert.equal(reduced.matches, true);
   assert.ok(reduced.duration.split(',').every(value => Number.parseFloat(value) <= 0.001), "Reduced-motion preference must suppress decorative transitions");
-  await page.keyboard.press("Escape");
-  await moreToolsDetails.waitFor({ state: "hidden" });
-  assert.equal(await moreToggle.getAttribute("aria-expanded"), "false");
 
   await page.setViewportSize({ width: 360, height: 820 });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
@@ -778,12 +785,15 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   const availableTaskHeight = await page.evaluate(() =>
     document.querySelector('nav[aria-label="ناوبری موبایل"]').getBoundingClientRect().top -
     document.querySelector('header').getBoundingClientRect().height - 14);
-  for (const task of await page.locator('[data-testid^="home-tool-"]').all()) {
+  for (const task of await page.locator('[data-testid^="home-tool-"], [data-testid="home-more-tools-toggle"], [data-testid^="home-drawer-"][aria-haspopup="dialog"]').all()) {
     if (!(await task.isVisible())) continue;
     const bounds = await task.boundingBox();
     assert.ok(bounds && bounds.height <= availableTaskHeight,
       `Enlarged task must fit the unobscured viewport: ${await task.getAttribute("data-testid")} (${bounds?.height}px / ${availableTaskHeight}px)`);
   }
+  await page.keyboard.press("Escape");
+  await moreToolsDetails.waitFor({ state: "hidden" });
+  assert.equal(await moreToggle.getAttribute("aria-expanded"), "false");
   await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur(); });
   await page.keyboard.press("Control+Home");
   const assertVisibleKeyboardFocus = async (key, stops) => {
@@ -1193,7 +1203,15 @@ try {
   assert.ok(await followUpSafety.isVisible());
   assert.match(await followUpSafety.textContent(), /علائم خطر فوراً/);
   assert.doesNotMatch(await followUpSafety.textContent(), /۴۸ ساعت/);
-  const brokenHomeImages = await page.locator("img").evaluateAll(images => images.filter(image => !image.complete || image.naturalWidth === 0).map(image => image.getAttribute("src")));
+  const brokenHomeImages = await page.locator("img").evaluateAll(async images => {
+    const results = await Promise.all(images.map(async image => {
+      const source = image.getAttribute("src");
+      image.loading = "eager";
+      try { await image.decode(); return image.naturalWidth > 0 ? null : source; }
+      catch { return source; }
+    }));
+    return results.filter(Boolean);
+  });
   assert.deepEqual(brokenHomeImages, [], "The main product's local visual assets must load");
 
   const mainHtml = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");

@@ -108,7 +108,10 @@ test('editorial finish preserves original brand assets and clinical actions', ()
   assert.ok(minimumHeight && Number(minimumHeight[1]) >= 62, 'Preserve at least the previous 62px touch target');
   assert.match(home, /home-cta-symptoms/);
   assert.match(home, /home-cta-fever-dose/);
-  assert.doesNotMatch(home, /home-child-profile-btn/);
+  assert.match(home, /home-child-profile-btn/);
+  assert.match(home, /home-child-age/);
+  assert.match(home, /home-vaccine-next-summary/);
+  assert.match(home, /home-follow-up-safety/);
   assert.doesNotMatch(home, /OrbitCareSidebarCard/);
   assert.match(home, /open-offline-emergency-btn/);
   assert.equal((home.match(/mano-orbit-transparent\.png/g) || []).length, 2);

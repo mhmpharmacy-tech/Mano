@@ -1,6 +1,6 @@
 import type { AppRoute } from './routes.ts';
 
-export type FeatureId = Exclude<AppRoute['name'], 'home' | 'medicine-detail' | 'topic-detail'>;
+export type FeatureId = Exclude<AppRoute['name'], 'home' | 'medicine-detail' | 'topic-detail' | 'pharmacist-portal'>;
 export type FeatureGroupId = 'care' | 'tracking' | 'learn' | 'profile';
 export type FeatureIconKey =
   | 'Stethoscope' | 'Calculator' | 'ScanLine' | 'Scale' | 'Syringe'
@@ -139,14 +139,6 @@ export const FEATURES: FeatureCatalog = {
     route: { name: 'ask-pharmacist' },
     iconKey: 'NotebookPen',
     group: 'learn',
-    availability: 'local-draft',
-  },
-  'pharmacist-portal': {
-    labelFa: 'میز کار داروساز',
-    descriptionFa: 'ورود به فضای کاری داروساز با کنترل دسترسی موجود',
-    route: { name: 'pharmacist-portal' },
-    iconKey: 'NotebookPen',
-    group: 'profile',
     availability: 'local-draft',
   },
   'care-cards': {

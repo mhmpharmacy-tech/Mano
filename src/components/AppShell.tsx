@@ -278,7 +278,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           )}
 
           {/* Compact End Actions: Role Switcher + Search + Day/Night + Hub */}
-          <div className="flex min-w-0 max-w-full flex-wrap items-center justify-start gap-1.5">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center justify-start gap-[6px]">
             {isPharmacistWorkspace ? (
               <button
                 type="button"
@@ -326,7 +326,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 aria-haspopup="dialog"
                 aria-expanded={Boolean(hubVisible)}
                 aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-                className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
+                className="inline-flex min-h-[44px] min-w-[44px] max-w-full shrink-0 items-center gap-[6px] rounded-full bg-[var(--mano-primary)] px-[12px] text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
               >
                 <ManoFeatureGlyph iconKey="GridView" className="h-[17px] w-[17px] shrink-0" />
                 <span className="sr-only sm:not-sr-only">ابزارها</span>
@@ -648,7 +648,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <h3 id="mano-pharmacist-portal-heading" className="mb-2 text-xs font-bold text-[var(--mano-plum)]">
                   ورود جداگانه کادر داروخانه
                 </h3>
-                <a href="/pharmacist/"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHubOpen(false);
+                    enterPharmacistWorkspace();
+                  }}
                   data-testid="open-pharmacist-portal-link"
                   className="flex w-full items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/80 p-3.5 text-right transition-colors hover:border-[var(--mano-plum)]"
                 >
@@ -666,7 +671,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                     </div>
                   </div>
                   <ExternalLink className="h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
-                </a>
+                </button>
               </section>
             </div>
         </AccessibleDialog>
