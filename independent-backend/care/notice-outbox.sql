@@ -87,19 +87,19 @@ CREATE TRIGGER notice_consent_cancel AFTER UPDATE OR DELETE ON mano_care.notice_
 -- Binding proof is created only after the server successfully consumes an email OTP.
 CREATE TABLE mano_care.notice_verified_binding (
  account_id uuid PRIMARY KEY REFERENCES mano_care.family_email_bindings(account_id),
- binding_lookup text NOT NULL CHECK(binding_lookup ~ '^[a-f0-9]{64}),
+ binding_lookup text NOT NULL CHECK(binding_lookup ~ '^[a-f0-9]{64}$'),
  verified_at timestamptz NOT NULL DEFAULT now()
 );
 REVOKE ALL ON mano_care.notice_verified_binding FROM PUBLIC,mano_care_app;
 CREATE FUNCTION mano_care.record_notice_email_proof() RETURNS void
-LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $
+LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $$
  INSERT INTO mano_care.notice_verified_binding(account_id,binding_lookup)
  SELECT a.id,b.email_lookup FROM mano_care.actor() a
  JOIN mano_care.family_email_bindings b ON b.account_id=a.id WHERE a.role='family'
  ON CONFLICT(account_id) DO UPDATE SET binding_lookup=excluded.binding_lookup,verified_at=now()
-$;
+$$;
 CREATE FUNCTION mano_care.notice_email_preference() RETURNS jsonb
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
  SELECT jsonb_build_object('verified',EXISTS(
    SELECT 1 FROM mano_care.family_email_bindings b JOIN mano_care.notice_verified_binding v
    ON v.account_id=b.account_id AND v.binding_lookup=b.email_lookup WHERE b.account_id=a.id),
@@ -108,9 +108,9 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $
    ON v.account_id=b.account_id AND v.binding_lookup=b.email_lookup JOIN mano_care.notice_email_consent p
    ON p.account_id=b.account_id AND p.binding_lookup=b.email_lookup AND p.revoked_at IS NULL WHERE b.account_id=a.id))
  FROM mano_care.actor() a WHERE a.role='family'
-$;
+$$;
 CREATE FUNCTION mano_care.set_notice_email_preference(enabled boolean) RETURNS jsonb
-LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE family uuid; lookup text;
 BEGIN
  SELECT id INTO family FROM mano_care.actor() WHERE role='family';
@@ -127,15 +127,15 @@ BEGIN
    UPDATE mano_care.notice_email_consent SET revoked_at=now() WHERE account_id=family AND revoked_at IS NULL;
  END IF;
  RETURN mano_care.notice_email_preference();
-END $;
+END $$;
 CREATE FUNCTION mano_care.notice_case_status() RETURNS TABLE(case_id uuid,kind text,state text,created_at timestamptz)
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
  SELECT q.case_id,q.kind,q.state,q.created_at
  FROM mano_care.notice_outbox q JOIN mano_care.cases c ON c.id=q.case_id
  JOIN mano_care.actor() a ON a.role='pharmacist' AND a.pharmacy_id=c.pharmacy_id
  WHERE c.withdrawn_at IS NULL AND q.family_id=c.family_id
  ORDER BY q.created_at DESC,q.id DESC LIMIT 120
-$;
+$$;
 REVOKE ALL ON FUNCTION mano_care.record_notice_email_proof(),mano_care.notice_email_preference(),mano_care.set_notice_email_preference(boolean),mano_care.notice_case_status() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION mano_care.record_notice_email_proof(),mano_care.notice_email_preference(),mano_care.set_notice_email_preference(boolean),mano_care.notice_case_status() TO mano_care_app;
 COMMIT;
