@@ -386,6 +386,7 @@ fun ManoCareHomeScreen(
           onCheckSymptoms = onCheckSymptoms,
           onFeverCalculator = onFeverCalculator,
           onAskPharmacist = onAskPharmacist,
+          onOpenEmergencyGuide = { showEmergencyDialog = true },
         )
       }
 
@@ -669,6 +670,7 @@ private fun BespokeIllustratedHeroBanner(
   onCheckSymptoms: () -> Unit,
   onFeverCalculator: () -> Unit,
   onAskPharmacist: () -> Unit,
+  onOpenEmergencyGuide: () -> Unit,
 ) {
   val colors = ManoTheme.colors
   val primaryText = if (isDark) colors.heroOnDark else colors.ink
@@ -737,6 +739,9 @@ private fun BespokeIllustratedHeroBanner(
                 text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = secondaryText,
+              )
+              HeroEmergencyQuickButton(
+                onClick = onOpenEmergencyGuide,
               )
               Row(
                 modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
@@ -855,6 +860,10 @@ private fun BespokeIllustratedHeroBanner(
               color = secondaryText,
             )
 
+            HeroEmergencyQuickButton(
+              onClick = onOpenEmergencyGuide,
+            )
+
             Row(
               modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
               horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -886,6 +895,61 @@ private fun BespokeIllustratedHeroBanner(
       }
     }
     HorizontalDivider(thickness = 0.75.dp, color = colors.border.copy(alpha = if (isDark) 0.45f else 0.65f))
+  }
+}
+
+@Composable
+private fun HeroEmergencyQuickButton(
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val colors = ManoTheme.colors
+  val interactionSource = remember { MutableInteractionSource() }
+  val isPressed by interactionSource.collectIsPressedAsState()
+  val scale by animateFloatAsState(
+    targetValue = if (isPressed) 0.97f else 1f,
+    animationSpec = ManoMotion.TactilePressSpring,
+    label = "hero_emergency_btn_scale",
+  )
+  Surface(
+    onClick = onClick,
+    interactionSource = interactionSource,
+    shape = RoundedCornerShape(999.dp),
+    color = colors.coral.container,
+    border = BorderStroke(1.dp, colors.coral.border),
+    modifier =
+      modifier
+        .graphicsLayer {
+          scaleX = scale
+          scaleY = scale
+        }
+        .minimumInteractiveComponentSize()
+        .testTag("hero_quick_emergency_btn"),
+  ) {
+    Row(
+      modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+      Icon(
+        imageVector = Icons.Rounded.HealthAndSafety,
+        contentDescription = "راهنمای فوری اورژانس",
+        tint = colors.coral.accent,
+        modifier = Modifier.size(16.dp),
+      )
+      Text(
+        text = "دسترسی سریع راهنمای اورژانس (۱۱۵)",
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = FontWeight.ExtraBold,
+        color = colors.coral.accentInk,
+      )
+      Icon(
+        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+        contentDescription = null,
+        tint = colors.coral.accent,
+        modifier = Modifier.size(16.dp),
+      )
+    }
   }
 }
 

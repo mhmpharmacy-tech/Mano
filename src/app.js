@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var SVG_NS = "http://www.w3.org/2000/svg";
-  var routes = ["home","profile","symptoms","pharmacist","care","growth","vaccines","medicines","treatment","supplements","alerts","search","tools","addDrug"];
+  var routes = ["home","profile","symptoms","pharmacist","care","growth","vaccines","medicines","treatment","supplements","alerts","search","tools","addDrug","emergency"];
   var state = { route:"home", profile:null, measurements:[], vaccines:[], treatment:[], question:"", symptom:null, symptomInput:{topic:"",age:"",temp:"",danger:[]}, lastMessage:"", suppGroup:"supplements", pharmacistCategory:"دارو و فرآورده", sheetProductId:null };
   var shell = document.querySelector(".shell");
   var home = document.querySelector(".main");
@@ -671,6 +671,28 @@
     ]);
   }
 
+  function renderEmergency() {
+    var flags = [
+      "تنگی نفس شدید، کبودی لب‌ها یا ناتوانی در صحبت و گریه‌کردن",
+      "تب ۳۸ درجه یا بالاتر در نوزاد زیر ۳ ماه",
+      "تشنج، بی‌حالی شدید، گیجی یا بیدار نشدن کودک",
+      "بلعیدن دارو، مواد شوینده یا مشکوک به مسمومیت دارویی",
+      "خونریزی کنترل‌نشده یا ضربه شدید به سر همراه با استفراغ"
+    ];
+    return frag([
+      headingEl("راهنمای فوری اورژانس کودک", "در صورت مشاهده هر یک از علائم زیر بدون معطلی با اورژانس ۱۱۵ تماس بگیرید"),
+      noteEl("اورژانس پیش‌بیمارستانی ایران: ۱۱۵ · مرکز اطلاع‌رسانی داروها و سموم: ۱۹۰", "danger"),
+      cardEl([
+        el("h2", { text:"علائم خطر نیازمند مراجعه فوری" }),
+        el("ul", { className:"guide-list" }, flags.map(function (item) {
+          return el("li", { text:item });
+        }))
+      ]),
+      el("a", { className:"solid-cta", text:"تماس فوری با اورژانس ۱۱۵", attrs:{ href:"tel:115" } }),
+      routeBtn("بررسی علائم کودک", "symptoms", true)
+    ]);
+  }
+
   function renderScreen(key) {
     switch (key) {
       case "profile": return renderProfile();
@@ -683,6 +705,7 @@
       case "supplements": return renderSupplements();
       case "search": return renderSearch();
       case "alerts": return renderAlerts();
+      case "emergency": return renderEmergency();
       default: return renderTools();
     }
   }
@@ -701,7 +724,7 @@
   }
 
   function updateBottom(key) {
-    var map = { home:"home",profile:"profile",growth:"growth",pharmacist:"pharmacist",care:"care",treatment:"care",addDrug:"care",vaccines:"care",symptoms:"home",medicines:"pharmacist",supplements:"care",tools:"home",alerts:"home",search:"home" };
+    var map = { home:"home",profile:"profile",growth:"growth",pharmacist:"pharmacist",care:"care",treatment:"care",addDrug:"care",vaccines:"care",symptoms:"home",medicines:"pharmacist",supplements:"care",tools:"home",alerts:"home",search:"home",emergency:"home" };
     Array.prototype.forEach.call(nav.querySelectorAll("button"), function (tab) {
       var attr = tab.getAttribute("onclick") || "";
       var selected = attr.indexOf("'" + (map[key] || "home") + "'") >= 0;
