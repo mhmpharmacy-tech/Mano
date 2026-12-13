@@ -141,6 +141,14 @@ export const FEATURES: FeatureCatalog = {
     group: 'learn',
     availability: 'local-draft',
   },
+  'pharmacist-portal': {
+    labelFa: 'میز کار داروساز',
+    descriptionFa: 'ورود به فضای کاری داروساز با کنترل دسترسی موجود',
+    route: { name: 'pharmacist-portal' },
+    iconKey: 'NotebookPen',
+    group: 'profile',
+    availability: 'local-draft',
+  },
   'care-cards': {
     labelFa: 'کارت‌های مراقبت',
     descriptionFa: 'ساخت و ذخیره خلاصه قابل چاپ از ثبت‌های این دستگاه',
