@@ -700,20 +700,31 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await assessment.count(), 0);
 
   await openRoute(page, "home", "home-screen");
-  assert.ok(await page.getByTestId("home-tool-faq").isVisible());
-  const moreToolsDetails = page.getByTestId("home-more-tools-disclosure");
-  assert.equal(await moreToolsDetails.getAttribute("open"), null, "Secondary tools drawer should initially reduce visual load");
-  await page.getByTestId("home-more-tools-toggle").click();
-  assert.equal(await moreToolsDetails.evaluate(element => element.open), true);
+  const coreToggle = page.getByTestId("home-drawer-core-toggle");
+  await coreToggle.click();
+  const coreDialog = page.getByRole("dialog", { name: "کشوی ابزارهای کلیدی مراقبت" });
+  await coreDialog.waitFor({ state: "visible" });
+  assert.ok(await coreDialog.getByTestId("home-tool-faq").isVisible());
+  await page.keyboard.press("Escape");
+  await coreDialog.waitFor({ state: "hidden" });
+  const moreToggle = page.getByTestId("home-more-tools-toggle");
+  assert.equal(await moreToggle.getAttribute("aria-expanded"), "false", "Secondary tools drawer should initially reduce visual load");
+  await moreToggle.click();
+  const moreToolsDetails = page.getByRole("dialog", { name: "کشوی سایر ابزارها و راهنماهای تخصصی" });
+  await moreToolsDetails.waitFor({ state: "visible" });
+  assert.equal(await moreToggle.getAttribute("aria-expanded"), "true");
   for (const group of ["care", "tracking", "learn"]) {
-    assert.ok(await page.getByTestId(`home-guide-group-${group}`).isVisible());
+    assert.ok(await moreToolsDetails.getByTestId(`home-guide-group-${group}`).isVisible());
   }
-  const reduced = await moreToolsDetails.locator("summary svg").evaluate(element => ({
+  const reduced = await moreToggle.evaluate(element => ({
     matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
     duration: getComputedStyle(element).transitionDuration,
   }));
   assert.equal(reduced.matches, true);
   assert.ok(reduced.duration.split(',').every(value => Number.parseFloat(value) <= 0.001), "Reduced-motion preference must suppress decorative transitions");
+  await page.keyboard.press("Escape");
+  await moreToolsDetails.waitFor({ state: "hidden" });
+  assert.equal(await moreToggle.getAttribute("aria-expanded"), "false");
 
   await page.setViewportSize({ width: 360, height: 820 });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });

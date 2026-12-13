@@ -647,12 +647,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <h3 id="mano-pharmacist-portal-heading" className="mb-2 text-xs font-bold text-[var(--mano-plum)]">
                   ورود جداگانه کادر داروخانه
                 </h3>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setHubOpen(false);
-                    enterPharmacistWorkspace();
-                  }}
+                <a href="/pharmacist/"
                   data-testid="open-pharmacist-portal-link"
                   className="flex w-full items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/80 p-3.5 text-right transition-colors hover:border-[var(--mano-plum)]"
                 >
@@ -670,7 +665,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                     </div>
                   </div>
                   <ExternalLink className="h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
-                </button>
+                </a>
               </section>
             </div>
         </AccessibleDialog>
