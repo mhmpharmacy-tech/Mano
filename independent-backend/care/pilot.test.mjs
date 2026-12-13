@@ -898,5 +898,46 @@ try{
   await fresh.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
   console.log('PASS: verified account recovery, old key and session rejected, preserved recall history, explicit child selection and family isolation');
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
+  // Explicitly enabled HTTP issuance on a separate loopback-only synthetic host.
+  const multiFamily=await operate(admin,'family',{label:'Synthetic multi-card family'});
+  const multiPharmacy=await operate(admin,'pharmacy',{name:'Synthetic multi-card pharmacy'});
+  const multiStaff=await operate(admin,'pharmacist',{label:'Synthetic multi-card staff',pharmacyId:multiPharmacy.id,verificationRef:'TEST-ONLY'});
+  const child=(await admin.query("INSERT INTO mano_care.children(id,family_id,alias,age_months) VALUES(gen_random_uuid(),$1,'Synthetic multi-card child',12) RETURNING id",[multiFamily.accountId])).rows[0].id;
+  const multiCase=(await admin.query("INSERT INTO mano_care.cases(id,child_id,family_id,pharmacy_id,question,consent_version) VALUES(gen_random_uuid(),$1,$2,$3,'Synthetic multi-card request','care-v1') RETURNING id",[child,multiFamily.accountId,multiPharmacy.id])).rows[0].id;
+  const mint=async accountId=>{
+    const token=randomBytes(32).toString('base64url');
+    await admin.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES($1,$2)',[createHash('sha256').update(token).digest('hex'),accountId]);
+    return token;
+  };
+  const enabledStaff=await mint(multiStaff.accountId),enabledFamily=await mint(multiFamily.accountId);
+  const enabledSite=new URL('https://localhost');
+  const enabledServer=http.createServer(careApp(pool,enabledSite,new URL('../../dist',import.meta.url).pathname,null,null,{multiCardIssuanceEnabled:true}));
+  enabledServer.listen(0,'127.0.0.1');await once(enabledServer,'listening');
+  try{
+    const call=(token,path,context,body)=>new Promise((resolve,reject)=>{
+      const headers={host:enabledSite.host,origin:enabledSite.origin,'x-mano-care':'1',cookie:'__Host-mano-care='+token,...(context?{'x-mano-context':context}:{})};
+      if(body!==undefined)headers['content-type']='application/json';
+      const req=http.request({hostname:'127.0.0.1',port:enabledServer.address().port,path:'/api/care/'+path,method:body===undefined?'GET':'POST',headers,agent:false,timeout:5000},res=>{
+        let raw='';res.setEncoding('utf8');res.on('data',v=>raw+=v);res.on('end',()=>{try{resolve({status:res.statusCode,data:JSON.parse(raw)});}catch(error){reject(error);}});
+      });
+      req.on('error',reject);req.on('timeout',()=>req.destroy(Error('Synthetic request timed out')));
+      req.end(body===undefined?undefined:JSON.stringify(body));
+    });
+    const sa=(await call(enabledStaff,'session')).data,fa=(await call(enabledFamily,'session')).data;
+    assert.equal(sa.role,'pharmacist');assert.equal(fa.role,'family');
+    assert.equal((await call(enabledStaff,'workspace',sa.context)).data.multiCardIssuanceEnabled,true);
+    assert.equal((await call(enabledFamily,'workspace',fa.context)).data.multiCardIssuanceEnabled,undefined);
+    assert.equal((await call(enabledFamily,'cases/'+multiCase+'/multi-card',fa.context,draftPayload)).status,403);
+    const draftCheck=await call(enabledStaff,'cases/'+multiCase+'/multi-medicine-draft',sa.context,draftPayload);
+    assert.equal(draftCheck.data.issuable,true);
+    for(let i=0;i<2;i++)assert.equal((await call(enabledStaff,'cases/'+multiCase+'/multi-card',sa.context,draftPayload)).status,200);
+    const issued=(await call(enabledFamily,'workspace',fa.context)).data.cases.find(c=>c.id===multiCase).card;
+    assert.deepEqual(issued.items.map(i=>i.medicine),['Synthetic A','Synthetic B']);
+    assert.match(issued.instructions,/Synthetic second directions/);
+    assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards WHERE case_id=$1',[multiCase])).rows[0].n,1);
+    assert.equal((await call(enabledStaff,'cases/'+multiCase+'/recall',sa.context,{confirmed:true,reason:'Synthetic safety recall'})).status,200);
+    assert.equal((await call(enabledFamily,'workspace',fa.context)).data.cases.find(c=>c.id===multiCase).card,null);
+  }finally{await new Promise(resolve=>enabledServer.close(resolve));}
+  console.log('PASS: explicitly enabled multi-card HTTP issuance, family denial, idempotency, full legacy display and recall');
   await testClinicalGovernance(admin,pool);
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
