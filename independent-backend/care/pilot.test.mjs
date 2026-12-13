@@ -32,6 +32,37 @@ try{
     assert.equal(notice.attachments[0].contentType,'image/png');
   }
   assert.throws(()=>buildBrandedCareNotice('unknown'));
+  const {createCareNoticeMailer}=await import('./care-notice-mailer.mjs');
+  const noticeEnv={MANO_CARE_NOTICE_EMAIL_ENABLED:'true',MANO_CARE_NOTICE_MAIL_FROM:'care@manokid.com',
+    MANO_CARE_NOTICE_SMTP_USER:'synthetic-care',MANO_CARE_NOTICE_SMTP_PASSWORD:'synthetic-test-secret'};
+  let attempts=0;
+  const fakeFactory=options=>{
+    assert.equal(options.secure,true);
+    assert.equal(options.tls.rejectUnauthorized,true);
+    assert.equal(options.disableUrlAccess,true);
+    assert.equal(options.logger,false);
+    return {sendMail:async message=>{
+      attempts++;
+      assert.equal(message.from,'care@manokid.com');
+      assert.equal(message.to,'family@example.invalid');
+      assert.match(message.html,/cid:mano-care-brand@manokid/);
+      assert.equal(message.attachments.length,1);
+      return {accepted:[message.to],rejected:[]};
+    }};
+  };
+  assert.throws(()=>createCareNoticeMailer({},fakeFactory));
+  assert.throws(()=>createCareNoticeMailer({...noticeEnv,MANO_CARE_NOTICE_MAIL_FROM:'care@example.invalid'},fakeFactory));
+  const sendNotice=createCareNoticeMailer(noticeEnv,fakeFactory);
+  await assert.rejects(sendNotice('family@example.invalid,other@example.invalid','card'));
+  await assert.rejects(sendNotice('family@example.invalid','unknown'));
+  assert.equal(attempts,0);
+  assert.deepEqual(await sendNotice('family@example.invalid','card'),{acceptedByProvider:true});
+  assert.equal(attempts,1);
+  const uncertain=createCareNoticeMailer(noticeEnv,()=>({sendMail:async()=>{throw Error('private provider details');}}));
+  await assert.rejects(uncertain('family@example.invalid','card'),{message:'Care notice acceptance not confirmed'});
+  const rejected=createCareNoticeMailer(noticeEnv,()=>({sendMail:async()=>({accepted:[],rejected:['family@example.invalid']})}));
+  await assert.rejects(rejected('family@example.invalid','card'),{message:'Care notice acceptance not confirmed'});
+
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
   await assert.rejects(verifyDatabase(pool));
   await admin.query(readFileSync(new URL('history-records.sql',import.meta.url),'utf8'));
