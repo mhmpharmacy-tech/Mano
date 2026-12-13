@@ -7,6 +7,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import com.example.ui.theme.ManoMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -281,7 +282,7 @@ fun ManoOnboardingOverlay(
         // Scrollable Step Body
         AnimatedContent(
           targetState = step,
-          transitionSpec = { fadeIn() togetherWith fadeOut() },
+          transitionSpec = { ManoMotion.tabContentTransform(movingForward = targetState >= initialState) },
           label = "onboardingStepContent",
           modifier = Modifier.weight(1f).fillMaxWidth(),
         ) { currentStep ->

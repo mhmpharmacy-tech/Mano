@@ -1,10 +1,14 @@
 package com.example.ui.screens
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -14,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -64,14 +69,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ui.components.manoSmoothEntrance
+import com.example.ui.theme.ManoMotion
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.HygieneTopicFilter
 import com.example.domain.util.LiquidDoseVisualizerEngine
@@ -96,6 +107,10 @@ import com.example.ui.components.PediatricIconKind
 import com.example.ui.components.PediatricPharmacyProductVariantsCard
 import com.example.ui.components.PediatricSupplementCatalog
 import com.example.ui.components.PediatricSupplementTimingCard
+import com.example.ui.components.DedicatedSupplementCategoryHubView
+import com.example.ui.components.FoodSupplementsHubSection
+import com.example.ui.components.InfantFormulaHubAndComparatorSection
+import com.example.ui.components.PopularSupplementsQuickShowcase
 import com.example.ui.components.VerifiedInfantFormulaGuideCard
 import com.example.ui.components.SeverityAlert
 import com.example.ui.components.SupplementAgeContext
@@ -106,8 +121,10 @@ import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
 
 private enum class CareGuideTab(val id: String, val labelFa: String) {
-  SUPPLEMENTS("supplements", "مکمل‌های کودک"),
-  HYGIENE("hygiene", "بهداشت و مراقبت"),
+  SUPPLEMENTS("supplements", "مکمل‌ها"),
+  FOOD_SUPPLEMENTS("food_supplements", "سرلاک و گین‌آپ"),
+  FORMULA("formula", "شیرخشک"),
+  HYGIENE("hygiene", "بهداشت"),
 }
 
 private enum class CareAgeFilter(val id: String, val labelFa: String) {
@@ -157,7 +174,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.WbSunny,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.GOLD,
-      photoResId = R.drawable.img_supp_vit_d3,
+      photoResId = R.drawable.img_supp_3d_vit_d3,
       indicationTitleFa = "کاربرد مکمل",
       indicationFa = "پیشگیری از راشیتیسم، کمک به جذب کلسیم، رشد استخوان و دندان و تقویت ایمنی شیرخوار و کودک.",
       recommendedDosageFa = "راهنمای CDC/AAP برای شیرخواران شیرمادرخوار و تغذیه مختلط، ۴۰۰ IU ویتامین D روزانه از روزهای نخست را مطرح می‌کند؛ برنامه محلی و دریافت شیرخشک باید بررسی شود. تعداد قطره یا mL صرفاً با غلظت و قطره‌چکان همان فرآورده مشخص می‌شود.",
@@ -189,7 +206,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.WaterDrop,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.CORAL,
-      photoResId = R.drawable.img_supp_iron,
+      photoResId = R.drawable.img_supp_3d_iron,
       indicationTitleFa = "کاربرد مکمل",
       indicationFa = "پیشگیری و کمک به درمان کم‌خونی فقر آهن، حمایت از خون‌سازی، اکسیژن‌رسانی و تکامل شناختی کودک.",
       recommendedDosageFa = "مقدار پیشگیری یا درمان باید جداگانه با سن، وزن، تغذیه، نارس‌بودن و دستور معتبر محلی تطبیق داده شود. معیار mg آهن المنتال است، نه وزن نمک آهن یا تعداد عمومی قطره.",
@@ -221,7 +238,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.Medication,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.TEAL,
-      photoResId = R.drawable.img_supp_zinc_multi,
+      photoResId = R.drawable.img_supp_3d_zinc_multi,
       indicationTitleFa = "کاربرد مکمل",
       indicationFa = "کاهش طول و شدت اسهال حاد کودک (WHO)، جبران کمبود روی، کمک به ترمیم مخاط و حمایت از رشد و ایمنی.",
       recommendedDosageFa = "در دوره اسهال حاد زیر نظر پزشک یا داروساز: زیر ۶ ماه ۱۰ mg و ۶ ماه تا ۵ سال ۲۰ mg زینک المنتال به مدت ۱۰–۱۴ روز.",
@@ -253,7 +270,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.Science,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.SKY,
-      photoResId = R.drawable.img_supp_probiotic,
+      photoResId = R.drawable.img_supp_3d_probiotic,
       indicationTitleFa = "کاربرد مکمل",
       indicationFa = "کمک به تعادل میکروبیوم روده، کاهش اسهال ویروسی یا اسهال ناشی از آنتی‌بیوتیک و کمک به آرامش گوارش شیرخوار.",
       recommendedDosageFa = "سویه کامل، CFU در مقدار مصرف، اندیکاسیون، سن و دستور همان فرآورده باید بررسی شود؛ تعداد عمومی قطره یا ساشه تعیین نمی‌شود. نوزاد نارس بدون نظر تیم تخصصی نباید پروبیوتیک دریافت کند؛ FDA درباره عفونت تهاجمی هشدار داده است.",
@@ -285,7 +302,7 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
       icon = Icons.Rounded.SetMeal,
       iconKind = PediatricIconKind.SUPPLEMENTS,
       accentRole = TopicAccentRole.PLUM,
-      photoResId = R.drawable.img_supp_omega3,
+      photoResId = R.drawable.img_supp_3d_omega3,
       indicationTitleFa = "کاربرد مکمل",
       indicationFa = "تأمین DHA و EPA برای حمایت از رشد مغز، تمرکز و تکامل بینایی در کودکانی که مصرف ماهی پایینی دارند.",
       recommendedDosageFa = "مقدار معمول تغذیه‌ای در کودکان ۲ تا ۶ سال: حدود ۱۰۰ تا ۲۵۰ میلی‌گرم ترکیبی EPA+DHA در روز همراه وعده غذایی.",
@@ -304,6 +321,36 @@ private val CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES: List<SupplementOrHygieneGuide>
         "در کودکان با حساسیت به ماهی یا غذاهای دریایی، پیش از مصرف حتماً با پزشک یا داروساز مشورت کنید.",
       ),
       sourceLabelFa = "AAP Nutrition Handbook",
+    ),
+    SupplementOrHygieneGuide(
+      id = "supp_food_cereal",
+      tab = CareGuideTab.SUPPLEMENTS,
+      shortTitleFa = "سرلاک و گین‌آپ",
+      titleFa = "مکمل غذایی کودک (سرلاک، تروویتال، گین‌آپ و پدیاشور)",
+      subtitleFa = "غلات کمکی غنی‌شده از ۶ ماهگی و پودرهای حمایت وزن‌گیری برای ۱ تا ۲ سال به بالا",
+      ageLabelFa = "۶ ماه+ (سرلاک) • ۱–۲ سال+ (گین‌آپ)",
+      ageFilters = setOf(CareAgeFilter.MONTHS_6_24, CareAgeFilter.YEARS_2_6),
+      icon = Icons.Rounded.Restaurant,
+      iconKind = PediatricIconKind.FORMULA,
+      accentRole = TopicAccentRole.GOLD,
+      photoResId = R.drawable.img_supp_3d_food_cereal,
+      indicationTitleFa = "کاربرد مکمل غذایی",
+      indicationFa = "تأمین بافت نرم و آهن جذب‌پذیر با غلات کمکی از پایان ۶ ماهگی، و کمک به جبران کمبود انرژی و پروتئین با گین‌آپ کودک یا پدیاشور در کودکان بالای ۱–۲ سال زیر نظر پزشک.",
+      recommendedDosageFa = "غلات کمکی (سرلاک برنج/تروویتال): فقط از پایان ۶ ماهگی با قاشق؛ پودرهای گین‌آپ کودک و پدیاشور صرفاً از ۱ تا ۲ سال به بالا مطابق برچسب و بررسی منحنی رشد.",
+      maxDoseTitleFa = "خط قرمز سنی و سقف ایمنی",
+      maxDoseFa = "زیر ۶ ماهگی هیچ غله یا پودر مکملی مجاز نیست. سرلاک حاوی عسل برای زیر ۱۲ ماه اکیداً ممنوع است. مصرف هم‌زمان با مولتی‌ویتامین یا شیرخشک غنی‌شده باید از نظر تجمعی بررسی شود.",
+      commonInteractionsTitleFa = "آلرژن‌ها و نکات جذب",
+      commonInteractionsFa = "بررسی حساسیت به پروتئین شیر گاو (CMPA)، گلوتن (گندم) و مغزها (بادام) الزامی است؛ پودرهای وزن‌گیری بهتر است بین وعده‌های اصلی داده شوند تا اشتهای غذای سفره کم نشود.",
+      shortHighlightFa = "سرلاک برنج/بادام (۶ ماه+) • عسل فقط ۱۲ ماه+ • گین‌آپ و پدیاشور (۱–۲ سال+)",
+      howToUseTitleFa = "اصول مصرف ایمن غلات و مکمل غذایی",
+      howToUsePointsFa = listOf(
+        "غلات کمکی را با آب جوشیده ولرم (~۴۰ درجه) آماده کرده و با قاشق نرم در حالت نشسته به کودک بدهید.",
+        "پودرهای وزن‌گیری (گین‌آپ کودک، پدیاشور) جایگزین بررسی پزشکی علت کم‌وزنی نیستند و با آب جوش مخلوط نشوند.",
+      ),
+      cautionPointsFa = listOf(
+        "باقی‌مانده کاسه یا لیوان آماده پس از وعده دور ریخته شود و در قوطی در جای خشک و خنک بسته بماند.",
+      ),
+      sourceLabelFa = "WHO Complementary Feeding • ESPGHAN",
     ),
 
     // --- CHILD HYGIENE ---
@@ -622,6 +669,7 @@ fun SupplementsHygieneScreen(
               selectedSupplementTopicId == SupplementTopicFilter.ALL.id || guide.id == selectedSupplementTopicId
             CareGuideTab.HYGIENE ->
               selectedHygieneTopicId == HygieneTopicFilter.ALL.id || guide.id == selectedHygieneTopicId
+            CareGuideTab.FOOD_SUPPLEMENTS, CareGuideTab.FORMULA -> false
           }
         val ageMatch = activeAgeFilter == CareAgeFilter.ALL || activeAgeFilter in guide.ageFilters
         val queryMatch =
@@ -695,47 +743,107 @@ fun SupplementsHygieneScreen(
         )
       }
 
-      // 2. Compact 2-Tab Flowchart Switcher
+      // 2. Clean 4-Tab Category Bar: مکمل‌ها · سرلاک و گین‌آپ · شیرخشک · بهداشت
       item {
-        Row(
+        val tabHaptic = LocalHapticFeedback.current
+        Surface(
+          color = manoCardSurface(),
+          shape = RoundedCornerShape(18.dp),
+          border = BorderStroke(1.dp, manoBorderColor()),
           modifier = Modifier.fillMaxWidth().testTag("supplements_hygiene_tabs"),
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-          CareGuideTab.entries.forEachIndexed { index, tab ->
-            val selected = index == selectedTabIndex
-            val accent =
-              if (tab == CareGuideTab.SUPPLEMENTS) TopicAccentRole.GOLD.resolveAccentColor()
-              else TopicAccentRole.SAGE.resolveAccentColor()
-            Surface(
-              onClick = { selectedTabIndex = index },
-              color = if (selected) accent.copy(alpha = 0.16f) else manoCardSurface(),
-              shape = RoundedCornerShape(14.dp),
-              border = BorderStroke(if (selected) 1.6.dp else 1.dp, if (selected) accent else manoBorderColor()),
-              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("tab_${tab.id}"),
-            ) {
+          Column(
+            modifier = Modifier.fillMaxWidth().padding(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+          ) {
+            val tabRows = CareGuideTab.entries.chunked(2)
+            tabRows.forEach { rowTabs ->
               Row(
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
               ) {
-                Icon(
-                  imageVector = if (tab == CareGuideTab.SUPPLEMENTS) Icons.Rounded.WbSunny else Icons.Rounded.CleanHands,
-                  contentDescription = null,
-                  tint = if (selected) accent else MaterialTheme.colorScheme.onSurfaceVariant,
-                  modifier = Modifier.size(17.dp),
-                )
-                Spacer(Modifier.width(5.dp))
-                Text(
-                  text = tab.labelFa,
-                  style = MaterialTheme.typography.labelLarge,
-                  fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                  color = if (selected) accent else MaterialTheme.colorScheme.onSurface,
-                  maxLines = 1,
-                  overflow = TextOverflow.Ellipsis,
-                )
+                rowTabs.forEach { tab ->
+                  val index = CareGuideTab.entries.indexOf(tab)
+                  val selected = index == selectedTabIndex
+                  val tabAccent =
+                    when (tab) {
+                      CareGuideTab.SUPPLEMENTS -> TopicAccentRole.GOLD.resolveAccentColor()
+                      CareGuideTab.FOOD_SUPPLEMENTS -> TopicAccentRole.CORAL.resolveAccentColor()
+                      CareGuideTab.FORMULA -> TopicAccentRole.SKY.resolveAccentColor()
+                      CareGuideTab.HYGIENE -> TopicAccentRole.SAGE.resolveAccentColor()
+                    }
+                  val tabIcon =
+                    when (tab) {
+                      CareGuideTab.SUPPLEMENTS -> Icons.Rounded.WbSunny
+                      CareGuideTab.FOOD_SUPPLEMENTS -> Icons.Rounded.Restaurant
+                      CareGuideTab.FORMULA -> Icons.Rounded.ChildCare
+                      CareGuideTab.HYGIENE -> Icons.Rounded.CleanHands
+                    }
+                  Surface(
+                    onClick = {
+                      if (selectedTabIndex != index) {
+                        tabHaptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        selectedTabIndex = index
+                      }
+                    },
+                    color = if (selected) tabAccent.copy(alpha = 0.15f) else Color.Transparent,
+                    shape = RoundedCornerShape(13.dp),
+                    border = BorderStroke(if (selected) 1.4.dp else 0.75.dp, if (selected) tabAccent else manoBorderColor()),
+                    modifier = Modifier.weight(1f).height(48.dp).minimumInteractiveComponentSize().testTag("tab_${tab.id}"),
+                  ) {
+                    Row(
+                      modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp),
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.Center,
+                    ) {
+                      Icon(
+                        imageVector = tabIcon,
+                        contentDescription = null,
+                        tint = if (selected) tabAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(17.dp),
+                      )
+                      Spacer(Modifier.width(5.dp))
+                      Text(
+                        text = tab.labelFa,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
+                        color = if (selected) tabAccent else MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                      )
+                    }
+                  }
+                }
               }
             }
           }
+        }
+      }
+
+      if (activeTab == CareGuideTab.FOOD_SUPPLEMENTS) {
+        item(key = "tab_food_supplements_hub") {
+          FoodSupplementsHubSection(
+            childAgeMonths = effectiveChildAgeMonths,
+            onAskPharmacist = onNavigateAskPharmacist,
+          )
+        }
+      } else if (activeTab == CareGuideTab.FORMULA) {
+        item(key = "tab_infant_formula_hub") {
+          InfantFormulaHubAndComparatorSection(
+            childAgeMonths = effectiveChildAgeMonths,
+            childAliasFa = childDisplayName,
+            onAskPharmacist = onNavigateAskPharmacist,
+          )
+        }
+      } else {
+
+      if (activeTab == CareGuideTab.SUPPLEMENTS) {
+        item(key = "popular_supplements_quick_showcase") {
+          PopularSupplementsQuickShowcase(
+            onOpenCategoryHub = { categoryId ->
+              selectedGuide = CHILD_SUPPLEMENTS_AND_HYGIENE_GUIDES.firstOrNull { it.id == categoryId }
+            },
+          )
         }
       }
 
@@ -942,7 +1050,7 @@ fun SupplementsHygieneScreen(
           )
         }
       } else {
-        item {
+        item(key = "guide_grid_${activeTab.id}") {
           val gridEntries: List<Pair<SupplementOrHygieneGuide?, Boolean>> =
             visibleGuides.map { it to false } + (null to true)
           val rows = gridEntries.chunked(2)
@@ -950,7 +1058,14 @@ fun SupplementsHygieneScreen(
           Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
           rows.forEachIndexed { rowIdx, pair ->
             Row(
-              modifier = Modifier.fillMaxWidth(),
+              modifier =
+                Modifier
+                  .fillMaxWidth()
+                  .manoSmoothEntrance(
+                    staggerIndex = rowIdx.coerceAtMost(5),
+                    distanceDp = 14.dp,
+                    entranceKey = activeTab.id,
+                  ),
               horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
               pair.forEachIndexed { colIdx, (guide, isChecklistTile) ->
@@ -1024,6 +1139,7 @@ fun SupplementsHygieneScreen(
           childAliasFa = childDisplayName,
         )
       }
+      }
 
       if (BuildConfig.CARE_REVIEW_BUILD) {
         item(key = "catalog_intake_review") {
@@ -1061,10 +1177,39 @@ fun SupplementsHygieneScreen(
         }
       }
     }
+
+    // Dedicated full-page Category Hub View for any selected Supplement / Food Supplement category
+    selectedGuide?.takeIf { it.tab == CareGuideTab.SUPPLEMENTS }?.let { guide ->
+      DedicatedSupplementCategoryHubView(
+        categoryId = guide.id,
+        titleFa = guide.titleFa,
+        subtitleFa = guide.subtitleFa,
+        ageLabelFa = guide.ageLabelFa,
+        photoResId = guide.photoResId,
+        indicationTitleFa = guide.indicationTitleFa,
+        indicationFa = guide.indicationFa,
+        recommendedDosageFa = guide.recommendedDosageFa,
+        maxDoseTitleFa = guide.maxDoseTitleFa,
+        maxDoseFa = guide.maxDoseFa,
+        commonInteractionsTitleFa = guide.commonInteractionsTitleFa,
+        commonInteractionsFa = guide.commonInteractionsFa,
+        howToUseTitleFa = guide.howToUseTitleFa,
+        howToUsePointsFa = guide.howToUsePointsFa,
+        cautionPointsFa = guide.cautionPointsFa,
+        sourceLabelFa = guide.sourceLabelFa,
+        accentRole = guide.accentRole,
+        childAgeMonths = effectiveChildAgeMonths,
+        onBack = { selectedGuide = null },
+        onAskPharmacist = { category ->
+          selectedGuide = null
+          onNavigateAskPharmacist(category)
+        },
+      )
+    }
   }
 
-  // Detail Flowchart Bottom Sheet for any tapped guide icon or "اطلاعات بیشتر" button
-  selectedGuide?.let { guide ->
+  // Detail Flowchart Bottom Sheet for Hygiene guides
+  selectedGuide?.takeIf { it.tab == CareGuideTab.HYGIENE }?.let { guide ->
     val accent = guide.accentRole.resolveAccentColor()
     ManoFlowDetailBottomSheet(
       titleFa = guide.titleFa,

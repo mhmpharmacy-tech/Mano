@@ -1,10 +1,19 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import com.example.ui.theme.ManoMotion
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -401,6 +410,7 @@ fun LabsScreen(
               )
             }
 
+            val panelHaptic = LocalHapticFeedback.current
             FlowRow(
               horizontalArrangement = Arrangement.spacedBy(6.dp),
               verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -409,7 +419,12 @@ fun LabsScreen(
                 val selected = p.id == selectedPanelId
                 FilterChip(
                   selected = selected,
-                  onClick = { selectedPanelId = p.id },
+                  onClick = {
+                    if (selectedPanelId != p.id) {
+                      panelHaptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                      selectedPanelId = p.id
+                    }
+                  },
                   label = { Text(p.titleFa, style = MaterialTheme.typography.labelMedium) },
                   colors =
                     FilterChipDefaults.filterChipColors(
@@ -430,7 +445,15 @@ fun LabsScreen(
               fullWidth = true,
               contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
             )
-            if (showAgeContext) {
+            AnimatedVisibility(
+              visible = showAgeContext,
+              enter =
+                expandVertically(animationSpec = tween(260, easing = ManoMotion.EmphasizedDecelerate)) +
+                  fadeIn(animationSpec = ManoMotion.fadeEnterSpec(220)),
+              exit =
+                shrinkVertically(animationSpec = tween(190, easing = ManoMotion.EmphasizedAccelerate)) +
+                  fadeOut(animationSpec = ManoMotion.fadeExitSpec(150)),
+            ) {
               Text(
                 text = panel.ageContextWarningFa,
                 style = MaterialTheme.typography.bodySmall,

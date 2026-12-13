@@ -16,6 +16,7 @@ interface IranianBrandComparatorProps {
   preferredCategoryId?: string | null;
   preferredLeftVariantId?: string | null;
   defaultHygiene?: boolean;
+  lockedCategoryId?: string | null;
   embedded?: boolean;
 }
 
@@ -23,10 +24,12 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
   preferredCategoryId = null,
   preferredLeftVariantId = null,
   defaultHygiene = false,
+  lockedCategoryId = null,
   embedded = false,
 }) => {
+  const effectivePreferredCategoryId = lockedCategoryId ?? preferredCategoryId;
   const preferredCategory = IRANIAN_COMPARE_CATEGORIES.find(
-    (category) => category.id === preferredCategoryId && category.variants.length >= 2,
+    (category) => category.id === effectivePreferredCategoryId && category.variants.length >= 2,
   );
   const preferredLeft = preferredCategory?.variants.find(
     (variant) => variant.id === preferredLeftVariantId,
@@ -34,7 +37,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
   const preferredRight = preferredCategory?.variants.find(
     (variant) => variant.id !== preferredLeft?.id,
   );
-  const preferenceKey = JSON.stringify([preferredCategoryId, preferredLeftVariantId]);
+  const preferenceKey = JSON.stringify([effectivePreferredCategoryId, preferredLeftVariantId]);
   const [previousPreferenceKey, setPreviousPreferenceKey] = useState(preferenceKey);
   const [activeCategoryId, setActiveCategoryId] = useState<string>(
     preferredCategory?.id ?? (defaultHygiene ? 'cmp_diaper' : 'cmp_iron'),
@@ -53,8 +56,9 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
     }
   }
 
+  const resolvedCategoryId = lockedCategoryId ?? activeCategoryId;
   const activeCategory =
-    IRANIAN_COMPARE_CATEGORIES.find((c) => c.id === activeCategoryId) ?? IRANIAN_COMPARE_CATEGORIES[0];
+    IRANIAN_COMPARE_CATEGORIES.find((c) => c.id === resolvedCategoryId) ?? IRANIAN_COMPARE_CATEGORIES[0];
 
   const leftVariant: IranianPharmacyProductVariant =
     activeCategory.variants.find((v) => v.id === leftId) ?? activeCategory.variants[0];
@@ -75,8 +79,8 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
 
   return (
     <section
-      id="mano-iranian-brand-comparator"
-      data-testid="iranian-brand-comparator"
+      id={lockedCategoryId ? `mano-comparator-${lockedCategoryId}` : 'mano-iranian-brand-comparator'}
+      data-testid={lockedCategoryId ? `iranian-brand-comparator-${lockedCategoryId}` : 'iranian-brand-comparator'}
       className={embedded ? 'space-y-4' : 'mano-card space-y-4 p-5'}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -86,7 +90,9 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
           </span>
           <div>
             <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
-              مقایسه برندهای ایرانی مکمل و محصولات بهداشتی
+              {lockedCategoryId
+                ? `مقایسه برندهای ${activeCategory.labelFa}`
+                : 'مقایسه برندهای ایرانی مکمل، شیرخشک و محصولات بهداشتی'}
             </h2>
             <p className="mt-0.5 text-xs text-[var(--mano-muted)]">
               مقایسه ترکیبات بر اساس واحد درج‌شده، شرایط نگهداری و هشدارهای هم‌پوشانی
@@ -99,30 +105,32 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
         </span>
       </div>
 
-      {/* Category Switcher */}
-      <div className="flex flex-wrap gap-2" role="group" aria-label="دسته‌بندی مقایسه برندهای ایرانی">
-        {IRANIAN_COMPARE_CATEGORIES.map((cat) => {
-          const selected = cat.id === activeCategory.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              aria-pressed={selected}
-              data-testid={`compare-cat-${cat.id}`}
-              onClick={() => handleCategoryChange(cat.id)}
-              className={`min-h-[44px] rounded-full border px-3 text-xs font-bold transition-colors ${
-                selected
-                  ? cat.isHygiene
-                    ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
-                    : 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
-                  : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-muted)] hover:text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]'
-              }`}
-            >
-              {cat.labelFa}
-            </button>
-          );
-        })}
-      </div>
+      {/* Category Switcher (hidden when locked inside a dedicated category hub) */}
+      {!lockedCategoryId ? (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="دسته‌بندی مقایسه برندهای ایرانی">
+          {IRANIAN_COMPARE_CATEGORIES.map((cat) => {
+            const selected = cat.id === activeCategory.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                aria-pressed={selected}
+                data-testid={`compare-cat-${cat.id}`}
+                onClick={() => handleCategoryChange(cat.id)}
+                className={`min-h-[44px] rounded-full border px-3 text-xs font-bold transition-colors ${
+                  selected
+                    ? cat.isHygiene
+                      ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                      : 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+                    : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-muted)] hover:text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]'
+                }`}
+              >
+                {cat.labelFa}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
       {/* Brand Selectors */}
       <div className={embedded ? 'mano-split-grid border-y border-[var(--mano-hairline)]' : 'grid grid-cols-1 gap-3 md:grid-cols-2'}>

@@ -7,7 +7,9 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
+import com.example.ui.theme.ManoMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -93,8 +95,9 @@ fun HeroG6pdShieldStrip(
   AnimatedContent(
     targetState = shieldEnabled,
     transitionSpec = {
-      fadeIn(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) togetherWith
-        fadeOut(animationSpec = spring(stiffness = Spring.StiffnessMedium))
+      (fadeIn(animationSpec = ManoMotion.fadeEnterSpec(260)) +
+        scaleIn(animationSpec = ManoMotion.scaleEnterSpec(280), initialScale = 0.984f)) togetherWith
+        fadeOut(animationSpec = ManoMotion.fadeExitSpec(160))
     },
     label = "hero_g6pd_shield_state",
     modifier = modifier.fillMaxWidth(),

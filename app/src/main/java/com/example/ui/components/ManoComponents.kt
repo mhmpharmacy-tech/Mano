@@ -3,6 +3,8 @@ package com.example.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import com.example.ui.theme.ManoMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -76,7 +78,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -208,16 +212,16 @@ fun ManoAtmosphericBackdrop(
         .drawWithCache {
           val baseColor = semanticColors.background
           val topSkyHalo =
-            if (isDark) semanticColors.heroGlow.copy(alpha = 0.06f) else semanticColors.elevated.copy(alpha = 0.85f)
+            if (isDark) semanticColors.nightNavyHalo else semanticColors.elevated.copy(alpha = 0.85f)
           val topMintHalo =
-            if (isDark) semanticColors.elevated.copy(alpha = 0.34f) else SoftMintHalo.copy(alpha = 0.35f)
+            if (isDark) semanticColors.nightTealHalo else SoftMintHalo.copy(alpha = 0.35f)
           val midSkyAccentHalo =
-            if (isDark) semanticColors.heroWarmHalo.copy(alpha = 0.04f) else SoftSkyHalo.copy(alpha = 0.36f)
+            if (isDark) semanticColors.nightIndigoHalo else SoftSkyHalo.copy(alpha = 0.36f)
 
           val w = size.width.coerceAtLeast(1f)
           val h = size.height.coerceAtLeast(1f)
-          val topSkyCenter = Offset(w * 0.52f, h * 0.03f)
-          val topSkyRadius = (w * 0.92f).coerceAtLeast(1f)
+          val topSkyCenter = Offset(w * 0.52f, h * 0.04f)
+          val topSkyRadius = (w * 1.05f).coerceAtLeast(1f)
           val topSkyBrush =
             Brush.radialGradient(
               colors = listOf(topSkyHalo, Color.Transparent),
@@ -225,8 +229,8 @@ fun ManoAtmosphericBackdrop(
               radius = topSkyRadius,
             )
 
-          val topMintCenter = Offset(w * 0.14f, h * 0.10f)
-          val topMintRadius = (w * 0.65f).coerceAtLeast(1f)
+          val topMintCenter = Offset(w * 0.14f, h * 0.12f)
+          val topMintRadius = (w * 0.72f).coerceAtLeast(1f)
           val topMintBrush =
             Brush.radialGradient(
               colors = listOf(topMintHalo, Color.Transparent),
@@ -234,8 +238,8 @@ fun ManoAtmosphericBackdrop(
               radius = topMintRadius,
             )
 
-          val midSkyCenter = Offset(w * 0.88f, h * 0.34f)
-          val midSkyRadius = (w * 0.60f).coerceAtLeast(1f)
+          val midSkyCenter = Offset(w * 0.86f, h * 0.52f)
+          val midSkyRadius = (w * 0.78f).coerceAtLeast(1f)
           val midSkyBrush =
             Brush.radialGradient(
               colors = listOf(midSkyAccentHalo, Color.Transparent),
@@ -562,7 +566,7 @@ fun SeverityAlert(
     color = bg,
     shape = RoundedCornerShape(18.dp),
     border = BorderStroke(1.5.dp, fg.copy(alpha = 0.45f)),
-    modifier = modifier.fillMaxWidth(),
+    modifier = modifier.fillMaxWidth().manoSmoothEntrance(staggerIndex = 0, distanceDp = 10.dp),
   ) {
     Column(modifier = Modifier.padding(spacing.cardPadding), verticalArrangement = Arrangement.spacedBy(spacing.cardItemGap)) {
       Row(
@@ -676,6 +680,7 @@ fun TopicCard(
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     modifier =
       modifier
+        .manoSmoothEntrance(staggerIndex = 0, distanceDp = 12.dp)
         .minimumInteractiveComponentSize()
         .testTag(testTag),
   ) {
@@ -731,23 +736,51 @@ fun SymptomChip(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
+  val haptic = LocalHapticFeedback.current
   val selectedBg = manoTintedSurface(ManoTheme.colors.elevated, MaterialTheme.colorScheme.primary, lightAlpha = 1f, darkAlpha = 0.20f)
-  val bg by animateColorAsState(if (selected) selectedBg else manoCardSurface(), label = "chipBg")
+  val bg by animateColorAsState(
+    targetValue = if (selected) selectedBg else manoCardSurface(),
+    animationSpec = tween(240, easing = ManoMotion.FluidTab),
+    label = "chipBg",
+  )
   val border by animateColorAsState(
-    if (selected) MaterialTheme.colorScheme.primary else manoBorderColor(),
+    targetValue = if (selected) MaterialTheme.colorScheme.primary else manoBorderColor(),
+    animationSpec = tween(240, easing = ManoMotion.FluidTab),
     label = "chipBorder",
+  )
+  val labelColor by animateColorAsState(
+    targetValue = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+    animationSpec = tween(220, easing = ManoMotion.FluidTab),
+    label = "chipLabel",
+  )
+  val chipScale by animateFloatAsState(
+    targetValue = if (selected) 1.02f else 1f,
+    animationSpec = ManoMotion.TabIconSpring,
+    label = "chipScale",
   )
   Surface(
     color = bg,
     shape = ManoTheme.shapes.chip,
     border = BorderStroke(if (selected) 1.5.dp else 1.dp, border),
-    modifier = modifier.clip(ManoTheme.shapes.chip).clickable(onClick = onClick).minimumInteractiveComponentSize(),
+    modifier =
+      modifier
+        .graphicsLayer {
+          scaleX = chipScale
+          scaleY = chipScale
+        }
+        .clip(ManoTheme.shapes.chip)
+        .clickable {
+          haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+          onClick()
+        }
+        .minimumInteractiveComponentSize(),
   ) {
     val spacing = ManoTheme.spacing
     Text(
       text = label,
       style = MaterialTheme.typography.labelLarge,
-      color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+      fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+      color = labelColor,
       modifier = Modifier.padding(horizontal = spacing.md, vertical = spacing.sm),
     )
   }
@@ -774,6 +807,7 @@ fun ArticleCard(
     modifier =
       modifier
         .fillMaxWidth()
+        .manoSmoothEntrance(staggerIndex = 0, distanceDp = 12.dp)
         .testTag("article_card_${article.slug}"),
   ) {
     val spacing = ManoTheme.spacing
@@ -847,6 +881,8 @@ fun MedicineCard(
 ) {
   val shape = ManoTheme.shapes.card
   val isDark = LocalManoDarkTheme.current
+  val colors = ManoTheme.colors
+  val haptic = LocalHapticFeedback.current
   val categoryColor =
     when (medication.category) {
       MedicationSafetyCategory.FEVER_PAIN -> MaterialTheme.colorScheme.primary
@@ -857,7 +893,7 @@ fun MedicineCard(
       MedicationSafetyCategory.TOPICAL_SKIN -> manoSemanticAccent(SageCare, DarkSage)
     }
   val accentTint = if (medication.isHighRiskWarning) manoSemanticAccent(DangerCrimson, DarkCoral) else categoryColor
-  val cardBg = manoCardSurface()
+  val cardBg = colors.glassSurface
   val warningBg =
     if (medication.isHighRiskWarning) manoTintedSurface(DangerSurface, DarkCoral)
     else manoTintedSurface(CautionSurface, DarkGold)
@@ -865,23 +901,27 @@ fun MedicineCard(
     if (medication.isHighRiskWarning) manoSemanticAccent(DangerCrimson, DarkCoral)
     else manoSemanticAccent(CautionAmber, DarkGold)
   val safetyPreview = medication.keySafetySummaryFa.ifBlank { medication.dosageFormAlertFa }
+  val cardRimBrush =
+    Brush.verticalGradient(
+      colors = listOf(
+        if (medication.isHighRiskWarning) accentTint.copy(alpha = 0.45f) else colors.glassRim,
+        if (medication.isHighRiskWarning) accentTint.copy(alpha = 0.28f) else colors.border.copy(alpha = if (isDark) 0.68f else 0.70f),
+      ),
+    )
 
   Card(
-    onClick = onOpen,
+    onClick = {
+      haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+      onOpen()
+    },
     shape = shape,
     colors = CardDefaults.cardColors(containerColor = cardBg),
-    border =
-      BorderStroke(
-        width = 0.75.dp,
-        color =
-          if (medication.isHighRiskWarning) DangerCrimson.copy(alpha = 0.25f)
-          else if (isDark) accentTint.copy(alpha = 0.22f)
-          else manoBorderColor().copy(alpha = 0.65f),
-      ),
-    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    border = BorderStroke(width = 1.dp, brush = cardRimBrush),
+    elevation = CardDefaults.cardElevation(defaultElevation = if (isDark) 3.dp else 4.dp, pressedElevation = 1.dp),
     modifier =
       modifier
         .fillMaxWidth()
+        .manoSmoothEntrance(staggerIndex = 0, distanceDp = 10.dp)
         .testTag("medicine_card_${medication.slug}"),
   ) {
     val spacing = ManoTheme.spacing
@@ -900,21 +940,30 @@ fun MedicineCard(
             modifier =
               Modifier
                 .width(3.5.dp)
-                .height(32.dp)
+                .height(34.dp)
                 .clip(RoundedCornerShape(50))
                 .background(accentTint)
           )
           if (medication.photoResId != null) {
-            Image(
-              painter = painterResource(id = medication.photoResId),
-              contentDescription = "تصویر آموزشی راهنمای ${medication.nameFa}",
-              contentScale = ContentScale.Crop,
-              modifier =
-                Modifier
-                  .size(width = 76.dp, height = 60.dp)
-                  .clip(RoundedCornerShape(14.dp))
-                  .testTag("medicine_card_photo_${medication.slug}"),
-            )
+            Surface(
+              color = colors.packshotStage,
+              shape = RoundedCornerShape(16.dp),
+              border = BorderStroke(0.9.dp, colors.border.copy(alpha = if (isDark) 0.55f else 0.72f)),
+              shadowElevation = if (isDark) 2.dp else 1.dp,
+              modifier = Modifier.size(width = 82.dp, height = 66.dp),
+            ) {
+              Image(
+                painter = painterResource(id = medication.photoResId),
+                contentDescription = "تصویر آموزشی راهنمای ${medication.nameFa}",
+                contentScale = ContentScale.Fit,
+                modifier =
+                  Modifier
+                    .fillMaxSize()
+                    .padding(4.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .testTag("medicine_card_photo_${medication.slug}"),
+              )
+            }
           } else {
             ManoIconMedallion(
               icon = Icons.Rounded.MedicalServices,
@@ -1173,7 +1222,7 @@ fun PharmacistCtaCard(
     colors = CardDefaults.cardColors(containerColor = cardBg),
     border = BorderStroke(1.dp, connectAccent.copy(alpha = if (isDark) 0.34f else 0.22f)),
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    modifier = modifier.fillMaxWidth(),
+    modifier = modifier.fillMaxWidth().manoSmoothEntrance(staggerIndex = 0, distanceDp = 12.dp),
   ) {
     Column(
       modifier =
@@ -1512,6 +1561,7 @@ fun CoreNavigationCard(
     modifier =
       modifier
         .fillMaxWidth()
+        .manoSmoothEntrance(staggerIndex = 0, distanceDp = 12.dp)
         .minimumInteractiveComponentSize()
         .testTag(testTag),
   ) {
@@ -1611,23 +1661,21 @@ fun SectionCard(
   val isDark = LocalManoDarkTheme.current
   val colors = ManoTheme.colors
   val shape = RoundedCornerShape(22.dp)
-  val tonalBg =
-    if (isDark) colors.card.copy(alpha = 0.88f)
-    else PureWhite.copy(alpha = 0.84f)
+  val tonalBg = colors.glassSurface
   val glassRimBrush =
     Brush.verticalGradient(
       colors =
         if (isDark) {
-          listOf(PureWhite.copy(alpha = 0.14f), colors.border.copy(alpha = 0.62f))
+          listOf(colors.glassRim, colors.border.copy(alpha = 0.64f))
         } else {
-          listOf(PureWhite.copy(alpha = 0.95f), colors.border.copy(alpha = 0.68f))
+          listOf(colors.glassRim, colors.border.copy(alpha = 0.68f))
         },
     )
   Surface(
     shape = shape,
     color = tonalBg,
     border = BorderStroke(1.dp, glassRimBrush),
-    shadowElevation = if (isDark) 2.dp else 5.dp,
+    shadowElevation = if (isDark) 3.dp else 5.dp,
     modifier = modifier.fillMaxWidth().manoSmoothEntrance(staggerIndex = 0, distanceDp = 12.dp),
   ) {
     Column(

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   AlertOctagon,
+  ArrowRight,
   CheckCircle2,
   ExternalLink,
   Info,
@@ -8,7 +9,6 @@ import {
   Search,
   ShieldCheck,
   Sun,
-  User,
   X,
 } from 'lucide-react';
 import { useMano, type AppRoute } from '../state/ManoStore.tsx';
@@ -24,10 +24,11 @@ import { DayNightCapsule } from './DayNightCapsule.tsx';
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const {
-    route, navigate, theme, toggleTheme, searchOpen, setSearchOpen, toasts,
-    persistenceIssue, onboardingSeen, activeHighFeverAlert, childProfile,
+    route, navigate, workspaceRole, enterPharmacistWorkspace, returnToFamilyWorkspace,
+    theme, toggleTheme, searchOpen, setSearchOpen, toasts,
+    persistenceIssue, onboardingSeen, activeHighFeverAlert,
   } = useMano();
-  const childHeaderName = childProfile.aliasFa?.trim();
+  const isPharmacistWorkspace = workspaceRole === 'pharmacist';
   const [hubOpen, setHubOpen] = useState(false);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [previewNoticeDismissed, setPreviewNoticeDismissed] = useState(false);
@@ -150,59 +151,159 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         رفتن به محتوای اصلی
       </a>
 
-      {/* Luminous Frosted Soft-Glass Top Header Bar */}
-      <header ref={headerRef} className="mano-glass-bar sticky top-0 z-30 border-b">
+      {/* Luminous Frosted Soft-Glass Top Header Bar — Dual Family / Pharmacist Workspace Identity */}
+      <header
+        ref={headerRef}
+        data-workspace={workspaceRole}
+        className={`sticky top-0 z-30 border-b transition-colors duration-200 ${
+          isPharmacistWorkspace
+            ? 'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/92 backdrop-blur-xl'
+            : 'mano-glass-bar'
+        }`}
+      >
         <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
-          {/* Brand Lockup: Balanced 36px MANO Mascot + Wordmark */}
-          <button
-            type="button"
-            onClick={() => navigate({ name: 'home' })}
-            className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2.5 rounded-[14px] py-1 text-[var(--mano-primary)]"
-          >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center">
-              <img
-                src="/assets/images/mano-orbit-transparent.png"
-                alt=""
-                className="h-9 w-9 shrink-0 object-contain"
-                referrerPolicy="no-referrer"
-              />
-            </span>
-            <span className="font-display-fa text-lg font-bold tracking-tight text-[var(--mano-primary)] sm:text-xl dark:text-[var(--mano-ink)]">مانو کید</span>
-          </button>
-
-          {/* Decluttered Desktop Navigation (5 Core Destinations + Pharmacist Consultation) */}
-          <nav aria-label="ناوبری اصلی" className="hidden min-w-0 flex-wrap items-center justify-center gap-1 lg:flex">
-            <button type="button" onClick={() => navigate({ name: 'home' })} aria-current={isNavActive('home') ? 'page' : undefined} className={navLinkClass(isNavActive('home'))}>
-              خانه
-            </button>
-            <button type="button" onClick={() => navigate({ name: 'symptoms' })} aria-current={isNavActive('symptoms') ? 'page' : undefined} className={navLinkClass(isNavActive('symptoms'))}>
-              بررسی علائم
-            </button>
-            <button type="button" onClick={() => navigate({ name: 'fever-dose' })} aria-current={isNavActive('fever-dose') ? 'page' : undefined} className={navLinkClass(isNavActive('fever-dose'))}>
-              تب‌بر و دوز
-            </button>
+          {/* Brand Lockup: Family Sanctuary vs. Clinical Pharmacist Portal */}
+          {isPharmacistWorkspace ? (
             <button
               type="button"
-              onClick={() => navigate({ name: 'medicines' })}
-              aria-current={isNavActive('medicines') || isNavActive('medicine-detail') || isNavActive('supplements-hygiene') ? 'page' : undefined}
-              className={navLinkClass(isNavActive('medicines') || isNavActive('medicine-detail') || isNavActive('supplements-hygiene'))}
+              onClick={() => navigate({ name: 'pharmacist-portal' })}
+              data-testid="header-pharmacist-brand"
+              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2.5 rounded-[14px] py-1 text-[var(--mano-plum-ink)]"
             >
-              دارو و مکمل
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-plum)] text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-card)]">
+                <ShieldCheck aria-hidden="true" className="h-5 w-5 shrink-0" />
+              </span>
+              <span className="flex min-w-0 flex-col text-right leading-tight">
+                <span className="font-display-fa text-base font-extrabold tracking-tight text-[var(--mano-plum-ink)] sm:text-lg">
+                  پرتال داروسازان
+                </span>
+                <span className="text-[11px] font-semibold text-[var(--mano-muted)]">
+                  میز کار کلینیکی مانو
+                </span>
+              </span>
             </button>
+          ) : (
             <button
               type="button"
-              onClick={() => navigate({ name: 'ask-pharmacist' })}
-              data-testid="header-pharmacist-btn"
-              aria-current={isNavActive('ask-pharmacist') ? 'page' : undefined}
-              className={pharmacistNavClass(isNavActive('ask-pharmacist'))}
+              onClick={() => navigate({ name: 'home' })}
+              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-2.5 rounded-[14px] py-1 text-[var(--mano-primary)]"
             >
-              <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
-              <span>مشاوره با دکتر داروساز</span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center">
+                <img
+                  src="/assets/images/mano-orbit-transparent.png"
+                  alt=""
+                  className="h-9 w-9 shrink-0 object-contain"
+                  referrerPolicy="no-referrer"
+                />
+              </span>
+              <span className="font-display-fa text-lg font-bold tracking-tight text-[var(--mano-primary)] sm:text-xl dark:text-[var(--mano-ink)]">مانو کید</span>
             </button>
-          </nav>
+          )}
 
-          {/* Compact End Actions: Search + Day/Night + Hub + Child Profile */}
+          {/* Role-Dedicated Desktop Navigation */}
+          {isPharmacistWorkspace ? (
+            <nav aria-label="ناوبری پرتال داروسازان" className="hidden min-w-0 flex-wrap items-center justify-center gap-1 lg:flex">
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'pharmacist-portal' })}
+                aria-current={isNavActive('pharmacist-portal') ? 'page' : undefined}
+                className={navLinkClass(isNavActive('pharmacist-portal'))}
+              >
+                میز کار داروساز
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'care-cards' })}
+                aria-current={isNavActive('care-cards') ? 'page' : undefined}
+                className={navLinkClass(isNavActive('care-cards'))}
+              >
+                کارت مراقبت
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'medicines' })}
+                aria-current={isNavActive('medicines') || isNavActive('medicine-detail') ? 'page' : undefined}
+                className={navLinkClass(isNavActive('medicines') || isNavActive('medicine-detail'))}
+              >
+                مرجع دارویی
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'syrup-scanner' })}
+                aria-current={isNavActive('syrup-scanner') ? 'page' : undefined}
+                className={navLinkClass(isNavActive('syrup-scanner'))}
+              >
+                اسکنر شربت
+              </button>
+            </nav>
+          ) : (
+            <nav aria-label="ناوبری اصلی" className="hidden min-w-0 flex-wrap items-center justify-center gap-1 lg:flex">
+              <button type="button" onClick={() => navigate({ name: 'home' })} aria-current={isNavActive('home') ? 'page' : undefined} className={navLinkClass(isNavActive('home'))}>
+                خانه
+              </button>
+              <button type="button" onClick={() => navigate({ name: 'symptoms' })} aria-current={isNavActive('symptoms') ? 'page' : undefined} className={navLinkClass(isNavActive('symptoms'))}>
+                بررسی علائم
+              </button>
+              <button type="button" onClick={() => navigate({ name: 'fever-dose' })} aria-current={isNavActive('fever-dose') ? 'page' : undefined} className={navLinkClass(isNavActive('fever-dose'))}>
+                تب‌بر و دوز
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'medicines' })}
+                aria-current={isNavActive('medicines') || isNavActive('medicine-detail') || isNavActive('supplements-hygiene') ? 'page' : undefined}
+                className={navLinkClass(isNavActive('medicines') || isNavActive('medicine-detail') || isNavActive('supplements-hygiene'))}
+              >
+                دارو و مکمل
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'my-child' })}
+                data-testid="nav-profile-desktop"
+                aria-current={isNavActive('my-child') ? 'page' : undefined}
+                className={navLinkClass(isNavActive('my-child'))}
+              >
+                پروفایل کودک
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'ask-pharmacist' })}
+                data-testid="header-pharmacist-btn"
+                aria-current={isNavActive('ask-pharmacist') ? 'page' : undefined}
+                className={pharmacistNavClass(isNavActive('ask-pharmacist'))}
+              >
+                <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
+                <span>مشاوره با دکتر داروساز</span>
+              </button>
+            </nav>
+          )}
+
+          {/* Compact End Actions: Role Switcher + Search + Day/Night + Hub */}
           <div className="flex min-w-0 max-w-full items-center gap-1.5">
+            {isPharmacistWorkspace ? (
+              <button
+                type="button"
+                onClick={returnToFamilyWorkspace}
+                data-testid="header-return-family-btn"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--mano-plum)] bg-[var(--mano-surface)] px-3.5 text-xs font-extrabold text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-colors hover:bg-[var(--mano-surface-soft)]"
+              >
+                <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                <span className="hidden sm:inline">بازگشت به خانواده</span>
+                <span className="sm:hidden">خانواده</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={enterPharmacistWorkspace}
+                data-testid="header-pharmacist-portal-btn"
+                aria-label="ورود به پرتال اختصاصی داروسازان"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/85 px-3 text-xs font-extrabold text-[var(--mano-plum-ink)] transition-colors hover:border-[var(--mano-plum)] hover:bg-[var(--mano-plum-soft)]"
+              >
+                <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
+                <span className="hidden sm:inline">پرتال داروسازان</span>
+                <span className="sm:hidden">داروسازان</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -216,31 +317,20 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
             <DayNightCapsule theme={theme} onToggle={toggleTheme} />
 
-            <button
-              type="button"
-              onClick={() => setHubOpen(true)}
-              data-testid="open-hub-drawer-btn"
-              aria-haspopup="dialog"
-              aria-expanded={Boolean(hubVisible)}
-              aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-              className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
-            >
-              <ManoFeatureGlyph iconKey="GridView" className="h-[17px] w-[17px] shrink-0" />
-              <span>ابزارها</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => navigate({ name: 'my-child' })}
-              data-testid="header-profile-btn"
-              aria-label={childHeaderName ? `پرونده ${childHeaderName}` : 'پرونده کودک'}
-              className="hidden h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-3 text-xs font-bold text-[var(--mano-plum)] transition-colors hover:bg-[var(--mano-plum-soft-hover)] sm:inline-flex"
-            >
-              <User aria-hidden="true" className="h-[17px] w-[17px] shrink-0" />
-              {childHeaderName ? (
-                <span className="max-w-[90px] truncate">{childHeaderName}</span>
-              ) : null}
-            </button>
+            {!isPharmacistWorkspace ? (
+              <button
+                type="button"
+                onClick={() => setHubOpen(true)}
+                data-testid="open-hub-drawer-btn"
+                aria-haspopup="dialog"
+                aria-expanded={Boolean(hubVisible)}
+                aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
+                className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
+              >
+                <ManoFeatureGlyph iconKey="GridView" className="h-[17px] w-[17px] shrink-0" />
+                <span>ابزارها</span>
+              </button>
+            ) : null}
           </div>
         </div>
       </header>
@@ -320,13 +410,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
                 <span>ارتباط با دکتر داروساز</span>
               </button>
-              <a
-                href="/pharmacist/"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-bold text-[var(--mano-ink)] transition-colors hover:border-[var(--mano-plum-border)] hover:text-[var(--mano-plum)]"
+              <button
+                type="button"
+                onClick={enterPharmacistWorkspace}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/70 px-3.5 text-xs font-bold text-[var(--mano-plum-ink)] transition-colors hover:border-[var(--mano-plum)]"
               >
                 <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
                 <span>پرتال داروسازان</span>
-              </a>
+              </button>
             </div>
           </div>
 
@@ -345,62 +436,108 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         </div>
       </footer>
 
-      {/* Mobile Soft-Glass Bottom Tab Bar — 5 Curated Tabs with Harmonic Active Pills & Top Indicator */}
+      {/* Mobile Soft-Glass Bottom Tab Bar — Role-Dedicated Family vs. Pharmacist Tabs */}
       <nav
         ref={mobileNavRef}
-        aria-label="ناوبری موبایل"
-        className="mano-glass-bar fixed bottom-0 left-0 right-0 z-30 rounded-t-[24px] border-t px-1.5 shadow-[var(--mano-shadow-nav)] md:hidden"
+        aria-label={isPharmacistWorkspace ? 'ناوبری موبایل پرتال داروسازان' : 'ناوبری موبایل'}
+        className={`fixed bottom-0 left-0 right-0 z-30 rounded-t-[24px] border-t px-1.5 shadow-[var(--mano-shadow-nav)] md:hidden ${
+          isPharmacistWorkspace
+            ? 'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/95 backdrop-blur-xl'
+            : 'mano-glass-bar'
+        }`}
       >
-        <div className="grid min-h-[70px] grid-cols-5 gap-1 py-1.5">
-          {[
-            { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), iconKey: 'Home' as const, family: HARMONIC_FAMILIES.emerald },
-            { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), iconKey: 'Stethoscope' as const, family: HARMONIC_FAMILIES.coral },
-            { label: 'تب‌بر', route: { name: 'fever-dose' } as AppRoute, active: isNavActive('fever-dose'), iconKey: 'Calculator' as const, family: HARMONIC_FAMILIES.emerald },
-            { label: 'رشد', route: { name: 'growth' } as AppRoute, active: isNavActive('growth'), iconKey: 'Scale' as const, family: HARMONIC_FAMILIES.olive },
-          ].map((tab) => (
+        {isPharmacistWorkspace ? (
+          <div className="grid min-h-[70px] grid-cols-5 gap-1 py-1.5" data-testid="mobile-nav-pharmacist">
+            {[
+              { label: 'میز کار', route: { name: 'pharmacist-portal' } as AppRoute, active: isNavActive('pharmacist-portal'), iconKey: 'NotebookPen' as const, family: HARMONIC_FAMILIES.iris },
+              { label: 'کارت مراقبت', route: { name: 'care-cards' } as AppRoute, active: isNavActive('care-cards'), iconKey: 'FileText' as const, family: HARMONIC_FAMILIES.iris },
+              { label: 'مرجع دارو', route: { name: 'medicines' } as AppRoute, active: isNavActive('medicines') || isNavActive('medicine-detail'), iconKey: 'Pill' as const, family: HARMONIC_FAMILIES.emerald },
+              { label: 'اسکنر', route: { name: 'syrup-scanner' } as AppRoute, active: isNavActive('syrup-scanner'), iconKey: 'ScanLine' as const, family: HARMONIC_FAMILIES.sky },
+            ].map((tab) => (
+              <button
+                key={tab.label}
+                type="button"
+                onClick={() => navigate(tab.route)}
+                aria-current={tab.active ? 'page' : undefined}
+                className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] text-xs font-bold transition-all duration-150 ${
+                  tab.active
+                    ? tab.family.activeTabClass
+                    : 'border border-transparent text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-[3px] rounded-full transition-all duration-150 ${
+                    tab.active ? `w-5 ${tab.family.accentBarClass}` : 'w-0 bg-transparent'
+                  }`}
+                />
+                <ManoFeatureGlyph iconKey={tab.iconKey} className={`h-[22px] w-[22px] transition-transform ${tab.active ? 'scale-[1.06]' : ''}`} />
+                <span className="max-w-full [overflow-wrap:anywhere]">{tab.label}</span>
+              </button>
+            ))}
             <button
-              key={tab.label}
               type="button"
-              onClick={() => navigate(tab.route)}
-              aria-current={tab.active ? 'page' : undefined}
+              onClick={returnToFamilyWorkspace}
+              data-testid="mobile-nav-return-family"
+              className="relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] border border-transparent text-xs font-bold text-[var(--mano-plum-ink)] transition-all duration-150 hover:bg-[var(--mano-surface)]/70"
+            >
+              <span aria-hidden="true" className="h-[3px] w-0 rounded-full bg-transparent" />
+              <ManoFeatureGlyph iconKey="Home" className="h-[22px] w-[22px] shrink-0" />
+              <span className="max-w-full [overflow-wrap:anywhere]">خانواده</span>
+            </button>
+          </div>
+        ) : (
+          <div className="grid min-h-[70px] grid-cols-5 gap-1 py-1.5" data-testid="mobile-nav-family">
+            {[
+              { label: 'خانه', route: { name: 'home' } as AppRoute, active: isNavActive('home'), iconKey: 'Home' as const, family: HARMONIC_FAMILIES.emerald },
+              { label: 'علائم', route: { name: 'symptoms' } as AppRoute, active: isNavActive('symptoms'), iconKey: 'Stethoscope' as const, family: HARMONIC_FAMILIES.coral },
+              { label: 'تب‌بر', route: { name: 'fever-dose' } as AppRoute, active: isNavActive('fever-dose'), iconKey: 'Calculator' as const, family: HARMONIC_FAMILIES.emerald },
+              { label: 'پروفایل', route: { name: 'my-child' } as AppRoute, active: isNavActive('my-child'), iconKey: 'Baby' as const, family: HARMONIC_FAMILIES.iris },
+            ].map((tab) => (
+              <button
+                key={tab.label}
+                type="button"
+                onClick={() => navigate(tab.route)}
+                aria-current={tab.active ? 'page' : undefined}
+                className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] text-xs font-bold transition-all duration-150 ${
+                  tab.active
+                    ? tab.family.activeTabClass
+                    : 'border border-transparent text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-[3px] rounded-full transition-all duration-150 ${
+                    tab.active ? `w-5 ${tab.family.accentBarClass}` : 'w-0 bg-transparent'
+                  }`}
+                />
+                <ManoFeatureGlyph iconKey={tab.iconKey} className={`h-[22px] w-[22px] transition-transform ${tab.active ? 'scale-[1.06]' : ''}`} />
+                <span className="max-w-full [overflow-wrap:anywhere]">{tab.label}</span>
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => setHubOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={Boolean(hubVisible)}
+              aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
               className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] text-xs font-bold transition-all duration-150 ${
-                tab.active
-                  ? tab.family.activeTabClass
+                hubVisible
+                  ? HARMONIC_FAMILIES.iris.activeTabClass
                   : 'border border-transparent text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
               }`}
             >
               <span
                 aria-hidden="true"
                 className={`h-[3px] rounded-full transition-all duration-150 ${
-                  tab.active ? `w-5 ${tab.family.accentBarClass}` : 'w-0 bg-transparent'
+                  hubVisible ? `w-5 ${HARMONIC_FAMILIES.iris.accentBarClass}` : 'w-0 bg-transparent'
                 }`}
               />
-              <ManoFeatureGlyph iconKey={tab.iconKey} className={`h-[22px] w-[22px] transition-transform ${tab.active ? 'scale-[1.06]' : ''}`} />
-              <span className="max-w-full [overflow-wrap:anywhere]">{tab.label}</span>
+              <ManoFeatureGlyph iconKey="GridView" className={`h-[22px] w-[22px] shrink-0 transition-transform ${hubVisible ? 'scale-[1.06]' : ''}`} />
+              <span className="max-w-full [overflow-wrap:anywhere]">همه</span>
             </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => setHubOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={Boolean(hubVisible)}
-            aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-            className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-[14px] text-xs font-bold transition-all duration-150 ${
-              hubVisible
-                ? HARMONIC_FAMILIES.iris.activeTabClass
-                : 'border border-transparent text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
-            }`}
-          >
-            <span
-              aria-hidden="true"
-              className={`h-[3px] rounded-full transition-all duration-150 ${
-                hubVisible ? `w-5 ${HARMONIC_FAMILIES.iris.accentBarClass}` : 'w-0 bg-transparent'
-              }`}
-            />
-            <ManoFeatureGlyph iconKey="GridView" className={`h-[22px] w-[22px] shrink-0 transition-transform ${hubVisible ? 'scale-[1.06]' : ''}`} />
-            <span className="max-w-full [overflow-wrap:anywhere]">همه</span>
-          </button>
-        </div>
+          </div>
+        )}
       </nav>
 
       {/* Slide-Over Hub Drawer with Curated 6-Family Harmonic Icon Tiles */}
@@ -510,10 +647,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <h3 id="mano-pharmacist-portal-heading" className="mb-2 text-xs font-bold text-[var(--mano-plum)]">
                   ورود جداگانه کادر داروخانه
                 </h3>
-                <a
-                  href="/pharmacist/"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHubOpen(false);
+                    enterPharmacistWorkspace();
+                  }}
                   data-testid="open-pharmacist-portal-link"
-                  className="flex items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/80 p-3.5 text-right transition-colors hover:border-[var(--mano-plum)]"
+                  className="flex w-full items-center justify-between gap-3 rounded-[18px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/80 p-3.5 text-right transition-colors hover:border-[var(--mano-plum)]"
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-plum)] text-[var(--mano-on-plum)]">
@@ -524,12 +665,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                         پرتال اختصاصی داروسازان
                       </div>
                       <div className="mt-0.5 text-xs leading-5 text-[var(--mano-muted)]">
-                        میز مجزا با احراز هویت سرور و چک‌لیست ایمنی داروساز
+                        میز مجزا با نوار ناوبری اختصاصی و احراز هویت سرور
                       </div>
                     </div>
                   </div>
                   <ExternalLink className="h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
-                </a>
+                </button>
               </section>
             </div>
         </AccessibleDialog>

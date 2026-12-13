@@ -16,7 +16,9 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
+import com.example.ui.theme.ManoMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -1092,7 +1094,11 @@ fun ManoOrbitalHeroStage(
 
           AnimatedContent(
             targetState = activeTopic to activeRing,
-            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            transitionSpec = {
+              (fadeIn(animationSpec = ManoMotion.fadeEnterSpec(240)) +
+                scaleIn(animationSpec = ManoMotion.scaleEnterSpec(260), initialScale = 0.974f)) togetherWith
+                fadeOut(animationSpec = ManoMotion.fadeExitSpec(150))
+            },
             label = "orbitalFocusTopic",
             modifier = Modifier.weight(1f).testTag("orbital_active_topic"),
           ) { (focused, ring) ->

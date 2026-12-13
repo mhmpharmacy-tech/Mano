@@ -4,6 +4,10 @@ import {
   EXTENDED_HYGIENE_CATALOGS,
   EXTENDED_ORAL_TEETH_VARIANTS,
 } from './iranianPediatricHygieneExtended.ts';
+import {
+  FOOD_SUPPLEMENTS_CATALOG,
+  INFANT_FORMULA_COMPARISON_CATALOG,
+} from './categoryScienceAndFoodCatalog.ts';
 
 export interface PediatricIngredientRow {
   nameFa: string;
@@ -1520,6 +1524,8 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
     ],
   },
   ...EXTENDED_HYGIENE_CATALOGS,
+  supp_food_cereal: FOOD_SUPPLEMENTS_CATALOG,
+  supp_formula: INFANT_FORMULA_COMPARISON_CATALOG,
 };
 
 const GUIDE_ID_ALIASES: Record<string, string> = {
@@ -1528,6 +1534,8 @@ const GUIDE_ID_ALIASES: Record<string, string> = {
   rec_zinc_multi: 'supp_zinc_multi',
   rec_probiotic: 'supp_probiotic',
   rec_omega3: 'supp_omega3',
+  rec_food_cereal: 'supp_food_cereal',
+  rec_formula: 'supp_formula',
   rec_zinc_cream: 'hyg_diaper',
   rec_gentle_wash: 'hyg_bath_skin',
   rec_oral_care: 'hyg_oral_teeth',
@@ -1565,6 +1573,9 @@ export const IRANIAN_COMPARE_CATEGORIES: IranianCompareCategory[] = [
   { id: 'cmp_multi', labelFa: 'مولتی‌ویتامین و زینک', isHygiene: false, variants: IRANIAN_GUIDE_CATALOGS.supp_zinc_multi.variants },
   { id: 'cmp_probiotic', labelFa: 'پروبیوتیک کودک', isHygiene: false, variants: IRANIAN_GUIDE_CATALOGS.supp_probiotic.variants },
   { id: 'cmp_vit_ad', labelFa: 'ویتامین A+D و D3', isHygiene: false, variants: IRANIAN_GUIDE_CATALOGS.supp_vit_ad_d3.variants },
+  { id: 'cmp_omega3', labelFa: 'امگا-۳ و DHA', isHygiene: false, variants: IRANIAN_GUIDE_CATALOGS.supp_omega3.variants },
+  { id: 'cmp_food_cereal', labelFa: 'سرلاک و گین‌آپ', isHygiene: false, variants: FOOD_SUPPLEMENTS_CATALOG.variants },
+  { id: 'cmp_formula', labelFa: 'شیرخشک کودک', isHygiene: false, variants: INFANT_FORMULA_COMPARISON_CATALOG.variants },
   { id: 'cmp_sun_eczema', labelFa: 'ضدآفتاب و اگزما', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_sun_eczema_scalp.variants },
   { id: 'cmp_anti_lice', labelFa: 'ضدشپش ایمن', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_anti_lice.variants },
   { id: 'cmp_diaper', labelFa: 'کرم سوختگی پا', isHygiene: true, variants: IRANIAN_GUIDE_CATALOGS.hyg_diaper.variants },

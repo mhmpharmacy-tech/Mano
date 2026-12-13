@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -116,12 +117,16 @@ object VerifiedPediatricOtcPackagingData {
 @Composable
 fun VerifiedPediatricOtcPackagingCard(modifier: Modifier = Modifier) {
   val colors = ManoTheme.colors
+  val rimBrush =
+    Brush.verticalGradient(
+      colors = listOf(colors.glassRim, manoBorderColor().copy(alpha = 0.70f)),
+    )
   Surface(
-    color = manoCardSurface(),
+    color = colors.glassSurface,
     shape = ManoComponentDefaults.CardShape,
-    border = BorderStroke(1.dp, manoBorderColor()),
-    shadowElevation = 0.dp,
-    modifier = modifier.fillMaxWidth().testTag("verified_otc_packaging_gallery"),
+    border = BorderStroke(1.dp, rimBrush),
+    shadowElevation = if (colors.isDark) 3.dp else 4.dp,
+    modifier = modifier.fillMaxWidth().manoSmoothEntrance(staggerIndex = 0, distanceDp = 12.dp).testTag("verified_otc_packaging_gallery"),
   ) {
     Column(
       modifier = Modifier.padding(16.dp),
@@ -165,19 +170,19 @@ fun VerifiedPediatricOtcPackagingCard(modifier: Modifier = Modifier) {
         ) {
           rowItems.forEach { item ->
             Surface(
-              color = colors.background,
-              shape = RoundedCornerShape(14.dp),
-              border = BorderStroke(1.dp, if (item.requiresPrescription) colors.coral.border else manoBorderColor()),
+              color = colors.glassStrong,
+              shape = RoundedCornerShape(18.dp),
+              border = BorderStroke(1.dp, if (item.requiresPrescription) colors.coral.border else colors.border.copy(alpha = 0.72f)),
               modifier = Modifier.weight(1f).testTag("otc_packshot_${item.id}"),
             ) {
               Column(
-                modifier = Modifier.padding(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(7.dp),
               ) {
                 Surface(
-                  color = Color.White,
-                  shape = RoundedCornerShape(10.dp),
-                  border = BorderStroke(0.8.dp, manoBorderColor()),
+                  color = colors.packshotStage,
+                  shape = RoundedCornerShape(14.dp),
+                  border = BorderStroke(0.8.dp, manoBorderColor().copy(alpha = 0.65f)),
                   modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
                 ) {
                   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -186,7 +191,7 @@ fun VerifiedPediatricOtcPackagingCard(modifier: Modifier = Modifier) {
                         painter = painterResource(id = item.photoResId),
                         contentDescription = item.nameFa,
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(6.dp)),
+                        modifier = Modifier.fillMaxSize().padding(6.dp).clip(RoundedCornerShape(8.dp)),
                       )
                     } else {
                       Text(
@@ -216,7 +221,7 @@ fun VerifiedPediatricOtcPackagingCard(modifier: Modifier = Modifier) {
                 )
                 Surface(
                   color = if (item.requiresPrescription) colors.coral.container else colors.gold.container,
-                  shape = RoundedCornerShape(8.dp),
+                  shape = RoundedCornerShape(50),
                 ) {
                   Text(
                     text = item.safetyBadgeFa,
@@ -225,7 +230,7 @@ fun VerifiedPediatricOtcPackagingCard(modifier: Modifier = Modifier) {
                     color = if (item.requiresPrescription) colors.coral.accentInk else colors.gold.accentInk,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                   )
                 }
               }

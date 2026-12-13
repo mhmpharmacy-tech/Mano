@@ -119,10 +119,11 @@ export const AccessibleDialog: React.FC<AccessibleDialogProps> = ({
     };
   }, [initialFocusRef, fallbackFocusId]);
 
+  const hasCustomPanelAnim = panelClassName.includes('mano-drawer-enter') || panelClassName.includes('mano-modal-enter');
   const dialog = (
     <div
       ref={backdropRef}
-      className={backdropClassName}
+      className={`mano-backdrop-enter ${backdropClassName}`}
       onClick={(event) => {
         if (closeOnBackdrop && event.target === event.currentTarget) onClose();
       }}
@@ -135,7 +136,7 @@ export const AccessibleDialog: React.FC<AccessibleDialogProps> = ({
         aria-label={label}
         aria-describedby={describedBy}
         tabIndex={-1}
-        className={panelClassName}
+        className={hasCustomPanelAnim ? panelClassName : `mano-modal-enter ${panelClassName}`}
       >
         {children}
       </div>

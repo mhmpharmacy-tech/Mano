@@ -1,15 +1,23 @@
 package com.example.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
@@ -24,13 +32,19 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ui.theme.ManoMotion
 import com.example.domain.model.StaffAccessStatus
 import com.example.domain.util.MedicationClinicalBridge
 import com.example.domain.util.MedicationClinicalBridgeManifest
@@ -88,52 +102,92 @@ fun MedicineAudienceTabRow(
   isVerifiedPharmacist: Boolean,
   onSelectTab: (MedicineAudienceTab) -> Unit,
 ) {
+  val haptic = LocalHapticFeedback.current
+  val selectedIndex = MedicineAudienceTab.entries.indexOf(activeTab).coerceAtLeast(0)
+  val animatedIndex by
+    animateFloatAsState(
+      targetValue = selectedIndex.toFloat(),
+      animationSpec = ManoMotion.TabIndicatorSpring,
+      label = "medicineAudienceSlidingIndex",
+    )
   Surface(
     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
     shape = RoundedCornerShape(16.dp),
     border = BorderStroke(1.dp, manoBorderColor()),
     modifier = Modifier.fillMaxWidth().testTag("medicine_detail_audience_tabs"),
   ) {
-    Row(
-      modifier = Modifier.fillMaxWidth().padding(4.dp),
-      horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-      MedicineAudienceTab.entries.forEach { tab ->
-        val selected = activeTab == tab
-        val icon =
-          when (tab) {
-            MedicineAudienceTab.FAMILY -> Icons.Rounded.FamilyRestroom
-            MedicineAudienceTab.PHARMACIST ->
-              if (isVerifiedPharmacist) Icons.Rounded.VerifiedUser else Icons.Rounded.Lock
-          }
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth().padding(4.dp)) {
+      val slotGap = 6.dp
+      val slotWidth = ((maxWidth - slotGap) / 2f).coerceAtLeast(0.dp)
+      if (slotWidth > 0.dp) {
         Surface(
-          onClick = { onSelectTab(tab) },
-          color = if (selected) manoCardSurface() else MaterialTheme.colorScheme.surface.copy(alpha = 0f),
+          color = manoCardSurface(),
           shape = RoundedCornerShape(12.dp),
-          tonalElevation = if (selected) 2.dp else 0.dp,
-          modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag(tab.tag),
-        ) {
-          Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
+          border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.24f)),
+          shadowElevation = 2.dp,
+          modifier =
+            Modifier
+              .offset(x = (slotWidth + slotGap) * animatedIndex)
+              .width(slotWidth)
+              .height(48.dp),
+        ) {}
+      }
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(slotGap),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        MedicineAudienceTab.entries.forEach { tab ->
+          val selected = activeTab == tab
+          val icon =
+            when (tab) {
+              MedicineAudienceTab.FAMILY -> Icons.Rounded.FamilyRestroom
+              MedicineAudienceTab.PHARMACIST ->
+                if (isVerifiedPharmacist) Icons.Rounded.VerifiedUser else Icons.Rounded.Lock
+            }
+          val tintColor by
+            animateColorAsState(
+              targetValue =
+                if (selected) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.onSurfaceVariant,
+              animationSpec = tween(240, easing = ManoMotion.FluidTab),
+              label = "medAudienceTint_${tab.name}",
+            )
+          val iconScale by
+            animateFloatAsState(
+              targetValue = if (selected) 1.10f else 0.96f,
+              animationSpec = ManoMotion.TabIconSpring,
+              label = "medAudienceScale_${tab.name}",
+            )
+          Surface(
+            onClick = {
+              if (!selected) {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onSelectTab(tab)
+              }
+            },
+            color = Color.Transparent,
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.weight(1f).height(48.dp).minimumInteractiveComponentSize().testTag(tab.tag),
           ) {
-            Icon(
-              imageVector = icon,
-              contentDescription = null,
-              tint =
-                if (selected) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurfaceVariant,
-              modifier = Modifier.size(18.dp),
-            )
-            Text(
-              text = tab.labelFa,
-              style = MaterialTheme.typography.labelMedium,
-              fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-              color =
-                if (selected) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Row(
+              modifier = Modifier.fillMaxSize().padding(horizontal = 10.dp),
+              horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = tintColor,
+                modifier = Modifier.size(18.dp).scale(iconScale),
+              )
+              Text(
+                text = tab.labelFa,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                color = tintColor,
+              )
+            }
           }
         }
       }

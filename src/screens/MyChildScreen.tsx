@@ -58,6 +58,9 @@ import { HeroG6pdShieldStrip } from '../components/HeroG6pdShieldStrip.tsx';
 import { G6pdQuickCheckModal } from '../components/G6pdQuickCheckModal.tsx';
 import { G6pdHouseholdAuditModal } from '../components/G6pdHouseholdAuditModal.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
+import { HomeActiveSafetyDigestCard } from '../components/HomeActiveSafetyDigestCard.tsx';
+import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
+import { PharmacyClinicSummaryCard } from '../components/PharmacyClinicSummaryCard.tsx';
 
 const EXACT_AGE_MONTH_PRESETS = [2, 6, 12, 18, 24, 36, 60] as const;
 const NO_ALLERGY_LABEL_FA = 'فاقد حساسیت دارویی';
@@ -558,6 +561,64 @@ const LegacyMyChildScreen: React.FC = () => {
             </div>
             <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-muted)] transition-transform group-hover:-translate-x-0.5" />
           </button>
+        </section>
+
+        {/* Active Child Safety Digest */}
+        <HomeActiveSafetyDigestCard embedded />
+
+        {/* Child Vaccination Schedule Tracking */}
+        <section
+          aria-label="پیگیری مراقبت و واکسیناسیون کودک"
+          data-testid="profile-vaccine-tracking"
+          className="mano-sheet-section mano-sheet-band-sage min-w-0 space-y-2.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-info-soft)] text-[var(--mano-info)]">
+                <Syringe aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
+              </span>
+              <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">پیگیری مراقبت و واکسیناسیون کودک</h2>
+            </div>
+            <span className="rounded-full bg-[var(--mano-surface)]/80 px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)] dark:bg-[var(--mano-primary-soft)]">
+              برنامه کشوری واکسن
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => navigate({ name: 'vaccines' })}
+            className="group flex min-h-[46px] w-full min-w-0 items-center justify-between gap-3 rounded-[14px] bg-[var(--mano-surface)]/80 px-3.5 py-2 text-right transition-colors hover:bg-[var(--mano-surface)]"
+          >
+            <span data-testid="profile-vaccine-next-summary" className="min-w-0 text-xs font-semibold leading-6 text-[var(--mano-ink)] [overflow-wrap:anywhere]">
+              {activeBirthEpochMs == null
+                ? 'تاریخ تولد کودک را در فرم همین صفحه برای زمان‌بندی واکسن‌ها ثبت کنید.'
+                : vaccineSummary.nextUpcoming?.definition.titleFa
+                  ? `موعد بعدی: ${vaccineSummary.nextUpcoming.definition.titleFa}`
+                  : 'در جدول فعلی نوبت آینده‌ای نمایش داده نمی‌شود.'}
+            </span>
+            <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)] transition-transform group-hover:-translate-x-0.5" />
+          </button>
+        </section>
+
+        {/* 24-Hour Fever & Medication Timeline */}
+        <div data-testid="profile-fever-timeline-section" className="min-w-0 bg-[var(--mano-surface-soft)]/35">
+          <FeverDoseTimelineCard compact embedded />
+        </div>
+
+        {/* Pharmacy & Clinic Visit Summary Card */}
+        <section
+          aria-label="گزارش آماده تحویل به داروخانه و مطب"
+          data-testid="profile-clinic-summary-section"
+          className="mano-sheet-section min-w-0"
+        >
+          <DisclosureSection
+            title="کارت آماده تحویل به داروخانه و مطب (چاپ / PDF)"
+            subtitle="خلاصه وضعیت کودک، حساسیت‌ها و دوزهای ۲۴ ساعت اخیر برای ارائه به پزشک یا داروساز"
+            icon={<ClipboardList aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />}
+          >
+            <div className="pt-2">
+              <PharmacyClinicSummaryCard compact embedded />
+            </div>
+          </DisclosureSection>
         </section>
 
         {/* Parent Quick Notes */}

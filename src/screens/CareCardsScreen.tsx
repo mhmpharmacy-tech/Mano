@@ -241,10 +241,10 @@ const LegacyCareCardsScreen: React.FC = () => {
                   key={opt.id}
                   type="button"
                   onClick={() => setCardType(opt.id)}
-                  className={`min-h-[48px] rounded-xl border px-3.5 text-xs font-bold transition-colors ${
+                  className={`mano-tactile min-h-[48px] rounded-xl border px-3.5 text-xs font-bold ${
                     cardType === opt.id
-                      ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
-                      : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+                      ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)] shadow-[var(--mano-shadow-card)]'
+                      : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:text-[var(--mano-ink)]'
                   }`}
                 >
                   {opt.label}

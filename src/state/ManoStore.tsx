@@ -50,11 +50,16 @@ export interface ToastMessage {
   tone: 'info' | 'success' | 'danger';
 }
 
+export type ManoWorkspaceRole = 'family' | 'pharmacist';
+
 interface ManoContextValue {
   dataGeneration: string;
   persistenceIssue: string | null;
   route: AppRoute;
   navigate: (next: AppRoute) => void;
+  workspaceRole: ManoWorkspaceRole;
+  enterPharmacistWorkspace: () => void;
+  returnToFamilyWorkspace: () => void;
   theme: 'light' | 'dark';
   toggleTheme: () => void;
   homeViewStyle: HomeViewStyle;
@@ -166,6 +171,12 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [route, setRoute] = useState<AppRoute>(() =>
     typeof window !== 'undefined' ? parseHashToRoute(window.location.hash) : { name: 'home' },
   );
+  const [workspaceRole, setWorkspaceRole] = useState<ManoWorkspaceRole>(() => {
+    const initialRoute = typeof window !== 'undefined' ? parseHashToRoute(window.location.hash) : { name: 'home' as const };
+    return initialRoute.name === 'pharmacist-portal' || ('loginEntry' in initialRoute && initialRoute.loginEntry === 'professional')
+      ? 'pharmacist'
+      : 'family';
+  });
   const [activeHighFeverAlert, setActiveHighFeverAlert] = useState<TimelineTempPoint | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -285,9 +296,30 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       window.location.hash = targetHash;
     }
     setRoute(next);
+    if (next.name === 'pharmacist-portal' || ('loginEntry' in next && next.loginEntry === 'professional')) {
+      setWorkspaceRole('pharmacist');
+    } else if (next.name === 'home') {
+      setWorkspaceRole('family');
+    }
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }, []);
+
+  useEffect(() => {
+    if (route.name === 'pharmacist-portal' || ('loginEntry' in route && route.loginEntry === 'professional')) {
+      setWorkspaceRole('pharmacist');
+    }
+  }, [route]);
+
+  const enterPharmacistWorkspace = useCallback(() => {
+    setWorkspaceRole('pharmacist');
+    navigate({ name: 'pharmacist-portal' });
+  }, [navigate]);
+
+  const returnToFamilyWorkspace = useCallback(() => {
+    setWorkspaceRole('family');
+    navigate({ name: 'home' });
+  }, [navigate]);
 
   const toggleTheme = useCallback(() => {
     setState((prev) => ({ ...prev, theme: prev.theme === 'dark' ? 'light' : 'dark' }));
@@ -878,6 +910,9 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     persistenceIssue: recoveryIssue ?? persistenceIssue,
     route,
     navigate,
+    workspaceRole,
+    enterPharmacistWorkspace,
+    returnToFamilyWorkspace,
     theme: state.theme,
     toggleTheme,
     homeViewStyle: state.homeViewStyle,

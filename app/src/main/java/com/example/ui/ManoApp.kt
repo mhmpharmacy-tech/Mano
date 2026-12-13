@@ -7,6 +7,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -15,10 +16,10 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import com.example.ui.theme.ManoMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -39,6 +40,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -80,6 +82,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Vaccines
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -115,6 +118,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,8 +127,10 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.core.view.WindowCompat
@@ -142,6 +148,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -283,6 +290,11 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+enum class ManoWorkspaceRole {
+  FAMILY,
+  PHARMACIST,
+}
+
 private data class NavTab(
   val label: String,
   val glyphKey: String,
@@ -290,6 +302,7 @@ private data class NavTab(
   val tag: String,
   val accentRole: TopicAccentRole,
   val opensDrawer: Boolean = false,
+  val exitsToFamily: Boolean = false,
 )
 
 private data class DrawerNavItem(
@@ -807,6 +820,14 @@ fun ManoApp(
   val navBackStackEntry by navController.currentBackStackEntryAsState()
   val currentDest = navBackStackEntry?.destination
   val isHome = currentDest?.hasRoute<HomeRoute>() != false
+  var activeWorkspace by rememberSaveable { mutableStateOf(ManoWorkspaceRole.FAMILY) }
+  val isPharmacistWorkspace = activeWorkspace == ManoWorkspaceRole.PHARMACIST
+
+  LaunchedEffect(currentDest) {
+    if (currentDest?.hasRoute<PharmacistPortalRoute>() == true) {
+      activeWorkspace = ManoWorkspaceRole.PHARMACIST
+    }
+  }
 
   val primaryTabs =
     remember {
@@ -814,10 +835,54 @@ fun ManoApp(
         NavTab("خانه", "Home", HomeRoute, "nav_home", TopicAccentRole.TEAL),
         NavTab("علائم", "Stethoscope", SymptomsRoute(), "nav_symptoms", TopicAccentRole.CORAL),
         NavTab("تب‌بر", "Calculator", FeverDoseCalculatorRoute(), "nav_fever", TopicAccentRole.TEAL),
-        NavTab("رشد", "Scale", GrowthRoute, "nav_growth", TopicAccentRole.SAGE),
+        NavTab("پروفایل", "Baby", MyChildRoute, "nav_profile", TopicAccentRole.PLUM),
         NavTab("همه", "GridView", HomeRoute, "nav_all", TopicAccentRole.PLUM, opensDrawer = true),
       )
     }
+
+  val pharmacistTabs =
+    remember {
+      listOf(
+        NavTab(
+          label = "میز کار",
+          glyphKey = "NotebookPen",
+          route = PharmacistPortalRoute,
+          tag = "nav_ph_desk",
+          accentRole = TopicAccentRole.PLUM,
+        ),
+        NavTab(
+          label = "کارت مراقبت",
+          glyphKey = "FileText",
+          route = CareCardsRoute,
+          tag = "nav_ph_cards",
+          accentRole = TopicAccentRole.TEAL,
+        ),
+        NavTab(
+          label = "مرجع دارو",
+          glyphKey = "Pill",
+          route = MedicinesRoute,
+          tag = "nav_ph_medicines",
+          accentRole = TopicAccentRole.SKY,
+        ),
+        NavTab(
+          label = "اسکنر",
+          glyphKey = "ScanLine",
+          route = SyrupScannerRoute,
+          tag = "nav_ph_scanner",
+          accentRole = TopicAccentRole.SAGE,
+        ),
+        NavTab(
+          label = "خانواده",
+          glyphKey = "Home",
+          route = HomeRoute,
+          tag = "nav_ph_exit_family",
+          accentRole = TopicAccentRole.CORAL,
+          exitsToFamily = true,
+        ),
+      )
+    }
+
+  val activeTabs = if (isPharmacistWorkspace) pharmacistTabs else primaryTabs
 
   var homeScrollToTopTrigger by remember { mutableIntStateOf(0) }
 
@@ -850,6 +915,18 @@ fun ManoApp(
         restoreState = true
       }
     }
+  }
+
+  fun enterPharmacistWorkspace() {
+    activeWorkspace = ManoWorkspaceRole.PHARMACIST
+    navController.navigate(PharmacistPortalRoute) {
+      launchSingleTop = true
+    }
+  }
+
+  fun returnToFamilyWorkspace() {
+    activeWorkspace = ManoWorkspaceRole.FAMILY
+    navigateTopLevel(HomeRoute)
   }
 
   val inheritedDark = LocalManoDarkTheme.current
@@ -1082,11 +1159,22 @@ fun ManoApp(
               TopAppBar(
                 colors =
                   TopAppBarDefaults.topAppBarColors(
-                    containerColor = colors.background.copy(alpha = if (isDark) 0.92f else 0.88f),
+                    containerColor =
+                      if (isPharmacistWorkspace) {
+                        colors.lavender.container.copy(alpha = if (isDark) 0.88f else 0.96f)
+                      } else {
+                        colors.background.copy(alpha = if (isDark) 0.92f else 0.88f)
+                      },
                     titleContentColor = colors.ink,
                   ),
                 navigationIcon = {
-                  if (!isHome) {
+                  val isWorkspaceLanding =
+                    if (isPharmacistWorkspace) {
+                      currentDest?.hasRoute<PharmacistPortalRoute>() == true
+                    } else {
+                      isHome
+                    }
+                  if (!isWorkspaceLanding) {
                     ManoIconButton(
                       icon = Icons.AutoMirrored.Rounded.ArrowBack,
                       contentDescription = "بازگشت",
@@ -1096,28 +1184,72 @@ fun ManoApp(
                   }
                 },
                 title = {
-                  Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier =
-                      Modifier
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable { navigateTopLevel(HomeRoute) }
-                        .padding(vertical = 4.dp, horizontal = 2.dp),
-                  ) {
-                    Image(
-                      painter = painterResource(R.drawable.img_mano_orbit_hero),
-                      contentDescription = "نشان مانو کید",
-                      contentScale = ContentScale.Fit,
-                      modifier = Modifier.size(ManoIconScale.BrandHeader),
-                    )
-                    Text(
-                      text = "مانو کید",
-                      style = MaterialTheme.typography.titleLarge,
-                      fontWeight = FontWeight.ExtraBold,
-                      color = if (isDark) colors.ink else MaterialTheme.colorScheme.primary,
-                      maxLines = 1,
-                    )
+                  if (isPharmacistWorkspace) {
+                    Row(
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(8.dp),
+                      modifier =
+                        Modifier
+                          .clip(RoundedCornerShape(14.dp))
+                          .clickable { enterPharmacistWorkspace() }
+                          .padding(vertical = 4.dp, horizontal = 2.dp)
+                          .testTag("topbar_pharmacist_brand"),
+                    ) {
+                      Box(
+                        modifier =
+                          Modifier
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(colors.lavender.accent),
+                        contentAlignment = Alignment.Center,
+                      ) {
+                        Icon(
+                          imageVector = Icons.Rounded.VerifiedUser,
+                          contentDescription = null,
+                          tint = if (isDark) colors.heroDeepStart else colors.onPrimary,
+                          modifier = Modifier.size(18.dp),
+                        )
+                      }
+                      Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                        Text(
+                          text = "پرتال داروسازان",
+                          style = MaterialTheme.typography.titleMedium,
+                          fontWeight = FontWeight.ExtraBold,
+                          color = colors.lavender.accentInk,
+                          maxLines = 1,
+                        )
+                        Text(
+                          text = "میز کار کلینیکی مانو",
+                          style = MaterialTheme.typography.labelSmall,
+                          color = colors.muted,
+                          maxLines = 1,
+                        )
+                      }
+                    }
+                  } else {
+                    Row(
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(8.dp),
+                      modifier =
+                        Modifier
+                          .clip(RoundedCornerShape(14.dp))
+                          .clickable { returnToFamilyWorkspace() }
+                          .padding(vertical = 4.dp, horizontal = 2.dp),
+                    ) {
+                      Image(
+                        painter = painterResource(R.drawable.img_mano_orbit_hero),
+                        contentDescription = "نشان مانو کید",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(ManoIconScale.BrandHeader),
+                      )
+                      Text(
+                        text = "مانو کید",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = if (isDark) colors.ink else MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                      )
+                    }
                   }
                 },
                 actions = {
@@ -1128,56 +1260,121 @@ fun ManoApp(
                     modifier = Modifier.padding(end = 4.dp),
                     testTag = "topbar_theme_toggle",
                   )
-                  Surface(
-                    onClick = { scope.launch { drawerState.open() } },
-                    color = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(50),
-                    modifier =
-                      Modifier
-                        .padding(end = 4.dp)
-                        .minimumInteractiveComponentSize()
-                        .testTag("topbar_menu"),
-                  ) {
-                    Row(
-                      modifier = Modifier.padding(
-                        horizontal = if (useNavigationRail) 13.dp else 10.dp,
-                        vertical = 9.dp,
-                      ),
-                      verticalAlignment = Alignment.CenterVertically,
-                      horizontalArrangement = Arrangement.spacedBy(5.dp),
+                  if (isPharmacistWorkspace) {
+                    Surface(
+                      onClick = ::returnToFamilyWorkspace,
+                      color = colors.card,
+                      border = BorderStroke(1.dp, colors.lavender.border),
+                      shape = RoundedCornerShape(50),
+                      modifier =
+                        Modifier
+                          .padding(end = 6.dp)
+                          .minimumInteractiveComponentSize()
+                          .testTag("topbar_return_family_btn"),
                     ) {
-                      Icon(
-                        imageVector = Icons.Rounded.GridView,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(ManoIconScale.Sm),
-                      )
-                      Text(
-                        text = if (useNavigationRail) "ابزارها و پرونده" else "ابزارها",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        maxLines = 1,
+                      Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                      ) {
+                        Icon(
+                          imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                          contentDescription = null,
+                          tint = colors.lavender.accentInk,
+                          modifier = Modifier.size(ManoIconScale.Xs),
+                        )
+                        Text(
+                          text = if (useNavigationRail) "بازگشت به خانواده" else "خانواده",
+                          style = MaterialTheme.typography.labelLarge,
+                          fontWeight = FontWeight.Bold,
+                          color = colors.lavender.accentInk,
+                          maxLines = 1,
+                        )
+                      }
+                    }
+                  } else {
+                    Surface(
+                      onClick = ::enterPharmacistWorkspace,
+                      color = colors.lavender.container,
+                      border = BorderStroke(1.dp, colors.lavender.border),
+                      shape = RoundedCornerShape(50),
+                      modifier =
+                        Modifier
+                          .padding(end = 4.dp)
+                          .minimumInteractiveComponentSize()
+                          .testTag("topbar_pharmacist_portal_btn"),
+                    ) {
+                      Row(
+                        modifier = Modifier.padding(
+                          horizontal = if (useNavigationRail) 12.dp else 9.dp,
+                          vertical = 9.dp,
+                        ),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                      ) {
+                        Icon(
+                          imageVector = Icons.Rounded.LocalPharmacy,
+                          contentDescription = null,
+                          tint = colors.lavender.accentInk,
+                          modifier = Modifier.size(ManoIconScale.Sm),
+                        )
+                        Text(
+                          text = if (useNavigationRail) "پرتال داروسازان" else "داروسازان",
+                          style = MaterialTheme.typography.labelMedium,
+                          fontWeight = FontWeight.ExtraBold,
+                          color = colors.lavender.accentInk,
+                          maxLines = 1,
+                        )
+                      }
+                    }
+                    Surface(
+                      onClick = { scope.launch { drawerState.open() } },
+                      color = MaterialTheme.colorScheme.primary,
+                      shape = RoundedCornerShape(50),
+                      modifier =
+                        Modifier
+                          .padding(end = 4.dp)
+                          .minimumInteractiveComponentSize()
+                          .testTag("topbar_menu"),
+                    ) {
+                      Row(
+                        modifier = Modifier.padding(
+                          horizontal = if (useNavigationRail) 13.dp else 10.dp,
+                          vertical = 9.dp,
+                        ),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                      ) {
+                        Icon(
+                          imageVector = Icons.Rounded.GridView,
+                          contentDescription = null,
+                          tint = MaterialTheme.colorScheme.onPrimary,
+                          modifier = Modifier.size(ManoIconScale.Sm),
+                        )
+                        Text(
+                          text = if (useNavigationRail) "ابزارها و پرونده" else "ابزارها",
+                          style = MaterialTheme.typography.labelLarge,
+                          fontWeight = FontWeight.Bold,
+                          color = MaterialTheme.colorScheme.onPrimary,
+                          maxLines = 1,
+                        )
+                      }
+                    }
+                    if (useNavigationRail) {
+                      ManoIconButton(
+                        icon = Icons.Rounded.Search,
+                        contentDescription = "جست‌وجوی سراسری",
+                        onClick = { showGlobalSearchSheet = true },
+                        testTag = "topbar_search",
                       )
                     }
                   }
-                  if (useNavigationRail) {
-                    ManoIconButton(
-                      icon = Icons.Rounded.Search,
-                      contentDescription = "جست‌وجوی سراسری",
-                      onClick = { showGlobalSearchSheet = true },
-                      testTag = "topbar_search",
-                    )
-                  }
-                  ManoIconButton(
-                    icon = Icons.Rounded.PersonOutline,
-                    contentDescription = "پروفایل فرزند من",
-                    onClick = { navController.navigate(MyChildRoute) { launchSingleTop = true } },
-                    testTag = "topbar_my_child",
-                  )
                 },
               )
-              HorizontalDivider(thickness = 0.75.dp, color = colors.border)
+              HorizontalDivider(
+                thickness = if (isPharmacistWorkspace) 1.dp else 0.75.dp,
+                color = if (isPharmacistWorkspace) colors.lavender.border else colors.border,
+              )
               AnimatedVisibility(
                 visible = !isPreviewBannerDismissed,
                 enter = fadeIn() + expandVertically(),
@@ -1220,32 +1417,41 @@ fun ManoApp(
           bottomBar = {
             if (!useNavigationRail) {
               ManoFloatingBottomNavBar(
-                tabs = primaryTabs,
+                tabs = activeTabs,
                 glyphs = navGlyphs,
                 isTabSelected = { tab ->
-                  if (tab.opensDrawer) {
-                    drawerState.isOpen
-                  } else {
-                    when (tab.route) {
-                      is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
-                      is SymptomsRoute -> currentDest?.hasRoute<SymptomsRoute>() == true
-                      is FeverDoseCalculatorRoute ->
-                        currentDest?.hasRoute<FeverDoseCalculatorRoute>() == true ||
-                          currentDest?.hasRoute<MedicinesRoute>() == true ||
-                          currentDest?.hasRoute<MedicineDetailRoute>() == true
-                      is GrowthRoute ->
-                        currentDest?.hasRoute<GrowthRoute>() == true ||
-                          currentDest?.hasRoute<NutritionRoute>() == true ||
-                          currentDest?.hasRoute<VaccinesRoute>() == true
-                      else -> false
-                    }
+                  when {
+                    tab.exitsToFamily -> false
+                    tab.opensDrawer -> drawerState.isOpen
+                    tab.route is PharmacistPortalRoute ->
+                      currentDest?.hasRoute<PharmacistPortalRoute>() == true
+                    tab.route is CareCardsRoute ->
+                      currentDest?.hasRoute<CareCardsRoute>() == true
+                    tab.route is MedicinesRoute ->
+                      currentDest?.hasRoute<MedicinesRoute>() == true ||
+                        currentDest?.hasRoute<MedicineDetailRoute>() == true
+                    tab.route is SyrupScannerRoute ->
+                      currentDest?.hasRoute<SyrupScannerRoute>() == true
+                    tab.route is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
+                    tab.route is SymptomsRoute -> currentDest?.hasRoute<SymptomsRoute>() == true
+                    tab.route is FeverDoseCalculatorRoute ->
+                      currentDest?.hasRoute<FeverDoseCalculatorRoute>() == true ||
+                        currentDest?.hasRoute<MedicinesRoute>() == true ||
+                        currentDest?.hasRoute<MedicineDetailRoute>() == true
+                    tab.route is MyChildRoute ->
+                      currentDest?.hasRoute<MyChildRoute>() == true ||
+                        currentDest?.hasRoute<ClinicalVisitSheetRoute>() == true
+                    else -> false
                   }
                 },
                 onSelectTab = { tab ->
-                  if (tab.opensDrawer) {
-                    scope.launch { drawerState.open() }
-                  } else {
-                    navigateTopLevel(tab.route)
+                  when {
+                    tab.exitsToFamily -> returnToFamilyWorkspace()
+                    tab.opensDrawer -> scope.launch { drawerState.open() }
+                    isPharmacistWorkspace -> {
+                      navController.navigate(tab.route) { launchSingleTop = true }
+                    }
+                    else -> navigateTopLevel(tab.route)
                   }
                 },
               )
@@ -1254,45 +1460,74 @@ fun ManoApp(
         ) { innerPadding ->
           Row(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             if (useNavigationRail) {
+              val railHaptic = LocalHapticFeedback.current
               NavigationRail(
-                containerColor = colors.card,
+                containerColor = if (isPharmacistWorkspace) colors.lavender.container else colors.card,
                 modifier = Modifier.fillMaxHeight(),
               ) {
-                primaryTabs.forEach { tab ->
+                activeTabs.forEach { tab ->
                   val selected =
-                    if (tab.opensDrawer) {
-                      drawerState.isOpen
-                    } else {
-                      when (tab.route) {
-                        is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
-                        is SymptomsRoute -> currentDest?.hasRoute<SymptomsRoute>() == true
-                        is FeverDoseCalculatorRoute ->
-                          currentDest?.hasRoute<FeverDoseCalculatorRoute>() == true ||
-                            currentDest?.hasRoute<MedicinesRoute>() == true ||
-                            currentDest?.hasRoute<MedicineDetailRoute>() == true
-                        is GrowthRoute ->
-                          currentDest?.hasRoute<GrowthRoute>() == true ||
-                            currentDest?.hasRoute<NutritionRoute>() == true ||
-                            currentDest?.hasRoute<VaccinesRoute>() == true
-                        else -> false
-                      }
+                    when {
+                      tab.exitsToFamily -> false
+                      tab.opensDrawer -> drawerState.isOpen
+                      tab.route is PharmacistPortalRoute ->
+                        currentDest?.hasRoute<PharmacistPortalRoute>() == true
+                      tab.route is CareCardsRoute ->
+                        currentDest?.hasRoute<CareCardsRoute>() == true
+                      tab.route is MedicinesRoute ->
+                        currentDest?.hasRoute<MedicinesRoute>() == true ||
+                          currentDest?.hasRoute<MedicineDetailRoute>() == true
+                      tab.route is SyrupScannerRoute ->
+                        currentDest?.hasRoute<SyrupScannerRoute>() == true
+                      tab.route is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
+                      tab.route is SymptomsRoute -> currentDest?.hasRoute<SymptomsRoute>() == true
+                      tab.route is FeverDoseCalculatorRoute ->
+                        currentDest?.hasRoute<FeverDoseCalculatorRoute>() == true ||
+                          currentDest?.hasRoute<MedicinesRoute>() == true ||
+                          currentDest?.hasRoute<MedicineDetailRoute>() == true
+                      tab.route is MyChildRoute ->
+                        currentDest?.hasRoute<MyChildRoute>() == true ||
+                          currentDest?.hasRoute<ClinicalVisitSheetRoute>() == true
+                      else -> false
                     }
-                  val railAccent = MaterialTheme.colorScheme.primary
+                  val railAccent =
+                    if (isPharmacistWorkspace) colors.lavender.accent else MaterialTheme.colorScheme.primary
+                  val railIconTint by
+                    animateColorAsState(
+                      targetValue = if (selected) railAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+                      animationSpec = tween(240, easing = ManoMotion.FluidTab),
+                      label = "railTint_${tab.tag}",
+                    )
+                  val railIconScale by
+                    animateFloatAsState(
+                      targetValue = if (selected) 1.12f else 0.98f,
+                      animationSpec = ManoMotion.TabIconSpring,
+                      label = "railScale_${tab.tag}",
+                    )
                   NavigationRailItem(
                     selected = selected,
                     onClick = {
-                      if (tab.opensDrawer) {
-                        scope.launch { drawerState.open() }
-                      } else {
-                        navigateTopLevel(tab.route)
+                      railHaptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                      when {
+                        tab.exitsToFamily -> returnToFamilyWorkspace()
+                        tab.opensDrawer -> scope.launch { drawerState.open() }
+                        isPharmacistWorkspace -> {
+                          navController.navigate(tab.route) { launchSingleTop = true }
+                        }
+                        else -> navigateTopLevel(tab.route)
                       }
                     },
                     icon = {
                       val glyph = navGlyphs[tab.glyphKey]
                       if (glyph != null) {
-                        CatalogCategoryIcon(glyph, Modifier.size(24.dp), tint = if (selected) railAccent else MaterialTheme.colorScheme.onSurfaceVariant)
+                        CatalogCategoryIcon(glyph, Modifier.size(24.dp).scale(railIconScale), tint = railIconTint)
                       } else {
-                        Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(24.dp))
+                        Icon(
+                          Icons.Rounded.AutoAwesome,
+                          contentDescription = null,
+                          tint = railIconTint,
+                          modifier = Modifier.size(24.dp).scale(railIconScale),
+                        )
                       }
                     },
                     label = { Text(tab.label) },
@@ -1315,22 +1550,46 @@ fun ManoApp(
               navController = navController,
               startDestination = HomeRoute,
               enterTransition = {
-                fadeIn(animationSpec = tween(240, easing = FastOutSlowInEasing)) +
-                  slideInHorizontally(animationSpec = tween(280, easing = FastOutSlowInEasing)) { -it / 10 } +
-                  scaleIn(animationSpec = tween(280, easing = FastOutSlowInEasing), initialScale = 0.985f)
+                val fromTab = topLevelTabOrder(initialState.destination)
+                val toTab = topLevelTabOrder(targetState.destination)
+                if (fromTab >= 0 && toTab >= 0 && fromTab != toTab) {
+                  val rtlDir = if (toTab > fromTab) -1 else 1
+                  fadeIn(animationSpec = ManoMotion.fadeEnterSpec(260)) +
+                    slideInHorizontally(animationSpec = ManoMotion.slideSpec(320)) { rtlDir * (it / 10) } +
+                    scaleIn(animationSpec = ManoMotion.scaleEnterSpec(320), initialScale = 0.986f)
+                } else {
+                  fadeIn(animationSpec = ManoMotion.fadeEnterSpec(260)) +
+                    slideInHorizontally(animationSpec = ManoMotion.slideSpec(320)) { -it / 11 } +
+                    scaleIn(animationSpec = ManoMotion.scaleEnterSpec(320), initialScale = 0.984f)
+                }
               },
               exitTransition = {
-                fadeOut(animationSpec = tween(180, easing = FastOutSlowInEasing)) +
-                  scaleOut(animationSpec = tween(220, easing = FastOutSlowInEasing), targetScale = 0.99f)
+                val fromTab = topLevelTabOrder(initialState.destination)
+                val toTab = topLevelTabOrder(targetState.destination)
+                if (fromTab >= 0 && toTab >= 0 && fromTab != toTab) {
+                  val rtlDir = if (toTab > fromTab) -1 else 1
+                  fadeOut(animationSpec = ManoMotion.fadeExitSpec(180)) +
+                    slideOutHorizontally(animationSpec = ManoMotion.exitSlideSpec(210)) { -rtlDir * (it / 14) } +
+                    scaleOut(
+                      animationSpec = tween(200, easing = ManoMotion.EmphasizedAccelerate),
+                      targetScale = 0.992f,
+                    )
+                } else {
+                  fadeOut(animationSpec = ManoMotion.fadeExitSpec(180)) +
+                    scaleOut(
+                      animationSpec = tween(210, easing = ManoMotion.EmphasizedAccelerate),
+                      targetScale = 0.992f,
+                    )
+                }
               },
               popEnterTransition = {
-                fadeIn(animationSpec = tween(230, easing = FastOutSlowInEasing)) +
-                  slideInHorizontally(animationSpec = tween(260, easing = FastOutSlowInEasing)) { it / 12 } +
-                  scaleIn(animationSpec = tween(260, easing = FastOutSlowInEasing), initialScale = 0.99f)
+                fadeIn(animationSpec = ManoMotion.fadeEnterSpec(250)) +
+                  slideInHorizontally(animationSpec = ManoMotion.slideSpec(300)) { it / 12 } +
+                  scaleIn(animationSpec = ManoMotion.scaleEnterSpec(300), initialScale = 0.988f)
               },
               popExitTransition = {
-                fadeOut(animationSpec = tween(170, easing = FastOutSlowInEasing)) +
-                  slideOutHorizontally(animationSpec = tween(220, easing = FastOutSlowInEasing)) { -it / 10 }
+                fadeOut(animationSpec = ManoMotion.fadeExitSpec(170)) +
+                  slideOutHorizontally(animationSpec = ManoMotion.exitSlideSpec(210)) { -it / 11 }
               },
             ) {
               composable<CareCardsRoute> {
@@ -1809,6 +2068,7 @@ fun ManoApp(
                   onOpenMyChildProfile = { navController.navigate(MyChildRoute) { launchSingleTop = true } },
                   onOpen3DWeighingGuide = { navController.navigate(SupplementsHygieneRoute) { launchSingleTop = true } },
                   onFeedback = viewModel::showToast,
+                  onAskPharmacist = { navController.navigate(AskPharmacistRoute) { launchSingleTop = true } },
                 )
               }
 
@@ -2108,7 +2368,7 @@ fun ManoApp(
                   onRetryOfflineSync = { cloudVm?.syncPendingOfflineQueue(silent = false) },
                   onShowFeedback = viewModel::showToast,
                   onOpenCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
-                  onOpenPharmacistPortal = { navController.navigate(PharmacistPortalRoute) { launchSingleTop = true } },
+                  onOpenPharmacistPortal = ::enterPharmacistWorkspace,
                   onOpenVisitSheet = { navController.navigate(ClinicalVisitSheetRoute) { launchSingleTop = true } },
                 )
               }
@@ -2122,11 +2382,7 @@ fun ManoApp(
                   isLoadingStaffInbox = isLoadingStaffInbox,
                   staffActionInFlightCaseId = staffActionInFlightCaseId,
                   staffErrorFa = staffErrorFa,
-                  onBackToFamily = {
-                    if (!navController.popBackStack()) {
-                      navController.navigate(HomeRoute) { launchSingleTop = true }
-                    }
-                  },
+                  onBackToFamily = ::returnToFamilyWorkspace,
                   onCloudAuthSuccess = { viewModel.showToast("اتصال به حساب گوگل داروساز انجام شد.") },
                   onCloudAuthError = { msg -> viewModel.showToast(msg) },
                   onSignedOut = { viewModel.showToast("از حساب گوگل خارج شدید.") },
@@ -2141,12 +2397,23 @@ fun ManoApp(
                   },
                   onShowFeedback = viewModel::showToast,
                   onOpenCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
-
-
+                  onOpenMedicines = { navController.navigate(MedicinesRoute) { launchSingleTop = true } },
+                  onOpenSyrupScanner = { navController.navigate(SyrupScannerRoute) { launchSingleTop = true } },
                 )
               }
 
               composable<MyChildRoute> {
+                val uid = currentUser?.uid
+                val history = key(uid) {
+                  remember(uid) { viewModel.growthHistory(uid) }.collectAsStateWithLifecycle(initialValue = emptyList()).value
+                }
+                val previousCare = remember(uid, localFeverLogs, activeCloudFeverLogs, history) {
+                  PreviousCare.latest(uid, localFeverLogs, activeCloudFeverLogs, history)
+                }
+                val profileVaccineBadgeLabelFa =
+                  vaccineSummary.nextUpcoming?.let { next ->
+                    "${next.definition.milestoneLabelFa} • ${VaccinationScheduleEngine.formatRelativeDueLabelFa(next)}"
+                  } ?: ""
                 MyChildScreen(
                   profile = effectiveChildProfile,
                   exportedJson = uiState.exportedProfileJson,
@@ -2198,6 +2465,8 @@ fun ManoApp(
                   onOpenNutritionAdvisor = { navController.navigate(NutritionRoute) { launchSingleTop = true } },
                   onOpenVaccinesSchedule = { navController.navigate(VaccinesRoute) { launchSingleTop = true } },
                   onOpenTreatmentPlan = { navController.navigate(TreatmentPlanRoute) { launchSingleTop = true } },
+                  onOpenGrowthTracker = { navController.navigate(GrowthRoute) { launchSingleTop = true } },
+                  onOpenMedicines = { navController.navigate(MedicinesRoute) { launchSingleTop = true } },
                   treatmentPlanMedCount = treatmentPlan.medications.size,
                   pendingCloudSync = pendingProfileSync,
                   isSyncingOfflineQueue = isSyncingOfflineQueue,
@@ -2209,6 +2478,22 @@ fun ManoApp(
                     treatmentPlan.medications.map { it.nameWithStrengthFa }
                   },
                   onToggleG6pdShield = ::toggleG6pdShieldSynced,
+                  timelineSnapshot = timelineSnapshot,
+                  previousCare = previousCare,
+                  onContinueCare = { care ->
+                    if (care is PreviousCare.Temperature) {
+                      openMedicinesTimelineTab = true
+                      navController.navigate(MedicinesRoute) { launchSingleTop = true }
+                    } else {
+                      navController.navigate(GrowthRoute) { launchSingleTop = true }
+                      navController.currentBackStackEntry?.savedStateHandle?.set("open_growth_history", true)
+                    }
+                  },
+                  onOpenFeverTimeline = {
+                    openMedicinesTimelineTab = true
+                    navController.navigate(MedicinesRoute) { launchSingleTop = true }
+                  },
+                  vaccineBadgeLabelFa = profileVaccineBadgeLabelFa,
                 )
               }
 
@@ -2668,99 +2953,185 @@ private fun ManoFloatingBottomNavBar(
 ) {
   val colors = ManoTheme.colors
   val spacing = ManoTheme.spacing
+  val haptic = LocalHapticFeedback.current
+  val activeIndex = tabs.indexOfFirst { isTabSelected(it) }
+  val activeTab = tabs.getOrNull(activeIndex)
+  val animatedIndex by
+    animateFloatAsState(
+      targetValue = if (activeIndex >= 0) activeIndex.toFloat() else 0f,
+      animationSpec = ManoMotion.TabIndicatorSpring,
+      label = "navSlidingPillIndex",
+    )
+  val targetPillBg =
+    when (activeTab?.accentRole) {
+      TopicAccentRole.CORAL -> colors.coral.container
+      TopicAccentRole.SAGE -> colors.olive.container
+      TopicAccentRole.PLUM -> colors.lavender.container
+      else -> colors.sage.container
+    }
+  val targetPillBorder =
+    when (activeTab?.accentRole) {
+      TopicAccentRole.CORAL -> colors.coral.border
+      TopicAccentRole.SAGE -> colors.olive.border
+      TopicAccentRole.PLUM -> colors.lavender.border
+      else -> colors.sage.border
+    }
+  val targetPillAccent = activeTab?.accentRole?.resolveAccentColor() ?: MaterialTheme.colorScheme.primary
+  val animatedPillBg by
+    animateColorAsState(
+      targetValue = targetPillBg,
+      animationSpec = tween(280, easing = ManoMotion.FluidTab),
+      label = "navPillBg",
+    )
+  val animatedPillBorder by
+    animateColorAsState(
+      targetValue = targetPillBorder,
+      animationSpec = tween(280, easing = ManoMotion.FluidTab),
+      label = "navPillBorder",
+    )
+  val animatedPillAccent by
+    animateColorAsState(
+      targetValue = targetPillAccent,
+      animationSpec = tween(280, easing = ManoMotion.FluidTab),
+      label = "navPillAccent",
+    )
 
   val glassRimBrush =
     Brush.verticalGradient(
       colors =
         if (colors.isDark) {
-          listOf(PureWhite.copy(alpha = 0.14f), colors.border.copy(alpha = 0.72f))
+          listOf(colors.glassRim, colors.border.copy(alpha = 0.72f))
         } else {
-          listOf(PureWhite.copy(alpha = 0.96f), colors.border.copy(alpha = 0.68f))
+          listOf(colors.glassRim, colors.border.copy(alpha = 0.68f))
         },
     )
 
   Surface(
-    color = colors.card.copy(alpha = if (colors.isDark) 0.92f else 0.90f),
+    color = colors.glassStrong,
     shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
     border = BorderStroke(1.dp, glassRimBrush),
-    shadowElevation = if (colors.isDark) 4.dp else 10.dp,
+    shadowElevation = if (colors.isDark) 5.dp else 10.dp,
     modifier = Modifier.fillMaxWidth(),
   ) {
-    Row(
+    BoxWithConstraints(
       modifier =
         Modifier
           .fillMaxWidth()
           .navigationBarsPadding()
           .padding(horizontal = spacing.sm, vertical = 6.dp),
-      horizontalArrangement = Arrangement.spacedBy(spacing.xxs),
-      verticalAlignment = Alignment.CenterVertically,
     ) {
-      tabs.forEach { tab ->
-        val selected = isTabSelected(tab)
-        val tabAccent = if (selected) tab.accentRole.resolveAccentColor() else colors.muted
-        val selectedBg =
-          when (tab.accentRole) {
-            TopicAccentRole.CORAL -> colors.coral.container
-            TopicAccentRole.SAGE -> colors.olive.container
-            TopicAccentRole.PLUM -> colors.lavender.container
-            else -> colors.sage.container
-          }
-        val selectedBorder =
-          when (tab.accentRole) {
-            TopicAccentRole.CORAL -> colors.coral.border
-            TopicAccentRole.SAGE -> colors.olive.border
-            TopicAccentRole.PLUM -> colors.lavender.border
-            else -> colors.sage.border
-          }
-        val iconScale by
-          animateFloatAsState(
-            targetValue = if (selected) 1.07f else 1.0f,
-            animationSpec = spring(),
-            label = "navTabScale_${tab.tag}",
-          )
-        val itemShape = ManoComponentDefaults.ButtonShape
+      val tabCount = tabs.size.coerceAtLeast(1)
+      val slotGap = spacing.xxs
+      val slotWidth = ((maxWidth - slotGap * (tabCount - 1)) / tabCount).coerceAtLeast(0.dp)
+      val itemShape = ManoComponentDefaults.ButtonShape
 
+      val animatedAccentWidth by
+        animateDpAsState(
+          targetValue = if (activeIndex >= 0) 24.dp else 0.dp,
+          animationSpec = ManoMotion.TabAccentDpSpec,
+          label = "navPillAccentWidth",
+        )
+
+      if (activeIndex >= 0 && slotWidth > 0.dp) {
+        val pillOffsetX = (slotWidth + slotGap) * animatedIndex
         Surface(
-          onClick = { onSelectTab(tab) },
-          color = if (selected) selectedBg else Color.Transparent,
-          border = if (selected) BorderStroke(1.dp, selectedBorder) else null,
+          color = animatedPillBg,
+          border = BorderStroke(1.dp, animatedPillBorder),
           shape = itemShape,
           modifier =
             Modifier
-              .weight(1f)
-              .minimumInteractiveComponentSize()
-              .testTag(tab.tag),
+              .offset(x = pillOffsetX)
+              .width(slotWidth)
+              .height(54.dp),
         ) {
-          Column(
-            modifier = Modifier.fillMaxWidth().padding(top = 5.dp, bottom = 6.dp, start = spacing.xxs, end = spacing.xxs),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(3.dp),
+          Box(
+            modifier = Modifier.fillMaxSize().padding(top = 4.dp),
+            contentAlignment = Alignment.TopCenter,
           ) {
             Box(
               modifier =
                 Modifier
-                  .width(if (selected) 20.dp else 0.dp)
+                  .width(animatedAccentWidth)
                   .height(3.dp)
                   .clip(RoundedCornerShape(50))
-                  .background(if (selected) tabAccent else Color.Transparent),
+                  .background(animatedPillAccent),
             )
-            val glyph = glyphs[tab.glyphKey]
-            if (glyph != null) {
-              CatalogCategoryIcon(glyph, Modifier.size(22.dp).scale(iconScale), tint = tabAccent)
-            } else {
-              Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(22.dp).scale(iconScale), tint = tabAccent)
+          }
+        }
+      }
+
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(slotGap),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        tabs.forEach { tab ->
+          val selected = isTabSelected(tab)
+          val tabAccent by
+            animateColorAsState(
+              targetValue = if (selected) tab.accentRole.resolveAccentColor() else colors.muted,
+              animationSpec = tween(240, easing = ManoMotion.FluidTab),
+              label = "navTabAccent_${tab.tag}",
+            )
+          val iconScale by
+            animateFloatAsState(
+              targetValue = if (selected) 1.10f else 0.98f,
+              animationSpec = ManoMotion.TabIconSpring,
+              label = "navTabScale_${tab.tag}",
+            )
+
+          Surface(
+            onClick = {
+              haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+              onSelectTab(tab)
+            },
+            color = Color.Transparent,
+            shape = itemShape,
+            modifier =
+              Modifier
+                .weight(1f)
+                .height(54.dp)
+                .minimumInteractiveComponentSize()
+                .testTag(tab.tag),
+          ) {
+            Column(
+              modifier = Modifier.fillMaxSize().padding(top = 8.dp, bottom = 5.dp, start = spacing.xxs, end = spacing.xxs),
+              horizontalAlignment = Alignment.CenterHorizontally,
+              verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+            ) {
+              val glyph = glyphs[tab.glyphKey]
+              if (glyph != null) {
+                CatalogCategoryIcon(glyph, Modifier.size(22.dp).scale(iconScale), tint = tabAccent)
+              } else {
+                Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(22.dp).scale(iconScale), tint = tabAccent)
+              }
+              Text(
+                text = tab.label,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
+                color = tabAccent,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+              )
             }
-            Text(
-              text = tab.label,
-              style = MaterialTheme.typography.labelSmall,
-              fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Medium,
-              color = if (selected) tabAccent else colors.muted,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis,
-            )
           }
         }
       }
     }
   }
 }
+
+private fun topLevelTabOrder(destination: NavDestination?): Int {
+  if (destination == null) return -1
+  return when {
+    destination.hasRoute<HomeRoute>() -> 0
+    destination.hasRoute<SymptomsRoute>() -> 1
+    destination.hasRoute<FeverDoseCalculatorRoute>() ||
+      destination.hasRoute<MedicinesRoute>() ||
+      destination.hasRoute<MedicineDetailRoute>() -> 2
+    destination.hasRoute<MyChildRoute>() ||
+      destination.hasRoute<ClinicalVisitSheetRoute>() -> 3
+    else -> -1
+  }
+}
+

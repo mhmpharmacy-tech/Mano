@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.example.BuildConfig
+import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
 import org.json.JSONObject
@@ -143,16 +144,18 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
     return
   }
   val formKind = remember(category, name, form) { resolveDosageFormKind(category, name, form) }
+  val colors = ManoTheme.colors
   Column(modifier = Modifier.width(92.dp), horizontalAlignment = Alignment.CenterHorizontally) {
   Surface(
-    color = if (bitmap == null) manoCardSurface() else Color.White,
-    shape = RoundedCornerShape(12.dp),
-    border = BorderStroke(1.dp, manoBorderColor()),
-    modifier = Modifier.size(80.dp).then(if (bitmap != null) Modifier.clickable(onClickLabel = "بزرگ‌نمایی تصویر") { zoomed = false; opened = true } else Modifier),
+    color = if (bitmap == null) colors.glassSurface else colors.packshotStage,
+    shape = RoundedCornerShape(14.dp),
+    border = BorderStroke(1.dp, manoBorderColor().copy(alpha = 0.72f)),
+    shadowElevation = if (colors.isDark) 2.dp else 1.dp,
+    modifier = Modifier.size(84.dp).then(if (bitmap != null) Modifier.clickable(onClickLabel = "بزرگ‌نمایی تصویر") { zoomed = false; opened = true } else Modifier),
   ) {
     Box(contentAlignment = Alignment.Center) {
       if (bitmap != null) {
-        Image(bitmap = bitmap, contentDescription = if (representative != null) "تصویر نماینده برای بازبینی $imageName" else if (photo?.second == true) "تصویر پیشنهادی برای بازبینی $name" else "تصویر بسته‌بندی $name", contentScale = ContentScale.Fit, modifier = Modifier.size(78.dp))
+        Image(bitmap = bitmap, contentDescription = if (representative != null) "تصویر نماینده برای بازبینی $imageName" else if (photo?.second == true) "تصویر پیشنهادی برای بازبینی $name" else "تصویر بسته‌بندی $name", contentScale = ContentScale.Fit, modifier = Modifier.size(76.dp))
       } else {
         Image(
           painter = painterResource(formKind.drawableRes),
