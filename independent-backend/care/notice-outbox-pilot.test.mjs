@@ -14,6 +14,41 @@ export async function testNoticeOutbox(admin,pool) {
     has_table_privilege(current_user,'mano_care.notice_verified_binding','SELECT,INSERT,UPDATE,DELETE') AS proof_access,
     has_function_privilege(current_user,'mano_care.enqueue_notice()','EXECUTE') AS trigger_access`);
   assert.deepEqual(grants,{queue_access:false,consent_access:false,proof_access:false,trigger_access:false});
+
+  // Verify worker state handling with fake transport and a dedicated connection double.
+  const {dispatchOneNotice}=await import('./notice-worker.mjs');
+  const {emailLookup}=await import('./family-crypto.mjs');
+  const key=Buffer.alloc(32,7),accountId=randomUUID(),id=randomUUID(),address='synthetic@example.invalid';
+  const job={id,family_id:accountId,kind:'card',email_cipher:encryptEmail(address,accountId,key),email_lookup:emailLookup(address,key)};
+  const fake=({claimed=job,acquired=true,settle=true}={})=>{
+    const calls=[];let released=false;
+    const pool={connect:async()=>({query:async(sql,args)=>{
+      calls.push({sql,args});
+      if(sql.includes('pg_try_advisory_lock'))return {rows:[{acquired}]};
+      if(sql.includes('notice_recover_uncertain'))return {rows:[]};
+      if(sql.includes('notice_claim'))return {rows:claimed?[claimed]:[]};
+      if(sql.includes('notice_settle'))return {rows:[{ok:settle}]};
+      throw Error('Unexpected worker query');
+    },release:destroy=>{assert.equal(destroy,true);released=true;}})};
+    return {pool,calls,released:()=>released};
+  };
+  let sends=0;
+  const accepted=fake();
+  assert.equal(await dispatchOneNotice(accepted.pool,async(email,kind)=>{
+    sends++;assert.equal(email,address);assert.equal(kind,'card');return {acceptedByProvider:true};
+  },key),'accepted');
+  assert.deepEqual(accepted.calls.at(-1).args,[id,'accepted']);assert.ok(accepted.released());
+  const uncertain=fake();
+  assert.equal(await dispatchOneNotice(uncertain.pool,async()=>{sends++;throw Error('Ambiguous SMTP result');},key),'uncertain');
+  assert.deepEqual(uncertain.calls.at(-1).args,[id,'uncertain']);
+  const invalid=fake({claimed:{...job,email_lookup:'0'.repeat(64)}});
+  assert.equal(await dispatchOneNotice(invalid.pool,async()=>{sends++;},key),'uncertain');
+  const busy=fake({acquired:false});
+  assert.equal(await dispatchOneNotice(busy.pool,async()=>{sends++;},key),'busy');assert.equal(busy.calls.length,1);
+  const idle=fake({claimed:null});
+  assert.equal(await dispatchOneNotice(idle.pool,async()=>{sends++;},key),'idle');
+  assert.equal(sends,2);
+
   const client=await admin.connect();
   try {
     await client.query('BEGIN');
