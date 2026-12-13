@@ -12,6 +12,7 @@ import { issueFamilyPasswordAccount, provisionEmailOnlyFamily } from './family-o
 import { operate } from './operator.mjs';
 import { careApp } from './host.mjs';
 import { createOwnerPanel } from './owner-panel.mjs';
+import {listOwnerFamilies,disableOwnerFamily} from './owner-accounts.mjs';
 import { digest } from '../policy.mjs';
 
 const env=process.env;
@@ -76,7 +77,8 @@ try{
   await disable(provisioned[0].accountId);
   await assert.rejects(provisionEmailOnlyFamily(admin,newInput,ownerEnv));
   const ownerToken='ab'.repeat(32);
-  const panel=createOwnerPanel({token:ownerToken,provision:data=>provisionEmailOnlyFamily(admin,data,ownerEnv)});
+  const panel=createOwnerPanel({token:ownerToken,provision:data=>provisionEmailOnlyFamily(admin,data,ownerEnv),
+    list:data=>listOwnerFamilies(admin,data,ownerEnv),disable:data=>disableOwnerFamily(admin,data)});
   panel.server.listen(0,'127.0.0.1');await once(panel.server,'listening');
   try{
     const origin='http://127.0.0.1:'+panel.server.address().port;
@@ -90,7 +92,48 @@ try{
     assert.equal(valid.status,200);assert.deepEqual(await valid.json(),{ok:true,status:'created'});
     const repeat=await request({Origin:origin,Authorization:'Bearer '+ownerToken});
     assert.deepEqual(await repeat.json(),{ok:true,status:'already_enabled'});
-    const panelAccount=await provisionEmailOnlyFamily(admin,input,ownerEnv);await disable(panelAccount.accountId);
+    const panelAccount=await provisionEmailOnlyFamily(admin,input,ownerEnv);
+    const post=(path,data,headers={Origin:origin,Authorization:'Bearer '+ownerToken})=>fetch(origin+path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(data)});
+    assert.equal((await post('/accounts',{after:null},{Origin:origin})).status,403);
+    assert.equal((await post('/accounts',{after:null},{Origin:'https://example.com',Authorization:'Bearer '+ownerToken})).status,403);
+    assert.equal((await post('/accounts',{after:'invalid'})).status,400);
+    const listed=await (await post('/accounts',{after:null})).json();
+    assert.ok(listed.accounts.some(row=>row.accountId===panelAccount.accountId&&row.email===input.email&&row.active));
+    assert.equal((await post('/disable',{accountId:panelAccount.accountId,confirmed:false})).status,400);
+    await assert.rejects(listOwnerFamilies(pool,{after:null},ownerEnv));
+    const staff=await operate(admin,'pharmacy',{name:'Synthetic owner boundary'});
+    const pharmacist=await operate(admin,'pharmacist',{label:'demo-owner-staff',pharmacyId:staff.id,verificationRef:'SYNTHETIC-TEST'});
+    assert.equal((await post('/disable',{accountId:pharmacist.accountId,confirmed:true})).status,400);
+    const pendingPanel=await emailOnlyAuth.begin(input.email),pendingPanelCode=messages.pop().code;
+    const clinicalCount=(await admin.query('SELECT count(*) FROM mano_care.children')).rows;
+    assert.deepEqual(await (await post('/disable',{accountId:panelAccount.accountId,confirmed:true})).json(),{ok:true,status:'disabled'});
+    await assert.rejects(emailOnlyAuth.finish(pendingPanel.flow,pendingPanelCode,''),{code:'AUTH_FAILED'});
+    await assert.rejects(emailOnlyAuth.begin(input.email),{code:'AUTH_FAILED'});
+    assert.deepEqual((await admin.query('SELECT count(*) FROM mano_care.children')).rows,clinicalCount);
+    assert.deepEqual(await (await post('/disable',{accountId:panelAccount.accountId,confirmed:true})).json(),{ok:true,status:'already_disabled'});
+    const afterDisable=await (await post('/accounts',{after:null})).json();
+    assert.ok(afterDisable.accounts.some(row=>row.accountId===panelAccount.accountId&&!row.active));
+    await disable(pharmacist.accountId);
+    const panelBrowser=await chromium.launch({executablePath:env.MANO_CHROMIUM});
+    try{
+      const page=await panelBrowser.newPage();
+      await page.goto(origin+'/#'+ownerToken);
+      assert.equal(new URL(page.url()).hash,'');
+      await page.getByLabel('ایمیل خانواده',{exact:true}).fill('panel-ui@example.com');
+      await page.getByLabel('هویت و مالکیت ایمیل را بررسی کرده‌ام.').check();
+      await page.getByRole('button',{name:'ایجاد یا فعال‌سازی حساب',exact:true}).click();
+      await page.getByRole('status').filter({hasText:'حساب آماده است'}).waitFor();
+      await page.getByRole('button',{name:'نمایش حساب‌ها',exact:true}).click();
+      const row=page.locator('li').filter({hasText:'panel-ui@example.com'});
+      await row.waitFor();
+      page.on('dialog',dialog=>dialog.accept());
+      await row.getByRole('button',{name:'غیرفعال‌سازی حساب',exact:true}).click();
+      await page.getByRole('status').filter({hasText:'حساب غیرفعال و نشست‌ها باطل شد'}).waitFor();
+      assert.match(await row.textContent(),/غیرفعال/);
+      await assert.rejects(emailOnlyAuth.begin('panel-ui@example.com'),{code:'AUTH_FAILED'});
+      assert.equal(await page.evaluate(()=>localStorage.length+sessionStorage.length),0);
+      console.log('PASS: owner browser creates, lists and disables a synthetic family; token removed from URL, no browser storage, disabled login rejected.');
+    }finally{await panelBrowser.close();}
   }finally{await new Promise(resolve=>panel.server.close(resolve));}
     const simple=await issueFamilyPasswordAccount(admin,{label:'demo-email-only',email:'simple@example.com'},authEnv,disable,mail);
   messages.pop();

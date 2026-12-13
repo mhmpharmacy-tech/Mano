@@ -340,7 +340,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               <button type="button" onClick={() => navigate({ name: 'ask-pharmacist' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-plum)]">مشاوره داروساز</button>
               <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[36px] font-semibold hover:text-[var(--mano-primary)]">پرونده کودک</button>
             </div>
-            <span className="text-[11px]">حریم خصوصی: سوابق کودک فقط روی همین دستگاه ذخیره می‌شوند.</span>
+            <span className="text-[11px]">حریم خصوصی: محل ذخیره و اشتراک سوابق را در بخش حساب و پرونده کودک بررسی کنید؛ سوابق حساب مستقل روی سرور ذخیره می‌شوند.</span>
           </div>
         </div>
       </footer>
