@@ -106,6 +106,9 @@ if [ "$(target_sql -c "SELECT to_regclass('mano_care.notice_outbox') IS NOT NULL
     AND NOT EXISTS(SELECT 1 FROM mano_care.notice_verified_binding)
     AND NOT EXISTS(SELECT 1 FROM mano_care.notice_outbox WHERE state IN ('pending','sending'))" | grep -Fxq t
 fi
+if [ "$(target_sql -c "SELECT to_regclass('mano_care.notice_push_devices') IS NOT NULL")" = t ]; then
+  target_sql -c "SELECT NOT EXISTS(SELECT 1 FROM mano_care.notice_push_devices)" | grep -Fxq t
+fi
 target_sql < "$work/digests.sql" > "$work/quarantined.digest"
 cmp -s "$work/source.digest" "$work/quarantined.digest"
 echo 'PASS: disposable dump/restore preserved all 11 clinical tables; 19 installation and 10 quarantine checks passed; historic authorizations disabled; no clinical rows or archive uploaded.'
