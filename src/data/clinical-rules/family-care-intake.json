@@ -8330,9 +8330,9 @@
     {
       "id": "nan-ha-2",
       "category": "special_formula",
-      "name": "نان HA2 — بسته نامشخص",
-      "brand": "نستله",
-      "source": "https://www.daroosazi.com/drug-brands/nan-ha2-nestle-milk-powder/",
+      "name": "شیر خشک نان اچ آ ۲ نستله (۴۰۰ گرم)",
+      "brand": "نستله سوئیس",
+      "source": "https://www.nestle.ir/fa/brands/nan-ha2",
       "status": "RETAIL_OR_DIRECTORY_REFERENCE_ONLY",
       "irc": null,
       "verifiedLabel": null,
@@ -8345,8 +8345,8 @@
         "active": null,
         "form": "پودر",
         "strength": null,
-        "pack": null,
-        "manufacturer": null,
+        "pack": "400 g",
+        "manufacturer": "نستله سوئیس",
         "authorizationHolder": null
       }
     },

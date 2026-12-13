@@ -32,7 +32,7 @@ test('structured identity search supports reported manufacturer, strengths and P
 });
 
 test('review queue reflects source gaps without treating missing metadata as clinical unsuitability',()=>{
- const counts={"missing_source":0,"missing_photo":464,"missing_pack":44,"missing_manufacturer":453,"medicine_identity":0,"duplicate":14};
+ const counts={"missing_source":0,"missing_photo":464,"missing_pack":43,"missing_manufacturer":452,"medicine_identity":0,"duplicate":14};
  for(const [gap,count] of Object.entries(counts)){
   const rows=search('','all','all','all',gap);
   assert.equal(rows.length,count,gap);
@@ -231,7 +231,8 @@ test('unverified formulas and medical nutrition cannot be paired even within the
  assert.equal(compare(['family:pre-nan-400','family:aptamil-pdf-400']),null);
  assert.equal(compare(['family:sma-pro-1-400','family:sma-pro-2-400']),null);
  assert.equal(compare(['family:aptamil-fms','family:pediasure-fsmp-400']),null);
- for(const id of ['aptamil-fms','nan-ha-2','truvital-ar']){
+ const ha2=d.items.find(p=>p.key==='family:nan-ha-2');assert.ok(ha2);assert.equal(ha2.reportedIdentity?.pack,'400 g');assert.equal(ha2.reportedIdentity?.manufacturer,'نستله سوئیس');assert.equal(ha2.clinicalApproved,false);assert.equal(ha2.labelVerified,false);assert.equal(ha2.photoApproved,false);assert.equal(compare([ha2.key,'family:nan-ar-iran-370']),null);
+ for(const id of ['aptamil-fms','truvital-ar']){
   const p=d.items.find(p=>p.key==='family:'+id);assert.ok(p);assert.equal(p.reportedIdentity?.pack,null);assert.equal(p.clinicalApproved,false);
  }
 });
