@@ -11,8 +11,9 @@ export async function testNoticeOutbox(admin,pool) {
   await admin.query(readFileSync(new URL('notice-outbox.sql',import.meta.url),'utf8'));
   const {rows:[grants]}=await pool.query(`SELECT has_table_privilege(current_user,'mano_care.notice_outbox','SELECT,INSERT,UPDATE,DELETE') AS queue_access,
     has_table_privilege(current_user,'mano_care.notice_email_consent','SELECT,INSERT,UPDATE,DELETE') AS consent_access,
+    has_table_privilege(current_user,'mano_care.notice_verified_binding','SELECT,INSERT,UPDATE,DELETE') AS proof_access,
     has_function_privilege(current_user,'mano_care.enqueue_notice()','EXECUTE') AS trigger_access`);
-  assert.deepEqual(grants,{queue_access:false,consent_access:false,trigger_access:false});
+  assert.deepEqual(grants,{queue_access:false,consent_access:false,proof_access:false,trigger_access:false});
   const client=await admin.connect();
   try {
     await client.query('BEGIN');
@@ -28,6 +29,10 @@ export async function testNoticeOutbox(admin,pool) {
     const states=async id=>(await client.query('SELECT kind,state FROM mano_care.notice_outbox WHERE case_id=$1 ORDER BY kind',[id])).rows;
     await makeCase(case1);await issue(case1);assert.deepEqual(await states(case1),[]);
     await client.query('INSERT INTO mano_care.notice_email_consent(account_id,binding_lookup) VALUES($1,$2)',[family,lookup]);
+    // Consent alone does not prove possession of the address.
+    const unverified=randomUUID();await makeCase(unverified);await issue(unverified);
+    assert.deepEqual(await states(unverified),[]);
+    await client.query('INSERT INTO mano_care.notice_verified_binding(account_id,binding_lookup) VALUES($1,$2)',[family,lookup]);
     await makeCase(case2);await issue(case2);await issue(case2);
     assert.deepEqual(await states(case2),[{kind:'card',state:'pending'}]);
     await client.query("INSERT INTO mano_care.messages(id,case_id,author_id,author_role,body) VALUES($1,$2,$3,'family','Synthetic family message')",[randomUUID(),case2,family]);
