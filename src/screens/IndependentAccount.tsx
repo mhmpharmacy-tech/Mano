@@ -22,10 +22,11 @@ import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 import { CareInstructionFields, composeCareInstructions } from '../components/CareInstructionFields.tsx';
+import { CareCardPhotoSelect, CareCardPackagePhoto, selectedCareCardPhoto } from '../components/CareCardPackagePhoto.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
-type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string };
+type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string; photo?:{key:string;sha256:string} };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
@@ -454,7 +455,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     if ('confirmed' in body) body.confirmed = true;
     if (path.endsWith('/card')) {
       if (!user || user.role !== 'pharmacist' || user.context !== context) return;
-      try { body.instructions = composeCareInstructions(body, user.label); }
+      try { body.instructions = composeCareInstructions(body, user.label); const photo=selectedCareCardPhoto(body); if(photo)body.photo=photo; }
       catch (error) { setNotice(error instanceof Error ? error.message : 'دستور مصرف کامل نیست.'); return; }
       for (const k of Object.keys(body)) if (k.startsWith('care_')) delete body[k];
       const keys=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
@@ -637,7 +638,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p>برای بررسی دستور مصرف با داروساز یا پزشک تماس بگیرید. صرفاً به دلیل لغو دسترسی، درمان را خودسرانه تغییر ندهید یا قطع نکنید.</p>
             </div> : c.card ? <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
-              <div className="overflow-hidden rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/30 p-4 space-y-4" dir="rtl" data-testid="branded-care-card"><header className="flex items-center gap-3 border-b border-[var(--mano-hairline)] pb-3"><img src="/assets/images/mano-orbit-transparent.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 object-contain" referrerPolicy="no-referrer" /><div className="min-w-0"><p className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">مانو کید</p><h4 className="font-bold">راهنمای اختصاصی مصرف دارو</h4><p className="break-words text-xs text-[var(--mano-muted)]">{c.pharmacy}</p></div></header><dl className="space-y-2">{cardFields.map(k => <div key={k}><dt className="font-bold">{labels[k]}</dt><dd className="whitespace-pre-line break-words leading-7">{c.card![k]}</dd></div>)}</dl><footer className="border-t border-[var(--mano-hairline)] pt-3 text-sm leading-7"><p className="font-bold">با آرزوی سلامتی و بهبودی کودک شما</p><p>اگر درباره مصرف دارو پرسشی دارید، با داروساز خود در ارتباط باشید.</p><p className="text-xs text-[var(--mano-muted)]">مانو کید — همراه خانواده، دستیار داروساز</p></footer></div>
+              <div className="overflow-hidden rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/30 p-4 space-y-4" dir="rtl" data-testid="branded-care-card"><header className="flex items-center gap-3 border-b border-[var(--mano-hairline)] pb-3"><img src="/assets/images/mano-orbit-transparent.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 object-contain" referrerPolicy="no-referrer" /><div className="min-w-0"><p className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">مانو کید</p><h4 className="font-bold">راهنمای اختصاصی مصرف دارو</h4><p className="break-words text-xs text-[var(--mano-muted)]">{c.pharmacy}</p></div></header><CareCardPackagePhoto photo={c.card.photo} medicine={c.card.medicine} strength={c.card.strength}/><dl className="space-y-2">{cardFields.map(k => <div key={k}><dt className="font-bold">{labels[k]}</dt><dd className="whitespace-pre-line break-words leading-7">{c.card![k]}</dd></div>)}</dl><footer className="border-t border-[var(--mano-hairline)] pt-3 text-sm leading-7"><p className="font-bold">با آرزوی سلامتی و بهبودی کودک شما</p><p>اگر درباره مصرف دارو پرسشی دارید، با داروساز خود در ارتباط باشید.</p><p className="text-xs text-[var(--mano-muted)]">مانو کید — همراه خانواده، دستیار داروساز</p></footer></div>
             </> : !family && surface === 'desk' && !c.withdrawn ?
               <form className="space-y-2" data-testid="private-care-issue-form" onChange={e=>{
                 const target=e.target;
@@ -646,7 +647,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   if(item instanceof HTMLInputElement) item.checked=false;
                 }
               }} onSubmit={e => send(e, 'cases/' + c.id + '/card')}>
-                <Field name="medicine" max={120} /><Field name="strength" max={100} />
+                <Field name="medicine" max={120} /><Field name="strength" max={100} /><CareCardPhotoSelect />
                 <CareInstructionFields /><Field name="followUp" max={120} />
                 <PrivateCardReview />
                 <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
