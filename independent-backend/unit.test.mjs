@@ -183,3 +183,20 @@ test('multi-medicine draft validates every item and requires explicit combined r
   assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...other,photo:{key:'unknown',confirmed:true}}]}).status,'photo-mismatch');
   assert.equal(validateMultiMedicineDraft({...draft,items:Array(9).fill(item)}).status,'incomplete');
 });
+
+test('multi-medicine persistence preserves every instruction for older readers or rejects without truncation',async()=>{
+  const {prepareMultiMedicineCard}=await import('./care/multi-medicine-draft.mjs');
+  const first={medicine:'Synthetic A',strength:'10 mg',instructions:'First complete instruction',followUp:'First follow-up',attested:true,
+    review:{mode:'other',source:'Synthetic private source A',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null}};
+  const second={...first,medicine:'Synthetic B',instructions:'Second complete instruction',followUp:'Second follow-up'};
+  const body={items:[first,second],combinedReviewed:true,combinedNote:'Private combined review'};
+  const result=prepareMultiMedicineCard(body);
+  assert.equal(result.status,'recordable-card');
+  assert.equal(result.card.publicItems.length,2);
+  for(const item of body.items)for(const field of ['medicine','strength','instructions','followUp'])assert.ok(result.card.instructions.includes(item[field]));
+  assert.ok(!result.card.instructions.includes(body.combinedNote));
+  assert.equal(result.card.review.multiMedicine.items.length,2);
+  assert.equal(result.card.review.multiMedicine.combinedNote,body.combinedNote);
+  assert.ok(result.card.publicItems.every(item=>!('review' in item)));
+  assert.equal(prepareMultiMedicineCard({...body,items:[{...first,instructions:'a'.repeat(1000)},{...second,instructions:'b'.repeat(1000)}]}).status,'legacy-limit');
+});
