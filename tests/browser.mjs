@@ -694,15 +694,22 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await assessment.count(), 0);
 
   await openRoute(page, "home", "home-screen");
-  assert.ok(await page.getByTestId("home-tool-faq").isVisible());
-  const moreToolsDetails = page.getByTestId("home-more-tools-disclosure");
-  assert.equal(await moreToolsDetails.getAttribute("open"), null, "Secondary tools drawer should initially reduce visual load");
-  await page.getByTestId("home-more-tools-toggle").click();
-  assert.equal(await moreToolsDetails.evaluate(element => element.open), true);
+  const coreToggle = page.getByTestId("home-drawer-core-toggle");
+  assert.equal(await coreToggle.getAttribute("aria-expanded"), "false");
+  await coreToggle.click();
+  await page.getByTestId("home-tool-faq").waitFor({ state: "visible" });
+  await page.getByTestId("toolbox-sheet-close-btn").click();
+  const moreToggle = page.getByTestId("home-more-tools-toggle");
+  assert.equal(await moreToggle.getAttribute("aria-expanded"), "false", "Secondary tools drawer should initially reduce visual load");
+  await moreToggle.click();
+  const moreToolsDetails = page.getByTestId("home-more-tools-panel");
+  await moreToolsDetails.waitFor({ state: "visible" });
+  assert.equal(await moreToggle.getAttribute("aria-expanded"), "true");
+  assert.equal(await page.getByRole("dialog", { name: "کشوی سایر ابزارها و راهنماهای تخصصی" }).isVisible(), true);
   for (const group of ["care", "tracking", "learn"]) {
     assert.ok(await page.getByTestId(`home-guide-group-${group}`).isVisible());
   }
-  const reduced = await moreToolsDetails.locator("summary svg").evaluate(element => ({
+  const reduced = await moreToggle.locator("svg").last().evaluate(element => ({
     matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
     duration: getComputedStyle(element).transitionDuration,
   }));
@@ -727,6 +734,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     assert.ok(bounds && bounds.height <= availableTaskHeight,
       `Enlarged task must fit the unobscured viewport: ${await task.getAttribute("data-testid")} (${bounds?.height}px / ${availableTaskHeight}px)`);
   }
+  await page.keyboard.press("Escape");
+  await moreToolsDetails.waitFor({ state: "hidden" });
+  assert.equal(await moreToggle.getAttribute("aria-expanded"), "false");
   await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement?.blur(); });
   await page.keyboard.press("Control+Home");
   const assertVisibleKeyboardFocus = async (key, stops) => {
