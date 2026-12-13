@@ -62,3 +62,12 @@ export function openPushSubscription(sealed,sessionDigest,key){
     return validated;
   }catch{throw Error('Push subscription could not be verified');}
 }
+
+export function validPushPublicKey(value){
+  const p=bytes(value,65);
+  if(!p||p[0]!==4)return false;
+  try{
+    createPublicKey({key:{kty:'EC',crv:'P-256',x:p.subarray(1,33).toString('base64url'),y:p.subarray(33).toString('base64url')},format:'jwk'});
+    return true;
+  }catch{return false;}
+}
