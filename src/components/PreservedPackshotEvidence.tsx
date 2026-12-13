@@ -2,6 +2,8 @@ import ownerScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import type {UnifiedProduct} from '../domain/unifiedProductReview.ts';
 import {preservedManifests,preservedFiles,iranPackshots,v16Packshots} from './reviewPhotoAssets.ts';
 import exactRegistry from '../data/catalog-review/family-reference-photos.json';
+import {publishedPackageVisualFor} from '../domain/publishedPackageVisual.ts';
+import {ApprovedPackagePhoto} from './ApprovedPackagePhoto.tsx';
 type Evidence = {visualKind?:string;noteFa?:string;productKey:string|null;sha256?:string;historicalStatus?:string;processingMethod?:string;originalSha256?:string;origin?:string;ownerVisualApproved?:boolean;visualMatchApproved?:boolean;file:string;sourceImageUrl?:string;width:number;height:number;photoApproved:boolean;labelVerified:boolean;clinicalApproved:boolean;runtimeImported:boolean;productionDisplayAllowed?:boolean;representativeFor?:string[];representativeName?:string};
 type Manifest = {schemaVersion:number;mode:string;entries:Evidence[];sourceArchiveSha256?:string;installedFromArchiveSha256?:string;catalogBlob?:string;ownerScopeBlob?:string};
 const flags = (r:Evidence) => r.photoApproved===false && r.labelVerified===false && r.clinicalApproved===false && r.runtimeImported===false;
@@ -78,6 +80,8 @@ export function PreservedPackshotEvidence({productKey}:{productKey:string}){
 // Local review overlays only. Keep exact identity and origin; never grant product-photo approval.
 export function PrivateCompactPackshot({members,quiet=false}:{members:readonly UnifiedProduct[];quiet?:boolean}){
  const empty=quiet?null:<p className="text-xs">تصویر نماینده در انتظار تطبیق</p>;
+ const published=members.find(p=>publishedPackageVisualFor(p.origin,p.id));
+ if(published)return <figure className="m-0 flex items-start gap-2" data-testid="public-compact-packshot"><ApprovedPackagePhoto category={published.sourceCategory} productId={published.id} name={published.name} family={published.origin==='family'} identity={published.reportedIdentity}/><figcaption className="min-w-0 text-xs">{published.name}{members.length>1&&' · تصویر همین بسته است؛ تصویر سایر برندها یا قدرت‌ها محسوب نمی‌شود.'}</figcaption></figure>;
  if(import.meta.env.VITE_MANO_CATALOG_REVIEW!=='true')return empty;
  const v16Rows=v16Packshots.filter(({r})=>members.some(p=>p.key===r.productKey));
  const v16=ownerScope.compactCatalogPolicy.preferredRepresentativeKeys.map(k=>v16Rows.find(x=>x.r.productKey===k)).find(Boolean)??v16Rows[0];
