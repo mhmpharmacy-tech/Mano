@@ -25,6 +25,7 @@ import { CareInstructionFields, composeCareInstructions } from '../components/Ca
 import { CareCardPhotoSelect, CareCardPackagePhoto, selectedCareCardPhoto } from '../components/CareCardPackagePhoto.tsx';
 import { MultiMedicineDraft } from '../components/MultiMedicineDraft.tsx';
 import { CurrentCareReminders } from '../components/CurrentCareReminders.tsx';
+import { FamilyPushDevice, type PushDeviceStatus } from '../components/FamilyPushDevice.tsx';
 import { CareReminderFields, CareReminderDisplay, selectedCareReminder, type CareReminderPlan } from '../components/CareReminderFields.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
@@ -80,7 +81,7 @@ type FollowupRecord = {
 type NoticeEmailState = {caseId:string; kind:'card'|'replacement'|'recall'|'message'; state:'pending'|'cancelled'|'sending'|'accepted'|'uncertain';createdAt:string};
 const noticeStateLabels: Record<NoticeEmailState['state'],string> = {pending:'در صف ارسال',cancelled:'لغو شده',sending:'در حال ارسال',accepted:'پذیرفته‌شده توسط سرویس ایمیل (تحویل تأیید نشده)',uncertain:'وضعیت نامشخص؛ نیازمند بررسی'};
 const noticeKindLabels: Record<NoticeEmailState['kind'],string> = {card:'صدور کارت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز'};
-type Workspace = { multiCardIssuanceEnabled?:boolean; noticeEmailPreference?: {verified:boolean;enabled:boolean}; noticeEmailStates?:NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
+type Workspace = { multiCardIssuanceEnabled?:boolean; pushDevice?:PushDeviceStatus; noticeEmailPreference?: {verified:boolean;enabled:boolean}; noticeEmailStates?:NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت پرونده کودک، کلید عبور و ارتباط مستقیم با داروخانه',
@@ -579,6 +580,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             if(active.current&&current.current===context)await refresh();
           })}>{data.noticeEmailPreference.enabled?'لغو دریافت ایمیل مراقبتی':'موافقم؛ دریافت ایمیل فعال شود'}</button>
         </section>}
+        {family && data?.pushDevice && user && <FamilyPushDevice key={user.context} status={data.pushDevice} save={async request=>{
+          const context=user.context;
+          if(current.current!==context)throw Error('Session changed');
+          await api('push-device',request,context);
+          if(active.current&&current.current===context)await refresh();
+        }}/>}
         {family && data && user && <CurrentCareReminders key={user.context} context={user.context}
           check={signal=>api<{count:number;scope:string}>('current-reminders',undefined,user.context,signal)}
           onOpen={()=>{if(surface==='profile')navigate({name:'care-cards'});else document.getElementById('private-care-case-list')?.scrollIntoView({block:'start'});}} />}
