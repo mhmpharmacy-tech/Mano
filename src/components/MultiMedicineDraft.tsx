@@ -51,7 +51,7 @@ export function MultiMedicineDraft({pharmacist,validate}:{pharmacist:string;vali
   }
   return <section className="space-y-3 rounded-xl border border-[var(--mano-hairline)] p-3" data-testid="multi-medicine-draft">
     <h4 className="font-bold">پیش‌نویس کارت چنددارویی</h4>
-    <p className="text-xs leading-7">حداکثر ۸ دارو؛ فقط بازبینی ساختار. اطلاعات این فرم ذخیره یا برای خانواده ارسال نمی‌شوند و با بستن فرم از بین می‌روند.</p>
+    <p className="text-xs leading-7">حداکثر ۸ دارو؛ فقط بازبینی ساختار. اطلاعات این فرم ذخیره یا برای خانواده ارسال نمی‌شوند و با خروج از این پرونده یا بارگذاری مجدد صفحه از بین می‌روند. فقط داروهای افزوده‌شده به فهرست بازبینی می‌شوند.</p>
     {items.map((item,index)=><article key={index} className="rounded-xl border p-3 space-y-2">
       <p className="font-bold">داروی {(index+1).toLocaleString('fa-IR')} · {item.medicine}</p>
       <p>{item.strength}</p><p className="whitespace-pre-line break-words text-sm">{item.instructions}</p>
