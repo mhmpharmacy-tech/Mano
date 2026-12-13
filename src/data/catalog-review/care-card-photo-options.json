@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "scope": "pharmacist_attested_visual_reference_only",
+  "entries": [
+    {
+      "key": "family:ciplex-sina-10",
+      "name": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 10 میلی‌لیتر",
+      "sha256": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114",
+      "kind": "photographic_reference",
+      "path": "/assets/images/published-products/28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp",
+      "identity": {
+        "active": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "form": "محلول قطره چشمی",
+        "strength": "0.3%",
+        "pack": "10 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "family:clavicillin-kowsar",
+      "name": "کلاویسیلین — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "sha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
+      "kind": "photographic_reference",
+      "path": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
+      "identity": {
+        "active": "آموکسی‌سیلین + کلاوولانات",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "400 mg + 57 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "داروسازی کوثر"
+      }
+    },
+    {
+      "key": "family:loterix-kimazi-4-gran",
+      "name": "لوتریکس — مونته لوکاست (به صورت سدیم) گرانول خوراکی 4 mg، 14 ساشه",
+      "sha256": "a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03.jpg",
+      "identity": {
+        "active": "مونته لوکاست (به صورت سدیم)",
+        "form": "گرانول خوراکی",
+        "strength": "4 mg",
+        "pack": "14 ساشه",
+        "manufacturer": "داروسازی طب مفید نیکان"
+      }
+    },
+    {
+      "key": "family:actolukast-5-chew",
+      "name": "اکتولوکاست — مونته لوکاست (به صورت سدیم) قرص جویدنی خوراکی 5 mg، 30 قرص",
+      "sha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+      "identity": {
+        "active": "مونته لوکاست (به صورت سدیم)",
+        "form": "قرص جویدنی خوراکی",
+        "strength": "5 mg",
+        "pack": "30 قرص",
+        "manufacturer": "اکتوورکو"
+      }
+    },
+    {
+      "key": "family:vitabiotics-wellbaby-iron-30",
+      "name": "قطره آهن ول بیبی ویتابیوتیکس — 30 میلی‌لیتر",
+      "sha256": "238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250.webp",
+      "identity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": "7.5 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "ویتابیوتیکس فارمد"
+      }
+    },
+    {
+      "key": "family:bsk-kid3-15",
+      "name": "قطره کید۳ BSK — ۱۵ میلی‌لیتر",
+      "sha256": "986a46de242ef3db0ddc5fd35c3767da8db0c5a289ca50d7b2cbd941c9f33fbc",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/986a46de242ef3db0ddc5fd35c3767da8db0c5a289ca50d7b2cbd941c9f33fbc.webp",
+      "identity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری"
+      }
+    },
+    {
+      "key": "family:cetirizine-abidi-60",
+      "name": "ستیریزین عبیدی — شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+      "sha256": "16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead.webp",
+      "identity": {
+        "active": "ستیریزین",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": "داروسازی دکتر عبیدی"
+      }
+    },
+    {
+      "key": "family:bsk-klevikids-30",
+      "name": "قطره کلوی کیدز — ۳۰ میلی‌لیتر",
+      "sha256": "0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a.webp",
+      "identity": {
+        "active": "DHA + ویتامین A + D3 + E",
+        "form": "قطره خوراکی",
+        "strength": "DHA 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری"
+      }
+    },
+    {
+      "key": "family:pediabest-d3-30",
+      "name": "قطره ویتامین D3 پدیابست — ۳۰ میلی‌لیتر",
+      "sha256": "19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec.jpg",
+      "identity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "1000 IU/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "کیان سلامت پایدار"
+      }
+    }
+  ]
+}
