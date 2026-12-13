@@ -858,6 +858,24 @@
   window.screenAlert = function () { closeSheet(); go("symptoms"); };
   window.addEventListener("hashchange", function () { closeSheet(); var k = sanitizeRoute(location.hash.replace("#", "")); if (state.route !== k) { state.route = k; render(); } });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (cover && cover.classList.contains("show")) { closeSheet(); } else if (state.route !== "home") { go("home"); } } });
+  function syncHeroReadinessStatus() {
+    var bar = document.getElementById("hero-emergency-status");
+    if (!bar) return;
+    var online = typeof navigator === "undefined" ? true : navigator.onLine !== false;
+    bar.classList.toggle("is-offline", !online);
+    var labelEl = document.getElementById("hero-status-text");
+    var pillEl = document.getElementById("hero-status-pill");
+    if (labelEl) {
+      labelEl.textContent = online ? "آماده‌باش اورژانس ۲۴ ساعته" : "حالت آفلاین · راهنمای اورژانس فعال";
+    }
+    if (pillEl) {
+      pillEl.textContent = online ? "آنلاین · ۱۱۵ آماده" : "آفلاین · ۱۱۵ آماده";
+    }
+  }
+  window.addEventListener("online", syncHeroReadinessStatus);
+  window.addEventListener("offline", syncHeroReadinessStatus);
+  syncHeroReadinessStatus();
+
   state.route = sanitizeRoute(window.location.hash.replace("#", ""));
   render();
 })();

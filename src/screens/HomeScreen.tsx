@@ -1,10 +1,11 @@
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertOctagon,
   ArrowLeft,
   ChevronLeft,
   Layers,
+  PhoneCall,
   Search,
   Shield,
   ShieldAlert,
@@ -71,6 +72,20 @@ export const HomeScreen: React.FC = () => {
   const [comfortSheetOpen, setComfortSheetOpen] = useState(false);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [activeSheet, setActiveSheet] = useState<ToolboxSheetKey | null>(null);
+  const [isOnline, setIsOnline] = useState<boolean>(() =>
+    typeof navigator === 'undefined' ? true : navigator.onLine,
+  );
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   const remainingToolCount = useMemo(
     () => GUIDE_GROUPS.reduce((total, group) => total + group.featureIds.length, 0),
@@ -129,16 +144,24 @@ export const HomeScreen: React.FC = () => {
           src="/assets/images/img_mano_hero_banner.jpg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.04] dark:opacity-[0.09] mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black_20%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.045] dark:opacity-[0.1] mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black_22%,transparent_100%)]"
         />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-[var(--mano-hero-glow)]/12 blur-3xl"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[var(--mano-hero-glow)]/14 via-transparent to-[var(--mano-hero-halo)]/14 dark:from-[var(--mano-hero-glow)]/18 dark:via-transparent dark:to-[var(--mano-hero-halo)]/12"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-20 right-1/3 h-56 w-56 rounded-full bg-[var(--mano-hero-halo)]/12 blur-3xl"
+          className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-[var(--mano-hero-glow)]/20 blur-3xl dark:bg-[var(--mano-hero-glow)]/24"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 right-1/4 h-60 w-60 rounded-full bg-[var(--mano-hero-halo)]/20 blur-3xl dark:bg-[var(--mano-hero-halo)]/16"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/40 via-white/10 to-transparent dark:from-white/[0.08] dark:via-white/[0.02] dark:to-transparent"
         />
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-5 md:grid-cols-12 md:gap-7">
@@ -150,11 +173,15 @@ export const HomeScreen: React.FC = () => {
               </span>
             </div>
 
-            <div className="hero-text space-y-2.5">
-              <div className="flex min-w-0 items-center gap-2.5">
+            <div className="hero-text relative overflow-hidden space-y-3.5 rounded-[22px] border border-white/70 bg-gradient-to-br from-white/75 via-white/55 to-[var(--mano-glass-tint-sage)] p-5 shadow-[var(--mano-shadow-glass),var(--mano-glass-rim)] backdrop-blur-xl sm:p-6 dark:border-white/15 dark:from-white/[0.12] dark:via-white/[0.07] dark:to-white/[0.03]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-l from-transparent via-white/85 to-transparent dark:via-white/30"
+              />
+              <div className="flex min-w-0 items-center gap-3">
                 <h1
                   id="home-heading"
-                  className="font-display-fa min-w-0 flex-1 text-balance text-xl font-bold leading-[1.4] text-[var(--mano-family-hero-ink)] sm:text-3xl lg:text-[1.9rem] lg:leading-[1.34]"
+                  className="font-display-fa min-w-0 flex-1 text-balance text-xl font-extrabold leading-[1.48] tracking-normal text-[var(--mano-family-hero-ink)] sm:text-3xl sm:leading-[1.42] lg:text-[1.95rem] lg:leading-[1.38]"
                 >
                   همراه دارویی و مراقبت ایمن کودک مانو
                 </h1>
@@ -168,19 +195,72 @@ export const HomeScreen: React.FC = () => {
                   />
                 </div>
               </div>
-              <p className="max-w-xl text-xs leading-6 text-[var(--mano-family-hero-muted)] sm:text-sm sm:leading-7">
+              <p className="max-w-xl pe-1 text-[13px] font-medium leading-[1.95] tracking-normal text-[var(--mano-family-hero-ink)]/90 sm:text-[15px] sm:leading-[1.9]">
                 مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.
               </p>
-              <div className="pt-0.5">
+              <div
+                data-testid="hero-emergency-status"
+                role="status"
+                aria-live="polite"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[var(--mano-glass-border)] bg-white/70 px-3.5 py-2 text-xs font-bold leading-5 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-glass-rim)] backdrop-blur-md dark:border-white/15 dark:bg-white/[0.08]"
+              >
+                <span className="inline-flex min-w-0 items-center gap-2">
+                  <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                    {isOnline ? (
+                      <>
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--mano-primary)] opacity-60 motion-reduce:hidden" />
+                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--mano-primary)]" />
+                      </>
+                    ) : (
+                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--mano-warn)]" />
+                    )}
+                  </span>
+                  <span className="truncate">
+                    {isOnline
+                      ? 'آماده‌باش اورژانس ۲۴ ساعته · آنلاین'
+                      : 'حالت آفلاین · راهنمای اورژانس و ۱۱۵ آماده است'}
+                  </span>
+                </span>
+                <span
+                  className={
+                    isOnline
+                      ? 'inline-flex shrink-0 items-center rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-hero-glow)]'
+                      : 'inline-flex shrink-0 items-center rounded-full border border-[var(--mano-warn-border)] bg-[var(--mano-warn-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-warn-ink)]'
+                  }
+                >
+                  {isOnline ? 'پاسخگویی سریع ۱۱۵' : 'دسترسی آفلاین فعال'}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-2.5 pt-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => setEmergencyOpen(true)}
                   data-testid="hero-quick-emergency-btn"
                   aria-haspopup="dialog"
-                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-4 py-2 text-xs font-extrabold text-[var(--mano-danger)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid)] hover:text-[var(--mano-on-danger)] active:scale-[0.98]"
+                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 py-2.5 text-[13px] font-bold leading-5 tracking-normal text-[var(--mano-danger-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid)] hover:text-[var(--mano-on-danger)] active:scale-[0.98] sm:px-4"
                 >
                   <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  <span>دسترسی سریع راهنمای اورژانس (۱۱۵)</span>
+                  <span className="truncate">راهنمای اورژانس</span>
+                </button>
+
+                <a
+                  href="tel:115"
+                  data-testid="hero-quick-call-115-btn"
+                  aria-label="تماس فوری با اورژانس ۱۱۵"
+                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-danger-solid)] bg-[var(--mano-danger-solid)] px-3.5 py-2.5 text-[13px] font-bold leading-5 tracking-normal text-[var(--mano-on-danger)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid-hover)] active:scale-[0.98] sm:px-4"
+                >
+                  <PhoneCall aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  <span className="truncate">تماس فوری ۱۱۵</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
+                  data-testid="hero-quick-pharmacist-btn"
+                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-4 py-2.5 text-[13px] font-bold leading-5 tracking-normal text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-plum)] hover:text-[var(--mano-on-plum)] active:scale-[0.98] min-[360px]:col-span-2 sm:col-span-1 sm:w-auto"
+                >
+                  <ManoFeatureGlyph iconKey="NotebookPen" className="h-4 w-4 shrink-0" />
+                  <span className="truncate">مشاوره دارویی</span>
                   <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-[var(--mano-ease-spring)] group-hover:-translate-x-0.5" />
                 </button>
               </div>
