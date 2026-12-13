@@ -8,9 +8,10 @@ import { chromium } from 'playwright';
 import { once } from 'node:events';
 import pg from 'pg';
 import { createFamilyAuth } from './family-auth.mjs';
-import { issueFamilyPasswordAccount } from './family-operator.mjs';
+import { issueFamilyPasswordAccount, provisionEmailOnlyFamily } from './family-operator.mjs';
 import { operate } from './operator.mjs';
 import { careApp } from './host.mjs';
+import { createOwnerPanel } from './owner-panel.mjs';
 import { digest } from '../policy.mjs';
 
 const env=process.env;
@@ -61,7 +62,37 @@ try{
   await admin.query(readFileSync(new URL('family-email-only.sql',import.meta.url),'utf8'));
   const emailOnlyAuth=await createFamilyAuth(pool,{...authEnv,MANO_CARE_FAMILY_EMAIL_ONLY_REVIEW_ENABLED:'true'},mail);
   await assert.rejects(emailOnlyAuth.begin('family@example.com'),{code:'AUTH_FAILED'});
-  const simple=await issueFamilyPasswordAccount(admin,{label:'demo-email-only',email:'simple@example.com'},authEnv,disable,mail);
+  const ownerEnv={...authEnv,MANO_CARE_FAMILY_EMAIL_ONLY_REVIEW_ENABLED:'true'};
+  const newInput={email:'provisioned@example.com',identityRechecked:true};
+  await assert.rejects(provisionEmailOnlyFamily(admin,newInput,authEnv));
+  await assert.rejects(provisionEmailOnlyFamily(admin,{...newInput,identityRechecked:false},ownerEnv));
+  await assert.rejects(provisionEmailOnlyFamily(admin,{email:'family@example.com',identityRechecked:true},ownerEnv));
+  await assert.rejects(provisionEmailOnlyFamily(pool,newInput,ownerEnv)); // No runtime provisioning privileges.
+  const provisioned=await Promise.all([provisionEmailOnlyFamily(admin,newInput,ownerEnv),provisionEmailOnlyFamily(admin,newInput,ownerEnv)]);
+  assert.equal(provisioned[0].accountId,provisioned[1].accountId);
+  assert.deepEqual(provisioned.map(x=>x.status).sort(),['already_enabled','created']);
+  const provisionFlow=await emailOnlyAuth.begin(newInput.email),provisionCode=messages.pop().code;
+  assert.ok(await emailOnlyAuth.finish(provisionFlow.flow,provisionCode,''));
+  await disable(provisioned[0].accountId);
+  await assert.rejects(provisionEmailOnlyFamily(admin,newInput,ownerEnv));
+  const ownerToken='ab'.repeat(32);
+  const panel=createOwnerPanel({token:ownerToken,provision:data=>provisionEmailOnlyFamily(admin,data,ownerEnv)});
+  panel.server.listen(0,'127.0.0.1');await once(panel.server,'listening');
+  try{
+    const origin='http://127.0.0.1:'+panel.server.address().port;
+    const input={email:'panel@example.com',identityRechecked:true};
+    const request=(headers,body=input)=>fetch(origin+'/family',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
+    const page=await fetch(origin);assert.equal(page.status,200);assert.ok(!(await page.text()).includes(ownerToken));
+    assert.equal((await request({Origin:origin})).status,403);
+    assert.equal((await request({Origin:'https://example.com',Authorization:'Bearer '+ownerToken})).status,403);
+    assert.equal((await request({Origin:origin,Authorization:'Bearer '+ownerToken},{...input,identityRechecked:false})).status,400);
+    const valid=await request({Origin:origin,Authorization:'Bearer '+ownerToken});
+    assert.equal(valid.status,200);assert.deepEqual(await valid.json(),{ok:true,status:'created'});
+    const repeat=await request({Origin:origin,Authorization:'Bearer '+ownerToken});
+    assert.deepEqual(await repeat.json(),{ok:true,status:'already_enabled'});
+    const panelAccount=await provisionEmailOnlyFamily(admin,input,ownerEnv);await disable(panelAccount.accountId);
+  }finally{await new Promise(resolve=>panel.server.close(resolve));}
+    const simple=await issueFamilyPasswordAccount(admin,{label:'demo-email-only',email:'simple@example.com'},authEnv,disable,mail);
   messages.pop();
   await assert.rejects(emailOnlyAuth.begin('simple@example.com'),{code:'AUTH_FAILED'});
   await admin.query('UPDATE mano_care.family_email_bindings SET email_only_review=true WHERE account_id=$1',[simple.accountId]);
