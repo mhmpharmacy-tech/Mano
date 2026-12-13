@@ -78,7 +78,7 @@ type FollowupRecord = {
 type NoticeEmailState = {caseId:string; kind:'card'|'replacement'|'recall'|'message'; state:'pending'|'cancelled'|'sending'|'accepted'|'uncertain';createdAt:string};
 const noticeStateLabels: Record<NoticeEmailState['state'],string> = {pending:'در صف ارسال',cancelled:'لغو شده',sending:'در حال ارسال',accepted:'پذیرفته‌شده توسط سرویس ایمیل (تحویل تأیید نشده)',uncertain:'وضعیت نامشخص؛ نیازمند بررسی'};
 const noticeKindLabels: Record<NoticeEmailState['kind'],string> = {card:'صدور کارت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز'};
-type Workspace = { noticeEmailPreference?: {verified:boolean;enabled:boolean}; noticeEmailStates?:NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
+type Workspace = { multiCardIssuanceEnabled?:boolean; noticeEmailPreference?: {verified:boolean;enabled:boolean}; noticeEmailStates?:NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت پرونده کودک، کلید عبور و ارتباط مستقیم با داروخانه',
@@ -670,8 +670,14 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <button className={button}>صدور کارت مراقبت</button>
               </form> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
             {!family && surface === 'desk' && !c.card && !c.recall && !c.withdrawn && user?.role==='pharmacist' && <details className="no-print">
-              <summary className="cursor-pointer font-bold">پیش‌نویس چند دارو (بدون صدور)</summary>
-              <MultiMedicineDraft key={user.context+':'+c.id} pharmacist={user.label} validate={draft=>api<{status:string;count?:number;index?:number}>('cases/'+c.id+'/multi-medicine-draft',draft,user.context)} />
+              <summary className="cursor-pointer font-bold">{data.multiCardIssuanceEnabled?'کارت چنددارویی':'پیش‌نویس چند دارو (بدون صدور)'}</summary>
+              <MultiMedicineDraft key={user.context+':'+c.id} pharmacist={user.label} validate={draft=>api<{status:string;count?:number;index?:number;issuable?:boolean}>('cases/'+c.id+'/multi-medicine-draft',draft,user.context)}
+                issue={data.multiCardIssuanceEnabled?async draft=>{
+                  const context=user.context;
+                  if(current.current!==context)throw Error('Session changed');
+                  await api('cases/'+c.id+'/multi-card',draft,context);
+                  if(active.current&&current.current===context)await refresh();
+                }:undefined} />
             </details>}
             {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
               <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
