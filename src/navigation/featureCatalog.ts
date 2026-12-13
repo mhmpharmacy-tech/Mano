@@ -21,6 +21,7 @@ export interface FeatureDefinition<Id extends FeatureId = FeatureId> {
 export type FeatureCatalog = { [Id in FeatureId]: FeatureDefinition<Id> };
 
 export const FEATURES: FeatureCatalog = {
+  'pharmacist-portal': {labelFa:'میز کار داروساز',descriptionFa:'ابزارهای حرفه‌ای داروساز',route:{name:'pharmacist-portal'},iconKey:'NotebookPen',group:'profile',availability:'local'},
   symptoms: {
     labelFa: 'بررسی علائم',
     descriptionFa: 'مرور آموزشی علائم و نشانه‌های خطر',
