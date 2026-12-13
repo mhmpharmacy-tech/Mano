@@ -442,7 +442,7 @@ export const HomeScreen: React.FC = () => {
                               key={item.id}
                               src={SUPPLEMENT_3D_ICON_PATHS[item.id]}
                               alt=""
-                              loading="lazy"
+                              loading="eager"
                               referrerPolicy="no-referrer"
                               className="h-6 w-6 rounded-[8px] border border-[var(--mano-surface)] object-cover shadow-sm"
                             />
