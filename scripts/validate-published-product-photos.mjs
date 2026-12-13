@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,6 +6,11 @@ import assert from 'node:assert/strict';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = p => JSON.parse(readFileSync(resolve(root, p), 'utf8'));
 const registry = read('src/data/catalog-review/published-product-photos.json');
+const bulkRaw = readFileSync(resolve(root, 'src/data/catalog-review/published-v16-source.json'));
+assert.equal(createHash('sha256').update(bulkRaw).digest('hex'), 'b1d85f3648e446e3ec65d5668871b9030eb96b333551a642094d88cfeeb92af1', 'Historical selection changed');
+const bulk = JSON.parse(bulkRaw.toString('utf8'));
+assert.equal(bulk.entries.length, 278);
+assert.equal(new Set(bulk.entries.map(e => e.productKey)).size, 278);
 const catalog = read('src/data/clinical-rules/unified-product-review.json');
 const decisions = read('src/data/catalog-review/iran-visual-decisions.json');
 const central = read('src/data/catalog-review/central-asset-registry.json');
@@ -34,6 +39,17 @@ for (const p of registry.entries) {
     assert.equal(e.webPath, p.path); assert.equal(e.sha256, p.sha256);
     assert.equal(e.displayNameFa, p.name);
     assert.equal(p.visualKind, 'photographic_reference');
+  } else if (p.sourceManifest === 'published-v16-source.json') {
+    const e = bulk.entries.find(e => e.productKey === p.productKey);
+    const c = catalog.items.find(c => c.key === p.productKey);
+    assert(e && c && c.sourceStatus !== 'conflict');
+    assert(['v16_selected_private_reference', 'v16_owner_approved_illustration'].includes(e.origin));
+    assert(['photoApproved', 'labelVerified', 'clinicalApproved', 'runtimeImported', 'productionDisplayAllowed'].every(k => e[k] === false));
+    assert.equal(p.path, '/assets/images/published-products/' + e.file);
+    assert.equal(e.sha256, p.sha256);
+    assert.equal(p.visualKind, e.origin === 'v16_owner_approved_illustration' ? 'reference_reconstruction' : 'package_reference');
+    assert.equal(p.sourcePage, null);
+    assert.equal(p.name, c.name); assert.equal(p.category, c.group);
   } else {
     const e = decisions.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
@@ -42,5 +58,9 @@ for (const p of registry.entries) {
     assert.equal(e.sourcePage, p.sourcePage); assert.equal(c.name, p.name);
     assert.equal(c.group, p.category);
   }
+}
+const publishedPaths = new Set(registry.entries.map(p => p.path));
+for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
+  assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
 }
 console.log(`Verified ${keys.size} published product photos and unchanged clinical scope.`);
