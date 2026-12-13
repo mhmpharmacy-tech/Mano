@@ -15,7 +15,7 @@ function getIdentity(key:string){
   return {fields,missing:Object.keys(identityLabels).filter(k=>!fields[k]?.trim()),c,r};
 }
 
-const labels:Record<string,string>={'card-reference':'قابل انتخاب پس از تطبیق بسته','visual-only':'فقط مرجع تصویری؛ هویت کامل نشده','reconstruction':'بازسازی؛ غیرقابل اتصال به کارت','missing-photo':'فاقد تصویر منتشرشده','identity-conflict':'تعارض هویت؛ متوقف','excluded':'خارج از دامنه'};
+const labels:Record<string,string>={'card-reference':'قابل انتخاب پس از تطبیق بسته','visual-only':'فقط مرجع تصویری؛ نیازمند تطبیق بسته','reconstruction':'بازسازی؛ غیرقابل اتصال به کارت','missing-photo':'فاقد تصویر منتشرشده','identity-conflict':'تعارض هویت؛ متوقف','excluded':'خارج از دامنه'};
 const identityLabels:Record<string,string>={active:'ماده مؤثره',form:'شکل دارویی',strength:'غلظت',pack:'حجم یا تعداد بسته',manufacturer:'سازنده'};
 const normalize=(value:string)=>value.normalize('NFKC').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776)).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).toLowerCase().trim();
 export function CareCardPhotoCoverage(){
@@ -28,6 +28,7 @@ export function CareCardPhotoCoverage(){
     <summary className="cursor-pointer font-bold text-sm">جست‌وجوی کل کتابخانه و وضعیت تصاویر</summary>
     {expanded&&<div className="space-y-3">
       <p className="text-xs leading-6">{inventory.rows.length.toLocaleString('fa-IR')} رکورد بررسی پوشش؛ {inventory.publishedCount.toLocaleString('fa-IR')} تصویر منتشرشده. فقط گزینه‌های مجاز در انتخاب‌گر کارت قابل ثبت هستند. این بخش تأیید علمی یا تطبیق بسته واقعی نیست.</p>
+      <p className="text-xs leading-6">شناسنامه دارای پنج فیلد گزارش‌شده: {inventory.identityProgress.completeReported.toLocaleString('fa-IR')} از {inventory.identityProgress.inScope.toLocaleString('fa-IR')} رکورد بدون تعارض یا حذف. گزارش کامل به معنی تأیید برچسب یا عکس نیست.</p>
       <label className="block text-xs">نام فرآورده یا شناسه<input type="search" className="mano-input" value={query} onChange={e=>{setQuery(e.target.value);setLimit(24);}} placeholder="جست‌وجوی فرآورده"/></label>
       <label className="block text-xs">وضعیت تصویر<select className="mano-input" value={filter} onChange={e=>{setFilter(e.target.value);setLimit(24);}}><option value="all">همه وضعیت‌ها</option>{Object.entries(labels).map(([key,label])=><option key={key} value={key}>{label} ({(inventory.counts[key as keyof typeof inventory.counts]??0).toLocaleString('fa-IR')})</option>)}</select></label>
       <p className="text-xs" role="status">{rows.length.toLocaleString('fa-IR')} نتیجه</p>
