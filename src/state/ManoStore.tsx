@@ -272,7 +272,10 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Listen to browser hash navigation
   useEffect(() => {
     const onHashChange = () => {
-      setRoute(parseHashToRoute(window.location.hash));
+      const next=parseHashToRoute(window.location.hash);
+      setRoute(next);
+      if(next.name==='pharmacist-portal'||('loginEntry' in next&&next.loginEntry==='professional'))setWorkspaceRole('pharmacist');
+      else if(next.name==='home')setWorkspaceRole('family');
       const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     };
@@ -305,11 +308,6 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }, []);
 
-  useEffect(() => {
-    if (route.name === 'pharmacist-portal' || ('loginEntry' in route && route.loginEntry === 'professional')) {
-      setWorkspaceRole('pharmacist');
-    }
-  }, [route]);
 
   const enterPharmacistWorkspace = useCallback(() => {
     setWorkspaceRole('pharmacist');
