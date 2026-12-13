@@ -382,7 +382,7 @@ try{
     gateway.on('request',createOwnerGateway({origin,internalOrigin:'http://127.0.0.1:'+local.server.address().port,internalToken:local.token,...record,totpSecret:secret,clock:()=>now}));
     const otp=(offset=0)=>{const b=Buffer.alloc(8);b.writeBigUInt64BE(BigInt(Math.floor(now/30000)+offset));const h=createHmac('sha1',secret).update(b).digest();return String((h.readUInt32BE(h[19]&15)&0x7fffffff)%1000000).padStart(6,'0');};
     const post=(path,data,cookie='',source=origin)=>new Promise((resolve,reject)=>{
-      const r=https.request(origin+path,{method:'POST',ca:cert,headers:{Origin:source,'Content-Type':'application/json',Cookie:cookie}},res=>{
+      const r=https.request(origin+path,{method:'POST',ca:readFileSync(env.MANO_CARE_DB_CA_FILE),headers:{Origin:source,'Content-Type':'application/json',Cookie:cookie}},res=>{
         let text='';res.on('data',v=>text+=v);res.on('end',()=>resolve({status:res.statusCode,body:JSON.parse(text),cookie:res.headers['set-cookie']?.[0]}));
       });r.on('error',reject);r.end(JSON.stringify(data));
     });
