@@ -39,6 +39,11 @@ export function FamilyPushDevice({status,save}:{status:PushDeviceStatus;save:(re
       if(registration.scope!==new URL(scope,location.origin).href)throw Error('Unexpected scope');
       await waitForActivation(registration);
       const old=await registration.pushManager.getSubscription();
+      if(old){
+        const previous=old.options.applicationServerKey;
+        if(!previous||new Uint8Array(previous).length!==key.length||!new Uint8Array(previous).every((v,i)=>v===key[i]))
+          throw Error('Existing subscription uses a different provider key');
+      }
       // Never silently unsubscribe or replace a subscription belonging to another session.
       const sub=old??await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
       const json=sub.toJSON();
