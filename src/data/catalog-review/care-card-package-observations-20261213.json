@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual_reference_not_label_or_clinical_verification",
+  "reviewedOn": "2026-12-13",
+  "entries": [
+    {
+      "key": "family:loprax-exir",
+      "sha256": "0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743",
+      "source": "https://pillix.ir/medicine/med-29kk",
+      "identity": {
+        "active": "سفیکسیم",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": "داروسازی اکسیر"
+      },
+      "observation": "Loprax 100, cefixime 100 mg per 5 mL after reconstitution, powder for 50 mL oral suspension, Exir logo visible.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "key": "family:rinosaltin-sina",
+      "sha256": "6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904",
+      "source": "https://pillix.ir/medicine/med-7xlz",
+      "identity": {
+        "active": "سدیم کلراید",
+        "form": "قطره بینی",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      },
+      "observation": "Rinosaltin, sodium chloride 0.65%, 20 mL nasal drops, Sina Darou visible.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "key": "family:restanex-sina-nasal-20",
+      "sha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0",
+      "source": "https://pillix.ir/medicine/med-l5gp",
+      "identity": {
+        "active": "مومتازون فوروآت",
+        "form": "اسپری سوسپانسیون بینی",
+        "strength": "0.05%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      },
+      "observation": "Restanex, mometasone 0.05%, nasal suspension spray, 20 mL, Sina Darou visible.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "key": "family:olantin-sina-5",
+      "sha256": "c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e",
+      "source": "https://pillix.ir/medicine/med-ewd1",
+      "identity": {
+        "active": "اولوپاتادین (به صورت هیدروکلراید)",
+        "form": "محلول قطره چشمی",
+        "strength": "0.1%",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      },
+      "observation": "Olantin, olopatadine as hydrochloride 0.1%, sterile eye drops, 5 mL, Sina Darou visible.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "sha256": "78563940e97e238404a8aa2a93aa68408bcb5eaea61732ed93237efa95faf984",
+      "source": "https://pillix.ir/medicine/med-m6ck",
+      "identity": {
+        "active": "کتوکونازول",
+        "form": "کرم موضعی",
+        "strength": "2%",
+        "pack": "30 گرم",
+        "manufacturer": "کارخانجات دارو پخش"
+      },
+      "observation": "Ketoconazole 2%, topical cream, 30 grams, Darou Pakhsh visible.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "key": "family:mupirocin-najo-oint-15",
+      "sha256": "b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16",
+      "source": "https://pillix.ir/medicine/med-0jqs",
+      "identity": {
+        "active": "موپیروسین",
+        "form": "پماد موضعی",
+        "strength": "2%",
+        "pack": "15 گرم",
+        "manufacturer": "ایران ناژو"
+      },
+      "observation": "Mupirocin Najo 2%, topical ointment, 15 g, Iran Najo visible.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "key": "family:behzinc-behvazan-oint-30",
+      "sha256": "68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0",
+      "source": "https://pillix.ir/medicine/med-rll8",
+      "identity": {
+        "active": "زینک اکساید",
+        "form": "پماد موضعی",
+        "strength": "25%",
+        "pack": "30 گرم",
+        "manufacturer": "داروسازی بهوزان"
+      },
+      "observation": "Behzinc 25%, zinc oxide, 30 g, Behvazan, topical tube and carton; physical ointment form must be checked.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "key": "family:tacril-tehranchemie-003-30",
+      "sha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+      "source": "https://pillix.ir/medicine/med-kdd3",
+      "identity": {
+        "active": "تاکرولیموس",
+        "form": "پماد موضعی",
+        "strength": "0.03%",
+        "pack": "30 گرم",
+        "manufacturer": "داروسازی تهران شیمی"
+      },
+      "observation": "Tacril, tacrolimus 0.03%, topical ointment, 30 g, Tehran Chemie visible.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "sha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+      "source": "https://pillix.ir/medicine/med-cnyj",
+      "identity": {
+        "active": "تاکرولیموس",
+        "form": "پماد موضعی",
+        "strength": "0.1%",
+        "pack": "30 گرم",
+        "manufacturer": "داروسازی تهران شیمی"
+      },
+      "observation": "Tacril, tacrolimus 0.1%, topical ointment, 30 g, Tehran Chemie visible.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "key": "family:lactulose-kimazi-120",
+      "sha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "source": "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
+      "identity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "کیمیا کالای رازی (کیمازی)"
+      },
+      "observation": "Lactulose syrup, 10 g per 15 mL, 120 mL, Kimazi label visible.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    },
+    {
+      "key": "family:neotadine-abidi-120",
+      "sha256": "61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6",
+      "source": "https://pillix.ir/medicine/med-sbld",
+      "identity": {
+        "active": "دس لوراتادین",
+        "form": "شربت خوراکی",
+        "strength": "2.5 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "داروسازی دکتر عبیدی"
+      },
+      "observation": "Neotadine, desloratadine 2.5 mg per 5 mL, syrup 120 mL, Abidi visible.",
+      "decision": "eligible_reference_requires_pharmacist_physical_package_confirmation",
+      "clinicalApproved": false,
+      "labelVerified": false
+    }
+  ]
+}
