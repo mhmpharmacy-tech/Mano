@@ -2,13 +2,14 @@ import { useState, type FormEvent } from 'react';
 import { CareInstructionFields, composeCareInstructions } from './CareInstructionFields.tsx';
 import { CareCardPhotoSelect, selectedCareCardPhoto } from './CareCardPackagePhoto.tsx';
 import { PrivateCardReview } from './PrivateCardReview.tsx';
+import { CareReminderFields, selectedCareReminder, type CareReminderSelection } from './CareReminderFields.tsx';
 
-type DraftItem={medicine:string;strength:string;instructions:string;followUp:string;attested:boolean;review:Record<string,unknown>;photo?:{key:string;confirmed:boolean}};
+type DraftItem={medicine:string;strength:string;instructions:string;followUp:string;attested:boolean;review:Record<string,unknown>;photo?:{key:string;confirmed:boolean};reminder?:CareReminderSelection};
 type DraftRequest={items:DraftItem[];combinedReviewed:boolean;combinedNote:string};
 type DraftResponse={status:string;count?:number;index?:number;issuable?:boolean};
 const checks=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
 const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'];
-const errors:Record<string,string>={'incomplete':'اطلاعات یا تأییدها کامل نیست.','incomplete-item':'اطلاعات دارو کامل نیست.','liquid-mismatch':'مقدار و حجم داروی مایع با هم سازگار نیستند.','duplicate-item':'دارو تکراری است.','photo-mismatch':'تصویر و هویت دارو تطابق ندارند.'};
+const errors:Record<string,string>={'incomplete':'اطلاعات یا تأییدها کامل نیست.','incomplete-item':'اطلاعات دارو کامل نیست.','liquid-mismatch':'مقدار و حجم داروی مایع با هم سازگار نیستند.','duplicate-item':'دارو تکراری است.','photo-mismatch':'تصویر و هویت دارو تطابق ندارند.','reminder-invalid':'ساعت‌ها یا بازه یادآور با دستور دارو سازگار نیستند.'};
 
 export function MultiMedicineDraft({pharmacist,validate,issue}:{pharmacist:string;validate:(draft:DraftRequest)=>Promise<DraftResponse>;issue?:(draft:DraftRequest)=>Promise<void>}){
   const [items,setItems]=useState<DraftItem[]>([]);
@@ -30,10 +31,10 @@ export function MultiMedicineDraft({pharmacist,validate,issue}:{pharmacist:strin
     try{
       const medicine=String(body.medicine??'').trim(),strength=String(body.strength??'').trim(),followUp=String(body.followUp??'').trim();
       if(!medicine||!strength||!followUp||body.attested!=='on'||!checks.every(k=>body[k]==='on'))throw Error('اطلاعات و تأییدهای دارو را کامل کنید.');
-      const photo=selectedCareCardPhoto(body);
+      const photo=selectedCareCardPhoto(body),reminder=selectedCareReminder(body);
       const review={mode:body.reviewMode,source:body.reviewSource,...Object.fromEntries(checks.map(k=>[k,body[k]==='on'])),
         liquid:body.reviewMode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
-      const item={medicine,strength,followUp,instructions:composeCareInstructions(body,pharmacist),attested:true,review,...(photo?{photo}:{})};
+      const item={medicine,strength,followUp,instructions:composeCareInstructions(body,pharmacist),attested:true,review,...(photo?{photo}:{}),...(reminder?{reminder}:{})};
       setItems(previous=>[...previous,item]);setFormVersion(v=>v+1);invalidate();
     }catch(error){setFeedback(error instanceof Error?error.message:'پیش‌نویس کامل نیست.');}
   }
@@ -69,7 +70,7 @@ export function MultiMedicineDraft({pharmacist,validate,issue}:{pharmacist:strin
     {items.map((item,index)=><article key={index} className="rounded-xl border p-3 space-y-2">
       <p className="font-bold">داروی {(index+1).toLocaleString('fa-IR')} · {item.medicine}</p>
       <p>{item.strength}</p><p className="whitespace-pre-line break-words text-sm">{item.instructions}</p>
-      <p className="text-xs">پیگیری: {item.followUp}</p>
+      <p className="text-xs">پیگیری: {item.followUp}</p>{item.reminder&&<p className="text-xs">برنامه یادآوری: <bdi>{item.reminder.startDate}</bdi> تا <bdi>{item.reminder.endDate}</bdi>، ساعت <bdi>{item.reminder.times.join('، ')}</bdi> (تهران)</p>}
       <button type="button" disabled={busy||issueAttempted} className="mano-btn-outline" onClick={()=>{setItems(previous=>previous.filter((_,i)=>i!==index));invalidate();}}>حذف این دارو از پیش‌نویس</button>
     </article>)}
     {items.length<8&&<form key={formVersion} onSubmit={add} className="space-y-3" onChange={e=>{
@@ -82,7 +83,7 @@ export function MultiMedicineDraft({pharmacist,validate,issue}:{pharmacist:strin
         <legend className="font-bold">افزودن داروی {(items.length+1).toLocaleString('fa-IR')}</legend>
         <label className="block text-sm">نام دارو<input className="mano-input" name="medicine" maxLength={120} required/></label>
         <label className="block text-sm">غلظت<input className="mano-input" name="strength" maxLength={100} required/></label>
-        <CareCardPhotoSelect/><CareInstructionFields/>
+        <CareCardPhotoSelect/><CareInstructionFields/><CareReminderFields/>
         <label className="block text-sm">پیگیری<input className="mano-input" name="followUp" maxLength={120} required/></label>
         <PrivateCardReview/>
         <label><input name="attested" type="checkbox" required/> دستور این دارو را شخصاً بررسی کردم.</label>
