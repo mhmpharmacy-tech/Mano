@@ -661,7 +661,7 @@ try{
   assert.equal(await callReplacement(f,previousId,{id:link[0].next_case_id,question:'درخواست اصلاح آزمایشی',consent:'care-v1'}),200);
   assert.equal(await callReplacement(f,previousId,{id:candidate,question:'duplicate',consent:'care-v1'}),409);
   await refresh(desk);
-  const correction=desk.locator('article').filter({has:s.getByText('درخواست اصلاح آزمایشی',{exact:true})});
+  const correction=desk.locator('article').filter({has:s.getByText('درخواست اصلاح آزمایشی',{exact:true})}).getByTestId('private-care-issue-form');
   await fillCareInstructions(correction,'اصلاح آزمایشی');
   await correction.locator('[name=reviewMode]').selectOption('other');
   await correction.locator('[name=reviewSource]').fill('Synthetic fixture reference v2');
