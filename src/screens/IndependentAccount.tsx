@@ -490,10 +490,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <h3 className="text-base font-extrabold">ورود به مانوکید</h3>
           <div role="group" aria-label="نوع حساب" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <button type="button" aria-pressed={entryRole === 'family'} data-testid="care-entry-family" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'family' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { switchEntry('family'); }}><span>ورود بیمار و خانواده</span><span className="text-xs font-normal">پرونده فرزندان و کارت مراقبت</span></button>
-            <button type="button" aria-pressed={entryRole === 'pharmacist'} data-testid="care-entry-pharmacy" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'pharmacist' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { switchEntry('pharmacist'); }}><span>ورود داروساز / پزشک</span><span className="text-xs font-normal">مسیر حرفه‌ای مستقل</span></button>
+            <button type="button" aria-pressed={entryRole === 'pharmacist'} data-testid="care-entry-pharmacy" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'pharmacist' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { switchEntry('pharmacist'); }}><span>ورود داروساز</span><span className="text-xs font-normal">پنل اختصاصی داروساز</span></button>
           </div>
           <h4 className="text-sm font-bold">{entryRole === 'family' ? 'ورود یا فعال‌سازی حساب خانواده' : 'ورود یا فعال‌سازی حساب داروساز'}</h4>
-          <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان.' : 'حساب داروساز با مجوز اپراتور. ورود مستقل پزشک هنوز فعال نشده است.'}</p>
+          <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان.' : 'حساب اختصاصی داروساز با مجوز اپراتور.'}</p>
         </div>
         {entryRole === 'family' && <FamilyEmailLogin key={sessionCheck === 'signed-out' ? 'ready' : 'waiting'} api={api} run={run} onLogin={load} onNotice={setNotice} disabled={sessionCheck !== 'signed-out'} />}
         <div className="no-print flex flex-wrap items-center gap-2">

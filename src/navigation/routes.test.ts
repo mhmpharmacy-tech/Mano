@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseHashToRoute, routeToHash, type AppRoute } from './routes.ts';
+import { getRouteTitleFa, parseHashToRoute, routeToHash, type AppRoute } from './routes.ts';
 
 describe('Hash routes', () => {
   it('preserves every top-level destination and its canonical hash', () => {
@@ -81,6 +81,8 @@ it('keeps family and professional sign-in URLs distinct',()=>{
   assert.equal(routeToHash(family),'#/family-login');assert.equal(routeToHash(professional),'#/professional-login');
   assert.deepEqual(parseHashToRoute('#/family-login'),family);
   assert.deepEqual(parseHashToRoute('#/professional-login'),professional);
+  assert.match(getRouteTitleFa(professional), /^ورود داروساز/);
+  assert.doesNotMatch(getRouteTitleFa(professional), /پزشک/);
   const legacyDesk={name:'ask-pharmacist',loginEntry:'family',initialTopic:'سؤال'} as const;
   assert.deepEqual(parseHashToRoute(routeToHash(legacyDesk)),legacyDesk);
 });
