@@ -82,3 +82,5 @@ for (const name of readdirSync(resolve(root, 'public/assets/images/published-pro
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
 }
 console.log(`Verified ${keys.size} published product photos and unchanged clinical scope.`);
+
+await import('./care-photo-coverage.mjs');
