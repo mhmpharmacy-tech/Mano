@@ -456,7 +456,16 @@ try{
   }
   await desk.getByText('پیش‌نویس چند دارو (بدون صدور)',{exact:true}).click();
   // Exercise actual immutable storage in a disposable rollback transaction.
-  // The production router intentionally does not expose multi-card issuance.
+  // Multi-card issuance is disabled unless the server explicitly enables it.
+  const disabledIssue=await s.evaluate(async caseId=>{
+    const headers={'x-mano-care':'1'};
+    const actor=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const response=await fetch('/api/care/cases/'+caseId+'/multi-card',{method:'POST',
+      headers:{...headers,'x-mano-context':actor.context,'content-type':'application/json'},body:'{}'});
+    return response.status;
+  },activeCaseId);
+  assert.equal(disabledIssue,404);
+  assert.equal(await multi.getByRole('button',{name:'صدور نهایی کارت چنددارویی'}).count(),0);
   const {updateCase}=await import('./records.mjs');
   const staffToken=(await s.context().cookies(site.origin)).find(c=>c.name==='__Host-mano-care')?.value;
   const familyToken=(await f.context().cookies(site.origin)).find(c=>c.name==='__Host-mano-care')?.value;
