@@ -109,6 +109,13 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
     }.getOrDefault(false)
   }
   val bitmap = photo?.first
+  // A missing public package image must not suggest a different package.
+  if (bitmap == null && !BuildConfig.CARE_REVIEW_BUILD) {
+    Surface(color = manoCardSurface(), shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, manoBorderColor()), modifier = Modifier.width(92.dp)) {
+      Text("تصویر دقیق بسته در دسترس نیست؛ مشخصات نوشتاری را بررسی کنید", color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(8.dp))
+    }
+    return
+  }
   val active = identity?.opt("active") as? String
   val form = identity?.opt("form") as? String
   val strength = identity?.opt("strength") as? String
