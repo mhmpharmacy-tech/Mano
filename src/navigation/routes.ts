@@ -140,7 +140,7 @@ export function parseHashToRoute(hash: string): AppRoute {
 const BASE_SITE_TITLE_FA = 'مانو کید';
 
 export function getRouteTitleFa(route: AppRoute): string {
-  if ('loginEntry' in route && route.loginEntry) return (route.loginEntry==='family'?'ورود خانواده':'ورود حرفه‌ای')+' | '+BASE_SITE_TITLE_FA;
+  if ('loginEntry' in route && route.loginEntry) return (route.loginEntry==='family'?'ورود خانواده':'ورود داروساز')+' | '+BASE_SITE_TITLE_FA;
   switch (route.name) {
     case 'home':
       return `${BASE_SITE_TITLE_FA} — همراه سلامت و مراقبت کودک`;
