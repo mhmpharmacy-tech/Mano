@@ -1,6 +1,7 @@
 import { uuidPattern } from '../policy.mjs';
 import { requireValue } from './database.mjs';
 import { validateCardReview } from './card-review.mjs';
+import { bindCareCardPhoto } from './card-photo.mjs';
 
 export function fields(body, names) {
   requireValue(body && typeof body === 'object' && !Array.isArray(body) &&
@@ -176,11 +177,17 @@ export async function updateCase(client, actor, caseId, action, body) {
     const recalled = await client.query('SELECT 1 FROM mano_care.card_recalls WHERE case_id=$1',[caseId]);
     requireValue(!recalled.rowCount,409,'CARD_RECALLED');
     requireValue(actor.role === 'pharmacist' && row.pharmacy_id === actor.pharmacy_id, 403, 'NOT_ALLOWED');
-    fields(body, ['medicine','strength','instructions','followUp','attested','review']);
+    fields(body, ['medicine','strength','instructions','followUp','attested','review',...(Object.hasOwn(body??{},'photo')?['photo']:[])]);
     requireValue(body.attested === true);
     const review=validateCardReview(body.review);
     requireValue(review.status==='recordable',400,review.status==='liquid-mismatch'?'LIQUID_MISMATCH':'REVIEW_INCOMPLETE');
-    const values = [caseId, actor.id, textField(body.medicine, 120), textField(body.strength, 100),
+    const medicine=textField(body.medicine,120),strength=textField(body.strength,100);
+    if(Object.hasOwn(body,'photo')){
+      const photo=bindCareCardPhoto(body.photo,medicine,strength);
+      requireValue(photo,400,'PHOTO_IDENTITY_MISMATCH');
+      review.review.photo=photo;
+    }
+    const values = [caseId, actor.id, medicine, strength,
       textField(body.instructions, 1500), textField(body.followUp, 120),JSON.stringify(review.review)];
     const inserted = await client.query(`INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,attested,review)
       VALUES ($1,$2,$3,$4,$5,$6,true,$7::jsonb) ON CONFLICT(case_id) DO NOTHING`, values);
@@ -252,7 +259,7 @@ export async function workspace(client, actor) {
     incoming.next_case_id IS NOT NULL AS "isReplacement",
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
     CASE WHEN k.case_id IS NOT NULL AND r.case_id IS NULL AND c.withdrawn_at IS NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
-      'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at) END AS card,
+      'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at) || CASE WHEN k.review ? 'photo' THEN jsonb_build_object('photo',k.review->'photo') ELSE '{}'::jsonb END END AS card,
     CASE WHEN r.case_id IS NOT NULL THEN jsonb_build_object('reason',r.reason,'recalledAt',r.recalled_at,'acknowledgedAt',rr.acknowledged_at) END AS recall,
     coalesce((SELECT jsonb_agg(q ORDER BY q.at,q.id) FROM (
       SELECT m.id,m.author_role AS role,m.body AS text,m.created_at AS at FROM mano_care.messages m
