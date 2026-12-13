@@ -72,10 +72,13 @@ export async function createFamilyAuth(pool,env=process.env,mail) {
       return {ok:true}; // Enrollment never grants a session.
     },
     async begin(email,password) {
+      let stage='validate';
+      try {
       email=emailAddress(email);
       const withoutPassword=password===undefined;
       if(withoutPassword && !emailOnly)throw denied();
       if(!withoutPassword)passwordValue(password);
+      stage='lookup';
       const {rows:[binding]}=withoutPassword
         ? await pool.query(`SELECT a.id,e.email_cipher FROM mano_care.eligible_accounts a
           JOIN mano_care.family_email_bindings e ON e.account_id=a.id
@@ -85,12 +88,15 @@ export async function createFamilyAuth(pool,env=process.env,mail) {
         : await pool.query(`SELECT a.id,p.salt,p.hash,e.email_cipher FROM mano_care.eligible_accounts a
         JOIN mano_care.family_email_bindings e ON e.account_id=a.id
         JOIN mano_care.family_passwords p ON p.account_id=a.id WHERE a.role='family' AND e.email_lookup=$1`,[emailLookup(email,key)]);
+      stage='rate-limit';
       if(binding)await attempt(pool,binding.id);
       if(withoutPassword ? !binding : !await passwordMatches(password,binding))throw denied();
       // Bind mail to the operator-approved identity, never to a request-supplied destination.
+      stage='recipient-decryption';
       const recipient=decryptEmail(binding.email_cipher,binding.id,key);
       if(recipient!==email)throw denied();
       const flow=randomBytes(32).toString('base64url'),code=String(randomInt(100000000)).padStart(8,'0');
+      stage='challenge-transaction';
       await transaction(pool,async client=>{
         await lock(client,binding.id);
         const valid=withoutPassword
@@ -108,12 +114,23 @@ export async function createFamilyAuth(pool,env=process.env,mail) {
         if(withoutPassword)await client.query("INSERT INTO mano_care.family_login_challenges(digest,account_id,code_digest,auth_method) VALUES($1,$2,$3,'email_review')",[digest(flow),binding.id,digest(flow+':'+code)]);
         else await client.query('INSERT INTO mano_care.family_login_challenges(digest,account_id,code_digest) VALUES($1,$2,$3)',[digest(flow),binding.id,digest(flow+':'+code)]);
       });
+      stage='mail-send';
       try {await send(recipient,code);}
       catch {
+        stage='mail-failure-cleanup';
         await pool.query('DELETE FROM mano_care.family_login_challenges WHERE digest=$1',[digest(flow)]);
         throw new CareError(503,'EMAIL_UNAVAILABLE');
       }
       return {flow,expiresIn:600};
+      } catch(error) {
+        // Never log recipient, code, SQL, query parameters, credentials or raw errors.
+        if (!(error instanceof CareError)) {
+          const knownSqlStates=['42501','42P01','42703','23503','23505','23514','23502','40001','40P01','57014','08006','08003','08001','22P02','25P02'];
+          const sqlState=knownSqlStates.includes(error?.code)?error.code:'unknown';
+          console.error(JSON.stringify({event:'care-family-begin-failed',stage,sqlState}));
+        }
+        throw error;
+      }
     },
     async finish(flow,code,previousSession) {
       if(!tokenPattern.test(flow)||typeof code!=='string'||!/^[0-9]{8}$/.test(code))throw denied();
