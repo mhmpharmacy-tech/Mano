@@ -200,3 +200,26 @@ test('multi-medicine persistence preserves every instruction for older readers o
   assert.ok(result.card.publicItems.every(item=>!('review' in item)));
   assert.equal(prepareMultiMedicineCard({...body,items:[{...first,instructions:'a'.repeat(1000)},{...second,instructions:'b'.repeat(1000)}]}).status,'legacy-limit');
 });
+
+
+test('care reminders require explicit daily frequency, bounded dates, unique times and confirmation',async()=>{
+  const {bindCareReminder}=await import('./care/care-reminder-plan.mjs');
+  const input={zone:'Asia/Tehran',startDate:'2026-12-13',endDate:'2026-12-19',times:['20:00','08:00'],confirmed:true};
+  const instructions='دفعات مصرف: روزی دو بار';
+  const bound=bindCareReminder(input,instructions);
+  assert.deepEqual(bound.plan.times,['08:00','20:00']);
+  assert.match(bound.text,/2026-12-19/);
+  for(const invalid of [{...input,confirmed:false},{...input,zone:'UTC'},{...input,times:['08:00','08:00']},{...input,times:['08:00']},{...input,times:['25:00','08:00']},{...input,endDate:'2027-02-01'},{...input,endDate:'2026-12-12'},{...input,startDate:'2026-02-30'}])
+    assert.equal(bindCareReminder(invalid,instructions),null);
+  for(const invalid of ['دفعات مصرف: در صورت نیاز','دفعات مصرف: هر ۱۲ ساعت','دفعات مصرف: روزی یک بار',instructions+'\nدفعات مصرف: روزی دو بار',instructions+'\nدر صورت نیاز'])
+    assert.equal(bindCareReminder(input,invalid),null);
+  const {prepareMultiMedicineCard}=await import('./care/multi-medicine-draft.mjs');
+  const item={medicine:'Synthetic A',strength:'10 mg',instructions,followUp:'Synthetic follow-up',attested:true,
+    review:{mode:'other',source:'Synthetic reference',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null},reminder:input};
+  const draft={items:[item,{...item,medicine:'Synthetic B',reminder:{...input,times:['09:00','21:00']}}],combinedReviewed:true,combinedNote:'Synthetic combined review'};
+  const card=prepareMultiMedicineCard(draft);
+  assert.equal(card.status,'recordable-card');
+  assert.deepEqual(card.card.publicItems[1].reminder.times,['09:00','21:00']);
+  assert.match(card.card.instructions,/21:00/);
+  assert.equal(prepareMultiMedicineCard({...draft,items:[item,{...draft.items[1],reminder:{...input,confirmed:false}}]}).status,'reminder-invalid');
+});
