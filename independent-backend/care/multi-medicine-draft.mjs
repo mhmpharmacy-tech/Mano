@@ -1,5 +1,6 @@
 import { validateCardReview } from './card-review.mjs';
 import { bindCareCardPhoto } from './card-photo.mjs';
+import { bindCareReminder } from './care-reminder-plan.mjs';
 
 const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
 const bounded=(value,max)=>typeof value==='string'&&value.trim().length>0&&value.length<=max&&!value.includes('\0');
@@ -14,8 +15,8 @@ export function validateMultiMedicineDraft(input){
     input.combinedReviewed!==true||!bounded(input.combinedNote,600))return {status:'incomplete'};
   const items=[],seen=new Set(),photoKeys=new Set();
   for(const [index,item] of input.items.entries()){
-    const hasPhoto=Object.hasOwn(item??{},'photo');
-    if(!exact(item,['medicine','strength','instructions','followUp','attested','review',...(hasPhoto?['photo']:[])])||
+    const hasPhoto=Object.hasOwn(item??{},'photo'),hasReminder=Object.hasOwn(item??{},'reminder');
+    if(!exact(item,['medicine','strength','instructions','followUp','attested','review',...(hasPhoto?['photo']:[]),...(hasReminder?['reminder']:[])])||
        !bounded(item.medicine,120)||!bounded(item.strength,100)||!bounded(item.instructions,1500)||
        !bounded(item.followUp,120)||item.attested!==true)return {status:'incomplete-item',index};
     const review=validateCardReview(item.review);
@@ -28,8 +29,12 @@ export function validateMultiMedicineDraft(input){
     if(hasPhoto&&!photo)return {status:'photo-mismatch',index};
     if(photo&&photoKeys.has(photo.key))return {status:'duplicate-item',index};
     if(photo)photoKeys.add(photo.key);
-    items.push({medicine,strength,instructions:item.instructions.trim(),followUp:item.followUp.trim(),
-      attested:true,review:review.review,...(photo?{photo}:{})});
+    const reminder=hasReminder?bindCareReminder(item.reminder,item.instructions):null;
+    if(hasReminder&&!reminder)return {status:'reminder-invalid',index};
+    const instructions=item.instructions.trim()+(reminder?'\n'+reminder.text:'');
+    if(instructions.length>1500)return {status:'reminder-invalid',index};
+    items.push({medicine,strength,instructions,followUp:item.followUp.trim(),
+      attested:true,review:review.review,...(photo?{photo}:{}),...(reminder?{reminder:reminder.plan}:{})});
   }
   return {status:'recordable-draft',draft:{version:'multi-medicine-draft-v1',items,combinedReviewed:true,combinedNote:input.combinedNote.trim()}};
 }
@@ -42,8 +47,8 @@ export function prepareMultiMedicineCard(input){
   const checked=validateMultiMedicineDraft(input);
   if(checked.status!=='recordable-draft')return checked;
   const draft=checked.draft;
-  const publicItems=draft.items.map(({medicine,strength,instructions,followUp,photo})=>({
-    medicine,strength,instructions,followUp,...(photo?{photo}:{})
+  const publicItems=draft.items.map(({medicine,strength,instructions,followUp,photo,reminder})=>({
+    medicine,strength,instructions,followUp,...(photo?{photo}:{}),...(reminder?{reminder}:{})
   }));
   const instructions=publicItems.map((item,index)=>
     'داروی '+(index+1)+': '+item.medicine+'\nغلظت: '+item.strength+'\n'+item.instructions+'\nپیگیری: '+item.followUp
