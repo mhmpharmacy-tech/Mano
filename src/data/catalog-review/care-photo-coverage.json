@@ -13,16 +13,16 @@
   },
   "identityProgress": {
     "inScope": 522,
-    "completeReported": 101,
-    "incompleteReported": 421,
+    "completeReported": 114,
+    "incompleteReported": 408,
     "missingByField": {
       "active": 151,
       "form": 98,
       "strength": 259,
       "pack": 118,
-      "manufacturer": 406
+      "manufacturer": 393
     },
-    "reviewedSourceReports": 23
+    "reviewedSourceReports": 36
   },
   "rows": [
     {
@@ -1607,9 +1607,7 @@
       "name": "استامینوفن شفا، محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:pediabest-iron",
@@ -1832,9 +1830,7 @@
       "name": "استامینوفن سها — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:acetaminophen-emad",
@@ -1848,9 +1844,7 @@
       "name": "استامینوفن خوارزمی — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:sasfen-pharmachemi",
@@ -1895,9 +1889,7 @@
       "name": "ایبوپروفن — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:ibuprofen-daroupakhsh",
@@ -1934,36 +1926,28 @@
       "name": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:amiten-amin",
       "name": "آمیتن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:ketotifen-kharazmi-60",
       "name": "کتوتیفن — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 60 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:ketotifen-abidi",
       "name": "کتوتیفن عبیدی — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:zadikid-alhavi",
@@ -2003,9 +1987,7 @@
       "name": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:amorax-dana",
@@ -2026,9 +2008,7 @@
       "name": "آموکسیل — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:cefixime-tehranchemie",
@@ -2059,9 +2039,7 @@
       "name": "سفکسی ژن — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 100 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:clavicillin-kowsar",
@@ -2099,18 +2077,14 @@
       "name": "آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:azithromycin-farabi",
       "name": "آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
       "group": "medicine",
       "state": "missing-photo",
-      "missingIdentity": [
-        "manufacturer"
-      ]
+      "missingIdentity": []
     },
     {
       "key": "family:ondansetron-exir",
