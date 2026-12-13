@@ -364,14 +364,14 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'core'}
                   onClick={() => setActiveSheet('core')}
-                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                  className={`group grid min-h-[68px] w-full grid-cols-1 items-center gap-2 sm:flex sm:justify-between sm:gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
                     activeSheet === 'core'
                       ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)]/40'
                       : 'border-[var(--mano-primary-border)]/75 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]/25'
                   }`}
                 >
-                  <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
+                  <div className="flex min-w-0 flex-1 items-start gap-2">
+                    <span className="relative flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
                       <ManoFeatureGlyph iconKey="Stethoscope" className="h-5 w-5 shrink-0" />
                       <span className="absolute -right-1 -top-1 rounded-md bg-[var(--mano-primary)] px-1.5 py-0.5 font-display-fa text-[10px] font-black leading-none text-[var(--mano-on-primary)]">
                         ۰۱
@@ -395,7 +395,7 @@ export const HomeScreen: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
                     <span className="rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-band-sage)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-primary)]">
                       {toPersianDigits(PRACTICAL_TOOL_IDS.length)} ابزار
                     </span>
@@ -415,14 +415,14 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'supplements'}
                   onClick={() => setActiveSheet('supplements')}
-                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                  className={`group grid min-h-[68px] w-full grid-cols-1 items-center gap-2 sm:flex sm:justify-between sm:gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
                     activeSheet === 'supplements'
                       ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)]/45'
                       : 'border-[var(--mano-gold-border)]/80 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-gold)] hover:bg-[var(--mano-gold-soft)]/30'
                   }`}
                 >
-                  <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <span className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${HARMONIC_FAMILIES.honey.iconTileClass}`}>
+                  <div className="flex min-w-0 flex-1 items-start gap-2">
+                    <span className={`relative flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[14px] ${HARMONIC_FAMILIES.honey.iconTileClass}`}>
                       <ManoFeatureGlyph iconKey="Droplets" className="h-5 w-5 shrink-0" />
                       <span className="absolute -right-1 -top-1 rounded-md bg-[var(--mano-gold)] px-1.5 py-0.5 font-display-fa text-[10px] font-black leading-none text-white">
                         ۰۲
@@ -454,7 +454,7 @@ export const HomeScreen: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
                     <span className="rounded-full border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-gold-ink)]">
                       {toPersianDigits(SUPPLEMENT_HIGHLIGHTS.length)} مکمل
                     </span>
@@ -474,14 +474,14 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'more'}
                   onClick={() => setActiveSheet('more')}
-                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                  className={`group grid min-h-[68px] w-full grid-cols-1 items-center gap-2 sm:flex sm:justify-between sm:gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
                     activeSheet === 'more'
                       ? 'border-[var(--mano-plum)] bg-[var(--mano-plum-soft)]/40'
                       : 'border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-plum)] hover:bg-[var(--mano-plum-soft)]/25'
                   }`}
                 >
-                  <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]">
+                  <div className="flex min-w-0 flex-1 items-start gap-2">
+                    <span className="relative flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[14px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]">
                       <ManoFeatureGlyph iconKey="Scale" className="h-5 w-5 shrink-0" />
                       <span className="absolute -right-1 -top-1 rounded-md bg-[var(--mano-plum)] px-1.5 py-0.5 font-display-fa text-[10px] font-black leading-none text-[var(--mano-on-plum)]">
                         ۰۳
@@ -505,7 +505,7 @@ export const HomeScreen: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
                     <span className="rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-plum-ink)]">
                       {toPersianDigits(remainingToolCount)} بخش
                     </span>
