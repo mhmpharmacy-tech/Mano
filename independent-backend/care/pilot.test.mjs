@@ -428,6 +428,33 @@ try{
     await form.locator('[name=care_duration]').fill('مدت آزمایشی');
     await form.locator('[name=care_extra]').fill(prefix+' instructions');
   };
+  await desk.getByText('پیش‌نویس چند دارو (بدون صدور)',{exact:true}).click();
+  const multi=desk.getByTestId('multi-medicine-draft');
+  for(const prefix of ['Synthetic draft A','Synthetic draft B']){
+    const entry=multi.locator('form').first();
+    await fillCareInstructions(entry,prefix);
+    await entry.locator('[name=reviewMode]').selectOption('other');
+    await entry.locator('[name=reviewSource]').fill('Synthetic multi-medicine fixture');
+    await attest(entry);
+    await entry.getByRole('button',{name:'افزودن به پیش‌نویس'}).click();
+  }
+  const combined=multi.locator('form').last();
+  await combined.locator('textarea').fill('Synthetic combined review');
+  await combined.getByRole('checkbox').check();
+  await combined.getByRole('button',{name:'بازبینی پیش‌نویس (بدون صدور)'}).click();
+  await multi.getByRole('status').filter({hasText:'ساختار همه داروهای پیش‌نویس بررسی شد'}).waitFor();
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
+  for(const [page,status] of [[f,403],[otherStaffPage,409]]){
+    const response=await page.evaluate(async caseId=>{
+      const headers={'x-mano-care':'1'};
+      const actor=await fetch('/api/care/session',{headers}).then(r=>r.json());
+      return (await fetch('/api/care/cases/'+caseId+'/multi-medicine-draft',{
+        method:'POST',headers:{...headers,'x-mano-context':actor.context,'content-type':'application/json'},body:'{}'
+      })).status;
+    },activeCaseId);
+    assert.equal(response,status);
+  }
+  await desk.getByText('پیش‌نویس چند دارو (بدون صدور)',{exact:true}).click();
   await fillCareInstructions(issueForm,'نمونه');
   await issueForm.locator('[name=reviewMode]').selectOption('liquid');
   await issueForm.locator('[name=reviewSource]').fill('Synthetic fixture reference v1');
