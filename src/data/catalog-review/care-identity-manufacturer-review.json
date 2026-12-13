@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "scope": "reported_manufacturer_not_package_verification",
+  "entries": [
+    {
+      "key": "family:adwikid-alhavi",
+      "manufacturer": "الحاوی",
+      "source": "https://pillix.ir/medicine/med-94u6",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:zadikid-alhavi",
+      "manufacturer": "الحاوی",
+      "source": "https://pillix.ir/medicine/med-4thj",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:loprax-exir",
+      "manufacturer": "داروسازی اکسیر",
+      "source": "https://pillix.ir/medicine/med-29kk",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:restanex-sina-nasal-20",
+      "manufacturer": "لابراتوارهای سینا دارو",
+      "source": "https://pillix.ir/medicine/med-l5gp",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:rhinop-spray-09",
+      "manufacturer": "ایران آوند فر",
+      "source": "https://pillix.ir/medicine/med-5vno",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:rhinop-spray-065",
+      "manufacturer": "ایران آوند فر",
+      "source": "https://pillix.ir/medicine/med-ycby",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:rinosaltin-sina",
+      "manufacturer": "لابراتوارهای سینا دارو",
+      "source": "https://pillix.ir/medicine/med-7xlz",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "manufacturer": "کارخانجات دارو پخش",
+      "source": "https://pillix.ir/medicine/med-m6ck",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:behzinc-behvazan-oint-30",
+      "manufacturer": "داروسازی بهوزان",
+      "source": "https://pillix.ir/medicine/med-rll8",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "manufacturer": "داروسازی تهران شیمی",
+      "source": "https://pillix.ir/medicine/med-cnyj",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    }
+  ]
+}
