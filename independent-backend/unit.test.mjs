@@ -239,3 +239,28 @@ test('foreground reminder count uses Tehran server time and excludes expired, fu
   assert.equal(currentCareReminderCount([{card:{...card,items:[{reminder},{reminder:{...reminder,times:['09:00']}}]}}],at),1);
   assert.equal(currentCareReminderCount([{card:{...card,reminder:{...reminder,times:['08:00','08:00']}}}],at),0);
 });
+
+
+test('push subscription validation, authenticated encryption and generic payload reject unsafe destinations and cross-session use',async()=>{
+  const {validatePushSubscription,sealPushSubscription,openPushSubscription,PRIVATE_CARE_PUSH_PAYLOAD}=await import('./care/push-subscription.mjs');
+  const {createECDH}=await import('node:crypto');
+  const ec=createECDH('prime256v1');ec.generateKeys();
+  const valid={endpoint:'https://fcm.googleapis.com/fcm/send/synthetic-test',keys:{p256dh:ec.getPublicKey().toString('base64url'),auth:randomBytes(16).toString('base64url')},consent:true};
+  const normalized=validatePushSubscription(valid);
+  assert.ok(normalized);
+  for(const endpoint of ['http://fcm.googleapis.com/fcm/send/x','https://fcm.googleapis.com.evil.invalid/fcm/send/x','https://127.0.0.1/x','https://fcm.googleapis.com/fcm/send/x?redirect=1','https://fcm.googleapis.com:444/fcm/send/x','https://fcm.googleapis.com/fcm/send/%2f','https://user@fcm.googleapis.com/fcm/send/x'])
+    assert.equal(validatePushSubscription({...valid,endpoint}),null);
+  assert.equal(validatePushSubscription({...valid,consent:false}),null);
+  assert.equal(validatePushSubscription({...valid,keys:{...valid.keys,p256dh:Buffer.alloc(65,4).toString('base64url')}}),null);
+  assert.equal(validatePushSubscription({...valid,keys:{...valid.keys,auth:'bad'}}),null);
+  const key=randomBytes(32),session='a'.repeat(64),other='b'.repeat(64);
+  const sealed=sealPushSubscription(valid,session,key);
+  assert.deepEqual(openPushSubscription(sealed.subscriptionCipher,session,key),normalized);
+  assert.equal(sealed.endpointDigest,sealPushSubscription(valid,session,key).endpointDigest);
+  assert.notEqual(sealed.subscriptionCipher,sealPushSubscription(valid,session,key).subscriptionCipher);
+  assert.throws(()=>openPushSubscription(sealed.subscriptionCipher,other,key));
+  assert.throws(()=>openPushSubscription(sealed.subscriptionCipher,session,randomBytes(32)));
+  const altered=Buffer.from(sealed.subscriptionCipher,'base64url');altered[15]^=1;
+  assert.throws(()=>openPushSubscription(altered.toString('base64url'),session,key));
+  assert.deepEqual(PRIVATE_CARE_PUSH_PAYLOAD,{version:1,type:'care-check'});
+});
