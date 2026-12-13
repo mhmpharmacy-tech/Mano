@@ -22,7 +22,7 @@ test('server-only values cannot be copied verbatim into a permitted public varia
     GEMINI_API_KEY:'synthetic-server-secret',VITE_FIREBASE_API_KEY:'synthetic-server-secret'
   }), /build blocked/);
   assert.doesNotThrow(() => assertPublicBuildEnv({GEMINI_API_KEY:'',VITE_FIREBASE_API_KEY:''}));
-  for (const key of ['MANO_CARE_MAIL_API_TOKEN', 'MANO_CARE_SMTP_PASSWORD', 'MANO_CARE_FAMILY_AUTH_KEY']) {
+  for (const key of ['MANO_CARE_MAIL_API_TOKEN', 'MANO_CARE_SMTP_PASSWORD','MANO_CARE_NOTICE_SMTP_PASSWORD', 'MANO_CARE_FAMILY_AUTH_KEY']) {
     assert.throws(() => assertPublicBuildEnv({ [key]: 'synthetic-private-value', VITE_FIREBASE_API_KEY: 'synthetic-private-value' }), /build blocked/);
   }
 });

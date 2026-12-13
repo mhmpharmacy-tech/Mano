@@ -17,7 +17,7 @@ export function assertPublicBuildEnv(env: Record<string, string | undefined>): v
   if (unknown.length) throw new Error('Unreviewed VITE_ environment variables; browser build blocked.');
   // Catch direct accidental reuse of a known server-side secret as a public value.
   const secrets = ['GEMINI_API_KEY','MANO_GATEWAY_ACCESS_TOKEN','MANO_STAGE_ACCESS_TOKEN',
-    'MANO_CARE_DATABASE_URL','MANO_CARE_OPERATOR_URL','MANO_CARE_MAIL_API_TOKEN','MANO_CARE_SMTP_PASSWORD','MANO_CARE_FAMILY_AUTH_KEY','DATABASE_URL','KAVENEGAR_API_KEY']
+    'MANO_CARE_DATABASE_URL','MANO_CARE_OPERATOR_URL','MANO_CARE_MAIL_API_TOKEN','MANO_CARE_SMTP_PASSWORD','MANO_CARE_NOTICE_SMTP_PASSWORD','MANO_CARE_FAMILY_AUTH_KEY','DATABASE_URL','KAVENEGAR_API_KEY']
     .map(key => env[key]).filter((value): value is string => typeof value === 'string' && value.trim().length > 0);
   if ([...publicKeys].some(key => env[key] && secrets.includes(env[key]!))) {
     throw new Error('Server-side secret reused in browser configuration; build blocked.');

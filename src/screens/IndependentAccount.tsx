@@ -21,6 +21,7 @@ import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
+import { CareInstructionFields, composeCareInstructions } from '../components/CareInstructionFields.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
@@ -30,6 +31,34 @@ type Row = {
   isReplacement: boolean; replacementRequested: boolean;
   card: Card | null; recall: { reason: string; recalledAt: string; acknowledgedAt: string | null } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
+// Derived from the authenticated workspace only: not a push delivery or read receipt.
+function FamilyCareNotices({ cases, onOpen }: { cases: Row[]; onOpen: (caseId: string) => void }) {
+  const notices = cases.flatMap(c => {
+    const result: { id: string; caseId: string; title: string; at: string; priority: boolean }[] = [];
+    if (c.recall && !c.recall.acknowledgedAt) {
+      result.push({ id: 'recall-' + c.id, caseId: c.id, title: 'هشدار مهم: کارت مراقبت باطل شده است', at: c.recall.recalledAt, priority: true });
+    }
+    if (!c.withdrawn && !c.recall) {
+      if (c.card) result.push({ id: 'card-' + c.id, caseId: c.id, title: c.isReplacement ? 'کارت مراقبت اصلاحی آماده است' : 'دستور مصرف تأییدشده آماده است', at: c.card.issuedAt, priority: false });
+      for (const message of c.messages) {
+        if (message.role === 'pharmacist') result.push({ id: 'message-' + message.id, caseId: c.id, title: 'پیام داروساز', at: message.at, priority: false });
+      }
+    }
+    return result;
+  }).sort((a,b) => Number(b.priority) - Number(a.priority) || b.at.localeCompare(a.at) || a.id.localeCompare(b.id));
+  // Never truncate an outstanding recall returned by the workspace.
+  const visible = [...notices.filter(n => n.priority), ...notices.filter(n => !n.priority).slice(0,10)];
+  return <section className="mano-sheet-section no-print space-y-3" aria-label="اعلان‌های مراقبت خانواده" data-testid="family-care-notices">
+    <h3 className="font-display-fa text-sm font-extrabold">اعلان‌های مراقبت</h3>
+    <p className="text-xs leading-6 text-[var(--mano-muted)]">بر اساس آخرین پرونده‌های دریافت‌شده از سرور؛ این بخش رسید خواندن پیام یا تأیید دریافت ایمیل نیست و برای موارد اورژانسی پایش نمی‌شود.</p>
+    {visible.length === 0 ? <p className="text-sm">در پرونده‌های دریافت‌شده اعلانی برای نمایش نیست.</p> :
+      <ul className="space-y-2">{visible.map(n => <li key={n.id} className={'rounded-xl border p-3 ' + (n.priority ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]' : 'border-[var(--mano-hairline)]')}>
+        <p className="font-bold">{n.title}</p>
+        {Number.isFinite(Date.parse(n.at)) && <time className="block text-xs" dateTime={n.at}>{dateFormat.format(new Date(n.at))}</time>}
+        <button type="button" className={button + ' mt-2'} onClick={() => onOpen(n.caseId)}>مشاهده پرونده و دستور داروساز</button>
+      </li>)}</ul>}
+  </section>;
+}
 type LabRecord = {
   id: string; childId: string; alias: string;
   panelId: 'cbc' | 'crp' | 'urine' | 'electrolytes' | 'bilirubin' | 'thyroid' | 'other';
@@ -43,7 +72,10 @@ type FollowupRecord = {
   actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
   noteText: string; createdAt: string;
 };
-type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
+type NoticeEmailState = {caseId:string; kind:'card'|'replacement'|'recall'|'message'; state:'pending'|'cancelled'|'sending'|'accepted'|'uncertain';createdAt:string};
+const noticeStateLabels: Record<NoticeEmailState['state'],string> = {pending:'در صف ارسال',cancelled:'لغو شده',sending:'در حال ارسال',accepted:'پذیرفته‌شده توسط سرویس ایمیل (تحویل تأیید نشده)',uncertain:'وضعیت نامشخص؛ نیازمند بررسی'};
+const noticeKindLabels: Record<NoticeEmailState['kind'],string> = {card:'صدور کارت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز'};
+type Workspace = { noticeEmailPreference?: {verified:boolean;enabled:boolean}; noticeEmailStates?:NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت پرونده کودک، کلید عبور و ارتباط مستقیم با داروخانه',
@@ -421,6 +453,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     if ('attested' in body) body.attested = true;
     if ('confirmed' in body) body.confirmed = true;
     if (path.endsWith('/card')) {
+      if (!user || user.role !== 'pharmacist' || user.context !== context) return;
+      try { body.instructions = composeCareInstructions(body, user.label); }
+      catch (error) { setNotice(error instanceof Error ? error.message : 'دستور مصرف کامل نیست.'); return; }
+      for (const k of Object.keys(body)) if (k.startsWith('care_')) delete body[k];
       const keys=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
       const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'];
       const mode=body.reviewMode;
@@ -513,6 +549,21 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
           </div>
         </div>
+        {family && data?.noticeEmailPreference && <section className={section} data-testid="notice-email-preference">
+          <h3 className="font-bold">اطلاع‌رسانی مراقبت با ایمیل</h3>
+          <p className="text-sm leading-7">با انتخاب این گزینه، هنگام صدور کارت یا پیام داروساز اطلاع‌رسانی عمومی به ایمیل تأییدشده حساب شما ارسال می‌شود. جزئیات دارو فقط در حساب خصوصی نمایش داده می‌شود. ارسال و دریافت قطعی نیست و جایگزین تماس فوری با داروساز نمی‌شود.</p>
+          {!data.noticeEmailPreference.verified && <p className="text-xs">برای فعال‌سازی، یک بار با کد ایمیلی وارد حساب شوید.</p>}
+          <p role="status" className="text-xs">{data.noticeEmailPreference.enabled?'رضایت دریافت ایمیل ثبت شده است.':'رضایت دریافت ایمیل فعال نیست.'}</p>
+          <button type="button" className={button} disabled={busy || (!data.noticeEmailPreference.verified&&!data.noticeEmailPreference.enabled)} onClick={()=>void run(async()=>{
+            const context=current.current;
+            await api('notice-email-preference',{enabled:!data.noticeEmailPreference!.enabled},context);
+            if(active.current&&current.current===context)await refresh();
+          })}>{data.noticeEmailPreference.enabled?'لغو دریافت ایمیل مراقبتی':'موافقم؛ دریافت ایمیل فعال شود'}</button>
+        </section>}
+        {family && data && <FamilyCareNotices cases={data.cases} onOpen={caseId => {
+          if (surface === 'profile') navigate({ name: 'care-cards' });
+          else document.getElementById('private-care-case-' + caseId)?.scrollIntoView({ block: 'start' });
+        }} />}
         {surface === 'desk' && !family && data && <div className={section}><UnifiedProductReviewDesk /></div>}
         {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
@@ -554,7 +605,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
-          {data.cases.map(c => <article className={section} key={c.id}>
+          {data.cases.map(c => <article id={'private-care-case-' + c.id} className={section} key={c.id}>
+            {!family && data.noticeEmailStates && <details className="no-print rounded-xl border border-[var(--mano-hairline)] p-3"><summary className="cursor-pointer text-sm font-bold">وضعیت اطلاع‌رسانی ایمیلی</summary>
+              {data.noticeEmailStates.filter(n=>n.caseId===c.id).length===0?<p className="text-xs">رویداد ایمیلی ثبت نشده است.</p>:<ul className="text-xs leading-7">{data.noticeEmailStates.filter(n=>n.caseId===c.id).map((n,i)=><li key={n.kind+'-'+n.createdAt+'-'+i}>{noticeKindLabels[n.kind]}: {noticeStateLabels[n.state]}</li>)}</ul>}
+              <p className="text-xs">پذیرش سرویس ایمیل به معنی مشاهده یا دریافت قطعی توسط خانواده نیست.</p>
+            </details>}
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p><p>{c.question}</p>
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
             {c.recall ? <div role="alert" className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
@@ -582,17 +637,17 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p>برای بررسی دستور مصرف با داروساز یا پزشک تماس بگیرید. صرفاً به دلیل لغو دسترسی، درمان را خودسرانه تغییر ندهید یا قطع نکنید.</p>
             </div> : c.card ? <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
-              <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
+              <div className="overflow-hidden rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/30 p-4 space-y-4" dir="rtl" data-testid="branded-care-card"><header className="flex items-center gap-3 border-b border-[var(--mano-hairline)] pb-3"><img src="/assets/images/mano-orbit-transparent.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 object-contain" referrerPolicy="no-referrer" /><div className="min-w-0"><p className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">مانو کید</p><h4 className="font-bold">راهنمای اختصاصی مصرف دارو</h4><p className="break-words text-xs text-[var(--mano-muted)]">{c.pharmacy}</p></div></header><dl className="space-y-2">{cardFields.map(k => <div key={k}><dt className="font-bold">{labels[k]}</dt><dd className="whitespace-pre-line break-words leading-7">{c.card![k]}</dd></div>)}</dl><footer className="border-t border-[var(--mano-hairline)] pt-3 text-sm leading-7"><p className="font-bold">با آرزوی سلامتی و بهبودی کودک شما</p><p>اگر درباره مصرف دارو پرسشی دارید، با داروساز خود در ارتباط باشید.</p><p className="text-xs text-[var(--mano-muted)]">مانو کید — همراه خانواده، دستیار داروساز</p></footer></div>
             </> : !family && surface === 'desk' && !c.withdrawn ?
               <form className="space-y-2" data-testid="private-care-issue-form" onChange={e=>{
                 const target=e.target;
-                if(!(target instanceof HTMLInputElement && target.type==='checkbox')) for(const name of ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed']) {
+                if(!(target instanceof HTMLInputElement && target.type==='checkbox' && ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed'].includes(target.name))) for(const name of ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed']) {
                   const item=e.currentTarget.elements.namedItem(name);
                   if(item instanceof HTMLInputElement) item.checked=false;
                 }
               }} onSubmit={e => send(e, 'cases/' + c.id + '/card')}>
                 <Field name="medicine" max={120} /><Field name="strength" max={100} />
-                <Field name="instructions" max={1500} /><Field name="followUp" max={120} />
+                <CareInstructionFields /><Field name="followUp" max={120} />
                 <PrivateCardReview />
                 <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
                 <button className={button}>صدور کارت مراقبت</button>

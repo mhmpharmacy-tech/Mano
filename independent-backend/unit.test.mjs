@@ -132,3 +132,18 @@ test('review invitation failure disables the issued account; invalid input never
     data:{label:'demo-pharmacist',email:'a@example.com',pharmacyId:'id',verificationRef:'unverified'}}));
   assert.equal(calls.length,1);
 });
+
+
+test('care notice email templates are fixed and fail closed for unknown kinds',async()=>{
+  const {buildCareNotice}=await import('./care/care-notice-template.mjs');
+  const kinds=['card','replacement','recall','message'];
+  assert.equal(new Set(kinds.map(k=>buildCareNotice(k).subject)).size,4);
+  for(const kind of kinds){
+    const notice=buildCareNotice(kind);
+    assert.deepEqual(Object.keys(notice).sort(),['subject','text']);
+    assert.match(notice.text,/وارد حساب خانواده شوید/);
+    assert.equal(notice.text.includes('https://'),false);
+    assert.deepEqual(buildCareNotice(kind,{patient:'synthetic private details'}),notice);
+  }
+  for(const invalid of ['__proto__','constructor','other',null,{},'card\nBcc:'])assert.throws(()=>buildCareNotice(invalid));
+});
