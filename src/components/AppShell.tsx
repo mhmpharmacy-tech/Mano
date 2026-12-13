@@ -278,17 +278,18 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           )}
 
           {/* Compact End Actions: Role Switcher + Search + Day/Night + Hub */}
-          <div className="flex min-w-0 max-w-full items-center gap-1.5">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center justify-start gap-1.5">
             {isPharmacistWorkspace ? (
               <button
                 type="button"
                 onClick={returnToFamilyWorkspace}
                 data-testid="header-return-family-btn"
+                aria-label="بازگشت به فضای خانواده"
                 className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--mano-plum)] bg-[var(--mano-surface)] px-3.5 text-xs font-extrabold text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-colors hover:bg-[var(--mano-surface-soft)]"
               >
                 <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
                 <span className="hidden sm:inline">بازگشت به خانواده</span>
-                <span className="sm:hidden">خانواده</span>
+                <span className="sr-only sm:hidden">خانواده</span>
               </button>
             ) : (
               <button
@@ -300,7 +301,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               >
                 <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-plum)]" />
                 <span className="hidden sm:inline">پرتال داروسازان</span>
-                <span className="sm:hidden">داروسازان</span>
+                <span className="sr-only sm:hidden">داروسازان</span>
               </button>
             )}
 
@@ -328,7 +329,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
               >
                 <ManoFeatureGlyph iconKey="GridView" className="h-[17px] w-[17px] shrink-0" />
-                <span>ابزارها</span>
+                <span className="sr-only sm:not-sr-only">ابزارها</span>
               </button>
             ) : null}
           </div>
