@@ -644,6 +644,18 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await page.evaluate(() => document.activeElement === document.body), false, "Search must restore focus to a connected control or main content");
   assert.equal(await page.locator("#root").evaluate(element => element.inert), false);
 
+  await trigger.click();
+  await tools.getByTestId("open-pharmacist-portal-link").click();
+  await page.getByTestId("pharmacist-portal-screen").waitFor();
+  assert.equal(new URL(page.url()).hash, "#/pharmacist-portal");
+  assert.ok(await page.getByTestId("mobile-nav-pharmacist").isVisible());
+  assert.equal(await page.getByTestId("mobile-nav-family").count(), 0);
+  assert.equal(await page.getByTestId("pharmacist-portal-external-link").getAttribute("href"), "/pharmacist/", "The server-authenticated staff entry must remain reachable");
+  await page.getByTestId("pharmacist-portal-back-family-btn").click();
+  await page.getByTestId("home-screen").waitFor();
+  assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
+  assert.equal(await page.getByTestId("mobile-nav-pharmacist").count(), 0);
+
   const destinations = [
     ["symptoms", "symptom-navigator-screen"], ["fever-dose", "fever-dose-screen"],
     ["syrup-scanner", "syrup-scanner-screen"], ["medicines", "medicines-screen"],
@@ -658,7 +670,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await trigger.click();
     await tools.waitFor();
     assert.equal(await tools.locator("section[aria-labelledby^=\"mano-tools-group-\"]").count(), 4, "The complete family catalog must remain grouped by user task");
-    assert.equal(await tools.getByTestId("open-pharmacist-portal-link").getAttribute("href"), "/pharmacist/", "Separate staff portal must remain reachable");
+    assert.ok(await tools.getByTestId("open-pharmacist-portal-link").isVisible(), "Separate staff portal must remain reachable");
     assert.equal(await tools.locator('[data-testid^="hub-destination-"]').count(), destinations.length);
     await tools.getByTestId(`hub-destination-${id}`).click();
     await page.getByTestId(screenId).waitFor();
