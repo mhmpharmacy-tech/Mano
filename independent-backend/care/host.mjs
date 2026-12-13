@@ -11,6 +11,7 @@ import { careRequestAllowed, exactBodyFields } from './request-policy.mjs';
 import { addFollowupRecord, addChild, addChildProfileRevision, addChildTrackingRecord, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { validateMultiMedicineDraft, prepareMultiMedicineCard } from './multi-medicine-draft.mjs';
+import { currentCareReminderCount } from './current-care-reminders.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 
@@ -120,6 +121,11 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, optio
       requireValue(actor && actor.id===initialActor.id && actor.context===initialActor.context,401,'LOGIN_REQUIRED');
       if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
+      if(req.method==='GET' && req.path==='/current-reminders'){
+        requireValue(actor.role==='family',403,'NOT_ALLOWED');
+        const data=await workspace(client,actor);
+        return {count:currentCareReminderCount(data.cases),scope:'current-workspace'};
+      }
       if(req.method==='GET' && req.path==='/workspace') {
         const data=await workspace(client,actor);
         if(actor.role==='pharmacist' && multiCardEnabled)data.multiCardIssuanceEnabled=true;
