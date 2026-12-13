@@ -21,6 +21,7 @@ import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
+import { CareInstructionFields, composeCareInstructions } from '../components/CareInstructionFields.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
@@ -449,6 +450,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     if ('attested' in body) body.attested = true;
     if ('confirmed' in body) body.confirmed = true;
     if (path.endsWith('/card')) {
+      if (!user || user.role !== 'pharmacist' || user.context !== context) return;
+      try { body.instructions = composeCareInstructions(body, user.label); }
+      catch (error) { setNotice(error instanceof Error ? error.message : 'دستور مصرف کامل نیست.'); return; }
+      for (const k of Object.keys(body)) if (k.startsWith('care_')) delete body[k];
       const keys=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
       const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'];
       const mode=body.reviewMode;
@@ -614,17 +619,17 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p>برای بررسی دستور مصرف با داروساز یا پزشک تماس بگیرید. صرفاً به دلیل لغو دسترسی، درمان را خودسرانه تغییر ندهید یا قطع نکنید.</p>
             </div> : c.card ? <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
-              <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
+              <div className="rounded-xl border border-[var(--mano-hairline)] p-4 space-y-3" dir="rtl"><h4 className="font-bold">راهنمای مصرف دارو · {c.pharmacy}</h4><dl className="space-y-2">{cardFields.map(k => <div key={k}><dt className="font-bold">{labels[k]}</dt><dd className="whitespace-pre-line break-words leading-7">{c.card![k]}</dd></div>)}</dl><p className="text-sm leading-6">با آرزوی سلامتی و بهبودی کودک شما. اگر درباره مصرف دارو پرسشی دارید، با داروساز خود در ارتباط باشید.</p></div>
             </> : !family && surface === 'desk' && !c.withdrawn ?
               <form className="space-y-2" data-testid="private-care-issue-form" onChange={e=>{
                 const target=e.target;
-                if(!(target instanceof HTMLInputElement && target.type==='checkbox')) for(const name of ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed']) {
+                if(!(target instanceof HTMLInputElement && target.type==='checkbox' && ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed'].includes(target.name))) for(const name of ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed']) {
                   const item=e.currentTarget.elements.namedItem(name);
                   if(item instanceof HTMLInputElement) item.checked=false;
                 }
               }} onSubmit={e => send(e, 'cases/' + c.id + '/card')}>
                 <Field name="medicine" max={120} /><Field name="strength" max={100} />
-                <Field name="instructions" max={1500} /><Field name="followUp" max={120} />
+                <CareInstructionFields /><Field name="followUp" max={120} />
                 <PrivateCardReview />
                 <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
                 <button className={button}>صدور کارت مراقبت</button>
