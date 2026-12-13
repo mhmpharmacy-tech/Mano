@@ -910,8 +910,12 @@ try{
     return token;
   };
   const enabledStaff=await mint(multiStaff.accountId),enabledFamily=await mint(multiFamily.accountId);
+  await admin.query(readFileSync(new URL('notice-push-devices.sql',import.meta.url),'utf8'));
+  const pushKey=randomBytes(32);
+  const otherPushToken=await mint(family.accountId);
+
   const enabledSite=new URL('https://localhost');
-  const enabledServer=http.createServer(careApp(pool,enabledSite,new URL('../../dist',import.meta.url).pathname,null,null,{multiCardIssuanceEnabled:true}));
+  const enabledServer=http.createServer(careApp(pool,enabledSite,new URL('../../dist',import.meta.url).pathname,null,null,{multiCardIssuanceEnabled:true,pushRegistrationKey:pushKey}));
   enabledServer.listen(0,'127.0.0.1');await once(enabledServer,'listening');
   try{
     const call=(token,path,context,body)=>new Promise((resolve,reject)=>{
@@ -937,6 +941,31 @@ try{
     assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards WHERE case_id=$1',[multiCase])).rows[0].n,1);
     assert.equal((await call(enabledStaff,'cases/'+multiCase+'/recall',sa.context,{confirmed:true,reason:'Synthetic safety recall'})).status,200);
     assert.equal((await call(enabledFamily,'workspace',fa.context)).data.cases.find(c=>c.id===multiCase).card,null);
+    const {createECDH}=await import('node:crypto');
+    const {openPushSubscription}=await import('./push-subscription.mjs');
+    const ec=createECDH('prime256v1');ec.generateKeys();
+    const subscription={endpoint:'https://fcm.googleapis.com/fcm/send/synthetic-pilot',keys:{p256dh:ec.getPublicKey().toString('base64url'),auth:randomBytes(16).toString('base64url')},consent:true};
+    const otherActor=(await call(otherPushToken,'session')).data;
+    assert.equal((await call(enabledStaff,'push-device',sa.context,subscription)).status,403);
+    assert.deepEqual((await call(enabledFamily,'push-device',fa.context)).data,{registered:false,registrationEnabled:true,deliveryEnabled:false});
+    assert.equal((await call(enabledFamily,'push-device',fa.context,{...subscription,consent:false})).status,400);
+    assert.deepEqual((await call(enabledFamily,'push-device',fa.context,subscription)).data,{registered:true,deliveryEnabled:false});
+    const sealed=(await admin.query('SELECT session_digest,subscription_cipher FROM mano_care.notice_push_devices')).rows[0];
+    assert.equal(sealed.session_digest,createHash('sha256').update(enabledFamily).digest('hex'));
+    assert.equal(openPushSubscription(sealed.subscription_cipher,sealed.session_digest,pushKey).endpoint,subscription.endpoint);
+    assert.ok(!sealed.subscription_cipher.includes(subscription.endpoint));
+    assert.equal((await call(otherPushToken,'push-device',otherActor.context,subscription)).status,409);
+    assert.equal((await call(otherPushToken,'push-device',otherActor.context)).data.registered,false);
+    assert.equal((await call(otherPushToken,'push-device',otherActor.context,{enabled:false})).status,200);
+    assert.equal((await call(enabledFamily,'push-device',fa.context)).data.registered,true);
+    assert.equal((await call(enabledFamily,'push-device',fa.context,{enabled:false})).status,200);
+    assert.equal((await call(enabledFamily,'push-device',fa.context)).data.registered,false);
+    assert.equal((await call(enabledFamily,'push-device',fa.context,subscription)).status,200);
+    assert.equal((await call(enabledFamily,'logout',fa.context,{})).status,200);
+    assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.notice_push_devices')).rows[0].n,0);
+    assert.equal((await call(enabledFamily,'push-device',fa.context)).status,401);
+    console.log('PASS: synthetic push registration, consent, encryption, cross-session isolation, revocation and logout cascade; no push delivered.');
+
   }finally{await new Promise(resolve=>enabledServer.close(resolve));}
   console.log('PASS: explicitly enabled multi-card HTTP issuance, family denial, idempotency, full legacy display and recall');
   await testClinicalGovernance(admin,pool);
