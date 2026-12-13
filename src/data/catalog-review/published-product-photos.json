@@ -3373,6 +3373,17 @@
       "sourceManifest": "published-v16-source.json",
       "publicationAuthorizedOn": "2026-12-13",
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:nan-ha-2",
+      "name": "شیر خشک نان اچ آ ۲ نستله (۴۰۰ گرم)",
+      "category": "special_formula",
+      "path": "/assets/images/published-products/f4957d5c4f00684d0ec0639715ed5c86820560ef4c1a18244afddb550d59404d.png",
+      "sha256": "f4957d5c4f00684d0ec0639715ed5c86820560ef4c1a18244afddb550d59404d",
+      "visualKind": "manufacturer_visual",
+      "sourcePage": "https://www.nestle.ir/fa/brands/nan-ha2",
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
     }
   ]
 }
