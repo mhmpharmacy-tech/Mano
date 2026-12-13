@@ -400,6 +400,22 @@ try{
       now+=30000;const next=await post('/owner/login',{password,otp:otp()});
       assert.equal(next.status,200);now+=300001;
       assert.equal((await post('/overview',{},next.cookie.split(';')[0])).status,401);
+      // The real panel is usable in the mobile viewport without the loopback bearer in browser storage.
+      now+=30000;
+      const mobile=await browser.newPage({viewport:{width:390,height:844}});
+      await mobile.goto(origin);
+      await mobile.getByLabel('رمز مدیر',{exact:true}).fill(password);
+      await mobile.getByLabel('کد شش رقمی برنامه احراز هویت',{exact:true}).fill(otp());
+      await mobile.getByRole('button',{name:'ورود امن',exact:true}).click();
+      await mobile.getByRole('heading',{name:'مدیریت مانوکید',exact:true}).waitFor();
+      await mobile.getByRole('button',{name:'به‌روزرسانی وضعیت',exact:true}).click();
+      await mobile.locator('#metrics .metric').first().waitFor();
+      await mobile.getByRole('button',{name:'نمایش گزارش',exact:true}).click();
+      await mobile.locator('#auditList li').first().waitFor();
+      assert.equal(await mobile.evaluate(()=>localStorage.length+sessionStorage.length),0);
+      await mobile.getByRole('button',{name:'خروج و قفل پنل',exact:true}).click();
+      await mobile.getByRole('heading',{name:'ورود مدیر مانوکید',exact:true}).waitFor();
+      await mobile.close();
     }finally{await new Promise(r=>gateway.close(r));await new Promise(r=>local.server.close(r));}
   }else if(env.GITHUB_ACTIONS==='true')throw Error('Owner gateway TLS fixture required');
   console.log('PASS: owner overview, transaction-bound audit, pharmacy creation, private HTTPS gateway, TOTP replay protection, logout and idle expiry.');
