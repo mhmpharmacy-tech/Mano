@@ -1,4 +1,4 @@
--- Preparatory migration only; no public registration route or dispatch worker yet.
+-- Optional device registry; no dispatch worker enabled by this migration.
 -- Subscription records are bound to an existing session, not a long-lived account grant.
 BEGIN;
 DO $$ BEGIN
@@ -31,6 +31,14 @@ LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $$
  AND EXISTS(SELECT 1 FROM mano_care.actor() WHERE role='family')
 $$;
 REVOKE ALL ON FUNCTION mano_care.set_notice_push_device(text,text),mano_care.revoke_notice_push_device() FROM PUBLIC,mano_care_app;
--- Do not grant execution until the authenticated registration and encrypted
--- transport are installed and reviewed. Session deletion automatically revokes.
+CREATE FUNCTION mano_care.notice_push_device_status() RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
+ SELECT EXISTS(SELECT 1 FROM mano_care.notice_push_devices d
+  WHERE d.session_digest=current_setting('mano_care.session_digest',true)
+  AND EXISTS(SELECT 1 FROM mano_care.actor() WHERE role='family'))
+$$;
+REVOKE ALL ON FUNCTION mano_care.notice_push_device_status() FROM PUBLIC;
+-- Scoped functions only. Direct table grants remain prohibited.
+GRANT EXECUTE ON FUNCTION mano_care.set_notice_push_device(text,text),mano_care.revoke_notice_push_device(),mano_care.notice_push_device_status() TO mano_care_app;
+-- Session deletion automatically revokes; no sender is installed by this migration.
 COMMIT;
