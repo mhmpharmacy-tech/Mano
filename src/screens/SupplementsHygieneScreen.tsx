@@ -1,3 +1,4 @@
+import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
 import React, { useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -561,6 +562,8 @@ export const SupplementsHygieneScreen: React.FC<{
           </div>
         </section>
       </div>
+
+      <PublicProductPhotos />
 
       {import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' && (
         <CatalogIntakeReview />

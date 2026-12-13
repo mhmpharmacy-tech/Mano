@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 root = Path('src/data/catalog-review')
@@ -44,6 +45,11 @@ def verify(mode, require_fixtures=False):
         and asset['webPath'].startswith('/assets/images/products/')
         and re.fullmatch(r'[a-f0-9]{64}', asset.get('sha256', ''))
     }
+    # Only the explicit owner-authorized publication list can promote historical
+    # review bytes. Re-run its independent source, hash and exclusion checks.
+    subprocess.run(['node', 'scripts/validate-published-product-photos.mjs'], check=True)
+    published = json.loads((root / 'published-product-photos.json').read_text())
+    production_allowed.update(e['sha256'] for e in published['entries'])
     if mode == 'production':
         leaked = present - production_allowed
         if leaked:

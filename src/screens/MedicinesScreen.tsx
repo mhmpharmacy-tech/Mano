@@ -1,3 +1,4 @@
+import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeftRight,
@@ -158,6 +159,8 @@ export const MedicinesScreen: React.FC = () => {
         descriptionFa="۱۰ راهنمای تخصصی داروی کودک همراه با مرجع سوسپانسیون‌های رایج، بررسی‌گر تداخل و ۸ گام ایمنی پیش از خوراندن دارو"
         onBackHome={() => navigate({ name: 'home' })}
       />
+
+      <PublicProductPhotos category="medicine" />
 
       {/* Calm Anti-Self-Medication Editorial Note */}
       <div

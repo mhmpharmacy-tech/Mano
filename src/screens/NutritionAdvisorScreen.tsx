@@ -1,3 +1,4 @@
+import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
 import {ComplementaryFoodGuide} from '../components/FamilyCareIntake.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, ShieldAlert, Utensils, XCircle } from 'lucide-react';
@@ -134,6 +135,8 @@ export const NutritionAdvisorScreen: React.FC = () => {
         variant="sheet"
         onBackHome={() => navigate({ name: 'home' })}
       />
+
+      <PublicProductPhotos category="special_formula" />
 
       <ComplementaryFoodGuide embedded />
 
