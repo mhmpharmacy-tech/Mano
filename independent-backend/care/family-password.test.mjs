@@ -13,8 +13,9 @@ import { operate } from './operator.mjs';
 import { careApp } from './host.mjs';
 import { createOwnerPanel,openOwnerDatabase } from './owner-panel.mjs';
 import {listOwnerFamilies,disableOwnerFamily} from './owner-accounts.mjs';
-import {listOwnerStaff,listOwnerPharmacies,createPendingOwnerStaff,setOwnerStaffAccess} from './owner-staff.mjs';
+import {listOwnerStaff,listOwnerPharmacies,createPendingOwnerStaff,setOwnerStaffAccess,setupOwnerStaffEmail} from './owner-staff.mjs';
 import { digest } from '../policy.mjs';
+import {createStaffAuth} from './staff-auth.mjs';
 
 const env=process.env;
 if(env.MANO_CARE_TEST_DISPOSABLE!=='true')throw Error('Disposable database required');
@@ -318,6 +319,39 @@ try{
     }finally{await disable(simpleBrowser.accountId);await new Promise(resolve=>server2.close(resolve));}
     console.log('PASS: mobile Chromium family invitation -> password selection -> email code -> existing family workspace, without Passkey; credentials absent from browser storage.');
   }else if(env.GITHUB_ACTIONS==='true')throw Error('Browser TLS fixture required in CI');
+
+  // Staff fixtures are synthetic and the database is disposable, not a live professional assignment.
+  await admin.query(readFileSync(new URL('staff-email.sql',import.meta.url),'utf8'));
+  assert.ok((await admin.query(installationSql)).rows.every(r=>r.passed));
+  const staffAuth=await createStaffAuth(pool,authEnv,mail);
+  await assert.rejects(createStaffAuth(admin,authEnv,mail));
+  const staffPharmacy=await operate(admin,'pharmacy',{name:'Staff email integration fixture'});
+  const staffAccount=await createPendingOwnerStaff(admin,{label:'Staff email integration fixture',pharmacyId:staffPharmacy.id,confirmed:true});
+  const staffSetup={accountId:staffAccount.accountId,email:'staff-email@example.com',confirmed:true};
+  await assert.rejects(setupOwnerStaffEmail(admin,staffSetup,authEnv));
+  await setOwnerStaffAccess(admin,{accountId:staffAccount.accountId,action:'approve',verificationRef:'fixture-verified-reference',confirmed:true});
+  await assert.rejects(setupOwnerStaffEmail(pool,staffSetup,authEnv));
+  await assert.rejects(setupOwnerStaffEmail(admin,{...staffSetup,confirmed:false},authEnv));
+  const setup=await setupOwnerStaffEmail(admin,staffSetup,authEnv);
+  await assert.rejects(staffAuth.enroll('a'.repeat(43),password),{code:'AUTH_FAILED'});
+  await staffAuth.enroll(setup.code,password);
+  await assert.rejects(staffAuth.enroll(setup.code,password),{code:'AUTH_FAILED'});
+  await assert.rejects(staffAuth.begin(staffSetup.email,'Wrong synthetic password value'),{code:'AUTH_FAILED'});
+  await assert.rejects(staffAuth.begin('family@example.com',password),{code:'AUTH_FAILED'});
+  const staffFlow=await staffAuth.begin(staffSetup.email,password),staffCode=messages.pop();
+  assert.equal(staffCode.email,staffSetup.email);
+  assert.match(staffCode.code,/^[0-9]{8}$/);
+  await assert.rejects(staffAuth.finish(staffFlow.flow,staffCode.code==='00000000'?'11111111':'00000000',''),{code:'AUTH_FAILED'});
+  const staffSession=await staffAuth.finish(staffFlow.flow,staffCode.code,'');
+  assert.ok(staffSession);
+  await assert.rejects(staffAuth.finish(staffFlow.flow,staffCode.code,''),{code:'AUTH_FAILED'});
+  await admin.query('UPDATE mano_care.staff_auth_limits SET last_sent=NULL WHERE account_id=$1',[staffAccount.accountId]);
+  const pendingStaffFlow=await staffAuth.begin(staffSetup.email,password),pendingStaffCode=messages.pop().code;
+  await setOwnerStaffAccess(admin,{accountId:staffAccount.accountId,action:'suspend',confirmed:true,verificationRef:null});
+  await assert.rejects(staffAuth.finish(pendingStaffFlow.flow,pendingStaffCode,''),{code:'AUTH_FAILED'});
+  assert.equal((await admin.query('SELECT 1 FROM mano_care.sessions WHERE digest=$1',[digest(staffSession)])).rowCount,0);
+  await assert.rejects(staffAuth.begin(staffSetup.email,password),{code:'AUTH_FAILED'});
+  console.log('PASS: separate staff password and OTP, owner approval, private one-use setup, family isolation, one-use code and suspension.');
   console.log('PASS: family enrollment, hashing/encryption, persistent throttles, expiry, five-attempt lock, one-use concurrency, session rotation, recovery/disable, role isolation and same-origin secure-cookie HTTP boundaries. No email sent.');
 }finally{
   if(browser)await browser.close();
