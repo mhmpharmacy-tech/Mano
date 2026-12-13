@@ -64,16 +64,40 @@ const care = read('src/data/catalog-review/care-card-photo-options.json');
 assert.equal(care.schemaVersion,1);
 assert.equal(care.scope,'pharmacist_attested_visual_reference_only');
 assert.equal(new Set(care.entries.map(e=>e.key)).size,care.entries.length);
+const identityEvidence=read('src/data/catalog-review/care-card-identity-evidence.json');
+assert.equal(identityEvidence.scope,'reported_identity_only');
+assert.equal(new Set(identityEvidence.entries.map(e=>e.key)).size,identityEvidence.entries.length);
+for(const e of identityEvidence.entries){
+  assert.equal(e.clinicalApprovalGranted,false);
+  assert(care.entries.some(x=>x.key===e.key));
+  const p=registry.entries.find(x=>x.productKey===e.key);
+  const c=catalog.items.find(x=>x.key===e.key);
+  assert(p&&p.visualKind==='photographic_reference');
+  if(e.basis==='reported_company_and_matching_package'){
+    assert(c&&c.sourceStatus!=='conflict'&&c.sources.includes(e.source));
+    assert.equal(e.identity.manufacturer,c.company);
+    assert.equal(c.reportedIdentity.manufacturer,null);
+    for(const k of ['active','form','strength','pack'])assert.equal(e.identity[k],c.reportedIdentity[k]);
+    assert(decisions.entries.some(x=>x.productKey===e.key&&x.visualMatchApproved&&x.sha256===p.sha256));
+  }else{
+    assert.equal(e.basis,'manufacturer_and_approved_original_variant');
+    assert(e.key.startsWith('variant:')&&new URL(e.source).protocol==='https:'&&new URL(e.source).hostname==='bsk.ir');
+    assert(central.assets.some(x=>'variant:'+x.productId===e.key&&x.sha256===p.sha256&&x.displayAllowed&&x.imageOrigin==='original_packaging'&&x.confidenceTier==='approved_original'&&!x.representativeMapping.isRepresentative));
+  }
+}
+
 for(const option of care.entries){
   const p=registry.entries.find(e=>e.productKey===option.key);
   const c=catalog.items.find(e=>e.key===option.key);
-  assert(p&&c&&c.sourceStatus!=='conflict'&&['medicine','supplement','cough','colic_support'].includes(p.category));
+  const evidence=identityEvidence.entries.find(e=>e.key===option.key);
+  assert(p&&(c?.sourceStatus!=='conflict')&&(c||evidence)&&['medicine','supplement','cough','colic_support'].includes(p.category));
+  assert(!scope.excludedKeys.includes(option.key)&&!conflictKeys.has(option.key));
   assert(['manufacturer_visual','photographic_reference','package_reference'].includes(p.visualKind));
   assert.equal(option.name,p.name);assert.equal(option.path,p.path);
   assert.equal(option.sha256,p.sha256);assert.equal(option.kind,p.visualKind);
   for(const field of ['active','form','strength','pack','manufacturer']){
     assert(typeof option.identity[field]==='string'&&option.identity[field].trim());
-    assert.equal(option.identity[field],c.reportedIdentity[field]);
+    assert.equal(option.identity[field],(evidence?.identity??c.reportedIdentity)[field]);
   }
   assert(option.name.length<=120&&option.identity.strength.length<=100&&!/نیازمند|گزارش فروشگاهی|نامشخص/.test(option.identity.strength));
 }
