@@ -59,6 +59,24 @@ for (const p of registry.entries) {
     assert.equal(c.group, p.category);
   }
 }
+// Care cards use a narrower, exact identity list, never the review-only image library.
+const care = read('src/data/catalog-review/care-card-photo-options.json');
+assert.equal(care.schemaVersion,1);
+assert.equal(care.scope,'pharmacist_attested_visual_reference_only');
+assert.equal(new Set(care.entries.map(e=>e.key)).size,care.entries.length);
+for(const option of care.entries){
+  const p=registry.entries.find(e=>e.productKey===option.key);
+  const c=catalog.items.find(e=>e.key===option.key);
+  assert(p&&c&&c.sourceStatus!=='conflict'&&['medicine','supplement'].includes(p.category));
+  assert(['manufacturer_visual','photographic_reference','package_reference'].includes(p.visualKind));
+  assert.equal(option.name,p.name);assert.equal(option.path,p.path);
+  assert.equal(option.sha256,p.sha256);assert.equal(option.kind,p.visualKind);
+  for(const field of ['active','form','strength','pack','manufacturer']){
+    assert(typeof option.identity[field]==='string'&&option.identity[field].trim());
+    assert.equal(option.identity[field],c.reportedIdentity[field]);
+  }
+  assert(option.name.length<=120&&option.identity.strength.length<=100&&!/نیازمند|گزارش فروشگاهی|نامشخص/.test(option.identity.strength));
+}
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
