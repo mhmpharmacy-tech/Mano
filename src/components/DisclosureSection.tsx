@@ -89,6 +89,7 @@ export const DisclosureSection: React.FC<DisclosureSectionProps> = ({
       <div
         id={contentId}
         aria-hidden={!open}
+        inert={!open}
         className="mano-disclosure-collapse"
       >
         <div className="mano-disclosure-collapse-inner">
