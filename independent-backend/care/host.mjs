@@ -10,11 +10,12 @@ import { createAuthLimiter } from './auth-limiter.mjs';
 import { careRequestAllowed, exactBodyFields } from './request-policy.mjs';
 import { addFollowupRecord, addChild, addChildProfileRevision, addChildTrackingRecord, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
-import { validateMultiMedicineDraft } from './multi-medicine-draft.mjs';
+import { validateMultiMedicineDraft, prepareMultiMedicineCard } from './multi-medicine-draft.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 
-export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
+export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, options={}) {
+  const multiCardEnabled=options.multiCardIssuanceEnabled===true;
   const app = express();
   installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
   const allowAuth = createAuthLimiter();
@@ -121,6 +122,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
       if(req.method==='GET' && req.path==='/workspace') {
         const data=await workspace(client,actor);
+        if(actor.role==='pharmacist' && multiCardEnabled)data.multiCardIssuanceEnabled=true;
         const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.notice_email_preference()') IS NOT NULL AS ready");
         if(!schema.ready)return data;
         if(actor.role==='family'){
@@ -155,7 +157,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
         requireValue(visible.rowCount===1,409,'NOT_ALLOWED');
         const checked=validateMultiMedicineDraft(req.body);
         return checked.status==='recordable-draft'
-          ? {status:checked.status,count:checked.draft.items.length}
+          ? {status:checked.status,count:checked.draft.items.length,issuable:prepareMultiMedicineCard(req.body).status==='recordable-card'}
           : {status:checked.status,...(Number.isInteger(checked.index)?{index:checked.index}:{})};
       }
       await client.query('SELECT mano_care.touch_session()');
@@ -166,8 +168,9 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
       else if(req.path==='/labs') await addLabRecord(client,actor,req.body);
       else if(req.path==='/followups') await addFollowupRecord(client,actor,req.body);
       else {
-        const match=/^\/cases\/([a-f0-9-]{36})\/(card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
+        const match=/^\/cases\/([a-f0-9-]{36})\/(card|multi-card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
         requireValue(match,404,'NOT_FOUND');
+        if(match[2]==='multi-card')requireValue(multiCardEnabled,404,'NOT_FOUND');
         await updateCase(client,actor,match[1],match[2],req.body);
       }
       return {ok:true};
@@ -186,7 +189,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(site.protocol!=='https:'||site.origin!==env.MANO_CARE_ORIGIN)throw Error('Exact HTTPS origin required');
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
   await verifyDatabase(pool);
-  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env));
+  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true'});
   const server=https.createServer({key:readFileSync(env.MANO_CARE_TLS_KEY_FILE),cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE)},app);
   server.listen(Number(env.MANO_CARE_PORT||site.port||443),'127.0.0.1');
   const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);
