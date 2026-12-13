@@ -122,6 +122,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
 
+  await openRoute(page, "my-child", "my-child-screen");
   const tempTrigger = page.getByTestId("timeline-add-temp-btn");
   await tempTrigger.click();
   const temperature = page.locator("#mano-temperature-entry-dialog");
@@ -314,6 +315,7 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
     assert.equal(await card.locator("img").count(), 0, "Category artwork is not a package photo");
   }
 
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("37.3");
   await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");
@@ -533,6 +535,7 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   await comfort.waitFor({ state: "hidden" });
   assert.equal(await comfortTrigger.evaluate(element => element === document.activeElement), true, "The bottom acknowledgement must remain reachable and restore focus");
 
+  await openRoute(page, "my-child", "my-child-screen");
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("38.1");
   await page.getByTestId("timeline-temp-site-select").selectOption("زیر بغل (دیجیتال)");
@@ -952,8 +955,8 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
     localStorage.setItem("mano_kid_v2_store", JSON.stringify(state));
   });
   await page.reload({ waitUntil: "networkidle" });
-  await openRoute(page, "home", "home-screen");
-  await page.getByTestId("home-screen").waitFor();
+  await openRoute(page, "my-child", "my-child-screen");
+  await page.getByTestId("profile-fever-timeline-section").waitFor();
   await page.getByTestId("timeline-add-temp-btn").click();
   const tempDialog = page.getByRole("dialog", { name: "ثبت دمای جدید کودک" });
   assert.equal(await page.getByTestId("timeline-temp-input").inputValue(), "", "Temperature must not be fabricated");
