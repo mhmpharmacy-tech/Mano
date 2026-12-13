@@ -54,6 +54,17 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
   const dialogId = 'mano-packshot-' + useId();
   const label = publishedVisual ? 'تصویر بسته‌بندی ' + publishedVisual.name : representative ? 'تصویر نماینده برای بازبینی: '+representative.name : (approvedPath ? 'تصویر بسته‌بندی ' : 'تصویر پیشنهادی برای بازبینی ') + name;
   const frame = "mano-packshot-stage mano-tactile flex h-[84px] w-[84px] shrink-0 items-center justify-center p-1.5";
+  // In family-facing builds an absent image is not a clinical warning.
+  // Keep the text identity usable; never substitute a fabricated branded package.
+  if ((!path || path === failedUrl) && import.meta.env?.VITE_MANO_CATALOG_REVIEW !== 'true') {
+    if (family && category === 'medicine' && identity && [identity.active, identity.form, identity.strength].every(v => typeof v === 'string' && v.trim().length > 0)) {
+      return <div data-testid={'medicine-identity-' + productId} className="min-w-0 space-y-1 text-sm leading-6 text-[var(--mano-ink)]">
+        <p className="font-bold break-words">{identity.active}</p>
+        <p>{identity.form} · <bdi className="font-semibold tabular-nums">{identity.strength}</bdi></p>
+      </div>;
+    }
+    return null;
+  }
   return path && path !== failedUrl ? (
     <div className="w-[84px] shrink-0">
       <button type="button" className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"} aria-label={'بزرگ‌نمایی ' + label} data-testid={'intake-photo-' + productId} onClick={() => { setZoomed(false); setOpened(true); }}>
@@ -68,7 +79,7 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
           <h2 ref={titleRef} tabIndex={-1} className="min-w-0 flex-1 font-display-fa text-sm font-bold [overflow-wrap:anywhere]">{representative ? representative.name : name}</h2>
           <button type="button" aria-label="بستن تصویر" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full" onClick={() => setOpened(false)}><X aria-hidden="true" className="h-[22px] w-[22px]"/></button>
         </div>
-        <p id={dialogId + '-note'} dir="rtl" className="text-xs leading-6 text-[var(--mano-muted)]">{publishedVisual ? 'تصویر برای شناخت ظاهر بسته است؛ پیش از مصرف، نام، غلظت و دستور داروساز را روی بسته خود بررسی کنید.' : 'مشاهده بسته‌بندی برای بازبینی؛ غلظت، حجم و هویت فرآورده باید از برچسب و منبع معتبر تأیید شوند. این تصویر مجوز مصرف نیست.'} {reconstructed && 'این تصویر بازسازی شده و برای خواندن اطلاعات برچسب معتبر نیست. '} {representative && 'عکس نماینده است؛ برند و حجم بسته ممکن است با محصول انتخاب‌شده تفاوت داشته باشد.'}</p>
+        <p id={dialogId + '-note'} dir="rtl" className="text-xs leading-6 text-[var(--mano-muted)]">{publishedVisual ? 'راهنمای شناخت ظاهر بسته؛ نام، غلظت و دستور مصرف را با بسته خود و دستور داروساز تطبیق دهید. تصویر نشانه برتری یا توصیه یک برند نیست.' : 'مشاهده بسته‌بندی برای بازبینی؛ غلظت، حجم و هویت فرآورده باید از برچسب و منبع معتبر تأیید شوند. این تصویر مجوز مصرف نیست.'} {reconstructed && 'این تصویر بازسازی شده و برای خواندن اطلاعات برچسب معتبر نیست. '} {representative && 'عکس نماینده است؛ برند و حجم بسته ممکن است با محصول انتخاب‌شده تفاوت داشته باشد.'}</p>
         <button type="button" aria-pressed={zoomed} onClick={() => setZoomed(z => !z)} className="min-h-[44px] rounded-[12px] border border-[var(--mano-border)] px-3 text-xs font-bold">{zoomed ? 'نمایش متناسب با صفحه' : 'بزرگ‌نمایی جزئیات'}</button>
         <div dir="ltr" tabIndex={0} aria-label="ناحیه قابل پیمایش تصویر" className="min-h-[120px] max-h-[60dvh] overflow-auto rounded-[12px] bg-white">
           <img src={path} alt={label} className={zoomed ? 'block h-auto w-[640px] max-w-none' : 'mx-auto block h-auto max-h-[55dvh] max-w-full object-contain'} onError={() => { setOpened(false); setFailedUrl(path); }}/>
