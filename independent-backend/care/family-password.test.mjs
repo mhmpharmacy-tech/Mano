@@ -391,6 +391,8 @@ try{
       now+=30000;
       assert.equal((await post('/owner/login',{password,otp:otp()},'', 'https://wrong.example')).status,403);
       assert.equal((await post('/owner/login',{password,otp:otp(1)})).status,401);
+      assert.equal((await post('/owner/login',{password,otp:Number(otp())})).status,401);
+      assert.equal((await post('/owner/login',{password:'x'.repeat(257),otp:otp()})).status,401);
       const opened=await post('/owner/login',{password,otp:otp()});
       assert.equal(opened.status,200);assert.match(opened.cookie,/Secure; HttpOnly; SameSite=Strict/);
       const cookie=opened.cookie.split(';')[0];
