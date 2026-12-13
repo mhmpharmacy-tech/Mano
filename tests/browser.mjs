@@ -333,8 +333,27 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
     const glyph = card.getByTestId("supplement-glyph-" + id);
     assert.equal(await glyph.count(), 1, "Each supplement category must have its own glyph");
     assert.equal(await glyph.getAttribute("aria-hidden"), "true");
-    assert.ok(await glyph.locator("svg path").count() >= 4, "Layered icon geometry must render");
-    assert.equal(await card.locator("img").count(), 0, "Category artwork is not a package photo");
+    const categoryArt = {
+      rec_vit_d3: "img_supp_3d_vit_d3.jpg",
+      rec_iron_drops: "img_supp_3d_iron.jpg",
+      rec_zinc_multi: "img_supp_3d_zinc_multi.jpg",
+      rec_probiotic: "img_supp_3d_probiotic.jpg",
+      rec_omega3: "img_supp_3d_omega3.jpg",
+    };
+    const art = glyph.locator("img");
+    if (await art.count()) {
+      assert.equal(await art.getAttribute("src"), "/assets/images/" + categoryArt[id], "Category art must use the exact generic illustration, not a package photo");
+      assert.equal(await art.getAttribute("alt"), "");
+      await art.scrollIntoViewIfNeeded();
+      await page.waitForFunction(testId => {
+        const image = document.querySelector('[data-testid="' + testId + '"] img');
+        return image?.complete && image.naturalWidth > 0;
+      }, "supplement-glyph-" + id);
+      assert.equal(await card.locator("img").count(), 1, "No additional package photo belongs in the category card");
+    } else {
+      assert.ok(await glyph.locator("svg path").count() >= 4, "Layered fallback icon geometry must render");
+      assert.equal(await card.locator("img").count(), 0, "Fallback category artwork is not a package photo");
+    }
   }
 
   await page.keyboard.press("Escape");
