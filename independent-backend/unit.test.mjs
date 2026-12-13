@@ -223,3 +223,19 @@ test('care reminders require explicit daily frequency, bounded dates, unique tim
   assert.match(card.card.instructions,/21:00/);
   assert.equal(prepareMultiMedicineCard({...draft,items:[item,{...draft.items[1],reminder:{...input,confirmed:false}}]}).status,'reminder-invalid');
 });
+
+
+test('foreground reminder count uses Tehran server time and excludes expired, future and recalled cards',async()=>{
+  const {currentCareReminderCount}=await import('./care/current-care-reminders.mjs');
+  const reminder={version:'daily-check-v1',zone:'Asia/Tehran',startDate:'2026-12-13',endDate:'2026-12-14',times:['08:00','20:00']};
+  const card={issuedAt:'2026-12-12T00:00:00Z',reminder};
+  const at=new Date('2026-12-13T04:35:00Z');
+  assert.equal(currentCareReminderCount([{card}],at),1);
+  assert.equal(currentCareReminderCount([{card}],new Date('2026-12-13T04:40:00Z')),0);
+  assert.equal(currentCareReminderCount([{card}],new Date('2026-12-15T04:35:00Z')),0);
+  assert.equal(currentCareReminderCount([{card}],new Date('2026-12-12T04:35:00Z')),0);
+  assert.equal(currentCareReminderCount([{card,withdrawn:true},{card,recall:{reason:'Synthetic recall'}},{card:null}],at),0);
+  assert.equal(currentCareReminderCount([{card:{...card,issuedAt:'2026-12-13T05:00:00Z'}}],at),0);
+  assert.equal(currentCareReminderCount([{card:{...card,items:[{reminder},{reminder:{...reminder,times:['09:00']}}]}}],at),1);
+  assert.equal(currentCareReminderCount([{card:{...card,reminder:{...reminder,times:['08:00','08:00']}}}],at),0);
+});
