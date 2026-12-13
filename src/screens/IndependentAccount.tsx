@@ -581,7 +581,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         </section>}
         {family && data && user && <CurrentCareReminders key={user.context} context={user.context}
           check={signal=>api<{count:number;scope:string}>('current-reminders',undefined,user.context,signal)}
-          onOpen={()=>{if(surface==='profile')navigate({name:'care-cards'});else document.querySelector('[data-testid="branded-care-card"]')?.scrollIntoView({block:'start'});}} />}
+          onOpen={()=>{if(surface==='profile')navigate({name:'care-cards'});else document.getElementById('private-care-case-list')?.scrollIntoView({block:'start'});}} />}
         {family && data && <FamilyCareNotices cases={data.cases} onOpen={caseId => {
           if (surface === 'profile') navigate({ name: 'care-cards' });
           else document.getElementById('private-care-case-' + caseId)?.scrollIntoView({ block: 'start' });
@@ -624,7 +624,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         )}
         {surface !== 'profile' && data && <>
           <div className="mano-sheet-section space-y-2">
-            <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
+            <h3 id="private-care-case-list" className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
           {data.cases.map(c => <article id={'private-care-case-' + c.id} className={section} key={c.id}>
