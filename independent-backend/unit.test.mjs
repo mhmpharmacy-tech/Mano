@@ -164,3 +164,22 @@ test('care card photo requires exact allowlisted identity and pharmacist confirm
   }
   assert.equal(bindCareCardPhoto({key:'unknown',confirmed:true},'unknown','unknown'),null);
 });
+
+
+test('multi-medicine draft validates every item and requires explicit combined review without activating issuance',async()=>{
+  const {validateMultiMedicineDraft}=await import('./care/multi-medicine-draft.mjs');
+  const item={medicine:'Synthetic A',strength:'10 mg',instructions:'Synthetic directions',followUp:'Synthetic follow-up',attested:true,
+    review:{mode:'other',source:'Synthetic source',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null}};
+  const other={...item,medicine:'Synthetic B'};
+  const draft={items:[item,other],combinedReviewed:true,combinedNote:'Synthetic combined regimen review'};
+  const valid=validateMultiMedicineDraft(draft);
+  assert.equal(valid.status,'recordable-draft');
+  assert.equal(valid.draft.items.length,2);
+  assert.equal(validateMultiMedicineDraft({...draft,combinedReviewed:false}).status,'incomplete');
+  assert.equal(validateMultiMedicineDraft({...draft,combinedNote:''}).status,'incomplete');
+  assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...other,attested:false}]}).status,'incomplete-item');
+  assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...other,review:{...other.review,riskReviewed:false}}]}).status,'incomplete');
+  assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...item,medicine:'synthetic A',strength:'۱۰ mg'}]}).status,'duplicate-item');
+  assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...other,photo:{key:'unknown',confirmed:true}}]}).status,'photo-mismatch');
+  assert.equal(validateMultiMedicineDraft({...draft,items:Array(9).fill(item)}).status,'incomplete');
+});
