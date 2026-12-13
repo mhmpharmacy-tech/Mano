@@ -197,8 +197,14 @@ try{
       const simpleForm=simplePage.getByTestId('family-email-login');
       await simpleForm.getByLabel('ایمیل خانواده',{exact:true}).fill('simple-browser@example.com');
       assert.equal(await simpleForm.locator('input[type=password]').count(),0);
+      const beginResponse=simplePage.waitForResponse(r=>r.url().endsWith('/api/care/auth/family/begin')&&r.request().method()==='POST');
       await simpleForm.getByRole('button',{name:'دریافت کد ورود',exact:true}).click();
-      await simpleForm.getByLabel('کد ورود',{exact:true}).fill(messages.pop().code);
+      assert.equal((await beginResponse).status(),200);
+      await simpleForm.getByLabel('کد ورود',{exact:true}).waitFor();
+      const delivered=messages.pop();
+      assert.equal(delivered?.email,'simple-browser@example.com');
+      assert.match(delivered.code,/^[0-9]{8}$/);
+      await simpleForm.getByLabel('کد ورود',{exact:true}).fill(delivered.code);
       await simpleForm.getByRole('button',{name:'تأیید کد و ورود',exact:true}).click();
       await simplePage.getByTestId('private-child-create-form').waitFor();
       await simplePage.close();
