@@ -3,6 +3,7 @@ package com.example.ui.components
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -731,7 +732,7 @@ fun SupplementsHygieneRecommendedCard(
     shadowElevation = 0.dp,
     modifier = modifier.fillMaxWidth().testTag("supplements_hygiene_recommended_card"),
   ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.fillMaxWidth().animateContentSize(animationSpec = ManoMotion.DrawerSizeSpring)) {
       // 1. Calm Care Home Header Banner with Search Toggle & View-All Link
       Row(
         modifier =
@@ -925,7 +926,11 @@ fun SupplementsHygieneRecommendedCard(
       }
 
       // 2C. Expandable Search Input (collapsed by default to preserve compact Home footprint)
-      AnimatedVisibility(visible = searchExpanded) {
+      AnimatedVisibility(
+        visible = searchExpanded,
+        enter = ManoMotion.drawerExpandEnter(),
+        exit = ManoMotion.drawerCollapseExit(),
+      ) {
         ManoInput(
           value = searchQuery,
           onValueChange = { searchQuery = it },

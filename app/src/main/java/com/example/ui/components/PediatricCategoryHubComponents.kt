@@ -48,6 +48,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -63,233 +65,411 @@ import com.example.ui.theme.manoCardSurface
 import kotlinx.coroutines.launch
 
 /**
- * Top Scientific Education Banner rendered inside every dedicated Supplement, Food Supplement
- * (Cerelac / Gain Up), and Infant Formula category page. Features the category's bespoke 3D
- * character mascot, "این مکمل برای چه خوب است؟", physiological mechanism, age & daily baseline,
- * safety ceiling (UL), and key interactions.
+ * Optional guide-specific educational details unified into [CategoryScienceBannerCard]
+ * when rendered inside [DedicatedSupplementCategoryHubView] so parents read one cohesive
+ * frosted-glass scientific card instead of separate repetitive boxes.
  */
+data class UnifiedSupplementGuideDetails(
+  val ageLabelFa: String,
+  val recommendedDosageFa: String,
+  val maxDoseTitleFa: String,
+  val maxDoseFa: String,
+  val commonInteractionsTitleFa: String,
+  val commonInteractionsFa: String,
+)
+
+/**
+ * Soft Frosted Glass Unified Scientific Education Banner rendered inside every dedicated
+ * Supplement, Food Supplement (Cerelac / Gain Up), and Infant Formula category page.
+ * Unifies the bespoke 3D character mascot, "این مکمل برای چه خوب است؟", physiological mechanism,
+ * age & daily educational baseline, safety ceiling (UL), and key interactions into one airy,
+ * luminous glassmorphic card without duplicate boxes.
+ */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CategoryScienceBannerCard(
   spec: CategoryScienceBannerSpec,
+  unifiedGuideDetails: UnifiedSupplementGuideDetails? = null,
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
   val accent = spec.accentRole.resolveAccentColor()
-  val softWash = accent.copy(alpha = 0.11f)
+  val glassBaseColor = colors.card.copy(alpha = 0.78f)
+  val glassInnerColor = colors.card.copy(alpha = 0.84f)
+  val glassRimBrush =
+    Brush.linearGradient(
+      colors =
+        listOf(
+          colors.onPrimary.copy(alpha = 0.85f),
+          accent.copy(alpha = 0.34f),
+          colors.onPrimary.copy(alpha = 0.48f),
+        ),
+    )
 
   Surface(
-    color = manoCardSurface(),
-    shape = RoundedCornerShape(22.dp),
-    border = BorderStroke(1.2.dp, accent.copy(alpha = 0.34f)),
-    shadowElevation = 0.dp,
-    modifier = modifier.fillMaxWidth().testTag("category_science_banner_${spec.categoryId}"),
+    color = Color.Transparent,
+    shape = RoundedCornerShape(28.dp),
+    border = BorderStroke(1.35.dp, glassRimBrush),
+    shadowElevation = 2.dp,
+    modifier =
+      modifier
+        .fillMaxWidth()
+        .clip(RoundedCornerShape(28.dp))
+        .testTag("category_science_banner_${spec.categoryId}"),
   ) {
-    Column(
+    Box(
       modifier =
         Modifier
           .fillMaxWidth()
           .background(
-            Brush.verticalGradient(
-              colors = listOf(softWash, Color.Transparent),
+            Brush.linearGradient(
+              colors =
+                listOf(
+                  accent.copy(alpha = 0.16f),
+                  glassBaseColor,
+                  colors.cyan.container.copy(alpha = 0.24f),
+                ),
+            ),
+          )
+          .drawBehind {
+            // Soft ambient pastel glass orbs behind the frosted panes
+            drawCircle(
+              brush =
+                Brush.radialGradient(
+                  colors = listOf(accent.copy(alpha = 0.26f), Color.Transparent),
+                  center = Offset(size.width * 0.86f, size.height * 0.10f),
+                  radius = size.width * 0.48f,
+                ),
+              radius = size.width * 0.48f,
+              center = Offset(size.width * 0.86f, size.height * 0.10f),
             )
-          )
+            drawCircle(
+              brush =
+                Brush.radialGradient(
+                  colors = listOf(colors.cyan.accent.copy(alpha = 0.16f), Color.Transparent),
+                  center = Offset(size.width * 0.14f, size.height * 0.84f),
+                  radius = size.width * 0.46f,
+                ),
+              radius = size.width * 0.46f,
+              center = Offset(size.width * 0.14f, size.height * 0.84f),
+            )
+          }
           .padding(16.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-      // Hero row: Bespoke 3D Character Portrait + Category Identity
-      Row(
+      Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
       ) {
-        Surface(
-          shape = RoundedCornerShape(22.dp),
-          color = accent.copy(alpha = 0.16f),
-          border = BorderStroke(1.5.dp, accent.copy(alpha = 0.42f)),
-          shadowElevation = 2.dp,
-          modifier = Modifier.size(86.dp).testTag("category_character_art_${spec.categoryId}"),
+        // 1. Luminous Soft-Glass Hero Header: Floating 3D Character Portrait + Identity
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(13.dp),
         ) {
-          Image(
-            painter = painterResource(id = spec.characterResId),
-            contentDescription = "${spec.characterNameFa} — ${spec.titleFa}",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(22.dp)),
-          )
-        }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+          val artTagModifier =
+            if (unifiedGuideDetails != null) {
+              Modifier
+                .size(92.dp)
+                .testTag("supplement_guide_sheet_photo_${spec.categoryId}")
+            } else {
+              Modifier
+                .size(90.dp)
+                .testTag("category_character_art_${spec.categoryId}")
+            }
+
           Surface(
-            color = accent.copy(alpha = 0.16f),
-            shape = RoundedCornerShape(999.dp),
-            border = BorderStroke(0.75.dp, accent.copy(alpha = 0.32f)),
+            shape = RoundedCornerShape(24.dp),
+            color = colors.onPrimary.copy(alpha = 0.65f),
+            border =
+              BorderStroke(
+                1.6.dp,
+                Brush.linearGradient(
+                  colors = listOf(colors.onPrimary.copy(alpha = 0.92f), accent.copy(alpha = 0.48f)),
+                ),
+              ),
+            shadowElevation = 4.dp,
+            modifier = artTagModifier,
           ) {
-            Row(
-              modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.spacedBy(4.dp),
+            Box(
+              modifier =
+                Modifier
+                  .fillMaxSize()
+                  .padding(3.dp)
+                  .clip(RoundedCornerShape(21.dp))
+                  .testTag("category_character_art_${spec.categoryId}"),
             ) {
-              Icon(
-                imageVector = Icons.Rounded.AutoAwesome,
-                contentDescription = null,
-                tint = accent,
-                modifier = Modifier.size(13.dp),
-              )
-              Text(
-                text = "کاراکتر ${spec.characterNameFa} • معرفی علمی پایه",
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.ExtraBold,
-                color = accent,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+              Image(
+                painter = painterResource(id = spec.characterResId),
+                contentDescription = "${spec.characterNameFa} — ${spec.titleFa}",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
               )
             }
           }
-          Text(
-            text = spec.titleFa,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.ExtraBold,
-            color = colors.ink,
-          )
-          Text(
-            text = spec.characterTaglineFa,
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.muted,
-          )
-        }
-      }
 
-      // Main "What is this supplement good for?" scientific highlight
-      Surface(
-        color = colors.card,
-        shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.28f)),
-        modifier = Modifier.fillMaxWidth(),
-      ) {
-        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-          Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-          ) {
-            Icon(
-              imageVector = Icons.Rounded.Science,
-              contentDescription = null,
-              tint = accent,
-              modifier = Modifier.size(17.dp),
+          Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            FlowRow(
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+              verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+              Surface(
+                color = colors.card.copy(alpha = 0.72f),
+                shape = RoundedCornerShape(999.dp),
+                border = BorderStroke(0.9.dp, accent.copy(alpha = 0.36f)),
+              ) {
+                Row(
+                  modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp),
+                  verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.AutoAwesome,
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(13.dp),
+                  )
+                  Text(
+                    text = "کاراکتر ${spec.characterNameFa} • بنر علمی",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = accent,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                  )
+                }
+              }
+
+              if (unifiedGuideDetails != null) {
+                Surface(
+                  color = colors.sage.container.copy(alpha = 0.72f),
+                  shape = RoundedCornerShape(999.dp),
+                  border = BorderStroke(0.85.dp, colors.sage.border),
+                ) {
+                  Text(
+                    text = unifiedGuideDetails.ageLabelFa,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.sage.accent,
+                    maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                  )
+                }
+              }
+            }
+
+            Text(
+              text = spec.titleFa,
+              style = MaterialTheme.typography.titleMedium,
+              fontWeight = FontWeight.ExtraBold,
+              color = colors.ink,
             )
             Text(
-              text = spec.whatIsItGoodForTitleFa,
-              style = MaterialTheme.typography.labelLarge,
-              fontWeight = FontWeight.ExtraBold,
-              color = accent,
+              text = spec.characterTaglineFa,
+              style = MaterialTheme.typography.bodySmall,
+              color = colors.muted,
             )
           }
-          Text(
-            text = spec.whatIsItGoodForFa,
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.ink,
-          )
         }
-      }
 
-      // 3 Structured Scientific Fact Tiles
-      ScienceFactTile(
-        icon = Icons.Rounded.Biotech,
-        titleFa = "مکانیسم علمی اثر در بدن کودک",
-        bodyFa = spec.mechanismFa,
-        accentColor = colors.cyan.accent,
-        containerColor = colors.cyan.container.copy(alpha = 0.55f),
-        borderColor = colors.cyan.border,
-      )
-      ScienceFactTile(
-        icon = Icons.Rounded.Schedule,
-        titleFa = "بازه سنی و نیاز علمی پایه",
-        bodyFa = spec.ageAndDailyNeedFa,
-        accentColor = colors.sage.accent,
-        containerColor = colors.sage.container.copy(alpha = 0.55f),
-        borderColor = colors.sage.border,
-      )
-      ScienceFactTile(
-        icon = Icons.Rounded.Shield,
-        titleFa = "سقف ایمنی و خط قرمزها",
-        bodyFa = spec.safetyCeilingFa,
-        accentColor = colors.coral.accent,
-        containerColor = colors.coral.container.copy(alpha = 0.55f),
-        borderColor = colors.coral.border,
-      )
-
-      // Interactions + Evidence Source Footer
-      Surface(
-        color = colors.gold.container.copy(alpha = 0.55f),
-        shape = RoundedCornerShape(14.dp),
-        border = BorderStroke(0.75.dp, colors.gold.border),
-        modifier = Modifier.fillMaxWidth(),
-      ) {
-        Row(
-          modifier = Modifier.padding(horizontal = 11.dp, vertical = 9.dp),
-          verticalAlignment = Alignment.Top,
-          horizontalArrangement = Arrangement.spacedBy(7.dp),
+        // 2. Unified Frosted Lead Glass Card: "What is this good for?" + Core Educational Dosage
+        Surface(
+          color = glassInnerColor,
+          shape = RoundedCornerShape(20.dp),
+          border =
+            BorderStroke(
+              1.dp,
+              Brush.linearGradient(
+                colors = listOf(colors.onPrimary.copy(alpha = 0.85f), accent.copy(alpha = 0.30f)),
+              ),
+            ),
+          modifier =
+            Modifier
+              .fillMaxWidth()
+              .then(
+                if (unifiedGuideDetails != null) {
+                  Modifier.testTag("supplement_guide_detail_sheet")
+                } else {
+                  Modifier
+                },
+              ),
         ) {
-          Icon(
-            imageVector = Icons.Rounded.WarningAmber,
-            contentDescription = null,
-            tint = colors.gold.accentInk,
-            modifier = Modifier.size(16.dp).padding(top = 2.dp),
-          )
-          Text(
-            text = "تداخل و نکته جذب: ${spec.keyInteractionsFa}",
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.ink,
-          )
-        }
-      }
+          Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(7.dp),
+            ) {
+              Surface(
+                color = accent.copy(alpha = 0.14f),
+                shape = RoundedCornerShape(10.dp),
+                modifier = Modifier.size(28.dp),
+              ) {
+                Box(contentAlignment = Alignment.Center) {
+                  Icon(
+                    imageVector = Icons.Rounded.Science,
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(16.dp),
+                  )
+                }
+              }
+              Text(
+                text = spec.whatIsItGoodForTitleFa,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.ExtraBold,
+                color = accent,
+              )
+            }
+            Text(
+              text = spec.whatIsItGoodForFa,
+              style = MaterialTheme.typography.bodySmall,
+              color = colors.ink,
+            )
 
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-      ) {
-        Icon(
-          imageVector = Icons.Rounded.Verified,
-          contentDescription = null,
-          tint = colors.sage.accent,
-          modifier = Modifier.size(15.dp),
+            if (unifiedGuideDetails != null && unifiedGuideDetails.recommendedDosageFa.isNotBlank()) {
+              HorizontalDivider(color = accent.copy(alpha = 0.16f))
+              Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                  text = "مقدار مصرف آموزشی پایه",
+                  style = MaterialTheme.typography.labelMedium,
+                  fontWeight = FontWeight.ExtraBold,
+                  color = colors.ink,
+                )
+                Text(
+                  text = unifiedGuideDetails.recommendedDosageFa,
+                  style = MaterialTheme.typography.bodySmall,
+                  color = colors.muted,
+                )
+              }
+            }
+          }
+        }
+
+        // 3. Unified Soft-Glass Scientific Pillar Tiles (Mechanism, Age Baseline, Safety Ceiling, Interactions)
+        SoftGlassScienceTile(
+          icon = Icons.Rounded.Biotech,
+          titleFa = "مکانیسم علمی اثر در بدن کودک",
+          bodyFa = spec.mechanismFa,
+          accentColor = colors.cyan.accent,
+          tintColor = colors.cyan.container.copy(alpha = 0.42f),
+          borderColor = colors.cyan.border.copy(alpha = 0.78f),
         )
-        Text(
-          text = "مرجع علمی: ${spec.evidenceSourceFa} (آموزشی — جایگزین تجویز پزشک نیست)",
-          style = MaterialTheme.typography.labelSmall,
-          color = colors.muted,
+
+        SoftGlassScienceTile(
+          icon = Icons.Rounded.Schedule,
+          titleFa = "بازه سنی و نیاز علمی پایه",
+          bodyFa = spec.ageAndDailyNeedFa,
+          accentColor = colors.sage.accent,
+          tintColor = colors.sage.container.copy(alpha = 0.42f),
+          borderColor = colors.sage.border.copy(alpha = 0.78f),
         )
+
+        SoftGlassScienceTile(
+          icon = Icons.Rounded.Shield,
+          titleFa = unifiedGuideDetails?.maxDoseTitleFa ?: "سقف ایمنی و خط قرمزها",
+          bodyFa = unifiedGuideDetails?.maxDoseFa ?: spec.safetyCeilingFa,
+          accentColor = colors.coral.accent,
+          tintColor = colors.coral.container.copy(alpha = 0.42f),
+          borderColor = colors.coral.border.copy(alpha = 0.80f),
+          modifier =
+            if (unifiedGuideDetails != null) {
+              Modifier.testTag("supplement_guide_sheet_max_dose_card")
+            } else {
+              Modifier
+            },
+        )
+
+        SoftGlassScienceTile(
+          icon = Icons.Rounded.WarningAmber,
+          titleFa = unifiedGuideDetails?.commonInteractionsTitleFa ?: "تداخل‌های رایج و نکات جذب",
+          bodyFa = unifiedGuideDetails?.commonInteractionsFa ?: spec.keyInteractionsFa,
+          accentColor = colors.gold.accentInk,
+          tintColor = colors.gold.container.copy(alpha = 0.46f),
+          borderColor = colors.gold.border.copy(alpha = 0.82f),
+          modifier =
+            if (unifiedGuideDetails != null) {
+              Modifier.testTag("supplement_guide_sheet_interactions_card")
+            } else {
+              Modifier
+            },
+        )
+
+        // 4. Frosted Scientific Evidence Strip
+        Surface(
+          color = colors.card.copy(alpha = 0.68f),
+          shape = RoundedCornerShape(14.dp),
+          border = BorderStroke(0.85.dp, colors.onPrimary.copy(alpha = 0.65f)),
+          modifier = Modifier.fillMaxWidth(),
+        ) {
+          Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(7.dp),
+          ) {
+            Icon(
+              imageVector = Icons.Rounded.Verified,
+              contentDescription = null,
+              tint = colors.sage.accent,
+              modifier = Modifier.size(16.dp),
+            )
+            Text(
+              text = "مرجع علمی: ${spec.evidenceSourceFa} (آموزشی — جایگزین تجویز پزشک نیست)",
+              style = MaterialTheme.typography.labelSmall,
+              color = colors.muted,
+            )
+          }
+        }
       }
     }
   }
 }
 
 @Composable
-private fun ScienceFactTile(
+private fun SoftGlassScienceTile(
   icon: ImageVector,
   titleFa: String,
   bodyFa: String,
   accentColor: Color,
-  containerColor: Color,
+  tintColor: Color,
   borderColor: Color,
+  modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
   Surface(
-    color = containerColor,
-    shape = RoundedCornerShape(14.dp),
-    border = BorderStroke(0.85.dp, borderColor),
-    modifier = Modifier.fillMaxWidth(),
+    color = colors.card.copy(alpha = 0.68f),
+    shape = RoundedCornerShape(18.dp),
+    border = BorderStroke(1.dp, borderColor),
+    modifier = modifier.fillMaxWidth(),
   ) {
-    Column(modifier = Modifier.padding(11.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(
+      modifier =
+        Modifier
+          .fillMaxWidth()
+          .background(
+            Brush.horizontalGradient(
+              colors = listOf(tintColor, colors.card.copy(alpha = 0.40f)),
+            ),
+          )
+          .padding(12.dp),
+      verticalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
       Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
       ) {
-        Icon(
-          imageVector = icon,
-          contentDescription = null,
-          tint = accentColor,
-          modifier = Modifier.size(15.dp),
-        )
+        Surface(
+          color = accentColor.copy(alpha = 0.14f),
+          shape = RoundedCornerShape(9.dp),
+          modifier = Modifier.size(26.dp),
+        ) {
+          Box(contentAlignment = Alignment.Center) {
+            Icon(
+              imageVector = icon,
+              contentDescription = null,
+              tint = accentColor,
+              modifier = Modifier.size(15.dp),
+            )
+          }
+        }
         Text(
           text = titleFa,
           style = MaterialTheme.typography.labelMedium,
@@ -420,103 +600,42 @@ fun DedicatedSupplementCategoryHubView(
       }
     }
 
-    // 1. Top Scientific Banner with Expressive 3D Character
+    // 1. Unified Soft Frosted Glass Scientific Banner + Core Educational Info (zero duplication!)
     if (scienceBanner != null) {
-      CategoryScienceBannerCard(spec = scienceBanner)
-    }
-
-    // Visual product photo banner if present (keeps existing testTag compatibility)
-    if (photoResId != null) {
+      CategoryScienceBannerCard(
+        spec = scienceBanner,
+        unifiedGuideDetails =
+          UnifiedSupplementGuideDetails(
+            ageLabelFa = ageLabelFa,
+            recommendedDosageFa = recommendedDosageFa,
+            maxDoseTitleFa = maxDoseTitleFa,
+            maxDoseFa = maxDoseFa,
+            commonInteractionsTitleFa = commonInteractionsTitleFa,
+            commonInteractionsFa = commonInteractionsFa,
+          ),
+      )
+    } else {
+      // Fallback for any category without a science banner spec
       Surface(
-        shape = RoundedCornerShape(16.dp),
+        color = manoCardSurface(),
+        shape = RoundedCornerShape(20.dp),
         border = BorderStroke(1.dp, accent.copy(alpha = 0.25f)),
-        modifier =
-          Modifier
-            .fillMaxWidth()
-            .height(148.dp)
-            .testTag("supplement_guide_sheet_photo_$categoryId"),
+        modifier = Modifier.fillMaxWidth().testTag("supplement_guide_detail_sheet"),
       ) {
-        Image(
-          painter = painterResource(id = photoResId),
-          contentDescription = titleFa,
-          contentScale = ContentScale.Crop,
-          modifier = Modifier.fillMaxSize(),
-        )
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          Text(
+            text = "$titleFa ($ageLabelFa)",
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.ExtraBold,
+            color = colors.ink,
+          )
+          Text(text = "$indicationTitleFa: $indicationFa", style = MaterialTheme.typography.bodySmall, color = colors.muted)
+          Text(text = recommendedDosageFa, style = MaterialTheme.typography.bodySmall, color = colors.ink)
+        }
       }
     }
 
-    // 2. Concise Clinical Summary (preserving testTags for regression coverage)
-    Surface(
-      color = manoCardSurface(),
-      shape = RoundedCornerShape(16.dp),
-      border = BorderStroke(1.dp, accent.copy(alpha = 0.25f)),
-      modifier = Modifier.fillMaxWidth().testTag("supplement_guide_detail_sheet"),
-    ) {
-      Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-          text = "خلاصه راهنمای $titleFa ($ageLabelFa)",
-          style = MaterialTheme.typography.titleSmall,
-          fontWeight = FontWeight.ExtraBold,
-          color = colors.ink,
-        )
-        Text(
-          text = "$indicationTitleFa: $indicationFa",
-          style = MaterialTheme.typography.bodySmall,
-          color = colors.muted,
-        )
-        HorizontalDivider(color = manoBorderColor())
-        Text(
-          text = "مقدار مصرف آموزشی: $recommendedDosageFa",
-          style = MaterialTheme.typography.bodySmall,
-          color = colors.ink,
-        )
-      }
-    }
-
-    // Max Dose & Interactions cards (preserving exact testTags)
-    Surface(
-      color = colors.coral.container.copy(alpha = 0.5f),
-      shape = RoundedCornerShape(14.dp),
-      border = BorderStroke(1.dp, colors.coral.border),
-      modifier = Modifier.fillMaxWidth().testTag("supplement_guide_sheet_max_dose_card"),
-    ) {
-      Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-          text = maxDoseTitleFa,
-          style = MaterialTheme.typography.labelLarge,
-          fontWeight = FontWeight.Bold,
-          color = colors.coral.accent,
-        )
-        Text(
-          text = maxDoseFa,
-          style = MaterialTheme.typography.bodySmall,
-          color = colors.ink,
-        )
-      }
-    }
-
-    Surface(
-      color = colors.gold.container.copy(alpha = 0.5f),
-      shape = RoundedCornerShape(14.dp),
-      border = BorderStroke(1.dp, colors.gold.border),
-      modifier = Modifier.fillMaxWidth().testTag("supplement_guide_sheet_interactions_card"),
-    ) {
-      Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-          text = commonInteractionsTitleFa,
-          style = MaterialTheme.typography.labelLarge,
-          fontWeight = FontWeight.Bold,
-          color = colors.gold.accentInk,
-        )
-        Text(
-          text = commonInteractionsFa,
-          style = MaterialTheme.typography.bodySmall,
-          color = colors.ink,
-        )
-      }
-    }
-
-    // 3. Optimal Timing & Pharmacy Brand Info Cards for this category
+    // 2. Optimal Timing & Pharmacy Brand Info Cards for this category
     if (usageGuide != null) {
       PediatricSupplementTimingCard(
         timingHeadlineFa = usageGuide.timingHeadlineFa,

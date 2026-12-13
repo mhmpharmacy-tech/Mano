@@ -1,10 +1,9 @@
 package com.example.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -49,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -56,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.domain.util.PersianNormalizer
+import com.example.ui.theme.ManoMotion
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
@@ -110,6 +111,7 @@ fun PopularSupplementsQuickShowcase(
       modifier =
         Modifier
           .fillMaxWidth()
+          .animateContentSize(animationSpec = ManoMotion.DrawerSizeSpring)
           .background(
             Brush.verticalGradient(
               colors = listOf(colors.gold.container.copy(alpha = 0.42f), manoCardSurface()),
@@ -166,6 +168,21 @@ fun PopularSupplementsQuickShowcase(
         Spacer(Modifier.width(8.dp))
 
         val isCompareOpen = activeCompareCategoryId != null
+        val toggleBgColor by animateColorAsState(
+          targetValue = if (isCompareOpen) colors.sage.accent else colors.sage.container,
+          animationSpec = ManoMotion.DrawerColorSpec,
+          label = "quick_toggle_bg",
+        )
+        val toggleBorderColor by animateColorAsState(
+          targetValue = if (isCompareOpen) colors.sage.accent else colors.sage.border,
+          animationSpec = ManoMotion.DrawerColorSpec,
+          label = "quick_toggle_border",
+        )
+        val toggleIconRotation by animateFloatAsState(
+          targetValue = if (isCompareOpen) 90f else 0f,
+          animationSpec = ManoMotion.DrawerFloatSpring,
+          label = "quick_toggle_rot",
+        )
         Surface(
           onClick = {
             if (isCompareOpen) {
@@ -176,9 +193,9 @@ fun PopularSupplementsQuickShowcase(
               activeCompareLeftVariantId = null
             }
           },
-          color = if (isCompareOpen) colors.sage.accent else colors.sage.container,
+          color = toggleBgColor,
           shape = RoundedCornerShape(999.dp),
-          border = BorderStroke(1.dp, if (isCompareOpen) colors.sage.accent else colors.sage.border),
+          border = BorderStroke(1.dp, toggleBorderColor),
           modifier = Modifier.minimumInteractiveComponentSize().testTag("quick_showcase_toggle_compare_btn"),
         ) {
           Row(
@@ -190,7 +207,7 @@ fun PopularSupplementsQuickShowcase(
               imageVector = if (isCompareOpen) Icons.Rounded.Close else Icons.Rounded.CompareArrows,
               contentDescription = if (isCompareOpen) "بستن مقایسه سریع" else "مقایسه سریع برندها",
               tint = if (isCompareOpen) colors.onPrimary else colors.sage.accentInk,
-              modifier = Modifier.size(15.dp),
+              modifier = Modifier.size(15.dp).graphicsLayer { rotationZ = toggleIconRotation },
             )
             Text(
               text = if (isCompareOpen) "بستن" else "مقایسه سریع",
@@ -212,6 +229,16 @@ fun PopularSupplementsQuickShowcase(
           val accent = banner.accentRole.resolveAccentColor()
           val isComparingThis = activeCompareCategoryId != null && activeCompareCategoryId == banner.compareCategoryId
           val brandCountFa = PersianNormalizer.toPersianDigits(catalog.variants.size.toString())
+          val cardBorderColor by animateColorAsState(
+            targetValue = if (isComparingThis) accent else manoBorderColor(),
+            animationSpec = ManoMotion.DrawerColorSpec,
+            label = "quick_card_border_${banner.categoryId}",
+          )
+          val cardScale by animateFloatAsState(
+            targetValue = if (isComparingThis) 1.015f else 1f,
+            animationSpec = ManoMotion.DrawerFloatSpring,
+            label = "quick_card_scale_${banner.categoryId}",
+          )
 
           Surface(
             color = colors.card,
@@ -219,9 +246,16 @@ fun PopularSupplementsQuickShowcase(
             border =
               BorderStroke(
                 width = if (isComparingThis) 1.7.dp else 1.dp,
-                color = if (isComparingThis) accent else manoBorderColor(),
+                color = cardBorderColor,
               ),
-            modifier = Modifier.width(268.dp).testTag("quick_popular_card_${banner.categoryId}"),
+            modifier =
+              Modifier
+                .width(268.dp)
+                .graphicsLayer {
+                  scaleX = cardScale
+                  scaleY = cardScale
+                }
+                .testTag("quick_popular_card_${banner.categoryId}"),
           ) {
             Column(
               modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -417,11 +451,11 @@ fun PopularSupplementsQuickShowcase(
         }
       }
 
-      // Expandable Inline Quick Brand Comparator Panel
+      // Expandable Inline Quick Brand Comparator Panel with M3 Spring Drawer Motion
       AnimatedVisibility(
         visible = activePair != null,
-        enter = expandVertically() + fadeIn(),
-        exit = shrinkVertically() + fadeOut(),
+        enter = ManoMotion.drawerExpandEnter(),
+        exit = ManoMotion.drawerCollapseExit(),
       ) {
         activePair?.let { (activeBanner, _) ->
           val activeAccent = activeBanner.accentRole.resolveAccentColor()

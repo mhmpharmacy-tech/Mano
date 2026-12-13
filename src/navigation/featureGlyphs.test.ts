@@ -261,8 +261,52 @@ test('main Supplements screen includes quick popular supplements showcase with i
   assert.match(webQuick, /quick-compare-btn-/);
   assert.match(webQuick, /quick-popular-comparator-panel/);
   assert.match(webQuick, /<IranianBrandComparator/);
+
+  const androidHub = readFileSync(new URL('../../app/src/main/java/com/example/ui/components/PediatricCategoryHubComponents.kt', import.meta.url), 'utf8');
+  const webHub = readFileSync(new URL('../components/CategoryScienceAndHubSections.tsx', import.meta.url), 'utf8');
+  assert.match(androidHub, /data class UnifiedSupplementGuideDetails/);
+  assert.match(androidHub, /private fun SoftGlassScienceTile\(/);
+  assert.match(androidHub, /\.drawBehind \{/);
+  assert.match(webHub, /unifiedGuide\?: SupplementOrHygieneGuide/);
+  assert.match(webHub, /backdrop-blur-xl/);
 });
 
+test('supplement category sliding bars, disclosures, and sheets use smooth framework open/close motion on Android and Web', () => {
+  const androidMotion = readFileSync(new URL('../../app/src/main/java/com/example/ui/theme/ManoMotion.kt', import.meta.url), 'utf8');
+  assert.match(androidMotion, /val DrawerSizeSpring/);
+  assert.match(androidMotion, /fun drawerExpandEnter\(\)/);
+  assert.match(androidMotion, /fun drawerCollapseExit\(\)/);
+  assert.match(androidMotion, /fun categoryHubEnter\(\)/);
+  assert.match(androidMotion, /fun categoryHubExit\(\)/);
 
+  const androidHome = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt', import.meta.url), 'utf8');
+  assert.match(androidHome, /ManoMotion\.TactilePressSpring/);
+  assert.match(androidHome, /ManoMotion\.DrawerColorSpec/);
+  assert.match(androidHome, /ManoMotion\.DrawerSizeSpring/);
+  assert.match(androidHome, /ManoMotion\.DrawerFloatSpring/);
 
+  const androidQuick = readFileSync(new URL('../../app/src/main/java/com/example/ui/components/PopularSupplementsQuickShowcase.kt', import.meta.url), 'utf8');
+  assert.match(androidQuick, /ManoMotion\.drawerExpandEnter\(\)/);
+  assert.match(androidQuick, /ManoMotion\.drawerCollapseExit\(\)/);
 
+  const androidSupp = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/SupplementsHygieneScreen.kt', import.meta.url), 'utf8');
+  assert.match(androidSupp, /ManoMotion\.categoryHubEnter\(\)/);
+  assert.match(androidSupp, /ManoMotion\.categoryHubExit\(\)/);
+
+  const webCss = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
+  assert.match(webCss, /@keyframes mano-sheet-slide-up/);
+  assert.match(webCss, /\.mano-disclosure-collapse/);
+  assert.match(webCss, /grid-template-rows: 1fr/);
+  assert.match(webCss, /prefers-reduced-motion: reduce/);
+
+  const webDisclosure = readFileSync(new URL('../components/DisclosureSection.tsx', import.meta.url), 'utf8');
+  assert.match(webDisclosure, /mano-disclosure-collapse/);
+  assert.match(webDisclosure, /aria-expanded=\{open\}/);
+
+  const webHome = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
+  assert.match(webHome, /mano-sheet-slide-up/);
+  assert.match(webHome, /mano-backdrop-fade/);
+
+  const webQuick = readFileSync(new URL('../components/PopularSupplementsQuickShowcase.tsx', import.meta.url), 'utf8');
+  assert.match(webQuick, /mano-drawer-panel-in/);
+});

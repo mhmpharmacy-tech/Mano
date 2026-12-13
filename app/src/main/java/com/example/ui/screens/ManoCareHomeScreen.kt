@@ -1,10 +1,15 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -63,6 +68,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -70,6 +76,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -95,9 +102,11 @@ import com.example.ui.components.ManoIconScale
 import com.example.ui.components.OfflineEmergencyDialog
 import com.example.ui.components.SUPPLEMENT_3D_PREVIEW_RES_IDS
 import com.example.ui.components.SupplementsHygieneRecommendedCard
+import com.example.ui.components.manoSmoothEntrance
 import com.example.ui.components.rememberManoFeatureGlyphs
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.ManoColorFamily
+import com.example.ui.theme.ManoMotion
 import com.example.ui.theme.ManoTheme
 
 private enum class HomeToolboxSheet { CORE, SUPPLEMENTS, MORE }
@@ -535,11 +544,15 @@ fun ManoCareHomeScreen(
               .fillMaxWidth()
               .navigationBarsPadding()
               .verticalScroll(rememberScrollState())
+              .animateContentSize(animationSpec = ManoMotion.DrawerSizeSpring)
               .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
           verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
           Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .manoSmoothEntrance(staggerIndex = 0, distanceDp = 10.dp, entranceKey = openedSheet),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
           ) {
@@ -590,43 +603,50 @@ fun ManoCareHomeScreen(
 
           HorizontalDivider(color = sheetFamily.border.copy(alpha = 0.55f))
 
-          when (openedSheet) {
-            HomeToolboxSheet.CORE -> {
-              CoreCareToolList(coreTools, glyphs)
-            }
-            HomeToolboxSheet.SUPPLEMENTS -> {
-              Box(
-                modifier =
-                  Modifier
-                    .fillMaxWidth()
-                    .testTag("supplements_home_card"),
-              ) {
-                SupplementsHygieneRecommendedCard(
-                  onAskPharmacist = { category ->
-                    activeToolboxSheet = null
-                    onAskPharmacistCategory(category)
-                  },
-                  onOpenAllGuides = {
-                    activeToolboxSheet = null
-                    onOpenSupplementsHygiene()
-                  },
-                  onNavigateSkinCare = {
-                    activeToolboxSheet = null
-                    onSkin()
-                  },
-                  onNavigateNutrition = {
-                    activeToolboxSheet = null
-                    onNutrition()
-                  },
-                  modifier = Modifier.fillMaxWidth(),
+          Box(
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .manoSmoothEntrance(staggerIndex = 1, distanceDp = 16.dp, entranceKey = openedSheet),
+          ) {
+            when (openedSheet) {
+              HomeToolboxSheet.CORE -> {
+                CoreCareToolList(coreTools, glyphs)
+              }
+              HomeToolboxSheet.SUPPLEMENTS -> {
+                Box(
+                  modifier =
+                    Modifier
+                      .fillMaxWidth()
+                      .testTag("supplements_home_card"),
+                ) {
+                  SupplementsHygieneRecommendedCard(
+                    onAskPharmacist = { category ->
+                      activeToolboxSheet = null
+                      onAskPharmacistCategory(category)
+                    },
+                    onOpenAllGuides = {
+                      activeToolboxSheet = null
+                      onOpenSupplementsHygiene()
+                    },
+                    onNavigateSkinCare = {
+                      activeToolboxSheet = null
+                      onSkin()
+                    },
+                    onNavigateNutrition = {
+                      activeToolboxSheet = null
+                      onNutrition()
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                  )
+                }
+              }
+              HomeToolboxSheet.MORE -> {
+                MoreToolsExpandableSection(
+                  tools = moreTools,
+                  glyphs = glyphs,
                 )
               }
-            }
-            HomeToolboxSheet.MORE -> {
-              MoreToolsExpandableSection(
-                tools = moreTools,
-                glyphs = glyphs,
-              )
             }
           }
         }
@@ -1433,19 +1453,64 @@ private fun ApothecaryCategoryBar(
   testTag: String,
 ) {
   val colors = ManoTheme.colors
+  val interactionSource = remember { MutableInteractionSource() }
+  val isPressed by interactionSource.collectIsPressedAsState()
+  val pressScale by animateFloatAsState(
+    targetValue = if (isPressed) 0.978f else 1f,
+    animationSpec = ManoMotion.TactilePressSpring,
+    label = "apothecary_bar_press_scale",
+  )
+  val animatedBgColor by animateColorAsState(
+    targetValue =
+      if (isSelected) family.container.copy(alpha = if (colors.isDark) 0.44f else 0.72f)
+      else colors.elevated,
+    animationSpec = ManoMotion.DrawerColorSpec,
+    label = "apothecary_bar_bg",
+  )
+  val animatedBorderColor by animateColorAsState(
+    targetValue =
+      if (isSelected) family.accent
+      else family.border.copy(alpha = if (colors.isDark) 0.55f else 0.72f),
+    animationSpec = ManoMotion.DrawerColorSpec,
+    label = "apothecary_bar_border",
+  )
+  val chevronRotation by animateFloatAsState(
+    targetValue = if (isSelected) -90f else 0f,
+    animationSpec = ManoMotion.DrawerFloatSpring,
+    label = "apothecary_bar_chevron_rot",
+  )
+  val chevronShiftX by animateFloatAsState(
+    targetValue = if (isPressed || isSelected) -3f else 0f,
+    animationSpec = ManoMotion.DrawerFloatSpring,
+    label = "apothecary_bar_chevron_shift",
+  )
+
   Surface(
     onClick = onClick,
+    interactionSource = interactionSource,
     shape = RoundedCornerShape(18.dp),
-    color = if (isSelected) family.container.copy(alpha = if (colors.isDark) 0.42f else 0.70f) else colors.elevated,
+    color = animatedBgColor,
     border =
       BorderStroke(
-        width = if (isSelected) 1.25.dp else 0.85.dp,
-        color = if (isSelected) family.accent else family.border.copy(alpha = if (colors.isDark) 0.55f else 0.72f),
+        width = if (isSelected) 1.35.dp else 0.85.dp,
+        color = animatedBorderColor,
       ),
-    modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag(testTag),
+    modifier =
+      Modifier
+        .fillMaxWidth()
+        .graphicsLayer {
+          scaleX = pressScale
+          scaleY = pressScale
+        }
+        .minimumInteractiveComponentSize()
+        .testTag(testTag),
   ) {
     Column(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+      modifier =
+        Modifier
+          .fillMaxWidth()
+          .animateContentSize(animationSpec = ManoMotion.DrawerSizeSpring)
+          .padding(horizontal = 12.dp, vertical = 10.dp),
       verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
       Row(
@@ -1575,7 +1640,13 @@ private fun ApothecaryCategoryBar(
             imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
             contentDescription = "باز کردن کشوی $titleFa",
             tint = family.accent,
-            modifier = Modifier.size(18.dp),
+            modifier =
+              Modifier
+                .size(18.dp)
+                .graphicsLayer {
+                  rotationZ = chevronRotation
+                  translationX = chevronShiftX
+                },
           )
         }
       }

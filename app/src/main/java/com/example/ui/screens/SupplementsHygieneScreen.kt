@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -779,6 +780,21 @@ fun SupplementsHygieneScreen(
                       CareGuideTab.FORMULA -> Icons.Rounded.ChildCare
                       CareGuideTab.HYGIENE -> Icons.Rounded.CleanHands
                     }
+                  val tabBgColor by animateColorAsState(
+                    targetValue = if (selected) tabAccent.copy(alpha = 0.15f) else Color.Transparent,
+                    animationSpec = ManoMotion.DrawerColorSpec,
+                    label = "supp_tab_bg_${tab.id}",
+                  )
+                  val tabBorderColor by animateColorAsState(
+                    targetValue = if (selected) tabAccent else manoBorderColor(),
+                    animationSpec = ManoMotion.DrawerColorSpec,
+                    label = "supp_tab_border_${tab.id}",
+                  )
+                  val tabIconScale by animateFloatAsState(
+                    targetValue = if (selected) 1.12f else 1f,
+                    animationSpec = ManoMotion.TabIconSpring,
+                    label = "supp_tab_icon_scale_${tab.id}",
+                  )
                   Surface(
                     onClick = {
                       if (selectedTabIndex != index) {
@@ -786,9 +802,9 @@ fun SupplementsHygieneScreen(
                         selectedTabIndex = index
                       }
                     },
-                    color = if (selected) tabAccent.copy(alpha = 0.15f) else Color.Transparent,
+                    color = tabBgColor,
                     shape = RoundedCornerShape(13.dp),
-                    border = BorderStroke(if (selected) 1.4.dp else 0.75.dp, if (selected) tabAccent else manoBorderColor()),
+                    border = BorderStroke(if (selected) 1.4.dp else 0.75.dp, tabBorderColor),
                     modifier = Modifier.weight(1f).height(48.dp).minimumInteractiveComponentSize().testTag("tab_${tab.id}"),
                   ) {
                     Row(
@@ -800,7 +816,7 @@ fun SupplementsHygieneScreen(
                         imageVector = tabIcon,
                         contentDescription = null,
                         tint = if (selected) tabAccent else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(17.dp),
+                        modifier = Modifier.size(17.dp).scale(tabIconScale),
                       )
                       Spacer(Modifier.width(5.dp))
                       Text(
@@ -1178,33 +1194,44 @@ fun SupplementsHygieneScreen(
       }
     }
 
-    // Dedicated full-page Category Hub View for any selected Supplement / Food Supplement category
-    selectedGuide?.takeIf { it.tab == CareGuideTab.SUPPLEMENTS }?.let { guide ->
-      DedicatedSupplementCategoryHubView(
-        categoryId = guide.id,
-        titleFa = guide.titleFa,
-        subtitleFa = guide.subtitleFa,
-        ageLabelFa = guide.ageLabelFa,
-        photoResId = guide.photoResId,
-        indicationTitleFa = guide.indicationTitleFa,
-        indicationFa = guide.indicationFa,
-        recommendedDosageFa = guide.recommendedDosageFa,
-        maxDoseTitleFa = guide.maxDoseTitleFa,
-        maxDoseFa = guide.maxDoseFa,
-        commonInteractionsTitleFa = guide.commonInteractionsTitleFa,
-        commonInteractionsFa = guide.commonInteractionsFa,
-        howToUseTitleFa = guide.howToUseTitleFa,
-        howToUsePointsFa = guide.howToUsePointsFa,
-        cautionPointsFa = guide.cautionPointsFa,
-        sourceLabelFa = guide.sourceLabelFa,
-        accentRole = guide.accentRole,
-        childAgeMonths = effectiveChildAgeMonths,
-        onBack = { selectedGuide = null },
-        onAskPharmacist = { category ->
-          selectedGuide = null
-          onNavigateAskPharmacist(category)
-        },
-      )
+    // Dedicated full-page Category Hub View with smooth RTL slide & fade enter/exit
+    val activeSupplementHubGuide = selectedGuide?.takeIf { it.tab == CareGuideTab.SUPPLEMENTS }
+    var lastSupplementHubGuide by remember { mutableStateOf<SupplementOrHygieneGuide?>(null) }
+    if (activeSupplementHubGuide != null) {
+      lastSupplementHubGuide = activeSupplementHubGuide
+    }
+    AnimatedVisibility(
+      visible = activeSupplementHubGuide != null,
+      enter = ManoMotion.categoryHubEnter(),
+      exit = ManoMotion.categoryHubExit(),
+    ) {
+      (activeSupplementHubGuide ?: lastSupplementHubGuide)?.let { guide ->
+        DedicatedSupplementCategoryHubView(
+          categoryId = guide.id,
+          titleFa = guide.titleFa,
+          subtitleFa = guide.subtitleFa,
+          ageLabelFa = guide.ageLabelFa,
+          photoResId = guide.photoResId,
+          indicationTitleFa = guide.indicationTitleFa,
+          indicationFa = guide.indicationFa,
+          recommendedDosageFa = guide.recommendedDosageFa,
+          maxDoseTitleFa = guide.maxDoseTitleFa,
+          maxDoseFa = guide.maxDoseFa,
+          commonInteractionsTitleFa = guide.commonInteractionsTitleFa,
+          commonInteractionsFa = guide.commonInteractionsFa,
+          howToUseTitleFa = guide.howToUseTitleFa,
+          howToUsePointsFa = guide.howToUsePointsFa,
+          cautionPointsFa = guide.cautionPointsFa,
+          sourceLabelFa = guide.sourceLabelFa,
+          accentRole = guide.accentRole,
+          childAgeMonths = effectiveChildAgeMonths,
+          onBack = { selectedGuide = null },
+          onAskPharmacist = { category ->
+            selectedGuide = null
+            onNavigateAskPharmacist(category)
+          },
+        )
+      }
     }
   }
 

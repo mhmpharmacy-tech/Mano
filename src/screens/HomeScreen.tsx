@@ -343,7 +343,11 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'core'}
                   onClick={() => setActiveSheet('core')}
-                  className="group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border border-[var(--mano-primary-border)]/75 bg-[var(--mano-surface)]/92 px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]/25"
+                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                    activeSheet === 'core'
+                      ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)]/40'
+                      : 'border-[var(--mano-primary-border)]/75 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]/25'
+                  }`}
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
@@ -374,8 +378,11 @@ export const HomeScreen: React.FC = () => {
                     <span className="rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-band-sage)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-primary)]">
                       {toPersianDigits(PRACTICAL_TOOL_IDS.length)} ابزار
                     </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)] text-[var(--mano-primary)] transition-transform group-hover:-translate-x-0.5">
-                      <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)] text-[var(--mano-primary)] transition-transform duration-300 ease-[var(--mano-ease-spring)] group-hover:-translate-x-1">
+                      <ChevronLeft
+                        aria-hidden="true"
+                        className={`h-4 w-4 shrink-0 transition-transform duration-300 ease-[var(--mano-ease-spring)] ${activeSheet === 'core' ? '-rotate-90' : ''}`}
+                      />
                     </span>
                   </div>
                 </button>
@@ -387,7 +394,11 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'supplements'}
                   onClick={() => setActiveSheet('supplements')}
-                  className="group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border border-[var(--mano-gold-border)]/80 bg-[var(--mano-surface)]/92 px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--mano-gold)] hover:bg-[var(--mano-gold-soft)]/30"
+                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                    activeSheet === 'supplements'
+                      ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)]/45'
+                      : 'border-[var(--mano-gold-border)]/80 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-gold)] hover:bg-[var(--mano-gold-soft)]/30'
+                  }`}
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${HARMONIC_FAMILIES.honey.iconTileClass}`}>
@@ -426,8 +437,11 @@ export const HomeScreen: React.FC = () => {
                     <span className="rounded-full border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-gold-ink)]">
                       {toPersianDigits(SUPPLEMENT_HIGHLIGHTS.length)} مکمل
                     </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)] text-[var(--mano-gold-ink)] transition-transform group-hover:-translate-x-0.5">
-                      <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)] text-[var(--mano-gold-ink)] transition-transform duration-300 ease-[var(--mano-ease-spring)] group-hover:-translate-x-1">
+                      <ChevronLeft
+                        aria-hidden="true"
+                        className={`h-4 w-4 shrink-0 transition-transform duration-300 ease-[var(--mano-ease-spring)] ${activeSheet === 'supplements' ? '-rotate-90' : ''}`}
+                      />
                     </span>
                   </div>
                 </button>
@@ -439,7 +453,11 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'more'}
                   onClick={() => setActiveSheet('more')}
-                  className="group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/92 px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--mano-plum)] hover:bg-[var(--mano-plum-soft)]/25"
+                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                    activeSheet === 'more'
+                      ? 'border-[var(--mano-plum)] bg-[var(--mano-plum-soft)]/40'
+                      : 'border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-plum)] hover:bg-[var(--mano-plum-soft)]/25'
+                  }`}
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]">
@@ -470,8 +488,11 @@ export const HomeScreen: React.FC = () => {
                     <span className="rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-plum-ink)]">
                       {toPersianDigits(remainingToolCount)} بخش
                     </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)] text-[var(--mano-plum)] transition-transform group-hover:-translate-x-0.5">
-                      <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)] text-[var(--mano-plum)] transition-transform duration-300 ease-[var(--mano-ease-spring)] group-hover:-translate-x-1">
+                      <ChevronLeft
+                        aria-hidden="true"
+                        className={`h-4 w-4 shrink-0 transition-transform duration-300 ease-[var(--mano-ease-spring)] ${activeSheet === 'more' ? '-rotate-90' : ''}`}
+                      />
                     </span>
                   </div>
                 </button>
@@ -541,8 +562,8 @@ export const HomeScreen: React.FC = () => {
           }
           onClose={() => setActiveSheet(null)}
           closeOnBackdrop
-          backdropClassName="fixed inset-0 z-50 flex items-end justify-center bg-[var(--mano-overlay)]/65 backdrop-blur-sm sm:items-center sm:p-4"
-          panelClassName="mano-screen-enter flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[28px] border border-[var(--mano-glass-edge)] bg-[var(--mano-surface)] shadow-[var(--mano-shadow-focal)] outline-none sm:rounded-[28px]"
+          backdropClassName="mano-backdrop-fade fixed inset-0 z-50 flex items-end justify-center bg-[var(--mano-overlay)]/65 backdrop-blur-sm sm:items-center sm:p-4"
+          panelClassName="mano-sheet-slide-up flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-[28px] border border-[var(--mano-glass-edge)] bg-[var(--mano-surface)] shadow-[var(--mano-shadow-focal)] outline-none sm:rounded-[28px]"
         >
           {/* Sheet Grabber & Category Header */}
           <div className="border-b border-[var(--mano-hairline)] bg-[var(--mano-surface)] px-5 pb-4 pt-3">
@@ -592,12 +613,12 @@ export const HomeScreen: React.FC = () => {
           {/* Scrollable Sheet Content */}
           <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
             {activeSheet === 'core' ? (
-              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              <div className="mano-stagger-grid grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {PRACTICAL_TOOL_IDS.map(renderFeature)}
               </div>
             ) : activeSheet === 'supplements' ? (
               <div data-testid="home-supplements-card" className="space-y-4">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="mano-stagger-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {SUPPLEMENT_HIGHLIGHTS.map((item) => (
                     <button
                       key={item.id}
