@@ -2,7 +2,9 @@ import nodemailer from 'nodemailer';
 import { emailAddress } from './family-crypto.mjs';
 
 // Dedicated SMTP credentials only. The runtime never needs a Liara account API token.
-export function createFamilyMailer(env=process.env, transportFactory=nodemailer.createTransport) {
+export function createFamilyMailer(env=process.env, transportFactory=nodemailer.createTransport,role='family') {
+  if(!['family','pharmacist'].includes(role))throw Error('Invalid mail role');
+  const audience=role==='pharmacist'?'داروساز':'خانواده';
   const from=emailAddress(env.MANO_CARE_MAIL_FROM);
   if(env.MANO_CARE_EMAIL_REVIEW_ENABLED!=='true' || !/@manokid\.(ir|com)$/.test(from) ||
     !/^[A-Za-z0-9_-]{1,128}$/.test(env.MANO_CARE_SMTP_USER??'') ||
@@ -16,8 +18,8 @@ export function createFamilyMailer(env=process.env, transportFactory=nodemailer.
     email=emailAddress(email);
     if(email===from || !(invitation?/^[a-f0-9]{32}$/:/^[0-9]{8}$/).test(code))throw Error('Family mail invalid');
     try {
-      const result=await transport.sendMail({from,to:email,subject:'MANO Kid | '+(invitation?'فعال‌سازی حساب خانواده':'کد ورود خانواده'),
-        text:(invitation?'کد فعال‌سازی حساب خانواده: ':'کد ورود خانواده: ')+code+'\n\nاعتبار: '+(invitation?'۱۵':'۱۰')+' دقیقه. این کد یک‌بارمصرف است. کد و رمز را در اختیار دیگران نگذارید. نشانی مانوکید را مستقیماً در مرورگر باز کنید. اگر درخواست نکرده‌اید، این پیام را نادیده بگیرید.',
+      const result=await transport.sendMail({from,to:email,subject:'MANO Kid | '+(invitation?'فعال‌سازی حساب '+audience:'کد ورود '+audience),
+        text:(invitation?'کد فعال‌سازی حساب '+audience+': ':'کد ورود '+audience+': ')+code+'\n\nاعتبار: '+(invitation?'۱۵':role==='pharmacist'?'۵':'۱۰')+' دقیقه. این کد یک‌بارمصرف است. کد و رمز را در اختیار دیگران نگذارید. نشانی مانوکید را مستقیماً در مرورگر باز کنید. اگر درخواست نکرده‌اید، این پیام را نادیده بگیرید.',
         disableFileAccess:true,disableUrlAccess:true});
       if(result.rejected?.length || result.accepted?.length!==1 || String(result.accepted[0]).toLowerCase()!==email)throw Error();
     } catch(error) {
