@@ -6,7 +6,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
+import com.example.ui.theme.ManoMotion
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -83,6 +85,29 @@ import com.example.R
 import com.example.domain.util.PersianNormalizer
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.ManoTheme
+
+@DrawableRes
+fun supplement3dIconRes(productId: String): Int? =
+  when (productId) {
+    "rec_vit_d3", "supp_vit_ad_d3" -> R.drawable.img_supp_3d_vit_d3
+    "rec_iron_drops", "supp_iron" -> R.drawable.img_supp_3d_iron
+    "rec_zinc_multi", "supp_zinc_multi" -> R.drawable.img_supp_3d_zinc_multi
+    "rec_probiotic", "supp_probiotic" -> R.drawable.img_supp_3d_probiotic
+    "rec_omega3", "supp_omega3" -> R.drawable.img_supp_3d_omega3
+    "rec_food_cereal", "supp_food_cereal" -> R.drawable.img_supp_3d_food_cereal
+    "rec_formula", "supp_formula" -> R.drawable.img_supp_3d_formula
+    else -> null
+  }
+
+val SUPPLEMENT_3D_PREVIEW_RES_IDS: List<Int> =
+  listOf(
+    R.drawable.img_supp_3d_vit_d3,
+    R.drawable.img_supp_3d_iron,
+    R.drawable.img_supp_3d_zinc_multi,
+    R.drawable.img_supp_3d_probiotic,
+    R.drawable.img_supp_3d_omega3,
+    R.drawable.img_supp_3d_food_cereal,
+  )
 
 enum class ChildCareProductGroup(
   val id: String,
@@ -778,7 +803,7 @@ fun SupplementsHygieneRecommendedCard(
             text = "همه راهنماها",
             onClick = onOpenAllGuides,
             variant = ManoButtonVariant.Outlined,
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 10.dp),
             testTag = "recommended_card_view_all_btn",
           )
         }
@@ -926,7 +951,9 @@ fun SupplementsHygieneRecommendedCard(
       AnimatedContent(
         targetState = visibleProducts,
         transitionSpec = {
-          fadeIn(animationSpec = tween(180)) togetherWith fadeOut(animationSpec = tween(130))
+          (fadeIn(animationSpec = ManoMotion.fadeEnterSpec(260)) +
+            scaleIn(animationSpec = ManoMotion.scaleEnterSpec(280), initialScale = 0.986f)) togetherWith
+            fadeOut(animationSpec = ManoMotion.fadeExitSpec(160))
         },
         label = "recommended_group_rows",
       ) { products ->
@@ -986,8 +1013,25 @@ fun SupplementsHygieneRecommendedCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
               ) {
+                val supplement3dRes = supplement3dIconRes(product.id)
                 val supplementGlyph = supplementGlyphs[product.id]
-                if (supplementGlyph != null) {
+                if (supplement3dRes != null) {
+                  val accent = product.accentRole.resolveAccentColor()
+                  Surface(
+                    color = accent.copy(alpha = 0.10f),
+                    shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.dp, accent.copy(alpha = 0.28f)),
+                    shadowElevation = 2.dp,
+                    modifier = Modifier.size(54.dp).testTag("recommended_product_glyph_${product.id}"),
+                  ) {
+                    Image(
+                      painter = painterResource(id = supplement3dRes),
+                      contentDescription = product.titleFa,
+                      contentScale = ContentScale.Crop,
+                      modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp)),
+                    )
+                  }
+                } else if (supplementGlyph != null) {
                   val accent = product.accentRole.resolveAccentColor()
                   Surface(
                     color = accent.copy(alpha = 0.10f),

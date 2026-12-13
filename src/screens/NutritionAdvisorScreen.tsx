@@ -1,7 +1,7 @@
 import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
 import {ComplementaryFoodGuide} from '../components/FamilyCareIntake.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Loader2, ShieldAlert, Utensils, XCircle } from 'lucide-react';
+import { Baby, Loader2, ShieldAlert, Sparkles, Utensils, XCircle } from 'lucide-react';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
 import { buildChildContextSummaryFa } from '../domain/promptBuilders.ts';
@@ -16,6 +16,10 @@ import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { GatewayMetaBanner } from '../components/GatewayMetaBanner.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import {
+  FoodSupplementsHubSection,
+  InfantFormulaHubAndComparatorSection,
+} from '../components/CategoryScienceAndHubSections.tsx';
 
 const NO_ALLERGY_TOKENS = new Set([
   '',
@@ -41,6 +45,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
   const [allergiesFa, setAllergiesFa] = useState(childProfile.allergiesFa || '');
   const [dietGoalFa, setDietGoalFa] = useState('برنامه غذایی متعادل و متنوع برای رشد سالم');
 
+  const [nutritionSection, setNutritionSection] = useState<'planner' | 'formula' | 'food_cereal'>('planner');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [gatewayMeta, setGatewayMeta] = useState<GatewayResponseMeta | null>(null);
@@ -131,19 +136,91 @@ export const NutritionAdvisorScreen: React.FC = () => {
         accentTone="olive"
         eyebrowFa="تغذیه ایمن و متناسب با سن"
         titleFa="راهنمای آموزشی تغذیه بومی کودک"
-        descriptionFa="ساده‌سازی نمونه‌های آموزشی تغذیه ۶ ماه به بالا با قفل‌های ایمنی قطعی سن، آلرژی و پیشگیری از خفگی (تجویز بالینی نیست)"
+        descriptionFa="برنامه غذایی ۶ ماه به بالا همراه با راهنما و مقایسه شیرخشک‌ها و مکمل‌های غذایی (سرلاک و گین‌آپ)"
         variant="sheet"
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      <PublicProductPhotos category="special_formula" />
-
-      <ComplementaryFoodGuide embedded />
-
-      <form
-        onSubmit={handleGenerate}
-        className="mano-sheet-section mano-sheet-band-warm space-y-4"
+      <div
+        className="mano-sheet-section grid grid-cols-3 gap-2"
+        role="tablist"
+        aria-label="بخش‌های تغذیه کودک"
+        data-testid="nutrition-section-tabs"
       >
+        <button
+          type="button"
+          role="tab"
+          data-testid="nutrition-tab-planner"
+          aria-selected={nutritionSection === 'planner'}
+          onClick={() => setNutritionSection('planner')}
+          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+            nutritionSection === 'planner'
+              ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+              : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+          }`}
+        >
+          <Utensils className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>برنامه تغذیه</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-testid="nutrition-tab-formula"
+          aria-selected={nutritionSection === 'formula'}
+          onClick={() => setNutritionSection('formula')}
+          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+            nutritionSection === 'formula'
+              ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
+              : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+          }`}
+        >
+          <Baby className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>شیرخشک و مقایسه</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-testid="nutrition-tab-food-cereal"
+          aria-selected={nutritionSection === 'food_cereal'}
+          onClick={() => setNutritionSection('food_cereal')}
+          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+            nutritionSection === 'food_cereal'
+              ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+              : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+          }`}
+        >
+          <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>سرلاک و گین‌آپ</span>
+        </button>
+      </div>
+
+      {nutritionSection === 'formula' ? (
+        <section className="mano-sheet-section">
+          <InfantFormulaHubAndComparatorSection
+            embedded
+            childAgeMonths={hasValidAge ? ageMonths : null}
+            childAliasFa={childProfile.aliasFa?.trim() || 'کودک'}
+            onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
+          />
+        </section>
+      ) : nutritionSection === 'food_cereal' ? (
+        <section className="mano-sheet-section">
+          <FoodSupplementsHubSection
+            embedded
+            childAgeMonths={hasValidAge ? ageMonths : null}
+            onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
+          />
+        </section>
+      ) : (
+        <>
+          <PublicProductPhotos category="special_formula" />
+
+          <ComplementaryFoodGuide embedded />
+
+          <form
+            onSubmit={handleGenerate}
+            className="mano-sheet-section mano-sheet-band-warm space-y-4"
+          >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
             <label htmlFor="nutrition-age-input" className="block text-xs font-bold">سن کودک (ماه)</label>
@@ -326,8 +403,10 @@ export const NutritionAdvisorScreen: React.FC = () => {
               </article>
             ))}
           </div>
-        </section>
-      ) : null}
+          </section>
+        ) : null}
+        </>
+      )}
 
       <SourceBadge sourceIds={['nelson8_growth']} embedded />
     </div>

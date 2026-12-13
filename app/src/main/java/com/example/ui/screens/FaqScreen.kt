@@ -1,6 +1,11 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +26,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
@@ -48,10 +54,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ui.components.manoSmoothEntrance
+import com.example.ui.theme.ManoMotion
 import com.example.domain.model.AgeBand
 import com.example.domain.model.FaqItem
 import com.example.domain.model.MascotPose
@@ -362,11 +372,17 @@ fun FaqScreen(
         }
       }
       if (showFilters) item {
+        val catHaptic = LocalHapticFeedback.current
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
           item {
             FilterChip(
               selected = selectedCategory == null,
-              onClick = { onCategorySelect(null) },
+              onClick = {
+                if (selectedCategory != null) {
+                  catHaptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                  onCategorySelect(null)
+                }
+              },
               label = { Text("همه") },
               modifier = Modifier.minimumInteractiveComponentSize(),
             )
@@ -374,7 +390,12 @@ fun FaqScreen(
           items(TopicCategory.entries) { cat ->
             FilterChip(
               selected = selectedCategory == cat,
-              onClick = { onCategorySelect(cat) },
+              onClick = {
+                if (selectedCategory != cat) {
+                  catHaptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                  onCategorySelect(cat)
+                }
+              },
               label = { Text(cat.labelFa) },
               modifier = Modifier.minimumInteractiveComponentSize(),
             )
@@ -401,7 +422,7 @@ fun FaqScreen(
           )
         }
       } else {
-        items(faqs, key = { it.id }) { faq ->
+        itemsIndexed(faqs, key = { _, it -> it.id }) { index, faq ->
           val expanded = faq.id in expandedIds
           Card(
             onClick = { onToggleExpand(faq.id) },
@@ -409,7 +430,15 @@ fun FaqScreen(
             elevation = CardDefaults.cardElevation(defaultElevation = if (expanded) 2.dp else 0.dp),
             border = if (expanded) BorderStroke(ManoComponentDefaults.SubtleBorderWidth, manoBorderColor()) else null,
             colors = CardDefaults.cardColors(containerColor = if (expanded) MaterialTheme.colorScheme.surface else ManoTheme.colors.elevated),
-            modifier = Modifier.fillMaxWidth().testTag("faq_card_${faq.id}"),
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .manoSmoothEntrance(
+                  staggerIndex = index.coerceAtMost(6),
+                  distanceDp = 12.dp,
+                  entranceKey = selectedCategory ?: "ALL",
+                )
+                .testTag("faq_card_${faq.id}"),
           ) {
             Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
               Row(
@@ -434,7 +463,15 @@ fun FaqScreen(
               if (expanded) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
               }
-              AnimatedVisibility(visible = expanded) {
+              AnimatedVisibility(
+                visible = expanded,
+                enter =
+                  expandVertically(animationSpec = tween(280, easing = ManoMotion.EmphasizedDecelerate)) +
+                    fadeIn(animationSpec = ManoMotion.fadeEnterSpec(230)),
+                exit =
+                  shrinkVertically(animationSpec = tween(190, easing = ManoMotion.EmphasizedAccelerate)) +
+                    fadeOut(animationSpec = ManoMotion.fadeExitSpec(150)),
+              ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                   SourceBadge(reviewStatus = faq.review.status)
                   Text("خلاصه:", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)

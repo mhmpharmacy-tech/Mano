@@ -62,23 +62,25 @@ fun IranianBrandComparatorCard(
   preferredCategoryId: String? = null,
   preferredLeftVariantId: String? = null,
   showHygieneByDefault: Boolean = false,
+  lockedCategoryId: String? = null,
   modifier: Modifier = Modifier,
 ) {
   val categories = remember { PediatricSupplementCatalog.allCompareCategories() }
+  val effectivePreferredId = lockedCategoryId ?: preferredCategoryId
   val defaultCategoryId =
-    remember(preferredCategoryId, showHygieneByDefault) {
-      preferredCategoryId
+    remember(effectivePreferredId, showHygieneByDefault) {
+      effectivePreferredId
         ?: if (showHygieneByDefault) "cmp_diaper" else "cmp_iron"
     }
 
-  var activeCategoryId by rememberSaveable { mutableStateOf(defaultCategoryId) }
-  var leftVariantId by rememberSaveable { mutableStateOf("") }
-  var rightVariantId by rememberSaveable { mutableStateOf("") }
+  var activeCategoryId by rememberSaveable(lockedCategoryId) { mutableStateOf(defaultCategoryId) }
+  var leftVariantId by rememberSaveable(lockedCategoryId) { mutableStateOf("") }
+  var rightVariantId by rememberSaveable(lockedCategoryId) { mutableStateOf("") }
 
-  LaunchedEffect(preferredCategoryId, preferredLeftVariantId) {
-    if (!preferredCategoryId.isNullOrBlank()) {
-      activeCategoryId = preferredCategoryId
-      val cat = categories.firstOrNull { it.id == preferredCategoryId }
+  LaunchedEffect(effectivePreferredId, preferredLeftVariantId) {
+    if (!effectivePreferredId.isNullOrBlank()) {
+      activeCategoryId = effectivePreferredId
+      val cat = categories.firstOrNull { it.id == effectivePreferredId }
       if (cat != null && cat.variants.size >= 2) {
         val left = cat.variants.firstOrNull { it.id == preferredLeftVariantId } ?: cat.variants[0]
         val right = cat.variants.firstOrNull { it.id != left.id } ?: cat.variants[1]
@@ -88,7 +90,8 @@ fun IranianBrandComparatorCard(
     }
   }
 
-  val activeCategory = categories.firstOrNull { it.id == activeCategoryId } ?: categories.first()
+  val resolvedCategoryId = lockedCategoryId ?: activeCategoryId
+  val activeCategory = categories.firstOrNull { it.id == resolvedCategoryId } ?: categories.first()
   val leftVariant =
     activeCategory.variants.firstOrNull { it.id == leftVariantId }
       ?: activeCategory.variants.first()
@@ -132,49 +135,56 @@ fun IranianBrandComparatorCard(
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
           Text(
-            text = "مقایسه برندهای ایرانی مکمل و بهداشت",
+            text =
+              if (lockedCategoryId != null) {
+                "مقایسه برندهای ${activeCategory.labelFa}"
+              } else {
+                "مقایسه برندهای ایرانی مکمل، شیرخشک و بهداشت"
+              },
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onSurface,
           )
           Text(
-            text = "مقایسه دقیق میزان مواد هر دوز، شرایط نگهداری و هشدار هم‌پوشانی",
+            text = "مقایسه دقیق ترکیبات هر وعده، شرایط نگهداری و هشدار هم‌پوشانی",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
         }
       }
 
-      // Horizontal Scrollable Category Pills
-      Row(
-        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-      ) {
-        categories.forEach { cat ->
-          val selected = cat.id == activeCategory.id
-          val accent =
-            if (cat.isHygiene) ManoTheme.colors.sage.accent else ManoTheme.colors.gold.accent
-          Surface(
-            onClick = {
-              activeCategoryId = cat.id
-              if (cat.variants.size >= 2) {
-                leftVariantId = cat.variants[0].id
-                rightVariantId = cat.variants[1].id
-              }
-            },
-            color = if (selected) accent.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceContainerLow,
-            shape = RoundedCornerShape(12.dp),
-            border = BorderStroke(if (selected) 1.4.dp else 1.dp, if (selected) accent else manoBorderColor()),
-            modifier = Modifier.minimumInteractiveComponentSize().testTag("compare_cat_${cat.id}"),
-          ) {
-            Text(
-              text = cat.labelFa,
-              style = MaterialTheme.typography.labelMedium,
-              fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-              color = if (selected) accent else MaterialTheme.colorScheme.onSurfaceVariant,
-              modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp),
-              maxLines = 1,
-            )
+      // Horizontal Scrollable Category Pills (hidden when scoped inside a dedicated category hub)
+      if (lockedCategoryId == null) {
+        Row(
+          modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+          categories.forEach { cat ->
+            val selected = cat.id == activeCategory.id
+            val accent =
+              if (cat.isHygiene) ManoTheme.colors.sage.accent else ManoTheme.colors.gold.accent
+            Surface(
+              onClick = {
+                activeCategoryId = cat.id
+                if (cat.variants.size >= 2) {
+                  leftVariantId = cat.variants[0].id
+                  rightVariantId = cat.variants[1].id
+                }
+              },
+              color = if (selected) accent.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceContainerLow,
+              shape = RoundedCornerShape(12.dp),
+              border = BorderStroke(if (selected) 1.4.dp else 1.dp, if (selected) accent else manoBorderColor()),
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("compare_cat_${cat.id}"),
+            ) {
+              Text(
+                text = cat.labelFa,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                color = if (selected) accent else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp),
+                maxLines = 1,
+              )
+            }
           }
         }
       }

@@ -784,6 +784,8 @@ object PediatricSupplementCatalog {
       "supp_zinc_multi", "rec_zinc_multi" -> MULTIVITAMIN_AND_ZINC
       "supp_probiotic", "rec_probiotic" -> PROBIOTICS_DROPS_AND_SACHETS
       "supp_omega3", "rec_omega3" -> OMEGA3_SYRUP
+      "supp_food_cereal", "rec_food_cereal" -> PediatricCategoryScienceAndFoodCatalog.FOOD_SUPPLEMENTS_CATALOG
+      "supp_formula", "rec_formula" -> PediatricCategoryScienceAndFoodCatalog.INFANT_FORMULA_COMPARISON_CATALOG
       "hyg_diaper", "rec_zinc_cream" -> PediatricHygieneCatalogData.HYGIENE_DIAPER_BARRIER
       "hyg_bath_skin", "rec_gentle_wash" -> PediatricHygieneCatalogData.HYGIENE_BATH_SHAMPOO
       "hyg_oral_teeth", "rec_oral_care" -> PediatricHygieneCatalogData.HYGIENE_ORAL_TEETH
@@ -801,6 +803,9 @@ object PediatricSupplementCatalog {
       IranianCompareCategory("cmp_multi", "مولتی‌ویتامین و زینک", false, MULTIVITAMIN_AND_ZINC.variants),
       IranianCompareCategory("cmp_probiotic", "پروبیوتیک کودک", false, PROBIOTICS_DROPS_AND_SACHETS.variants),
       IranianCompareCategory("cmp_vit_ad", "ویتامین A+D و D3", false, VITAMIN_AD_D3.variants),
+      IranianCompareCategory("cmp_omega3", "امگا-۳ و DHA", false, OMEGA3_SYRUP.variants),
+      IranianCompareCategory("cmp_food_cereal", "سرلاک و گین‌آپ", false, PediatricCategoryScienceAndFoodCatalog.FOOD_SUPPLEMENTS_CATALOG.variants),
+      IranianCompareCategory("cmp_formula", "شیرخشک کودک", false, PediatricCategoryScienceAndFoodCatalog.INFANT_FORMULA_COMPARISON_CATALOG.variants),
       IranianCompareCategory("cmp_sun_eczema", "ضدآفتاب و اگزما", true, PediatricHygieneExtendedCatalogData.HYGIENE_SUN_ECZEMA_SCALP.variants),
       IranianCompareCategory("cmp_anti_lice", "ضدشپش ایمن", true, PediatricHygieneExtendedCatalogData.HYGIENE_ANTI_LICE.variants),
       IranianCompareCategory("cmp_diaper", "کرم سوختگی پا", true, PediatricHygieneCatalogData.HYGIENE_DIAPER_BARRIER.variants),

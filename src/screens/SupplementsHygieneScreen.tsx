@@ -22,6 +22,7 @@ import {
   Sparkles,
   Stethoscope,
   Sun,
+  Utensils,
   X,
 } from 'lucide-react';
 import {
@@ -62,8 +63,16 @@ import {
 } from '../domain/supplementTimingCatalog.ts';
 import { SupplementTimingSummaryCard } from '../components/SupplementTimingSummaryCard.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
+import {
+  DedicatedSupplementCategoryHub,
+  FoodSupplementsHubSection,
+  InfantFormulaHubAndComparatorSection,
+} from '../components/CategoryScienceAndHubSections.tsx';
+import { PopularSupplementsQuickShowcase } from '../components/PopularSupplementsQuickShowcase.tsx';
+import { getCategoryScienceBanner } from '../data/categoryScienceAndFoodCatalog.ts';
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
+type CareGuideTab = 'supplements' | 'food_supplements' | 'formula' | 'hygiene';
 
 function SupplementTopicIcon({ iconKey, className = 'h-4 w-4 shrink-0' }: { iconKey: SupplementTopicIconKey; className?: string }) {
   switch (iconKey) {
@@ -117,6 +126,8 @@ function GuideTopicIcon({ guideId, className = 'h-4 w-4 shrink-0' }: { guideId: 
       return <SupplementTopicIcon iconKey="zinc_multi" className={className} />;
     case 'supp_omega3':
       return <SupplementTopicIcon iconKey="omega3" className={className} />;
+    case 'supp_food_cereal':
+      return <Utensils className={className} aria-hidden="true" />;
     case 'hyg_oral_teeth':
       return <HygieneTopicIcon iconKey="oral" className={className} />;
     case 'hyg_bath_skin':
@@ -151,7 +162,7 @@ function AgeFilterIcon({ id }: { id: AgeFilter }) {
 }
 
 export const SupplementsHygieneScreen: React.FC<{
-  initialTab?: 'supplements' | 'hygiene';
+  initialTab?: CareGuideTab;
   initialGuideId?: string;
 }> = ({
   initialTab = 'supplements',
@@ -161,7 +172,7 @@ export const SupplementsHygieneScreen: React.FC<{
     ? SUPPLEMENTS_AND_HYGIENE_GUIDES.find((g) => g.id === initialGuideId) ?? null
     : null;
   const { checkedHygieneIds, toggleHygieneItem, navigate, childProfile, vaccineBirthDateEpochMs } = useMano();
-  const [activeTab, setActiveTab] = useState<'supplements' | 'hygiene'>(preselectedGuide?.tab ?? initialTab);
+  const [activeTab, setActiveTab] = useState<CareGuideTab>(preselectedGuide?.tab ?? initialTab);
   const [supplementTopicFilter, setSupplementTopicFilter] = useState<SupplementTopicId>('all');
   const [hygieneTopicFilter, setHygieneTopicFilter] = useState<HygieneTopicId>('all');
   const [ageFilter, setAgeFilter] = useState<AgeFilter>('ALL');
@@ -222,6 +233,19 @@ export const SupplementsHygieneScreen: React.FC<{
 
   const completedCount = DAILY_HYGIENE_CHECKLIST.filter((c) => checkedHygieneIds.includes(c.id)).length;
 
+  if (selectedGuide && selectedGuide.tab === 'supplements') {
+    return (
+      <div className="mano-flow-page space-y-6" data-testid="supplements-hygiene-screen">
+        <DedicatedSupplementCategoryHub
+          guide={selectedGuide}
+          childAgeMonths={effectiveChildAgeMonths}
+          onBack={() => setSelectedGuide(null)}
+          onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="mano-flow-page space-y-6" data-testid="supplements-hygiene-screen">
       <div className="mano-sheet">
@@ -245,124 +269,160 @@ export const SupplementsHygieneScreen: React.FC<{
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="بخش‌های مکمل و بهداشت">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="بخش‌های مکمل، سرلاک، شیرخشک و بهداشت">
             <button
               type="button"
               role="tab"
+              data-testid="tab-supplements"
               aria-selected={activeTab === 'supplements'}
               onClick={() => setActiveTab('supplements')}
-              className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
                 activeTab === 'supplements'
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
               }`}
             >
               <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>مکمل‌های پایه کودک</span>
+              <span>مکمل‌های پایه</span>
             </button>
             <button
               type="button"
               role="tab"
+              data-testid="tab-food-supplements"
+              aria-selected={activeTab === 'food_supplements'}
+              onClick={() => setActiveTab('food_supplements')}
+              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+                activeTab === 'food_supplements'
+                  ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
+                  : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+              }`}
+            >
+              <Utensils className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>سرلاک و گین‌آپ</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-testid="tab-formula"
+              aria-selected={activeTab === 'formula'}
+              onClick={() => setActiveTab('formula')}
+              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+                activeTab === 'formula'
+                  ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
+                  : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+              }`}
+            >
+              <Baby className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>شیرخشک و مقایسه</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-testid="tab-hygiene"
               aria-selected={activeTab === 'hygiene'}
               onClick={() => setActiveTab('hygiene')}
-              className={`inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
                 activeTab === 'hygiene'
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
               }`}
             >
               <Bath className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>بهداشت، دهان، حمام و پوشک</span>
+              <span>بهداشت کودک</span>
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
-              {(
-                [
-                  { id: 'ALL', label: 'همه سنین' },
-                  { id: '0_6m', label: '۰ تا ۶ ماه' },
-                  { id: '6_24m', label: '۶ تا ۲۴ ماه' },
-                  { id: '2_6y', label: '۲ تا ۶ سال' },
-                ] as const
-              ).map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  onClick={() => setAgeFilter(f.id)}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold ${
-                    ageFilter === f.id
-                      ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
-                      : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
-                  }`}
-                >
-                  <AgeFilterIcon id={f.id} />
-                  <span>{f.label}</span>
-                </button>
-              ))}
-            </div>
+          {activeTab === 'supplements' || activeTab === 'hygiene' ? (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-2">
+                  {(
+                    [
+                      { id: 'ALL', label: 'همه سنین' },
+                      { id: '0_6m', label: '۰ تا ۶ ماه' },
+                      { id: '6_24m', label: '۶ تا ۲۴ ماه' },
+                      { id: '2_6y', label: '۲ تا ۶ سال' },
+                    ] as const
+                  ).map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setAgeFilter(f.id)}
+                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold ${
+                        ageFilter === f.id
+                          ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                          : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+                      }`}
+                    >
+                      <AgeFilterIcon id={f.id} />
+                      <span>{f.label}</span>
+                    </button>
+                  ))}
+                </div>
 
-            <div className="relative w-full sm:w-72">
-              <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mano-muted)]" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="جست‌وجو: سیدرال، پدی‌لاکت، فیروز، ایروکس، هیدرودرم..."
-                className="mano-input pr-9 pl-9 text-xs"
-              />
-              {query.trim() ? (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  aria-label="پاک کردن جست‌وجو"
-                  className="absolute left-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              ) : null}
-            </div>
-          </div>
+                <div className="relative w-full sm:w-72">
+                  <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mano-muted)]" />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="جست‌وجو: سیدرال، پدی‌لاکت، سرلاک، گین‌آپ، فیروز..."
+                    className="mano-input pr-9 pl-9 text-xs"
+                  />
+                  {query.trim() ? (
+                    <button
+                      type="button"
+                      onClick={() => setQuery('')}
+                      aria-label="پاک کردن جست‌وجو"
+                      className="absolute left-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  ) : null}
+                </div>
+              </div>
 
-          {activeTab === 'supplements' ? (
-            <div className="flex flex-wrap gap-1.5" data-testid="supplements-topic-filters">
-              {SUPPLEMENT_TOPIC_FILTERS.map((topic) => (
-                <button
-                  key={topic.id}
-                  type="button"
-                  data-testid={`supp-topic-chip-${topic.id}`}
-                  onClick={() => setSupplementTopicFilter(topic.id)}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
-                    supplementTopicFilter === topic.id
-                      ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
-                      : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-primary)]/40'
-                  }`}
-                >
-                  <SupplementTopicIcon iconKey={topic.iconKey} />
-                  <span>{topic.labelFa}</span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-wrap gap-1.5" data-testid="hygiene-topic-filters">
-              {HYGIENE_TOPIC_FILTERS.map((topic) => (
-                <button
-                  key={topic.id}
-                  type="button"
-                  data-testid={`hyg-topic-chip-${topic.id}`}
-                  onClick={() => setHygieneTopicFilter(topic.id)}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
-                    hygieneTopicFilter === topic.id
-                      ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
-                      : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-success)]/40'
-                  }`}
-                >
-                  <HygieneTopicIcon iconKey={topic.iconKey} />
-                  <span>{topic.labelFa}</span>
-                </button>
-              ))}
-            </div>
-          )}
+              {activeTab === 'supplements' ? (
+                <div className="flex flex-wrap gap-1.5" data-testid="supplements-topic-filters">
+                  {SUPPLEMENT_TOPIC_FILTERS.map((topic) => (
+                    <button
+                      key={topic.id}
+                      type="button"
+                      data-testid={`supp-topic-chip-${topic.id}`}
+                      onClick={() => setSupplementTopicFilter(topic.id)}
+                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
+                        supplementTopicFilter === topic.id
+                          ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]'
+                          : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-primary)]/40'
+                      }`}
+                    >
+                      <SupplementTopicIcon iconKey={topic.iconKey} />
+                      <span>{topic.labelFa}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1.5" data-testid="hygiene-topic-filters">
+                  {HYGIENE_TOPIC_FILTERS.map((topic) => (
+                    <button
+                      key={topic.id}
+                      type="button"
+                      data-testid={`hyg-topic-chip-${topic.id}`}
+                      onClick={() => setHygieneTopicFilter(topic.id)}
+                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
+                        hygieneTopicFilter === topic.id
+                          ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                          : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-success)]/40'
+                      }`}
+                    >
+                      <HygieneTopicIcon iconKey={topic.iconKey} />
+                      <span>{topic.labelFa}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : null}
 
           {recommendedChildBracket ? (
             <div
@@ -375,104 +435,145 @@ export const SupplementsHygieneScreen: React.FC<{
                 <span> · {childAgeLabelFa}</span>
                 {childWeightFa ? <span> · {toPersianDigits(childWeightFa)} کیلوگرم</span> : null}
               </div>
-              <button
-                type="button"
-                data-testid="supplements-match-child-age-btn"
-                onClick={() =>
-                  setAgeFilter(ageFilter === recommendedChildBracket ? 'ALL' : recommendedChildBracket)
-                }
-                className={`min-h-[44px] rounded-full border px-3.5 py-1 text-xs font-extrabold transition-colors ${
-                  ageFilter === recommendedChildBracket
-                    ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
-                    : 'border-[var(--mano-primary)]/35 bg-[var(--mano-surface)] text-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-surface-soft)]'
-                }`}
-              >
-                {ageFilter === recommendedChildBracket
-                  ? `فیلتر فعال: متناسب با سن ${childDisplayName} (نمایش همه)`
-                  : `فیلتر متناسب با سن ${childDisplayName} (${careBracketLabelFa(recommendedChildBracket)})`}
-              </button>
+              {activeTab === 'supplements' || activeTab === 'hygiene' ? (
+                <button
+                  type="button"
+                  data-testid="supplements-match-child-age-btn"
+                  onClick={() =>
+                    setAgeFilter(ageFilter === recommendedChildBracket ? 'ALL' : recommendedChildBracket)
+                  }
+                  className={`min-h-[44px] rounded-full border px-3.5 py-1 text-xs font-extrabold transition-colors ${
+                    ageFilter === recommendedChildBracket
+                      ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+                      : 'border-[var(--mano-primary)]/35 bg-[var(--mano-surface)] text-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-surface-soft)]'
+                  }`}
+                >
+                  {ageFilter === recommendedChildBracket
+                    ? `فیلتر فعال: متناسب با سن ${childDisplayName} (نمایش همه)`
+                    : `فیلتر متناسب با سن ${childDisplayName} (${careBracketLabelFa(recommendedChildBracket)})`}
+                </button>
+              ) : null}
             </div>
           ) : null}
         </section>
 
-        {/* Step 2: Unified Guide List */}
-        <section className="mano-sheet-section space-y-3" aria-labelledby="supplements-step2-heading">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 id="supplements-step2-heading" className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
-                راهنمای ۴بخشی و فرم‌های داروخانه ایران (روی هر مورد بزنید تا جزئیات و برندهای ایرانی باز شود)
-              </h2>
-            </div>
-          </div>
+        {/* Quick Showcase of Most Popular Child Supplements + Instant Brand Comparison */}
+        {activeTab === 'supplements' ? (
+          <PopularSupplementsQuickShowcase
+            onOpenCategoryHub={(categoryId) => {
+              const target = SUPPLEMENTS_AND_HYGIENE_GUIDES.find((g) => g.id === categoryId) ?? null;
+              if (target) setSelectedGuide(target);
+            }}
+          />
+        ) : null}
 
-          {filteredGuides.length === 0 ? (
-            <div className="space-y-3 py-6 text-center">
-              <p className="text-sm font-bold text-[var(--mano-ink)]">
-                موردی با این فیلتر سنی یا جست‌وجو پیدا نشد.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setAgeFilter('ALL');
-                  setSupplementTopicFilter('all');
-                  setHygieneTopicFilter('all');
-                  setQuery('');
-                }}
-                className="min-h-[44px] rounded-[14px] bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)]"
-              >
-                پاک کردن فیلترها
-              </button>
+        {/* Step 2: Dedicated Hub Content per Active Tab */}
+        {activeTab === 'food_supplements' ? (
+          <section className="mano-sheet-section">
+            <FoodSupplementsHubSection
+              childAgeMonths={effectiveChildAgeMonths}
+              onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
+            />
+          </section>
+        ) : activeTab === 'formula' ? (
+          <section className="mano-sheet-section">
+            <InfantFormulaHubAndComparatorSection
+              childAgeMonths={effectiveChildAgeMonths}
+              childAliasFa={childDisplayName}
+              onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
+            />
+          </section>
+        ) : (
+          <section className="mano-sheet-section space-y-3" aria-labelledby="supplements-step2-heading">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 id="supplements-step2-heading" className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
+                  {activeTab === 'supplements'
+                    ? 'دسته‌های مکمل کودک (با انتخاب هر دسته، صفحه علمی + کارت برندها + مقایسه اختصاصی باز می‌شود)'
+                    : 'راهنمای ۴بخشی و فرم‌های بهداشتی داروخانه ایران'}
+                </h2>
+              </div>
             </div>
-          ) : (
-            <div className="mano-list-divided border-t border-[var(--mano-hairline)]">
-              {filteredGuides.map((guide) => {
-                const catalogCount = getIranianCatalogForGuideId(guide.id)?.variants.length ?? 0;
-                return (
-                  <button
-                    key={guide.id}
-                    type="button"
-                    onClick={() => setSelectedGuide(guide)}
-                    data-testid={`supplement-guide-${guide.id}`}
-                    aria-haspopup="dialog"
-                    className="mano-subrow group flex w-full min-w-0 items-start justify-between gap-2.5 px-2 py-4 text-right"
-                  >
-                    {guide.photoPath ? (
-                      <img
-                        src={guide.photoPath}
-                        alt={guide.titleFa}
-                        className="mano-product-photo aspect-[4/3] w-16 shrink-0 object-contain sm:w-20"
-                      />
-                    ) : null}
-                    <div className="min-w-0 flex-1 space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--mano-success)]">
-                        <GuideTopicIcon guideId={guide.id} className="h-4 w-4 shrink-0" />
-                        <span>{guide.ageGroupFa} · {guide.sourceLabelFa}</span>
+
+            {filteredGuides.length === 0 ? (
+              <div className="space-y-3 py-6 text-center">
+                <p className="text-sm font-bold text-[var(--mano-ink)]">
+                  موردی با این فیلتر سنی یا جست‌وجو پیدا نشد.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAgeFilter('ALL');
+                    setSupplementTopicFilter('all');
+                    setHygieneTopicFilter('all');
+                    setQuery('');
+                  }}
+                  className="min-h-[44px] rounded-[14px] bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)]"
+                >
+                  پاک کردن فیلترها
+                </button>
+              </div>
+            ) : (
+              <div className="mano-list-divided border-t border-[var(--mano-hairline)]">
+                {filteredGuides.map((guide) => {
+                  const catalogCount = getIranianCatalogForGuideId(guide.id)?.variants.length ?? 0;
+                  const scienceBanner = guide.tab === 'supplements' ? getCategoryScienceBanner(guide.id) : null;
+                  return (
+                    <button
+                      key={guide.id}
+                      type="button"
+                      onClick={() => setSelectedGuide(guide)}
+                      data-testid={`supplement-guide-${guide.id}`}
+                      aria-haspopup={guide.tab === 'hygiene' ? 'dialog' : undefined}
+                      className="mano-subrow group flex w-full min-w-0 items-start justify-between gap-3 px-2 py-4 text-right"
+                    >
+                      {guide.photoPath ? (
+                        <img
+                          src={guide.photoPath}
+                          alt={guide.titleFa}
+                          className={
+                            guide.tab === 'supplements'
+                              ? 'h-16 w-16 shrink-0 rounded-[18px] border border-[var(--mano-border)] object-cover shadow-sm sm:h-20 sm:w-20'
+                              : 'mano-product-photo aspect-[4/3] w-16 shrink-0 object-contain sm:w-20'
+                          }
+                        />
+                      ) : null}
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--mano-success)]">
+                          <GuideTopicIcon guideId={guide.id} className="h-4 w-4 shrink-0" />
+                          <span>{guide.ageGroupFa} · {guide.sourceLabelFa}</span>
+                          {scienceBanner ? (
+                            <span className="inline-flex items-center rounded-full bg-[var(--mano-gold-soft)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
+                              {scienceBanner.characterNameFa}
+                            </span>
+                          ) : null}
+                        </div>
+                        <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
+                        <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p>
+                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                          {catalogCount > 0 ? (
+                            <span className="inline-block rounded-[8px] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
+                              {toPersianDigits(catalogCount)} برند ایرانی + مقایسه اختصاصی
+                            </span>
+                          ) : null}
+                          {guide.shortHighlightFa ? (
+                            <span className="inline-block rounded-[8px] bg-[var(--mano-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]/80">
+                              {guide.shortHighlightFa}
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
-                      <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
-                      <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p>
-                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                        {catalogCount > 0 ? (
-                          <span className="inline-block rounded-[8px] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
-                            {toPersianDigits(catalogCount)} برند ایرانی + جدول ترکیبات
-                          </span>
-                        ) : null}
-                        {guide.shortHighlightFa ? (
-                          <span className="inline-block rounded-[8px] bg-[var(--mano-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]/80">
-                            {guide.shortHighlightFa}
-                          </span>
-                        ) : null}
-                      </div>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-primary)] transition-colors group-hover:bg-[var(--mano-primary-soft)]">
-                      <span>جزئیات</span>
-                      <ChevronLeft className="h-4 w-4 shrink-0" />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </section>
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-primary)] transition-colors group-hover:bg-[var(--mano-primary-soft)]">
+                        <span>{guide.tab === 'supplements' ? 'صفحه دسته' : 'جزئیات'}</span>
+                        <ChevronLeft className="h-4 w-4 shrink-0" />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        )}
 
         {activeTab === 'supplements' ? (
           <DisclosureSection

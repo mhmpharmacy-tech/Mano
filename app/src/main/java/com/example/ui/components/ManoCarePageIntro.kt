@@ -49,18 +49,27 @@ fun ManoCarePageIntro(
   val colors = ManoTheme.colors
   val dark = colors.isDark
   val washShape = RoundedCornerShape(22.dp)
+  val rimBrush =
+    Brush.verticalGradient(
+      colors = listOf(colors.glassRim, accent.copy(alpha = if (dark) 0.28f else 0.18f)),
+    )
 
-  Column(modifier = modifier.fillMaxWidth()) {
+  Surface(
+    shape = washShape,
+    color = colors.glassSurface,
+    border = BorderStroke(1.dp, rimBrush),
+    shadowElevation = if (dark) 3.dp else 4.dp,
+    modifier = modifier.fillMaxWidth().manoSmoothEntrance(staggerIndex = 0, distanceDp = 10.dp),
+  ) {
     Box(
       modifier =
         Modifier
           .fillMaxWidth()
-          .clip(washShape)
           .background(
             Brush.horizontalGradient(
               colors = listOf(
-                accent.copy(alpha = if (dark) 0.16f else 0.11f),
-                if (dark) colors.background.copy(alpha = 0.0f) else colors.background.copy(alpha = 0.25f),
+                accent.copy(alpha = if (dark) 0.16f else 0.09f),
+                Color.Transparent,
               )
             )
           ),
@@ -100,7 +109,8 @@ fun ManoCarePageIntro(
               Modifier
                 .size(56.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(if (dark) colors.elevated.copy(alpha = 0.85f) else accent.copy(alpha = 0.08f)),
+                .background(if (dark) colors.elevated.copy(alpha = 0.85f) else accent.copy(alpha = 0.08f))
+                .border(0.75.dp, colors.glassRim, RoundedCornerShape(16.dp)),
             contentAlignment = Alignment.Center,
           ) {
             Image(
@@ -116,7 +126,8 @@ fun ManoCarePageIntro(
               Modifier
                 .size(ManoIconScale.MedallionXl)
                 .clip(RoundedCornerShape(15.dp))
-                .background(accent.copy(alpha = if (dark) 0.20f else 0.12f)),
+                .background(accent.copy(alpha = if (dark) 0.20f else 0.12f))
+                .border(0.75.dp, accent.copy(alpha = 0.25f), RoundedCornerShape(15.dp)),
             contentAlignment = Alignment.Center,
           ) {
             Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(ManoIconScale.Xl))
@@ -124,10 +135,5 @@ fun ManoCarePageIntro(
         }
       }
     }
-    androidx.compose.material3.HorizontalDivider(
-      thickness = 0.75.dp,
-      color = colors.border.copy(alpha = if (dark) 0.55f else 0.72f),
-      modifier = Modifier.padding(top = 8.dp),
-    )
   }
 }

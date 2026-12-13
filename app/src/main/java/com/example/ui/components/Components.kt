@@ -1,8 +1,11 @@
 package com.example.ui.components
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,15 +33,19 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -47,8 +54,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalManoDarkTheme
 import com.example.ui.theme.ManoIdentityPalette
+import com.example.ui.theme.ManoMotion
 import com.example.ui.theme.ManoTheme
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 enum class ManoButtonVariant {
   Primary,
@@ -80,28 +90,42 @@ object ManoComponentDefaults {
 }
 
 /**
- * Fluid GPU-composited spring entrance for soft-glass cards and page sections.
- * Keeps nodes in layout & semantics immediately while floating cleanly into place.
+ * Fluid GPU-composited dual-channel entrance for soft-glass cards and page sections.
+ * Pairs M3 Emphasized Decelerate alpha reveal with a critically-damped vertical float
+ * and gentle scale settle so cards feel airy and modern without harsh popping.
  */
 fun Modifier.manoSmoothEntrance(
   staggerIndex: Int = 0,
-  distanceDp: Dp = 14.dp,
+  distanceDp: Dp = 16.dp,
+  entranceKey: Any = Unit,
 ): Modifier = composed {
-  val progress = remember { Animatable(0f) }
+  val alphaAnim = remember(entranceKey) { Animatable(0f) }
+  val motionAnim = remember(entranceKey) { Animatable(0f) }
   val distancePx = with(LocalDensity.current) { distanceDp.toPx() }
-  LaunchedEffect(Unit) {
-    val staggerDelayMs = (staggerIndex.coerceIn(0, 5) * 45L)
+  LaunchedEffect(entranceKey) {
+    val staggerDelayMs = ManoMotion.staggerDelayMs(staggerIndex)
     if (staggerDelayMs > 0L) delay(staggerDelayMs)
-    progress.animateTo(
-      targetValue = 1f,
-      animationSpec = spring(dampingRatio = 0.84f, stiffness = 360f),
-    )
+    coroutineScope {
+      launch {
+        alphaAnim.animateTo(
+          targetValue = 1f,
+          animationSpec = ManoMotion.CardFadeSpec,
+        )
+      }
+      launch {
+        motionAnim.animateTo(
+          targetValue = 1f,
+          animationSpec = ManoMotion.CardEntranceSpring,
+        )
+      }
+    }
   }
   graphicsLayer {
-    val p = progress.value
-    alpha = p.coerceIn(0f, 1f)
-    translationY = (1f - p) * distancePx
-    val s = 0.982f + (0.018f * p)
+    val a = alphaAnim.value.coerceIn(0f, 1f)
+    val m = motionAnim.value
+    alpha = a
+    translationY = (1f - m) * distancePx
+    val s = 0.976f + (0.024f * m)
     scaleX = s
     scaleY = s
   }
@@ -231,6 +255,14 @@ fun ManoButton(
   testTag: String = "mano_button",
 ) {
   val tokens = resolveButtonTokens(variant)
+  val haptic = LocalHapticFeedback.current
+  val interactionSource = remember { MutableInteractionSource() }
+  val isPressed by interactionSource.collectIsPressedAsState()
+  val pressScale by animateFloatAsState(
+    targetValue = if (isPressed && enabled && !loading) 0.97f else 1f,
+    animationSpec = ManoMotion.TactilePressSpring,
+    label = "manoButtonPressScale",
+  )
   val isInteractive = enabled && !loading
   val disabledContainer = tokens.containerColor.copy(alpha = 0.45f)
   val disabledContent = tokens.contentColor.copy(alpha = 0.48f)
@@ -240,8 +272,12 @@ fun ManoButton(
   )
 
   Button(
-    onClick = onClick,
+    onClick = {
+      haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+      onClick()
+    },
     enabled = isInteractive,
+    interactionSource = interactionSource,
     shape = shape,
     border = borderStroke,
     elevation = ButtonDefaults.buttonElevation(
@@ -260,6 +296,10 @@ fun ManoButton(
       .then(if (fullWidth) Modifier.fillMaxWidth() else Modifier)
       .heightIn(min = ManoComponentDefaults.ButtonMinHeight)
       .minimumInteractiveComponentSize()
+      .graphicsLayer {
+        scaleX = pressScale
+        scaleY = pressScale
+      }
       .semantics {
         if (loading) {
           stateDescription = "Loading"
@@ -325,23 +365,34 @@ fun ManoCard(
   content: @Composable ColumnScope.() -> Unit = {},
 ) {
   val isDark = LocalManoDarkTheme.current
+  val colors = ManoTheme.colors
   val tokens = resolveCardTokens(tone)
   val frostedContainer =
     when (tone) {
-      ManoCardTone.Surface -> tokens.containerColor.copy(alpha = if (isDark) 0.88f else 0.86f)
-      ManoCardTone.Background -> tokens.containerColor.copy(alpha = if (isDark) 0.84f else 0.82f)
+      ManoCardTone.Surface -> colors.glassSurface
+      ManoCardTone.Background -> tokens.containerColor.copy(alpha = if (isDark) 0.86f else 0.84f)
       else -> tokens.containerColor.copy(alpha = if (isDark) 0.90f else 0.88f)
     }
-  val borderStroke = BorderStroke(
-    width = borderWidth,
-    color = tokens.borderColor.copy(alpha = if (isDark) 0.72f else 0.78f),
-  )
+  val borderStroke =
+    if (tone == ManoCardTone.Surface) {
+      BorderStroke(
+        width = borderWidth,
+        brush = Brush.verticalGradient(
+          colors = listOf(colors.glassRim, tokens.borderColor.copy(alpha = if (isDark) 0.72f else 0.76f)),
+        ),
+      )
+    } else {
+      BorderStroke(
+        width = borderWidth,
+        color = tokens.borderColor.copy(alpha = if (isDark) 0.76f else 0.78f),
+      )
+    }
   val cardColors = CardDefaults.cardColors(
     containerColor = frostedContainer,
     contentColor = tokens.contentColor,
   )
   val cardElevation = CardDefaults.cardElevation(
-    defaultElevation = if (isDark) 2.dp else 4.dp,
+    defaultElevation = if (isDark) 3.dp else 4.dp,
     pressedElevation = 1.dp,
   )
 

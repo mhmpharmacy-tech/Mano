@@ -104,7 +104,7 @@ test('Web and Android My Child screens host G6PD shield and quick-check modal wh
   assert.doesNotMatch(webHome, /HeroG6pdShieldStrip/);
   assert.doesNotMatch(webHome, /G6pdQuickCheckModal/);
   assert.match(webHome, /home-more-tools-toggle/);
-  assert.match(webHome, /home-child-g6pd-indicator/);
+  assert.doesNotMatch(webHome, /home-child-g6pd-indicator/);
 
   assert.match(webChild, /child-g6pd-safety-hub/);
   assert.match(webChild, /HeroG6pdShieldStrip/);
@@ -120,7 +120,7 @@ test('Web and Android My Child screens host G6PD shield and quick-check modal wh
   assert.doesNotMatch(androidHome, /HeroG6pdShieldStrip/);
   assert.doesNotMatch(androidHome, /G6pdQuickCheckModal/);
   assert.match(androidHome, /home_more_tools_toggle/);
-  assert.match(androidHome, /home_child_g6pd_indicator/);
+  assert.doesNotMatch(androidHome, /home_child_g6pd_indicator/);
 
   assert.match(androidChild, /child_g6pd_safety_hub/);
   assert.match(androidChild, /HeroG6pdShieldStrip/);

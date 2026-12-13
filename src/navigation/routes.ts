@@ -16,6 +16,7 @@ export type AppRoute =
   | { name: 'skin' }
   | { name: 'devices' }
   | { name: 'ask-pharmacist'; initialTopic?: string; loginEntry?: 'family' | 'professional' }
+  | { name: 'pharmacist-portal' }
   | { name: 'care-cards'; loginEntry?: 'family' | 'professional' }
   | { name: 'labs' }
   | { name: 'my-child'; loginEntry?: 'family' | 'professional' };
@@ -120,6 +121,9 @@ export function parseHashToRoute(hash: string): AppRoute {
         return { name: 'devices' };
       case 'family-login': return {name:'my-child',loginEntry:'family'};
       case 'professional-login': return {name:'ask-pharmacist',loginEntry:'professional'};
+      case 'pharmacist-portal':
+      case 'pharmacist':
+        return { name: 'pharmacist-portal' };
       case 'ask-pharmacist':
         return { name: 'ask-pharmacist', initialTopic: query.get('topic') || undefined, ...(loginEntry?{loginEntry}:{}) };
       case 'care-cards':
@@ -176,6 +180,8 @@ export function getRouteTitleFa(route: AppRoute): string {
       return `راهنمای ابزارهای مراقبت خانگی | ${BASE_SITE_TITLE_FA}`;
     case 'ask-pharmacist':
       return `پرسش و مشاوره با داروساز | ${BASE_SITE_TITLE_FA}`;
+    case 'pharmacist-portal':
+      return `پرتال اختصاصی داروسازان | ${BASE_SITE_TITLE_FA}`;
     case 'care-cards':
       return `کارت مراقبت داروخانه | ${BASE_SITE_TITLE_FA}`;
     case 'labs':

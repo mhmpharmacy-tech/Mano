@@ -1,11 +1,17 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import com.example.ui.components.manoSmoothEntrance
+import com.example.ui.theme.ManoMotion
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -387,13 +393,15 @@ fun MedicinesScreen(
             }
           }
 
-          // Mode Switcher FlowRow (all tabs always composed & accessible without horizontal clipping)
+          // Mode Switcher FlowRow with spring icon emphasis & subtle haptic feedback
+          val tabHaptic = LocalHapticFeedback.current
           FlowRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
             modifier = Modifier.fillMaxWidth().testTag("medicines_mode_tabs"),
           ) {
             MedicinesSubTab.entries.forEach { tab ->
+              val selected = activeSubTab == tab
               val icon =
                 when (tab) {
                   MedicinesSubTab.KNOWLEDGE_BASE -> Icons.AutoMirrored.Rounded.MenuBook
@@ -403,11 +411,22 @@ fun MedicinesScreen(
                   MedicinesSubTab.DOSE_LOGBOOK -> Icons.Rounded.EditNote
                   MedicinesSubTab.SAFETY_CHECKLIST -> Icons.Rounded.Checklist
                 }
+              val iconScale by
+                animateFloatAsState(
+                  targetValue = if (selected) 1.12f else 0.96f,
+                  animationSpec = ManoMotion.TabIconSpring,
+                  label = "medSubTabScale_${tab.name}",
+                )
               FilterChip(
-                selected = activeSubTab == tab,
-                onClick = { activeSubTab = tab },
-                leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                label = { Text(tab.labelFa, style = MaterialTheme.typography.labelMedium, fontWeight = if (activeSubTab == tab) FontWeight.Bold else FontWeight.Normal) },
+                selected = selected,
+                onClick = {
+                  if (activeSubTab != tab) {
+                    tabHaptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    activeSubTab = tab
+                  }
+                },
+                leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(16.dp).scale(iconScale)) },
+                label = { Text(tab.labelFa, style = MaterialTheme.typography.labelMedium, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
                 colors =
                   FilterChipDefaults.filterChipColors(
                     containerColor = cardSurface,
@@ -1298,20 +1317,31 @@ fun MedicineDetailScreen(
       }
 
       if (activeAudienceTab == MedicineAudienceTab.PHARMACIST) {
-        item {
-          PharmacistMedicationReferenceContent(
-            slug = medication.slug,
-            medicationNameFa = medication.nameFa,
-            hasAuthenticatedUser = currentUser != null,
-            staffAccess = staffAccess,
-            bridgeManifest = bridgeManifest,
-            onOpenPharmacistPortal = onOpenPharmacistPortal,
-            onShowFeedback = onShowFeedback,
-          )
+        item(key = "medicine_detail_pharmacist_tab_${medication.slug}") {
+          Box(
+            modifier =
+              Modifier
+                .fillMaxWidth()
+                .manoSmoothEntrance(
+                  staggerIndex = 0,
+                  distanceDp = 14.dp,
+                  entranceKey = activeAudienceTab,
+                ),
+          ) {
+            PharmacistMedicationReferenceContent(
+              slug = medication.slug,
+              medicationNameFa = medication.nameFa,
+              hasAuthenticatedUser = currentUser != null,
+              staffAccess = staffAccess,
+              bridgeManifest = bridgeManifest,
+              onOpenPharmacistPortal = onOpenPharmacistPortal,
+              onShowFeedback = onShowFeedback,
+            )
+          }
         }
       } else {
         if (medication.photoResId != null) {
-          item {
+          item(key = "medicine_detail_family_photo_${medication.slug}") {
             val provenance =
               remember(medication.slug) {
                 ProductDisambiguation.resolveAssetProvenance(

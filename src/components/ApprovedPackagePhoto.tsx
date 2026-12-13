@@ -50,9 +50,9 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
   const titleRef = useRef<HTMLHeadingElement>(null);
   const dialogId = 'mano-packshot-' + useId();
   const label = representative ? 'تصویر نماینده برای بازبینی: '+representative.name : (approvedPath ? 'تصویر بسته‌بندی ' : 'تصویر پیشنهادی برای بازبینی ') + name;
-  const frame = "flex h-[80px] w-[80px] shrink-0 items-center justify-center rounded-[12px] border border-[var(--mano-border)] bg-white";
+  const frame = "mano-packshot-stage mano-tactile flex h-[84px] w-[84px] shrink-0 items-center justify-center p-1.5";
   return path && path !== failedUrl ? (
-    <div className="w-[80px] shrink-0">
+    <div className="w-[84px] shrink-0">
       <button type="button" className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"} aria-label={'بزرگ‌نمایی ' + label} data-testid={'intake-photo-' + productId} onClick={() => { setZoomed(false); setOpened(true); }}>
         <img src={path} alt="" loading="lazy" decoding="async" className="h-full w-full rounded-[11px] object-contain" onError={() => setFailedUrl(path)} />
       </button>

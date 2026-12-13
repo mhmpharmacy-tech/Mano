@@ -32,8 +32,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.LocalDining
 import androidx.compose.material.icons.rounded.LocalDrink
 import androidx.compose.material.icons.rounded.MonitorWeight
 import androidx.compose.material.icons.rounded.PersonOutline
@@ -54,6 +56,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,6 +80,8 @@ import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.NutritionPromptBuilder
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.FlowchartStepSpec
+import com.example.ui.components.FoodSupplementsHubSection
+import com.example.ui.components.InfantFormulaHubAndComparatorSection
 import com.example.ui.components.ManoBannerFrame
 import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
@@ -234,8 +239,10 @@ fun NutritionAdvisorScreen(
   onOpenMyChildProfile: () -> Unit,
   onOpen3DWeighingGuide: () -> Unit,
   onFeedback: (String) -> Unit,
+  onAskPharmacist: (String) -> Unit = {},
 ) {
   val context = LocalContext.current
+  var activeSectionId by rememberSaveable { mutableStateOf("planner") }
 
   var ageBand by remember(childProfile, selectedAgeBand) {
     mutableStateOf(childProfile?.ageBand ?: selectedAgeBand ?: AgeBand.INFANT_3_12M)
@@ -275,6 +282,20 @@ fun NutritionAdvisorScreen(
     NutritionPromptBuilder.isLikelyUnderSixMonths(ageBand, ageDetailFa)
   }
   val isUnderTwelveMonths = ageBand == AgeBand.NEWBORN || ageBand == AgeBand.INFANT_3_12M
+  val resolvedChildAgeMonths: Int? =
+    remember(childProfile, ageBand, ageDetailFa) {
+      childProfile?.ageMonthsExact
+        ?: Regex("""(\d+)""").find(ageDetailFa)?.groupValues?.getOrNull(1)?.toIntOrNull()?.let { num ->
+          if (ageDetailFa.contains("سال")) num * 12 else num
+        }
+        ?: when (ageBand) {
+          AgeBand.NEWBORN -> 1
+          AgeBand.INFANT_3_12M -> 8
+          AgeBand.TODDLER_1_3Y -> 18
+          AgeBand.PRESCHOOL_3_6Y -> 48
+          AgeBand.SCHOOL_6_PLUS -> 84
+        }
+    }
 
   val triggerGeneration: () -> Unit = {
     onSaveHeightCm(heightCmText)
@@ -325,6 +346,65 @@ fun NutritionAdvisorScreen(
         )
       }
 
+      item {
+        val colors = ManoTheme.colors
+        Row(
+          modifier = Modifier.fillMaxWidth().testTag("nutrition_section_tabs"),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          listOf(
+            Triple("planner", "برنامه تغذیه", Icons.Rounded.Restaurant),
+            Triple("formula", "شیرخشک و مقایسه", Icons.Rounded.ChildCare),
+            Triple("food_cereal", "سرلاک و گین‌آپ", Icons.Rounded.LocalDining),
+          ).forEach { (id, label, icon) ->
+            val selected = activeSectionId == id
+            Surface(
+              onClick = { activeSectionId = id },
+              color = if (selected) colors.gold.container else colors.card,
+              shape = RoundedCornerShape(14.dp),
+              border = BorderStroke(if (selected) 1.4.dp else 1.dp, if (selected) colors.gold.accent else manoBorderColor()),
+              modifier = Modifier.weight(1f).minimumInteractiveComponentSize().testTag("nutrition_tab_$id"),
+            ) {
+              Row(
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+              ) {
+                Icon(
+                  imageVector = icon,
+                  contentDescription = null,
+                  tint = if (selected) colors.gold.accentInk else colors.muted,
+                  modifier = Modifier.size(16.dp),
+                )
+                Text(
+                  text = label,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                  color = if (selected) colors.gold.accentInk else colors.muted,
+                  maxLines = 1,
+                )
+              }
+            }
+          }
+        }
+      }
+
+      if (activeSectionId == "formula") {
+        item {
+          InfantFormulaHubAndComparatorSection(
+            childAgeMonths = resolvedChildAgeMonths,
+            childAliasFa = childProfile?.aliasFa.orEmpty(),
+            onAskPharmacist = onAskPharmacist,
+          )
+        }
+      } else if (activeSectionId == "food_cereal") {
+        item {
+          FoodSupplementsHubSection(
+            childAgeMonths = resolvedChildAgeMonths,
+            onAskPharmacist = onAskPharmacist,
+          )
+        }
+      } else {
       item {
         ManoFlowchartStepperBar(
           steps = nutritionFlowSteps,
@@ -664,6 +744,7 @@ fun NutritionAdvisorScreen(
             }
           }
         }
+      }
       }
     }
   }

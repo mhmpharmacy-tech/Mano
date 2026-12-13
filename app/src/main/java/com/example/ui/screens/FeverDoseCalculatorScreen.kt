@@ -43,6 +43,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -65,6 +68,7 @@ import com.example.ui.components.ManoInput
 import com.example.ui.components.SectionCard
 import com.example.ui.components.SeverityAlert
 import com.example.ui.components.VisualSyringeCanvas
+import com.example.ui.components.manoSmoothEntrance
 import com.example.ui.theme.DarkPrimary
 import com.example.ui.theme.DeepTeal
 import com.example.ui.theme.ManoTheme
@@ -125,6 +129,7 @@ fun FeverDoseCalculatorScreen(
 
   var labelConfirmed by remember(childProfile, childBirthDateEpochMs, selectedFormulation, ageMonthsText, weightKgText) { mutableStateOf(false) }
   val tealAccent = manoSemanticAccent(DeepTeal, DarkPrimary)
+  val haptic = LocalHapticFeedback.current
 
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     LazyColumn(
@@ -180,7 +185,10 @@ fun FeverDoseCalculatorScreen(
             items(LiquidFormulationId.entries, key = { it.id }) { form ->
               FilterChip(
                 selected = selectedFormulation == form,
-                onClick = { selectedFormulation = form },
+                onClick = {
+                  haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                  selectedFormulation = form
+                },
                 label = { Text(form.shortTagFa) },
                 modifier = Modifier.minimumInteractiveComponentSize().testTag("dose_form_${form.id}"),
               )
@@ -254,7 +262,10 @@ fun FeverDoseCalculatorScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
               Checkbox(
                 checked = labelConfirmed,
-                onCheckedChange = { labelConfirmed = it },
+                onCheckedChange = {
+                  haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                  labelConfirmed = it
+                },
                 modifier = Modifier.testTag("dose_calc_confirm_label"),
               )
               Text("سن، وزن اندازه‌گیری‌شده و غلظت واقعی روی بطری را تطبیق داده‌ام.", style = MaterialTheme.typography.bodySmall)
@@ -267,11 +278,14 @@ fun FeverDoseCalculatorScreen(
         item {
           val colors = ManoTheme.colors
           Surface(
-            color = colors.card,
+            color = colors.glassStrong,
             shape = ManoComponentDefaults.CardShape,
-            border = BorderStroke(1.dp, colors.sage.border),
-            shadowElevation = if (colors.isDark) 0.dp else 4.dp,
-            modifier = Modifier.fillMaxWidth().testTag("dose_calc_syringe_preview_card"),
+            border = BorderStroke(
+              1.dp,
+              Brush.verticalGradient(listOf(colors.glassRim, colors.sage.border)),
+            ),
+            shadowElevation = if (colors.isDark) 4.dp else 6.dp,
+            modifier = Modifier.fillMaxWidth().manoSmoothEntrance(staggerIndex = 0, distanceDp = 12.dp).testTag("dose_calc_syringe_preview_card"),
           ) {
             Column(
               modifier = Modifier.fillMaxWidth().padding(16.dp),

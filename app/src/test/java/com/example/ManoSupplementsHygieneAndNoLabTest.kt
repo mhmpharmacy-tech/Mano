@@ -179,27 +179,45 @@ class ManoSupplementsHygieneAndNoLabTest {
     composeTestRule.onNodeWithTag("home_hero_card").assertIsDisplayed()
     composeTestRule.onNodeWithTag("home_menu_fever").assertIsDisplayed()
 
-    // Exact 5-tab mockup bottom navigation bar: خانه، علائم، تب‌بر، رشد، همه
+    // Exact 5-tab mockup bottom navigation bar: خانه، علائم، تب‌بر، پروفایل، همه
     composeTestRule.onNodeWithTag("nav_home").assertIsDisplayed()
     composeTestRule.onNodeWithTag("nav_symptoms").assertIsDisplayed()
     composeTestRule.onNodeWithTag("nav_fever").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("nav_growth").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("nav_profile").assertIsDisplayed()
     composeTestRule.onNodeWithTag("nav_all").assertIsDisplayed()
 
-    // Care Home displays Ask Pharmacist card & Supplements card
+    // All 3 toolbox category bars start closed by default — home stays clean & uncluttered
     composeTestRule.onNodeWithTag("home_list")
-      .performScrollToNode(hasTestTag("home_ask_pharmacist"))
-    composeTestRule.onNodeWithTag("home_ask_pharmacist").assertIsDisplayed()
+      .performScrollToNode(hasTestTag("home_apothecary_toolbox"))
+    composeTestRule.onNodeWithTag("home_apothecary_toolbox").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_ask_pharmacist").assertDoesNotExist()
+    composeTestRule.onNodeWithTag("supplements_home_card").assertDoesNotExist()
 
+    // Tap Core Tools bar -> opens dedicated slide-up sheet containing Ask Pharmacist
     composeTestRule.onNodeWithTag("home_list")
-      .performScrollToNode(hasTestTag("supplements_home_card"))
+      .performScrollToNode(hasTestTag("home_drawer_core_toggle"))
+    composeTestRule.onNodeWithTag("home_drawer_core_toggle").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_toolbox_sheet_core").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("home_ask_pharmacist").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("toolbox_sheet_close_btn").performSemanticsAction(SemanticsActions.OnClick)
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_toolbox_sheet_core").assertDoesNotExist()
+
+    // Tap Supplements bar -> opens dedicated slide-up sheet with 3D-illustrated supplements card
+    composeTestRule.onNodeWithTag("home_list")
+      .performScrollToNode(hasTestTag("home_drawer_supplements_toggle"))
+    composeTestRule.onNodeWithTag("home_drawer_supplements_toggle").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("home_toolbox_sheet_supplements").assertIsDisplayed()
     composeTestRule.onNodeWithTag("supplements_home_card").assertIsDisplayed()
     composeTestRule.onNodeWithTag("supplements_hygiene_recommended_card").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("recommended_product_rec_zinc_multi").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("recommended_product_rec_omega3").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("home_list")
-      .performScrollToNode(hasTestTag("recommended_card_ask_pharmacist_btn"))
-    composeTestRule.onNodeWithTag("recommended_card_ask_pharmacist_btn").performClick()
+    composeTestRule.onNodeWithTag("recommended_product_rec_zinc_multi").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_product_rec_omega3").performScrollTo().assertIsDisplayed()
+    composeTestRule.onNodeWithTag("recommended_card_ask_pharmacist_btn")
+      .performScrollTo()
+      .assertHasClickAction()
+      .performSemanticsAction(SemanticsActions.OnClick)
     composeTestRule.waitUntil(5_000L) {
       composeTestRule.onAllNodes(hasTestTag("mano_connect_header_card")).fetchSemanticsNodes().isNotEmpty()
     }
@@ -444,5 +462,45 @@ class ManoSupplementsHygieneAndNoLabTest {
     composeTestRule.onNodeWithTag("guide_card_supp_iron").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("variant_age_badge_var_iron_feroglobin").performScrollTo().assertIsDisplayed()
+  }
+
+  @Test
+  fun supplementsHygieneScreen_popularQuickShowcaseComparesBrandsAndOpensHub() {
+    composeTestRule.setContent {
+      ManoKidsTheme {
+        SupplementsHygieneScreen(
+          onNavigateAskPharmacist = {},
+          onNavigateSkinCare = {},
+          onNavigateNutrition = {},
+        )
+      }
+    }
+
+    // Quick popular supplements showcase appears immediately at the top of the main Supplements screen
+    composeTestRule.onNodeWithTag("popular_supplements_quick_showcase").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("quick_popular_card_supp_vit_ad_d3").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("quick_popular_comparator_panel").assertDoesNotExist()
+
+    // Tap "مقایسه برندها" on Vitamin D3 quick card -> opens inline brand comparator right on screen
+    composeTestRule.onNodeWithTag("quick_compare_btn_supp_vit_ad_d3").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("supplements_hygiene_list")
+      .performScrollToNode(hasTestTag("quick_popular_comparator_panel"))
+    composeTestRule.onNodeWithTag("quick_popular_comparator_panel").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("quick_popular_comparator_card").assertIsDisplayed()
+
+    // Switch comparator directly to Iron via quick category pill, then close comparator cleanly
+    composeTestRule.onNodeWithTag("quick_compare_cat_pill_supp_iron").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("quick_compare_close_btn").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("quick_popular_comparator_panel").assertDoesNotExist()
+
+    // Tap "صفحه دسته" on Vitamin D3 quick card -> opens dedicated scientific category hub
+    composeTestRule.onNodeWithTag("supplements_hygiene_list")
+      .performScrollToNode(hasTestTag("popular_supplements_quick_showcase"))
+    composeTestRule.onNodeWithTag("quick_hub_btn_supp_vit_ad_d3").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("dedicated_category_hub_supp_vit_ad_d3").assertIsDisplayed()
   }
 }

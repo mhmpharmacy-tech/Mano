@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { FEATURES } from './featureCatalog.ts';
 
 test('shared feature and navigation glyphs cover every destination consistently', () => {
@@ -28,7 +28,7 @@ test('shared feature and navigation glyphs cover every destination consistently'
   assert.doesNotMatch(androidHome, /ارسال پرسش غیرفوری دارویی و پیگیری با داروساز تاییدشده|محاسبه دقیق دوز بر اساس وزن/);
   const app = readFileSync(new URL('../../app/src/main/java/com/example/ui/ManoApp.kt', import.meta.url), 'utf8');
   const navKeys = [...app.matchAll(/NavTab\("[^"]+", "([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(navKeys, ['Home', 'Stethoscope', 'Calculator', 'Scale', 'GridView']);
+  assert.deepEqual(navKeys, ['Home', 'Stethoscope', 'Calculator', 'Baby', 'GridView']);
   assert.match(app, /CatalogCategoryIcon\(glyph, Modifier\.size\(24\.dp\)/);
   assert.match(app, /CatalogCategoryIcon\(glyph, Modifier\.size\(22\.dp\)/);
   const web = readFileSync(new URL('../components/AppShell.tsx', import.meta.url), 'utf8');
@@ -108,11 +108,161 @@ test('editorial finish preserves original brand assets and clinical actions', ()
   assert.ok(minimumHeight && Number(minimumHeight[1]) >= 62, 'Preserve at least the previous 62px touch target');
   assert.match(home, /home-cta-symptoms/);
   assert.match(home, /home-cta-fever-dose/);
-  assert.match(home, /home-child-profile-btn/);
+  assert.doesNotMatch(home, /home-child-profile-btn/);
+  assert.doesNotMatch(home, /OrbitCareSidebarCard/);
   assert.match(home, /open-offline-emergency-btn/);
-  assert.equal((home.match(/mano-orbit-transparent\.png/g) || []).length, 3);
+  assert.equal((home.match(/mano-orbit-transparent\.png/g) || []).length, 2);
+  const myChild = readFileSync(new URL('../screens/MyChildScreen.tsx', import.meta.url), 'utf8');
+  assert.match(myChild, /HomeActiveSafetyDigestCard/);
+  assert.match(myChild, /FeverDoseTimelineCard/);
+  assert.match(myChild, /PharmacyClinicSummaryCard/);
   assert.match(css, /\.mano-compact-summary/);
-  for (const name of ['MyChildScreen','GrowthScreen','MedicineDetailScreen','AskPharmacistScreen','CareCardsScreen','SkinScreen','FaqScreen','DevicesScreen']) {
+  for (const name of ['MyChildScreen','GrowthScreen','MedicineDetailScreen','AskPharmacistScreen','PharmacistPortalScreen','CareCardsScreen','SkinScreen','FaqScreen','DevicesScreen']) {
     assert.match(readFileSync(new URL('../screens/' + name + '.tsx', import.meta.url), 'utf8'), /mano-page-intro/);
   }
 });
+
+test('family and pharmacist workspaces stay cleanly separated alongside 3-drawer apothecary toolbox', () => {
+  const androidApp = readFileSync(new URL('../../app/src/main/java/com/example/ui/ManoApp.kt', import.meta.url), 'utf8');
+  const androidHome = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt', import.meta.url), 'utf8');
+  const webShell = readFileSync(new URL('../components/AppShell.tsx', import.meta.url), 'utf8');
+  const webHome = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
+
+  // Android workspace switching & dedicated pharmacist navigation
+  assert.match(androidApp, /enum class ManoWorkspaceRole/);
+  assert.match(androidApp, /topbar_pharmacist_portal_btn/);
+  assert.match(androidApp, /topbar_return_family_btn/);
+  assert.match(androidApp, /nav_ph_desk/);
+  assert.match(androidApp, /nav_ph_exit_family/);
+
+  // Web workspace switching & dedicated pharmacist navigation
+  assert.match(webShell, /header-pharmacist-portal-btn/);
+  assert.match(webShell, /header-return-family-btn/);
+  assert.match(webShell, /mobile-nav-pharmacist/);
+  assert.match(webShell, /mobile-nav-family/);
+
+  // Signature 3-drawer Apothecary Toolbox on both platforms
+  assert.match(androidHome, /home_apothecary_toolbox/);
+  assert.match(androidHome, /home_drawer_core_toggle/);
+  assert.match(androidHome, /home_drawer_supplements_toggle/);
+  assert.match(webHome, /home-apothecary-toolbox/);
+  assert.match(webHome, /home-drawer-core-toggle/);
+  assert.match(webHome, /home-drawer-supplements-toggle/);
+  assert.match(webHome, /toolbox-chip-supplements/);
+});
+
+test('toolbox bars start closed, open dedicated sheets, and render 5 bespoke Soft-3D supplement artworks', () => {
+  const assetFiles = [
+    'img_supp_3d_vit_d3.jpg',
+    'img_supp_3d_iron.jpg',
+    'img_supp_3d_zinc_multi.jpg',
+    'img_supp_3d_probiotic.jpg',
+    'img_supp_3d_omega3.jpg',
+  ];
+  for (const file of assetFiles) {
+    assert.ok(
+      existsSync(new URL(`../../app/src/main/res/drawable/${file}`, import.meta.url)),
+      `Android drawable missing ${file}`
+    );
+    assert.ok(
+      existsSync(new URL(`../../public/assets/images/${file}`, import.meta.url)),
+      `Web public image missing ${file}`
+    );
+  }
+
+  const androidHome = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/ManoCareHomeScreen.kt', import.meta.url), 'utf8');
+  assert.match(androidHome, /mutableStateOf<HomeToolboxSheet\?>\(null\)/);
+  assert.match(androidHome, /ModalBottomSheet\(/);
+  assert.match(androidHome, /SUPPLEMENT_3D_PREVIEW_RES_IDS/);
+  assert.match(androidHome, /toolbox_sheet_close_btn/);
+
+  const androidSuppCard = readFileSync(new URL('../../app/src/main/java/com/example/ui/components/SupplementsHygieneRecommendedCard.kt', import.meta.url), 'utf8');
+  assert.match(androidSuppCard, /R\.drawable\.img_supp_3d_vit_d3/);
+  assert.match(androidSuppCard, /R\.drawable\.img_supp_3d_omega3/);
+
+  const webHome = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
+  assert.match(webHome, /useState<ToolboxSheetKey \| null>\(null\)/);
+  assert.match(webHome, /AccessibleDialog/);
+  assert.match(webHome, /toolbox-sheet-close-btn/);
+  assert.match(webHome, /SUPPLEMENT_3D_ICON_PATHS/);
+
+  const webGlyph = readFileSync(new URL('../components/ManoSupplementGlyph.tsx', import.meta.url), 'utf8');
+  assert.match(webGlyph, /img_supp_3d_vit_d3\.jpg/);
+  assert.match(webGlyph, /img_supp_3d_omega3\.jpg/);
+});
+
+test('all 7 category character mascots, scientific banners, scoped brand comparators, and formula/cerelac hubs exist in both Supplements and Nutrition on Android and Web', () => {
+  const allSevenMascots = [
+    'img_supp_3d_vit_d3.jpg',
+    'img_supp_3d_iron.jpg',
+    'img_supp_3d_zinc_multi.jpg',
+    'img_supp_3d_probiotic.jpg',
+    'img_supp_3d_omega3.jpg',
+    'img_supp_3d_food_cereal.jpg',
+    'img_supp_3d_formula.jpg',
+  ];
+  for (const file of allSevenMascots) {
+    assert.ok(
+      existsSync(new URL(`../../app/src/main/res/drawable/${file}`, import.meta.url)),
+      `Android drawable missing character mascot ${file}`
+    );
+    assert.ok(
+      existsSync(new URL(`../../public/assets/images/${file}`, import.meta.url)),
+      `Web public image missing character mascot ${file}`
+    );
+  }
+
+  // Android Supplements + Nutrition hubs
+  const androidSupp = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/SupplementsHygieneScreen.kt', import.meta.url), 'utf8');
+  const androidNutr = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/NutritionAdvisorScreen.kt', import.meta.url), 'utf8');
+  const androidHub = readFileSync(new URL('../../app/src/main/java/com/example/ui/components/PediatricCategoryHubComponents.kt', import.meta.url), 'utf8');
+  const androidComp = readFileSync(new URL('../../app/src/main/java/com/example/ui/components/IranianBrandComparatorCard.kt', import.meta.url), 'utf8');
+  assert.match(androidHub, /fun CategoryScienceBannerCard\(/);
+  assert.match(androidHub, /fun DedicatedSupplementCategoryHubView\(/);
+  assert.match(androidHub, /fun FoodSupplementsHubSection\(/);
+  assert.match(androidHub, /fun InfantFormulaHubAndComparatorSection\(/);
+  assert.match(androidComp, /lockedCategoryId: String\? = null/);
+  assert.match(androidSupp, /DedicatedSupplementCategoryHubView\(/);
+  assert.match(androidSupp, /FoodSupplementsHubSection\(/);
+  assert.match(androidSupp, /InfantFormulaHubAndComparatorSection\(/);
+  assert.match(androidNutr, /FoodSupplementsHubSection\(/);
+  assert.match(androidNutr, /InfantFormulaHubAndComparatorSection\(/);
+
+  // Web Supplements + Nutrition hubs
+  const webSupp = readFileSync(new URL('../screens/SupplementsHygieneScreen.tsx', import.meta.url), 'utf8');
+  const webNutr = readFileSync(new URL('../screens/NutritionAdvisorScreen.tsx', import.meta.url), 'utf8');
+  const webHub = readFileSync(new URL('../components/CategoryScienceAndHubSections.tsx', import.meta.url), 'utf8');
+  const webComp = readFileSync(new URL('../components/IranianBrandComparator.tsx', import.meta.url), 'utf8');
+  assert.match(webHub, /export const CategoryScienceBanner/);
+  assert.match(webHub, /export const DedicatedSupplementCategoryHub/);
+  assert.match(webHub, /export const FoodSupplementsHubSection/);
+  assert.match(webHub, /export const InfantFormulaHubAndComparatorSection/);
+  assert.match(webComp, /lockedCategoryId\?: string \| null/);
+  assert.match(webSupp, /DedicatedSupplementCategoryHub/);
+  assert.match(webSupp, /FoodSupplementsHubSection/);
+  assert.match(webSupp, /InfantFormulaHubAndComparatorSection/);
+  assert.match(webNutr, /FoodSupplementsHubSection/);
+  assert.match(webNutr, /InfantFormulaHubAndComparatorSection/);
+});
+
+test('main Supplements screen includes quick popular supplements showcase with inline brand comparison on Android and Web', () => {
+  const androidSupp = readFileSync(new URL('../../app/src/main/java/com/example/ui/screens/SupplementsHygieneScreen.kt', import.meta.url), 'utf8');
+  const androidQuick = readFileSync(new URL('../../app/src/main/java/com/example/ui/components/PopularSupplementsQuickShowcase.kt', import.meta.url), 'utf8');
+  assert.match(androidSupp, /PopularSupplementsQuickShowcase\(/);
+  assert.match(androidQuick, /popular_supplements_quick_showcase/);
+  assert.match(androidQuick, /quick_compare_btn_/);
+  assert.match(androidQuick, /quick_popular_comparator_panel/);
+  assert.match(androidQuick, /IranianBrandComparatorCard\(/);
+
+  const webSupp = readFileSync(new URL('../screens/SupplementsHygieneScreen.tsx', import.meta.url), 'utf8');
+  const webQuick = readFileSync(new URL('../components/PopularSupplementsQuickShowcase.tsx', import.meta.url), 'utf8');
+  assert.match(webSupp, /<PopularSupplementsQuickShowcase/);
+  assert.match(webQuick, /popular-supplements-quick-showcase/);
+  assert.match(webQuick, /quick-compare-btn-/);
+  assert.match(webQuick, /quick-popular-comparator-panel/);
+  assert.match(webQuick, /<IranianBrandComparator/);
+});
+
+
+
+

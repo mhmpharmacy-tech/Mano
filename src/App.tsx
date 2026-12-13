@@ -19,6 +19,7 @@ const SupplementsHygieneScreen = React.lazy(() => import('./screens/SupplementsH
 const SkinScreen = React.lazy(() => import('./screens/SkinScreen.tsx').then((module) => ({ default: module.SkinScreen })));
 const DevicesScreen = React.lazy(() => import('./screens/DevicesScreen.tsx').then((module) => ({ default: module.DevicesScreen })));
 const AskPharmacistScreen = React.lazy(() => import('./screens/AskPharmacistScreen.tsx').then((module) => ({ default: module.AskPharmacistScreen })));
+const PharmacistPortalScreen = React.lazy(() => import('./screens/PharmacistPortalScreen.tsx').then((module) => ({ default: module.PharmacistPortalScreen })));
 const CareCardsScreen = React.lazy(() => import('./screens/CareCardsScreen.tsx').then((module) => ({ default: module.CareCardsScreen })));
 const LabsScreen = React.lazy(() => import('./screens/LabsScreen.tsx').then((module) => ({ default: module.LabsScreen })));
 const MyChildScreen = React.lazy(() => import('./screens/MyChildScreen.tsx').then((module) => ({ default: module.MyChildScreen })));
@@ -77,6 +78,8 @@ const RouteView: React.FC = () => {
           initialTopic={route.initialTopic}
         />
       );
+    case 'pharmacist-portal':
+      return <PharmacistPortalScreen />;
     case 'care-cards':
       return <CareCardsScreen />;
     case 'labs':

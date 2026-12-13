@@ -147,6 +147,16 @@ object ManoIdentityPalette {
   val DarkPlum = Color(0xFFB6A4E3)
   val DarkPlumContainer = Color(0xFF231E33)
   val DarkPlumBorder = Color(0xFF423861)
+
+  // Deep Calming Navy-Teal Night Glass & Nocturnal Atmosphere Tokens
+  val DarkNocturneNavyWash = Color(0xFF0E2938)
+  val DarkNocturneTealGlow = Color(0xFF144B52)
+  val DarkNocturneIndigoDepth = Color(0xFF132236)
+  val DarkGlassNavySurface = Color(0xFF11222B)
+  val DarkGlassNavyStrong = Color(0xFF142A35)
+  val DarkGlassMoonlightRim = Color(0xFF84E0D6)
+  val PackshotStageLight = Color(0xFFFFFFFF)
+  val PackshotStageDark = Color(0xFFF3F7F6)
 }
 
 // Core Identity Aliases
@@ -493,6 +503,13 @@ data class ManoSemanticColors(
   val heroGlassBorder: Color,
   val heroBannerTint: Color,
   val streamLoadingTint: Color,
+  val glassSurface: Color,
+  val glassStrong: Color,
+  val glassRim: Color,
+  val nightNavyHalo: Color,
+  val nightTealHalo: Color,
+  val nightIndigoHalo: Color,
+  val packshotStage: Color,
   val cream: ManoColorFamily,
   val sage: ManoColorFamily,
   val olive: ManoColorFamily,
@@ -529,6 +546,13 @@ val LightManoSemanticColors = ManoSemanticColors(
   heroGlassBorder = ManoIdentityPalette.HeroGlassBorder,
   heroBannerTint = ManoIdentityPalette.MutedSageWash,
   streamLoadingTint = ManoIdentityPalette.SoftLavender,
+  glassSurface = ManoIdentityPalette.Surface.copy(alpha = 0.88f),
+  glassStrong = ManoIdentityPalette.Surface.copy(alpha = 0.94f),
+  glassRim = ManoIdentityPalette.Surface.copy(alpha = 0.92f),
+  nightNavyHalo = ManoIdentityPalette.MutedSageWash.copy(alpha = 0.85f),
+  nightTealHalo = ManoIdentityPalette.OrbitCyan.copy(alpha = 0.24f),
+  nightIndigoHalo = ManoIdentityPalette.IntelligentCyan.copy(alpha = 0.34f),
+  packshotStage = ManoIdentityPalette.PackshotStageLight,
   cream = ManoColorFamily(ManoIdentityPalette.PrimaryMedicalGreen, ManoIdentityPalette.DeepForestText, ManoIdentityPalette.Background, ManoIdentityPalette.WarmSand),
   sage = ManoColorFamily(ManoIdentityPalette.PrimaryMedicalGreen, ManoIdentityPalette.PrimaryMedicalGreen, ManoIdentityPalette.SoftSage, ManoIdentityPalette.EmeraldBorder),
   olive = ManoColorFamily(ManoIdentityPalette.Success, ManoIdentityPalette.Success, ManoIdentityPalette.SuccessSurface, ManoIdentityPalette.SuccessBorder),
@@ -565,6 +589,13 @@ val DarkManoSemanticColors = ManoSemanticColors(
   heroGlassBorder = ManoIdentityPalette.HeroGlassBorder,
   heroBannerTint = ManoIdentityPalette.DarkPrimary.copy(alpha = 0.14f),
   streamLoadingTint = ManoIdentityPalette.DarkPlum.copy(alpha = 0.14f),
+  glassSurface = ManoIdentityPalette.DarkGlassNavySurface.copy(alpha = 0.86f),
+  glassStrong = ManoIdentityPalette.DarkGlassNavyStrong.copy(alpha = 0.94f),
+  glassRim = ManoIdentityPalette.DarkGlassMoonlightRim.copy(alpha = 0.24f),
+  nightNavyHalo = ManoIdentityPalette.DarkNocturneNavyWash.copy(alpha = 0.82f),
+  nightTealHalo = ManoIdentityPalette.DarkNocturneTealGlow.copy(alpha = 0.42f),
+  nightIndigoHalo = ManoIdentityPalette.DarkNocturneIndigoDepth.copy(alpha = 0.58f),
+  packshotStage = ManoIdentityPalette.PackshotStageDark,
   cream = ManoColorFamily(ManoIdentityPalette.DarkPrimary, ManoIdentityPalette.DarkTextPrimary, ManoIdentityPalette.DarkSurface, ManoIdentityPalette.DarkBorder),
   sage = ManoColorFamily(ManoIdentityPalette.DarkPrimary, ManoIdentityPalette.DarkPrimary, ManoIdentityPalette.DarkTealContainer, ManoIdentityPalette.DarkTealBorder),
   olive = ManoColorFamily(ManoIdentityPalette.DarkSage, ManoIdentityPalette.DarkSage, ManoIdentityPalette.DarkOliveContainer, ManoIdentityPalette.DarkOliveBorder),

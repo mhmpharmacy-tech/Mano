@@ -44,6 +44,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChildCare
 import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.DeviceThermostat
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.EventNote
@@ -102,6 +103,7 @@ import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.ConsultationCategory
 import com.example.domain.model.ConsultationStatus
 import com.example.domain.model.MascotPose
+import com.example.domain.model.PreviousCare
 import com.example.domain.model.ProfileSyncDiagnostic
 import com.example.domain.model.ProfileSyncErrorKind
 import com.example.domain.model.ProfileSyncStatus
@@ -115,6 +117,7 @@ import com.example.domain.util.AssetLinksCheckSeverity
 import com.example.domain.util.AssetLinksDomainReport
 import com.example.domain.util.AssetLinksVerifier
 import com.example.domain.util.FeverDoseTimelineEngine
+import com.example.domain.util.FeverDoseTimelineSnapshot
 import com.example.domain.util.G6pdHouseholdAuditEngine
 import com.example.domain.util.ManoBackupSummary
 import com.example.domain.util.ManoDomainLinks
@@ -134,6 +137,7 @@ import com.example.ui.components.HomeMedicineCabinetEngine
 import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
 import com.example.ui.components.ManoCarePageIntro
+import com.example.ui.components.PharmacyClinicSummaryCard
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.ConsentBox
 import com.example.ui.components.LtrText
@@ -871,6 +875,12 @@ fun MyChildScreen(
   g6pdShieldEnabled: Boolean? = null,
   treatmentPlanMedNamesFa: List<String> = emptyList(),
   onToggleG6pdShield: ((Boolean) -> Unit)? = null,
+  timelineSnapshot: FeverDoseTimelineSnapshot =
+    FeverDoseTimelineEngine.buildSnapshot(emptyList(), emptyList(), emptyList(), emptyList()),
+  previousCare: PreviousCare? = null,
+  onContinueCare: (PreviousCare) -> Unit = {},
+  onOpenFeverTimeline: () -> Unit = onOpenMedicines,
+  vaccineBadgeLabelFa: String = "",
 ) {
   if (BuildConfig.CARE_REVIEW_BUILD) {
     PrivateCareReviewScreen(PrivateCareDestination.PROFILE)
@@ -1330,7 +1340,7 @@ fun MyChildScreen(
               )
             }
             Surface(
-              onClick = { backupScope.launch { listState.animateScrollToItem(7) } },
+              onClick = { backupScope.launch { listState.animateScrollToItem(8) } },
               color = ManoTheme.colors.sage.container,
               shape = RoundedCornerShape(50),
               shadowElevation = 0.dp,
@@ -1464,7 +1474,7 @@ fun MyChildScreen(
           ) {
             ChildQuickHubTile(
               titleFa = "واکسن‌ها",
-              subtitleFa = "تقویم واکسیناسیون",
+              subtitleFa = vaccineBadgeLabelFa.ifBlank { "تقویم واکسیناسیون" },
               icon = Icons.Rounded.Vaccines,
               family = ManoTheme.colors.sky,
               onClick = onOpenVaccinesSchedule,
@@ -1923,6 +1933,87 @@ fun MyChildScreen(
               }
             }
           }
+        }
+      }
+
+      // Relocated Personal Care Continuity, 24h Fever Timeline & Pharmacy/Clinic Visit Report
+      item(key = "child_care_reports_hub") {
+        Column(
+          modifier = Modifier.fillMaxWidth().testTag("child_care_reports_hub"),
+          verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+          if (previousCare != null) {
+            Surface(
+              onClick = { onContinueCare(previousCare) },
+              shape = RoundedCornerShape(18.dp),
+              color = ManoTheme.colors.sage.container.copy(alpha = if (isDark) 0.55f else 0.78f),
+              border = BorderStroke(0.75.dp, ManoTheme.colors.sage.border.copy(alpha = 0.65f)),
+              modifier =
+                Modifier
+                  .fillMaxWidth()
+                  .minimumInteractiveComponentSize()
+                  .testTag("profile_continue_care"),
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+              ) {
+                Box(
+                  modifier =
+                    Modifier
+                      .size(ManoIconScale.MedallionMd)
+                      .clip(CircleShape)
+                      .background(ManoTheme.colors.card),
+                  contentAlignment = Alignment.Center,
+                ) {
+                  Icon(
+                    imageVector = Icons.Rounded.DeviceThermostat,
+                    contentDescription = null,
+                    tint = ManoTheme.colors.sage.accent,
+                    modifier = Modifier.size(ManoIconScale.Md),
+                  )
+                }
+                Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                  Text(
+                    text = "ادامه مراقبت قبلی",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = ManoTheme.colors.ink,
+                  )
+                  Text(
+                    text = when (previousCare) {
+                      is PreviousCare.Temperature ->
+                        "آخرین دما: ${measurementNumberFa(previousCare.celsius)} درجه — بازگشت به خط زمانی"
+                      is PreviousCare.Growth ->
+                        "آخرین پایش رشد: ${previousCare.measurement.summaryFa()}"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = ManoTheme.colors.muted,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                  )
+                }
+                Icon(
+                  imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+                  contentDescription = null,
+                  tint = ManoTheme.colors.sage.accent,
+                  modifier = Modifier.size(ManoIconScale.Xs),
+                )
+              }
+            }
+          }
+
+          FeverTimelineOverviewCard(
+            snapshot = timelineSnapshot,
+            onOpenTimeline = onOpenFeverTimeline,
+            cardTestTag = "profile_fever_timeline_card",
+          )
+
+          PharmacyClinicSummaryCard(
+            childProfile = profile,
+            timelineSnapshot = timelineSnapshot,
+          )
         }
       }
 

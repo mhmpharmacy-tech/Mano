@@ -1,7 +1,11 @@
 package com.example.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,9 +19,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -33,6 +42,7 @@ import com.example.ui.theme.DarkPrimary
 import com.example.ui.theme.DarkSage
 import com.example.ui.theme.DarkSky
 import com.example.ui.theme.DeepTeal
+import com.example.ui.theme.ManoMotion
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.SageCare
 import com.example.ui.theme.SkyCare
@@ -163,6 +173,7 @@ fun ManoDashboardHealthSummaryCard(
         accentColor = sageAccent,
         onClick = onOpenVaccines,
         testTag = "summary_tile_vaccines",
+        staggerIndex = 0,
         modifier = Modifier.weight(1f),
       )
       SummaryMetricTile(
@@ -174,6 +185,7 @@ fun ManoDashboardHealthSummaryCard(
         accentColor = skyAccent,
         onClick = onOpenGrowth,
         testTag = "summary_tile_growth",
+        staggerIndex = 1,
         modifier = Modifier.weight(1f),
       )
     }
@@ -190,6 +202,7 @@ fun ManoDashboardHealthSummaryCard(
         accentColor = tealAccent,
         onClick = onOpenMedicationSafety,
         testTag = "summary_tile_med_safety",
+        staggerIndex = 2,
         modifier = Modifier.weight(1f),
       )
       SummaryMetricTile(
@@ -201,6 +214,7 @@ fun ManoDashboardHealthSummaryCard(
         accentColor = tempAccent,
         onClick = onOpenFeverTimeline,
         testTag = "summary_tile_fever",
+        staggerIndex = 3,
         modifier = Modifier.weight(1f),
       )
     }
@@ -216,9 +230,25 @@ private fun SummaryMetricTile(
   accentColor: androidx.compose.ui.graphics.Color,
   onClick: () -> Unit,
   testTag: String,
+  staggerIndex: Int = 0,
   modifier: Modifier = Modifier,
 ) {
   val isDark = ManoTheme.colors.isDark
+  val haptic = LocalHapticFeedback.current
+  val interactionSource = remember { MutableInteractionSource() }
+  val pressed by interactionSource.collectIsPressedAsState()
+  val pressScale by
+    animateFloatAsState(
+      targetValue = if (pressed) 0.964f else 1f,
+      animationSpec = ManoMotion.TactilePressSpring,
+      label = "summaryTileScale_$testTag",
+    )
+  val animatedProgress by
+    animateFloatAsState(
+      targetValue = progress.coerceIn(0f, 1f),
+      animationSpec = tween(durationMillis = 680, easing = ManoMotion.EmphasizedDecelerate),
+      label = "summaryTileProgress_$testTag",
+    )
   val shape = RoundedCornerShape(18.dp)
   Surface(
     color = manoCardSurface().copy(alpha = if (isDark) 0.86f else 0.88f),
@@ -227,8 +257,20 @@ private fun SummaryMetricTile(
     shadowElevation = if (isDark) 1.dp else 2.dp,
     modifier =
       modifier
+        .manoSmoothEntrance(staggerIndex = staggerIndex)
+        .graphicsLayer {
+          scaleX = pressScale
+          scaleY = pressScale
+        }
         .clip(shape)
-        .clickable(onClick = onClick)
+        .clickable(
+          interactionSource = interactionSource,
+          indication = null,
+          onClick = {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onClick()
+          },
+        )
         .minimumInteractiveComponentSize()
         .testTag(testTag),
   ) {
@@ -252,7 +294,7 @@ private fun SummaryMetricTile(
         overflow = TextOverflow.Ellipsis,
       )
       LinearProgressIndicator(
-        progress = { progress },
+        progress = { animatedProgress },
         color = accentColor,
         trackColor = accentColor.copy(alpha = 0.16f),
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(50)),
