@@ -14854,15 +14854,14 @@
       "group": "special_formula",
       "sourceCategory": "special_formula",
       "company": "نستله سوئیس",
-      "pack": "400 g",
+      "pack": null,
       "ingredients": [],
       "sources": [
-        "https://www.nestle.ir/fa/brands/nan-ha2",
-        "https://www.daroosazi.com/drug-brands/nan-ha2-nestle-milk-powder/"
+        "https://www.nestle.ir/fa/brands/nan-ha2"
       ],
-      "sourceStatus": "manufacturer_reference",
+      "sourceStatus": "market_reference",
       "photoReference": null,
-      "note": "مرجع رسمی نستله ایران: وزن ۴۰۰ گرم، تولیدکننده نستله سوئیس؛ هویت بسته برای نمایش تصویر مرجع تطبیق داده شد. تطبیق TTAC و تأیید بالینی/برچسب و وضعیت موجودی انجام نشده است.",
+      "note": null,
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
