@@ -278,7 +278,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           )}
 
           {/* Compact End Actions: Role Switcher + Search + Day/Night + Hub */}
-          <div className="flex min-w-0 max-w-full items-center gap-1.5">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center justify-start gap-[6px]">
             {isPharmacistWorkspace ? (
               <button
                 type="button"
@@ -325,7 +325,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 aria-haspopup="dialog"
                 aria-expanded={Boolean(hubVisible)}
                 aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-                className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
+                className="inline-flex min-h-[44px] min-w-[44px] max-w-full shrink-0 items-center gap-[6px] rounded-full bg-[var(--mano-primary)] px-[12px] text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
               >
                 <ManoFeatureGlyph iconKey="GridView" className="h-[17px] w-[17px] shrink-0" />
                 <span>ابزارها</span>
@@ -452,7 +452,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               { label: 'میز کار', route: { name: 'pharmacist-portal' } as AppRoute, active: isNavActive('pharmacist-portal'), iconKey: 'NotebookPen' as const, family: HARMONIC_FAMILIES.iris },
               { label: 'کارت مراقبت', route: { name: 'care-cards' } as AppRoute, active: isNavActive('care-cards'), iconKey: 'FileText' as const, family: HARMONIC_FAMILIES.iris },
               { label: 'مرجع دارو', route: { name: 'medicines' } as AppRoute, active: isNavActive('medicines') || isNavActive('medicine-detail'), iconKey: 'Pill' as const, family: HARMONIC_FAMILIES.emerald },
-              { label: 'اسکنر', route: { name: 'syrup-scanner' } as AppRoute, active: isNavActive('syrup-scanner'), iconKey: 'ScanLine' as const, family: HARMONIC_FAMILIES.sky },
+              { label: 'اسکنر', route: { name: 'syrup-scanner' } as AppRoute, active: isNavActive('syrup-scanner'), iconKey: 'ScanLine' as const, family: HARMONIC_FAMILIES.lagoon },
             ].map((tab) => (
               <button
                 key={tab.label}
