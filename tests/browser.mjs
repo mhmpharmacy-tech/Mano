@@ -190,7 +190,9 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await treatmentTrigger.evaluate(element => element === document.activeElement), true);
 
   await openRoute(page, "supplements-hygiene", "supplements-hygiene-screen");
-  const guideTrigger = page.locator('[data-testid^="supplement-guide-"]').first();
+  // Supplement guides now use dedicated pages; hygiene guides still exercise the modal contract.
+  await page.getByTestId("tab-hygiene").click();
+  const guideTrigger = page.locator('[data-testid^="supplement-guide-"][aria-haspopup="dialog"]').first();
   await guideTrigger.click();
   const guide = page.locator("#mano-supplement-guide-dialog");
   await guide.waitFor();
@@ -217,6 +219,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await checklist.getByRole("checkbox").first().isChecked(), true, "An explicitly checked routine must survive reopening its dialog");
   await page.keyboard.press("Escape");
 
+  await page.getByTestId("tab-supplements").click();
   await openChildDisclosure(page, "مرور سریع مکمل‌ها و محصولات بهداشتی داروخانه‌ای ایران (۱۰ دسته)");
   const productTrigger = page.locator('[data-testid^="supplement-product-"]').first();
   await productTrigger.click();
