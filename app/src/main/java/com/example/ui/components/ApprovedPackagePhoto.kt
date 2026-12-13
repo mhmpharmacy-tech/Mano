@@ -111,8 +111,8 @@ internal fun ApprovedPackagePhoto(category: String, productId: String, name: Str
   val bitmap = photo?.first
   // A missing public package image must not suggest a different package.
   if (bitmap == null && !BuildConfig.CARE_REVIEW_BUILD) {
-    Surface(color = Color.White, shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, manoBorderColor()), modifier = Modifier.width(92.dp)) {
-      Text("تصویر دقیق بسته در دسترس نیست؛ مشخصات نوشتاری را بررسی کنید", color = Color(0xFF25332E), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(8.dp))
+    Surface(color = manoCardSurface(), shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, manoBorderColor()), modifier = Modifier.width(92.dp)) {
+      Text("تصویر دقیق بسته در دسترس نیست؛ مشخصات نوشتاری را بررسی کنید", color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(8.dp))
     }
     return
   }
