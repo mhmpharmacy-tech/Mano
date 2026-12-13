@@ -27,7 +27,8 @@ import { MultiMedicineDraft } from '../components/MultiMedicineDraft.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
-type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string; photo?:{key:string;sha256:string} };
+type CardMedicine = { medicine: string; strength: string; instructions: string; followUp: string; photo?:{key:string;sha256:string} };
+type Card = CardMedicine & { issuedAt: string; items?: CardMedicine[] };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
@@ -89,6 +90,20 @@ const section = 'mano-sheet-section space-y-3';
 const inputStyle = 'mano-input mt-1';
 const labels = { alias: 'لقب کودک', ageMonths: 'سن هنگام ثبت (ماه)', question: 'پرسش غیرفوری', medicine: 'نام دارو', strength: 'غلظت یا قدرت', instructions: 'دستور مصرف', followUp: 'برنامه پیگیری', text: 'متن پیام', reason: 'علت ابطال و اقدام بعدی', panelLabel: 'عنوان آزمایش یا پنل', measuredDate: 'تاریخ انجام آزمایش', summaryText: 'خلاصه مقادیر و مشاهده والد', noteText: 'یادداشت پیگیری در منزل' };
 const cardFields = ['medicine', 'strength', 'instructions', 'followUp'] as const;
+function CareCardMedicineList({card}:{card:Card}){
+  const validItems=Array.isArray(card.items)&&card.items.length>=2&&card.items.length<=8&&
+    card.items.every(item=>item&&cardFields.every(k=>typeof item[k]==='string'&&item[k].trim().length>0));
+  const items=validItems?card.items!:[card];
+  return <div className="space-y-3" data-testid={validItems?'multi-medicine-card':'single-medicine-card'}>
+    {validItems&&<p className="font-bold">این کارت شامل {items.length.toLocaleString('fa-IR')} دارو است. دستور هر دارو را جداگانه بررسی کنید.</p>}
+    {items.map((item,index)=><section key={index} className={validItems?'rounded-xl border border-[var(--mano-hairline)] p-3 space-y-3':'space-y-3'}>
+      {validItems&&<h5 className="font-bold">داروی {(index+1).toLocaleString('fa-IR')}</h5>}
+      <CareCardPackagePhoto photo={item.photo} medicine={item.medicine} strength={item.strength}/>
+      <dl className="space-y-2">{cardFields.map(k=><div key={k}><dt className="font-bold">{labels[k]}</dt><dd className="whitespace-pre-line break-words leading-7">{item[k]}</dd></div>)}</dl>
+    </section>)}
+  </div>;
+}
+
 const labPanelLabels: Record<LabRecord['panelId'], string> = { cbc: 'CBC / خون‌شناسی', crp: 'CRP / التهاب', urine: 'آزمایش و کشت ادرار', electrolytes: 'الکترولیت‌ها', bilirubin: 'بیلی‌روبین نوزاد', thyroid: 'تیروئید (TSH/T4)', other: 'سایر آزمایش‌ها' };
 const labUrgencyLabels: Record<LabRecord['urgency'], string> = { routine: 'مرور عادی در ویزیت بعدی', physician_review: 'نیازمند بررسی پزشک', urgent_115: 'علائم هشدار / اورژانس ۱۱۵' };
 const trendLabels: Record<FollowupRecord['symptomTrend'], string> = { improving: 'رو به بهبود', unchanged: 'بدون تغییر', worsening: 'بدتر شدن علائم' };
@@ -639,7 +654,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p>برای بررسی دستور مصرف با داروساز یا پزشک تماس بگیرید. صرفاً به دلیل لغو دسترسی، درمان را خودسرانه تغییر ندهید یا قطع نکنید.</p>
             </div> : c.card ? <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
-              <div className="overflow-hidden rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/30 p-4 space-y-4" dir="rtl" data-testid="branded-care-card"><header className="flex items-center gap-3 border-b border-[var(--mano-hairline)] pb-3"><img src="/assets/images/mano-orbit-transparent.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 object-contain" referrerPolicy="no-referrer" /><div className="min-w-0"><p className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">مانو کید</p><h4 className="font-bold">راهنمای اختصاصی مصرف دارو</h4><p className="break-words text-xs text-[var(--mano-muted)]">{c.pharmacy}</p></div></header><CareCardPackagePhoto photo={c.card.photo} medicine={c.card.medicine} strength={c.card.strength}/><dl className="space-y-2">{cardFields.map(k => <div key={k}><dt className="font-bold">{labels[k]}</dt><dd className="whitespace-pre-line break-words leading-7">{c.card![k]}</dd></div>)}</dl><footer className="border-t border-[var(--mano-hairline)] pt-3 text-sm leading-7"><p className="font-bold">با آرزوی سلامتی و بهبودی کودک شما</p><p>اگر درباره مصرف دارو پرسشی دارید، با داروساز خود در ارتباط باشید.</p><p className="text-xs text-[var(--mano-muted)]">مانو کید — همراه خانواده، دستیار داروساز</p></footer></div>
+              <div className="overflow-hidden rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/30 p-4 space-y-4" dir="rtl" data-testid="branded-care-card"><header className="flex items-center gap-3 border-b border-[var(--mano-hairline)] pb-3"><img src="/assets/images/mano-orbit-transparent.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 object-contain" referrerPolicy="no-referrer" /><div className="min-w-0"><p className="font-display-fa text-sm font-extrabold text-[var(--mano-primary)]">مانو کید</p><h4 className="font-bold">راهنمای اختصاصی مصرف دارو</h4><p className="break-words text-xs text-[var(--mano-muted)]">{c.pharmacy}</p></div></header><CareCardMedicineList card={c.card}/><footer className="border-t border-[var(--mano-hairline)] pt-3 text-sm leading-7"><p className="font-bold">با آرزوی سلامتی و بهبودی کودک شما</p><p>اگر درباره مصرف دارو پرسشی دارید، با داروساز خود در ارتباط باشید.</p><p className="text-xs text-[var(--mano-muted)]">مانو کید — همراه خانواده، دستیار داروساز</p></footer></div>
             </> : !family && surface === 'desk' && !c.withdrawn ?
               <form className="space-y-2" data-testid="private-care-issue-form" onChange={e=>{
                 const target=e.target;
