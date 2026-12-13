@@ -1151,7 +1151,15 @@ try {
   assert.ok(await followUpSafety.isVisible());
   assert.match(await followUpSafety.textContent(), /علائم خطر فوراً/);
   assert.doesNotMatch(await followUpSafety.textContent(), /۴۸ ساعت/);
-  const brokenHomeImages = await page.locator("img").evaluateAll(images => images.filter(image => !image.complete || image.naturalWidth === 0).map(image => image.getAttribute("src")));
+  const brokenHomeImages = await page.locator("img").evaluateAll(async images => {
+    const results = await Promise.all(images.map(async image => {
+      const source = image.getAttribute("src");
+      image.loading = "eager";
+      try { await image.decode(); return image.naturalWidth > 0 ? null : source; }
+      catch { return source; }
+    }));
+    return results.filter(Boolean);
+  });
   assert.deepEqual(brokenHomeImages, [], "The main product's local visual assets must load");
 
   const mainHtml = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
