@@ -67,7 +67,7 @@ assert.equal(new Set(care.entries.map(e=>e.key)).size,care.entries.length);
 for(const option of care.entries){
   const p=registry.entries.find(e=>e.productKey===option.key);
   const c=catalog.items.find(e=>e.key===option.key);
-  assert(p&&c&&c.sourceStatus!=='conflict'&&['medicine','supplement'].includes(p.category));
+  assert(p&&c&&c.sourceStatus!=='conflict'&&['medicine','supplement','cough','colic_support'].includes(p.category));
   assert(['manufacturer_visual','photographic_reference','package_reference'].includes(p.visualKind));
   assert.equal(option.name,p.name);assert.equal(option.path,p.path);
   assert.equal(option.sha256,p.sha256);assert.equal(option.kind,p.visualKind);
