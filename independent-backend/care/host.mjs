@@ -118,7 +118,27 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
       requireValue(actor && actor.id===initialActor.id && actor.context===initialActor.context,401,'LOGIN_REQUIRED');
       if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
-      if(req.method==='GET' && req.path==='/workspace') return workspace(client,actor);
+      if(req.method==='GET' && req.path==='/workspace') {
+        const data=await workspace(client,actor);
+        const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.notice_email_preference()') IS NOT NULL AS ready");
+        if(!schema.ready)return data;
+        if(actor.role==='family'){
+          const {rows:[row]}=await client.query('SELECT mano_care.notice_email_preference() AS preference');
+          return {...data,noticeEmailPreference:row.preference};
+        }
+        const {rows}=await client.query('SELECT case_id AS "caseId",kind,state,created_at AS "createdAt" FROM mano_care.notice_case_status()');
+        return {...data,noticeEmailStates:rows};
+      }
+      if(req.method==='POST' && req.path==='/notice-email-preference'){
+        requireValue(actor.role==='family',403,'NOT_ALLOWED');
+        requireValue(exactBodyFields(req.body,['enabled']) && typeof req.body.enabled==='boolean',400,'INVALID_INPUT');
+        const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.set_notice_email_preference(boolean)') IS NOT NULL AS ready");
+        requireValue(schema.ready,503,'NOTICE_EMAIL_UNAVAILABLE');
+        const {rows:[row]}=await client.query('SELECT mano_care.notice_email_preference() AS preference');
+        requireValue(!req.body.enabled || row.preference?.verified,403,'EMAIL_PROOF_REQUIRED');
+        await client.query('SELECT mano_care.set_notice_email_preference($1)',[req.body.enabled]);
+        return {ok:true};
+      }
       requireValue(req.method==='POST',404,'NOT_FOUND');
       if(req.path==='/logout') {requireValue(exactBodyFields(req.body,[]));await client.query('SELECT mano_care.logout()');return {ok:true};}
       if(req.path==='/liquid-consistency') {
