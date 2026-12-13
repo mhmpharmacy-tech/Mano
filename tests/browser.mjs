@@ -785,7 +785,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   const availableTaskHeight = await page.evaluate(() =>
     document.querySelector('nav[aria-label="ناوبری موبایل"]').getBoundingClientRect().top -
     document.querySelector('header').getBoundingClientRect().height - 14);
-  for (const task of await page.locator('[data-testid^="home-tool-"]').all()) {
+  for (const task of await page.locator('[data-testid^="home-tool-"], [data-testid="home-more-tools-toggle"], [data-testid^="home-drawer-"][aria-haspopup="dialog"]').all()) {
     if (!(await task.isVisible())) continue;
     const bounds = await task.boundingBox();
     assert.ok(bounds && bounds.height <= availableTaskHeight,

@@ -31,7 +31,8 @@ const exactReferenceKeys = new Set(exactReferences.schemaVersion===1 && exactRef
 
 type MedicineIdentity = {active?: string | null; form?: string | null; strength?: string | null};
 export function ApprovedPackagePhoto({category, productId, name, family = false, identity}: {category: string; productId: string; name: string; family?: boolean; identity?: MedicineIdentity | null}) {
-  const publishedVisual = publishedPackageVisualFor(family ? 'family' : 'base', productId);
+  // Review builds keep their candidate previews; production uses the publication manifest.
+  const publishedVisual = import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' ? undefined : publishedPackageVisualFor(family ? 'family' : 'base', productId);
   const selectedRepresentative = family && category==='medicine' ? (familyLibrary.schemaVersion===1 ? familyLibrary.representatives?.[productId] : undefined) ?? (familyRegistry.schemaVersion===1 && familyRegistry.status==='visual_review_only' && import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' ? familyRegistry.representatives?.[productId] : undefined) : undefined;
   const key = category + '/' + (selectedRepresentative?.id ?? productId);
   const approvedPath = family ? (import.meta.env?.VITE_MANO_CATALOG_REVIEW === 'true' && familyApproved.has(key) ? familyApprovedFiles['../data/catalog-review/family-photos/' + key + '.webp'] : undefined) : (approved.has(key) ? files['../data/catalog-review/photos/' + key + '.webp'] : undefined);

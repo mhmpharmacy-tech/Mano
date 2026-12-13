@@ -387,10 +387,10 @@ export const HomeScreen: React.FC = () => {
           <section
             aria-labelledby="home-daily-tools-heading"
             data-testid="home-apothecary-toolbox"
-            className="mano-sheet-section min-w-0 space-y-4"
+            className="mano-sheet-section min-w-0 space-y-4 !px-[16px] sm:!px-6"
           >
             {/* Compact Cabinet Frame */}
-            <div className="relative overflow-hidden rounded-[26px] border border-[var(--mano-primary-border)]/75 bg-gradient-to-b from-[var(--mano-band-sage)]/65 via-[var(--mano-surface)] to-[var(--mano-surface-soft)]/70 p-3.5 shadow-[var(--mano-shadow-elevated)] sm:p-5">
+            <div className="mano-toolbox-cabinet relative overflow-hidden rounded-[26px] border border-[var(--mano-primary-border)]/75 bg-gradient-to-b from-[var(--mano-band-sage)]/65 via-[var(--mano-surface)] to-[var(--mano-surface-soft)]/70 p-[14px] shadow-[var(--mano-shadow-elevated)] sm:p-5">
               {/* Tactile Cabinet Lid Clasp */}
               <div aria-hidden="true" className="mx-auto mb-3 flex items-center justify-center">
                 <span className="h-1.5 w-12 rounded-full bg-[var(--mano-primary-border)]/90 shadow-inner" />
@@ -431,7 +431,7 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'core'}
                   onClick={() => setActiveSheet('core')}
-                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                  className={`mano-toolbox-trigger group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
                     activeSheet === 'core'
                       ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)]/40'
                       : 'border-[var(--mano-primary-border)]/75 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]/25'
@@ -482,7 +482,7 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'supplements'}
                   onClick={() => setActiveSheet('supplements')}
-                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                  className={`mano-toolbox-trigger group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
                     activeSheet === 'supplements'
                       ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)]/45'
                       : 'border-[var(--mano-gold-border)]/80 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-gold)] hover:bg-[var(--mano-gold-soft)]/30'
@@ -541,7 +541,7 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'more'}
                   onClick={() => setActiveSheet('more')}
-                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                  className={`mano-toolbox-trigger group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
                     activeSheet === 'more'
                       ? 'border-[var(--mano-plum)] bg-[var(--mano-plum-soft)]/40'
                       : 'border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-plum)] hover:bg-[var(--mano-plum-soft)]/25'

@@ -28,11 +28,11 @@ export const DayNightCapsule: React.FC<DayNightCapsuleProps> = ({
       data-testid={testId}
       aria-label={isDark ? 'تغییر به حالت روز' : 'تغییر به حالت شب کم‌نور'}
       title={isDark ? 'حالت شب فعال است — تغییر به روز' : 'حالت روز فعال است — تغییر به شب'}
-      className="group relative inline-flex min-h-[44px] shrink-0 items-center gap-0.5 rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-1 text-xs font-bold transition-colors duration-200 hover:border-[var(--mano-primary-border)] focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]"
+      className="group relative inline-flex min-h-[44px] shrink-0 items-center gap-0.5 rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-[4px] text-xs font-bold transition-colors duration-200 hover:border-[var(--mano-primary-border)] focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]"
     >
       {/* Day Segment */}
       <span
-        className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-2.5 transition-all duration-200 sm:px-3 ${
+        className={`inline-flex h-[36px] items-center justify-center gap-1.5 rounded-full px-[5px] transition-all duration-200 sm:px-3 ${
           !isDark
             ? 'bg-[var(--mano-surface)] text-[var(--mano-gold-ink)] shadow-sm ring-1 ring-[var(--mano-gold-border)]/70'
             : 'text-[var(--mano-muted)]'
@@ -49,7 +49,7 @@ export const DayNightCapsule: React.FC<DayNightCapsuleProps> = ({
 
       {/* Night Segment */}
       <span
-        className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-2.5 transition-all duration-200 sm:px-3 ${
+        className={`inline-flex h-[36px] items-center justify-center gap-1.5 rounded-full px-[5px] transition-all duration-200 sm:px-3 ${
           isDark
             ? 'bg-[var(--mano-primary-soft)] text-[var(--mano-gold)] shadow-sm ring-1 ring-[var(--mano-primary-border)]'
             : 'text-[var(--mano-muted)]'
