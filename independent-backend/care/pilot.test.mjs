@@ -405,6 +405,12 @@ try{
   await f.goto(site.origin+'/?autostart=1#/');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
   await cards.getByText(/دستور اختصاصی: نمونه instructions/).waitFor();
+  const brandedCard=cards.getByTestId('branded-care-card');
+  await brandedCard.getByText('راهنمای اختصاصی مصرف دارو',{exact:true}).waitFor();
+  assert.equal(await brandedCard.locator('img').getAttribute('src'),'/assets/images/mano-orbit-transparent.png');
+  assert.equal(await brandedCard.locator('img').getAttribute('width'),'40');
+  await brandedCard.getByText('با آرزوی سلامتی و بهبودی کودک شما',{exact:true}).waitFor();
+
   assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
   const history = cards.getByTestId('private-care-labs-followups');
   await history.getByTestId('private-lab-toggle-btn').click();
