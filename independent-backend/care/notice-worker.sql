@@ -17,7 +17,7 @@ DECLARE candidate record;
 BEGIN
  SELECT q.id,q.case_id,q.family_id INTO candidate FROM mano_care.notice_outbox q
  WHERE q.state='pending' ORDER BY (q.kind='recall') DESC,q.created_at,q.id
- FOR UPDATE SKIP LOCKED LIMIT 1;
+ LIMIT 1 FOR UPDATE SKIP LOCKED;
  IF NOT FOUND THEN RETURN; END IF;
  -- Session locks survive the committed claim and are released when the dedicated
  -- worker connection is closed. Try-lock avoids deadlocking a clinical transaction.
