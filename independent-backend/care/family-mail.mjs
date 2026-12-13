@@ -20,7 +20,14 @@ export function createFamilyMailer(env=process.env, transportFactory=nodemailer.
         text:(invitation?'کد فعال‌سازی حساب خانواده: ':'کد ورود خانواده: ')+code+'\n\nاعتبار: '+(invitation?'۱۵':'۱۰')+' دقیقه. این کد یک‌بارمصرف است. کد و رمز را در اختیار دیگران نگذارید. نشانی مانوکید را مستقیماً در مرورگر باز کنید. اگر درخواست نکرده‌اید، این پیام را نادیده بگیرید.',
         disableFileAccess:true,disableUrlAccess:true});
       if(result.rejected?.length || result.accepted?.length!==1 || String(result.accepted[0]).toLowerCase()!==email)throw Error();
-    } catch {throw Error('Family mail acceptance not confirmed');}
+    } catch(error) {
+      // Only fixed categories: never log SMTP response text, addresses, message or credentials.
+      const knownCodes=['EAUTH','ECONNECTION','ETIMEDOUT','ESOCKET','ETLS','EENVELOPE','EMESSAGE','EDNS'];
+      const code=knownCodes.includes(error?.code)?error.code:'unknown';
+      const responseCode=[421,450,451,452,454,500,501,503,530,534,535,550,551,552,553,554].includes(error?.responseCode)?error.responseCode:null;
+      console.error(JSON.stringify({event:'care-family-smtp-failed',code,responseCode}));
+      throw Error('Family mail acceptance not confirmed');
+    }
     return {acceptedByProvider:true};
   };
 }
