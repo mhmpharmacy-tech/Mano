@@ -37,9 +37,17 @@ for(const e of identityReview.entries){
 
 const byKey=new Map(published.map(x=>[x.productKey,x]));
 const exact=new Set(options.map(x=>x.key));
+const reviewByKey=new Map(identityReview.entries.map(e=>[e.key,e]));
+const optionByKey=new Map(options.map(e=>[e.key,e]));
+function reportedFields(c){
+ const r=reviewByKey.get(c.key),o=optionByKey.get(c.key);
+ return {...c.reportedIdentity,...(r?{manufacturer:r.manufacturer}:{}),...r?.identity,...o?.identity};
+}
+
 const rows=catalog.map(c=>{
  const p=byKey.get(c.key);
- const missing=exact.has(c.key)?[]:fields.filter(k=>typeof c.reportedIdentity?.[k]!=='string'||!c.reportedIdentity[k].trim());
+ const identity=reportedFields(c);
+ const missing=fields.filter(k=>typeof identity[k]!=='string'||!identity[k].trim());
  const state=excluded.has(c.key)?'excluded':conflicts.has(c.key)||c.sourceStatus==='conflict'?'identity-conflict':
  exact.has(c.key)?'card-reference':!p?'missing-photo':p.visualKind==='reference_reconstruction'?'reconstruction':'visual-only';
  return {key:c.key,name:c.name,group:c.group,state,missingIdentity:missing,...(p&&!['excluded','identity-conflict'].includes(state)?{path:p.path,kind:p.visualKind,sha256:p.sha256}:{})};
@@ -49,7 +57,12 @@ for(const p of published)if(!ids.has(p.productKey)){
  rows.push({key:p.productKey,name:p.name,group:p.category,state:excluded.has(p.productKey)?'excluded':conflicts.has(p.productKey)?'identity-conflict':exact.has(p.productKey)?'card-reference':p.visualKind==='reference_reconstruction'?'reconstruction':'visual-only',missingIdentity:exact.has(p.productKey)?[]:fields,...(!excluded.has(p.productKey)&&!conflicts.has(p.productKey)?{path:p.path,kind:p.visualKind,sha256:p.sha256}:{})});
 }
 const counts=Object.fromEntries(['card-reference','visual-only','reconstruction','missing-photo','identity-conflict','excluded'].map(s=>[s,rows.filter(r=>r.state===s).length]));
-const result={schemaVersion:1,scope:'coverage_not_clinical_approval',catalogCount:catalog.length,publishedCount:published.length,counts,rows};
+const inScope=rows.filter(r=>!['excluded','identity-conflict'].includes(r.state));
+const identityProgress={inScope:inScope.length,completeReported:inScope.filter(r=>r.missingIdentity.length===0).length,
+ incompleteReported:inScope.filter(r=>r.missingIdentity.length>0).length,
+ missingByField:Object.fromEntries(fields.map(k=>[k,inScope.filter(r=>r.missingIdentity.includes(k)).length])),
+ reviewedSourceReports:identityReview.entries.length};
+const result={schemaVersion:1,scope:'coverage_not_clinical_approval',catalogCount:catalog.length,publishedCount:published.length,counts,identityProgress,rows};
 assert.equal(new Set(rows.map(x=>x.key)).size,rows.length);
 assert.equal(counts['card-reference'],options.length);
 assert.equal(rows.filter(r=>r.path).length,published.length);
