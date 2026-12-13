@@ -127,6 +127,20 @@
         "pack": "30 میلی‌لیتر",
         "manufacturer": "کیان سلامت پایدار"
       }
+    },
+    {
+      "key": "family:bsk-colief-30",
+      "name": "کولیف بی‌اس‌کی — قطره خوراکی ۳۰ میلی‌لیتر",
+      "sha256": "6e5d11fb32598588d97e67469e1e8f5e33dff1781d42a10a0be7341fae291df5",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/6e5d11fb32598588d97e67469e1e8f5e33dff1781d42a10a0be7341fae291df5.png",
+      "identity": {
+        "active": "سایمتیکون + روغن شوید + روغن رازیانه",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "سایمتیکون 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری"
+      }
     }
   ]
 }
