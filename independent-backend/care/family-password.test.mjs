@@ -380,7 +380,7 @@ try{
     const secret=Buffer.from('11'.repeat(20),'hex'),record=await passwordHash(password);
     let now=Date.now();
     gateway.on('request',createOwnerGateway({origin,internalOrigin:'http://127.0.0.1:'+local.server.address().port,internalToken:local.token,...record,totpSecret:secret,clock:()=>now}));
-    const otp=()=>{const b=Buffer.alloc(8);b.writeBigUInt64BE(BigInt(Math.floor(now/30000)));const h=createHmac('sha1',secret).update(b).digest();return String((h.readUInt32BE(h[19]&15)&0x7fffffff)%1000000).padStart(6,'0');};
+    const otp=(offset=0)=>{const b=Buffer.alloc(8);b.writeBigUInt64BE(BigInt(Math.floor(now/30000)+offset));const h=createHmac('sha1',secret).update(b).digest();return String((h.readUInt32BE(h[19]&15)&0x7fffffff)%1000000).padStart(6,'0');};
     const post=(path,data,cookie='',source=origin)=>new Promise((resolve,reject)=>{
       const r=https.request(origin+path,{method:'POST',ca:cert,headers:{Origin:source,'Content-Type':'application/json',Cookie:cookie}},res=>{
         let text='';res.on('data',v=>text+=v);res.on('end',()=>resolve({status:res.statusCode,body:JSON.parse(text),cookie:res.headers['set-cookie']?.[0]}));
@@ -390,6 +390,7 @@ try{
       assert.equal((await post('/overview',{})).status,401);
       now+=30000;
       assert.equal((await post('/owner/login',{password,otp:otp()},'', 'https://wrong.example')).status,403);
+      assert.equal((await post('/owner/login',{password,otp:otp(1)})).status,401);
       const opened=await post('/owner/login',{password,otp:otp()});
       assert.equal(opened.status,200);assert.match(opened.cookie,/Secure; HttpOnly; SameSite=Strict/);
       const cookie=opened.cookie.split(';')[0];
