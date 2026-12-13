@@ -19,6 +19,7 @@ import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
+import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
@@ -219,7 +220,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         clear();
         if (error.code === 'SESSION_CHANGED') setSessionCheck('unavailable');
       }
-      if (response.status === 401) throw Object.assign(Error(path.startsWith('auth/') ? 'ورود یا دعوت‌نامه برای مسیر انتخاب‌شده تأیید نشد. نوع حساب و کلید عبور را بررسی کنید.' : 'ورود یا دعوت‌نامه معتبر لازم است.'), { status: 401 });
+      if (response.status === 401) throw Object.assign(Error(path.startsWith('auth/family/') ? 'ایمیل، رمز یا کد معتبر نیست؛ کد ممکن است منقضی یا قبلاً استفاده شده باشد.' : path.startsWith('auth/') ? 'ورود یا دعوت‌نامه برای مسیر انتخاب‌شده تأیید نشد. نوع حساب و کلید عبور را بررسی کنید.' : 'ورود یا دعوت‌نامه معتبر لازم است.'), { status: 401 });
+      if (error.code === 'PASSWORD_POLICY') throw Error('رمز باید ۱۵ تا ۱۲۸ نویسه داشته باشد و بسیار رایج نباشد.');
+      if (error.code === 'EMAIL_UNAVAILABLE' || error.code === 'FAMILY_AUTH_DISABLED') throw Error('ارسال کد ایمیلی اکنون در دسترس نیست. کمی بعد دوباره تلاش کنید یا با داروخانه تماس بگیرید.');
       if (response.status === 429) throw Error('پس از یک دقیقه دوباره تلاش کنید.');
       if (error.code === 'LIQUID_MISMATCH') throw Error('صدور کارت متوقف شد: مقادیر mg و mL با غلظت واردشده سازگار نیستند.');
       if (error.code === 'REVIEW_INCOMPLETE') throw Error('بازبینی داروساز یا ثبت مرجع کامل نیست.');
@@ -481,6 +484,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         <div className="no-print flex flex-wrap items-center gap-2">
           <button type="button" disabled={sessionCheck !== 'signed-out'} className={button} onClick={() => void run(login)}>ورود با کلید عبور</button>
         </div>
+        {entryRole === 'family' && <FamilyEmailLogin key={sessionCheck === 'signed-out' ? 'ready' : 'waiting'} api={api} run={run} onLogin={load} onNotice={setNotice} disabled={sessionCheck !== 'signed-out'} />}
         <form key={entryRole} onSubmit={register} className="no-print space-y-2.5 border-t border-[var(--mano-hairline)] pt-3">
           <label className="block text-sm font-bold">{entryRole === 'family' ? 'کد دعوت داروخانه' : 'کد دعوت داروساز'}<input name="invitation" disabled={sessionCheck !== 'signed-out'} required autoComplete="off" className={inputStyle} /></label>
           <button disabled={sessionCheck !== 'signed-out'} className={button}>ثبت کلید عبور</button>

@@ -1,8 +1,11 @@
 import { randomBytes } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { readFile } from 'node:fs/promises';
 import { digest } from '../policy.mjs';
 import { connectDatabase, transaction, verifyDatabase, verifyOperatorDatabase } from './database.mjs';
 import { fields, idField, textField } from './records.mjs';
+import { issueReviewEmailAccount } from './email-invitations.mjs';
+import { issueFamilyPasswordAccount } from './family-operator.mjs';
 
 // This module is only imported by the operator CLI and tests, never by the HTTP service.
 export async function operate(pool, kind, data) {
@@ -33,6 +36,12 @@ export async function operate(pool, kind, data) {
     await client.query('DELETE FROM mano_care.credentials WHERE account_id=$1',[id]);
     await client.query('DELETE FROM mano_care.sessions WHERE account_id=$1',[id]);
     await client.query('DELETE FROM mano_care.challenges WHERE account_id=$1',[id]);
+    // Keep legacy installations compatible before the additive password migration.
+    const {rows:[passwordSchema]}=await client.query("SELECT to_regclass('mano_care.family_passwords') AS present");
+    if(passwordSchema.present) {
+      await client.query('DELETE FROM mano_care.family_passwords WHERE account_id=$1',[id]);
+      await client.query('UPDATE mano_care.family_auth_limits SET attempts=0,window_at=now(),last_sent=NULL WHERE account_id=$1',[id]);
+    }
     if (kind === 'recover') return issueInvite(client,id);
     await client.query('UPDATE mano_care.accounts SET active=false WHERE id=$1',[id]);
     return { disabled: true };
@@ -63,7 +72,7 @@ async function main() {
   const env=process.env;
   const check = kind === 'check-tls' || kind === 'check-connection';
   const checkOperator = kind === 'check-operator';
-  if (!check && !checkOperator && !['pharmacy','family','pharmacist','recover','disable','family-sms'].includes(kind)) throw new Error('Invalid command');
+  if (!check && !checkOperator && !['pharmacy','family','pharmacist','recover','disable','family-sms','family-email','pharmacist-email','family-password-email','family-password-setup'].includes(kind)) throw new Error('Invalid command');
   const caFile=check ? env.MANO_CARE_DB_CA_FILE :
     (env.MANO_CARE_OPERATOR_DB_CA_FILE ?? (env.MANO_CARE_OPERATOR_TRANSPORT==='liara-private' ? undefined : env.MANO_CARE_DB_CA_FILE));
   const pool=connectDatabase(check ? env.MANO_CARE_DATABASE_URL : env.MANO_CARE_OPERATOR_URL,
@@ -77,10 +86,26 @@ async function main() {
     const result=await verifyOperatorDatabase(pool);
     if(checkOperator) {console.log(JSON.stringify({ok:true,...result}));return;}
     if(!result.databaseTls) console.error('Warning: operator database traffic is not encrypted');
+    if(kind==='family-password-setup') {
+      const {rows:[schema]}=await pool.query("SELECT to_regclass('mano_care.family_passwords') AS present");
+      if(!schema.present)await pool.query(await readFile(new URL('family-password.sql',import.meta.url),'utf8'));
+      // A partial or incompatible installation fails instead of being silently accepted.
+      await pool.query('SELECT p.hash,p.salt,e.email_lookup,e.email_cipher,l.window_at,c.code_digest FROM mano_care.family_passwords p JOIN mano_care.family_email_bindings e USING(account_id) JOIN mano_care.family_auth_limits l USING(account_id) LEFT JOIN mano_care.family_login_challenges c USING(account_id) LIMIT 0');
+      console.log(JSON.stringify({ok:true,migrationApplied:!schema.present}));return;
+    }
     const chunks = [];
     let bytes = 0;
     for await (const chunk of process.stdin) { bytes += chunk.length; if (bytes > 4096) throw new Error('Input too large'); chunks.push(chunk); }
     const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    if(kind==='family-password-email') {
+      const issued=await issueFamilyPasswordAccount(pool,data,env,id=>operate(pool,'disable',{accountId:id}));
+      console.log(JSON.stringify(issued));return;
+    }
+    if (kind === 'family-email' || kind === 'pharmacist-email') {
+      const issued=await issueReviewEmailAccount({kind:kind.slice(0,-6),data,env,
+        operate:(operation,input)=>operate(pool,operation,input)});
+      console.log(JSON.stringify(issued));return;
+    }
     if (kind !== 'family-sms') { console.log(JSON.stringify(await operate(pool,kind,data))); return; }
     fields(data,['label','phone']);
     const issued = await operate(pool,'family',{label:data.label});

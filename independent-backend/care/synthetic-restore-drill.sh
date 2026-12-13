@@ -64,6 +64,14 @@ DELETE FROM mano_care.challenges;
 DELETE FROM mano_care.invitations;
 DELETE FROM mano_care.sessions;
 DELETE FROM mano_care.credentials;
+DO $$ BEGIN
+ IF to_regclass('mano_care.family_passwords') IS NOT NULL THEN
+  DELETE FROM mano_care.family_login_challenges;
+  DELETE FROM mano_care.family_passwords;
+  DELETE FROM mano_care.family_auth_limits;
+  DELETE FROM mano_care.family_email_bindings;
+ END IF;
+END $$;
 UPDATE mano_care.accounts SET active=false;
 UPDATE mano_care.pharmacies SET active=false;
 COMMIT;
@@ -71,6 +79,11 @@ SQL
 target_sql < care/restore-quarantine-audit.sql > "$work/after.audit"
 test "$(wc -l < "$work/after.audit")" -eq 10
 if grep -vE '^[^|]+\|t$' "$work/after.audit"; then exit 1; fi
+if [ "$(target_sql -c "SELECT to_regclass('mano_care.family_passwords') IS NOT NULL")" = t ]; then
+  target_sql < care/family-restore-quarantine-audit.sql > "$work/family.audit"
+  test "$(wc -l < "$work/family.audit")" -eq 4
+  if grep -vE '^[^|]+\|t$' "$work/family.audit"; then exit 1; fi
+fi
 target_sql < "$work/digests.sql" > "$work/quarantined.digest"
 cmp -s "$work/source.digest" "$work/quarantined.digest"
 echo 'PASS: disposable dump/restore preserved all 11 clinical tables; 19 installation and 10 quarantine checks passed; historic authorizations disabled; no clinical rows or archive uploaded.'

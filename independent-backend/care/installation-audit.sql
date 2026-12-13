@@ -1,9 +1,14 @@
 -- Read-only installation audit. Run as database owner in mano_care.
 -- Only names of checks and booleans are returned; no clinical rows are queried.
-WITH expected_tables(name) AS (
+WITH base_tables(name) AS (
   VALUES ('pharmacies'),('accounts'),('invitations'),('credentials'),('challenges'),('sessions'),
     ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
     ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
+), family_tables(name) AS (
+  VALUES ('family_email_bindings'),('family_passwords'),('family_auth_limits'),('family_login_challenges')
+), expected_tables(name) AS (
+  SELECT name FROM base_tables
+  UNION ALL SELECT name FROM family_tables WHERE to_regclass('mano_care.family_passwords') IS NOT NULL
 ), expected_rls(name) AS (
   VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
     ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
@@ -49,7 +54,7 @@ SELECT check_name,passed FROM (
   UNION ALL SELECT '02_limited_role',EXISTS(SELECT 1 FROM runtime_role
     WHERE NOT(rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls)
     AND NOT EXISTS(SELECT 1 FROM pg_auth_members WHERE member=runtime_role.oid))
-  UNION ALL SELECT '03_exact_tables', (SELECT count(*) FROM actual_tables)=17
+  UNION ALL SELECT '03_exact_tables', (SELECT count(*) FROM actual_tables)=(SELECT count(*) FROM expected_tables)
     AND NOT EXISTS(SELECT name FROM expected_tables EXCEPT SELECT name FROM actual_tables)
   UNION ALL SELECT '04_rls_tables', (SELECT count(*) FROM actual_tables WHERE relrowsecurity)=11
     AND NOT EXISTS(SELECT name FROM expected_rls EXCEPT SELECT name FROM actual_tables WHERE relrowsecurity)
