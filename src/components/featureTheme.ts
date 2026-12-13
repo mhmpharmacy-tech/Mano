@@ -113,7 +113,6 @@ const FEATURE_FAMILY_MAP: Record<FeatureId, HarmonicFamilyKey> = {
   'care-cards': 'honey',
   labs: 'lagoon',
   'my-child': 'iris',
-  'pharmacist-portal': 'emerald',
 };
 
 export function getFeatureTheme(id: FeatureId): HarmonicFamilyTokens {
