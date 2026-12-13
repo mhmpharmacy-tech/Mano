@@ -912,11 +912,14 @@ try{
   const enabledStaff=await mint(multiStaff.accountId),enabledFamily=await mint(multiFamily.accountId);
   await admin.query(readFileSync(new URL('notice-push-devices.sql',import.meta.url),'utf8'));
   const pushKey=randomBytes(32);
+  const {createECDH:makeVapidFixture}=await import('node:crypto');
+  const vapidFixture=makeVapidFixture('prime256v1');vapidFixture.generateKeys();
+  const pushPublicKey=vapidFixture.getPublicKey().toString('base64url');
   const otherPushFamily=await operate(admin,'family',{label:'Synthetic isolated push family'});
   const otherPushToken=await mint(otherPushFamily.accountId);
 
   const enabledSite=new URL('https://localhost');
-  const enabledServer=http.createServer(careApp(pool,enabledSite,new URL('../../dist',import.meta.url).pathname,null,null,{multiCardIssuanceEnabled:true,pushRegistrationKey:pushKey}));
+  const enabledServer=http.createServer(careApp(pool,enabledSite,new URL('../../dist',import.meta.url).pathname,null,null,{multiCardIssuanceEnabled:true,pushRegistrationKey:pushKey,pushPublicKey}));
   enabledServer.listen(0,'127.0.0.1');await once(enabledServer,'listening');
   try{
     const call=(token,path,context,body)=>new Promise((resolve,reject)=>{
@@ -948,6 +951,8 @@ try{
     const subscription={endpoint:'https://fcm.googleapis.com/fcm/send/synthetic-pilot',keys:{p256dh:ec.getPublicKey().toString('base64url'),auth:randomBytes(16).toString('base64url')},consent:true};
     const otherActor=(await call(otherPushToken,'session')).data;
     assert.equal((await call(enabledStaff,'push-device',sa.context,subscription)).status,403);
+    assert.deepEqual((await call(enabledFamily,'workspace',fa.context)).data.pushDevice,{registered:false,registrationEnabled:true,deliveryEnabled:false,publicKey:pushPublicKey});
+    assert.equal((await call(enabledStaff,'workspace',sa.context)).data.pushDevice,undefined);
     assert.deepEqual((await call(enabledFamily,'push-device',fa.context)).data,{registered:false,registrationEnabled:true,deliveryEnabled:false});
     assert.equal((await call(enabledFamily,'push-device',fa.context,{...subscription,consent:false})).status,400);
     assert.deepEqual((await call(enabledFamily,'push-device',fa.context,subscription)).data,{registered:true,deliveryEnabled:false});
