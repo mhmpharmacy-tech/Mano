@@ -19,6 +19,7 @@ import { ManoSupplementGlyph, SUPPLEMENT_3D_ICON_PATHS } from '../components/Man
 import { ManoFeatureGlyph } from '../components/ManoFeatureGlyph.tsx';
 import { getFeatureTheme, HARMONIC_FAMILIES } from '../components/featureTheme.ts';
 import { AccessibleDialog } from '../components/AccessibleDialog.tsx';
+import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { NonDrugFeverCareSheet } from '../components/NonDrugFeverCareSheet.tsx';
 import { OfflineEmergencyModal } from '../components/OfflineEmergencyModal.tsx';
 import { OrbitCareHeroTrustStrip } from '../components/OrbitCareDashboardSections.tsx';
@@ -272,6 +273,8 @@ export const HomeScreen: React.FC = () => {
           <p data-testid="home-follow-up-safety" className="text-xs leading-6 text-[var(--mano-muted)]">در صورت بروز علائم خطر فوراً به اورژانس مراجعه کنید؛ برای تداوم یا تشدید علائم با پزشک مشورت کنید.</p>
         </div>
       </section>
+
+      {!privateCareEnabled && <FeverDoseTimelineCard compact />}
 
       {/* Unified Connected Workspace Sheet — Product Discovery, Quick Tools & Supplements */}
       <div className="mano-sheet">
