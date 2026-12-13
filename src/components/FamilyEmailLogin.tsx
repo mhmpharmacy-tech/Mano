@@ -10,13 +10,15 @@ type Props = {
 const button = 'mano-btn-primary min-h-11 rounded-xl px-4 text-sm';
 export function FamilyEmailLogin({ api, run, onLogin, onNotice, disabled }: Props) {
   const [enabled, setEnabled] = useState<boolean | null>(null);
+  const [emailOnly,setEmailOnly]=useState(false);
+  const [usePassword,setUsePassword]=useState(false);
   const [mode, setMode] = useState<'login' | 'enroll' | 'code'>('login');
   const [deadline, setDeadline] = useState(0);
   const [remaining, setRemaining] = useState(0);
   const codeInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     let active = true;
-    void api<{ enabled: boolean }>('auth/family/options').then(value => { if (active) setEnabled(value.enabled === true); }).catch(() => { if (active) setEnabled(false); });
+    void api<{ enabled: boolean; emailOnly?:boolean }>('auth/family/options').then(value => { if (active) {setEnabled(value.enabled === true);setEmailOnly(value.emailOnly===true);setUsePassword(value.emailOnly!==true);} }).catch(() => { if (active) setEnabled(false); });
     return () => { active = false; };
     // Inspect availability once; credentials are never persisted in browser storage.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -49,9 +51,9 @@ export function FamilyEmailLogin({ api, run, onLogin, onNotice, disabled }: Prop
         <button className={button} disabled={disabled || remaining === 0}>تأیید کد و ورود</button>
       </form>
       {remaining === 0 && <p role="status" className="text-sm">کد منقضی شد؛ کد تازه دریافت کنید.</p>}
-      <button type="button" className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" disabled={disabled || remaining > 540} onClick={() => { setMode('login'); onNotice('برای ارسال دوباره، ایمیل و رمز را وارد کنید. کد جدید جای کد قبلی را می‌گیرد.'); }}>دریافت کد تازه / تغییر ایمیل</button>
+      <button type="button" className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" disabled={disabled || remaining > 540} onClick={() => { setMode('login'); onNotice('برای ارسال دوباره، ایمیل را وارد کنید. کد جدید جای کد قبلی را می‌گیرد.'); }}>دریافت کد تازه / تغییر ایمیل</button>
     </> : <>
-      <p className="text-xs leading-6">یک حساب و یک رمز برای خانواده؛ رمز حداقل ۱۵ نویسه داشته باشد. برای ورود، به ایمیل حساب نیز دسترسی داشته باشید.</p>
+      <p className="text-xs leading-6">یک حساب برای همه فرزندان. کد ورود به ایمیل حساب فرستاده می‌شود.</p>
       <form key={mode} className="space-y-3" onSubmit={event => {
         event.preventDefault();
         const form = event.currentTarget;
@@ -62,9 +64,9 @@ export function FamilyEmailLogin({ api, run, onLogin, onNotice, disabled }: Prop
           try {
             if (mode === 'enroll') {
               await api('auth/family/enroll', { invitation: String(values.get('invitation') ?? '').trim(), password });
-              setMode('login'); onNotice('رمز خانواده ثبت شد. اکنون با ایمیل و رمز وارد شوید.');
+              setMode('login'); setUsePassword(true); onNotice('رمز خانواده ثبت شد. اکنون با ایمیل و رمز وارد شوید.');
             } else {
-              const result = await api<{ expiresIn: number }>('auth/family/begin', { email: String(values.get('email') ?? ''), password });
+              const result = await api<{ expiresIn: number }>('auth/family/begin', { email: String(values.get('email') ?? ''), ...(usePassword || !emailOnly ? {password} : {}) });
               setDeadline(Date.now() + result.expiresIn * 1000); setRemaining(result.expiresIn); setMode('code');
             }
           } finally { form.reset(); }
@@ -72,10 +74,11 @@ export function FamilyEmailLogin({ api, run, onLogin, onNotice, disabled }: Prop
       }}>
         {mode === 'login' ? <label className="block text-sm">ایمیل خانواده<input name="email" type="email" dir="ltr" autoComplete="username" maxLength={254} required disabled={disabled} className="mano-input mt-1" /></label> :
           <label className="block text-sm">کد فعال‌سازی ایمیلی<input name="invitation" type="text" dir="ltr" autoComplete="off" required minLength={32} maxLength={32} pattern="[a-f0-9]{32}" disabled={disabled} className="mano-input mt-1" /></label>}
-        <label className="block text-sm">{mode === 'enroll' ? 'رمز جدید خانواده' : 'رمز خانواده'}<input name="password" type="password" autoComplete={mode === 'enroll' ? 'new-password' : 'current-password'} required minLength={15} maxLength={256} disabled={disabled} className="mano-input mt-1" /></label>
+        {(mode==='enroll'||usePassword||!emailOnly) && <label className="block text-sm">{mode === 'enroll' ? 'رمز جدید خانواده' : 'رمز خانواده'}<input name="password" type="password" autoComplete={mode === 'enroll' ? 'new-password' : 'current-password'} required minLength={15} maxLength={256} disabled={disabled} className="mano-input mt-1" /></label>}
         {mode === 'enroll' && <label className="block text-sm">تکرار رمز<input name="confirm" type="password" autoComplete="new-password" required minLength={15} maxLength={256} disabled={disabled} className="mano-input mt-1" /></label>}
         <button className={button} disabled={disabled}>{mode === 'enroll' ? 'ثبت رمز خانواده' : 'دریافت کد ورود'}</button>
       </form>
+      {emailOnly && mode==='login' && <button type="button" disabled={disabled} className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" onClick={()=>setUsePassword(v=>!v)}>{usePassword?'ورود با کد ایمیلی (حساب آزمایشی مجاز)':'ورود با رمز حساب قبلی'}</button>}
       <button type="button" disabled={disabled} className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" onClick={() => { setMode(mode === 'login' ? 'enroll' : 'login'); onNotice(''); }}>{mode === 'login' ? 'دعوت‌نامه دارم؛ انتخاب رمز' : 'قبلاً رمز انتخاب کرده‌ام'}</button>
       <p className="text-xs leading-6 text-[var(--mano-muted)]">رمز را فراموش کرده‌اید؟ برای بررسی هویت و دریافت دعوت‌نامه تازه با داروخانه تماس بگیرید.</p>
     </>}

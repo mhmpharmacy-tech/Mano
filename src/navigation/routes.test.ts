@@ -75,3 +75,12 @@ describe('Hash routes', () => {
     assert.deepEqual(parseHashToRoute('#/fever-dose?formulation=%E0%A4%A'), { name: 'fever-dose', prefillFormulationId: '�%A' });
   });
 });
+
+it('keeps family and professional sign-in URLs distinct',()=>{
+  const family={name:'my-child',loginEntry:'family'} as const, professional={name:'ask-pharmacist',loginEntry:'professional'} as const;
+  assert.equal(routeToHash(family),'#/family-login');assert.equal(routeToHash(professional),'#/professional-login');
+  assert.deepEqual(parseHashToRoute('#/family-login'),family);
+  assert.deepEqual(parseHashToRoute('#/professional-login'),professional);
+  const legacyDesk={name:'ask-pharmacist',loginEntry:'family',initialTopic:'سؤال'} as const;
+  assert.deepEqual(parseHashToRoute(routeToHash(legacyDesk)),legacyDesk);
+});

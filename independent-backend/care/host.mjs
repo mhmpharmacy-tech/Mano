@@ -41,7 +41,7 @@ export function careApp(pool, site, dist, familyAuth=null) {
     }
   });
   // Availability is public metadata and covered by the general request limit.
-  app.get('/api/care/auth/family/options',(_req,res)=>res.json({enabled:Boolean(familyAuth)}));
+  app.get('/api/care/auth/family/options',(_req,res)=>res.json({enabled:Boolean(familyAuth),...(familyAuth?.emailOnly?{emailOnly:true}:{})}));
   // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
   app.use('/api/care/auth', (req,res,next) => {
     if (!allowAuth(req.socket.remoteAddress || 'unknown')) {
@@ -60,7 +60,7 @@ export function careApp(pool, site, dist, familyAuth=null) {
     const {step}=req.params;
     requireValue(['enroll','begin','finish'].includes(step),404,'NOT_FOUND');
     const fields=step==='enroll'?['invitation','password']:step==='begin'?['email','password']:['code'];
-    requireValue(exactBodyFields(req.body,fields),400,'INVALID_INPUT');
+    requireValue(exactBodyFields(req.body,fields) || (step==='begin' && familyAuth.emailOnly && exactBodyFields(req.body,['email'])),400,'INVALID_INPUT');
     if(step==='enroll')return res.json(await familyAuth.enroll(req.body.invitation,req.body.password));
     if(step==='begin'){
       const result=await familyAuth.begin(req.body.email,req.body.password);

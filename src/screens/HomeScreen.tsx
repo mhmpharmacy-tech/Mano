@@ -305,6 +305,12 @@ export const HomeScreen: React.FC = () => {
         </section>
 
         {privateCareEnabled && (
+          <nav aria-label="ورود مستقل مانوکید" className="grid gap-2 sm:grid-cols-2">
+            <button type="button" className="mano-btn-primary min-h-11 rounded-xl" onClick={()=>navigate({name:'my-child',loginEntry:'family'})}>ورود خانواده</button>
+            <button type="button" className="mano-btn-outline min-h-11 rounded-xl" onClick={()=>navigate({name:'ask-pharmacist',loginEntry:'professional'})}>ورود داروساز / پزشک</button>
+          </nav>
+        )}
+        {privateCareEnabled && (
           <button
             type="button"
             onClick={() => navigate({ name: 'care-cards' })}

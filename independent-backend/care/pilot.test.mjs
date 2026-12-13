@@ -156,12 +156,14 @@ try{
     await accountSurface.waitFor();
     assert.equal(await page.locator('form').count(),1,'Private route must not mount legacy profile or consultation forms');
     await page.getByTestId(role==='family'?'care-entry-pharmacy':'care-entry-family').click();
+    await page.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
     const wrongInvite=await page.evaluate(async invitation=>(await fetch('/api/care/auth/register/begin',{method:'POST',headers:{'x-mano-care':'1','content-type':'application/json'},body:JSON.stringify({invitation,role:document.querySelector('[data-testid=care-entry-family]').getAttribute('aria-pressed')==='true'?'family':'pharmacist'})})).status,invitation);
     assert.equal(wrongInvite,401,'An invitation cannot be registered in the other role');
     await page.getByTestId(role==='family'?'care-entry-family':'care-entry-pharmacy').click();
     await page.getByLabel(role==='family'?'کد دعوت داروخانه':'کد دعوت داروساز').fill(invitation);await page.getByRole('button',{name:'ثبت کلید عبور',exact:true}).click();
     await page.getByText(/کلید ثبت شد/).waitFor();
     await page.getByTestId(role==='family'?'care-entry-pharmacy':'care-entry-family').click();
+    await page.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
     const wrongLogin=page.waitForResponse(r=>r.url().endsWith('/api/care/auth/login/finish'));
     await page.getByRole('button',{name:'ورود با کلید عبور',exact:true}).click();
     assert.equal((await wrongLogin).status(),401,'A passkey cannot sign into the other role');

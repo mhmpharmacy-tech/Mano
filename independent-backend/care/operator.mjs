@@ -39,6 +39,9 @@ export async function operate(pool, kind, data) {
     // Keep legacy installations compatible before the additive password migration.
     const {rows:[passwordSchema]}=await client.query("SELECT to_regclass('mano_care.family_passwords') AS present");
     if(passwordSchema.present) {
+      await client.query('DELETE FROM mano_care.family_login_challenges WHERE account_id=$1',[id]);
+      const {rows:[mode]}=await client.query("SELECT EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='family_email_bindings' AND column_name='email_only_review') AS present");
+      if(mode.present)await client.query('UPDATE mano_care.family_email_bindings SET email_only_review=false WHERE account_id=$1',[id]);
       await client.query('DELETE FROM mano_care.family_passwords WHERE account_id=$1',[id]);
       await client.query('UPDATE mano_care.family_auth_limits SET attempts=0,window_at=now(),last_sent=NULL WHERE account_id=$1',[id]);
     }
@@ -72,7 +75,7 @@ async function main() {
   const env=process.env;
   const check = kind === 'check-tls' || kind === 'check-connection';
   const checkOperator = kind === 'check-operator';
-  if (!check && !checkOperator && !['pharmacy','family','pharmacist','recover','disable','family-sms','family-email','pharmacist-email','family-password-email','family-password-setup'].includes(kind)) throw new Error('Invalid command');
+  if (!check && !checkOperator && !['pharmacy','family','pharmacist','recover','disable','family-sms','family-email','pharmacist-email','family-password-email','family-password-setup','family-email-only-setup','family-email-only-enable'].includes(kind)) throw new Error('Invalid command');
   const caFile=check ? env.MANO_CARE_DB_CA_FILE :
     (env.MANO_CARE_OPERATOR_DB_CA_FILE ?? (env.MANO_CARE_OPERATOR_TRANSPORT==='liara-private' ? undefined : env.MANO_CARE_DB_CA_FILE));
   const pool=connectDatabase(check ? env.MANO_CARE_DATABASE_URL : env.MANO_CARE_OPERATOR_URL,
@@ -93,10 +96,55 @@ async function main() {
       await pool.query('SELECT p.hash,p.salt,e.email_lookup,e.email_cipher,l.window_at,c.code_digest FROM mano_care.family_passwords p JOIN mano_care.family_email_bindings e USING(account_id) JOIN mano_care.family_auth_limits l USING(account_id) LEFT JOIN mano_care.family_login_challenges c USING(account_id) LIMIT 0');
       console.log(JSON.stringify({ok:true,migrationApplied:!schema.present}));return;
     }
+    if(kind==='family-email-only-setup'){
+      const {rows:[mode]}=await pool.query("SELECT EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='family_email_bindings' AND column_name='email_only_review') AS present");
+      if(!mode.present)await pool.query(await readFile(new URL('family-email-only.sql',import.meta.url),'utf8'));
+      console.log(JSON.stringify({ok:true,migrationApplied:!mode.present}));return;
+    }
     const chunks = [];
     let bytes = 0;
     for await (const chunk of process.stdin) { bytes += chunk.length; if (bytes > 4096) throw new Error('Input too large'); chunks.push(chunk); }
     const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    if(kind==='family-email-only-enable') {
+      fields(data,['accountId','identityRechecked']);
+      if(data.identityRechecked!==true)throw Error('Operator identity check required');
+      const id=idField(data.accountId);
+      await transaction(pool,async client=>{
+        await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[id]);
+        const {rowCount}=await client.query(`UPDATE mano_care.family_email_bindings e SET email_only_review=true
+          FROM mano_care.eligible_accounts a WHERE e.account_id=a.id AND a.id=$1 AND a.role='family'
+          AND a.label ~ '^demo-[a-z0-9-]{1,40}
+      const issued=await issueFamilyPasswordAccount(pool,data,env,id=>operate(pool,'disable',{accountId:id}));
+      console.log(JSON.stringify(issued));return;
+    }
+    if (kind === 'family-email' || kind === 'pharmacist-email') {
+      const issued=await issueReviewEmailAccount({kind:kind.slice(0,-6),data,env,
+        operate:(operation,input)=>operate(pool,operation,input)});
+      console.log(JSON.stringify(issued));return;
+    }
+    if (kind !== 'family-sms') { console.log(JSON.stringify(await operate(pool,kind,data))); return; }
+    fields(data,['label','phone']);
+    const issued = await operate(pool,'family',{label:data.label});
+    try { await sendFamilyInvite(data.phone,issued.invitation,process.env); }
+    catch { await operate(pool,'disable',{accountId:issued.accountId}); throw new Error('SMS acceptance not confirmed'); }
+    console.log(JSON.stringify({accountId:issued.accountId,acceptedByProvider:true}));
+  } finally { await pool.end(); }
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(() => { console.error('Care operator action failed. Check configuration, authorization and input.'); process.exitCode=1; });
+}
+
+          AND NOT EXISTS(SELECT 1 FROM mano_care.family_passwords p WHERE p.account_id=a.id)
+          AND NOT EXISTS(SELECT 1 FROM mano_care.credentials c WHERE c.account_id=a.id)`,[id]);
+        if(rowCount!==1)throw Error('Only prebound synthetic family without credentials');
+        await client.query('DELETE FROM mano_care.invitations WHERE account_id=$1',[id]);
+        await client.query('DELETE FROM mano_care.challenges WHERE account_id=$1',[id]);
+        await client.query('DELETE FROM mano_care.family_login_challenges WHERE account_id=$1',[id]);
+        await client.query('DELETE FROM mano_care.sessions WHERE account_id=$1',[id]);
+        await client.query('UPDATE mano_care.family_auth_limits SET attempts=0,window_at=now(),last_sent=NULL WHERE account_id=$1',[id]);
+      });
+      console.log(JSON.stringify({ok:true,syntheticReviewOnly:true}));return;
+    }
     if(kind==='family-password-email') {
       const issued=await issueFamilyPasswordAccount(pool,data,env,id=>operate(pool,'disable',{accountId:id}));
       console.log(JSON.stringify(issued));return;

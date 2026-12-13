@@ -15,12 +15,19 @@ export type AppRoute =
   | { name: 'supplements-hygiene'; initialTab?: 'supplements' | 'hygiene'; initialGuideId?: string }
   | { name: 'skin' }
   | { name: 'devices' }
-  | { name: 'ask-pharmacist'; initialTopic?: string }
-  | { name: 'care-cards' }
+  | { name: 'ask-pharmacist'; initialTopic?: string; loginEntry?: 'family' | 'professional' }
+  | { name: 'care-cards'; loginEntry?: 'family' | 'professional' }
   | { name: 'labs' }
-  | { name: 'my-child' };
+  | { name: 'my-child'; loginEntry?: 'family' | 'professional' };
 
 export function routeToHash(route: AppRoute): string {
+  if ('loginEntry' in route && route.loginEntry) {
+    if(route.name === 'my-child' && route.loginEntry === 'family') return '#/family-login';
+    if(route.name === 'ask-pharmacist' && route.loginEntry === 'professional' && !route.initialTopic) return '#/professional-login';
+    const query=new URLSearchParams({login:route.loginEntry});
+    if(route.name==='ask-pharmacist' && route.initialTopic)query.set('topic',route.initialTopic);
+    return '#/'+route.name+'?'+query.toString();
+  }
   switch (route.name) {
     case 'home':
       return '#/home';
@@ -64,6 +71,8 @@ export function parseHashToRoute(hash: string): AppRoute {
     const segs = pathPart.split('/').filter(Boolean);
     const query = new URLSearchParams(queryPart || '');
     const head = segs[0];
+    const entry = query.get('login');
+    const loginEntry = entry === 'family' || entry === 'professional' ? entry : undefined;
     switch (head) {
       case 'symptoms':
         return { name: 'symptoms', initialFlowId: segs[1] ? decodeURIComponent(segs[1]) : undefined };
@@ -109,14 +118,16 @@ export function parseHashToRoute(hash: string): AppRoute {
         return { name: 'skin' };
       case 'devices':
         return { name: 'devices' };
+      case 'family-login': return {name:'my-child',loginEntry:'family'};
+      case 'professional-login': return {name:'ask-pharmacist',loginEntry:'professional'};
       case 'ask-pharmacist':
-        return { name: 'ask-pharmacist', initialTopic: query.get('topic') || undefined };
+        return { name: 'ask-pharmacist', initialTopic: query.get('topic') || undefined, ...(loginEntry?{loginEntry}:{}) };
       case 'care-cards':
-        return { name: 'care-cards' };
+        return { name: 'care-cards', ...(loginEntry?{loginEntry}:{}) };
       case 'labs':
         return { name: 'labs' };
       case 'my-child':
-        return { name: 'my-child' };
+        return { name: 'my-child', ...(loginEntry?{loginEntry}:{}) };
       default:
         return { name: 'home' };
     }
@@ -129,6 +140,7 @@ export function parseHashToRoute(hash: string): AppRoute {
 const BASE_SITE_TITLE_FA = 'مانو کید';
 
 export function getRouteTitleFa(route: AppRoute): string {
+  if ('loginEntry' in route && route.loginEntry) return (route.loginEntry==='family'?'ورود خانواده':'ورود حرفه‌ای')+' | '+BASE_SITE_TITLE_FA;
   switch (route.name) {
     case 'home':
       return `${BASE_SITE_TITLE_FA} — همراه سلامت و مراقبت کودک`;

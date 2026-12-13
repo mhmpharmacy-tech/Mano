@@ -177,9 +177,15 @@ function FollowupRecordForm({ children, cases, onSubmit }: {
 }
 
 export function IndependentAccount({ surface }: { surface: CareSurface }) {
-  const { navigate } = useMano();
+  const { navigate, route } = useMano();
   const [user, setUser] = useState<Account | null>(null);
-  const [entryRole, setEntryRole] = useState<Account['role']>('family');
+  const entryRole: Account['role'] = 'loginEntry' in route && route.loginEntry==='professional' ? 'pharmacist' : 'family';
+  function switchEntry(role: Account['role']) {
+    const loginEntry=role==='family'?'family':'professional';
+    if(surface==='profile')navigate({name:'my-child',loginEntry});
+    else if(surface==='desk')navigate({name:'ask-pharmacist',loginEntry});
+    else navigate({name:'care-cards',loginEntry});
+  }
   const [data, setData] = useState<Workspace | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
@@ -473,18 +479,18 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         {sessionCheck === 'checking' && <p role="status" data-testid="private-session-checking">در حال بررسی وضعیت حساب…</p>}
         {sessionCheck === 'unavailable' && <div className="space-y-2" data-testid="private-session-unavailable"><p role="status" className="text-sm leading-6">وضعیت حساب از سرور تأیید نشد. این به معنی خروج از حساب یا حذف پرونده نیست.</p><button type="button" className={button} onClick={() => { setSessionCheck('checking'); void run(load); }}>بررسی دوباره وضعیت حساب</button></div>}
         <div className="space-y-2">
-          <h3 className="text-base font-extrabold">نوع حساب خود را انتخاب کنید</h3>
+          <h3 className="text-base font-extrabold">ورود به مانوکید</h3>
           <div role="group" aria-label="نوع حساب" className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <button type="button" aria-pressed={entryRole === 'family'} data-testid="care-entry-family" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'family' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { setEntryRole('family'); setNotice(''); }}><span>ورود بیمار و خانواده</span><span className="text-xs font-normal">پرونده فرزندان و کارت مراقبت</span></button>
-            <button type="button" aria-pressed={entryRole === 'pharmacist'} data-testid="care-entry-pharmacy" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'pharmacist' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { setEntryRole('pharmacist'); setNotice(''); }}><span>ورود داروخانه و داروساز</span><span className="text-xs font-normal">صندوق درخواست‌ها و صدور کارت</span></button>
+            <button type="button" aria-pressed={entryRole === 'family'} data-testid="care-entry-family" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'family' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { switchEntry('family'); }}><span>ورود بیمار و خانواده</span><span className="text-xs font-normal">پرونده فرزندان و کارت مراقبت</span></button>
+            <button type="button" aria-pressed={entryRole === 'pharmacist'} data-testid="care-entry-pharmacy" disabled={sessionCheck !== 'signed-out'} className={button + ' flex-col items-start py-3 ' + (entryRole === 'pharmacist' ? 'ring-2 ring-[var(--mano-primary)]' : 'opacity-80')} onClick={() => { switchEntry('pharmacist'); }}><span>ورود داروساز / پزشک</span><span className="text-xs font-normal">مسیر حرفه‌ای مستقل</span></button>
           </div>
           <h4 className="text-sm font-bold">{entryRole === 'family' ? 'ورود یا فعال‌سازی حساب خانواده' : 'ورود یا فعال‌سازی حساب داروساز'}</h4>
-          <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان؛ کد دعوت را از داروخانه طرف قرارداد دریافت کنید.' : 'فقط حساب داروساز دارای مجوز دعوت از اپراتور؛ انتخاب این مسیر به‌تنهایی دسترسی حرفه‌ای ایجاد نمی‌کند.'}</p>
-        </div>
-        <div className="no-print flex flex-wrap items-center gap-2">
-          <button type="button" disabled={sessionCheck !== 'signed-out'} className={button} onClick={() => void run(login)}>ورود با کلید عبور</button>
+          <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان.' : 'حساب داروساز با مجوز اپراتور. ورود مستقل پزشک هنوز فعال نشده است.'}</p>
         </div>
         {entryRole === 'family' && <FamilyEmailLogin key={sessionCheck === 'signed-out' ? 'ready' : 'waiting'} api={api} run={run} onLogin={load} onNotice={setNotice} disabled={sessionCheck !== 'signed-out'} />}
+        <div className="no-print flex flex-wrap items-center gap-2">
+          <button type="button" disabled={sessionCheck !== 'signed-out'} className={entryRole==='family'?'mano-btn-outline min-h-11 rounded-xl':button} onClick={() => void run(login)}>ورود با کلید عبور</button>
+        </div>
         <form key={entryRole} onSubmit={register} className="no-print space-y-2.5 border-t border-[var(--mano-hairline)] pt-3">
           <label className="block text-sm font-bold">{entryRole === 'family' ? 'کد دعوت داروخانه' : 'کد دعوت داروساز'}<input name="invitation" disabled={sessionCheck !== 'signed-out'} required autoComplete="off" className={inputStyle} /></label>
           <button disabled={sessionCheck !== 'signed-out'} className={button}>ثبت کلید عبور</button>
