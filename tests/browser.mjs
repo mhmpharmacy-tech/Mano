@@ -324,6 +324,9 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await page.getByRole("button", { name: "ذخیره مشخصات کودک", exact: true }).click();
   await waitForSavedAge(page, 18);
   await openRoute(page, "home", "home-screen");
+  await page.getByTestId("home-drawer-supplements-toggle").click();
+  const supplementsDrawer = page.getByRole("dialog", { name: "کشوی قفسه مکمل‌ها و بهداشت کودک" });
+  await supplementsDrawer.waitFor({ state: "visible" });
   for (const id of ["rec_vit_d3", "rec_iron_drops", "rec_zinc_multi", "rec_probiotic", "rec_omega3"]) {
     const card = page.getByTestId("home-supplement-" + id);
     await card.waitFor();
@@ -333,6 +336,10 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
     assert.ok(await glyph.locator("svg path").count() >= 4, "Layered icon geometry must render");
     assert.equal(await card.locator("img").count(), 0, "Category artwork is not a package photo");
   }
+
+  await page.keyboard.press("Escape");
+  await supplementsDrawer.waitFor({ state: "hidden" });
+  assert.equal(await page.locator("#root").evaluate(element => element.inert), false);
 
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("37.3");
