@@ -12,11 +12,17 @@ import { addFollowupRecord, addChild, addChildProfileRevision, addChildTrackingR
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { validateMultiMedicineDraft, prepareMultiMedicineCard } from './multi-medicine-draft.mjs';
 import { currentCareReminderCount } from './current-care-reminders.mjs';
+import { digest } from '../policy.mjs';
+import { validatePushSubscription, sealPushSubscription } from './push-subscription.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 
 export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, options={}) {
   const multiCardEnabled=options.multiCardIssuanceEnabled===true;
+  // Registration-only pilot, injected by a disposable test host. No production
+  // configuration or provider sender is enabled until device tests pass.
+  const pushKey=options.pushRegistrationKey;
+  const pushRegistrationEnabled=Buffer.isBuffer(pushKey)&&pushKey.length===32;
   const app = express();
   installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
   const allowAuth = createAuthLimiter();
@@ -121,6 +127,30 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, optio
       requireValue(actor && actor.id===initialActor.id && actor.context===initialActor.context,401,'LOGIN_REQUIRED');
       if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
+      if(req.path==='/push-device'){
+        requireValue(actor.role==='family',403,'NOT_ALLOWED');
+        const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.notice_push_device_status()') IS NOT NULL AS ready");
+        requireValue(schema.ready,404,'NOT_FOUND');
+        if(req.method==='GET') {
+          const {rows:[row]}=await client.query('SELECT mano_care.notice_push_device_status() AS registered');
+          return {registered:row.registered,registrationEnabled:pushRegistrationEnabled,deliveryEnabled:false};
+        }
+        requireValue(req.method==='POST',404,'NOT_FOUND');
+        if(exactBodyFields(req.body,['enabled'])&&req.body.enabled===false){
+          await client.query('SELECT mano_care.revoke_notice_push_device()');
+          return {registered:false,deliveryEnabled:false};
+        }
+        requireValue(pushRegistrationEnabled,404,'NOT_FOUND');
+        requireValue(validatePushSubscription(req.body),400,'INVALID_INPUT');
+        const sealed=sealPushSubscription(req.body,digest(token),pushKey);
+        try{
+          await client.query('SELECT mano_care.set_notice_push_device($1,$2)',[sealed.endpointDigest,sealed.subscriptionCipher]);
+        }catch(error){
+          if(error.code==='23505')throw new CareError(409,'PUSH_DEVICE_ALREADY_BOUND');
+          throw error;
+        }
+        return {registered:true,deliveryEnabled:false};
+      }
       if(req.method==='GET' && req.path==='/current-reminders'){
         requireValue(actor.role==='family',403,'NOT_ALLOWED');
         const data=await workspace(client,actor);
