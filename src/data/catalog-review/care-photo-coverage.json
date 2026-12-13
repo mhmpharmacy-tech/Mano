@@ -4,8 +4,8 @@
   "catalogCount": 550,
   "publishedCount": 282,
   "counts": {
-    "card-reference": 10,
-    "visual-only": 268,
+    "card-reference": 13,
+    "visual-only": 265,
     "reconstruction": 4,
     "missing-photo": 240,
     "identity-conflict": 22,
@@ -4188,10 +4188,8 @@
       "key": "family:mixacort-sina-5",
       "name": "میکساکورت — پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون سوسپانسیون قطره گوشی 10000 IU + 5 mg + 10 mg/mL، 5 میلی‌لیتر",
       "group": "medicine",
-      "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "state": "card-reference",
+      "missingIdentity": [],
       "path": "/assets/images/published-products/61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5.webp",
       "kind": "photographic_reference",
       "sha256": "61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5"
@@ -4200,10 +4198,8 @@
       "key": "family:otisept-sina-10",
       "name": "اوتیسپت — هیدروکورتیزون + استیک اسید محلول قطره گوشی 1% + 2%، 10 میلی‌لیتر",
       "group": "medicine",
-      "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "state": "card-reference",
+      "missingIdentity": [],
       "path": "/assets/images/published-products/1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732.webp",
       "kind": "photographic_reference",
       "sha256": "1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732"
@@ -6290,14 +6286,8 @@
       "key": "variant:var_iron_liposofer_forte",
       "name": "قطره آهن لیپوزوفر فورت (Liposofer Fort — بنیان سلامت کسری)",
       "group": "supplement",
-      "state": "visual-only",
-      "missingIdentity": [
-        "active",
-        "form",
-        "strength",
-        "pack",
-        "manufacturer"
-      ],
+      "state": "card-reference",
+      "missingIdentity": [],
       "path": "/assets/images/products/liposofer-forte.webp",
       "kind": "photographic_reference",
       "sha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1"
