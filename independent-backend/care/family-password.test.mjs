@@ -71,6 +71,10 @@ try{
   const simpleSession=await emailOnlyAuth.finish(simpleFlow.flow,simpleCode,'');
   assert.ok(simpleSession);
   await assert.rejects(emailOnlyAuth.finish(simpleFlow.flow,simpleCode,''),{code:'AUTH_FAILED'});
+  await admin.query('UPDATE mano_care.family_auth_limits SET attempts=0,last_sent=NULL,window_at=now() WHERE account_id=$1',[simple.accountId]);
+  const pending=await emailOnlyAuth.begin('simple@example.com'),pendingCode=messages.pop().code;
+  const disabledMode=await createFamilyAuth(pool,authEnv,mail);
+  await assert.rejects(disabledMode.finish(pending.flow,pendingCode,''),{code:'AUTH_FAILED'});
   await operate(admin,'recover',{accountId:simple.accountId,identityRechecked:true});
   await assert.rejects(emailOnlyAuth.begin('simple@example.com'),{code:'AUTH_FAILED'});
     const wrong=await auth.begin('family@example.com',password),firstCode=messages.pop().code;
@@ -176,6 +180,29 @@ try{
     assert.ok(!storage.includes(password)&&!storage.includes(emailCode)&&!storage.includes('browser@example.com'));
     assert.equal(await page.locator('[data-testid=family-email-login]').count(),0);
     await disable(demo.accountId);
+    const simpleBrowser=await issueFamilyPasswordAccount(admin,{label:'demo-simple-browser',email:'simple-browser@example.com'},authEnv,disable,mail);
+    messages.pop();
+    await admin.query('UPDATE mano_care.family_email_bindings SET email_only_review=true WHERE account_id=$1',[simpleBrowser.accountId]);
+    await admin.query('DELETE FROM mano_care.invitations WHERE account_id=$1',[simpleBrowser.accountId]);
+    const server2=https.createServer({cert,key});
+    server2.listen(0,'127.0.0.1');await once(server2,'listening');
+    const site2=new URL('https://localhost:'+server2.address().port);
+    server2.on('request',careApp(pool,site2,new URL('../../dist',import.meta.url).pathname,emailOnlyAuth));
+    try{
+      const simplePage=await browser.newPage({viewport:{width:390,height:844}});
+      await simplePage.goto(site2.origin+'/?autostart=1#/professional-login');
+      await simplePage.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
+      assert.equal(await simplePage.getByTestId('family-email-login').count(),0);
+      await simplePage.goto(site2.origin+'/?autostart=1#/family-login');
+      const simpleForm=simplePage.getByTestId('family-email-login');
+      await simpleForm.getByLabel('ایمیل خانواده',{exact:true}).fill('simple-browser@example.com');
+      assert.equal(await simpleForm.locator('input[type=password]').count(),0);
+      await simpleForm.getByRole('button',{name:'دریافت کد ورود',exact:true}).click();
+      await simpleForm.getByLabel('کد ورود',{exact:true}).fill(messages.pop().code);
+      await simpleForm.getByRole('button',{name:'تأیید کد و ورود',exact:true}).click();
+      await simplePage.getByTestId('private-child-create-form').waitFor();
+      await simplePage.close();
+    }finally{await disable(simpleBrowser.accountId);await new Promise(resolve=>server2.close(resolve));}
     console.log('PASS: mobile Chromium family invitation -> password selection -> email code -> existing family workspace, without Passkey; credentials absent from browser storage.');
   }else if(env.GITHUB_ACTIONS==='true')throw Error('Browser TLS fixture required in CI');
   console.log('PASS: family enrollment, hashing/encryption, persistent throttles, expiry, five-attempt lock, one-use concurrency, session rotation, recovery/disable, role isolation and same-origin secure-cookie HTTP boundaries. No email sent.');

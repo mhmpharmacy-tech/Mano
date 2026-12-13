@@ -182,9 +182,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const entryRole: Account['role'] = 'loginEntry' in route && route.loginEntry==='professional' ? 'pharmacist' : 'family';
   function switchEntry(role: Account['role']) {
     const loginEntry=role==='family'?'family':'professional';
-    if(surface==='profile')navigate({name:'my-child',loginEntry});
-    else if(surface==='desk')navigate({name:'ask-pharmacist',loginEntry});
-    else navigate({name:'care-cards',loginEntry});
+    if(loginEntry==='family')navigate({name:'my-child',loginEntry});
+    else navigate({name:'ask-pharmacist',loginEntry});
   }
   const [data, setData] = useState<Workspace | null>(null);
   const [notice, setNotice] = useState('');
@@ -456,6 +455,15 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
 
   const family = user?.role === 'family';
+  if(user && 'loginEntry' in route && route.loginEntry && user.role!==entryRole){
+    return <section className="mano-sheet-section space-y-3" aria-label="حساب فعال در مسیر دیگر">
+      <h2 className="font-bold">حساب دیگری فعال است</h2>
+      <p className="text-sm">برای ورود به این بخش ابتدا از حساب فعلی خارج شوید.</p>
+      <button className={button} disabled={busy} onClick={()=>void run(async()=>{await api('logout',{});clear();})}>خروج از حساب مستقل</button>
+      <button className={button} onClick={()=>switchEntry(user.role)}>بازگشت به حساب فعلی</button>
+      {notice && <p role="status">{notice}</p>}
+    </section>;
+  }
   const labs = data?.labs ?? [];
   const followups = data?.followups ?? [];
   return <section className="mano-sheet" aria-label={titles[surface]} data-testid={'private-care-' + surface}>

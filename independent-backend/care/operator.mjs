@@ -6,6 +6,7 @@ import { connectDatabase, transaction, verifyDatabase, verifyOperatorDatabase } 
 import { fields, idField, textField } from './records.mjs';
 import { issueReviewEmailAccount } from './email-invitations.mjs';
 import { issueFamilyPasswordAccount } from './family-operator.mjs';
+import { emailAddress,familyKey,emailLookup } from './family-crypto.mjs';
 
 // This module is only imported by the operator CLI and tests, never by the HTTP service.
 export async function operate(pool, kind, data) {
@@ -97,8 +98,9 @@ async function main() {
       console.log(JSON.stringify({ok:true,migrationApplied:!schema.present}));return;
     }
     if(kind==='family-email-only-setup'){
-      const {rows:[mode]}=await pool.query("SELECT EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='family_email_bindings' AND column_name='email_only_review') AS present");
+      const {rows:[mode]}=await pool.query("SELECT EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='family_login_challenges' AND column_name='auth_method') AS present");
       if(!mode.present)await pool.query(await readFile(new URL('family-email-only.sql',import.meta.url),'utf8'));
+      await pool.query('SELECT e.email_only_review,c.auth_method FROM mano_care.family_email_bindings e LEFT JOIN mano_care.family_login_challenges c USING(account_id) LIMIT 0');
       console.log(JSON.stringify({ok:true,migrationApplied:!mode.present}));return;
     }
     const chunks = [];
@@ -106,36 +108,18 @@ async function main() {
     for await (const chunk of process.stdin) { bytes += chunk.length; if (bytes > 4096) throw new Error('Input too large'); chunks.push(chunk); }
     const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     if(kind==='family-email-only-enable') {
-      fields(data,['accountId','identityRechecked']);
+      fields(data,['email','identityRechecked']);
       if(data.identityRechecked!==true)throw Error('Operator identity check required');
-      const id=idField(data.accountId);
+      const lookup=emailLookup(emailAddress(data.email),familyKey(env));
       await transaction(pool,async client=>{
+        const {rows:[binding]}=await client.query('SELECT account_id FROM mano_care.family_email_bindings WHERE email_lookup=$1',[lookup]);
+        if(!binding)throw Error('No matching synthetic account');
+        const id=binding.account_id;
         await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[id]);
         const {rowCount}=await client.query(`UPDATE mano_care.family_email_bindings e SET email_only_review=true
-          FROM mano_care.eligible_accounts a WHERE e.account_id=a.id AND a.id=$1 AND a.role='family'
-          AND a.label ~ '^demo-[a-z0-9-]{1,40}
-      const issued=await issueFamilyPasswordAccount(pool,data,env,id=>operate(pool,'disable',{accountId:id}));
-      console.log(JSON.stringify(issued));return;
-    }
-    if (kind === 'family-email' || kind === 'pharmacist-email') {
-      const issued=await issueReviewEmailAccount({kind:kind.slice(0,-6),data,env,
-        operate:(operation,input)=>operate(pool,operation,input)});
-      console.log(JSON.stringify(issued));return;
-    }
-    if (kind !== 'family-sms') { console.log(JSON.stringify(await operate(pool,kind,data))); return; }
-    fields(data,['label','phone']);
-    const issued = await operate(pool,'family',{label:data.label});
-    try { await sendFamilyInvite(data.phone,issued.invitation,process.env); }
-    catch { await operate(pool,'disable',{accountId:issued.accountId}); throw new Error('SMS acceptance not confirmed'); }
-    console.log(JSON.stringify({accountId:issued.accountId,acceptedByProvider:true}));
-  } finally { await pool.end(); }
-}
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch(() => { console.error('Care operator action failed. Check configuration, authorization and input.'); process.exitCode=1; });
-}
-
-          AND NOT EXISTS(SELECT 1 FROM mano_care.family_passwords p WHERE p.account_id=a.id)
-          AND NOT EXISTS(SELECT 1 FROM mano_care.credentials c WHERE c.account_id=a.id)`,[id]);
+          FROM mano_care.eligible_accounts a WHERE e.account_id=a.id AND a.id=$1 AND e.email_lookup=$2 AND a.role='family' AND a.label ~ '^demo-[a-z0-9-]{1,40}$'
+    AND NOT EXISTS(SELECT 1 FROM mano_care.family_passwords p WHERE p.account_id=a.id)
+    AND NOT EXISTS(SELECT 1 FROM mano_care.credentials c WHERE c.account_id=a.id)`,[id,lookup]);
         if(rowCount!==1)throw Error('Only prebound synthetic family without credentials');
         await client.query('DELETE FROM mano_care.invitations WHERE account_id=$1',[id]);
         await client.query('DELETE FROM mano_care.challenges WHERE account_id=$1',[id]);
