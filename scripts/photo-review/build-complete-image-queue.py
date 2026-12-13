@@ -39,6 +39,27 @@ def build(root=ROOT):
             url=ref.get("image") if isinstance(ref,dict) else ref
             sources[key]=url if https(url) else None
     require(set(sources)==set(keys),"incomplete source coverage")
+    # Published package visuals are independent of clinical/photo approval and private evidence.
+    registry=read(review/"published-product-photos.json")
+    require(registry["schemaVersion"]==1 and registry["publicationScope"]=="package_visual_only","invalid publication scope")
+    published={}
+    published_hashes=set()
+    variants=0
+    for entry in registry["entries"]:
+        key=entry["productKey"]
+        digest=entry["sha256"]
+        require(key not in published and digest not in published_hashes,"duplicate published visual")
+        require(entry.get("clinicalApprovalGranted") is False,"visual cannot grant clinical approval")
+        path=entry["path"]
+        require(isinstance(path,str) and path.startswith("/assets/images/") and ".." not in path.split("/"),"invalid published path")
+        asset=root/"public"/path.lstrip("/")
+        require(asset.is_file() and hashlib.sha256(asset.read_bytes()).hexdigest()==digest,"published image bytes mismatch")
+        published[key]=entry
+        published_hashes.add(digest)
+        if key.startswith("variant:"):
+            variants+=1
+        else:
+            require(key in by_key,"unknown published catalog product")
     approved=set()
     exact=set()
     candidate=set()
@@ -159,11 +180,20 @@ def build(root=ROOT):
             "archived_reference" if any(k in archives for k in ids) else
             "screened_link" if any(link["visuallyScreened"] for link in links) else
             "unreviewed_link" if links else "needs_source")
+    for row in rows:
+        row["publishedVisualKeys"]=[m["key"] for m in row["members"] if m["key"] in published]
+        row["activePublishedVisualKeys"]=[k for k in row["activeReviewKeys"] if k in published]
+        row["activeNeedsSourceAfterPublishedVisuals"]=(row["activeStatus"]=="needs_source" and not row["activePublishedVisualKeys"])
+    publication_coverage=dict(registryAssets=len(published),variantAssets=variants,
+        canonicalProducts=len(published)-variants,
+        coveredUnits=sum(bool(r["publishedVisualKeys"]) for r in rows),
+        activeCoveredUnits=sum(bool(r["activePublishedVisualKeys"]) for r in active_rows),
+        activeNeedsSourceUnits=sum(r["activeNeedsSourceAfterPublishedVisuals"] for r in active_rows))
     active_counts=Counter(r["activeStatus"] for r in active_rows)
     require(sum(active_counts.values())==len(active_rows), "active status count mismatch")
     counts=Counter(r["status"] for r in rows)
     require(sum(len(r["members"]) for r in rows)==len(items),"missing product")
-    return dict(schemaVersion=1,ownerScope=dict(source="src/data/clinical-rules/owner-catalog-scope-v71.json",excludedProducts=len(excluded),excludedUnits=len(rows)-len(active_rows),partialUnits=sum(r["ownerScope"]=="partial" for r in rows),activeProducts=len(items)-len(excluded),activeUnits=len(active_rows),activeCounts=dict(active_counts)),mode="source_acquisition_review_only",coverageScope="Registered and locally verified archive assets plus source links only; not total historical private image library coverage. needs_source means no source in these registries, not proof of no image.",privateReportedProducts=len(private_reports),privateReportedUnits=sum(any(p["key"] in private_reports for p in members) for members in groups.values()),privateReportedUnresolvedUnits=sum(r["status"]=="needs_source" and any(p["privateArchiveReports"] for p in r["members"]) for r in rows),catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
+    return dict(schemaVersion=1,publishedVisualCoverage=publication_coverage,ownerScope=dict(source="src/data/clinical-rules/owner-catalog-scope-v71.json",excludedProducts=len(excluded),excludedUnits=len(rows)-len(active_rows),partialUnits=sum(r["ownerScope"]=="partial" for r in rows),activeProducts=len(items)-len(excluded),activeUnits=len(active_rows),activeCounts=dict(active_counts)),mode="source_acquisition_review_only",coverageScope="Registered and locally verified archive assets plus source links only; not total historical private image library coverage. Legacy needs_source excludes published visuals; use publishedVisualCoverage and activeNeedsSourceAfterPublishedVisuals to avoid reacquisition.",privateReportedProducts=len(private_reports),privateReportedUnits=sum(any(p["key"] in private_reports for p in members) for members in groups.values()),privateReportedUnresolvedUnits=sum(r["status"]=="needs_source" and any(p["privateArchiveReports"] for p in r["members"]) for r in rows),catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)

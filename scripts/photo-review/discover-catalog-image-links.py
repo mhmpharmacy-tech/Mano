@@ -96,6 +96,7 @@ def run(queue,limit,offset=0):
     pages=defaultdict(list)
     for unit in queue["units"]:
         if unit.get("activeStatus",unit["status"])!="needs_source":continue
+        if unit.get("activePublishedVisualKeys"):continue
         allowed=set(unit.get("activeReviewKeys",[m["key"] for m in unit["members"]]))
         choices=[(member["key"],u) for member in unit["members"] if member["key"] in allowed for u in member["productPages"]
                  if valid_url(u) and urlparse(u).hostname in HOSTS and urlparse(u).path not in ("","/")]
