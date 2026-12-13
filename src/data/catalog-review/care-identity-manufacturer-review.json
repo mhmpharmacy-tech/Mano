@@ -244,6 +244,136 @@
       "packageMatched": false,
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "key": "family:acetaminophen-shafa",
+      "manufacturer": "لابراتوار داروسازی و بهداشتی شفا",
+      "source": "https://pillix.ir/medicine/med-bawh",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:acetaminophen-soha",
+      "manufacturer": "داروسازی سها",
+      "source": "https://pillix.ir/medicine/med-quu7",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:acetaminophen-kharazmi-susp",
+      "manufacturer": "داروسازی خوارزمی",
+      "source": "https://pillix.ir/medicine/med-o6o5",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ibuprofen-kharazmi",
+      "manufacturer": "داروسازی خوارزمی",
+      "source": "https://pillix.ir/medicine/med-amd6",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ketotifen-alborz",
+      "manufacturer": "البرز دارو",
+      "source": "https://pillix.ir/medicine/med-5xtb",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:amiten-amin",
+      "manufacturer": "داروسازی امین",
+      "source": "https://pillix.ir/medicine/med-kqjr",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ketotifen-kharazmi-60",
+      "manufacturer": "داروسازی خوارزمی",
+      "source": "https://pillix.ir/medicine/med-gpmq",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ketotifen-abidi",
+      "manufacturer": "داروسازی دکتر عبیدی",
+      "source": "https://pillix.ir/medicine/med-ea9p",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:amoxicillin-loghman",
+      "manufacturer": "دارویی و بهداشتی لقمان",
+      "source": "https://pillix.ir/medicine/med-1qgb",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:amoxil-jaber",
+      "manufacturer": "داروسازی جابرابن حیان",
+      "source": "https://pillix.ir/medicine/med-i6sn",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:cefixigen-behestan",
+      "manufacturer": "بهستان فارمد",
+      "source": "https://pillix.ir/medicine/med-wxp4",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:azithromycin-toliddaru",
+      "manufacturer": "داروسازی تولید دارو",
+      "source": "https://pillix.ir/medicine/med-bvdj",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:azithromycin-farabi",
+      "manufacturer": "داروسازی فارابی",
+      "source": "https://pillix.ir/medicine/med-wjia",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
