@@ -611,8 +611,8 @@ const LegacyMyChildScreen: React.FC = () => {
           className="mano-sheet-section min-w-0"
         >
           <DisclosureSection
-            title="کارت آماده تحویل به داروخانه و مطب (چاپ / PDF)"
-            subtitle="خلاصه وضعیت کودک، حساسیت‌ها و دوزهای ۲۴ ساعت اخیر برای ارائه به پزشک یا داروساز"
+            titleFa="کارت آماده تحویل به داروخانه و مطب (چاپ / PDF)"
+            subtitleFa="خلاصه وضعیت کودک، حساسیت‌ها و دوزهای ۲۴ ساعت اخیر برای ارائه به پزشک یا داروساز"
             icon={<ClipboardList aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />}
           >
             <div className="pt-2">
