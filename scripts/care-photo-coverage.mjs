@@ -8,6 +8,20 @@ const options=read('src/data/catalog-review/care-card-photo-options.json').entri
 const excluded=new Set(read('src/data/clinical-rules/owner-catalog-scope-v71.json').excludedKeys);
 const conflicts=new Set(read('src/data/clinical-rules/catalog-storage-brand-review.json').identityConflicts.map(x=>x.key));
 const fields=['active','form','strength','pack','manufacturer'];
+const discrepancies=read('src/data/catalog-review/care-identity-discrepancies-20261213.json');
+assert.equal(discrepancies.schemaVersion,1);
+assert.equal(discrepancies.scope,'unresolved_source_discrepancies_not_approval');
+const pendingKeys=new Set();
+for(const d of discrepancies.entries){
+ assert(catalog.some(c=>c.key===d.key)&&fields.includes(d.field));
+ assert(!pendingKeys.has(d.key));
+ assert(typeof d.resolution==='string'&&d.resolution.trim()&&d.clinicalApproved===false&&d.photoAttachmentApproved===false);
+ assert(!options.some(o=>o.key===d.key),'Unresolved identity must not enter card options');
+ assert(!published.some(p=>p.productKey===d.key),'Resolve recorded discrepancy before publishing the held package');
+ pendingKeys.add(d.key);
+ conflicts.add(d.key);
+}
+
 const identityReview=read('src/data/catalog-review/care-identity-manufacturer-review.json');
 assert.equal(identityReview.schemaVersion,1);
 assert.equal(identityReview.scope,'reported_manufacturer_not_package_verification');
