@@ -23,12 +23,12 @@ byId('pharmacyForm').onsubmit=async e=>{e.preventDefault();if(!confirm('نام �
 let auditCursor=null;const events={family_created:'ایجاد حساب خانواده',family_enabled:'فعال‌سازی خانواده',family_disabled:'تعلیق خانواده',staff_created:'ثبت داروساز',staff_approved:'تأیید داروساز',staff_suspended:'تعلیق داروساز',staff_verification_changed:'تغییر بررسی صلاحیت',pharmacy_created:'ثبت داروخانه',pharmacy_enabled:'فعال‌سازی داروخانه',pharmacy_disabled:'تعلیق داروخانه'};
 async function audit(before){try{const r=await request('/audit',{before}),out=byId('auditList');out.replaceChildren();for(const v of r.events){const li=document.createElement('li');li.textContent=(events[v.kind]||v.kind)+' — '+new Date(v.event_at).toLocaleString('fa-IR')+' — '+v.subject_id;out.append(li);}auditCursor=r.next;byId('auditNext').hidden=!auditCursor;}catch{status.textContent='گزارش آماده نیست یا اتصال برقرار نشد.';}}
 byId('auditLoad').onclick=()=>audit(null);byId('auditNext').onclick=()=>audit(auditCursor);
-byId('lock').onclick=async()=>{token='';if(remote){try{await fetch('/owner/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});}catch{status.textContent='خروج سمت سرور تأیید نشد؛ مرورگر را ببندید.';return;}}location.replace('/');};
+byId('lock').onclick=async()=>{try{const r=remote?await fetch('/owner/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}):await fetch('/lock',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:'{}'});if(!r.ok&&r.status!==401)throw Error();}catch{status.textContent='خروج سمت سرور تأیید نشد؛ مرورگر را ببندید.';return;}token='';location.replace('/');};
 </script></html>`;
 function json(res,code,body){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(body));}
 export function createOwnerPanel({provision,list,disable,staff,dashboard,remote=false,token=randomBytes(32).toString('hex')}) {
   if(typeof provision!=='function'||!/^[a-f0-9]{64}$/.test(token))throw Error('Invalid panel configuration');
-  let busy=false;
+  let busy=false,locked=false;
   const secret=Buffer.from('Bearer '+token);
   const server=http.createServer(async(req,res)=>{
     const nonce=randomBytes(16).toString('base64');
@@ -41,9 +41,9 @@ export function createOwnerPanel({provision,list,disable,staff,dashboard,remote=
     const host=address&&typeof address==='object'?'127.0.0.1:'+address.port:'';
     if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==host)return json(res,403,{ok:false});
     if(req.method==='GET'&&req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(html(nonce,remote));}
-    if(req.method!=='POST'||!['/family','/accounts','/disable','/staff/list','/staff/pharmacies','/staff/create','/staff/access','/staff/setup','/overview','/audit','/pharmacy/create'].includes(req.url))return json(res,404,{ok:false});
+    if(req.method!=='POST'||!['/family','/accounts','/disable','/staff/list','/staff/pharmacies','/staff/create','/staff/access','/staff/setup','/overview','/audit','/pharmacy/create','/lock'].includes(req.url))return json(res,404,{ok:false});
     const provided=Buffer.from(req.headers.authorization??'');
-    if(req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json'||provided.length!==secret.length||!timingSafeEqual(secret,provided))
+    if(locked||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json'||provided.length!==secret.length||!timingSafeEqual(secret,provided))
       return json(res,403,{ok:false});
     if(busy)return json(res,429,{ok:false});
     busy=true;
@@ -51,6 +51,7 @@ export function createOwnerPanel({provision,list,disable,staff,dashboard,remote=
       const chunks=[];let size=0;
       for await(const chunk of req){size+=chunk.length;if(size>2048){return json(res,413,{ok:false});}chunks.push(chunk);}
       const data=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      if(req.url==='/lock'){if(remote||!data||Object.keys(data).length!==0)return json(res,400,{ok:false});locked=true;return json(res,200,{ok:true});}
       if(['/overview','/audit','/pharmacy/create'].includes(req.url)){
         const actions={'/overview':dashboard?.overview,'/audit':dashboard?.audit,'/pharmacy/create':dashboard?.createPharmacy};
         const action=actions[req.url];
