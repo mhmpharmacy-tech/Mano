@@ -16,12 +16,21 @@ describe('Feature navigation catalog', () => {
   ];
 
   it('makes every tool reachable through its existing hash destination', () => {
-    assert.deepEqual(Object.keys(FEATURES).sort(), [...destinationIds].sort());
+    assert.deepEqual(Object.keys(FEATURES).sort(), [...destinationIds, 'pharmacist-portal'].sort());
     for (const id of destinationIds) {
       const feature = FEATURES[id];
       assert.equal(feature.route.name, id);
       assert.equal(parseHashToRoute(routeToHash(feature.route)).name, id);
     }
+  });
+
+  it('keeps the professional workspace routable but outside family shortcuts', () => {
+    const feature = FEATURES['pharmacist-portal'];
+    assert.equal(parseHashToRoute(routeToHash(feature.route)).name, 'pharmacist-portal');
+    assert.equal(feature.availability, 'local-draft');
+    assert.ok(!HUB_FEATURE_IDS.includes('pharmacist-portal'));
+    assert.ok(!HOME_TOOL_FEATURE_IDS.includes('pharmacist-portal'));
+    assert.ok(!HOME_SECONDARY_FEATURE_IDS.includes('pharmacist-portal'));
   });
 
   it('groups every destination exactly once under a titled section', () => {
