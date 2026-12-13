@@ -141,6 +141,48 @@
         "pack": "30 میلی‌لیتر",
         "manufacturer": "بنیان سلامت کسری"
       }
+    },
+    {
+      "key": "family:mixacort-sina-5",
+      "name": "میکساکورت — پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون سوسپانسیون قطره گوشی 10000 IU + 5 mg + 10 mg/mL، 5 میلی‌لیتر",
+      "sha256": "61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5",
+      "kind": "photographic_reference",
+      "path": "/assets/images/published-products/61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5.webp",
+      "identity": {
+        "active": "پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون",
+        "form": "سوسپانسیون قطره گوشی",
+        "strength": "10000 IU + 5 mg + 10 mg/mL",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "family:otisept-sina-10",
+      "name": "اوتیسپت — هیدروکورتیزون + استیک اسید محلول قطره گوشی 1% + 2%، 10 میلی‌لیتر",
+      "sha256": "1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732",
+      "kind": "photographic_reference",
+      "path": "/assets/images/published-products/1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732.webp",
+      "identity": {
+        "active": "هیدروکورتیزون + استیک اسید",
+        "form": "محلول قطره گوشی",
+        "strength": "1% + 2%",
+        "pack": "10 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "variant:var_iron_liposofer_forte",
+      "name": "قطره آهن لیپوزوفر فورت (Liposofer Fort — بنیان سلامت کسری)",
+      "sha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
+      "kind": "photographic_reference",
+      "path": "/assets/images/products/liposofer-forte.webp",
+      "identity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره سوسپانسیون خوراکی",
+        "strength": "14 mg آهن در 1 mL",
+        "pack": "30 mL",
+        "manufacturer": "بنیان سلامت کسری"
+      }
     }
   ]
 }
