@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -208,6 +208,8 @@ export const DedicatedSupplementCategoryHub: React.FC<{
   const catalog = getIranianCatalogForGuideId(guide.id);
   const [compareLeftId, setCompareLeftId] = useState<string | null>(null);
   const comparatorRef = useRef<HTMLDivElement>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { backRef.current?.focus(); }, [guide.id]);
 
   return (
     <div
@@ -219,6 +221,7 @@ export const DedicatedSupplementCategoryHub: React.FC<{
         <button
           type="button"
           data-testid="category-hub-back-btn"
+          ref={backRef}
           onClick={onBack}
           className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-extrabold text-[var(--mano-ink)] hover:bg-[var(--mano-surface-soft)]"
         >

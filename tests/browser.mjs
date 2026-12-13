@@ -190,6 +190,17 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await treatmentTrigger.evaluate(element => element === document.activeElement), true);
 
   await openRoute(page, "supplements-hygiene", "supplements-hygiene-screen");
+  const categoryTrigger = page.locator('[data-testid^="supplement-guide-"]').first();
+  const categoryId = (await categoryTrigger.getAttribute("data-testid")).replace("supplement-guide-", "");
+  await categoryTrigger.click();
+  const categoryHub = page.getByTestId(`dedicated-category-hub-${categoryId}`);
+  await categoryHub.waitFor({ state: "visible" });
+  const back = categoryHub.getByTestId("category-hub-back-btn");
+  assert.equal(await back.evaluate(element => element === document.activeElement), true, "Category navigation must move focus to a usable control");
+  await assertNoPageOverflow(page, "320px supplement category");
+  await back.click();
+  await categoryHub.waitFor({ state: "hidden" });
+  assert.equal(await categoryTrigger.evaluate(element => element === document.activeElement), true, "Returning from a category must restore focus");
   // Supplement guides now use dedicated pages; hygiene guides still exercise the modal contract.
   await page.getByTestId("tab-hygiene").click();
   const guideTrigger = page.locator('[data-testid^="supplement-guide-"][aria-haspopup="dialog"]').first();
