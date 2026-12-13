@@ -5,7 +5,7 @@ const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&
 const bounded=(value,max)=>typeof value==='string'&&value.trim().length>0&&value.length<=max&&!value.includes('\0');
 const normal=value=>value.normalize('NFKC').replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776)).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ').trim().toLowerCase();
 
-// Preparatory contract only. No existing issue endpoint accepts this format yet.
+// Explicit per-medicine review; production issuance remains gated.
 // Each medicine has its own review and instructions; no first-item fallback.
 // Exact duplicates are blocked. Ingredient overlap is NOT automatically ruled out.
 export function validateMultiMedicineDraft(input){
@@ -32,4 +32,29 @@ export function validateMultiMedicineDraft(input){
       attested:true,review:review.review,...(photo?{photo}:{})});
   }
   return {status:'recordable-draft',draft:{version:'multi-medicine-draft-v1',items,combinedReviewed:true,combinedNote:input.combinedNote.trim()}};
+}
+
+// A legacy reader must receive every instruction, not just the first medicine.
+// The existing immutable cards table has a 1500-character instructions bound.
+// Reject instead of truncating. The combined note is an internal review record;
+// all family-directed instructions must be included in the individual items.
+export function prepareMultiMedicineCard(input){
+  const checked=validateMultiMedicineDraft(input);
+  if(checked.status!=='recordable-draft')return checked;
+  const draft=checked.draft;
+  const publicItems=draft.items.map(({medicine,strength,instructions,followUp,photo})=>({
+    medicine,strength,instructions,followUp,...(photo?{photo}:{})
+  }));
+  const instructions=publicItems.map((item,index)=>
+    'داروی '+(index+1)+': '+item.medicine+'\nغلظت: '+item.strength+'\n'+item.instructions+'\nپیگیری: '+item.followUp
+  ).join('\n\n');
+  if(instructions.length>1500)return {status:'legacy-limit'};
+  const review={version:'review-v1',mode:'other',source:'Multi-medicine: individual sources recorded in multiMedicine.items',
+    patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null,
+    multiMedicine:{version:'multi-medicine-v1',items:draft.items,combinedReviewed:true,combinedNote:draft.combinedNote}};
+  return {status:'recordable-card',card:{
+    medicine:'کارت مراقبت چنددارویی — '+publicItems.length+' دارو',
+    strength:'غلظت هر دارو در دستور اختصاصی آن آمده است.',
+    instructions,followUp:'پیگیری هر دارو در متن کارت آمده است.',review,publicItems
+  }};
 }
