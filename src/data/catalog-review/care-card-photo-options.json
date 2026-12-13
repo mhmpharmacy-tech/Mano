@@ -183,6 +183,160 @@
         "pack": "30 mL",
         "manufacturer": "بنیان سلامت کسری"
       }
+    },
+    {
+      "key": "family:loprax-exir",
+      "name": "لوپراکس — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+      "sha256": "0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743.webp",
+      "identity": {
+        "active": "سفیکسیم",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": "داروسازی اکسیر"
+      }
+    },
+    {
+      "key": "family:rinosaltin-sina",
+      "name": "رینوسالتین — سدیم کلراید قطره بینی 0.65%، 20 میلی‌لیتر",
+      "sha256": "6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904.png",
+      "identity": {
+        "active": "سدیم کلراید",
+        "form": "قطره بینی",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "family:restanex-sina-nasal-20",
+      "name": "رستانکس — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 20 میلی‌لیتر",
+      "sha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0.webp",
+      "identity": {
+        "active": "مومتازون فوروآت",
+        "form": "اسپری سوسپانسیون بینی",
+        "strength": "0.05%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "family:olantin-sina-5",
+      "name": "اولانتین — اولوپاتادین (به صورت هیدروکلراید) محلول قطره چشمی 0.1%، 5 میلی‌لیتر",
+      "sha256": "c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e.jpg",
+      "identity": {
+        "active": "اولوپاتادین (به صورت هیدروکلراید)",
+        "form": "محلول قطره چشمی",
+        "strength": "0.1%",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "name": "کتوکونازول داروپخش — کتوکونازول کرم موضعی 2%، 30 گرم",
+      "sha256": "78563940e97e238404a8aa2a93aa68408bcb5eaea61732ed93237efa95faf984",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/78563940e97e238404a8aa2a93aa68408bcb5eaea61732ed93237efa95faf984.png",
+      "identity": {
+        "active": "کتوکونازول",
+        "form": "کرم موضعی",
+        "strength": "2%",
+        "pack": "30 گرم",
+        "manufacturer": "کارخانجات دارو پخش"
+      }
+    },
+    {
+      "key": "family:mupirocin-najo-oint-15",
+      "name": "موپیروسین ناژو — موپیروسین پماد موضعی 2%، 15 گرم",
+      "sha256": "b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16.webp",
+      "identity": {
+        "active": "موپیروسین",
+        "form": "پماد موضعی",
+        "strength": "2%",
+        "pack": "15 گرم",
+        "manufacturer": "ایران ناژو"
+      }
+    },
+    {
+      "key": "family:behzinc-behvazan-oint-30",
+      "name": "بهزینک — زینک اکساید پماد موضعی 25%، 30 گرم",
+      "sha256": "68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0.webp",
+      "identity": {
+        "active": "زینک اکساید",
+        "form": "پماد موضعی",
+        "strength": "25%",
+        "pack": "30 گرم",
+        "manufacturer": "داروسازی بهوزان"
+      }
+    },
+    {
+      "key": "family:tacril-tehranchemie-003-30",
+      "name": "تاکریل — تاکرولیموس پماد موضعی 0.03%، 30 گرم",
+      "sha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30.webp",
+      "identity": {
+        "active": "تاکرولیموس",
+        "form": "پماد موضعی",
+        "strength": "0.03%",
+        "pack": "30 گرم",
+        "manufacturer": "داروسازی تهران شیمی"
+      }
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "name": "تاکریل — تاکرولیموس پماد موضعی 0.1%، 30 گرم",
+      "sha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3.webp",
+      "identity": {
+        "active": "تاکرولیموس",
+        "form": "پماد موضعی",
+        "strength": "0.1%",
+        "pack": "30 گرم",
+        "manufacturer": "داروسازی تهران شیمی"
+      }
+    },
+    {
+      "key": "family:lactulose-kimazi-120",
+      "name": "لاکتولوز کیمازی — شربت خوراکی 10 g/15 mL، 120 میلی‌لیتر",
+      "sha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp",
+      "identity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "کیمیا کالای رازی (کیمازی)"
+      }
+    },
+    {
+      "key": "family:neotadine-abidi-120",
+      "name": "نئوتادین عبیدی — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 120 میلی‌لیتر",
+      "sha256": "61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6.webp",
+      "identity": {
+        "active": "دس لوراتادین",
+        "form": "شربت خوراکی",
+        "strength": "2.5 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "داروسازی دکتر عبیدی"
+      }
     }
   ]
 }
