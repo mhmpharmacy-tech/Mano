@@ -80,6 +80,14 @@ export async function testNoticeOutbox(admin,pool) {
     assert.deepEqual(await states(case3),[{kind:'card',state:'cancelled'}]);
     await client.query('UPDATE mano_care.notice_email_consent SET revoked_at=now() WHERE account_id=$1',[family]);
     assert.equal((await states(case2)).find(x=>x.kind==='recall').state,'cancelled');
+    const oldBinding=(await client.query('SELECT email_cipher FROM mano_care.family_email_bindings WHERE account_id=$1',[family])).rows[0];
+    await client.query('UPDATE mano_care.family_email_bindings SET email_lookup=$2,email_cipher=$3 WHERE account_id=$1',
+      [family,'b'.repeat(64),encryptEmail('changed@example.invalid',family,Buffer.alloc(32,5))]);
+    assert.equal((await client.query('SELECT 1 FROM mano_care.notice_verified_binding WHERE account_id=$1',[family])).rowCount,0);
+    assert.equal((await client.query('SELECT 1 FROM mano_care.notice_email_consent WHERE account_id=$1',[family])).rowCount,0);
+    await client.query('UPDATE mano_care.family_email_bindings SET email_lookup=$2,email_cipher=$3 WHERE account_id=$1',[family,lookup,oldBinding.email_cipher]);
+    const returned=randomUUID();await makeCase(returned);await issue(returned);
+    assert.deepEqual(await states(returned),[]);
     await client.query('ROLLBACK');
     assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.notice_outbox WHERE family_id=$1',[family])).rows[0].n,0);
   }finally{await client.query('ROLLBACK').catch(()=>{});client.release();}
