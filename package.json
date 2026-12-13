@@ -3,7 +3,7 @@
   "version": "18.0.0",
   "private": true,
   "type": "module",
-  "description": "MANO Kid — Pediatric Care & Medication Safety Companion",
+  "description": "MANO Kid \u2014 Pediatric Care & Medication Safety Companion",
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node scripts/start-web.mjs",
@@ -12,7 +12,7 @@
     "preflight:liara": "node scripts/preflight-host.mjs --target=liara",
     "verify:liara": "node scripts/liara-verify.mjs",
     "validate:assets": "node scripts/validate-asset-registry.mjs",
-    "prebuild": "node scripts/prepare-mascot.mjs && node scripts/prepare-care-build.mjs prepare",
+    "prebuild": "node scripts/validate-published-product-photos.mjs && node scripts/prepare-mascot.mjs && node scripts/prepare-care-build.mjs prepare",
     "build": "vite build",
     "postbuild": "node scripts/prepare-care-build.mjs finish",
     "lint": "eslint .",

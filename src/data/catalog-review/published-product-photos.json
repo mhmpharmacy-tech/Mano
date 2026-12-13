@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "publicationScope": "package_visual_only",
+  "entries": [
+    {
+      "productKey": "base:kharazmi-adsol",
+      "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
+      "category": "supplement",
+      "path": "/assets/images/published-products/1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594.jpg",
+      "sha256": "1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594",
+      "visualKind": "manufacturer_visual",
+      "sourcePage": "https://kharazmipharm.com/product/adsol-vitaminad-30ml/",
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:ciplex-sina-10",
+      "name": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 10 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp",
+      "sha256": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114",
+      "visualKind": "photographic_reference",
+      "sourcePage": "https://daroosanj.com/drug/ciprofloxacin/ciplex-solution",
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:clavicillin-kowsar",
+      "name": "کلاویسیلین — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
+      "sha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
+      "visualKind": "photographic_reference",
+      "sourcePage": "https://daroosanj.com/drug/co-amoxiclav/clavicillin-powder/suspension-400mg-57mg",
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:mixacort-sina-5",
+      "name": "میکساکورت — پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون سوسپانسیون قطره گوشی 10000 IU + 5 mg + 10 mg/mL، 5 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5.webp",
+      "sha256": "61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5",
+      "visualKind": "photographic_reference",
+      "sourcePage": "https://daroosanj.com/drug/polymyxin-b-neomycin-hydrocortisone/myxacort",
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "name": "شیرخشک نان AR نستله — ۳۷۰ گرم",
+      "category": "special_formula",
+      "path": "/assets/images/published-products/7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b.png",
+      "sha256": "7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b",
+      "visualKind": "manufacturer_visual",
+      "sourcePage": "https://www.nestle.ir/fa/brands/nan-ar",
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:otisept-sina-10",
+      "name": "اوتیسپت — هیدروکورتیزون + استیک اسید محلول قطره گوشی 1% + 2%، 10 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732.webp",
+      "sha256": "1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732",
+      "visualKind": "photographic_reference",
+      "sourcePage": "https://daroosanj.com/drug/hydrocortisone-acetic-acid/oticept-solution",
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "variant:var_iron_sideral",
+      "name": "قطره آهن سیدرال گوچه (SiderAL Gocce INT.)",
+      "category": "supplement",
+      "path": "/assets/images/products/sideral-gocce.webp",
+      "sha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
+      "visualKind": "photographic_reference",
+      "sourcePage": null,
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "variant:var_iron_liposofer_forte",
+      "name": "قطره آهن لیپوزوفر فورت (Liposofer Fort — بنیان سلامت کسری)",
+      "category": "supplement",
+      "path": "/assets/images/products/liposofer-forte.webp",
+      "sha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
+      "visualKind": "photographic_reference",
+      "sourcePage": null,
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "variant:var_iron_irofix_syrup",
+      "name": "شربت آهن آیروفیکس (Irofix Syrup — ۱۵۰ میلی‌لیتر)",
+      "category": "supplement",
+      "path": "/assets/images/products/irofix-syrup-150.webp",
+      "sha256": "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19",
+      "visualKind": "photographic_reference",
+      "sourcePage": null,
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "variant:var_iron_vitaglobin_tonic",
+      "name": "تونیک مایع ویتاگلوبین ویتان (Vitaglobin Liquid Tonic — ۲۰۰ میلی‌لیتر)",
+      "category": "supplement",
+      "path": "/assets/images/products/vitaglobin-tonic-200.webp",
+      "sha256": "49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740",
+      "visualKind": "photographic_reference",
+      "sourcePage": null,
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "variant:var_multi_vivakids_drops",
+      "name": "قطره مولتی‌ویتامین ویواکیدز (VivaKids Multivitamin Drops — ۳۰ میلی‌لیتر)",
+      "category": "supplement",
+      "path": "/assets/images/products/vivakids-multivitamin-drops-30.webp",
+      "sha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
+      "visualKind": "photographic_reference",
+      "sourcePage": null,
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "variant:var_multi_fefol_kids_immunity",
+      "name": "شربت ففول کیدز + ایمیونیتی (Fefol Kids + Immunity — ۱۲۰ میلی‌لیتر)",
+      "category": "supplement",
+      "path": "/assets/images/products/fefol-kids-immunity-120.webp",
+      "sha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",
+      "visualKind": "photographic_reference",
+      "sourcePage": null,
+      "publicationAuthorizedOn": "2026-12-13",
+      "clinicalApprovalGranted": false
+    }
+  ]
+}
