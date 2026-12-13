@@ -86,10 +86,30 @@ for(const e of identityEvidence.entries){
   }
 }
 
+const observed=read('src/data/catalog-review/care-card-package-observations-20261213.json');
+const manufacturerReports=read('src/data/catalog-review/care-identity-manufacturer-review.json');
+assert.equal(observed.schemaVersion,1);
+assert.equal(observed.scope,'visual_reference_not_label_or_clinical_verification');
+assert.equal(new Set(observed.entries.map(e=>e.key)).size,observed.entries.length);
+for(const e of observed.entries){
+  const p=registry.entries.find(x=>x.productKey===e.key);
+  const c=catalog.items.find(x=>x.key===e.key);
+  const r=manufacturerReports.entries.find(x=>x.key===e.key);
+  assert(p&&c&&r&&c.sourceStatus!=='conflict');
+  assert(!identityEvidence.entries.some(x=>x.key===e.key));
+  assert(p.visualKind==='package_reference'&&p.sha256===e.sha256);
+  assert(bulk.entries.some(x=>x.productKey===e.key&&x.sha256===e.sha256&&x.origin==='v16_selected_private_reference'));
+  assert.equal(e.source,r.source);
+  assert.equal(e.identity.manufacturer,r.manufacturer);
+  for(const field of ['active','form','strength','pack'])assert.equal(e.identity[field],c.reportedIdentity[field]);
+  assert(e.observation.trim().length>20&&e.decision==='eligible_reference_requires_pharmacist_physical_package_confirmation');
+  assert.equal(e.clinicalApproved,false);assert.equal(e.labelVerified,false);
+  assert(care.entries.some(x=>x.key===e.key&&x.sha256===e.sha256));
+}
 for(const option of care.entries){
   const p=registry.entries.find(e=>e.productKey===option.key);
   const c=catalog.items.find(e=>e.key===option.key);
-  const evidence=identityEvidence.entries.find(e=>e.key===option.key);
+  const evidence=identityEvidence.entries.find(e=>e.key===option.key)??observed.entries.find(e=>e.key===option.key);
   assert(p&&(c?.sourceStatus!=='conflict')&&(c||evidence)&&['medicine','supplement','cough','colic_support'].includes(p.category));
   assert(!scope.excludedKeys.includes(option.key)&&!conflictKeys.has(option.key));
   assert(['manufacturer_visual','photographic_reference','package_reference'].includes(p.visualKind));
