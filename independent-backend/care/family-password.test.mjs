@@ -11,7 +11,7 @@ import { createFamilyAuth } from './family-auth.mjs';
 import { issueFamilyPasswordAccount, provisionEmailOnlyFamily } from './family-operator.mjs';
 import { operate } from './operator.mjs';
 import { careApp } from './host.mjs';
-import { createOwnerPanel } from './owner-panel.mjs';
+import { createOwnerPanel,openOwnerDatabase } from './owner-panel.mjs';
 import {listOwnerFamilies,disableOwnerFamily} from './owner-accounts.mjs';
 import { digest } from '../policy.mjs';
 
@@ -32,6 +32,16 @@ const mail=async(email,code,invitation)=>{if(failure)throw Error('Synthetic prov
 const disable=id=>operate(admin,'disable',{accountId:id});
 let server,browser,tlsServer;
 try{
+  const ownerTls=await openOwnerDatabase(env);
+  assert.equal(ownerTls.databaseTls,true);await ownerTls.pool.end();
+  const ownerPrivateEnv={...env,MANO_CARE_OPERATOR_TRANSPORT:'liara-private',MANO_CARE_ACCEPT_UNENCRYPTED_OPERATOR_DB:'true',MANO_CARE_DB_CA_FILE:undefined,MANO_CARE_OPERATOR_DB_CA_FILE:undefined};
+  await assert.rejects(openOwnerDatabase({...ownerPrivateEnv,MANO_CARE_ACCEPT_UNENCRYPTED_OPERATOR_DB:'false'}));
+  await assert.rejects(openOwnerDatabase({...ownerPrivateEnv,MANO_CARE_OPERATOR_DB_CA_FILE:env.MANO_CARE_DB_CA_FILE}));
+  if(new URL(env.MANO_CARE_OPERATOR_URL).port==='5432'){
+    const ownerPrivate=await openOwnerDatabase(ownerPrivateEnv);
+    assert.equal(ownerPrivate.databaseTls,false);await ownerPrivate.pool.end();
+    console.log('PASS: owner panel accepts separately authorized private operator transport; retains default TLS and rejects missing consent or CA in plaintext mode.');
+  }
   await admin.query(readFileSync(new URL('family-password.sql',import.meta.url),'utf8'));
   const installationSql=readFileSync(new URL('installation-audit.sql',import.meta.url),'utf8');
   const installation=(await admin.query(installationSql)).rows;

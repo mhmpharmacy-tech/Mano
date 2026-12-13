@@ -54,16 +54,22 @@ export function createOwnerPanel({provision,list,disable,token=randomBytes(32).t
   server.maxHeadersCount=32;
   return {server,token};
 }
+export async function openOwnerDatabase(env=process.env){
+  // Same explicit operator transport policy as the existing operator CLI.
+  // Runtime flags never authorize an operator plaintext connection.
+  const ca=env.MANO_CARE_OPERATOR_DB_CA_FILE ??
+    (env.MANO_CARE_OPERATOR_TRANSPORT==='liara-private'?undefined:env.MANO_CARE_DB_CA_FILE);
+  const pool=connectDatabase(env.MANO_CARE_OPERATOR_URL,ca,true,env);
+  try{return {pool,...await verifyOperatorDatabase(pool)};}
+  catch(error){await pool.end();throw error;}
+}
 async function main(){
   const env=process.env;
   if(env.MANO_CARE_OWNER_PANEL_ENABLED!=='true'||env.MANO_CARE_FAMILY_PASSWORD_ENABLED!=='true'||env.MANO_CARE_FAMILY_EMAIL_ONLY_REVIEW_ENABLED!=='true')throw Error('Owner panel disabled');
-  // No insecure-network exception for this workstation-facing tool.
-  if((env.MANO_CARE_OPERATOR_TRANSPORT??'tls')!=='tls')throw Error('Authenticated TLS required');
   familyKey(env);
-  const pool=connectDatabase(env.MANO_CARE_OPERATOR_URL,env.MANO_CARE_OPERATOR_DB_CA_FILE??env.MANO_CARE_DB_CA_FILE,true,env);
+  const {pool,databaseTls}=await openOwnerDatabase(env);
   try{
-    const check=await verifyOperatorDatabase(pool);
-    if(!check.databaseTls)throw Error('TLS required');
+    if(!databaseTls)console.error('Operator database transport is explicitly authorized private plaintext; traffic is not encrypted.');
     await pool.query('SELECT e.email_only_review,c.auth_method FROM mano_care.family_email_bindings e LEFT JOIN mano_care.family_login_challenges c USING(account_id) LIMIT 0');
     const {server,token}=createOwnerPanel({provision:data=>provisionEmailOnlyFamily(pool,data,env),
       list:data=>listOwnerFamilies(pool,data,env),disable:data=>disableOwnerFamily(pool,data)});
@@ -76,4 +82,4 @@ async function main(){
   }finally{await pool.end();}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)
-  main().catch(()=>{console.error('Owner panel unavailable. Check owner authorization, TLS and migration.');process.exitCode=1;});
+  main().catch(()=>{console.error('Owner panel unavailable. Check owner authorization, explicit transport settings and migration.');process.exitCode=1;});

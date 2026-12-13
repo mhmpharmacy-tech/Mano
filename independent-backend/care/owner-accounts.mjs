@@ -2,7 +2,7 @@ import {transaction} from './database.mjs';
 import {fields,idField} from './records.mjs';
 import {familyKey,decryptEmail} from './family-crypto.mjs';
 
-// Only the separate TLS operator process imports this module. No medical data.
+// Only the separate authorized operator process imports this module. No medical data.
 export async function listOwnerFamilies(pool,data,env) {
   fields(data,['after']);
   const after=data.after===null?null:idField(data.after);
