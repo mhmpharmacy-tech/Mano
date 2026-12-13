@@ -47,6 +47,7 @@ jobs:
           python3 scripts/photo-review/test_recover_review_archive.py
           python3 scripts/photo-review/test_selected_private_review.py
           python3 scripts/photo-review/test_selected_private_overlay.py
+          python3 scripts/photo-review/test_v16_display_archive.py
           python3 scripts/photo-review/test_nan_reconstruction_import.py
           python3 scripts/photo-review/verify-preserved-packshots-20261206.py
           python3 scripts/photo-review/preserve-three-packshots-20261206.py --verify
