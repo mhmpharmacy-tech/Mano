@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
-import { X509Certificate,createHash } from 'node:crypto';
+import { X509Certificate,createHash,createHmac } from 'node:crypto';
 import { chromium } from 'playwright';
 import { once } from 'node:events';
 import pg from 'pg';
@@ -11,7 +11,10 @@ import { createFamilyAuth } from './family-auth.mjs';
 import { issueFamilyPasswordAccount, provisionEmailOnlyFamily } from './family-operator.mjs';
 import { operate } from './operator.mjs';
 import { careApp } from './host.mjs';
-import { createOwnerPanel,openOwnerDatabase } from './owner-panel.mjs';
+import { createOwnerPanel,openOwnerDatabase,ownerServices } from './owner-panel.mjs';
+import {createOwnerGateway,privateOwnerBind} from './owner-remote.mjs';
+import {ownerOverview,ownerAudit,ownerCreatePharmacy} from './owner-dashboard.mjs';
+import {passwordHash} from './family-crypto.mjs';
 import {listOwnerFamilies,disableOwnerFamily} from './owner-accounts.mjs';
 import {listOwnerStaff,listOwnerPharmacies,createPendingOwnerStaff,setOwnerStaffAccess,setupOwnerStaffEmail} from './owner-staff.mjs';
 import { digest } from '../policy.mjs';
@@ -352,6 +355,55 @@ try{
   assert.equal((await admin.query('SELECT 1 FROM mano_care.sessions WHERE digest=$1',[digest(staffSession)])).rowCount,0);
   await assert.rejects(staffAuth.begin(staffSetup.email,password),{code:'AUTH_FAILED'});
   console.log('PASS: separate staff password and OTP, owner approval, private one-use setup, family isolation, one-use code and suspension.');
+  await admin.query(readFileSync(new URL('owner-audit.sql',import.meta.url),'utf8'));
+  assert.ok((await admin.query(installationSql)).rows.every(r=>r.passed));
+  await assert.rejects(ownerCreatePharmacy(admin,{name:'Owner dashboard fixture',confirmed:false}));
+  await assert.rejects(ownerCreatePharmacy(pool,{name:'Owner dashboard fixture',confirmed:true}));
+  const fixture=await ownerCreatePharmacy(admin,{name:'Owner dashboard fixture',confirmed:true});
+  await assert.rejects(ownerCreatePharmacy(admin,{name:'Owner dashboard fixture',confirmed:true}));
+  const auditStaff=await createPendingOwnerStaff(admin,{label:'Dashboard staff fixture',pharmacyId:fixture.pharmacyId,confirmed:true});
+  await setOwnerStaffAccess(admin,{accountId:auditStaff.accountId,action:'approve',confirmed:true,verificationRef:'fixture-owner-reviewed'});
+  await setOwnerStaffAccess(admin,{accountId:auditStaff.accountId,action:'suspend',confirmed:true,verificationRef:null});
+  const overview=await ownerOverview(admin,{});
+  assert.ok(overview.pharmacies>0&&overview.suspended>0&&overview.audit&&overview.staffEmailSchema);
+  const history=await ownerAudit(admin,{before:null});
+  assert.deepEqual(history.events.filter(r=>r.subject_id===auditStaff.accountId).map(r=>r.kind),['staff_suspended','staff_approved','staff_created']);
+  await assert.rejects(ownerAudit(pool,{before:null}));
+  assert.equal(privateOwnerBind('0.0.0.0'),false);assert.equal(privateOwnerBind('8.8.8.8'),false);assert.equal(privateOwnerBind('100.100.1.1'),true);
+  if(env.MANO_CARE_TLS_CERT_FILE&&env.MANO_CARE_TLS_KEY_FILE){
+    const cert=readFileSync(env.MANO_CARE_TLS_CERT_FILE),key=readFileSync(env.MANO_CARE_TLS_KEY_FILE);
+    const local=createOwnerPanel({...ownerServices(admin,ownerEnv,true),remote:true});
+    local.server.listen(0,'127.0.0.1');await once(local.server,'listening');
+    const gateway=https.createServer({cert,key});
+    gateway.listen(0,'127.0.0.1');await once(gateway,'listening');
+    const origin='https://localhost:'+gateway.address().port;
+    const secret=Buffer.from('11'.repeat(20),'hex'),record=await passwordHash(password);
+    let now=Date.now();
+    gateway.on('request',createOwnerGateway({origin,internalOrigin:'http://127.0.0.1:'+local.server.address().port,internalToken:local.token,...record,totpSecret:secret,clock:()=>now}));
+    const otp=()=>{const b=Buffer.alloc(8);b.writeBigUInt64BE(BigInt(Math.floor(now/30000)));const h=createHmac('sha1',secret).update(b).digest();return String((h.readUInt32BE(h[19]&15)&0x7fffffff)%1000000).padStart(6,'0');};
+    const post=(path,data,cookie='',source=origin)=>new Promise((resolve,reject)=>{
+      const r=https.request(origin+path,{method:'POST',ca:cert,headers:{Origin:source,'Content-Type':'application/json',Cookie:cookie}},res=>{
+        let text='';res.on('data',v=>text+=v);res.on('end',()=>resolve({status:res.statusCode,body:JSON.parse(text),cookie:res.headers['set-cookie']?.[0]}));
+      });r.on('error',reject);r.end(JSON.stringify(data));
+    });
+    try{
+      assert.equal((await post('/overview',{})).status,401);
+      now+=30000;
+      assert.equal((await post('/owner/login',{password,otp:otp()},'', 'https://wrong.example')).status,403);
+      const opened=await post('/owner/login',{password,otp:otp()});
+      assert.equal(opened.status,200);assert.match(opened.cookie,/Secure; HttpOnly; SameSite=Strict/);
+      const cookie=opened.cookie.split(';')[0];
+      assert.equal((await post('/owner/login',{password,otp:otp()})).status,401);
+      assert.equal((await post('/overview',{},cookie)).status,200);
+      assert.equal((await post('/owner/logout',{},cookie)).status,200);
+      assert.equal((await post('/overview',{},cookie)).status,401);
+      now+=30000;const next=await post('/owner/login',{password,otp:otp()});
+      assert.equal(next.status,200);now+=300001;
+      assert.equal((await post('/overview',{},next.cookie.split(';')[0])).status,401);
+    }finally{await new Promise(r=>gateway.close(r));await new Promise(r=>local.server.close(r));}
+  }else if(env.GITHUB_ACTIONS==='true')throw Error('Owner gateway TLS fixture required');
+  console.log('PASS: owner overview, transaction-bound audit, pharmacy creation, private HTTPS gateway, TOTP replay protection, logout and idle expiry.');
+
   console.log('PASS: family enrollment, hashing/encryption, persistent throttles, expiry, five-attempt lock, one-use concurrency, session rotation, recovery/disable, role isolation and same-origin secure-cookie HTTP boundaries. No email sent.');
 }finally{
   if(browser)await browser.close();
