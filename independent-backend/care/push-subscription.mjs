@@ -1,4 +1,4 @@
-import {createPublicKey} from 'node:crypto';
+import {createPublicKey,createCipheriv,createDecipheriv,createHmac,randomBytes} from 'node:crypto';
 
 // V1 deliberately supports only known HTTPS push service endpoints. Never accept
 // arbitrary destinations; the eventual transport must also disallow redirects.
@@ -28,3 +28,37 @@ export function validatePushSubscription(input){
 }
 // Same generic text for every event. No patient, drug, dose, case, or URL in payload.
 export const PRIVATE_CARE_PUSH_PAYLOAD=Object.freeze({version:1,type:'care-check'});
+
+function requireKey(key){
+  if(!Buffer.isBuffer(key)||key.length!==32)throw Error('Dedicated push encryption key required');
+}
+function aad(context){
+  if(typeof context!=='string'||!/^[a-f0-9]{64}$/.test(context))throw Error('Invalid session binding');
+  return Buffer.from('mano-push-v1:'+context,'utf8');
+}
+export function sealPushSubscription(input,sessionDigest,key){
+  requireKey(key);
+  const validated=validatePushSubscription(input);
+  if(!validated)throw Error('Invalid subscription');
+  const nonce=randomBytes(12);
+  const cipher=createCipheriv('aes-256-gcm',key,nonce);
+  cipher.setAAD(aad(sessionDigest));
+  const encrypted=Buffer.concat([cipher.update(JSON.stringify(validated),'utf8'),cipher.final()]);
+  return {endpointDigest:createHmac('sha256',key).update('mano-push-endpoint-v1:').update(validated.endpoint).digest('hex'),
+    subscriptionCipher:Buffer.concat([nonce,cipher.getAuthTag(),encrypted]).toString('base64url')};
+}
+export function openPushSubscription(sealed,sessionDigest,key){
+  requireKey(key);
+  if(typeof sealed!=='string'||sealed.length>8192||!/^[A-Za-z0-9_-]+$/.test(sealed))throw Error('Invalid encrypted subscription');
+  try{
+    const b=Buffer.from(sealed,'base64url');
+    if(b.length<=28||b.toString('base64url')!==sealed)throw Error('Invalid cipher');
+    const decipher=createDecipheriv('aes-256-gcm',key,b.subarray(0,12));
+    decipher.setAAD(aad(sessionDigest));
+    decipher.setAuthTag(b.subarray(12,28));
+    const decoded=JSON.parse(Buffer.concat([decipher.update(b.subarray(28)),decipher.final()]).toString('utf8'));
+    const validated=validatePushSubscription({...decoded,consent:true});
+    if(!validated)throw Error('Invalid subscription');
+    return validated;
+  }catch{throw Error('Push subscription could not be verified');}
+}
