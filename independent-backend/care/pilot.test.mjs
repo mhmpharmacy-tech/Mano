@@ -912,7 +912,8 @@ try{
   const enabledStaff=await mint(multiStaff.accountId),enabledFamily=await mint(multiFamily.accountId);
   await admin.query(readFileSync(new URL('notice-push-devices.sql',import.meta.url),'utf8'));
   const pushKey=randomBytes(32);
-  const otherPushToken=await mint(family.accountId);
+  const otherPushFamily=await operate(admin,'family',{label:'Synthetic isolated push family'});
+  const otherPushToken=await mint(otherPushFamily.accountId);
 
   const enabledSite=new URL('https://localhost');
   const enabledServer=http.createServer(careApp(pool,enabledSite,new URL('../../dist',import.meta.url).pathname,null,null,{multiCardIssuanceEnabled:true,pushRegistrationKey:pushKey}));
