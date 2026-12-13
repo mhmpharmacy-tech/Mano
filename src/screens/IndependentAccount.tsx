@@ -30,6 +30,34 @@ type Row = {
   isReplacement: boolean; replacementRequested: boolean;
   card: Card | null; recall: { reason: string; recalledAt: string; acknowledgedAt: string | null } | null; messages: { id: string; role: Account['role']; text: string; at: string }[];
 };
+// Derived from the authenticated workspace only: not a push delivery or read receipt.
+function FamilyCareNotices({ cases, onOpen }: { cases: Row[]; onOpen: (caseId: string) => void }) {
+  const notices = cases.flatMap(c => {
+    const result: { id: string; caseId: string; title: string; at: string; priority: boolean }[] = [];
+    if (c.recall && !c.recall.acknowledgedAt) {
+      result.push({ id: 'recall-' + c.id, caseId: c.id, title: 'هشدار مهم: کارت مراقبت باطل شده است', at: c.recall.recalledAt, priority: true });
+    }
+    if (!c.withdrawn && !c.recall) {
+      if (c.card) result.push({ id: 'card-' + c.id, caseId: c.id, title: c.isReplacement ? 'کارت مراقبت اصلاحی آماده است' : 'دستور مصرف تأییدشده آماده است', at: c.card.issuedAt, priority: false });
+      for (const message of c.messages) {
+        if (message.role === 'pharmacist') result.push({ id: 'message-' + message.id, caseId: c.id, title: 'پیام داروساز', at: message.at, priority: false });
+      }
+    }
+    return result;
+  }).sort((a,b) => Number(b.priority) - Number(a.priority) || b.at.localeCompare(a.at) || a.id.localeCompare(b.id));
+  // Never truncate an outstanding recall returned by the workspace.
+  const visible = [...notices.filter(n => n.priority), ...notices.filter(n => !n.priority).slice(0,10)];
+  return <section className="mano-sheet-section no-print space-y-3" aria-label="اعلان‌های مراقبت خانواده" data-testid="family-care-notices">
+    <h3 className="font-display-fa text-sm font-extrabold">اعلان‌های مراقبت</h3>
+    <p className="text-xs leading-6 text-[var(--mano-muted)]">بر اساس آخرین پرونده‌های دریافت‌شده از سرور؛ این بخش رسید خواندن پیام یا تأیید دریافت ایمیل نیست و برای موارد اورژانسی پایش نمی‌شود.</p>
+    {visible.length === 0 ? <p className="text-sm">در پرونده‌های دریافت‌شده اعلانی برای نمایش نیست.</p> :
+      <ul className="space-y-2">{visible.map(n => <li key={n.id} className={'rounded-xl border p-3 ' + (n.priority ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]' : 'border-[var(--mano-hairline)]')}>
+        <p className="font-bold">{n.title}</p>
+        {Number.isFinite(Date.parse(n.at)) && <time className="block text-xs" dateTime={n.at}>{dateFormat.format(new Date(n.at))}</time>}
+        <button type="button" className={button + ' mt-2'} onClick={() => onOpen(n.caseId)}>مشاهده پرونده و دستور داروساز</button>
+      </li>)}</ul>}
+  </section>;
+}
 type LabRecord = {
   id: string; childId: string; alias: string;
   panelId: 'cbc' | 'crp' | 'urine' | 'electrolytes' | 'bilirubin' | 'thyroid' | 'other';
@@ -513,6 +541,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
           </div>
         </div>
+        {family && data && <FamilyCareNotices cases={data.cases} onOpen={caseId => {
+          if (surface === 'profile') navigate({ name: 'care-cards' });
+          else document.getElementById('private-care-case-' + caseId)?.scrollIntoView({ block: 'start' });
+        }} />}
         {surface === 'desk' && !family && data && <div className={section}><UnifiedProductReviewDesk /></div>}
         {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
@@ -554,7 +586,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
-          {data.cases.map(c => <article className={section} key={c.id}>
+          {data.cases.map(c => <article id={'private-care-case-' + c.id} className={section} key={c.id}>
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p><p>{c.question}</p>
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
             {c.recall ? <div role="alert" className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
