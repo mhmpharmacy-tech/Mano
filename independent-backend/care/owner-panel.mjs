@@ -90,6 +90,13 @@ export async function openOwnerDatabase(env=process.env){
   try{return {pool,...await verifyOperatorDatabase(pool)};}
   catch(error){await pool.end();throw error;}
 }
+export function ownerServices(pool,env,databaseTls){
+ return {
+  dashboard:{overview:data=>ownerOverview(pool,data),audit:data=>ownerAudit(pool,data),createPharmacy:data=>ownerCreatePharmacy(pool,data)},
+  provision:data=>provisionEmailOnlyFamily(pool,data,env),list:data=>listOwnerFamilies(pool,data,env),disable:data=>disableOwnerFamily(pool,data),
+  staff:{list:data=>listOwnerStaff(pool,data),pharmacies:data=>listOwnerPharmacies(pool,data),create:data=>createPendingOwnerStaff(pool,data),access:data=>setOwnerStaffAccess(pool,data),setup:databaseTls&&env.MANO_CARE_STAFF_EMAIL_ENABLED==='true'?data=>setupOwnerStaffEmail(pool,data,env):undefined}
+ };
+}
 async function main(){
   const env=process.env;
   if(env.MANO_CARE_OWNER_PANEL_ENABLED!=='true'||env.MANO_CARE_FAMILY_PASSWORD_ENABLED!=='true'||env.MANO_CARE_FAMILY_EMAIL_ONLY_REVIEW_ENABLED!=='true')throw Error('Owner panel disabled');
@@ -98,8 +105,7 @@ async function main(){
   try{
     if(!databaseTls)console.error('Operator database transport is explicitly authorized private plaintext; traffic is not encrypted.');
     await pool.query('SELECT e.email_only_review,c.auth_method FROM mano_care.family_email_bindings e LEFT JOIN mano_care.family_login_challenges c USING(account_id) LIMIT 0');
-    const {server,token}=createOwnerPanel({dashboard:{overview:data=>ownerOverview(pool,data),audit:data=>ownerAudit(pool,data),createPharmacy:data=>ownerCreatePharmacy(pool,data)},provision:data=>provisionEmailOnlyFamily(pool,data,env),
-      list:data=>listOwnerFamilies(pool,data,env),disable:data=>disableOwnerFamily(pool,data),staff:{list:data=>listOwnerStaff(pool,data),pharmacies:data=>listOwnerPharmacies(pool,data),create:data=>createPendingOwnerStaff(pool,data),access:data=>setOwnerStaffAccess(pool,data),setup:databaseTls&&env.MANO_CARE_STAFF_EMAIL_ENABLED==='true'?data=>setupOwnerStaffEmail(pool,data,env):undefined}});
+    const {server,token}=createOwnerPanel(ownerServices(pool,env,databaseTls));
     server.listen(0,'127.0.0.1');await once(server,'listening');
     console.log('Open only on this trusted workstation: http://127.0.0.1:'+server.address().port+'/#'+token);
     console.log('Do not share this local link. Close the process when finished.');
