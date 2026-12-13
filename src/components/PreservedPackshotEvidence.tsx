@@ -80,7 +80,7 @@ export function PreservedPackshotEvidence({productKey}:{productKey:string}){
 // Local review overlays only. Keep exact identity and origin; never grant product-photo approval.
 export function PrivateCompactPackshot({members,quiet=false}:{members:readonly UnifiedProduct[];quiet?:boolean}){
  const empty=quiet?null:<p className="text-xs">تصویر نماینده در انتظار تطبیق</p>;
- const published=members.find(p=>publishedPackageVisualFor(p.origin,p.id));
+ const published=members.find(p=>(p.origin==='base'||p.origin==='family')&&publishedPackageVisualFor(p.origin,p.id));
  if(published)return <figure className="m-0 flex items-start gap-2" data-testid="public-compact-packshot"><ApprovedPackagePhoto category={published.sourceCategory} productId={published.id} name={published.name} family={published.origin==='family'} identity={published.reportedIdentity}/><figcaption className="min-w-0 text-xs">{published.name}{members.length>1&&' · تصویر همین بسته است؛ تصویر سایر برندها یا قدرت‌ها محسوب نمی‌شود.'}</figcaption></figure>;
  if(import.meta.env.VITE_MANO_CATALOG_REVIEW!=='true')return empty;
  const v16Rows=v16Packshots.filter(({r})=>members.some(p=>p.key===r.productKey));
