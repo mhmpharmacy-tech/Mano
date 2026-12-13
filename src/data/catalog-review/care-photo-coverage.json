@@ -11,6 +11,19 @@
     "identity-conflict": 22,
     "excluded": 12
   },
+  "identityProgress": {
+    "inScope": 522,
+    "completeReported": 101,
+    "incompleteReported": 421,
+    "missingByField": {
+      "active": 151,
+      "form": 98,
+      "strength": 259,
+      "pack": 118,
+      "manufacturer": 406
+    },
+    "reviewedSourceReports": 23
+  },
   "rows": [
     {
       "key": "base:multi-sanostol",
@@ -156,10 +169,7 @@
       "name": "قطره آهن لیپوزوفر بنیان سلامت کسری",
       "group": "supplement",
       "state": "visual-only",
-      "missingIdentity": [
-        "strength",
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/e178c3d4adfdfc76f05eb9151f9e52d64d5e11aea023312b35370a93347be3c2.webp",
       "kind": "package_reference",
       "sha256": "e178c3d4adfdfc76f05eb9151f9e52d64d5e11aea023312b35370a93347be3c2"
@@ -197,8 +207,7 @@
       "state": "visual-only",
       "missingIdentity": [
         "strength",
-        "pack",
-        "manufacturer"
+        "pack"
       ],
       "path": "/assets/images/published-products/8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548.webp",
       "kind": "package_reference",
@@ -1869,9 +1878,7 @@
       "name": "ادوی کید — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.png",
       "kind": "package_reference",
       "sha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45"
@@ -1963,9 +1970,7 @@
       "name": "زادی کید — کتوتیفن (فومارات) شربت خوراکی 1 mg/5 mL، 120 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6.png",
       "kind": "package_reference",
       "sha256": "af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6"
@@ -2044,9 +2049,7 @@
       "name": "لوپراکس — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743.webp",
       "kind": "package_reference",
       "sha256": "0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743"
@@ -2376,9 +2379,7 @@
       "name": "راینوپ — سدیم کلراید اسپری بینی 0.9%، 20 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp",
       "kind": "package_reference",
       "sha256": "0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28"
@@ -2415,9 +2416,7 @@
       "name": "رینوسالتین — سدیم کلراید قطره بینی 0.65%، 20 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904.png",
       "kind": "package_reference",
       "sha256": "6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904"
@@ -2427,9 +2426,7 @@
       "name": "راینوپ — سدیم کلراید اسپری بینی 0.65%، 20 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166.webp",
       "kind": "package_reference",
       "sha256": "90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166"
@@ -3403,9 +3400,7 @@
       "name": "کیدوفست الحاوی — فکسوفنادین هیدروکلراید سوسپانسیون خوراکی 30 mg/5 mL، 120 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
       "kind": "package_reference",
       "sha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54"
@@ -3846,9 +3841,7 @@
       "name": "ستادین دی‌سی — استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین شربت خوراکی 160 mg + 1 mg + 5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/3c663d236c7d441ebd58650b05a369dc8d091e1e95a0653b52e9fc2e8a4b7b06.png",
       "kind": "package_reference",
       "sha256": "3c663d236c7d441ebd58650b05a369dc8d091e1e95a0653b52e9fc2e8a4b7b06"
@@ -3876,9 +3869,7 @@
       "name": "ستادکس — دکسترومتورفان + گایافنزین + فنیل افرین شربت خوراکی 10 mg + 100 mg + 5 mg/5 mL، 200 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/ad13c23d8fecfb931f92c690af3874b868c51a859b0fc7651b31aeb468480ac6.png",
       "kind": "package_reference",
       "sha256": "ad13c23d8fecfb931f92c690af3874b868c51a859b0fc7651b31aeb468480ac6"
@@ -3981,9 +3972,7 @@
       "name": "رستانکس — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 20 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0.webp",
       "kind": "package_reference",
       "sha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0"
@@ -4125,9 +4114,7 @@
       "name": "اولانتین — اولوپاتادین (به صورت هیدروکلراید) محلول قطره چشمی 0.1%، 5 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e.jpg",
       "kind": "package_reference",
       "sha256": "c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e"
@@ -4254,9 +4241,7 @@
       "name": "هیدروکورتیزون ایران دارو — هیدروکورتیزون استات پماد موضعی 1%، 15 گرم",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f.webp",
       "kind": "package_reference",
       "sha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f"
@@ -4392,9 +4377,7 @@
       "name": "کتوکونازول داروپخش — کتوکونازول کرم موضعی 2%، 30 گرم",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/78563940e97e238404a8aa2a93aa68408bcb5eaea61732ed93237efa95faf984.png",
       "kind": "package_reference",
       "sha256": "78563940e97e238404a8aa2a93aa68408bcb5eaea61732ed93237efa95faf984"
@@ -4404,9 +4387,7 @@
       "name": "کتوزانول — کتوکونازول شامپو موضعی 2%، 100 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/56e9516eddc7131d916bbcc12ff48239037391c23f07b62b1ce297b195530442.png",
       "kind": "package_reference",
       "sha256": "56e9516eddc7131d916bbcc12ff48239037391c23f07b62b1ce297b195530442"
@@ -4443,9 +4424,7 @@
       "name": "موپیروسین ناژو — موپیروسین پماد موضعی 2%، 15 گرم",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16.webp",
       "kind": "package_reference",
       "sha256": "b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16"
@@ -4500,9 +4479,7 @@
       "name": "بهزینک — زینک اکساید پماد موضعی 25%، 30 گرم",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0.webp",
       "kind": "package_reference",
       "sha256": "68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0"
@@ -4539,9 +4516,7 @@
       "name": "تاکریل — تاکرولیموس پماد موضعی 0.03%، 30 گرم",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30.webp",
       "kind": "package_reference",
       "sha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30"
@@ -4551,9 +4526,7 @@
       "name": "تاکریل — تاکرولیموس پماد موضعی 0.1%، 30 گرم",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3.webp",
       "kind": "package_reference",
       "sha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3"
@@ -5913,9 +5886,7 @@
       "name": "لاکتولوز کیمازی — شربت خوراکی 10 g/15 mL، 120 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp",
       "kind": "package_reference",
       "sha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7"
@@ -5925,9 +5896,7 @@
       "name": "نئوتادین عبیدی — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 120 میلی‌لیتر",
       "group": "medicine",
       "state": "visual-only",
-      "missingIdentity": [
-        "manufacturer"
-      ],
+      "missingIdentity": [],
       "path": "/assets/images/published-products/61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6.webp",
       "kind": "package_reference",
       "sha256": "61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6"
@@ -5948,8 +5917,7 @@
       "group": "medicine",
       "state": "visual-only",
       "missingIdentity": [
-        "pack",
-        "manufacturer"
+        "pack"
       ],
       "path": "/assets/images/published-products/1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315.webp",
       "kind": "package_reference",
