@@ -1,0 +1,70 @@
+import {transaction} from './database.mjs';
+import {fields,idField,textField} from './records.mjs';
+
+// Owner process only; never imported by the public Care host.
+// An inactive account is excluded from eligible_accounts and actor(), even if it has an old credential.
+const pendingRef='OWNER-APPROVAL-PENDING';
+
+export async function listOwnerStaff(pool,data) {
+  fields(data,['after']);
+  const after=data.after===null?null:idField(data.after);
+  const {rows}=await pool.query(`SELECT a.id,a.label,a.active,p.name AS pharmacy,p.active AS pharmacy_active,
+    a.verification_ref=$2 AS pending,
+    EXISTS(SELECT 1 FROM mano_care.credentials c WHERE c.account_id=a.id) AS has_key
+    FROM mano_care.accounts a JOIN mano_care.pharmacies p ON p.id=a.pharmacy_id
+    WHERE a.role='pharmacist' AND ($1::uuid IS NULL OR a.id>$1::uuid)
+    ORDER BY a.id LIMIT 51`,[after,pendingRef]);
+  const page=rows.slice(0,50);
+  return {accounts:page.map(r=>({accountId:r.id,label:r.label,pharmacy:r.pharmacy,
+    active:r.active,pharmacyActive:r.pharmacy_active,pending:r.pending,hasKey:r.has_key})),
+    next:rows.length>50?page.at(-1).id:null};
+}
+
+export async function listOwnerPharmacies(pool,data) {
+  fields(data,['after']);
+  const after=data.after===null?null:idField(data.after);
+  const {rows}=await pool.query(`SELECT id,name FROM mano_care.pharmacies WHERE active
+    AND ($1::uuid IS NULL OR id>$1::uuid) ORDER BY id LIMIT 51`,[after]);
+  return {pharmacies:rows.slice(0,50),next:rows.length>50?rows[49].id:null};
+}
+
+export async function createPendingOwnerStaff(pool,data) {
+  fields(data,['label','pharmacyId','confirmed']);
+  if(data.confirmed!==true)throw Error('Explicit confirmation required');
+  const label=textField(data.label,80), pharmacyId=idField(data.pharmacyId);
+  return transaction(pool,async client=>{
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,2))',[pharmacyId]);
+    const {rows:[pharmacy]}=await client.query('SELECT id FROM mano_care.pharmacies WHERE id=$1 AND active FOR SHARE',[pharmacyId]);
+    if(!pharmacy)throw Error('Active pharmacy required');
+    const {rows:[existing]}=await client.query("SELECT id FROM mano_care.accounts WHERE pharmacy_id=$1 AND role='pharmacist' AND lower(label)=lower($2) LIMIT 1",[pharmacyId,label]);
+    if(existing)throw Error('Existing account requires separate review');
+    const {rows:[account]}=await client.query("INSERT INTO mano_care.accounts(label,role,pharmacy_id,verification_ref,active) VALUES($1,'pharmacist',$2,$3,false) RETURNING id",[label,pharmacyId,pendingRef]);
+    return {accountId:account.id,status:'pending'};
+  });
+}
+
+export async function setOwnerStaffAccess(pool,data) {
+  fields(data,['accountId','action','confirmed','verificationRef']);
+  const id=idField(data.accountId),action=data.action;
+  if(data.confirmed!==true||!['approve','suspend'].includes(action))throw Error('Explicit confirmation required');
+  const ref=action==='approve'?textField(data.verificationRef,160):null;
+  if(action==='approve' && (ref.length<8||/^(SYNTHETIC|DEMO|TEST|OWNER-APPROVAL-PENDING)/i.test(ref)))throw Error('Professional identity verification reference required');
+  if(action==='suspend' && data.verificationRef!==null)throw Error('Unexpected verification reference');
+  return transaction(pool,async client=>{
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[id]);
+    const {rows:[account]}=await client.query(`SELECT a.active,a.verification_ref,p.active AS pharmacy_active
+      FROM mano_care.accounts a JOIN mano_care.pharmacies p ON p.id=a.pharmacy_id
+      WHERE a.id=$1 AND a.role='pharmacist' FOR UPDATE OF a`,[id]);
+    if(!account)throw Error('Pharmacist account unavailable');
+    if(action==='approve'){
+      if(account.active||!account.pharmacy_active||/^SYNTHETIC-TEST$/i.test(account.verification_ref))throw Error('Separate identity review required');
+      // No credential, invitation, patient consent or session is created here.
+      await client.query('UPDATE mano_care.accounts SET active=true,verification_ref=$2 WHERE id=$1',[id,ref]);
+      return {status:'approved'};
+    }
+    await client.query('UPDATE mano_care.accounts SET active=false WHERE id=$1',[id]);
+    for(const table of ['sessions','invitations','challenges'])
+      await client.query('DELETE FROM mano_care.'+table+' WHERE account_id=$1',[id]);
+    return {status:account.active?'suspended':'already_suspended'};
+  });
+}
