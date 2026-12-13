@@ -1,3 +1,4 @@
+import { ConsultationNotifications } from '../components/ConsultationNotifications.tsx';
 import { ChildTrackingPanel, type TrackingRecord } from '../components/ChildTrackingPanel.tsx';
 import { LabRangeWorksheet } from '../components/FamilyCareIntake.tsx';
 import { ChildProfileRevisionPanel, type ProfileRevision } from '../components/ChildProfileRevisionPanel.tsx';
@@ -513,6 +514,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
           </div>
         </div>
+        {!family && data && <ConsultationNotifications key={user.context} context={user.context} api={api} onOpen={caseId => {
+          if (surface !== 'desk') navigate({ name: 'ask-pharmacist', loginEntry: 'professional' });
+          else document.getElementById('consultation-' + caseId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }} />}
         {surface === 'desk' && !family && data && <div className={section}><UnifiedProductReviewDesk /></div>}
         {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
@@ -554,7 +559,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
-          {data.cases.map(c => <article className={section} key={c.id}>
+          {data.cases.map(c => <article className={section} key={c.id} id={'consultation-' + c.id}>
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p><p>{c.question}</p>
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
             {c.recall ? <div role="alert" className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">

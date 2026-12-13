@@ -1,3 +1,5 @@
+import { prepareConsultationNotifications } from './consultation-notifications.mjs';
+import { idField } from './records.mjs';
 import https from 'node:https';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +15,7 @@ import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 
-export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
+export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notifications=null) {
   const app = express();
   installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
   const allowAuth = createAuthLimiter();
@@ -118,6 +120,19 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
       requireValue(actor && actor.id===initialActor.id && actor.context===initialActor.context,401,'LOGIN_REQUIRED');
       if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
+      if(req.method==='GET' && req.path==='/notifications') {
+        requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
+        if(!notifications)return {enabled:false,items:[]};
+        const {rows}=await client.query('SELECT * FROM mano_care.consultation_inbox()');
+        return {enabled:true,items:rows};
+      }
+      if(req.method==='POST' && req.path==='/notifications/read') {
+        requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
+        requireValue(notifications,503,'NOTIFICATIONS_DISABLED');
+        requireValue(exactBodyFields(req.body,['id']));
+        await client.query('SELECT mano_care.read_consultation_notification($1)',[idField(req.body.id)]);
+        return {ok:true};
+      }
       if(req.method==='GET' && req.path==='/workspace') return workspace(client,actor);
       requireValue(req.method==='POST',404,'NOT_FOUND');
       if(req.path==='/logout') {requireValue(exactBodyFields(req.body,[]));await client.query('SELECT mano_care.logout()');return {ok:true};}
@@ -139,6 +154,8 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
       }
       return {ok:true};
     });
+    // Wake only after the request transaction commits. SMTP never delays the response.
+    if(req.method==='POST' && req.path==='/cases') void notifications?.dispatch();
     if(req.path==='/logout') res.clearCookie('__Host-mano-care',cookieOptions);
     res.json(value);
   });
@@ -153,10 +170,11 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(site.protocol!=='https:'||site.origin!==env.MANO_CARE_ORIGIN)throw Error('Exact HTTPS origin required');
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
   await verifyDatabase(pool);
-  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env));
+  const notifications=await prepareConsultationNotifications(pool,env);
+  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),notifications);
   const server=https.createServer({key:readFileSync(env.MANO_CARE_TLS_KEY_FILE),cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE)},app);
   server.listen(Number(env.MANO_CARE_PORT||site.port||443),'127.0.0.1');
   const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);
-  const stop=async()=>{clearInterval(timer);await closeHttpServer(server);await pool.end();};
+  const stop=async()=>{clearInterval(timer);notifications?.close();await closeHttpServer(server);await pool.end();};
   process.once('SIGTERM',stop);process.once('SIGINT',stop);
 }
