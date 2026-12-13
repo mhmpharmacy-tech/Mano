@@ -19,6 +19,19 @@ const admin=connectDatabase(env.MANO_CARE_OPERATOR_URL,env.MANO_CARE_DB_CA_FILE,
 const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
 let server,browser;
 try{
+  const {buildBrandedCareNotice}=await import('./care-notice-template.mjs');
+  for(const kind of ['card','replacement','recall','message']){
+    const notice=buildBrandedCareNotice(kind);
+    assert.match(notice.html,/dir="rtl"/);
+    assert.match(notice.html,/cid:mano-care-brand@manokid/);
+    assert.match(notice.html,/با آرزوی سلامتی و بهبودی کودک شما/);
+    assert.doesNotMatch(notice.html,/https?:\/\//);
+    assert.equal(notice.attachments.length,1);
+    assert.equal(notice.attachments[0].cid,'mano-care-brand@manokid');
+    assert.deepEqual(notice.attachments[0].content,readFileSync(new URL('../../dist/assets/images/mano-orbit-transparent.png',import.meta.url)));
+    assert.equal(notice.attachments[0].contentType,'image/png');
+  }
+  assert.throws(()=>buildBrandedCareNotice('unknown'));
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
   await assert.rejects(verifyDatabase(pool));
   await admin.query(readFileSync(new URL('history-records.sql',import.meta.url),'utf8'));
