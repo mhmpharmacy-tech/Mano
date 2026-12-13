@@ -2,6 +2,7 @@ import { uuidPattern } from '../policy.mjs';
 import { requireValue } from './database.mjs';
 import { validateCardReview } from './card-review.mjs';
 import { bindCareCardPhoto } from './card-photo.mjs';
+import { bindCareReminder } from './care-reminder-plan.mjs';
 import { prepareMultiMedicineCard } from './multi-medicine-draft.mjs';
 
 export function fields(body, names) {
@@ -194,7 +195,7 @@ export async function updateCase(client, actor, caseId, action, body) {
     const recalled = await client.query('SELECT 1 FROM mano_care.card_recalls WHERE case_id=$1',[caseId]);
     requireValue(!recalled.rowCount,409,'CARD_RECALLED');
     requireValue(actor.role === 'pharmacist' && row.pharmacy_id === actor.pharmacy_id, 403, 'NOT_ALLOWED');
-    fields(body, ['medicine','strength','instructions','followUp','attested','review',...(Object.hasOwn(body??{},'photo')?['photo']:[])]);
+    fields(body, ['medicine','strength','instructions','followUp','attested','review',...(Object.hasOwn(body??{},'photo')?['photo']:[]),...(Object.hasOwn(body??{},'reminder')?['reminder']:[])]);
     requireValue(body.attested === true);
     const review=validateCardReview(body.review);
     requireValue(review.status==='recordable',400,review.status==='liquid-mismatch'?'LIQUID_MISMATCH':'REVIEW_INCOMPLETE');
@@ -204,8 +205,15 @@ export async function updateCase(client, actor, caseId, action, body) {
       requireValue(photo,400,'PHOTO_IDENTITY_MISMATCH');
       review.review.photo=photo;
     }
+    let instructions=textField(body.instructions,1500);
+    if(Object.hasOwn(body,'reminder')){
+      const bound=bindCareReminder(body.reminder,instructions);
+      requireValue(bound,400,'REMINDER_PLAN_INVALID');
+      instructions=textField(instructions+'\n'+bound.text,1500);
+      review.review.reminder=bound.plan;
+    }
     const values = [caseId, actor.id, medicine, strength,
-      textField(body.instructions, 1500), textField(body.followUp, 120),JSON.stringify(review.review)];
+      instructions, textField(body.followUp, 120),JSON.stringify(review.review)];
     const inserted = await client.query(`INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,attested,review)
       VALUES ($1,$2,$3,$4,$5,$6,true,$7::jsonb) ON CONFLICT(case_id) DO NOTHING`, values);
     await matchesRetry(client, inserted, `SELECT 1 FROM mano_care.cards WHERE case_id=$1 AND author_id=$2 AND medicine=$3
@@ -277,10 +285,12 @@ export async function workspace(client, actor) {
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
     CASE WHEN k.case_id IS NOT NULL AND r.case_id IS NULL AND c.withdrawn_at IS NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
       'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at) || CASE WHEN k.review ? 'photo' THEN jsonb_build_object('photo',k.review->'photo') ELSE '{}'::jsonb END ||
+      CASE WHEN k.review ? 'reminder' THEN jsonb_build_object('reminder',k.review->'reminder') ELSE '{}'::jsonb END ||
       CASE WHEN k.review->'multiMedicine'->>'version'='multi-medicine-v1' THEN jsonb_build_object('items',
         (SELECT jsonb_agg(jsonb_build_object('medicine',i.value->'medicine','strength',i.value->'strength',
           'instructions',i.value->'instructions','followUp',i.value->'followUp') ||
-          CASE WHEN i.value ? 'photo' THEN jsonb_build_object('photo',i.value->'photo') ELSE '{}'::jsonb END ORDER BY i.ordinality)
+          CASE WHEN i.value ? 'photo' THEN jsonb_build_object('photo',i.value->'photo') ELSE '{}'::jsonb END ||
+          CASE WHEN i.value ? 'reminder' THEN jsonb_build_object('reminder',i.value->'reminder') ELSE '{}'::jsonb END ORDER BY i.ordinality)
           FROM jsonb_array_elements(k.review->'multiMedicine'->'items') WITH ORDINALITY AS i(value,ordinality)))
         ELSE '{}'::jsonb END END AS card,
     CASE WHEN r.case_id IS NOT NULL THEN jsonb_build_object('reason',r.reason,'recalledAt',r.recalled_at,'acknowledgedAt',rr.acknowledged_at) END AS recall,
