@@ -20,6 +20,7 @@ import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
+import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
@@ -225,7 +226,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         clear();
         if (error.code === 'SESSION_CHANGED') setSessionCheck('unavailable');
       }
-      if (response.status === 401) throw Object.assign(Error(path.startsWith('auth/family/') ? 'ایمیل، رمز یا کد معتبر نیست؛ کد ممکن است منقضی یا قبلاً استفاده شده باشد.' : path.startsWith('auth/') ? 'ورود یا دعوت‌نامه برای مسیر انتخاب‌شده تأیید نشد. نوع حساب و کلید عبور را بررسی کنید.' : 'ورود یا دعوت‌نامه معتبر لازم است.'), { status: 401 });
+      if (response.status === 401) throw Object.assign(Error((path.startsWith('auth/family/') || path.startsWith('auth/staff/')) ? 'ایمیل، رمز یا کد معتبر نیست؛ کد ممکن است منقضی یا قبلاً استفاده شده باشد.' : path.startsWith('auth/') ? 'ورود یا دعوت‌نامه برای مسیر انتخاب‌شده تأیید نشد. نوع حساب و کلید عبور را بررسی کنید.' : 'ورود یا دعوت‌نامه معتبر لازم است.'), { status: 401 });
       if (error.code === 'PASSWORD_POLICY') throw Error('رمز باید ۱۵ تا ۱۲۸ نویسه داشته باشد و بسیار رایج نباشد.');
       if (error.code === 'EMAIL_UNAVAILABLE' || error.code === 'FAMILY_AUTH_DISABLED') throw Error('ارسال کد ایمیلی اکنون در دسترس نیست. کمی بعد دوباره تلاش کنید یا با داروخانه تماس بگیرید.');
       if (response.status === 429) throw Error('پس از یک دقیقه دوباره تلاش کنید.');
@@ -496,6 +497,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <p className="text-xs leading-6 text-[var(--mano-muted)]">{entryRole === 'family' ? 'یک حساب برای همه فرزندان.' : 'حساب اختصاصی داروساز با مجوز اپراتور.'}</p>
         </div>
         {entryRole === 'family' && <FamilyEmailLogin key={sessionCheck === 'signed-out' ? 'ready' : 'waiting'} api={api} run={run} onLogin={load} onNotice={setNotice} disabled={sessionCheck !== 'signed-out'} />}
+        {entryRole === 'pharmacist' && <StaffEmailLogin key={sessionCheck === 'signed-out' ? 'staff-ready' : 'staff-waiting'} api={api} run={run} onLogin={load} onNotice={setNotice} disabled={sessionCheck !== 'signed-out'} />}
         <div className="no-print flex flex-wrap items-center gap-2">
           <button type="button" disabled={sessionCheck !== 'signed-out'} className={entryRole==='family'?'mano-btn-outline min-h-11 rounded-xl':button} onClick={() => void run(login)}>ورود با کلید عبور</button>
         </div>
