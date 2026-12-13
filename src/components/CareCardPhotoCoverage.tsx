@@ -23,14 +23,14 @@ export function CareCardPhotoCoverage(){
   const [filter,setFilter]=useState('all');
   const [limit,setLimit]=useState(24);
   const [expanded,setExpanded]=useState(false);
-  const rows=useMemo(()=>inventory.rows.filter(row=>(filter==='all'||row.state===filter)&&normalize(row.name+' '+row.key).includes(normalize(query))),[query,filter]);
+  const rows=useMemo(()=>inventory.rows.filter(row=>(filter==='all'||(filter==='identity-ready'&&row.state==='visual-only'&&row.missingIdentity.length===0)||row.state===filter)&&normalize(row.name+' '+row.key).includes(normalize(query))),[query,filter]);
   return <details className="space-y-2 rounded-xl border border-[var(--mano-hairline)] p-3" data-testid="care-photo-coverage" onToggle={e=>setExpanded(e.currentTarget.open)}>
     <summary className="cursor-pointer font-bold text-sm">جست‌وجوی کل کتابخانه و وضعیت تصاویر</summary>
     {expanded&&<div className="space-y-3">
       <p className="text-xs leading-6">{inventory.rows.length.toLocaleString('fa-IR')} رکورد بررسی پوشش؛ {inventory.publishedCount.toLocaleString('fa-IR')} تصویر منتشرشده. فقط گزینه‌های مجاز در انتخاب‌گر کارت قابل ثبت هستند. این بخش تأیید علمی یا تطبیق بسته واقعی نیست.</p>
       <p className="text-xs leading-6">شناسنامه دارای پنج فیلد گزارش‌شده: {inventory.identityProgress.completeReported.toLocaleString('fa-IR')} از {inventory.identityProgress.inScope.toLocaleString('fa-IR')} رکورد بدون تعارض یا حذف. گزارش کامل به معنی تأیید برچسب یا عکس نیست.</p>
       <label className="block text-xs">نام فرآورده یا شناسه<input type="search" className="mano-input" value={query} onChange={e=>{setQuery(e.target.value);setLimit(24);}} placeholder="جست‌وجوی فرآورده"/></label>
-      <label className="block text-xs">وضعیت تصویر<select className="mano-input" value={filter} onChange={e=>{setFilter(e.target.value);setLimit(24);}}><option value="all">همه وضعیت‌ها</option>{Object.entries(labels).map(([key,label])=><option key={key} value={key}>{label} ({(inventory.counts[key as keyof typeof inventory.counts]??0).toLocaleString('fa-IR')})</option>)}</select></label>
+      <label className="block text-xs">وضعیت تصویر<select className="mano-input" value={filter} onChange={e=>{setFilter(e.target.value);setLimit(24);}}><option value="all">همه وضعیت‌ها</option><option value="identity-ready">شناسنامه کامل؛ در انتظار تطبیق عکس ({inventory.rows.filter(row=>row.state==='visual-only'&&row.missingIdentity.length===0).length.toLocaleString('fa-IR')})</option>{Object.entries(labels).map(([key,label])=><option key={key} value={key}>{label} ({(inventory.counts[key as keyof typeof inventory.counts]??0).toLocaleString('fa-IR')})</option>)}</select></label>
       <p className="text-xs" role="status">{rows.length.toLocaleString('fa-IR')} نتیجه</p>
       <ul className="space-y-2">{rows.slice(0,limit).map(row=><li key={row.key} className="flex items-start gap-3 rounded-lg border p-2 text-xs">
         {'path' in row&&typeof row.path==='string'&&<img src={row.path} alt="" width={64} height={64} className="h-16 w-16 shrink-0 object-contain" loading="lazy" referrerPolicy="no-referrer"/>}
