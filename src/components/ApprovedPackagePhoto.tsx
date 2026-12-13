@@ -54,6 +54,14 @@ export function ApprovedPackagePhoto({category, productId, name, family = false,
   const dialogId = 'mano-packshot-' + useId();
   const label = publishedVisual ? 'تصویر بسته‌بندی ' + publishedVisual.name : representative ? 'تصویر نماینده برای بازبینی: '+representative.name : (approvedPath ? 'تصویر بسته‌بندی ' : 'تصویر پیشنهادی برای بازبینی ') + name;
   const frame = "mano-packshot-stage mano-tactile flex h-[84px] w-[84px] shrink-0 items-center justify-center p-1.5";
+  // Family-facing catalog text stays available even if no exact package visual exists.
+  // Never substitute a look-alike pack or a guessed dosage-form image in production.
+  if (import.meta.env?.VITE_MANO_CATALOG_REVIEW !== 'true' && (!path || path === failedUrl)) {
+    return <div data-testid={'exact-package-visual-unavailable-' + productId} className="w-[92px] shrink-0 rounded-[14px] border border-[var(--mano-border)] bg-white p-2 text-center text-xs leading-5 text-[var(--mano-ink)]">
+      <span>تصویر دقیق بسته در دسترس نیست</span>
+      <span className="block mt-1">مشخصات نوشتاری را بررسی کنید</span>
+    </div>;
+  }
   return path && path !== failedUrl ? (
     <div className="w-[84px] shrink-0">
       <button type="button" className={frame + " focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"} aria-label={'بزرگ‌نمایی ' + label} data-testid={'intake-photo-' + productId} onClick={() => { setZoomed(false); setOpened(true); }}>
