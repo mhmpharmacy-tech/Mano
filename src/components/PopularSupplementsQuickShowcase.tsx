@@ -129,7 +129,7 @@ export const PopularSupplementsQuickShowcase: React.FC<{
               setActiveCompareLeftVariantId(null);
             }
           }}
-          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-extrabold transition-colors ${
+          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-extrabold transition-all duration-300 ease-[var(--mano-ease-spring)] active:scale-[0.97] ${
             activeCompareCategoryId
               ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
               : 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success)] hover:bg-[var(--mano-success)] hover:text-[var(--mano-on-primary)]'
@@ -164,9 +164,9 @@ export const PopularSupplementsQuickShowcase: React.FC<{
             <article
               key={banner.categoryId}
               data-testid={`quick-popular-card-${banner.categoryId}`}
-              className={`flex w-[276px] shrink-0 snap-start flex-col justify-between gap-3 rounded-[18px] border bg-[var(--mano-surface)] p-3.5 shadow-sm transition-all lg:w-auto ${
+              className={`flex w-[276px] shrink-0 snap-start flex-col justify-between gap-3 rounded-[18px] border bg-[var(--mano-surface)] p-3.5 shadow-sm transition-all duration-300 ease-[var(--mano-ease-spring)] lg:w-auto ${
                 isComparingThis
-                  ? `${tone.border} ring-2 ring-[var(--mano-primary)]/20`
+                  ? `-translate-y-0.5 ${tone.border} ring-2 ring-[var(--mano-primary)]/20`
                   : 'border-[var(--mano-border)] hover:border-[var(--mano-primary)]/40'
               }`}
             >
@@ -272,8 +272,9 @@ export const PopularSupplementsQuickShowcase: React.FC<{
       {/* Expandable Inline Quick Brand Comparator Panel */}
       {activeItem ? (
         <div
+          key={activeItem.banner.categoryId}
           data-testid="quick-popular-comparator-panel"
-          className="space-y-3 rounded-[20px] border border-[var(--mano-gold-border)] bg-[var(--mano-surface)] p-4 shadow-sm"
+          className="mano-drawer-panel-in space-y-3 rounded-[20px] border border-[var(--mano-gold-border)] bg-[var(--mano-surface)] p-4 shadow-sm"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--mano-hairline)] pb-3">
             <div className="flex items-center gap-2.5 min-w-0">

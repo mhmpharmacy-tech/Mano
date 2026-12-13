@@ -66,88 +66,133 @@ function accentClasses(tone: CategoryAccentTone) {
 
 export const CategoryScienceBanner: React.FC<{
   spec: CategoryScienceBannerSpec;
-}> = ({ spec }) => {
+  unifiedGuide?: SupplementOrHygieneGuide;
+}> = ({ spec, unifiedGuide }) => {
   const tone = accentClasses(spec.accentTone);
+  const maxDoseTitle = unifiedGuide?.maxDoseTitleFa ?? 'سقف ایمنی و خط قرمزها';
+  const maxDoseBody = unifiedGuide?.maxDoseFa ?? spec.safetyCeilingFa;
+  const interactionsTitle = unifiedGuide?.commonInteractionsTitleFa ?? 'تداخل‌های رایج و نکات جذب';
+  const interactionsBody = unifiedGuide?.commonInteractionsFa ?? spec.keyInteractionsFa;
+
   return (
     <section
       data-testid={`category-science-banner-${spec.categoryId}`}
-      className={`overflow-hidden rounded-[22px] border ${tone.border} bg-gradient-to-b ${tone.wash} bg-[var(--mano-surface)] p-4 sm:p-5 space-y-4`}
+      className={`relative overflow-hidden rounded-[28px] border border-white/70 dark:border-white/15 bg-gradient-to-br ${tone.wash} bg-[var(--mano-surface)]/80 p-4 shadow-[0_14px_38px_-18px_rgba(15,23,42,0.18)] backdrop-blur-xl sm:p-6`}
     >
-      {/* Hero Character + Category Title */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div
-          data-testid={`category-character-art-${spec.categoryId}`}
-          className={`h-[88px] w-[88px] shrink-0 overflow-hidden rounded-[22px] border-2 ${tone.border} ${tone.soft} shadow-sm`}
-        >
-          <img
-            src={spec.characterImagePath}
-            alt={`${spec.characterNameFa} — ${spec.titleFa}`}
-            className="h-full w-full object-cover"
-          />
-        </div>
-        <div className="min-w-0 flex-1 space-y-1.5">
-          <span
-            className={`inline-flex items-center gap-1 rounded-full border ${tone.border} ${tone.soft} px-2.5 py-0.5 text-[11px] font-extrabold ${tone.text}`}
+      {/* Ambient Soft-Glass Aura Orbs */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full blur-3xl opacity-55 ${tone.soft}`}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-16 -left-10 h-44 w-44 rounded-full bg-[var(--mano-info-soft)] blur-3xl opacity-45"
+      />
+
+      <div className="relative space-y-4">
+        {/* 1. Luminous Hero Character + Unified Identity */}
+        <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <div
+            data-testid={`category-character-art-${spec.categoryId}`}
+            className={`h-[92px] w-[92px] shrink-0 overflow-hidden rounded-[24px] border-2 border-white/80 dark:border-white/20 ${tone.soft} p-1 shadow-[0_10px_24px_-10px_rgba(15,23,42,0.25)] backdrop-blur-md`}
           >
-            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>کاراکتر {spec.characterNameFa} · معرفی علمی پایه</span>
-          </span>
-          <h2 className="font-display-fa text-lg font-extrabold text-[var(--mano-ink)]">
-            {spec.titleFa}
-          </h2>
-          <p className="text-xs font-medium text-[var(--mano-muted)]">
-            {spec.characterTaglineFa}
-          </p>
-        </div>
-      </div>
-
-      {/* Main "What is it good for?" Science Box */}
-      <div className={`rounded-[16px] border ${tone.border} bg-[var(--mano-surface)] p-3.5 space-y-1.5`}>
-        <div className={`flex items-center gap-1.5 text-xs font-extrabold ${tone.text}`}>
-          <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{spec.whatIsItGoodForTitleFa}</span>
-        </div>
-        <p className="text-xs leading-6 text-[var(--mano-ink)]">{spec.whatIsItGoodForFa}</p>
-      </div>
-
-      {/* 3 Scientific Pillar Tiles */}
-      <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
-        <div className="rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/50 p-3 space-y-1">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
-            <FlaskConical className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>مکانیسم علمی اثر</span>
+            <img
+              src={spec.characterImagePath}
+              alt={`${spec.characterNameFa} — ${spec.titleFa}`}
+              className="h-full w-full rounded-[20px] object-cover"
+            />
           </div>
-          <p className="text-xs leading-6 text-[var(--mano-ink)]">{spec.mechanismFa}</p>
-        </div>
-
-        <div className="rounded-[14px] border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]/50 p-3 space-y-1">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-success)]">
-            <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>بازه سنی و نیاز پایه</span>
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span
+                className={`inline-flex items-center gap-1 rounded-full border ${tone.border} bg-[var(--mano-surface)]/75 px-2.5 py-0.5 text-[11px] font-extrabold backdrop-blur-md ${tone.text}`}
+              >
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>کاراکتر {spec.characterNameFa} · بنر علمی یکپارچه</span>
+              </span>
+              {unifiedGuide?.ageGroupFa ? (
+                <span className="inline-flex items-center rounded-full border border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]/75 px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-success)] backdrop-blur-md">
+                  {unifiedGuide.ageGroupFa}
+                </span>
+              ) : null}
+            </div>
+            <h2 className="font-display-fa text-lg font-extrabold text-[var(--mano-ink)] sm:text-xl">
+              {spec.titleFa}
+            </h2>
+            <p className="text-xs font-medium text-[var(--mano-muted)]">
+              {spec.characterTaglineFa}
+            </p>
           </div>
-          <p className="text-xs leading-6 text-[var(--mano-ink)]">{spec.ageAndDailyNeedFa}</p>
         </div>
 
-        <div className="rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/50 p-3 space-y-1">
-          <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-danger)]">
-            <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>سقف ایمنی و خط قرمزها</span>
+        {/* 2. Unified Frosted Lead Glass Panel: Purpose + Educational Baseline Dosage */}
+        <div className="rounded-[20px] border border-white/75 dark:border-white/15 bg-[var(--mano-surface)]/80 p-4 shadow-sm backdrop-blur-md space-y-2.5">
+          <div className={`flex items-center gap-2 text-xs font-extrabold ${tone.text}`}>
+            <span className={`flex h-7 w-7 items-center justify-center rounded-[10px] ${tone.soft}`}>
+              <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </span>
+            <span>{spec.whatIsItGoodForTitleFa}</span>
           </div>
-          <p className="text-xs leading-6 text-[var(--mano-ink)]">{spec.safetyCeilingFa}</p>
+          <p className="text-xs leading-6 text-[var(--mano-ink)]">{spec.whatIsItGoodForFa}</p>
+
+          {unifiedGuide?.recommendedDosageFa ? (
+            <div className="border-t border-[var(--mano-hairline)] pt-2.5 space-y-1">
+              <div className="text-xs font-extrabold text-[var(--mano-ink)]">مقدار مصرف آموزشی پایه</div>
+              <p className="text-xs leading-6 text-[var(--mano-muted)]">
+                {unifiedGuide.recommendedDosageFa}
+              </p>
+            </div>
+          ) : null}
         </div>
-      </div>
 
-      {/* Interactions + Reference Footer */}
-      <div className="flex items-start gap-2 rounded-[14px] border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)]/60 px-3 py-2.5 text-xs leading-6 text-[var(--mano-ink)]">
-        <AlertTriangle className="mt-1 h-4 w-4 shrink-0 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]" aria-hidden="true" />
-        <span>
-          <strong className="font-extrabold">تداخل و نکته جذب:</strong> {spec.keyInteractionsFa}
-        </span>
-      </div>
+        {/* 3. Unified 2×2 Frosted-Glass Scientific Pillar Grid */}
+        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+          <div className="rounded-[18px] border border-[var(--mano-info-border)]/75 bg-[var(--mano-surface)]/70 p-3.5 backdrop-blur-md space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-[9px] bg-[var(--mano-info-soft)]">
+                <FlaskConical className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </span>
+              <span>مکانیسم علمی اثر در بدن کودک</span>
+            </div>
+            <p className="text-xs leading-6 text-[var(--mano-ink)]">{spec.mechanismFa}</p>
+          </div>
 
-      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--mano-muted)]">
-        <Verified className="h-3.5 w-3.5 shrink-0 text-[var(--mano-success)]" aria-hidden="true" />
-        <span>مرجع علمی: {spec.evidenceSourceFa} (آموزشی — جایگزین تجویز پزشک نیست)</span>
+          <div className="rounded-[18px] border border-[var(--mano-success-border)]/75 bg-[var(--mano-surface)]/70 p-3.5 backdrop-blur-md space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--mano-success)]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-[9px] bg-[var(--mano-success-soft)]">
+                <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </span>
+              <span>بازه سنی و نیاز علمی پایه</span>
+            </div>
+            <p className="text-xs leading-6 text-[var(--mano-ink)]">{spec.ageAndDailyNeedFa}</p>
+          </div>
+
+          <div className="rounded-[18px] border border-[var(--mano-danger-border)]/80 bg-[var(--mano-surface)]/70 p-3.5 backdrop-blur-md space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--mano-danger)]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-[9px] bg-[var(--mano-danger-soft)]">
+                <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </span>
+              <span>{maxDoseTitle}</span>
+            </div>
+            <p className="text-xs leading-6 text-[var(--mano-ink)]">{maxDoseBody}</p>
+          </div>
+
+          <div className="rounded-[18px] border border-[var(--mano-gold-border)]/80 bg-[var(--mano-surface)]/70 p-3.5 backdrop-blur-md space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-[9px] bg-[var(--mano-gold-soft)]">
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </span>
+              <span>{interactionsTitle}</span>
+            </div>
+            <p className="text-xs leading-6 text-[var(--mano-ink)]">{interactionsBody}</p>
+          </div>
+        </div>
+
+        {/* 4. Frosted Scientific Evidence Strip */}
+        <div className="flex items-center gap-2 rounded-[14px] border border-white/65 dark:border-white/15 bg-[var(--mano-surface)]/65 px-3 py-2 text-[11px] font-semibold text-[var(--mano-muted)] backdrop-blur-md">
+          <Verified className="h-3.5 w-3.5 shrink-0 text-[var(--mano-success)]" aria-hidden="true" />
+          <span>مرجع علمی: {spec.evidenceSourceFa} (آموزشی — جایگزین تجویز پزشک نیست)</span>
+        </div>
       </div>
     </section>
   );
@@ -169,8 +214,8 @@ export const DedicatedSupplementCategoryHub: React.FC<{
       data-testid={`dedicated-category-hub-${guide.id}`}
       className="mano-sheet space-y-5"
     >
-      {/* Top Back & Pharmacist Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--mano-hairline)] px-4 py-3 sm:px-6">
+      {/* Top Frosted Back & Pharmacist Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--mano-hairline)] bg-[var(--mano-surface)]/75 px-4 py-3 backdrop-blur-md sm:px-6">
         <button
           type="button"
           data-testid="category-hub-back-btn"
@@ -193,8 +238,8 @@ export const DedicatedSupplementCategoryHub: React.FC<{
       </div>
 
       <div className="space-y-5 px-4 pb-6 sm:px-6">
-        {/* 1. Top Scientific Banner with 3D Character Mascot */}
-        {banner ? <CategoryScienceBanner spec={banner} /> : null}
+        {/* 1. Unified Soft-Glass Scientific Banner + Core Info */}
+        {banner ? <CategoryScienceBanner spec={banner} unifiedGuide={guide} /> : null}
 
         {/* 2. Pharmacy Brand Info Cards for this category */}
         {catalog ? (
@@ -224,7 +269,7 @@ export const DedicatedSupplementCategoryHub: React.FC<{
         ) : null}
 
         {/* 4. Practical Usage & Safety Notes */}
-        <section className="rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-4 space-y-3 dark:bg-[var(--mano-surface-soft)]">
+        <section className="rounded-[20px] border border-white/65 dark:border-white/15 bg-[var(--mano-surface)]/75 p-4 backdrop-blur-md space-y-3">
           <h3 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
             {guide.howToUseTitleFa} ({guide.ageGroupFa})
           </h3>
@@ -234,7 +279,7 @@ export const DedicatedSupplementCategoryHub: React.FC<{
             ))}
           </ul>
           {guide.safetyChecksFa.length > 0 || guide.avoidOrCautionFa.length > 0 ? (
-            <div className="rounded-[12px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/50 p-3 space-y-1">
+            <div className="rounded-[14px] border border-[var(--mano-danger-border)]/75 bg-[var(--mano-danger-soft)]/50 p-3 space-y-1">
               <div className="text-xs font-extrabold text-[var(--mano-danger)]">نکات احتیاطی کلیدی</div>
               {[...guide.safetyChecksFa, ...guide.avoidOrCautionFa].map((pt, idx) => (
                 <p key={idx} className="text-xs leading-6 text-[var(--mano-ink)]">• {pt}</p>

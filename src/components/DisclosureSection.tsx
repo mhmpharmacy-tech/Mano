@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 export type DisclosureTone = 'default' | 'sage' | 'warm' | 'info' | 'plum';
@@ -40,20 +40,30 @@ export const DisclosureSection: React.FC<DisclosureSectionProps> = ({
   summaryTestId,
   children,
 }) => {
+  const [open, setOpen] = useState(defaultOpen);
+  const contentId = useId();
   const wrapperClass =
     variant === 'standalone'
-      ? 'mano-disclosure overflow-hidden rounded-[22px] border border-[var(--mano-glass-edge)] bg-[var(--mano-glass-strong)] shadow-[var(--mano-shadow-glass)]'
+      ? 'mano-disclosure overflow-hidden rounded-[22px] border border-[var(--mano-glass-edge)] bg-[var(--mano-glass-strong)] shadow-[var(--mano-shadow-glass)] transition-shadow duration-300'
       : 'mano-disclosure';
 
   return (
-    <details data-testid={testId} open={defaultOpen || undefined} className={`${wrapperClass} ${className}`}>
-      <summary
+    <section
+      data-testid={testId}
+      data-open={open ? 'true' : 'false'}
+      className={`${wrapperClass} ${className}`}
+    >
+      <button
+        type="button"
         data-testid={summaryTestId}
-        className={`flex min-h-[52px] cursor-pointer select-none items-center justify-between gap-3 px-4 py-3.5 transition-colors sm:px-6 ${TONE_SUMMARY_MAP[tone]}`}
+        aria-expanded={open}
+        aria-controls={contentId}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`flex min-h-[52px] w-full cursor-pointer select-none items-center justify-between gap-3 px-4 py-3.5 text-right transition-all duration-300 ease-[var(--mano-ease-spring)] active:scale-[0.992] sm:px-6 ${TONE_SUMMARY_MAP[tone]}`}
       >
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {icon ? (
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--mano-surface)]/80 text-[var(--mano-primary)] ring-1 ring-[var(--mano-hairline)]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--mano-surface)]/80 text-[var(--mano-primary)] ring-1 ring-[var(--mano-hairline)] transition-transform duration-300">
               {icon}
             </span>
           ) : null}
@@ -75,10 +85,18 @@ export const DisclosureSection: React.FC<DisclosureSectionProps> = ({
           aria-hidden="true"
           className="mano-disclosure-chevron h-5 w-5 shrink-0 text-[var(--mano-muted)]"
         />
-      </summary>
-      <div className={`border-t border-[var(--mano-hairline)] px-4 py-4 sm:px-6 sm:py-5 ${bodyClassName}`}>
-        {children}
+      </button>
+      <div
+        id={contentId}
+        aria-hidden={!open}
+        className="mano-disclosure-collapse"
+      >
+        <div className="mano-disclosure-collapse-inner">
+          <div className={`mano-disclosure-content border-t border-[var(--mano-hairline)] px-4 py-4 sm:px-6 sm:py-5 ${bodyClassName}`}>
+            {children}
+          </div>
+        </div>
       </div>
-    </details>
+    </section>
   );
 };
