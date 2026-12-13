@@ -5,7 +5,7 @@ import { digest } from '../policy.mjs';
 import { connectDatabase, transaction, verifyDatabase, verifyOperatorDatabase } from './database.mjs';
 import { fields, idField, textField } from './records.mjs';
 import { issueReviewEmailAccount } from './email-invitations.mjs';
-import { issueFamilyPasswordAccount } from './family-operator.mjs';
+import { issueFamilyPasswordAccount, provisionEmailOnlyFamily } from './family-operator.mjs';
 import { emailAddress,familyKey,emailLookup } from './family-crypto.mjs';
 
 // This module is only imported by the operator CLI and tests, never by the HTTP service.
@@ -76,7 +76,7 @@ async function main() {
   const env=process.env;
   const check = kind === 'check-tls' || kind === 'check-connection';
   const checkOperator = kind === 'check-operator';
-  if (!check && !checkOperator && !['pharmacy','family','pharmacist','recover','disable','family-sms','family-email','pharmacist-email','family-password-email','family-password-setup','family-email-only-setup','family-email-only-enable'].includes(kind)) throw new Error('Invalid command');
+  if (!check && !checkOperator && !['pharmacy','family','pharmacist','recover','disable','family-sms','family-email','pharmacist-email','family-password-email','family-password-setup','family-email-only-setup','family-email-only-enable','family-email-only-provision'].includes(kind)) throw new Error('Invalid command');
   const caFile=check ? env.MANO_CARE_DB_CA_FILE :
     (env.MANO_CARE_OPERATOR_DB_CA_FILE ?? (env.MANO_CARE_OPERATOR_TRANSPORT==='liara-private' ? undefined : env.MANO_CARE_DB_CA_FILE));
   const pool=connectDatabase(check ? env.MANO_CARE_DATABASE_URL : env.MANO_CARE_OPERATOR_URL,
@@ -107,6 +107,10 @@ async function main() {
     let bytes = 0;
     for await (const chunk of process.stdin) { bytes += chunk.length; if (bytes > 4096) throw new Error('Input too large'); chunks.push(chunk); }
     const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    if(kind==='family-email-only-provision') {
+      const result=await provisionEmailOnlyFamily(pool,data,env);
+      console.log(JSON.stringify({ok:true,status:result.status,syntheticReviewOnly:true}));return;
+    }
     if(kind==='family-email-only-enable') {
       fields(data,['email','identityRechecked']);
       if(data.identityRechecked!==true)throw Error('Operator identity check required');
