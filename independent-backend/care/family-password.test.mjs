@@ -352,6 +352,9 @@ try{
   assert.equal((await admin.query('SELECT 1 FROM mano_care.sessions WHERE digest=$1',[digest(staffSession)])).rowCount,0);
   await assert.rejects(staffAuth.begin(staffSetup.email,password),{code:'AUTH_FAILED'});
   console.log('PASS: separate staff password and OTP, owner approval, private one-use setup, family isolation, one-use code and suspension.');
+  const {testNoticeOutbox}=await import('./notice-outbox-pilot.test.mjs');
+  await testNoticeOutbox(admin,pool);
+  console.log('PASS: transactional notice outbox, explicit consent, revocation, recall and rollback');
   console.log('PASS: family enrollment, hashing/encryption, persistent throttles, expiry, five-attempt lock, one-use concurrency, session rotation, recovery/disable, role isolation and same-origin secure-cookie HTTP boundaries. No email sent.');
 }finally{
   if(browser)await browser.close();
