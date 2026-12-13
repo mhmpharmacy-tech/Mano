@@ -143,7 +143,7 @@ export const HomeScreen: React.FC = () => {
               </span>
             </div>
 
-            <div className="space-y-2">
+            <div className="hero-text space-y-2.5">
               <div className="flex min-w-0 items-center gap-2.5">
                 <h1
                   id="home-heading"
@@ -164,6 +164,19 @@ export const HomeScreen: React.FC = () => {
               <p className="max-w-xl text-xs leading-6 text-[var(--mano-family-hero-muted)] sm:text-sm sm:leading-7">
                 مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.
               </p>
+              <div className="pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => setEmergencyOpen(true)}
+                  data-testid="hero-quick-emergency-btn"
+                  aria-haspopup="dialog"
+                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-4 py-2 text-xs font-extrabold text-[var(--mano-danger)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid)] hover:text-[var(--mano-on-danger)] active:scale-[0.98]"
+                >
+                  <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  <span>دسترسی سریع راهنمای اورژانس (۱۱۵)</span>
+                  <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-[var(--mano-ease-spring)] group-hover:-translate-x-0.5" />
+                </button>
+              </div>
             </div>
 
             <OrbitCareHeroTrustStrip />
