@@ -65,6 +65,11 @@ DELETE FROM mano_care.invitations;
 DELETE FROM mano_care.sessions;
 DELETE FROM mano_care.credentials;
 DO $$ BEGIN
+ IF to_regclass('mano_care.notice_outbox') IS NOT NULL THEN
+  UPDATE mano_care.notice_outbox SET state=CASE WHEN state='sending' THEN 'uncertain' ELSE 'cancelled' END WHERE state IN ('sending','pending');
+  DELETE FROM mano_care.notice_email_consent;
+  DELETE FROM mano_care.notice_verified_binding;
+ END IF;
  IF to_regclass('mano_care.family_passwords') IS NOT NULL THEN
   DELETE FROM mano_care.family_login_challenges;
   DELETE FROM mano_care.family_passwords;
@@ -95,6 +100,11 @@ if [ "$(target_sql -c "SELECT to_regclass('mano_care.staff_email_bindings') IS N
   target_sql < care/staff-restore-quarantine-audit.sql > "$work/staff.audit"
   test "$(wc -l < "$work/staff.audit")" -eq 5
   if grep -vE '^[^|]+\|t$' "$work/staff.audit"; then exit 1; fi
+fi
+if [ "$(target_sql -c "SELECT to_regclass('mano_care.notice_outbox') IS NOT NULL")" = t ]; then
+  target_sql -c "SELECT NOT EXISTS(SELECT 1 FROM mano_care.notice_email_consent)
+    AND NOT EXISTS(SELECT 1 FROM mano_care.notice_verified_binding)
+    AND NOT EXISTS(SELECT 1 FROM mano_care.notice_outbox WHERE state IN ('pending','sending'))" | grep -Fxq t
 fi
 target_sql < "$work/digests.sql" > "$work/quarantined.digest"
 cmp -s "$work/source.digest" "$work/quarantined.digest"
