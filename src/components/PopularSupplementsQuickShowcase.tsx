@@ -13,7 +13,7 @@ import {
 } from '../data/categoryScienceAndFoodCatalog.ts';
 import {
   getIranianCatalogForGuideId,
-  type GuideIranianCatalog,
+  type IranianGuideProductCatalog,
 } from '../data/iranianPediatricCatalog.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { IranianBrandComparator } from './IranianBrandComparator.tsx';
@@ -72,7 +72,7 @@ export const PopularSupplementsQuickShowcase: React.FC<{
   onOpenCategoryHub: (categoryId: string) => void;
 }> = ({ onOpenCategoryHub }) => {
   const popularItems = useMemo(() => {
-    const list: Array<{ banner: CategoryScienceBannerSpec; catalog: GuideIranianCatalog }> = [];
+    const list: Array<{ banner: CategoryScienceBannerSpec; catalog: IranianGuideProductCatalog }> = [];
     for (const id of POPULAR_QUICK_CATEGORY_IDS) {
       const banner = getCategoryScienceBanner(id);
       const catalog = getIranianCatalogForGuideId(id);

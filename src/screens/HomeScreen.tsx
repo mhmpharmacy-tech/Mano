@@ -6,11 +6,17 @@ import {
   ChevronLeft,
   Layers,
   Search,
+  Shield,
   ShieldAlert,
   Sparkles,
   X,
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
+import { initialAgeMonthsFromProfile } from '../domain/liquidDoseVisualizerEngine.ts';
+import { loadG6pdShieldEnabled } from '../domain/g6pdActiveShield.ts';
+import { useSafetyClock } from '../hooks/useSafetyClock.ts';
+import { HomeActiveSafetyDigestCard } from '../components/HomeActiveSafetyDigestCard.tsx';
+import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { FEATURES, FEATURE_GROUPS, type FeatureId } from '../navigation/featureCatalog.ts';
 import { RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS } from '../data/supplementsHygiene.ts';
@@ -56,7 +62,12 @@ const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
 type ToolboxSheetKey = 'core' | 'supplements' | 'more';
 
 export const HomeScreen: React.FC = () => {
-  const { navigate, setSearchOpen } = useMano();
+  const { navigate, setSearchOpen, childProfile, vaccineBirthDateEpochMs, vaccineSummary } = useMano();
+  useSafetyClock();
+  const g6pdShieldEnabled = loadG6pdShieldEnabled();
+  const knownAgeMonths = initialAgeMonthsFromProfile(childProfile, vaccineBirthDateEpochMs);
+  const ageLabel = knownAgeMonths === null ? 'سن کودک ثبت نشده است' : `${toPersianDigits(knownAgeMonths)} ماه`;
+  const profileHasDetails = knownAgeMonths !== null || Boolean(childProfile.weightKgText.trim()) || Boolean(childProfile.allergiesFa.trim());
   const [comfortSheetOpen, setComfortSheetOpen] = useState(false);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [activeSheet, setActiveSheet] = useState<ToolboxSheetKey | null>(null);
@@ -216,6 +227,43 @@ export const HomeScreen: React.FC = () => {
               </button>
             </div>
 
+            <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate(FEATURES['my-child'].route)}
+                  data-testid="home-child-profile-btn"
+                  className="flex min-h-[50px] w-full min-w-0 flex-1 items-center gap-3 rounded-full border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] px-3.5 py-2 text-right text-[var(--mano-family-hero-ink)] shadow-[var(--mano-shadow-glass)] backdrop-blur-md transition-all hover:bg-[var(--mano-surface)] dark:border-white/15 dark:bg-white/10 dark:text-[var(--mano-family-hero-ink)] md:w-auto md:min-w-[260px]"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary-soft)]/85 p-1.5 dark:bg-white/15">
+                    <ManoFeatureGlyph iconKey="Baby" className="h-6 w-6 text-[var(--mano-primary)]" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs font-bold text-[var(--mano-family-hero-ink)]">
+                      {privateCareEnabled
+                        ? 'ورود به حساب خانواده و ایجاد پرونده'
+                        : profileHasDetails
+                          ? `پرونده کودک — ${childProfile.aliasFa}`
+                          : 'ایجاد پرونده کودک من'}
+                    </span>
+                    <span data-testid="home-child-age" className="mt-0.5 block text-xs text-[var(--mano-family-hero-muted)]">
+                      {privateCareEnabled
+                        ? 'ثبت و مرور فرزندان در حساب مستقل مراقبت'
+                        : `${ageLabel}${childProfile.weightKgText.trim() ? ` · ${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : ''}`}
+                    </span>
+                  </span>
+                  {!privateCareEnabled && g6pdShieldEnabled ? (
+                    <span
+                      data-testid="home-child-g6pd-indicator"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--mano-danger-ink)]"
+                    >
+                      <Shield aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--mano-danger)]" />
+                      <span>فاویسم</span>
+                    </span>
+                  ) : null}
+                  <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-family-hero-muted)]" />
+                </button>
+
+            </div>
             {/* Universal Quick Search Pill */}
             <div className="flex flex-wrap items-center gap-3 border-t border-[var(--mano-primary-border)]/60 pt-4 dark:border-white/15">
               <button
@@ -270,6 +318,46 @@ export const HomeScreen: React.FC = () => {
 
       {/* Unified Connected Workspace Sheet — Product Discovery, Quick Tools & Supplements */}
       <div className="mano-sheet">
+        {!privateCareEnabled && <HomeActiveSafetyDigestCard embedded />}
+          <section aria-label="پیگیری و واکسیناسیون" className="mano-sheet-section mano-sheet-band-sage min-w-0 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] ${HARMONIC_FAMILIES.lagoon.iconTileClass}`}>
+                  <ManoFeatureGlyph iconKey="Syringe" className="h-[18px] w-[18px] shrink-0" />
+                </span>
+                <h2 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">پیگیری مراقبت و واکسیناسیون کودک</h2>
+              </div>
+              <span className="rounded-full bg-[var(--mano-surface)]/80 px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)] dark:bg-[var(--mano-primary-soft)]">
+                برنامه کشوری واکسن
+              </span>
+            </div>
+            {!privateCareEnabled && (
+              <button
+                type="button"
+                onClick={() => navigate({ name: 'vaccines' })}
+                className="group flex min-h-[46px] w-full min-w-0 items-center justify-between gap-3 rounded-[14px] bg-[var(--mano-surface)]/80 px-3.5 py-2 text-right transition-colors hover:bg-[var(--mano-surface)]"
+              >
+                <span data-testid="home-vaccine-next-summary" className="min-w-0 text-xs font-semibold leading-6 text-[var(--mano-ink)] [overflow-wrap:anywhere]">
+                  {vaccineBirthDateEpochMs == null
+                    ? 'تاریخ تولد کودک را برای زمان‌بندی واکسن‌ها ثبت کنید.'
+                    : vaccineSummary.nextUpcoming?.definition.titleFa
+                      ? `موعد بعدی: ${vaccineSummary.nextUpcoming.definition.titleFa}`
+                      : 'در جدول فعلی نوبت آینده‌ای نمایش داده نمی‌شود.'}
+                </span>
+                <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)] transition-transform group-hover:-translate-x-0.5" />
+              </button>
+            )}
+            {privateCareEnabled && (
+              <button type="button" onClick={() => navigate({ name: 'my-child' })} className="min-h-[44px] text-right text-xs font-bold text-[var(--mano-primary)]">
+                مشاهده سوابق ثبت‌شده واکسن در حساب خانواده
+              </button>
+            )}
+            <p data-testid="home-follow-up-safety" className="text-xs leading-6 text-[var(--mano-muted)]">
+              در صورت بروز علائم خطر فوراً به اورژانس مراجعه کنید؛ برای تداوم یا تشدید علائم با پزشک مشورت کنید.
+            </p>
+          </section>
+
+        {!privateCareEnabled && <FeverDoseTimelineCard compact embedded />}
         {/* Bold Pharmacist Connection Spotlight */}
         <section
           aria-labelledby="home-pharmacist-heading"
@@ -312,10 +400,10 @@ export const HomeScreen: React.FC = () => {
           <section
             aria-labelledby="home-daily-tools-heading"
             data-testid="home-apothecary-toolbox"
-            className="mano-sheet-section min-w-0 space-y-4"
+            className="mano-sheet-section min-w-0 space-y-4 !px-[16px] sm:!px-6"
           >
             {/* Compact Cabinet Frame */}
-            <div className="relative overflow-hidden rounded-[26px] border border-[var(--mano-primary-border)]/75 bg-gradient-to-b from-[var(--mano-band-sage)]/65 via-[var(--mano-surface)] to-[var(--mano-surface-soft)]/70 p-3.5 shadow-[var(--mano-shadow-elevated)] sm:p-5">
+            <div className="mano-toolbox-cabinet relative overflow-hidden rounded-[26px] border border-[var(--mano-primary-border)]/75 bg-gradient-to-b from-[var(--mano-band-sage)]/65 via-[var(--mano-surface)] to-[var(--mano-surface-soft)]/70 p-[14px] shadow-[var(--mano-shadow-elevated)] sm:p-5">
               {/* Tactile Cabinet Lid Clasp */}
               <div aria-hidden="true" className="mx-auto mb-3 flex items-center justify-center">
                 <span className="h-1.5 w-12 rounded-full bg-[var(--mano-primary-border)]/90 shadow-inner" />
@@ -356,7 +444,7 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'core'}
                   onClick={() => setActiveSheet('core')}
-                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                  className={`mano-toolbox-trigger group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
                     activeSheet === 'core'
                       ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)]/40'
                       : 'border-[var(--mano-primary-border)]/75 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]/25'
@@ -407,7 +495,7 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'supplements'}
                   onClick={() => setActiveSheet('supplements')}
-                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                  className={`mano-toolbox-trigger group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
                     activeSheet === 'supplements'
                       ? 'border-[var(--mano-gold)] bg-[var(--mano-gold-soft)]/45'
                       : 'border-[var(--mano-gold-border)]/80 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-gold)] hover:bg-[var(--mano-gold-soft)]/30'
@@ -466,7 +554,7 @@ export const HomeScreen: React.FC = () => {
                   aria-haspopup="dialog"
                   aria-expanded={activeSheet === 'more'}
                   onClick={() => setActiveSheet('more')}
-                  className={`group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
+                  className={`mano-toolbox-trigger group flex min-h-[68px] w-full items-center justify-between gap-3 rounded-[20px] border px-3.5 py-2.5 text-right shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 active:scale-[0.985] ${
                     activeSheet === 'more'
                       ? 'border-[var(--mano-plum)] bg-[var(--mano-plum-soft)]/40'
                       : 'border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/92 hover:border-[var(--mano-plum)] hover:bg-[var(--mano-plum-soft)]/25'

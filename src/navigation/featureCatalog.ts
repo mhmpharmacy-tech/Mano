@@ -1,6 +1,6 @@
 import type { AppRoute } from './routes.ts';
 
-export type FeatureId = Exclude<AppRoute['name'], 'home' | 'medicine-detail' | 'topic-detail'>;
+export type FeatureId = Exclude<AppRoute['name'], 'home' | 'medicine-detail' | 'topic-detail' | 'pharmacist-portal'>;
 export type FeatureGroupId = 'care' | 'tracking' | 'learn' | 'profile';
 export type FeatureIconKey =
   | 'Stethoscope' | 'Calculator' | 'ScanLine' | 'Scale' | 'Syringe'
