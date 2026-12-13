@@ -23,6 +23,8 @@ for(const d of discrepancies.entries){
 }
 
 const identityReview=read('src/data/catalog-review/care-identity-manufacturer-review.json');
+const observations=read('src/data/catalog-review/care-card-package-observations-20261213.json');
+assert.equal(observations.scope,'visual_reference_not_label_or_clinical_verification');
 assert.equal(identityReview.schemaVersion,1);
 assert.equal(identityReview.scope,'reported_manufacturer_not_package_verification');
 assert.equal(new Set(identityReview.entries.map(e=>e.key)).size,identityReview.entries.length);
@@ -46,7 +48,14 @@ for(const e of identityReview.entries){
    assert(typeof e.amountBasis==='string'&&e.amountBasis.trim());
  }
  // A reported company is not evidence that the actual package photo matches.
- assert(!options.some(o=>o.key===e.key));
+ const selected=options.find(o=>o.key===e.key);
+ if(selected){
+   const observation=observations.entries.find(o=>o.key===e.key&&o.sha256===selected.sha256);
+   assert(observation&&observation.decision==='eligible_reference_requires_pharmacist_physical_package_confirmation');
+   assert.equal(observation.labelVerified,false);
+   assert.equal(observation.clinicalApproved,false);
+   assert.deepEqual(observation.identity,selected.identity);
+ }
 }
 
 const byKey=new Map(published.map(x=>[x.productKey,x]));
