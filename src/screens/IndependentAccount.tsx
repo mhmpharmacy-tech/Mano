@@ -72,7 +72,10 @@ type FollowupRecord = {
   actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
   noteText: string; createdAt: string;
 };
-type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
+type NoticeEmailState = {caseId:string; kind:'card'|'replacement'|'recall'|'message'; state:'pending'|'cancelled'|'sending'|'accepted'|'uncertain';createdAt:string};
+const noticeStateLabels: Record<NoticeEmailState['state'],string> = {pending:'در صف ارسال',cancelled:'لغو شده',sending:'در حال ارسال',accepted:'پذیرفته‌شده توسط سرویس ایمیل (تحویل تأیید نشده)',uncertain:'وضعیت نامشخص؛ نیازمند بررسی'};
+const noticeKindLabels: Record<NoticeEmailState['kind'],string> = {card:'صدور کارت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز'};
+type Workspace = { noticeEmailPreference?: {verified:boolean;enabled:boolean}; noticeEmailStates?:NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت پرونده کودک، کلید عبور و ارتباط مستقیم با داروخانه',
@@ -546,6 +549,17 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
           </div>
         </div>
+        {family && data?.noticeEmailPreference && <section className={section} data-testid="notice-email-preference">
+          <h3 className="font-bold">اطلاع‌رسانی مراقبت با ایمیل</h3>
+          <p className="text-sm leading-7">با انتخاب این گزینه، هنگام صدور کارت یا پیام داروساز اطلاع‌رسانی عمومی به ایمیل تأییدشده حساب شما ارسال می‌شود. جزئیات دارو فقط در حساب خصوصی نمایش داده می‌شود. ارسال و دریافت قطعی نیست و جایگزین تماس فوری با داروساز نمی‌شود.</p>
+          {!data.noticeEmailPreference.verified && <p className="text-xs">برای فعال‌سازی، یک بار با کد ایمیلی وارد حساب شوید.</p>}
+          <p role="status" className="text-xs">{data.noticeEmailPreference.enabled?'رضایت دریافت ایمیل ثبت شده است.':'رضایت دریافت ایمیل فعال نیست.'}</p>
+          <button type="button" className={button} disabled={busy || (!data.noticeEmailPreference.verified&&!data.noticeEmailPreference.enabled)} onClick={()=>void run(async()=>{
+            const context=current.current;
+            await api('notice-email-preference',{enabled:!data.noticeEmailPreference!.enabled},context);
+            if(active.current&&current.current===context)await refresh();
+          })}>{data.noticeEmailPreference.enabled?'لغو دریافت ایمیل مراقبتی':'موافقم؛ دریافت ایمیل فعال شود'}</button>
+        </section>}
         {family && data && <FamilyCareNotices cases={data.cases} onOpen={caseId => {
           if (surface === 'profile') navigate({ name: 'care-cards' });
           else document.getElementById('private-care-case-' + caseId)?.scrollIntoView({ block: 'start' });
@@ -592,6 +606,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
           {data.cases.map(c => <article id={'private-care-case-' + c.id} className={section} key={c.id}>
+            {!family && data.noticeEmailStates && <details className="no-print rounded-xl border border-[var(--mano-hairline)] p-3"><summary className="cursor-pointer text-sm font-bold">وضعیت اطلاع‌رسانی ایمیلی</summary>
+              {data.noticeEmailStates.filter(n=>n.caseId===c.id).length===0?<p className="text-xs">رویداد ایمیلی ثبت نشده است.</p>:<ul className="text-xs leading-7">{data.noticeEmailStates.filter(n=>n.caseId===c.id).map((n,i)=><li key={n.kind+'-'+n.createdAt+'-'+i}>{noticeKindLabels[n.kind]}: {noticeStateLabels[n.state]}</li>)}</ul>}
+              <p className="text-xs">پذیرش سرویس ایمیل به معنی مشاهده یا دریافت قطعی توسط خانواده نیست.</p>
+            </details>}
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p><p>{c.question}</p>
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
             {c.recall ? <div role="alert" className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
