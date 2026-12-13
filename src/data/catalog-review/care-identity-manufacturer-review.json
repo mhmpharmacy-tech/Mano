@@ -454,6 +454,16 @@
       "packageMatched": false,
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-asa",
+      "manufacturer": "آسا دارو طوس",
+      "source": "https://pillix.ir/medicine/med-gn0g",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
