@@ -110,7 +110,7 @@ const AppContent: React.FC = () => {
   const routeTransitionKey =
     route.name === 'medicine-detail' || route.name === 'topic-detail'
       ? `${route.name}:${route.slug}`
-      : route.name;
+      : ('loginEntry' in route && route.loginEntry ? route.name+':'+route.loginEntry : route.name);
   return (
     <AppShell key={dataGeneration}>
       <React.Suspense fallback={<RouteLoadingSkeleton />}>
