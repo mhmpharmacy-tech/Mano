@@ -189,7 +189,20 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await treatmentTrigger.evaluate(element => element === document.activeElement), true);
 
   await openRoute(page, "supplements-hygiene", "supplements-hygiene-screen");
-  const guideTrigger = page.locator('[data-testid^="supplement-guide-"]').first();
+  const categoryTrigger = page.locator('[data-testid^="supplement-guide-"]').first();
+  const categoryId = (await categoryTrigger.getAttribute("data-testid")).replace("supplement-guide-", "");
+  await categoryTrigger.click();
+  const categoryHub = page.getByTestId(`dedicated-category-hub-${categoryId}`);
+  await categoryHub.waitFor({ state: "visible" });
+  const back = categoryHub.getByTestId("category-hub-back-btn");
+  assert.equal(await back.evaluate(element => element === document.activeElement), true, "Category navigation must move focus to a usable control");
+  await assertNoPageOverflow(page, "320px supplement category");
+  await back.click();
+  await categoryHub.waitFor({ state: "hidden" });
+  assert.equal(await categoryTrigger.evaluate(element => element === document.activeElement), true, "Returning from a category must restore focus");
+  // Supplement guides now use dedicated pages; hygiene guides still exercise the modal contract.
+  await page.getByTestId("tab-hygiene").click();
+  const guideTrigger = page.locator('[data-testid^="supplement-guide-"][aria-haspopup="dialog"]').first();
   await guideTrigger.click();
   const guide = page.locator("#mano-supplement-guide-dialog");
   await guide.waitFor();
@@ -216,6 +229,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await checklist.getByRole("checkbox").first().isChecked(), true, "An explicitly checked routine must survive reopening its dialog");
   await page.keyboard.press("Escape");
 
+  await page.getByTestId("tab-supplements").click();
   await openChildDisclosure(page, "مرور سریع مکمل‌ها و محصولات بهداشتی داروخانه‌ای ایران (۱۰ دسته)");
   const productTrigger = page.locator('[data-testid^="supplement-product-"]').first();
   await productTrigger.click();
@@ -309,15 +323,41 @@ async function verifyEncryptedBackupAndRestore(browser, errors) {
   await page.getByRole("button", { name: "ذخیره مشخصات کودک", exact: true }).click();
   await waitForSavedAge(page, 18);
   await openRoute(page, "home", "home-screen");
+  await page.getByTestId("home-drawer-supplements-toggle").click();
+  const supplementsDrawer = page.getByRole("dialog", { name: "کشوی قفسه مکمل‌ها و بهداشت کودک" });
+  await supplementsDrawer.waitFor({ state: "visible" });
   for (const id of ["rec_vit_d3", "rec_iron_drops", "rec_zinc_multi", "rec_probiotic", "rec_omega3"]) {
     const card = page.getByTestId("home-supplement-" + id);
     await card.waitFor();
     const glyph = card.getByTestId("supplement-glyph-" + id);
     assert.equal(await glyph.count(), 1, "Each supplement category must have its own glyph");
     assert.equal(await glyph.getAttribute("aria-hidden"), "true");
-    assert.ok(await glyph.locator("svg path").count() >= 4, "Layered icon geometry must render");
-    assert.equal(await card.locator("img").count(), 0, "Category artwork is not a package photo");
+    const categoryArt = {
+      rec_vit_d3: "img_supp_3d_vit_d3.jpg",
+      rec_iron_drops: "img_supp_3d_iron.jpg",
+      rec_zinc_multi: "img_supp_3d_zinc_multi.jpg",
+      rec_probiotic: "img_supp_3d_probiotic.jpg",
+      rec_omega3: "img_supp_3d_omega3.jpg",
+    };
+    const art = glyph.locator("img");
+    if (await art.count()) {
+      assert.equal(await art.getAttribute("src"), "/assets/images/" + categoryArt[id], "Category art must use the exact generic illustration, not a package photo");
+      assert.equal(await art.getAttribute("alt"), "");
+      await art.scrollIntoViewIfNeeded();
+      await page.waitForFunction(testId => {
+        const image = document.querySelector('[data-testid="' + testId + '"] img');
+        return image?.complete && image.naturalWidth > 0;
+      }, "supplement-glyph-" + id);
+      assert.equal(await card.locator("img").count(), 1, "No additional package photo belongs in the category card");
+    } else {
+      assert.ok(await glyph.locator("svg path").count() >= 4, "Layered fallback icon geometry must render");
+      assert.equal(await card.locator("img").count(), 0, "Fallback category artwork is not a package photo");
+    }
   }
+
+  await page.keyboard.press("Escape");
+  await supplementsDrawer.waitFor({ state: "hidden" });
+  assert.equal(await page.locator("#root").evaluate(element => element.inert), false);
 
   await page.getByTestId("timeline-add-temp-btn").click();
   await page.getByTestId("timeline-temp-input").fill("37.3");

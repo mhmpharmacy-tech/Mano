@@ -1,5 +1,5 @@
 import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Baby,
@@ -182,6 +182,14 @@ export const SupplementsHygieneScreen: React.FC<{
   const [compareCategoryId, setCompareCategoryId] = useState<string | null>(null);
   const [compareLeftVariantId, setCompareLeftVariantId] = useState<string | null>(null);
   const guideTitleRef = useRef<HTMLHeadingElement>(null);
+  const previousCategoryTrigger = useRef<string | null>(null);
+  useEffect(() => {
+    if (!selectedGuide && previousCategoryTrigger.current) {
+      const trigger = document.querySelector<HTMLElement>(`[data-testid="${previousCategoryTrigger.current}"]`);
+      (trigger ?? document.getElementById('mano-main-content'))?.focus();
+      previousCategoryTrigger.current = null;
+    }
+  }, [selectedGuide]);
   const checklistTitleRef = useRef<HTMLHeadingElement>(null);
 
   const effectiveChildAgeMonths = useMemo(
@@ -522,7 +530,10 @@ export const SupplementsHygieneScreen: React.FC<{
                     <button
                       key={guide.id}
                       type="button"
-                      onClick={() => setSelectedGuide(guide)}
+                      onClick={() => {
+                        if (guide.tab === 'supplements') previousCategoryTrigger.current = `supplement-guide-${guide.id}`;
+                        setSelectedGuide(guide);
+                      }}
                       data-testid={`supplement-guide-${guide.id}`}
                       aria-haspopup={guide.tab === 'hygiene' ? 'dialog' : undefined}
                       className="mano-subrow group flex w-full min-w-0 items-start justify-between gap-3 px-2 py-4 text-right"
