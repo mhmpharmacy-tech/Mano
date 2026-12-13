@@ -11,8 +11,9 @@ import { careRequestAllowed, exactBodyFields } from './request-policy.mjs';
 import { addFollowupRecord, addChild, addChildProfileRevision, addChildTrackingRecord, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
+import { prepareStaffAuth } from './staff-auth.mjs';
 
-export function careApp(pool, site, dist, familyAuth=null) {
+export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
   const app = express();
   installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
   const allowAuth = createAuthLimiter();
@@ -42,6 +43,7 @@ export function careApp(pool, site, dist, familyAuth=null) {
   });
   // Availability is public metadata and covered by the general request limit.
   app.get('/api/care/auth/family/options',(_req,res)=>res.json({enabled:Boolean(familyAuth),...(familyAuth?.emailOnly?{emailOnly:true}:{})}));
+  app.get('/api/care/auth/staff/options',(_req,res)=>res.json({enabled:Boolean(staffAuth)}));
   // Count authentication requests before parsing their bodies; never trust forwarded IP headers.
   app.use('/api/care/auth', (req,res,next) => {
     if (!allowAuth(req.socket.remoteAddress || 'unknown')) {
@@ -55,6 +57,21 @@ export function careApp(pool, site, dist, familyAuth=null) {
     const value=req.headers.cookie?.split(';').map(v=>v.trim()).find(v=>v.startsWith(name+'='))?.slice(name.length+1);
     return value && tokenPattern.test(value) ? value : '';
   }
+  app.post('/api/care/auth/staff/:step',async(req,res)=>{
+    requireValue(staffAuth,503,'STAFF_AUTH_DISABLED');
+    const {step}=req.params;
+    requireValue(['enroll','begin','finish'].includes(step),404,'NOT_FOUND');
+    const fields=step==='enroll'?['setup','password']:step==='begin'?['email','password']:['code'];
+    requireValue(exactBodyFields(req.body,fields),400,'INVALID_INPUT');
+    if(step==='enroll')return res.json(await staffAuth.enroll(req.body.setup,req.body.password));
+    if(step==='begin'){
+      const result=await staffAuth.begin(req.body.email,req.body.password);
+      return res.cookie('__Host-mano-staff-flow',result.flow,{...cookieOptions,maxAge:300000}).json({expiresIn:result.expiresIn});
+    }
+    const token=await staffAuth.finish(cookie(req,'__Host-mano-staff-flow'),req.body.code,cookie(req,'__Host-mano-care'));
+    res.clearCookie('__Host-mano-staff-flow',cookieOptions);
+    res.cookie('__Host-mano-care',token,{...cookieOptions,maxAge:8*3600000}).json({ok:true});
+  });
   app.post('/api/care/auth/family/:step',async(req,res)=>{
     requireValue(familyAuth,503,'FAMILY_AUTH_DISABLED');
     const {step}=req.params;
@@ -136,7 +153,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(site.protocol!=='https:'||site.origin!==env.MANO_CARE_ORIGIN)throw Error('Exact HTTPS origin required');
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
   await verifyDatabase(pool);
-  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env));
+  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env));
   const server=https.createServer({key:readFileSync(env.MANO_CARE_TLS_KEY_FILE),cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE)},app);
   server.listen(Number(env.MANO_CARE_PORT||site.port||443),'127.0.0.1');
   const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);

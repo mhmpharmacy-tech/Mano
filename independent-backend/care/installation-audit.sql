@@ -6,9 +6,12 @@ WITH base_tables(name) AS (
     ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
 ), family_tables(name) AS (
   VALUES ('family_email_bindings'),('family_passwords'),('family_auth_limits'),('family_login_challenges')
+), staff_tables(name) AS (
+  VALUES ('staff_email_bindings'),('staff_setup_tokens'),('staff_passwords'),('staff_auth_limits'),('staff_login_challenges')
 ), expected_tables(name) AS (
   SELECT name FROM base_tables
   UNION ALL SELECT name FROM family_tables WHERE to_regclass('mano_care.family_passwords') IS NOT NULL
+  UNION ALL SELECT name FROM staff_tables WHERE to_regclass('mano_care.staff_email_bindings') IS NOT NULL
 ), expected_rls(name) AS (
   VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
     ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
