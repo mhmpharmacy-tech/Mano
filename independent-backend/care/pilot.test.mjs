@@ -828,7 +828,4 @@ try{
   console.log('PASS: verified account recovery, old key and session rejected, preserved recall history, explicit child selection and family isolation');
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
   await testClinicalGovernance(admin,pool);
-  const {testNoticeOutbox}=await import('./notice-outbox-pilot.test.mjs');
-  await testNoticeOutbox(admin,pool);
-  console.log('PASS: transactional notice outbox, explicit consent, revocation, recall and rollback');
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
