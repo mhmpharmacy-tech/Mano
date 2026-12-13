@@ -46,6 +46,15 @@ export async function operate(pool, kind, data) {
       await client.query('DELETE FROM mano_care.family_passwords WHERE account_id=$1',[id]);
       await client.query('UPDATE mano_care.family_auth_limits SET attempts=0,window_at=now(),last_sent=NULL WHERE account_id=$1',[id]);
     }
+    const {rows:[staffSchema]}=await client.query("SELECT to_regclass('mano_care.staff_passwords') AS present");
+    if(staffSchema.present){
+      await client.query('DELETE FROM mano_care.staff_login_challenges WHERE account_id=$1',[id]);
+      await client.query('DELETE FROM mano_care.staff_setup_tokens WHERE account_id=$1',[id]);
+      if(kind==='recover'){
+        await client.query('DELETE FROM mano_care.staff_passwords WHERE account_id=$1',[id]);
+        await client.query('UPDATE mano_care.staff_auth_limits SET attempts=0,window_at=now(),last_sent=NULL WHERE account_id=$1',[id]);
+      }
+    }
     if (kind === 'recover') return issueInvite(client,id);
     await client.query('UPDATE mano_care.accounts SET active=false WHERE id=$1',[id]);
     return { disabled: true };
