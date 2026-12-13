@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
+import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { FEATURES, FEATURE_GROUPS, type FeatureId } from '../navigation/featureCatalog.ts';
 import { RECOMMENDED_SUPPLEMENTS_HYGIENE_PRODUCTS } from '../data/supplementsHygiene.ts';
@@ -56,7 +57,8 @@ const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
 type ToolboxSheetKey = 'core' | 'supplements' | 'more';
 
 export const HomeScreen: React.FC = () => {
-  const { navigate, setSearchOpen } = useMano();
+  const { navigate, setSearchOpen, childProfile, vaccineBirthDateEpochMs } = useMano();
+  const clinicalAge=resolveClinicalAge(childProfile,vaccineBirthDateEpochMs);
   const [comfortSheetOpen, setComfortSheetOpen] = useState(false);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [activeSheet, setActiveSheet] = useState<ToolboxSheetKey | null>(null);
@@ -163,6 +165,11 @@ export const HomeScreen: React.FC = () => {
             </div>
 
             <OrbitCareHeroTrustStrip />
+            <div className="space-y-2 rounded-xl border border-[var(--mano-glass-border)] bg-[var(--mano-glass-strong)] p-3 text-xs leading-6">
+              <button type="button" className="block text-right font-bold" onClick={()=>navigate({name:'my-child'})} data-testid="home-child-age">{clinicalAge.status==='known'?'سن کودک: '+toPersianDigits(String(clinicalAge.ageMonths))+' ماه':'سن دقیق کودک ثبت نشده یا نامشخص است؛ پرونده را بررسی کنید.'}</button>
+              <button type="button" className="block text-right" onClick={()=>navigate({name:'vaccines'})} data-testid="home-vaccine-next-summary">{clinicalAge.source==='birth-date'?'برنامه واکسن را با تاریخ تولد و سوابق ثبت‌شده بررسی کنید.':'برای بررسی برنامه واکسن، تاریخ تولد کودک را ثبت و تأیید کنید.'}</button>
+              <p data-testid="home-follow-up-safety">در صورت علائم خطر فوراً به مرکز درمانی مراجعه کنید؛ منتظر یادآور یا پاسخ داروساز نمانید.</p>
+            </div>
 
             {/* 3 Primary Highlighted Soft-Glass Hero Actions */}
             <div className="mano-stagger-grid grid grid-cols-2 gap-3 pt-1 sm:grid-cols-3">
