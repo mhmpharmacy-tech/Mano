@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Isolated, one-shot read-only DevOps diagnostic. Never import into the web app.
 import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
 const stages=['validate','lookup','rate-limit','recipient-decryption','challenge-transaction','mail-send','mail-failure-cleanup'];
 const sql=['42501','42P01','42703','23503','23505','23514','23502','40001','40P01','57014','08006','08003','08001','22P02','25P02','unknown'];
 const smtp=['EAUTH','ECONNECTION','ETIMEDOUT','ESOCKET','ETLS','EENVELOPE','EMESSAGE','EDNS','unknown'];
@@ -115,6 +116,22 @@ async function selfTest(){
   assert.equal(calls.length,0);
   const out=await advise(s,{MANO_DEVOPS_AI_ENABLED:'true',MANO_DEVOPS_AI_BASE_URL:'https://ai.liara.ir/api/0123456789abcdef01234567/v1',MANO_DEVOPS_AI_KEY:'TEST_KEY'},mock);
   assert.equal(out,'diagnostic only');assert.equal(calls.length,1);assert.ok(!/TEST_KEY|SECRET|patient@example/.test(calls[0].options.body));
+  const fixtures=[];
+  const fixtureFetch=async(url,options)=>{
+    fixtures.push({url:String(url),options});
+    const result=fixtures.length===1?{data:[{metaData:{appletId:'SECRET'},values:[['1767254400000000000','{"event":"care-family-smtp-failed","code":"EAUTH","responseCode":535,"email":"patient@example.com"}']]}]}:{check_runs:[{status:'completed',conclusion:'success',name:'SECRET'}]};
+    return new Response(JSON.stringify(result));
+  };
+  const collected=await collect({MANO_DEVOPS_LIARA_APP:'mano',MANO_DEVOPS_LIARA_TOKEN:'TEST_LIARA_TOKEN'},fixtureFetch);
+  assert.equal(fixtures.length,2);
+  assert.equal(new URL(fixtures[0].url).origin,'https://api.liara.ir');
+  assert.equal(new URL(fixtures[0].url).pathname,'/v2/projects/mano/logs');
+  assert.equal(fixtures[0].options.headers.Authorization,'Bearer TEST_LIARA_TOKEN');
+  assert.equal(fixtures[1].options.headers.Authorization,undefined);
+  assert.equal(fixtures[0].options.redirect,'error');
+  assert.equal(collected.logs.smtpResponses['535'],1);
+  assert.equal(collected.checks.success,1);
+  assert.ok(!/SECRET|patient@example|TEST_LIARA_TOKEN/.test(JSON.stringify(collected)));
   console.log('MANO DevOps self-test passed');
 }
 async function main(){
@@ -125,6 +142,6 @@ async function main(){
   console.log(JSON.stringify(summary,null,2));
   if(args[0]==='--analyze')console.log(await advise(summary));
 }
-if(import.meta.url===new URL('file://'+process.argv[1]).href){
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   main().catch(()=>{console.error('MANO_DEVOPS_RUN_FAILED: verify configuration, network and permissions privately');process.exitCode=1;});
 }
