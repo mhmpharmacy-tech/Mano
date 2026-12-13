@@ -24,6 +24,7 @@ import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 import { CareInstructionFields, composeCareInstructions } from '../components/CareInstructionFields.tsx';
 import { CareCardPhotoSelect, CareCardPackagePhoto, selectedCareCardPhoto } from '../components/CareCardPackagePhoto.tsx';
 import { MultiMedicineDraft } from '../components/MultiMedicineDraft.tsx';
+import { CurrentCareReminders } from '../components/CurrentCareReminders.tsx';
 import { CareReminderFields, CareReminderDisplay, selectedCareReminder, type CareReminderPlan } from '../components/CareReminderFields.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
@@ -578,6 +579,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             if(active.current&&current.current===context)await refresh();
           })}>{data.noticeEmailPreference.enabled?'لغو دریافت ایمیل مراقبتی':'موافقم؛ دریافت ایمیل فعال شود'}</button>
         </section>}
+        {family && data && user && <CurrentCareReminders key={user.context} context={user.context}
+          check={signal=>api<{count:number;scope:string}>('current-reminders',undefined,user.context,signal)}
+          onOpen={()=>{if(surface==='profile')navigate({name:'care-cards'});else document.querySelector('[data-testid="branded-care-card"]')?.scrollIntoView({block:'start'});}} />}
         {family && data && <FamilyCareNotices cases={data.cases} onOpen={caseId => {
           if (surface === 'profile') navigate({ name: 'care-cards' });
           else document.getElementById('private-care-case-' + caseId)?.scrollIntoView({ block: 'start' });
