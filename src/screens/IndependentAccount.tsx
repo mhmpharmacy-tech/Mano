@@ -24,10 +24,11 @@ import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 import { CareInstructionFields, composeCareInstructions } from '../components/CareInstructionFields.tsx';
 import { CareCardPhotoSelect, CareCardPackagePhoto, selectedCareCardPhoto } from '../components/CareCardPackagePhoto.tsx';
 import { MultiMedicineDraft } from '../components/MultiMedicineDraft.tsx';
+import { CareReminderFields, CareReminderDisplay, selectedCareReminder, type CareReminderPlan } from '../components/CareReminderFields.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
-type CardMedicine = { medicine: string; strength: string; instructions: string; followUp: string; photo?:{key:string;sha256:string} };
+type CardMedicine = { medicine: string; strength: string; instructions: string; followUp: string; photo?:{key:string;sha256:string}; reminder?:CareReminderPlan };
 type Card = CardMedicine & { issuedAt: string; items?: CardMedicine[] };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
@@ -98,7 +99,7 @@ function CareCardMedicineList({card}:{card:Card}){
     {validItems&&<p className="font-bold">این کارت شامل {items.length.toLocaleString('fa-IR')} دارو است. دستور هر دارو را جداگانه بررسی کنید.</p>}
     {items.map((item,index)=><section key={index} className={validItems?'rounded-xl border border-[var(--mano-hairline)] p-3 space-y-3':'space-y-3'}>
       {validItems&&<h5 className="font-bold">داروی {(index+1).toLocaleString('fa-IR')}</h5>}
-      <CareCardPackagePhoto photo={item.photo} medicine={item.medicine} strength={item.strength}/>
+      <CareCardPackagePhoto photo={item.photo} medicine={item.medicine} strength={item.strength}/><CareReminderDisplay plan={item.reminder}/>
       <dl className="space-y-2">{cardFields.map(k=><div key={k}><dt className="font-bold">{labels[k]}</dt><dd className="whitespace-pre-line break-words leading-7">{item[k]}</dd></div>)}</dl>
     </section>)}
   </div>;
@@ -471,7 +472,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     if ('confirmed' in body) body.confirmed = true;
     if (path.endsWith('/card')) {
       if (!user || user.role !== 'pharmacist' || user.context !== context) return;
-      try { body.instructions = composeCareInstructions(body, user.label); const photo=selectedCareCardPhoto(body); if(photo)body.photo=photo; }
+      try { body.instructions = composeCareInstructions(body, user.label); const photo=selectedCareCardPhoto(body); if(photo)body.photo=photo; const reminder=selectedCareReminder(body); if(reminder)body.reminder=reminder; }
       catch (error) { setNotice(error instanceof Error ? error.message : 'دستور مصرف کامل نیست.'); return; }
       for (const k of Object.keys(body)) if (k.startsWith('care_')) delete body[k];
       const keys=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
@@ -664,7 +665,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 }
               }} onSubmit={e => send(e, 'cases/' + c.id + '/card')}>
                 <Field name="medicine" max={120} /><Field name="strength" max={100} /><CareCardPhotoSelect />
-                <CareInstructionFields /><Field name="followUp" max={120} />
+                <CareInstructionFields /><CareReminderFields /><Field name="followUp" max={120} />
                 <PrivateCardReview />
                 <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
                 <button className={button}>صدور کارت مراقبت</button>
