@@ -168,6 +168,12 @@ export async function createFamilyAuth(pool,env=process.env,mail) {
         }
         const session=randomBytes(32).toString('base64url');
         await client.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES($1,$2)',[digest(session),challenge.account_id]);
+        // Optional notice migration: record possession of the email only after successful OTP.
+        const {rows:[noticeSchema]}=await client.query("SELECT to_regprocedure('mano_care.record_notice_email_proof()') IS NOT NULL AS ready");
+        if(noticeSchema.ready){
+          await client.query("SELECT set_config('mano_care.session_digest',$1,true)",[digest(session)]);
+          await client.query('SELECT mano_care.record_notice_email_proof()');
+        }
         return session;
       });
       if(!token)throw denied();

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "scope": "unresolved_source_discrepancies_not_approval",
+  "reviewedOn": "2026-12-13",
+  "entries": [
+    {
+      "key": "family:lactulose-exir",
+      "field": "pack",
+      "catalogValue": "240 mL",
+      "source": "https://pillix.ir/medicine/med-f9vu",
+      "observedValues": [
+        "240 mL in product title",
+        "250 mL in package details"
+      ],
+      "resolution": "hold until exact label or manufacturer confirmation",
+      "clinicalApproved": false,
+      "photoAttachmentApproved": false,
+      "followup": {
+        "reviewedOn": "2026-12-13",
+        "sources": [
+          "https://pillix.ir/medicine/med-f9vu",
+          "https://www.daroosazi.com/drug-brands/lactulose-exir-10g-15ml-syrup/"
+        ],
+        "finding": "Secondary title supports 240 mL; independent listing does not specify volume. Full registry page unavailable during recheck. Prior discrepancy remains open."
+      }
+    }
+  ]
+}

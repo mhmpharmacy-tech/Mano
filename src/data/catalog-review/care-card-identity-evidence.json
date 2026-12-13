@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "scope": "reported_identity_only",
+  "reviewedOn": "2026-12-13",
+  "entries": [
+    {
+      "key": "family:mixacort-sina-5",
+      "identity": {
+        "active": "پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون",
+        "form": "سوسپانسیون قطره گوشی",
+        "strength": "10000 IU + 5 mg + 10 mg/mL",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      },
+      "source": "https://pillix.ir/medicine/med-joij",
+      "basis": "reported_company_and_matching_package",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "family:otisept-sina-10",
+      "identity": {
+        "active": "هیدروکورتیزون + استیک اسید",
+        "form": "محلول قطره گوشی",
+        "strength": "1% + 2%",
+        "pack": "10 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      },
+      "source": "https://pillix.ir/medicine/med-41a9",
+      "basis": "reported_company_and_matching_package",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "key": "variant:var_iron_liposofer_forte",
+      "identity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره سوسپانسیون خوراکی",
+        "strength": "14 mg آهن در 1 mL",
+        "pack": "30 mL",
+        "manufacturer": "بنیان سلامت کسری"
+      },
+      "source": "https://bsk.ir/en/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/",
+      "basis": "manufacturer_and_approved_original_variant",
+      "clinicalApprovalGranted": false
+    }
+  ]
+}

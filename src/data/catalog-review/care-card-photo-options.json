@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "scope": "pharmacist_attested_visual_reference_only",
+  "entries": [
+    {
+      "key": "family:ciplex-sina-10",
+      "name": "سیپلکس — سیپروفلوکساسین (به صورت هیدروکلراید) محلول قطره چشمی 0.3%، 10 میلی‌لیتر",
+      "sha256": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114",
+      "kind": "photographic_reference",
+      "path": "/assets/images/published-products/28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp",
+      "identity": {
+        "active": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "form": "محلول قطره چشمی",
+        "strength": "0.3%",
+        "pack": "10 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "family:clavicillin-kowsar",
+      "name": "کلاویسیلین — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 400 mg + 57 mg/5 mL، 100 میلی‌لیتر",
+      "sha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
+      "kind": "photographic_reference",
+      "path": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
+      "identity": {
+        "active": "آموکسی‌سیلین + کلاوولانات",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "400 mg + 57 mg/5 mL",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": "داروسازی کوثر"
+      }
+    },
+    {
+      "key": "family:loterix-kimazi-4-gran",
+      "name": "لوتریکس — مونته لوکاست (به صورت سدیم) گرانول خوراکی 4 mg، 14 ساشه",
+      "sha256": "a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03.jpg",
+      "identity": {
+        "active": "مونته لوکاست (به صورت سدیم)",
+        "form": "گرانول خوراکی",
+        "strength": "4 mg",
+        "pack": "14 ساشه",
+        "manufacturer": "داروسازی طب مفید نیکان"
+      }
+    },
+    {
+      "key": "family:actolukast-5-chew",
+      "name": "اکتولوکاست — مونته لوکاست (به صورت سدیم) قرص جویدنی خوراکی 5 mg، 30 قرص",
+      "sha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+      "identity": {
+        "active": "مونته لوکاست (به صورت سدیم)",
+        "form": "قرص جویدنی خوراکی",
+        "strength": "5 mg",
+        "pack": "30 قرص",
+        "manufacturer": "اکتوورکو"
+      }
+    },
+    {
+      "key": "family:vitabiotics-wellbaby-iron-30",
+      "name": "قطره آهن ول بیبی ویتابیوتیکس — 30 میلی‌لیتر",
+      "sha256": "238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250.webp",
+      "identity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": "7.5 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "ویتابیوتیکس فارمد"
+      }
+    },
+    {
+      "key": "family:bsk-kid3-15",
+      "name": "قطره کید۳ BSK — ۱۵ میلی‌لیتر",
+      "sha256": "986a46de242ef3db0ddc5fd35c3767da8db0c5a289ca50d7b2cbd941c9f33fbc",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/986a46de242ef3db0ddc5fd35c3767da8db0c5a289ca50d7b2cbd941c9f33fbc.webp",
+      "identity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری"
+      }
+    },
+    {
+      "key": "family:cetirizine-abidi-60",
+      "name": "ستیریزین عبیدی — شربت خوراکی 1 mg/mL، 60 میلی‌لیتر",
+      "sha256": "16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead.webp",
+      "identity": {
+        "active": "ستیریزین",
+        "form": "شربت خوراکی",
+        "strength": "1 mg/mL",
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": "داروسازی دکتر عبیدی"
+      }
+    },
+    {
+      "key": "family:bsk-klevikids-30",
+      "name": "قطره کلوی کیدز — ۳۰ میلی‌لیتر",
+      "sha256": "0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a.webp",
+      "identity": {
+        "active": "DHA + ویتامین A + D3 + E",
+        "form": "قطره خوراکی",
+        "strength": "DHA 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری"
+      }
+    },
+    {
+      "key": "family:pediabest-d3-30",
+      "name": "قطره ویتامین D3 پدیابست — ۳۰ میلی‌لیتر",
+      "sha256": "19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec.jpg",
+      "identity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "1000 IU/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "کیان سلامت پایدار"
+      }
+    },
+    {
+      "key": "family:bsk-colief-30",
+      "name": "کولیف بی‌اس‌کی — قطره خوراکی ۳۰ میلی‌لیتر",
+      "sha256": "6e5d11fb32598588d97e67469e1e8f5e33dff1781d42a10a0be7341fae291df5",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/6e5d11fb32598588d97e67469e1e8f5e33dff1781d42a10a0be7341fae291df5.png",
+      "identity": {
+        "active": "سایمتیکون + روغن شوید + روغن رازیانه",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "سایمتیکون 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری"
+      }
+    },
+    {
+      "key": "family:mixacort-sina-5",
+      "name": "میکساکورت — پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون سوسپانسیون قطره گوشی 10000 IU + 5 mg + 10 mg/mL، 5 میلی‌لیتر",
+      "sha256": "61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5",
+      "kind": "photographic_reference",
+      "path": "/assets/images/published-products/61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5.webp",
+      "identity": {
+        "active": "پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون",
+        "form": "سوسپانسیون قطره گوشی",
+        "strength": "10000 IU + 5 mg + 10 mg/mL",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "family:otisept-sina-10",
+      "name": "اوتیسپت — هیدروکورتیزون + استیک اسید محلول قطره گوشی 1% + 2%، 10 میلی‌لیتر",
+      "sha256": "1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732",
+      "kind": "photographic_reference",
+      "path": "/assets/images/published-products/1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732.webp",
+      "identity": {
+        "active": "هیدروکورتیزون + استیک اسید",
+        "form": "محلول قطره گوشی",
+        "strength": "1% + 2%",
+        "pack": "10 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "variant:var_iron_liposofer_forte",
+      "name": "قطره آهن لیپوزوفر فورت (Liposofer Fort — بنیان سلامت کسری)",
+      "sha256": "9b5832b77c219cac7153fa57bce74eed5dc6885c4cbe4e1cab35b6ac22c5a7a1",
+      "kind": "photographic_reference",
+      "path": "/assets/images/products/liposofer-forte.webp",
+      "identity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره سوسپانسیون خوراکی",
+        "strength": "14 mg آهن در 1 mL",
+        "pack": "30 mL",
+        "manufacturer": "بنیان سلامت کسری"
+      }
+    },
+    {
+      "key": "family:loprax-exir",
+      "name": "لوپراکس — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر",
+      "sha256": "0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743.webp",
+      "identity": {
+        "active": "سفیکسیم",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "100 mg/5 mL",
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": "داروسازی اکسیر"
+      }
+    },
+    {
+      "key": "family:rinosaltin-sina",
+      "name": "رینوسالتین — سدیم کلراید قطره بینی 0.65%، 20 میلی‌لیتر",
+      "sha256": "6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904.png",
+      "identity": {
+        "active": "سدیم کلراید",
+        "form": "قطره بینی",
+        "strength": "0.65%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "family:restanex-sina-nasal-20",
+      "name": "رستانکس — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 20 میلی‌لیتر",
+      "sha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0.webp",
+      "identity": {
+        "active": "مومتازون فوروآت",
+        "form": "اسپری سوسپانسیون بینی",
+        "strength": "0.05%",
+        "pack": "20 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "family:olantin-sina-5",
+      "name": "اولانتین — اولوپاتادین (به صورت هیدروکلراید) محلول قطره چشمی 0.1%، 5 میلی‌لیتر",
+      "sha256": "c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e.jpg",
+      "identity": {
+        "active": "اولوپاتادین (به صورت هیدروکلراید)",
+        "form": "محلول قطره چشمی",
+        "strength": "0.1%",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": "لابراتوارهای سینا دارو"
+      }
+    },
+    {
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "name": "کتوکونازول داروپخش — کتوکونازول کرم موضعی 2%، 30 گرم",
+      "sha256": "78563940e97e238404a8aa2a93aa68408bcb5eaea61732ed93237efa95faf984",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/78563940e97e238404a8aa2a93aa68408bcb5eaea61732ed93237efa95faf984.png",
+      "identity": {
+        "active": "کتوکونازول",
+        "form": "کرم موضعی",
+        "strength": "2%",
+        "pack": "30 گرم",
+        "manufacturer": "کارخانجات دارو پخش"
+      }
+    },
+    {
+      "key": "family:mupirocin-najo-oint-15",
+      "name": "موپیروسین ناژو — موپیروسین پماد موضعی 2%، 15 گرم",
+      "sha256": "b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16.webp",
+      "identity": {
+        "active": "موپیروسین",
+        "form": "پماد موضعی",
+        "strength": "2%",
+        "pack": "15 گرم",
+        "manufacturer": "ایران ناژو"
+      }
+    },
+    {
+      "key": "family:behzinc-behvazan-oint-30",
+      "name": "بهزینک — زینک اکساید پماد موضعی 25%، 30 گرم",
+      "sha256": "68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0.webp",
+      "identity": {
+        "active": "زینک اکساید",
+        "form": "پماد موضعی",
+        "strength": "25%",
+        "pack": "30 گرم",
+        "manufacturer": "داروسازی بهوزان"
+      }
+    },
+    {
+      "key": "family:tacril-tehranchemie-003-30",
+      "name": "تاکریل — تاکرولیموس پماد موضعی 0.03%، 30 گرم",
+      "sha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30.webp",
+      "identity": {
+        "active": "تاکرولیموس",
+        "form": "پماد موضعی",
+        "strength": "0.03%",
+        "pack": "30 گرم",
+        "manufacturer": "داروسازی تهران شیمی"
+      }
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "name": "تاکریل — تاکرولیموس پماد موضعی 0.1%، 30 گرم",
+      "sha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3.webp",
+      "identity": {
+        "active": "تاکرولیموس",
+        "form": "پماد موضعی",
+        "strength": "0.1%",
+        "pack": "30 گرم",
+        "manufacturer": "داروسازی تهران شیمی"
+      }
+    },
+    {
+      "key": "family:lactulose-kimazi-120",
+      "name": "لاکتولوز کیمازی — شربت خوراکی 10 g/15 mL، 120 میلی‌لیتر",
+      "sha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp",
+      "identity": {
+        "active": "لاکتولوز",
+        "form": "شربت خوراکی",
+        "strength": "10 g/15 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "کیمیا کالای رازی (کیمازی)"
+      }
+    },
+    {
+      "key": "family:neotadine-abidi-120",
+      "name": "نئوتادین عبیدی — دس لوراتادین شربت خوراکی 2.5 mg/5 mL، 120 میلی‌لیتر",
+      "sha256": "61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6",
+      "kind": "package_reference",
+      "path": "/assets/images/published-products/61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6.webp",
+      "identity": {
+        "active": "دس لوراتادین",
+        "form": "شربت خوراکی",
+        "strength": "2.5 mg/5 mL",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": "داروسازی دکتر عبیدی"
+      }
+    }
+  ]
+}

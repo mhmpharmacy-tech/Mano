@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "scope": "reported_manufacturer_not_package_verification",
+  "entries": [
+    {
+      "key": "family:adwikid-alhavi",
+      "manufacturer": "الحاوی",
+      "source": "https://pillix.ir/medicine/med-94u6",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:zadikid-alhavi",
+      "manufacturer": "الحاوی",
+      "source": "https://pillix.ir/medicine/med-4thj",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:loprax-exir",
+      "manufacturer": "داروسازی اکسیر",
+      "source": "https://pillix.ir/medicine/med-29kk",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:restanex-sina-nasal-20",
+      "manufacturer": "لابراتوارهای سینا دارو",
+      "source": "https://pillix.ir/medicine/med-l5gp",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:rhinop-spray-09",
+      "manufacturer": "ایران آوند فر",
+      "source": "https://pillix.ir/medicine/med-5vno",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:rhinop-spray-065",
+      "manufacturer": "ایران آوند فر",
+      "source": "https://pillix.ir/medicine/med-ycby",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:rinosaltin-sina",
+      "manufacturer": "لابراتوارهای سینا دارو",
+      "source": "https://pillix.ir/medicine/med-7xlz",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "manufacturer": "کارخانجات دارو پخش",
+      "source": "https://pillix.ir/medicine/med-m6ck",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:behzinc-behvazan-oint-30",
+      "manufacturer": "داروسازی بهوزان",
+      "source": "https://pillix.ir/medicine/med-rll8",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "manufacturer": "داروسازی تهران شیمی",
+      "source": "https://pillix.ir/medicine/med-cnyj",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:bsk-liposofer",
+      "manufacturer": "بنیان سلامت کسری",
+      "source": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
+      "sourceType": "manufacturer_product_page",
+      "identity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره سوسپانسیون خوراکی",
+        "strength": "7 mg/mL",
+        "pack": "30 mL",
+        "manufacturer": "بنیان سلامت کسری"
+      },
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "base:kimiakala-lipiferr-forte",
+      "manufacturer": "کیمیا کالای رازی",
+      "source": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
+      "sourceType": "manufacturer_product_page",
+      "reportedAmounts": [
+        "آهن المنتال: 15 mg",
+        "اسید فولیک: 80 µg",
+        "ویتامین B12: 1 µg"
+      ],
+      "amountBasis": "در صفحه سازنده مقدار ترکیبات گزارش شده؛ مخرج حجمی و حجم بسته نیازمند تطبیق برچسب",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:kidofast-alhavi-120",
+      "manufacturer": "الحاوی",
+      "source": "https://pillix.ir/medicine/med-ij99",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:stadex-raha-200",
+      "manufacturer": "داروسازی رها اصفهان",
+      "source": "https://pillix.ir/medicine/med-6o36",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:mupirocin-najo-oint-15",
+      "manufacturer": "ایران ناژو",
+      "source": "https://pillix.ir/medicine/med-0jqs",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ketoconazole-behvazan-shampoo-100",
+      "manufacturer": "داروسازی بهوزان",
+      "source": "https://ebneyamin.ir/Store/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%DA%A9%D8%AA%D9%88%DA%A9%D9%88%D9%86%D8%A7%D8%B2%D9%88%D9%84-2-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%A8%D9%87%D9%88%D8%B2%D8%A7%D9%86-100-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:stadin-dc-raha-200",
+      "manufacturer": "داروسازی رها اصفهان",
+      "source": "https://pillix.ir/medicine/med-t782",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:olantin-sina-5",
+      "manufacturer": "لابراتوارهای سینا دارو",
+      "source": "https://pillix.ir/medicine/med-ewd1",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:hydrocortisone-irandarou-oint-15",
+      "manufacturer": "ایران دارو",
+      "source": "https://pillix.ir/medicine/med-7kog",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:tacril-tehranchemie-003-30",
+      "manufacturer": "داروسازی تهران شیمی",
+      "source": "https://pillix.ir/medicine/med-kdd3",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-kimazi-120",
+      "manufacturer": "کیمیا کالای رازی (کیمازی)",
+      "source": "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
+      "sourceType": "manufacturer_product_page",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:neotadine-abidi-120",
+      "manufacturer": "داروسازی دکتر عبیدی",
+      "source": "https://pillix.ir/medicine/med-sbld",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:nystatin-kimazi",
+      "manufacturer": "کیمیا کالای رازی (کیمازی)",
+      "source": "https://kimiakalarazi.com/nistatin/",
+      "sourceType": "manufacturer_product_page",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:acetaminophen-shafa",
+      "manufacturer": "لابراتوار داروسازی و بهداشتی شفا",
+      "source": "https://pillix.ir/medicine/med-bawh",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:acetaminophen-soha",
+      "manufacturer": "داروسازی سها",
+      "source": "https://pillix.ir/medicine/med-quu7",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:acetaminophen-kharazmi-susp",
+      "manufacturer": "داروسازی خوارزمی",
+      "source": "https://pillix.ir/medicine/med-o6o5",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ibuprofen-kharazmi",
+      "manufacturer": "داروسازی خوارزمی",
+      "source": "https://pillix.ir/medicine/med-amd6",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ketotifen-alborz",
+      "manufacturer": "البرز دارو",
+      "source": "https://pillix.ir/medicine/med-5xtb",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:amiten-amin",
+      "manufacturer": "داروسازی امین",
+      "source": "https://pillix.ir/medicine/med-kqjr",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ketotifen-kharazmi-60",
+      "manufacturer": "داروسازی خوارزمی",
+      "source": "https://pillix.ir/medicine/med-gpmq",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ketotifen-abidi",
+      "manufacturer": "داروسازی دکتر عبیدی",
+      "source": "https://pillix.ir/medicine/med-ea9p",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:amoxicillin-loghman",
+      "manufacturer": "دارویی و بهداشتی لقمان",
+      "source": "https://pillix.ir/medicine/med-1qgb",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:amoxil-jaber",
+      "manufacturer": "داروسازی جابرابن حیان",
+      "source": "https://pillix.ir/medicine/med-i6sn",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:cefixigen-behestan",
+      "manufacturer": "بهستان فارمد",
+      "source": "https://pillix.ir/medicine/med-wxp4",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:azithromycin-toliddaru",
+      "manufacturer": "داروسازی تولید دارو",
+      "source": "https://pillix.ir/medicine/med-bvdj",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:azithromycin-farabi",
+      "manufacturer": "داروسازی فارابی",
+      "source": "https://pillix.ir/medicine/med-wjia",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ondansetron-asa",
+      "manufacturer": "آسا دارو طوس",
+      "source": "https://pillix.ir/medicine/med-0mij",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ondansetron-daroupakhsh",
+      "manufacturer": "کارخانجات دارو پخش",
+      "source": "https://pillix.ir/medicine/med-ur14",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-shahrdaru",
+      "manufacturer": "لابراتوارهای شهردارو",
+      "source": "https://pillix.ir/medicine/med-2vzz",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-razak",
+      "manufacturer": "لابراتوارهای رازک",
+      "source": "https://pillix.ir/medicine/med-9enl",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-alborz",
+      "manufacturer": "البرز دارو",
+      "source": "https://pillix.ir/medicine/med-2tsi",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-ramo",
+      "manufacturer": "رامو فارمین",
+      "source": "https://pillix.ir/medicine/med-9wyl",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:metromax-tehranchemie",
+      "manufacturer": "داروسازی تهران شیمی",
+      "source": "https://pillix.ir/medicine/med-4krm",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:nystatin-emad",
+      "manufacturer": "عماد درمان پارس",
+      "source": "https://www.daroosazi.com/drug-brands/nystatin-emad-100000u-ml-12ml-for-susp/",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-asa",
+      "manufacturer": "آسا دارو طوس",
+      "source": "https://pillix.ir/medicine/med-gn0g",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    }
+  ]
+}

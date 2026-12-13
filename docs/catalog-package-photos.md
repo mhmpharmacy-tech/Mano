@@ -62,3 +62,12 @@ Batch categories: 18 formula, 12 probiotics, 8 iron, 8 multivitamin, 8 vitamins 
 ## Persistent accepted Iranian references — 2026-12-12
 
 The seven visually accepted references in `docs/review/packshots/20261212-accepted-iran` are now committed source assets for both opt-in review builds. They are validated against the independent pins and visual decisions, so a fresh checkout does not need the optional private ZIP. The Actolukast hold is excluded. Four photographic references and three manufacturer visuals retain their distinct captions and closed clinical/publication gates. This folder contains publicly reviewable project source; enabling internal review does not make repository files private. See `docs/review/MANO_PERSISTENT_IMAGE_FIX_2026-12-12.md` for scope and checks.
+
+## Current owner visual policy — 2026-12-13
+
+For future visual review, `src/data/catalog-review/owner-visual-policy-20261213.json` is the current owner direction. It supersedes any older **source-only** requirement for an official manufacturer photo; historical decisions remain evidence of the original review and are not rewritten.
+
+- A credible Iranian pharmacy/market listing or traceable physical Iranian package is sufficient as a **visual reference** if it identifies the exact variant. A direct manufacturer image is preferred when available, not mandatory.
+- Faithful reconstruction of an evidenced actual Iranian package is permitted. Preserve brand, dosage form, strength/age stage, pack size and artwork; use the white MANO background, without promotional overlays or invented label text. Retain the source URL/provenance, source and output SHA-256, and label the output as a reconstruction, not a photograph.
+- Reopen previous holds whose only reason was absence of a manufacturer reference, when a credible exact market reference is available. Preserve the original decision and hash. Do not automatically approve a previously held file, reuse a blocked hash, or override identity/strength/pack conflicts, product exclusions, or recall gates.
+- Visual acceptance, permission to reuse/publish, clinical verification and patient-card attachment are separate decisions. A reconstruction is not evidence of the actual label and does not grant any of those permissions. For care cards preserve the separately enforced pharmacist verification and existing registry checks.

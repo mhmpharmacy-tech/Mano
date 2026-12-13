@@ -8,10 +8,14 @@ WITH base_tables(name) AS (
   VALUES ('family_email_bindings'),('family_passwords'),('family_auth_limits'),('family_login_challenges')
 ), staff_tables(name) AS (
   VALUES ('staff_email_bindings'),('staff_setup_tokens'),('staff_passwords'),('staff_auth_limits'),('staff_login_challenges')
+), notice_tables(name) AS (
+  VALUES ('notice_outbox'),('notice_email_consent'),('notice_verified_binding')
 ), expected_tables(name) AS (
   SELECT name FROM base_tables
   UNION ALL SELECT name FROM family_tables WHERE to_regclass('mano_care.family_passwords') IS NOT NULL
   UNION ALL SELECT name FROM staff_tables WHERE to_regclass('mano_care.staff_email_bindings') IS NOT NULL
+  UNION ALL SELECT name FROM notice_tables WHERE EXISTS(SELECT 1 FROM notice_tables n WHERE to_regclass('mano_care.'||n.name) IS NOT NULL)
+  UNION ALL SELECT 'notice_push_devices' WHERE to_regclass('mano_care.notice_push_devices') IS NOT NULL
 ), expected_rls(name) AS (
   VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
     ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
@@ -59,6 +63,9 @@ SELECT check_name,passed FROM (
     AND NOT EXISTS(SELECT 1 FROM pg_auth_members WHERE member=runtime_role.oid))
   UNION ALL SELECT '03_exact_tables', (SELECT count(*) FROM actual_tables)=(SELECT count(*) FROM expected_tables)
     AND NOT EXISTS(SELECT name FROM expected_tables EXCEPT SELECT name FROM actual_tables)
+    AND NOT EXISTS(SELECT 1 FROM actual_tables t
+      WHERE (t.name IN (SELECT name FROM notice_tables) OR t.name='notice_push_devices') AND ( has_any_column_privilege('mano_care_app',format('mano_care.%I',t.name),'SELECT,INSERT,UPDATE,REFERENCES')
+         OR has_table_privilege('mano_care_app',format('mano_care.%I',t.name),'DELETE,TRUNCATE,TRIGGER')))
   UNION ALL SELECT '04_rls_tables', (SELECT count(*) FROM actual_tables WHERE relrowsecurity)=11
     AND NOT EXISTS(SELECT name FROM expected_rls EXCEPT SELECT name FROM actual_tables WHERE relrowsecurity)
     AND (SELECT count(*) FROM actual_tables WHERE name IN ('lab_records','followup_records','child_profile_revisions','child_tracking_records') AND relforcerowsecurity)=4

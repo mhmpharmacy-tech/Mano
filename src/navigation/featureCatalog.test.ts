@@ -16,7 +16,11 @@ describe('Feature navigation catalog', () => {
   ];
 
   it('makes every tool reachable through its existing hash destination', () => {
-    assert.deepEqual(Object.keys(FEATURES).sort(), [...destinationIds].sort());
+    // The pharmacist portal has a separate role-specific entry, not a family shortcut.
+    assert.deepEqual(Object.keys(FEATURES).sort(), [...destinationIds,'pharmacist-portal'].sort());
+    assert.equal(parseHashToRoute(routeToHash(FEATURES['pharmacist-portal'].route)).name,'pharmacist-portal');
+    assert.ok(!HUB_FEATURE_IDS.includes('pharmacist-portal'));
+    assert.ok(!HOME_TOOL_FEATURE_IDS.includes('pharmacist-portal')&&!HOME_SECONDARY_FEATURE_IDS.includes('pharmacist-portal'));
     for (const id of destinationIds) {
       const feature = FEATURES[id];
       assert.equal(feature.route.name, id);

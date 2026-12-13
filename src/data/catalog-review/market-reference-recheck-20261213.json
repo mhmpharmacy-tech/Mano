@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "policy": "owner-visual-policy-20261213.json",
+  "scope": "review_queue_not_approval",
+  "entries": [
+    {
+      "key": "base:bsk-liposofer",
+      "existingSha256": "e178c3d4adfdfc76f05eb9151f9e52d64d5e11aea023312b35370a93347be3c2",
+      "identitySourceLeads": [
+        "https://bsk.ir/products/قطره-لیپوزوفر/"
+      ],
+      "reason": "Strength unreadable on front; match ordinary 7 mg/mL and distinguish Forte.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    },
+    {
+      "key": "family:adwikid-alhavi",
+      "existingSha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+      "identitySourceLeads": [
+        "https://pillix.ir/medicine/med-94u6"
+      ],
+      "reason": "Tiny pack within image; seek readable same variant.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    },
+    {
+      "key": "family:zadikid-alhavi",
+      "existingSha256": "af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6",
+      "identitySourceLeads": [
+        "https://pillix.ir/medicine/med-4thj"
+      ],
+      "reason": "Strength and volume need readable reference.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    },
+    {
+      "key": "family:rhinop-spray-09",
+      "existingSha256": "0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28",
+      "identitySourceLeads": [
+        "https://pillix.ir/medicine/med-5vno"
+      ],
+      "reason": "Volume and maker not visible in archived view.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    },
+    {
+      "key": "family:rhinop-spray-065",
+      "existingSha256": "90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166",
+      "identitySourceLeads": [
+        "https://pillix.ir/medicine/med-ycby"
+      ],
+      "reason": "Manufacturer not visible; verify exact pack from another angle.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    },
+    {
+      "key": "family:kidofast-alhavi-120",
+      "existingSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identitySourceLeads": [
+        "https://pillix.ir/medicine/med-ij99"
+      ],
+      "reason": "Tiny pack; verify strength, form and volume.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    },
+    {
+      "key": "family:stadin-dc-raha-200",
+      "existingSha256": "3c663d236c7d441ebd58650b05a369dc8d091e1e95a0653b52e9fc2e8a4b7b06",
+      "identitySourceLeads": [
+        "https://pillix.ir/medicine/med-t782"
+      ],
+      "reason": "Carton describes oral solution, registry describes syrup; resolve form before acceptance.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    },
+    {
+      "key": "family:stadex-raha-200",
+      "existingSha256": "ad13c23d8fecfb931f92c690af3874b868c51a859b0fc7651b31aeb468480ac6",
+      "identitySourceLeads": [
+        "https://pillix.ir/medicine/med-6o36"
+      ],
+      "reason": "Amounts on side unreadable; verify exact formula.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    },
+    {
+      "key": "family:hydrocortisone-irandarou-oint-15",
+      "existingSha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f",
+      "identitySourceLeads": [
+        "https://pillix.ir/medicine/med-7kog"
+      ],
+      "reason": "Confirm acetate identity from readable label.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    },
+    {
+      "key": "family:ketoconazole-behvazan-shampoo-100",
+      "existingSha256": "56e9516eddc7131d916bbcc12ff48239037391c23f07b62b1ce297b195530442",
+      "identitySourceLeads": [
+        "https://pillix.ir/medicine/med-oxfs"
+      ],
+      "reason": "Concentration and exact pack volume require readable evidence.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    },
+    {
+      "key": "family:dana-omega3-plus-kids-100",
+      "existingSha256": "a7906d8df9b25f112da98034378b6dbe3ae383992c5f474c96f3755b96d9a428",
+      "identitySourceLeads": [
+        "https://ebneyamin.ir/Store/%DA%A9%D9%BE%D8%B3%D9%88%D9%84-%D8%A7%D9%85%DA%AF%D8%A73-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A8%D8%B1%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%88-%D9%86%D9%88%D8%AC%D9%88%D8%A7%D9%86%D8%A7%D9%86/"
+      ],
+      "reason": "Full composition and quantities need readable label.",
+      "reviewState": "pending_exact_reference",
+      "directManufacturerImageRequired": false,
+      "visualApproved": false,
+      "reuseApproved": false,
+      "clinicalApproved": false,
+      "publicationApproved": false,
+      "cardAttachmentApproved": false
+    }
+  ]
+}

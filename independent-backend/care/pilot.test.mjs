@@ -19,6 +19,50 @@ const admin=connectDatabase(env.MANO_CARE_OPERATOR_URL,env.MANO_CARE_DB_CA_FILE,
 const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
 let server,browser;
 try{
+  const {buildBrandedCareNotice}=await import('./care-notice-template.mjs');
+  for(const kind of ['card','replacement','recall','message']){
+    const notice=buildBrandedCareNotice(kind);
+    assert.match(notice.html,/dir="rtl"/);
+    assert.match(notice.html,/cid:mano-care-brand@manokid/);
+    assert.match(notice.html,/با آرزوی سلامتی و بهبودی کودک شما/);
+    assert.doesNotMatch(notice.html,/https?:\/\//);
+    assert.equal(notice.attachments.length,1);
+    assert.equal(notice.attachments[0].cid,'mano-care-brand@manokid');
+    assert.deepEqual(notice.attachments[0].content,readFileSync(new URL('../../dist/assets/images/mano-orbit-transparent.png',import.meta.url)));
+    assert.equal(notice.attachments[0].contentType,'image/png');
+  }
+  assert.throws(()=>buildBrandedCareNotice('unknown'));
+  const {createCareNoticeMailer}=await import('./care-notice-mailer.mjs');
+  const noticeEnv={MANO_CARE_NOTICE_EMAIL_ENABLED:'true',MANO_CARE_NOTICE_MAIL_FROM:'care@manokid.com',
+    MANO_CARE_NOTICE_SMTP_USER:'synthetic-care',MANO_CARE_NOTICE_SMTP_PASSWORD:'synthetic-test-secret'};
+  let attempts=0;
+  const fakeFactory=options=>{
+    assert.equal(options.secure,true);
+    assert.equal(options.tls.rejectUnauthorized,true);
+    assert.equal(options.disableUrlAccess,true);
+    assert.equal(options.logger,false);
+    return {sendMail:async message=>{
+      attempts++;
+      assert.equal(message.from,'care@manokid.com');
+      assert.equal(message.to,'family@example.invalid');
+      assert.match(message.html,/cid:mano-care-brand@manokid/);
+      assert.equal(message.attachments.length,1);
+      return {accepted:[message.to],rejected:[]};
+    }};
+  };
+  assert.throws(()=>createCareNoticeMailer({},fakeFactory));
+  assert.throws(()=>createCareNoticeMailer({...noticeEnv,MANO_CARE_NOTICE_MAIL_FROM:'care@example.invalid'},fakeFactory));
+  const sendNotice=createCareNoticeMailer(noticeEnv,fakeFactory);
+  await assert.rejects(sendNotice('family@example.invalid,other@example.invalid','card'));
+  await assert.rejects(sendNotice('family@example.invalid','unknown'));
+  assert.equal(attempts,0);
+  assert.deepEqual(await sendNotice('family@example.invalid','card'),{acceptedByProvider:true});
+  assert.equal(attempts,1);
+  const uncertain=createCareNoticeMailer(noticeEnv,()=>({sendMail:async()=>{throw Error('private provider details');}}));
+  await assert.rejects(uncertain('family@example.invalid','card'),{message:'Care notice acceptance not confirmed'});
+  const rejected=createCareNoticeMailer(noticeEnv,()=>({sendMail:async()=>({accepted:[],rejected:['family@example.invalid']})}));
+  await assert.rejects(rejected('family@example.invalid','card'),{message:'Care notice acceptance not confirmed'});
+
   await admin.query(readFileSync(new URL('schema.sql',import.meta.url),'utf8'));
   await assert.rejects(verifyDatabase(pool));
   await admin.query(readFileSync(new URL('history-records.sql',import.meta.url),'utf8'));
@@ -377,10 +421,91 @@ try{
   await issueForm.waitFor({state:'visible'});
   assert.equal(await issueForm.count(),1);
   const attest=async form=>{for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested']) await form.locator('[name='+name+']').check();};
-  for(const name of ['medicine','strength','instructions','followUp'])await issueForm.locator('[name='+name+']').fill('نمونه '+name);
+  const fillCareInstructions=async(form,prefix)=>{
+    for(const name of ['medicine','strength','followUp'])await form.locator('[name='+name+']').fill(prefix+' '+name);
+    for(const [key,value] of Object.entries({form:'سوسپانسیون',route:'خوراکی',frequency:'روزی دو بار',food:'همراه غذا'}))await form.locator('[name=care_'+key+']').selectOption(value);
+    await form.locator('[name=care_dose]').fill('۲٫۵ میلی‌لیتر');
+    await form.locator('[name=care_duration]').fill('مدت آزمایشی');
+    await form.locator('[name=care_extra]').fill(prefix+' instructions');
+  };
+  await desk.getByText('پیش‌نویس چند دارو (بدون صدور)',{exact:true}).click();
+  const multi=desk.getByTestId('multi-medicine-draft');
+  for(const prefix of ['Synthetic draft A','Synthetic draft B']){
+    const entry=multi.locator('form').first();
+    await fillCareInstructions(entry,prefix);
+    await entry.locator('[name=reviewMode]').selectOption('other');
+    await entry.locator('[name=reviewSource]').fill('Synthetic multi-medicine fixture');
+    await attest(entry);
+    await entry.getByRole('button',{name:'افزودن به پیش‌نویس'}).click();
+  }
+  const combined=multi.locator('form').last();
+  await combined.locator('textarea').fill('Synthetic combined review');
+  await combined.getByRole('checkbox').check();
+  await combined.getByRole('button',{name:'بازبینی پیش‌نویس (بدون صدور)'}).click();
+  await multi.getByRole('status').filter({hasText:'ساختار همه داروهای پیش‌نویس بررسی شد'}).waitFor();
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
+  for(const [page,status] of [[f,403],[otherStaffPage,409]]){
+    const response=await page.evaluate(async caseId=>{
+      const headers={'x-mano-care':'1'};
+      const actor=await fetch('/api/care/session',{headers}).then(r=>r.json());
+      return (await fetch('/api/care/cases/'+caseId+'/multi-medicine-draft',{
+        method:'POST',headers:{...headers,'x-mano-context':actor.context,'content-type':'application/json'},body:'{}'
+      })).status;
+    },activeCaseId);
+    assert.equal(response,status);
+  }
+  await desk.getByText('پیش‌نویس چند دارو (بدون صدور)',{exact:true}).click();
+  // Exercise actual immutable storage in a disposable rollback transaction.
+  // Multi-card issuance is disabled unless the server explicitly enables it.
+  const disabledIssue=await s.evaluate(async caseId=>{
+    const headers={'x-mano-care':'1'};
+    const actor=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const response=await fetch('/api/care/cases/'+caseId+'/multi-card',{method:'POST',
+      headers:{...headers,'x-mano-context':actor.context,'content-type':'application/json'},body:'{}'});
+    return response.status;
+  },activeCaseId);
+  assert.equal(disabledIssue,404);
+  assert.equal(await multi.getByRole('button',{name:'صدور نهایی کارت چنددارویی'}).count(),0);
+  const {updateCase}=await import('./records.mjs');
+  const staffToken=(await s.context().cookies(site.origin)).find(c=>c.name==='__Host-mano-care')?.value;
+  const familyToken=(await f.context().cookies(site.origin)).find(c=>c.name==='__Host-mano-care')?.value;
+  assert.ok(staffToken&&familyToken);
+  const draftItem={medicine:'Synthetic A',strength:'10 mg',instructions:'Synthetic first directions',followUp:'Synthetic first follow-up',attested:true,
+    review:{mode:'other',source:'Synthetic reference',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null}};
+  const draftPayload={items:[draftItem,{...draftItem,medicine:'Synthetic B',instructions:'Synthetic second directions',followUp:'Synthetic second follow-up'}],
+    combinedReviewed:true,combinedNote:'Internal synthetic review'};
+  const multiClient=await pool.connect();
+  try{
+    await multiClient.query('BEGIN');
+    await setSession(multiClient,staffToken);
+    const {rows:[actor]}=await multiClient.query('SELECT * FROM mano_care.actor()');
+    assert.equal(actor.role,'pharmacist');
+    await updateCase(multiClient,actor,activeCaseId,'multi-card',draftPayload);
+    await updateCase(multiClient,actor,activeCaseId,'multi-card',draftPayload);
+    await setSession(multiClient,familyToken);
+    const {rows:[familyActor]}=await multiClient.query('SELECT * FROM mano_care.actor()');
+    const card=(await workspace(multiClient,familyActor)).cases.find(c=>c.id===activeCaseId).card;
+    assert.equal(card.items.length,2);
+    assert.deepEqual(card.items.map(i=>i.medicine),['Synthetic A','Synthetic B']);
+    assert.match(card.instructions,/Synthetic first directions/);
+    assert.match(card.instructions,/Synthetic second directions/);
+    assert.match(card.instructions,/Synthetic second follow-up/);
+    assert.equal(JSON.stringify(card).includes('Internal synthetic review'),false);
+    assert.equal(JSON.stringify(card).includes('Synthetic reference'),false);
+    await setSession(multiClient,staffToken);
+    await updateCase(multiClient,actor,activeCaseId,'recall',{confirmed:true,reason:'Synthetic multi-card recall'});
+    await setSession(multiClient,familyToken);
+    const recalled=(await workspace(multiClient,familyActor)).cases.find(c=>c.id===activeCaseId);
+    assert.equal(recalled.card,null);assert.ok(recalled.recall);
+  }finally{await multiClient.query('ROLLBACK').catch(()=>{});multiClient.release();}
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
+  await fillCareInstructions(issueForm,'نمونه');
   await issueForm.locator('[name=reviewMode]').selectOption('liquid');
   await issueForm.locator('[name=reviewSource]').fill('Synthetic fixture reference v1');
   for(const [name,value] of Object.entries({weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'25'})) await issueForm.locator('[name=review_'+name+']').fill(value);
+  await attest(issueForm);
+  await issueForm.locator('[name=care_flag_shake]').check();
+  for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested'])assert.equal(await issueForm.locator('[name='+name+']').isChecked(),false);
   await attest(issueForm);
   await issueForm.getByRole('button',{name:'صدور کارت مراقبت'}).click();
   await desk.getByText(/صدور کارت متوقف شد/).waitFor();
@@ -394,7 +519,13 @@ try{
   await desk.locator('[name=text]').waitFor();
   await f.goto(site.origin+'/?autostart=1#/');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
-  await cards.getByText('نمونه instructions',{exact:true}).waitFor();
+  await cards.getByText(/دستور اختصاصی: نمونه instructions/).waitFor();
+  const brandedCard=cards.getByTestId('branded-care-card');
+  await brandedCard.getByText('راهنمای اختصاصی مصرف دارو',{exact:true}).waitFor();
+  assert.equal(await brandedCard.locator('img').getAttribute('src'),'/assets/images/mano-orbit-transparent.png');
+  assert.equal(await brandedCard.locator('img').getAttribute('width'),'40');
+  await brandedCard.getByText('با آرزوی سلامتی و بهبودی کودک شما',{exact:true}).waitFor();
+
   assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
   const history = cards.getByTestId('private-care-labs-followups');
   await history.getByTestId('private-lab-toggle-btn').click();
@@ -530,7 +661,7 @@ try{
   await desk.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
   await refresh(cards);
   await cards.getByText('بازبینی ایمنی آزمایشی',{exact:true}).waitFor();
-  await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
+  await cards.getByText(/دستور اختصاصی: نمونه instructions/).waitFor({state:'hidden'});
   await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});
   const stored=await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls');
   assert.deepEqual(stored.rows[0],{cards:1,recalls:1});
@@ -574,15 +705,15 @@ try{
   assert.equal(await callReplacement(f,previousId,{id:link[0].next_case_id,question:'درخواست اصلاح آزمایشی',consent:'care-v1'}),200);
   assert.equal(await callReplacement(f,previousId,{id:candidate,question:'duplicate',consent:'care-v1'}),409);
   await refresh(desk);
-  const correction=desk.locator('article').filter({has:s.getByText('درخواست اصلاح آزمایشی',{exact:true})});
-  for(const name of ['medicine','strength','instructions','followUp'])await correction.locator('[name='+name+']').fill('اصلاح آزمایشی '+name);
+  const correction=desk.locator('article').filter({has:s.getByText('درخواست اصلاح آزمایشی',{exact:true})}).getByTestId('private-care-issue-form');
+  await fillCareInstructions(correction,'اصلاح آزمایشی');
   await correction.locator('[name=reviewMode]').selectOption('other');
   await correction.locator('[name=reviewSource]').fill('Synthetic fixture reference v2');
   await attest(correction);
   await correction.getByRole('button',{name:'صدور کارت مراقبت'}).click();
-  await correction.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor();
-  await refresh(cards);await cards.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor();
-  await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
+  await desk.getByText(/دستور اختصاصی: اصلاح آزمایشی instructions/).waitFor();
+  await refresh(cards);await cards.getByText(/دستور اختصاصی: اصلاح آزمایشی instructions/).waitFor();
+  await cards.getByText(/دستور اختصاصی: نمونه instructions/).waitFor({state:'hidden'});
   await oldCard.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
   const counts=(await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls')).rows[0];
   assert.deepEqual(counts,{cards:2,recalls:1});
@@ -608,7 +739,7 @@ try{
   f.once('dialog',d=>d.accept());
   await issued.getByRole('button',{name:'لغو دسترسی داروخانه'}).click();
   await issued.getByText('اعتبار دستور قبلی پس از لغو دسترسی قابل بررسی نیست.',{exact:true}).waitFor();
-  await issued.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor({state:'hidden'});
+  await issued.getByText(/دستور اختصاصی: اصلاح آزمایشی instructions/).waitFor({state:'hidden'});
   await f.reload();
   await issued.getByText('اعتبار دستور قبلی پس از لغو دسترسی قابل بررسی نیست.',{exact:true}).waitFor();
   const withdrawn=await f.evaluate(async()=>{
@@ -767,5 +898,81 @@ try{
   await fresh.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
   console.log('PASS: verified account recovery, old key and session rejected, preserved recall history, explicit child selection and family isolation');
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
+  // Explicitly enabled HTTP issuance on a separate loopback-only synthetic host.
+  const multiFamily=await operate(admin,'family',{label:'Synthetic multi-card family'});
+  const multiPharmacy=await operate(admin,'pharmacy',{name:'Synthetic multi-card pharmacy'});
+  const multiStaff=await operate(admin,'pharmacist',{label:'Synthetic multi-card staff',pharmacyId:multiPharmacy.id,verificationRef:'TEST-ONLY'});
+  const child=(await admin.query("INSERT INTO mano_care.children(id,family_id,alias,age_months) VALUES(gen_random_uuid(),$1,'Synthetic multi-card child',12) RETURNING id",[multiFamily.accountId])).rows[0].id;
+  const multiCase=(await admin.query("INSERT INTO mano_care.cases(id,child_id,family_id,pharmacy_id,question,consent_version) VALUES(gen_random_uuid(),$1,$2,$3,'Synthetic multi-card request','care-v1') RETURNING id",[child,multiFamily.accountId,multiPharmacy.id])).rows[0].id;
+  const mint=async accountId=>{
+    const token=randomBytes(32).toString('base64url');
+    await admin.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES($1,$2)',[createHash('sha256').update(token).digest('hex'),accountId]);
+    return token;
+  };
+  const enabledStaff=await mint(multiStaff.accountId),enabledFamily=await mint(multiFamily.accountId);
+  await admin.query(readFileSync(new URL('notice-push-devices.sql',import.meta.url),'utf8'));
+  const pushKey=randomBytes(32);
+  const {createECDH:makeVapidFixture}=await import('node:crypto');
+  const vapidFixture=makeVapidFixture('prime256v1');vapidFixture.generateKeys();
+  const pushPublicKey=vapidFixture.getPublicKey().toString('base64url');
+  const otherPushFamily=await operate(admin,'family',{label:'Synthetic isolated push family'});
+  const otherPushToken=await mint(otherPushFamily.accountId);
+
+  const enabledSite=new URL('https://localhost');
+  const enabledServer=http.createServer(careApp(pool,enabledSite,new URL('../../dist',import.meta.url).pathname,null,null,{multiCardIssuanceEnabled:true,pushRegistrationKey:pushKey,pushPublicKey}));
+  enabledServer.listen(0,'127.0.0.1');await once(enabledServer,'listening');
+  try{
+    const call=(token,path,context,body)=>new Promise((resolve,reject)=>{
+      const headers={host:enabledSite.host,origin:enabledSite.origin,'x-mano-care':'1',cookie:'__Host-mano-care='+token,...(context?{'x-mano-context':context}:{})};
+      if(body!==undefined)headers['content-type']='application/json';
+      const req=http.request({hostname:'127.0.0.1',port:enabledServer.address().port,path:'/api/care/'+path,method:body===undefined?'GET':'POST',headers,agent:false,timeout:5000},res=>{
+        let raw='';res.setEncoding('utf8');res.on('data',v=>raw+=v);res.on('end',()=>{try{resolve({status:res.statusCode,data:JSON.parse(raw)});}catch(error){reject(error);}});
+      });
+      req.on('error',reject);req.on('timeout',()=>req.destroy(Error('Synthetic request timed out')));
+      req.end(body===undefined?undefined:JSON.stringify(body));
+    });
+    const sa=(await call(enabledStaff,'session')).data,fa=(await call(enabledFamily,'session')).data;
+    assert.equal(sa.role,'pharmacist');assert.equal(fa.role,'family');
+    assert.equal((await call(enabledStaff,'workspace',sa.context)).data.multiCardIssuanceEnabled,true);
+    assert.equal((await call(enabledFamily,'workspace',fa.context)).data.multiCardIssuanceEnabled,undefined);
+    assert.equal((await call(enabledFamily,'cases/'+multiCase+'/multi-card',fa.context,draftPayload)).status,403);
+    const draftCheck=await call(enabledStaff,'cases/'+multiCase+'/multi-medicine-draft',sa.context,draftPayload);
+    assert.equal(draftCheck.data.issuable,true);
+    for(let i=0;i<2;i++)assert.equal((await call(enabledStaff,'cases/'+multiCase+'/multi-card',sa.context,draftPayload)).status,200);
+    const issued=(await call(enabledFamily,'workspace',fa.context)).data.cases.find(c=>c.id===multiCase).card;
+    assert.deepEqual(issued.items.map(i=>i.medicine),['Synthetic A','Synthetic B']);
+    assert.match(issued.instructions,/Synthetic second directions/);
+    assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards WHERE case_id=$1',[multiCase])).rows[0].n,1);
+    assert.equal((await call(enabledStaff,'cases/'+multiCase+'/recall',sa.context,{confirmed:true,reason:'Synthetic safety recall'})).status,200);
+    assert.equal((await call(enabledFamily,'workspace',fa.context)).data.cases.find(c=>c.id===multiCase).card,null);
+    const {createECDH}=await import('node:crypto');
+    const {openPushSubscription}=await import('./push-subscription.mjs');
+    const ec=createECDH('prime256v1');ec.generateKeys();
+    const subscription={endpoint:'https://fcm.googleapis.com/fcm/send/synthetic-pilot',keys:{p256dh:ec.getPublicKey().toString('base64url'),auth:randomBytes(16).toString('base64url')},consent:true};
+    const otherActor=(await call(otherPushToken,'session')).data;
+    assert.equal((await call(enabledStaff,'push-device',sa.context,subscription)).status,403);
+    assert.deepEqual((await call(enabledFamily,'workspace',fa.context)).data.pushDevice,{registered:false,registrationEnabled:true,deliveryEnabled:false,publicKey:pushPublicKey});
+    assert.equal((await call(enabledStaff,'workspace',sa.context)).data.pushDevice,undefined);
+    assert.deepEqual((await call(enabledFamily,'push-device',fa.context)).data,{registered:false,registrationEnabled:true,deliveryEnabled:false});
+    assert.equal((await call(enabledFamily,'push-device',fa.context,{...subscription,consent:false})).status,400);
+    assert.deepEqual((await call(enabledFamily,'push-device',fa.context,subscription)).data,{registered:true,deliveryEnabled:false});
+    const sealed=(await admin.query('SELECT session_digest,subscription_cipher FROM mano_care.notice_push_devices')).rows[0];
+    assert.equal(sealed.session_digest,createHash('sha256').update(enabledFamily).digest('hex'));
+    assert.equal(openPushSubscription(sealed.subscription_cipher,sealed.session_digest,pushKey).endpoint,subscription.endpoint);
+    assert.ok(!sealed.subscription_cipher.includes(subscription.endpoint));
+    assert.equal((await call(otherPushToken,'push-device',otherActor.context,subscription)).status,409);
+    assert.equal((await call(otherPushToken,'push-device',otherActor.context)).data.registered,false);
+    assert.equal((await call(otherPushToken,'push-device',otherActor.context,{enabled:false})).status,200);
+    assert.equal((await call(enabledFamily,'push-device',fa.context)).data.registered,true);
+    assert.equal((await call(enabledFamily,'push-device',fa.context,{enabled:false})).status,200);
+    assert.equal((await call(enabledFamily,'push-device',fa.context)).data.registered,false);
+    assert.equal((await call(enabledFamily,'push-device',fa.context,subscription)).status,200);
+    assert.equal((await call(enabledFamily,'logout',fa.context,{})).status,200);
+    assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.notice_push_devices')).rows[0].n,0);
+    assert.equal((await call(enabledFamily,'push-device',fa.context)).status,401);
+    console.log('PASS: synthetic push registration, consent, encryption, cross-session isolation, revocation and logout cascade; no push delivered.');
+
+  }finally{await new Promise(resolve=>enabledServer.close(resolve));}
+  console.log('PASS: explicitly enabled multi-card HTTP issuance, family denial, idempotency, full legacy display and recall');
   await testClinicalGovernance(admin,pool);
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}

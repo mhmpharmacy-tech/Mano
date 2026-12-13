@@ -132,3 +132,135 @@ test('review invitation failure disables the issued account; invalid input never
     data:{label:'demo-pharmacist',email:'a@example.com',pharmacyId:'id',verificationRef:'unverified'}}));
   assert.equal(calls.length,1);
 });
+
+
+test('care notice email templates are fixed and fail closed for unknown kinds',async()=>{
+  const {buildCareNotice}=await import('./care/care-notice-template.mjs');
+  const kinds=['card','replacement','recall','message'];
+  assert.equal(new Set(kinds.map(k=>buildCareNotice(k).subject)).size,4);
+  for(const kind of kinds){
+    const notice=buildCareNotice(kind);
+    assert.deepEqual(Object.keys(notice).sort(),['subject','text']);
+    assert.match(notice.text,/وارد حساب خانواده شوید/);
+    assert.equal(notice.text.includes('https://'),false);
+    assert.deepEqual(buildCareNotice(kind,{patient:'synthetic private details'}),notice);
+  }
+  for(const invalid of ['__proto__','constructor','other',null,{},'card\nBcc:'])assert.throws(()=>buildCareNotice(invalid));
+});
+
+
+test('care card photo requires exact allowlisted identity and pharmacist confirmation',async()=>{
+  const {bindCareCardPhoto}=await import('./care/card-photo.mjs');
+  const {readFileSync}=await import('node:fs');
+  const registry=JSON.parse(readFileSync(new URL('../src/data/catalog-review/care-card-photo-options.json',import.meta.url),'utf8'));
+  assert.ok(registry.entries.length>0);
+  for(const entry of registry.entries){
+    const selection={key:entry.key,confirmed:true};
+    assert.deepEqual(bindCareCardPhoto(selection,entry.name,entry.identity.strength),{key:entry.key,sha256:entry.sha256});
+    assert.equal(bindCareCardPhoto(selection,entry.name,'wrong strength'),null);
+    assert.equal(bindCareCardPhoto(selection,'wrong product',entry.identity.strength),null);
+    assert.equal(bindCareCardPhoto({...selection,confirmed:false},entry.name,entry.identity.strength),null);
+    assert.equal(bindCareCardPhoto({...selection,url:'https://example.invalid/photo'},entry.name,entry.identity.strength),null);
+  }
+  assert.equal(bindCareCardPhoto({key:'unknown',confirmed:true},'unknown','unknown'),null);
+});
+
+
+test('multi-medicine draft validates every item and requires explicit combined review without activating issuance',async()=>{
+  const {validateMultiMedicineDraft}=await import('./care/multi-medicine-draft.mjs');
+  const item={medicine:'Synthetic A',strength:'10 mg',instructions:'Synthetic directions',followUp:'Synthetic follow-up',attested:true,
+    review:{mode:'other',source:'Synthetic source',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null}};
+  const other={...item,medicine:'Synthetic B'};
+  const draft={items:[item,other],combinedReviewed:true,combinedNote:'Synthetic combined regimen review'};
+  const valid=validateMultiMedicineDraft(draft);
+  assert.equal(valid.status,'recordable-draft');
+  assert.equal(valid.draft.items.length,2);
+  assert.equal(validateMultiMedicineDraft({...draft,combinedReviewed:false}).status,'incomplete');
+  assert.equal(validateMultiMedicineDraft({...draft,combinedNote:''}).status,'incomplete');
+  assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...other,attested:false}]}).status,'incomplete-item');
+  assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...other,review:{...other.review,riskReviewed:false}}]}).status,'incomplete');
+  assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...item,medicine:'synthetic A',strength:'۱۰ mg'}]}).status,'duplicate-item');
+  assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...other,photo:{key:'unknown',confirmed:true}}]}).status,'photo-mismatch');
+  assert.equal(validateMultiMedicineDraft({...draft,items:Array(9).fill(item)}).status,'incomplete');
+});
+
+test('multi-medicine persistence preserves every instruction for older readers or rejects without truncation',async()=>{
+  const {prepareMultiMedicineCard}=await import('./care/multi-medicine-draft.mjs');
+  const first={medicine:'Synthetic A',strength:'10 mg',instructions:'First complete instruction',followUp:'First follow-up',attested:true,
+    review:{mode:'other',source:'Synthetic private source A',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null}};
+  const second={...first,medicine:'Synthetic B',instructions:'Second complete instruction',followUp:'Second follow-up'};
+  const body={items:[first,second],combinedReviewed:true,combinedNote:'Private combined review'};
+  const result=prepareMultiMedicineCard(body);
+  assert.equal(result.status,'recordable-card');
+  assert.equal(result.card.publicItems.length,2);
+  for(const item of body.items)for(const field of ['medicine','strength','instructions','followUp'])assert.ok(result.card.instructions.includes(item[field]));
+  assert.ok(!result.card.instructions.includes(body.combinedNote));
+  assert.equal(result.card.review.multiMedicine.items.length,2);
+  assert.equal(result.card.review.multiMedicine.combinedNote,body.combinedNote);
+  assert.ok(result.card.publicItems.every(item=>!('review' in item)));
+  assert.equal(prepareMultiMedicineCard({...body,items:[{...first,instructions:'a'.repeat(1000)},{...second,instructions:'b'.repeat(1000)}]}).status,'legacy-limit');
+});
+
+
+test('care reminders require explicit daily frequency, bounded dates, unique times and confirmation',async()=>{
+  const {bindCareReminder}=await import('./care/care-reminder-plan.mjs');
+  const input={zone:'Asia/Tehran',startDate:'2026-12-13',endDate:'2026-12-19',times:['20:00','08:00'],confirmed:true};
+  const instructions='دفعات مصرف: روزی دو بار';
+  const bound=bindCareReminder(input,instructions);
+  assert.deepEqual(bound.plan.times,['08:00','20:00']);
+  assert.match(bound.text,/2026-12-19/);
+  for(const invalid of [{...input,confirmed:false},{...input,zone:'UTC'},{...input,times:['08:00','08:00']},{...input,times:['08:00']},{...input,times:['25:00','08:00']},{...input,endDate:'2027-02-01'},{...input,endDate:'2026-12-12'},{...input,startDate:'2026-02-30'}])
+    assert.equal(bindCareReminder(invalid,instructions),null);
+  for(const invalid of ['دفعات مصرف: در صورت نیاز','دفعات مصرف: هر ۱۲ ساعت','دفعات مصرف: روزی یک بار',instructions+'\nدفعات مصرف: روزی دو بار',instructions+'\nدر صورت نیاز'])
+    assert.equal(bindCareReminder(input,invalid),null);
+  const {prepareMultiMedicineCard}=await import('./care/multi-medicine-draft.mjs');
+  const item={medicine:'Synthetic A',strength:'10 mg',instructions,followUp:'Synthetic follow-up',attested:true,
+    review:{mode:'other',source:'Synthetic reference',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null},reminder:input};
+  const draft={items:[item,{...item,medicine:'Synthetic B',reminder:{...input,times:['09:00','21:00']}}],combinedReviewed:true,combinedNote:'Synthetic combined review'};
+  const card=prepareMultiMedicineCard(draft);
+  assert.equal(card.status,'recordable-card');
+  assert.deepEqual(card.card.publicItems[1].reminder.times,['09:00','21:00']);
+  assert.match(card.card.instructions,/21:00/);
+  assert.equal(prepareMultiMedicineCard({...draft,items:[item,{...draft.items[1],reminder:{...input,confirmed:false}}]}).status,'reminder-invalid');
+});
+
+
+test('foreground reminder count uses Tehran server time and excludes expired, future and recalled cards',async()=>{
+  const {currentCareReminderCount}=await import('./care/current-care-reminders.mjs');
+  const reminder={version:'daily-check-v1',zone:'Asia/Tehran',startDate:'2026-12-13',endDate:'2026-12-14',times:['08:00','20:00']};
+  const card={issuedAt:'2026-12-12T00:00:00Z',reminder};
+  const at=new Date('2026-12-13T04:35:00Z');
+  assert.equal(currentCareReminderCount([{card}],at),1);
+  assert.equal(currentCareReminderCount([{card}],new Date('2026-12-13T04:40:00Z')),0);
+  assert.equal(currentCareReminderCount([{card}],new Date('2026-12-15T04:35:00Z')),0);
+  assert.equal(currentCareReminderCount([{card}],new Date('2026-12-12T04:35:00Z')),0);
+  assert.equal(currentCareReminderCount([{card,withdrawn:true},{card,recall:{reason:'Synthetic recall'}},{card:null}],at),0);
+  assert.equal(currentCareReminderCount([{card:{...card,issuedAt:'2026-12-13T05:00:00Z'}}],at),0);
+  assert.equal(currentCareReminderCount([{card:{...card,items:[{reminder},{reminder:{...reminder,times:['09:00']}}]}}],at),1);
+  assert.equal(currentCareReminderCount([{card:{...card,reminder:{...reminder,times:['08:00','08:00']}}}],at),0);
+});
+
+
+test('push subscription validation, authenticated encryption and generic payload reject unsafe destinations and cross-session use',async()=>{
+  const {validatePushSubscription,sealPushSubscription,openPushSubscription,PRIVATE_CARE_PUSH_PAYLOAD}=await import('./care/push-subscription.mjs');
+  const {createECDH}=await import('node:crypto');
+  const ec=createECDH('prime256v1');ec.generateKeys();
+  const valid={endpoint:'https://fcm.googleapis.com/fcm/send/synthetic-test',keys:{p256dh:ec.getPublicKey().toString('base64url'),auth:randomBytes(16).toString('base64url')},consent:true};
+  const normalized=validatePushSubscription(valid);
+  assert.ok(normalized);
+  for(const endpoint of ['http://fcm.googleapis.com/fcm/send/x','https://fcm.googleapis.com.evil.invalid/fcm/send/x','https://127.0.0.1/x','https://fcm.googleapis.com/fcm/send/x?redirect=1','https://fcm.googleapis.com:444/fcm/send/x','https://fcm.googleapis.com/fcm/send/%2f','https://user@fcm.googleapis.com/fcm/send/x'])
+    assert.equal(validatePushSubscription({...valid,endpoint}),null);
+  assert.equal(validatePushSubscription({...valid,consent:false}),null);
+  assert.equal(validatePushSubscription({...valid,keys:{...valid.keys,p256dh:Buffer.alloc(65,4).toString('base64url')}}),null);
+  assert.equal(validatePushSubscription({...valid,keys:{...valid.keys,auth:'bad'}}),null);
+  const key=randomBytes(32),session='a'.repeat(64),other='b'.repeat(64);
+  const sealed=sealPushSubscription(valid,session,key);
+  assert.deepEqual(openPushSubscription(sealed.subscriptionCipher,session,key),normalized);
+  assert.equal(sealed.endpointDigest,sealPushSubscription(valid,session,key).endpointDigest);
+  assert.notEqual(sealed.subscriptionCipher,sealPushSubscription(valid,session,key).subscriptionCipher);
+  assert.throws(()=>openPushSubscription(sealed.subscriptionCipher,other,key));
+  assert.throws(()=>openPushSubscription(sealed.subscriptionCipher,session,randomBytes(32)));
+  const altered=Buffer.from(sealed.subscriptionCipher,'base64url');altered[15]^=1;
+  assert.throws(()=>openPushSubscription(altered.toString('base64url'),session,key));
+  assert.deepEqual(PRIVATE_CARE_PUSH_PAYLOAD,{version:1,type:'care-check'});
+});

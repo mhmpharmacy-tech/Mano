@@ -10,10 +10,19 @@ import { createAuthLimiter } from './auth-limiter.mjs';
 import { careRequestAllowed, exactBodyFields } from './request-policy.mjs';
 import { addFollowupRecord, addChild, addChildProfileRevision, addChildTrackingRecord, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
+import { validateMultiMedicineDraft, prepareMultiMedicineCard } from './multi-medicine-draft.mjs';
+import { currentCareReminderCount } from './current-care-reminders.mjs';
+import { digest } from '../policy.mjs';
+import { validatePushSubscription, sealPushSubscription, validPushPublicKey } from './push-subscription.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 
-export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
+export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, options={}) {
+  const multiCardEnabled=options.multiCardIssuanceEnabled===true;
+  // Registration-only pilot, injected by a disposable test host. No production
+  // configuration or provider sender is enabled until device tests pass.
+  const pushKey=options.pushRegistrationKey;
+  const pushRegistrationEnabled=Buffer.isBuffer(pushKey)&&pushKey.length===32;
   const app = express();
   installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
   const allowAuth = createAuthLimiter();
@@ -118,12 +127,84 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
       requireValue(actor && actor.id===initialActor.id && actor.context===initialActor.context,401,'LOGIN_REQUIRED');
       if(req.method==='GET' && req.path==='/session') return {role:actor.role,label:actor.label,context:actor.context};
       requireValue(req.headers['x-mano-context']===actor.context,409,'SESSION_CHANGED');
-      if(req.method==='GET' && req.path==='/workspace') return workspace(client,actor);
+      if(req.path==='/push-device'){
+        requireValue(actor.role==='family',403,'NOT_ALLOWED');
+        const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.notice_push_device_status()') IS NOT NULL AS ready");
+        requireValue(schema.ready,404,'NOT_FOUND');
+        if(req.method==='GET') {
+          const {rows:[row]}=await client.query('SELECT mano_care.notice_push_device_status() AS registered');
+          return {registered:row.registered,registrationEnabled:pushRegistrationEnabled,deliveryEnabled:false};
+        }
+        requireValue(req.method==='POST',404,'NOT_FOUND');
+        if(exactBodyFields(req.body,['enabled'])&&req.body.enabled===false){
+          await client.query('SELECT mano_care.revoke_notice_push_device()');
+          return {registered:false,deliveryEnabled:false};
+        }
+        requireValue(pushRegistrationEnabled,404,'NOT_FOUND');
+        requireValue(validatePushSubscription(req.body),400,'INVALID_INPUT');
+        const sealed=sealPushSubscription(req.body,digest(token),pushKey);
+        try{
+          await client.query('SELECT mano_care.set_notice_push_device($1,$2)',[sealed.endpointDigest,sealed.subscriptionCipher]);
+        }catch(error){
+          if(error.code==='23505')throw new CareError(409,'PUSH_DEVICE_ALREADY_BOUND');
+          throw error;
+        }
+        return {registered:true,deliveryEnabled:false};
+      }
+      if(req.method==='GET' && req.path==='/current-reminders'){
+        requireValue(actor.role==='family',403,'NOT_ALLOWED');
+        const data=await workspace(client,actor);
+        return {count:currentCareReminderCount(data.cases),scope:'current-workspace'};
+      }
+      if(req.method==='GET' && req.path==='/workspace') {
+        const data=await workspace(client,actor);
+        if(actor.role==='pharmacist' && multiCardEnabled)data.multiCardIssuanceEnabled=true;
+        if(actor.role==='family'){
+          const {rows:[pushSchema]}=await client.query("SELECT to_regprocedure('mano_care.notice_push_device_status()') IS NOT NULL AS ready");
+          if(pushSchema.ready){
+            const {rows:[row]}=await client.query('SELECT mano_care.notice_push_device_status() AS registered');
+            if(row.registered||(pushRegistrationEnabled&&validPushPublicKey(options.pushPublicKey))){
+              data.pushDevice={registered:row.registered,registrationEnabled:pushRegistrationEnabled&&validPushPublicKey(options.pushPublicKey),deliveryEnabled:false,
+                ...(pushRegistrationEnabled&&validPushPublicKey(options.pushPublicKey)?{publicKey:options.pushPublicKey}:{})};
+            }
+          }
+        }
+        const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.notice_email_preference()') IS NOT NULL AS ready");
+        if(!schema.ready)return data;
+        if(actor.role==='family'){
+          const {rows:[row]}=await client.query('SELECT mano_care.notice_email_preference() AS preference');
+          return {...data,noticeEmailPreference:row.preference};
+        }
+        const {rows}=await client.query('SELECT case_id AS "caseId",kind,state,created_at AS "createdAt" FROM mano_care.notice_case_status()');
+        return {...data,noticeEmailStates:rows};
+      }
+      if(req.method==='POST' && req.path==='/notice-email-preference'){
+        requireValue(actor.role==='family',403,'NOT_ALLOWED');
+        requireValue(exactBodyFields(req.body,['enabled']) && typeof req.body.enabled==='boolean',400,'INVALID_INPUT');
+        const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.set_notice_email_preference(boolean)') IS NOT NULL AS ready");
+        requireValue(schema.ready,503,'NOTICE_EMAIL_UNAVAILABLE');
+        const {rows:[row]}=await client.query('SELECT mano_care.notice_email_preference() AS preference');
+        requireValue(!req.body.enabled || row.preference?.verified,403,'EMAIL_PROOF_REQUIRED');
+        await client.query('SELECT mano_care.set_notice_email_preference($1)',[req.body.enabled]);
+        return {ok:true};
+      }
       requireValue(req.method==='POST',404,'NOT_FOUND');
       if(req.path==='/logout') {requireValue(exactBodyFields(req.body,[]));await client.query('SELECT mano_care.logout()');return {ok:true};}
       if(req.path==='/liquid-consistency') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
         return checkLiquidConsistency(req.body);
+      }
+      const draftMatch=/^\/cases\/([a-f0-9-]{36})\/multi-medicine-draft$/.exec(req.path);
+      if(draftMatch){
+        requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
+        requireValue(/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(draftMatch[1]),400,'INVALID_INPUT');
+        const visible=await client.query(`SELECT 1 FROM mano_care.cases c WHERE c.id=$1 AND c.pharmacy_id=$2
+          AND c.withdrawn_at IS NULL AND NOT EXISTS(SELECT 1 FROM mano_care.cards k WHERE k.case_id=c.id)`,[draftMatch[1],actor.pharmacy_id]);
+        requireValue(visible.rowCount===1,409,'NOT_ALLOWED');
+        const checked=validateMultiMedicineDraft(req.body);
+        return checked.status==='recordable-draft'
+          ? {status:checked.status,count:checked.draft.items.length,issuable:prepareMultiMedicineCard(req.body).status==='recordable-card'}
+          : {status:checked.status,...(Number.isInteger(checked.index)?{index:checked.index}:{})};
       }
       await client.query('SELECT mano_care.touch_session()');
       if(req.path==='/children') await addChild(client,actor,req.body);
@@ -133,8 +214,9 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null) {
       else if(req.path==='/labs') await addLabRecord(client,actor,req.body);
       else if(req.path==='/followups') await addFollowupRecord(client,actor,req.body);
       else {
-        const match=/^\/cases\/([a-f0-9-]{36})\/(card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
+        const match=/^\/cases\/([a-f0-9-]{36})\/(card|multi-card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
         requireValue(match,404,'NOT_FOUND');
+        if(match[2]==='multi-card')requireValue(multiCardEnabled,404,'NOT_FOUND');
         await updateCase(client,actor,match[1],match[2],req.body);
       }
       return {ok:true};
@@ -153,7 +235,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(site.protocol!=='https:'||site.origin!==env.MANO_CARE_ORIGIN)throw Error('Exact HTTPS origin required');
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
   await verifyDatabase(pool);
-  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env));
+  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true'});
   const server=https.createServer({key:readFileSync(env.MANO_CARE_TLS_KEY_FILE),cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE)},app);
   server.listen(Number(env.MANO_CARE_PORT||site.port||443),'127.0.0.1');
   const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);
