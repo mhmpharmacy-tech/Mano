@@ -23,6 +23,7 @@ import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 import { CareInstructionFields, composeCareInstructions } from '../components/CareInstructionFields.tsx';
 import { CareCardPhotoSelect, CareCardPackagePhoto, selectedCareCardPhoto } from '../components/CareCardPackagePhoto.tsx';
+import { MultiMedicineDraft } from '../components/MultiMedicineDraft.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
@@ -653,6 +654,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
                 <button className={button}>صدور کارت مراقبت</button>
               </form> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
+            {!family && surface === 'desk' && !c.card && !c.recall && !c.withdrawn && user?.role==='pharmacist' && <details className="no-print">
+              <summary className="cursor-pointer font-bold">پیش‌نویس چند دارو (بدون صدور)</summary>
+              <MultiMedicineDraft key={user.context+':'+c.id} pharmacist={user.label} validate={draft=>api<{status:string;count?:number;index?:number}>('cases/'+c.id+'/multi-medicine-draft',draft,user.context)} />
+            </details>}
             {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
               <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
               <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/recall')}>
