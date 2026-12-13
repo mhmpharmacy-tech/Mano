@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scope": "owner_acceptance_of_reported_identity_review_only",
+  "acceptedOn": "2026-12-13",
+  "ownerResponseFa": "تاییده",
+  "reviewFile": "src/data/catalog-review/care-identity-manufacturer-review.json",
+  "reviewGitBlob": "3f2574a33295e08c95ebf7a53f17fcd52ba624a6",
+  "reviewedKeys": [
+    "family:adwikid-alhavi",
+    "family:zadikid-alhavi",
+    "family:loprax-exir",
+    "family:restanex-sina-nasal-20",
+    "family:rhinop-spray-09",
+    "family:rhinop-spray-065",
+    "family:rinosaltin-sina",
+    "family:ketoconazole-daroupakhsh-cream-30",
+    "family:behzinc-behvazan-oint-30",
+    "family:tacril-tehranchemie-01-30",
+    "base:bsk-liposofer",
+    "base:kimiakala-lipiferr-forte",
+    "family:kidofast-alhavi-120",
+    "family:stadex-raha-200",
+    "family:mupirocin-najo-oint-15",
+    "family:ketoconazole-behvazan-shampoo-100",
+    "family:stadin-dc-raha-200",
+    "family:olantin-sina-5",
+    "family:hydrocortisone-irandarou-oint-15",
+    "family:tacril-tehranchemie-003-30",
+    "family:lactulose-kimazi-120",
+    "family:neotadine-abidi-120",
+    "family:nystatin-kimazi"
+  ],
+  "limitations": {
+    "packageVerificationGranted": false,
+    "labelVerificationGranted": false,
+    "clinicalApprovalGranted": false,
+    "photoAttachmentApprovalGranted": false,
+    "productionReleaseGranted": false
+  }
+}
