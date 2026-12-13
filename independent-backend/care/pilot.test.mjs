@@ -455,6 +455,41 @@ try{
     assert.equal(response,status);
   }
   await desk.getByText('پیش‌نویس چند دارو (بدون صدور)',{exact:true}).click();
+  // Exercise actual immutable storage in a disposable rollback transaction.
+  // The production router intentionally does not expose multi-card issuance.
+  const {updateCase}=await import('./records.mjs');
+  const staffToken=(await s.context().cookies(site.origin)).find(c=>c.name==='__Host-mano-care')?.value;
+  const familyToken=(await f.context().cookies(site.origin)).find(c=>c.name==='__Host-mano-care')?.value;
+  assert.ok(staffToken&&familyToken);
+  const draftItem={medicine:'Synthetic A',strength:'10 mg',instructions:'Synthetic first directions',followUp:'Synthetic first follow-up',attested:true,
+    review:{mode:'other',source:'Synthetic reference',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null}};
+  const draftPayload={items:[draftItem,{...draftItem,medicine:'Synthetic B',instructions:'Synthetic second directions',followUp:'Synthetic second follow-up'}],
+    combinedReviewed:true,combinedNote:'Internal synthetic review'};
+  const multiClient=await pool.connect();
+  try{
+    await multiClient.query('BEGIN');
+    await setSession(multiClient,staffToken);
+    const {rows:[actor]}=await multiClient.query('SELECT * FROM mano_care.actor()');
+    assert.equal(actor.role,'pharmacist');
+    await updateCase(multiClient,actor,activeCaseId,'multi-card',draftPayload);
+    await updateCase(multiClient,actor,activeCaseId,'multi-card',draftPayload);
+    await setSession(multiClient,familyToken);
+    const {rows:[familyActor]}=await multiClient.query('SELECT * FROM mano_care.actor()');
+    const card=(await workspace(multiClient,familyActor)).cases.find(c=>c.id===activeCaseId).card;
+    assert.equal(card.items.length,2);
+    assert.deepEqual(card.items.map(i=>i.medicine),['Synthetic A','Synthetic B']);
+    assert.match(card.instructions,/Synthetic first directions/);
+    assert.match(card.instructions,/Synthetic second directions/);
+    assert.match(card.instructions,/Synthetic second follow-up/);
+    assert.equal(JSON.stringify(card).includes('Internal synthetic review'),false);
+    assert.equal(JSON.stringify(card).includes('Synthetic reference'),false);
+    await setSession(multiClient,staffToken);
+    await updateCase(multiClient,actor,activeCaseId,'recall',{confirmed:true,reason:'Synthetic multi-card recall'});
+    await setSession(multiClient,familyToken);
+    const recalled=(await workspace(multiClient,familyActor)).cases.find(c=>c.id===activeCaseId);
+    assert.equal(recalled.card,null);assert.ok(recalled.recall);
+  }finally{await multiClient.query('ROLLBACK').catch(()=>{});multiClient.release();}
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
   await fillCareInstructions(issueForm,'نمونه');
   await issueForm.locator('[name=reviewMode]').selectOption('liquid');
   await issueForm.locator('[name=reviewSource]').fill('Synthetic fixture reference v1');
@@ -667,7 +702,7 @@ try{
   await correction.locator('[name=reviewSource]').fill('Synthetic fixture reference v2');
   await attest(correction);
   await correction.getByRole('button',{name:'صدور کارت مراقبت'}).click();
-  await correction.getByText(/دستور اختصاصی: اصلاح آزمایشی instructions/).waitFor();
+  await desk.getByText(/دستور اختصاصی: اصلاح آزمایشی instructions/).waitFor();
   await refresh(cards);await cards.getByText(/دستور اختصاصی: اصلاح آزمایشی instructions/).waitFor();
   await cards.getByText(/دستور اختصاصی: نمونه instructions/).waitFor({state:'hidden'});
   await oldCard.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
