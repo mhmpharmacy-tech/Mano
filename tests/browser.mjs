@@ -70,13 +70,18 @@ async function openRoute(page, routeName, testId) {
 
 // Open the actual accessible disclosure, not a hidden control or forced click.
 async function openChildDisclosure(page, title) {
-  const summary = page.locator("details > summary").filter({ hasText: title });
+  const summary = page.locator("details > summary, section.mano-disclosure > button[aria-expanded][aria-controls]").filter({ hasText: title });
   await summary.waitFor({ state: "visible" });
   assert.equal(await summary.count(), 1, "Expected a single child-data disclosure");
-  if (!(await summary.evaluate(element => element.parentElement.open))) {
-    await summary.click();
+  const isExpanded = () => summary.evaluate(element => element.tagName === "SUMMARY"
+    ? element.parentElement.open
+    : element.getAttribute("aria-expanded") === "true");
+  if (!(await isExpanded())) await summary.click();
+  assert.equal(await isExpanded(), true, "Disclosure must actually expand");
+  if (await summary.getAttribute("aria-controls")) {
+    const controlledId = await summary.getAttribute("aria-controls");
+    await page.waitForFunction(id => document.getElementById(id)?.getAttribute("aria-hidden") === "false", controlledId);
   }
-  assert.equal(await summary.evaluate(element => element.parentElement.open), true);
 }
 
 async function savedSnapshot(page) {
@@ -1139,6 +1144,12 @@ try {
   assert.ok(await followUpSafety.isVisible());
   assert.match(await followUpSafety.textContent(), /علائم خطر فوراً/);
   assert.doesNotMatch(await followUpSafety.textContent(), /۴۸ ساعت/);
+  // Explicitly load off-screen lazy images before checking decoded dimensions.
+  // This retains the broken-file assertion in both engines rather than treating lazy loading as a failure.
+  await page.locator("img").evaluateAll(images => {
+    for (const image of images) if (image.loading === "lazy") image.loading = "eager";
+  });
+  await page.waitForFunction(() => Array.from(document.images).every(image => image.complete));
   const brokenHomeImages = await page.locator("img").evaluateAll(images => images.filter(image => !image.complete || image.naturalWidth === 0).map(image => image.getAttribute("src")));
   assert.deepEqual(brokenHomeImages, [], "The main product's local visual assets must load");
 
