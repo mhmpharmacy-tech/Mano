@@ -147,3 +147,20 @@ test('care notice email templates are fixed and fail closed for unknown kinds',a
   }
   for(const invalid of ['__proto__','constructor','other',null,{},'card\nBcc:'])assert.throws(()=>buildCareNotice(invalid));
 });
+
+
+test('care card photo requires exact allowlisted identity and pharmacist confirmation',async()=>{
+  const {bindCareCardPhoto}=await import('./care/card-photo.mjs');
+  const {readFileSync}=await import('node:fs');
+  const registry=JSON.parse(readFileSync(new URL('../src/data/catalog-review/care-card-photo-options.json',import.meta.url),'utf8'));
+  assert.ok(registry.entries.length>0);
+  for(const entry of registry.entries){
+    const selection={key:entry.key,confirmed:true};
+    assert.deepEqual(bindCareCardPhoto(selection,entry.name,entry.identity.strength),{key:entry.key,sha256:entry.sha256});
+    assert.equal(bindCareCardPhoto(selection,entry.name,'wrong strength'),null);
+    assert.equal(bindCareCardPhoto(selection,'wrong product',entry.identity.strength),null);
+    assert.equal(bindCareCardPhoto({...selection,confirmed:false},entry.name,entry.identity.strength),null);
+    assert.equal(bindCareCardPhoto({...selection,url:'https://example.invalid/photo'},entry.name,entry.identity.strength),null);
+  }
+  assert.equal(bindCareCardPhoto({key:'unknown',confirmed:true},'unknown','unknown'),null);
+});
