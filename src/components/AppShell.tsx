@@ -278,7 +278,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           )}
 
           {/* Compact End Actions: Role Switcher + Search + Day/Night + Hub */}
-          <div className="flex min-w-0 max-w-full items-center gap-1.5">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center justify-start gap-[6px]">
             {isPharmacistWorkspace ? (
               <button
                 type="button"
@@ -325,7 +325,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 aria-haspopup="dialog"
                 aria-expanded={Boolean(hubVisible)}
                 aria-controls={hubVisible ? 'mano-tools-dialog' : undefined}
-                className="inline-flex min-h-[44px] min-w-0 max-w-full items-center gap-1.5 rounded-full bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
+                className="inline-flex min-h-[44px] min-w-[44px] max-w-full shrink-0 items-center gap-[6px] rounded-full bg-[var(--mano-primary)] px-[12px] text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)]"
               >
                 <ManoFeatureGlyph iconKey="GridView" className="h-[17px] w-[17px] shrink-0" />
                 <span>ابزارها</span>
