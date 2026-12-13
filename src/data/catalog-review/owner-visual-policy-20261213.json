@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "effectiveOn": "2026-12-13",
+  "scope": "catalog_visual_review_only",
+  "ownerPolicyFa": [
+    "دریافت تصویر مستقیماً از شرکت سازنده الزامی نیست.",
+    "بازسازی دقیق بسته‌بندی واقعی بازار ایران مجاز است.",
+    "تصاویر قبلاً ردشده به دلیل نداشتن مرجع رسمی شرکت، در صورت وجود مرجع معتبر بازار، قابل بازبینی هستند.",
+    "تطابق مشخصات محصول و تم سفید مانو الزامی است.",
+    "تأیید بصری از مجوز بازنشر و تأیید بالینی مستقل باقی می‌ماند."
+  ],
+  "acceptedReferenceTypes": [
+    "manufacturer",
+    "iranian_pharmacy",
+    "credible_iranian_market_listing",
+    "traceable_physical_package"
+  ],
+  "manufacturerDirectSourceRequired": false,
+  "referenceBasedReconstructionAllowed": true,
+  "reopenManufacturerSourceOnlyHold": true,
+  "reviewRequirements": {
+    "exactIranMarketVariant": true,
+    "matchActiveIngredientWhenApplicable": true,
+    "matchDosageForm": true,
+    "matchStrengthOrFormulaStageWhenApplicable": true,
+    "matchPackSize": true,
+    "matchManufacturerOrBrand": true,
+    "whiteBackground": true,
+    "preservePackageArtworkAndReadableIdentity": true,
+    "sourceProvenance": true,
+    "sourceAndOutputHashes": true,
+    "distinguishReconstructionFromPhotography": true,
+    "noInventedLabelData": true,
+    "noThirdPartyOverlay": true
+  },
+  "independentGates": {
+    "visualApprovalDoesNotGrantReuseRights": true,
+    "visualApprovalDoesNotGrantClinicalApproval": true,
+    "visualApprovalDoesNotGrantPublication": true,
+    "reconstructionIsNotClinicalLabelEvidence": true,
+    "cardAttachmentRequiresSeparateVerification": true
+  },
+  "preserveHistoricalRecords": true,
+  "automaticApprovalOfPreviouslyHeldAssets": false,
+  "blockedAssetHashesRemainBlocked": true
+}
