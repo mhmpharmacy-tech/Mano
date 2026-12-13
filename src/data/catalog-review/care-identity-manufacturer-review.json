@@ -374,6 +374,86 @@
       "packageMatched": false,
       "labelVerified": false,
       "clinicalApproved": false
+    },
+    {
+      "key": "family:ondansetron-asa",
+      "manufacturer": "آسا دارو طوس",
+      "source": "https://pillix.ir/medicine/med-0mij",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:ondansetron-daroupakhsh",
+      "manufacturer": "کارخانجات دارو پخش",
+      "source": "https://pillix.ir/medicine/med-ur14",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-shahrdaru",
+      "manufacturer": "لابراتوارهای شهردارو",
+      "source": "https://pillix.ir/medicine/med-2vzz",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-razak",
+      "manufacturer": "لابراتوارهای رازک",
+      "source": "https://pillix.ir/medicine/med-9enl",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-alborz",
+      "manufacturer": "البرز دارو",
+      "source": "https://pillix.ir/medicine/med-2tsi",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:lactulose-ramo",
+      "manufacturer": "رامو فارمین",
+      "source": "https://pillix.ir/medicine/med-9wyl",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:metromax-tehranchemie",
+      "manufacturer": "داروسازی تهران شیمی",
+      "source": "https://pillix.ir/medicine/med-4krm",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "key": "family:nystatin-emad",
+      "manufacturer": "عماد درمان پارس",
+      "source": "https://www.daroosazi.com/drug-brands/nystatin-emad-100000u-ml-12ml-for-susp/",
+      "sourceType": "secondary_registry_report",
+      "reviewedOn": "2026-12-13",
+      "packageMatched": false,
+      "labelVerified": false,
+      "clinicalApproved": false
     }
   ]
 }
