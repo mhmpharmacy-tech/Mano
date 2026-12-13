@@ -11,7 +11,7 @@ export async function ownerOverview(pool,data){
  (SELECT count(*)::int FROM mano_care.accounts WHERE role='pharmacist' AND NOT active AND verification_ref<>'OWNER-APPROVAL-PENDING') AS suspended,
  (SELECT count(*)::int FROM mano_care.pharmacies WHERE active) AS pharmacies,
  to_regclass('mano_care.owner_audit') IS NOT NULL AS audit,
- to_regclass('mano_care.staff_email_bindings') IS NOT NULL AS staffEmailSchema`);
+ to_regclass('mano_care.staff_email_bindings') IS NOT NULL AS "staffEmailSchema"`);
  return r;
 }
 export async function ownerAudit(pool,data){
