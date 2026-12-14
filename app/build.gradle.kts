@@ -5,6 +5,28 @@ plugins {
     alias(libs.plugins.google.services)
 }
 
+
+ // Only the already-public visual registry and its public package assets are shared
+ // with regular Android builds. Never add the private catalog-review tree to main.
+val publishedPackageAssets = tasks.register<org.gradle.api.tasks.Sync>("preparePublishedPackageAssets") {
+    into(layout.buildDirectory.dir("generated/manoPublishedPackageAssets"))
+    from(rootProject.file("src/data/catalog-review/published-product-photos.json")) {
+        into("published-package-visuals")
+        rename { "registry.json" }
+    }
+    from(rootProject.file("public/assets/images/published-products")) {
+        include("*.png", "*.webp", "*.jpg")
+        into("published-package-visuals/published-products")
+    }
+    from(rootProject.file("public/assets/images/products")) {
+        include("sideral-gocce.webp", "vivakids-multivitamin-drops-30.webp", "irofix-syrup-150.webp")
+        into("published-package-visuals/products")
+    }
+}
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
+    dependsOn(publishedPackageAssets)
+}
+
 android {
     namespace = "com.example"
     compileSdk = 36
@@ -44,6 +66,7 @@ android {
         }
     }
 
+    sourceSets.getByName("main").assets.srcDir(publishedPackageAssets.map { it.destinationDir })
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/feature-glyphs"))
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/clinical-rules"))
     sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("src/data/catalog-review"))

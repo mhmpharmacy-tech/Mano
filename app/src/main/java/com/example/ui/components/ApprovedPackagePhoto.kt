@@ -43,6 +43,15 @@ import org.json.JSONObject
 @Composable
 internal fun ApprovedPackagePhoto(category: String, productId: String, name: String, family: Boolean = false, identity: JSONObject? = null) {
   val context = LocalContext.current
+  val published = remember(context, productId, family) {
+    runCatching {
+      val registry = context.assets.open("published-package-visuals/registry.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+      readPublishedNativeVisual(registry, if (family) "family" else "base", productId) { path ->
+        context.assets.open(path).use { it.readBytes() }
+      }
+    }.getOrNull()
+  }
+  if (published != null && PublishedNativePackagePhoto(published)) return
   val selectedRepresentative = remember(context, category, productId, family) {
     if (!family || category != "medicine" || !BuildConfig.CARE_REVIEW_BUILD) null else runCatching {
       val registry = context.assets.open("family-photo-library.json").bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
