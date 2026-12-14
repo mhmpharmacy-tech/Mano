@@ -15,9 +15,10 @@
         356,
         359
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/090bcf63bc51f5e4b0240d12aba53038c8e8dd5622ef2f336fa7e28c56a76cd4.jpg"
     },
     {
       "productKey": "base:aptamil-pepti-1",
@@ -27,16 +28,18 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "base:bebelac-3",
       "sourcePRs": [
         356
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/8c67140411ec1cba1bdd266befc6b12deb50191be74ab406d5aaee770dcbec24.jpg"
     },
     {
       "productKey": "base:biogaia-drops",
@@ -46,7 +49,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "base:eurhovital-kinder-multivitamin",
@@ -56,7 +60,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "base:intrapharm-fefol-kids",
@@ -66,7 +71,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "base:irox-sweet-sleep-shampoo",
@@ -75,16 +81,18 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "base:kharazmi-adsol",
       "sourcePRs": [
         354
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594.jpg"
     },
     {
       "productKey": "base:kharazmi-calcicare",
@@ -94,7 +102,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "base:nan-ha-1",
@@ -102,9 +111,10 @@
         356,
         359
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/84a5a489225bfa4dcf478b948e0036acdb370e4c75142dcace02d329e204bc4e.png"
     },
     {
       "productKey": "base:sanostol-omega3",
@@ -114,16 +124,18 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "base:supramil-2",
       "sourcePRs": [
         356
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7.jpg"
     },
     {
       "productKey": "base:vitabiotics-osteocare",
@@ -133,16 +145,18 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:actolukast-5-chew",
       "sourcePRs": [
         354
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp"
     },
     {
       "productKey": "family:aptakid-pronutra-3plus-400",
@@ -152,7 +166,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:arta-baby-synbiotic-30",
@@ -162,16 +177,18 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:biomil-plus-2-400",
       "sourcePRs": [
         356
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/9020c964a1eb912e06491666e84ce182faebb1d4ee3604942a8adaa19d4122f7.jpg"
     },
     {
       "productKey": "family:bsk-kid3-fort-15",
@@ -181,7 +198,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:cerelac-nutribiscuit",
@@ -191,7 +209,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:chymublock-kimazi-10",
@@ -199,9 +218,10 @@
         356,
         359
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/e3e0d75053242155bebb9142e4b95654dbc5a9ac7149e55fa07233f7235c7f29.png"
     },
     {
       "productKey": "family:chymublock-kimazi-5",
@@ -209,27 +229,30 @@
         356,
         359
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/58fa30fd4b0edac3f7ab9bba96f86be55f3fb47e7a8063da358c5ec2e070fcee.png"
     },
     {
       "productKey": "family:ciplex-sina-10",
       "sourcePRs": [
         354
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp"
     },
     {
       "productKey": "family:clavicillin-kowsar",
       "sourcePRs": [
         354
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp"
     },
     {
       "productKey": "family:dayonix-irofix-drops-30",
@@ -239,7 +262,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:dayonix-irofix-forte-drops-30",
@@ -249,7 +273,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:dayonix-irofix-syrup-150",
@@ -259,7 +284,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:mahbaflu-75",
@@ -267,9 +293,10 @@
         356,
         359
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93.png"
     },
     {
       "productKey": "family:metromax-tehranchemie",
@@ -277,45 +304,50 @@
         356,
         359
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/f78a9755de7a9fb1c939b0c4574dd925749fa15e43ca74f79e55a1bd7276d054.png"
     },
     {
       "productKey": "family:mixacort-sina-5",
       "sourcePRs": [
         354
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5.webp"
     },
     {
       "productKey": "family:nan-ar-iran-370",
       "sourcePRs": [
         354
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b.png"
     },
     {
       "productKey": "family:nan-ha-2",
       "sourcePRs": [
         354
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/f4957d5c4f00684d0ec0639715ed5c86820560ef4c1a18244afddb550d59404d.png"
     },
     {
       "productKey": "family:otisept-sina-10",
       "sourcePRs": [
         354
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/1c9d39bc8499b7a4a718e9723e15f8cc7dcdeec7ba91935e8d8f58f1d9ee5732.webp"
     },
     {
       "productKey": "family:pediabest-iron",
@@ -325,16 +357,18 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:peliom-behshad",
       "sourcePRs": [
         356
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/e4810077eeca6c9e988fb47491981973bf31592c992a9a64f0cb9813f77d99df.webp"
     },
     {
       "productKey": "family:peliom-plus-behshad-120",
@@ -344,7 +378,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:salbutamol-jaber-mdi-200",
@@ -354,16 +389,18 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:sam-health-colostrum-lysine-30",
       "sourcePRs": [
         356
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/3479d5e7046c30fe80f99b117e2d3631f347ad05b536d90a9cf340fc250cac87.jpg"
     },
     {
       "productKey": "family:thymex-irandarouk",
@@ -373,7 +410,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:thymex-plus-irandarouk-140",
@@ -383,7 +421,8 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     },
     {
       "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
@@ -391,9 +430,10 @@
         356,
         359
       ],
-      "status": "candidate-review-required",
+      "status": "already-published-on-main",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": "/assets/images/published-products/be491304201a244bcb909bef1e62a9c3f9dd1ba099968e6f3794d408f7eb0226.jpg"
     },
     {
       "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
@@ -403,7 +443,14 @@
       ],
       "status": "candidate-review-required",
       "photoApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "existingPublishedPath": null
     }
-  ]
+  ],
+  "reconciledAgainst": "main published-product-photos.json",
+  "reconciliationDate": "2026-12-14",
+  "summary": {
+    "alreadyPublishedOnMain": 20,
+    "remainingCandidates": 21
+  }
 }
