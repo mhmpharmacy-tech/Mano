@@ -11,6 +11,25 @@ assert.equal(createHash('sha256').update(bulkRaw).digest('hex'), 'b1d85f3648e446
 const bulk = JSON.parse(bulkRaw.toString('utf8'));
 assert.equal(bulk.entries.length, 278);
 assert.equal(new Set(bulk.entries.map(e => e.productKey)).size, 278);
+const v112 = read('src/data/catalog-review/v112-owner-approved-reconstructions.json');
+const v112Review = read('docs/review/catalog-photo-discovery/20261214-v112-private-reconciliation.json');
+const v112Expected = new Map([["base:bebelac-lf","a0dd9786c63dcb57bf9bacb2ab3dd84ef7b216148ae050e105906cd2a57c11ee"],["base:nan-ha-1","84a5a489225bfa4dcf478b948e0036acdb370e4c75142dcace02d329e204bc4e"],["family:aptamil-ha2-400","db0b5dda69ad2152a5d64dd37c1a037869fc1a06c8068ab5baf480f979e47874"],["family:bebjunior-400","3d022dd287e7816983dc90fdf253c40099146ebbd7ae4bf1f12fad48dcb120fd"],["family:biomil-lf-400","2595ac8cb16c7ad743b08c11312f5b4a431601943fb2fe55b5b54067a4992fe9"],["family:nan-expertpro-lf","9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6"],["family:sma-pro-1-400","cf73a56b7c8ab5e0ae36e211808d0ba4a87354bc82acf9cc1d79e330be9c61be"]]);
+assert.equal(v112.schemaVersion, 1);
+assert.equal(v112.clinicalApprovalGranted, false);
+assert.equal(v112.publicationAuthorizedOn, '2026-12-14');
+assert.equal(v112.entries.length, v112Expected.size);
+assert.equal(new Set(v112.entries.map(e=>e.productKey)).size, v112Expected.size);
+for (const e of v112.entries) {
+  assert.equal(v112Expected.get(e.productKey), e.sha256);
+  assert.equal(e.visualKind, 'reference_reconstruction');
+  assert.equal(e.file, e.sha256 + '.png');
+  const r = v112Review.rows.find(r=>r.key===e.productKey);
+  assert.equal(r?.privateDisposition, 'prior_owner_visual_approval_preserved');
+  assert.equal(r.privateAssetSha256, e.sha256);
+  assert.equal(r.identityConflict, false);
+  assert.equal(r.recallHold, false);
+  assert.equal(r.ownerRejectedSourceHold, false);
+}
 const catalog = read('src/data/clinical-rules/unified-product-review.json');
 const decisions = read('src/data/catalog-review/iran-visual-decisions.json');
 const central = read('src/data/catalog-review/central-asset-registry.json');
@@ -26,7 +45,7 @@ for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, p.sourceManifest === 'v112-owner-approved-reconstructions.json' ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   assert(!conflictKeys.has(p.productKey), 'Unresolved identity conflict');
   assert(!exclusions.blocked.some(e => e.sha256 === p.sha256));
@@ -39,6 +58,15 @@ for (const p of registry.entries) {
     assert.equal(e.webPath, p.path); assert.equal(e.sha256, p.sha256);
     assert.equal(e.displayNameFa, p.name);
     assert.equal(p.visualKind, 'photographic_reference');
+  } else if (p.sourceManifest === 'v112-owner-approved-reconstructions.json') {
+    const e = v112.entries.find(e => e.productKey === p.productKey);
+    const c = catalog.items.find(c => c.key === p.productKey);
+    assert(e && c && c.sourceStatus !== 'conflict');
+    assert.equal(p.sha256, e.sha256);
+    assert.equal(p.path, '/assets/images/published-products/' + e.file);
+    assert.equal(p.visualKind, 'reference_reconstruction');
+    assert.equal(p.sourcePage, null);
+    assert.equal(p.name, c.name); assert.equal(p.category, c.group);
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
@@ -59,6 +87,7 @@ for (const p of registry.entries) {
     assert.equal(c.group, p.category);
   }
 }
+for (const [k,h] of v112Expected) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='v112-owner-approved-reconstructions.json'), 'Missing authorized V112 asset');
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
