@@ -53,9 +53,12 @@ class PublishedNativePackageVisualTest {
                 assertEquals(key, lookup(origin, id)?.productKey)
             }
         }
-        for ((origin, id) in listOf("base" to "pharmanutra-sideral-gocce", "family" to "vivakids-multivitamin-drops-30", "family" to "dayonix-irofix-syrup-150", "base" to "kharazmi-calcicare")) {
+        for ((origin, id) in listOf("base" to "pharmanutra-sideral-gocce", "family" to "dayonix-irofix-syrup-150", "base" to "kharazmi-calcicare")) {
             assertNotNull("Missing authorized alias $origin:$id", lookup(origin, id))
         }
+        // The review-only VivaKids hash must never be shipped by the standard visual path.
+        assertFalse(assets.list("published-package-visuals/products").orEmpty().contains("vivakids-multivitamin-drops-30.webp"))
+        assertNull(lookup("family", "vivakids-multivitamin-drops-30"))
         assertNull(lookup("family", "fefol-kids-immunity-120"))
         assertNull(lookup("family", "bb-cold-goldaru"))
         assertNull(lookup("family", "dayonix-irofix-drops-30"))

@@ -40,7 +40,6 @@ internal data class PublishedNativeVisual(
 private data class AliasPin(val key: String, val sha: String, val path: String, val kind: String)
 private val publicAliases = mapOf(
     "base:pharmanutra-sideral-gocce" to AliasPin("variant:var_iron_sideral", "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324", "/assets/images/products/sideral-gocce.webp", "photographic_reference"),
-    "family:vivakids-multivitamin-drops-30" to AliasPin("variant:var_multi_vivakids_drops", "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070", "/assets/images/products/vivakids-multivitamin-drops-30.webp", "photographic_reference"),
     "family:dayonix-irofix-syrup-150" to AliasPin("variant:var_iron_irofix_syrup", "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19", "/assets/images/products/irofix-syrup-150.webp", "photographic_reference"),
     "base:kharazmi-calcicare" to AliasPin("family:kharazmi-calcicare-200", "60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d", "/assets/images/published-products/60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d.png", "package_reference")
 )

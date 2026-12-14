@@ -19,7 +19,8 @@ val publishedPackageAssets = tasks.register<org.gradle.api.tasks.Sync>("prepareP
         into("published-package-visuals/published-products")
     }
     from(rootProject.file("public/assets/images/products")) {
-        include("sideral-gocce.webp", "vivakids-multivitamin-drops-30.webp", "irofix-syrup-150.webp")
+        // VivaKids remains excluded: its exact hash is still review-only in the standard APK gate.
+        include("sideral-gocce.webp", "irofix-syrup-150.webp")
         into("published-package-visuals/products")
     }
 }
