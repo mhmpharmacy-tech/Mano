@@ -29,7 +29,11 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://payadaroo.com/product/شیر-خشک-آپتامیل-پپتی-1/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "base:bebelac-3",
@@ -50,7 +54,11 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://nidomarket.com/product/biogaia-protectis-drops/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "base:eurhovital-kinder-multivitamin",
@@ -61,7 +69,14 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://sabads.com/product/eurho-vital-kinder-multivitaminsaft/",
+        "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/",
+        "https://begoosib.com/product/eurho-vital-new-kinder-multivitaminsaft/",
+        "https://www.davacenter.com/product/eurho-vital-kinder-multivitaminsaft-200/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "base:intrapharm-fefol-kids",
@@ -72,7 +87,11 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "base:irox-sweet-sleep-shampoo",
@@ -82,7 +101,13 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://www.ramin24.com/products/83080",
+        "https://daroomaroo.com/product/شامپو-بچه-سوئیت-اسلیپ-ایروکس-200-گرم/",
+        "https://sabads.com/product/شامپو-مو-کودک-ایروکس-مدل-سوییت-اسلیپ/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "base:kharazmi-adsol",
@@ -103,7 +128,9 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "base:nan-ha-1",
@@ -125,7 +152,14 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://shafacenter.com/product/syrup-amga-3-sanostol/",
+        "https://darunex.com/product/sunstol-omega3-syrup/",
+        "https://daroomaroo.com/product/شربت-سانستول-امگا-3-155-میلی-لیتر-sanostol-omega-3-syrup-155-ml/",
+        "https://ebneyamin.ir/Store/sanostol-omega-۳-syrup-۱۵۵-ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "base:supramil-2",
@@ -146,7 +180,12 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+        "https://digionlinepharmacy.com/product/osteocare-200-ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:actolukast-5-chew",
@@ -167,7 +206,11 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://daroomaroo.com/product/شیر-خشک-آپتاکید-پرونوترا-نوتریشیا-منا/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:arta-baby-synbiotic-30",
@@ -178,7 +221,11 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://artabiotic.com/products/artabiotic-baby-sachets/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:biomil-plus-2-400",
@@ -199,7 +246,11 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://bsk.ir/products/کید3-فورت/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:cerelac-nutribiscuit",
@@ -210,7 +261,12 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://www.nestle.ir/fa/brands/nutribiscuit",
+        "https://www.davacenter.com/product/سرلاک-نوتری-بیسکوییت-گندمی-نستله-80-گرم/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:chymublock-kimazi-10",
@@ -263,7 +319,13 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://www.davacenter.com/product/dayonix-fe-drop-30ml/",
+        "https://shafacenter.com/product/iron-drops-ayr-and-fyks-irofix-drops-dayonix-pharma/",
+        "https://sabads.com/product/dayonix-pharma-irofix-drops-30ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:dayonix-irofix-forte-drops-30",
@@ -274,7 +336,11 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:dayonix-irofix-syrup-150",
@@ -285,7 +351,14 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://shafacenter.com/product/dionyx-aerofix-syrup/",
+        "https://dayonixpharma.com/irofix-syrup/",
+        "https://sabads.com/product/dayonix-pharma-irofix-syrup-150ml/",
+        "https://drugkade.com/product/شربت-آیروفیکس-150ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:mahbaflu-75",
@@ -358,7 +431,12 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://hivaj.com/product/pediabest-iron-drops/",
+        "https://sabads.com/product/pedia-best-iron-drop-30-ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:peliom-behshad",
@@ -379,7 +457,12 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://asamdaroo.com/product/behshad-darou-syrup-peliom-plus-120-ml/",
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:salbutamol-jaber-mdi-200",
@@ -390,7 +473,11 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://pillix.ir/medicine/med-hrf3"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:sam-health-colostrum-lysine-30",
@@ -411,7 +498,13 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://www.davacenter.com/product/iran-thymex-syrup-120ml/",
+        "https://www.medicib.com/product/717/شربت-تیمکس-140-میلی-لیتری",
+        "https://baladdaroo.com/product/iran-darouk-thymex-syrup/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:thymex-plus-irandarouk-140",
@@ -422,7 +515,14 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://baladdaroo.com/product/iran-darouk-thymex-plus-syrup/",
+        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+        "https://mer30daru.com/product/499439/iran-darouk-thymex-plus-syrup/",
+        "https://digionlinepharmacy.com/product/thymex-plus/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     },
     {
       "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
@@ -444,13 +544,22 @@
       "status": "candidate-review-required",
       "photoApproved": false,
       "productionDisplayAllowed": false,
-      "existingPublishedPath": null
+      "existingPublishedPath": null,
+      "priorSourceUrls": [
+        "https://www.medicib.com/product/2710/فروگلوبین-پلاس",
+        "https://digionlinepharmacy.com/product/feroglobin-plus-syrup/",
+        "https://darunex.com/product/ferroglobin-plus-vitabiotics-syrup/",
+        "https://ebneyamin.ir/Store/شربت-فروگلوبین-پلاس-ویتابیوتیکس/"
+      ],
+      "nextAction": "Reuse existing sources and exact packaging identity evidence; import only verified image binary."
     }
   ],
   "reconciledAgainst": "main published-product-photos.json",
   "reconciliationDate": "2026-12-14",
   "summary": {
     "alreadyPublishedOnMain": 20,
-    "remainingCandidates": 21
+    "remainingCandidates": 21,
+    "sourceLinksRecovered": 45,
+    "remainingWithoutPriorSource": 1
   }
 }
