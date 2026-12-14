@@ -9,6 +9,7 @@ import {manufacturerEvidenceFor} from '../domain/familyCareIntake.ts';
 import {CounselingReviewDesk} from './CounselingReviewDesk.tsx';
 import {useState,useMemo} from 'react';
 import {medicineTextGuideGroups,medicineTextGuideScope} from '../domain/medicineTextGuide.ts';
+import {nonMedicineTextGuideKeys,nonMedicineTextGuideScope} from '../domain/nonMedicineTextGuide.ts';
 import {ingredientReviewFor,ingredientSourceLinks} from '../domain/ingredientClinicalReview.ts';
 import {internationalDossierFor} from '../domain/internationalClinicalDossiers.ts';
 import {iranianStandardDosingMatch} from '../domain/iranianStandardDosingMatch.ts';
@@ -222,16 +223,17 @@ function IngredientOverlapReview({keys}:{keys:string[]}){
 export function UnifiedProductReviewDesk(){
  const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[status,setStatus]=useState('all'),[photo,setPhoto]=useState('all'),[gap,setGap]=useState('all'),[page,setPage]=useState(0),[selected,setSelected]=useState<string[]>([]),[detail,setDetail]=useState('');
  const [formulationView,setFormulationView]=useState(true);
- const [medicineGuide,setMedicineGuide]=useState(false);
+ const [textGuide,setTextGuide]=useState<'all'|'medicine'|'other'>('all');
  const guideAvailable=import.meta.env.VITE_MANO_CATALOG_REVIEW==='true';
- const guideActive=guideAvailable&&medicineGuide;
+ const guideActive=guideAvailable&&textGuide!=='all';
  const valid=useMemo(()=>validateUnifiedProductReview(),[]);
  const clinicalCoverage=useMemo(()=>ownerScopedClinicalCoverage(),[]);
- const results=useMemo(()=>{const rows=ownerCatalogVisibleProducts(searchUnifiedProducts(query,group,status,photo,gap));return guideActive?medicineTextGuideScope(rows):rows;},[query,group,status,photo,gap,guideActive]);
+ const results=useMemo(()=>{const rows=ownerCatalogVisibleProducts(searchUnifiedProducts(query,group,status,photo,gap));return !guideActive?rows:textGuide==='medicine'?medicineTextGuideScope(rows):nonMedicineTextGuideScope(rows);},[query,group,status,photo,gap,guideActive,textGuide]);
  const identityRegistryReady=useMemo(()=>readIdentityConflictKeys(data.items)!==null,[]);
  const conflictSelection=!identityRegistryReady||selected.some(k=>!isOwnerCatalogVisible(k)||!!catalogIdentityConflict(k)||data.items.find(p=>p.key===k)?.sourceStatus==='conflict');
  const pair=useMemo(()=>{if(conflictSelection)return null;const p=compareUnifiedProducts(selected);return p?p.map(ownerCatalogDisplayProduct):null;},[selected,conflictSelection]);
  const reset=()=>{setPage(0);setDetail('');};
+ const selectGuide=(next:'all'|'medicine'|'other')=>{setTextGuide(next);setQuery('');setGroup('all');setStatus('all');setPhoto('all');setGap('all');setSelected([]);reset();};
  const current=results.slice(page*12,page*12+12);
  const exactLookup=results.some(p=>p.id.toLowerCase()===query.trim().toLowerCase());
  const compactVisible=!guideActive&&formulationView&&identityRegistryReady&&!exactLookup;
@@ -240,7 +242,14 @@ export function UnifiedProductReviewDesk(){
  return <details className="mano-card space-y-4 p-4" data-testid="unified-product-review">
  <summary className="cursor-pointer font-bold">بانک یکپارچه فرآورده‌های ایران — بازبینی داروساز</summary>
  {!valid?<p role="alert">تطبیق دو رجیستر ناموفق است؛ نمایش متوقف شد.</p>:<>
- {guideAvailable&&<div className="space-y-2 rounded-[14px] border border-[var(--mano-border)] p-3" data-testid="medicine-text-guide"><button type="button" aria-pressed={guideActive} className="mano-btn-outline" onClick={()=>{setMedicineGuide(v=>!v);setQuery('');setGroup('all');setStatus('all');setPhoto('all');setGap('all');setSelected([]);reset();}}>{guideActive?'بازگشت به بانک کامل':'راهنمای نوشتاری داروها و سرفه'}</button>{guideActive&&<p className="text-xs leading-6">{medicineTextGuideGroups.length.toLocaleString('fa-IR')} گروه در فهرست بازبینی اولیه؛ اطلاعات از بانک فعلی خوانده می‌شود. تصاویر فقط راهنمای شناخت بسته‌اند؛ نبود تصویر دلیل هشدار یا برتری برند نیست. هیچ تأیید بالینی جدیدی صادر نمی‌شود.</p>}</div>}
+ {guideAvailable&&<div className="space-y-2 rounded-[14px] border border-[var(--mano-border)] p-3" data-testid="medicine-text-guide">
+  <div className="flex flex-wrap gap-2">
+   <button type="button" aria-pressed={textGuide==='medicine'} className="mano-btn-outline" onClick={()=>selectGuide(textGuide==='medicine'?'all':'medicine')}>راهنمای نوشتاری داروها و سرفه</button>
+   <button type="button" aria-pressed={textGuide==='other'} className="mano-btn-outline" data-testid="nonmedicine-text-guide-toggle" onClick={()=>selectGuide(textGuide==='other'?'all':'other')}>مکمل، تغذیه و مراقبت</button>
+   {guideActive&&<button type="button" className="mano-btn-outline" onClick={()=>selectGuide('all')}>بازگشت به بانک کامل</button>}
+  </div>
+  {guideActive&&<p className="text-xs leading-6" data-testid="text-guide-scope-note">{textGuide==='medicine'?medicineTextGuideGroups.length.toLocaleString('fa-IR')+' گروه':nonMedicineTextGuideKeys.length.toLocaleString('fa-IR')+' رکورد'} در فهرست بازبینی اولیه؛ اطلاعات از بانک فعلی خوانده می‌شود. تصاویر فقط راهنمای شناخت بسته‌اند؛ نبود تصویر دلیل هشدار یا برتری برند نیست. هیچ تأیید بالینی جدیدی صادر نمی‌شود.</p>}
+ </div>}
  <p className="text-sm leading-6">{ownerCatalogVisibleProducts(data.items).length.toLocaleString('fa-IR')} رکورد نمایشی، نه محصول یکتای تأییدشده. هویت و اطلاعات علمی همچنان نیازمند بررسی است.</p>
  {clinicalCoverage&&<p className="text-xs leading-6" data-testid="owner-scoped-clinical-coverage">دامنه نمایشی دارو، مکمل و سرفه: {clinicalCoverage.linked.toLocaleString('fa-IR')} از {clinicalCoverage.eligible.toLocaleString('fa-IR')} رکورد دارای اتصال علمی؛ {clinicalCoverage.pending.toLocaleString('fa-IR')} در صف تکمیل اتصال. {clinicalCoverage.excludedRecords.toLocaleString('fa-IR')} رکورد خارج از نمایش، در سوابق منبع حفظ شده‌اند. اتصال علمی به معنی تأیید بالینی نیست.</p>}
  <div className="grid gap-2 sm:grid-cols-2"><label className="text-xs">جست‌وجو<input className={field} maxLength={100} placeholder="نام، ترکیب، غلظت، شرکت" value={query} onChange={e=>{setQuery(e.target.value);reset();}}/></label><label className="text-xs">گروه<select className={field} value={group} onChange={e=>{setGroup(e.target.value);reset();}}><option value="all">همه</option>{Object.entries(data.groups).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label className="text-xs">شواهد<select className={field} value={status} onChange={e=>{setStatus(e.target.value);reset();}}><option value="all">همه</option>{Object.entries(sourceStatusLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label className="text-xs">مرجع عکس<select className={field} value={photo} onChange={e=>{setPhoto(e.target.value);reset();}}><option value="all">همه</option><option value="linked">مرجع ثبت‌شده</option><option value="missing">بدون مرجع ثبت‌شده</option></select></label><label className="text-xs">صف بازبینی<select className={field} value={gap} onChange={e=>{setGap(e.target.value);reset();}}>{Object.entries(reviewGapLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label></div>
