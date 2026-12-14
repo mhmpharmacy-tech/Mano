@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { createPublishedPackageVisualLookup, publishedPackageVisualCaption } from './publishedPackageVisual.ts';
+import { createPublishedPackageVisualLookup, publishedPackageVisualCaption, publishedPackageVisualFor } from './publishedPackageVisual.ts';
 
 const registry = JSON.parse(readFileSync(new URL('../data/catalog-review/published-product-photos.json', import.meta.url), 'utf8'));
 const lookup = createPublishedPackageVisualLookup(registry);
@@ -49,4 +49,15 @@ test('reconstruction retains its visual provenance on product cards', () => {
     assert.ok(visual);
     assert.equal(publishedPackageVisualCaption(visual), 'بازسازی تصویری بسته');
   }
+});
+
+test('Calcicare 200 mL duplicate card uses the exact existing published package reference only', () => {
+  const reference = lookup('family', 'kharazmi-calcicare-200');
+  assert.ok(reference);
+  assert.equal(reference.sha256, '60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d');
+  assert.equal(reference.clinicalApprovalGranted, false);
+  assert.deepEqual(publishedPackageVisualFor('base', 'kharazmi-calcicare'), reference);
+  assert.equal(lookup('base', 'kharazmi-calcicare'), undefined);
+  assert.equal(publishedPackageVisualFor('family', 'kharazmi-calcicare'), undefined);
+  assert.equal(publishedPackageVisualFor('base', 'kharazmi-calcicare-200'), undefined);
 });
