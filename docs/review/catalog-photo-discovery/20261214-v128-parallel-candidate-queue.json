@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "scope": "V128 parallel review queue",
+  "sourceGroups": {
+    "pr354": 8,
+    "pr356": 33,
+    "pr359": 27,
+    "unique": 41
+  },
+  "note": "Source candidates only; overlaps deduplicated; no image mapping or production approval implied.",
+  "rows": [
+    {
+      "productKey": "base:abidi-ferro-fort-children",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:aptamil-pepti-1",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:bebelac-3",
+      "sourcePRs": [
+        356
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:irox-sweet-sleep-shampoo",
+      "sourcePRs": [
+        356
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:kharazmi-adsol",
+      "sourcePRs": [
+        354
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:kharazmi-calcicare",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:nan-ha-1",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:supramil-2",
+      "sourcePRs": [
+        356
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:actolukast-5-chew",
+      "sourcePRs": [
+        354
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:aptakid-pronutra-3plus-400",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:arta-baby-synbiotic-30",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:biomil-plus-2-400",
+      "sourcePRs": [
+        356
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:bsk-kid3-fort-15",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:cerelac-nutribiscuit",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:chymublock-kimazi-5",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:ciplex-sina-10",
+      "sourcePRs": [
+        354
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:clavicillin-kowsar",
+      "sourcePRs": [
+        354
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:mahbaflu-75",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:metromax-tehranchemie",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:mixacort-sina-5",
+      "sourcePRs": [
+        354
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:nan-ar-iran-370",
+      "sourcePRs": [
+        354
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:nan-ha-2",
+      "sourcePRs": [
+        354
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:otisept-sina-10",
+      "sourcePRs": [
+        354
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:pediabest-iron",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:peliom-behshad",
+      "sourcePRs": [
+        356
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:salbutamol-jaber-mdi-200",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "sourcePRs": [
+        356
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "sourcePRs": [
+        356,
+        359
+      ],
+      "status": "candidate-review-required",
+      "photoApproved": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}
