@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -23,7 +25,7 @@ val publishedPackageAssets = tasks.register("preparePublishedPackageAssets") {
     })
     outputs.dir(generatedPublicVisuals)
     doLast {
-        fun sha(file: java.io.File): String = java.security.MessageDigest.getInstance("SHA-256")
+        fun sha(file: java.io.File): String = MessageDigest.getInstance("SHA-256")
             .digest(file.readBytes()).joinToString("") { "%02x".format(it.toInt() and 255) }
         fun read(file: java.io.File) = groovy.json.JsonSlurper().parse(file) as Map<*, *>
         fun rows(registry: Map<*, *>, field: String) = (registry[field] as List<*>).map { it as Map<*, *> }
