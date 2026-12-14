@@ -1,5 +1,7 @@
 name: MANO cross-platform synthetic care contract
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'independent-backend/**'
