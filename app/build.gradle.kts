@@ -66,7 +66,7 @@ android {
         }
     }
 
-    sourceSets.getByName("main").assets.srcDir(publishedPackageAssets.map { it.destinationDir })
+    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/manoPublishedPackageAssets").get().asFile)
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/feature-glyphs"))
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/clinical-rules"))
     sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("src/data/catalog-review"))
