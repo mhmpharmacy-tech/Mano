@@ -14823,11 +14823,13 @@
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/"
+        "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/",
+        "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
+        "https://payadaroo.com/product-category/%D9%85%DA%A9%D9%85%D9%84%D9%87%D8%A7%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
-      "note": null,
+      "note": "دو مرجع داروخانه بازار ایران در ۲۰۲۶-۱۲-۱۴ بسته ۲۰۰ گرمی آپتامیل FMS را گزارش می‌کنند. این وزن صرفاً گزارش بازار برای بازیابی مرجع تصویری است؛ هویت دقیق IRC، نسخه بسته، متن برچسب، فایل بازسازی و تأیید بالینی هنوز احراز نشده‌اند. نمایش تصویر جدید مجاز نشده است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -14841,7 +14843,7 @@
         "active": null,
         "form": "پودر",
         "strength": null,
-        "pack": null,
+        "pack": "200 g",
         "manufacturer": null,
         "authorizationHolder": null
       }
