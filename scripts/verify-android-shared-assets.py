@@ -79,7 +79,43 @@ def verify_standard(apk, source):
                 raise ValueError(f'Review-only asset leaked into standard APK: {name}')
             if name.startswith('assets/') and hashlib.sha256(archive.read(info)).hexdigest() in restricted_hashes:
                 raise ValueError(f'Exact-reference image leaked under a different asset name: {name}')
-    print('Standard APK excludes review-only registries and exact reference image bytes')
+
+        # Independently verify exact public projection, not just its absence of restricted bytes.
+        exclusions = json.loads((source / 'photo-exclusions.json').read_text())
+        if exclusions.get('schemaVersion') != 1:
+            raise ValueError('Invalid photo exclusions')
+        blocked = restricted_hashes | {entry['sha256'] for entry in exclusions['blocked']}
+        public = json.loads((source / 'published-product-photos.json').read_text())
+        aliases = {
+            'variant:var_iron_sideral': '/assets/images/products/sideral-gocce.webp',
+            'variant:var_iron_irofix_syrup': '/assets/images/products/irofix-syrup-150.webp',
+        }
+        if public.get('schemaVersion') != 1 or public.get('publicationScope') != 'package_visual_only':
+            raise ValueError('Invalid public registry')
+        expected = []
+        for entry in public['entries']:
+            key, path, digest = entry['productKey'], entry['path'], entry['sha256']
+            if not re.fullmatch('[a-f0-9]{64}', digest):
+                raise ValueError('Invalid public hash')
+            canonical = key.startswith(('base:', 'family:')) and re.fullmatch(
+                rf'/assets/images/published-products/{digest}[.](webp|jpg|png)', path)
+            if digest not in blocked and (canonical or aliases.get(key) == path):
+                expected.append(entry)
+        prefix = 'assets/published-package-visuals/'
+        expected_names = {prefix + 'registry.json'}
+        names = archive.namelist()
+        registry_path = prefix + 'registry.json'
+        if names.count(registry_path) != 1 or json.loads(archive.read(registry_path)) != dict(public, entries=expected):
+            raise ValueError('Incorrect public visual registry projection')
+        for entry in expected:
+            name = prefix + entry['path'].removeprefix('/assets/images/')
+            data = (source.parents[2] / ('public' + entry['path'])).read_bytes()
+            if hashlib.sha256(data).hexdigest() != entry['sha256'] or names.count(name) != 1 or archive.read(name) != data:
+                raise ValueError(f'Public visual missing or changed: {name}')
+            expected_names.add(name)
+        if {name for name in names if name.startswith(prefix) and not name.endswith('/')} != expected_names:
+            raise ValueError('Unexpected public visual assets')
+    print('Standard APK excludes review-only registries and exact reference image bytes; public projection verified')
 
 
 if __name__ == '__main__':

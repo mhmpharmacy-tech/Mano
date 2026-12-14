@@ -1,8 +1,76 @@
+import java.security.MessageDigest
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.google.services)
+}
+
+
+// Build an isolated public-only manifest. The APK privacy gate takes precedence
+// even when a byte-identical image is listed in the Web publication registry.
+val publicVisualRoot = rootProject.projectDir
+val publicVisualRegistry = rootProject.file("src/data/catalog-review/published-product-photos.json")
+val privateReferenceRegistry = rootProject.file("src/data/catalog-review/family-reference-photos.json")
+val excludedPhotoRegistry = rootProject.file("src/data/catalog-review/photo-exclusions.json")
+val archivedReviewPackshots = rootProject.file("docs/review/packshots")
+val generatedPublicVisuals = layout.buildDirectory.dir("generated/manoPublishedPackageAssets")
+val publishedPackageAssets = tasks.register("preparePublishedPackageAssets") {
+    inputs.files(publicVisualRegistry, privateReferenceRegistry, excludedPhotoRegistry)
+    inputs.dir(archivedReviewPackshots)
+    inputs.dir(rootProject.file("public/assets/images/published-products"))
+    inputs.files(listOf("sideral-gocce.webp", "irofix-syrup-150.webp").map {
+        publicVisualRoot.resolve("public/assets/images/products/$it")
+    })
+    outputs.dir(generatedPublicVisuals)
+    doLast {
+        fun sha(file: java.io.File): String = MessageDigest.getInstance("SHA-256")
+            .digest(file.readBytes()).joinToString("") { "%02x".format(it.toInt() and 255) }
+        fun read(file: java.io.File) = groovy.json.JsonSlurper().parse(file) as Map<*, *>
+        fun rows(registry: Map<*, *>, field: String) = (registry[field] as List<*>).map { it as Map<*, *> }
+        val review = read(privateReferenceRegistry)
+        require(review["status"] == "exact_product_reference_review_only")
+        val blocked = rows(review, "entries").map { it["sha256"] as String }.toMutableSet()
+        archivedReviewPackshots.listFiles().orEmpty().filter { it.isDirectory }.forEach { dir ->
+            dir.listFiles().orEmpty().filter { it.isFile }.forEach { blocked.add(sha(it)) }
+        }
+        require(blocked.isNotEmpty())
+        val exclusions = read(excludedPhotoRegistry)
+        require(exclusions["schemaVersion"] == 1)
+        blocked.addAll(rows(exclusions, "blocked").map { it["sha256"] as String })
+        val registry = read(publicVisualRegistry)
+        require(registry["schemaVersion"] == 1 && registry["publicationScope"] == "package_visual_only")
+        val aliases = mapOf(
+            "variant:var_iron_sideral" to "/assets/images/products/sideral-gocce.webp",
+            "variant:var_iron_irofix_syrup" to "/assets/images/products/irofix-syrup-150.webp"
+        )
+        val out = generatedPublicVisuals.get().asFile
+        check(!out.exists() || out.deleteRecursively())
+        val dest = out.resolve("published-package-visuals")
+        check(dest.mkdirs())
+        val selected = rows(registry, "entries").filter { row ->
+            val key = row["productKey"] as String
+            val path = row["path"] as String
+            val hash = row["sha256"] as String
+            require(Regex("[a-f0-9]{64}").matches(hash))
+            val canonical = (key.startsWith("base:") || key.startsWith("family:")) &&
+                Regex("/assets/images/published-products/$hash[.](webp|jpg|png)").matches(path)
+            val alias = aliases[key] == path
+            if ((!canonical && !alias) || hash in blocked) false
+            else {
+                val source = publicVisualRoot.resolve("public" + path)
+                require(source.isFile && sha(source) == hash) { "Public image checksum mismatch: $path" }
+                source.copyTo(dest.resolve(path.removePrefix("/assets/images/")).also { it.parentFile.mkdirs() }, overwrite = false)
+                true
+            }
+        }
+        require(selected.map { it["productKey"] }.distinct().size == selected.size)
+        dest.resolve("registry.json").writeText(groovy.json.JsonOutput.toJson(registry + ("entries" to selected)))
+    }
+}
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
+    dependsOn(publishedPackageAssets)
 }
 
 android {
@@ -44,6 +112,7 @@ android {
         }
     }
 
+    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/manoPublishedPackageAssets").get().asFile)
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/feature-glyphs"))
     sourceSets.getByName("main").assets.srcDir(rootProject.file("src/data/clinical-rules"))
     sourceSets.getByName("internalReview").assets.srcDir(rootProject.file("src/data/catalog-review"))
