@@ -49,6 +49,24 @@ for (const e of v127.entries) {
   assert.equal(e.clinicalApprovalGranted, false);
   assert(e.limitation && e.sourceReferenceHashes.length);
 }
+const v128 = read('src/data/catalog-review/v128-owner-approved-reconstructions.json');
+const v128Expected = new Map([['family:cloviraz-razan-120','3f72e2b27f4d1baef154e4a25d8b950e68870886a8a4823e63975bab7ba363a5']]);
+assert.equal(v128.schemaVersion, 1);
+assert.equal(v128.sourceArchiveSha256, '6884d158a4a8ae40406bc52118991bf90dd3336eefc083689c1b82c8f167aca0');
+assert.equal(v128.publicationAuthorizedOn, '2026-12-14');
+assert.equal(v128.publicationAuthorizedBy, 'owner');
+assert.equal(v128.thirdPartyPhotographImported, false);
+assert.equal(v128.clinicalApprovalGranted, false);
+assert.equal(v128.entries.length, v128Expected.size);
+for (const e of v128.entries) {
+  assert.equal(v128Expected.get(e.productKey), e.sha256);
+  assert.equal(e.file, e.sha256 + '.png');
+  assert.equal(e.visualKind, 'reference_reconstruction');
+  assert.equal(e.ownerVisualApproved, true);
+  assert.equal(e.labelTextVerified, false);
+  assert.equal(e.clinicalApprovalGranted, false);
+  assert(e.limitation && e.sourceReferenceHashes.length);
+}
 const catalog = read('src/data/clinical-rules/unified-product-review.json');
 const decisions = read('src/data/catalog-review/iran-visual-decisions.json');
 const central = read('src/data/catalog-review/central-asset-registry.json');
@@ -64,7 +82,7 @@ for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   assert(!conflictKeys.has(p.productKey), 'Unresolved identity conflict');
   assert(!exclusions.blocked.some(e => e.sha256 === p.sha256));
@@ -96,6 +114,16 @@ for (const p of registry.entries) {
     assert.equal(p.sourcePage, null);
     assert.equal(p.labelTextVerified, false);
     assert.equal(p.name, c.name); assert.equal(p.category, c.group);
+  } else if (p.sourceManifest === 'v128-owner-approved-reconstructions.json') {
+    const e = v128.entries.find(e => e.productKey === p.productKey);
+    const c = catalog.items.find(c => c.key === p.productKey);
+    assert(e && c && c.sourceStatus !== 'conflict');
+    assert.equal(p.sha256, e.sha256);
+    assert.equal(p.path, '/assets/images/published-products/' + e.file);
+    assert.equal(p.visualKind, 'reference_reconstruction');
+    assert.equal(p.sourcePage, null);
+    assert.equal(p.labelTextVerified, false);
+    assert.equal(p.name, c.name); assert.equal(p.category, c.group);
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
@@ -118,6 +146,7 @@ for (const p of registry.entries) {
 }
 for (const [k,h] of v112Expected) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='v112-owner-approved-reconstructions.json'), 'Missing authorized V112 asset');
 for (const [k,h] of v127Expected) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='v127-owner-approved-reconstructions.json'), 'Missing authorized V127 asset');
+for (const [k,h] of v128Expected) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='v128-owner-approved-reconstructions.json'), 'Missing authorized V128 asset');
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');

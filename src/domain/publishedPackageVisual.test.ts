@@ -109,3 +109,16 @@ test('Irofix 150 mL Iranian market visual uses only the exact existing authorize
   assert.equal(publishedPackageVisualFor('family', 'dayonix-irofix-drops-30'), undefined);
   assert.equal(publishedPackageVisualFor('family', 'dayonix-irofix-forte-drops-30'), undefined);
 });
+
+
+test('V128 Clovyraz historical reconstruction is exact-key and not label evidence', () => {
+  const visual = publishedPackageVisualFor('family', 'cloviraz-razan-120');
+  assert.ok(visual);
+  assert.equal(visual.sha256, '3f72e2b27f4d1baef154e4a25d8b950e68870886a8a4823e63975bab7ba363a5');
+  assert.equal(visual.visualKind, 'reference_reconstruction');
+  assert.equal(visual.labelTextVerified, false);
+  assert.equal(visual.clinicalApprovalGranted, false);
+  assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
+  assert.equal(publishedPackageVisualFor('base', 'cloviraz-razan-120'), undefined);
+  assert.equal(publishedPackageVisualFor('family', 'zoviramin-amin-120'), undefined);
+});

@@ -3494,6 +3494,19 @@
       "publicationAuthorizedOn": "2026-12-14",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
+    },
+    {
+      "productKey": "family:cloviraz-razan-120",
+      "name": "کلوویراز — آسیکلوویر سوسپانسیون خوراکی 200 mg/5 mL، 120 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/3f72e2b27f4d1baef154e4a25d8b950e68870886a8a4823e63975bab7ba363a5.png",
+      "sha256": "3f72e2b27f4d1baef154e4a25d8b950e68870886a8a4823e63975bab7ba363a5",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "v128-owner-approved-reconstructions.json",
+      "publicationAuthorizedOn": "2026-12-14",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
     }
   ]
 }
