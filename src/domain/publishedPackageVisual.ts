@@ -68,7 +68,12 @@ export function publishedPackageVisualFor(origin: 'base' | 'family', productId: 
     ? { productKey: 'variant:var_iron_sideral', sha256: 'f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324', path: '/assets/images/products/sideral-gocce.webp' }
     : key === 'family:vivakids-multivitamin-drops-30'
       ? { productKey: 'variant:var_multi_vivakids_drops', sha256: '5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070', path: '/assets/images/products/vivakids-multivitamin-drops-30.webp' }
-      : undefined;
+      : key === 'family:dayonix-irofix-syrup-150'
+        // Saba Pharmacy lists this exact Phoenix front pack as Dayonix Irofix syrup 150 mL:
+        // https://sabads.com/product/dayonix-pharma-irofix-syrup-150ml/
+        // Visual recognition only; no claim that current or historical formulas are equivalent.
+        ? { productKey: 'variant:var_iron_irofix_syrup', sha256: 'b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19', path: '/assets/images/products/irofix-syrup-150.webp' }
+        : undefined;
   if (pin) {
     if (publishedPhotos.entries.some(entry => entry.productKey === key)) return undefined;
     const matches = publishedPhotos.entries.filter(entry => entry.productKey === pin.productKey);
