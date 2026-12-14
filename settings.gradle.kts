@@ -26,6 +26,15 @@ pluginManagement {
                 includeVersion("org.jetbrains.kotlin", "compose-compiler-gradle-plugin", "2.2.10")
             }
         }
+        // Alternative Google-hosted Central endpoint already used below for
+        // Robolectric. Restrict this fallback to the identical pinned module.
+        maven {
+            name = "PinnedComposeStorageCentralMirror"
+            url = uri("https://storage-download.googleapis.com/maven-central/maven2/")
+            content {
+                includeVersion("org.jetbrains.kotlin", "compose-compiler-gradle-plugin", "2.2.10")
+            }
+        }
         gradlePluginPortal()
     }
 }

@@ -61,3 +61,21 @@ test('Calcicare 200 mL duplicate card uses the exact existing published package 
   assert.equal(publishedPackageVisualFor('family', 'kharazmi-calcicare'), undefined);
   assert.equal(publishedPackageVisualFor('base', 'kharazmi-calcicare-200'), undefined);
 });
+
+test('V122 exact previously published supplement photos are linked without duplicating image bytes', () => {
+  for (const [origin, id, sourceKey, sha256, path] of [
+    ['base', 'pharmanutra-sideral-gocce', 'variant:var_iron_sideral', 'f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324', '/assets/images/products/sideral-gocce.webp'],
+    ['family', 'vivakids-multivitamin-drops-30', 'variant:var_multi_vivakids_drops', '5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070', '/assets/images/products/vivakids-multivitamin-drops-30.webp'],
+  ] as const) {
+    const visual = publishedPackageVisualFor(origin, id);
+    assert.ok(visual);
+    assert.equal(visual.productKey, sourceKey);
+    assert.equal(visual.sha256, sha256);
+    assert.equal(visual.path, path);
+    assert.equal(visual.clinicalApprovalGranted, false);
+    assert.equal(visual.visualKind, 'photographic_reference');
+    assert.equal(lookup(origin, id), undefined);
+    assert.equal(publishedPackageVisualFor(origin === 'base' ? 'family' : 'base', id), undefined);
+  }
+  assert.equal(publishedPackageVisualFor('family', 'fefol-kids-immunity-120'), undefined);
+});
