@@ -77,7 +77,13 @@ export function publishedPackageVisualFor(origin: 'base' | 'family', productId: 
     if (visual.sha256 !== pin.sha256 || visual.path !== pin.path ||
         visual.visualKind !== 'photographic_reference' || visual.clinicalApprovalGranted !== false ||
         visual.publicationAuthorizedOn !== '2026-12-13' || !visual.name.trim()) return undefined;
-    return { ...visual, visualKind: 'photographic_reference', clinicalApprovalGranted: false };
+    if (visual.labelTextVerified !== undefined && visual.labelTextVerified !== false) return undefined;
+    return {
+      productKey: visual.productKey, name: visual.name, path: visual.path, sha256: visual.sha256,
+      visualKind: 'photographic_reference', publicationAuthorizedOn: visual.publicationAuthorizedOn,
+      clinicalApprovalGranted: false,
+      ...(visual.labelTextVerified === false ? { labelTextVerified: false as const } : {}),
+    };
   }
   if (origin !== 'base' || productId !== 'kharazmi-calcicare') return undefined;
   if (publishedPhotos.entries.some(entry => entry.productKey === 'base:kharazmi-calcicare')) return undefined;
