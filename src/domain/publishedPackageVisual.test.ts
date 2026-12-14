@@ -47,7 +47,7 @@ test('reconstruction retains its visual provenance on product cards', () => {
     const [origin, id] = entry.productKey.split(':');
     const visual = lookup(origin, id);
     assert.ok(visual);
-    assert.equal(publishedPackageVisualCaption(visual), 'بازسازی تصویری بسته');
+    assert.equal(publishedPackageVisualCaption(visual), entry.labelTextVerified === false ? 'بازسازی تصویری بسته · متن برچسب معتبر نیست' : 'بازسازی تصویری بسته');
   }
 });
 
@@ -78,4 +78,19 @@ test('V122 exact previously published supplement photos are linked without dupli
     assert.equal(publishedPackageVisualFor(origin === 'base' ? 'family' : 'base', id), undefined);
   }
   assert.equal(publishedPackageVisualFor('family', 'fefol-kids-immunity-120'), undefined);
+});
+
+
+test('V127 approved package reconstructions are exact-key illustrations, never verified labels', () => {
+  for (const [origin, id, hash] of [["base","aptamil-1","1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e"],["family","aptamil-ha1-400","7b7d9a1eb4e007bcdb8506279ae83159987aed29c10b44bd916bb46ce8930a4b"]] as const) {
+    const visual = publishedPackageVisualFor(origin, id);
+    assert.ok(visual);
+    assert.equal(visual.sha256, hash);
+    assert.equal(visual.path, '/assets/images/published-products/' + hash + '.png');
+    assert.equal(visual.labelTextVerified, false);
+    assert.equal(visual.clinicalApprovalGranted, false);
+    assert.equal(visual.visualKind, 'reference_reconstruction');
+    assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
+    assert.equal(publishedPackageVisualFor(origin === 'base' ? 'family' : 'base', id), undefined);
+  }
 });
