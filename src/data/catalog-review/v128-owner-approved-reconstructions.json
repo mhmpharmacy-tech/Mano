@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "sourceArchiveSha256": "6884d158a4a8ae40406bc52118991bf90dd3336eefc083689c1b82c8f167aca0",
+  "publicationAuthorizedOn": "2026-12-14",
+  "publicationAuthorizedBy": "owner",
+  "thirdPartyPhotographImported": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "family:cloviraz-razan-120",
+      "sha256": "3f72e2b27f4d1baef154e4a25d8b950e68870886a8a4823e63975bab7ba363a5",
+      "file": "3f72e2b27f4d1baef154e4a25d8b950e68870886a8a4823e63975bab7ba363a5.png",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "sourceReferenceHashes": [
+        "97a221ac5b745f1e222949a670e888c59cfab46079d58e8d610ee1f6d2e6450d"
+      ],
+      "sourcePage": "https://pillix.ir/medicine/med-qot1",
+      "historicalArchive": "MANO_V21_owner_selected_five.zip",
+      "limitation": "Historical owner-approved MANO reconstruction, not a verified label. Current IRC gallery bytes were inaccessible; written product identity was cross-checked with the Iranian database mirror. No third-party photograph copied; no claim of independent third-party rights, current label, clinical approval or therapeutic equivalence."
+    }
+  ]
+}
