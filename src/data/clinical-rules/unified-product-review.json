@@ -14823,9 +14823,7 @@
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/",
-        "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
-        "https://payadaroo.com/brand/nutricia/"
+        "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
@@ -14843,7 +14841,7 @@
         "active": null,
         "form": "پودر",
         "strength": null,
-        "pack": "200 گرم (گزارش بازار ایران؛ برچسب بسته هنوز تطبیق نشده)",
+        "pack": null,
         "manufacturer": null,
         "authorizationHolder": null
       }

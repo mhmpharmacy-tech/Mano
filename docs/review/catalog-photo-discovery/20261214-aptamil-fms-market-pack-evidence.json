@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:aptamil-fms",
+  "checkedOn": "2026-12-14",
+  "scope": "reported_market_pack_only",
+  "reportedPack": "200 g",
+  "sources": [
+    {
+      "url": "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
+      "finding": "Iranian pharmacy listing names Aptamil FMS 200 g powder"
+    },
+    {
+      "url": "https://payadaroo.com/brand/nutricia/",
+      "finding": "Iranian pharmacy brand listing names Aptamil FMS 200 g"
+    }
+  ],
+  "canonicalSource": "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/",
+  "historicalReconstructionSha256": "6cc7411df52d1ddd5013cdba30db84796ccdd8eb464e39fe4b3b88d0fc9f9ae6",
+  "limitation": "Market listings do not identify the historical image bytes or verify the exact physical Iranian package. Preserve the canonical unresolved pack until source identity can be reconciled. Do not change source-derived unified rows independently.",
+  "labelVerified": false,
+  "clinicalApproved": false,
+  "photoApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false
+}
