@@ -30,6 +30,25 @@ for (const e of v112.entries) {
   assert.equal(r.recallHold, false);
   assert.equal(r.ownerRejectedSourceHold, false);
 }
+const v127 = read('src/data/catalog-review/v127-owner-approved-reconstructions.json');
+const v127Expected = new Map([["base:aptamil-1","1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e"],["family:aptamil-ha1-400","7b7d9a1eb4e007bcdb8506279ae83159987aed29c10b44bd916bb46ce8930a4b"]]);
+assert.equal(v127.schemaVersion, 1);
+assert.equal(v127.sourceArchiveSha256, '6884d158a4a8ae40406bc52118991bf90dd3336eefc083689c1b82c8f167aca0');
+assert.equal(v127.publicationAuthorizedOn, '2026-12-14');
+assert.equal(v127.publicationAuthorizedBy, 'owner');
+assert.equal(v127.thirdPartyPhotographImported, false);
+assert.equal(v127.clinicalApprovalGranted, false);
+assert.equal(v127.entries.length, v127Expected.size);
+assert.equal(new Set(v127.entries.map(e => e.productKey)).size, v127Expected.size);
+for (const e of v127.entries) {
+  assert.equal(v127Expected.get(e.productKey), e.sha256);
+  assert.equal(e.file, e.sha256 + '.png');
+  assert.equal(e.visualKind, 'reference_reconstruction');
+  assert.equal(e.ownerVisualApproved, true);
+  assert.equal(e.labelTextVerified, false);
+  assert.equal(e.clinicalApprovalGranted, false);
+  assert(e.limitation && e.sourceReferenceHashes.length);
+}
 const catalog = read('src/data/clinical-rules/unified-product-review.json');
 const decisions = read('src/data/catalog-review/iran-visual-decisions.json');
 const central = read('src/data/catalog-review/central-asset-registry.json');
@@ -45,7 +64,7 @@ for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, p.sourceManifest === 'v112-owner-approved-reconstructions.json' ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   assert(!conflictKeys.has(p.productKey), 'Unresolved identity conflict');
   assert(!exclusions.blocked.some(e => e.sha256 === p.sha256));
@@ -66,6 +85,16 @@ for (const p of registry.entries) {
     assert.equal(p.path, '/assets/images/published-products/' + e.file);
     assert.equal(p.visualKind, 'reference_reconstruction');
     assert.equal(p.sourcePage, null);
+    assert.equal(p.name, c.name); assert.equal(p.category, c.group);
+  } else if (p.sourceManifest === 'v127-owner-approved-reconstructions.json') {
+    const e = v127.entries.find(e => e.productKey === p.productKey);
+    const c = catalog.items.find(c => c.key === p.productKey);
+    assert(e && c && c.sourceStatus !== 'conflict');
+    assert.equal(p.sha256, e.sha256);
+    assert.equal(p.path, '/assets/images/published-products/' + e.file);
+    assert.equal(p.visualKind, 'reference_reconstruction');
+    assert.equal(p.sourcePage, null);
+    assert.equal(p.labelTextVerified, false);
     assert.equal(p.name, c.name); assert.equal(p.category, c.group);
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
@@ -88,6 +117,7 @@ for (const p of registry.entries) {
   }
 }
 for (const [k,h] of v112Expected) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='v112-owner-approved-reconstructions.json'), 'Missing authorized V112 asset');
+for (const [k,h] of v127Expected) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='v127-owner-approved-reconstructions.json'), 'Missing authorized V127 asset');
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');

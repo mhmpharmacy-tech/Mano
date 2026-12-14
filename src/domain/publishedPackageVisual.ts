@@ -8,6 +8,7 @@ export type PublishedPackageVisual = {
   visualKind: 'manufacturer_visual' | 'reference_reconstruction' | 'package_reference' | 'photographic_reference';
   publicationAuthorizedOn: string;
   clinicalApprovalGranted: false;
+  labelTextVerified?: false;
 };
 
 const captions: Record<PublishedPackageVisual['visualKind'], string> = {
@@ -45,7 +46,9 @@ export function createPublishedPackageVisualLookup(registry: unknown) {
 }
 
 export function publishedPackageVisualCaption(visual: PublishedPackageVisual): string {
-  return captions[visual.visualKind];
+  return visual.visualKind === 'reference_reconstruction' && visual.labelTextVerified === false
+    ? 'بازسازی تصویری بسته · متن برچسب معتبر نیست'
+    : captions[visual.visualKind];
 }
 
 

@@ -3468,6 +3468,32 @@
       "sourceManifest": "v112-owner-approved-reconstructions.json",
       "publicationAuthorizedOn": "2026-12-14",
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:aptamil-1",
+      "name": "شیر خشک آپتامیل ۱ نوتریشیا (۴۰۰ گرم)",
+      "category": "formula",
+      "path": "/assets/images/published-products/1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e.png",
+      "sha256": "1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "v127-owner-approved-reconstructions.json",
+      "publicationAuthorizedOn": "2026-12-14",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:aptamil-ha1-400",
+      "name": "آپتامیل HA ۱ — ۴۰۰ گرم",
+      "category": "special_formula",
+      "path": "/assets/images/published-products/7b7d9a1eb4e007bcdb8506279ae83159987aed29c10b44bd916bb46ce8930a4b.png",
+      "sha256": "7b7d9a1eb4e007bcdb8506279ae83159987aed29c10b44bd916bb46ce8930a4b",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "v127-owner-approved-reconstructions.json",
+      "publicationAuthorizedOn": "2026-12-14",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
     }
   ]
 }
