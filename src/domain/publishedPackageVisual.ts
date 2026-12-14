@@ -49,4 +49,18 @@ export function publishedPackageVisualCaption(visual: PublishedPackageVisual): s
 }
 
 
-export const publishedPackageVisualFor = createPublishedPackageVisualLookup(publishedPhotos);
+const exactPublishedPackageVisualFor = createPublishedPackageVisualLookup(publishedPhotos);
+
+// The catalog lists these two 200 mL Kharazmi Calcicare records as reciprocal
+// duplicate candidates. V122 confirms the identical package-reference bytes.
+// This is a visual-only alias, not an IRC match, dose or formulation equivalence.
+// Never generalize this rule to other products or different hashes.
+export function publishedPackageVisualFor(origin: 'base' | 'family', productId: string): PublishedPackageVisual | undefined {
+  const exact = exactPublishedPackageVisualFor(origin, productId);
+  if (exact || origin !== 'base' || productId !== 'kharazmi-calcicare') return exact;
+  if (publishedPhotos.entries.some(entry => entry.productKey === 'base:kharazmi-calcicare')) return undefined;
+  const reference = exactPublishedPackageVisualFor('family', 'kharazmi-calcicare-200');
+  if (reference?.sha256 !== '60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d' ||
+      reference.visualKind !== 'package_reference') return undefined;
+  return reference;
+}
