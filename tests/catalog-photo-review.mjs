@@ -133,6 +133,27 @@ try {
       assert.equal(await search.inputValue(), '');
       assert.equal(await items.count(), 20);
       await page.goto(fixtureOrigin + '/tests/fixtures/photo-review.html');
+      const textGuideDesk = page.getByTestId('unified-product-review');
+      await textGuideDesk.locator('summary').click();
+      const otherGuide = textGuideDesk.getByTestId('nonmedicine-text-guide-toggle');
+      await otherGuide.click();
+      assert.equal(await otherGuide.getAttribute('aria-pressed'), 'true');
+      assert.match(await textGuideDesk.getByTestId('text-guide-scope-note').textContent(), /۴۹ رکورد/);
+      assert.match(await textGuideDesk.getByRole('status').last().textContent(), /۴۹ نتیجه/);
+      assert.equal(await textGuideDesk.getByRole('button', { name: 'نمای فشرده همه دسته‌ها', exact: true }).isDisabled(), true);
+      const guideSearch = textGuideDesk.getByPlaceholder('نام، ترکیب، غلظت، شرکت');
+      await guideSearch.fill('biogaia-drops');
+      assert.equal(await textGuideDesk.locator('article').count(), 1);
+      await textGuideDesk.locator('article button').first().click();
+      await textGuideDesk.getByTestId('unified-detail-base:biogaia-drops').waitFor();
+      await textGuideDesk.getByRole('button', { name: 'راهنمای نوشتاری داروها و سرفه', exact: true }).click();
+      assert.equal(await guideSearch.inputValue(), '', 'Changing guide resets the previous search');
+      assert.equal(await textGuideDesk.getByTestId('unified-detail-base:biogaia-drops').count(), 0);
+      assert.match(await textGuideDesk.getByTestId('text-guide-scope-note').textContent(), /۶۳ گروه/);
+      await textGuideDesk.getByRole('button', { name: 'بازگشت به بانک کامل', exact: true }).click();
+      assert.equal(await otherGuide.getAttribute('aria-pressed'), 'false');
+      assert.equal(await textGuideDesk.getByTestId('medicine-formulation-review').count(), 1);
+      await textGuideDesk.locator('summary').click();
       const familyRegistry = JSON.parse(await readFile('src/data/catalog-review/family-photo-candidates.json','utf8'));
       const byRepresentative = new Map();
       for (const [id, rep] of Object.entries(familyRegistry.representatives ?? {})) {
