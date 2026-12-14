@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "scope": "exact owner-approved MANO reconstructions, package visual only",
+  "sourceReconciliation": "docs/review/catalog-photo-discovery/20261214-v112-private-reconciliation.json",
+  "sourceCommit": "65eb0c31572fa7ede8ed418e302a0644c26f9c7f",
+  "publicationAuthorizedOn": "2026-12-14",
+  "publicationAuthorizedBy": "owner",
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "base:bebelac-lf",
+      "sha256": "a0dd9786c63dcb57bf9bacb2ab3dd84ef7b216148ae050e105906cd2a57c11ee",
+      "visualKind": "reference_reconstruction",
+      "file": "a0dd9786c63dcb57bf9bacb2ab3dd84ef7b216148ae050e105906cd2a57c11ee.png"
+    },
+    {
+      "productKey": "base:nan-ha-1",
+      "sha256": "84a5a489225bfa4dcf478b948e0036acdb370e4c75142dcace02d329e204bc4e",
+      "visualKind": "reference_reconstruction",
+      "file": "84a5a489225bfa4dcf478b948e0036acdb370e4c75142dcace02d329e204bc4e.png"
+    },
+    {
+      "productKey": "family:aptamil-ha2-400",
+      "sha256": "db0b5dda69ad2152a5d64dd37c1a037869fc1a06c8068ab5baf480f979e47874",
+      "visualKind": "reference_reconstruction",
+      "file": "db0b5dda69ad2152a5d64dd37c1a037869fc1a06c8068ab5baf480f979e47874.png"
+    },
+    {
+      "productKey": "family:bebjunior-400",
+      "sha256": "3d022dd287e7816983dc90fdf253c40099146ebbd7ae4bf1f12fad48dcb120fd",
+      "visualKind": "reference_reconstruction",
+      "file": "3d022dd287e7816983dc90fdf253c40099146ebbd7ae4bf1f12fad48dcb120fd.png"
+    },
+    {
+      "productKey": "family:biomil-lf-400",
+      "sha256": "2595ac8cb16c7ad743b08c11312f5b4a431601943fb2fe55b5b54067a4992fe9",
+      "visualKind": "reference_reconstruction",
+      "file": "2595ac8cb16c7ad743b08c11312f5b4a431601943fb2fe55b5b54067a4992fe9.png"
+    },
+    {
+      "productKey": "family:nan-expertpro-lf",
+      "sha256": "9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6",
+      "visualKind": "reference_reconstruction",
+      "file": "9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6.png"
+    },
+    {
+      "productKey": "family:sma-pro-1-400",
+      "sha256": "cf73a56b7c8ab5e0ae36e211808d0ba4a87354bc82acf9cc1d79e330be9c61be",
+      "visualKind": "reference_reconstruction",
+      "file": "cf73a56b7c8ab5e0ae36e211808d0ba4a87354bc82acf9cc1d79e330be9c61be.png"
+    }
+  ]
+}
