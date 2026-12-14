@@ -50,3 +50,17 @@ test('reconstruction retains its visual provenance on product cards', () => {
     assert.equal(publishedPackageVisualCaption(visual), 'بازسازی تصویری بسته');
   }
 });
+
+
+test('V112 publishes only the seven explicitly authorized reconstruction assets', () => {
+  const rows = registry.entries.filter((e: {sourceManifest?: string}) => e.sourceManifest === '20261214-v112-private-reconciliation.json');
+  const keys = ["base:bebelac-lf","base:nan-ha-1","family:aptamil-ha2-400","family:bebjunior-400","family:biomil-lf-400","family:nan-expertpro-lf","family:sma-pro-1-400"];
+  assert.deepEqual(rows.map((e: {productKey:string}) => e.productKey).sort(), keys.sort());
+  for (const row of rows) {
+    const [origin, id] = row.productKey.split(':');
+    assert.equal(lookup(origin, id)?.sha256, row.sha256);
+    assert.equal(row.visualKind, 'reference_reconstruction');
+    assert.equal(row.clinicalApprovalGranted, false);
+  }
+  assert.equal(lookup('family', 'aptamil-fms'), undefined);
+});
