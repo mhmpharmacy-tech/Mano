@@ -3,31 +3,6 @@ name: MANO web validation
 on:
   push:
     branches: [main]
-    paths:
-      - "index.html"
-      - "preview/**"
-      - "public/**"
-      - "package*.json"
-      - "server.ts"
-      - "server/**"
-      - "functions/**"
-      - "firestore.rules"
-      - "firestore.indexes.json"
-      - "firebase.web*.json"
-      - "scripts/*web*"
-      - "scripts/*care*"
-      - "scripts/liara-shared-review.mjs"
-      - "liara_post_build.sh"
-      - "independent-backend/care/liara-host.mjs"
-      - "scripts/iran-packshot-review.ts"
-      - "scripts/iran-visual-review.ts"
-      - "src/**"
-      - "tests/**"
-      - "tsconfig.json"
-      - "vite.config.ts"
-      - "eslint.config.js"
-      - ".env.example"
-      - ".github/workflows/**"
   pull_request:
     paths:
       - "index.html"

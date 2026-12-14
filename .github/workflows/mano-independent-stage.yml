@@ -1,5 +1,7 @@
 name: MANO independent PostgreSQL staging
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'independent-backend/**'

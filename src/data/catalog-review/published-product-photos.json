@@ -3507,6 +3507,19 @@
       "publicationAuthorizedOn": "2026-12-14",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
+    },
+    {
+      "productKey": "family:aptakid-pronutra-3plus-400",
+      "name": "آپتاکید پرونوترا بالای ۳ سال — ۴۰۰ گرم",
+      "category": "food",
+      "path": "/assets/images/published-products/248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6.webp",
+      "sha256": "248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6",
+      "visualKind": "package_reference",
+      "sourcePage": null,
+      "sourceManifest": "v130-owner-approved-package-reference.json",
+      "publicationAuthorizedOn": "2026-12-14",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
     }
   ]
 }

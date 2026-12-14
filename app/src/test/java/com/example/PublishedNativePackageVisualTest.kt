@@ -53,8 +53,14 @@ class PublishedNativePackageVisualTest {
                 assertEquals(key, lookup(origin, id)?.productKey)
             }
         }
-        for ((origin, id) in listOf("base" to "pharmanutra-sideral-gocce", "family" to "dayonix-irofix-syrup-150", "base" to "kharazmi-calcicare")) {
-            assertNotNull("Missing authorized alias $origin:$id", lookup(origin, id))
+        val includedKeys = (0 until entries.length()).map { entries.getJSONObject(it).getString("productKey") }.toSet()
+        for ((origin, id, target) in listOf(
+            Triple("base", "pharmanutra-sideral-gocce", "variant:var_iron_sideral"),
+            Triple("family", "dayonix-irofix-syrup-150", "variant:var_iron_irofix_syrup"),
+            Triple("base", "kharazmi-calcicare", "family:kharazmi-calcicare-200")
+        )) {
+            if (target in includedKeys) assertNotNull("Missing authorized alias $origin:$id", lookup(origin, id))
+            else assertNull(lookup(origin, id))
         }
         // The review-only VivaKids hash must never be shipped by the standard visual path.
         assertFalse(assets.list("published-package-visuals/products").orEmpty().contains("vivakids-multivitamin-drops-30.webp"))

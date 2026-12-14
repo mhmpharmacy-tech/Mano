@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "sourceArchive": "MANO-V128-unified-99-private-review.zip",
+  "sourceArchiveSha256": "3561e97d17c8fa0b44731b2eec1d73806f870cafa629551459d8205f89ef12e8",
+  "publicationAuthorizedOn": "2026-12-14",
+  "publicationAuthorizedBy": "owner",
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "family:aptakid-pronutra-3plus-400",
+      "sha256": "248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6",
+      "file": "248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6.webp",
+      "visualKind": "package_reference",
+      "priorPrivateStatus": "V127_approved_private_only",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "sourceReference": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%DA%A9%DB%8C%D8%AF-%D9%BE%D8%B1%D9%88%D9%86%D9%88%D8%AA%D8%B1%D8%A7-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D9%85%D9%86%D8%A7/",
+      "limitation": "Front pack in Persian marked Aptakid Pronutra 3+, vanilla; 400 g reported by market listing, not legible on front. Visual recognition only; no IRC, formula or label approval."
+    }
+  ]
+}
