@@ -94,3 +94,18 @@ test('V127 approved package reconstructions are exact-key illustrations, never v
     assert.equal(publishedPackageVisualFor(origin === 'base' ? 'family' : 'base', id), undefined);
   }
 });
+
+
+test('Irofix 150 mL Iranian market visual uses only the exact existing authorized variant', () => {
+  const visual = publishedPackageVisualFor('family', 'dayonix-irofix-syrup-150');
+  assert.ok(visual);
+  assert.equal(visual.productKey, 'variant:var_iron_irofix_syrup');
+  assert.equal(visual.sha256, 'b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19');
+  assert.equal(visual.path, '/assets/images/products/irofix-syrup-150.webp');
+  assert.equal(visual.visualKind, 'photographic_reference');
+  assert.equal(visual.clinicalApprovalGranted, false);
+  assert.equal(lookup('family', 'dayonix-irofix-syrup-150'), undefined);
+  assert.equal(publishedPackageVisualFor('base', 'dayonix-irofix-syrup-150'), undefined);
+  assert.equal(publishedPackageVisualFor('family', 'dayonix-irofix-drops-30'), undefined);
+  assert.equal(publishedPackageVisualFor('family', 'dayonix-irofix-forte-drops-30'), undefined);
+});
