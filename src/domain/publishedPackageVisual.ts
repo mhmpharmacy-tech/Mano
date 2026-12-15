@@ -9,6 +9,7 @@ export type PublishedPackageVisual = {
   publicationAuthorizedOn: string;
   clinicalApprovalGranted: false;
   labelTextVerified?: false;
+  identityConflictReferenceOnly?: true;
 };
 
 const captions: Record<PublishedPackageVisual['visualKind'], string> = {
@@ -36,6 +37,11 @@ export function createPublishedPackageVisualLookup(registry: unknown) {
           !new RegExp('^/assets/images/published-products/' + entry.sha256 + '\\.(webp|jpg|png)$').test(entry.path) ||
           !Object.hasOwn(captions, entry.visualKind) || entry.clinicalApprovalGranted !== false ||
           typeof entry.publicationAuthorizedOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(entry.publicationAuthorizedOn)) continue;
+      // A conflict reference cannot become an ordinary image or be substituted across strengths.
+      const conflictPins: Record<string,string> = {"base:osteo-quinone-syrup":"95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660","base:sanostol-omega3":"da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"};
+      const pinned = Object.hasOwn(conflictPins, entry.productKey);
+      if (pinned && (entry.sha256 !== conflictPins[entry.productKey] || entry.identityConflictReferenceOnly !== true || entry.labelTextVerified !== false || entry.visualKind !== 'photographic_reference')) continue;
+      if (!pinned && entry.identityConflictReferenceOnly === true) continue;
       index.set(entry.productKey, entry as PublishedPackageVisual);
     }
   }
@@ -46,6 +52,7 @@ export function createPublishedPackageVisualLookup(registry: unknown) {
 }
 
 export function publishedPackageVisualCaption(visual: PublishedPackageVisual): string {
+  if (visual.identityConflictReferenceOnly === true) return 'مرجع ظاهر بسته · فرمول و غلظت تأیید نشده';
   return visual.visualKind === 'reference_reconstruction' && visual.labelTextVerified === false
     ? 'بازسازی تصویری بسته · متن برچسب معتبر نیست'
     : visual.productKey === 'base:irox-sweet-sleep-shampoo' && visual.labelTextVerified === false

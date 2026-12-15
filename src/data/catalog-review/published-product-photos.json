@@ -3663,6 +3663,34 @@
       "publicationAuthorizedOn": "2026-12-15",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "category": "supplement",
+      "path": "/assets/images/published-products/95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660.webp",
+      "sha256": "95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660",
+      "visualKind": "photographic_reference",
+      "sourcePage": "https://darunet.com/product/استئوکینون/",
+      "sourceManifest": "20261215-owner-approved-two-market-reference-photos.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "identityConflictReferenceOnly": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "name": "شربت سانستول امگا ۳",
+      "category": "supplement",
+      "path": "/assets/images/published-products/da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812.jpg",
+      "sha256": "da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812",
+      "visualKind": "photographic_reference",
+      "sourcePage": "https://darunet.com/product/شربت-سانستول-امگا-3-روژین-فارمد/",
+      "sourceManifest": "20261215-owner-approved-two-market-reference-photos.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "identityConflictReferenceOnly": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }

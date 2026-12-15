@@ -191,3 +191,28 @@ test('Irox original image does not resolve the underlying source conflict or lab
   assert.ok(visual);
   assert.match(publishedPackageVisualCaption(visual), /وزن و متن برچسب تأیید نشده/);
 });
+
+
+test('Two exact market reference photos retain clinical conflicts and visible recognition-only warnings', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../data/clinical-rules/unified-product-review.json', import.meta.url), 'utf8'));
+  const conflicts = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json', import.meta.url), 'utf8'));
+  for (const [key, hash] of [["base:osteo-quinone-syrup","95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660"],["base:sanostol-omega3","da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"]] as const) {
+    const id = key.slice(5);
+    const visual = publishedPackageVisualFor('base', id);
+    assert.ok(visual);
+    assert.equal(visual.sha256, hash);
+    assert.equal(visual.identityConflictReferenceOnly, true);
+    assert.equal(visual.labelTextVerified, false);
+    assert.equal(visual.clinicalApprovalGranted, false);
+    assert.match(publishedPackageVisualCaption(visual), /فرمول و غلظت تأیید نشده/);
+    const row = catalog.items.find((p: {key: string}) => p.key === key);
+    assert.ok(row && row.labelVerified === false && row.clinicalApproved === false && row.photoApproved === false);
+    assert.ok(conflicts.identityConflicts.some((p: {key: string; status: string})=>p.key===key && p.status==='unresolved'));
+    assert.equal(publishedPackageVisualFor('family', id), undefined);
+    for (const patch of [{identityConflictReferenceOnly: false}, {labelTextVerified: true}, {sha256:'0'.repeat(64), path:'/assets/images/published-products/'+'0'.repeat(64)+'.jpg'}]) {
+      const resolve = createPublishedPackageVisualLookup({...registry,entries:[{...visual,...patch}]});
+      assert.equal(resolve('base',id), undefined);
+    }
+  }
+  for (const key of ["base:eurhovital-ferrokids","base:eurhovital-kinder-multivitamin","base:eurhovital-omega3-zinc-kids","base:intrapharm-fefol-kids","base:sanostol-plus-iron"]) assert.equal(publishedPackageVisualFor('base', key.slice(5)), undefined);
+});
