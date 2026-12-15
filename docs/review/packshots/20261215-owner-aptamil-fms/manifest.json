@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_approved_family_representatives",
+  "entries": [
+    {
+      "productKey": "family:aptamil-fms",
+      "file": "aptamil-fms-300.webp",
+      "sha256": "9b3939d64abb174616f5c07901f6d4cede18f3a59a1cc14a69f61f5072a7d7f6",
+      "gitBlob": "a4e75e10d98f02f814fadc73f6174f683685db48",
+      "width": 300,
+      "height": 282,
+      "format": "WEBP",
+      "originalSha256": "6c8b522940d773c4c1105b846f776150126065670f147dd76a7d0746c0788b86",
+      "processingMethod": "resize_webp",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}
