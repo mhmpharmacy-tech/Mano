@@ -67,7 +67,9 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.ok(familyView.card.instructions.includes('Synthetic direction A'));
     assert.ok(familyView.card.instructions.includes('Synthetic direction B'));
     assert.ok(familyView.card.instructions.includes('Synthetic follow-up B'));
+    assert.deepEqual(familyView.card.items,draft.items.map(({medicine,strength,instructions,followUp})=>({medicine,strength,instructions,followUp})));
     assert.ok(!JSON.stringify(familyView).includes(draft.combinedNote));
+    assert.ok(!JSON.stringify(familyView.card).includes('Synthetic reference v1'));
     assert.equal((await request(site,o,'workspace')).data.cases.length,0);
     assert.equal((await request(site,s,path+'recall',{reason:'Synthetic safety recall',confirmed:true})).status,200);
     assert.equal((await request(site,s,path+'multi-card',body)).status,409);
