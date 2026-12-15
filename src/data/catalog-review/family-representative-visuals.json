@@ -908,6 +908,36 @@
         "استامینوفن داروپخش ۳۲۵"
       ],
       "limitation": "تصویر مرجع شیاف ۱۲۵ میلی‌گرم است؛ ۳۲۵ میلی‌گرم فقط به‌عنوان غلظت دیگر در متن نمایش می‌یابد. انتخاب مقدار مصرف یا تشخیص غلظت از تصویر مجاز نیست."
+    },
+    {
+      "productKey": "family:simethicone-amin",
+      "name": "سایمتیکون — قطره خوراکی ۴۰ میلی‌گرم در میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/aa8eefba375113ebc19e1ab3b1ee349b20c8f148aa2f94f1b932817722737812.webp",
+      "sha256": "aa8eefba375113ebc19e1ab3b1ee349b20c8f148aa2f94f1b932817722737812",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:simethicone-amin",
+      "sourceName": "دایمتیکون فعال‌شده امین — تصویر بسته ارسالی",
+      "sourceArchive": "docs/review/packshots/20261215-owner-simethicone/amin-dimethicone-300.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "representedProductKeys": [
+        "family:dimetin-toliddaru",
+        "family:dimetimax-shahrdaru",
+        "family:dicolic-kharazmi",
+        "family:dicolic-gut-kharazmi",
+        "family:salinal-sehat"
+      ],
+      "otherBrandNames": [
+        "دایمتین",
+        "دایمتیمکس",
+        "دای کولیک",
+        "دای کولیک گات",
+        "سالینال"
+      ],
+      "limitation": "تصویر بسته دایمتیکون فعال‌شده امین صرفاً مرجع ظاهری خانواده قطره سایمتیکون است؛ برای انتخاب غلظت یا تعیین دوز استفاده نشود."
     }
   ]
 }

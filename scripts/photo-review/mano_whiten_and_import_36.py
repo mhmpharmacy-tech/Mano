@@ -62,7 +62,6 @@ TARGET_UNITS: dict[str, tuple[str, str]] = {
     "family:truvital-ar": ("تروویتال AR", "formula"),
     "family:aptamil-fms": ("آپتامیل FMS", "formula"),
     # Batch 2: Oral/Ophthalmic Drops & Suppositories (6)
-    "family:simethicone-amin": ("دایمتیکون امین — قطره خوراکی سایمتیکون", "medicine"),
     "family:clobiotic-sina-5": ("کلوبیوتیک — قطره چشمی کلرامفنیکل", "medicine"),
     # Batch 3: Topicals (11)
     "family:hydrocortisone-irandarou-cream-15": ("هیدروکورتیزون ایران دارو — کرم موضعی ۱٪", "medicine"),
