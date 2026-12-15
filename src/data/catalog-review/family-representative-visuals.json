@@ -263,6 +263,41 @@
       "ownerVisualApproved": false,
       "visualApprovalBasis": "owner_matrix_reviewed_alternate",
       "limitation": "مرجع جایگزین کم‌وضوح ۱۵۰×۱۵۰، بدون واترمارک قابل مشاهده؛ حجم دقیق و نوشته‌های بسته تأیید نشده‌اند. تأیید جداگانه همین فایل ثبت نشده است."
+    },
+    {
+      "productKey": "family:alltone-folimax-30",
+      "name": "فولیمکس آلتون — قطره اسید فولیک",
+      "category": "supplement",
+      "path": "/assets/images/family-representatives/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "sha256": "3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:alltone-folimax-30",
+      "sourceName": "Folimax 30 mL — بسته اصلی",
+      "sourceArchive": "docs/review/packshots/20261215-owner-selected-ten/01-alltone-folimax-30.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "displayScope": "general_reference",
+      "ownerGeneralGalleryAuthorized": true,
+      "limitation": "مرجع عمومی؛ روی بسته کاربرد پیش از بارداری، بارداری و شیردهی ذکر شده است. کاربرد و غلظت برای کودک تأیید نشده؛ این تصویر توصیه مصرف نیست."
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "name": "فروگلوبین لیکوئید پلاس ویتابیوتیکس",
+      "category": "supplement",
+      "path": "/assets/images/family-representatives/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "sha256": "e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "sourceName": "Feroglobin Liquid Plus — بسته مرجع بازار",
+      "sourceArchive": "docs/review/packshots/20261206-batch10/feroglobin-plus-front.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "displayScope": "general_reference",
+      "ownerGeneralGalleryAuthorized": true,
+      "visualApprovalBasis": "owner_general_gallery_reviewed_reference",
+      "limitation": "مرجع عمومی؛ مناسب بودن برای کودک تأیید نشده و مرجع سازنده بریتانیا آن را برای کودکان مناسب نمی‌داند. بدون توصیه دوز یا مصرف؛ تأیید جداگانه همین فایل ثبت نشده است."
     }
   ]
 }

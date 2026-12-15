@@ -253,15 +253,21 @@ def build(root=ROOT):
         key=v["productKey"]
         require(key in by_key and key not in representatives and key not in published,"invalid gallery target")
         reviewed_alternate=(key=="family:thymex-irandarouk" and v["sha256"]=="be70447454a1416c8740ab768af1857d504974ff0adfa987e9d43994a7a73e65" and v.get("visualApprovalBasis")=="owner_matrix_reviewed_alternate" and v["ownerVisualApproved"] is False)
-        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and (v["ownerVisualApproved"] is True or reviewed_alternate),"invalid gallery approval")
+        general_only=key in {"family:alltone-folimax-30","family:vitabiotics-feroglobin-plus-liquid-200"}
+        require((v.get("displayScope")=="general_reference")==general_only,"invalid general reference scope")
+        require(not general_only or v.get("ownerGeneralGalleryAuthorized") is True,"general gallery not authorized")
+        general_reviewed=(key=="family:vitabiotics-feroglobin-plus-liquid-200" and v["sha256"]=="e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f" and v.get("visualApprovalBasis")=="owner_general_gallery_reviewed_reference" and v["ownerVisualApproved"] is False)
+        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and (v["ownerVisualApproved"] is True or reviewed_alternate or general_reviewed),"invalid gallery approval")
         path=v["path"]
         require(path.startswith("/assets/images/") and ".." not in path.split("/"),"invalid gallery path")
         asset=root/"public"/path.lstrip("/")
         require(asset.is_file() and hashlib.sha256(asset.read_bytes()).hexdigest()==v["sha256"],"gallery bytes mismatch")
         representatives[key]=v
     for row in rows:
-        row["activeFamilyRepresentativeKeys"]=[k for k in row["activeReviewKeys"] if k in representatives]
-    publication_coverage["familyRepresentativeProducts"]=len(representatives)
+        row["activeFamilyRepresentativeKeys"]=[k for k in row["activeReviewKeys"] if k in representatives and representatives[k].get("displayScope")!="general_reference"]
+        row["activeGeneralReferenceKeys"]=[k for k in row["activeReviewKeys"] if k in representatives and representatives[k].get("displayScope")=="general_reference"]
+    publication_coverage["familyRepresentativeProducts"]=sum(v.get("displayScope")!="general_reference" for v in representatives.values())
+    publication_coverage["generalReferenceProducts"]=sum(v.get("displayScope")=="general_reference" for v in representatives.values())
     publication_coverage["familyRepresentativeActiveUnits"]=sum(bool(r["activeFamilyRepresentativeKeys"]) for r in active_rows)
     publication_coverage["combinedGalleryActiveUnits"]=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"] or r["activeFamilyRepresentativeKeys"]) for r in active_rows)
     publication_coverage["remainingAfterGalleryReferences"]=len(active_rows)-publication_coverage["combinedGalleryActiveUnits"]

@@ -12,7 +12,9 @@ export function PublicProductPhotos({ category }: { category?: string }) {
   const searchId = useId();
   const rows = photos.entries.filter(p => (!category || p.category === category) &&
     matchesPackageSearch(p.name, query));
-  const familyRows = representatives.entries.filter(p => (!category || p.category === category) && (matchesPackageSearch(p.name, query) || matchesPackageSearch(p.sourceName, query)));
+  const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && (matchesPackageSearch(p.name, query) || matchesPackageSearch(p.sourceName, query)));
+  const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
+  const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const pageCount = Math.max(1, Math.ceil(rows.length / 24));
   const currentPage = Math.min(page, pageCount - 1);
   return <section className="mano-sheet-section space-y-3" dir="rtl" aria-label="تصاویر محصولات" data-testid="published-product-photos">
@@ -21,7 +23,7 @@ export function PublicProductPhotos({ category }: { category?: string }) {
     <label htmlFor={searchId} className="block text-sm">جست‌وجوی تصویر محصول</label>
     <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); }} placeholder="نام، برند یا حجم بسته" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
     <p role="status" className="text-xs">{rows.length.toLocaleString('fa-IR')} تصویر</p>
-    {rows.length === 0 && familyRows.length === 0 && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
+    {rows.length === 0 && familyRows.length === 0 && generalRows.length === 0 && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
     <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
       {rows.slice(currentPage * 24, (currentPage + 1) * 24).map(p => <PublicPackagePhoto key={p.productKey} photo={p} />)}
     </div>
@@ -31,6 +33,11 @@ export function PublicProductPhotos({ category }: { category?: string }) {
       <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
         {familyRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo}/>)}
       </div>
+    </section>}
+    {generalRows.length > 0 && <section className="space-y-2 border-t border-[var(--mano-border)] pt-3" aria-label="مراجع تصویری عمومی" data-testid="general-reference-gallery">
+      <h3 className="font-bold text-sm">مراجع تصویری عمومی خانواده</h3>
+      <p className="text-xs leading-6">این بخش صرفاً برای شناخت بسته‌بندی است و توصیه مصرف کودک یا تأیید بالینی نیست.</p>
+      <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">{generalRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo}/>)}</div>
     </section>}
     {rows.length > 24 && <nav aria-label="صفحه‌های تصاویر محصولات" className="flex flex-wrap items-center gap-3 text-sm">
       <button type="button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)} className="mano-btn-outline min-h-[44px] disabled:opacity-40">قبلی</button>
@@ -56,7 +63,7 @@ function FamilyRepresentativePhoto({photo}: {photo: FamilyRepresentative}) {
   return <figure className="m-0 min-w-0 rounded-xl border border-[var(--mano-border)] p-3" data-representative-key={photo.productKey}>
     <figcaption className="space-y-1 text-sm leading-6">
       <p className="font-bold break-words">{photo.name}</p>
-      <p className="text-xs">تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست.</p>
+      <p className="text-xs">{photo.displayScope === "general_reference" ? "مرجع تصویری عمومی؛ توصیه مصرف کودک نیست." : "تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست."}</p>
       <p className="text-xs">{photo.limitation}</p>
     </figcaption>
     {failed ? <p className="text-xs">تصویر در دسترس نیست</p> : <div className="mt-2 rounded-lg bg-white p-2"><img src={photo.path} alt={'نمای بسته مرجع: '+photo.sourceName} loading="lazy" decoding="async" onError={()=>setFailed(true)} className="h-36 w-full object-contain sm:h-44"/></div>}
