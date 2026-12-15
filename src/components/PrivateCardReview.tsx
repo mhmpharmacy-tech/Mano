@@ -22,7 +22,7 @@ export function PrivateCardReview() {
       </select>
     </label>
     {mode==='liquid' && <div className="space-y-2">
-      <p className="text-sm">اعداد باید دقیقاً با برچسب و متن دستور هماهنگ باشند. سامانه فقط برابری نسبت mg و mL را می‌سنجد.</p>
+      <p className="text-sm">مقدار هر نوبت از همین ورودی‌ها در متن کارت و برچسب نمایش داده می‌شود. سامانه فقط سازگاری عددی mg و mL را می‌سنجد.</p>
       {liquid.map(([name,label])=><label key={name} className="block text-sm">{label}
         <input required name={'review_'+name} type="text" inputMode="decimal" maxLength={10} dir="ltr" className="block w-full rounded-lg border bg-transparent p-2"/>
       </label>)}
