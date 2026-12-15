@@ -9,13 +9,6 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
-        // Resolve Kotlin plugin markers and implementation through the official portal.
-        gradlePluginPortal {
-            content {
-                includeGroupByRegex("org\\.jetbrains\\.kotlin.*")
-            }
-        }
-        mavenCentral()
         // Exact-version fallback for the marker AND implementation; no other
         // coordinates are allowed through these existing HTTPS mirrors.
         listOf(
@@ -31,6 +24,7 @@ pluginManagement {
                 }
             }
         }
+        mavenCentral()
         gradlePluginPortal()
     }
 }
