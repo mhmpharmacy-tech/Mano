@@ -371,6 +371,25 @@ try{
     return {role:actor.role,session:session.status,workspace:response.status,cases:data.cases.length,children:data.children.length,denied:denied.status,cache:response.headers.get('cache-control')};
   },activeCaseId);
   assert.deepEqual(staffIsolation,{role:'pharmacist',session:200,workspace:200,cases:0,children:0,denied:404,cache:'no-store'});
+
+  // A draft preview is confined to the assigned pharmacist and never issues a card.
+  const previewReview={mode:'other',source:'Synthetic reference v1',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null};
+  const previewItem={medicine:'Synthetic medication A',strength:'10 mg',instructions:'Synthetic instruction',followUp:'Synthetic follow-up',attested:true,review:previewReview};
+  const previewDraft={items:[previewItem,{...previewItem,medicine:'Synthetic medication B'}],combinedReviewed:true,combinedNote:'Synthetic overlap review'};
+  async function draftPreview(page,body){
+    return page.evaluate(async ({caseId,body})=>{
+      const headers={'x-mano-care':'1'};
+      const actor=await fetch('/api/care/session',{headers}).then(r=>r.json());
+      const result=await fetch('/api/care/cases/'+caseId+'/multi-medicine-draft',{method:'POST',
+        headers:{...headers,'x-mano-context':actor.context,'content-type':'application/json'},body:JSON.stringify(body)});
+      return {status:result.status,data:await result.json()};
+    },{caseId:activeCaseId,body});
+  }
+  assert.equal((await draftPreview(f,previewDraft)).status,403);
+  assert.equal((await draftPreview(otherStaffPage,previewDraft)).status,409);
+  assert.deepEqual(await draftPreview(s,previewDraft),{status:200,data:{status:'recordable-draft',count:2,issuable:false}});
+  assert.equal((await draftPreview(s,{...previewDraft,combinedReviewed:false})).data.status,'incomplete');
+  assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
   const refresh=async p=>p.getByRole('button',{name:'به‌روزرسانی پرونده‌ها'}).click();
   await refresh(desk);
   const issueForm=desk.getByTestId('private-care-issue-form');
