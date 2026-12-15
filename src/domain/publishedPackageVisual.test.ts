@@ -137,3 +137,16 @@ test('2026-12-15 owner reconstructions remain exact-key recognition visuals and 
   }
   assert.equal(publishedPackageVisualFor('base','vitabiotics-osteocare'),undefined);
 });
+
+
+test('NutriBiscuit owner-approved reconstruction is an exact-key recognition visual, not a verified label', () => {
+  const visual = publishedPackageVisualFor('family','cerelac-nutribiscuit');
+  assert.ok(visual);
+  assert.equal(visual.sha256,'46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3');
+  assert.equal(visual.path,'/assets/images/published-products/46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3.webp');
+  assert.equal(visual.visualKind,'reference_reconstruction');
+  assert.equal(visual.labelTextVerified,false);
+  assert.equal(visual.clinicalApprovalGranted,false);
+  assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
+  assert.equal(publishedPackageVisualFor('base','cerelac-nutribiscuit'),undefined);
+});

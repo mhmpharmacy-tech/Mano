@@ -3559,6 +3559,19 @@
       "publicationAuthorizedOn": "2026-12-15",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:cerelac-nutribiscuit",
+      "name": "نوتری بیسکوئیت سرلاک ۸۰ گرم",
+      "category": "food",
+      "path": "/assets/images/published-products/46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3.webp",
+      "sha256": "46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-approved-nutribiscuit-reconstruction.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
