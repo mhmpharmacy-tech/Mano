@@ -410,9 +410,15 @@ for (const p of registry.entries) {
     assert.equal(p.name, c.name);
     assert.equal(p.category, c.group);
     assert(e.limitation && e.corroboration.length);
-    assert.equal(archive.entries.length, 10);
-    assert.equal(new Set(archive.entries.map(a=>a.productKey)).size, 10);
-    for (const a of archive.entries) {
+    assert.equal(archive.entries.length, 9);
+    assert.equal(archive.publishedSelections.length, 1);
+    assert.equal(archive.publishedSelections[0].productKey, p.productKey);
+    assert(archive.entries.every(a => a.runtimeImported === false && a.productionDisplayAllowed === false));
+    assert.equal(archive.publishedSelections[0].runtimeImported, true);
+    const allSelections = [...archive.entries, ...archive.publishedSelections];
+    assert.equal(allSelections.length, 10);
+    assert.equal(new Set(allSelections.map(a=>a.productKey)).size, 10);
+    for (const a of allSelections) {
       assert.equal(a.ownerVisualApproved, true);
       assert.equal(a.clinicalApproved, false);
       assert.equal(a.labelVerified, false);
@@ -422,7 +428,7 @@ for (const p of registry.entries) {
       assert.equal(original.length, a.bytes);
       assert.equal(createHash('sha256').update(original).digest('hex'), a.sha256);
     }
-    assert.equal(archive.entries.find(a=>a.productKey===p.productKey).sha256, p.sha256);
+    assert.equal(archive.publishedSelections[0].sha256, p.sha256);
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
