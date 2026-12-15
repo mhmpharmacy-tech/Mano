@@ -1,0 +1,85 @@
+import { useState, type FormEvent } from 'react';
+import { PrivateCardReview } from './PrivateCardReview.tsx';
+import { composeCareInstructions, CARE_INSTRUCTION_LIMIT, LIQUID_DIRECTION_LIMIT } from '../domain/careHandover.ts';
+
+type Item={medicine:string;strength:string;instructions:string;followUp:string;attested:boolean;review:Record<string,unknown>};
+type Draft={items:Item[];combinedReviewed:boolean;combinedNote:string};
+type Result={status:string;count?:number;index?:number;issuable?:boolean};
+const checks=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
+const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'];
+const errors:Record<string,string>={'incomplete':'بازبینی کامل نیست.','incomplete-item':'اطلاعات دارو کامل نیست.','liquid-mismatch':'مقدار و حجم داروی مایع سازگار نیستند.','duplicate-item':'دارو تکراری است.','legacy-limit':'متن کامل کارت از محدودیت نسخه فعلی بیشتر است؛ دستور ضروری را حذف نکنید.'};
+export function MultiMedicineDraft({validate}:{validate:(draft:Draft)=>Promise<Result>}){
+  const [open,setOpen]=useState(false);
+  return <section className="space-y-2 rounded-xl border p-3">
+    <button type="button" className="mano-btn-outline" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'بستن و پاک کردن پیش‌نویس':'پیش‌نویس چنددارویی (آزمایشی)'}</button>
+    {open&&<DraftEditor validate={validate}/>}
+  </section>;
+}
+function DraftEditor({validate}:{validate:(draft:Draft)=>Promise<Result>}){
+  const [items,setItems]=useState<Item[]>([]);
+  const [version,setVersion]=useState(0);
+  const [mode,setMode]=useState('');
+  const [combinedReviewed,setCombinedReviewed]=useState(false);
+  const [combinedNote,setCombinedNote]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [feedback,setFeedback]=useState('');
+  function invalidate(){setCombinedReviewed(false);setFeedback('');}
+  function add(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    if(busy||items.length>=8)return;
+    const body=Object.fromEntries(new FormData(event.currentTarget));
+    const medicine=String(body.medicine??'').trim(),strength=String(body.strength??'').trim(),followUp=String(body.followUp??'').trim();
+    const instructions=composeCareInstructions(body.reviewMode,body.instructions,body.review_enteredMg,body.review_enteredMl);
+    if(!medicine||!strength||!followUp||!instructions||body.attested!=='on'||!checks.every(k=>body[k]==='on')){
+      setFeedback('اطلاعات و تأییدهای این دارو را تکمیل کنید.');return;
+    }
+    const review={mode:body.reviewMode,source:body.reviewSource,...Object.fromEntries(checks.map(k=>[k,body[k]==='on'])),
+      liquid:body.reviewMode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
+    setItems(previous=>[...previous,{medicine,strength,instructions,followUp,attested:true,review}]);
+    setVersion(v=>v+1);setMode('');invalidate();
+  }
+  async function review(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    if(busy||items.length<2||!combinedReviewed||!combinedNote.trim())return;
+    const draft={items,combinedReviewed,combinedNote:combinedNote.trim()};
+    if(new TextEncoder().encode(JSON.stringify(draft)).byteLength>23*1024){setFeedback('حجم پیش‌نویس بیش از حد مجاز است.');return;}
+    setBusy(true);setFeedback('');
+    try{
+      const result=await validate(draft);
+      setFeedback(result.status==='recordable-draft'&&result.count===items.length&&result.issuable===false
+        ?'ساختار پیش‌نویس بررسی شد؛ این نتیجه تأیید بالینی نیست و هیچ کارتی صادر یا ذخیره نشده است.'
+        :(Number.isInteger(result.index)?'داروی '+((result.index??0)+1).toLocaleString('fa-IR')+': ':'')+(errors[result.status]??'پیش‌نویس قابل بررسی نیست.'));
+    }catch{setFeedback('بازبینی سرور انجام نشد. هیچ کارتی صادر نشده است.');}
+    finally{setBusy(false);}
+  }
+  return <div data-testid="multi-medicine-draft" className="space-y-3">
+    <p className="text-sm">فقط اطلاعات ساختگی پایلوت؛ ۲ تا ۸ دارو. پیش‌نویس موقت است و به خانواده ارسال نمی‌شود. بستن فرم آن را پاک می‌کند.</p>
+    {items.map((item,index)=><article key={index} className="rounded-xl border p-3 space-y-2">
+      <p className="font-bold">{item.medicine} · {item.strength}</p><p className="whitespace-pre-wrap">{item.instructions}</p><p>پیگیری: {item.followUp}</p>
+      <button type="button" disabled={busy} className="mano-btn-outline" onClick={()=>{setItems(previous=>previous.filter((_,i)=>i!==index));invalidate();}}>حذف دارو</button>
+    </article>)}
+    {items.length<8&&<form key={version} onSubmit={add} className="space-y-3" onChange={e=>{
+      const target=e.target;
+      const body=new FormData(e.currentTarget);setMode(String(body.get('reviewMode')??''));
+      if(!(target instanceof HTMLInputElement&&target.type==='checkbox'&&['attested',...checks].includes(target.name)))
+        for(const name of ['attested',...checks]){const field=e.currentTarget.elements.namedItem(name);if(field instanceof HTMLInputElement)field.checked=false;}
+      invalidate();
+    }}><fieldset disabled={busy} className="space-y-2">
+      <legend className="font-bold">افزودن دارو</legend>
+      <label className="block">نام دارو<input className="mano-input" required name="medicine" maxLength={120}/></label>
+      <label className="block">غلظت<input className="mano-input" required name="strength" maxLength={100}/></label>
+      <label className="block">{mode==='liquid'?'زمان‌بندی و هشدارها، بدون تکرار مقدار هر نوبت':'دستور مصرف'}<textarea className="mano-input" required name="instructions" maxLength={mode==='liquid'?LIQUID_DIRECTION_LIMIT:CARE_INSTRUCTION_LIMIT}/></label>
+      <label className="block">پیگیری<input className="mano-input" required name="followUp" maxLength={120}/></label>
+      <PrivateCardReview/>
+      <label><input type="checkbox" required name="attested"/> دستور این دارو را شخصاً بررسی کردم.</label>
+      <button className="mano-btn-outline" type="submit">افزودن به پیش‌نویس</button>
+    </fieldset></form>}
+    {items.length>=2&&<form onSubmit={review} className="space-y-2"><fieldset disabled={busy} className="space-y-2">
+      <legend className="font-bold">بازبینی مجموع داروها</legend>
+      <label className="block">بررسی تداخل‌ها و هم‌پوشانی مواد مؤثره<textarea className="mano-input" required maxLength={600} value={combinedNote} onChange={e=>{setCombinedNote(e.target.value);invalidate();}}/></label>
+      <label><input type="checkbox" required checked={combinedReviewed} onChange={e=>{setCombinedReviewed(e.target.checked);setFeedback('');}}/> مجموع درمان و محدودیت‌های کودک را بررسی کردم.</label>
+      <button className="mano-btn-outline" type="submit">{busy?'در حال بازبینی':'بازبینی ساختار (بدون صدور)'}</button>
+    </fieldset></form>}
+    {feedback&&<p role="status">{feedback}</p>}
+  </div>;
+}
