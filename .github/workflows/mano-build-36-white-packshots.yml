@@ -36,7 +36,6 @@ jobs:
               ("family:triamcinolone-irandarou-oint-15", ["https://pillix.ir/medicine/med-hsfq", "https://pillix.ir/medicine/med-3ilw"]),
               ("family:clotrimazole-tehranchemie-cream-15", ["https://pillix.ir/medicine/med-8s95", "https://pillix.ir/medicine/med-p6jp"]),
               ("family:clotrimazole-pakdaru-sol-20", ["https://pillix.ir/medicine/med-do9i"]),
-              ("family:clotrimazole-hydrocortisone-tolid-15", ["https://pillix.ir/medicine/med-keqt"]),
               ("family:clotrimazole-betamethasone-caspian-15", ["https://pillix.ir/medicine/med-iikw"]),
               ("family:ketoconazole-daroupakhsh-lotion-20", ["https://pillix.ir/medicine/med-3u5i"]),
               # Batch 4: Respiratory (5)
