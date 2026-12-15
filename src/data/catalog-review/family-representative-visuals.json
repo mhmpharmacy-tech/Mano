@@ -1077,7 +1077,32 @@
       ],
       "otherBrandNames": [
         "کلوتریمازول تهران شیمی",
-        "کانازول پارس دارو"
+        "کلوتریمازول پارس دارو"
+      ],
+      "limitation": "تصویر نماینده بسته ارسالی عماد درمان پارس؛ صرفاً برای شناسایی ظاهری، نه تأیید متن برچسب یا دوز بالینی."
+    },
+    {
+      "productKey": "family:hydrocortisone-irandarou-cream-15",
+      "name": "هیدروکورتیزون استات — کرم موضعی ۱٪، ۱۵ گرم",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/fe090b3a0a1d164b337c0c788238c1e972e9cd4d317d49ad49ba1b6189c206e6.webp",
+      "sha256": "fe090b3a0a1d164b337c0c788238c1e972e9cd4d317d49ad49ba1b6189c206e6",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:hydrocortisone-irandarou-cream-15",
+      "sourceName": "هیدروکورتیزون ۱٪ عماد — کرم موضعی ۱۵ گرم",
+      "sourceArchive": "docs/review/packshots/20261215-owner-emad-tamavir/hydrocortisone-emad-cream-15.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "representedProductKeys": [
+        "family:hydrocortisone-toliddaru-cream-15",
+        "family:dermid-pouber-cream-15"
+      ],
+      "otherBrandNames": [
+        "هیدروکورتیزون ایران دارو",
+        "هیدروکورتیزون تولید دارو",
+        "درمید"
       ],
       "limitation": "تصویر نماینده بسته ارسالی عماد درمان پارس؛ صرفاً برای شناسایی ظاهری، نه تأیید متن برچسب یا دوز بالینی."
     }
