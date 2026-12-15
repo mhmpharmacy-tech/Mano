@@ -3520,6 +3520,45 @@
       "publicationAuthorizedOn": "2026-12-14",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
+    },
+    {
+      "productKey": "base:aptamil-pepti-2",
+      "name": "شیر خشک آپتامیل پپتی ۲ نوتریشیا",
+      "category": "formula",
+      "path": "/assets/images/published-products/7017fd4d8f22d21aa0180779984bf1d2e36110d69603ea04ec2a39fa8215816c.png",
+      "sha256": "7017fd4d8f22d21aa0180779984bf1d2e36110d69603ea04ec2a39fa8215816c",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-approved-three-reconstructions.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:pre-aptamil-400",
+      "name": "پره آپتامیل — ۴۰۰ گرم",
+      "category": "special_formula",
+      "path": "/assets/images/published-products/62380a2bdaae2e17082efae9a4ef5b2aeeaeebf1499e746a518ffc7a8c4d8080.png",
+      "sha256": "62380a2bdaae2e17082efae9a4ef5b2aeeaeebf1499e746a518ffc7a8c4d8080",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-approved-three-reconstructions.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
+      "category": "supplement",
+      "path": "/assets/images/published-products/2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e.png",
+      "sha256": "2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-approved-three-reconstructions.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }

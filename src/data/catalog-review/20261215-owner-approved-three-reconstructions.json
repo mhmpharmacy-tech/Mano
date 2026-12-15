@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "Visual recognition only; independent generated reconstructions, not exact labels, clinical evidence or third-party photographs.",
+  "publicationAuthorizedOn": "2026-12-15",
+  "publicationAuthorizedBy": "owner",
+  "thirdPartyPhotographImported": false,
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "base:aptamil-pepti-2",
+      "sha256": "7017fd4d8f22d21aa0180779984bf1d2e36110d69603ea04ec2a39fa8215816c",
+      "gitBlob": "89895b6ff957d0dd74d0fa05b1a40a8a60ba8ce7",
+      "limitation": "Recognition reconstruction: front-panel layout and small text differ; omitted lower label and duplicated SYNEO mark; not an exact label.",
+      "name": "شیر خشک آپتامیل پپتی ۲ نوتریشیا",
+      "category": "formula",
+      "file": "7017fd4d8f22d21aa0180779984bf1d2e36110d69603ea04ec2a39fa8215816c.png",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:pre-aptamil-400",
+      "sha256": "62380a2bdaae2e17082efae9a4ef5b2aeeaeebf1499e746a518ffc7a8c4d8080",
+      "gitBlob": "9e05f2532911ecf3311d09abc6f47ab61c59ebec",
+      "limitation": "Recognition reconstruction: lower label details and pack weight are omitted; not an exact label.",
+      "name": "پره آپتامیل — ۴۰۰ گرم",
+      "category": "special_formula",
+      "file": "62380a2bdaae2e17082efae9a4ef5b2aeeaeebf1499e746a518ffc7a8c4d8080.png",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "sha256": "2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e",
+      "gitBlob": "9f9ac6e81941dc689991731dafa8a136630df362",
+      "limitation": "Recognition reconstruction of older 5 mL bottle package: strain and other small label text omitted; not a verified label or other package variant.",
+      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
+      "category": "supplement",
+      "file": "2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e.png",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    }
+  ],
+  "held": [
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "sha256": "461fcca9e51ce1ce3fa1d3544dedf86708664f558629f29db62c57f753c2dfcc",
+      "ownerVisualApproved": true,
+      "reason": "Existing Iranian vs UK formulation identity conflict; not registered or included in public assets."
+    }
+  ]
+}
