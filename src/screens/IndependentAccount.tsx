@@ -1,3 +1,4 @@
+import {FollowupScheduleFields,FollowupScheduleDisplay,selectedFollowupSchedule,type FollowupSchedule} from '../components/FollowupSchedule.tsx';
 import {FamilyPushDevice,type PushDeviceStatus} from '../components/FamilyPushDevice.tsx';
 import { CareReminderFields,CareReminderDisplay,selectedCareReminder,type CareReminderPlan } from '../components/CareReminderFields.tsx';
 import { CurrentCareReminders } from '../components/CurrentCareReminders.tsx';
@@ -32,7 +33,7 @@ import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
 type CardItem = { medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
-type Card = CardItem & { issuedAt: string; items?: CardItem[] };
+type Card = CardItem & { issuedAt: string; items?: CardItem[]; followupSchedule?: FollowupSchedule };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
@@ -145,6 +146,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
     <Field name="followUp" max={120} />
     <CareCardPhotoSelect />
     <CareReminderFields />
+    <FollowupScheduleFields />
     <PrivateCardReview />
     <section className="space-y-1 rounded-xl border p-3" aria-label="پیش‌نمایش دستور خانواده و برچسب">
       <h5 className="font-bold">پیش‌نمایش دستور خانواده و برچسب</h5>
@@ -179,13 +181,14 @@ function printCareLabel(card: CardItem, childAlias: string, pharmacy: string) {
   return true;
 }
 
-function FollowupRecordForm({ children, cases, onSubmit }: {
+function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
   children: Child[];
   cases: Row[];
+  initialTarget?: {childId:string;caseId:string};
   onSubmit: React.FormEventHandler<HTMLFormElement>;
 }) {
-  const [childId, setChildId] = useState(children.length === 1 ? children[0].id : '');
-  const [caseId, setCaseId] = useState('');
+  const [childId, setChildId] = useState(initialTarget?.childId ?? (children.length === 1 ? children[0].id : ''));
+  const [caseId, setCaseId] = useState(initialTarget?.caseId ?? '');
   const selectedChild = children.find((child) => child.id === childId);
   const shareableCases = selectedChild ? cases.filter((row) => row.childId === childId && !row.withdrawn) : [];
   const selectedCase = shareableCases.find((row) => row.id === caseId);
@@ -260,6 +263,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const [sessionCheck, setSessionCheck] = useState<'checking' | 'signed-out' | 'unavailable' | 'confirmed'>('checking');
   const [showLabForm, setShowLabForm] = useState(false);
   const [showFollowupForm, setShowFollowupForm] = useState(false);
+  const [followupTarget,setFollowupTarget]=useState<{childId:string;caseId:string}|undefined>(undefined);
   const active = useRef(true);
   const current = useRef('');
   const revision = useRef(0);
@@ -274,7 +278,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     setData(null);
     setSessionCheck('signed-out');
     setShowLabForm(false);
-    setShowFollowupForm(false);
+    setShowFollowupForm(false);setFollowupTarget(undefined);
   }
 
   async function api<T>(path: string, body?: object, context = current.current, signal?: AbortSignal): Promise<T> {
@@ -338,7 +342,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     if (current.current !== account.context) {
       setData(null);
       setShowLabForm(false);
-      setShowFollowupForm(false);
+      setShowFollowupForm(false);setFollowupTarget(undefined);
     }
     current.current = account.context;
     setUser(account);
@@ -505,11 +509,13 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         if(photo)body.photo=photo;
         const reminder=selectedCareReminder(body);
         if(reminder)body.reminder=reminder;
+        const schedule=selectedFollowupSchedule(body);
+        if(schedule)body.followupSchedule=schedule;
       } catch(error) {
         setNotice(error instanceof Error?error.message:'تطبیق تصویر تأیید نشد.');
         return;
       }
-      for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed','care_reminderEnabled','care_reminderStart','care_reminderEnd','care_reminderConfirmed',...Array.from({length:4},(_,i)=>'care_reminderTime'+i)]) delete body[k];
+      for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed','care_reminderEnabled','care_reminderStart','care_reminderEnd','care_reminderConfirmed','followupScheduleDays','followupScheduleConfirmed',...Array.from({length:4},(_,i)=>'care_reminderTime'+i)]) delete body[k];
     }
     if (path === 'followups') {
       body.caseId = typeof body.caseId === 'string' && body.caseId.trim() ? body.caseId.trim() : null;
@@ -529,7 +535,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       form.reset();
       attempts.current.delete(form);
       if (path === 'labs') setShowLabForm(false);
-      if (path === 'followups') setShowFollowupForm(false);
+      if (path === 'followups') {setShowFollowupForm(false);setFollowupTarget(undefined);}
       setNotice(path === 'children' ? 'پرونده کودک در حساب ثبت شد.' : path === 'child-profile-revisions' ? 'نسخه جدید مشخصات خصوصی ثبت شد.' : 'ثبت شد.');
       try { await refresh(); }
       catch {
@@ -743,6 +749,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     if(active.current)setBusy(false);
                   }
                 }}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
+            {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
+              onReport={family&&surface==='cards'?()=>{setFollowupTarget({childId:c.childId,caseId:c.id});setShowFollowupForm(true);document.querySelector('[data-testid="private-care-labs-followups"]')?.scrollIntoView({block:'start'});}:undefined}/>}
             {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
               <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
               <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/recall')}>
@@ -791,7 +799,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                       <FlaskConical className="h-4 w-4" />
                       <span>{showLabForm ? 'بستن فرم آزمایش' : 'ثبت خلاصه آزمایش'}</span>
                     </button>
-                    <button type="button" className={button} data-testid="private-followup-toggle-btn" onClick={() => setShowFollowupForm((v) => !v)}>
+                    <button type="button" className={button} data-testid="private-followup-toggle-btn" onClick={() => {setFollowupTarget(undefined);setShowFollowupForm((v) => !v);}}>
                       <ClipboardCheck className="h-4 w-4" />
                       <span>{showFollowupForm ? 'بستن فرم پیگیری' : 'ثبت پیگیری منزل'}</span>
                     </button>
@@ -833,7 +841,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             )}
 
             {family && data.children.length > 0 && showFollowupForm &&
-              <FollowupRecordForm children={data.children} cases={data.cases} onSubmit={(e) => send(e, 'followups')} />}
+              <FollowupRecordForm key={followupTarget?.caseId??'manual'} initialTarget={followupTarget} children={data.children} cases={data.cases} onSubmit={(e) => send(e, 'followups')} />}
 
             <div className={family ? 'mano-split-grid border-t border-[var(--mano-hairline)]' : 'border-t border-[var(--mano-hairline)]'}>
               {family && <div className="space-y-2 py-3 lg:pe-4">
