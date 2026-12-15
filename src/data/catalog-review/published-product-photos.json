@@ -3598,6 +3598,32 @@
       "publicationAuthorizedOn": "2026-12-15",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:aptamil-pepti-1",
+      "name": "شیر خشک آپتامیل پپتی ۱ نوتریشیا (۴۰۰ گرم)",
+      "category": "special_formula",
+      "path": "/assets/images/published-products/f31c9de0d066c24e357521987f362f6545a7129b34fc7d559bf16722dbad6a91.webp",
+      "sha256": "f31c9de0d066c24e357521987f362f6545a7129b34fc7d559bf16722dbad6a91",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-approved-pepti-prenan-reconstructions.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:pre-nan-400",
+      "name": "پری نان نستله — ۴۰۰ گرم",
+      "category": "special_formula",
+      "path": "/assets/images/published-products/74307eded6edff2459c1dfae0af56be3bae037b31d8e076ef2484f5031e72b36.webp",
+      "sha256": "74307eded6edff2459c1dfae0af56be3bae037b31d8e076ef2484f5031e72b36",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-approved-pepti-prenan-reconstructions.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }

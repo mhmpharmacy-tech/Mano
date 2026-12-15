@@ -132,7 +132,7 @@ for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   assert(!conflictKeys.has(p.productKey), 'Unresolved identity conflict');
   assert(!exclusions.blocked.some(e => e.sha256 === p.sha256));
@@ -261,6 +261,32 @@ for (const p of registry.entries) {
     assert.equal(p.sourcePage, null);
     assert.equal(p.labelTextVerified, false);
     assert.equal(p.name, c.name); assert.equal(p.category, c.group);
+  } else if (p.sourceManifest === '20261215-owner-approved-pepti-prenan-reconstructions.json') {
+    const m = read('src/data/catalog-review/20261215-owner-approved-pepti-prenan-reconstructions.json');
+    const expected = new Map([["base:aptamil-pepti-1","f31c9de0d066c24e357521987f362f6545a7129b34fc7d559bf16722dbad6a91"],["family:pre-nan-400","74307eded6edff2459c1dfae0af56be3bae037b31d8e076ef2484f5031e72b36"]]);
+    assert.equal(m.schemaVersion, 1);
+    assert.equal(m.publicationAuthorizedBy, 'owner');
+    assert.equal(m.publicationAuthorizedOn, '2026-12-15');
+    assert.equal(m.clinicalApprovalGranted, false);
+    assert.equal(m.thirdPartyPhotographImported, false);
+    assert.equal(m.entries.length, expected.size);
+    const e = m.entries.find(e => e.productKey === p.productKey);
+    const c = catalog.items.find(c => c.key === p.productKey);
+    assert(e && c && c.sourceStatus !== 'conflict');
+    assert.equal(expected.get(e.productKey), e.sha256);
+    assert.equal(e.ownerVisualApproved, true);
+    assert.equal(e.labelTextVerified, false);
+    assert.equal(e.clinicalApprovalGranted, false);
+    assert.equal(e.visualKind, 'reference_reconstruction');
+    assert(e.limitation && e.sourcePage);
+    assert.equal(p.sha256, e.sha256);
+    assert.equal(bytes.length, e.bytes);
+    assert.equal(p.path, '/assets/images/published-products/' + e.file);
+    assert.equal(p.visualKind, e.visualKind);
+    assert.equal(p.sourcePage, null);
+    assert.equal(p.labelTextVerified, false);
+    assert.equal(p.name, c.name);
+    assert.equal(p.category, c.group);
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
@@ -290,6 +316,7 @@ assert(!registry.entries.some(p => p.productKey === 'base:vitabiotics-osteocare'
 assert(registry.entries.some(p => p.productKey === nutriEntry.productKey && p.sha256 === nutriEntry.sha256 && p.sourceManifest === '20261215-owner-approved-nutribiscuit-reconstruction.json'), 'Missing authorized NutriBiscuit asset');
 assert(registry.entries.some(p => p.productKey === 'base:biomil-2' && p.sha256 === '38062eeff1e5d595904feea3c8976fec9e3f23956e3ba1459acec3ce4b58957c' && p.sourceManifest === 'owner-approved-biomil-2-20261215.json'), 'Missing approved Biomil 2 image');
 assert(registry.entries.some(p => p.productKey === irofixEntry.productKey && p.sha256 === irofixEntry.sha256 && p.sourceManifest === '20261215-owner-approved-irofix-reconstruction.json'), 'Missing authorized regular Irofix asset');
+for (const [k,h] of [["base:aptamil-pepti-1","f31c9de0d066c24e357521987f362f6545a7129b34fc7d559bf16722dbad6a91"],["family:pre-nan-400","74307eded6edff2459c1dfae0af56be3bae037b31d8e076ef2484f5031e72b36"]]) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='20261215-owner-approved-pepti-prenan-reconstructions.json'), 'Missing approved recognition visual');
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
