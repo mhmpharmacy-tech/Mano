@@ -1,0 +1,54 @@
+name: MANO recover exact owner Cephalexin image
+on:
+  push:
+    branches: [review/cephalexin-owner-exact-source-20261215]
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Locate exact owner-provided source bytes
+        run: |
+          python - <<'PY'
+          import urllib.request,urllib.parse,re,html,hashlib,base64
+          from concurrent.futures import ThreadPoolExecutor
+          from html.parser import HTMLParser
+          url="https://pillix.ir/medicine/med-rm21"
+          pin="07c4c813430cf4fcd09583a3cf569a7007153eaf32a4b492c2017bde5b0a62b1"
+          allowed={"pillix.ir","www.pillix.ir"}
+          def fetch(u,limit):
+              if urllib.parse.urlsplit(u).hostname not in allowed or not u.startswith("https://"): raise ValueError("host")
+              with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=15) as r:
+                  if urllib.parse.urlsplit(r.geturl()).hostname not in allowed: raise ValueError("redirect")
+                  data=r.read(limit+1)
+              if len(data)>limit: raise ValueError("size")
+              return data
+          class Parser(HTMLParser):
+              def __init__(self):super().__init__();self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  for k,v in attrs:
+                      if v and (".webp" in v.lower() or "a2f7e296" in v.lower()):self.urls.append(v)
+          src=fetch(url,3000000).decode("utf-8","replace")
+          p=Parser();p.feed(src)
+          candidates=list(dict.fromkeys(urllib.parse.urljoin(url,html.unescape(x)) for x in p.urls if len(x)<1000))
+          print("CANDIDATES",len(candidates))
+          def check(u):
+              try:
+                  raw=fetch(u,2000000)
+                  if hashlib.sha256(raw).hexdigest()==pin:return u,raw
+              except Exception:pass
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              for result in pool.map(check,candidates[:40]):
+                  if result:
+                      u,raw=result
+                      print("MATCH",u)
+                      s=base64.b64encode(raw).decode()
+                      for n in range(0,len(s),768):print("CEPHA_BYTES",n//768,s[n:n+768])
+                      break
+              else:print("NO_EXACT_MATCH")
+          PY
