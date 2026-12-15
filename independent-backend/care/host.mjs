@@ -1,3 +1,4 @@
+import { validateMultiMedicineDraft } from './multi-medicine-draft.mjs';
 import { prepareConsultationNotifications } from './consultation-notifications.mjs';
 import { idField } from './records.mjs';
 import https from 'node:https';
@@ -139,6 +140,17 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       if(req.path==='/liquid-consistency') {
         requireValue(actor.role==='pharmacist',403,'NOT_ALLOWED');
         return checkLiquidConsistency(req.body);
+      }
+      const draftMatch=/^\/cases\/([a-f0-9-]{36})\/multi-medicine-draft$/.exec(req.path);
+      if(draftMatch){
+        requireValue(actor.role==='pharmacist' && actor.pharmacy_id,403,'NOT_ALLOWED');
+        const caseId=idField(draftMatch[1]);
+        const visible=await client.query(
+          'SELECT 1 FROM mano_care.cases c WHERE c.id=$1 AND c.pharmacy_id=$2 AND c.withdrawn_at IS NULL AND NOT EXISTS(SELECT 1 FROM mano_care.cards k WHERE k.case_id=c.id)',
+          [caseId,actor.pharmacy_id]);
+        requireValue(visible.rowCount===1,409,'NOT_ALLOWED');
+        // Preview only: no write, no notification, no card issuance.
+        return validateMultiMedicineDraft(req.body);
       }
       await client.query('SELECT mano_care.touch_session()');
       if(req.path==='/children') await addChild(client,actor,req.body);
