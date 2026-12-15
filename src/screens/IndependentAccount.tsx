@@ -1,3 +1,4 @@
+import { MultiMedicineDraft } from '../components/MultiMedicineDraft.tsx';
 import { ConsultationNotifications } from '../components/ConsultationNotifications.tsx';
 import { ChildTrackingPanel, type TrackingRecord } from '../components/ChildTrackingPanel.tsx';
 import { LabRangeWorksheet } from '../components/FamilyCareIntake.tsx';
@@ -654,7 +655,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   if (c.card && !printCareLabel(c.card,c.alias,c.pharmacy)) setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
                 }}>چاپ برچسب دارو</button>}
             </> : !family && surface === 'desk' && !c.withdrawn ?
-              <CareIssueForm onSubmit={e => send(e, 'cases/' + c.id + '/card')}/> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
+              <><CareIssueForm onSubmit={e => send(e, 'cases/' + c.id + '/card')}/>
+              <MultiMedicineDraft key={user.context+':'+c.id} validate={draft=>api<{status:string;count?:number;index?:number;issuable?:boolean}>('cases/'+c.id+'/multi-medicine-draft',draft,user.context)}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
             {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
               <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
               <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/recall')}>
