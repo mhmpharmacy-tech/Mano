@@ -1025,6 +1025,38 @@
         "گلیسیرین فنیکه کیمیاگر طوس",
         "گلیسیرین فنیکه حنان"
       ]
+    },
+    {
+      "productKey": "family:bb-cold-goldaru",
+      "name": "پماد ب‌ب‌کلد",
+      "category": "cough",
+      "path": "/assets/images/family-representatives/ae6fc68a7cc0fc0b6a2351dea99408f63ca16ce2fa1ff3604c595462dc227826.webp",
+      "sha256": "ae6fc68a7cc0fc0b6a2351dea99408f63ca16ce2fa1ff3604c595462dc227826",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:bb-cold-goldaru",
+      "sourceName": "ب‌ب‌کلد گل دارو — بسته ۲۸ گرمی",
+      "sourceArchive": "docs/review/packshots/20261215-bb-cold-cortimould/bb-cold.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "تصویر مرجع بسته ۲۸ گرمی؛ وزن ثبت‌شده در کاتالوگ ۳۰ گرم است. ترکیب، سن مجاز و کاربرد بالینی از عکس تأیید نمی‌شوند."
+    },
+    {
+      "productKey": "family:clotrimazole-hydrocortisone-tolid-15",
+      "name": "کلوتریمازول + هیدروکورتیزون — کرم موضعی ۱٪ + ۱٪",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/77f2469a211009d4967d05ca9d93263d5a3813ec96ec654f5c5594d491d326ef.webp",
+      "sha256": "77f2469a211009d4967d05ca9d93263d5a3813ec96ec654f5c5594d491d326ef",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:clotrimazole-hydrocortisone-tolid-15",
+      "sourceName": "کورتی مولد ایران ناژو — کرم ۳۰ گرم",
+      "sourceArchive": "docs/review/packshots/20261215-bb-cold-cortimould/cortimould.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "تصویر نماینده برند دیگر در بازار ایران با همان مواد مؤثره و شکل دارویی؛ وزن ۳۰ گرم است، نه ۱۵ گرم. متن برچسب و دوز از تصویر تأیید نمی‌شوند."
     }
   ]
 }

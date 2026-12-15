@@ -4,7 +4,7 @@
   "mode": "remaining_visual_groups_reconciliation",
   "clinicalApprovalGranted": false,
   "exactRegistry": 319,
-  "representativeRegistry": 56,
+  "representativeRegistry": 58,
   "scope": "Reconciled December 13 acquisition queue with current exact registry, representative aliases, legacy visual aliases and exclusions. No clinical identity changes.",
   "rows": [
     {
@@ -38,8 +38,13 @@
           "name": "پماد ب ب کلد ۳۰ گرم"
         }
       ],
-      "status": "missing_suitable_public_visual",
-      "candidate": null
+      "status": "representative_visual_registered",
+      "candidate": null,
+      "visual": {
+        "key": "family:bb-cold-goldaru",
+        "sha256": "ae6fc68a7cc0fc0b6a2351dea99408f63ca16ce2fa1ff3604c595462dc227826",
+        "path": "/assets/images/family-representatives/ae6fc68a7cc0fc0b6a2351dea99408f63ca16ce2fa1ff3604c595462dc227826.webp"
+      }
     },
     {
       "group": [
@@ -208,8 +213,13 @@
           "name": "کلوتریمازول / هیدروکورتیزون — کلوتریمازول + هیدروکورتیزون استات کرم موضعی 1% + 1%، 15 گرم"
         }
       ],
-      "status": "missing_suitable_public_visual",
-      "candidate": null
+      "status": "representative_visual_registered",
+      "candidate": null,
+      "visual": {
+        "key": "family:clotrimazole-hydrocortisone-tolid-15",
+        "sha256": "77f2469a211009d4967d05ca9d93263d5a3813ec96ec654f5c5594d491d326ef",
+        "path": "/assets/images/family-representatives/77f2469a211009d4967d05ca9d93263d5a3813ec96ec654f5c5594d491d326ef.webp"
+      }
     },
     {
       "group": [
@@ -287,6 +297,7 @@
     "Mometasone lotion and triamcinolone cream cannot illustrate cream and ointment respectively.",
     "NAN AL110 Pakistan-market archive not verified as Iranian-market pack.",
     "Alfamino stays in existing recall-identification section, not ordinary coverage.",
-    "Two sources retrieved and visually inspected; matrix review, not individual owner approval. Generic captions retain clinical identity; alternate source manufacturer recorded privately."
+    "Two sources retrieved and visually inspected; matrix review, not individual owner approval. Generic captions retain clinical identity; alternate source manufacturer recorded privately.",
+    "BB Cold and Cortimould alternate original source photos visually checked against owner references. Other retrieved generic placeholders excluded; uploaded originals still require binary transfer."
   ]
 }
