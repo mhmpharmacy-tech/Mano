@@ -1,4 +1,4 @@
-name: MANO final remaining reference recovery
+name: MANO targeted manufacturer and pharmacy references
 on:
   push:
     branches: [review/final-remaining-reference-recovery-20261215]
@@ -7,32 +7,71 @@ permissions:
 jobs:
   recover:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check Pillow==12.1.1
-      - name: Transfer only inspected Fluticomax source
+      - name: Recover targeted product photographs
         run: |
           python - <<'PY'
-          import urllib.request,hashlib,base64,pathlib
-          url="https://darunet.com/wp-content/uploads/2024/08/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%A8%DB%8C%D9%86%DB%8C-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D9%88%D9%85%DA%A9%D8%B3.jpg"
-          with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"MANO catalog reference review"}),timeout=25) as res:
-              assert res.geturl().startswith("https://darunet.com/")
-              raw=res.read(3000001)
-          assert len(raw)<=3000000 and hashlib.sha256(raw).hexdigest()=="0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3"
-          out=pathlib.Path("recovered-candidates")
-          out.mkdir(exist_ok=True)
-          (out/"fluticomax.jpg").write_bytes(raw)
-          payload=base64.b64encode(raw).decode()
-          for n in range(0,len(payload),768): print("FLUTICOMAX_BYTES",n//768,payload[n:n+768])
+          import urllib.request,urllib.parse,html,re,json,hashlib,io,base64,pathlib,concurrent.futures
+          from html.parser import HTMLParser
+          from PIL import Image
+          out=pathlib.Path("candidates")
+          out.mkdir()
+          rows=[("stadin-d","https://witalife.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%AA%D8%A7%D8%AF%DB%8C%D9%86-%D8%AF%DB%8C/"),("amorax","https://daroosanj.com/drug/amoxicillin/amorax-powder"),("mometasone","https://kimiakalarazi.com/%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86-1/")]
+          class P(HTMLParser):
+              def __init__(self): super().__init__();self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=="meta" and a.get("property")=="og:image": self.urls.append((0,a.get("content","")))
+                  if tag=="img":
+                      rank=1 if any(s in a.get("alt","").lower() for s in ["آموراکس","ستادین","مومتازون","amorax","cetadin","mometasone"]) else 2
+                      for k in ["data-large_image","data-src","src"]: 
+                          if a.get(k):self.urls.append((rank,a[k]))
+          allowed={"witalife.com","www.witalife.com","daroosanj.com","www.daroosanj.com","kimiakalarazi.com","www.kimiakalarazi.com"}
+          def safe(u):
+              p=urllib.parse.urlsplit(u)
+              if p.scheme!="https" or p.hostname not in allowed or p.username or p.password or p.port not in (None,443):raise ValueError("host")
+              return u
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return super().redirect_request(req,fp,code,msg,headers,safe(newurl))
+          def fetch(u,limit):
+              with urllib.request.build_opener(Redirect()).open(urllib.request.Request(safe(u),headers={"User-Agent":"Mozilla/5.0 MANO catalog review"}),timeout=12) as r:
+                  b=r.read(limit+1)
+                  if len(b)>limit:raise ValueError("size")
+                  return b
+          def get(row):
+              k,page=row; results=[];seen=set()
+              try:
+                  p=P();p.feed(fetch(page,3000000).decode("utf-8","replace"))
+                  for rank,u in sorted(p.urls,key=lambda x:x[0]):
+                      u=urllib.parse.urljoin(page,u)
+                      if u in seen or any(s in u.lower() for s in ["logo","icon","placeholder","banner","avatar"]):continue
+                      seen.add(u)
+                      try:
+                          raw=fetch(u,1500000)
+                          with Image.open(io.BytesIO(raw)) as im:
+                              w,h=im.size;ext={"JPEG":"jpg","PNG":"png","WEBP":"webp"}[im.format]
+                              if min(w,h)<150 or w*h>16000000:continue
+                              im.verify()
+                          sha=hashlib.sha256(raw).hexdigest();file=k+"-"+sha[:12]+"."+ext
+                          (out/file).write_bytes(raw);results.append(dict(key=k,file=file,url=u,page=page,sha256=sha,width=w,height=h))
+                          if len(results)>=3:break
+                      except Exception:continue
+              except Exception as e:print("PAGE_ERROR",k,str(e))
+              return results
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:results=[x for group in ex.map(get,rows) for x in group]
+          (out/"manifest.json").write_text(json.dumps(results))
+          print("RESULTS",json.dumps(results))
+          for row in results:
+              s=base64.b64encode((out/row["file"]).read_bytes()).decode()
+              for n in range(0,len(s),768):print("MANO_TARGET_BYTES",row["file"],n//768,s[n:n+768])
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: mano-final-remaining-public-candidates
-          path: recovered-candidates/
+          name: mano-targeted-candidates
+          path: candidates/
           retention-days: 1
