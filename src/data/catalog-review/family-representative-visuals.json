@@ -421,6 +421,41 @@
       "ownerVisualApproved": false,
       "visualApprovalBasis": "owner_matrix_recovered_reference",
       "limitation": "تصویر موقت ۱۵۰×۱۵۰؛ نوشته‌های بسته و حجم دقیق تأیید نشده‌اند."
+    },
+    {
+      "productKey": "family:amoxicillin-kowsar",
+      "name": "نماینده تصویری آموکسی‌سیلین پودر سوسپانسیون خوراکی — چند برند",
+      "category": "medicine",
+      "path": "/assets/images/published-products/4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9.webp",
+      "sha256": "4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:faramox-bd-200",
+      "sourceName": "فاراموکس بی‌دی — آموکسی‌سیلین 200 mg/5 mL (بسته مرجع موجود)",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "otherBrandNames": [
+        "آموکسی‌سیلین کوثر 250 mg/5 mL",
+        "آموراکس دانا 125 mg/5 mL"
+      ],
+      "limitation": "تنها نماینده دیداری شکل پودر سوسپانسیون است. تصویر متعلق به فاراموکس بی‌دی 200 mg/5 mL است؛ بسته‌ها و غلظت برندهای کوثر و دانا متفاوت‌اند. از این تصویر برای انتخاب قدرت، دوز یا جایگزینی استفاده نشود."
+    },
+    {
+      "productKey": "family:coamoxiclav-tehranchemie-125",
+      "name": "نماینده تصویری آموکسی‌سیلین/کلاوولانات پودر سوسپانسیون خوراکی — چند برند",
+      "category": "medicine",
+      "path": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
+      "sha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:clavicillin-kowsar",
+      "sourceName": "کلاویسیلین کوثر — آموکسی‌سیلین/کلاوولانات 400 mg + 57 mg/5 mL (بسته مرجع موجود)",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "otherBrandNames": [
+        "کوآموکسی‌کلاو تهران شیمی 125 mg + 31.25 mg/5 mL"
+      ],
+      "limitation": "تصویر فقط مرجع ظاهری خانواده آموکسی‌سیلین/کلاوولانات است. غلظت 400+57 روی بسته مرجع با محصول تهران شیمی 125+31.25 متفاوت است؛ استنباط دوز یا هم‌ارزی دارویی ممنوع است."
     }
   ]
 }
