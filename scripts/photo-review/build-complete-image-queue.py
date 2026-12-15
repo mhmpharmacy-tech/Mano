@@ -245,6 +245,25 @@ def build(root=ROOT):
         effectiveCoveredUnits=sum(bool(r["publishedVisualKeys"] or r["publishedVisualAliases"]) for r in rows),
         effectiveActiveCoveredUnits=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"]) for r in active_rows),
         activeNeedsSourceUnits=sum(r["activeNeedsSourceAfterPublishedVisuals"] for r in active_rows))
+    # Gallery references are not exact product publications or clinical approvals.
+    family_manifest=read(review/"family-representative-visuals.json")
+    require(family_manifest["scope"]=="standalone_gallery_only" and family_manifest["clinicalApprovalGranted"] is False,"invalid family gallery scope")
+    representatives={}
+    for v in family_manifest["entries"]:
+        key=v["productKey"]
+        require(key in by_key and key not in representatives and key not in published,"invalid gallery target")
+        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and v["ownerVisualApproved"] is True,"invalid gallery approval")
+        path=v["path"]
+        require(path.startswith("/assets/images/") and ".." not in path.split("/"),"invalid gallery path")
+        asset=root/"public"/path.lstrip("/")
+        require(asset.is_file() and hashlib.sha256(asset.read_bytes()).hexdigest()==v["sha256"],"gallery bytes mismatch")
+        representatives[key]=v
+    for row in rows:
+        row["activeFamilyRepresentativeKeys"]=[k for k in row["activeReviewKeys"] if k in representatives]
+    publication_coverage["familyRepresentativeProducts"]=len(representatives)
+    publication_coverage["familyRepresentativeActiveUnits"]=sum(bool(r["activeFamilyRepresentativeKeys"]) for r in active_rows)
+    publication_coverage["combinedGalleryActiveUnits"]=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"] or r["activeFamilyRepresentativeKeys"]) for r in active_rows)
+    publication_coverage["remainingAfterGalleryReferences"]=len(active_rows)-publication_coverage["combinedGalleryActiveUnits"]
     active_counts=Counter(r["activeStatus"] for r in active_rows)
     require(sum(active_counts.values())==len(active_rows), "active status count mismatch")
     counts=Counter(r["status"] for r in rows)
