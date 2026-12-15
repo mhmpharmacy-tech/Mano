@@ -3650,6 +3650,19 @@
       "publicationAuthorizedOn": "2026-12-15",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:irox-sweet-sleep-shampoo",
+      "name": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+      "category": "skin_care",
+      "path": "/assets/images/published-products/472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69.jpg",
+      "sha256": "472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69",
+      "visualKind": "photographic_reference",
+      "sourcePage": "https://www.davacenter.com/product/irox-shampoo-sleep-200g/",
+      "sourceManifest": "20261215-owner-approved-irox-original.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
