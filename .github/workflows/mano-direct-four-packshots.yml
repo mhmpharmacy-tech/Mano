@@ -1,0 +1,56 @@
+name: MANO direct four package reference recovery
+on:
+  push:
+    branches: [review/direct-four-packshots-20261215]
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==12.1.1
+      - name: Retrieve public package references
+        run: |
+          python - <<'PY'
+          import urllib.request,urllib.parse,hashlib,io,base64,pathlib,json,concurrent.futures
+          from PIL import Image
+          Image.MAX_IMAGE_PIXELS=16000000
+          rows=[["pulmicort025","https://prospektus.co/media/images/drug/000018/pulmicort-0-25-mg-ml-nebulizer-suspansiyon-2-ml-x-20-ampul__cid5277__original.jpg"],["pulmicort05","https://cdn.salla.sa/YOmDa/jmx0pEwRS5mtfs4dDylLF6HGEl8u2G9DvshwTZ4o.png"],["chlobiotic10","https://setare.com/files/fa/news/1397/1/14/139465_621.jpg"],["nan-al110","https://wholesaler.pk/image/catalog/Nestle-NAN-AL-110-Lactose-Free-400g.jpg"]]
+          out=pathlib.Path("candidates")
+          out.mkdir()
+          def get(row):
+              key,url=row
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"MANO catalog reference review"}),timeout=20) as res:
+                      assert urllib.parse.urlparse(res.geturl()).hostname==urllib.parse.urlparse(url).hostname
+                      raw=res.read(3000001)
+                  assert len(raw)<=3000000
+                  with Image.open(io.BytesIO(raw)) as im:
+                      w,h=im.size
+                      ext={"JPEG":"jpg","PNG":"png","WEBP":"webp"}[im.format]
+                      assert min(w,h)>=150 and w*h<=16000000
+                      im.verify()
+                  file=key+"."+ext
+                  (out/file).write_bytes(raw)
+                  return dict(key=key,file=file,url=url,width=w,height=h,sha256=hashlib.sha256(raw).hexdigest(),visualApproved=False,clinicalApproved=False,status="retrieved")
+              except Exception as e:
+                  return dict(key=key,url=url,status="unavailable",error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              results=list(pool.map(get,rows))
+          (out/"manifest.json").write_text(json.dumps(results,indent=2))
+          print("RESULTS",json.dumps(results))
+          for row in results:
+              if row["status"]!="retrieved": continue
+              payload=base64.b64encode((out/row["file"]).read_bytes()).decode()
+              for n in range(0,len(payload),768):
+                  print("MANO_DIRECT_BYTES",row["file"],n//768,payload[n:n+768])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mano-four-direct-packshot-candidates
+          path: candidates/
+          retention-days: 1
