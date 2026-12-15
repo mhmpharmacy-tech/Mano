@@ -46,6 +46,8 @@ dependencyResolutionManagement {
                 includeVersion("org.jetbrains", "annotations", "23.0.0")
                 includeVersion("junit", "junit", "4.13.2")
                 includeVersion("org.hamcrest", "hamcrest-core", "1.3")
+                // Resolve the pinned Hamcrest parent POM from the same Central mirror.
+                includeVersion("org.hamcrest", "hamcrest-parent", "1.3")
             }
         }
         mavenCentral()
