@@ -29,6 +29,7 @@ export function PublicProductPhotos({ category }: { category?: string }) {
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && (matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
+  const showTriamcinoloneRelatedForm = (!category || category === 'medicine') && (matchesPackageSearch('تریامسینولون استوناید پماد کرم عماد تریمیزان ایران دارو', query) || matchesPackageSearch('triamcinolone acetonide cream ointment', query));
   const pageCount = Math.max(1, Math.ceil(rows.length / 24));
   const currentPage = Math.min(page, pageCount - 1);
   return <section className="mano-sheet-section space-y-3" dir="rtl" aria-label="تصاویر محصولات" data-testid="published-product-photos">
@@ -37,7 +38,7 @@ export function PublicProductPhotos({ category }: { category?: string }) {
     <label htmlFor={searchId} className="block text-sm">جست‌وجوی تصویر محصول</label>
     <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); }} placeholder="نام، برند یا حجم بسته" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
     <p role="status" className="text-xs">{rows.length.toLocaleString('fa-IR')} تصویر</p>
-    {rows.length === 0 && familyRows.length === 0 && generalRows.length === 0 && !showAlfaminoRecall && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
+    {rows.length === 0 && familyRows.length === 0 && generalRows.length === 0 && !showAlfaminoRecall && !showTriamcinoloneRelatedForm && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
     <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
       {rows.slice(currentPage * 24, (currentPage + 1) * 24).map(p => <PublicPackagePhoto key={p.productKey} photo={p} />)}
     </div>
@@ -52,6 +53,13 @@ export function PublicProductPhotos({ category }: { category?: string }) {
       <h3 className="font-bold text-sm">مراجع تصویری عمومی خانواده</h3>
       <p className="text-xs leading-6">این بخش صرفاً برای شناخت بسته‌بندی است و توصیه مصرف کودک یا تأیید بالینی نیست.</p>
       <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">{generalRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo}/>)}</div>
+    </section>}
+    {showTriamcinoloneRelatedForm && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="مرجع تصویری شکل دارویی دیگر" data-testid="triamcinolone-related-form-reference">
+      <h3 className="font-bold text-sm">تریامسینولون استوناید — مرجع تصویری شکل دارویی دیگر</h3>
+      <p className="text-sm font-medium">تصویر: کرم عماد · شکل دارویی ثبت‌شده: پماد ۰٫۱٪</p>
+      <div className="rounded-lg bg-white p-2"><img src="/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp" alt="بسته کرم تریامسینولون عماد، نه پماد" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <p className="text-xs leading-6">تصویر دقیق پماد موجود نیست. این عکس فقط مرجع شناخت خانواده محصول است. کرم و پماد شکل دارویی متفاوت دارند؛ از این تصویر برای انتخاب یا جایگزینی فرآورده، تشخیص غلظت یا تعیین دوز استفاده نکنید.</p>
+      <p className="text-xs leading-6">برندهای پماد (فقط نام): تریامسینولون ایران دارو، تریمیزان بهوزان.</p>
     </section>}
     {showAlfaminoRecall && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="شناسایی بسته مشمول بررسی فراخوان" data-testid="alfamino-recall-identification">
       <h3 className="font-bold text-sm">آلفامینو ۴۰۰ گرم — شناسایی بسته برای بررسی فراخوان</h3>
@@ -88,7 +96,7 @@ function FamilyRepresentativePhoto({photo}: {photo: FamilyRepresentative}) {
       <p className="text-xs">{photo.category === 'medicine' ? 'تصویر فقط برای شناخت ظاهر بسته است؛ غلظت روی بسته ممکن است با فرآورده انتخابی متفاوت باشد. متن برچسب و دوز را از تصویر تعیین نکنید.' : photo.limitation}</p>
     </figcaption>
     {failed ? <p className="text-xs">تصویر در دسترس نیست</p> : <div className="mt-2 rounded-lg bg-white p-2"><img src={photo.path} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={()=>setFailed(true)} className="h-36 w-full object-contain sm:h-44"/></div>}
-    <p className="mt-1 text-xs leading-6">{photo.category !== 'medicine' && <>بسته مرجع: {photo.sourceName} · </>}متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
-    {photo.category !== 'medicine' && 'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className="mt-1 text-xs leading-6">{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
+    <p className="mt-1 text-xs leading-6">بسته مرجع: {photo.sourceName} · متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
+    {'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className="mt-1 text-xs leading-6">{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
   </figure>;
 }
