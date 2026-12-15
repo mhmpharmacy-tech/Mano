@@ -117,3 +117,10 @@ The operator CLI accepts `family-email` with JSON stdin fields label (demo- pref
 - Explicit browser permission and family consent are mandatory. The server validates allowed HTTPS providers, public keys and the authenticated session, encrypts subscription data and denies endpoint reuse across sessions. Runtime access is limited to scoped functions. Logout deletes the session-bound registry entry; expired sessions are pruned. Revocation deletes only the current session's registration.
 - The scoped service worker has no cache or background sync. It accepts a fixed generic notification payload only, without clinical or identifying content, and opens the same origin. Device registration is not delivery and cannot be relied on for adherence or urgent safety communication.
 - Run disposable HTTP/database tests and browser/device verification before any production rollout. No real subscriptions, delivery or production migration performed by this integration.
+
+
+## Scheduled case follow-up (synthetic review)
+
+The pharmacist may explicitly choose one follow-up day, 1–30 calendar days after card issuance in Asia/Tehran, and confirm the choice. This is separate from individual medication reminders and does not change treatment duration. No timing is inferred from clinical text. Both single and multi-card issuance persist the schedule in the immutable review; older clients retain their original written follow-up instruction.
+
+The authorized workspace derives the status from server date and a report linked to the same case and child on or after the scheduled day. A private or earlier report does not satisfy the scheduled check. A reported status means a family report was recorded, not reviewed or resolved. Recall and withdrawal remove the active schedule from view. The family action opens the existing report form with the correct case and child selected. No automatic clinical escalation, background messages, or production activation is provided.
