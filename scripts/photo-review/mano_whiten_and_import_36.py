@@ -81,7 +81,6 @@ TARGET_UNITS: dict[str, tuple[str, str]] = {
     # Batch 4: Respiratory (5)
     "family:salbutamol-ghazi-neb-2p5": ("سالبوتامول شهید قاضی — محلول نبولایزر", "medicine"),
     "family:combiprasal-pars-neb-2p5": ("کامبی پراسال — محلول نبولایزر", "medicine"),
-    "family:catosin-plus-sina-mdi-25-125": ("کاتوسین پلاس — اسپری استنشاقی ۲۵/۱۲۵", "medicine"),
     # Batch 5: Oral Medicines (10)
     "family:cephalexin-dana-125": ("سفالکسین ۱۲۵ — پودر سوسپانسیون خوراکی", "medicine"),
     "family:zimexir-exir": ("زیمکسیر اکسیر — سوسپانسیون خوراکی آزیترومایسین", "medicine"),

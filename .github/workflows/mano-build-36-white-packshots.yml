@@ -50,7 +50,6 @@ jobs:
               # Batch 4: Respiratory (5)
               ("family:salbutamol-ghazi-neb-2p5", ["https://pillix.ir/medicine/med-zj13", "https://pillix.ir/medicine/med-tzcb"]),
               ("family:combiprasal-pars-neb-2p5", ["https://pillix.ir/medicine/med-xuit"]),
-              ("family:catosin-plus-sina-mdi-25-125", ["https://pillix.ir/medicine/med-buxr", "https://pillix.ir/medicine/med-23sm"]),
               # Batch 5: Oral Medicines (10)
               ("family:cephalexin-dana-125", ["https://pillix.ir/medicine/med-r99p", "https://pillix.ir/medicine/med-jlpu", "https://pillix.ir/medicine/med-ugvl"]),
               ("family:zimexir-exir", ["https://daroosanj.com/drug/azithromycin/zimexir-powder", "https://daroomaroo.com/product/zimexir-200mg-5ml-30ml-susp/", "https://pillix.ir/medicine/med-bvdj", "https://pillix.ir/medicine/med-wjia"]),

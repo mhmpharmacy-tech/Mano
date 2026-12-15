@@ -49,6 +49,7 @@ def published_visual_aliases(published, canonical_keys):
     return aliases
 
 FAMILY_GALLERY_ALIAS_PINS = {
+    "family:seroflo-koushan-mdi-25-125": "family:catosin-plus-sina-mdi-25-125",
     "family:ondansetron-asa": "family:ondansetron-exir",
     "family:ondansetron-daroupakhsh": "family:ondansetron-exir",
     "family:pulmicort-cobel-neb-025": "family:pulmicort-cobel-neb-05",
