@@ -16,9 +16,10 @@ export function matchesPackageSearch(name: string, query: string): boolean {
   if (!needle) return true;
   const haystack = normalizePackageSearch(name);
   const compact = haystack.replace(/\s/g, '');
+  const numericTokens: readonly string[] = haystack.match(/\d+/g) ?? [];
   return needle.split(' ').every(token =>
     /^\d+$/.test(token)
-      ? (haystack.match(/\d+/g) ?? []).includes(token)
+      ? numericTokens.includes(token)
       : compact.includes(token),
   );
 }
