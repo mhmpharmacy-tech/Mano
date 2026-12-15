@@ -1,3 +1,4 @@
+import { bindFollowupSchedule } from './followup-schedule.mjs';
 import { bindCareReminder } from './care-reminder-plan.mjs';
 import { bindCareCardPhoto } from './card-photo.mjs';
 import { prepareMultiMedicineCard } from './multi-medicine-draft.mjs';
@@ -198,7 +199,8 @@ export async function updateCase(client, actor, caseId, action, body) {
     requireValue(actor.role === 'pharmacist' && row.pharmacy_id === actor.pharmacy_id, 403, 'NOT_ALLOWED');
     const hasPhoto=body&&Object.hasOwn(body,'photo');
     const hasReminder=body&&Object.hasOwn(body,'reminder');
-    fields(body, ['medicine','strength','instructions','followUp','attested','review',...(hasPhoto?['photo']:[]),...(hasReminder?['reminder']:[])]);
+    const hasSchedule=body&&Object.hasOwn(body,'followupSchedule');
+    fields(body, ['medicine','strength','instructions','followUp','attested','review',...(hasPhoto?['photo']:[]),...(hasReminder?['reminder']:[]),...(hasSchedule?['followupSchedule']:[])]);
     requireValue(body.attested === true);
     const review=validateCardReview(body.review);
     requireValue(review.status==='recordable',400,review.status==='liquid-mismatch'?'LIQUID_MISMATCH':'REVIEW_INCOMPLETE');
@@ -210,7 +212,9 @@ export async function updateCase(client, actor, caseId, action, body) {
     requireValue(!hasReminder||reminder,400,'REMINDER_MISMATCH');
     const instructions=reminder?directions+'\n'+reminder.text:directions;
     requireValue(instructions.length<=1500,400,'REMINDER_TOO_LONG');
-    const storedReview={...review.review,...(photo?{photo}:{}),...(reminder?{reminder:reminder.plan}:{})};
+    const followupSchedule=hasSchedule?bindFollowupSchedule(body.followupSchedule):null;
+    requireValue(!hasSchedule||followupSchedule,400,'FOLLOWUP_SCHEDULE_INVALID');
+    const storedReview={...review.review,...(photo?{photo}:{}),...(reminder?{reminder:reminder.plan}:{}),...(followupSchedule?{followupSchedule}:{})};
     const values = [caseId, actor.id, medicine, strength,
       instructions, textField(body.followUp, 120),JSON.stringify(storedReview)];
     const inserted = await client.query(`INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,attested,review)
@@ -286,6 +290,18 @@ export async function workspace(client, actor) {
       'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at)
       || CASE WHEN jsonb_typeof(k.review->'photo')='object' THEN jsonb_build_object('photo',jsonb_build_object('key',k.review->'photo'->>'key','sha256',k.review->'photo'->>'sha256')) ELSE '{}'::jsonb END
       || CASE WHEN jsonb_typeof(k.review->'reminder')='object' THEN jsonb_build_object('reminder',k.review->'reminder') ELSE '{}'::jsonb END
+      || CASE WHEN k.review->'followupSchedule'->>'version'='followup-v1'
+          AND k.review->'followupSchedule'->>'days' ~ '^([1-9]|[12][0-9]|30)$'
+        THEN jsonb_build_object('followupSchedule',(SELECT jsonb_build_object('dueDate',d.due::text,'status',
+          CASE WHEN EXISTS(SELECT 1 FROM mano_care.followup_records f
+              WHERE f.case_id=c.id AND f.child_id=c.child_id AND f.family_id=c.family_id
+                AND f.created_at>=k.issued_at AND (f.created_at AT TIME ZONE 'Asia/Tehran')::date>=d.due)
+            THEN 'reported'
+            WHEN d.due<(CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Tehran')::date THEN 'overdue'
+            WHEN d.due=(CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Tehran')::date THEN 'due'
+            ELSE 'upcoming' END)
+          FROM (SELECT (k.issued_at AT TIME ZONE 'Asia/Tehran')::date+(k.review->'followupSchedule'->>'days')::int AS due) d))
+        ELSE '{}'::jsonb END
       || CASE WHEN k.review->'multiMedicine'->>'version'='multi-medicine-v1'
           AND jsonb_typeof(k.review->'multiMedicine'->'items')='array'
         THEN jsonb_build_object('items',(SELECT jsonb_agg(jsonb_build_object(
