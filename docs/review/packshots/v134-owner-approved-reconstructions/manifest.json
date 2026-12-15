@@ -16,7 +16,9 @@
       "labelVerified": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "Iron concentration unresolved: 10 vs 15 mg/mL; generated label not verified."
+      "reason": "Iron concentration unresolved: 10 vs 15 mg/mL; generated label not verified.",
+      "width": 512,
+      "height": 512
     },
     {
       "productKey": "base:eurhovital-kinder-multivitamin",
@@ -30,7 +32,9 @@
       "labelVerified": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "Formulation and vitamin K conflict; generated nutrient text differs from reference."
+      "reason": "Formulation and vitamin K conflict; generated nutrient text differs from reference.",
+      "width": 512,
+      "height": 512
     },
     {
       "productKey": "base:eurhovital-omega3-zinc-kids",
@@ -44,7 +48,9 @@
       "labelVerified": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "Generated 150 mL conflicts with 200 mL catalog; flavor conflict."
+      "reason": "Generated 150 mL conflicts with 200 mL catalog; flavor conflict.",
+      "width": 512,
+      "height": 512
     },
     {
       "productKey": "base:intrapharm-fefol-kids",
@@ -58,7 +64,9 @@
       "labelVerified": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "7 vs 14 mg strength unresolved, flavor cannot identify strength; generated text is not verified."
+      "reason": "7 vs 14 mg strength unresolved, flavor cannot identify strength; generated text is not verified.",
+      "width": 512,
+      "height": 512
     },
     {
       "productKey": "base:irox-sweet-sleep-shampoo",
@@ -72,7 +80,9 @@
       "labelVerified": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "Hair-only vs hair/body identity and package size evidence unresolved."
+      "reason": "Hair-only vs hair/body identity and package size evidence unresolved.",
+      "width": 512,
+      "height": 512
     },
     {
       "productKey": "base:osteo-quinone-syrup",
@@ -86,7 +96,9 @@
       "labelVerified": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "Unresolved calcium/serving identity review; generated wording differs from reference."
+      "reason": "Unresolved calcium/serving identity review; generated wording differs from reference.",
+      "width": 512,
+      "height": 512
     },
     {
       "productKey": "base:sanostol-omega3",
@@ -100,7 +112,9 @@
       "labelVerified": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "Omega-3 serving/formulation unresolved; generated label not verified."
+      "reason": "Omega-3 serving/formulation unresolved; generated label not verified.",
+      "width": 512,
+      "height": 512
     },
     {
       "productKey": "base:sanostol-plus-iron",
@@ -114,7 +128,9 @@
       "labelVerified": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "Iron concentration conflict 5 vs 10 mg/5 mL; generated text differs from reference."
+      "reason": "Iron concentration conflict 5 vs 10 mg/5 mL; generated text differs from reference.",
+      "width": 512,
+      "height": 512
     }
   ]
 }

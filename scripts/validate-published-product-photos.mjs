@@ -116,7 +116,7 @@ for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   assert(!conflictKeys.has(p.productKey), 'Unresolved identity conflict');
   assert(!exclusions.blocked.some(e => e.sha256 === p.sha256));
@@ -204,6 +204,36 @@ for (const p of registry.entries) {
     assert.equal(p.sourcePage, null);
     assert.equal(p.labelTextVerified, false);
     assert.equal(p.name, c.name); assert.equal(p.category, c.group);
+  } else if (p.sourceManifest === 'owner-approved-biomil-2-20261215.json') {
+    const m = read('src/data/catalog-review/owner-approved-biomil-2-20261215.json');
+    assert.equal(m.schemaVersion, 1);
+    assert.equal(m.publicationAuthorizedOn, '2026-12-15');
+    assert.equal(m.publicationAuthorizedBy, 'owner');
+    assert.equal(m.thirdPartyPhotographImported, false);
+    assert.equal(m.clinicalApprovalGranted, false);
+    assert.equal(m.entries.length, 1);
+    const e = m.entries[0];
+    assert.equal(e.productKey, 'base:biomil-2');
+    assert.equal(e.sha256, '38062eeff1e5d595904feea3c8976fec9e3f23956e3ba1459acec3ce4b58957c');
+    assert.equal(e.gitBlob, '00d36717020c18fb1f1b3c3cabf4a0512eeb6b5d');
+    assert.equal(e.file, e.sha256 + '.webp');
+    assert.equal(e.visualKind, 'reference_reconstruction');
+    assert.equal(e.ownerVisualApproved, true);
+    assert.equal(e.labelTextVerified, false);
+    assert.equal(e.clinicalApprovalGranted, false);
+    assert.equal(e.generatedOriginalSha256, '6cfc6f4accf0f28928fac39e81cbe1b28a152f8d1f97499bedcbbf2bc8886510');
+    assert.deepEqual(e.sourceReferenceHashes, ["dfe3664fa8041ba1603e3e30c03c1d41f0df610cbd0c800fb9070654a952be54"]);
+    assert.equal(bytes.length, 42424);
+    const c = catalog.items.find(c => c.key === p.productKey);
+    assert(c && c.sourceStatus !== 'conflict' && c.labelVerified === false && c.clinicalApproved === false);
+    assert.equal(p.productKey, e.productKey);
+    assert.equal(p.sha256, e.sha256);
+    assert.equal(p.path, '/assets/images/published-products/' + e.file);
+    assert.equal(p.visualKind, e.visualKind);
+    assert.equal(p.sourcePage, null);
+    assert.equal(p.labelTextVerified, false);
+    assert.equal(p.name, c.name);
+    assert.equal(p.category, c.group);
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
@@ -231,6 +261,7 @@ assert(registry.entries.some(p => p.productKey === 'family:aptakid-pronutra-3plu
 for (const [k,h] of ownerThreeExpected) assert(registry.entries.some(p => p.productKey === k && p.sha256 === h && p.sourceManifest === '20261215-owner-approved-three-reconstructions.json'), 'Missing authorized owner-three asset');
 assert(!registry.entries.some(p => p.productKey === 'base:vitabiotics-osteocare'), 'Unresolved Osteocare identity must remain held');
 assert(registry.entries.some(p => p.productKey === nutriEntry.productKey && p.sha256 === nutriEntry.sha256 && p.sourceManifest === '20261215-owner-approved-nutribiscuit-reconstruction.json'), 'Missing authorized NutriBiscuit asset');
+assert(registry.entries.some(p => p.productKey === 'base:biomil-2' && p.sha256 === '38062eeff1e5d595904feea3c8976fec9e3f23956e3ba1459acec3ce4b58957c' && p.sourceManifest === 'owner-approved-biomil-2-20261215.json'), 'Missing approved Biomil 2 image');
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');

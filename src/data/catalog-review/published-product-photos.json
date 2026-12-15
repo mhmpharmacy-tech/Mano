@@ -3572,6 +3572,19 @@
       "publicationAuthorizedOn": "2026-12-15",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:biomil-2",
+      "name": "شیر خشک بیومیل ۲ فاسکا (۴۰۰ گرم)",
+      "category": "formula",
+      "path": "/assets/images/published-products/38062eeff1e5d595904feea3c8976fec9e3f23956e3ba1459acec3ce4b58957c.webp",
+      "sha256": "38062eeff1e5d595904feea3c8976fec9e3f23956e3ba1459acec3ce4b58957c",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "owner-approved-biomil-2-20261215.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
     }
   ]
 }
