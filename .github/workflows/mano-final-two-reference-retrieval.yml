@@ -1,0 +1,37 @@
+name: MANO final two verified reference source retrieval
+on:
+  push:
+    branches: [review/final-consolidated-remaining-20261215]
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==12.1.1
+      - name: Retrieve selected reference bytes
+        run: |
+          python - <<'PY'
+          import urllib.request,hashlib,io,base64,json
+          from PIL import Image
+          Image.MAX_IMAGE_PIXELS=16000000
+          rows=json.loads("[{\"key\":\"family:mometasone-irandarou-cream-15\",\"url\":\"https://www.rahapharm.com/wp-content/uploads/2024/11/Ravison.png\",\"name\":\"راویزون رها کرم مومتازون ۰٫۱٪\"},{\"key\":\"family:phenolglycerin-hannan-10\",\"url\":\"https://pharmindo.com/wp-content/uploads/2024/11/glycerin-phenikeh-sepidaj.jpg\",\"name\":\"گلیسیرین فنیکه سپیداج قطره گوشی\"}]")
+          for row in rows:
+              try:
+                  req=urllib.request.Request(row["url"],headers={"User-Agent":"Mozilla/5.0"})
+                  with urllib.request.urlopen(req,timeout=20) as r: raw=r.read(5000001)
+                  if len(raw)>5000000: raise ValueError("oversize")
+                  im=Image.open(io.BytesIO(raw)); im.load()
+                  canvas=Image.new("RGBA",im.size,"white");canvas.alpha_composite(im.convert("RGBA"))
+                  im=canvas.convert("RGB");im.thumbnail((600,600))
+                  out=io.BytesIO();im.save(out,"WEBP",quality=85);data=out.getvalue()
+                  meta=dict(row,sha256=hashlib.sha256(data).hexdigest(),originalSha256=hashlib.sha256(raw).hexdigest(),width=im.width,height=im.height,gitBlob=hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest())
+                  print("MANO_META "+json.dumps(meta,ensure_ascii=False))
+                  enc=base64.b64encode(data).decode()
+                  for i in range(0,len(enc),760): print("MANO_BYTES",row["key"],i//760,enc[i:i+760])
+              except Exception as e: print("MANO_ERROR",row["key"],str(e))
+          PY

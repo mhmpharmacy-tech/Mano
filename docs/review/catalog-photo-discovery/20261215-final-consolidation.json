@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2a715d4699bc15a308761b869a919a754a0a3be5",
+  "mode": "remaining_visual_groups_reconciliation",
+  "clinicalApprovalGranted": false,
+  "exactRegistry": 319,
+  "representativeRegistry": 54,
+  "scope": "Reconciled December 13 acquisition queue with current exact registry, representative aliases, legacy visual aliases and exclusions. No clinical identity changes.",
+  "rows": [
+    {
+      "group": [
+        "individual",
+        "base:nan-al110"
+      ],
+      "members": [
+        {
+          "key": "base:nan-al110",
+          "name": "شیر خشک نان AL 110 نستله (بدون لاکتوز)"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "individual",
+        "family:bb-cold-goldaru"
+      ],
+      "members": [
+        {
+          "key": "family:bb-cold-goldaru",
+          "name": "پماد ب ب کلد ۳۰ گرم"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "medicine",
+        "ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات)",
+        "محلول استنشاقی نبولایزر",
+        "200 µg + 1 mg/mL"
+      ],
+      "members": [
+        {
+          "key": "family:combiprasal-pars-neb-2p5",
+          "name": "کامبی پراسال — ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 200 µg + 1 mg/mL، 2.5 میلی‌لیتر در واحد"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "medicine",
+        "فنل + گلیسرین",
+        "محلول قطره گوشی",
+        "6.4 g / 93.6 g"
+      ],
+      "members": [
+        {
+          "key": "family:phenolglycerin-kimiagar-10",
+          "name": "گلیسیرین فنیکه کیمیاگر طوس — فنل + گلیسرین محلول قطره گوشی 6.4 g / 93.6 g، 10 میلی‌لیتر"
+        },
+        {
+          "key": "family:phenolglycerin-hannan-10",
+          "name": "گلیسیرین فنیکه حنان — فنل + گلیسرین محلول قطره گوشی 6.4 g / 93.6 g، 10 میلی‌لیتر"
+        }
+      ],
+      "status": "source_selected_pending_byte_transfer",
+      "candidate": {
+        "key": "family:phenolglycerin-hannan-10",
+        "url": "https://pharmindo.com/wp-content/uploads/2024/11/glycerin-phenikeh-sepidaj.jpg",
+        "name": "گلیسیرین فنیکه سپیداج قطره گوشی"
+      }
+    },
+    {
+      "group": [
+        "medicine",
+        "هیدروکورتیزون استات",
+        "کرم موضعی",
+        "1%"
+      ],
+      "members": [
+        {
+          "key": "family:hydrocortisone-irandarou-cream-15",
+          "name": "هیدروکورتیزون ایران دارو — هیدروکورتیزون استات کرم موضعی 1%، 15 گرم"
+        },
+        {
+          "key": "family:hydrocortisone-toliddaru-cream-15",
+          "name": "هیدروکورتیزون تولید دارو — هیدروکورتیزون استات کرم موضعی 1%، 15 گرم"
+        },
+        {
+          "key": "family:dermid-pouber-cream-15",
+          "name": "درمید — هیدروکورتیزون استات کرم موضعی 1%، 15 گرم"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "medicine",
+        "بتامتازون والرات",
+        "پماد موضعی",
+        "0.1%"
+      ],
+      "members": [
+        {
+          "key": "family:betazone-caspian-oint-15",
+          "name": "بتازون — بتامتازون والرات پماد موضعی 0.1%، 15 گرم"
+        },
+        {
+          "key": "family:betamethasone-behsa-oint-15",
+          "name": "بتامتازون بهسا — بتامتازون والرات پماد موضعی 0.1%، 15 گرم"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "medicine",
+        "مومتازون فوروآت",
+        "کرم موضعی",
+        "0.1%"
+      ],
+      "members": [
+        {
+          "key": "family:mometasone-irandarou-cream-15",
+          "name": "مومتازون ایران دارو — مومتازون فوروآت کرم موضعی 0.1%، 15 گرم"
+        }
+      ],
+      "status": "source_selected_pending_byte_transfer",
+      "candidate": {
+        "key": "family:mometasone-irandarou-cream-15",
+        "url": "https://www.rahapharm.com/wp-content/uploads/2024/11/Ravison.png",
+        "name": "راویزون رها کرم مومتازون ۰٫۱٪"
+      }
+    },
+    {
+      "group": [
+        "medicine",
+        "تریامسینولون استوناید",
+        "پماد موضعی",
+        "0.1%"
+      ],
+      "members": [
+        {
+          "key": "family:triamcinolone-irandarou-oint-15",
+          "name": "تریامسینولون ایران دارو — تریامسینولون استوناید پماد موضعی 0.1%، 15 گرم"
+        },
+        {
+          "key": "family:trimizan-behvazan-oint-15",
+          "name": "تریمیزان — تریامسینولون استوناید پماد موضعی 0.1%، 15 گرم"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "medicine",
+        "کلوتریمازول",
+        "کرم موضعی",
+        "1%"
+      ],
+      "members": [
+        {
+          "key": "family:clotrimazole-tehranchemie-cream-15",
+          "name": "کلوتریمازول تهران شیمی — کلوتریمازول کرم موضعی 1%، 15 گرم"
+        },
+        {
+          "key": "family:clotrimazole-parsdaru-cream-15",
+          "name": "کلوتریمازول پارس دارو — کلوتریمازول کرم موضعی 1%، 15 گرم"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "medicine",
+        "کلوتریمازول + هیدروکورتیزون استات",
+        "کرم موضعی",
+        "1% + 1%"
+      ],
+      "members": [
+        {
+          "key": "family:clotrimazole-hydrocortisone-tolid-15",
+          "name": "کلوتریمازول / هیدروکورتیزون — کلوتریمازول + هیدروکورتیزون استات کرم موضعی 1% + 1%، 15 گرم"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "medicine",
+        "کتوکونازول",
+        "لوسیون موضعی",
+        "2%"
+      ],
+      "members": [
+        {
+          "key": "family:ketoconazole-daroupakhsh-lotion-20",
+          "name": "کتوکونازول داروپخش — کتوکونازول لوسیون موضعی 2%، 20 میلی‌لیتر"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "medicine",
+        "آلبندازول",
+        "قرص جویدنی خوراکی",
+        "400 mg"
+      ],
+      "members": [
+        {
+          "key": "family:albendazole-cipla-400",
+          "name": "آلبندازول سیپلا — آلبندازول قرص جویدنی خوراکی 400 mg، 100 قرص در بطری"
+        },
+        {
+          "key": "family:alenda-sina-400",
+          "name": "آلندا — آلبندازول قرص جویدنی خوراکی 400 mg، 100 قرص در بطری"
+        },
+        {
+          "key": "family:kingazole-rayan-400",
+          "name": "کینگازول — آلبندازول قرص جویدنی خوراکی 400 mg، 100 قرص در 10 بلیستر"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "medicine",
+        "اسلتامیویر (به صورت فسفات)",
+        "پودر تهیه محلول خوراکی",
+        "30 mg/5 mL"
+      ],
+      "members": [
+        {
+          "key": "family:oseltamivir-mahhakim-60",
+          "name": "اسلتامیویر ماه داروی حکیم — اسلتامیویر (به صورت فسفات) پودر تهیه محلول خوراکی 30 mg/5 mL، 60 میلی‌لیتر"
+        }
+      ],
+      "status": "missing_suitable_public_visual",
+      "candidate": null
+    },
+    {
+      "group": [
+        "individual",
+        "family:alfamino-400-recall-review"
+      ],
+      "members": [
+        {
+          "key": "family:alfamino-400-recall-review",
+          "name": "آلفامینو ۴۰۰ گرم — سابقه فراخوان سری ساخت؛ بررسی شماره سری و اطلاعیه جاری الزامی"
+        }
+      ],
+      "status": "recall_identification_only",
+      "candidate": null
+    }
+  ],
+  "notes": [
+    "Original phenol glycerin is watermarked; generated image misprints strength. Do not promote either as exact label.",
+    "Mometasone lotion and triamcinolone cream cannot illustrate cream and ointment respectively.",
+    "NAN AL110 Pakistan-market archive not verified as Iranian-market pack.",
+    "Alfamino stays in existing recall-identification section, not ordinary coverage."
+  ]
+}
