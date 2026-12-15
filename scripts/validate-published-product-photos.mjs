@@ -134,7 +134,7 @@ for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-nine-original-references.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-nine-original-references.json','20261215-owner-cetadin-eight-references.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   if (p.sourceManifest === '20261215-owner-approved-two-market-reference-photos.json') {
     assert(conflictKeys.has(p.productKey), 'Keep underlying identity conflict active');
@@ -463,6 +463,41 @@ for (const p of registry.entries) {
       assert.equal(original.length,x.bytes);
       assert.equal(createHash('sha256').update(original).digest('hex'),x.sha256);
     }
+  } else if (p.sourceManifest === '20261215-owner-cetadin-eight-references.json') {
+    const m = read('src/data/catalog-review/20261215-owner-cetadin-eight-references.json');
+    const a = read('docs/review/packshots/20261215-owner-cetadin-eight-originals/manifest.json');
+    const expected = {"family:plamid-gut-kharazmi-15":"a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa","family:bromhexine-kharazmi-60":"071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8","family:ketoftalmic-sina-5":"7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac","family:guaiaphax-kharazmi-60":"171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a","family:stadin-g-raha-200":"3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd"};
+    assert.equal(m.schemaVersion, 1);
+    assert.equal(m.publicationAuthorizedBy, 'owner');
+    assert.equal(m.publicationAuthorizedOn, '2026-12-15');
+    assert.equal(m.clinicalApprovalGranted, false);
+    assert.equal(m.entries.length, 5);
+    assert.equal(a.entries.length, 9);
+    const e = m.entries.find(e=>e.productKey===p.productKey);
+    const c = catalog.items.find(c=>c.key===p.productKey);
+    assert(e && c && c.sourceStatus!=='conflict');
+    assert.equal(e.sha256, expected[p.productKey]);
+    assert.equal(p.sha256, e.sha256);
+    assert.equal(e.file, p.sha256+'.webp');
+    assert.equal(e.bytes, bytes.length);
+    assert.equal(p.path, '/assets/images/published-products/'+e.file);
+    assert.equal(p.visualKind, 'package_reference');
+    assert.equal(e.visualKind, p.visualKind);
+    assert.equal(e.ownerVisualApproved, true);
+    assert.equal(e.labelTextVerified, false);
+    assert.equal(p.labelTextVerified, false);
+    assert.equal(e.clinicalApprovalGranted, false);
+    assert.equal(p.name, c.name); assert.equal(p.category, c.group);
+    assert.equal(p.sourcePage, null);
+    assert(a.entries.some(x=>x.productKey===p.productKey && x.file===e.originalFile && x.sha256===e.sha256));
+    for (const x of a.entries) {
+      assert.equal(x.productionDisplayAllowed, false);
+      assert.equal(x.clinicalApproved, false);
+      assert.equal(x.labelVerified, false);
+      const original=readFileSync(resolve(root,'docs/review/packshots/20261215-owner-cetadin-eight-originals/'+x.file));
+      assert.equal(original.length,x.bytes);
+      assert.equal(createHash('sha256').update(original).digest('hex'),x.sha256);
+    }
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
@@ -499,6 +534,7 @@ for (const [k,h] of marketReferencePins) assert(registry.entries.some(p=>p.produ
 for (const k of ["base:eurhovital-ferrokids","base:eurhovital-kinder-multivitamin","base:intrapharm-fefol-kids","base:sanostol-plus-iron"]) assert(!registry.entries.some(p=>p.productKey===k), 'Unresolved variant must stay held');
 assert(registry.entries.some(p=>p.productKey==='family:salbutamol-jaber-mdi-200' && p.sha256==='e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4' && p.sourceManifest==='20261215-owner-approved-salbutrex-reference.json'), 'Missing authorized Salbutrex visual');
 for(const [k,h] of Object.entries({"family:sinatears-sina-10":"2486e14743afafb419e64fc020ef1ceab9ffe79eac06f9dfd1050bf531e2c93e","family:ciprosonate-sina-otic":"2b22f5d05d26661e41a65ac30624497c893c6feeb01f43fe4b6885607547e9a5","base:bebelac-comfort":"2e6f23eae482f5c25f8bfd773565a68bf79ed06273f4ead5ca0c6f66f3c0c764","family:tylofen-exir":"d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd","family:faramox-bd-200":"4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9"})) assert(registry.entries.some(p=>p.productKey===k&&p.sha256===h&&p.sourceManifest==='20261215-owner-nine-original-references.json'),'Missing owner-supplied visual');
+for (const [k,h] of Object.entries({"family:plamid-gut-kharazmi-15":"a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa","family:bromhexine-kharazmi-60":"071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8","family:ketoftalmic-sina-5":"7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac","family:guaiaphax-kharazmi-60":"171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a","family:stadin-g-raha-200":"3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd"})) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='20261215-owner-cetadin-eight-references.json'), 'Missing owner-approved source visual');
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');

@@ -3783,6 +3783,71 @@
       "publicationAuthorizedOn": "2026-12-15",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:plamid-gut-kharazmi-15",
+      "name": "پلامید گات — متوکلوپرامید هیدروکلراید قطره خوراکی 4 mg/mL، 15 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa.webp",
+      "sha256": "a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa",
+      "visualKind": "package_reference",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-cetadin-eight-references.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:bromhexine-kharazmi-60",
+      "name": "برم هگزین خوارزمی — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8.webp",
+      "sha256": "071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8",
+      "visualKind": "package_reference",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-cetadin-eight-references.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:ketoftalmic-sina-5",
+      "name": "کتوفتالمیک — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac.webp",
+      "sha256": "7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac",
+      "visualKind": "package_reference",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-cetadin-eight-references.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:guaiaphax-kharazmi-60",
+      "name": "گایافکس — گایافنزین شربت خوراکی 100 mg/5 mL، 60 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a.webp",
+      "sha256": "171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a",
+      "visualKind": "package_reference",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-cetadin-eight-references.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:stadin-g-raha-200",
+      "name": "ستادین جی — استامینوفن + گایافنزین + فنیل افرین شربت خوراکی 125 mg + 50 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd.webp",
+      "sha256": "3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd",
+      "visualKind": "package_reference",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-cetadin-eight-references.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
