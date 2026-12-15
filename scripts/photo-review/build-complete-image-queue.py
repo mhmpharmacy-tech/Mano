@@ -49,6 +49,11 @@ def published_visual_aliases(published, canonical_keys):
     return aliases
 
 FAMILY_GALLERY_ALIAS_PINS = {
+    "family:dimetin-toliddaru": "family:simethicone-amin",
+    "family:dimetimax-shahrdaru": "family:simethicone-amin",
+    "family:dicolic-kharazmi": "family:simethicone-amin",
+    "family:dicolic-gut-kharazmi": "family:simethicone-amin",
+    "family:salinal-sehat": "family:simethicone-amin",
     "family:acetaminophen-pharmachemi-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
     "family:acetaminophen-daroupakhsh-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
     "family:cephalexin-dana-250": "family:cephalexin-dana-125",
