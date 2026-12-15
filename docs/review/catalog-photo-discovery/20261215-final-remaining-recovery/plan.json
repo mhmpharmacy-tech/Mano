@@ -1,0 +1,734 @@
+{
+  "mode": "review_only",
+  "sourceHead": "e1fccead5be1335b1c60b975e08fe3e541b06fea",
+  "groups": [
+    {
+      "group": 1,
+      "members": [
+        {
+          "key": "base:nan-al110",
+          "name": "شیر خشک نان AL 110 نستله (بدون لاکتوز)",
+          "pages": [
+            "https://daroohome.com/c/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-6-%D9%85%D8%A7%D9%87-%D8%AA%D8%A7-1-%D8%B3%D8%A7%D9%84/"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 2,
+      "members": [
+        {
+          "key": "family:bb-cold-goldaru",
+          "name": "پماد ب ب کلد ۳۰ گرم",
+          "pages": [
+            "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 3,
+      "members": [
+        {
+          "key": "family:zimexir-exir",
+          "name": "زیمکسیر — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+          "pages": [
+            "https://daroosanj.com/drug/azithromycin/zimexir-powder",
+            "https://daroomaroo.com/product/zimexir-200mg-5ml-30ml-susp/"
+          ]
+        },
+        {
+          "key": "family:azithromycin-toliddaru",
+          "name": "آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-bvdj"
+          ]
+        },
+        {
+          "key": "family:azithromycin-farabi",
+          "name": "آزیترومایسین — آزیترومایسین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 30 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-wjia"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 4,
+      "members": [
+        {
+          "key": "family:ondansetron-exir",
+          "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-1qy5"
+          ]
+        },
+        {
+          "key": "family:ondansetron-asa",
+          "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-0mij"
+          ]
+        },
+        {
+          "key": "family:ondansetron-daroupakhsh",
+          "name": "اندانسترون — اندانسترون محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-ur14"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 5,
+      "members": [
+        {
+          "key": "family:simethicone-amin",
+          "name": "دایمتیکون امین — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-tlmr"
+          ]
+        },
+        {
+          "key": "family:dimetin-toliddaru",
+          "name": "دایمتین — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-fve8"
+          ]
+        },
+        {
+          "key": "family:dimetimax-shahrdaru",
+          "name": "دایمتیمکس — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-b8c6"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 6,
+      "members": [
+        {
+          "key": "family:amorax-dana-125",
+          "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-0xwb",
+            "https://daroosanj.com/drug/amoxicillin/amorax-powder"
+          ]
+        },
+        {
+          "key": "family:amoxicillin-tehranchemie-125",
+          "name": "آموکسی‌سیلین تهران شیمی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-wu33"
+          ]
+        },
+        {
+          "key": "family:amoxicillin-loghman-125",
+          "name": "آموکسی‌سیلین لقمان — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-ejo8"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 7,
+      "members": [
+        {
+          "key": "family:domperidone-sinapishgam-120",
+          "name": "دومپریدون سینا پیشگام — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 120 میلی‌لیتر",
+          "pages": [
+            "https://daroomaroo.com/product/سوسپانسیون-خوراکی-دومپریدون-سینا-پیش/",
+            "https://pillix.ir/medicine/med-rax7"
+          ]
+        },
+        {
+          "key": "family:domperidone-nona-100",
+          "name": "دومپریدون نونا — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-zcvn"
+          ]
+        },
+        {
+          "key": "family:motilomid-omid-100",
+          "name": "موتیلومید — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-j89d"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 8,
+      "members": [
+        {
+          "key": "family:salbutamol-ghazi-neb-2p5",
+          "name": "سالبوتامول شهید قاضی — سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 2.5 mg/2.5 mL، 20 واحد در جعبه",
+          "pages": [
+            "https://pillix.ir/medicine/med-zj13"
+          ]
+        },
+        {
+          "key": "family:astalin-rayan-neb-2p5",
+          "name": "آستالین رسپیولز — سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 2.5 mg/2.5 mL، 40 واحد در جعبه",
+          "pages": [
+            "https://pillix.ir/medicine/med-tzcb"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 9,
+      "members": [
+        {
+          "key": "family:pulmicort-cobel-neb-05",
+          "name": "پالمیکورت نبولایزر — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.5 mg/mL، 2 میلی‌لیتر در واحد",
+          "pages": [
+            "https://pillix.ir/medicine/med-3fk8"
+          ]
+        },
+        {
+          "key": "family:budecort-koushan-neb-05",
+          "name": "بودکورت رسپیول — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.5 mg/mL، 2 میلی‌لیتر در واحد؛ 40 واحد در جعبه",
+          "pages": [
+            "https://pillix.ir/medicine/med-49jj"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 10,
+      "members": [
+        {
+          "key": "family:pulmicort-cobel-neb-025",
+          "name": "پالمیکورت نبولایزر — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.25 mg/mL، 2 میلی‌لیتر در واحد",
+          "pages": [
+            "https://pillix.ir/medicine/med-9ugn"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 11,
+      "members": [
+        {
+          "key": "family:combiprasal-pars-neb-2p5",
+          "name": "کامبی پراسال — ایپراتروپیوم برماید + سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 200 µg + 1 mg/mL، 2.5 میلی‌لیتر در واحد",
+          "pages": [
+            "https://pillix.ir/medicine/med-xuit"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 12,
+      "members": [
+        {
+          "key": "family:stadin-d-raha-200",
+          "name": "ستادین دی — استامینوفن + دیفن هیدرامین + فنیل افرین شربت خوراکی 160 mg + 12.5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-sf57"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 13,
+      "members": [
+        {
+          "key": "family:fluticomax-nasal-200",
+          "name": "فلوتیکومکس — فلوتیکازون پروپیونات اسپری بینی 50 µg/puff، 200 پاف",
+          "pages": [
+            "https://darunet.com/drugs/اسپری-بینی-فلوتیکومکس-2/",
+            "https://pillix.ir/medicine/med-bkqz"
+          ]
+        },
+        {
+          "key": "family:apo-fluticasone-osveh-nasal-120",
+          "name": "آپو فلوتیکازون — فلوتیکازون پروپیونات اسپری بینی 50 µg/puff، 120 پاف",
+          "pages": [
+            "https://pillix.ir/medicine/med-m9e4"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 14,
+      "members": [
+        {
+          "key": "family:flixotide-armad-mdi-125",
+          "name": "فلیکسوتاید — فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 125 µg/dose، 120 پاف",
+          "pages": [
+            "https://pillix.ir/medicine/med-tecc"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 15,
+      "members": [
+        {
+          "key": "family:catosin-plus-sina-mdi-25-125",
+          "name": "کاتوسین پلاس — سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 25 µg + 125 µg/dose، 120 دوز",
+          "pages": [
+            "https://pillix.ir/medicine/med-buxr"
+          ]
+        },
+        {
+          "key": "family:seroflo-koushan-mdi-25-125",
+          "name": "سروفلو — سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 25 µg + 125 µg/dose، 120 دوز",
+          "pages": [
+            "https://pillix.ir/medicine/med-23sm"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 16,
+      "members": [
+        {
+          "key": "family:clobiotic-sina-5",
+          "name": "کلوبیوتیک — کلرامفنیکل محلول قطره چشمی 0.5%، 5 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-31kb",
+            "https://daroomaroo.com/product/قطره-چشمی-کلوبیوتیک-chlobiotic-0-5-oph-drop/"
+          ]
+        },
+        {
+          "key": "family:clobiotic-sina-10",
+          "name": "کلوبیوتیک — کلرامفنیکل محلول قطره چشمی 0.5%، 10 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-b54k"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 17,
+      "members": [
+        {
+          "key": "family:tobradex-reza-5",
+          "name": "توبرادکس — توبرامایسین + دگزامتازون سوسپانسیون قطره چشمی 0.3% + 0.1%، 5 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-c5vo"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 18,
+      "members": [
+        {
+          "key": "family:phenolglycerin-kimiagar-10",
+          "name": "گلیسیرین فنیکه کیمیاگر طوس — فنل + گلیسرین محلول قطره گوشی 6.4 g / 93.6 g، 10 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-ih96"
+          ]
+        },
+        {
+          "key": "family:phenolglycerin-hannan-10",
+          "name": "گلیسیرین فنیکه حنان — فنل + گلیسرین محلول قطره گوشی 6.4 g / 93.6 g، 10 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-j12w"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 19,
+      "members": [
+        {
+          "key": "family:hydrocortisone-irandarou-cream-15",
+          "name": "هیدروکورتیزون ایران دارو — هیدروکورتیزون استات کرم موضعی 1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-e6fp"
+          ]
+        },
+        {
+          "key": "family:hydrocortisone-toliddaru-cream-15",
+          "name": "هیدروکورتیزون تولید دارو — هیدروکورتیزون استات کرم موضعی 1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-nucc"
+          ]
+        },
+        {
+          "key": "family:dermid-pouber-cream-15",
+          "name": "درمید — هیدروکورتیزون استات کرم موضعی 1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-kr8z"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 20,
+      "members": [
+        {
+          "key": "family:betamethasone-aburaihan-cream-15",
+          "name": "بتامتازون ابوریحان — بتامتازون والرات کرم موضعی 0.1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-ovcd"
+          ]
+        },
+        {
+          "key": "family:betamethasone-behsa-cream-15",
+          "name": "بتامتازون بهسا — بتامتازون والرات کرم موضعی 0.1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-f760"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 21,
+      "members": [
+        {
+          "key": "family:betazone-caspian-oint-15",
+          "name": "بتازون — بتامتازون والرات پماد موضعی 0.1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-6b6o"
+          ]
+        },
+        {
+          "key": "family:betamethasone-behsa-oint-15",
+          "name": "بتامتازون بهسا — بتامتازون والرات پماد موضعی 0.1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-yy4s"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 22,
+      "members": [
+        {
+          "key": "family:mometasone-irandarou-cream-15",
+          "name": "مومتازون ایران دارو — مومتازون فوروآت کرم موضعی 0.1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-gnlr"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 23,
+      "members": [
+        {
+          "key": "family:triamcinolone-irandarou-oint-15",
+          "name": "تریامسینولون ایران دارو — تریامسینولون استوناید پماد موضعی 0.1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-hsfq"
+          ]
+        },
+        {
+          "key": "family:trimizan-behvazan-oint-15",
+          "name": "تریمیزان — تریامسینولون استوناید پماد موضعی 0.1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-3ilw"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 24,
+      "members": [
+        {
+          "key": "family:clotrimazole-tehranchemie-cream-15",
+          "name": "کلوتریمازول تهران شیمی — کلوتریمازول کرم موضعی 1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-8s95"
+          ]
+        },
+        {
+          "key": "family:clotrimazole-parsdaru-cream-15",
+          "name": "کلوتریمازول پارس دارو — کلوتریمازول کرم موضعی 1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-p6jp"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 25,
+      "members": [
+        {
+          "key": "family:clotrimazole-pakdaru-sol-20",
+          "name": "کلوتریمازول پاک دارو — کلوتریمازول محلول موضعی 1%، 20 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-do9i"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 26,
+      "members": [
+        {
+          "key": "family:clotrimazole-hydrocortisone-tolid-15",
+          "name": "کلوتریمازول / هیدروکورتیزون — کلوتریمازول + هیدروکورتیزون استات کرم موضعی 1% + 1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-keqt"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 27,
+      "members": [
+        {
+          "key": "family:clotrimazole-betamethasone-caspian-15",
+          "name": "کلوتریمازول / بتامتازون — کلوتریمازول + بتامتازون دی‌پروپیونات کرم موضعی 1% + 0.05%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-iikw"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 28,
+      "members": [
+        {
+          "key": "family:ketoconazole-daroupakhsh-lotion-20",
+          "name": "کتوکونازول داروپخش — کتوکونازول لوسیون موضعی 2%، 20 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-3u5i"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 29,
+      "members": [
+        {
+          "key": "family:exidel-aburaihan-cream-30",
+          "name": "اگزیدل — پیمکرولیموس کرم موضعی 1%، 30 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-krg5"
+          ]
+        },
+        {
+          "key": "family:pimoderm-tehranchemie-cream-15",
+          "name": "پیمودرم — پیمکرولیموس کرم موضعی 1%، 15 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-qjty"
+          ]
+        },
+        {
+          "key": "family:pimoderm-tehranchemie-cream-30",
+          "name": "پیمودرم — پیمکرولیموس کرم موضعی 1%، 30 گرم",
+          "pages": [
+            "https://pillix.ir/medicine/med-d6t1"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 30,
+      "members": [
+        {
+          "key": "family:mebendazole-mehr-100",
+          "name": "مبندازول مهردارو — مبندازول قرص جویدنی خوراکی 100 mg، 100 قرص در 20 نوار",
+          "pages": [
+            "https://pillix.ir/medicine/med-s1qd"
+          ]
+        },
+        {
+          "key": "family:mebendazole-rouz-100",
+          "name": "مبندازول روزدارو — مبندازول قرص جویدنی خوراکی 100 mg، 120 قرص در 10 بلیستر",
+          "pages": [
+            "https://pillix.ir/medicine/med-h2si"
+          ]
+        },
+        {
+          "key": "family:mebendazole-modava-100",
+          "name": "مبندازول مداوا — مبندازول قرص جویدنی خوراکی 100 mg، بسته نامشخص",
+          "pages": [
+            "https://pillix.ir/medicine/med-18nx"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 31,
+      "members": [
+        {
+          "key": "family:albendazole-cipla-400",
+          "name": "آلبندازول سیپلا — آلبندازول قرص جویدنی خوراکی 400 mg، 100 قرص در بطری",
+          "pages": [
+            "https://pillix.ir/medicine/med-vc0m"
+          ]
+        },
+        {
+          "key": "family:alenda-sina-400",
+          "name": "آلندا — آلبندازول قرص جویدنی خوراکی 400 mg، 100 قرص در بطری",
+          "pages": [
+            "https://pillix.ir/medicine/med-giof"
+          ]
+        },
+        {
+          "key": "family:kingazole-rayan-400",
+          "name": "کینگازول — آلبندازول قرص جویدنی خوراکی 400 mg، 100 قرص در 10 بلیستر",
+          "pages": [
+            "https://pillix.ir/medicine/med-r30p"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 32,
+      "members": [
+        {
+          "key": "family:zoviramin-amin-120",
+          "name": "زوویرامین — آسیکلوویر پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 120 میلی‌لیتر؛ یک ساشه",
+          "pages": [
+            "https://pillix.ir/medicine/med-g8ss"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 33,
+      "members": [
+        {
+          "key": "family:oseltamivir-mahhakim-60",
+          "name": "اسلتامیویر ماه داروی حکیم — اسلتامیویر (به صورت فسفات) پودر تهیه محلول خوراکی 30 mg/5 mL، 60 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-yo77"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 34,
+      "members": [
+        {
+          "key": "family:aptamil-fms",
+          "name": "آپتامیل FMS — هویت دقیق بسته نیازمند تطبیق",
+          "pages": [
+            "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 35,
+      "members": [
+        {
+          "key": "family:truvital-ar",
+          "name": "تروویتال AR — بسته نامشخص",
+          "pages": [
+            "https://www.daroosazi.com/drug-brands/truevital-ar-milk-powder/"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 36,
+      "members": [
+        {
+          "key": "family:bebelac-ha-400",
+          "name": "ببلاک HA — ۴۰۰ گرم",
+          "pages": [
+            "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DA%86-%D8%A2-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 37,
+      "members": [
+        {
+          "key": "family:cephalexin-dana-125",
+          "name": "سفال-ایکس دانا — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-r99p"
+          ]
+        },
+        {
+          "key": "family:cephalexin-jaber-125",
+          "name": "کفالکس جابر ابن حیان — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-jlpu"
+          ]
+        },
+        {
+          "key": "family:cephalexin-loghman-125",
+          "name": "سفالکسین لقمان — سفالکسین 125 mg/5 mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-ugvl"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 38,
+      "members": [
+        {
+          "key": "family:cephalexin-dana-250",
+          "name": "سفال-ایکس دانا — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-8z3x"
+          ]
+        },
+        {
+          "key": "family:cephalexin-jaber-250",
+          "name": "کفالکس جابر ابن حیان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-0suo"
+          ]
+        },
+        {
+          "key": "family:cephalexin-loghman-250",
+          "name": "سفالکسین لقمان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-fwnt"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 39,
+      "members": [
+        {
+          "key": "family:acetagrophen-drops-100",
+          "name": "استاگروفن — استامینوفن قطره خوراکی 100 mg/mL، 15 میلی‌لیتر",
+          "pages": [
+            "https://pillix.ir/medicine/med-ecmh"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 40,
+      "members": [
+        {
+          "key": "family:acetaminophen-pharmachemi-rectal-125",
+          "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 125 mg، 5 عدد",
+          "pages": [
+            "https://pillix.ir/medicine/med-qf07"
+          ]
+        }
+      ]
+    },
+    {
+      "group": 41,
+      "members": [
+        {
+          "key": "family:acetaminophen-pharmachemi-rectal-325",
+          "name": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+          "pages": [
+            "https://pillix.ir/medicine/med-eopu"
+          ]
+        },
+        {
+          "key": "family:acetaminophen-daroupakhsh-rectal-325",
+          "name": "استامینوفن داروپخش — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+          "pages": [
+            "https://pillix.ir/medicine/med-9fmd"
+          ]
+        }
+      ]
+    }
+  ]
+}
