@@ -1307,6 +1307,18 @@
       ],
       "status": "unresolved",
       "clinicalApproved": false
+    },
+    {
+      "key": "family:pediabest-iron",
+      "reason": "تعارض فرمولاسیون قطره آهن پدیابست معمولی: چند مرجع ایرانی ۷ mg/mL آهن لیپوزومال در بسته ۳۰ میلی‌لیتر گزارش می‌کنند، درحالی‌که متن ابن یمین در همان صفحه ۲۵ mg/mL فروس گلوکونات و دیجی فارماسی ۱۵ mg/mL آهن المنتال نیز ذکر می‌کند. این اعداد تأیید برچسب نیستند. نسخه معمولی، فورت و فرمول‌های دیگر جدا بمانند؛ تطبیق جدول بسته فیزیکی پیش از اتصال تصویر، مقایسه یا محاسبه دوز الزامی است.",
+      "sources": [
+        "https://www.kiansalamat.com/قطره-آهن-پدیابست/",
+        "https://ebneyamin.ir/Store/pedia-best-iron-drop-30-ml/",
+        "https://digionlinepharmacy.com/product/pedia-best-iron/",
+        "https://baladdaroo.com/product/pedia-best-iron-drop/"
+      ],
+      "status": "unresolved",
+      "clinicalApproved": false
     }
   ]
 }

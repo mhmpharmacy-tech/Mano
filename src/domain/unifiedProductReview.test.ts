@@ -604,3 +604,14 @@ test('Calcicare duplicate display is exact, filter-aware and fail-closed',()=>{
  assert.equal(compactCatalogEntries(rows.slice(0,1)).length,1);assert.equal(compactCatalogEntries(rows,new Set(['base:kharazmi-calcicare'])).length,2);
  assert.equal(compactCatalogEntries(rows.map(p=>p.origin==='base'?{...p,pack:'150 mL'}:p)).length,2);
 });
+
+
+test('PediaBest iron conflicting retail strengths never authorize comparison or an exact dose',()=>{
+ const row=d.items.find(p=>p.key==='family:pediabest-iron');
+ assert.ok(row);
+ assert.equal(row.reportedIdentity?.strength,null);
+ assert.equal(row.clinicalApproved,false);
+ assert.equal(row.labelVerified,false);
+ assert.equal(compare([row.key,'family:dayonix-irofix-drops-30']),null);
+ assert.equal(compare(['family:dayonix-irofix-drops-30',row.key]),null);
+});
