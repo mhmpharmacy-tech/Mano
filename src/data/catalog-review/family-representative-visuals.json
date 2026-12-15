@@ -789,6 +789,70 @@
         "مبندازول روزدارو",
         "مبندازول مداوا"
       ]
+    },
+    {
+      "productKey": "family:salbutamol-ghazi-neb-2p5",
+      "name": "سالبوتامول شهید قاضی — سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 2.5 mg/2.5 mL، 20 واحد در جعبه",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/c881c67632101bb03ae592fdaa7e06827479d2c90e80cfd5304538911e484660.webp",
+      "sha256": "c881c67632101bb03ae592fdaa7e06827479d2c90e80cfd5304538911e484660",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:salbutamol-ghazi-neb-2p5",
+      "sourceName": "سالبوتامول شهید قاضی — سالبوتامول (به صورت سولفات) محلول استنشاقی نبولایزر 2.5 mg/2.5 mL، 20 واحد در جعبه",
+      "sourceArchive": "docs/review/packshots/20261215-owner-four-white-frames/salbutamol-ghazi-neb-2p5.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده بسته ارسالی تأییدشده در قاب سفید ۸۰۰ پیکسل؛ تنها برای شناسایی ظاهری است. متن برچسب، غلظت نسخه و دوز بالینی جداگانه بررسی شود."
+    },
+    {
+      "productKey": "family:betamethasone-aburaihan-cream-15",
+      "name": "بتامتازون ابوریحان — بتامتازون والرات کرم موضعی 0.1%، 15 گرم",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/35a1b6adc974ca3e9113f0fde5b447caaff66935deef8cdc4edaa9f95bc24cfd.webp",
+      "sha256": "35a1b6adc974ca3e9113f0fde5b447caaff66935deef8cdc4edaa9f95bc24cfd",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:betamethasone-aburaihan-cream-15",
+      "sourceName": "بتامتازون ابوریحان — بتامتازون والرات کرم موضعی 0.1%، 15 گرم",
+      "sourceArchive": "docs/review/packshots/20261215-owner-four-white-frames/betamethasone-aburaihan-cream-15.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده بسته ارسالی تأییدشده در قاب سفید ۸۰۰ پیکسل؛ تنها برای شناسایی ظاهری است. متن برچسب، غلظت نسخه و دوز بالینی جداگانه بررسی شود."
+    },
+    {
+      "productKey": "family:clotrimazole-betamethasone-caspian-15",
+      "name": "کلوتریمازول / بتامتازون — کلوتریمازول + بتامتازون دی‌پروپیونات کرم موضعی 1% + 0.05%، 15 گرم",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/ccbbe245f75b62627998478015213029ed9734562571a504bd47c7c11954aceb.webp",
+      "sha256": "ccbbe245f75b62627998478015213029ed9734562571a504bd47c7c11954aceb",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:clotrimazole-betamethasone-caspian-15",
+      "sourceName": "کلوتریمازول / بتامتازون — کلوتریمازول + بتامتازون دی‌پروپیونات کرم موضعی 1% + 0.05%، 15 گرم",
+      "sourceArchive": "docs/review/packshots/20261215-owner-four-white-frames/clotrimazole-betamethasone-caspian-15.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده بسته ارسالی تأییدشده در قاب سفید ۸۰۰ پیکسل؛ تنها برای شناسایی ظاهری است. متن برچسب، غلظت نسخه و دوز بالینی جداگانه بررسی شود."
+    },
+    {
+      "productKey": "family:clotrimazole-pakdaru-sol-20",
+      "name": "کلوتریمازول پاک دارو — کلوتریمازول محلول موضعی 1%، 20 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/ac6630cac75ba6fe470df10c173220b0f0a904a531e215c7cbfb9f661778f6b3.webp",
+      "sha256": "ac6630cac75ba6fe470df10c173220b0f0a904a531e215c7cbfb9f661778f6b3",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:clotrimazole-pakdaru-sol-20",
+      "sourceName": "کلوتریمازول پاک دارو — کلوتریمازول محلول موضعی 1%، 20 میلی‌لیتر",
+      "sourceArchive": "docs/review/packshots/20261215-owner-four-white-frames/clotrimazole-pakdaru-sol-20.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده بسته ارسالی تأییدشده در قاب سفید ۸۰۰ پیکسل؛ تنها برای شناسایی ظاهری است. متن برچسب، غلظت نسخه و دوز بالینی جداگانه بررسی شود."
     }
   ]
 }
