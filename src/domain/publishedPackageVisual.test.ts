@@ -229,3 +229,22 @@ test('owner-selected Salbutrex 200-dose reference is exact-key visual only', () 
   assert.notEqual(publishedPackageVisualFor('family','asmasol-arang-mdi-200')?.sha256, v.sha256);
   assert.notEqual(publishedPackageVisualFor('family','starix-pars-mdi-200')?.sha256, v.sha256);
 });
+
+test('owner-approved loratadine and salbutamol representatives disclose the source brand and never bind as exact product photos', () => {
+  const representatives = JSON.parse(readFileSync(new URL('../data/catalog-review/family-representative-visuals.json', import.meta.url), 'utf8'));
+  for (const [key, brand, hash] of [
+    ['family:loratadine-tehranchemie-60', 'داروپخش', '056de1536c659270e7d69962a204d8aadec4d2a73915f21d04e49f6c26f1e3a8'],
+    ['family:salbutamol-daroupakhsh-120', 'البرز دارو', '3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8'],
+  ] as const) {
+    const row = representatives.entries.find((item: {productKey:string}) => item.productKey === key);
+    assert.ok(row);
+    assert.equal(row.sha256, hash);
+    assert.equal(row.visualKind, 'family_representative');
+    assert.equal(row.ownerVisualApproved, true);
+    assert.equal(row.clinicalApprovalGranted, false);
+    assert.equal(row.labelTextVerified, false);
+    assert.match(row.sourceName, new RegExp(brand));
+    assert.ok(row.otherBrandNames?.length);
+    assert.equal(publishedPackageVisualFor('family', key.slice(7)), undefined);
+  }
+});
