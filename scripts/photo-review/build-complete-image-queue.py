@@ -49,6 +49,8 @@ def published_visual_aliases(published, canonical_keys):
     return aliases
 
 FAMILY_GALLERY_ALIAS_PINS = {
+    "family:acetaminophen-pharmachemi-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
+    "family:acetaminophen-daroupakhsh-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
     "family:cephalexin-dana-250": "family:cephalexin-dana-125",
     "family:cephalexin-jaber-125": "family:cephalexin-dana-125",
     "family:cephalexin-jaber-250": "family:cephalexin-dana-125",

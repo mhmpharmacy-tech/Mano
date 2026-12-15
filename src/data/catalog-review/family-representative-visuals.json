@@ -884,6 +884,30 @@
         "سفالکسین کوثر ۱۲۵ و ۲۵۰"
       ],
       "limitation": "تصویر بازسازی‌شده بسته تهران‌شیمی ۱۲۵، صرفاً نماینده خانواده سوسپانسیون خوراکی؛ ۲۵۰ mg/5 mL و سایر برندها فقط به صورت متن. تصویر برای تعیین غلظت یا دوز و تأیید متن برچسب نیست."
+    },
+    {
+      "productKey": "family:acetaminophen-pharmachemi-rectal-125",
+      "name": "استامینوفن — شیاف مقعدی ۱۲۵ و ۳۲۵ میلی‌گرم",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/e444bfc17f6c6ec5f87aedf12f79bed62ddb07fa7360ec97e7485fd44b7b6ae2.webp",
+      "sha256": "e444bfc17f6c6ec5f87aedf12f79bed62ddb07fa7360ec97e7485fd44b7b6ae2",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:acetaminophen-pharmachemi-rectal-125",
+      "sourceName": "استامینوفن فارماشیمی شیاف ۱۲۵ میلی‌گرم",
+      "sourceArchive": "docs/review/packshots/20261215-owner-rectal-acetaminophen/acetaminophen-125-340.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "representedProductKeys": [
+        "family:acetaminophen-pharmachemi-rectal-325",
+        "family:acetaminophen-daroupakhsh-rectal-325"
+      ],
+      "otherBrandNames": [
+        "استامینوفن فارماشیمی ۳۲۵",
+        "استامینوفن داروپخش ۳۲۵"
+      ],
+      "limitation": "تصویر مرجع شیاف ۱۲۵ میلی‌گرم است؛ ۳۲۵ میلی‌گرم فقط به‌عنوان غلظت دیگر در متن نمایش می‌یابد. انتخاب مقدار مصرف یا تشخیص غلظت از تصویر مجاز نیست."
     }
   ]
 }

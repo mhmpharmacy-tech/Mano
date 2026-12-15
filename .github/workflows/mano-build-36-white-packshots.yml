@@ -33,8 +33,6 @@ jobs:
               # Batch 2: Drops & Suppositories (6)
               ("family:simethicone-amin", ["https://pillix.ir/medicine/med-tlmr", "https://pillix.ir/medicine/med-fve8", "https://pillix.ir/medicine/med-b8c6"]),
               ("family:clobiotic-sina-5", ["https://pillix.ir/medicine/med-31kb", "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%86%D8%B4%D9%85%DB%8C-%DA%A9%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-chlobiotic-0-5-oph-drop/", "https://pillix.ir/medicine/med-b54k"]),
-              ("family:acetaminophen-pharmachemi-rectal-125", ["https://pillix.ir/medicine/med-qf07"]),
-              ("family:acetaminophen-pharmachemi-rectal-325", ["https://pillix.ir/medicine/med-eopu", "https://pillix.ir/medicine/med-9fmd"]),
               # Batch 3: Topicals (11)
               ("family:hydrocortisone-irandarou-cream-15", ["https://pillix.ir/medicine/med-e6fp", "https://pillix.ir/medicine/med-nucc", "https://pillix.ir/medicine/med-kr8z"]),
               ("family:betamethasone-aburaihan-cream-15", ["https://pillix.ir/medicine/med-ovcd", "https://pillix.ir/medicine/med-f760"]),
