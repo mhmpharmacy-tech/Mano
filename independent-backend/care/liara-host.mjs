@@ -34,8 +34,8 @@ export function readLiaraReviewConfig(env=process.env){
 
 // The edge must have been verified to terminate HTTPS and overwrite forwarded
 // scheme headers. Never trust a header from a peer outside the exact allowlist.
-export function createLiaraReviewHandler(pool,site,dist,peers,familyAuth=null,staffAuth=null,notifications=null){
-  const app=careApp(pool,site,dist,familyAuth,staffAuth,notifications);
+export function createLiaraReviewHandler(pool,site,dist,peers,familyAuth=null,staffAuth=null,notifications=null,options={}){
+  const app=careApp(pool,site,dist,familyAuth,staffAuth,notifications,options);
   return (req,res)=>{
     if(!peers.has(peerAddress(req.socket.remoteAddress))||
       req.headers.host!==site.host||req.headers['x-forwarded-proto']!=='https'){
@@ -46,8 +46,8 @@ export function createLiaraReviewHandler(pool,site,dist,peers,familyAuth=null,st
   };
 }
 
-export function createLiaraReviewServer(pool,site,dist,peers,familyAuth=null,staffAuth=null,notifications=null){
-  return http.createServer(createLiaraReviewHandler(pool,site,dist,peers,familyAuth,staffAuth,notifications));
+export function createLiaraReviewServer(pool,site,dist,peers,familyAuth=null,staffAuth=null,notifications=null,options={}){
+  return http.createServer(createLiaraReviewHandler(pool,site,dist,peers,familyAuth,staffAuth,notifications,options));
 }
 
 // Initialize only the guarded care request handler, never a second public listener.
@@ -60,7 +60,7 @@ export async function prepareLiaraReview(env=process.env){
     const familyAuth=await prepareFamilyAuth(pool,env);
     const staffAuth=await prepareStaffAuth(pool,env);
     const notifications=await prepareConsultationNotifications(pool,env);
-    const handler=createLiaraReviewHandler(pool,site,dist,peers,familyAuth,staffAuth,notifications);
+    const handler=createLiaraReviewHandler(pool,site,dist,peers,familyAuth,staffAuth,notifications,{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true'});
     const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);
     timer.unref();
     return {handler,databaseTls:status.databaseTls,close:async()=>{clearInterval(timer);notifications?.close();await pool.end();}};
@@ -80,7 +80,7 @@ export async function startLiaraReview(env=process.env){
     const familyAuth=await prepareFamilyAuth(pool,env);
     const staffAuth=await prepareStaffAuth(pool,env);
     const notifications=await prepareConsultationNotifications(pool,env);
-    server=createLiaraReviewServer(pool,site,dist,peers,familyAuth,staffAuth,notifications);
+    server=createLiaraReviewServer(pool,site,dist,peers,familyAuth,staffAuth,notifications,{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true'});
     server.listen(port,'0.0.0.0');
     await once(server,'listening');
     console.log(JSON.stringify({careReview:true,databaseTls:status.databaseTls,port}));
