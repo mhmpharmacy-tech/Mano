@@ -3705,6 +3705,19 @@
       "identityConflictReferenceOnly": true,
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:salbutamol-jaber-mdi-200",
+      "name": "سالبوتامول جابر — سالبوتامول (به صورت سولفات) اسپری استنشاقی با دوز اندازه‌گیری‌شده 100 µg/dose، 200 دوز",
+      "category": "medicine",
+      "path": "/assets/images/published-products/e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4.png",
+      "sha256": "e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4",
+      "visualKind": "package_reference",
+      "sourcePage": "https://pillix.ir/medicine/med-g131",
+      "sourceManifest": "20261215-owner-approved-salbutrex-reference.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }

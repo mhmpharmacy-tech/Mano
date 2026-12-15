@@ -36,6 +36,6 @@ function PublicPackagePhoto({ photo }: { photo: (typeof photos.entries)[number] 
       <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی ' + photo.name + ' (پنجره جدید)'} className="block rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
         <img src={photo.path} alt={photo.name} width={200} height={160} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-36 w-full object-contain sm:h-44" />
       </a>}
-    <figcaption className="mt-2 space-y-1 text-sm leading-6"><p className="break-words font-medium">{photo.name}</p><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
+    <figcaption className="mt-2 space-y-1 text-sm leading-6"><p className="break-words font-medium">{photo.name}</p><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.productKey === 'family:salbutamol-jaber-mdi-200' ? 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
   </figure>;
 }
