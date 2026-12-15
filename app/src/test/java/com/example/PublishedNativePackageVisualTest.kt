@@ -67,6 +67,16 @@ class PublishedNativePackageVisualTest {
         assertNull(lookup("family", "vivakids-multivitamin-drops-30"))
         assertNull(lookup("family", "fefol-kids-immunity-120"))
         assertNull(lookup("family", "bb-cold-goldaru"))
-        assertNull(lookup("family", "dayonix-irofix-drops-30"))
+        // Regular Irofix was explicitly published on 2026-12-15; verify its exact
+        // reconstruction rather than treating it as an unapproved private asset.
+        val regular = lookup("family", "dayonix-irofix-drops-30")
+        assertNotNull("Missing owner-authorized regular Irofix visual", regular)
+        assertEquals("family:dayonix-irofix-drops-30", regular!!.productKey)
+        assertEquals("0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2", regular.sha256)
+        assertEquals("reference_reconstruction", regular.kind)
+        assertTrue(regular.caption.contains("متن برچسب معتبر نیست"))
+        assertNull(lookup("base", "dayonix-irofix-drops-30"))
+        assertNull(lookup("family", "dayonix-irofix-forte-drops-30"))
+        assertNotEquals(regular.sha256, lookup("family", "dayonix-irofix-syrup-150")?.sha256)
     }
 }
