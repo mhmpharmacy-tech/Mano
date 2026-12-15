@@ -11,8 +11,9 @@ function decodePublicKey(value:string){
 }
 async function waitForActivation(registration:ServiceWorkerRegistration){
   if(registration.active?.state==='activated')return;
-  const worker=registration.installing??registration.waiting??registration.active;
-  if(!worker)throw Error('Worker unavailable');
+  const candidate=registration.installing??registration.waiting??registration.active;
+  if(!candidate)throw Error('Worker unavailable');
+  const worker:ServiceWorker=candidate;
   await new Promise<void>((resolve,reject)=>{
     const done=()=>{
       if(worker.state==='activated'){cleanup();resolve();}
