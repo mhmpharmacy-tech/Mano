@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_approved_family_representatives",
+  "entries": [
+    {
+      "productKey": "family:truvital-ar",
+      "file": "truvital-ar-300.webp",
+      "sha256": "613b3a2c61313a77c0beef88a9a517f700d3087e733e52c5458f3e0d043941e4",
+      "gitBlob": "49525ece73cfd08cef8174d0157ed390c0b57bcd",
+      "width": 300,
+      "height": 300,
+      "format": "WEBP",
+      "originalSha256": "bd643cafb060e8391b682fc924caff7c03eaf6386e39092647a11dd0c0ddb095",
+      "processingMethod": "resize_webp",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}
