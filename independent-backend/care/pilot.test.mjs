@@ -1,3 +1,4 @@
+import {testNoticeOutbox} from './notice-outbox-pilot.test.mjs';
 import {testMultiCardIssuance} from './multi-card-pilot.test.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -800,4 +801,5 @@ try{
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
   await testClinicalGovernance(admin,pool);
   await testMultiCardIssuance(admin,pool,site,env);
+  await testNoticeOutbox(admin,pool);
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
