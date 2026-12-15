@@ -183,6 +183,36 @@
       "labelTextVerified": false,
       "ownerVisualApproved": true,
       "limitation": "فقط شناخت ظاهر نام تجاری؛ اختلاف فرمول یا غلظت حل نشده است. برای تعیین مقدار مصرف یا جایگزینی استفاده نشود."
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "name": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "category": "supplement",
+      "path": "/assets/images/family-representatives/461fcca9e51ce1ce3fa1d3544dedf86708664f558629f29db62c57f753c2dfcc.png",
+      "sha256": "461fcca9e51ce1ce3fa1d3544dedf86708664f558629f29db62c57f753c2dfcc",
+      "visualKind": "family_representative",
+      "sourceProductKey": "base:vitabiotics-osteocare",
+      "sourceName": "Osteocare Liquid Original — بازسازی تصویری تأیید بصری‌شده",
+      "sourceArchive": "docs/review/packshots/20261215-owner-approved-recovered/osteocare-liquid.png",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "limitation": "بازسازی تصویری است و عکس واقعی بسته نیست. اختلاف کلسیم ۳۰۰ و ۵۰۰ میلی‌گرم در ۱۰ میلی‌لیتر حل نشده؛ برای دوز یا جایگزینی استفاده نشود."
+    },
+    {
+      "productKey": "family:fefol-kids-immunity-120",
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "category": "supplement",
+      "path": "/assets/images/products/fefol-kids-immunity-120.webp",
+      "sha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",
+      "visualKind": "family_representative",
+      "sourceProductKey": "variant:var_multi_fefol_kids_immunity",
+      "sourceName": "شربت ففول کیدز + ایمیونیتی (Fefol Kids + Immunity — ۱۲۰ میلی‌لیتر)",
+      "sourceArchive": null,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "limitation": "فقط نمای خانواده ففول کیدز پلاس ایمیونیتی؛ مقدار و ترکیب آهن تأیید نشده و تطابق نسخه‌ها اثبات نشده است."
     }
   ]
 }
