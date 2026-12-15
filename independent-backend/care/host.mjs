@@ -1,3 +1,4 @@
+import { validatePushSubscription,sealPushSubscription,validPushPublicKey,pushRuntimeOptions } from './push-subscription.mjs';
 import { currentCareReminderCount } from './current-care-reminders.mjs';
 import { validateMultiMedicineDraft } from './multi-medicine-draft.mjs';
 import { prepareConsultationNotifications } from './consultation-notifications.mjs';
@@ -7,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { installWebRuntime, serveProductionWeb, closeHttpServer } from '../../server/webRuntime.ts';
-import { tokenPattern } from '../policy.mjs';
+import { tokenPattern,digest } from '../policy.mjs';
 import { connectDatabase, verifyDatabase, transaction, setSession, requireValue, CareError } from './database.mjs';
 import { beginAuthentication, finishAuthentication } from './auth.mjs';
 import { createAuthLimiter } from './auth-limiter.mjs';
@@ -135,13 +136,42 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
         await client.query('SELECT mano_care.read_consultation_notification($1)',[idField(req.body.id)]);
         return {ok:true};
       }
+      if(req.path==='/push-device'){
+        requireValue(actor.role==='family',403,'NOT_ALLOWED');
+        const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.notice_push_device_status()') IS NOT NULL AS ready");
+        requireValue(schema.ready,404,'NOT_FOUND');
+        const registrationEnabled=options.pushRegistrationEnabled===true&&Buffer.isBuffer(options.pushKey)&&options.pushKey.length===32&&validPushPublicKey(options.pushPublicKey);
+        if(req.method==='GET'){
+          const {rows:[row]}=await client.query('SELECT mano_care.notice_push_device_status() AS registered');
+          return {registered:row.registered,registrationEnabled,deliveryEnabled:false,...(registrationEnabled?{publicKey:options.pushPublicKey}:{})};
+        }
+        requireValue(req.method==='POST',404,'NOT_FOUND');
+        if(exactBodyFields(req.body,['enabled'])&&req.body.enabled===false){
+          await client.query('SELECT mano_care.revoke_notice_push_device()');
+          return {registered:false,deliveryEnabled:false};
+        }
+        requireValue(registrationEnabled,404,'NOT_FOUND');
+        requireValue(validatePushSubscription(req.body),400,'INVALID_INPUT');
+        const sealed=sealPushSubscription(req.body,digest(token),options.pushKey);
+        try{await client.query('SELECT mano_care.set_notice_push_device($1,$2)',[sealed.endpointDigest,sealed.subscriptionCipher]);}
+        catch(error){if(error.code==='23505')throw new CareError(409,'PUSH_DEVICE_ALREADY_BOUND');throw error;}
+        return {registered:true,deliveryEnabled:false};
+      }
       if(req.method==='GET' && req.path==='/current-reminders') {
         requireValue(actor.role==='family',403,'NOT_ALLOWED');
         const data=await workspace(client,actor);
         return {count:currentCareReminderCount(data.cases),scope:'current-workspace'};
       }
       if(req.method==='GET' && req.path==='/workspace') {
-        const data=await workspace(client,actor);
+        let data=await workspace(client,actor);
+        if(actor.role==='family'){
+          const {rows:[pushSchema]}=await client.query("SELECT to_regprocedure('mano_care.notice_push_device_status()') IS NOT NULL AS ready");
+          if(pushSchema.ready){
+            const {rows:[row]}=await client.query('SELECT mano_care.notice_push_device_status() AS registered');
+            const registrationEnabled=options.pushRegistrationEnabled===true&&Buffer.isBuffer(options.pushKey)&&options.pushKey.length===32&&validPushPublicKey(options.pushPublicKey);
+            data={...data,pushDevice:{registered:row.registered,registrationEnabled,deliveryEnabled:false,...(registrationEnabled?{publicKey:options.pushPublicKey}:{})}};
+          }
+        }
         const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.notice_email_preference()') IS NOT NULL AS ready");
         if(!schema.ready)return data;
         if(actor.role==='family'){
@@ -210,7 +240,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
   await verifyDatabase(pool);
   const notifications=await prepareConsultationNotifications(pool,env);
-  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),notifications,{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true'});
+  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),notifications,{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true',...pushRuntimeOptions(env)});
   const server=https.createServer({key:readFileSync(env.MANO_CARE_TLS_KEY_FILE),cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE)},app);
   server.listen(Number(env.MANO_CARE_PORT||site.port||443),'127.0.0.1');
   const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);
