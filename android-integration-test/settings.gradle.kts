@@ -37,6 +37,9 @@ dependencyResolutionManagement {
             url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
             content {
                 includeVersionByRegex("org[.]jetbrains[.]kotlin", ".*", "2[.]2[.]10")
+                // Kotlin build-tools classpath also resolves through project repositories.
+                includeVersion("org.jetbrains.kotlin", "kotlin-reflect", "1.6.10")
+                includeVersionByRegex("org[.]jetbrains[.]kotlinx", "kotlinx-coroutines-.*", "1[.]8[.]0")
                 includeVersionByRegex("org[.]jetbrains[.]kotlinx", "kotlinx-coroutines-.*", "1[.]10[.]2")
                 includeVersionByRegex("org[.]jetbrains[.]kotlinx", "kotlinx-serialization-.*", "1[.]9[.]0")
                 includeVersion("org.jetbrains", "annotations", "13.0")
