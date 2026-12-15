@@ -938,6 +938,22 @@
         "سالینال"
       ],
       "limitation": "تصویر بسته دایمتیکون فعال‌شده امین صرفاً مرجع ظاهری خانواده قطره سایمتیکون است؛ برای انتخاب غلظت یا تعیین دوز استفاده نشود."
+    },
+    {
+      "productKey": "family:bebelac-ha-400",
+      "name": "ببلاک HA — ۴۰۰ گرم",
+      "category": "special_formula",
+      "path": "/assets/images/family-representatives/302baa26ac7cbdd26ca650b0d2c6f05afe324336d60fc4ed9d1a498e9e1cd4bb.webp",
+      "sha256": "302baa26ac7cbdd26ca650b0d2c6f05afe324336d60fc4ed9d1a498e9e1cd4bb",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:bebelac-ha-400",
+      "sourceName": "ببلاک HA میلوپا — بسته فارسی ارسالی",
+      "sourceArchive": "docs/review/packshots/20261215-owner-bebelac-ha/bebelac-ha-300.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "مرجع ظاهری بسته ببلاک HA؛ درجه هیدرولیز پروتئین، ترکیب و کاربرد بالینی از تصویر تأیید نمی‌شوند."
     }
   ]
 }
