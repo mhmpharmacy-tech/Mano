@@ -337,6 +337,42 @@
         "سالبوتامول عماد"
       ],
       "limitation": "عکس مرجع متعلق به البرز دارو است؛ برندهای درج‌شده در زیر تصویر، بسته‌بندی یکسان یا قابل‌جایگزینی بالینی ندارند. تصویر صرفاً برای تشخیص خانواده شربت است."
+    },
+    {
+      "productKey": "family:carbomer-sina-gel-10",
+      "name": "اشک مصنوعی کربومر سینا — کربومر ژل چشمی 0.2%، 10 گرم",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/dddaa7ac9ff3570a1edfaa5ba46d0132ec51fecf382f58a59fd617d17f8cf628.webp",
+      "sha256": "dddaa7ac9ff3570a1edfaa5ba46d0132ec51fecf382f58a59fd617d17f8cf628",
+      "visualKind": "family_representative",
+      "sourceProductKey": "unassigned:liposic-gel",
+      "sourceName": "لیپوزیک Bausch + Lomb — ژل چشمی کربومر 980، 0.2%",
+      "sourceArchive": "docs/review/packshots/20261215-owner-cetadin-eight-originals/liposic-gel.webp",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "otherBrandNames": [
+        "اشک مصنوعی کربومر سینا"
+      ],
+      "limitation": "عکس مربوط به لیپوزیک است و نمای بسته سینا نیست؛ تنها مرجع دیداری ژل چشمی کربومر است. برند، برچسب و قابلیت جایگزینی بالینی باید جداگانه بررسی شوند."
+    },
+    {
+      "productKey": "family:picolaxin-behsa-15",
+      "name": "پیکولاکسین بهسا — سدیم پیکوسولفات قطره خوراکی 7.5 mg/mL، 15 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/45d11edc3e0fc01f0014e81e427e3ef822c01738250a957a7835db22f24c2acc.webp",
+      "sha256": "45d11edc3e0fc01f0014e81e427e3ef822c01738250a957a7835db22f24c2acc",
+      "visualKind": "family_representative",
+      "sourceProductKey": "unassigned:picovi-alhavi",
+      "sourceName": "پیکووی الحاوی — قطره خوراکی سدیم پیکوسولفات 7.5 mg/mL",
+      "sourceArchive": "docs/review/packshots/20261215-owner-nine-originals/picovi-alhavi.webp",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "otherBrandNames": [
+        "پیکولاکسین بهسا"
+      ],
+      "limitation": "مرجع تصویری مربوط به برند پیکووی الحاوی است، نه پیکولاکسین بهسا. تصویر به معنی یکسان بودن بسته‌ها، دستور مصرف یا تأیید بالینی نیست."
     }
   ]
 }

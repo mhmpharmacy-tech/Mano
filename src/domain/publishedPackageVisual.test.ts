@@ -248,3 +248,20 @@ test('owner-approved loratadine and salbutamol representatives disclose the sour
     assert.equal(publishedPackageVisualFor('family', key.slice(7)), undefined);
   }
 });
+
+test('Picovi and Liposic retain different source-brand identities in representative gallery only', () => {
+  const representatives = JSON.parse(readFileSync(new URL('../data/catalog-review/family-representative-visuals.json', import.meta.url), 'utf8'));
+  for (const [key, source, hash] of [
+    ['family:picolaxin-behsa-15','پیکووی الحاوی','45d11edc3e0fc01f0014e81e427e3ef822c01738250a957a7835db22f24c2acc'],
+    ['family:carbomer-sina-gel-10','لیپوزیک','dddaa7ac9ff3570a1edfaa5ba46d0132ec51fecf382f58a59fd617d17f8cf628'],
+  ] as const) {
+    const item = representatives.entries.find((row: {productKey: string}) => row.productKey === key);
+    assert.ok(item);
+    assert.equal(item.sha256,hash);
+    assert.match(item.sourceName,new RegExp(source));
+    assert.equal(item.labelTextVerified,false);
+    assert.equal(item.clinicalApprovalGranted,false);
+    assert.equal(item.visualKind,'family_representative');
+    assert.equal(publishedPackageVisualFor('family',key.slice(7)),undefined);
+  }
+});
