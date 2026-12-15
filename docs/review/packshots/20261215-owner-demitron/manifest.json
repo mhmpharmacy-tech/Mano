@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_approved_family_representatives",
+  "entries": [
+    {
+      "productKey": "family:ondansetron-exir",
+      "file": "demitron-320.webp",
+      "sha256": "a3250b9f01af20e6d80bd7ccd90297e6e93d2189ee929373dd0aed83b9096967",
+      "gitBlob": "6f9d543f2f4a296754d2e7541c4561ca216ee0fd",
+      "originalSha256": "5a6dc959606b3977a6d5b0313fa9f0c5b092b67f923623b788a8b72fc53a271a",
+      "width": 320,
+      "height": 320,
+      "sourceName": "Demitron تهران‌شیمی",
+      "processingMethod": "resize only; WebP compression",
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}
