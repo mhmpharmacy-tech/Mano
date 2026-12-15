@@ -21,6 +21,9 @@ pluginManagement {
                 includeVersion("org.jetbrains", "annotations", "23.0.0")
                 includeVersion("com.google.code.gson", "gson", "2.11.0")
                 includeVersion("com.google.code.gson", "gson-parent", "2.11.0")
+                // Pinned Gson annotation dependency observed failing with Maven HTTP 429.
+                includeVersion("com.google.errorprone", "error_prone_annotations", "2.27.0")
+                includeVersion("com.google.errorprone", "error_prone_parent", "2.27.0")
             }
         }
         mavenCentral()
