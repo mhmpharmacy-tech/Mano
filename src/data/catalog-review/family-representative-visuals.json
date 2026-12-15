@@ -579,6 +579,28 @@
       "ownerVisualApproved": false,
       "visualApprovalBasis": "owner_matrix_recovered_reference",
       "limitation": "تصویر اصلی بسته ایرانی، وضوح محدود؛ نوشته‌های برچسب و دستور مصرف تأیید نشده‌اند. با ستادین G و DC اشتباه نشود."
+    },
+    {
+      "productKey": "family:pulmicort-cobel-neb-05",
+      "name": "پولمیکورت نبولایزر — بودزوناید",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31.png",
+      "sha256": "12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:pulmicort-cobel-neb-05",
+      "sourceName": "Pulmicort 0.5 mg/mL — 2 mL (بسته منطقه‌ای AstraZeneca)",
+      "sourceArchive": "docs/review/packshots/20261215-direct-three-recovered/pulmicort05.png",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "representedProductKeys": [
+        "family:pulmicort-cobel-neb-025"
+      ],
+      "otherBrandNames": [
+        "پولمیکورت 0.25 mg/mL — آمپول نبولایزر 2 mL"
+      ],
+      "limitation": "تصویر نماینده بسته ۰٫۵ میلی‌گرم/میلی‌لیتر با نوشته عربی است؛ تطابق دقیق بسته ایران تأیید نشده است. قدرت ۰٫۲۵ میلی‌گرم/میلی‌لیتر فقط به‌صورت متن درج می‌شود؛ دو قدرت از نظر مقدار دارو یکسان نیستند."
     }
   ]
 }

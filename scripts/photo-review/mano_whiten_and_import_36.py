@@ -81,8 +81,6 @@ TARGET_UNITS: dict[str, tuple[str, str]] = {
     "family:exidel-aburaihan-cream-30": ("اگزیدل — کرم موضعی پیمکرولیموس ۱٪", "medicine"),
     # Batch 4: Respiratory (5)
     "family:salbutamol-ghazi-neb-2p5": ("سالبوتامول شهید قاضی — محلول نبولایزر", "medicine"),
-    "family:pulmicort-cobel-neb-025": ("پالمیکورت نبولایزر — ۰.۲۵ میلی‌گرم/میلی‌لیتر", "medicine"),
-    "family:pulmicort-cobel-neb-05": ("پالمیکورت نبولایزر — ۰.۵ میلی‌گرم/میلی‌لیتر", "medicine"),
     "family:combiprasal-pars-neb-2p5": ("کامبی پراسال — محلول نبولایزر", "medicine"),
     "family:catosin-plus-sina-mdi-25-125": ("کاتوسین پلاس — اسپری استنشاقی ۲۵/۱۲۵", "medicine"),
     # Batch 5: Oral Medicines (10)
