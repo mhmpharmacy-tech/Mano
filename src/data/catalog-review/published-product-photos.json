@@ -3624,6 +3624,32 @@
       "publicationAuthorizedOn": "2026-12-15",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:bebelac-ar",
+      "name": "شیر خشک ببلاک AR (آنتی‌رفلاکس) میلوپا (۴۰۰ گرم)",
+      "category": "formula",
+      "path": "/assets/images/published-products/a98642bbf82fb582aedc2761b3238cbfd44e0a5b094f4006ac906d9fc3563407.webp",
+      "sha256": "a98642bbf82fb582aedc2761b3238cbfd44e0a5b094f4006ac906d9fc3563407",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-approved-bebelac-cerelac-reconstructions.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:cerelac-wheat-fruit-milk",
+      "name": "سرلاک گندم و میوه همراه شیر ۴۰۰ گرم",
+      "category": "food",
+      "path": "/assets/images/published-products/771155bd269a96ea44469e02105c378c249327df626ddc7fc54208de932c2383.webp",
+      "sha256": "771155bd269a96ea44469e02105c378c249327df626ddc7fc54208de932c2383",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261215-owner-approved-bebelac-cerelac-reconstructions.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
