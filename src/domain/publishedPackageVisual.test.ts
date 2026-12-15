@@ -164,3 +164,14 @@ test('Regular Irofix owner-approved reconstruction resolves only to its 30 mL dr
   assert.notEqual(publishedPackageVisualFor('family','dayonix-irofix-forte-drops-30')?.sha256,visual.sha256);
   assert.notEqual(publishedPackageVisualFor('family','dayonix-irofix-syrup-150')?.sha256,visual.sha256);
 });
+
+
+test('Irox original hair shampoo visual resolves only to the exact product and is not label evidence', () => {
+  const visual = publishedPackageVisualFor('base','irox-sweet-sleep-shampoo');
+  assert.ok(visual);
+  assert.equal(visual.sha256,'472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69');
+  assert.equal(visual.visualKind,'photographic_reference');
+  assert.equal(visual.labelTextVerified,false);
+  assert.equal(visual.clinicalApprovalGranted,false);
+  assert.equal(publishedPackageVisualFor('family','irox-sweet-sleep-shampoo'),undefined);
+});
