@@ -26,7 +26,9 @@
       "independentRightsDocumentsInspected": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "Iron strength 10 vs 15 mg/mL unresolved."
+      "reason": "Iron strength 10 vs 15 mg/mL unresolved.",
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "productKey": "base:eurhovital-kinder-multivitamin",
@@ -45,7 +47,9 @@
       "independentRightsDocumentsInspected": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "NEW formula, vitamin K conflict unresolved."
+      "reason": "NEW formula, vitamin K conflict unresolved.",
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "productKey": "base:eurhovital-omega3-zinc-kids",
@@ -64,7 +68,9 @@
       "independentRightsDocumentsInspected": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "200 mL package; flavor and quantitative formulation conflict unresolved."
+      "reason": "200 mL package; flavor and quantitative formulation conflict unresolved.",
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "productKey": "base:intrapharm-fefol-kids",
@@ -83,7 +89,9 @@
       "independentRightsDocumentsInspected": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "7 vs 14 mg strengths are distinct; exact variant must be identified."
+      "reason": "7 vs 14 mg strengths are distinct; exact variant must be identified.",
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "productKey": "base:sanostol-plus-iron",
@@ -102,7 +110,9 @@
       "independentRightsDocumentsInspected": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "Iron strength 5 vs 10 mg/5 mL unresolved."
+      "reason": "Iron strength 5 vs 10 mg/5 mL unresolved.",
+      "photoApproved": false,
+      "clinicalApproved": false
     }
   ]
 }
