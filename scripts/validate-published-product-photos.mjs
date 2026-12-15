@@ -540,3 +540,35 @@ for (const name of readdirSync(resolve(root, 'public/assets/images/published-pro
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
 }
 console.log(`Verified ${keys.size} published product photos and unchanged clinical scope.`);
+
+
+// Family representatives are a separate gallery-only publication relation, never
+// a substitute for exact-product lookup or clinical validation.
+const familyVisuals = read('src/data/catalog-review/family-representative-visuals.json');
+const familyExpected = new Map([["family:similac-neosure-400","family:similac-neosure-400","94a5f76a3a5eeba79e8fe61b65d3b0ad607273aff00763ed81b287ff201b19d1"],["family:similac-total-comfort-1-400","family:similac-total-comfort-1-400","88803e9448d9546723602731f3a6a3d5162da915d155e1fadc1508d6c47d81a7"],["family:similac-total-comfort-2-400","family:similac-total-comfort-2-400","44f7e23e6023c846044863a8d5f8fe70f557c81edc57663fee054d39fdd2286e"],["family:mahbaflu-30","family:mahbaflu-75","3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93"],["family:bromhexine-kharazmi-120","family:bromhexine-kharazmi-60","071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8"]].map(([target,source,hash])=>[target,{source,hash}]));
+assert.equal(familyVisuals.schemaVersion,1);
+assert.equal(familyVisuals.scope,'standalone_gallery_only');
+assert.equal(familyVisuals.clinicalApprovalGranted,false);
+assert.equal(familyVisuals.entries.length,familyExpected.size);
+assert.equal(new Set(familyVisuals.entries.map(e=>e.productKey)).size,familyExpected.size);
+for(const v of familyVisuals.entries){
+  const pin=familyExpected.get(v.productKey);
+  assert(pin && pin.source===v.sourceProductKey && pin.hash===v.sha256);
+  assert.equal(v.visualKind,'family_representative');
+  assert.equal(v.clinicalApprovalGranted,false);
+  assert.equal(v.labelTextVerified,false);
+  assert.equal(v.ownerVisualApproved,true);
+  assert(v.limitation && v.sourceName && v.name);
+  assert(!registry.entries.some(e=>e.productKey===v.productKey),'Family representative cannot replace exact publication');
+  assert.equal(createHash('sha256').update(readFileSync(resolve(root,'public'+v.path))).digest('hex'),v.sha256);
+  if(v.sourceArchive){
+    assert.equal(v.path,'/assets/images/family-representatives/'+v.sha256+'.png');
+    const archive=read('docs/review/packshots/20261215-owner-selected-ten/manifest.json').entries.find(e=>e.productKey===v.productKey);
+    assert(archive && archive.ownerVisualApproved===true && archive.sha256===v.sha256 && archive.clinicalApproved===false);
+    assert.equal(v.sourceArchive,'docs/review/packshots/20261215-owner-selected-ten/'+archive.file);
+    assert.equal(createHash('sha256').update(readFileSync(resolve(root,v.sourceArchive))).digest('hex'),v.sha256);
+  }else{
+    const source=registry.entries.find(e=>e.productKey===v.sourceProductKey);
+    assert(source && source.sha256===v.sha256 && source.path===v.path && source.clinicalApprovalGranted===false && !source.identityConflictReferenceOnly);
+  }
+}

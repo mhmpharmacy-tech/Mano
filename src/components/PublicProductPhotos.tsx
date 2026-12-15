@@ -1,5 +1,8 @@
 import { useId, useState } from 'react';
 import photos from '../data/catalog-review/published-product-photos.json';
+import representatives from '../data/catalog-review/family-representative-visuals.json';
+
+type FamilyRepresentative = (typeof representatives.entries)[number];
 import { matchesPackageSearch } from '../domain/packagePhotoSearch.ts';
 
 // This explicit publication list is separate from candidate and clinical registries.
@@ -9,6 +12,7 @@ export function PublicProductPhotos({ category }: { category?: string }) {
   const searchId = useId();
   const rows = photos.entries.filter(p => (!category || p.category === category) &&
     matchesPackageSearch(p.name, query));
+  const familyRows = representatives.entries.filter(p => (!category || p.category === category) && (matchesPackageSearch(p.name, query) || matchesPackageSearch(p.sourceName, query)));
   const pageCount = Math.max(1, Math.ceil(rows.length / 24));
   const currentPage = Math.min(page, pageCount - 1);
   return <section className="mano-sheet-section space-y-3" dir="rtl" aria-label="تصاویر محصولات" data-testid="published-product-photos">
@@ -17,10 +21,17 @@ export function PublicProductPhotos({ category }: { category?: string }) {
     <label htmlFor={searchId} className="block text-sm">جست‌وجوی تصویر محصول</label>
     <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); }} placeholder="نام، برند یا حجم بسته" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
     <p role="status" className="text-xs">{rows.length.toLocaleString('fa-IR')} تصویر</p>
-    {rows.length === 0 && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
+    {rows.length === 0 && familyRows.length === 0 && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
     <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
       {rows.slice(currentPage * 24, (currentPage + 1) * 24).map(p => <PublicPackagePhoto key={p.productKey} photo={p} />)}
     </div>
+    {familyRows.length > 0 && <section className="space-y-2 border-t border-[var(--mano-border)] pt-3" aria-label="تصاویر نماینده خانواده" data-testid="family-representative-gallery">
+      <h3 className="font-bold text-sm">تصاویر نماینده خانواده محصول</h3>
+      <p className="text-xs leading-6">این تصاویر مستقل از پرونده دارویی هستند؛ حجم، غلظت یا فرمول ممکن است متفاوت باشد. از تصویر برای تعیین دوز، انتخاب فرآورده یا جایگزینی استفاده نکنید.</p>
+      <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
+        {familyRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo}/>)}
+      </div>
+    </section>}
     {rows.length > 24 && <nav aria-label="صفحه‌های تصاویر محصولات" className="flex flex-wrap items-center gap-3 text-sm">
       <button type="button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)} className="mano-btn-outline min-h-[44px] disabled:opacity-40">قبلی</button>
       <span>صفحه {(currentPage + 1).toLocaleString('fa-IR')} از {pageCount.toLocaleString('fa-IR')}</span>
@@ -37,5 +48,18 @@ function PublicPackagePhoto({ photo }: { photo: (typeof photos.entries)[number] 
         <img src={photo.path} alt={photo.name} width={200} height={160} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-36 w-full object-contain sm:h-44" />
       </a>}
     <figcaption className="mt-2 space-y-1 text-sm leading-6"><p className="break-words font-medium">{photo.name}</p><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.productKey === 'family:salbutamol-jaber-mdi-200' ? 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
+  </figure>;
+}
+
+function FamilyRepresentativePhoto({photo}: {photo: FamilyRepresentative}) {
+  const [failed,setFailed] = useState(false);
+  return <figure className="m-0 min-w-0 rounded-xl border border-[var(--mano-border)] p-3" data-representative-key={photo.productKey}>
+    <figcaption className="space-y-1 text-sm leading-6">
+      <p className="font-bold break-words">{photo.name}</p>
+      <p className="text-xs">تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست.</p>
+      <p className="text-xs">{photo.limitation}</p>
+    </figcaption>
+    {failed ? <p className="text-xs">تصویر در دسترس نیست</p> : <div className="mt-2 rounded-lg bg-white p-2"><img src={photo.path} alt={'نمای بسته مرجع: '+photo.sourceName} loading="lazy" decoding="async" onError={()=>setFailed(true)} className="h-36 w-full object-contain sm:h-44"/></div>}
+    <p className="mt-1 text-xs leading-6">بسته مرجع: {photo.sourceName} · متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
   </figure>;
 }
