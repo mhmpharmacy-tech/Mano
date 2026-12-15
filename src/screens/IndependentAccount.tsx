@@ -27,7 +27,8 @@ import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
-type Card = { medicine: string; strength: string; instructions: string; followUp: string; issuedAt: string };
+type CardItem = { medicine: string; strength: string; instructions: string; followUp: string };
+type Card = CardItem & { issuedAt: string; items?: CardItem[] };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
@@ -145,7 +146,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
   </form>;
 }
 
-function printCareLabel(card: Card, childAlias: string, pharmacy: string) {
+function printCareLabel(card: CardItem, childAlias: string, pharmacy: string) {
   const tab = window.open('', '_blank', 'popup');
   if (!tab) return false;
   tab.opener = null;
@@ -649,11 +650,22 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p>برای بررسی دستور مصرف با داروساز یا پزشک تماس بگیرید. صرفاً به دلیل لغو دسترسی، درمان را خودسرانه تغییر ندهید یا قطع نکنید.</p>
             </div> : c.card ? <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
-              <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>
-              {!family && surface === 'desk' && !c.withdrawn &&
-                <button type="button" className={button} onClick={() => {
-                  if (c.card && !printCareLabel(c.card,c.alias,c.pharmacy)) setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
-                }}>چاپ برچسب دارو</button>}
+              {c.card.items && c.card.items.length>=2 ? <>
+                <h5 className="font-bold">کارت مراقبت چنددارویی · {c.card.items.length.toLocaleString('fa-IR')} دارو</h5>
+                {c.card.items.map((item,index)=><section key={index} className="space-y-2 rounded-xl border p-3" aria-label={'داروی '+(index+1).toLocaleString('fa-IR')}>
+                  <h6 className="font-bold">داروی {(index+1).toLocaleString('fa-IR')}</h6>
+                  <dl>{cardFields.map(k=><div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{item[k]}</dd></div>)}</dl>
+                  {!family&&surface==='desk'&&!c.withdrawn&&<button type="button" className={button} onClick={()=>{
+                    if(!printCareLabel(item,c.alias,c.pharmacy))setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
+                  }}>چاپ برچسب همین دارو</button>}
+                </section>)}
+              </> : <>
+                <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>
+                {!family && surface === 'desk' && !c.withdrawn &&
+                  <button type="button" className={button} onClick={() => {
+                    if (c.card && !printCareLabel(c.card,c.alias,c.pharmacy)) setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
+                  }}>چاپ برچسب دارو</button>}
+              </>}
             </> : !family && surface === 'desk' && !c.withdrawn ?
               <><CareIssueForm onSubmit={e => send(e, 'cases/' + c.id + '/card')}/>
               <MultiMedicineDraft key={user.context+':'+c.id} validate={draft=>api<{status:string;count?:number;index?:number;issuable?:boolean}>('cases/'+c.id+'/multi-medicine-draft',draft,user.context)}
