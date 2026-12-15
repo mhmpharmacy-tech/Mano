@@ -1,3 +1,4 @@
+import { currentCareReminderCount } from './current-care-reminders.mjs';
 import { validateMultiMedicineDraft } from './multi-medicine-draft.mjs';
 import { prepareConsultationNotifications } from './consultation-notifications.mjs';
 import { idField } from './records.mjs';
@@ -133,6 +134,11 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
         requireValue(exactBodyFields(req.body,['id']));
         await client.query('SELECT mano_care.read_consultation_notification($1)',[idField(req.body.id)]);
         return {ok:true};
+      }
+      if(req.method==='GET' && req.path==='/current-reminders') {
+        requireValue(actor.role==='family',403,'NOT_ALLOWED');
+        const data=await workspace(client,actor);
+        return {count:currentCareReminderCount(data.cases),scope:'current-workspace'};
       }
       if(req.method==='GET' && req.path==='/workspace') {
         const data=await workspace(client,actor);

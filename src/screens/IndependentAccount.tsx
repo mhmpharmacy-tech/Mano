@@ -1,3 +1,5 @@
+import { CareReminderFields,CareReminderDisplay,selectedCareReminder,type CareReminderPlan } from '../components/CareReminderFields.tsx';
+import { CurrentCareReminders } from '../components/CurrentCareReminders.tsx';
 import { CareCardPhotoSelect,CareCardPackagePhoto,selectedCareCardPhoto,type CarePhotoBinding } from '../components/CareCardPackagePhoto.tsx';
 import { MultiMedicineDraft } from '../components/MultiMedicineDraft.tsx';
 import { ConsultationNotifications } from '../components/ConsultationNotifications.tsx';
@@ -28,7 +30,7 @@ import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
-type CardItem = { medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding };
+type CardItem = { medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
 type Card = CardItem & { issuedAt: string; items?: CardItem[] };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
@@ -141,6 +143,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
     </label>
     <Field name="followUp" max={120} />
     <CareCardPhotoSelect />
+    <CareReminderFields />
     <PrivateCardReview />
     <section className="space-y-1 rounded-xl border p-3" aria-label="پیش‌نمایش دستور خانواده و برچسب">
       <h5 className="font-bold">پیش‌نمایش دستور خانواده و برچسب</h5>
@@ -499,11 +502,13 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       try {
         const photo=selectedCareCardPhoto(body);
         if(photo)body.photo=photo;
+        const reminder=selectedCareReminder(body);
+        if(reminder)body.reminder=reminder;
       } catch(error) {
         setNotice(error instanceof Error?error.message:'تطبیق تصویر تأیید نشد.');
         return;
       }
-      for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed']) delete body[k];
+      for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed','care_reminderEnabled','care_reminderStart','care_reminderEnd','care_reminderConfirmed',...Array.from({length:4},(_,i)=>'care_reminderTime'+i)]) delete body[k];
     }
     if (path === 'followups') {
       body.caseId = typeof body.caseId === 'string' && body.caseId.trim() ? body.caseId.trim() : null;
@@ -590,6 +595,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
           </div>
         </div>
+        {family && data && <CurrentCareReminders key={user.context} context={user.context}
+          check={signal=>api<{count:number;scope:string}>('current-reminders',undefined,user.context,signal)}
+          onOpen={()=>{if(surface!=='cards')navigate({name:'care-cards'});else document.getElementById('care-cases-list')?.scrollIntoView({block:'start'});}}/>}
         {!family && data && <ConsultationNotifications key={user.context} context={user.context} api={api} onOpen={caseId => {
           if (surface !== 'desk') navigate({ name: 'ask-pharmacist', loginEntry: 'professional' });
           else document.getElementById('consultation-' + caseId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -648,7 +656,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           </form>
         )}
         {surface !== 'profile' && data && <>
-          <div className="mano-sheet-section space-y-2">
+          <div id="care-cases-list" className="mano-sheet-section space-y-2">
             <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
@@ -690,6 +698,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 {c.card.items.map((item,index)=><section key={index} className="space-y-2 rounded-xl border p-3" aria-label={'داروی '+(index+1).toLocaleString('fa-IR')}>
                   <h6 className="font-bold">داروی {(index+1).toLocaleString('fa-IR')}</h6>
                   <CareCardPackagePhoto photo={item.photo} medicine={item.medicine} strength={item.strength}/>
+                  <CareReminderDisplay plan={item.reminder}/>
                   <dl>{cardFields.map(k=><div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{item[k]}</dd></div>)}</dl>
                   {!family&&surface==='desk'&&!c.withdrawn&&<button type="button" className={button} onClick={()=>{
                     if(!printCareLabel(item,c.alias,c.pharmacy))setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
@@ -697,6 +706,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 </section>)}
               </> : <>
                 <CareCardPackagePhoto photo={c.card.photo} medicine={c.card.medicine} strength={c.card.strength}/>
+                <CareReminderDisplay plan={c.card.reminder}/>
                 <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>
                 {!family && surface === 'desk' && !c.withdrawn &&
                   <button type="button" className={button} onClick={() => {
