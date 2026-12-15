@@ -104,14 +104,36 @@ def build(root=ROOT):
             require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==r["sha256"],"registered image bytes mismatch")
             dest.add(key)
     archives=defaultdict(list)
+    unassigned_archives=[]
+    # Explicitly pinned, owner-supplied references without a canonical product.
+    # Verify their bytes and approval flags, but never count them as product coverage.
+    unassigned_pins={
+        ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "phenolglycerin.webp"): "b157789d29cf2af714e84db70f564a977e5c1ef9f8891abcc1fea78003443a27",
+        ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "lusidamin-120.webp"): "72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b",
+        ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "picovi-alhavi.webp"): "45d11edc3e0fc01f0014e81e427e3ef822c01738250a957a7835db22f24c2acc",
+        ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "flutizox-250.webp"): "77814c3e976ae8a8b5c754f8b660fde6c4a9ece65bd2775ce1d5690da75518af",
+        ("docs/review/packshots/20261215-owner-cetadin-eight-originals/manifest.json", "salbutamol-alborz-120.webp"): "3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8",
+        ("docs/review/packshots/20261215-owner-cetadin-eight-originals/manifest.json", "dextromethorphan-120.webp"): "4968e33511e4d30b4814066e252f1cbb3dfa5f6d45c368d59061e3b1ca761ec3",
+        ("docs/review/packshots/20261215-owner-cetadin-eight-originals/manifest.json", "loratadine-daroupakhsh-60.webp"): "056de1536c659270e7d69962a204d8aadec4d2a73915f21d04e49f6c26f1e3a8",
+        ("docs/review/packshots/20261215-owner-cetadin-eight-originals/manifest.json", "liposic-gel.webp"): "dddaa7ac9ff3570a1edfaa5ba46d0132ec51fecf382f58a59fd617d17f8cf628",
+    }
     for mf in sorted((root/"docs/review/packshots").glob("*/manifest.json")):
         for r in read(mf)["entries"]:
             key=r["productKey"]
-            require(key in by_key and Path(r["file"]).name==r["file"],"archive identity/path mismatch")
+            require(Path(r["file"]).name==r["file"],"archive path mismatch")
+            if key is None:
+                pin=(str(mf.relative_to(root)),r["file"])
+                require(unassigned_pins.get(pin)==r["sha256"],"unassigned archive not explicitly pinned")
+            else:
+                require(key in by_key,"archive identity mismatch")
             require(all(r.get(k) is False for k in ("photoApproved","clinicalApproved","labelVerified","runtimeImported")),"archive cannot claim approval")
             path=mf.parent/r["file"]
             require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==r["sha256"],"archive checksum mismatch")
-            archives[key].append(str(path.relative_to(root)))
+            if key is None:
+                unassigned_archives.append(str(path.relative_to(root)))
+            else:
+                archives[key].append(str(path.relative_to(root)))
+    require(len(unassigned_archives)==len(unassigned_pins) and len(set(unassigned_archives))==len(unassigned_pins),"unassigned archive inventory mismatch")
     # Explicit allowlist of historical private evidence. Never infer approval or current
     # byte availability from a report, even when the historical hash is known.
     private_reports=defaultdict(list)
@@ -227,7 +249,7 @@ def build(root=ROOT):
     require(sum(active_counts.values())==len(active_rows), "active status count mismatch")
     counts=Counter(r["status"] for r in rows)
     require(sum(len(r["members"]) for r in rows)==len(items),"missing product")
-    return dict(schemaVersion=1,publishedVisualCoverage=publication_coverage,ownerScope=dict(source="src/data/clinical-rules/owner-catalog-scope-v71.json",excludedProducts=len(excluded),excludedUnits=len(rows)-len(active_rows),partialUnits=sum(r["ownerScope"]=="partial" for r in rows),activeProducts=len(items)-len(excluded),activeUnits=len(active_rows),activeCounts=dict(active_counts)),mode="source_acquisition_review_only",coverageScope="Registered and locally verified archive assets plus source links only; not total historical private image library coverage. Legacy needs_source does not account for published visuals; use effective coverage and activeNeedsSourceAfterPublishedVisuals (including pinned visual-only aliases) to avoid reacquisition.",privateReportedProducts=len(private_reports),privateReportedUnits=sum(any(p["key"] in private_reports for p in members) for members in groups.values()),privateReportedUnresolvedUnits=sum(r["status"]=="needs_source" and any(p["privateArchiveReports"] for p in r["members"]) for r in rows),catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
+    return dict(schemaVersion=1,publishedVisualCoverage=publication_coverage,ownerScope=dict(source="src/data/clinical-rules/owner-catalog-scope-v71.json",excludedProducts=len(excluded),excludedUnits=len(rows)-len(active_rows),partialUnits=sum(r["ownerScope"]=="partial" for r in rows),activeProducts=len(items)-len(excluded),activeUnits=len(active_rows),activeCounts=dict(active_counts)),mode="source_acquisition_review_only",coverageScope="Registered and locally verified archive assets plus source links only; not total historical private image library coverage. Legacy needs_source does not account for published visuals; use effective coverage and activeNeedsSourceAfterPublishedVisuals (including pinned visual-only aliases) to avoid reacquisition.",privateReportedProducts=len(private_reports),privateReportedUnits=sum(any(p["key"] in private_reports for p in members) for members in groups.values()),privateReportedUnresolvedUnits=sum(r["status"]=="needs_source" and any(p["privateArchiveReports"] for p in r["members"]) for r in rows),catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),unassignedArchivedAssets=len(unassigned_archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
