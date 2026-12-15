@@ -1,3 +1,5 @@
+import {CareInstructionFields} from './CareInstructionFields.tsx';
+import {structuredCareDirections} from '../domain/structuredCareDirections.ts';
 import {FollowupScheduleFields,type FollowupSelection} from './FollowupSchedule.tsx';
 import {CareReminderFields,selectedCareReminder,type CareReminderSelection} from './CareReminderFields.tsx';
 import { CareCardPhotoSelect,CareCardPackagePhoto,selectedCareCardPhoto,type CarePhotoSelection } from './CareCardPackagePhoto.tsx';
@@ -38,7 +40,7 @@ function DraftEditor({validate,issue}:DraftActions){
     if(busy||issueAttempted||items.length>=8)return;
     const body=Object.fromEntries(new FormData(event.currentTarget));
     const medicine=String(body.medicine??'').trim(),strength=String(body.strength??'').trim(),followUp=String(body.followUp??'').trim();
-    const instructions=composeCareInstructions(body.reviewMode,body.instructions,body.review_enteredMg,body.review_enteredMl);
+    const instructions=composeCareInstructions(body.reviewMode,structuredCareDirections(body),body.review_enteredMg,body.review_enteredMl);
     if(!medicine||!strength||!followUp||!instructions||body.attested!=='on'||!checks.every(k=>body[k]==='on')){
       setFeedback('اطلاعات و تأییدهای این دارو را تکمیل کنید.');return;
     }
@@ -46,6 +48,7 @@ function DraftEditor({validate,issue}:DraftActions){
       liquid:body.reviewMode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
     let photo:CarePhotoSelection|undefined;
     try{photo=selectedCareCardPhoto(body);}catch(error){setFeedback(error instanceof Error?error.message:'تطبیق تصویر تأیید نشد.');return;}
+    body.instructions=instructions;
     let reminder:CareReminderSelection|undefined;
     try{reminder=selectedCareReminder(body);}catch(error){setFeedback(error instanceof Error?error.message:'برنامه یادآور معتبر نیست.');return;}
     setItems(previous=>[...previous,{medicine,strength,instructions,followUp,attested:true,review,...(photo?{photo}:{}),...(reminder?{reminder}:{})}]);
@@ -95,6 +98,7 @@ function DraftEditor({validate,issue}:DraftActions){
       <label className="block">غلظت<input className="mano-input" required name="strength" maxLength={100}/></label>
       <label className="block">{mode==='liquid'?'زمان‌بندی و هشدارها، بدون تکرار مقدار هر نوبت':'دستور مصرف'}<textarea className="mano-input" required name="instructions" maxLength={mode==='liquid'?LIQUID_DIRECTION_LIMIT:CARE_INSTRUCTION_LIMIT}/></label>
       <label className="block">پیگیری<input className="mano-input" required name="followUp" maxLength={120}/></label>
+      <CareInstructionFields/>
       <CareCardPhotoSelect/>
       <CareReminderFields/>
       <PrivateCardReview/>
