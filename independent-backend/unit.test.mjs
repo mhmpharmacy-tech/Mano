@@ -231,3 +231,32 @@ test('care-card photo selection is exact, optional, current and independently at
   assert.ok(!Object.hasOwn(prepared.card.review.multiMedicine.items[1],'photo'));
   assert.deepEqual(prepareMultiMedicineCard({...draft,items:[{...withPhoto,photo:{...binding,confirmed:false}},base]}),{status:'photo-mismatch',index:0});
 });
+
+
+test('daily care reminder is explicit, bounded, and never inferred from clinical text',async()=>{
+  const {bindCareReminder}=await import('./care/care-reminder-plan.mjs');
+  const {currentCareReminderCount}=await import('./care/current-care-reminders.mjs');
+  const input={zone:'Asia/Tehran',startDate:'2026-12-16',endDate:'2026-12-20',times:['20:00','08:00'],confirmed:true};
+  const directions='دفعات مصرف: روزی دو بار\nSynthetic instructions';
+  const bound=bindCareReminder(input,directions);
+  assert.deepEqual(bound.plan,{version:'daily-check-v1',zone:'Asia/Tehran',startDate:'2026-12-16',endDate:'2026-12-20',times:['08:00','20:00']});
+  assert.match(bound.text,/نوبت گذشته را خودسرانه جبران نکنید/);
+  for(const candidate of [{...input,confirmed:false},{...input,zone:'UTC'},{...input,times:['08:00','08:00']},{...input,times:['25:00','08:00']},{...input,endDate:'2027-02-01'},{...input,startDate:'2026-02-30'}])assert.equal(bindCareReminder(candidate,directions),null);
+  for(const text of ['Synthetic instructions','دفعات مصرف: روزی سه بار',directions+'\nدر صورت نیاز',directions+'\nPRN',directions+'\nدفعات مصرف: روزی دو بار'])assert.equal(bindCareReminder(input,text),null);
+  const card={issuedAt:'2026-12-16T04:00:00Z',reminder:bound.plan};
+  const now=new Date('2026-12-16T04:35:00Z');
+  assert.equal(currentCareReminderCount([{card}],now),1);
+  assert.equal(currentCareReminderCount([{card,withdrawn:true},{card,recall:{reason:'synthetic'}}],now),0);
+  assert.equal(currentCareReminderCount([{card:{...card,issuedAt:'2026-12-16T04:34:00Z'}}],now),0);
+  assert.equal(currentCareReminderCount([{card}],new Date('2026-12-16T04:40:00Z')),0);
+  assert.equal(currentCareReminderCount([{card}],new Date('2026-12-21T04:35:00Z')),0);
+  assert.equal(currentCareReminderCount([{card:{issuedAt:card.issuedAt,items:[{reminder:bound.plan},{reminder:bound.plan}]}}],now),2);
+  const review={mode:'other',source:'Synthetic reference v1',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null};
+  const item={medicine:'Synthetic A',strength:'Synthetic strength',instructions:directions,followUp:'Synthetic follow-up',attested:true,review,reminder:input};
+  const draft={items:[item,{...item,medicine:'Synthetic B'}],combinedReviewed:true,combinedNote:'Synthetic note'};
+  const prepared=prepareMultiMedicineCard(draft);
+  assert.equal(prepared.status,'recordable-card');
+  assert.deepEqual(prepared.card.review.multiMedicine.items[0].reminder,bound.plan);
+  assert.ok(prepared.card.instructions.includes(bound.text));
+  assert.deepEqual(prepareMultiMedicineCard({...draft,items:[{...item,reminder:{...input,confirmed:false}},draft.items[1]]}),{status:'reminder-mismatch',index:0});
+});
