@@ -289,7 +289,7 @@ test('amoxicillin and co-amoxiclav reuse published package bytes only as strengt
 
 test('one medicine representative can list different package brands without clinical aliasing', () => {
   const gallery = JSON.parse(readFileSync(new URL('../data/catalog-review/family-representative-visuals.json', import.meta.url), 'utf8'));
-  const expected: Record<string,string[]> = {"family:loratadine-tehranchemie-60":["family:loratadine-nixada-60"],"family:salbutamol-daroupakhsh-120":["family:salbutamol-kharazmi-120","family:salbutamol-emad-120"],"family:amoxicillin-kowsar":["family:amorax-dana-125"],"family:flutizox-jaber-mdi-50":["family:flixotide-armad-mdi-125"]};
+  const expected: Record<string,string[]> = {"family:loratadine-tehranchemie-60":["family:loratadine-nixada-60"],"family:salbutamol-daroupakhsh-120":["family:salbutamol-kharazmi-120","family:salbutamol-emad-120"],"family:amoxicillin-kowsar":["family:amorax-dana-125"],"family:flutizox-jaber-mdi-50":["family:flixotide-armad-mdi-125"],"family:pulmicort-cobel-neb-05":["family:pulmicort-cobel-neb-025"]};
   for (const item of gallery.entries) {
     assert.deepEqual(item.representedProductKeys,expected[item.productKey]);
     if (expected[item.productKey]) {
