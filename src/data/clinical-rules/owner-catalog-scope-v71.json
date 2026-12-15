@@ -15,7 +15,8 @@
     "family:bropain-amin-40",
     "family:iprasal-sina-neb-2p5",
     "family:janonide-desonide-oint-15",
-    "family:tamavir-60-75"
+    "family:tamavir-60-75",
+    "family:tobradex-reza-5"
   ],
   "displayNames": {
     "family:ciplex-sina-5": "سیپروفلوکساسین — قطره چشمی 0.3%، 5 میلی‌لیتر",
@@ -69,7 +70,6 @@
       50
     ],
     "remainingBrandsToReview": [
-      "family:tobradex-reza-5",
       "family:combiprasal-pars-neb-2p5"
     ],
     "note": "Preview approvals are not approvals of stored image bytes. For 36 and 49 only named brand excluded; alternative brands remain pending. Flumix interpreted as displayed item 43."
@@ -755,5 +755,11 @@
         "scope": "Independent market source corroborates hair/body use; full label unverified."
       }
     ]
+  },
+  "tobradexOwnerDecision": {
+    "productKey": "family:tobradex-reza-5",
+    "date": "2026-12-15",
+    "decision": "exclude_from_active_catalog_and_image_acquisition",
+    "clinicalSourceRecordRetained": true
   }
 }

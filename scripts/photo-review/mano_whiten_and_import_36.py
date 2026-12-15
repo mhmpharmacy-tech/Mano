@@ -47,6 +47,7 @@ REPRESENTATIVE_LIMITATION = (
 
 # 4 intentionally held/special-scope units that must never be overwritten by this script.
 HELD_KEYS = {
+    "family:tobradex-reza-5",
     "family:alfamino-400-recall-review",
     "family:alltone-folimax-30",
     "family:vitabiotics-feroglobin-plus-liquid-200",
@@ -64,7 +65,6 @@ TARGET_UNITS: dict[str, tuple[str, str]] = {
     "family:acetagrophen-drops-100": ("استاگروفن — قطره خوراکی استامینوفن", "medicine"),
     "family:simethicone-amin": ("دایمتیکون امین — قطره خوراکی سایمتیکون", "medicine"),
     "family:clobiotic-sina-5": ("کلوبیوتیک — قطره چشمی کلرامفنیکل", "medicine"),
-    "family:tobradex-reza-5": ("توبرادکس — قطره چشمی توبرامایسین + دگزامتازون", "medicine"),
     "family:acetaminophen-pharmachemi-rectal-125": ("استامینوفن فارماشیمی — شیاف مقعدی ۱۲۵ میلی‌گرم", "medicine"),
     "family:acetaminophen-pharmachemi-rectal-325": ("استامینوفن فارماشیمی — شیاف مقعدی ۳۲۵ میلی‌گرم", "medicine"),
     # Batch 3: Topicals (11)
