@@ -399,9 +399,11 @@
       "sourceArchive": "docs/review/packshots/20261215-recovered-three-matrix-reviewed/family-arta-baby-synbiotic-30.webp",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": false,
-      "visualApprovalBasis": "owner_matrix_recovered_reference",
-      "limitation": "مرجع ظاهری بسته؛ اختلاف سویه‌ها، ویتامین D3 و ترکیب با رکورد حل نشده است. برای تعیین فرمول یا مصرف استفاده نشود."
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_explicit_gallery_publication",
+      "limitation": "مرجع ظاهری بسته؛ اختلاف سویه‌ها، ویتامین D3 و ترکیب با رکورد حل نشده است. برای تعیین فرمول یا مصرف استفاده نشود.",
+      "ownerVisualPublicationAuthorizedOn": "2026-12-15",
+      "ownerVisualPublicationScope": "standalone_gallery_only"
     },
     {
       "productKey": "family:asmavit-vitabiotics",
@@ -415,9 +417,11 @@
       "sourceArchive": "docs/review/packshots/20261215-recovered-three-matrix-reviewed/family-asmavit-vitabiotics.jpg",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": false,
-      "visualApprovalBasis": "owner_matrix_recovered_reference",
-      "limitation": "مرجع موقت کم‌وضوح؛ ترکیب و کاربرد برای کودکان تأیید نشده است."
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_explicit_gallery_publication",
+      "limitation": "مرجع موقت کم‌وضوح؛ ترکیب و کاربرد برای کودکان تأیید نشده است.",
+      "ownerVisualPublicationAuthorizedOn": "2026-12-15",
+      "ownerVisualPublicationScope": "standalone_gallery_only"
     },
     {
       "productKey": "family:thymex-plus-irandarouk-140",
@@ -431,9 +435,11 @@
       "sourceArchive": "docs/review/packshots/20261215-recovered-three-matrix-reviewed/family-thymex-plus-irandarouk-140.jpg",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": false,
-      "visualApprovalBasis": "owner_matrix_recovered_reference",
-      "limitation": "تصویر موقت ۱۵۰×۱۵۰؛ نوشته‌های بسته و حجم دقیق تأیید نشده‌اند."
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_explicit_gallery_publication",
+      "limitation": "تصویر موقت ۱۵۰×۱۵۰؛ نوشته‌های بسته و حجم دقیق تأیید نشده‌اند.",
+      "ownerVisualPublicationAuthorizedOn": "2026-12-15",
+      "ownerVisualPublicationScope": "standalone_gallery_only"
     },
     {
       "productKey": "family:amoxicillin-kowsar",
