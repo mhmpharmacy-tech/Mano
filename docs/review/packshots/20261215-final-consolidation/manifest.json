@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_matrix_recovered_reference",
+  "entries": [
+    {
+      "productKey": "family:mometasone-irandarou-cream-15",
+      "file": "mometasone-cream.webp",
+      "sha256": "16e7a5a0984bd43a23cdb2bbfe5a9394ac9e245c6318d66ff55e962109c91a55",
+      "gitBlob": "8e051f7368ebe54326d023e1e0d33a3dbcb65a82",
+      "originalSha256": "990dcbd5fc14164dfdc559b7294585392e86edfc04df547f942c53087857923d",
+      "width": 600,
+      "height": 600,
+      "sourceImageUrl": "https://www.rahapharm.com/wp-content/uploads/2024/11/Ravison.png",
+      "sourceName": "راویزون رها — کرم موضعی مومتازون فوروآت ۰٫۱٪",
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "ownerVisualApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "productKey": "family:phenolglycerin-hannan-10",
+      "file": "phenol-glycerin.webp",
+      "sha256": "c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b",
+      "gitBlob": "a2ca011b61dc452a7bdebfd8967393a2d47e8e11",
+      "originalSha256": "4ef9f5dc1212b0a809155165f83c0de4c20cbdae48a7d9686faf76d8e033c9d9",
+      "width": 558,
+      "height": 558,
+      "sourceImageUrl": "https://pharmindo.com/wp-content/uploads/2024/11/glycerin-phenikeh-sepidaj.jpg",
+      "sourceName": "گلیسیرین فنیکه سپیداج — قطره گوشی ۱۰ میلی‌لیتر",
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "ownerVisualApproved": false,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}

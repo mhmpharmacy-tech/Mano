@@ -49,6 +49,7 @@ def published_visual_aliases(published, canonical_keys):
     return aliases
 
 FAMILY_GALLERY_ALIAS_PINS = {
+    "family:phenolglycerin-kimiagar-10": "family:phenolglycerin-hannan-10",
     "family:dimetin-toliddaru": "family:simethicone-amin",
     "family:dimetimax-shahrdaru": "family:simethicone-amin",
     "family:dicolic-kharazmi": "family:simethicone-amin",
@@ -314,7 +315,7 @@ def build(root=ROOT):
         require((v.get("displayScope")=="general_reference")==general_only,"invalid general reference scope")
         require(not general_only or v.get("ownerGeneralGalleryAuthorized") is True,"general gallery not authorized")
         general_reviewed=(key=="family:vitabiotics-feroglobin-plus-liquid-200" and v["sha256"]=="e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f" and v.get("visualApprovalBasis")=="owner_general_gallery_reviewed_reference" and v["ownerVisualApproved"] is False)
-        recovered_pins={"family:arta-baby-synbiotic-30":"07332d4fef84baf468aef3ecf57c3f02a98bb5ec12272e27ba11ea248afe24a4","family:asmavit-vitabiotics":"f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416","family:thymex-plus-irandarouk-140":"1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758","family:fluticomax-nasal-200":"0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3","family:clobiotic-sina-10":"c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f","family:stadin-d-raha-200":"0e1adb64fa1bba858b46ef3ef6922921d709233ecf5e24551ad03cbb981ca988","family:pulmicort-cobel-neb-05":"12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31"}
+        recovered_pins={"family:arta-baby-synbiotic-30":"07332d4fef84baf468aef3ecf57c3f02a98bb5ec12272e27ba11ea248afe24a4","family:asmavit-vitabiotics":"f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416","family:thymex-plus-irandarouk-140":"1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758","family:fluticomax-nasal-200":"0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3","family:clobiotic-sina-10":"c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f","family:stadin-d-raha-200":"0e1adb64fa1bba858b46ef3ef6922921d709233ecf5e24551ad03cbb981ca988","family:pulmicort-cobel-neb-05":"12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31","family:mometasone-irandarou-cream-15":"16e7a5a0984bd43a23cdb2bbfe5a9394ac9e245c6318d66ff55e962109c91a55","family:phenolglycerin-hannan-10":"c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b"}
         recovered_reviewed=(recovered_pins.get(key)==v["sha256"] and v.get("visualApprovalBasis")=="owner_matrix_recovered_reference" and v["ownerVisualApproved"] is False)
         require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and (v["ownerVisualApproved"] is True or reviewed_alternate or general_reviewed or recovered_reviewed),"invalid gallery approval")
         path=v["path"]

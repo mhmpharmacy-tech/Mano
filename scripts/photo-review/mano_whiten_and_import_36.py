@@ -64,7 +64,6 @@ TARGET_UNITS: dict[str, tuple[str, str]] = {
     "family:hydrocortisone-irandarou-cream-15": ("هیدروکورتیزون ایران دارو — کرم موضعی ۱٪", "medicine"),
     "family:betamethasone-aburaihan-cream-15": ("بتامتازون ابوریحان — کرم موضعی ۰.۱٪", "medicine"),
     "family:betazone-caspian-oint-15": ("بتازون — پماد موضعی بتامتازون ۰.۱٪", "medicine"),
-    "family:mometasone-irandarou-cream-15": ("مومتازون ایران دارو — کرم موضعی ۰.۱٪", "medicine"),
     "family:triamcinolone-irandarou-oint-15": ("تریامسینولون ایران دارو — پماد موضعی ۰.۱٪", "medicine"),
     "family:clotrimazole-tehranchemie-cream-15": ("کلوتریمازول تهران شیمی — کرم موضعی ۱٪", "medicine"),
     "family:clotrimazole-pakdaru-sol-20": ("کلوتریمازول پاک دارو — محلول موضعی ۱٪", "medicine"),
