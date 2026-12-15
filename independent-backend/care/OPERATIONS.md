@@ -109,3 +109,11 @@ The operator CLI accepts `family-email` with JSON stdin fields label (demo- pref
 - Version one accepts one to four distinct times, an explicit Gregorian start/end date and a maximum 30 calendar days, in Asia/Tehran. Full instructions and the complete schedule must fit the legacy card; reject overflow rather than truncate.
 - Family-visible plans are immutable with the issued card. Foreground checks use a fresh authenticated family workspace and server time; no alerts for withdrawn, recalled, expired or pre-issuance slots. Only a ten-minute check window is shown, not a record of consumption or an instruction to catch up a missed dose.
 - Foreground polling is opt-in while the account page is visible and connected. There is no background notification, SMS, push delivery, automatic adherence recording or clinical approval. Use disposable synthetic tests before release.
+
+
+## Optional private push registration (no delivery)
+
+- The owner-only migration `notice-push-devices.sql` installs a session-bound registry. A dedicated 32-byte encryption key and valid P-256 public key are required; registration defaults off unless `MANO_CARE_PUSH_REGISTRATION_ENABLED=true`. No push sender is installed or started.
+- Explicit browser permission and family consent are mandatory. The server validates allowed HTTPS providers, public keys and the authenticated session, encrypts subscription data and denies endpoint reuse across sessions. Runtime access is limited to scoped functions. Logout deletes the session-bound registry entry; expired sessions are pruned. Revocation deletes only the current session's registration.
+- The scoped service worker has no cache or background sync. It accepts a fixed generic notification payload only, without clinical or identifying content, and opens the same origin. Device registration is not delivery and cannot be relied on for adherence or urgent safety communication.
+- Run disposable HTTP/database tests and browser/device verification before any production rollout. No real subscriptions, delivery or production migration performed by this integration.

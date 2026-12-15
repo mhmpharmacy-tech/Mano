@@ -260,3 +260,27 @@ test('daily care reminder is explicit, bounded, and never inferred from clinical
   assert.ok(prepared.card.instructions.includes(bound.text));
   assert.deepEqual(prepareMultiMedicineCard({...draft,items:[{...item,reminder:{...input,confirmed:false}},draft.items[1]]}),{status:'reminder-mismatch',index:0});
 });
+
+
+test('private push registration validates provider, EC keys, consent and session binding',async()=>{
+  const {createECDH}=await import('node:crypto');
+  const {validatePushSubscription,sealPushSubscription,openPushSubscription,pushRuntimeOptions,PRIVATE_CARE_PUSH_PAYLOAD}=await import('./care/push-subscription.mjs');
+  const ec=createECDH('prime256v1');ec.generateKeys();
+  const publicKey=ec.getPublicKey().toString('base64url');
+  const input={endpoint:'https://fcm.googleapis.com/fcm/send/synthetic-test',keys:{p256dh:publicKey,auth:Buffer.alloc(16,7).toString('base64url')},consent:true};
+  const key=Buffer.alloc(32,3),session='a'.repeat(64);
+  const validated=validatePushSubscription(input);
+  assert.ok(validated);
+  for(const endpoint of ['http://fcm.googleapis.com/fcm/send/a','https://example.invalid/a','https://fcm.googleapis.com/fcm/send/a?secret=1','https://fcm.googleapis.com/fcm/send/%2f','https://fcm.googleapis.com@evil.invalid/fcm/send/a'])assert.equal(validatePushSubscription({...input,endpoint}),null);
+  assert.equal(validatePushSubscription({...input,consent:false}),null);
+  assert.equal(validatePushSubscription({...input,keys:{...input.keys,p256dh:Buffer.alloc(65).toString('base64url')}}),null);
+  const sealed=sealPushSubscription(input,session,key);
+  assert.deepEqual(openPushSubscription(sealed.subscriptionCipher,session,key),validated);
+  assert.throws(()=>openPushSubscription(sealed.subscriptionCipher,'b'.repeat(64),key));
+  assert.throws(()=>openPushSubscription(sealed.subscriptionCipher,session,Buffer.alloc(32,4)));
+  assert.equal(sealed.subscriptionCipher.includes(input.endpoint),false);
+  assert.deepEqual(pushRuntimeOptions({}),{});
+  assert.throws(()=>pushRuntimeOptions({MANO_CARE_PUSH_REGISTRATION_ENABLED:'true'}));
+  assert.equal(pushRuntimeOptions({MANO_CARE_PUSH_REGISTRATION_ENABLED:'true',MANO_CARE_PUSH_ENCRYPTION_KEY:key.toString('hex'),MANO_CARE_PUSH_PUBLIC_KEY:publicKey}).pushRegistrationEnabled,true);
+  assert.deepEqual(PRIVATE_CARE_PUSH_PAYLOAD,{version:1,type:'care-check'});
+});
