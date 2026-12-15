@@ -1,0 +1,40 @@
+name: Alfamino package reference recovery
+on:
+  push:
+    branches: [review/alfamino-package-reference-20261215]
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==12.1.1
+      - name: Retrieve manufacturer image for recall identification only
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, hashlib, io, base64, pathlib
+          from PIL import Image
+          url="https://www.nestlehealthscience-me.com/sites/default/files/2022-11/alfamino-banner-1400x800_0.png"
+          with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"MANO package reference review"}),timeout=25) as res:
+              assert urllib.parse.urlparse(res.geturl()).hostname=="www.nestlehealthscience-me.com"
+              raw=res.read(4000001)
+          assert len(raw)<=4000000
+          with Image.open(io.BytesIO(raw)) as im:
+              assert im.width*im.height<=16000000
+              im.verify()
+          pathlib.Path("alfamino-regional-original.png").write_bytes(raw)
+          print("SOURCE_SHA256",hashlib.sha256(raw).hexdigest())
+          # Preserve the unmodified manufacturer bytes; public source only.
+          payload=base64.b64encode(raw).decode()
+          for n in range(0,len(payload),768):
+              print("ALFAMINO_BYTES",n//768,payload[n:n+768])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alfamino-regional-original
+          path: alfamino-regional-original.png
+          retention-days: 1
