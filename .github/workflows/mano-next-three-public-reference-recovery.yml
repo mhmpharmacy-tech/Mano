@@ -52,6 +52,19 @@ jobs:
               results=list(pool.map(retrieve,rows))
           (out/"manifest.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
           print(json.dumps(results,ensure_ascii=False,indent=2))
+          # These are already public package images. Emit exact pinned bytes for
+          # the repository connector, with no credentials or private data.
+          import base64
+          pins={"family-arta-baby-synbiotic-30.webp":"07332d4fef84baf468aef3ecf57c3f02a98bb5ec12272e27ba11ea248afe24a4","family-asmavit-vitabiotics.jpg":"f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416","family-thymex-plus-irandarouk-140.jpg":"1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758"}
+          for name,digest in pins.items():
+              p=out/name
+              if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:
+                  print("PIN_MISMATCH "+name)
+                  continue
+              payload=base64.b64encode(p.read_bytes()).decode()
+              for index in range(0,len(payload),768):
+                  print("MANO_PUBLIC_BYTES "+name+" "+str(index//768)+" "+payload[index:index+768])
+
           PY
       - uses: actions/upload-artifact@v4
         with:
