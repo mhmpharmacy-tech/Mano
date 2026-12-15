@@ -172,3 +172,28 @@ test('multi-card preparation retains all directions and private review, never tr
   assert.equal(validateMultiMedicineDraft(draft,'true').issuable,false);
   assert.deepEqual(prepareMultiMedicineCard({...draft,items:[{...item,instructions:'مقدار هر نوبت: ۲۵ میلی‌لیتر (معادل ۶ میلی‌گرم)\nSynthetic directions'},second]}),{status:'instruction-mismatch',index:0});
 });
+
+
+test('family care notice text is fixed and contains no caller-provided clinical data',async()=>{
+  const {buildCareNotice}=await import('./care/care-notice-template.mjs');
+  const kinds=['card','replacement','recall','message'];
+  assert.equal(new Set(kinds.map(kind=>buildCareNotice(kind).subject)).size,4);
+  for(const kind of kinds){
+    const notice=buildCareNotice(kind);
+    assert.deepEqual(Object.keys(notice).sort(),['subject','text']);
+    assert.match(notice.text,/وارد حساب خانواده شوید/);
+    assert.doesNotMatch(notice.text,/https?:\/\//);
+    assert.deepEqual(buildCareNotice(kind,{patient:'synthetic private details'}),notice);
+  }
+  assert.match(buildCareNotice('recall').text,/تماس بگیرید/);
+  for(const value of ['__proto__','constructor','other',null,{},'card\nBcc:'])assert.throws(()=>buildCareNotice(value));
+  const {createCareNoticeMailer}=await import('./care/care-notice-mailer.mjs');
+  assert.throws(()=>createCareNoticeMailer({}),/disabled/);
+  const env={MANO_CARE_NOTICE_EMAIL_ENABLED:'true',MANO_CARE_NOTICE_MAIL_FROM:'notices@manokid.ir',MANO_CARE_NOTICE_SMTP_USER:'synthetic',MANO_CARE_NOTICE_SMTP_PASSWORD:'synthetic-test-secret'};
+  let config;
+  const send=createCareNoticeMailer(env,options=>{config=options;return {sendMail:async()=>{throw Error('must not send');}};});
+  assert.equal(config.secure,true);assert.equal(config.port,465);assert.equal(config.tls.rejectUnauthorized,true);
+  assert.equal(config.disableUrlAccess,true);assert.equal(config.disableFileAccess,true);
+  await assert.rejects(send('notices@manokid.ir','card'),/recipient invalid/);
+  await assert.rejects(send('synthetic@example.invalid','not-a-notice'),/Unknown care notice/);
+});
