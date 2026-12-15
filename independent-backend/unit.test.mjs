@@ -132,3 +132,23 @@ test('review invitation failure disables the issued account; invalid input never
     data:{label:'demo-pharmacist',email:'a@example.com',pharmacyId:'id',verificationRef:'unverified'}}));
   assert.equal(calls.length,1);
 });
+
+
+import {validateMultiMedicineDraft} from './care/multi-medicine-draft.mjs';
+test('multi-medicine draft requires every attestation and never authorizes issuance',()=>{
+  const review={mode:'other',source:'Synthetic reference v1',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null};
+  const item={medicine:'داروی ساختگی ۱',strength:'10 mg',instructions:'Synthetic instructions',followUp:'Synthetic follow-up',attested:true,review};
+  const draft={items:[item,{...item,medicine:'داروی ساختگی ۲'}],combinedReviewed:true,combinedNote:'Synthetic overlap review'};
+  assert.deepEqual(validateMultiMedicineDraft(draft),{status:'recordable-draft',count:2,issuable:false});
+  assert.equal(validateMultiMedicineDraft({...draft,combinedReviewed:false}).status,'incomplete');
+  assert.equal(validateMultiMedicineDraft({...draft,items:[item]}).status,'incomplete');
+  assert.equal(validateMultiMedicineDraft({...draft,items:Array(9).fill(item)}).status,'incomplete');
+  assert.deepEqual(validateMultiMedicineDraft({...draft,items:[item,{...item,medicine:'داروی ساختگی 1'}]}),{status:'duplicate-item',index:1});
+  assert.deepEqual(validateMultiMedicineDraft({...draft,items:[item,{...draft.items[1],attested:false}]}),{status:'incomplete-item',index:1});
+  assert.deepEqual(validateMultiMedicineDraft({...draft,items:[item,{...draft.items[1],photo:{key:'unverified'}}]}),{status:'incomplete-item',index:1});
+  assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...draft.items[1],review:{...review,riskReviewed:false}}]}).status,'incomplete');
+  const liquid={...review,mode:'liquid',liquid:{weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'25'}};
+  assert.deepEqual(validateMultiMedicineDraft({...draft,items:[item,{...draft.items[1],review:liquid}]}),{status:'liquid-mismatch',index:1});
+  assert.equal(validateMultiMedicineDraft({...draft,items:draft.items.map(i=>({...i,instructions:'a'.repeat(1000)}))}).status,'legacy-limit');
+  assert.equal(validateMultiMedicineDraft(null).status,'incomplete');
+});
