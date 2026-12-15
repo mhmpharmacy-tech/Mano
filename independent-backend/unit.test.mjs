@@ -297,3 +297,23 @@ test('case follow-up scheduling is explicit and bounded',async()=>{
   assert.deepEqual(prepareMultiMedicineCard({...draft,followupSchedule:{days:2,confirmed:true}}).card.review.followupSchedule,{version:'followup-v1',days:2});
   assert.equal(prepareMultiMedicineCard({...draft,followupSchedule:{days:2,confirmed:false}}).status,'followup-schedule-invalid');
 });
+
+
+test('structured care instructions preserve explicit choices and never infer a dose',async()=>{
+  const {structuredCareDirections,clearStructuredCareFields}=await import('../src/domain/structuredCareDirections.ts');
+  const {composeCareInstructions}=await import('../src/domain/careHandover.ts');
+  const base={instructions:'Synthetic pharmacist directions',structuredCareEnabled:'on',structuredCare_form:'شربت',structuredCare_route:'خوراکی',structuredCare_frequency:'روزی دو بار',structuredCare_food:'همراه غذا',structuredCare_storage:'Synthetic storage'};
+  assert.equal(structuredCareDirections({instructions:'Original free text'}),'Original free text');
+  const result=structuredCareDirections(base);
+  assert.match(result,/دفعات مصرف: روزی دو بار/);
+  assert.match(result,/شرایط نگهداری و اعتبار پس از باز کردن یا تهیه: Synthetic storage/);
+  assert.ok(result.endsWith(base.instructions));
+  assert.doesNotMatch(result,/مقدار هر نوبت/);
+  assert.equal(structuredCareDirections({...base,structuredCare_frequency:''}),null);
+  assert.equal(structuredCareDirections({...base,structuredCare_storage:'a\nb'}),null);
+  assert.equal(structuredCareDirections({...base,instructions:'دفعات مصرف: روزی سه بار\nSynthetic directions'}),null);
+  assert.equal(structuredCareDirections({...base,instructions:'a'.repeat(1500)}),null);
+  const liquid=composeCareInstructions('liquid',result,'6','2.5');
+  assert.match(liquid,/مقدار هر نوبت: ۲٫۵ میلی‌لیتر/);
+  const copy={...base};clearStructuredCareFields(copy);assert.deepEqual(copy,{instructions:base.instructions});
+});

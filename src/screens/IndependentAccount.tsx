@@ -1,3 +1,5 @@
+import {CareInstructionFields} from '../components/CareInstructionFields.tsx';
+import {structuredCareDirections,clearStructuredCareFields} from '../domain/structuredCareDirections.ts';
 import {FollowupScheduleFields,FollowupScheduleDisplay,selectedFollowupSchedule,type FollowupSchedule} from '../components/FollowupSchedule.tsx';
 import {FamilyPushDevice,type PushDeviceStatus} from '../components/FamilyPushDevice.tsx';
 import { CareReminderFields,CareReminderDisplay,selectedCareReminder,type CareReminderPlan } from '../components/CareReminderFields.tsx';
@@ -129,10 +131,10 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
   const [preview, setPreview] = useState<string | null>(null);
   return <form className="space-y-2" data-testid="private-care-issue-form" onChange={e => {
     const target=e.target;
-    if (target instanceof HTMLInputElement && target.type === 'checkbox') return;
+    if (target instanceof HTMLInputElement && target.type === 'checkbox' && target.name!=='structuredCareEnabled') return;
     const values=new FormData(e.currentTarget);
     setMode(String(values.get('reviewMode') ?? ''));
-    setPreview(composeCareInstructions(values.get('reviewMode'), values.get('instructions'), values.get('review_enteredMg'), values.get('review_enteredMl')));
+    setPreview(composeCareInstructions(values.get('reviewMode'), structuredCareDirections(Object.fromEntries(values)), values.get('review_enteredMg'), values.get('review_enteredMl')));
     for (const name of ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed']) {
       const input=e.currentTarget.elements.namedItem(name);
       if (input instanceof HTMLInputElement) input.checked=false;
@@ -143,6 +145,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
       {mode === 'liquid' ? 'زمان‌بندی، روش مصرف و هشدارها (بدون تکرار مقدار هر نوبت)' : 'دستور مصرف'}
       <textarea name="instructions" required maxLength={mode === 'liquid' ? LIQUID_DIRECTION_LIMIT : CARE_INSTRUCTION_LIMIT} className={inputStyle}/>
     </label>
+    <CareInstructionFields />
     <Field name="followUp" max={120} />
     <CareCardPhotoSelect />
     <CareReminderFields />
@@ -496,12 +499,13 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       const keys=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
       const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'];
       const mode=body.reviewMode;
-      const instructions=composeCareInstructions(mode,body.instructions,body.review_enteredMg,body.review_enteredMl);
+      const instructions=composeCareInstructions(mode,structuredCareDirections(body),body.review_enteredMg,body.review_enteredMl);
       if (!instructions) {
         setNotice('دستور و مقادیر معتبر لازم برای صدور کارت را تکمیل کنید.');
         return;
       }
       body.instructions=instructions;
+      clearStructuredCareFields(body);
       body.review={mode,source:body.reviewSource,...Object.fromEntries(keys.map(k=>[k,body[k]==='on'])),
         liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
       try {
