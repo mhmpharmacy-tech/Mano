@@ -9,7 +9,7 @@ Usage:
   2. Apply (whiten backgrounds to #FFFFFF, convert to static WebP, write archive + manifest,
      copy to public/assets/images/family-representatives/, update family-representative-visuals.json
      and scripts/validate-published-product-photos.mjs, and run MANO validators):
-       python3 mano_whiten_and_import_36.py --input ./raw-36-images --repo . --apply
+       python3 mano_whiten_and_import_36.py --input ./raw-36-images --repo . --approvals ./reviewed-hashes.json --apply
 
 Accepts either a directory of images or a .zip archive.
 Filenames should match the unit slug (e.g. `nan-al110.jpg`, `family--bebelac-ha-400.png`,
@@ -32,6 +32,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from PIL import Image
+Image.MAX_IMAGE_PIXELS = 16_000_000
 
 ARCHIVE_DIR_REL = Path("docs/review/packshots/20261215-final-36-owner-approved")
 PUBLIC_DIR_REL = Path("public/assets/images/family-representatives")
@@ -126,9 +127,13 @@ def whiten_background_to_webp(raw_bytes: bytes, tolerance: int = 28, pad_ratio: 
     - Composites transparent pixels onto #FFFFFF.
     - Flood-fills border-connected uniform studio background pixels (within `tolerance` of border median) to #FFFFFF.
     - Trims excess whitespace and adds clean uniform white padding.
-    - Encodes static WebP (quality=84, method=4).
+    - Encodes static WebP (lossless=True, method=4).
     """
+    if len(raw_bytes) > 5_000_000:
+        raise ValueError('Image exceeds input size limit')
     with Image.open(io.BytesIO(raw_bytes)) as im:
+        if im.width * im.height > 16_000_000 or min(im.size) < 150 or getattr(im, 'n_frames', 1) != 1:
+            raise ValueError('Invalid dimensions or animated image')
         im.load()
         rgba = im.convert("RGBA")
 
@@ -236,13 +241,17 @@ def collect_input_files(input_path: Path) -> dict[str, tuple[str, bytes]]:
                     continue
                 key = slug_index.get(normalize_slug(p.name))
                 if key and key not in HELD_KEYS:
-                    matched[key] = (p.name, zf.read(info.filename))
+                    if key in matched or info.file_size > 5_000_000:
+                        raise ValueError(f'Duplicate or oversized input: {key}')
+                    matched[key] = (p.name, zf.read(info))
     elif input_path.is_dir():
         for p in sorted(input_path.rglob("*")):
             if not p.is_file() or p.suffix.lower() not in IMAGE_EXTS:
                 continue
             key = slug_index.get(normalize_slug(p.name))
             if key and key not in HELD_KEYS:
+                if key in matched or p.stat().st_size > 5_000_000:
+                    raise ValueError(f'Duplicate or oversized input: {key}')
                 matched[key] = (p.name, p.read_bytes())
     else:
         raise FileNotFoundError(f"Input path not found or unsupported: {input_path}")
@@ -250,172 +259,133 @@ def collect_input_files(input_path: Path) -> dict[str, tuple[str, bytes]]:
     return matched
 
 
-def patch_validator_file(validator_path: Path, new_pins: list[tuple[str, str, str]]) -> None:
-    """
-    Insert new (productKey, sha256, sourceArchiveRel) pins into:
-      - familyExpected Map
-      - allowedArchives Map
-    inside scripts/validate-published-product-photos.mjs.
-    """
-    text = validator_path.read_text(encoding="utf-8")
+def patch_validator_text(text: str, new_pins: list[tuple[str, str, str]]) -> str:
+    for marker, suffix, additions in (
+        ("const familyExpected = new Map(", ".map(([target,source,hash])", [[k, k, h] for k, h, _ in new_pins]),
+        ("const allowedArchives = new Map(", ");", [[k, p] for k, _, p in new_pins]),
+    ):
+        if text.count(marker) != 1:
+            raise ValueError(f"Unexpected validator schema: {marker}")
+        start = text.index(marker) + len(marker)
+        end = text.index(suffix, start)
+        rows = json.loads(text[start:end])
+        if any(a[0] in {row[0] for row in rows} for a in additions):
+            raise ValueError("Duplicate validator pin")
+        text = text[:start] + json.dumps(rows + additions, ensure_ascii=False, separators=(",", ":")) + text[end:]
+    return text
 
-    # 1. Add to familyExpected
-    fe_marker = 'const familyExpected=new Map(['
-    idx = text.find(fe_marker)
-    if idx == -1:
-        raise ValueError("Could not locate familyExpected in validate-published-product-photos.mjs")
-    end_idx = text.find("]);", idx)
-    if end_idx == -1:
-        raise ValueError("Could not locate closing ]); for familyExpected")
 
-    fe_additions = []
-    for key, digest, _ in new_pins:
-        if f'"{key}"' not in text[idx:end_idx] and f"'{key}'" not in text[idx:end_idx]:
-            fe_additions.append(f'["{key}",{{source:"{key}",hash:"{digest}"}}]')
-    if fe_additions:
-        text = text[:end_idx] + "," + ",".join(fe_additions) + text[end_idx:]
+def read_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
 
-    # 2. Add to allowedArchives
-    aa_marker = "const allowedArchives = new Map(["
-    idx = text.find(aa_marker)
-    if idx == -1:
-        raise ValueError("Could not locate allowedArchives in validate-published-product-photos.mjs")
-    end_idx = text.find("]);", idx)
-    if end_idx == -1:
-        raise ValueError("Could not locate closing ]); for allowedArchives")
 
-    aa_additions = []
-    for key, _, archive_rel in new_pins:
-        if f'"{key}"' not in text[idx:end_idx] and f"'{key}'" not in text[idx:end_idx]:
-            aa_additions.append(f'["{key}","{archive_rel}"]')
-    if aa_additions:
-        text = text[:end_idx] + "," + ",".join(aa_additions) + text[end_idx:]
-
-    validator_path.write_text(text, encoding="utf-8")
+def json_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Whiten backgrounds and import final 36 MANO packshots.")
-    parser.add_argument("--input", required=True, type=Path, help="Folder or .zip containing raw images")
-    parser.add_argument("--repo", default=Path("."), type=Path, help="Path to Mano repository root")
-    parser.add_argument("--tolerance", default=28, type=int, help="Studio background color tolerance (default: 28)")
-    parser.add_argument("--apply", action="store_true", help="Write files, update manifests/validator, and run checks")
+    parser = argparse.ArgumentParser(description="Prepare and import individually reviewed MANO packshots.")
+    parser.add_argument("--input", required=True, type=Path)
+    parser.add_argument("--repo", default=Path("."), type=Path)
+    parser.add_argument("--tolerance", default=28, type=int, choices=range(0, 29))
+    parser.add_argument("--preview-dir", type=Path, help="Write review previews outside the repository")
+    parser.add_argument("--approvals", type=Path, help="JSON entries keyed by productKey with originalSha256, sha256, ownerVisualApproved=true")
+    parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
-
+    if args.apply and not args.approvals:
+        parser.error("--apply requires explicit review of the original and processed SHA-256 for each image")
     repo = args.repo.resolve()
     matched = collect_input_files(args.input)
-    missing = [k for k in TARGET_UNITS if k not in matched]
-
-    print(f"Matched {len(matched)}/{len(TARGET_UNITS)} units.")
-    if missing:
-        print("Missing units:")
-        for k in missing:
-            print(f"  - {k}")
-
     if not matched:
-        print("No matching images found. Name files after the unit slug (e.g. nan-al110.jpg).")
+        print("No matching inputs.")
         return 1
-
-    if not args.apply:
-        print("\nDry-run complete. Re-run with --apply to whiten backgrounds and update the repository.")
-        return 0
-
-    # Check exclusions
-    exclusions_path = repo / EXCLUSIONS_REL
-    excluded_hashes: set[str] = set()
-    if exclusions_path.exists():
-        ex_data = json.loads(exclusions_path.read_text(encoding="utf-8"))
-        for entry in ex_data.get("entries", ex_data.get("excluded", [])):
-            if isinstance(entry, dict) and entry.get("sha256"):
-                excluded_hashes.add(entry["sha256"])
-
-    archive_dir = repo / ARCHIVE_DIR_REL
-    public_dir = repo / PUBLIC_DIR_REL
-    archive_dir.mkdir(parents=True, exist_ok=True)
-    public_dir.mkdir(parents=True, exist_ok=True)
-
-    family_visuals_path = repo / FAMILY_VISUALS_REL
-    family_visuals = json.loads(family_visuals_path.read_text(encoding="utf-8"))
-    existing_keys = {e["productKey"] for e in family_visuals["entries"]}
-
-    manifest_entries = []
-    new_pins: list[tuple[str, str, str]] = []
-
-    for key, (orig_name, raw_bytes) in sorted(matched.items()):
-        if key in existing_keys:
-            print(f"Skipping {key} (already present in family-representative-visuals.json)")
-            continue
-
-        webp_bytes, (w, h) = whiten_background_to_webp(raw_bytes, tolerance=args.tolerance)
-        digest = sha256_bytes(webp_bytes)
-        if digest in excluded_hashes:
-            raise ValueError(f"Processed image for {key} matches an excluded SHA-256 hash: {digest}")
-
-        slug_file = key.replace(":", "--") + ".webp"
-        archive_file = archive_dir / slug_file
-        archive_file.write_bytes(webp_bytes)
-
-        public_file = public_dir / f"{digest}.webp"
-        public_file.write_bytes(webp_bytes)
-
-        archive_rel = (ARCHIVE_DIR_REL / slug_file).as_posix()
-        display_name, category = TARGET_UNITS[key]
-
-        manifest_entries.append(
-            {
-                "productKey": key,
-                "file": slug_file,
-                "sha256": digest,
-                "width": w,
-                "height": h,
-                "format": "WEBP",
-                "originalFile": orig_name,
-                "originalSha256": sha256_bytes(raw_bytes),
-                "processingMethod": "white_background_standardization_only",
-                "ownerVisualApproved": True,
-                "photoApproved": False,
-                "labelVerified": False,
-                "clinicalApproved": False,
-            }
-        )
-
-        family_visuals["entries"].append(
-            {
-                "productKey": key,
-                "name": display_name,
-                "category": category,
-                "path": f"/assets/images/family-representatives/{digest}.webp",
-                "sha256": digest,
-                "visualKind": "family_representative",
-                "sourceProductKey": key,
-                "sourceName": display_name,
-                "sourceArchive": archive_rel,
-                "clinicalApprovalGranted": False,
-                "labelTextVerified": False,
-                "ownerVisualApproved": True,
-                "limitation": REPRESENTATIVE_LIMITATION,
-            }
-        )
-        new_pins.append((key, digest, archive_rel))
-        print(f"Processed {key} -> {digest[:12]}... ({w}x{h})")
-
-    manifest = {
-        "schemaVersion": 1,
-        "mode": "owner_approved_family_representatives",
-        "entries": manifest_entries,
+    print(f"Matched {len(matched)}/{len(TARGET_UNITS)} filenames; not visual approvals.")
+    registry = read_json(repo / FAMILY_VISUALS_REL)
+    exact = read_json(repo / "src/data/catalog-review/published-product-photos.json")
+    catalog = {x["key"]: x for x in read_json(repo / "src/data/clinical-rules/unified-product-review.json")["items"]}
+    excluded_keys = set(read_json(repo / "src/data/clinical-rules/owner-catalog-scope-v71.json")["excludedKeys"]) | HELD_KEYS
+    blocked = {x["sha256"] for x in read_json(repo / EXCLUSIONS_REL)["blocked"]}
+    existing_keys = {x["productKey"] for x in registry["entries"] + exact["entries"]}
+    seen_hashes = {x["sha256"] for x in registry["entries"] + exact["entries"]}
+    archive_path = repo / ARCHIVE_DIR_REL / "manifest.json"
+    manifest = read_json(archive_path) if archive_path.exists() else {
+        "schemaVersion": 1, "mode": "owner_approved_family_representatives", "entries": []
     }
-    (archive_dir / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    family_visuals_path.write_text(
-        json.dumps(family_visuals, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    patch_validator_file(repo / VALIDATOR_REL, new_pins)
-
-    print("\nRunning MANO validators...")
-    subprocess.run(["node", str(VALIDATOR_REL)], cwd=repo, check=True)
-    subprocess.run(["python3", "scripts/photo-review/build-complete-image-queue.py"], cwd=repo, check=True)
-    print("\nAll checks passed successfully.")
+    archive_keys = {x["productKey"] for x in manifest["entries"]}
+    approved = read_json(args.approvals) if args.approvals else {}
+    writes = {}
+    pins = []
+    previews = []
+    preview_dir = args.preview_dir.resolve() if args.preview_dir else None
+    if preview_dir and (preview_dir == repo or repo in preview_dir.parents):
+        parser.error("--preview-dir must be outside the repository")
+    if preview_dir:
+        preview_dir.mkdir(parents=True, exist_ok=True)
+    for key, (orig_name, raw) in sorted(matched.items()):
+        if key in existing_keys or key in excluded_keys or key in archive_keys or key not in catalog or catalog[key].get("recallHold"):
+            print(f"Skipping existing, held, excluded or unknown key: {key}")
+            continue
+        raw_hash = sha256_bytes(raw)
+        if raw_hash in blocked:
+            raise ValueError(f"Blocked original: {key}")
+        webp, (w, h) = whiten_background_to_webp(raw, tolerance=args.tolerance)
+        digest = sha256_bytes(webp)
+        if digest in blocked or digest in seen_hashes:
+            raise ValueError(f"Blocked or duplicate processed image: {key}")
+        seen_hashes.add(digest)
+        file = key.replace(":", "--") + ".webp"
+        preview = dict(productKey=key, originalSha256=raw_hash, sha256=digest, width=w, height=h, file=file)
+        previews.append(preview)
+        print(json.dumps(preview, ensure_ascii=False))
+        if preview_dir:
+            (preview_dir / file).write_bytes(webp)
+        if not args.apply:
+            continue
+        approval = approved.get(key, {})
+        if not (approval.get("ownerVisualApproved") is True and approval.get("originalSha256") == raw_hash and approval.get("sha256") == digest):
+            raise ValueError(f"Missing exact visual approval: {key}")
+        source = approval.get("sourceName")
+        if not isinstance(source, str) or not source.strip():
+            raise ValueError(f"Missing reviewed source identity: {key}")
+        original_file = "original-" + key.replace(":", "--") + Path(orig_name).suffix.lower()
+        archive_rel = (ARCHIVE_DIR_REL / file).as_posix()
+        for path, data in ((repo / ARCHIVE_DIR_REL / file, webp), (repo / ARCHIVE_DIR_REL / original_file, raw), (repo / PUBLIC_DIR_REL / (digest + ".webp"), webp)):
+            if path.exists() or path in writes:
+                raise ValueError(f"Refusing to overwrite asset: {path}")
+            writes[path] = data
+        manifest["entries"].append(dict(**preview, originalFile=original_file, sourceName=source,
+            ownerVisualApproved=True, photoApproved=False, labelVerified=False, clinicalApproved=False,
+            runtimeImported=False, productionDisplayAllowed=False, processingMethod="white_background_standardization_only"))
+        registry["entries"].append(dict(productKey=key, name=catalog[key]["name"], category=catalog[key]["group"],
+            path=f"/assets/images/family-representatives/{digest}.webp", sha256=digest,
+            visualKind="family_representative", sourceProductKey=key, sourceName=source,
+            sourceArchive=archive_rel, clinicalApprovalGranted=False, labelTextVerified=False,
+            ownerVisualApproved=True, limitation=REPRESENTATIVE_LIMITATION))
+        pins.append((key, digest, archive_rel))
+    if preview_dir:
+        (preview_dir / "review-report.json").write_bytes(json_bytes(previews))
+    if not args.apply or not pins:
+        print("No repository changes made.")
+        return 0
+    writes[archive_path] = json_bytes(manifest)
+    writes[repo / FAMILY_VISUALS_REL] = json_bytes(registry)
+    validator = repo / VALIDATOR_REL
+    writes[validator] = patch_validator_text(validator.read_text(encoding="utf-8"), pins).encode("utf-8")
+    backups = {p: p.read_bytes() if p.exists() else None for p in writes}
+    try:
+        for p, data in writes.items():
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
+        subprocess.run(["node", str(VALIDATOR_REL)], cwd=repo, check=True)
+        subprocess.run(["python3", "scripts/photo-review/build-complete-image-queue.py"], cwd=repo, check=True)
+    except BaseException:
+        for p, old in backups.items():
+            if old is None:
+                p.unlink(missing_ok=True)
+            else:
+                p.write_bytes(old)
+        raise
+    print(f"Imported {len(pins)} reviewed references; both validators passed.")
     return 0
 
 
