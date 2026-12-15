@@ -51,7 +51,12 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.ok(option);
     const photo={key:option.key,sha256:option.sha256,confirmed:true};
     const item={medicine:'Synthetic A',strength:'Synthetic strength A',instructions:'Synthetic direction A',followUp:'Synthetic follow-up A',attested:true,review};
-    const draft={items:[{...item,medicine:option.name,strength:option.identity.strength,photo},{...item,medicine:'Synthetic B',strength:'Synthetic strength B',instructions:'Synthetic direction B',followUp:'Synthetic follow-up B'}],combinedReviewed:true,combinedNote:'Private synthetic combined note'};
+    const reminder={zone:'Asia/Tehran',startDate:'2099-12-16',endDate:'2099-12-20',times:['08:00','20:00'],confirmed:true};
+    const directions='دفعات مصرف: روزی دو بار\nSynthetic direction B';
+    const {bindCareReminder}=await import('./care-reminder-plan.mjs');
+    const bound=bindCareReminder(reminder,directions);
+    assert.ok(bound);
+    const draft={items:[{...item,medicine:option.name,strength:option.identity.strength,photo},{...item,medicine:'Synthetic B',strength:'Synthetic strength B',instructions:directions,followUp:'Synthetic follow-up B',reminder}],combinedReviewed:true,combinedNote:'Private synthetic combined note'};
     const body={draft,confirmed:true};
     assert.deepEqual((await request(defaultSite,s,path+'multi-medicine-draft',draft)).data,{status:'recordable-draft',count:2,issuable:false});
     assert.equal((await request(defaultSite,s,path+'multi-card',body)).status,404);
@@ -62,6 +67,8 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal((await request(site,s,path+'multi-card',{draft,confirmed:false})).status,400);
     const wrongPhoto={...draft,items:[{...draft.items[0],photo:{...photo,sha256:'0'.repeat(64)}},draft.items[1]]};
     assert.equal((await request(site,s,path+'multi-card',{draft:wrongPhoto,confirmed:true})).status,400);
+    const wrongReminder={...draft,items:[draft.items[0],{...draft.items[1],reminder:{...reminder,times:['08:00']}}]};
+    assert.equal((await request(site,s,path+'multi-card',{draft:wrongReminder,confirmed:true})).status,400);
     assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards WHERE case_id=$1',[caseId])).rows[0].n,0);
     assert.equal((await request(site,s,path+'multi-card',body)).status,200);
     assert.equal((await request(site,s,path+'multi-card',body)).status,200);
@@ -74,7 +81,9 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.ok(familyView.card.instructions.includes('Synthetic direction A'));
     assert.ok(familyView.card.instructions.includes('Synthetic direction B'));
     assert.ok(familyView.card.instructions.includes('Synthetic follow-up B'));
-    assert.deepEqual(familyView.card.items,draft.items.map(({medicine,strength,instructions,followUp,photo})=>({medicine,strength,instructions,followUp,...(photo?{photo:{key:photo.key,sha256:photo.sha256}}:{})})));
+    assert.deepEqual(familyView.card.items,draft.items.map(({medicine,strength,instructions,followUp,photo,reminder})=>({medicine,strength,instructions:reminder?instructions+'\n'+bound.text:instructions,followUp,...(photo?{photo:{key:photo.key,sha256:photo.sha256}}:{}),...(reminder?{reminder:bound.plan}:{})})));
+    assert.deepEqual((await request(site,f,'current-reminders')).data,{count:0,scope:'current-workspace'});
+    assert.equal((await request(site,s,'current-reminders')).status,403);
     assert.ok(!JSON.stringify(familyView).includes(draft.combinedNote));
     assert.ok(!JSON.stringify(familyView.card).includes('Synthetic reference v1'));
     assert.equal((await request(site,o,'workspace')).data.cases.length,0);
