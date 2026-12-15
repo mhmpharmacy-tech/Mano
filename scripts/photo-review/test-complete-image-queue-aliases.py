@@ -16,6 +16,18 @@ class VisualAliasesTest(unittest.TestCase):
                                    clinicalApprovalGranted=False, name="test package")
         return entries
 
+    def test_five_brand_representative_aliases_do_not_create_exact_product_assets(self):
+        item = lambda key, active, form: {"key": key, "group": "medicine", "reportedIdentity": {"active": active, "form": form, "strength": "varies"}}
+        source = "family:salbutamol-daroupakhsh-120"
+        target = "family:salbutamol-kharazmi-120"
+        records = {source: item(source, "salbutamol", "syrup"), target: item(target, "salbutamol", "syrup")}
+        ref = {source: dict(productKey=source, representedProductKeys=[target],
+                            clinicalApprovalGranted=False, labelTextVerified=False)}
+        self.assertEqual(queue.family_gallery_aliases(ref,records,{}),{target:source})
+        self.assertEqual(queue.family_gallery_aliases(ref,records,{target:{}}),{})
+        records[target]["reportedIdentity"]["form"]="nebulizer"
+        self.assertEqual(queue.family_gallery_aliases(ref,records,{}),{})
+
     def test_four_exact_pins(self):
         entries = self.fixtures()
         keys = set(queue.PUBLISHED_VISUAL_ALIAS_PINS)

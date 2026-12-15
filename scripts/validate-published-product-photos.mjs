@@ -546,6 +546,7 @@ console.log(`Verified ${keys.size} published product photos and unchanged clinic
 // a substitute for exact-product lookup or clinical validation.
 const familyVisuals = read('src/data/catalog-review/family-representative-visuals.json');
 const familyExpected = new Map([["family:amoxicillin-kowsar","family:faramox-bd-200","4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9"],["family:coamoxiclav-tehranchemie-125","family:clavicillin-kowsar","56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e"],["family:similac-neosure-400","family:similac-neosure-400","94a5f76a3a5eeba79e8fe61b65d3b0ad607273aff00763ed81b287ff201b19d1"],["family:similac-total-comfort-1-400","family:similac-total-comfort-1-400","88803e9448d9546723602731f3a6a3d5162da915d155e1fadc1508d6c47d81a7"],["family:similac-total-comfort-2-400","family:similac-total-comfort-2-400","44f7e23e6023c846044863a8d5f8fe70f557c81edc57663fee054d39fdd2286e"],["family:mahbaflu-30","family:mahbaflu-75","3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93"],["family:bromhexine-kharazmi-120","family:bromhexine-kharazmi-60","071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8"],["family:dayonix-irofix-forte-drops-30","family:dayonix-irofix-forte-drops-30","ad97b6076eb822bf1801c0b18d002220c440049dd723695f2e2ee695672b31ac"],["family:peliom-plus-behshad-120","family:peliom-plus-behshad-120","0b6282cc5cf767ca625bdc3dedf8bc90fcf4e230abb79fc760412a4e7a8b3ad4"],["family:pediabest-iron","family:pediabest-iron","7618a40751c8bb7c173ccf6865363a7337bab6ffc60e1bc75fec3cd7d0c974a4"],["base:eurhovital-ferrokids","base:eurhovital-ferrokids","bbd56b9a7713b91c84c5e21390b133a5a40b3f2af32387a88b8a703daac6f920"],["base:eurhovital-kinder-multivitamin","base:eurhovital-kinder-multivitamin","4b96aaa1f00d15dab22e86d49aa9cbe2421a820be040128e291fcee832dd886e"],["base:intrapharm-fefol-kids","base:intrapharm-fefol-kids","006ecce719f83a84b5678409d0c12dd031e1ee9ffab2bef4f18742ffde759bf4"],["base:sanostol-plus-iron","base:sanostol-plus-iron","a54fcb8616a3b3268541b5d02d72b23eb749f63e8c203b59f376fdbe9dcea748"],["base:vitabiotics-osteocare","base:vitabiotics-osteocare","461fcca9e51ce1ce3fa1d3544dedf86708664f558629f29db62c57f753c2dfcc"],["family:fefol-kids-immunity-120","variant:var_multi_fefol_kids_immunity","a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c"],["family:flutizox-jaber-mdi-50","unassigned:flutizox-250","77814c3e976ae8a8b5c754f8b660fde6c4a9ece65bd2775ce1d5690da75518af"],["family:bsk-kid3-fort-15","family:bsk-kid3-fort-15","b69e44266227da0dbc6971494ae8b74b8f867c094c458375ee91d5bf99453d6d"],["family:thymex-irandarouk","family:thymex-irandarouk","7adb895772969b8c7143136f83f90fcc7dfd63c06cd3c7d306c83018e0d63b5c"],["family:alltone-folimax-30","family:alltone-folimax-30","3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95"],["family:vitabiotics-feroglobin-plus-liquid-200","family:vitabiotics-feroglobin-plus-liquid-200","e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f"],["family:loratadine-tehranchemie-60","unassigned:loratadine-daroupakhsh-60","056de1536c659270e7d69962a204d8aadec4d2a73915f21d04e49f6c26f1e3a8"],["family:salbutamol-daroupakhsh-120","unassigned:salbutamol-alborz-120","3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8"],["family:carbomer-sina-gel-10","unassigned:liposic-gel","dddaa7ac9ff3570a1edfaa5ba46d0132ec51fecf382f58a59fd617d17f8cf628"],["family:picolaxin-behsa-15","unassigned:picovi-alhavi","45d11edc3e0fc01f0014e81e427e3ef822c01738250a957a7835db22f24c2acc"],["family:arta-baby-synbiotic-30","family:arta-baby-synbiotic-30","07332d4fef84baf468aef3ecf57c3f02a98bb5ec12272e27ba11ea248afe24a4"],["family:asmavit-vitabiotics","family:asmavit-vitabiotics","f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416"],["family:thymex-plus-irandarouk-140","family:thymex-plus-irandarouk-140","1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758"]].map(([target,source,hash])=>[target,{source,hash}]));
+const familyBrandAliasPins = new Map([["family:loratadine-tehranchemie-60",["family:loratadine-nixada-60"]],["family:salbutamol-daroupakhsh-120",["family:salbutamol-kharazmi-120","family:salbutamol-emad-120"]],["family:amoxicillin-kowsar",["family:amorax-dana-125"]],["family:flutizox-jaber-mdi-50",["family:flixotide-armad-mdi-125"]]]);
 assert.equal(familyVisuals.schemaVersion,1);
 assert.equal(familyVisuals.scope,'standalone_gallery_only');
 assert.equal(familyVisuals.clinicalApprovalGranted,false);
@@ -554,6 +555,22 @@ assert.equal(new Set(familyVisuals.entries.map(e=>e.productKey)).size,familyExpe
 for(const v of familyVisuals.entries){
   const pin=familyExpected.get(v.productKey);
   assert(pin && pin.source===v.sourceProductKey && pin.hash===v.sha256);
+  const expectedBrandAliases=familyBrandAliasPins.get(v.productKey);
+  assert.deepEqual(v.representedProductKeys,expectedBrandAliases);
+  if(expectedBrandAliases){
+    assert(Array.isArray(v.otherBrandNames) && v.otherBrandNames.length);
+    for(const target of expectedBrandAliases){
+      const original=catalog.items.find(x=>x.key===v.productKey);
+      const named=catalog.items.find(x=>x.key===target);
+      assert(original && named && original.group==='medicine' && named.group==='medicine');
+      assert(original.reportedIdentity?.active===named.reportedIdentity?.active);
+      assert(original.reportedIdentity?.form===named.reportedIdentity?.form);
+      assert(!registry.entries.some(e=>e.productKey===target));
+      assert(!familyVisuals.entries.some(e=>e.productKey===target));
+      assert(v.clinicalApprovalGranted===false && v.labelTextVerified===false);
+    }
+  }
+
   assert.equal(v.visualKind,'family_representative');
   assert.equal(v.clinicalApprovalGranted,false);
   assert.equal(v.labelTextVerified,false);
