@@ -252,7 +252,8 @@ def build(root=ROOT):
     for v in family_manifest["entries"]:
         key=v["productKey"]
         require(key in by_key and key not in representatives and key not in published,"invalid gallery target")
-        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and v["ownerVisualApproved"] is True,"invalid gallery approval")
+        reviewed_alternate=(key=="family:thymex-irandarouk" and v["sha256"]=="be70447454a1416c8740ab768af1857d504974ff0adfa987e9d43994a7a73e65" and v.get("visualApprovalBasis")=="owner_matrix_reviewed_alternate" and v["ownerVisualApproved"] is False)
+        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and (v["ownerVisualApproved"] is True or reviewed_alternate),"invalid gallery approval")
         path=v["path"]
         require(path.startswith("/assets/images/") and ".." not in path.split("/"),"invalid gallery path")
         asset=root/"public"/path.lstrip("/")

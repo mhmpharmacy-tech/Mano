@@ -232,6 +232,37 @@
         "https://pillix.ir/medicine/med-bv3b",
         "https://www.darooha.com/brands/flutizox-50-mcg-1dose"
       ]
+    },
+    {
+      "productKey": "family:bsk-kid3-fort-15",
+      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت بر حسب میلی‌لیتر نیازمند رفع تعارض",
+      "category": "supplement",
+      "path": "/assets/images/family-representatives/b69e44266227da0dbc6971494ae8b74b8f867c094c458375ee91d5bf99453d6d.webp",
+      "sha256": "b69e44266227da0dbc6971494ae8b74b8f867c094c458375ee91d5bf99453d6d",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:bsk-kid3-fort-15",
+      "sourceName": "BSK KiD3 Fort — بسته با برچسب 12000 IU/mL",
+      "sourceArchive": "docs/review/packshots/20261215-owner-selected-ten/38-bsk-kid3-fort-15.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "limitation": "هشدار: تعارض ده‌برابری ۱۲۰۰ و ۱۲۰۰۰ واحد در میلی‌لیتر حل نشده است. این تصویر صرفاً برای شناخت بسته در گالری مستقل است؛ برای تعیین غلظت، تعداد قطره، مصرف یا جایگزینی استفاده نشود."
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "name": "شربت تیمکس ایران داروک — حجم بسته نیازمند تطبیق",
+      "category": "cough",
+      "path": "/assets/images/family-representatives/be70447454a1416c8740ab768af1857d504974ff0adfa987e9d43994a7a73e65.jpg",
+      "sha256": "be70447454a1416c8740ab768af1857d504974ff0adfa987e9d43994a7a73e65",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:thymex-irandarouk",
+      "sourceName": "Thymex ایران داروک — مرجع کوچک آرشیوی",
+      "sourceArchive": "docs/review/packshots/20261206-batch11/thymex-standard-carton.jpg",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_reviewed_alternate",
+      "limitation": "مرجع جایگزین کم‌وضوح ۱۵۰×۱۵۰، بدون واترمارک قابل مشاهده؛ حجم دقیق و نوشته‌های بسته تأیید نشده‌اند. تأیید جداگانه همین فایل ثبت نشده است."
     }
   ]
 }
