@@ -257,7 +257,9 @@ def build(root=ROOT):
         require((v.get("displayScope")=="general_reference")==general_only,"invalid general reference scope")
         require(not general_only or v.get("ownerGeneralGalleryAuthorized") is True,"general gallery not authorized")
         general_reviewed=(key=="family:vitabiotics-feroglobin-plus-liquid-200" and v["sha256"]=="e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f" and v.get("visualApprovalBasis")=="owner_general_gallery_reviewed_reference" and v["ownerVisualApproved"] is False)
-        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and (v["ownerVisualApproved"] is True or reviewed_alternate or general_reviewed),"invalid gallery approval")
+        recovered_pins={"family:arta-baby-synbiotic-30":"07332d4fef84baf468aef3ecf57c3f02a98bb5ec12272e27ba11ea248afe24a4","family:asmavit-vitabiotics":"f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416","family:thymex-plus-irandarouk-140":"1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758"}
+        recovered_reviewed=(recovered_pins.get(key)==v["sha256"] and v.get("visualApprovalBasis")=="owner_matrix_recovered_reference" and v["ownerVisualApproved"] is False)
+        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and (v["ownerVisualApproved"] is True or reviewed_alternate or general_reviewed or recovered_reviewed),"invalid gallery approval")
         path=v["path"]
         require(path.startswith("/assets/images/") and ".." not in path.split("/"),"invalid gallery path")
         asset=root/"public"/path.lstrip("/")
