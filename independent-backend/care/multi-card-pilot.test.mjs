@@ -45,8 +45,13 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal((await request(site,f,'children',{id:childId,alias:'Synthetic child',ageMonths:18})).status,200);
     assert.equal((await request(site,f,'cases',{id:caseId,childId,pharmacyId:pharmacy.id,question:'Synthetic multi-card test',consent:'care-v1'})).status,200);
     const review={mode:'other',source:'Synthetic reference v1',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null};
+    const read=p=>JSON.parse(readFileSync(new URL('../../src/data/'+p,import.meta.url),'utf8'));
+    const {buildCarePhotoOptions}=await import('../../src/domain/careCardPhotoOptions.ts');
+    const option=buildCarePhotoOptions(read('catalog-review/published-product-photos.json'),read('clinical-rules/unified-product-review.json'),read('clinical-rules/owner-catalog-scope-v71.json'),read('clinical-rules/catalog-storage-brand-review.json')).find(x=>x.key==='family:ciplex-sina-10');
+    assert.ok(option);
+    const photo={key:option.key,sha256:option.sha256,confirmed:true};
     const item={medicine:'Synthetic A',strength:'Synthetic strength A',instructions:'Synthetic direction A',followUp:'Synthetic follow-up A',attested:true,review};
-    const draft={items:[item,{...item,medicine:'Synthetic B',strength:'Synthetic strength B',instructions:'Synthetic direction B',followUp:'Synthetic follow-up B'}],combinedReviewed:true,combinedNote:'Private synthetic combined note'};
+    const draft={items:[{...item,medicine:option.name,strength:option.identity.strength,photo},{...item,medicine:'Synthetic B',strength:'Synthetic strength B',instructions:'Synthetic direction B',followUp:'Synthetic follow-up B'}],combinedReviewed:true,combinedNote:'Private synthetic combined note'};
     const body={draft,confirmed:true};
     assert.deepEqual((await request(defaultSite,s,path+'multi-medicine-draft',draft)).data,{status:'recordable-draft',count:2,issuable:false});
     assert.equal((await request(defaultSite,s,path+'multi-card',body)).status,404);
@@ -55,6 +60,8 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal((await request(site,o,path+'multi-card',body)).status,404);
     assert.equal((await request(site,{...s,context:randomUUID()},path+'multi-card',body)).status,409);
     assert.equal((await request(site,s,path+'multi-card',{draft,confirmed:false})).status,400);
+    const wrongPhoto={...draft,items:[{...draft.items[0],photo:{...photo,sha256:'0'.repeat(64)}},draft.items[1]]};
+    assert.equal((await request(site,s,path+'multi-card',{draft:wrongPhoto,confirmed:true})).status,400);
     assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards WHERE case_id=$1',[caseId])).rows[0].n,0);
     assert.equal((await request(site,s,path+'multi-card',body)).status,200);
     assert.equal((await request(site,s,path+'multi-card',body)).status,200);
@@ -67,7 +74,7 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.ok(familyView.card.instructions.includes('Synthetic direction A'));
     assert.ok(familyView.card.instructions.includes('Synthetic direction B'));
     assert.ok(familyView.card.instructions.includes('Synthetic follow-up B'));
-    assert.deepEqual(familyView.card.items,draft.items.map(({medicine,strength,instructions,followUp})=>({medicine,strength,instructions,followUp})));
+    assert.deepEqual(familyView.card.items,draft.items.map(({medicine,strength,instructions,followUp,photo})=>({medicine,strength,instructions,followUp,...(photo?{photo:{key:photo.key,sha256:photo.sha256}}:{})})));
     assert.ok(!JSON.stringify(familyView).includes(draft.combinedNote));
     assert.ok(!JSON.stringify(familyView.card).includes('Synthetic reference v1'));
     assert.equal((await request(site,o,'workspace')).data.cases.length,0);
@@ -75,6 +82,7 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal((await request(site,s,path+'multi-card',body)).status,409);
     const recalled=(await request(site,f,'workspace')).data.cases.find(c=>c.id===caseId);
     assert.equal(recalled.card,null);assert.equal(recalled.recall.reason,'Synthetic safety recall');
+    assert.deepEqual(rows[0].review.multiMedicine.items[0].photo,{key:photo.key,sha256:photo.sha256});
     console.log('PASS: default-off multi-card gate, authorized atomic issuance, complete family instructions, exact retry, private notes and recall');
   }finally{await new Promise(resolve=>server.close(resolve));}
 }
