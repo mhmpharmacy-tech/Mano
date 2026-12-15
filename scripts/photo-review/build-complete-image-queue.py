@@ -49,6 +49,13 @@ def published_visual_aliases(published, canonical_keys):
     return aliases
 
 FAMILY_GALLERY_ALIAS_PINS = {
+    "family:cephalexin-dana-250": "family:cephalexin-dana-125",
+    "family:cephalexin-jaber-125": "family:cephalexin-dana-125",
+    "family:cephalexin-jaber-250": "family:cephalexin-dana-125",
+    "family:cephalexin-loghman-125": "family:cephalexin-dana-125",
+    "family:cephalexin-loghman-250": "family:cephalexin-dana-125",
+    "family:cephalexin-kowsar-125": "family:cephalexin-dana-125",
+    "family:cephalexin-kowsar-250": "family:cephalexin-dana-125",
     "family:azithromycin-toliddaru": "family:zimexir-exir",
     "family:azithromycin-farabi": "family:zimexir-exir",
     "family:domperidone-nona-100": "family:domperidone-sinapishgam-120",

@@ -853,6 +853,37 @@
       "ownerVisualApproved": true,
       "visualApprovalBasis": "owner_approved_source_resized",
       "limitation": "تصویر نماینده بسته ارسالی تأییدشده در قاب سفید ۸۰۰ پیکسل؛ تنها برای شناسایی ظاهری است. متن برچسب، غلظت نسخه و دوز بالینی جداگانه بررسی شود."
+    },
+    {
+      "productKey": "family:cephalexin-dana-125",
+      "name": "سفالکسین خوراکی — ۱۲۵ و ۲۵۰ میلی‌گرم در ۵ میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/ec65c1320d3a88bc20e880275e00fa212a29008ee733400b3f4edff05680d011.webp",
+      "sha256": "ec65c1320d3a88bc20e880275e00fa212a29008ee733400b3f4edff05680d011",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:cephalexin-dana-125",
+      "sourceName": "سفالکسین ۱۲۵ تهران‌شیمی — بازسازی تصویری تأییدشده",
+      "sourceArchive": "docs/review/packshots/20261215-owner-cephalexin/cephalexin-125-340.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_reference_based_reconstruction",
+      "representedProductKeys": [
+        "family:cephalexin-dana-250",
+        "family:cephalexin-jaber-125",
+        "family:cephalexin-jaber-250",
+        "family:cephalexin-loghman-125",
+        "family:cephalexin-loghman-250",
+        "family:cephalexin-kowsar-125",
+        "family:cephalexin-kowsar-250"
+      ],
+      "otherBrandNames": [
+        "سفال-ایکس دانا ۱۲۵ و ۲۵۰",
+        "کفالکس جابر ۱۲۵ و ۲۵۰",
+        "سفالکسین لقمان ۱۲۵ و ۲۵۰",
+        "سفالکسین کوثر ۱۲۵ و ۲۵۰"
+      ],
+      "limitation": "تصویر بازسازی‌شده بسته تهران‌شیمی ۱۲۵، صرفاً نماینده خانواده سوسپانسیون خوراکی؛ ۲۵۰ mg/5 mL و سایر برندها فقط به صورت متن. تصویر برای تعیین غلظت یا دوز و تأیید متن برچسب نیست."
     }
   ]
 }

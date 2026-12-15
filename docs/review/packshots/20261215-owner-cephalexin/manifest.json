@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_approved_family_representatives",
+  "entries": [
+    {
+      "productKey": "family:cephalexin-dana-125",
+      "file": "cephalexin-125-340.webp",
+      "sha256": "ec65c1320d3a88bc20e880275e00fa212a29008ee733400b3f4edff05680d011",
+      "gitBlob": "e53dfa37ffcc3b27e0faf953b62dfa99c279d7ae",
+      "width": 340,
+      "height": 340,
+      "format": "WEBP",
+      "originalSha256": "07c4c813430cf4fcd09583a3cf569a7007153eaf32a4b492c2017bde5b0a62b1",
+      "approvedReconstructionSha256": "5f7d0422e44c52ecadee11e313d37f71b817adc323b1a024cb3f6d3f3afe3e8e",
+      "processingMethod": "owner_approved_reconstruction_resized_webp",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ]
+}
