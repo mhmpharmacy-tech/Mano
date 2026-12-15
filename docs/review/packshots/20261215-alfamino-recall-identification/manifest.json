@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "recall_identification_only",
+  "entries": [
+    {
+      "productKey": "family:alfamino-400-recall-review",
+      "file": "alfamino-regional-original.png",
+      "sha256": "98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae",
+      "gitBlob": "5cdabaa2bdb93f3f58986ac691b8c19547036f55",
+      "sourceImageUrl": "https://www.nestlehealthscience-me.com/sites/default/files/2022-11/alfamino-banner-1400x800_0.png",
+      "sourcePage": "https://www.nestlehealthscience-me.com/ar/brands/alfamino-hmo",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "recallHold": true,
+      "recallNotice": "https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches",
+      "limitation": "Regional manufacturer packaging for identification only; exact Iranian package and batch not verified."
+    }
+  ]
+}

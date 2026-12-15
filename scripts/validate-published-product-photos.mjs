@@ -603,3 +603,16 @@ for(const v of familyVisuals.entries){
     assert(source && source.sha256===v.sha256 && source.path===v.path && source.clinicalApprovalGranted===false && !source.identityConflictReferenceOnly);
   }
 }
+
+// Separate recall-identification visual, never an approved product lookup or coverage entry.
+const alfaminoRecallArchive=read('docs/review/packshots/20261215-alfamino-recall-identification/manifest.json');
+assert.equal(alfaminoRecallArchive.mode,'recall_identification_only');
+assert.equal(alfaminoRecallArchive.entries.length,1);
+const alfaminoRecall=alfaminoRecallArchive.entries[0];
+assert.equal(alfaminoRecall.productKey,'family:alfamino-400-recall-review');
+assert.equal(alfaminoRecall.sha256,'98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae');
+assert.equal(alfaminoRecall.recallHold,true);
+for(const field of ['photoApproved','clinicalApproved','labelVerified','runtimeImported','productionDisplayAllowed']) assert.equal(alfaminoRecall[field],false);
+assert(!registry.entries.some(e=>e.productKey===alfaminoRecall.productKey));
+assert(!familyVisuals.entries.some(e=>e.productKey===alfaminoRecall.productKey));
+for(const file of ['docs/review/packshots/20261215-alfamino-recall-identification/alfamino-regional-original.png','public/assets/images/recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png']) assert.equal(createHash('sha256').update(readFileSync(resolve(root,file))).digest('hex'),alfaminoRecall.sha256);
