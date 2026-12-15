@@ -193,10 +193,10 @@ test('Irox original image does not resolve the underlying source conflict or lab
 });
 
 
-test('Two exact market reference photos retain clinical conflicts and visible recognition-only warnings', () => {
+test('Three exact market reference photos retain clinical conflicts and visible recognition-only warnings', () => {
   const catalog = JSON.parse(readFileSync(new URL('../data/clinical-rules/unified-product-review.json', import.meta.url), 'utf8'));
   const conflicts = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json', import.meta.url), 'utf8'));
-  for (const [key, hash] of [["base:osteo-quinone-syrup","95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660"],["base:sanostol-omega3","da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"]] as const) {
+  for (const [key, hash] of [["base:osteo-quinone-syrup","95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660"],["base:sanostol-omega3","da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"],["base:eurhovital-omega3-zinc-kids","53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac"]] as const) {
     const id = key.slice(5);
     const visual = publishedPackageVisualFor('base', id);
     assert.ok(visual);
@@ -214,5 +214,5 @@ test('Two exact market reference photos retain clinical conflicts and visible re
       assert.equal(resolve('base',id), undefined);
     }
   }
-  for (const key of ["base:eurhovital-ferrokids","base:eurhovital-kinder-multivitamin","base:eurhovital-omega3-zinc-kids","base:intrapharm-fefol-kids","base:sanostol-plus-iron"]) assert.equal(publishedPackageVisualFor('base', key.slice(5)), undefined);
+  for (const key of ["base:eurhovital-ferrokids","base:eurhovital-kinder-multivitamin","base:intrapharm-fefol-kids","base:sanostol-plus-iron"]) assert.equal(publishedPackageVisualFor('base', key.slice(5)), undefined);
 });

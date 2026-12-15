@@ -38,7 +38,7 @@ export function createPublishedPackageVisualLookup(registry: unknown) {
           !Object.hasOwn(captions, entry.visualKind) || entry.clinicalApprovalGranted !== false ||
           typeof entry.publicationAuthorizedOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(entry.publicationAuthorizedOn)) continue;
       // A conflict reference cannot become an ordinary image or be substituted across strengths.
-      const conflictPins: Record<string,string> = {"base:osteo-quinone-syrup":"95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660","base:sanostol-omega3":"da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"};
+      const conflictPins: Record<string,string> = {"base:osteo-quinone-syrup":"95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660","base:sanostol-omega3":"da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812","base:eurhovital-omega3-zinc-kids":"53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac"};
       const pinned = Object.hasOwn(conflictPins, entry.productKey);
       if (pinned && (entry.sha256 !== conflictPins[entry.productKey] || entry.identityConflictReferenceOnly !== true || entry.labelTextVerified !== false || entry.visualKind !== 'photographic_reference')) continue;
       if (!pinned && entry.identityConflictReferenceOnly === true) continue;
