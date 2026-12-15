@@ -1,3 +1,4 @@
+import { bindFollowupSchedule } from './followup-schedule.mjs';
 import { bindCareReminder } from './care-reminder-plan.mjs';
 import { bindCareCardPhoto } from './card-photo.mjs';
 import { validateCardReview } from './card-review.mjs';
@@ -17,9 +18,12 @@ function displayAmount(raw){
     .replace(/\./g,'٫').replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 }
 export function prepareMultiMedicineCard(input){
-  if(!exact(input,['items','combinedReviewed','combinedNote'])||
+  const hasSchedule=input&&Object.hasOwn(input,'followupSchedule');
+  if(!exact(input,['items','combinedReviewed','combinedNote',...(hasSchedule?['followupSchedule']:[])])||
     !Array.isArray(input.items)||input.items.length<2||input.items.length>8||
     input.combinedReviewed!==true||!bounded(input.combinedNote,600))return {status:'incomplete'};
+  const followupSchedule=hasSchedule?bindFollowupSchedule(input.followupSchedule):null;
+  if(hasSchedule&&!followupSchedule)return {status:'followup-schedule-invalid'};
   const items=[],seen=new Set();
   for(const [index,item] of input.items.entries()){
     const hasPhoto=item&&Object.hasOwn(item,'photo');
@@ -58,6 +62,7 @@ export function prepareMultiMedicineCard(input){
     instructions:combined,followUp:'پیگیری هر دارو در متن کارت آمده است.',
     review:{version:'review-v1',mode:'other',source:'Multi-medicine: individual sources recorded in multiMedicine.items',
       patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null,
+      ...(followupSchedule?{followupSchedule}:{}),
       multiMedicine:{version:'multi-medicine-v1',items,combinedReviewed:true,combinedNote:input.combinedNote.trim()}}
   }};
 }
