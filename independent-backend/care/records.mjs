@@ -1,3 +1,4 @@
+import { prepareMultiMedicineCard } from './multi-medicine-draft.mjs';
 import { uuidPattern } from '../policy.mjs';
 import { requireValue } from './database.mjs';
 import { validateCardReview } from './card-review.mjs';
@@ -170,6 +171,23 @@ export async function updateCase(client, actor, caseId, action, body) {
     const inserted = await client.query(`INSERT INTO mano_care.card_recalls(case_id,author_id,reason)
       SELECT case_id,$2,$3 FROM mano_care.cards WHERE case_id=$1 ON CONFLICT(case_id) DO NOTHING`,values);
     await matchesRetry(client,inserted,'SELECT 1 FROM mano_care.card_recalls WHERE case_id=$1 AND author_id=$2 AND reason=$3',values);
+    return;
+  }
+  // Multi-card uses the same case lock, authorization, immutable row and exact-retry contract.
+  if (action === 'multi-card') {
+    requireValue(actor.role === 'pharmacist' && row.pharmacy_id === actor.pharmacy_id,403,'NOT_ALLOWED');
+    const recalled=await client.query('SELECT 1 FROM mano_care.card_recalls WHERE case_id=$1',[caseId]);
+    requireValue(!recalled.rowCount,409,'CARD_RECALLED');
+    fields(body,['draft','confirmed']);
+    requireValue(body.confirmed===true,400,'REVIEW_INCOMPLETE');
+    const prepared=prepareMultiMedicineCard(body.draft);
+    requireValue(prepared.status==='recordable-card',400,prepared.status==='legacy-limit'?'MULTI_CARD_TOO_LONG':prepared.status==='liquid-mismatch'?'LIQUID_MISMATCH':'REVIEW_INCOMPLETE');
+    const {medicine,strength,instructions,followUp,review}=prepared.card;
+    const values=[caseId,actor.id,medicine,strength,instructions,followUp,JSON.stringify(review)];
+    const inserted=await client.query(`INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,attested,review)
+      VALUES($1,$2,$3,$4,$5,$6,true,$7::jsonb) ON CONFLICT(case_id) DO NOTHING`,values);
+    await matchesRetry(client,inserted,`SELECT 1 FROM mano_care.cards WHERE case_id=$1 AND author_id=$2 AND medicine=$3
+      AND strength=$4 AND instructions=$5 AND follow_up=$6 AND review=$7::jsonb`,values);
     return;
   }
   if (action === 'card') {
