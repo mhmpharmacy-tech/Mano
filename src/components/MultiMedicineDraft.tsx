@@ -1,14 +1,15 @@
+import { CareCardPhotoSelect,CareCardPackagePhoto,selectedCareCardPhoto,type CarePhotoSelection } from './CareCardPackagePhoto.tsx';
 import { useState, type FormEvent } from 'react';
 import { PrivateCardReview } from './PrivateCardReview.tsx';
 import { composeCareInstructions, CARE_INSTRUCTION_LIMIT, LIQUID_DIRECTION_LIMIT } from '../domain/careHandover.ts';
 
-type Item={medicine:string;strength:string;instructions:string;followUp:string;attested:boolean;review:Record<string,unknown>};
+type Item={medicine:string;strength:string;instructions:string;followUp:string;attested:boolean;review:Record<string,unknown>;photo?:CarePhotoSelection};
 type Draft={items:Item[];combinedReviewed:boolean;combinedNote:string};
 type Result={status:string;count?:number;index?:number;issuable?:boolean};
 type DraftActions={validate:(draft:Draft)=>Promise<Result>;issue:(draft:Draft)=>Promise<void>};
 const checks=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
 const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'];
-const errors:Record<string,string>={'incomplete':'بازبینی کامل نیست.','incomplete-item':'اطلاعات دارو کامل نیست.','liquid-mismatch':'مقدار و حجم داروی مایع سازگار نیستند.','duplicate-item':'دارو تکراری است.','instruction-mismatch':'مقدار هر نوبت با اطلاعات بازبینی‌شده هماهنگ نیست.','legacy-limit':'متن کامل کارت از محدودیت نسخه فعلی بیشتر است؛ دستور ضروری را حذف نکنید.'};
+const errors:Record<string,string>={'incomplete':'بازبینی کامل نیست.','incomplete-item':'اطلاعات دارو کامل نیست.','liquid-mismatch':'مقدار و حجم داروی مایع سازگار نیستند.','duplicate-item':'دارو تکراری است.','instruction-mismatch':'مقدار هر نوبت با اطلاعات بازبینی‌شده هماهنگ نیست.','photo-mismatch':'تطبیق تصویر با بسته دارو تأیید نشد.','legacy-limit':'متن کامل کارت از محدودیت نسخه فعلی بیشتر است؛ دستور ضروری را حذف نکنید.'};
 export function MultiMedicineDraft({validate,issue}:DraftActions){
   const [open,setOpen]=useState(false);
   return <section className="space-y-2 rounded-xl border p-3">
@@ -40,7 +41,9 @@ function DraftEditor({validate,issue}:DraftActions){
     }
     const review={mode:body.reviewMode,source:body.reviewSource,...Object.fromEntries(checks.map(k=>[k,body[k]==='on'])),
       liquid:body.reviewMode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
-    setItems(previous=>[...previous,{medicine,strength,instructions,followUp,attested:true,review}]);
+    let photo:CarePhotoSelection|undefined;
+    try{photo=selectedCareCardPhoto(body);}catch(error){setFeedback(error instanceof Error?error.message:'تطبیق تصویر تأیید نشد.');return;}
+    setItems(previous=>[...previous,{medicine,strength,instructions,followUp,attested:true,review,...(photo?{photo}:{})}]);
     setVersion(v=>v+1);setMode('');invalidate();
   }
   async function review(event:FormEvent<HTMLFormElement>){
@@ -71,12 +74,13 @@ function DraftEditor({validate,issue}:DraftActions){
     <p className="text-sm">فقط اطلاعات ساختگی پایلوت؛ ۲ تا ۸ دارو. پیش‌نویس تا صدور نهایی موقت است. بستن فرم پیش‌نویس را پاک می‌کند، نه کارت ثبت‌شده.</p>
     {items.map((item,index)=><article key={index} className="rounded-xl border p-3 space-y-2">
       <p className="font-bold">{item.medicine} · {item.strength}</p><p className="whitespace-pre-wrap">{item.instructions}</p><p>پیگیری: {item.followUp}</p>
+      <CareCardPackagePhoto photo={item.photo} medicine={item.medicine} strength={item.strength}/>
       <button type="button" disabled={busy||issueAttempted} className="mano-btn-outline" onClick={()=>{setItems(previous=>previous.filter((_,i)=>i!==index));invalidate();}}>حذف دارو</button>
     </article>)}
     {items.length<8&&<form key={version} onSubmit={add} className="space-y-3" onChange={e=>{
       const target=e.target;
       const body=new FormData(e.currentTarget);setMode(String(body.get('reviewMode')??''));
-      if(!(target instanceof HTMLInputElement&&target.type==='checkbox'&&['attested',...checks].includes(target.name)))
+      if(!(target instanceof HTMLInputElement&&target.type==='checkbox'&&['attested','care_photoConfirmed',...checks].includes(target.name)))
         for(const name of ['attested',...checks]){const field=e.currentTarget.elements.namedItem(name);if(field instanceof HTMLInputElement)field.checked=false;}
       invalidate();
     }}><fieldset disabled={busy||issueAttempted} className="space-y-2">
@@ -85,6 +89,7 @@ function DraftEditor({validate,issue}:DraftActions){
       <label className="block">غلظت<input className="mano-input" required name="strength" maxLength={100}/></label>
       <label className="block">{mode==='liquid'?'زمان‌بندی و هشدارها، بدون تکرار مقدار هر نوبت':'دستور مصرف'}<textarea className="mano-input" required name="instructions" maxLength={mode==='liquid'?LIQUID_DIRECTION_LIMIT:CARE_INSTRUCTION_LIMIT}/></label>
       <label className="block">پیگیری<input className="mano-input" required name="followUp" maxLength={120}/></label>
+      <CareCardPhotoSelect/>
       <PrivateCardReview/>
       <label><input type="checkbox" required name="attested"/> دستور این دارو را شخصاً بررسی کردم.</label>
       <button className="mano-btn-outline" type="submit">افزودن به پیش‌نویس</button>
