@@ -106,7 +106,7 @@ test('Irofix 150 mL Iranian market visual uses only the exact existing authorize
   assert.equal(visual.clinicalApprovalGranted, false);
   assert.equal(lookup('family', 'dayonix-irofix-syrup-150'), undefined);
   assert.equal(publishedPackageVisualFor('base', 'dayonix-irofix-syrup-150'), undefined);
-  assert.equal(publishedPackageVisualFor('family', 'dayonix-irofix-drops-30'), undefined);
+  assert.notEqual(publishedPackageVisualFor('family', 'dayonix-irofix-drops-30')?.sha256, visual.sha256);
   assert.equal(publishedPackageVisualFor('family', 'dayonix-irofix-forte-drops-30'), undefined);
 });
 
@@ -121,4 +121,98 @@ test('V128 Clovyraz historical reconstruction is exact-key and not label evidenc
   assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
   assert.equal(publishedPackageVisualFor('base', 'cloviraz-razan-120'), undefined);
   assert.equal(publishedPackageVisualFor('family', 'zoviramin-amin-120'), undefined);
+});
+
+
+test('2026-12-15 owner reconstructions remain exact-key recognition visuals and Osteocare stays held', () => {
+  for (const [origin,id,hash] of [["base","aptamil-pepti-2","7017fd4d8f22d21aa0180779984bf1d2e36110d69603ea04ec2a39fa8215816c"],["family","pre-aptamil-400","62380a2bdaae2e17082efae9a4ef5b2aeeaeebf1499e746a518ffc7a8c4d8080"],["base","biogaia-drops","2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e"]] as const) {
+    const visual = publishedPackageVisualFor(origin,id);
+    assert.ok(visual);
+    assert.equal(visual.sha256,hash);
+    assert.equal(visual.labelTextVerified,false);
+    assert.equal(visual.clinicalApprovalGranted,false);
+    assert.equal(visual.visualKind,'reference_reconstruction');
+    assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
+    assert.equal(publishedPackageVisualFor(origin === 'base' ? 'family' : 'base', id),undefined);
+  }
+  assert.equal(publishedPackageVisualFor('base','vitabiotics-osteocare'),undefined);
+});
+
+
+test('NutriBiscuit owner-approved reconstruction is an exact-key recognition visual, not a verified label', () => {
+  const visual = publishedPackageVisualFor('family','cerelac-nutribiscuit');
+  assert.ok(visual);
+  assert.equal(visual.sha256,'46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3');
+  assert.equal(visual.path,'/assets/images/published-products/46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3.webp');
+  assert.equal(visual.visualKind,'reference_reconstruction');
+  assert.equal(visual.labelTextVerified,false);
+  assert.equal(visual.clinicalApprovalGranted,false);
+  assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
+  assert.equal(publishedPackageVisualFor('base','cerelac-nutribiscuit'),undefined);
+});
+
+test('Regular Irofix owner-approved reconstruction resolves only to its 30 mL drops key and is not verified label evidence', () => {
+  const visual = publishedPackageVisualFor('family','dayonix-irofix-drops-30');
+  assert.ok(visual);
+  assert.equal(visual.sha256,'0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2');
+  assert.equal(visual.path,'/assets/images/published-products/0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2.webp');
+  assert.equal(visual.visualKind,'reference_reconstruction');
+  assert.equal(visual.labelTextVerified,false);
+  assert.equal(visual.clinicalApprovalGranted,false);
+  assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
+  assert.equal(publishedPackageVisualFor('base','dayonix-irofix-drops-30'),undefined);
+  assert.notEqual(publishedPackageVisualFor('family','dayonix-irofix-forte-drops-30')?.sha256,visual.sha256);
+  assert.notEqual(publishedPackageVisualFor('family','dayonix-irofix-syrup-150')?.sha256,visual.sha256);
+});
+
+
+test('Irox original hair shampoo visual resolves only to the exact product and is not label evidence', () => {
+  const visual = publishedPackageVisualFor('base','irox-sweet-sleep-shampoo');
+  assert.ok(visual);
+  assert.equal(visual.sha256,'472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69');
+  assert.equal(visual.visualKind,'photographic_reference');
+  assert.equal(visual.labelTextVerified,false);
+  assert.equal(visual.clinicalApprovalGranted,false);
+  assert.equal(publishedPackageVisualFor('family','irox-sweet-sleep-shampoo'),undefined);
+});
+
+
+test('Irox original image does not resolve the underlying source conflict or label approval', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../data/clinical-rules/unified-product-review.json', import.meta.url), 'utf8'));
+  const row = catalog.items.find((p: {key: string}) => p.key === 'base:irox-sweet-sleep-shampoo');
+  assert.ok(row);
+  assert.equal(row.sourceStatus, 'conflict');
+  assert.equal(row.pack, null);
+  assert.equal(row.reportedIdentity, null);
+  assert.equal(row.labelVerified, false);
+  assert.equal(row.clinicalApproved, false);
+  assert.equal(row.photoApproved, false);
+  const visual = publishedPackageVisualFor('base', 'irox-sweet-sleep-shampoo');
+  assert.ok(visual);
+  assert.match(publishedPackageVisualCaption(visual), /وزن و متن برچسب تأیید نشده/);
+});
+
+
+test('Two exact market reference photos retain clinical conflicts and visible recognition-only warnings', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../data/clinical-rules/unified-product-review.json', import.meta.url), 'utf8'));
+  const conflicts = JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json', import.meta.url), 'utf8'));
+  for (const [key, hash] of [["base:osteo-quinone-syrup","95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660"],["base:sanostol-omega3","da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"]] as const) {
+    const id = key.slice(5);
+    const visual = publishedPackageVisualFor('base', id);
+    assert.ok(visual);
+    assert.equal(visual.sha256, hash);
+    assert.equal(visual.identityConflictReferenceOnly, true);
+    assert.equal(visual.labelTextVerified, false);
+    assert.equal(visual.clinicalApprovalGranted, false);
+    assert.match(publishedPackageVisualCaption(visual), /فرمول و غلظت تأیید نشده/);
+    const row = catalog.items.find((p: {key: string}) => p.key === key);
+    assert.ok(row && row.labelVerified === false && row.clinicalApproved === false && row.photoApproved === false);
+    assert.ok(conflicts.identityConflicts.some((p: {key: string; status: string})=>p.key===key && p.status==='unresolved'));
+    assert.equal(publishedPackageVisualFor('family', id), undefined);
+    for (const patch of [{identityConflictReferenceOnly: false}, {labelTextVerified: true}, {sha256:'0'.repeat(64), path:'/assets/images/published-products/'+'0'.repeat(64)+'.jpg'}]) {
+      const resolve = createPublishedPackageVisualLookup({...registry,entries:[{...visual,...patch}]});
+      assert.equal(resolve('base',id), undefined);
+    }
+  }
+  for (const key of ["base:eurhovital-ferrokids","base:eurhovital-kinder-multivitamin","base:eurhovital-omega3-zinc-kids","base:intrapharm-fefol-kids","base:sanostol-plus-iron"]) assert.equal(publishedPackageVisualFor('base', key.slice(5)), undefined);
 });

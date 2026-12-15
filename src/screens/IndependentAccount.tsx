@@ -18,6 +18,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
+import { CARE_INSTRUCTION_LIMIT, composeCareInstructions, LIQUID_DIRECTION_LIMIT } from '../domain/careHandover.ts';
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
@@ -109,6 +110,60 @@ function Field({ name, max, placeholder }: { name: keyof typeof labels; max: num
       <input name={name} required maxLength={max} placeholder={placeholder} type={name === 'ageMonths' ? 'number' : 'text'}
         min={name === 'ageMonths' ? 0 : undefined} max={name === 'ageMonths' ? 215 : undefined} className={inputStyle} />}
   </label>;
+}
+
+function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLFormElement> }) {
+  const [mode, setMode] = useState('');
+  const [preview, setPreview] = useState<string | null>(null);
+  return <form className="space-y-2" data-testid="private-care-issue-form" onChange={e => {
+    const target=e.target;
+    if (target instanceof HTMLInputElement && target.type === 'checkbox') return;
+    const values=new FormData(e.currentTarget);
+    setMode(String(values.get('reviewMode') ?? ''));
+    setPreview(composeCareInstructions(values.get('reviewMode'), values.get('instructions'), values.get('review_enteredMg'), values.get('review_enteredMl')));
+    for (const name of ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed']) {
+      const input=e.currentTarget.elements.namedItem(name);
+      if (input instanceof HTMLInputElement) input.checked=false;
+    }
+  }} onSubmit={onSubmit}>
+    <Field name="medicine" max={120} /><Field name="strength" max={100} />
+    <label className="block text-sm">
+      {mode === 'liquid' ? 'زمان‌بندی، روش مصرف و هشدارها (بدون تکرار مقدار هر نوبت)' : 'دستور مصرف'}
+      <textarea name="instructions" required maxLength={mode === 'liquid' ? LIQUID_DIRECTION_LIMIT : CARE_INSTRUCTION_LIMIT} className={inputStyle}/>
+    </label>
+    <Field name="followUp" max={120} />
+    <PrivateCardReview />
+    <section className="space-y-1 rounded-xl border p-3" aria-label="پیش‌نمایش دستور خانواده و برچسب">
+      <h5 className="font-bold">پیش‌نمایش دستور خانواده و برچسب</h5>
+      <p className="whitespace-pre-wrap" data-testid="private-care-instructions-preview">{preview ?? 'برای دیدن پیش‌نمایش، دستور مصرف و مقادیر لازم را وارد کنید.'}</p>
+      <p className="text-xs">نمایش پیش‌نویس به معنی تأیید بالینی نیست. متن و قدرت دارو را پیش از صدور تطبیق دهید.</p>
+    </section>
+    <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
+    <button className={button}>صدور کارت مراقبت</button>
+  </form>;
+}
+
+function printCareLabel(card: Card, childAlias: string, pharmacy: string) {
+  const tab = window.open('', '_blank', 'popup');
+  if (!tab) return false;
+  tab.opener = null;
+  const doc = tab.document;
+  doc.documentElement.lang = 'fa';
+  doc.documentElement.dir = 'rtl';
+  doc.title = 'برچسب دارو | مانو';
+  doc.body.style.cssText = 'padding:1rem;max-width:32rem;font:16px/1.8 sans-serif;color:#111;overflow-wrap:anywhere';
+  for (const [title, value] of [['لقب کودک', childAlias], ['داروخانه', pharmacy], ['دارو', card.medicine], ['غلظت یا قدرت', card.strength], ['دستور مصرف', card.instructions]]) {
+    const heading = doc.createElement('strong');
+    heading.textContent = title;
+    const row = doc.createElement('p');
+    row.style.whiteSpace = 'pre-wrap';
+    row.textContent = value;
+    doc.body.append(heading, row);
+  }
+  tab.addEventListener('afterprint', () => tab.close(), { once: true });
+  tab.focus();
+  tab.print();
+  return true;
 }
 
 function FollowupRecordForm({ children, cases, onSubmit }: {
@@ -424,6 +479,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       const keys=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
       const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'];
       const mode=body.reviewMode;
+      const instructions=composeCareInstructions(mode,body.instructions,body.review_enteredMg,body.review_enteredMl);
+      if (!instructions) {
+        setNotice('دستور و مقادیر معتبر لازم برای صدور کارت را تکمیل کنید.');
+        return;
+      }
+      body.instructions=instructions;
       body.review={mode,source:body.reviewSource,...Object.fromEntries(keys.map(k=>[k,body[k]==='on'])),
         liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
       for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource']) delete body[k];
@@ -582,21 +643,13 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p>برای بررسی دستور مصرف با داروساز یا پزشک تماس بگیرید. صرفاً به دلیل لغو دسترسی، درمان را خودسرانه تغییر ندهید یا قطع نکنید.</p>
             </div> : c.card ? <>
               <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
-              <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd>{c.card![k]}</dd></div>)}</dl>
+              <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>
+              {!family && surface === 'desk' && !c.withdrawn &&
+                <button type="button" className={button} onClick={() => {
+                  if (c.card && !printCareLabel(c.card,c.alias,c.pharmacy)) setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
+                }}>چاپ برچسب دارو</button>}
             </> : !family && surface === 'desk' && !c.withdrawn ?
-              <form className="space-y-2" data-testid="private-care-issue-form" onChange={e=>{
-                const target=e.target;
-                if(!(target instanceof HTMLInputElement && target.type==='checkbox')) for(const name of ['attested','patientReviewed','productReviewed','regimenReviewed','riskReviewed']) {
-                  const item=e.currentTarget.elements.namedItem(name);
-                  if(item instanceof HTMLInputElement) item.checked=false;
-                }
-              }} onSubmit={e => send(e, 'cases/' + c.id + '/card')}>
-                <Field name="medicine" max={120} /><Field name="strength" max={100} />
-                <Field name="instructions" max={1500} /><Field name="followUp" max={120} />
-                <PrivateCardReview />
-                <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
-                <button className={button}>صدور کارت مراقبت</button>
-              </form> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
+              <CareIssueForm onSubmit={e => send(e, 'cases/' + c.id + '/card')}/> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
             {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
               <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
               <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/recall')}>

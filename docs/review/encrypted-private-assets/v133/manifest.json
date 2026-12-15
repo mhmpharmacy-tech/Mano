@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "scope": "encrypted private recognition archive only; never a public runtime asset",
+  "format": "AES-256-GCM",
+  "aad": "MANO-V133-private-visuals-v1",
+  "noncePrefixBytes": 12,
+  "tagSuffixBytes": 16,
+  "ciphertextSha256": "887f6666a4d9a8f4c0b9da536fd29c34c8ab0c7c791fddc79e150967bce3fd6b",
+  "plaintextZipSha256": "759e80d9fa1bacd61748fe12f39a5f103ba28f091e0c109d876be328ead76896",
+  "ciphertextBytes": 620837,
+  "entries": [
+    {
+      "productKey": "base:eurhovital-ferrokids",
+      "sha256": "bbd56b9a7713b91c84c5e21390b133a5a40b3f2af32387a88b8a703daac6f920",
+      "path": "assets/bbd56b9a7713b91c84c5e21390b133a5a40b3f2af32387a88b8a703daac6f920.webp",
+      "bytes": 117132,
+      "clinicalApprovalGranted": false,
+      "labelVerified": false,
+      "publicDisplayAllowed": false,
+      "publicationRightsVerified": false
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "sha256": "4b96aaa1f00d15dab22e86d49aa9cbe2421a820be040128e291fcee832dd886e",
+      "path": "assets/4b96aaa1f00d15dab22e86d49aa9cbe2421a820be040128e291fcee832dd886e.jpg",
+      "bytes": 164809,
+      "clinicalApprovalGranted": false,
+      "labelVerified": false,
+      "publicDisplayAllowed": false,
+      "publicationRightsVerified": false
+    },
+    {
+      "productKey": "base:eurhovital-omega3-zinc-kids",
+      "sha256": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac",
+      "path": "assets/53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac.webp",
+      "bytes": 29024,
+      "clinicalApprovalGranted": false,
+      "labelVerified": false,
+      "publicDisplayAllowed": false,
+      "publicationRightsVerified": false
+    },
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "sha256": "006ecce719f83a84b5678409d0c12dd031e1ee9ffab2bef4f18742ffde759bf4",
+      "path": "assets/006ecce719f83a84b5678409d0c12dd031e1ee9ffab2bef4f18742ffde759bf4.webp",
+      "bytes": 100138,
+      "clinicalApprovalGranted": false,
+      "labelVerified": false,
+      "publicDisplayAllowed": false,
+      "publicationRightsVerified": false
+    },
+    {
+      "productKey": "base:irox-sweet-sleep-shampoo",
+      "sha256": "472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69",
+      "path": "assets/472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69.jpg",
+      "bytes": 22026,
+      "clinicalApprovalGranted": false,
+      "labelVerified": false,
+      "publicDisplayAllowed": false,
+      "publicationRightsVerified": false
+    },
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "sha256": "95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660",
+      "path": "assets/95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660.webp",
+      "bytes": 25886,
+      "clinicalApprovalGranted": false,
+      "labelVerified": false,
+      "publicDisplayAllowed": false,
+      "publicationRightsVerified": false
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "sha256": "da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812",
+      "path": "assets/da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812.jpg",
+      "bytes": 102930,
+      "clinicalApprovalGranted": false,
+      "labelVerified": false,
+      "publicDisplayAllowed": false,
+      "publicationRightsVerified": false
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "sha256": "a54fcb8616a3b3268541b5d02d72b23eb749f63e8c203b59f376fdbe9dcea748",
+      "path": "assets/a54fcb8616a3b3268541b5d02d72b23eb749f63e8c203b59f376fdbe9dcea748.jpg",
+      "bytes": 40718,
+      "clinicalApprovalGranted": false,
+      "labelVerified": false,
+      "publicDisplayAllowed": false,
+      "publicationRightsVerified": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner-approved generated recognition illustrations only; not verified exact replicas or label evidence",
+  "publicationAuthorizedOn": "2026-12-15",
+  "publicationAuthorizedBy": "owner",
+  "thirdPartyPhotographImported": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "base:bebelac-ar",
+      "sha256": "a98642bbf82fb582aedc2761b3238cbfd44e0a5b094f4006ac906d9fc3563407",
+      "gitBlob": "00f80f92200c3e0429ede2e4f1de748235be470e",
+      "bytes": 44696,
+      "sourceReferenceSha256": "b2b9a56989238824791c38a22827c906550cff6c363033a55a3786eb82a199a0",
+      "generatedSheetSha256": "4c6606d28f313ea3edb1906af1f9f78d419656ff3263d64009c33cc0f7f4eda6",
+      "name": "شیر خشک ببلاک AR (آنتی‌رفلاکس) میلوپا (۴۰۰ گرم)",
+      "category": "formula",
+      "file": "a98642bbf82fb582aedc2761b3238cbfd44e0a5b094f4006ac906d9fc3563407.webp",
+      "width": 600,
+      "height": 600,
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "limitation": "Owner-approved generated recognition illustration based on Iranian Milupa Bebelac AR pack. Typography, label layout, side panels and birth-age text differ or are omitted. Not exact reproduction or verified label."
+    },
+    {
+      "productKey": "family:cerelac-wheat-fruit-milk",
+      "sha256": "771155bd269a96ea44469e02105c378c249327df626ddc7fc54208de932c2383",
+      "gitBlob": "d40fc1d9e50c50915810fde7f992b56069bd7a61",
+      "bytes": 61896,
+      "sourceReferenceSha256": "4d8a1060bfa39b3ba4b63bdcd32b1f789fd539eaa7cfe12ee32ae58be69004f8",
+      "generatedSheetSha256": "4c6606d28f313ea3edb1906af1f9f78d419656ff3263d64009c33cc0f7f4eda6",
+      "name": "سرلاک گندم و میوه همراه شیر ۴۰۰ گرم",
+      "category": "food",
+      "file": "771155bd269a96ea44469e02105c378c249327df626ddc7fc54208de932c2383.webp",
+      "width": 600,
+      "height": 600,
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "limitation": "Owner-approved generated recognition illustration based on Iranian Cerelac Wheat & Fruits with Milk pack. Bear, bowl, fruit, logo and age-label layout differ. Not exact reproduction or verified label."
+    }
+  ]
+}
