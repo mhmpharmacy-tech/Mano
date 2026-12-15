@@ -563,6 +563,22 @@
       "ownerVisualApproved": false,
       "visualApprovalBasis": "owner_matrix_recovered_reference",
       "limitation": "تصویر اصلی سینادارو ۱۰ میلی‌لیتر؛ زمینه داخل عکس خاکستری است و در قاب سفید نمایش داده می‌شود. مرجع موقت؛ متن برچسب و حجم نسخه انتخابی جداگانه بررسی شوند."
+    },
+    {
+      "productKey": "family:stadin-d-raha-200",
+      "name": "ستادین دی — استامینوفن + دیفن هیدرامین + فنیل افرین شربت خوراکی 160 mg + 12.5 mg + 2.5 mg/5 mL، 200 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/0e1adb64fa1bba858b46ef3ef6922921d709233ecf5e24551ad03cbb981ca988.jpg",
+      "sha256": "0e1adb64fa1bba858b46ef3ef6922921d709233ecf5e24551ad03cbb981ca988",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:stadin-d-raha-200",
+      "sourceName": "ستادین D رها — ۲۰۰ میلی‌لیتر",
+      "sourceArchive": "docs/review/packshots/20261215-cetadin-d-recovered/cetadin-d.jpg",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "تصویر اصلی بسته ایرانی، وضوح محدود؛ نوشته‌های برچسب و دستور مصرف تأیید نشده‌اند. با ستادین G و DC اشتباه نشود."
     }
   ]
 }
