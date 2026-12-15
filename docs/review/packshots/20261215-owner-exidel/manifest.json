@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "mode": "owner_approved_family_representatives",
+  "entries": [
+    {
+      "productKey": "family:exidel-aburaihan-cream-30",
+      "file": "exidel-320.webp",
+      "sha256": "105435b82b1527ac663765316249884bad693e12edbac92d467ce5060ac44573",
+      "gitBlob": "c329a38bd95fd00c5260bcafcacfdf65adacb8ba",
+      "originalSha256": "2d30ce753181d63f8c6e496892fa69cf8f0b842a0f0d5f4413e1eb22e071fac5",
+      "width": 320,
+      "height": 320,
+      "sourceName": "Owner-supplied Exidel original reference",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false,
+      "processingMethod": "resize_and_webp_encode"
+    }
+  ]
+}

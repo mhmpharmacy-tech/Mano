@@ -628,6 +628,22 @@
         "اندانسترون داروپخش"
       ],
       "limitation": "تصویر نماینده دمیترون تهران‌شیمی است، نه بسته شرکت‌های دیگر؛ نسخه کوچک‌شده ۳۲۰ پیکسل از تصویر ارسالی تأییدشده. برای تعیین دوز یا خواندن متن برچسب استفاده نشود."
+    },
+    {
+      "productKey": "family:exidel-aburaihan-cream-30",
+      "name": "اگزیدل — پیمکرولیموس کرم موضعی 1%، 30 گرم",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/105435b82b1527ac663765316249884bad693e12edbac92d467ce5060ac44573.webp",
+      "sha256": "105435b82b1527ac663765316249884bad693e12edbac92d467ce5060ac44573",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:exidel-aburaihan-cream-30",
+      "sourceName": "اگزیدل ابوریحان — پیمکرولیموس ۱٪، ۳۰ گرم",
+      "sourceArchive": "docs/review/packshots/20261215-owner-exidel/exidel-320.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده ۳۲۰ پیکسل از بسته ارسالی؛ برای تعیین دوز یا خواندن متن ریز برچسب استفاده نشود."
     }
   ]
 }
