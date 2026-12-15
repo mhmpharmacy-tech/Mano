@@ -954,6 +954,22 @@
       "ownerVisualApproved": true,
       "visualApprovalBasis": "owner_approved_source_resized",
       "limitation": "مرجع ظاهری بسته ببلاک HA؛ درجه هیدرولیز پروتئین، ترکیب و کاربرد بالینی از تصویر تأیید نمی‌شوند."
+    },
+    {
+      "productKey": "family:truvital-ar",
+      "name": "تروویتال AR",
+      "category": "special_formula",
+      "path": "/assets/images/family-representatives/613b3a2c61313a77c0beef88a9a517f700d3087e733e52c5458f3e0d043941e4.webp",
+      "sha256": "613b3a2c61313a77c0beef88a9a517f700d3087e733e52c5458f3e0d043941e4",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:truvital-ar",
+      "sourceName": "تروویتال AR — بسته ارسالی کاربر",
+      "sourceArchive": "docs/review/packshots/20261215-owner-truvital-ar/truvital-ar-300.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "مرجع ظاهری بسته تروویتال AR؛ ترکیب، فرمولاسیون، کاربرد بالینی و اطلاعات برچسب از تصویر تأیید نمی‌شوند."
     }
   ]
 }

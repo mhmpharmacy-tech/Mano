@@ -27,7 +27,6 @@ jobs:
           UNITS = [
               # Batch 1: Specialty Formulas (4)
               ("base:nan-al110", ["https://daroohome.com/c/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-6-%D9%85%D8%A7%D9%87-%D8%AA%D8%A7-1-%D8%B3%D8%A7%D9%84/"]),
-              ("family:truvital-ar", ["https://www.daroosazi.com/drug-brands/truevital-ar-milk-powder/"]),
               ("family:aptamil-fms", ["https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/"]),
               # Batch 2: Drops & Suppositories (6)
               ("family:clobiotic-sina-5", ["https://pillix.ir/medicine/med-31kb", "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%86%D8%B4%D9%85%DB%8C-%DA%A9%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-chlobiotic-0-5-oph-drop/", "https://pillix.ir/medicine/med-b54k"]),

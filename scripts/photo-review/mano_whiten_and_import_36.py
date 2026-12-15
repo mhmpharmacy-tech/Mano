@@ -58,7 +58,6 @@ HELD_KEYS = {
 TARGET_UNITS: dict[str, tuple[str, str]] = {
     # Batch 1: Specialty Formulas (4)
     "base:nan-al110": ("نان AL 110 نستله (بدون لاکتوز)", "formula"),
-    "family:truvital-ar": ("تروویتال AR", "formula"),
     "family:aptamil-fms": ("آپتامیل FMS", "formula"),
     # Batch 2: Oral/Ophthalmic Drops & Suppositories (6)
     "family:clobiotic-sina-5": ("کلوبیوتیک — قطره چشمی کلرامفنیکل", "medicine"),
