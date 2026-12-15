@@ -592,15 +592,17 @@
       "sourceArchive": "docs/review/packshots/20261215-direct-three-recovered/pulmicort05.png",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": false,
-      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_explicit_gallery_publication",
       "representedProductKeys": [
         "family:pulmicort-cobel-neb-025"
       ],
       "otherBrandNames": [
         "پولمیکورت 0.25 mg/mL — آمپول نبولایزر 2 mL"
       ],
-      "limitation": "تصویر نماینده بسته ۰٫۵ میلی‌گرم/میلی‌لیتر با نوشته عربی است؛ تطابق دقیق بسته ایران تأیید نشده است. قدرت ۰٫۲۵ میلی‌گرم/میلی‌لیتر فقط به‌صورت متن درج می‌شود؛ دو قدرت از نظر مقدار دارو یکسان نیستند."
+      "limitation": "تصویر نماینده بسته ۰٫۵ میلی‌گرم/میلی‌لیتر با نوشته عربی است؛ تطابق دقیق بسته ایران تأیید نشده است. قدرت ۰٫۲۵ میلی‌گرم/میلی‌لیتر فقط به‌صورت متن درج می‌شود؛ دو قدرت از نظر مقدار دارو یکسان نیستند.",
+      "ownerVisualPublicationAuthorizedOn": "2026-12-15",
+      "ownerVisualPublicationScope": "standalone_gallery_only"
     }
   ]
 }
