@@ -62,7 +62,6 @@ TARGET_UNITS: dict[str, tuple[str, str]] = {
     "family:truvital-ar": ("تروویتال AR", "formula"),
     "family:aptamil-fms": ("آپتامیل FMS", "formula"),
     # Batch 2: Oral/Ophthalmic Drops & Suppositories (6)
-    "family:acetagrophen-drops-100": ("استاگروفن — قطره خوراکی استامینوفن", "medicine"),
     "family:simethicone-amin": ("دایمتیکون امین — قطره خوراکی سایمتیکون", "medicine"),
     "family:clobiotic-sina-5": ("کلوبیوتیک — قطره چشمی کلرامفنیکل", "medicine"),
     "family:acetaminophen-pharmachemi-rectal-125": ("استامینوفن فارماشیمی — شیاف مقعدی ۱۲۵ میلی‌گرم", "medicine"),
@@ -83,12 +82,8 @@ TARGET_UNITS: dict[str, tuple[str, str]] = {
     "family:combiprasal-pars-neb-2p5": ("کامبی پراسال — محلول نبولایزر", "medicine"),
     # Batch 5: Oral Medicines (10)
     "family:cephalexin-dana-125": ("سفالکسین ۱۲۵ — پودر سوسپانسیون خوراکی", "medicine"),
-    "family:zimexir-exir": ("زیمکسیر اکسیر — سوسپانسیون خوراکی آزیترومایسین", "medicine"),
     "family:ondansetron-exir": ("اندانسترون اکسیر — محلول خوراکی", "medicine"),
-    "family:domperidone-sinapishgam-120": ("دومپریدون سینا پیشگام — سوسپانسیون خوراکی", "medicine"),
-    "family:mebendazole-mehr-100": ("مبندازول ۱۰۰ — قرص جویدنی", "medicine"),
     "family:albendazole-cipla-400": ("آلبندازول ۴۰۰ — قرص جویدنی", "medicine"),
-    "family:zoviramin-amin-120": ("زوویرامین امین — سوسپانسیون خوراکی آسیکلوویر", "medicine"),
     "family:oseltamivir-mahhakim-60": ("اسلتامیویر ماه داروی حکیم — پودر محلول خوراکی", "medicine"),
     "family:stadin-d-raha-200": ("ستادین-دی رها — شربت خوراکی", "medicine"),
 }
