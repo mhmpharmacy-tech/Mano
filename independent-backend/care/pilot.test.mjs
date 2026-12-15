@@ -1,3 +1,4 @@
+import {testPushRegistration} from './push-registration-pilot.test.mjs';
 import {testNoticeOutbox} from './notice-outbox-pilot.test.mjs';
 import {testMultiCardIssuance} from './multi-card-pilot.test.mjs';
 import assert from 'node:assert/strict';
@@ -802,4 +803,5 @@ try{
   await testClinicalGovernance(admin,pool);
   await testMultiCardIssuance(admin,pool,site,env);
   await testNoticeOutbox(admin,pool);
+  await testPushRegistration(admin,pool,site,env);
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
