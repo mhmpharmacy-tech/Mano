@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "scope": "Visual recognition only; no label or clinical approval",
+  "publicationAuthorizedOn": "2026-12-15",
+  "publicationAuthorizedBy": "owner",
+  "thirdPartyPhotographImported": false,
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "family:cerelac-nutribiscuit",
+      "name": "نوتری بیسکوئیت سرلاک ۸۰ گرم",
+      "category": "food",
+      "sha256": "46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3",
+      "gitBlob": "9a28a02cb98577a1b2e4afb4e6d6fa9bfc224d3a",
+      "file": "46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3.webp",
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "sourcePage": "https://www.nestle.ir/fa/brands/nutribiscuit",
+      "sourceImage": "https://www.nestle.ir/sites/g/files/pydnoa236/files/Product-nutri.jpg",
+      "limitation": "Owner-approved generated recognition illustration, not exact packaging or label. Age 12 months and weight 80 g match manufacturer information; graphic layout, bear, biscuit artwork and small print differ from the actual Iranian pack. Resized and encoded as WebP; no manufacturer image bytes imported."
+    }
+  ]
+}

@@ -122,3 +122,31 @@ test('V128 Clovyraz historical reconstruction is exact-key and not label evidenc
   assert.equal(publishedPackageVisualFor('base', 'cloviraz-razan-120'), undefined);
   assert.equal(publishedPackageVisualFor('family', 'zoviramin-amin-120'), undefined);
 });
+
+
+test('2026-12-15 owner reconstructions remain exact-key recognition visuals and Osteocare stays held', () => {
+  for (const [origin,id,hash] of [["base","aptamil-pepti-2","7017fd4d8f22d21aa0180779984bf1d2e36110d69603ea04ec2a39fa8215816c"],["family","pre-aptamil-400","62380a2bdaae2e17082efae9a4ef5b2aeeaeebf1499e746a518ffc7a8c4d8080"],["base","biogaia-drops","2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e"]] as const) {
+    const visual = publishedPackageVisualFor(origin,id);
+    assert.ok(visual);
+    assert.equal(visual.sha256,hash);
+    assert.equal(visual.labelTextVerified,false);
+    assert.equal(visual.clinicalApprovalGranted,false);
+    assert.equal(visual.visualKind,'reference_reconstruction');
+    assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
+    assert.equal(publishedPackageVisualFor(origin === 'base' ? 'family' : 'base', id),undefined);
+  }
+  assert.equal(publishedPackageVisualFor('base','vitabiotics-osteocare'),undefined);
+});
+
+
+test('NutriBiscuit owner-approved reconstruction is an exact-key recognition visual, not a verified label', () => {
+  const visual = publishedPackageVisualFor('family','cerelac-nutribiscuit');
+  assert.ok(visual);
+  assert.equal(visual.sha256,'46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3');
+  assert.equal(visual.path,'/assets/images/published-products/46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3.webp');
+  assert.equal(visual.visualKind,'reference_reconstruction');
+  assert.equal(visual.labelTextVerified,false);
+  assert.equal(visual.clinicalApprovalGranted,false);
+  assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
+  assert.equal(publishedPackageVisualFor('base','cerelac-nutribiscuit'),undefined);
+});
