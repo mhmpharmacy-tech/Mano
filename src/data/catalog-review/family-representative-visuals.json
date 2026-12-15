@@ -547,6 +547,22 @@
       "ownerVisualApproved": false,
       "visualApprovalBasis": "owner_matrix_recovered_reference",
       "limitation": "مرجع ظاهری بازار؛ تعداد پاف و متن برچسب جداگانه بررسی شوند. برای تعیین دوز استفاده نشود."
+    },
+    {
+      "productKey": "family:clobiotic-sina-10",
+      "name": "کلوبیوتیک سینادارو — قطره چشمی",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f.jpg",
+      "sha256": "c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:clobiotic-sina-10",
+      "sourceName": "Chlobiotic 0.5% — Sina Darou 10 mL",
+      "sourceArchive": "docs/review/packshots/20261215-direct-three-recovered/chlobiotic10.jpg",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "تصویر اصلی سینادارو ۱۰ میلی‌لیتر؛ زمینه داخل عکس خاکستری است و در قاب سفید نمایش داده می‌شود. مرجع موقت؛ متن برچسب و حجم نسخه انتخابی جداگانه بررسی شوند."
     }
   ]
 }
