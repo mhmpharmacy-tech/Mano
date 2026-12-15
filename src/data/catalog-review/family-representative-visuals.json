@@ -970,6 +970,22 @@
       "ownerVisualApproved": true,
       "visualApprovalBasis": "owner_approved_source_resized",
       "limitation": "مرجع ظاهری بسته تروویتال AR؛ ترکیب، فرمولاسیون، کاربرد بالینی و اطلاعات برچسب از تصویر تأیید نمی‌شوند."
+    },
+    {
+      "productKey": "family:aptamil-fms",
+      "name": "آپتامیل FMS — مکمل شیر مادر",
+      "category": "special_nutrition",
+      "path": "/assets/images/family-representatives/9b3939d64abb174616f5c07901f6d4cede18f3a59a1cc14a69f61f5072a7d7f6.webp",
+      "sha256": "9b3939d64abb174616f5c07901f6d4cede18f3a59a1cc14a69f61f5072a7d7f6",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:aptamil-fms",
+      "sourceName": "آپتامیل FMS نوتریشیا — بسته فارسی ارسالی کاربر",
+      "sourceArchive": "docs/review/packshots/20261215-owner-aptamil-fms/aptamil-fms-300.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "مرجع ظاهری بسته فارسی آپتامیل FMS، نه بازسازی بسته اتریشی؛ ترکیب، فرمولاسیون، شرایط مصرف و اطلاعات برچسب از تصویر تأیید نمی‌شوند."
     }
   ]
 }
