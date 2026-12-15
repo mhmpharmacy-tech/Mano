@@ -284,3 +284,16 @@ test('private push registration validates provider, EC keys, consent and session
   assert.equal(pushRuntimeOptions({MANO_CARE_PUSH_REGISTRATION_ENABLED:'true',MANO_CARE_PUSH_ENCRYPTION_KEY:key.toString('hex'),MANO_CARE_PUSH_PUBLIC_KEY:publicKey}).pushRegistrationEnabled,true);
   assert.deepEqual(PRIVATE_CARE_PUSH_PAYLOAD,{version:1,type:'care-check'});
 });
+
+
+test('case follow-up scheduling is explicit and bounded',async()=>{
+  const {bindFollowupSchedule}=await import('./care/followup-schedule.mjs');
+  assert.deepEqual(bindFollowupSchedule({days:2,confirmed:true}),{version:'followup-v1',days:2});
+  for(const input of [null,{}, {days:0,confirmed:true},{days:31,confirmed:true},{days:'2',confirmed:true},{days:1.5,confirmed:true},{days:2,confirmed:false},{days:2,confirmed:true,extra:true}])assert.equal(bindFollowupSchedule(input),null);
+  const review={mode:'other',source:'Synthetic reference v1',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null};
+  const item={medicine:'Synthetic A',strength:'Synthetic strength',instructions:'Synthetic direction',followUp:'Synthetic follow-up',attested:true,review};
+  const draft={items:[item,{...item,medicine:'Synthetic B'}],combinedReviewed:true,combinedNote:'Synthetic note'};
+  assert.equal(prepareMultiMedicineCard(draft).status,'recordable-card');
+  assert.deepEqual(prepareMultiMedicineCard({...draft,followupSchedule:{days:2,confirmed:true}}).card.review.followupSchedule,{version:'followup-v1',days:2});
+  assert.equal(prepareMultiMedicineCard({...draft,followupSchedule:{days:2,confirmed:false}}).status,'followup-schedule-invalid');
+});
