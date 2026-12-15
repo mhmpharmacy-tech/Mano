@@ -84,3 +84,13 @@ The operator CLI accepts `family-email` with JSON stdin fields label (demo- pref
 - The immutable record retains every item and its private review; authorized family output contains only the public medicine fields. Recall and withdrawal retain their existing restrictions. A separate label is printed per medicine.
 - No care-card email, image binding, push notification, clinical authorization, real-data release or deployment is enabled by this feature.
 - Verify unit, disposable PostgreSQL/HTTP, browser and Android compatibility checks before any release decision.
+
+
+## Family care email notices (optional, synthetic review only)
+
+- This feature emails a generic notice of an issued card, replacement, pharmacist message or recall. Clinical instructions, child identity, dose, private reviews and login tokens stay inside the authenticated care account. The Persian RTL MIME template uses the canonical local mascot; no remote tracking image is loaded.
+- Owner-only setup order: existing family email authentication migration, then `notice-outbox.sql`; for actual worker use provision a dedicated least-privilege `mano_care_notice_worker` login and install `notice-worker.sql`. Do not apply these migrations to a real-patient environment on the basis of source integration alone.
+- An OTP-verified current email binding and separately granted family consent are required. No historical event is replayed. Revocation, changed binding, account disable, withdrawal and recall cancel applicable pending notices. A notice already handed to SMTP cannot be recalled.
+- The worker is an independent process, default-off, started using `node independent-backend/care/notice-worker.mjs` only after a validated build and explicit `MANO_CARE_NOTICE_WORKER_ENABLED=true` and `MANO_CARE_NOTICE_EMAIL_ENABLED=true`. Configure its dedicated database URL, family encryption key, verified TLS settings and dedicated sender/SMTPS credentials through protected environment variables. Do not copy actual values into source, logs or pull requests. The worker must not be given operator or application database privileges.
+- An accepted notice is not proof of mailbox delivery or reading. Ambiguous SMTP results are marked uncertain, never blindly retried. Urgent safety communication still requires direct contact.
+- Release remains blocked pending disposable PostgreSQL consent/queue tests, role isolation and worker SQL checks, controlled synthetic email delivery, real-device/browser validation and operator review. No live SMTP messages or migrations are performed by source integration.

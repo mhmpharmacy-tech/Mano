@@ -103,9 +103,10 @@ export async function createFamilyAuth(pool,env=process.env,mail) {
           ? await client.query(`SELECT a.id FROM mano_care.eligible_accounts a JOIN mano_care.family_email_bindings e ON e.account_id=a.id
             WHERE a.role='family' AND a.label ~ '^demo-[a-z0-9-]{1,40}$' AND e.email_only_review
     AND NOT EXISTS(SELECT 1 FROM mano_care.family_passwords p WHERE p.account_id=a.id)
-    AND NOT EXISTS(SELECT 1 FROM mano_care.credentials c WHERE c.account_id=a.id) AND a.id=$1`,[binding.id])
+    AND NOT EXISTS(SELECT 1 FROM mano_care.credentials c WHERE c.account_id=a.id) AND a.id=$1 AND e.email_cipher=$2`,[binding.id,binding.email_cipher])
           : await client.query(`SELECT a.id FROM mano_care.eligible_accounts a JOIN mano_care.family_passwords p ON p.account_id=a.id
-          WHERE a.id=$1 AND a.role='family' AND p.hash=$2`,[binding.id,binding.hash]);
+          JOIN mano_care.family_email_bindings e ON e.account_id=a.id
+          WHERE a.id=$1 AND a.role='family' AND p.hash=$2 AND e.email_cipher=$3`,[binding.id,binding.hash,binding.email_cipher]);
         if(!valid.rowCount)throw denied();
         const sent=await client.query(`UPDATE mano_care.family_auth_limits SET last_sent=now() WHERE account_id=$1
           AND (last_sent IS NULL OR last_sent<=now()-interval '60 seconds') RETURNING account_id`,[binding.id]);
@@ -168,6 +169,14 @@ export async function createFamilyAuth(pool,env=process.env,mail) {
         }
         const session=randomBytes(32).toString('base64url');
         await client.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES($1,$2)',[digest(session),challenge.account_id]);
+        // The optional notice migration cancels outstanding challenges on address
+        // change. Record possession only after consuming a correct OTP, never
+        // after a passkey login or from a client-supplied recipient address.
+        const {rows:[noticeSchema]}=await client.query("SELECT to_regprocedure('mano_care.record_notice_email_proof()') IS NOT NULL AS ready");
+        if(noticeSchema.ready){
+          await client.query("SELECT set_config('mano_care.session_digest',$1,true)",[digest(session)]);
+          await client.query('SELECT mano_care.record_notice_email_proof()');
+        }
         return session;
       });
       if(!token)throw denied();
