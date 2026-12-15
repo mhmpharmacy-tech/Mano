@@ -101,6 +101,22 @@ assert.equal(nutriEntry.ownerVisualApproved, true);
 assert.equal(nutriEntry.labelTextVerified, false);
 assert.equal(nutriEntry.clinicalApprovalGranted, false);
 assert(nutriEntry.limitation);
+const irofix = read('src/data/catalog-review/20261215-owner-approved-irofix-reconstruction.json');
+assert.equal(irofix.schemaVersion, 1);
+assert.equal(irofix.publicationAuthorizedBy, 'owner');
+assert.equal(irofix.publicationAuthorizedOn, '2026-12-15');
+assert.equal(irofix.clinicalApprovalGranted, false);
+assert.equal(irofix.thirdPartyPhotographImported, false);
+assert.equal(irofix.entries.length, 1);
+const irofixEntry = irofix.entries[0];
+assert.equal(irofixEntry.productKey, 'family:dayonix-irofix-drops-30');
+assert.equal(irofixEntry.sha256, '0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2');
+assert.equal(irofixEntry.file, irofixEntry.sha256 + '.webp');
+assert.equal(irofixEntry.visualKind, 'reference_reconstruction');
+assert.equal(irofixEntry.ownerVisualApproved, true);
+assert.equal(irofixEntry.labelTextVerified, false);
+assert.equal(irofixEntry.clinicalApprovalGranted, false);
+assert(irofixEntry.limitation);
 const catalog = read('src/data/clinical-rules/unified-product-review.json');
 const decisions = read('src/data/catalog-review/iran-visual-decisions.json');
 const central = read('src/data/catalog-review/central-asset-registry.json');
@@ -116,7 +132,7 @@ for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','20261215-owner-approved-irofix-reconstruction.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   assert(!conflictKeys.has(p.productKey), 'Unresolved identity conflict');
   assert(!exclusions.blocked.some(e => e.sha256 === p.sha256));
@@ -204,6 +220,17 @@ for (const p of registry.entries) {
     assert.equal(p.sourcePage, null);
     assert.equal(p.labelTextVerified, false);
     assert.equal(p.name, c.name); assert.equal(p.category, c.group);
+  } else if (p.sourceManifest === '20261215-owner-approved-irofix-reconstruction.json') {
+    const e = irofixEntry;
+    const c = catalog.items.find(c => c.key === p.productKey);
+    assert(c && c.sourceStatus !== 'conflict');
+    assert.equal(p.productKey, e.productKey);
+    assert.equal(p.sha256, e.sha256);
+    assert.equal(p.path, '/assets/images/published-products/' + e.file);
+    assert.equal(p.visualKind, 'reference_reconstruction');
+    assert.equal(p.sourcePage, null);
+    assert.equal(p.labelTextVerified, false);
+    assert.equal(p.name, c.name); assert.equal(p.category, c.group);
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
@@ -231,6 +258,7 @@ assert(registry.entries.some(p => p.productKey === 'family:aptakid-pronutra-3plu
 for (const [k,h] of ownerThreeExpected) assert(registry.entries.some(p => p.productKey === k && p.sha256 === h && p.sourceManifest === '20261215-owner-approved-three-reconstructions.json'), 'Missing authorized owner-three asset');
 assert(!registry.entries.some(p => p.productKey === 'base:vitabiotics-osteocare'), 'Unresolved Osteocare identity must remain held');
 assert(registry.entries.some(p => p.productKey === nutriEntry.productKey && p.sha256 === nutriEntry.sha256 && p.sourceManifest === '20261215-owner-approved-nutribiscuit-reconstruction.json'), 'Missing authorized NutriBiscuit asset');
+assert(registry.entries.some(p => p.productKey === irofixEntry.productKey && p.sha256 === irofixEntry.sha256 && p.sourceManifest === '20261215-owner-approved-irofix-reconstruction.json'), 'Missing authorized regular Irofix asset');
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
