@@ -145,7 +145,7 @@ test('multi-medicine draft requires every attestation and never authorizes issua
   assert.equal(validateMultiMedicineDraft({...draft,items:Array(9).fill(item)}).status,'incomplete');
   assert.deepEqual(validateMultiMedicineDraft({...draft,items:[item,{...item,medicine:'داروی ساختگی 1'}]}),{status:'duplicate-item',index:1});
   assert.deepEqual(validateMultiMedicineDraft({...draft,items:[item,{...draft.items[1],attested:false}]}),{status:'incomplete-item',index:1});
-  assert.deepEqual(validateMultiMedicineDraft({...draft,items:[item,{...draft.items[1],photo:{key:'unverified'}}]}),{status:'incomplete-item',index:1});
+  assert.deepEqual(validateMultiMedicineDraft({...draft,items:[item,{...draft.items[1],photo:{key:'unverified'}}]}),{status:'photo-mismatch',index:1});
   assert.equal(validateMultiMedicineDraft({...draft,items:[item,{...draft.items[1],review:{...review,riskReviewed:false}}]}).status,'incomplete');
   const liquid={...review,mode:'liquid',liquid:{weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'25'}};
   assert.deepEqual(validateMultiMedicineDraft({...draft,items:[item,{...draft.items[1],review:liquid}]}),{status:'liquid-mismatch',index:1});
@@ -196,4 +196,38 @@ test('family care notice text is fixed and contains no caller-provided clinical 
   assert.equal(config.disableUrlAccess,true);assert.equal(config.disableFileAccess,true);
   await assert.rejects(send('notices@manokid.ir','card'),/recipient invalid/);
   await assert.rejects(send('synthetic@example.invalid','not-a-notice'),/Unknown care notice/);
+});
+
+test('care-card photo selection is exact, optional, current and independently attested',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {buildCarePhotoOptions,findCarePhoto}=await import('../src/domain/careCardPhotoOptions.ts');
+  const {bindCareCardPhoto}=await import('./care/card-photo.mjs');
+  const read=p=>JSON.parse(readFileSync(new URL('../src/data/'+p,import.meta.url),'utf8'));
+  const published=read('catalog-review/published-product-photos.json');
+  const catalog=read('clinical-rules/unified-product-review.json');
+  const scope=read('clinical-rules/owner-catalog-scope-v71.json');
+  const review=read('clinical-rules/catalog-storage-brand-review.json');
+  const options=buildCarePhotoOptions(published,catalog,scope,review);
+  assert.ok(options.length>0);
+  const option=options.find(x=>x.key==='family:ciplex-sina-10');
+  assert.ok(option);
+  const binding={key:option.key,sha256:option.sha256,confirmed:true};
+  const valid={key:option.key,sha256:option.sha256};
+  assert.deepEqual(bindCareCardPhoto(binding,option.name,option.identity.strength),valid);
+  for(const candidate of [null,{...binding,confirmed:false},{...binding,sha256:'0'.repeat(64)},{...binding,url:'https://example.invalid'},{...binding,key:'wrong'}])
+    assert.equal(bindCareCardPhoto(candidate,option.name,option.identity.strength),null);
+  assert.equal(bindCareCardPhoto(binding,option.name,'wrong strength'),null);
+  assert.equal(bindCareCardPhoto(binding,'wrong medicine',option.identity.strength),null);
+  assert.equal(findCarePhoto(buildCarePhotoOptions(published,catalog,{...scope,excludedKeys:[...scope.excludedKeys,option.key]},review),binding,option.name,option.identity.strength),undefined);
+  assert.equal(findCarePhoto(buildCarePhotoOptions(published,catalog,scope,{...review,identityConflicts:[...review.identityConflicts,{key:option.key,status:'unresolved'}]}),binding,option.name,option.identity.strength),undefined);
+  assert.ok(options.every(x=>['photographic_reference','manufacturer_visual','package_reference'].includes(x.kind)));
+  const attestedReview={mode:'other',source:'Synthetic reference v1',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null};
+  const base={medicine:'Synthetic medication',strength:'Synthetic strength',instructions:'Synthetic instruction',followUp:'Synthetic follow-up',attested:true,review:attestedReview};
+  const withPhoto={...base,medicine:option.name,strength:option.identity.strength,photo:binding};
+  const draft={items:[withPhoto,base],combinedReviewed:true,combinedNote:'Synthetic combined review'};
+  const prepared=prepareMultiMedicineCard(draft);
+  assert.equal(prepared.status,'recordable-card');
+  assert.deepEqual(prepared.card.review.multiMedicine.items[0].photo,valid);
+  assert.ok(!Object.hasOwn(prepared.card.review.multiMedicine.items[1],'photo'));
+  assert.deepEqual(prepareMultiMedicineCard({...draft,items:[{...withPhoto,photo:{...binding,confirmed:false}},base]}),{status:'photo-mismatch',index:0});
 });
