@@ -3,7 +3,6 @@
 export type CarePhotoOption={key:string;name:string;sha256:string;path:string;kind:string;identity:{active:string;form:string;strength:string;pack:string;manufacturer:string}};
 export type CarePhotoBinding={key:string;sha256:string};
 const obj=(x:unknown):Record<string,unknown>=>x!==null&&typeof x==='object'&&!Array.isArray(x)?x as Record<string,unknown>:{};
-const arr=(x:unknown):unknown[]=>Array.isArray(x)?x:[];
 const str=(x:unknown):x is string=>typeof x==='string'&&x.trim().length>0;
 const allowed=new Set(['photographic_reference','manufacturer_visual','package_reference']);
 export function buildCarePhotoOptions(published:unknown,catalog:unknown,scope:unknown,review:unknown):CarePhotoOption[]{
@@ -20,7 +19,7 @@ export function buildCarePhotoOptions(published:unknown,catalog:unknown,scope:un
       i.group!=='medicine'||x.category!=='medicine'||i.sourceStatus==='conflict'||i.name!==x.name||
       !str(x.name)||x.name.length>120||!str(x.visualKind)||!allowed.has(x.visualKind)||
       !str(x.sha256)||!/^[a-f0-9]{64}$/.test(x.sha256)||!str(x.path)||
-      !['webp','jpg','png'].some(ext=>x.path==='/assets/images/published-products/'+x.sha256+'.'+ext)||
+      !['webp','jpg','png'].some(ext=>x.path==='/assets/images/published-products/'+String(x.sha256)+'.'+ext)||
       !str(id.active)||!str(id.form)||!str(id.strength)||id.strength.length>100||!str(id.pack)||!str(id.manufacturer))continue;
     out.push({key:x.productKey,name:x.name,sha256:x.sha256,path:x.path,kind:x.visualKind,
       identity:{active:id.active,form:id.form,strength:id.strength,pack:id.pack,manufacturer:id.manufacturer}});
