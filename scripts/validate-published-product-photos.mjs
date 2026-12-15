@@ -125,6 +125,8 @@ const exclusions = read('src/data/catalog-review/photo-exclusions.json');
 const conflicts = read('src/data/clinical-rules/catalog-storage-brand-review.json');
 assert(Array.isArray(conflicts.identityConflicts) && conflicts.identityConflicts.length);
 const conflictKeys = new Set(conflicts.identityConflicts.map(c => c.key));
+// Narrow photo-only exceptions: the clinical conflict must remain unresolved, with no change to source records.
+const marketReferencePins = new Map([["base:osteo-quinone-syrup","95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660"],["base:sanostol-omega3","da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"]]);
 assert.equal(registry.schemaVersion, 1);
 assert.equal(registry.publicationScope, 'package_visual_only');
 const keys = new Set(), hashes = new Set();
@@ -134,7 +136,15 @@ for (const p of registry.entries) {
   assert.equal(p.clinicalApprovalGranted, false);
   assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
-  assert(!conflictKeys.has(p.productKey), 'Unresolved identity conflict');
+  if (p.sourceManifest === '20261215-owner-approved-two-market-reference-photos.json') {
+    assert(conflictKeys.has(p.productKey), 'Keep underlying identity conflict active');
+    assert.equal(marketReferencePins.get(p.productKey), p.sha256);
+    assert.equal(p.identityConflictReferenceOnly, true);
+    assert.equal(p.labelTextVerified, false);
+  } else {
+    assert(!conflictKeys.has(p.productKey), 'Unresolved identity conflict');
+    assert.notEqual(p.identityConflictReferenceOnly, true);
+  }
   assert(!exclusions.blocked.some(e => e.sha256 === p.sha256));
   assert(/^\/assets\/images\/(published-products\/[a-f0-9]{64}\.(webp|jpg|png)|products\/[a-z0-9-]+\.webp)$/.test(p.path));
   const bytes = readFileSync(resolve(root, 'public' + p.path));

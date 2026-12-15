@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner-approved visual recognition illustrations only; not verified exact replicas or label evidence",
+  "publicationAuthorizedOn": "2026-12-15",
+  "publicationAuthorizedBy": "owner",
+  "thirdPartyPhotographImported": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "base:aptamil-pepti-1",
+      "name": "شیر خشک آپتامیل پپتی ۱ نوتریشیا (۴۰۰ گرم)",
+      "category": "special_formula",
+      "sha256": "f31c9de0d066c24e357521987f362f6545a7129b34fc7d559bf16722dbad6a91",
+      "gitBlob": "32f2071cce4ab23f1c219596a5a66f1ba1148bd9",
+      "file": "f31c9de0d066c24e357521987f362f6545a7129b34fc7d559bf16722dbad6a91.webp",
+      "bytes": 29752,
+      "width": 650,
+      "height": 650,
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "sourcePage": "https://payadaroo.com/product/شیر-خشک-آپتامیل-پپتی-1/",
+      "limitation": "Recognizable owner-approved generated package illustration; actual Iranian pack has a darker blue Pepti shield, different stage numeral, age indication and additional label text. Not exact reproduction or verified label."
+    },
+    {
+      "productKey": "family:pre-nan-400",
+      "name": "پری نان نستله — ۴۰۰ گرم",
+      "category": "special_formula",
+      "sha256": "74307eded6edff2459c1dfae0af56be3bae037b31d8e076ef2484f5031e72b36",
+      "gitBlob": "a937275d05aaa986bbc6c4f7491b38e9b9b7b6b3",
+      "file": "74307eded6edff2459c1dfae0af56be3bae037b31d8e076ef2484f5031e72b36.webp",
+      "bytes": 31222,
+      "width": 650,
+      "height": 650,
+      "visualKind": "reference_reconstruction",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "sourcePage": "https://www.nestle.ir/fa/brands/pre-nan",
+      "limitation": "Recognizable owner-approved generated package illustration; official Iranian market pack differs in wordmark, red indication text, green seal, nutrition text and layout. Not exact reproduction or verified label."
+    }
+  ]
+}
