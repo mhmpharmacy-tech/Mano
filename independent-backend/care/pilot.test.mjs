@@ -1,3 +1,4 @@
+import {testMultiCardIssuance} from './multi-card-pilot.test.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { X509Certificate,createHash,randomBytes } from 'node:crypto';
@@ -798,4 +799,5 @@ try{
   console.log('PASS: verified account recovery, old key and session rejected, preserved recall history, explicit child selection and family isolation');
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
   await testClinicalGovernance(admin,pool);
+  await testMultiCardIssuance(admin,pool,site,env);
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
