@@ -1,3 +1,4 @@
+import {FollowupScheduleFields,type FollowupSelection} from './FollowupSchedule.tsx';
 import {CareReminderFields,selectedCareReminder,type CareReminderSelection} from './CareReminderFields.tsx';
 import { CareCardPhotoSelect,CareCardPackagePhoto,selectedCareCardPhoto,type CarePhotoSelection } from './CareCardPackagePhoto.tsx';
 import { useState, type FormEvent } from 'react';
@@ -5,12 +6,12 @@ import { PrivateCardReview } from './PrivateCardReview.tsx';
 import { composeCareInstructions, CARE_INSTRUCTION_LIMIT, LIQUID_DIRECTION_LIMIT } from '../domain/careHandover.ts';
 
 type Item={medicine:string;strength:string;instructions:string;followUp:string;attested:boolean;review:Record<string,unknown>;photo?:CarePhotoSelection;reminder?:CareReminderSelection};
-type Draft={items:Item[];combinedReviewed:boolean;combinedNote:string};
+type Draft={items:Item[];combinedReviewed:boolean;combinedNote:string;followupSchedule?:FollowupSelection};
 type Result={status:string;count?:number;index?:number;issuable?:boolean};
 type DraftActions={validate:(draft:Draft)=>Promise<Result>;issue:(draft:Draft)=>Promise<void>};
 const checks=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
 const numbers=['weightKg','labelMg','labelMl','enteredMg','enteredMl'];
-const errors:Record<string,string>={'incomplete':'بازبینی کامل نیست.','incomplete-item':'اطلاعات دارو کامل نیست.','liquid-mismatch':'مقدار و حجم داروی مایع سازگار نیستند.','duplicate-item':'دارو تکراری است.','instruction-mismatch':'مقدار هر نوبت با اطلاعات بازبینی‌شده هماهنگ نیست.','photo-mismatch':'تطبیق تصویر با بسته دارو تأیید نشد.','reminder-mismatch':'برنامه یادآور با دستور دارو سازگار نیست.','legacy-limit':'متن کامل کارت از محدودیت نسخه فعلی بیشتر است؛ دستور ضروری را حذف نکنید.'};
+const errors:Record<string,string>={'incomplete':'بازبینی کامل نیست.','incomplete-item':'اطلاعات دارو کامل نیست.','liquid-mismatch':'مقدار و حجم داروی مایع سازگار نیستند.','duplicate-item':'دارو تکراری است.','instruction-mismatch':'مقدار هر نوبت با اطلاعات بازبینی‌شده هماهنگ نیست.','photo-mismatch':'تطبیق تصویر با بسته دارو تأیید نشد.','reminder-mismatch':'برنامه یادآور با دستور دارو سازگار نیست.','followup-schedule-invalid':'زمان پیگیری تأیید نشده است.','legacy-limit':'متن کامل کارت از محدودیت نسخه فعلی بیشتر است؛ دستور ضروری را حذف نکنید.'};
 export function MultiMedicineDraft({validate,issue}:DraftActions){
   const [open,setOpen]=useState(false);
   return <section className="space-y-2 rounded-xl border p-3">
@@ -24,6 +25,7 @@ function DraftEditor({validate,issue}:DraftActions){
   const [mode,setMode]=useState('');
   const [combinedReviewed,setCombinedReviewed]=useState(false);
   const [combinedNote,setCombinedNote]=useState('');
+  const [followupSchedule,setFollowupSchedule]=useState<FollowupSelection|undefined>();
   const [busy,setBusy]=useState(false);
   const [feedback,setFeedback]=useState('');
   const [validated,setValidated]=useState<string|null>(null);
@@ -52,7 +54,7 @@ function DraftEditor({validate,issue}:DraftActions){
   async function review(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
     if(busy||issueAttempted||items.length<2||!combinedReviewed||!combinedNote.trim())return;
-    const draft={items,combinedReviewed,combinedNote:combinedNote.trim()};
+    const draft={items,combinedReviewed,combinedNote:combinedNote.trim(),...(followupSchedule?{followupSchedule}:{})};
     if(new TextEncoder().encode(JSON.stringify(draft)).byteLength>23*1024){setFeedback('حجم پیش‌نویس بیش از حد مجاز است.');return;}
     setBusy(true);clearValidation();
     try{
@@ -66,7 +68,7 @@ function DraftEditor({validate,issue}:DraftActions){
     finally{setBusy(false);}
   }
   async function issueCard(){
-    const draft={items,combinedReviewed,combinedNote:combinedNote.trim()};
+    const draft={items,combinedReviewed,combinedNote:combinedNote.trim(),...(followupSchedule?{followupSchedule}:{})};
     if(busy||issueAttempted||!issueConfirmed||validated!==JSON.stringify(draft))return;
     setIssueAttempted(true);setBusy(true);setFeedback('');
     try{await issue(draft);setFeedback('کارت صادر شد؛ برای مشاهده وضعیت به‌روز پرونده را بررسی کنید.');}
@@ -101,6 +103,7 @@ function DraftEditor({validate,issue}:DraftActions){
     </fieldset></form>}
     {items.length>=2&&<form onSubmit={review} className="space-y-2"><fieldset disabled={busy||issueAttempted} className="space-y-2">
       <legend className="font-bold">بازبینی مجموع داروها</legend>
+      <FollowupScheduleFields onChange={value=>{setFollowupSchedule(value);clearValidation();}}/>
       <label className="block">بررسی تداخل‌ها و هم‌پوشانی مواد مؤثره<textarea className="mano-input" required maxLength={600} value={combinedNote} onChange={e=>{setCombinedNote(e.target.value);invalidate();}}/></label>
       <label><input type="checkbox" required checked={combinedReviewed} onChange={e=>{setCombinedReviewed(e.target.checked);clearValidation();}}/> مجموع درمان و محدودیت‌های کودک را بررسی کردم.</label>
       <button className="mano-btn-outline" type="submit">{busy?'در حال بازبینی':'بازبینی ساختار (بدون صدور)'}</button>
