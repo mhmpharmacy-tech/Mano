@@ -4,6 +4,19 @@ import representatives from '../data/catalog-review/family-representative-visual
 
 type FamilyRepresentative = (typeof representatives.entries)[number];
 import { matchesPackageSearch } from '../domain/packagePhotoSearch.ts';
+import catalog from '../data/clinical-rules/unified-product-review.json';
+
+type GalleryIdentity = { active?: string | null; form?: string | null; strength?: string | null };
+type CatalogIdentityRow = { key: string; group: string; reportedIdentity?: GalleryIdentity | null };
+const identityByKey = new Map((catalog.items as CatalogIdentityRow[]).filter(item => item.group === 'medicine').map(item => [item.key, item.reportedIdentity]));
+type GalleryPhoto = { productKey: string; name: string; category: string; representedProductKeys?: string[] };
+function galleryTitle(photo: GalleryPhoto): string {
+  const identity = identityByKey.get(photo.productKey);
+  if (photo.category !== 'medicine' || !identity?.active || !identity.form) return photo.name;
+  const strengths = [...new Set([photo.productKey, ...(photo.representedProductKeys ?? [])].map(key => identityByKey.get(key)).filter(i => i && i.active === identity.active && i.form === identity.form).map(i => i?.strength).filter(Boolean))];
+  return [identity.active, identity.form, strengths.join(' / ')].filter(Boolean).join(' — ');
+}
+
 
 // This explicit publication list is separate from candidate and clinical registries.
 export function PublicProductPhotos({ category }: { category?: string }) {
@@ -11,8 +24,8 @@ export function PublicProductPhotos({ category }: { category?: string }) {
   const [page, setPage] = useState(0);
   const searchId = useId();
   const rows = photos.entries.filter(p => (!category || p.category === category) &&
-    matchesPackageSearch(p.name, query));
-  const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && (matchesPackageSearch(p.name, query) || matchesPackageSearch(p.sourceName, query) || ('otherBrandNames' in p && Array.isArray(p.otherBrandNames) && p.otherBrandNames.some(brand => matchesPackageSearch(brand, query)))));
+    (matchesPackageSearch(p.name, query) || matchesPackageSearch(galleryTitle(p), query)));
+  const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && (matchesPackageSearch(galleryTitle(p), query) || matchesPackageSearch(p.name, query) || matchesPackageSearch(p.sourceName, query) || ('otherBrandNames' in p && Array.isArray(p.otherBrandNames) && p.otherBrandNames.some(brand => matchesPackageSearch(brand, query)))));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && (matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
@@ -59,10 +72,10 @@ function PublicPackagePhoto({ photo }: { photo: (typeof photos.entries)[number] 
   const [failed, setFailed] = useState(false);
   return <figure className="m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)]" data-product-key={photo.productKey}>
     {failed ? <p className="flex h-32 items-center justify-center text-xs">تصویر در دسترس نیست</p> :
-      <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی ' + photo.name + ' (پنجره جدید)'} className="block rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
-        <img src={photo.path} alt={photo.name} width={200} height={160} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-36 w-full object-contain sm:h-44" />
+      <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی ' + galleryTitle(photo) + ' (پنجره جدید)'} className="block rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
+        <img src={photo.path} alt={galleryTitle(photo)} width={200} height={160} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-36 w-full object-contain sm:h-44" />
       </a>}
-    <figcaption className="mt-2 space-y-1 text-sm leading-6"><p className="break-words font-medium">{photo.name}</p><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.productKey === 'family:salbutamol-jaber-mdi-200' ? 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
+    <figcaption className="mt-2 space-y-1 text-sm leading-6"><p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.productKey === 'family:salbutamol-jaber-mdi-200' ? 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
   </figure>;
 }
 
@@ -70,12 +83,12 @@ function FamilyRepresentativePhoto({photo}: {photo: FamilyRepresentative}) {
   const [failed,setFailed] = useState(false);
   return <figure className="m-0 min-w-0 rounded-xl border border-[var(--mano-border)] p-3" data-representative-key={photo.productKey}>
     <figcaption className="space-y-1 text-sm leading-6">
-      <p className="font-bold break-words">{photo.name}</p>
+      <p className="font-bold break-words">{galleryTitle(photo)}</p>
       <p className="text-xs">{photo.displayScope === "general_reference" ? "مرجع تصویری عمومی؛ توصیه مصرف کودک نیست." : "تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست."}</p>
-      <p className="text-xs">{photo.limitation}</p>
+      <p className="text-xs">{photo.category === 'medicine' ? 'تصویر فقط برای شناخت ظاهر بسته است؛ غلظت روی بسته ممکن است با فرآورده انتخابی متفاوت باشد. متن برچسب و دوز را از تصویر تعیین نکنید.' : photo.limitation}</p>
     </figcaption>
-    {failed ? <p className="text-xs">تصویر در دسترس نیست</p> : <div className="mt-2 rounded-lg bg-white p-2"><img src={photo.path} alt={'نمای بسته مرجع: '+photo.sourceName} loading="lazy" decoding="async" onError={()=>setFailed(true)} className="h-36 w-full object-contain sm:h-44"/></div>}
-    <p className="mt-1 text-xs leading-6">بسته مرجع: {photo.sourceName} · متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
-    {'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className="mt-1 text-xs leading-6">{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
+    {failed ? <p className="text-xs">تصویر در دسترس نیست</p> : <div className="mt-2 rounded-lg bg-white p-2"><img src={photo.path} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={()=>setFailed(true)} className="h-36 w-full object-contain sm:h-44"/></div>}
+    <p className="mt-1 text-xs leading-6">{photo.category !== 'medicine' && <>بسته مرجع: {photo.sourceName} · </>}متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
+    {photo.category !== 'medicine' && 'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className="mt-1 text-xs leading-6">{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
   </figure>;
 }
