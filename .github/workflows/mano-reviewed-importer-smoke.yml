@@ -1,0 +1,60 @@
+name: MANO reviewed importer isolated smoke test
+on:
+  push:
+    branches: [review/check-36-importer-20261215]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install --disable-pip-version-check Pillow==12.1.1
+      - name: Test importer against real registry and synthetic fixture without publishing
+        run: |
+          python - <<'PY'
+          import importlib.util, pathlib, tempfile, json, io, subprocess, sys
+          from PIL import Image, ImageDraw
+          p=pathlib.Path("scripts/photo-review/mano_whiten_and_import_36.py")
+          spec=importlib.util.spec_from_file_location("importer",p)
+          m=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(m)
+          validator=pathlib.Path(m.VALIDATOR_REL).read_text()
+          key="test:synthetic-only"
+          h="a"*64
+          updated=m.patch_validator_text(validator,[(key,h,"test/fixture.webp")])
+          assert key in updated and validator.count(key)==0
+          with tempfile.TemporaryDirectory() as d:
+              tmp=pathlib.Path(d)
+              (tmp/"validator.mjs").write_text(updated)
+              subprocess.run(["node","--check",str(tmp/"validator.mjs")],check=True)
+              src=tmp/"input"
+              src.mkdir()
+              im=Image.new("RGB",(200,200),"white")
+              ImageDraw.Draw(im).rectangle((50,40,150,160),fill="blue")
+              im.save(src/"nan-al110.png")
+              a,sz=m.whiten_background_to_webp((src/"nan-al110.png").read_bytes())
+              assert sz[0]==sz[1] and len(a)>0
+              with Image.open(io.BytesIO(a)) as out:
+                  assert out.getpixel((0,0))==(255,255,255)
+              before=subprocess.check_output(["git","status","--porcelain"])
+              dry=subprocess.run([sys.executable,str(p),"--input",str(src),"--repo",".","--preview-dir",str(tmp/"preview")],check=True,capture_output=True,text=True)
+              print(dry.stdout)
+              denied=subprocess.run([sys.executable,str(p),"--input",str(src),"--repo",".","--apply"],capture_output=True,text=True)
+              assert denied.returncode!=0 and "explicit review" in denied.stderr
+              assert before==subprocess.check_output(["git","status","--porcelain"])
+          print("IMPORTER_SMOKE_OK")
+          PY
+      - name: Existing catalog validators
+        run: |
+          node scripts/validate-published-product-photos.mjs
+          python scripts/photo-review/build-complete-image-queue.py
