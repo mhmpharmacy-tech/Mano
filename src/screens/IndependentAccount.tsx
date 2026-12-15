@@ -656,7 +656,23 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 }}>چاپ برچسب دارو</button>}
             </> : !family && surface === 'desk' && !c.withdrawn ?
               <><CareIssueForm onSubmit={e => send(e, 'cases/' + c.id + '/card')}/>
-              <MultiMedicineDraft key={user.context+':'+c.id} validate={draft=>api<{status:string;count?:number;index?:number;issuable?:boolean}>('cases/'+c.id+'/multi-medicine-draft',draft,user.context)}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
+              <MultiMedicineDraft key={user.context+':'+c.id} validate={draft=>api<{status:string;count?:number;index?:number;issuable?:boolean}>('cases/'+c.id+'/multi-medicine-draft',draft,user.context)}
+                issue={async draft=>{
+                  const context=user.context;
+                  if(pending.current||!active.current||current.current!==context||document.visibilityState==='hidden')throw Error('Session changed');
+                  pending.current=true;setBusy(true);setNotice('');
+                  try{
+                    await api('cases/'+c.id+'/multi-card',{draft,confirmed:true},context);
+                    if(!active.current||current.current!==context)return;
+                    setNotice('کارت چنددارویی ثبت شد.');
+                    try{await refresh();}catch{
+                      if(active.current&&current.current===context)setNotice('کارت ثبت شد، اما نمایش به‌روز نشد؛ پرونده را به‌روزرسانی کنید و دوباره صادر نکنید.');
+                    }
+                  }finally{
+                    pending.current=false;
+                    if(active.current)setBusy(false);
+                  }
+                }}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
             {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
               <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
               <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/recall')}>
