@@ -15,6 +15,7 @@ export function PublicProductPhotos({ category }: { category?: string }) {
   const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && (matchesPackageSearch(p.name, query) || matchesPackageSearch(p.sourceName, query) || ('otherBrandNames' in p && Array.isArray(p.otherBrandNames) && p.otherBrandNames.some(brand => matchesPackageSearch(brand, query)))));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
+  const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && (matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
   const pageCount = Math.max(1, Math.ceil(rows.length / 24));
   const currentPage = Math.min(page, pageCount - 1);
   return <section className="mano-sheet-section space-y-3" dir="rtl" aria-label="تصاویر محصولات" data-testid="published-product-photos">
@@ -23,7 +24,7 @@ export function PublicProductPhotos({ category }: { category?: string }) {
     <label htmlFor={searchId} className="block text-sm">جست‌وجوی تصویر محصول</label>
     <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); }} placeholder="نام، برند یا حجم بسته" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
     <p role="status" className="text-xs">{rows.length.toLocaleString('fa-IR')} تصویر</p>
-    {rows.length === 0 && familyRows.length === 0 && generalRows.length === 0 && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
+    {rows.length === 0 && familyRows.length === 0 && generalRows.length === 0 && !showAlfaminoRecall && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
     <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
       {rows.slice(currentPage * 24, (currentPage + 1) * 24).map(p => <PublicPackagePhoto key={p.productKey} photo={p} />)}
     </div>
@@ -38,6 +39,13 @@ export function PublicProductPhotos({ category }: { category?: string }) {
       <h3 className="font-bold text-sm">مراجع تصویری عمومی خانواده</h3>
       <p className="text-xs leading-6">این بخش صرفاً برای شناخت بسته‌بندی است و توصیه مصرف کودک یا تأیید بالینی نیست.</p>
       <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">{generalRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo}/>)}</div>
+    </section>}
+    {showAlfaminoRecall && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="شناسایی بسته مشمول بررسی فراخوان" data-testid="alfamino-recall-identification">
+      <h3 className="font-bold text-sm">آلفامینو ۴۰۰ گرم — شناسایی بسته برای بررسی فراخوان</h3>
+      <p className="text-xs leading-6 font-medium">برخی سری‌های ساخت مشمول فراخوان هستند. پیش از عرضه یا مصرف، شماره سری ساخت و اطلاعیه جاری را بررسی کنید؛ سری‌های فراخوان‌شده را مصرف یا عرضه نکنید. تصویر به معنی تأیید ایمنی یا موجودی نیست.</p>
+      <div className="rounded-lg bg-white p-2"><img src="/assets/images/recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png" alt="نمای منطقه‌ای قوطی آلفامینو برای شناسایی بسته" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <p className="text-xs leading-6">تصویر رسمی منطقه‌ای سازنده؛ تطابق دقیق بسته بازار ایران و سری ساخت تأیید نشده است.</p>
+      <a className="text-sm underline" href="https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches" target="_blank" rel="noopener noreferrer">اطلاعیه فراخوان نستله و فهرست سری‌های ساخت</a>
     </section>}
     {rows.length > 24 && <nav aria-label="صفحه‌های تصاویر محصولات" className="flex flex-wrap items-center gap-3 text-sm">
       <button type="button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)} className="mano-btn-outline min-h-[44px] disabled:opacity-40">قبلی</button>
