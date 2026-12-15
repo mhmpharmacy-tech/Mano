@@ -50,6 +50,9 @@ def published_visual_aliases(published, canonical_keys):
     return aliases
 
 FAMILY_GALLERY_ALIAS_PINS = {
+    "family:clotrimazole-parsdaru-cream-15": "family:clotrimazole-tehranchemie-cream-15",
+    "family:hydrocortisone-toliddaru-cream-15": "family:hydrocortisone-irandarou-cream-15",
+    "family:dermid-pouber-cream-15": "family:hydrocortisone-irandarou-cream-15",
     "family:phenolglycerin-kimiagar-10": "family:phenolglycerin-hannan-10",
     "family:dimetin-toliddaru": "family:simethicone-amin",
     "family:dimetimax-shahrdaru": "family:simethicone-amin",
@@ -167,6 +170,7 @@ def build(root=ROOT):
     # Explicitly pinned, owner-supplied references without a canonical product.
     # Verify their bytes and approval flags, but never count them as product coverage.
     unassigned_pins={
+        ("docs/review/packshots/20261215-owner-emad-tamavir/manifest.json", "triamcinolone-emad-cream.webp"): "0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8",
         ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "phenolglycerin.webp"): "b157789d29cf2af714e84db70f564a977e5c1ef9f8891abcc1fea78003443a27",
         ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "lusidamin-120.webp"): "72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b",
         ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "picovi-alhavi.webp"): "45d11edc3e0fc01f0014e81e427e3ef822c01738250a957a7835db22f24c2acc",
