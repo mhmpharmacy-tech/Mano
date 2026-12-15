@@ -56,7 +56,7 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     const {bindCareReminder}=await import('./care-reminder-plan.mjs');
     const bound=bindCareReminder(reminder,directions);
     assert.ok(bound);
-    const draft={items:[{...item,medicine:option.name,strength:option.identity.strength,photo},{...item,medicine:'Synthetic B',strength:'Synthetic strength B',instructions:directions,followUp:'Synthetic follow-up B',reminder}],combinedReviewed:true,combinedNote:'Private synthetic combined note'};
+    const draft={items:[{...item,medicine:option.name,strength:option.identity.strength,photo},{...item,medicine:'Synthetic B',strength:'Synthetic strength B',instructions:directions,followUp:'Synthetic follow-up B',reminder}],combinedReviewed:true,combinedNote:'Private synthetic combined note',followupSchedule:{days:2,confirmed:true}};
     const body={draft,confirmed:true};
     assert.deepEqual((await request(defaultSite,s,path+'multi-medicine-draft',draft)).data,{status:'recordable-draft',count:2,issuable:false});
     assert.equal((await request(defaultSite,s,path+'multi-card',body)).status,404);
@@ -69,6 +69,7 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal((await request(site,s,path+'multi-card',{draft:wrongPhoto,confirmed:true})).status,400);
     const wrongReminder={...draft,items:[draft.items[0],{...draft.items[1],reminder:{...reminder,times:['08:00']}}]};
     assert.equal((await request(site,s,path+'multi-card',{draft:wrongReminder,confirmed:true})).status,400);
+    assert.equal((await request(site,s,path+'multi-card',{draft:{...draft,followupSchedule:{days:0,confirmed:true}},confirmed:true})).status,400);
     assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards WHERE case_id=$1',[caseId])).rows[0].n,0);
     assert.equal((await request(site,s,path+'multi-card',body)).status,200);
     assert.equal((await request(site,s,path+'multi-card',body)).status,200);
@@ -84,6 +85,12 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.deepEqual(familyView.card.items,draft.items.map(({medicine,strength,instructions,followUp,photo,reminder})=>({medicine,strength,instructions:reminder?instructions+'\n'+bound.text:instructions,followUp,...(photo?{photo:{key:photo.key,sha256:photo.sha256}}:{}),...(reminder?{reminder:bound.plan}:{})})));
     assert.deepEqual((await request(site,f,'current-reminders')).data,{count:0,scope:'current-workspace'});
     assert.equal((await request(site,s,'current-reminders')).status,403);
+    const expected=(await admin.query("SELECT ((issued_at AT TIME ZONE 'Asia/Tehran')::date+2)::text AS due FROM mano_care.cards WHERE case_id=$1",[caseId])).rows[0].due;
+    assert.deepEqual(familyView.card.followupSchedule,{dueDate:expected,status:'upcoming'});
+    const early={id:randomUUID(),childId,caseId,symptomTrend:'improving',adherence:'as_directed',actionLevel:'continue_home_monitoring',noteText:'Synthetic early report'};
+    assert.equal((await request(site,f,'followups',early)).status,200);
+    assert.equal((await request(site,f,'workspace')).data.cases.find(c=>c.id===caseId).card.followupSchedule.status,'upcoming');
+    assert.deepEqual((await request(site,s,'workspace')).data.cases.find(c=>c.id===caseId).card.followupSchedule,{dueDate:expected,status:'upcoming'});
     assert.ok(!JSON.stringify(familyView).includes(draft.combinedNote));
     assert.ok(!JSON.stringify(familyView.card).includes('Synthetic reference v1'));
     assert.equal((await request(site,o,'workspace')).data.cases.length,0);
