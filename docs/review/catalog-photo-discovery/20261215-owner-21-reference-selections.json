@@ -32,8 +32,8 @@
   "safetyGate": "User reference selection is not publication of a verified file. No new product image or label is authorized for runtime until correct Iranian pack matching, file identity, license/provenance and existing validation gates are satisfied.",
   "counts": {
     "selected": 21,
-    "alreadyPublished": 3,
-    "pending": 18,
+    "alreadyPublished": 9,
+    "pending": 12,
     "privateGeneratedHeld": 6
   },
   "entries": [
@@ -74,10 +74,10 @@
       "ownerSelectedVisualReference": true,
       "confirmedFinalPackPhoto": false,
       "clinicalApproved": false,
-      "productionPhotoRegistered": false,
-      "publishedAssetPath": null,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e.png",
       "privateGeneratedReview": null,
-      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+      "neededAction": "No duplicate: existing asset in main"
     },
     {
       "selectionNumber": 6,
@@ -149,7 +149,30 @@
         "sha256": "33c46bf62dc013ca98964174bf35cda40f790b76c5ed13d1cb6a044bf6c565c1",
         "blocker": "Hair-only vs hair/body and package size conflict"
       },
-      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+      "neededAction": "Preserve exact approved original in private archive; public use awaits redistribution authorization and catalog identity review. Do not generate substitutes or request visual approval again.",
+      "ownerConfirmedFinalReferencePhoto": true,
+      "privateOriginalReference": {
+        "sha256": "472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69",
+        "bytes": 22026,
+        "dimensions": [
+          600,
+          600
+        ],
+        "sourceArchive": "MANO-V128-unified-99-private-review.zip",
+        "archiveMember": "assets/472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69.jpg",
+        "ownerVisualApproved": true,
+        "thirdPartyPublicationRightsVerified": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "publicDisplayAllowed": false,
+        "observedIdentity": "IROX BABY SHAMPOO SWEET SLEEP / Hair & Scalp, not the 2-in-1 or creamy body wash",
+        "reportedPack": "200 g (two Iranian retail sources; not readable on front photograph)",
+        "sources": [
+          "https://www.davacenter.com/product/irox-shampoo-sleep-200g/",
+          "https://ebneyamin.ir/Store/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%AE%D9%88%D8%A7%D8%A8-%D8%B4%DB%8C%D8%B1%DB%8C%D9%86-200%DA%AF%D8%B1%D9%85-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+          "https://witalife.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%B3%D9%88%D8%A6%DB%8C%D8%AA-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%DB%B2%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/"
+        ]
+      }
     },
     {
       "selectionNumber": 11,
@@ -170,10 +193,10 @@
       "ownerSelectedVisualReference": true,
       "confirmedFinalPackPhoto": false,
       "clinicalApproved": false,
-      "productionPhotoRegistered": false,
-      "publishedAssetPath": null,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/7017fd4d8f22d21aa0180779984bf1d2e36110d69603ea04ec2a39fa8215816c.png",
       "privateGeneratedReview": null,
-      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+      "neededAction": "No duplicate: existing asset in main"
     },
     {
       "selectionNumber": 14,
@@ -194,10 +217,10 @@
       "ownerSelectedVisualReference": true,
       "confirmedFinalPackPhoto": false,
       "clinicalApproved": false,
-      "productionPhotoRegistered": false,
-      "publishedAssetPath": null,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/771155bd269a96ea44469e02105c378c249327df626ddc7fc54208de932c2383.webp",
       "privateGeneratedReview": null,
-      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+      "neededAction": "No duplicate: existing asset in main"
     },
     {
       "selectionNumber": 20,
@@ -206,10 +229,10 @@
       "ownerSelectedVisualReference": true,
       "confirmedFinalPackPhoto": false,
       "clinicalApproved": false,
-      "productionPhotoRegistered": false,
-      "publishedAssetPath": null,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/46fd9ca9a1a17a2eb055303ab918070e11387d982699b5e4ff80d7c0aba411c3.webp",
       "privateGeneratedReview": null,
-      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+      "neededAction": "No duplicate: existing asset in main"
     },
     {
       "selectionNumber": 21,
@@ -278,10 +301,10 @@
       "ownerSelectedVisualReference": true,
       "confirmedFinalPackPhoto": false,
       "clinicalApproved": false,
-      "productionPhotoRegistered": false,
-      "publishedAssetPath": null,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/62380a2bdaae2e17082efae9a4ef5b2aeeaeebf1499e746a518ffc7a8c4d8080.png",
       "privateGeneratedReview": null,
-      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+      "neededAction": "No duplicate: existing asset in main"
     },
     {
       "selectionNumber": 33,
@@ -302,10 +325,11 @@
       "ownerSelectedVisualReference": true,
       "confirmedFinalPackPhoto": false,
       "clinicalApproved": false,
-      "productionPhotoRegistered": false,
-      "publishedAssetPath": null,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2.webp",
       "privateGeneratedReview": null,
-      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+      "neededAction": "No duplicate: existing asset in main"
     }
-  ]
+  ],
+  "lastRegistryReconciliationCommit": "1c11631b28a1ee8513ef8b4b27c04aa6557212eb"
 }
