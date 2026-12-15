@@ -16,7 +16,7 @@ import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
 
-export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notifications=null) {
+export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notifications=null, options={}) {
   const app = express();
   installWebRuntime(app,{ shuttingDown:false },{ production:true,env:{} });
   const allowAuth = createAuthLimiter();
@@ -150,7 +150,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
           [caseId,actor.pharmacy_id]);
         requireValue(visible.rowCount===1,409,'NOT_ALLOWED');
         // Preview only: no write, no notification, no card issuance.
-        return validateMultiMedicineDraft(req.body);
+        return validateMultiMedicineDraft(req.body,options.multiCardIssuanceEnabled===true);
       }
       await client.query('SELECT mano_care.touch_session()');
       if(req.path==='/children') await addChild(client,actor,req.body);
@@ -160,8 +160,9 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       else if(req.path==='/labs') await addLabRecord(client,actor,req.body);
       else if(req.path==='/followups') await addFollowupRecord(client,actor,req.body);
       else {
-        const match=/^\/cases\/([a-f0-9-]{36})\/(card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
+        const match=/^\/cases\/([a-f0-9-]{36})\/(card|multi-card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
         requireValue(match,404,'NOT_FOUND');
+        if(match[2]==='multi-card') requireValue(options.multiCardIssuanceEnabled===true,404,'NOT_FOUND');
         await updateCase(client,actor,match[1],match[2],req.body);
       }
       return {ok:true};
@@ -183,7 +184,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
   await verifyDatabase(pool);
   const notifications=await prepareConsultationNotifications(pool,env);
-  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),notifications);
+  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),notifications,{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true'});
   const server=https.createServer({key:readFileSync(env.MANO_CARE_TLS_KEY_FILE),cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE)},app);
   server.listen(Number(env.MANO_CARE_PORT||site.port||443),'127.0.0.1');
   const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);
