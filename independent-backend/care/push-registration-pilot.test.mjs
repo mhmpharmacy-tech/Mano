@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { randomBytes, createHash, createECDH } from 'node:crypto';
+import { once } from 'node:events';
+import https from 'node:https';
+import { careApp } from './host.mjs';
+import { operate } from './operator.mjs';
+import { openPushSubscription } from './push-subscription.mjs';
+
+export async function testPushRegistration(admin,pool,defaultSite,env){
+  assert.equal(env.MANO_CARE_TEST_DISPOSABLE,'true');
+  await admin.query(readFileSync(new URL('notice-push-devices.sql',import.meta.url),'utf8'));
+  const {rows:[privileges]}=await pool.query("SELECT has_table_privilege(current_user,'mano_care.notice_push_devices','SELECT,INSERT,UPDATE,DELETE') AS allowed");
+  assert.equal(privileges.allowed,false);
+  const family=await operate(admin,'family',{label:'Synthetic push family'});
+  const other=await operate(admin,'family',{label:'Synthetic other push family'});
+  const pharmacy=await operate(admin,'pharmacy',{name:'Synthetic push pharmacy'});
+  const staff=await operate(admin,'pharmacist',{label:'Synthetic push pharmacist',pharmacyId:pharmacy.id,verificationRef:'TEST-ONLY'});
+  async function session(account){
+    const token=randomBytes(32).toString('base64url');
+    const digest=createHash('sha256').update(token).digest('hex');
+    const {rows:[row]}=await admin.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES($1,$2) RETURNING context',[digest,account.accountId]);
+    return {token,digest,context:row.context};
+  }
+  const f=await session(family),o=await session(other),s=await session(staff);
+  const ec=createECDH('prime256v1');ec.generateKeys();
+  const pushPublicKey=ec.getPublicKey().toString('base64url'),pushKey=randomBytes(32);
+  const ca=readFileSync(env.MANO_CARE_DB_CA_FILE);
+  const server=https.createServer({cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE),key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)});
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const site=new URL('https://localhost:'+server.address().port);
+  server.on('request',careApp(pool,site,new URL('../../dist',import.meta.url).pathname,null,null,null,{pushRegistrationEnabled:true,pushKey,pushPublicKey}));
+  function request(origin,actor,path,body){
+    return new Promise((resolve,reject)=>{
+      const data=body===undefined?undefined:JSON.stringify(body);
+      const req=https.request(new URL('/api/care/'+path,origin),{
+        family:4,ca,agent:false,method:data===undefined?'GET':'POST',
+        headers:{'x-mano-care':'1','x-mano-context':actor.context,cookie:'__Host-mano-care='+actor.token,
+          ...(data===undefined?{}:{origin:origin.origin,'content-type':'application/json','content-length':Buffer.byteLength(data)})}
+      },res=>{
+        const chunks=[];res.on('data',c=>chunks.push(c));res.on('error',reject);
+        res.on('end',()=>{try{resolve({status:res.statusCode,data:JSON.parse(Buffer.concat(chunks).toString('utf8'))});}catch(e){reject(e);}});
+      });
+      req.setTimeout(15000,()=>req.destroy(Error('Synthetic care request timed out')));
+      req.on('error',reject);req.end(data);
+    });
+  }
+  try{
+    const subscription={endpoint:'https://fcm.googleapis.com/fcm/send/synthetic-pilot',keys:{p256dh:pushPublicKey,auth:randomBytes(16).toString('base64url')},consent:true};
+    assert.deepEqual((await request(defaultSite,f,'push-device')).data,{registered:false,registrationEnabled:false,deliveryEnabled:false});
+    assert.equal((await request(defaultSite,f,'push-device',subscription)).status,404);
+    assert.equal((await request(site,s,'push-device',subscription)).status,403);
+    assert.equal((await request(site,f,'push-device',{...subscription,consent:false})).status,400);
+    assert.deepEqual((await request(site,f,'workspace')).data.pushDevice,{registered:false,registrationEnabled:true,deliveryEnabled:false,publicKey:pushPublicKey});
+    assert.deepEqual((await request(site,f,'push-device',subscription)).data,{registered:true,deliveryEnabled:false});
+    const {rows:[sealed]}=await admin.query('SELECT session_digest,subscription_cipher FROM mano_care.notice_push_devices WHERE session_digest=$1',[f.digest]);
+    assert.equal(openPushSubscription(sealed.subscription_cipher,f.digest,pushKey).endpoint,subscription.endpoint);
+    assert.ok(!sealed.subscription_cipher.includes(subscription.endpoint));
+    assert.equal((await request(site,o,'push-device',subscription)).status,409);
+    assert.equal((await request(site,o,'push-device')).data.registered,false);
+    assert.equal((await request(site,o,'push-device',{enabled:false})).status,200);
+    assert.equal((await request(site,f,'push-device')).data.registered,true);
+    assert.equal((await request(site,f,'push-device',{enabled:false})).status,200);
+    assert.equal((await request(site,f,'push-device')).data.registered,false);
+    assert.equal((await request(site,f,'push-device',subscription)).status,200);
+    assert.equal((await request(site,f,'logout',{})).status,200);
+    assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.notice_push_devices WHERE session_digest=$1',[f.digest])).rows[0].n,0);
+    assert.equal((await request(site,f,'push-device')).status,401);
+    console.log('PASS: private push device registration, consent, encryption, cross-session isolation and logout cascade; no delivery.');
+  }finally{await new Promise(resolve=>server.close(resolve));}
+}
