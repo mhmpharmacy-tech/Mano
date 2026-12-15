@@ -35,7 +35,8 @@
       "labelVerified": false,
       "runtimeImported": false,
       "ownerVisualApproved": false,
-      "productionDisplayAllowed": false
+      "productionDisplayAllowed": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference"
     },
     {
       "productKey": "base:nan-al110",

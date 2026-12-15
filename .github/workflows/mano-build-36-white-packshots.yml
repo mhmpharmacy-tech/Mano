@@ -50,8 +50,6 @@ jobs:
               ("family:exidel-aburaihan-cream-30", ["https://pillix.ir/medicine/med-krg5", "https://pillix.ir/medicine/med-qjty", "https://pillix.ir/medicine/med-d6t1"]),
               # Batch 4: Respiratory (5)
               ("family:salbutamol-ghazi-neb-2p5", ["https://pillix.ir/medicine/med-zj13", "https://pillix.ir/medicine/med-tzcb"]),
-              ("family:pulmicort-cobel-neb-025", ["https://pillix.ir/medicine/med-9ugn"]),
-              ("family:pulmicort-cobel-neb-05", ["https://pillix.ir/medicine/med-3fk8", "https://pillix.ir/medicine/med-49jj"]),
               ("family:combiprasal-pars-neb-2p5", ["https://pillix.ir/medicine/med-xuit"]),
               ("family:catosin-plus-sina-mdi-25-125", ["https://pillix.ir/medicine/med-buxr", "https://pillix.ir/medicine/med-23sm"]),
               # Batch 5: Oral Medicines (10)
