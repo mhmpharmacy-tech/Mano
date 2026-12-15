@@ -1105,6 +1105,85 @@
         "درمید"
       ],
       "limitation": "تصویر نماینده بسته ارسالی عماد درمان پارس؛ صرفاً برای شناسایی ظاهری، نه تأیید متن برچسب یا دوز بالینی."
+    },
+    {
+      "productKey": "family:betazone-caspian-oint-15",
+      "name": "بتامتازون والرات — پماد موضعی ۰٫۱٪، ۱۵ گرم",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/ef0794e0bcd73299d08545cd88b1b6daa467dfb15d1b8be286e9eed6e4ec6a6f.webp",
+      "sha256": "ef0794e0bcd73299d08545cd88b1b6daa467dfb15d1b8be286e9eed6e4ec6a6f",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:betazone-caspian-oint-15",
+      "sourceName": "بتامتازون ابوریحان ۰٫۱٪ — پماد (بسته زرشکی) و کرم (بسته صورتی)، ۱۵ گرم",
+      "sourceArchive": "docs/review/packshots/20261215-owner-final-four/betamethasone-aburaihan-cream-ointment.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "representedProductKeys": [
+        "family:betamethasone-behsa-oint-15"
+      ],
+      "otherBrandNames": [
+        "بتازون کاسپین",
+        "بتامتازون بهسا"
+      ],
+      "limitation": "تصویر دو شکل دارویی را نشان می‌دهد: بسته بالایی پماد و بسته پایینی کرم است. برند تصویر ابوریحان است؛ پماد و کرم قابل جایگزینی خودکار نیستند."
+    },
+    {
+      "productKey": "family:alenda-sina-400",
+      "name": "آلبندازول — قرص خوراکی ۴۰۰ میلی‌گرم",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/44a19be678271af849b1695e13d351cfa652f16cc04fdf0d01ce1cf0bf6a7035.webp",
+      "sha256": "44a19be678271af849b1695e13d351cfa652f16cc04fdf0d01ce1cf0bf6a7035",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:alenda-sina-400",
+      "sourceName": "ALENDA 400 — بطری ۱۰۰ قرصی، بسته وارداتی مورد تأیید مالک برای شناخت ظاهری",
+      "sourceArchive": "docs/review/packshots/20261215-owner-final-four/alenda-400.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "representedProductKeys": [
+        "family:albendazole-cipla-400",
+        "family:kingazole-rayan-400"
+      ],
+      "otherBrandNames": [
+        "آلبندازول سیپلا",
+        "کینگازول رایان"
+      ],
+      "limitation": "روی نمای ارسالی Tablets درج شده است؛ جویدنی بودن و نام سازنده از تصویر تأیید نشده‌اند. برای شیوه مصرف به اطلاعات فرآورده و داروساز رجوع کنید."
+    },
+    {
+      "productKey": "family:combiprasal-pars-neb-2p5",
+      "name": "ایپراتروپیوم + سالبوتامول — محلول نبولایزر",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/2419e840ef617161999541343d3bbc6d658bd21680dccfdbcbbf4451d882fd4c.webp",
+      "sha256": "2419e840ef617161999541343d3bbc6d658bd21680dccfdbcbbf4451d882fd4c",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:combiprasal-pars-neb-2p5",
+      "sourceName": "Combiprasal — بسته اسپانیایی‌زبان، ۰٫۵ + ۲٫۵ میلی‌گرم در هر ۲٫۵ میلی‌لیتر",
+      "sourceArchive": "docs/review/packshots/20261215-owner-final-four/combiprasal-nebules.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر بسته وارداتی مورد تأیید مالک، فقط برای شناخت ظاهری. مقدار درج‌شده بر حسب هر واحد ۲٫۵ میلی‌لیتری است، نه هر میلی‌لیتر. محلول استنشاقی است؛ نه تزریقی."
+    },
+    {
+      "productKey": "family:ketoconazole-daroupakhsh-lotion-20",
+      "name": "کتوکونازول — لوسیون موضعی ۲٪",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/e8149833cabdbc52a35e82aa0fd1a902d6bbe54cfb7ec04debe5b4f47a49a672.webp",
+      "sha256": "e8149833cabdbc52a35e82aa0fd1a902d6bbe54cfb7ec04debe5b4f47a49a672",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:ketoconazole-daroupakhsh-lotion-20",
+      "sourceName": "کتوکونازول ایران ناژو ۲٪ — لوسیون ۳۰ میلی‌لیتر",
+      "sourceArchive": "docs/review/packshots/20261215-owner-final-four/ketoconazole-najo-lotion-30.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر لوسیون ایران ناژو ۳۰ میلی‌لیتری است؛ رکورد کاتالوگ داروپخش ۲۰ میلی‌لیتری است. تصویر نماینده است، نه عکس دقیق برند یا حجم انتخابی."
     }
   ]
 }
