@@ -2,6 +2,8 @@ name: MANO Build 36 White Packshots
 
 on:
   workflow_dispatch:
+  push:
+    branches: [review/run-owner-36-packshots-20261215]
 
 permissions:
   contents: read
@@ -9,7 +11,7 @@ permissions:
 jobs:
   fetch-and-whiten:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/setup-python@v5
         with:
@@ -22,6 +24,7 @@ jobs:
           from collections import deque
           from pathlib import Path
           from PIL import Image
+          Image.MAX_IMAGE_PIXELS = 16000000
 
           UNITS = [
               # Batch 1: Specialty Formulas (4)
@@ -75,7 +78,10 @@ jobs:
           def fetch_bytes(url: str, timeout: int = 20) -> bytes:
               req = urllib.request.Request(url, headers=HEADERS)
               with urllib.request.urlopen(req, timeout=timeout) as resp:
-                  return resp.read(5_000_000)
+                  raw = resp.read(5_000_001)
+                  if len(raw) > 5_000_000:
+                      raise ValueError('response too large')
+                  return raw
 
           def extract_image_urls(html: str, base_url: str) -> list[str]:
               candidates = []
@@ -179,13 +185,16 @@ jobs:
                           try:
                               raw = fetch_bytes(img_url)
                               with Image.open(io.BytesIO(raw)) as test_im:
-                                  if min(test_im.size) < 150:
+                                  if min(test_im.size) < 150 or test_im.width * test_im.height > 16000000:
                                       continue
                                   ext = (test_im.format or "jpg").lower()
                               webp_bytes, (w, h) = whiten_to_webp(raw)
                               (out_raw / f"{slug}.{ext}").write_bytes(raw)
                               (out_white / f"{slug}.webp").write_bytes(webp_bytes)
                               report["ok"].append({
+                                  "visualApproved": False,
+                                  "clinicalApproved": False,
+                                  "originalSha256": hashlib.sha256(raw).hexdigest(),
                                   "productKey": key,
                                   "file": f"white/{slug}.webp",
                                   "sha256": hashlib.sha256(webp_bytes).hexdigest(),
