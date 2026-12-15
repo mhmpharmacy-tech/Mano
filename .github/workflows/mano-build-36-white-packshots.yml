@@ -47,7 +47,6 @@ jobs:
               ("family:clotrimazole-hydrocortisone-tolid-15", ["https://pillix.ir/medicine/med-keqt"]),
               ("family:clotrimazole-betamethasone-caspian-15", ["https://pillix.ir/medicine/med-iikw"]),
               ("family:ketoconazole-daroupakhsh-lotion-20", ["https://pillix.ir/medicine/med-3u5i"]),
-              ("family:exidel-aburaihan-cream-30", ["https://pillix.ir/medicine/med-krg5", "https://pillix.ir/medicine/med-qjty", "https://pillix.ir/medicine/med-d6t1"]),
               # Batch 4: Respiratory (5)
               ("family:salbutamol-ghazi-neb-2p5", ["https://pillix.ir/medicine/med-zj13", "https://pillix.ir/medicine/med-tzcb"]),
               ("family:combiprasal-pars-neb-2p5", ["https://pillix.ir/medicine/med-xuit"]),
