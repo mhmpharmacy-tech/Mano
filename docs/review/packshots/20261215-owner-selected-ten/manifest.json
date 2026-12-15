@@ -119,26 +119,6 @@
       "visualKind": "package_reference"
     },
     {
-      "selectionNumber": 34,
-      "productKey": "family:salbutamol-jaber-mdi-200",
-      "file": "34-salbutamol-jaber-mdi-200.png",
-      "sha256": "e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4",
-      "gitBlob": "8025b75dd49355b554b35c1ee12598798a290e03",
-      "bytes": 450581,
-      "width": 800,
-      "height": 800,
-      "sourceArchive": "MANO-review-40-originals.zip",
-      "archiveOriginalFile": "34-salbutamol-jaber-mdi-200.png",
-      "ownerVisualApproved": true,
-      "photoApproved": false,
-      "labelVerified": false,
-      "clinicalApproved": false,
-      "runtimeImported": true,
-      "productionDisplayAllowed": true,
-      "reason": "Owner-selected archived package recognition reference; product name, strength and dose count corroborated by Iranian market listings. Artwork provenance and full physical label not independently verified.",
-      "visualKind": "package_reference"
-    },
-    {
       "selectionNumber": 35,
       "productKey": "family:similac-neosure-400",
       "file": "35-similac-neosure-400.png",
@@ -218,5 +198,28 @@
       "reason": "12000 vs 1200 IU/mL unresolved tenfold difference; keep all dosing and label approval holds.",
       "visualKind": "package_reference"
     }
-  ]
+  ],
+  "publishedSelections": [
+    {
+      "selectionNumber": 34,
+      "productKey": "family:salbutamol-jaber-mdi-200",
+      "file": "34-salbutamol-jaber-mdi-200.png",
+      "sha256": "e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4",
+      "gitBlob": "8025b75dd49355b554b35c1ee12598798a290e03",
+      "bytes": 450581,
+      "width": 800,
+      "height": 800,
+      "sourceArchive": "MANO-review-40-originals.zip",
+      "archiveOriginalFile": "34-salbutamol-jaber-mdi-200.png",
+      "ownerVisualApproved": true,
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": true,
+      "productionDisplayAllowed": true,
+      "reason": "Owner-selected archived package recognition reference; product name, strength and dose count corroborated by Iranian market listings. Artwork provenance and full physical label not independently verified.",
+      "visualKind": "package_reference"
+    }
+  ],
+  "publishedSelectionsNote": "Published selections are tracked separately from private archive entries and retain their original approval and runtime flags. Exact bytes are registered in the published-product-photos registry."
 }
