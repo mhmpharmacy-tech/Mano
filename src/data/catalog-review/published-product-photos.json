@@ -3691,6 +3691,20 @@
       "identityConflictReferenceOnly": true,
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:eurhovital-omega3-zinc-kids",
+      "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "category": "supplement",
+      "path": "/assets/images/published-products/53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac.webp",
+      "sha256": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac",
+      "visualKind": "photographic_reference",
+      "sourcePage": "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/",
+      "sourceManifest": "20261215-owner-approved-two-market-reference-photos.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "identityConflictReferenceOnly": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }

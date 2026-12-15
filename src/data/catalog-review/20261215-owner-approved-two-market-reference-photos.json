@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Two explicitly pinned front-package recognition photographs; unresolved clinical identity conflicts remain active",
+  "scope": "Three explicitly pinned front-package recognition photographs; unresolved clinical identity conflicts remain active",
   "publicationAuthorizedOn": "2026-12-15",
   "publicationAuthorizedBy": "owner",
   "sourceArchive": "V133",
@@ -47,13 +47,37 @@
       "identityConflictReferenceOnly": true,
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:eurhovital-omega3-zinc-kids",
+      "sha256": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac",
+      "gitBlob": "dbd921dee3440332b3f31cc74a3f4bfb8ceef065",
+      "extension": "webp",
+      "bytes": 29024,
+      "pack": "200 mL",
+      "sourcePage": "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/",
+      "corroboration": "https://darunex.com/product/omega-3-plus-zinc-kids-syrup/",
+      "priorEvidence": "docs/review/packshots/20261215-v133-five-owner-approved-originals/manifest.json",
+      "limitation": "Original owner-approved V133 photograph visibly identifies EuRho Vital Omega-3 plus Zink Kids, 200 mL. Orange versus lemon flavor and quantitative formulation are unresolved. Exact photo only, not a verified label, formula, dose, or interchangeability. Owner attested retail-photo redistribution permission; independent documentation not inspected.",
+      "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "category": "supplement",
+      "file": "53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac.webp",
+      "visualKind": "photographic_reference",
+      "ownerVisualApproved": true,
+      "identityConflictReferenceOnly": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ],
   "heldProductKeys": [
     "base:eurhovital-ferrokids",
     "base:eurhovital-kinder-multivitamin",
-    "base:eurhovital-omega3-zinc-kids",
     "base:intrapharm-fefol-kids",
     "base:sanostol-plus-iron"
-  ]
+  ],
+  "ownerRightsAttestation": {
+    "date": "2026-12-15",
+    "statement": "مجوز مستقل عکس‌های فروشگاهی هم داریم",
+    "independentDocumentationInspected": false
+  }
 }

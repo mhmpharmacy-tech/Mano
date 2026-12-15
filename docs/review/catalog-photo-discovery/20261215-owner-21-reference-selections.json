@@ -32,9 +32,9 @@
   "safetyGate": "User reference selection is not publication of a verified file. No new product image or label is authorized for runtime until correct Iranian pack matching, file identity, license/provenance and existing validation gates are satisfied.",
   "counts": {
     "selected": 21,
-    "alreadyPublished": 10,
-    "pending": 11,
-    "privateGeneratedHeld": 5
+    "alreadyPublished": 13,
+    "pending": 8,
+    "privateGeneratedHeld": 2
   },
   "entries": [
     {
@@ -86,13 +86,13 @@
       "ownerSelectedVisualReference": true,
       "confirmedFinalPackPhoto": false,
       "clinicalApproved": false,
-      "productionPhotoRegistered": false,
-      "publishedAssetPath": null,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac.webp",
       "privateGeneratedReview": {
         "sha256": "c3d03e034514be38c6a650657ff7dc80e5e7d285f2cf01c1ca3e32beac8844c1",
         "blocker": "Generated 150 mL vs 200 mL catalog and flavor conflict"
       },
-      "neededAction": "Recover or create an exact Iranian package reference; resolve identity/label and rights; then register with photo validator"
+      "neededAction": "Owner-approved original V133 photo registered as exact recognition reference; flavor and clinical formulation conflict retained."
     },
     {
       "selectionNumber": 7,
@@ -101,8 +101,8 @@
       "ownerSelectedVisualReference": true,
       "confirmedFinalPackPhoto": false,
       "clinicalApproved": false,
-      "productionPhotoRegistered": false,
-      "publishedAssetPath": null,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812.jpg",
       "privateGeneratedReview": {
         "sha256": "57de5acd7ae8ae1f80db99fe07c53bce06de9e69c9a3007c2708b32c1a8c06be",
         "blocker": "Omega-3 serving/formulation unresolved"
@@ -128,8 +128,8 @@
       "ownerSelectedVisualReference": true,
       "confirmedFinalPackPhoto": false,
       "clinicalApproved": false,
-      "productionPhotoRegistered": false,
-      "publishedAssetPath": null,
+      "productionPhotoRegistered": true,
+      "publishedAssetPath": "/assets/images/published-products/95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660.webp",
       "privateGeneratedReview": {
         "sha256": "7b893e14250f0625279a80ca0b56a4761240be76b632d29ccf2430084ce4f73d",
         "blocker": "Unresolved calcium-per-serving and generated wording differs from reference"

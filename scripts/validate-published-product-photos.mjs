@@ -126,7 +126,7 @@ const conflicts = read('src/data/clinical-rules/catalog-storage-brand-review.jso
 assert(Array.isArray(conflicts.identityConflicts) && conflicts.identityConflicts.length);
 const conflictKeys = new Set(conflicts.identityConflicts.map(c => c.key));
 // Narrow photo-only exceptions: the clinical conflict must remain unresolved, with no change to source records.
-const marketReferencePins = new Map([["base:osteo-quinone-syrup","95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660"],["base:sanostol-omega3","da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"]]);
+const marketReferencePins = new Map([["base:osteo-quinone-syrup","95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660"],["base:sanostol-omega3","da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"],["base:eurhovital-omega3-zinc-kids","53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac"]]);
 assert.equal(registry.schemaVersion, 1);
 assert.equal(registry.publicationScope, 'package_visual_only');
 const keys = new Set(), hashes = new Set();
@@ -414,7 +414,7 @@ for (const [k,h] of [["base:aptamil-pepti-1","f31c9de0d066c24e357521987f362f6545
 for (const [k,h] of [["base:bebelac-ar","a98642bbf82fb582aedc2761b3238cbfd44e0a5b094f4006ac906d9fc3563407"],["family:cerelac-wheat-fruit-milk","771155bd269a96ea44469e02105c378c249327df626ddc7fc54208de932c2383"]]) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='20261215-owner-approved-bebelac-cerelac-reconstructions.json'), 'Missing approved Bebelac/Cerelac recognition visual');
 assert(registry.entries.some(p => p.productKey === 'base:irox-sweet-sleep-shampoo' && p.sha256 === '472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69' && p.sourceManifest === '20261215-owner-approved-irox-original.json'), 'Missing owner-authorized Irox original');
 for (const [k,h] of marketReferencePins) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='20261215-owner-approved-two-market-reference-photos.json'), 'Missing authorized market reference');
-for (const k of ["base:eurhovital-ferrokids","base:eurhovital-kinder-multivitamin","base:eurhovital-omega3-zinc-kids","base:intrapharm-fefol-kids","base:sanostol-plus-iron"]) assert(!registry.entries.some(p=>p.productKey===k), 'Unresolved variant must stay held');
+for (const k of ["base:eurhovital-ferrokids","base:eurhovital-kinder-multivitamin","base:intrapharm-fefol-kids","base:sanostol-plus-iron"]) assert(!registry.entries.some(p=>p.productKey===k), 'Unresolved variant must stay held');
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
