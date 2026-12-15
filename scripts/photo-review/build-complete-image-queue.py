@@ -48,6 +48,38 @@ def published_visual_aliases(published, canonical_keys):
         aliases[key] = target
     return aliases
 
+FAMILY_GALLERY_ALIAS_PINS = {
+    "family:loratadine-nixada-60": "family:loratadine-tehranchemie-60",
+    "family:salbutamol-kharazmi-120": "family:salbutamol-daroupakhsh-120",
+    "family:salbutamol-emad-120": "family:salbutamol-daroupakhsh-120",
+    "family:amorax-dana-125": "family:amoxicillin-kowsar",
+    "family:flixotide-armad-mdi-125": "family:flutizox-jaber-mdi-50",
+}
+
+def family_gallery_aliases(representatives, canonical_by_key, published):
+    """Visual-only brand aliases never become an exact pack or clinical approval."""
+    aliases = {}
+    for target, source in FAMILY_GALLERY_ALIAS_PINS.items():
+        ref = representatives.get(source)
+        if not ref:
+            continue
+        if target not in canonical_by_key or target in representatives or target in published:
+            continue
+        original = canonical_by_key[source]
+        candidate = canonical_by_key[target]
+        if original.get("group") != "medicine" or candidate.get("group") != "medicine":
+            continue
+        a = original.get("reportedIdentity") or {}
+        b = candidate.get("reportedIdentity") or {}
+        if not all(a.get(k) and a.get(k) == b.get(k) for k in ("active", "form")):
+            continue
+        if ref.get("representedProductKeys") is None or target not in ref["representedProductKeys"]:
+            continue
+        if ref.get("clinicalApprovalGranted") is not False or ref.get("labelTextVerified") is not False:
+            continue
+        aliases[target] = source
+    return aliases
+
 def build(root=ROOT):
     data=root/"src/data"
     review=data/"catalog-review"
@@ -265,13 +297,23 @@ def build(root=ROOT):
         asset=root/"public"/path.lstrip("/")
         require(asset.is_file() and hashlib.sha256(asset.read_bytes()).hexdigest()==v["sha256"],"gallery bytes mismatch")
         representatives[key]=v
+    # A representative may name additional brands without creating another picture.
+    # Count those as gallery-only source coverage, not exact-product publication.
+    expected_represented = {source: [target for target, s in FAMILY_GALLERY_ALIAS_PINS.items() if s == source] for source in set(FAMILY_GALLERY_ALIAS_PINS.values())}
+    for source, expected in expected_represented.items():
+        require(representatives.get(source, {}).get("representedProductKeys") == expected, "unexpected family brand alias pin")
+    family_aliases = family_gallery_aliases(representatives, by_key, published)
+    require(len(family_aliases) == len(FAMILY_GALLERY_ALIAS_PINS), "family image alias pin missing")
+    for row in rows:
+        row["activeFamilyRepresentativeAliases"]={k:family_aliases[k] for k in row["activeReviewKeys"] if k in family_aliases}
     for row in rows:
         row["activeFamilyRepresentativeKeys"]=[k for k in row["activeReviewKeys"] if k in representatives and representatives[k].get("displayScope")!="general_reference"]
         row["activeGeneralReferenceKeys"]=[k for k in row["activeReviewKeys"] if k in representatives and representatives[k].get("displayScope")=="general_reference"]
     publication_coverage["familyRepresentativeProducts"]=sum(v.get("displayScope")!="general_reference" for v in representatives.values())
     publication_coverage["generalReferenceProducts"]=sum(v.get("displayScope")=="general_reference" for v in representatives.values())
     publication_coverage["familyRepresentativeActiveUnits"]=sum(bool(r["activeFamilyRepresentativeKeys"]) for r in active_rows)
-    publication_coverage["combinedGalleryActiveUnits"]=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"] or r["activeFamilyRepresentativeKeys"]) for r in active_rows)
+    publication_coverage["familyBrandAliasProducts"]=len(family_aliases)
+    publication_coverage["combinedGalleryActiveUnits"]=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"] or r["activeFamilyRepresentativeKeys"] or r["activeFamilyRepresentativeAliases"]) for r in active_rows)
     publication_coverage["remainingAfterGalleryReferences"]=len(active_rows)-publication_coverage["combinedGalleryActiveUnits"]
     active_counts=Counter(r["activeStatus"] for r in active_rows)
     require(sum(active_counts.values())==len(active_rows), "active status count mismatch")
