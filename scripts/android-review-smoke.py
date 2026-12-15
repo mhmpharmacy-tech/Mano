@@ -143,6 +143,52 @@ def disable_network():
     raise RuntimeError("Cannot establish offline emulator: " + last_error)
 
 
+def welcome_node(label, tap=False):
+    for _ in range(12):
+        try:
+            adb("shell", "uiautomator", "dump", "/data/local/tmp/mano-screen.xml", timeout=15)
+            root = ET.fromstring(adb("exec-out", "cat", "/data/local/tmp/mano-screen.xml"))
+        except (subprocess.SubprocessError, ET.ParseError):
+            time.sleep(1)
+            continue
+        if system_anr_title(root):
+            break
+        for node in root.iter("node"):
+            if node.get("package") != PACKAGE:
+                continue
+            if node.get("text") != label and node.get("content-desc") != label:
+                continue
+            if tap:
+                bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+                if not bounds:
+                    continue
+                x1, y1, x2, y2 = map(int, bounds.groups())
+                adb("shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2))
+            return
+        time.sleep(1)
+    capture_failure("role-welcome")
+    raise RuntimeError("Role welcome missing: " + label)
+
+
+def check_role_welcome():
+    welcome_node("به مانو کید خوش آمدید")
+    welcome_node("ورود داروساز", tap=True)
+    welcome_node("مرجع تخصصی کودک")
+    welcome_node("ادامه", tap=True)
+    welcome_node("مراقبت داروسازمحور")
+    welcome_node("ادامه", tap=True)
+    welcome_node("تداوم و ایمنی")
+    welcome_node("تغییر مسیر ورود", tap=True)
+    welcome_node("ورود خانواده", tap=True)
+    welcome_node("پرونده کودک")
+    welcome_node("ادامه", tap=True)
+    welcome_node("ایمنی دارو")
+    welcome_node("ادامه", tap=True)
+    welcome_node("مراقبت پیوسته")
+    welcome_node("ورود خانواده", tap=True)
+    print("Role welcome and all six introduction cards verified", flush=True)
+
+
 def check_screen(path, label):
     adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d",
         "https://manokid.ir/" + path, "-n", ACTIVITY)
@@ -184,6 +230,7 @@ if __name__ == "__main__":
     adb("install", "-r", str(apk), timeout=120)
     adb("shell", "pm", "clear", PACKAGE)
     adb("shell", "am", "start", "-W", "-n", ACTIVITY)
+    check_role_welcome()
     routes = [
         ("my-child", "حساب مستقل کودک در مرورگر" if REVIEW else "اطلاعات خصوصی، سوابق و وضعیت همگام‌سازی"),
         ("care-cards", "کارت مراقبت خصوصی در مرورگر" if REVIEW else "کارت مراقبت مانو"),

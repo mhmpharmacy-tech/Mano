@@ -10,6 +10,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.example.ui.components.ManoRoleWelcome
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.example.domain.util.configureAppCheck
@@ -34,15 +36,21 @@ class MainActivity : ComponentActivity() {
     setContent {
       ManoKidsTheme(darkTheme = isSystemInDarkTheme()) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-          ManoApp(
+          val directLaunch = openTimelineOnLaunch || openVaccinesOnLaunch || openTreatmentPlanOnLaunch || pendingDeepLinkUri != null
+          var entry by rememberSaveable { mutableStateOf(if (directLaunch) "family" else "") }
+          if (entry.isEmpty() && !directLaunch) {
+            ManoRoleWelcome { pharmacist -> entry = if (pharmacist) "pharmacist" else "family" }
+          } else ManoApp(
+            openPharmacistOnLaunch = entry == "pharmacist",
+            onConsumedPharmacistLaunch = { entry = "family" },
             openTimelineOnLaunch = openTimelineOnLaunch,
-            onConsumedTimelineLaunch = { openTimelineOnLaunch = false },
+            onConsumedTimelineLaunch = { if (entry.isEmpty()) entry = "family"; openTimelineOnLaunch = false },
             openVaccinesOnLaunch = openVaccinesOnLaunch,
-            onConsumedVaccinesLaunch = { openVaccinesOnLaunch = false },
+            onConsumedVaccinesLaunch = { if (entry.isEmpty()) entry = "family"; openVaccinesOnLaunch = false },
             openTreatmentPlanOnLaunch = openTreatmentPlanOnLaunch,
-            onConsumedTreatmentPlanLaunch = { openTreatmentPlanOnLaunch = false },
+            onConsumedTreatmentPlanLaunch = { if (entry.isEmpty()) entry = "family"; openTreatmentPlanOnLaunch = false },
             pendingDeepLinkUri = pendingDeepLinkUri,
-            onConsumedDeepLinkUri = { pendingDeepLinkUri = null },
+            onConsumedDeepLinkUri = { if (entry.isEmpty()) entry = "family"; pendingDeepLinkUri = null },
           )
         }
       }
