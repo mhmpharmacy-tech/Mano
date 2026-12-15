@@ -1,3 +1,4 @@
+import { prepareMultiMedicineCard } from './multi-medicine-draft.mjs';
 import { uuidPattern } from '../policy.mjs';
 import { requireValue } from './database.mjs';
 import { validateCardReview } from './card-review.mjs';
@@ -172,6 +173,23 @@ export async function updateCase(client, actor, caseId, action, body) {
     await matchesRetry(client,inserted,'SELECT 1 FROM mano_care.card_recalls WHERE case_id=$1 AND author_id=$2 AND reason=$3',values);
     return;
   }
+  // Multi-card uses the same case lock, authorization, immutable row and exact-retry contract.
+  if (action === 'multi-card') {
+    requireValue(actor.role === 'pharmacist' && row.pharmacy_id === actor.pharmacy_id,403,'NOT_ALLOWED');
+    const recalled=await client.query('SELECT 1 FROM mano_care.card_recalls WHERE case_id=$1',[caseId]);
+    requireValue(!recalled.rowCount,409,'CARD_RECALLED');
+    fields(body,['draft','confirmed']);
+    requireValue(body.confirmed===true,400,'REVIEW_INCOMPLETE');
+    const prepared=prepareMultiMedicineCard(body.draft);
+    requireValue(prepared.status==='recordable-card',400,prepared.status==='legacy-limit'?'MULTI_CARD_TOO_LONG':prepared.status==='liquid-mismatch'?'LIQUID_MISMATCH':'REVIEW_INCOMPLETE');
+    const {medicine,strength,instructions,followUp,review}=prepared.card;
+    const values=[caseId,actor.id,medicine,strength,instructions,followUp,JSON.stringify(review)];
+    const inserted=await client.query(`INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,attested,review)
+      VALUES($1,$2,$3,$4,$5,$6,true,$7::jsonb) ON CONFLICT(case_id) DO NOTHING`,values);
+    await matchesRetry(client,inserted,`SELECT 1 FROM mano_care.cards WHERE case_id=$1 AND author_id=$2 AND medicine=$3
+      AND strength=$4 AND instructions=$5 AND follow_up=$6 AND review=$7::jsonb`,values);
+    return;
+  }
   if (action === 'card') {
     const recalled = await client.query('SELECT 1 FROM mano_care.card_recalls WHERE case_id=$1',[caseId]);
     requireValue(!recalled.rowCount,409,'CARD_RECALLED');
@@ -252,7 +270,14 @@ export async function workspace(client, actor) {
     incoming.next_case_id IS NOT NULL AS "isReplacement",
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
     CASE WHEN k.case_id IS NOT NULL AND r.case_id IS NULL AND c.withdrawn_at IS NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
-      'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at) END AS card,
+      'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at)
+      || CASE WHEN k.review->'multiMedicine'->>'version'='multi-medicine-v1'
+          AND jsonb_typeof(k.review->'multiMedicine'->'items')='array'
+        THEN jsonb_build_object('items',(SELECT jsonb_agg(jsonb_build_object(
+          'medicine',i.value->>'medicine','strength',i.value->>'strength',
+          'instructions',i.value->>'instructions','followUp',i.value->>'followUp') ORDER BY i.ordinality)
+          FROM jsonb_array_elements(k.review->'multiMedicine'->'items') WITH ORDINALITY AS i(value,ordinality)))
+        ELSE '{}'::jsonb END END AS card,
     CASE WHEN r.case_id IS NOT NULL THEN jsonb_build_object('reason',r.reason,'recalledAt',r.recalled_at,'acknowledgedAt',rr.acknowledged_at) END AS recall,
     coalesce((SELECT jsonb_agg(q ORDER BY q.at,q.id) FROM (
       SELECT m.id,m.author_role AS role,m.body AS text,m.created_at AS at FROM mano_care.messages m

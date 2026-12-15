@@ -134,7 +134,7 @@ test('review invitation failure disables the issued account; invalid input never
 });
 
 
-import {validateMultiMedicineDraft} from './care/multi-medicine-draft.mjs';
+import {validateMultiMedicineDraft,prepareMultiMedicineCard} from './care/multi-medicine-draft.mjs';
 test('multi-medicine draft requires every attestation and never authorizes issuance',()=>{
   const review={mode:'other',source:'Synthetic reference v1',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null};
   const item={medicine:'داروی ساختگی ۱',strength:'10 mg',instructions:'Synthetic instructions',followUp:'Synthetic follow-up',attested:true,review};
@@ -151,4 +151,24 @@ test('multi-medicine draft requires every attestation and never authorizes issua
   assert.deepEqual(validateMultiMedicineDraft({...draft,items:[item,{...draft.items[1],review:liquid}]}),{status:'liquid-mismatch',index:1});
   assert.equal(validateMultiMedicineDraft({...draft,items:draft.items.map(i=>({...i,instructions:'a'.repeat(1000)}))}).status,'legacy-limit');
   assert.equal(validateMultiMedicineDraft(null).status,'incomplete');
+});
+
+test('multi-card preparation retains all directions and private review, never truncates',()=>{
+  const review={mode:'other',source:'Synthetic reference v1',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null};
+  const liquid={...review,mode:'liquid',liquid:{weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'}};
+  const item={medicine:'Synthetic A',strength:'12 mg/5 mL',instructions:'مقدار هر نوبت: ۲٫۵ میلی‌لیتر (معادل ۶ میلی‌گرم)\nSynthetic direction A',followUp:'Synthetic follow-up A',attested:true,review:liquid};
+  const second={...item,medicine:'Synthetic B',strength:'Synthetic strength B',instructions:'Synthetic direction B',followUp:'Synthetic follow-up B',review};
+  const draft={items:[item,second],combinedReviewed:true,combinedNote:'Private synthetic review'};
+  const prepared=prepareMultiMedicineCard(draft);
+  assert.equal(prepared.status,'recordable-card');
+  assert.equal(prepared.count,2);
+  assert.ok(prepared.card.instructions.includes(item.instructions));
+  assert.ok(prepared.card.instructions.includes(second.instructions));
+  assert.ok(prepared.card.instructions.includes(second.followUp));
+  assert.ok(!prepared.card.instructions.includes(draft.combinedNote));
+  assert.equal(prepared.card.review.multiMedicine.combinedNote,draft.combinedNote);
+  assert.equal(prepared.card.review.multiMedicine.items[0].review.liquid.enteredMl,'2.5');
+  assert.deepEqual(validateMultiMedicineDraft(draft,true),{status:'recordable-draft',count:2,issuable:true});
+  assert.equal(validateMultiMedicineDraft(draft,'true').issuable,false);
+  assert.deepEqual(prepareMultiMedicineCard({...draft,items:[{...item,instructions:'مقدار هر نوبت: ۲۵ میلی‌لیتر (معادل ۶ میلی‌گرم)\nSynthetic directions'},second]}),{status:'instruction-mismatch',index:0});
 });

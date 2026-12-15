@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { randomBytes, randomUUID, createHash } from 'node:crypto';
+import { once } from 'node:events';
+import https from 'node:https';
+import { careApp } from './host.mjs';
+import { operate } from './operator.mjs';
+
+// Only invoked by the disposable passkey pilot, on an isolated loopback listener.
+export async function testMultiCardIssuance(admin,pool,defaultSite,env){
+  assert.equal(env.MANO_CARE_TEST_DISPOSABLE,'true');
+  const pharmacy=await operate(admin,'pharmacy',{name:'Synthetic multi-card pharmacy'});
+  const foreign=await operate(admin,'pharmacy',{name:'Synthetic foreign pharmacy'});
+  const family=await operate(admin,'family',{label:'Synthetic multi-card family'});
+  const staff=await operate(admin,'pharmacist',{label:'Synthetic multi-card pharmacist',pharmacyId:pharmacy.id,verificationRef:'TEST-ONLY'});
+  const other=await operate(admin,'pharmacist',{label:'Synthetic other pharmacist',pharmacyId:foreign.id,verificationRef:'TEST-ONLY'});
+  async function session(account){
+    const token=randomBytes(32).toString('base64url');
+    const {rows:[row]}=await admin.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES($1,$2) RETURNING context',[createHash('sha256').update(token).digest('hex'),account.accountId]);
+    return {token,context:row.context};
+  }
+  const f=await session(family),s=await session(staff),o=await session(other);
+  const ca=readFileSync(env.MANO_CARE_DB_CA_FILE);
+  const server=https.createServer({cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE),key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)});
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const site=new URL('https://localhost:'+server.address().port);
+  server.on('request',careApp(pool,site,new URL('../../dist',import.meta.url).pathname,null,null,null,{multiCardIssuanceEnabled:true}));
+  function request(origin,actor,path,body){
+    return new Promise((resolve,reject)=>{
+      const data=body===undefined?undefined:JSON.stringify(body);
+      const req=https.request(new URL('/api/care/'+path,origin),{
+        family:4,ca,agent:false,method:data===undefined?'GET':'POST',
+        headers:{'x-mano-care':'1','x-mano-context':actor.context,cookie:'__Host-mano-care='+actor.token,
+          ...(data===undefined?{}:{origin:origin.origin,'content-type':'application/json','content-length':Buffer.byteLength(data)})}
+      },res=>{
+        const chunks=[];res.on('data',c=>chunks.push(c));res.on('error',reject);
+        res.on('end',()=>{try{resolve({status:res.statusCode,data:JSON.parse(Buffer.concat(chunks).toString('utf8'))});}catch(e){reject(e);}});
+      });
+      req.setTimeout(15000,()=>req.destroy(Error('Synthetic care request timed out')));
+      req.on('error',reject);req.end(data);
+    });
+  }
+  try{
+    const childId=randomUUID(),caseId=randomUUID(),path='cases/'+caseId+'/';
+    assert.equal((await request(site,f,'children',{id:childId,alias:'Synthetic child',ageMonths:18})).status,200);
+    assert.equal((await request(site,f,'cases',{id:caseId,childId,pharmacyId:pharmacy.id,question:'Synthetic multi-card test',consent:'care-v1'})).status,200);
+    const review={mode:'other',source:'Synthetic reference v1',patientReviewed:true,productReviewed:true,regimenReviewed:true,riskReviewed:true,liquid:null};
+    const item={medicine:'Synthetic A',strength:'Synthetic strength A',instructions:'Synthetic direction A',followUp:'Synthetic follow-up A',attested:true,review};
+    const draft={items:[item,{...item,medicine:'Synthetic B',strength:'Synthetic strength B',instructions:'Synthetic direction B',followUp:'Synthetic follow-up B'}],combinedReviewed:true,combinedNote:'Private synthetic combined note'};
+    const body={draft,confirmed:true};
+    assert.deepEqual((await request(defaultSite,s,path+'multi-medicine-draft',draft)).data,{status:'recordable-draft',count:2,issuable:false});
+    assert.equal((await request(defaultSite,s,path+'multi-card',body)).status,404);
+    assert.deepEqual((await request(site,s,path+'multi-medicine-draft',draft)).data,{status:'recordable-draft',count:2,issuable:true});
+    assert.equal((await request(site,f,path+'multi-card',body)).status,403);
+    assert.equal((await request(site,o,path+'multi-card',body)).status,404);
+    assert.equal((await request(site,{...s,context:randomUUID()},path+'multi-card',body)).status,409);
+    assert.equal((await request(site,s,path+'multi-card',{draft,confirmed:false})).status,400);
+    assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards WHERE case_id=$1',[caseId])).rows[0].n,0);
+    assert.equal((await request(site,s,path+'multi-card',body)).status,200);
+    assert.equal((await request(site,s,path+'multi-card',body)).status,200);
+    assert.equal((await request(site,s,path+'multi-card',{...body,draft:{...draft,combinedNote:'Changed private note'}})).status,409);
+    assert.equal((await request(site,s,path+'multi-medicine-draft',draft)).status,409);
+    const rows=(await admin.query('SELECT instructions,review FROM mano_care.cards WHERE case_id=$1',[caseId])).rows;
+    assert.equal(rows.length,1);assert.equal(rows[0].review.multiMedicine.items.length,2);
+    assert.equal(rows[0].review.multiMedicine.combinedNote,draft.combinedNote);
+    const familyView=(await request(site,f,'workspace')).data.cases.find(c=>c.id===caseId);
+    assert.ok(familyView.card.instructions.includes('Synthetic direction A'));
+    assert.ok(familyView.card.instructions.includes('Synthetic direction B'));
+    assert.ok(familyView.card.instructions.includes('Synthetic follow-up B'));
+    assert.deepEqual(familyView.card.items,draft.items.map(({medicine,strength,instructions,followUp})=>({medicine,strength,instructions,followUp})));
+    assert.ok(!JSON.stringify(familyView).includes(draft.combinedNote));
+    assert.ok(!JSON.stringify(familyView.card).includes('Synthetic reference v1'));
+    assert.equal((await request(site,o,'workspace')).data.cases.length,0);
+    assert.equal((await request(site,s,path+'recall',{reason:'Synthetic safety recall',confirmed:true})).status,200);
+    assert.equal((await request(site,s,path+'multi-card',body)).status,409);
+    const recalled=(await request(site,f,'workspace')).data.cases.find(c=>c.id===caseId);
+    assert.equal(recalled.card,null);assert.equal(recalled.recall.reason,'Synthetic safety recall');
+    console.log('PASS: default-off multi-card gate, authorized atomic issuance, complete family instructions, exact retry, private notes and recall');
+  }finally{await new Promise(resolve=>server.close(resolve));}
+}
