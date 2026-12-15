@@ -373,6 +373,54 @@
         "پیکولاکسین بهسا"
       ],
       "limitation": "مرجع تصویری مربوط به برند پیکووی الحاوی است، نه پیکولاکسین بهسا. تصویر به معنی یکسان بودن بسته‌ها، دستور مصرف یا تأیید بالینی نیست."
+    },
+    {
+      "productKey": "family:arta-baby-synbiotic-30",
+      "name": "آرتا بیوتیک بی بی سین‌بیوتیک — 30 ساشه",
+      "category": "supplement",
+      "path": "/assets/images/family-representatives/07332d4fef84baf468aef3ecf57c3f02a98bb5ec12272e27ba11ea248afe24a4.webp",
+      "sha256": "07332d4fef84baf468aef3ecf57c3f02a98bb5ec12272e27ba11ea248afe24a4",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:arta-baby-synbiotic-30",
+      "sourceName": "ArtaBiotic baby — تصویر رسمی بسته",
+      "sourceArchive": "docs/review/packshots/20261215-recovered-three-matrix-reviewed/family-arta-baby-synbiotic-30.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "مرجع ظاهری بسته؛ اختلاف سویه‌ها، ویتامین D3 و ترکیب با رکورد حل نشده است. برای تعیین فرمول یا مصرف استفاده نشود."
+    },
+    {
+      "productKey": "family:asmavit-vitabiotics",
+      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "category": "cough",
+      "path": "/assets/images/family-representatives/f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416.jpg",
+      "sha256": "f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:asmavit-vitabiotics",
+      "sourceName": "Asmavit — تصویر مرجع کوچک بازار",
+      "sourceArchive": "docs/review/packshots/20261215-recovered-three-matrix-reviewed/family-asmavit-vitabiotics.jpg",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "مرجع موقت کم‌وضوح؛ ترکیب و کاربرد برای کودکان تأیید نشده است."
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "name": "شربت تیمکس پلاس ایران داروک — ۱۴۰ میلی‌لیتر",
+      "category": "cough",
+      "path": "/assets/images/family-representatives/1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758.jpg",
+      "sha256": "1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:thymex-plus-irandarouk-140",
+      "sourceName": "Thymex Plus — مرجع موقت بطری",
+      "sourceArchive": "docs/review/packshots/20261215-recovered-three-matrix-reviewed/family-thymex-plus-irandarouk-140.jpg",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "تصویر موقت ۱۵۰×۱۵۰؛ نوشته‌های بسته و حجم دقیق تأیید نشده‌اند."
     }
   ]
 }
