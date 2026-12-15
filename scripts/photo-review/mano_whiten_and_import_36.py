@@ -64,8 +64,6 @@ TARGET_UNITS: dict[str, tuple[str, str]] = {
     # Batch 2: Oral/Ophthalmic Drops & Suppositories (6)
     "family:simethicone-amin": ("دایمتیکون امین — قطره خوراکی سایمتیکون", "medicine"),
     "family:clobiotic-sina-5": ("کلوبیوتیک — قطره چشمی کلرامفنیکل", "medicine"),
-    "family:acetaminophen-pharmachemi-rectal-125": ("استامینوفن فارماشیمی — شیاف مقعدی ۱۲۵ میلی‌گرم", "medicine"),
-    "family:acetaminophen-pharmachemi-rectal-325": ("استامینوفن فارماشیمی — شیاف مقعدی ۳۲۵ میلی‌گرم", "medicine"),
     # Batch 3: Topicals (11)
     "family:hydrocortisone-irandarou-cream-15": ("هیدروکورتیزون ایران دارو — کرم موضعی ۱٪", "medicine"),
     "family:betamethasone-aburaihan-cream-15": ("بتامتازون ابوریحان — کرم موضعی ۰.۱٪", "medicine"),
