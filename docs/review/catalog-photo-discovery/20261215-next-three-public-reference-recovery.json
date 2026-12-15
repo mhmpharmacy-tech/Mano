@@ -1,0 +1,23 @@
+{
+  "mode": "review_only",
+  "rows": [
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "url": "https://artabiotic.com/images/products/artabiotic-baby-synbiotic-sachets-product-20261008-640.webp",
+      "source": "https://artabiotic.com/products/artabiotic-baby-sachets/",
+      "note": "Manufacturer pack inspected; current strain and D3 text differ from catalog, retain clinical hold."
+    },
+    {
+      "key": "family:thymex-plus-irandarouk-140",
+      "url": "https://asamdaroo.com/wp-content/uploads/2024/06/Iran-Darouk-Thymex-Plus-Anti-Tussive-And-Expectorant-140-ml-150x150.jpg",
+      "source": "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+      "note": "Alternate retailer thumbnail, must inspect watermark and identity; 150px resolution is not final quality."
+    },
+    {
+      "key": "family:asmavit-vitabiotics",
+      "url": "https://darunex.com/wp-content/uploads/2025/01/a83f48ea574bec7c74de37b819b8475334c7e144_1685458663-150x150.jpg",
+      "source": "https://darunex.com/product/vitabiotics-asmavit-syrup/",
+      "note": "Retailer thumbnail; inspect brand and clean background before promotion."
+    }
+  ]
+}
