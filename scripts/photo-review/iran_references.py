@@ -53,7 +53,12 @@ def closed(record):
 
 def validate_review(report, pins, queue):
     targets = read(REPORTS / "20261212-active-private-gap-targets.json")["groupRepresentativeKeys"]
-    by_key = {k: u for u in queue["units"] for k in u["activeReviewKeys"]}
+    # The frozen 80-group review predates a subsequent owner scope exclusion.
+    # Preserve the historical record without restoring an excluded catalog item.
+    by_key = {m["key"]: u for u in queue["units"] for m in u["members"]}
+    owner_excluded = set(read(ROOT / "src/data/clinical-rules/owner-catalog-scope-v71.json")["excludedKeys"])
+    historical_excluded = owner_excluded.intersection(targets)
+    require(historical_excluded == {"family:tobradex-reza-5"}, "unexpected historical scope drift")
     rows = report["rows"]
     require(report["schemaVersion"] == pins["schemaVersion"] == 1 and closed(report), "review gates")
     require(len(set(targets)) == len(rows) == 80 and [r["targetKey"] for r in rows] == targets,
@@ -73,6 +78,13 @@ def validate_review(report, pins, queue):
         key, status = r["targetKey"], r["decision"]
         active = set(by_key[key]["activeReviewKeys"])
         require(status in DISPOSITIONS and closed(r) and r["reason"].strip(), f"invalid review: {key}")
+        if key in historical_excluded:
+            require(key not in active and status == "source_required" and r["group"] == by_key[key]["group"]
+                    and r["activeKeys"] == [key] and r["productKey"] == key
+                    and all(p["productKey"] == key for p in r["probes"])
+                    and not any(k in r for k in ("sourceImage", "sourcePage", "sha256", "file", "pixelSha256")),
+                    "excluded historical reference must not supply image bytes")
+            continue
         require(r["productKey"] in active and all(p["productKey"] in active for p in r["probes"]),
                 f"outside active group: {key}")
         require((status == "recall_hold") == (key == RECALL), "recall decision")
