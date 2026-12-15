@@ -50,6 +50,9 @@ def published_visual_aliases(published, canonical_keys):
     return aliases
 
 FAMILY_GALLERY_ALIAS_PINS = {
+    "family:betamethasone-behsa-oint-15": "family:betazone-caspian-oint-15",
+    "family:albendazole-cipla-400": "family:alenda-sina-400",
+    "family:kingazole-rayan-400": "family:alenda-sina-400",
     "family:clotrimazole-parsdaru-cream-15": "family:clotrimazole-tehranchemie-cream-15",
     "family:hydrocortisone-toliddaru-cream-15": "family:hydrocortisone-irandarou-cream-15",
     "family:dermid-pouber-cream-15": "family:hydrocortisone-irandarou-cream-15",

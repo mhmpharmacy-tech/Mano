@@ -101,7 +101,8 @@ function FamilyRepresentativePhoto({photo}: {photo: FamilyRepresentative}) {
     <figcaption className="space-y-1 text-sm leading-6">
       <p className="font-bold break-words">{galleryTitle(photo)}</p>
       <p className="text-xs">{photo.displayScope === "general_reference" ? "مرجع تصویری عمومی؛ توصیه مصرف کودک نیست." : "تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست."}</p>
-      <p className="text-xs">{photo.category === 'medicine' ? 'تصویر فقط برای شناخت ظاهر بسته است؛ غلظت روی بسته ممکن است با فرآورده انتخابی متفاوت باشد. متن برچسب و دوز را از تصویر تعیین نکنید.' : photo.limitation}</p>
+      <p className="text-xs">{photo.limitation}</p>
+      {photo.category === 'medicine' && <p className="text-xs">تصویر فقط برای شناخت ظاهر بسته است؛ متن برچسب و دوز را از تصویر تعیین نکنید.</p>}
     </figcaption>
     {failed ? <p className="text-xs">تصویر در دسترس نیست</p> : <div className="mt-2 rounded-lg bg-white p-2"><img src={photo.path} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={()=>setFailed(true)} className="h-36 w-full object-contain sm:h-44"/></div>}
     <p className="mt-1 text-xs leading-6">بسته مرجع: {photo.sourceName} · متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
