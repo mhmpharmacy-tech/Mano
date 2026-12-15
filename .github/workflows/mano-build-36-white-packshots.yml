@@ -22,6 +22,7 @@ jobs:
           from collections import deque
           from pathlib import Path
           from PIL import Image
+          Image.MAX_IMAGE_PIXELS = 16_000_000
 
           UNITS = [
               # Batch 1: Specialty Formulas (4)
@@ -75,7 +76,10 @@ jobs:
           def fetch_bytes(url: str, timeout: int = 20) -> bytes:
               req = urllib.request.Request(url, headers=HEADERS)
               with urllib.request.urlopen(req, timeout=timeout) as resp:
-                  return resp.read(5_000_000)
+                  raw = resp.read(5_000_001)
+                  if len(raw) > 5_000_000:
+                      raise ValueError('response too large')
+                  return raw
 
           def extract_image_urls(html: str, base_url: str) -> list[str]:
               candidates = []
@@ -90,7 +94,7 @@ jobs:
                   for m in re.findall(pat, html, flags=re.IGNORECASE):
                       u = urllib.parse.urljoin(base_url, m.replace("\\/", "/"))
                       low = u.lower()
-                      if any(skip in low for skip in ("logo", "icon", "avatar", "banner", "placeholder", "favicon", ".svg")):
+                      if any(skip in low for skip in ("logo", "icon", "avatar", "banner", "placeholder", "favicon", ".svg", "molecule.jpg", "no-images", "no-image", "noimage", "default-image", "no_image")):
                           continue
                       if u not in candidates:
                           candidates.append(u)
@@ -157,7 +161,7 @@ jobs:
                   final_img = rgb
 
               out = io.BytesIO()
-              final_img.save(out, format="WEBP", quality=84, method=4)
+              final_img.save(out, format="WEBP", lossless=True, method=4)
               return out.getvalue(), final_img.size
 
           out_white = Path("mano-36-output/white")
@@ -165,7 +169,8 @@ jobs:
           out_white.mkdir(parents=True, exist_ok=True)
           out_raw.mkdir(parents=True, exist_ok=True)
 
-          report = {"ok": [], "failed": []}
+          report = {"ok": [], "failed": [], "status": "unreviewed_candidates_only"}
+          seen_raw_hashes = set()
 
           for key, urls in UNITS:
               slug = key.replace(":", "--")
@@ -179,13 +184,20 @@ jobs:
                           try:
                               raw = fetch_bytes(img_url)
                               with Image.open(io.BytesIO(raw)) as test_im:
-                                  if min(test_im.size) < 150:
+                                  if min(test_im.size) < 150 or test_im.width * test_im.height > 16_000_000 or getattr(test_im, 'n_frames', 1) != 1:
                                       continue
                                   ext = (test_im.format or "jpg").lower()
+                              raw_hash = hashlib.sha256(raw).hexdigest()
+                              if raw_hash in seen_raw_hashes:
+                                  continue
                               webp_bytes, (w, h) = whiten_to_webp(raw)
+                              seen_raw_hashes.add(raw_hash)
                               (out_raw / f"{slug}.{ext}").write_bytes(raw)
                               (out_white / f"{slug}.webp").write_bytes(webp_bytes)
                               report["ok"].append({
+                                  "visualApproved": False,
+                                  "clinicalApproved": False,
+                                  "originalSha256": raw_hash,
                                   "productKey": key,
                                   "file": f"white/{slug}.webp",
                                   "sha256": hashlib.sha256(webp_bytes).hexdigest(),
@@ -194,7 +206,7 @@ jobs:
                                   "sourcePage": page_url,
                                   "sourceImage": img_url,
                               })
-                              print(f"[OK] {key} <- {img_url} ({w}x{h})")
+                              print(f"[CANDIDATE] {key} <- {img_url} ({w}x{h})")
                               saved = True
                               break
                           except Exception as e:
@@ -208,7 +220,7 @@ jobs:
                   report["failed"].append({"productKey": key, "errors": errors[:3]})
 
           (Path("mano-36-output/report.json")).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-          print(f"\nDone: {len(report['ok'])}/{len(UNITS)} succeeded, {len(report['failed'])} failed.")
+          print(f"\nDone: {len(report['ok'])}/{len(UNITS)} candidate downloads (not approved), {len(report['failed'])} failed.")
           PY
 
       - uses: actions/upload-artifact@v4
