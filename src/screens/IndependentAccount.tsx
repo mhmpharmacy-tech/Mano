@@ -1,3 +1,4 @@
+import {FamilyPushDevice,type PushDeviceStatus} from '../components/FamilyPushDevice.tsx';
 import { CareReminderFields,CareReminderDisplay,selectedCareReminder,type CareReminderPlan } from '../components/CareReminderFields.tsx';
 import { CurrentCareReminders } from '../components/CurrentCareReminders.tsx';
 import { CareCardPhotoSelect,CareCardPackagePhoto,selectedCareCardPhoto,type CarePhotoBinding } from '../components/CareCardPackagePhoto.tsx';
@@ -54,7 +55,7 @@ type NoticeEmailPreference = { verified: boolean; enabled: boolean };
 type NoticeEmailState = { caseId: string; kind: 'card'|'replacement'|'recall'|'message'; state: 'pending'|'cancelled'|'sending'|'accepted'|'uncertain'; createdAt: string };
 const noticeKinds: Record<NoticeEmailState['kind'],string> = {card:'کارت مراقبت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز'};
 const noticeStates: Record<NoticeEmailState['state'],string> = {pending:'در صف',cancelled:'لغو شد',sending:'در حال ارسال',accepted:'پذیرفته‌شده توسط سرویس ایمیل',uncertain:'نتیجه ارسال نامشخص'};
-type Workspace = { noticeEmailPreference?: NoticeEmailPreference; noticeEmailStates?: NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
+type Workspace = { pushDevice?: PushDeviceStatus; noticeEmailPreference?: NoticeEmailPreference; noticeEmailStates?: NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت پرونده کودک، کلید عبور و ارتباط مستقیم با داروخانه',
@@ -607,6 +608,16 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
         {surface === 'profile' && family && !data && <p role="status" className="mano-sheet-section text-sm leading-6">فهرست پرونده‌ها هنوز از سرور تأیید نشده است. برای جلوگیری از ثبت تکراری، ابتدا اتصال را بررسی و پرونده‌ها را به‌روزرسانی کنید.</p>}
         {surface === 'profile' && family && data && <>
+          {data.pushDevice && (data.pushDevice.registered||data.pushDevice.registrationEnabled) && <FamilyPushDevice key={user.context} status={data.pushDevice} save={async request=>{
+            const context=user.context;
+            if(pending.current||!active.current||current.current!==context||document.visibilityState==='hidden')throw Error('Session changed');
+            pending.current=true;setBusy(true);
+            try{
+              await api('push-device',request,context);
+              if(!active.current||current.current!==context)throw Error('Session changed');
+              await refresh();
+            }finally{pending.current=false;if(active.current)setBusy(false);}
+          }}/>}
           {data.noticeEmailPreference && <section className={section} aria-label="اطلاع‌رسانی ایمیلی خانواده">
             <h3 className="font-bold">اطلاع‌رسانی ایمیلی</h3>
             <p className="text-sm leading-6">با رضایت شما، آماده‌شدن کارت، پیام داروساز یا هشدار ابطال از طریق ایمیل اطلاع داده می‌شود. نام کودک، دارو، دوز و متن دستور در ایمیل ارسال نمی‌شود. جزئیات را پس از ورود به حساب مشاهده کنید.</p>
