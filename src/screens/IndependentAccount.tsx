@@ -1,3 +1,4 @@
+import { CareCardPhotoSelect,CareCardPackagePhoto,selectedCareCardPhoto,type CarePhotoBinding } from '../components/CareCardPackagePhoto.tsx';
 import { MultiMedicineDraft } from '../components/MultiMedicineDraft.tsx';
 import { ConsultationNotifications } from '../components/ConsultationNotifications.tsx';
 import { ChildTrackingPanel, type TrackingRecord } from '../components/ChildTrackingPanel.tsx';
@@ -27,7 +28,7 @@ import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
-type CardItem = { medicine: string; strength: string; instructions: string; followUp: string };
+type CardItem = { medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding };
 type Card = CardItem & { issuedAt: string; items?: CardItem[] };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
@@ -139,6 +140,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
       <textarea name="instructions" required maxLength={mode === 'liquid' ? LIQUID_DIRECTION_LIMIT : CARE_INSTRUCTION_LIMIT} className={inputStyle}/>
     </label>
     <Field name="followUp" max={120} />
+    <CareCardPhotoSelect />
     <PrivateCardReview />
     <section className="space-y-1 rounded-xl border p-3" aria-label="پیش‌نمایش دستور خانواده و برچسب">
       <h5 className="font-bold">پیش‌نمایش دستور خانواده و برچسب</h5>
@@ -494,7 +496,14 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       body.instructions=instructions;
       body.review={mode,source:body.reviewSource,...Object.fromEntries(keys.map(k=>[k,body[k]==='on'])),
         liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
-      for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource']) delete body[k];
+      try {
+        const photo=selectedCareCardPhoto(body);
+        if(photo)body.photo=photo;
+      } catch(error) {
+        setNotice(error instanceof Error?error.message:'تطبیق تصویر تأیید نشد.');
+        return;
+      }
+      for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed']) delete body[k];
     }
     if (path === 'followups') {
       body.caseId = typeof body.caseId === 'string' && body.caseId.trim() ? body.caseId.trim() : null;
@@ -680,12 +689,14 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <h5 className="font-bold">کارت مراقبت چنددارویی · {c.card.items.length.toLocaleString('fa-IR')} دارو</h5>
                 {c.card.items.map((item,index)=><section key={index} className="space-y-2 rounded-xl border p-3" aria-label={'داروی '+(index+1).toLocaleString('fa-IR')}>
                   <h6 className="font-bold">داروی {(index+1).toLocaleString('fa-IR')}</h6>
+                  <CareCardPackagePhoto photo={item.photo} medicine={item.medicine} strength={item.strength}/>
                   <dl>{cardFields.map(k=><div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{item[k]}</dd></div>)}</dl>
                   {!family&&surface==='desk'&&!c.withdrawn&&<button type="button" className={button} onClick={()=>{
                     if(!printCareLabel(item,c.alias,c.pharmacy))setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
                   }}>چاپ برچسب همین دارو</button>}
                 </section>)}
               </> : <>
+                <CareCardPackagePhoto photo={c.card.photo} medicine={c.card.medicine} strength={c.card.strength}/>
                 <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>
                 {!family && surface === 'desk' && !c.withdrawn &&
                   <button type="button" className={button} onClick={() => {
