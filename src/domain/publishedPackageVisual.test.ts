@@ -302,3 +302,21 @@ test('one medicine representative can list different package brands without clin
     }
   }
 });
+
+test('Dextromethorphan generic syrup and Tylofen suspension are gallery-only references, not exact Exir/Minophen packs', () => {
+  const gallery=JSON.parse(readFileSync(new URL('../data/catalog-review/family-representative-visuals.json',import.meta.url),'utf8'));
+  for(const [key,source,sha] of [
+    ['family:dextromethorphan-exir-60','unassigned:dextromethorphan-120','4968e33511e4d30b4814066e252f1cbb3dfa5f6d45c368d59061e3b1ca761ec3'],
+    ['family:minophen-minoo','family:tylofen-exir','d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd'],
+  ] as const){
+    const row=gallery.entries.find((x:{productKey:string})=>x.productKey===key);
+    assert.ok(row);
+    assert.equal(row.sha256,sha);
+    assert.equal(row.sourceProductKey,source);
+    assert.equal(row.visualKind,'family_representative');
+    assert.equal(row.labelTextVerified,false);
+    assert.equal(row.clinicalApprovalGranted,false);
+    assert.equal(publishedPackageVisualFor('family',key.slice(7)),undefined);
+    assert.match(row.limitation,/بسته|سازنده/);
+  }
+});

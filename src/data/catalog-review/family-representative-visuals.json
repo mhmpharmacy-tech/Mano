@@ -472,6 +472,41 @@
         "کوآموکسی‌کلاو تهران شیمی 125 mg + 31.25 mg/5 mL"
       ],
       "limitation": "تصویر فقط مرجع ظاهری خانواده آموکسی‌سیلین/کلاوولانات است. غلظت 400+57 روی بسته مرجع با محصول تهران شیمی 125+31.25 متفاوت است؛ استنباط دوز یا هم‌ارزی دارویی ممنوع است."
+    },
+    {
+      "productKey": "family:dextromethorphan-exir-60",
+      "name": "دکسترومتورفان اکسیر — شربت خوراکی 15 mg/5 mL، 60 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/4968e33511e4d30b4814066e252f1cbb3dfa5f6d45c368d59061e3b1ca761ec3.webp",
+      "sha256": "4968e33511e4d30b4814066e252f1cbb3dfa5f6d45c368d59061e3b1ca761ec3",
+      "visualKind": "family_representative",
+      "sourceProductKey": "unassigned:dextromethorphan-120",
+      "sourceName": "شربت دکسترومتورفان 15 mg/5 mL، 120 میلی‌لیتر — شرکت سازنده روی تصویر تأیید نشده",
+      "sourceArchive": "docs/review/packshots/20261215-owner-cetadin-eight-originals/dextromethorphan-120.webp",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "otherBrandNames": [
+        "دکسترومتورفان اکسیر 60 میلی‌لیتر"
+      ],
+      "limitation": "عکس متعلق به یک شربت دکسترومتورفان ۱۲۰ میلی‌لیتری با سازنده نامشخص است؛ بسته اختصاصی اکسیر نیست. فقط برای تشخیص ظاهری خانواده شربت. سن مصرف، دوز، برچسب و جایگزینی تأیید نشده‌اند."
+    },
+    {
+      "productKey": "family:minophen-minoo",
+      "name": "مینوفن مینو — استامینوفن محلول خوراکی 120 mg/5 mL، 60 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
+      "sha256": "d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:tylofen-exir",
+      "sourceName": "تایلوفن اکسیر — استامینوفن سوسپانسیون خوراکی 120 mg/5 mL، 120 میلی‌لیتر",
+      "ownerVisualApproved": true,
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false,
+      "otherBrandNames": [
+        "مینوفن مینو — محلول خوراکی 120 mg/5 mL"
+      ],
+      "limitation": "مرجع دیداری، بسته تایلوفن سوسپانسیون است؛ مینوفن محلول خوراکی برند و شکل فرآورده متفاوتی دارد. عکس برای شناسایی دقیق شکل، فرمولاسیون، دستور مصرف یا دوز مینوفن معتبر نیست."
     }
   ]
 }
