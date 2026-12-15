@@ -47,7 +47,11 @@ type FollowupRecord = {
   actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
   noteText: string; createdAt: string;
 };
-type Workspace = { children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
+type NoticeEmailPreference = { verified: boolean; enabled: boolean };
+type NoticeEmailState = { caseId: string; kind: 'card'|'replacement'|'recall'|'message'; state: 'pending'|'cancelled'|'sending'|'accepted'|'uncertain'; createdAt: string };
+const noticeKinds: Record<NoticeEmailState['kind'],string> = {card:'کارت مراقبت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز'};
+const noticeStates: Record<NoticeEmailState['state'],string> = {pending:'در صف',cancelled:'لغو شد',sending:'در حال ارسال',accepted:'پذیرفته‌شده توسط سرویس ایمیل',uncertain:'نتیجه ارسال نامشخص'};
+type Workspace = { noticeEmailPreference?: NoticeEmailPreference; noticeEmailStates?: NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت پرونده کودک، کلید عبور و ارتباط مستقیم با داروخانه',
@@ -586,6 +590,23 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
         {surface === 'profile' && family && !data && <p role="status" className="mano-sheet-section text-sm leading-6">فهرست پرونده‌ها هنوز از سرور تأیید نشده است. برای جلوگیری از ثبت تکراری، ابتدا اتصال را بررسی و پرونده‌ها را به‌روزرسانی کنید.</p>}
         {surface === 'profile' && family && data && <>
+          {data.noticeEmailPreference && <section className={section} aria-label="اطلاع‌رسانی ایمیلی خانواده">
+            <h3 className="font-bold">اطلاع‌رسانی ایمیلی</h3>
+            <p className="text-sm leading-6">با رضایت شما، آماده‌شدن کارت، پیام داروساز یا هشدار ابطال از طریق ایمیل اطلاع داده می‌شود. نام کودک، دارو، دوز و متن دستور در ایمیل ارسال نمی‌شود. جزئیات را پس از ورود به حساب مشاهده کنید.</p>
+            <p role="status">{data.noticeEmailPreference.enabled?'رضایت برای اطلاع‌رسانی ثبت شده است. این وضعیت تضمین ارسال یا دریافت ایمیل نیست.':'اطلاع‌رسانی ایمیلی غیرفعال است.'}</p>
+            {!data.noticeEmailPreference.verified && <p className="text-sm">برای فعال‌سازی، ابتدا با کد ایمیلی وارد حساب خانواده شوید.</p>}
+            <button type="button" className={button} disabled={!data.noticeEmailPreference.enabled&&!data.noticeEmailPreference.verified}
+              onClick={()=>void run(async()=>{
+                const enabled=!data.noticeEmailPreference?.enabled;
+                const context=user.context;
+                if(current.current!==context)throw Error('Session changed');
+                await api('notice-email-preference',{enabled},context);
+                if(!active.current||current.current!==context)return;
+                setNotice(enabled?'رضایت اطلاع‌رسانی ایمیلی ثبت شد.':'رضایت لغو شد؛ ایمیل‌های در صف لغو می‌شوند.');
+                await refresh();
+              })}>{data.noticeEmailPreference.enabled?'لغو رضایت دریافت ایمیل':'رضایت و فعال‌سازی اطلاع‌رسانی ایمیلی'}</button>
+            <p className="text-xs">برای وضعیت فوری منتظر ایمیل نمانید؛ ایمیل‌های قبلاً ارسال‌شده قابل بازپس‌گیری نیستند.</p>
+          </section>}
           <details className="mano-disclosure px-4 py-3.5 text-xs leading-6 sm:px-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p className="mt-2">در این پایلوت برای تمام فیلدها، از جمله تاریخ تولد، وزن و حساسیت، فقط اطلاعات کاملاً ساختگی وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
           <section aria-label="فرزندان حساب خانواده" className={section}>
             <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">سن نمایش‌داده‌شده مربوط به زمان ایجاد پرونده است، نه سن فعلی. برای هر ارزیابی، سن و وزن فعلی باید جداگانه تأیید شود.</p>
@@ -624,6 +645,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           </div>
           {data.cases.map(c => <article className={section} key={c.id} id={'consultation-' + c.id}>
             <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p><p>{c.question}</p>
+            {!family && !c.withdrawn && data.noticeEmailStates && <details className="rounded-xl border p-3">
+              <summary className="cursor-pointer font-bold text-sm">وضعیت اطلاع‌رسانی ایمیلی</summary>
+              {data.noticeEmailStates.filter(n=>n.caseId===c.id).length===0?<p className="text-xs mt-2">برای این پرونده اعلان ایمیلی ثبت نشده است.</p>:<ul className="space-y-2 mt-2">{data.noticeEmailStates.filter(n=>n.caseId===c.id).map((n,index)=><li className="text-xs" key={n.kind+':'+n.createdAt+':'+index}>{noticeKinds[n.kind]} — {noticeStates[n.state]} · <time dateTime={n.createdAt}>{dateFormat.format(new Date(n.createdAt))}</time></li>)}</ul>}
+              <p className="text-xs mt-2">پذیرش توسط سرویس ایمیل، به معنی دریافت یا خواندن توسط خانواده نیست. در هشدارهای مهم تماس مستقیم لازم است.</p>
+            </details>}
             {c.isReplacement && <p className="font-bold">درخواست کارت اصلاحی · بررسی مستقل داروساز</p>}
             {c.recall ? <div role="alert" className="rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-3 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
               <p className="font-bold">این کارت باطل شده است؛ دستور قبلی معتبر نیست.</p>
