@@ -85,7 +85,6 @@ TARGET_UNITS: dict[str, tuple[str, str]] = {
     "family:catosin-plus-sina-mdi-25-125": ("کاتوسین پلاس — اسپری استنشاقی ۲۵/۱۲۵", "medicine"),
     # Batch 5: Oral Medicines (10)
     "family:cephalexin-dana-125": ("سفالکسین ۱۲۵ — پودر سوسپانسیون خوراکی", "medicine"),
-    "family:cephalexin-dana-250": ("سفالکسین ۲۵۰ — پودر سوسپانسیون خوراکی", "medicine"),
     "family:zimexir-exir": ("زیمکسیر اکسیر — سوسپانسیون خوراکی آزیترومایسین", "medicine"),
     "family:ondansetron-exir": ("اندانسترون اکسیر — محلول خوراکی", "medicine"),
     "family:domperidone-sinapishgam-120": ("دومپریدون سینا پیشگام — سوسپانسیون خوراکی", "medicine"),
