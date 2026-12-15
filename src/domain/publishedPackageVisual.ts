@@ -48,7 +48,9 @@ export function createPublishedPackageVisualLookup(registry: unknown) {
 export function publishedPackageVisualCaption(visual: PublishedPackageVisual): string {
   return visual.visualKind === 'reference_reconstruction' && visual.labelTextVerified === false
     ? 'بازسازی تصویری بسته · متن برچسب معتبر نیست'
-    : captions[visual.visualKind];
+    : visual.productKey === 'base:irox-sweet-sleep-shampoo' && visual.labelTextVerified === false
+      ? 'عکس بسته‌بندی · وزن و متن برچسب تأیید نشده'
+      : captions[visual.visualKind];
 }
 
 
