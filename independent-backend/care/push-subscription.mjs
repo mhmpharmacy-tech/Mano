@@ -71,3 +71,9 @@ export function validPushPublicKey(value){
     return true;
   }catch{return false;}
 }
+
+export function pushRuntimeOptions(env=process.env){
+  if(env.MANO_CARE_PUSH_REGISTRATION_ENABLED!=='true')return {};
+  if(!/^[a-f0-9]{64}$/.test(env.MANO_CARE_PUSH_ENCRYPTION_KEY??'')||!validPushPublicKey(env.MANO_CARE_PUSH_PUBLIC_KEY))throw Error('Push registration configuration invalid');
+  return {pushRegistrationEnabled:true,pushKey:Buffer.from(env.MANO_CARE_PUSH_ENCRYPTION_KEY,'hex'),pushPublicKey:env.MANO_CARE_PUSH_PUBLIC_KEY};
+}
