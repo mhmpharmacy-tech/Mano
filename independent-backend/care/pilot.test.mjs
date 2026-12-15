@@ -389,12 +389,23 @@ try{
   for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested']) {
     assert.equal(await issueForm.locator('[name='+name+']').isChecked(),false, name+' must be cleared after editing');
   }
+  const expectedInstructions='مقدار هر نوبت: ۲٫۵ میلی‌لیتر (معادل ۶ میلی‌گرم)\nنمونه instructions';
+  assert.equal(await issueForm.getByTestId('private-care-instructions-preview').textContent(),expectedInstructions);
   await attest(issueForm);
   await issueForm.getByRole('button',{name:'صدور کارت مراقبت'}).click();
   await desk.locator('[name=text]').waitFor();
+  // Capture the exact label DOM without invoking a system print dialog.
+  await s.evaluate(()=>{
+    window.open=()=>({document:document.implementation.createHTMLDocument('label'),opener:null,
+      focus(){},addEventListener(){},print(){window.__testLabelRows=Array.from(this.document.querySelectorAll('p'),row=>row.textContent);}});
+  });
+  await desk.getByRole('button',{name:'چاپ برچسب دارو',exact:true}).click();
+  const labelRows=await s.evaluate(()=>window.__testLabelRows);
+  assert.equal(labelRows[0],'کودک نمونه');
+  assert.deepEqual(labelRows.slice(2),['نمونه medicine','نمونه strength',expectedInstructions]);
   await f.goto(site.origin+'/?autostart=1#/');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
-  await cards.getByText('نمونه instructions',{exact:true}).waitFor();
+  await cards.getByText('مقدار هر نوبت: ۲٫۵ میلی‌لیتر (معادل ۶ میلی‌گرم) نمونه instructions',{exact:true}).waitFor();
   assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
   const history = cards.getByTestId('private-care-labs-followups');
   await history.getByTestId('private-lab-toggle-btn').click();
@@ -530,7 +541,7 @@ try{
   await desk.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
   await refresh(cards);
   await cards.getByText('بازبینی ایمنی آزمایشی',{exact:true}).waitFor();
-  await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
+  await cards.getByText(expectedInstructions,{exact:true}).waitFor({state:'hidden'});
   await desk.getByRole('button',{name:'صدور کارت مراقبت'}).waitFor({state:'hidden'});
   const stored=await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls');
   assert.deepEqual(stored.rows[0],{cards:1,recalls:1});
@@ -582,7 +593,7 @@ try{
   await correction.getByRole('button',{name:'صدور کارت مراقبت'}).click();
   await correction.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor();
   await refresh(cards);await cards.getByText('اصلاح آزمایشی instructions',{exact:true}).waitFor();
-  await cards.getByText('نمونه instructions',{exact:true}).waitFor({state:'hidden'});
+  await cards.getByText(expectedInstructions,{exact:true}).waitFor({state:'hidden'});
   await oldCard.getByText('این کارت باطل شده است؛ دستور قبلی معتبر نیست.').waitFor();
   const counts=(await admin.query('SELECT (SELECT count(*)::int FROM mano_care.cards) AS cards,(SELECT count(*)::int FROM mano_care.card_recalls) AS recalls')).rows[0];
   assert.deepEqual(counts,{cards:2,recalls:1});
