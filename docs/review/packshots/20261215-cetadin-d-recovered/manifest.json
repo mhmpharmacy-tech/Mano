@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "mode": "public_source_reference_only",
+  "recoveryRunId": 49560463668,
+  "entries": [
+    {
+      "productKey": "family:stadin-d-raha-200",
+      "file": "cetadin-d.jpg",
+      "sha256": "0e1adb64fa1bba858b46ef3ef6922921d709233ecf5e24551ad03cbb981ca988",
+      "gitBlob": "7c258ff29c73acb0114a1e2c6bc4e4161633849c",
+      "width": 250,
+      "height": 400,
+      "sourcePage": "https://witalife.com/product/شربت-ستادین-دی/",
+      "sourceImageUrl": "https://witalife.com/wp-content/uploads/2023/11/cetadin-d-021.jpg",
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "runtimeImported": false,
+      "ownerVisualApproved": false,
+      "productionDisplayAllowed": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference"
+    }
+  ]
+}
