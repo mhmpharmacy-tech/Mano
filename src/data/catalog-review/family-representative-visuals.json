@@ -666,6 +666,129 @@
         "سروفلو کوشان فارمد ۲۵/۱۲۵"
       ],
       "limitation": "تصویر مرجع ۳۲۰ پیکسل از بسته ارسالی سینادارو با زمینه روشن؛ عکس دقیق برند دیگر نیست و برای خواندن متن ریز برچسب یا تعیین دوز استفاده نشود."
+    },
+    {
+      "productKey": "family:zimexir-exir",
+      "name": "آزیترومایسین خوراکی — نماینده آزیروسین تهران‌شیمی",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/54af25092f445e0fed14dcb70807a94cfe2139d4db5dcb920a03a75d8a126211.webp",
+      "sha256": "54af25092f445e0fed14dcb70807a94cfe2139d4db5dcb920a03a75d8a126211",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:zimexir-exir",
+      "sourceName": "آزیروسین ۲۰۰ mg/5 mL، ۳۰ میلی‌لیتر — تهران‌شیمی",
+      "sourceArchive": "docs/review/packshots/20261215-owner-six-approved/azirocin.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده از بسته ارسالی تأییدشده، ۳۴۰ پیکسل در قاب سفید؛ عکس دقیق سایر برندها نیست و برای تعیین غلظت، دوز یا خواندن متن ریز برچسب استفاده نشود.",
+      "representedProductKeys": [
+        "family:azithromycin-toliddaru",
+        "family:azithromycin-farabi"
+      ],
+      "otherBrandNames": [
+        "زیمکسیر اکسیر",
+        "آزیترومایسین تولیددارو",
+        "آزیترومایسین فارابی"
+      ]
+    },
+    {
+      "productKey": "family:acetagrophen-drops-100",
+      "name": "استاگروفن — استامینوفن قطره خوراکی 100 mg/mL، 15 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/6594ea042f7c69c9b034a884587d03d572e2254fecf581c7914e4d87fcf5dc9c.webp",
+      "sha256": "6594ea042f7c69c9b034a884587d03d572e2254fecf581c7914e4d87fcf5dc9c",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:acetagrophen-drops-100",
+      "sourceName": "استاگروفن زاگرس دارو — قطره ۱۰۰ mg/mL، ۱۵ میلی‌لیتر",
+      "sourceArchive": "docs/review/packshots/20261215-owner-six-approved/acetagrophen.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده از بسته ارسالی تأییدشده، ۳۴۰ پیکسل در قاب سفید؛ عکس دقیق سایر برندها نیست و برای تعیین غلظت، دوز یا خواندن متن ریز برچسب استفاده نشود."
+    },
+    {
+      "productKey": "family:zoviramin-amin-120",
+      "name": "زوویرامین — آسیکلوویر پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 120 میلی‌لیتر؛ یک ساشه",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/a5f86c1a599ea514644d89ee3172f9aea0a9f1237394fe28a5aeb7952674fc9a.webp",
+      "sha256": "a5f86c1a599ea514644d89ee3172f9aea0a9f1237394fe28a5aeb7952674fc9a",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:zoviramin-amin-120",
+      "sourceName": "زوویرامین امین — آسیکلوویر ۲۰۰ mg/5 mL، ۱۲۰ میلی‌لیتر",
+      "sourceArchive": "docs/review/packshots/20261215-owner-six-approved/zoviramin.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده از بسته ارسالی تأییدشده، ۳۴۰ پیکسل در قاب سفید؛ عکس دقیق سایر برندها نیست و برای تعیین غلظت، دوز یا خواندن متن ریز برچسب استفاده نشود."
+    },
+    {
+      "productKey": "family:domperidone-sinapishgam-120",
+      "name": "دومپریدون سینا پیشگام — دومپریدون سوسپانسیون خوراکی 1 mg/mL، 120 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/877c54462e3645122ca62736067bc922c8efa19a158be5fd510f71a6618d0328.webp",
+      "sha256": "877c54462e3645122ca62736067bc922c8efa19a158be5fd510f71a6618d0328",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:domperidone-sinapishgam-120",
+      "sourceName": "دومپریدون سینا پیشگام — ۱ mg/mL، ۱۲۰ میلی‌لیتر",
+      "sourceArchive": "docs/review/packshots/20261215-owner-six-approved/domperidone.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده از بسته ارسالی تأییدشده، ۳۴۰ پیکسل در قاب سفید؛ عکس دقیق سایر برندها نیست و برای تعیین غلظت، دوز یا خواندن متن ریز برچسب استفاده نشود. زمینه روشن اصلی عکس حفظ شده است.",
+      "representedProductKeys": [
+        "family:domperidone-nona-100",
+        "family:domperidone-ofogh-200"
+      ],
+      "otherBrandNames": [
+        "دومپریدون نونا ۱۰۰ میلی‌لیتر",
+        "دومپریدون افق دارو ۲۰۰ میلی‌لیتر"
+      ]
+    },
+    {
+      "productKey": "family:cefixime-tehranchemie",
+      "name": "سفیکسیم خوراکی ۱۰۰ — تصویر نماینده",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/59a234c91a21bdcb16537d9098c05c5fa6a4156ab34e68aabe9c6f5bff8c47dc.webp",
+      "sha256": "59a234c91a21bdcb16537d9098c05c5fa6a4156ab34e68aabe9c6f5bff8c47dc",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:cefixime-tehranchemie",
+      "sourceName": "سفیکسیم ۱۰۰ mg/5 mL — بسته ارسالی کاربر",
+      "sourceArchive": "docs/review/packshots/20261215-owner-six-approved/cefixime.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده از بسته ارسالی تأییدشده، ۳۴۰ پیکسل در قاب سفید؛ عکس دقیق سایر برندها نیست و برای تعیین غلظت، دوز یا خواندن متن ریز برچسب استفاده نشود."
+    },
+    {
+      "productKey": "family:mebendazole-nikan-100",
+      "name": "مبندازول ۱۰۰ جویدنی — نماینده طب مفید نیکان",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/8c8e51af79d6e84df59b987bb85779f2bd5be69e2edc8f44a9e7fdeff28a4506.webp",
+      "sha256": "8c8e51af79d6e84df59b987bb85779f2bd5be69e2edc8f44a9e7fdeff28a4506",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:mebendazole-nikan-100",
+      "sourceName": "مبندازول ۱۰۰ طب مفید نیکان — ۱۲۰ قرص جویدنی",
+      "sourceArchive": "docs/review/packshots/20261215-owner-six-approved/mebendazole.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "limitation": "تصویر نماینده از بسته ارسالی تأییدشده، ۳۴۰ پیکسل در قاب سفید؛ عکس دقیق سایر برندها نیست و برای تعیین غلظت، دوز یا خواندن متن ریز برچسب استفاده نشود.",
+      "representedProductKeys": [
+        "family:mebendazole-mehr-100",
+        "family:mebendazole-rouz-100",
+        "family:mebendazole-modava-100"
+      ],
+      "otherBrandNames": [
+        "مبندازول مهردارو",
+        "مبندازول روزدارو",
+        "مبندازول مداوا"
+      ]
     }
   ]
 }

@@ -49,6 +49,13 @@ def published_visual_aliases(published, canonical_keys):
     return aliases
 
 FAMILY_GALLERY_ALIAS_PINS = {
+    "family:azithromycin-toliddaru": "family:zimexir-exir",
+    "family:azithromycin-farabi": "family:zimexir-exir",
+    "family:domperidone-nona-100": "family:domperidone-sinapishgam-120",
+    "family:domperidone-ofogh-200": "family:domperidone-sinapishgam-120",
+    "family:mebendazole-mehr-100": "family:mebendazole-nikan-100",
+    "family:mebendazole-rouz-100": "family:mebendazole-nikan-100",
+    "family:mebendazole-modava-100": "family:mebendazole-nikan-100",
     "family:seroflo-koushan-mdi-25-125": "family:catosin-plus-sina-mdi-25-125",
     "family:ondansetron-asa": "family:ondansetron-exir",
     "family:ondansetron-daroupakhsh": "family:ondansetron-exir",

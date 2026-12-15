@@ -31,7 +31,6 @@ jobs:
               ("family:truvital-ar", ["https://www.daroosazi.com/drug-brands/truevital-ar-milk-powder/"]),
               ("family:aptamil-fms", ["https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/"]),
               # Batch 2: Drops & Suppositories (6)
-              ("family:acetagrophen-drops-100", ["https://pillix.ir/medicine/med-ecmh"]),
               ("family:simethicone-amin", ["https://pillix.ir/medicine/med-tlmr", "https://pillix.ir/medicine/med-fve8", "https://pillix.ir/medicine/med-b8c6"]),
               ("family:clobiotic-sina-5", ["https://pillix.ir/medicine/med-31kb", "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%86%D8%B4%D9%85%DB%8C-%DA%A9%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-chlobiotic-0-5-oph-drop/", "https://pillix.ir/medicine/med-b54k"]),
               ("family:acetaminophen-pharmachemi-rectal-125", ["https://pillix.ir/medicine/med-qf07"]),
@@ -52,12 +51,8 @@ jobs:
               ("family:combiprasal-pars-neb-2p5", ["https://pillix.ir/medicine/med-xuit"]),
               # Batch 5: Oral Medicines (10)
               ("family:cephalexin-dana-125", ["https://pillix.ir/medicine/med-r99p", "https://pillix.ir/medicine/med-jlpu", "https://pillix.ir/medicine/med-ugvl"]),
-              ("family:zimexir-exir", ["https://daroosanj.com/drug/azithromycin/zimexir-powder", "https://daroomaroo.com/product/zimexir-200mg-5ml-30ml-susp/", "https://pillix.ir/medicine/med-bvdj", "https://pillix.ir/medicine/med-wjia"]),
               ("family:ondansetron-exir", ["https://pillix.ir/medicine/med-1qy5", "https://pillix.ir/medicine/med-0mij", "https://pillix.ir/medicine/med-ur14"]),
-              ("family:domperidone-sinapishgam-120", ["https://daroomaroo.com/product/%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%AF%D9%88%D9%85%D9%BE%D8%B1%DB%8C%D8%AF%D9%88%D9%86-%D8%B3%DB%8C%D9%86%D8%A7-%D9%BE%DB%8C%D8%B4/", "https://pillix.ir/medicine/med-rax7", "https://pillix.ir/medicine/med-zcvn", "https://pillix.ir/medicine/med-j89d"]),
-              ("family:mebendazole-mehr-100", ["https://pillix.ir/medicine/med-s1qd", "https://pillix.ir/medicine/med-h2si", "https://pillix.ir/medicine/med-18nx"]),
               ("family:albendazole-cipla-400", ["https://pillix.ir/medicine/med-vc0m", "https://pillix.ir/medicine/med-giof", "https://pillix.ir/medicine/med-r30p"]),
-              ("family:zoviramin-amin-120", ["https://pillix.ir/medicine/med-g8ss"]),
               ("family:oseltamivir-mahhakim-60", ["https://pillix.ir/medicine/med-yo77"]),
               ("family:stadin-d-raha-200", ["https://pillix.ir/medicine/med-sf57"]),
           ]
