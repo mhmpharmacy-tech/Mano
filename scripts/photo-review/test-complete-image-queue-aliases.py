@@ -28,12 +28,13 @@ class VisualAliasesTest(unittest.TestCase):
         records[target]["reportedIdentity"]["form"]="nebulizer"
         self.assertEqual(queue.family_gallery_aliases(ref,records,{}),{})
 
-    def test_four_exact_pins(self):
+    def test_five_exact_pins(self):
         entries = self.fixtures()
         keys = set(queue.PUBLISHED_VISUAL_ALIAS_PINS)
         self.assertEqual(queue.published_visual_aliases(entries, keys),
                          {key: pin[0] for key, pin in queue.PUBLISHED_VISUAL_ALIAS_PINS.items()})
-        self.assertEqual(len(entries), 4)
+        self.assertEqual(len(entries), 5)
+        self.assertEqual(keys, {"base:nan-al110", "base:pharmanutra-sideral-gocce", "family:vivakids-multivitamin-drops-30", "family:dayonix-irofix-syrup-150", "base:kharazmi-calcicare"})
 
     def test_fail_closed(self):
         key = "family:dayonix-irofix-syrup-150"
