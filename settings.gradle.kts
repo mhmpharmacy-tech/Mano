@@ -1,13 +1,6 @@
 pluginManagement {
-    // Resolve the pinned Compose implementation directly when its marker artifact
-    // is unavailable. No compiler version change or additional repository.
-    resolutionStrategy {
-        eachPlugin {
-            if (requested.id.id == "org.jetbrains.kotlin.plugin.compose") {
-                useModule("org.jetbrains.kotlin:compose-compiler-gradle-plugin:${requireNotNull(requested.version)}")
-            }
-        }
-    }
+    // Use the canonical Gradle plugin marker for the pinned Kotlin version.
+    // The previous direct useModule override repeatedly failed before compilation.
     repositories {
         google {
             content {
@@ -16,22 +9,19 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
-        // Try the existing exact-version Compose mirrors before Maven Central.
-        // Do not change Kotlin versions or expose other dependency coordinates to this mirror.
-        maven {
-            name = "PinnedComposeCentralMirror"
-            url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
-            content {
-                includeVersion("org.jetbrains.kotlin", "compose-compiler-gradle-plugin", "2.2.10")
-            }
-        }
-        // Alternative Google-hosted Central endpoint already used below for
-        // Robolectric. Restrict this fallback to the identical pinned module.
-        maven {
-            name = "PinnedComposeStorageCentralMirror"
-            url = uri("https://storage-download.googleapis.com/maven-central/maven2/")
-            content {
-                includeVersion("org.jetbrains.kotlin", "compose-compiler-gradle-plugin", "2.2.10")
+        // Exact-version fallback for the marker AND implementation; no other
+        // coordinates are allowed through these existing HTTPS mirrors.
+        listOf(
+            "https://maven-central.storage-download.googleapis.com/maven2/",
+            "https://storage-download.googleapis.com/maven-central/maven2/"
+        ).forEachIndexed { index, endpoint ->
+            maven {
+                name = "PinnedComposeMarkerMirror" + index
+                url = uri(endpoint)
+                content {
+                    includeVersion("org.jetbrains.kotlin.plugin.compose", "org.jetbrains.kotlin.plugin.compose.gradle.plugin", "2.2.10")
+                    includeVersion("org.jetbrains.kotlin", "compose-compiler-gradle-plugin", "2.2.10")
+                }
             }
         }
         mavenCentral()
