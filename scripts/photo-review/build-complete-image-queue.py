@@ -21,6 +21,33 @@ def group_key(p):
         return ("medicine",*fields)
     return ("individual",p["key"])
 
+# These are the four explicit visual-only aliases in publishedPackageVisual.ts.
+# Pin target, hash, type, and (for legacy variants) path/date. Never infer an alias
+# from shared ingredients, similar names, or a grouped medicine.
+PUBLISHED_VISUAL_ALIAS_PINS = {
+    "base:pharmanutra-sideral-gocce": ("variant:var_iron_sideral", "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324", "photographic_reference", "/assets/images/products/sideral-gocce.webp", "2026-12-13"),
+    "family:vivakids-multivitamin-drops-30": ("variant:var_multi_vivakids_drops", "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070", "photographic_reference", "/assets/images/products/vivakids-multivitamin-drops-30.webp", "2026-12-13"),
+    "family:dayonix-irofix-syrup-150": ("variant:var_iron_irofix_syrup", "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19", "photographic_reference", "/assets/images/products/irofix-syrup-150.webp", "2026-12-13"),
+    "base:kharazmi-calcicare": ("family:kharazmi-calcicare-200", "60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d", "package_reference", "/assets/images/published-products/60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d.png", None),
+}
+
+def published_visual_aliases(published, canonical_keys):
+    aliases = {}
+    for key, (target, digest, kind, path, date) in PUBLISHED_VISUAL_ALIAS_PINS.items():
+        if key not in canonical_keys or key in published:
+            continue
+        entry = published.get(target)
+        if not entry or entry.get("sha256") != digest or entry.get("visualKind") != kind or entry.get("path") != path:
+            continue
+        if entry.get("clinicalApprovalGranted") is not False or not isinstance(entry.get("name"), str) or not entry["name"].strip():
+            continue
+        if date is not None and (entry.get("publicationAuthorizedOn") != date or entry.get("labelTextVerified", False) is not False):
+            continue
+        if not isinstance(entry.get("publicationAuthorizedOn"), str) or len(entry["publicationAuthorizedOn"]) != 10:
+            continue
+        aliases[key] = target
+    return aliases
+
 def build(root=ROOT):
     data=root/"src/data"
     review=data/"catalog-review"
@@ -60,6 +87,7 @@ def build(root=ROOT):
             variants+=1
         else:
             require(key in by_key,"unknown published catalog product")
+    aliases=published_visual_aliases(published, set(keys))
     approved=set()
     exact=set()
     candidate=set()
@@ -183,17 +211,23 @@ def build(root=ROOT):
     for row in rows:
         row["publishedVisualKeys"]=[m["key"] for m in row["members"] if m["key"] in published]
         row["activePublishedVisualKeys"]=[k for k in row["activeReviewKeys"] if k in published]
-        row["activeNeedsSourceAfterPublishedVisuals"]=(row["activeStatus"]=="needs_source" and not row["activePublishedVisualKeys"])
+        row["publishedVisualAliases"]={m["key"]:aliases[m["key"]] for m in row["members"] if m["key"] in aliases}
+        row["activePublishedVisualAliases"]={k:aliases[k] for k in row["activeReviewKeys"] if k in aliases}
+        row["activeNeedsSourceAfterPublishedVisuals"]=(row["activeStatus"]=="needs_source" and not (row["activePublishedVisualKeys"] or row["activePublishedVisualAliases"]))
     publication_coverage=dict(registryAssets=len(published),variantAssets=variants,
         canonicalProducts=len(published)-variants,
         coveredUnits=sum(bool(r["publishedVisualKeys"]) for r in rows),
         activeCoveredUnits=sum(bool(r["activePublishedVisualKeys"]) for r in active_rows),
+        aliasCoveredProducts=len(aliases),
+        effectiveCanonicalProducts=len(published)-variants+len(aliases),
+        effectiveCoveredUnits=sum(bool(r["publishedVisualKeys"] or r["publishedVisualAliases"]) for r in rows),
+        effectiveActiveCoveredUnits=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"]) for r in active_rows),
         activeNeedsSourceUnits=sum(r["activeNeedsSourceAfterPublishedVisuals"] for r in active_rows))
     active_counts=Counter(r["activeStatus"] for r in active_rows)
     require(sum(active_counts.values())==len(active_rows), "active status count mismatch")
     counts=Counter(r["status"] for r in rows)
     require(sum(len(r["members"]) for r in rows)==len(items),"missing product")
-    return dict(schemaVersion=1,publishedVisualCoverage=publication_coverage,ownerScope=dict(source="src/data/clinical-rules/owner-catalog-scope-v71.json",excludedProducts=len(excluded),excludedUnits=len(rows)-len(active_rows),partialUnits=sum(r["ownerScope"]=="partial" for r in rows),activeProducts=len(items)-len(excluded),activeUnits=len(active_rows),activeCounts=dict(active_counts)),mode="source_acquisition_review_only",coverageScope="Registered and locally verified archive assets plus source links only; not total historical private image library coverage. Legacy needs_source excludes published visuals; use publishedVisualCoverage and activeNeedsSourceAfterPublishedVisuals to avoid reacquisition.",privateReportedProducts=len(private_reports),privateReportedUnits=sum(any(p["key"] in private_reports for p in members) for members in groups.values()),privateReportedUnresolvedUnits=sum(r["status"]=="needs_source" and any(p["privateArchiveReports"] for p in r["members"]) for r in rows),catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
+    return dict(schemaVersion=1,publishedVisualCoverage=publication_coverage,ownerScope=dict(source="src/data/clinical-rules/owner-catalog-scope-v71.json",excludedProducts=len(excluded),excludedUnits=len(rows)-len(active_rows),partialUnits=sum(r["ownerScope"]=="partial" for r in rows),activeProducts=len(items)-len(excluded),activeUnits=len(active_rows),activeCounts=dict(active_counts)),mode="source_acquisition_review_only",coverageScope="Registered and locally verified archive assets plus source links only; not total historical private image library coverage. Legacy needs_source does not account for published visuals; use effective coverage and activeNeedsSourceAfterPublishedVisuals (including pinned visual-only aliases) to avoid reacquisition.",privateReportedProducts=len(private_reports),privateReportedUnits=sum(any(p["key"] in private_reports for p in members) for members in groups.values()),privateReportedUnresolvedUnits=sum(r["status"]=="needs_source" and any(p["privateArchiveReports"] for p in r["members"]) for r in rows),catalogProducts=len(items),imageUnits=len(rows),directImageLinks=sum(v is not None for v in sources.values()),approvedRegisteredAssets=len(approved),exactReviewRegisteredAssets=len(exact),archivedProducts=len(archives),counts=dict(counts),units=sorted(rows,key=lambda r:(r["status"],r["members"][0]["key"])))
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
