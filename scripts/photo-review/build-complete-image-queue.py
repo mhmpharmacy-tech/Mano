@@ -49,6 +49,8 @@ def published_visual_aliases(published, canonical_keys):
     return aliases
 
 FAMILY_GALLERY_ALIAS_PINS = {
+    "family:ondansetron-asa": "family:ondansetron-exir",
+    "family:ondansetron-daroupakhsh": "family:ondansetron-exir",
     "family:pulmicort-cobel-neb-025": "family:pulmicort-cobel-neb-05",
     "family:loratadine-nixada-60": "family:loratadine-tehranchemie-60",
     "family:salbutamol-kharazmi-120": "family:salbutamol-daroupakhsh-120",

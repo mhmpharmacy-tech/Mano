@@ -603,6 +603,31 @@
       "limitation": "تصویر نماینده بسته ۰٫۵ میلی‌گرم/میلی‌لیتر با نوشته عربی است؛ تطابق دقیق بسته ایران تأیید نشده است. قدرت ۰٫۲۵ میلی‌گرم/میلی‌لیتر فقط به‌صورت متن درج می‌شود؛ دو قدرت از نظر مقدار دارو یکسان نیستند.",
       "ownerVisualPublicationAuthorizedOn": "2026-12-15",
       "ownerVisualPublicationScope": "standalone_gallery_only"
+    },
+    {
+      "productKey": "family:ondansetron-exir",
+      "name": "اندانسترون خوراکی — تصویر نماینده دمیترون",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/a3250b9f01af20e6d80bd7ccd90297e6e93d2189ee929373dd0aed83b9096967.webp",
+      "sha256": "a3250b9f01af20e6d80bd7ccd90297e6e93d2189ee929373dd0aed83b9096967",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:ondansetron-exir",
+      "sourceName": "Demitron تهران‌شیمی — محلول خوراکی",
+      "sourceArchive": "docs/review/packshots/20261215-owner-demitron/demitron-320.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_source_resized",
+      "representedProductKeys": [
+        "family:ondansetron-asa",
+        "family:ondansetron-daroupakhsh"
+      ],
+      "otherBrandNames": [
+        "اندانسترون اکسیر",
+        "اندانسترون آسا",
+        "اندانسترون داروپخش"
+      ],
+      "limitation": "تصویر نماینده دمیترون تهران‌شیمی است، نه بسته شرکت‌های دیگر؛ نسخه کوچک‌شده ۳۲۰ پیکسل از تصویر ارسالی تأییدشده. برای تعیین دوز یا خواندن متن برچسب استفاده نشود."
     }
   ]
 }
