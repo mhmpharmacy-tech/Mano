@@ -157,14 +157,14 @@ CREATE TRIGGER notice_binding_invalidate BEFORE UPDATE OF email_lookup,email_cip
  FOR EACH ROW EXECUTE FUNCTION mano_care.invalidate_notice_binding();
 -- Deactivation must not leave an opt-in ready to revive on later reactivation.
 CREATE FUNCTION mano_care.invalidate_inactive_notice_account() RETURNS trigger
-LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 BEGIN
  IF OLD.active AND NOT NEW.active THEN
    DELETE FROM mano_care.notice_email_consent WHERE account_id=OLD.id;
    DELETE FROM mano_care.notice_verified_binding WHERE account_id=OLD.id;
  END IF;
  RETURN NEW;
-END $;
+END $$;
 REVOKE ALL ON FUNCTION mano_care.invalidate_inactive_notice_account() FROM PUBLIC,mano_care_app;
 CREATE TRIGGER notice_account_inactive AFTER UPDATE OF active ON mano_care.accounts
  FOR EACH ROW EXECUTE FUNCTION mano_care.invalidate_inactive_notice_account();
