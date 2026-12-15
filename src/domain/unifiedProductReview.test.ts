@@ -526,8 +526,17 @@ test('identity conflict registry rejects absent, empty, duplicate, malformed and
  const {readIdentityConflictKeys}=await import('./identityConflictGate.ts');
  const registry=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json',import.meta.url),'utf8'));
  const keys=readIdentityConflictKeys(d.items);
- assert.equal(keys?.size,19);
+ assert.equal(keys?.size,20);
  assert.ok(keys?.has('base:sanostol-plus-iron'));
+ // The ordinary PediaBest iron drop has conflicting reported strengths; never treat it as Forte or an approved label.
+ const pediabestKey='family:pediabest-iron';
+ assert.ok(keys?.has(pediabestKey));
+ const pediabest=d.items.find(p=>p.key===pediabestKey);
+ assert.ok(pediabest);
+ assert.equal(pediabest.clinicalApproved,false);
+ assert.equal(pediabest.labelVerified,false);
+ assert.equal(pediabest.photoApproved,false);
+ assert.equal(compare([pediabestKey,'base:intrapharm-fefol-kids']),null);
  for(const key of ['family:similac-total-comfort-1-400','family:similac-total-comfort-2-400','family:similac-neosure-400']){
   assert.ok(keys?.has(key),key);
   const product=d.items.find(p=>p.key===key);
