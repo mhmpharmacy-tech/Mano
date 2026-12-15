@@ -531,6 +531,22 @@
         "فاموکید شایگان — ۵۰ میلی‌لیتر"
       ],
       "limitation": "عکس متعلق به لوسیدامین ۱۲۰ میلی‌لیتر است، نه فاموکید شایگان. تنها مرجع دیداری خانواده سوسپانسیون فاموتیدین است؛ برای انتخاب برند، غلظت یا دوز استفاده نشود."
+    },
+    {
+      "productKey": "family:fluticomax-nasal-200",
+      "name": "فلوتیکومکس — اسپری بینی فلوتیکازون",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3.jpg",
+      "sha256": "0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:fluticomax-nasal-200",
+      "sourceName": "Fluticomex — بسته و بطری اسپری بینی",
+      "sourceArchive": "docs/review/packshots/20261215-fluticomax-recovered/fluticomax.jpg",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "مرجع ظاهری بازار؛ تعداد پاف و متن برچسب جداگانه بررسی شوند. برای تعیین دوز استفاده نشود."
     }
   ]
 }
