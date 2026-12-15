@@ -16,7 +16,21 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check Pillow==12.1.1
-      - run: python docs/review/catalog-photo-discovery/20261215-final-remaining-recovery/recover.py
+      - name: Transfer only inspected Fluticomax source
+        run: |
+          python - <<'PY'
+          import urllib.request,hashlib,base64,pathlib
+          url="https://darunet.com/wp-content/uploads/2024/08/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%A8%DB%8C%D9%86%DB%8C-%D9%81%D9%84%D9%88%D8%AA%DB%8C%DA%A9%D9%88%D9%85%DA%A9%D8%B3.jpg"
+          with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"MANO catalog reference review"}),timeout=25) as res:
+              assert res.geturl().startswith("https://darunet.com/")
+              raw=res.read(3000001)
+          assert len(raw)<=3000000 and hashlib.sha256(raw).hexdigest()=="0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3"
+          out=pathlib.Path("recovered-candidates")
+          out.mkdir(exist_ok=True)
+          (out/"fluticomax.jpg").write_bytes(raw)
+          payload=base64.b64encode(raw).decode()
+          for n in range(0,len(payload),768): print("FLUTICOMAX_BYTES",n//768,payload[n:n+768])
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: mano-final-remaining-public-candidates
