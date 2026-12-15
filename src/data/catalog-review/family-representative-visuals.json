@@ -986,6 +986,45 @@
       "ownerVisualApproved": true,
       "visualApprovalBasis": "owner_approved_source_resized",
       "limitation": "مرجع ظاهری بسته فارسی آپتامیل FMS، نه بازسازی بسته اتریشی؛ ترکیب، فرمولاسیون، شرایط مصرف و اطلاعات برچسب از تصویر تأیید نمی‌شوند."
+    },
+    {
+      "productKey": "family:mometasone-irandarou-cream-15",
+      "name": "مومتازون فوروآت — کرم موضعی ۰٫۱٪",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/16e7a5a0984bd43a23cdb2bbfe5a9394ac9e245c6318d66ff55e962109c91a55.webp",
+      "sha256": "16e7a5a0984bd43a23cdb2bbfe5a9394ac9e245c6318d66ff55e962109c91a55",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:mometasone-irandarou-cream-15",
+      "sourceName": "راویزون رها — کرم موضعی مومتازون فوروآت ۰٫۱٪",
+      "sourceArchive": "docs/review/packshots/20261215-final-consolidation/mometasone-cream.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "تصویر مرجع دارو از برند دیگری در بازار ایران؛ صرفاً برای شناخت ظاهر بسته، نه تأیید نوشته برچسب، غلظت یا دوز."
+    },
+    {
+      "productKey": "family:phenolglycerin-hannan-10",
+      "name": "گلیسیرین فنیکه — قطره گوشی",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b.webp",
+      "sha256": "c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:phenolglycerin-hannan-10",
+      "sourceName": "گلیسیرین فنیکه سپیداج — قطره گوشی ۱۰ میلی‌لیتر",
+      "sourceArchive": "docs/review/packshots/20261215-final-consolidation/phenol-glycerin.webp",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": false,
+      "visualApprovalBasis": "owner_matrix_recovered_reference",
+      "limitation": "تصویر مرجع دارو از برند دیگری در بازار ایران؛ صرفاً برای شناخت ظاهر بسته، نه تأیید نوشته برچسب، غلظت یا دوز.",
+      "representedProductKeys": [
+        "family:phenolglycerin-kimiagar-10"
+      ],
+      "otherBrandNames": [
+        "گلیسیرین فنیکه کیمیاگر طوس",
+        "گلیسیرین فنیکه حنان"
+      ]
     }
   ]
 }

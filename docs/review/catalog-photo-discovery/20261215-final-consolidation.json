@@ -4,7 +4,7 @@
   "mode": "remaining_visual_groups_reconciliation",
   "clinicalApprovalGranted": false,
   "exactRegistry": 319,
-  "representativeRegistry": 54,
+  "representativeRegistry": 56,
   "scope": "Reconciled December 13 acquisition queue with current exact registry, representative aliases, legacy visual aliases and exclusions. No clinical identity changes.",
   "rows": [
     {
@@ -68,11 +68,16 @@
           "name": "گلیسیرین فنیکه حنان — فنل + گلیسرین محلول قطره گوشی 6.4 g / 93.6 g، 10 میلی‌لیتر"
         }
       ],
-      "status": "source_selected_pending_byte_transfer",
+      "status": "representative_visual_registered",
       "candidate": {
         "key": "family:phenolglycerin-hannan-10",
         "url": "https://pharmindo.com/wp-content/uploads/2024/11/glycerin-phenikeh-sepidaj.jpg",
         "name": "گلیسیرین فنیکه سپیداج قطره گوشی"
+      },
+      "visual": {
+        "key": "family:phenolglycerin-hannan-10",
+        "sha256": "c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b",
+        "path": "/assets/images/family-representatives/c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b.webp"
       }
     },
     {
@@ -132,11 +137,16 @@
           "name": "مومتازون ایران دارو — مومتازون فوروآت کرم موضعی 0.1%، 15 گرم"
         }
       ],
-      "status": "source_selected_pending_byte_transfer",
+      "status": "representative_visual_registered",
       "candidate": {
         "key": "family:mometasone-irandarou-cream-15",
         "url": "https://www.rahapharm.com/wp-content/uploads/2024/11/Ravison.png",
         "name": "راویزون رها کرم مومتازون ۰٫۱٪"
+      },
+      "visual": {
+        "key": "family:mometasone-irandarou-cream-15",
+        "sha256": "16e7a5a0984bd43a23cdb2bbfe5a9394ac9e245c6318d66ff55e962109c91a55",
+        "path": "/assets/images/family-representatives/16e7a5a0984bd43a23cdb2bbfe5a9394ac9e245c6318d66ff55e962109c91a55.webp"
       }
     },
     {
@@ -270,6 +280,7 @@
     "Original phenol glycerin is watermarked; generated image misprints strength. Do not promote either as exact label.",
     "Mometasone lotion and triamcinolone cream cannot illustrate cream and ointment respectively.",
     "NAN AL110 Pakistan-market archive not verified as Iranian-market pack.",
-    "Alfamino stays in existing recall-identification section, not ordinary coverage."
+    "Alfamino stays in existing recall-identification section, not ordinary coverage.",
+    "Two sources retrieved and visually inspected; matrix review, not individual owner approval. Generic captions retain clinical identity; alternate source manufacturer recorded privately."
   ]
 }
