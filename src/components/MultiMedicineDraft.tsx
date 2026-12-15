@@ -81,7 +81,7 @@ function DraftEditor({validate,issue}:DraftActions){
       <p className="font-bold">{item.medicine} · {item.strength}</p><p className="whitespace-pre-wrap">{item.instructions}</p><p>پیگیری: {item.followUp}</p>
       <CareCardPackagePhoto photo={item.photo} medicine={item.medicine} strength={item.strength}/>
       {item.reminder&&<p className="text-xs">برنامه پیشنهادی یادآور: <bdi>{item.reminder.startDate}</bdi> تا <bdi>{item.reminder.endDate}</bdi>، {item.reminder.times.join('، ')} به وقت تهران</p>}
-      <button type="button" disabled={busy||issueAttempted} className="mano-btn-outline" onClick={()=>{setItems(previous=>previous.filter((_,i)=>i!==index));invalidate();}}>حذف دارو</button>
+      <button type="button" disabled={busy||issueAttempted} className="mano-btn-outline" onClick={()=>{setItems(previous=>previous.filter((_,i)=>i!==index));if(items.length<=2)setFollowupSchedule(undefined);invalidate();}}>حذف دارو</button>
     </article>)}
     {items.length<8&&<form key={version} onSubmit={add} className="space-y-3" onChange={e=>{
       const target=e.target;
