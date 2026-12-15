@@ -52,6 +52,7 @@ export function createPublishedPackageVisualLookup(registry: unknown) {
 }
 
 export function publishedPackageVisualCaption(visual: PublishedPackageVisual): string {
+  if (visual.productKey === 'family:salbutamol-jaber-mdi-200' && visual.labelTextVerified === false) return 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده';
   if (visual.identityConflictReferenceOnly === true) return 'مرجع ظاهر بسته · فرمول و غلظت تأیید نشده';
   return visual.visualKind === 'reference_reconstruction' && visual.labelTextVerified === false
     ? 'بازسازی تصویری بسته · متن برچسب معتبر نیست'

@@ -216,3 +216,16 @@ test('Three exact market reference photos retain clinical conflicts and visible 
   }
   for (const key of ["base:eurhovital-ferrokids","base:eurhovital-kinder-multivitamin","base:intrapharm-fefol-kids","base:sanostol-plus-iron"]) assert.equal(publishedPackageVisualFor('base', key.slice(5)), undefined);
 });
+
+
+test('owner-selected Salbutrex 200-dose reference is exact-key visual only', () => {
+  const v = publishedPackageVisualFor('family', 'salbutamol-jaber-mdi-200');
+  assert.ok(v);
+  assert.equal(v.sha256, 'e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4');
+  assert.equal(v.visualKind, 'package_reference');
+  assert.equal(v.labelTextVerified, false);
+  assert.equal(v.clinicalApprovalGranted, false);
+  assert.match(publishedPackageVisualCaption(v), /متن برچسب تأیید نشده/);
+  assert.notEqual(publishedPackageVisualFor('family','asmasol-arang-mdi-200')?.sha256, v.sha256);
+  assert.notEqual(publishedPackageVisualFor('family','starix-pars-mdi-200')?.sha256, v.sha256);
+});

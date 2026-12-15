@@ -134,7 +134,7 @@ for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   if (p.sourceManifest === '20261215-owner-approved-two-market-reference-photos.json') {
     assert(conflictKeys.has(p.productKey), 'Keep underlying identity conflict active');
@@ -381,6 +381,48 @@ for (const p of registry.entries) {
     assert.equal(p.sourcePage, e.sourcePage);
     assert.equal(p.name, c.name); assert.equal(p.category, c.group);
     assert(e.limitation && e.corroboration && e.priorEvidence);
+  } else if (p.sourceManifest === '20261215-owner-approved-salbutrex-reference.json') {
+    const m = read('src/data/catalog-review/20261215-owner-approved-salbutrex-reference.json');
+    const archive = read('docs/review/packshots/20261215-owner-selected-ten/manifest.json');
+    assert.equal(m.schemaVersion, 1);
+    assert.equal(m.publicationAuthorizedBy, 'owner');
+    assert.equal(m.publicationAuthorizedOn, '2026-12-15');
+    assert.equal(m.clinicalApprovalGranted, false);
+    assert.equal(m.entries.length, 1);
+    const e = m.entries[0];
+    const c = catalog.items.find(c => c.key === p.productKey);
+    assert.equal(p.productKey, 'family:salbutamol-jaber-mdi-200');
+    assert.equal(p.sha256, 'e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4');
+    assert.equal(e.productKey, p.productKey);
+    assert.equal(e.sha256, p.sha256);
+    assert.equal(e.bytes, bytes.length);
+    assert.equal(e.ownerVisualApproved, true);
+    assert.equal(e.labelTextVerified, false);
+    assert.equal(e.clinicalApprovalGranted, false);
+    assert.equal(p.labelTextVerified, false);
+    assert.equal(p.visualKind, 'package_reference');
+    assert.equal(e.visualKind, p.visualKind);
+    assert.equal(p.path, '/assets/images/published-products/' + e.file);
+    assert.equal(p.sourcePage, e.sourcePage);
+    assert(c && c.sourceStatus !== 'conflict');
+    assert.equal(c.reportedIdentity.strength, '100 µg/dose');
+    assert.equal(c.reportedIdentity.pack, '200 دوز');
+    assert.equal(p.name, c.name);
+    assert.equal(p.category, c.group);
+    assert(e.limitation && e.corroboration.length);
+    assert.equal(archive.entries.length, 10);
+    assert.equal(new Set(archive.entries.map(a=>a.productKey)).size, 10);
+    for (const a of archive.entries) {
+      assert.equal(a.ownerVisualApproved, true);
+      assert.equal(a.clinicalApproved, false);
+      assert.equal(a.labelVerified, false);
+      assert.equal(a.photoApproved, false);
+      assert.equal(a.productionDisplayAllowed, a.productKey === 'family:salbutamol-jaber-mdi-200');
+      const original = readFileSync(resolve(root, 'docs/review/packshots/20261215-owner-selected-ten/' + a.file));
+      assert.equal(original.length, a.bytes);
+      assert.equal(createHash('sha256').update(original).digest('hex'), a.sha256);
+    }
+    assert.equal(archive.entries.find(a=>a.productKey===p.productKey).sha256, p.sha256);
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
@@ -415,6 +457,7 @@ for (const [k,h] of [["base:bebelac-ar","a98642bbf82fb582aedc2761b3238cbfd44e0a5
 assert(registry.entries.some(p => p.productKey === 'base:irox-sweet-sleep-shampoo' && p.sha256 === '472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69' && p.sourceManifest === '20261215-owner-approved-irox-original.json'), 'Missing owner-authorized Irox original');
 for (const [k,h] of marketReferencePins) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='20261215-owner-approved-two-market-reference-photos.json'), 'Missing authorized market reference');
 for (const k of ["base:eurhovital-ferrokids","base:eurhovital-kinder-multivitamin","base:intrapharm-fefol-kids","base:sanostol-plus-iron"]) assert(!registry.entries.some(p=>p.productKey===k), 'Unresolved variant must stay held');
+assert(registry.entries.some(p=>p.productKey==='family:salbutamol-jaber-mdi-200' && p.sha256==='e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4' && p.sourceManifest==='20261215-owner-approved-salbutrex-reference.json'), 'Missing authorized Salbutrex visual');
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
   assert(publishedPaths.has('/assets/images/published-products/' + name), 'Unlisted public image');
