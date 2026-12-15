@@ -250,19 +250,19 @@
     },
     {
       "productKey": "family:thymex-irandarouk",
-      "name": "شربت تیمکس ایران داروک — حجم بسته نیازمند تطبیق",
+      "name": "شربت تیمکس ایران داروک — تصویر نماینده بسته",
       "category": "cough",
-      "path": "/assets/images/family-representatives/be70447454a1416c8740ab768af1857d504974ff0adfa987e9d43994a7a73e65.jpg",
-      "sha256": "be70447454a1416c8740ab768af1857d504974ff0adfa987e9d43994a7a73e65",
+      "path": "/assets/images/family-representatives/7adb895772969b8c7143136f83f90fcc7dfd63c06cd3c7d306c83018e0d63b5c.webp",
+      "sha256": "7adb895772969b8c7143136f83f90fcc7dfd63c06cd3c7d306c83018e0d63b5c",
       "visualKind": "family_representative",
       "sourceProductKey": "family:thymex-irandarouk",
-      "sourceName": "Thymex ایران داروک — مرجع کوچک آرشیوی",
-      "sourceArchive": "docs/review/packshots/20261206-batch11/thymex-standard-carton.jpg",
+      "sourceName": "Thymex ایران داروک — بازسازی تصویری تأییدشده مالک",
+      "sourceArchive": "docs/review/packshots/20261215-owner-thymex-enhanced/thymex-140.webp",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": false,
-      "visualApprovalBasis": "owner_matrix_reviewed_alternate",
-      "limitation": "مرجع جایگزین کم‌وضوح ۱۵۰×۱۵۰، بدون واترمارک قابل مشاهده؛ حجم دقیق و نوشته‌های بسته تأیید نشده‌اند. تأیید جداگانه همین فایل ثبت نشده است."
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_approved_reconstruction",
+      "limitation": "بازسازی تصویری بسته با تأیید مالک؛ نوشته‌ها، حجم و مشخصات بالینی از روی تصویر تأیید نشده‌اند. فقط برای شناخت محصول در گالری مستقل؛ نه تعیین دوز یا جایگزینی."
     },
     {
       "productKey": "family:alltone-folimax-30",
