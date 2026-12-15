@@ -1,0 +1,3 @@
+# V134 — eight owner-approved generated reconstructions
+
+These eight actual WebP files are visually approved by the owner on 2026-12-15 and are preserved for review. They are generated reconstructions, not photographs or verified labels. All eight have outstanding identity, formulation or label discrepancies in the current catalog. In particular, the generated Omega-3 plus Zinc Kids package shows 150 mL against a 200 mL record. Do not treat the pictures as exact identification or evidence of ingredients, strength or dose. No public runtime import, clinical or label approval. The original private references remain separately encrypted in V133. The existing inventory verifies file digests and retains the non-approval flags.
