@@ -34,9 +34,11 @@
       "clinicalApproved": false,
       "labelVerified": false,
       "runtimeImported": false,
-      "ownerVisualApproved": false,
+      "ownerVisualApproved": true,
       "productionDisplayAllowed": false,
-      "visualApprovalBasis": "owner_matrix_recovered_reference"
+      "visualApprovalBasis": "owner_explicit_gallery_publication",
+      "ownerVisualPublicationAuthorizedOn": "2026-12-15",
+      "ownerVisualPublicationScope": "standalone_gallery_only"
     },
     {
       "productKey": "base:nan-al110",
