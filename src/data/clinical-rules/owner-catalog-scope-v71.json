@@ -778,12 +778,15 @@
       "family:cephalexin-kowsar-125",
       "family:cephalexin-kowsar-250"
     ],
-    "status": "owner_visual_approved_pending_image_transfer",
+    "status": "owner_visual_approved_gallery_asset_registered",
     "clinicalApprovalGranted": false,
-    "note": "One image for oral suspension strengths 125 and 250 mg/5 mL. Source brand is Tehran Chemie, not Dana. Both strengths and all actual catalog brands remain separate clinical records. No coverage credit before actual image transfer and validation.",
+    "note": "One representative reconstruction of Tehran Chemie 125 mg/5 mL, not the Dana package. Other strengths and brands are text-only, independent clinical records. Gallery only; no label or clinical approval.",
     "ownerVisualApproved": true,
     "ownerVisualApprovalDate": "2026-12-15",
     "approvedReconstructionSha256": "5f7d0422e44c52ecadee11e313d37f71b817adc323b1a024cb3f6d3f3afe3e8e",
-    "approvedReconstructionType": "reference_based_generated_packshot"
+    "approvedReconstructionType": "reference_based_generated_packshot",
+    "gallerySha256": "ec65c1320d3a88bc20e880275e00fa212a29008ee733400b3f4edff05680d011",
+    "galleryPath": "/assets/images/family-representatives/ec65c1320d3a88bc20e880275e00fa212a29008ee733400b3f4edff05680d011.webp",
+    "sourceArchive": "docs/review/packshots/20261215-owner-cephalexin/cephalexin-125-340.webp"
   }
 }

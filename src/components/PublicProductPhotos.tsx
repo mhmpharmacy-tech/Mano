@@ -76,6 +76,6 @@ function FamilyRepresentativePhoto({photo}: {photo: FamilyRepresentative}) {
     </figcaption>
     {failed ? <p className="text-xs">تصویر در دسترس نیست</p> : <div className="mt-2 rounded-lg bg-white p-2"><img src={photo.path} alt={'نمای بسته مرجع: '+photo.sourceName} loading="lazy" decoding="async" onError={()=>setFailed(true)} className="h-36 w-full object-contain sm:h-44"/></div>}
     <p className="mt-1 text-xs leading-6">بسته مرجع: {photo.sourceName} · متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
-    {'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className="mt-1 text-xs leading-6">{photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
+    {'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className="mt-1 text-xs leading-6">{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
   </figure>;
 }
