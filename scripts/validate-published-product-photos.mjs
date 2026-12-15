@@ -327,7 +327,8 @@ for (const p of registry.entries) {
     assert.equal(m.entries.length, 1);
     const e = m.entries[0];
     const c = catalog.items.find(c => c.key === p.productKey);
-    assert(c && c.sourceStatus !== 'conflict' && c.labelVerified === false && c.clinicalApproved === false);
+    // This exact owner-approved photo identifies hair shampoo only; the 200 g/mL source conflict remains active.
+    assert(c && c.sourceStatus === 'conflict' && c.pack === null && c.reportedIdentity === null && c.labelVerified === false && c.clinicalApproved === false && c.photoApproved === false);
     assert.equal(e.productKey, 'base:irox-sweet-sleep-shampoo');
     assert.equal(e.sha256, '472c0103bd03ce1e72160ffc2eac6938d232e4bd3731fcdc4ed22ed8e6275d69');
     assert.equal(e.sha256, p.sha256);

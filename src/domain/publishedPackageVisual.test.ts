@@ -175,3 +175,19 @@ test('Irox original hair shampoo visual resolves only to the exact product and i
   assert.equal(visual.clinicalApprovalGranted,false);
   assert.equal(publishedPackageVisualFor('family','irox-sweet-sleep-shampoo'),undefined);
 });
+
+
+test('Irox original image does not resolve the underlying source conflict or label approval', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../data/clinical-rules/unified-product-review.json', import.meta.url), 'utf8'));
+  const row = catalog.items.find((p: {key: string}) => p.key === 'base:irox-sweet-sleep-shampoo');
+  assert.ok(row);
+  assert.equal(row.sourceStatus, 'conflict');
+  assert.equal(row.pack, null);
+  assert.equal(row.reportedIdentity, null);
+  assert.equal(row.labelVerified, false);
+  assert.equal(row.clinicalApproved, false);
+  assert.equal(row.photoApproved, false);
+  const visual = publishedPackageVisualFor('base', 'irox-sweet-sleep-shampoo');
+  assert.ok(visual);
+  assert.match(publishedPackageVisualCaption(visual), /وزن و متن برچسب تأیید نشده/);
+});
