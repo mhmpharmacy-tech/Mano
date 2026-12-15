@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "scope": "standalone_gallery_only",
+  "publicationAuthorizedOn": "2026-12-15",
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "family:similac-neosure-400",
+      "name": "شیر خشک سیمیلاک نئوشور ۳۷۰ گرم؛ بازار و بسته نیازمند تطبیق",
+      "category": "special_formula",
+      "path": "/assets/images/family-representatives/94a5f76a3a5eeba79e8fe61b65d3b0ad607273aff00763ed81b287ff201b19d1.png",
+      "sha256": "94a5f76a3a5eeba79e8fe61b65d3b0ad607273aff00763ed81b287ff201b19d1",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:similac-neosure-400",
+      "sourceName": "شیر خشک سیمیلاک نئوشور ۳۷۰ گرم؛ بازار و بسته نیازمند تطبیق",
+      "sourceArchive": "docs/review/packshots/20261215-owner-selected-ten/35-similac-neosure-400.png",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "limitation": "مرجع ظاهری همان نام تجاری و مرحله؛ تصویر و فرمولاسیون دقیق تأیید نشده‌اند."
+    },
+    {
+      "productKey": "family:similac-total-comfort-1-400",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۱، ۳۶۰ گرم",
+      "category": "special_formula",
+      "path": "/assets/images/family-representatives/88803e9448d9546723602731f3a6a3d5162da915d155e1fadc1508d6c47d81a7.png",
+      "sha256": "88803e9448d9546723602731f3a6a3d5162da915d155e1fadc1508d6c47d81a7",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:similac-total-comfort-1-400",
+      "sourceName": "شیر خشک سیمیلاک توتال کامفورت ۱، ۳۶۰ گرم",
+      "sourceArchive": "docs/review/packshots/20261215-owner-selected-ten/36-similac-total-comfort-1-400.png",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "limitation": "مرجع ظاهری همان نام تجاری و مرحله؛ تصویر و فرمولاسیون دقیق تأیید نشده‌اند."
+    },
+    {
+      "productKey": "family:similac-total-comfort-2-400",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۲، ۳۶۰ گرم",
+      "category": "special_formula",
+      "path": "/assets/images/family-representatives/44f7e23e6023c846044863a8d5f8fe70f557c81edc57663fee054d39fdd2286e.png",
+      "sha256": "44f7e23e6023c846044863a8d5f8fe70f557c81edc57663fee054d39fdd2286e",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:similac-total-comfort-2-400",
+      "sourceName": "شیر خشک سیمیلاک توتال کامفورت ۲، ۳۶۰ گرم",
+      "sourceArchive": "docs/review/packshots/20261215-owner-selected-ten/37-similac-total-comfort-2-400.png",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "limitation": "مرجع ظاهری همان نام تجاری و مرحله؛ تصویر و فرمولاسیون دقیق تأیید نشده‌اند."
+    },
+    {
+      "productKey": "family:mahbaflu-30",
+      "name": "مهبافلو — اسلتامیویر (به صورت فسفات) کپسول خوراکی 30 mg، 10 کپسول",
+      "category": "medicine",
+      "path": "/assets/images/published-products/3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93.png",
+      "sha256": "3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:mahbaflu-75",
+      "sourceName": "مهبافلو — اسلتامیویر (به صورت فسفات) کپسول خوراکی 75 mg، 10 کپسول",
+      "sourceArchive": null,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "limitation": "بسته مرجع ۷۵ میلی‌گرم است؛ تصویر بسته ۳۰ میلی‌گرم نیست."
+    },
+    {
+      "productKey": "family:bromhexine-kharazmi-120",
+      "name": "برم هگزین خوارزمی — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 120 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8.webp",
+      "sha256": "071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:bromhexine-kharazmi-60",
+      "sourceName": "برم هگزین خوارزمی — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "sourceArchive": null,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "limitation": "بسته مرجع ۶۰ میلی‌لیتر است؛ تصویر بسته ۱۲۰ میلی‌لیتر نیست."
+    }
+  ]
+}
