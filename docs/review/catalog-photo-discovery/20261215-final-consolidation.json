@@ -18,8 +18,14 @@
           "name": "شیر خشک نان AL 110 نستله (بدون لاکتوز)"
         }
       ],
-      "status": "missing_suitable_public_visual",
-      "candidate": null
+      "status": "existing_visual_alias",
+      "candidate": null,
+      "visual": {
+        "key": "family:nan-expertpro-lf",
+        "sha256": "9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6",
+        "path": "/assets/images/published-products/9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6.png"
+      },
+      "note": "Owner identified NAN AL110 as now LF. Visual-only historical name alias; no change to nutrition/clinical records or formula equivalence claim."
     },
     {
       "group": [

@@ -25,6 +25,7 @@ def group_key(p):
 # Pin target, hash, type, and (for legacy variants) path/date. Never infer an alias
 # from shared ingredients, similar names, or a grouped medicine.
 PUBLISHED_VISUAL_ALIAS_PINS = {
+    "base:nan-al110": ("family:nan-expertpro-lf", "9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6", "reference_reconstruction", "/assets/images/published-products/9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6.png", "2026-12-14"),
     "base:pharmanutra-sideral-gocce": ("variant:var_iron_sideral", "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324", "photographic_reference", "/assets/images/products/sideral-gocce.webp", "2026-12-13"),
     "family:vivakids-multivitamin-drops-30": ("variant:var_multi_vivakids_drops", "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070", "photographic_reference", "/assets/images/products/vivakids-multivitamin-drops-30.webp", "2026-12-13"),
     "family:dayonix-irofix-syrup-150": ("variant:var_iron_irofix_syrup", "b3ef359b7c016d757a543b97723871e80945249ab01ad633f0edd098afaecd19", "photographic_reference", "/assets/images/products/irofix-syrup-150.webp", "2026-12-13"),
