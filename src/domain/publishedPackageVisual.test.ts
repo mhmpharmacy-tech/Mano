@@ -106,7 +106,7 @@ test('Irofix 150 mL Iranian market visual uses only the exact existing authorize
   assert.equal(visual.clinicalApprovalGranted, false);
   assert.equal(lookup('family', 'dayonix-irofix-syrup-150'), undefined);
   assert.equal(publishedPackageVisualFor('base', 'dayonix-irofix-syrup-150'), undefined);
-  assert.equal(publishedPackageVisualFor('family', 'dayonix-irofix-drops-30'), undefined);
+  assert.notEqual(publishedPackageVisualFor('family', 'dayonix-irofix-drops-30')?.sha256, visual.sha256);
   assert.equal(publishedPackageVisualFor('family', 'dayonix-irofix-forte-drops-30'), undefined);
 });
 
@@ -149,4 +149,18 @@ test('NutriBiscuit owner-approved reconstruction is an exact-key recognition vis
   assert.equal(visual.clinicalApprovalGranted,false);
   assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
   assert.equal(publishedPackageVisualFor('base','cerelac-nutribiscuit'),undefined);
+});
+
+test('Regular Irofix owner-approved reconstruction resolves only to its 30 mL drops key and is not verified label evidence', () => {
+  const visual = publishedPackageVisualFor('family','dayonix-irofix-drops-30');
+  assert.ok(visual);
+  assert.equal(visual.sha256,'0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2');
+  assert.equal(visual.path,'/assets/images/published-products/0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2.webp');
+  assert.equal(visual.visualKind,'reference_reconstruction');
+  assert.equal(visual.labelTextVerified,false);
+  assert.equal(visual.clinicalApprovalGranted,false);
+  assert.match(publishedPackageVisualCaption(visual), /متن برچسب معتبر نیست/);
+  assert.equal(publishedPackageVisualFor('base','dayonix-irofix-drops-30'),undefined);
+  assert.notEqual(publishedPackageVisualFor('family','dayonix-irofix-forte-drops-30')?.sha256,visual.sha256);
+  assert.notEqual(publishedPackageVisualFor('family','dayonix-irofix-syrup-150')?.sha256,visual.sha256);
 });
