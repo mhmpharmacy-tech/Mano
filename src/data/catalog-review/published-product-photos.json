@@ -3718,6 +3718,71 @@
       "publicationAuthorizedOn": "2026-12-15",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:sinatears-sina-10",
+      "name": "سینا تیرز — پلی وینیل الکل محلول قطره چشمی 14 mg/mL، 10 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/2486e14743afafb419e64fc020ef1ceab9ffe79eac06f9dfd1050bf531e2c93e.webp",
+      "sha256": "2486e14743afafb419e64fc020ef1ceab9ffe79eac06f9dfd1050bf531e2c93e",
+      "visualKind": "package_reference",
+      "sourcePage": "https://pillix.ir/medicine/med-2n8k",
+      "sourceManifest": "20261215-owner-nine-original-references.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:ciprosonate-sina-otic",
+      "name": "سیپروزونیت — سیپروفلوکساسین + دگزامتازون سوسپانسیون قطره گوشی 0.3% + 0.1%، حجم نامشخص",
+      "category": "medicine",
+      "path": "/assets/images/published-products/2b22f5d05d26661e41a65ac30624497c893c6feeb01f43fe4b6885607547e9a5.webp",
+      "sha256": "2b22f5d05d26661e41a65ac30624497c893c6feeb01f43fe4b6885607547e9a5",
+      "visualKind": "package_reference",
+      "sourcePage": "https://pillix.ir/medicine/med-s139",
+      "sourceManifest": "20261215-owner-nine-original-references.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "base:bebelac-comfort",
+      "name": "شیر خشک ببلاک کامفورت میلوپا (۴۰۰ گرم)",
+      "category": "formula",
+      "path": "/assets/images/published-products/2e6f23eae482f5c25f8bfd773565a68bf79ed06273f4ead5ca0c6f66f3c0c764.webp",
+      "sha256": "2e6f23eae482f5c25f8bfd773565a68bf79ed06273f4ead5ca0c6f66f3c0c764",
+      "visualKind": "package_reference",
+      "sourcePage": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+      "sourceManifest": "20261215-owner-nine-original-references.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:tylofen-exir",
+      "name": "تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
+      "sha256": "d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd",
+      "visualKind": "package_reference",
+      "sourcePage": "https://pillix.ir/medicine/med-b161",
+      "sourceManifest": "20261215-owner-nine-original-references.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:faramox-bd-200",
+      "name": "فاراموکس بی دی — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 200 mg/5 mL، 70 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9.webp",
+      "sha256": "4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9",
+      "visualKind": "package_reference",
+      "sourcePage": "https://pillix.ir/medicine/med-98oj",
+      "sourceManifest": "20261215-owner-nine-original-references.json",
+      "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
