@@ -24,7 +24,7 @@ export function PublicProductPhotos({ category }: { category?: string }) {
   const [page, setPage] = useState(0);
   const searchId = useId();
   const rows = photos.entries.filter(p => (!category || p.category === category) &&
-    (matchesPackageSearch(p.name, query) || matchesPackageSearch(galleryTitle(p), query)));
+    (matchesPackageSearch(p.name, query) || matchesPackageSearch(galleryTitle(p), query) || (p.productKey === 'family:nan-expertpro-lf' && matchesPackageSearch('نان AL110 ال ۱۱۰ نان ال اف NAN LF', query))));
   const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && (matchesPackageSearch(galleryTitle(p), query) || matchesPackageSearch(p.name, query) || matchesPackageSearch(p.sourceName, query) || ('otherBrandNames' in p && Array.isArray(p.otherBrandNames) && p.otherBrandNames.some(brand => matchesPackageSearch(brand, query)))));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
