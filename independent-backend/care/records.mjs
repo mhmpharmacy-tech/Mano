@@ -270,7 +270,14 @@ export async function workspace(client, actor) {
     incoming.next_case_id IS NOT NULL AS "isReplacement",
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
     CASE WHEN k.case_id IS NOT NULL AND r.case_id IS NULL AND c.withdrawn_at IS NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
-      'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at) END AS card,
+      'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at)
+      || CASE WHEN k.review->'multiMedicine'->>'version'='multi-medicine-v1'
+          AND jsonb_typeof(k.review->'multiMedicine'->'items')='array'
+        THEN jsonb_build_object('items',(SELECT jsonb_agg(jsonb_build_object(
+          'medicine',i.value->>'medicine','strength',i.value->>'strength',
+          'instructions',i.value->>'instructions','followUp',i.value->>'followUp') ORDER BY i.ordinality)
+          FROM jsonb_array_elements(k.review->'multiMedicine'->'items') WITH ORDINALITY AS i(value,ordinality)))
+        ELSE '{}'::jsonb END END AS card,
     CASE WHEN r.case_id IS NOT NULL THEN jsonb_build_object('reason',r.reason,'recalledAt',r.recalled_at,'acknowledgedAt',rr.acknowledged_at) END AS recall,
     coalesce((SELECT jsonb_agg(q ORDER BY q.at,q.id) FROM (
       SELECT m.id,m.author_role AS role,m.body AS text,m.created_at AS at FROM mano_care.messages m
