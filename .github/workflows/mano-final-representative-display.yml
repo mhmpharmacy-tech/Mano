@@ -32,7 +32,10 @@ jobs:
           from PIL import Image,ImageChops
           sha='72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b'
           target='768fe9e15776b21cd2d73e5aa1b6321f7e717451b73dd85befd2d60a750e24b2'
-          root=Path(os.environ['ARTIFACT_DIR'])
+          artifact_dir=Path(os.environ['ARTIFACT_DIR'])
+          manifests=list(artifact_dir.rglob('manifest.json'))
+          assert len(manifests)==1, f'Expected one artifact manifest, found {len(manifests)}'
+          root=manifests[0].parent
           manifest=Path('src/data/catalog-review/normalized-display-photos.json')
           data=json.loads(manifest.read_text())
           r=next(x for x in data['entries'] if x['sourceSha256']==sha)
