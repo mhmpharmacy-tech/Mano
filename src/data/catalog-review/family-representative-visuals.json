@@ -299,11 +299,11 @@
       "sourceArchive": "docs/review/packshots/20261206-batch10/feroglobin-plus-front.webp",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": false,
+      "ownerVisualApproved": true,
       "displayScope": "general_reference",
       "ownerGeneralGalleryAuthorized": true,
       "visualApprovalBasis": "owner_general_gallery_reviewed_reference",
-      "limitation": "مرجع عمومی؛ مناسب بودن برای کودک تأیید نشده و مرجع سازنده بریتانیا آن را برای کودکان مناسب نمی‌داند. بدون توصیه دوز یا مصرف؛ تأیید جداگانه همین فایل ثبت نشده است."
+      "limitation": "مرجع عمومی؛ مناسب بودن برای کودک تأیید نشده و مرجع سازنده بریتانیا آن را برای کودکان مناسب نمی‌داند. بدون توصیه دوز یا مصرف."
     },
     {
       "productKey": "family:loratadine-tehranchemie-60",
