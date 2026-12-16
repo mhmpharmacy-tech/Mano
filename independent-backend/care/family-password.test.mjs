@@ -433,6 +433,44 @@ try{
       await mobile.getByRole('heading',{name:'مدیریت مانوکید',exact:true}).waitFor();
       await mobile.getByRole('button',{name:'به‌روزرسانی وضعیت',exact:true}).click();
       await mobile.locator('#metrics .metric').first().waitFor();
+      // Verify the actual owner browser flow, not just the privileged service functions.
+      const pharmacyName='Owner browser onboarding fixture',staffLabel='Owner browser pharmacist fixture';
+      const confirmNext=()=>mobile.once('dialog',dialog=>dialog.accept());
+      await mobile.locator('#pharmacyName').fill(pharmacyName);
+      confirmNext();
+      await mobile.locator('#pharmacyCreate').click();
+      await mobile.locator('#status').getByText('داروخانه ثبت شد.',{exact:true}).waitFor();
+      const {rows:[createdPharmacy]}=await admin.query('SELECT id FROM mano_care.pharmacies WHERE name=$1',[pharmacyName]);
+      assert.ok(createdPharmacy);
+      await mobile.locator('#pharmacyLoad').click();
+      await mobile.locator('#staffPharmacy option').filter({hasText:pharmacyName}).waitFor({state:'attached'});
+      await mobile.locator('#staffPharmacy').selectOption(createdPharmacy.id);
+      await mobile.locator('#staffLabel').fill(staffLabel);
+      confirmNext();
+      await mobile.locator('#staffCreate').click();
+      const staffRow=mobile.locator('#staffList li').filter({hasText:staffLabel});
+      await staffRow.getByText(/در انتظار تأیید/).waitFor();
+      const {rows:[createdStaff]}=await admin.query('SELECT id,active FROM mano_care.accounts WHERE label=$1 AND pharmacy_id=$2',[staffLabel,createdPharmacy.id]);
+      assert.equal(createdStaff.active,false);
+      const approveDialog=async dialog=>{
+        if(dialog.type()==='prompt')await dialog.accept('fixture-browser-reviewed');
+        else if(dialog.type()==='confirm')await dialog.accept();
+        else await dialog.dismiss();
+      };
+      mobile.on('dialog',approveDialog);
+      try{
+        await staffRow.getByRole('button',{name:'تأیید دسترسی',exact:true}).click();
+        await staffRow.getByRole('button',{name:'تعلیق دسترسی',exact:true}).waitFor();
+      }finally{mobile.off('dialog',approveDialog);}
+      assert.equal((await admin.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[createdStaff.id])).rowCount,1);
+      assert.equal((await admin.query('SELECT 1 FROM mano_care.credentials WHERE account_id=$1',[createdStaff.id])).rowCount,0);
+      assert.equal((await admin.query('SELECT 1 FROM mano_care.staff_passwords WHERE account_id=$1',[createdStaff.id])).rowCount,0);
+      confirmNext();
+      await staffRow.getByRole('button',{name:'تعلیق دسترسی',exact:true}).click();
+      await staffRow.getByText(/ — تعلیق/).waitFor();
+      assert.equal((await admin.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[createdStaff.id])).rowCount,0);
+      assert.deepEqual((await admin.query('SELECT kind FROM mano_care.owner_audit WHERE subject_id=$1 ORDER BY id',[createdStaff.id])).rows.map(r=>r.kind),['staff_created','staff_approved','staff_suspended']);
+      console.log('PASS: mobile owner browser registers pharmacy, creates locked staff, explicitly approves and suspends access with an audit trail and no implicit credentials.');
       await mobile.getByRole('button',{name:'نمایش گزارش',exact:true}).click();
       await mobile.locator('#auditList li').first().waitFor();
       assert.equal(await mobile.evaluate(()=>localStorage.length+sessionStorage.length),0);
