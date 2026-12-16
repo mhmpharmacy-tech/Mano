@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { findPublicAtlasProduct } from '../domain/publicAtlasProduct.ts';
+import { findPublicAtlasProduct, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 
@@ -36,6 +36,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
   const searchId = useId();
+  const catalogMatches = atlasMode && query.trim() ? searchPublicAtlasProducts(query,category) : [];
   const rows = photos.entries.filter(p => (!category || p.category === category) &&
     (matchesPackageSearch(atlasSearchText(p), query) || (p.productKey === 'family:nan-expertpro-lf' && matchesPackageSearch('نان AL110 ال ۱۱۰ نان ال اف NAN LF', query))));
   const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && matchesPackageSearch(atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])]), query));
@@ -57,6 +58,19 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       </select></label>
       <button type="button" onClick={() => { setFilter(''); setQuery(''); setPage(0); }} className="mano-btn-outline min-h-[44px]">پاک‌کردن فیلتر</button>
     </div>}
+    {catalogMatches.length>0&&<section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
+      <h3 className="font-bold text-sm">محصولات مطابق جست‌وجو ({catalogMatches.length.toLocaleString('fa-IR')})</h3>
+      <p className="text-xs leading-6">نتایج متنی و تصویری از کاتالوگ مرور محصولات؛ موجودی، برچسب و کاربرد بالینی تأیید نشده‌اند.</p>
+      <ul className="space-y-2">{catalogMatches.slice(0,30).map(product=>{
+        const entry=findPublicAtlasProduct(product.key);
+        return <li key={product.key} className="rounded-lg border border-[var(--mano-border)] p-2 text-sm">
+          <p className="font-bold">{product.name}</p>
+          {product.reportedIdentity?.strength&&<p className="text-xs" dir="auto">{product.reportedIdentity.strength}</p>}
+          {entry?<><p className="text-xs">{entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':'مرجع تصویری عمومی'}</p><AtlasDetailLink productKey={product.key}/></>:<p className="text-xs">مرجع تصویری عمومی ثبت نشده است.</p>}
+        </li>;
+      })}</ul>
+      {catalogMatches.length>30&&<p className="text-xs">۳۰ نتیجه نخست؛ برای محدودکردن نتایج عبارت دقیق‌تری وارد کنید.</p>}
+    </section>}
     <p role="status" className="text-xs">{(rows.length + familyRows.length + generalRows.length).toLocaleString('fa-IR')} رکورد تصویری</p>
     {rows.length === 0 && familyRows.length === 0 && generalRows.length === 0 && !showAlfaminoRecall && !showTriamcinoloneRelatedForm && !showOseltamivirRelatedStrength && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
     <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
