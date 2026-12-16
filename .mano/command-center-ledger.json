@@ -22,6 +22,13 @@
       "observed_main": "cdc6f3ad596685074c2125a3770fe85cfeca0372",
       "status": "partial_integration_verified",
       "note": "All 7 skills discoverable, 7 local synthetic tests passed again, ledger recovered, existing Sideral Gocce WebP binary read/write returned identical blob df9da6b3fb7a690a24b25179bd107d7cc5e9e482; header 1024x1024 VP8L, not current 1600 SOP. Real file could not be delivered to local Python runtime, no visual review or normalization performed. Main unchanged by test. Push CI snapshot 7 success, 2 running (Android and Web). No production approval or merge."
+    },
+    {
+      "id": "command-center-real-image-run-49803324307",
+      "type": "test",
+      "observed_main": "cdc6f3ad596685074c2125a3770fe85cfeca0372",
+      "status": "queued",
+      "note": "Direct raw download unavailable in local runtime; isolated GitHub Actions workflow committed at 159101c8ba6fa8e9c07ff0ab67c8139e8414a307, read-only contents permission, pinned source blob, provisional candidate only. Run 49803324307; conclusion not confirmed. No main merge or production publication."
     }
   ]
 }
