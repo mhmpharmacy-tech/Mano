@@ -1,6 +1,6 @@
 export type AppRoute =
   | { name: 'home' }
-  | { name: 'product-atlas' }
+  | { name: 'product-atlas'; productKey?: string }
   | { name: 'symptoms'; initialFlowId?: string }
   | { name: 'fever-dose'; prefillFormulationId?: string }
   | { name: 'syrup-scanner' }
@@ -43,6 +43,8 @@ export function routeToHash(route: AppRoute): string {
   switch (route.name) {
     case 'home':
       return '#/home';
+    case 'product-atlas':
+      return route.productKey ? '#/product-atlas/'+encodeURIComponent(route.productKey) : '#/product-atlas';
     case 'symptoms':
       return route.initialFlowId ? `#/symptoms/${encodeURIComponent(route.initialFlowId)}` : '#/symptoms';
     case 'fever-dose':
@@ -87,7 +89,7 @@ export function parseHashToRoute(hash: string): AppRoute {
     const loginEntry = entry === 'family' || entry === 'professional' ? entry : undefined;
     switch (head) {
       case 'product-atlas':
-        return { name: 'product-atlas' };
+        return segs[1] ? { name: 'product-atlas', productKey: decodeURIComponent(segs[1]) } : { name: 'product-atlas' };
       case 'symptoms':
         return { name: 'symptoms', initialFlowId: segs[1] ? decodeURIComponent(segs[1]) : undefined };
       case 'fever-dose':
