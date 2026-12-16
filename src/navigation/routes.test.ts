@@ -95,3 +95,10 @@ it('keeps the staff portal explicitly professional and shared care surfaces role
   assert.equal(explicitCareEntryRole(parseHashToRoute('#/care-cards')), null);
   assert.equal(explicitCareEntryRole(parseHashToRoute('#/my-child')), null);
 });
+
+ it('deep-links to a device education guide without changing the default route',()=>{
+  const route:AppRoute={name:'devices',initialGuideId:'nasal_oral_inhaler_spacer'};
+  assert.deepEqual(parseHashToRoute(routeToHash(route)),route);
+  assert.deepEqual(parseHashToRoute('#/devices?guide='),{name:'devices'});
+  assert.equal(explicitCareEntryRole(route),null);
+});
