@@ -1,0 +1,250 @@
+name: MANO collector network smoke
+on:
+  push:
+    branches: [mano-command-center-image-smoke]
+    paths: ['.github/workflows/mano-command-center-collector-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cdc6f3ad596685074c2125a3770fe85cfeca0372
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Test and trial permitted source access
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mano-collector"
+          cd "$RUNNER_TEMP/mano-collector"
+          cat > collect.py <<'PYENGINE'
+          #!/usr/bin/env python3
+          """Candidate-only, bounded collector. Never grants identity or reuse approval."""
+          import argparse, hashlib, io, ipaddress, json, re, socket, time
+          from datetime import datetime, timezone
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          from urllib.error import HTTPError
+          from urllib.robotparser import RobotFileParser
+          from PIL import Image
+          
+          UA='MANOImageCollector/1.2'
+          MAX=12*1024*1024
+          MAX_PIXELS=30_000_000
+          ID=re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$')
+          Image.MAX_IMAGE_PIXELS=MAX_PIXELS
+          
+          def digest(b): return hashlib.sha256(b).hexdigest()
+          def write_once(p,b):
+              p.parent.mkdir(parents=True,exist_ok=True)
+              try:
+                  with p.open('xb') as f: f.write(b)
+              except FileExistsError:
+                  if p.read_bytes()!=b: raise ValueError('existing bytes differ')
+          def now(): return datetime.now(timezone.utc).isoformat()
+          
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          
+          class Fetcher:
+              def __init__(self, hosts, delay=1.0):
+                  self.hosts={h.lower() for h in hosts}; self.delay=max(0.5,delay)
+                  self.opener=build_opener(NoRedirect()); self.robots={}; self.last={}
+              def validate(self,url):
+                  p=urlsplit(url)
+                  if p.scheme!='https' or not p.hostname or p.username or p.password or p.port not in (None,443): raise ValueError('HTTPS public source required')
+                  if p.hostname.lower() not in self.hosts: raise ValueError('host not in explicit source list')
+                  for info in socket.getaddrinfo(p.hostname,443,type=socket.SOCK_STREAM):
+                      if not ipaddress.ip_address(info[4][0]).is_global: raise ValueError('nonpublic address')
+                  return p
+              def raw(self,url,limit):
+                  p=self.validate(url); host=p.hostname
+                  wait=self.delay-(time.monotonic()-self.last.get(host,0))
+                  if wait>0: time.sleep(wait)
+                  self.last[host]=time.monotonic()
+                  with self.opener.open(Request(url,headers={'User-Agent':UA,'Accept':'image/*,text/html,text/plain;q=0.8'}),timeout=12) as r:
+                      if r.headers.get('Content-Length') and int(r.headers['Content-Length'])>limit: raise ValueError('response too large')
+                      b=r.read(limit+1)
+                      if len(b)>limit: raise ValueError('response too large')
+                      return b,r.headers.get_content_type()
+              def allowed(self,url):
+                  p=self.validate(url); root=f'https://{p.hostname}'; key=root
+                  if key not in self.robots:
+                      parser=RobotFileParser(); parser.set_url(root+'/robots.txt')
+                      try: b,_=self.raw(root+'/robots.txt',512000); parser.parse(b.decode('utf-8','replace').splitlines())
+                      except HTTPError as e:
+                          if e.code not in (404,410): raise ValueError(f'robots access unavailable: {e.code}') from e
+                          parser.parse([])
+                      self.robots[key]=parser
+                  if not self.robots[key].can_fetch(UA,url): raise ValueError('robots disallows URL')
+              def get(self,url,limit=MAX):
+                  for _ in range(4):
+                      self.allowed(url)
+                      try:
+                          b,t=self.raw(url,limit); return b,t,url
+                      except HTTPError as e:
+                          if e.code not in (301,302,303,307,308) or not e.headers.get('Location'): raise
+                          url=urljoin(url,e.headers['Location'])
+                  raise ValueError('redirect limit')
+          
+          class ProductImages(HTMLParser):
+              def __init__(self): super().__init__(convert_charrefs=True); self.urls=[]; self.in_json=False; self.buf=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='meta' and (a.get('property') or a.get('name')) in ('og:image','og:image:secure_url','twitter:image'): self.urls.append(a.get('content'))
+                  if tag=='link' and a.get('rel')=='image_src': self.urls.append(a.get('href'))
+                  if tag=='script' and a.get('type')=='application/ld+json': self.in_json=True; self.buf=[]
+              def handle_data(self,d):
+                  if self.in_json: self.buf.append(d)
+              def handle_endtag(self,tag):
+                  if tag=='script' and self.in_json:
+                      self.in_json=False
+                      try: self.visit(json.loads(''.join(self.buf)))
+                      except (ValueError,TypeError): pass
+              def visit(self,x):
+                  if isinstance(x,list):
+                      for i in x: self.visit(i)
+                  elif isinstance(x,dict):
+                      typ=x.get('@type',[]); typ=[typ] if isinstance(typ,str) else typ
+                      if isinstance(typ,list) and 'Product' in typ:
+                          images=x.get('image',[]); images=images if isinstance(images,list) else [images]
+                          for i in images: self.urls.append(i if isinstance(i,str) else i.get('url') or i.get('contentUrl') if isinstance(i,dict) else None)
+                      if '@graph' in x: self.visit(x['@graph'])
+          
+          def image_info(b):
+              with Image.open(io.BytesIO(b)) as im:
+                  if im.format not in ('PNG','JPEG','WEBP') or im.n_frames!=1 or im.width*im.height>MAX_PIXELS or min(im.size)<96: raise ValueError('unsupported or too small image')
+                  fmt=im.format; size=im.size; im.verify()
+              with Image.open(io.BytesIO(b)) as im: im.load()
+              return fmt,size
+          
+          def load_sources(path):
+              if path.suffix.lower()=='.json': return json.loads(path.read_text(encoding='utf8'))
+              groups={}
+              for line in path.read_text(encoding='utf8').splitlines():
+                  if not line.strip() or line.lstrip().startswith('#'): continue
+                  category,rid,url=line.split('|',2); group=groups.setdefault(rid,{'id':rid,'category':category,'sources':[]}); group['sources'].append({'url':url,'kind':'image'})
+              return list(groups.values())
+          
+          def collect(items,out,fetcher,max_sources=6,max_images=3,known_ids=()):
+              out.mkdir(parents=True,exist_ok=True); records=[]; manifest=[]; seen=set(); known=set(known_ids); ids=set(); cache={}
+              for item in items:
+                  rid=item['id']
+                  if not isinstance(rid,str) or not ID.fullmatch(rid) or rid in ids: raise ValueError('invalid or duplicate product ID')
+                  ids.add(rid)
+                  if rid in known: records.append({'id':rid,'status':'skipped_verified_existing'}); continue
+                  sources=item['sources']; count=0
+                  for src in sources[:max_sources]:
+                      page=src['url']; kind=src.get('kind','image')
+                      try:
+                          if kind=='page':
+                              body,typ,final=fetcher.get(page,2*1024*1024)
+                              if typ not in ('text/html','application/xhtml+xml'): raise ValueError('not HTML')
+                              parser=ProductImages(); parser.feed(body.decode('utf8','replace')); urls=list(dict.fromkeys(urljoin(final,x) for x in parser.urls if x))[:max_images]
+                              if not urls: raise ValueError('no product image metadata')
+                          elif kind=='image': urls=[page]
+                          else: raise ValueError('invalid source kind')
+                      except Exception as e: records.append({'id':rid,'source':page,'status':'blocked','reason':str(e)[:300]}); continue
+                      for url in urls:
+                          if count>=max_images: break
+                          try:
+                              if url not in cache:
+                                  b,typ,final=fetcher.get(url)
+                                  if not typ.startswith('image/'): raise ValueError('not image content type')
+                                  fmt,size=image_info(b); h=digest(b); p=out/'originals'/f'{h}.{fmt.lower()}'; write_once(p,b); cache[url]=(final,fmt,size,h,p)
+                              final,fmt,size,h,p=cache[url]
+                              key=(rid,h); duplicate=key in seen
+                              records.append({'id':rid,'source_page':page,'image_url':url,'resolved_url':final,'sha256':h,'dimensions':size,'format':fmt,'downloaded_at':now(),'rights_status':'unknown','identity_status':'pending_review','status':'duplicate_for_product' if duplicate else 'downloaded_unreviewed','path':str(p.relative_to(out))})
+                              if not duplicate:
+                                  seen.add(key); count+=1
+                                  manifest.append({'id':rid+'-'+h[:12],'path':str(p.relative_to(out)),'source':final,'origin':'real-photo','rights_status':'unknown','white_background_reviewed':False})
+                          except Exception as e: records.append({'id':rid,'source_page':page,'image_url':url,'status':'blocked','reason':str(e)[:300]})
+                      if count>=max_images: break
+                  if not count: records.append({'id':rid,'status':'no_candidate'})
+              for prefix,obj in [('collection',records),('processor-manifest',manifest)]:
+                  b=(json.dumps(obj,ensure_ascii=False,indent=2)+'\n').encode(); write_once(out/f'{prefix}-{digest(b)[:16]}.json',b)
+              return records,manifest
+          
+          def main():
+              p=argparse.ArgumentParser(); p.add_argument('sources',type=Path); p.add_argument('output',type=Path); p.add_argument('--host',action='append',required=True); p.add_argument('--verified-ids',type=Path); p.add_argument('--limit',type=int,default=40); a=p.parse_args(); items=load_sources(a.sources); known=json.loads(a.verified_ids.read_text()) if a.verified_ids else []; records,manifest=collect(items[:max(0,min(a.limit,100))],a.output,Fetcher(a.host),known_ids=known); print(json.dumps({'records':len(records),'candidates':len(manifest),'blocked':sum(r['status']=='blocked' for r in records),'no_candidate':sum(r['status']=='no_candidate' for r in records)})); return 0 if manifest else 2
+          if __name__=='__main__': raise SystemExit(main())
+          PYENGINE
+          cat > test_collect.py <<'PYTEST'
+          import io, tempfile, unittest
+          from pathlib import Path
+          from PIL import Image
+          from collect import collect, ProductImages, image_info, Fetcher
+          class Mock:
+              def __init__(self):
+                  b=io.BytesIO(); Image.new('RGB',(120,160),'red').save(b,'PNG'); self.b=b.getvalue(); self.calls=[]
+              def get(self,url,limit=None):
+                  self.calls.append(url)
+                  if 'fail' in url: raise OSError('blocked')
+                  if 'page' in url: return b'<meta property="og:image" content="/image.png">','text/html',url
+                  if 'bad' in url: return b'<html>error</html>','text/html',url
+                  return self.b,'image/png',url
+          class Tests(unittest.TestCase):
+              def run_collect(self,items,known=()):
+                  with tempfile.TemporaryDirectory() as t:
+                      f=Mock(); r,m=collect(items,Path(t),f,known_ids=known); return r,m,f.calls
+              def test_fallback(self):
+                  r,m,c=self.run_collect([{'id':'x','sources':[{'url':'https://example.com/fail'},{'url':'https://example.com/image'}]}]); self.assertEqual(len(m),1); self.assertEqual(r[0]['status'],'blocked'); self.assertFalse(m[0]['white_background_reviewed'])
+              def test_metadata(self):
+                  r,m,c=self.run_collect([{'id':'x','sources':[{'url':'https://example.com/page','kind':'page'}]}]); self.assertEqual(m[0]['source'],'https://example.com/image.png')
+              def test_duplicate_association(self):
+                  r,m,c=self.run_collect([{'id':'x','sources':[{'url':'https://example.com/image'},{'url':'https://example.com/image'}]},{'id':'y','sources':[{'url':'https://example.com/image'}]}]); self.assertEqual(len(m),2); self.assertEqual(len(c),1); self.assertEqual(r[1]['status'],'duplicate_for_product')
+              def test_bad_type(self):
+                  r,m,c=self.run_collect([{'id':'x','sources':[{'url':'https://example.com/bad'}]}]); self.assertFalse(m); self.assertEqual(r[-1]['status'],'no_candidate')
+              def test_skip(self):
+                  r,m,c=self.run_collect([{'id':'x','sources':[]}],['x']); self.assertFalse(c); self.assertEqual(r[0]['status'],'skipped_verified_existing')
+              def test_host(self):
+                  f=Fetcher(['example.com']);
+                  for url in ['http://example.com/image','https://localhost/image','https://example.com:444/image']:
+                      with self.assertRaises(ValueError): f.validate(url)
+              def test_jsonld(self):
+                  p=ProductImages(); p.feed('<script type="application/ld+json">{"@type":"Product","image":[{"url":"/p.png"}]}</script>'); self.assertEqual(p.urls,['/p.png'])
+              def test_invalid_image(self):
+                  with self.assertRaises(Exception): image_info(b'fake')
+          if __name__=='__main__': unittest.main()
+          PYTEST
+          cat > sources.txt <<'SOURCES'
+          zinc|razak-zinc-sulfate-10|https://statics.darukade.com/Images/Products/116106693202322311.jpg
+          probiotics|zisttakhmir-pedilact|https://mosbatesabz.com/wp-content/uploads/2020/12/Zist-Takhmir-Pedilact-15-ml-Oral-Drop.jpg.webp
+          probiotics|zisttakhmir-kidilact|https://mosbatesabz.com/wp-content/uploads/2020/12/Zist-Takhmir-Kidi-Lact-15-Sachets-2.jpg
+          probiotics|zisttakhmir-kidilact-zinc|https://mosbatesabz.com/wp-content/uploads/2020/12/Zist-Takhmir-Kidi-Lact-Zinc-15-Sachets.jpg.webp
+          probiotics|biogaia-drops|https://cdnfa.com/donyaye-sismuni/a3d0/files/normal/11254191.jpg
+          baby_care|mustela-vitamin-barrier-123|https://dkstatics-public.digikala.com/digikala-products/120564890.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90
+          baby_care|sudocrem-125g|https://dkstatics-public.digikala.com/digikala-products/120064066.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90
+          infant_formula|aptamil-1|https://file.cdn.mofidteb.com/content_file/content-1-5831-40196/%D8%B4%DB%8C%D8%B1%20%D8%AE%D8%B4%DA%A9%20%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84%201%20%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7.webp
+          infant_formula|aptamil-2|https://hatamdrug.com/uploads/images/2026/10/800_1792333488aptamil-2-milk-powder.webp
+          infant_formula|aptamil-3|https://hatamdrug.com/uploads/images/2023/11/800_1700375314%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-3.webp
+          SOURCES
+          python -m unittest -v test_collect
+          set +e
+          python collect.py sources.txt output --host 'statics.darukade.com' --host 'mosbatesabz.com' --host 'cdnfa.com' --host 'dkstatics-public.digikala.com' --host 'file.cdn.mofidteb.com' --host 'hatamdrug.com' --limit 10
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then exit "$status"; fi
+          mkdir -p report
+          cp output/collection-*.json report/
+          echo "Collector exit status: $status"
+          python - <<'PY'
+          import glob,json,collections
+          rows=json.load(open(glob.glob('report/collection-*.json')[0]))
+          print(json.dumps(dict(collections.Counter(r['status'] for r in rows))))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mano-collector-network-report
+          path: ${{ runner.temp }}/mano-collector/report/
+          if-no-files-found: warn
+          retention-days: 7
