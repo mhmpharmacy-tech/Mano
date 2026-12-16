@@ -271,6 +271,8 @@ try{
   await profile.getByText(/نتیجه ثبت مشخص نیست/).waitFor();
   assert.equal(upstreamStatus,200);
   assert.ok(lostId);
+  assert.equal(await createChildForm.count(),1,'A lost response must not duplicate the session-scoped creation form');
+  assert.equal(await createChildForm.locator('[name=alias]').count(),1);
   assert.equal(await createChildForm.locator('[name=alias]').inputValue(),'کودک نمونه');
   const retryRequest=f.waitForRequest(req=>req.url().endsWith('/api/care/children')&&req.method()==='POST');
   await createChildForm.getByRole('button',{name:'ثبت کودک در حساب',exact:true}).click();
