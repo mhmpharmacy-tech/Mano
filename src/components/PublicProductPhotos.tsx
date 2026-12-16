@@ -19,13 +19,25 @@ function galleryTitle(photo: GalleryPhoto): string {
 
 
 // This explicit publication list is separate from candidate and clinical registries.
-export function PublicProductPhotos({ category }: { category?: string }) {
+const ATLAS_CATEGORIES: Record<string, string> = {
+  medicine: 'داروها', supplement: 'مکمل‌ها', formula: 'شیر خشک معمولی',
+  special_formula: 'شیر خشک تخصصی', food: 'غذای کمکی', cough: 'محصولات سرفه',
+  skin_care: 'پوست', appetite_growth: 'رشد و اشتها', baby_cleanser: 'شوینده کودک',
+  teething: 'دندان درآوردن', diaper_care: 'مراقبت پوشک', sun_care: 'ضد آفتاب',
+  oral_care: 'دهان و دندان', colic_support: 'کولیک', special_nutrition: 'تغذیه تخصصی',
+};
+function atlasSearchText(photo: GalleryPhoto, extras: string[] = []): string {
+  return [photo.name, galleryTitle(photo), photo.productKey.replace(/[:_-]/g, ' '), ...extras].join(' ');
+}
+export function PublicProductPhotos({ category: fixedCategory, atlasMode = false }: { category?: string; atlasMode?: boolean }) {
+  const [filter, setFilter] = useState('');
+  const category = fixedCategory || filter || undefined;
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
   const searchId = useId();
   const rows = photos.entries.filter(p => (!category || p.category === category) &&
-    (matchesPackageSearch(p.name, query) || matchesPackageSearch(galleryTitle(p), query) || (p.productKey === 'family:nan-expertpro-lf' && matchesPackageSearch('نان AL110 ال ۱۱۰ نان ال اف NAN LF', query))));
-  const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && (matchesPackageSearch(galleryTitle(p), query) || matchesPackageSearch(p.name, query) || matchesPackageSearch(p.sourceName, query) || ('otherBrandNames' in p && Array.isArray(p.otherBrandNames) && p.otherBrandNames.some(brand => matchesPackageSearch(brand, query)))));
+    (matchesPackageSearch(atlasSearchText(p), query) || (p.productKey === 'family:nan-expertpro-lf' && matchesPackageSearch('نان AL110 ال ۱۱۰ نان ال اف NAN LF', query))));
+  const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && matchesPackageSearch(atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])]), query));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && (matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
@@ -37,8 +49,14 @@ export function PublicProductPhotos({ category }: { category?: string }) {
     <h2 className="font-display-fa text-base font-bold">تصاویر بسته‌بندی محصولات</h2>
     <p className="text-xs leading-6 text-[var(--mano-muted)]">تصویر برای شناخت ظاهر بسته است؛ پیش از مصرف، نام، غلظت و دستور داروساز را روی بسته خود بررسی کنید.</p>
     <label htmlFor={searchId} className="block text-sm">جست‌وجوی تصویر محصول</label>
-    <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); }} placeholder="نام، برند یا حجم بسته" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
-    <p role="status" className="text-xs">{rows.length.toLocaleString('fa-IR')} تصویر</p>
+    <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); }} placeholder="نام فارسی، انگلیسی، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
+    {atlasMode && !fixedCategory && <div className="flex flex-wrap items-end gap-2">
+      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => { setFilter(e.target.value); setPage(0); }} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
+        <option value="">همه محصولات</option>{Object.entries(ATLAS_CATEGORIES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+      </select></label>
+      <button type="button" onClick={() => { setFilter(''); setQuery(''); setPage(0); }} className="mano-btn-outline min-h-[44px]">پاک‌کردن فیلتر</button>
+    </div>}
+    <p role="status" className="text-xs">{(rows.length + familyRows.length + generalRows.length).toLocaleString('fa-IR')} رکورد تصویری</p>
     {rows.length === 0 && familyRows.length === 0 && generalRows.length === 0 && !showAlfaminoRecall && !showTriamcinoloneRelatedForm && !showOseltamivirRelatedStrength && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
     <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
       {rows.slice(currentPage * 24, (currentPage + 1) * 24).map(p => <PublicPackagePhoto key={p.productKey} photo={p} />)}
@@ -91,7 +109,7 @@ function PublicPackagePhoto({ photo }: { photo: (typeof photos.entries)[number] 
       <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی ' + galleryTitle(photo) + ' (پنجره جدید)'} className="block rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
         <img src={photo.path} alt={galleryTitle(photo)} width={200} height={160} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-36 w-full object-contain sm:h-44" />
       </a>}
-    <figcaption className="mt-2 space-y-1 text-sm leading-6"><p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.productKey === 'family:salbutamol-jaber-mdi-200' ? 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
+    <figcaption className="mt-2 space-y-1 text-sm leading-6"><p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.productKey === 'family:salbutamol-jaber-mdi-200' ? 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
   </figure>;
 }
 
@@ -99,7 +117,7 @@ function FamilyRepresentativePhoto({photo}: {photo: FamilyRepresentative}) {
   const [failed,setFailed] = useState(false);
   return <figure className="m-0 min-w-0 rounded-xl border border-[var(--mano-border)] p-3" data-representative-key={photo.productKey}>
     <figcaption className="space-y-1 text-sm leading-6">
-      <p className="font-bold break-words">{galleryTitle(photo)}</p>
+      <p className="font-bold break-words">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
       <p className="text-xs">{photo.displayScope === "general_reference" ? "مرجع تصویری عمومی؛ توصیه مصرف کودک نیست." : "تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست."}</p>
       <p className="text-xs">{photo.limitation}</p>
       {photo.category === 'medicine' && <p className="text-xs">تصویر فقط برای شناخت ظاهر بسته است؛ متن برچسب و دوز را از تصویر تعیین نکنید.</p>}
@@ -108,4 +126,15 @@ function FamilyRepresentativePhoto({photo}: {photo: FamilyRepresentative}) {
     <p className="mt-1 text-xs leading-6">بسته مرجع: {photo.sourceName} · متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
     {'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className="mt-1 text-xs leading-6">{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
   </figure>;
+}
+
+function PackageIdentity({ photo }: { photo: GalleryPhoto }) {
+  const identity = identityByKey.get(photo.productKey);
+  if (photo.category !== 'medicine' || !identity?.strength) return null;
+  return <div className="rounded-lg border border-[var(--mano-border)] p-2 text-xs leading-6">
+    <p className="text-[var(--mano-muted)]">غلظت ثبت‌شده در کاتالوگ (نه تأیید برچسب)</p>
+    <p className="text-base font-extrabold" dir="auto">{identity.strength}</p>
+    {identity.form && <p>{identity.form}</p>}
+    <p>غلظت بسته خود را بررسی کنید؛ تصویر ممکن است نماینده باشد.</p>
+  </div>;
 }
