@@ -1,5 +1,6 @@
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { useId, useState } from 'react';
+import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
 import { findPublicAtlasProduct, findActiveAtlasProduct, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
@@ -104,12 +105,20 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); setCatalogPage(0); }} placeholder="نام فارسی، انگلیسی، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
     {atlasMode && !fixedCategory && <div className="space-y-2" role="group" aria-label="دسترسی سریع به دسته‌های محصولات" data-testid="atlas-quick-categories">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-        {['', 'medicine', 'supplement', 'formula', 'special_formula', 'food'].map(id => (
+        {([
+          { id: '', icon: 'GridView' },
+          { id: 'medicine', icon: 'Pill' },
+          { id: 'supplement', icon: 'Droplets' },
+          { id: 'formula', icon: 'Baby' },
+          { id: 'special_formula', icon: 'Baby' },
+          { id: 'food', icon: 'Utensils' },
+        ] as const).map(({ id, icon }) => (
           <button key={id || 'all'} type="button" aria-pressed={filter === id}
             onClick={() => selectCategory(id)}
-            className={'min-h-[48px] min-w-0 break-words rounded-xl border px-2 py-2 text-sm font-bold leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ' +
+            className={'flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-1 break-words rounded-xl border px-2 py-2 text-sm font-bold leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ' +
               (filter === id ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] ring-1 ring-[var(--mano-primary)]' : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]')}>
-            {id ? ATLAS_CATEGORIES[id] : 'همه محصولات'}
+            <ManoFeatureGlyph iconKey={icon} className="h-6 w-6 shrink-0" />
+            <span className="max-w-full break-words">{id ? ATLAS_CATEGORIES[id] : 'همه محصولات'}</span>
             {filter === id && <span aria-hidden="true" className="block text-xs">انتخاب‌شده</span>}
           </button>
         ))}
