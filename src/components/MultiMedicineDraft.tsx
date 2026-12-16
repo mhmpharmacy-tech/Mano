@@ -27,6 +27,7 @@ function DraftEditor({validate,issue}:DraftActions){
   const [items,setItems]=useState<Item[]>([]);
   const [version,setVersion]=useState(0);
   const [mode,setMode]=useState('');
+  const [syringeRevision,setSyringeRevision]=useState(0);
   const [combinedReviewed,setCombinedReviewed]=useState(false);
   const [combinedNote,setCombinedNote]=useState('');
   const [followupSchedule,setFollowupSchedule]=useState<FollowupSelection|undefined>();
@@ -91,6 +92,7 @@ function DraftEditor({validate,issue}:DraftActions){
     </article>)}
     {items.length<8&&<form key={version} onSubmit={add} className="space-y-3" onChange={e=>{
       const target=e.target;
+      if(target instanceof HTMLInputElement&&['medicine','strength'].includes(target.name))setSyringeRevision(v=>v+1);
       const body=new FormData(e.currentTarget);setMode(String(body.get('reviewMode')??''));
       if(!(target instanceof HTMLInputElement&&target.type==='checkbox'&&['attested','care_photoConfirmed','care_reminderConfirmed',...checks].includes(target.name)))
         for(const name of ['attested',...checks]){const field=e.currentTarget.elements.namedItem(name);if(field instanceof HTMLInputElement)field.checked=false;}
@@ -104,7 +106,7 @@ function DraftEditor({validate,issue}:DraftActions){
       <CareInstructionFields/>
       <CareCardPhotoSelect/>
       <CareReminderFields/>
-      <PrivateCardReview/>
+      <PrivateCardReview syringeRevision={syringeRevision}/>
       <label><input type="checkbox" required name="attested"/> دستور این دارو را شخصاً بررسی کردم.</label>
       <button className="mano-btn-outline" type="submit">افزودن به پیش‌نویس</button>
     </fieldset></form>}
