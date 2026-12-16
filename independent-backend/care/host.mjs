@@ -143,12 +143,20 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
         const registrationEnabled=options.pushRegistrationEnabled===true&&Buffer.isBuffer(options.pushKey)&&options.pushKey.length===32&&validPushPublicKey(options.pushPublicKey);
         if(req.method==='GET'){
           const {rows:[row]}=await client.query('SELECT mano_care.notice_push_device_status() AS registered');
-          return {registered:row.registered,registrationEnabled,deliveryEnabled:false,...(registrationEnabled?{publicKey:options.pushPublicKey}:{})};
+          const {rows:[reminderSchema]}=await client.query("SELECT to_regprocedure('mano_care.push_reminder_preference()') IS NOT NULL AS ready");
+          const reminder=reminderSchema.ready?(await client.query('SELECT mano_care.push_reminder_preference() AS enabled')).rows[0]:null;
+          return {registered:row.registered,registrationEnabled,deliveryEnabled:false,...(reminder?{reminderAvailable:registrationEnabled,reminderEnabled:reminder.enabled}:{}),...(registrationEnabled?{publicKey:options.pushPublicKey}:{})};
         }
         requireValue(req.method==='POST',404,'NOT_FOUND');
         if(exactBodyFields(req.body,['enabled'])&&req.body.enabled===false){
           await client.query('SELECT mano_care.revoke_notice_push_device()');
           return {registered:false,deliveryEnabled:false};
+        }
+        if(exactBodyFields(req.body,['reminders'])&&typeof req.body.reminders==='boolean'){
+          const {rows:[ready]}=await client.query("SELECT to_regprocedure('mano_care.set_push_reminder_preference(boolean)') IS NOT NULL AS ready");
+          requireValue(ready.ready&&(!req.body.reminders||registrationEnabled),404,'NOT_FOUND');
+          const {rows:[row]}=await client.query('SELECT mano_care.set_push_reminder_preference($1) AS enabled',[req.body.reminders]);
+          return {reminderEnabled:row.enabled,deliveryEnabled:false};
         }
         requireValue(registrationEnabled,404,'NOT_FOUND');
         requireValue(validatePushSubscription(req.body),400,'INVALID_INPUT');
@@ -169,7 +177,9 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
           if(pushSchema.ready){
             const {rows:[row]}=await client.query('SELECT mano_care.notice_push_device_status() AS registered');
             const registrationEnabled=options.pushRegistrationEnabled===true&&Buffer.isBuffer(options.pushKey)&&options.pushKey.length===32&&validPushPublicKey(options.pushPublicKey);
-            data={...data,pushDevice:{registered:row.registered,registrationEnabled,deliveryEnabled:false,...(registrationEnabled?{publicKey:options.pushPublicKey}:{})}};
+            const {rows:[reminderSchema]}=await client.query("SELECT to_regprocedure('mano_care.push_reminder_preference()') IS NOT NULL AS ready");
+            const reminder=reminderSchema.ready?(await client.query('SELECT mano_care.push_reminder_preference() AS enabled')).rows[0]:null;
+            data={...data,pushDevice:{registered:row.registered,registrationEnabled,deliveryEnabled:false,...(reminder?{reminderAvailable:registrationEnabled,reminderEnabled:reminder.enabled}:{}),...(registrationEnabled?{publicKey:options.pushPublicKey}:{})}};
           }
         }
         const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.notice_email_preference()') IS NOT NULL AS ready");
