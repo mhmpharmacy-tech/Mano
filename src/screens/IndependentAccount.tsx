@@ -34,13 +34,14 @@ import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency
 import { CARE_INSTRUCTION_LIMIT, composeCareInstructions, LIQUID_DIRECTION_LIMIT } from '../domain/careHandover.ts';
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { issuedLiquidDoseDisplay, type IssuedLiquidDose } from '../domain/issuedLiquidDose.ts';
+import { selectedPatientSnapshot, snapshotFormKeys, type CarePatientSnapshot } from '../domain/carePatientSnapshot.ts';
 import { careCaseHistory, type HistoryEvent } from '../domain/careCaseHistory.ts';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
-type CardItem = { liquidDose?: IssuedLiquidDose; medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
+type CardItem = { patientSnapshot?: CarePatientSnapshot; liquidDose?: IssuedLiquidDose; medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
 type Card = CardItem & { issuedAt: string; items?: CardItem[]; followupSchedule?: FollowupSchedule };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
@@ -137,7 +138,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
   const [preview, setPreview] = useState<string | null>(null);
   return <form className="space-y-2" data-testid="private-care-issue-form" onChange={e => {
     const target=e.target;
-    if (target instanceof HTMLInputElement && target.type === 'checkbox' && target.name!=='structuredCareEnabled') return;
+    if (target instanceof HTMLInputElement && target.type === 'checkbox' && !['structuredCareEnabled','care_snapshotEnabled'].includes(target.name)) return;
     const values=new FormData(e.currentTarget);
     setMode(String(values.get('reviewMode') ?? ''));
     setPreview(composeCareInstructions(values.get('reviewMode'), structuredCareDirections(Object.fromEntries(values)), values.get('review_enteredMg'), values.get('review_enteredMl')));
@@ -577,6 +578,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       body.review={mode,source:body.reviewSource,...Object.fromEntries(keys.map(k=>[k,body[k]==='on'])),
         liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
       try {
+        const snapshot=selectedPatientSnapshot(body);
+        if(snapshot)body.review={...(body.review as Record<string,unknown>),patientSnapshot:snapshot};
         const photo=selectedCareCardPhoto(body);
         if(photo)body.photo=photo;
         const reminder=selectedCareReminder(body);
@@ -587,7 +590,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         setNotice(error instanceof Error?error.message:'تطبیق تصویر تأیید نشد.');
         return;
       }
-      for(const k of [...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed','care_reminderEnabled','care_reminderStart','care_reminderEnd','care_reminderConfirmed','followupScheduleDays','followupScheduleConfirmed',...Array.from({length:4},(_,i)=>'care_reminderTime'+i)]) delete body[k];
+      for(const k of [...snapshotFormKeys,...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed','care_reminderEnabled','care_reminderStart','care_reminderEnd','care_reminderConfirmed','followupScheduleDays','followupScheduleConfirmed',...Array.from({length:4},(_,i)=>'care_reminderTime'+i)]) delete body[k];
     }
     if (path === 'followups') {
       body.caseId = typeof body.caseId === 'string' && body.caseId.trim() ? body.caseId.trim() : null;
@@ -671,6 +674,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         <dt className="mt-2 text-xs font-semibold text-[var(--mano-muted)]">غلظت یا قدرت تأییدشده</dt>
         <dd className="break-words text-lg font-extrabold text-[var(--mano-primary)]">{item.strength}</dd>
       </div>
+      {item.patientSnapshot && <div className="rounded-xl border border-[var(--mano-border)] p-3 space-y-1" data-testid="care-patient-snapshot">
+        <dt className="font-bold">مشخصات ثبت‌شده هنگام صدور</dt>
+        <dd className="text-sm">سن: {item.patientSnapshot.ageMonths.toLocaleString('fa-IR')} ماه · تاریخ بررسی: <bdi>{item.patientSnapshot.ageDate}</bdi></dd>
+        <dd className="text-sm">وزن: {(item.patientSnapshot.weightGrams/1000).toLocaleString('fa-IR',{maximumFractionDigits:3})} کیلوگرم · تاریخ اندازه‌گیری: <bdi>{item.patientSnapshot.weightDate}</bdi></dd>
+        <dd className="text-xs leading-6 text-[var(--mano-muted)]">تاریخ‌ها میلادی‌اند. این مقادیر تاریخی هستند؛ برای درمان جدید سن و وزن فعلی را بررسی کنید.</dd>
+      </div>}
       {dose && <div className="rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4" data-testid="issued-liquid-dose">
         <dt className="text-sm font-bold text-[var(--mano-primary)]">حجم هر نوبت طبق دستور ثبت‌شده</dt>
         <dd className="mt-2 flex flex-wrap items-baseline gap-2"><bdi className="text-4xl font-extrabold tabular-nums">{dose.ml}</bdi><span className="text-lg font-bold">میلی‌لیتر</span></dd>
