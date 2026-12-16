@@ -15,6 +15,13 @@
       "observed_main": "cdc6f3ad596685074c2125a3770fe85cfeca0372",
       "status": "local_tests_passed",
       "note": "7 synthetic image-processing unit tests passed; plugin release saved; live invocation of new skills and production deployment not tested."
+    },
+    {
+      "id": "command-center-v1.1.0-integration-2026-12-16",
+      "type": "system-check",
+      "observed_main": "cdc6f3ad596685074c2125a3770fe85cfeca0372",
+      "status": "partial_integration_verified",
+      "note": "All 7 skills discoverable, 7 local synthetic tests passed again, ledger recovered, existing Sideral Gocce WebP binary read/write returned identical blob df9da6b3fb7a690a24b25179bd107d7cc5e9e482; header 1024x1024 VP8L, not current 1600 SOP. Real file could not be delivered to local Python runtime, no visual review or normalization performed. Main unchanged by test. Push CI snapshot 7 success, 2 running (Android and Web). No production approval or merge."
     }
   ]
 }
