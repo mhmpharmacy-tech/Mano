@@ -10,12 +10,18 @@ function displayAmount(input: unknown): string {
   return ascii.replace(/\./g, '٫').replace(/[0-9]/g, ch => '۰۱۲۳۴۵۶۷۸۹'[Number(ch)]);
 }
 
+// Reserved generated dose heading must not appear in liquid free text.
+// Normalize typography only for detection; never modify issued instructions.
+export function containsReservedDoseHeading(text: string): boolean {
+  return /مقدار\s+هر\s+نوبت\s*:/u.test(text.normalize('NFKC').replace(/[\u200c\u200d\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/gu, ''));
+}
+
 export function composeCareInstructions(mode: unknown, directions: unknown, mg: unknown, ml: unknown): string | null {
   if (typeof directions !== 'string' || directions.includes('\0')) return null;
   const text = directions.trim();
   if (!text || text.length > CARE_INSTRUCTION_LIMIT) return null;
   if (mode === 'other') return text;
-  if (mode !== 'liquid') return null;
+  if (mode !== 'liquid' || containsReservedDoseHeading(text)) return null;
   const mass = displayAmount(mg);
   const volume = displayAmount(ml);
   if (!mass || !volume || text.length > LIQUID_DIRECTION_LIMIT) return null;
