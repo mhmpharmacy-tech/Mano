@@ -24,6 +24,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
+import { explicitCareEntryRole } from '../navigation/routes.ts';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
@@ -254,7 +255,8 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
 export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const { navigate, route } = useMano();
   const [user, setUser] = useState<Account | null>(null);
-  const entryRole: Account['role'] = 'loginEntry' in route && route.loginEntry==='professional' ? 'pharmacist' : 'family';
+  const requestedRole = explicitCareEntryRole(route);
+  const entryRole: Account['role'] = requestedRole ?? 'family';
   function switchEntry(role: Account['role']) {
     const loginEntry=role==='family'?'family':'professional';
     if(loginEntry==='family')navigate({name:'my-child',loginEntry});
@@ -550,7 +552,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
 
   const family = user?.role === 'family';
-  if(user && 'loginEntry' in route && route.loginEntry && user.role!==entryRole){
+  if(user && requestedRole && user.role!==requestedRole){
     return <section className="mano-sheet-section space-y-3" aria-label="حساب فعال در مسیر دیگر">
       <h2 className="font-bold">حساب دیگری فعال است</h2>
       <p className="text-sm">برای ورود به این بخش ابتدا از حساب فعلی خارج شوید.</p>
