@@ -74,7 +74,7 @@ const RouteView: React.FC = () => {
     case 'skin':
       return <SkinScreen />;
     case 'devices':
-      return <DevicesScreen />;
+      return <DevicesScreen key={route.initialGuideId || 'default'} initialGuideId={route.initialGuideId} />;
     case 'ask-pharmacist':
       return (
         <AskPharmacistScreen
