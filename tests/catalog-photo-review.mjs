@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { chromium, firefox } from 'playwright';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -263,7 +263,17 @@ try {
           assert.equal(row.runtimeImported,false);
           if(exactRegistry.entries.some(e=>'family:'+e.id===row.productKey))continue;
           const refs=evidenceByKey.get(row.productKey)??[];
-          if(!refs.some(r=>r.sha256===row.sha256)) refs.push({...row,mode:manifest.mode});
+          if(!refs.some(r=>r.sha256===row.sha256)){
+            const archivePath=preservedRoot+'/'+folder+'/'+row.file;
+            const bytes=await readFile(archivePath);
+            assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256,'Archived source checksum mismatch '+archivePath);
+            // Older manifests omit pixel dimensions. Decode the actual archived
+            // source independently of the browser; never guess from rendered size.
+            const [width,height]=JSON.parse(execFileSync('python3',['-c','from PIL import Image; import json,sys; im=Image.open(sys.argv[1]); im.load(); print(json.dumps(im.size))',archivePath],{encoding:'utf8'}));
+            if(row.width!==undefined)assert.equal(row.width,width,'Manifest width mismatch '+archivePath);
+            if(row.height!==undefined)assert.equal(row.height,height,'Manifest height mismatch '+archivePath);
+            refs.push({...row,width,height,mode:manifest.mode});
+          }
           evidenceByKey.set(row.productKey,refs);
         }
       }
