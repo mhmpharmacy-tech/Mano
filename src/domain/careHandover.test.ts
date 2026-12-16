@@ -29,5 +29,7 @@ test('synthetic reserved dose heading variants cannot enter liquid free text', (
     'دستور ساختگی؛ مقدار هر نوبت: ۲۵ میلی‌لیتر',
     'دستور ساختگی\nمقدار هر نوبت： ۲۵ میلی‌لیتر',
     'دستور ساختگی\u2028مقدار هر نوبت: ۲۵ میلی‌لیتر',
+    'دستور ساختگی؛ مقدار\u200cهر\u200bنوبت: ۲۵ میلی‌لیتر',
+    'دستور ساختگی؛ مقدارهرنوبت: ۲۵ میلی‌لیتر',
   ]) assert.equal(composeCareInstructions('liquid', text, '6', '2.5'), null);
 });
