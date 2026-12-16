@@ -562,6 +562,9 @@ try{
   await admin.query(readFileSync(new URL('history-records.sql', import.meta.url), 'utf8'));
   assert.deepEqual(await historyFrom(f), { labs: ['مقدار آزمایشی ثبت‌شده'], followups: ['پیگیری ساختگی خصوصی', 'پیگیری ساختگی مشترک'] });
   assert.deepEqual(await historyFrom(s), { labs: [], followups: ['پیگیری ساختگی مشترک'] });
+  const caseHistory=cards.locator('[id="consultation-'+activeCaseId+'"]').getByTestId('case-care-history');
+  await caseHistory.getByText('صدور کارت توسط داروساز',{exact:true}).waitFor();
+  assert.equal(await caseHistory.getByText('ثبت گزارش پیگیری خانواده',{exact:true}).count(),1,'Only the linked follow-up belongs to the case history');
   assert.deepEqual(await historyFrom(otherStaffPage), { labs: [], followups: [] });
   await otherStaffPage.close();
   console.log('PASS: history forms persist lab and follow-up records; migration retry preserves rows, access follows the linked pharmacy case');
