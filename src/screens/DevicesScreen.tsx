@@ -9,9 +9,9 @@ import { ProductComparisonSection } from '../components/ProductComparisonSection
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
-export const DevicesScreen: React.FC = () => {
+export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideId}) => {
   const { navigate } = useMano();
-  const [selectedId, setSelectedId] = useState(DEVICE_GUIDES[0].id);
+  const [selectedId, setSelectedId] = useState(DEVICE_GUIDES.find(d=>d.id===initialGuideId)?.id ?? DEVICE_GUIDES[0].id);
 
   const activeGuide = DEVICE_GUIDES.find((d) => d.id === selectedId) ?? DEVICE_GUIDES[0];
 

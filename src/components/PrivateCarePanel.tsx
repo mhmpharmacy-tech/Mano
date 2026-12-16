@@ -1,3 +1,4 @@
+import { MedicationUseEducation } from './MedicationUseEducation.tsx';
 import React from 'react';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
@@ -51,6 +52,8 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
           />
         </div>
       ) : null}
+
+      {surface === 'cards' && <div className="mano-sheet-section no-print"><MedicationUseEducation newTab /></div>}
 
       <React.Suspense
         fallback={

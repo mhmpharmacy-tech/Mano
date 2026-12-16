@@ -177,4 +177,37 @@ REVOKE ALL ON child_tracking_records FROM PUBLIC, mano_care_app;
 GRANT SELECT ON child_tracking_records TO mano_care_app;
 GRANT INSERT(id,child_id,family_id,kind,event_date,value_units,vaccine_label) ON child_tracking_records TO mano_care_app;
 
+
+-- Separate handover consent audit: never grants access to clinical data.
+CREATE TABLE IF NOT EXISTS handover_consent_events (
+  id uuid PRIMARY KEY,
+  case_id uuid NOT NULL REFERENCES cases(id),
+  actor_id uuid NOT NULL REFERENCES accounts(id),
+  source text NOT NULL CHECK(source IN ('family','pharmacist')),
+  decision text NOT NULL CHECK(decision IN ('granted','revoked')),
+  version text NOT NULL CHECK(version='handover-v1'),
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  CHECK(source='family' OR decision='granted')
+);
+CREATE INDEX IF NOT EXISTS handover_consent_latest_idx ON handover_consent_events(case_id,created_at DESC,id DESC);
+ALTER TABLE handover_consent_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE handover_consent_events FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS handover_consent_read ON handover_consent_events;
+CREATE POLICY handover_consent_read ON handover_consent_events FOR SELECT USING (
+  EXISTS(SELECT 1 FROM cases c CROSS JOIN actor() a WHERE c.id=handover_consent_events.case_id AND
+    ((a.role='family' AND c.family_id=a.id) OR (a.role='pharmacist' AND c.pharmacy_id=a.pharmacy_id AND c.withdrawn_at IS NULL)))
+);
+DROP POLICY IF EXISTS handover_consent_create ON handover_consent_events;
+CREATE POLICY handover_consent_create ON handover_consent_events FOR INSERT WITH CHECK (
+  EXISTS(SELECT 1 FROM cases c CROSS JOIN actor() a WHERE c.id=handover_consent_events.case_id
+    AND a.id=handover_consent_events.actor_id AND a.role=handover_consent_events.source
+    AND c.withdrawn_at IS NULL AND
+    ((a.role='family' AND c.family_id=a.id) OR (a.role='pharmacist' AND c.pharmacy_id=a.pharmacy_id AND handover_consent_events.decision='granted'))
+    AND EXISTS(SELECT 1 FROM cards k WHERE k.case_id=c.id)
+    AND NOT EXISTS(SELECT 1 FROM card_recalls r WHERE r.case_id=c.id))
+);
+REVOKE ALL ON handover_consent_events FROM PUBLIC, mano_care_app;
+GRANT SELECT ON handover_consent_events TO mano_care_app;
+GRANT INSERT(id,case_id,actor_id,source,decision,version) ON handover_consent_events TO mano_care_app;
+
 COMMIT;
