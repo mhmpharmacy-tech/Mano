@@ -32,11 +32,16 @@ export async function listOwnerStaff(pool,data) {
 }
 
 export async function listOwnerPharmacies(pool,data) {
-  fields(data,['after']);
+  // Default is active-only for assigning new staff; the owner inventory
+  // explicitly opts into inactive records, without changing their access.
+  const includeInactive=data!==null&&typeof data==='object'&&Object.hasOwn(data,'includeInactive');
+  fields(data,includeInactive?['after','includeInactive']:['after']);
+  if(includeInactive&&data.includeInactive!==true)throw Error('Explicit inventory mode required');
   const after=data.after===null?null:idField(data.after);
-  const {rows}=await pool.query(`SELECT id,name FROM mano_care.pharmacies WHERE active
-    AND ($1::uuid IS NULL OR id>$1::uuid) ORDER BY id LIMIT 51`,[after]);
-  return {pharmacies:rows.slice(0,50),next:rows.length>50?rows[49].id:null};
+  const {rows}=await pool.query(`SELECT id,name,active FROM mano_care.pharmacies
+    WHERE ($2::boolean OR active) AND ($1::uuid IS NULL OR id>$1::uuid) ORDER BY id LIMIT 51`,[after,includeInactive]);
+  const page=rows.slice(0,50);
+  return {pharmacies:includeInactive?page:page.map(({id,name})=>({id,name})),next:rows.length>50?rows[49].id:null};
 }
 
 export async function createPendingOwnerStaff(pool,data) {
