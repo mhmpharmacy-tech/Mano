@@ -218,21 +218,25 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
                   key={f.id}
                   type="button"
                   data-testid={`symptom-flow-btn-${f.id}`}
+                  aria-pressed={active}
                   onClick={() => {
                     resetChecklist();
                     setSelectedFlowId(f.id);
                     setCheckedFlags(new Set());
                   }}
-                  className={`flex items-start gap-3 rounded-[16px] p-3.5 text-right transition-colors ${
+                  className={`flex min-h-[48px] min-w-0 items-start gap-3 rounded-[16px] border p-3.5 text-start transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                     active
-                      ? 'bg-[var(--mano-danger-soft)] ring-1 ring-[var(--mano-danger)]'
-                      : 'bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/40'
+                      ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary)]'
+                      : 'border-transparent bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/40'
                   }`}
                 >
-                  <Stethoscope className={`mt-0.5 h-5 w-5 shrink-0 ${active ? 'text-[var(--mano-danger)]' : 'text-[var(--mano-primary)]'}`} />
+                  <Stethoscope aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mano-primary)]" />
                   <div className="min-w-0">
-                    <div className="text-sm font-bold text-[var(--mano-ink)]">{f.titleFa}</div>
-                    <div className="mt-0.5 line-clamp-2 text-xs text-[var(--mano-muted)]">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                      <span className="text-sm font-bold text-[var(--mano-ink)]">{f.titleFa}</span>
+                      {active && <span aria-hidden="true" className="text-xs font-bold text-[var(--mano-primary)]">انتخاب‌شده</span>}
+                    </div>
+                    <div className="mt-0.5 break-words text-xs leading-6 text-[var(--mano-muted)]">
                       {f.shortDescFa}
                     </div>
                   </div>

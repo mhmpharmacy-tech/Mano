@@ -84,7 +84,11 @@ describe('TriageEngine clinical safety gates', () => {
     assert.match(markup, /data-testid="triage-temp-input"[^>]*value=""/);
     assert.match(markup, /data-testid="triage-duration-input"[^>]*value=""/);
     assert.match(markup, /data-testid="triage-result-NEEDS_TIMELY_REVIEW"/);
-    assert.doesNotMatch(markup, /aria-pressed="true"/);
+    // The symptom navigation has an explicit selected state; clinical age must still be unset.
+    const pressedButtons = [...markup.matchAll(/<button\b[^>]*aria-pressed="true"[^>]*>/g)].map(match => match[0]);
+    assert.equal(pressedButtons.length, 1);
+    assert.match(pressedButtons[0], /data-testid="symptom-flow-btn-fever"/);
+    assert.doesNotMatch(markup, /<button\b[^>]*data-testid="triage-age-[^"]+"[^>]*aria-pressed="true"/);
     assert.doesNotMatch(markup, /data-testid="triage-result-GENERAL_EDUCATIONAL"/);
     assert.doesNotMatch(markup, /data-testid="triage-ai-checklist-btn"/);
   });
