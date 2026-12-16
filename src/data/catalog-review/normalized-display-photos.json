@@ -73,7 +73,7 @@
       "sourcePath": "/assets/images/family-representatives/0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3.jpg",
       "sourceSha256": "0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3",
       "displayPath": "/assets/images/normalized-display/0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3.webp",
-      "displaySha256": "025ce6c1d13319a5677097661702a394961a3600a13fbdf51407b72e46687aad",
+      "displaySha256": "92f6d5027cf74ad829fefc21070b5e7883c4494972b91da4434ce0288843d393",
       "productKeys": [
         "family:fluticomax-nasal-200"
       ],
@@ -83,15 +83,22 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "025ce6c1d13319a5677097661702a394961a3600a13fbdf51407b72e46687aad",
+        "candidateSha256": "1258f101da9d1b9605775676c96aef456fd91e90495665965ad78aff7f7ed78e",
+        "reviewedRgbSha256": "90de4913c948418aa5e705f920b1e9b262ec11e067d48ea275ed94b61a84498b",
+        "scope": "presentation only; exact product identity not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/family-representatives/0e1adb64fa1bba858b46ef3ef6922921d709233ecf5e24551ad03cbb981ca988.jpg",
       "sourceSha256": "0e1adb64fa1bba858b46ef3ef6922921d709233ecf5e24551ad03cbb981ca988",
       "displayPath": "/assets/images/normalized-display/0e1adb64fa1bba858b46ef3ef6922921d709233ecf5e24551ad03cbb981ca988.webp",
-      "displaySha256": "46d53f2acaa010fe16fbc70637b315386679427e16df69edc7c124bc76b61143",
+      "displaySha256": "e50b6f0c653b8b28ea025c9af06525e2973faea53782d90986278a1eb149e296",
       "productKeys": [
         "family:stadin-d-raha-200"
       ],
@@ -101,9 +108,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "46d53f2acaa010fe16fbc70637b315386679427e16df69edc7c124bc76b61143",
+        "candidateSha256": "430330e739828d0a8acb00b0c0ccc365f9f4310e3f8c8bf554577dc961c54a69",
+        "reviewedRgbSha256": "240243b5fea376f6387ae7e19b3d51b399f0197392b9016a8391332adc930138",
+        "scope": "presentation only; exact product identity not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/family-representatives/105435b82b1527ac663765316249884bad693e12edbac92d467ce5060ac44573.webp",
@@ -1233,7 +1247,7 @@
       "sourcePath": "/assets/images/published-products/0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743.webp",
       "sourceSha256": "0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743",
       "displayPath": "/assets/images/normalized-display/0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743.webp",
-      "displaySha256": "c273f0e69c08b2407d580c9d156b8ef9f180de79c921748b81fa28e5a0d8088c",
+      "displaySha256": "635052e03586eb7fee45f490e8429776414084a2ad2150efebeea7eea217ab67",
       "productKeys": [
         "family:loprax-exir"
       ],
@@ -1243,9 +1257,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "c273f0e69c08b2407d580c9d156b8ef9f180de79c921748b81fa28e5a0d8088c",
+        "candidateSha256": "ad0502c1cf8973fe439bbd9c3f72065ce793128827d95d0f4701ac995da7f1b2",
+        "reviewedRgbSha256": "599e7ea9439a32f8061646d64565c530eb9d5124c963697f86373fbcecd91f97",
+        "scope": "presentation only; exact product identity not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/088b6c60abffe9bd159c666f1290d2a4fa07f25fc6c8876cf997e8c8077d9318.png",
@@ -1267,7 +1288,7 @@
       "sourcePath": "/assets/images/published-products/088da745a68ab498d4a6a09313915ac3724afe002a24344e6158ed7917b75654.webp",
       "sourceSha256": "088da745a68ab498d4a6a09313915ac3724afe002a24344e6158ed7917b75654",
       "displayPath": "/assets/images/normalized-display/088da745a68ab498d4a6a09313915ac3724afe002a24344e6158ed7917b75654.webp",
-      "displaySha256": "5fb2a638d681254f1b2f5d121815d1ab8379657fc2fa2fae389bf0d3381cd31e",
+      "displaySha256": "36b6eeb4b52be0c1bc2a3d69c2c527bf5b3137fce04d7d15aa5d848a4b8b7ed2",
       "productKeys": [
         "base:parsilact-kidiflora"
       ],
@@ -1277,9 +1298,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "5fb2a638d681254f1b2f5d121815d1ab8379657fc2fa2fae389bf0d3381cd31e",
+        "candidateSha256": "ff60bbd7bb19780517483784b4038599165a73d87b7264a99f7a23d8d73a7655",
+        "reviewedRgbSha256": "21f07b65ce41baff31cf49d1cb3d988cd57ca4b4271477861e398d29b6960c51",
+        "scope": "presentation only; exact product identity not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/090bcf63bc51f5e4b0240d12aba53038c8e8dd5622ef2f336fa7e28c56a76cd4.jpg",
@@ -1523,7 +1551,7 @@
       "sourcePath": "/assets/images/published-products/16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead.webp",
       "sourceSha256": "16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead",
       "displayPath": "/assets/images/normalized-display/16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead.webp",
-      "displaySha256": "10c657abe7a9060eb83e15b04d97eeea3fb729afdc7c44a483fa39cd20fe9873",
+      "displaySha256": "18194f7ed6fc42db98f97f6e7cedd7edb372b75b6524cc01c962ee9f096c2b71",
       "productKeys": [
         "family:cetirizine-abidi-60"
       ],
@@ -1533,9 +1561,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "10c657abe7a9060eb83e15b04d97eeea3fb729afdc7c44a483fa39cd20fe9873",
+        "candidateSha256": "578ccc157473cbc602da26c164799e5877457474174883eeb5939654cdb06c36",
+        "reviewedRgbSha256": "9787c7e0daa8ce8e531b8709237a4f598e7c8acc7fd5d236e050a11937009e1a",
+        "scope": "presentation only; exact product identity not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a.webp",
@@ -1879,7 +1914,7 @@
       "sourcePath": "/assets/images/published-products/246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec.webp",
       "sourceSha256": "246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec",
       "displayPath": "/assets/images/normalized-display/246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec.webp",
-      "displaySha256": "97cdb4dd99d91ccc2beab80b8fde0d05ebe8f1dce9b638897943b09ed69e35bf",
+      "displaySha256": "44084a5c7b0da35ac7bd861192f0885eab430398eef2b7978a0d820bad20480f",
       "productKeys": [
         "base:vivakids-ferosis-liposomal"
       ],
@@ -1889,9 +1924,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "97cdb4dd99d91ccc2beab80b8fde0d05ebe8f1dce9b638897943b09ed69e35bf",
+        "candidateSha256": "8b0f7bda0cf7e9522dc3d87f7579cec4b21f00a7c4b32187e38ddb7e67023ad4",
+        "reviewedRgbSha256": "ba5517170a8dcf6c9d76aea6ef8377a73ddc4c5660853fc1cabc690f397facf3",
+        "scope": "presentation only; exact product identity not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/2486e14743afafb419e64fc020ef1ceab9ffe79eac06f9dfd1050bf531e2c93e.webp",
@@ -2852,7 +2894,7 @@
       "sourcePath": "/assets/images/published-products/4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f.webp",
       "sourceSha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f",
       "displayPath": "/assets/images/normalized-display/4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f.webp",
-      "displaySha256": "9217caf173b6189b232fa05f4cb6636c1a570b0c1ca8d0ea90104d096bf409e6",
+      "displaySha256": "54dc7b2ff41ce1fb6d86874edc544de7360696987022ea76bbfaf0e65427f84f",
       "productKeys": [
         "family:hydrocortisone-irandarou-oint-15"
       ],
@@ -2862,9 +2904,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "9217caf173b6189b232fa05f4cb6636c1a570b0c1ca8d0ea90104d096bf409e6",
+        "candidateSha256": "be44a5b42c5a3992c0028d3f9f4e46c90ec91e80fc62b89d02058826cad3b9b5",
+        "reviewedRgbSha256": "0228cc59d648468c1d707a589c35c3212feeafde5091e3a290569f1dc3a1da00",
+        "scope": "presentation only; exact product identity not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526.webp",
@@ -3110,7 +3159,7 @@
       "sourcePath": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
       "sourceSha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
       "displayPath": "/assets/images/normalized-display/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
-      "displaySha256": "e5f442ce8e88feef71daf97eb3602d347c525bfd9c5ff84c0d6aae0a529381ad",
+      "displaySha256": "6f7b8f94fc400255d98b0e569cea1858868732edffeee94cc14f4c337a176d02",
       "productKeys": [
         "family:clavicillin-kowsar",
         "family:coamoxiclav-tehranchemie-125"
@@ -3121,9 +3170,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "e5f442ce8e88feef71daf97eb3602d347c525bfd9c5ff84c0d6aae0a529381ad",
+        "candidateSha256": "f62f223126bf109afed8e3694626f1d065457e0be6b01455e44b3835c6babc3b",
+        "reviewedRgbSha256": "1eb1adad7dbcadb469a93e1d56a0dd9d61ac60c344c3114017c7cf9e6cb036bc",
+        "scope": "presentation only; exact product identity not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/56e9516eddc7131d916bbcc12ff48239037391c23f07b62b1ce297b195530442.png",
@@ -3323,7 +3379,7 @@
       "sourcePath": "/assets/images/published-products/61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6.webp",
       "sourceSha256": "61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6",
       "displayPath": "/assets/images/normalized-display/61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6.webp",
-      "displaySha256": "a9488db1cefe198dc86110e870ead96b5232ff7e879a731fbc70786cc9f61f21",
+      "displaySha256": "1180ac712406ea74ef90b9752814673930f3afa98717f8548ed9d4ee1a2ec17f",
       "productKeys": [
         "family:neotadine-abidi-120"
       ],
@@ -3333,9 +3389,16 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "a9488db1cefe198dc86110e870ead96b5232ff7e879a731fbc70786cc9f61f21",
+        "candidateSha256": "c2d303c79093dea12e09b940539d0fd43921262b5333a696b05753b11aed57b1",
+        "reviewedRgbSha256": "c8ba092154ec06652b810cbda95108c71934b63e0facc112f73ceb95a22adf67",
+        "scope": "presentation only; exact product identity not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/61fe7abdc837e36eecd90d12c50bf097a5687eb33255266b54fac87067a0dca5.webp",
