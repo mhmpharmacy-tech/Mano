@@ -4,7 +4,7 @@ Decision MIC-20261216-02 revision 1. Owner approved the prototype, 12 fictional 
 
 ## Reproduce
 From this directory, in a disposable local checkout, run:
-- node adapter-test.cjs (12 fixtures + 14 guards; produces local adapter-results.json)
+- node adapter-test.cjs (12 fixtures + 16 guards; produces local adapter-results.json)
 - node score-test.cjs (7 scoring checks using invented timing only)
 - node score-trial.cjs trial-record.csv (blank template must return incomplete)
 
@@ -15,3 +15,5 @@ Compare the same twelve fictional cases between manual and assisted modes with b
 
 ## Limits
 Card text copied unchanged; ingredient, form, route and delivered identity are separate supplied annotations, never inferred from packaging. No dosage recommendation or assurance of absence of interactions. Actual pharmacist review, server authorization, version binding, privacy controls, and independent clinical assessment remain required before any runtime integration. Release blocker #317 remains separate. No human comparison has been executed by the assistant.
+
+Dedicated `MANO Reconcile synthetic validation` checks the 28 adapter cases, seven scoring checks, and blank observation template on relevant changes. It never uses live accounts, external patient data, or deployment credentials.
