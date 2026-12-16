@@ -571,6 +571,21 @@ try{
   await caseHistory.getByText('صدور کارت توسط داروساز',{exact:true}).waitFor();
   assert.equal(await caseHistory.getByText('ثبت گزارش پیگیری خانواده',{exact:true}).count(),1,'Only the linked follow-up belongs to the case history');
   assert.deepEqual(await historyFrom(otherStaffPage), { labs: [], followups: [] });
+  await refresh(desk);
+  for (const [page, workspace] of [[f,cards],[s,desk]]) {
+    const linkedCase=workspace.locator('[id="consultation-'+activeCaseId+'"]');
+    const linkedFollowups=linkedCase.getByTestId('case-linked-followups');
+    await linkedFollowups.waitFor();
+    assert.match(await linkedFollowups.textContent(),/۱ گزارش پیگیری/);
+    await linkedFollowups.getByRole('button',{name:'مشاهده گزارش مرتبط'}).click();
+    const sharedReport=workspace.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی مشترک'});
+    await sharedReport.waitFor();
+    assert.equal(await sharedReport.evaluate(el=>document.activeElement===el),true);
+    await sharedReport.getByTestId('followup-open-case').click();
+    assert.equal(await linkedCase.evaluate(el=>document.activeElement===el),true);
+  }
+  assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-open-case').count(),0);
+  assert.equal(await desk.getByText('پیگیری ساختگی خصوصی',{exact:true}).count(),0);
   await otherStaffPage.close();
   console.log('PASS: history forms persist lab and follow-up records; migration retry preserves rows, access follows the linked pharmacy case');
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
