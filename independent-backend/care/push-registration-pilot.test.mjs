@@ -108,6 +108,37 @@ export async function testPushRegistration(admin,pool,defaultSite,env){
       await client.query('ROLLBACK');
       console.log('PASS: push queue authorization, event deduplication, recall/withdrawal, expiration and renewed consent; no delivery.');
     }finally{await client.query('ROLLBACK').catch(()=>{});client.release(true);}
+    await admin.query(readFileSync(new URL('notice-push-reminders.sql',import.meta.url),'utf8'));
+    assert.equal((await request(site,s,'push-device',{reminders:true})).status,403);
+    assert.equal((await request(site,f,'push-device')).data.reminderEnabled,false);
+    assert.deepEqual((await request(site,f,'push-device',{reminders:true})).data,{reminderEnabled:true,deliveryEnabled:false});
+    assert.equal((await request(site,f,'workspace')).data.pushDevice.reminderEnabled,true);
+    assert.deepEqual((await request(site,f,'push-device',{reminders:false})).data,{reminderEnabled:false,deliveryEnabled:false});
+    const reminderClient=await admin.connect();
+    try{
+      await reminderClient.query('BEGIN');
+      const plan={version:'daily-check-v1',zone:'Asia/Tehran',startDate:'2026-12-16',endDate:'2026-12-17',times:['08:00','12:00']};
+      const slots=async p=>(await reminderClient.query("SELECT mano_care.push_due_slots($1,'2026-12-16T04:00:00Z','2026-12-16T04:35:00Z') AS due",[p])).rows;
+      assert.equal((await slots(plan))[0].due.toISOString(),'2026-12-16T04:30:00.000Z');
+      for(const invalid of [{...plan,times:['08:00','08:00']},{...plan,times:['25:00']},{...plan,startDate:'2026-02-30'},{...plan,zone:'UTC'},{...plan,startDate:'2026-11-01'},{}])assert.equal((await slots(invalid)).length,0);
+      const {rows:[clock]}=await reminderClient.query("SELECT to_char(statement_timestamp() AT TIME ZONE 'Asia/Tehran','YYYY-MM-DD') AS day,to_char(statement_timestamp() AT TIME ZONE 'Asia/Tehran','HH24:MI') AS hour,date_trunc('minute',statement_timestamp()) AS due");
+      const {rows:[fixture]}=await reminderClient.query('SELECT review FROM mano_care.cards LIMIT 1');
+      assert.ok(fixture);
+      const child=randomUUID(),caseId=randomUUID();
+      await reminderClient.query("INSERT INTO mano_care.children(id,family_id,alias,age_months) VALUES($1,$2,'Synthetic reminder child',12)",[child,family.accountId]);
+      await reminderClient.query("INSERT INTO mano_care.cases(id,child_id,family_id,pharmacy_id,question,consent_version) VALUES($1,$2,$3,$4,'Synthetic reminder','care-v1')",[caseId,child,family.accountId,pharmacy.id]);
+      const review={...fixture.review};delete review.multiMedicine;review.reminder={...plan,startDate:clock.day,endDate:clock.day,times:[clock.hour]};
+      await reminderClient.query("INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,review,attested,issued_at) VALUES($1,$2,'Synthetic medicine','Synthetic strength','Synthetic instruction','Synthetic follow-up',$3,true,$4::timestamptz-interval '1 minute')",[caseId,staff.accountId,review,clock.due]);
+      await reminderClient.query("UPDATE mano_care.notice_push_devices SET consent_at=$2::timestamptz-interval '2 minutes' WHERE session_digest=$1",[f.digest,clock.due]);
+      const count=async()=>(await reminderClient.query("SELECT count(*)::int AS n FROM mano_care.notice_push_outbox WHERE case_id=$1 AND kind='reminder'",[caseId])).rows[0].n;
+      await reminderClient.query('SELECT mano_care.enqueue_due_push_reminders()');assert.equal(await count(),0);
+      await reminderClient.query("INSERT INTO mano_care.push_reminder_consent(session_digest,consent_at) VALUES($1,$2::timestamptz-interval '1 minute')",[f.digest,clock.due]);
+      await reminderClient.query('SELECT mano_care.enqueue_due_push_reminders()');assert.equal(await count(),1);
+      await reminderClient.query("DELETE FROM mano_care.notice_push_outbox WHERE case_id=$1 AND kind='reminder'",[caseId]);
+      await reminderClient.query('SELECT mano_care.enqueue_due_push_reminders()');assert.equal(await count(),0);
+      await reminderClient.query('ROLLBACK');
+    }finally{await reminderClient.query('ROLLBACK').catch(()=>{});reminderClient.release();}
+    console.log('PASS: separately opted-in explicit Tehran reminder windows, malformed plan rejection and no replay.');
     assert.equal((await request(site,o,'push-device',{enabled:false})).status,200);
     assert.equal((await request(site,f,'push-device')).data.registered,true);
     assert.equal((await request(site,f,'push-device',{enabled:false})).status,200);
