@@ -439,6 +439,15 @@ try{
   assert.equal(await issueForm.locator('[name=care_syringeConfirmed]').isChecked(),false);
   await issueForm.locator('[name=care_syringeStep]').fill('0.5');
   await issueForm.locator('[name=care_syringeConfirmed]').check();
+  const originalStrength=await issueForm.locator('[name=strength]').inputValue();
+  await issueForm.locator('[name=strength]').fill('synthetic changed strength');
+  assert.equal(await issueForm.locator('[name=care_syringeConfirmed]').isChecked(),false);
+  await issueForm.locator('[name=strength]').fill(originalStrength);
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
+  await issueForm.locator('[name=review_enteredMg]').fill('7');
+  assert.equal(await issueForm.locator('[name=care_syringeConfirmed]').isChecked(),false);
+  await issueForm.locator('[name=review_enteredMg]').fill('6');
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
   await issueForm.locator('[name=care_snapshotEnabled]').check();
   await issueForm.locator('[name=care_ageMonths]').fill('18');
   await issueForm.locator('[name=care_ageDate]').fill('2025-01-02');
