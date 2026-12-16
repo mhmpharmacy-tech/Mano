@@ -131,6 +131,28 @@ export async function updateCase(client, actor, caseId, action, body) {
     await client.query('UPDATE mano_care.cases SET withdrawn_at=now() WHERE id=$1 AND withdrawn_at IS NULL',[caseId]);
     return;
   }
+  if (action === 'handover-consent') {
+    fields(body,['id','decision','version']);
+    requireValue(body.version==='handover-v1' && ['granted','revoked'].includes(body.decision));
+    requireValue((actor.role==='family' && row.family_id===actor.id) ||
+      (actor.role==='pharmacist' && row.pharmacy_id===actor.pharmacy_id && body.decision==='granted'),403,'NOT_ALLOWED');
+    const eventId=idField(body.id);
+    const {rows:[ready]}=await client.query("SELECT to_regclass('mano_care.handover_consent_events') IS NOT NULL AS ready");
+    requireValue(ready.ready,409,'CONSENT_AUDIT_UNAVAILABLE');
+    const values=[eventId,caseId,actor.id,actor.role,body.decision,body.version];
+    const existing=await client.query('SELECT 1 FROM mano_care.handover_consent_events WHERE id=$1 AND case_id=$2 AND actor_id=$3 AND source=$4 AND decision=$5 AND version=$6',values);
+    if(existing.rowCount===1)return;
+    requireValue(!row.withdrawn_at,409,'CONFLICT');
+    const issued=await client.query('SELECT 1 FROM mano_care.cards k WHERE k.case_id=$1 AND NOT EXISTS(SELECT 1 FROM mano_care.card_recalls r WHERE r.case_id=k.case_id)',[caseId]);
+    requireValue(issued.rowCount===1,409,'CONFLICT');
+    if(actor.role==='pharmacist'){
+      const {rows:[latestFamily]}=await client.query("SELECT decision FROM mano_care.handover_consent_events WHERE case_id=$1 AND source='family' ORDER BY created_at DESC,id DESC LIMIT 1",[caseId]);
+      requireValue(latestFamily?.decision!=='revoked',409,'CONSENT_REVOKED');
+    }
+    const inserted=await client.query('INSERT INTO mano_care.handover_consent_events(id,case_id,actor_id,source,decision,version) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(id) DO NOTHING',values);
+    await matchesRetry(client,inserted,'SELECT 1 FROM mano_care.handover_consent_events WHERE id=$1 AND case_id=$2 AND actor_id=$3 AND source=$4 AND decision=$5 AND version=$6',values);
+    return;
+  }
   // Fresh consent opens a new case; it never restores the withdrawn predecessor.
   if (action === 'replacement') {
     requireValue(actor.role === 'family' && row.family_id === actor.id,403,'NOT_ALLOWED');
@@ -369,5 +391,11 @@ export async function workspace(client, actor) {
       created_at AS "createdAt",row_number() OVER(PARTITION BY child_id ORDER BY created_at DESC,id DESC) AS rank
       FROM mano_care.child_tracking_records WHERE family_id=$1) recent
     WHERE rank<=30 ORDER BY "createdAt" DESC,id DESC`,[actor.id])).rows : [];
-  return { children, pharmacies, cases, labs, followups, profileRevisions, trackingRecords };
+  const {rows:[audit]}=await client.query("SELECT to_regclass('mano_care.handover_consent_events') IS NOT NULL AS ready");
+  const consentEvents=audit.ready&&cases.length?(await client.query(`SELECT "caseId",source,decision,version,"createdAt"
+    FROM (SELECT case_id AS "caseId",source,decision,version,created_at AS "createdAt",
+      row_number() OVER(PARTITION BY case_id ORDER BY created_at DESC,id DESC) AS rank
+      FROM mano_care.handover_consent_events WHERE case_id=ANY($1::uuid[])) events
+    WHERE rank<=20 ORDER BY "createdAt" DESC,rank ASC`,[cases.map(c=>c.id)])).rows:[];
+  return { children, pharmacies, cases, labs, followups, profileRevisions, trackingRecords, handoverAuditAvailable:audit.ready, handoverConsentEvents:consentEvents };
 }
