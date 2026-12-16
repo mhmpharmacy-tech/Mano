@@ -158,7 +158,7 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
             val registry = data?.registry
             val visual by produceState<PublishedNativeVisual?>(null, row.key, registry) {
                 value = withContext(Dispatchers.IO) {
-                    registry?.let { readPublishedNativeVisual(it, row.key.substringBefore(':'), row.key.substringAfter(':')) { path -> assets.open(path).use { input -> input.readBytes() } } }
+                    registry?.let { readAtlasVisual(it, row.key) { path -> assets.open(path).use { input -> input.readBytes() } } }
                 }
             }
             OutlinedCard(Modifier.fillMaxWidth()) {
@@ -225,7 +225,7 @@ private fun AtlasDetailDialog(row: AtlasRow, registry: JSONObject?, onClose: () 
     val assets = LocalContext.current.assets
     val visual by produceState<PublishedNativeVisual?>(null, row.key, registry) {
         value = withContext(Dispatchers.IO) {
-            registry?.let { readPublishedNativeVisual(it, row.key.substringBefore(':'), row.key.substringAfter(':')) { path -> assets.open(path).use { input -> input.readBytes() } } }
+            registry?.let { readAtlasVisual(it, row.key) { path -> assets.open(path).use { input -> input.readBytes() } } }
         }
     }
     Dialog(onDismissRequest = onClose) {
@@ -257,7 +257,7 @@ private fun AtlasComparePreview(row: AtlasRow, registry: JSONObject?) {
     val assets = LocalContext.current.assets
     val visual by produceState<PublishedNativeVisual?>(null, row.key, registry) {
         value = withContext(Dispatchers.IO) {
-            registry?.let { readPublishedNativeVisual(it, row.key.substringBefore(':'), row.key.substringAfter(':')) { path -> assets.open(path).use { input -> input.readBytes() } } }
+            registry?.let { readAtlasVisual(it, row.key) { path -> assets.open(path).use { input -> input.readBytes() } } }
         }
     }
     val photo = visual
@@ -273,3 +273,19 @@ internal fun resolveNativeAtlasName(key: String?, read: (String) -> String): Str
     return runCatching { loadAtlasData(read).rows.singleOrNull { it.key == key }?.name?.takeIf { it.isNotBlank() } }.getOrNull()
 }
 internal fun nativeAtlasQuestion(name: String): String = ("پرسش درباره محصول اطلس: " + name.take(120) + "\nغلظت و شکل روی بسته واقعی: \nپرسش من: ")
+
+/** Only explicitly pinned family references already present in the filtered APK.
+ * The existing resolver verifies the source bytes; no private registry is loaded.
+ */
+internal fun readAtlasVisual(registry: JSONObject, key: String, read: (String) -> ByteArray): PublishedNativeVisual? {
+    val direct = readPublishedNativeVisual(registry, key.substringBefore(':'), key.substringAfter(':'), read)
+    if (direct != null) return direct
+    if (key !in setOf("family:amoxicillin-kowsar", "family:amorax-dana-125")) return null
+    val entries = registry.optJSONArray("entries") ?: return null
+    // A direct record, even if unreadable, must not silently fall back.
+    if ((0 until entries.length()).any { entries.optJSONObject(it)?.optString("productKey") == key }) return null
+    val source = readPublishedNativeVisual(registry, "family", "faramox-bd-200", read) ?: return null
+    return source.takeIf {
+        it.productKey == "family:faramox-bd-200" && it.sha256 == "4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9" && it.kind == "package_reference"
+    }
+}
