@@ -125,7 +125,9 @@ try{
     const eligible=async()=>Boolean((await admin.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[pendingStaff.accountId])).rowCount);
     assert.equal(await eligible(),false);
     assert.ok((await listOwnerPharmacies(admin,{after:null})).pharmacies.some(p=>p.id===staff.id));
-    assert.ok((await listOwnerStaff(admin,{after:null})).accounts.some(a=>a.accountId===pendingStaff.accountId&&a.pending&&!a.active));
+    const beforeStaffEmail=await listOwnerStaff(admin,{after:null});
+    assert.equal(beforeStaffEmail.emailSchemaAvailable,false);
+    assert.ok(beforeStaffEmail.accounts.some(a=>a.accountId===pendingStaff.accountId&&a.pending&&!a.active&&!a.hasPassword));
     const approval={accountId:pendingStaff.accountId,action:'approve',confirmed:true,verificationRef:'fixture-reviewed-reference'};
     await assert.rejects(setOwnerStaffAccess(admin,{...approval,confirmed:false}));
     await assert.rejects(setOwnerStaffAccess(admin,{...approval,verificationRef:'SYNTHETIC-TEST'}));
@@ -347,9 +349,15 @@ try{
   await setOwnerStaffAccess(admin,{accountId:staffAccount.accountId,action:'approve',verificationRef:'fixture-verified-reference',confirmed:true});
   await assert.rejects(setupOwnerStaffEmail(pool,staffSetup,authEnv));
   await assert.rejects(setupOwnerStaffEmail(admin,{...staffSetup,confirmed:false},authEnv));
+  const listedStaff=async()=>{const result=await listOwnerStaff(admin,{after:null});assert.equal(result.emailSchemaAvailable,true);return result.accounts.find(a=>a.accountId===staffAccount.accountId);};
+  assert.equal((await listedStaff()).hasPassword,false);
   const setup=await setupOwnerStaffEmail(admin,staffSetup,authEnv);
+  assert.equal((await listedStaff()).hasPassword,false);
   await assert.rejects(staffAuth.enroll('a'.repeat(43),password),{code:'AUTH_FAILED'});
   await staffAuth.enroll(setup.code,password);
+  assert.equal((await listedStaff()).hasPassword,true);
+  assert.equal((await listedStaff()).hasKey,false);
+  await assert.rejects(setupOwnerStaffEmail(admin,staffSetup,authEnv));
   await assert.rejects(staffAuth.enroll(setup.code,password),{code:'AUTH_FAILED'});
   await assert.rejects(staffAuth.begin(staffSetup.email,'Wrong synthetic password value'),{code:'AUTH_FAILED'});
   await assert.rejects(staffAuth.begin('family@example.com',password),{code:'AUTH_FAILED'});
