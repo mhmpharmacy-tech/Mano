@@ -92,7 +92,7 @@ export function searchPublicAtlasProducts(query: string, category?: string) {
 }
 export function atlasQuestionDraft(topic?: string): string {
   if (!topic?.startsWith('atlas:')) return '';
-  const entry = findPublicAtlasProduct(topic.slice(6));
-  if (!entry) return '';
-  return ('پرسش درباره محصول اطلس: '+entry.product.name+'\nغلظت و شکل روی بسته واقعی: \nپرسش من: ').slice(0,350);
+  const product = products.get(topic.slice(6));
+  if (!product) return '';
+  return ('پرسش درباره محصول اطلس: '+product.name+'\nغلظت و شکل روی بسته واقعی: \nپرسش من: ').slice(0,350);
 }
