@@ -604,6 +604,22 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     { key: 'history', title: 'سوابق', note: 'ابطال تأییدشده یا لغو دسترسی', rows: queueGroups.history },
   ];
   const visibleCases = familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : pharmacistDesk ? queueSections.flatMap(g => g.rows) : allCases;
+  function jumpToCareRecord(id: string) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }
+  function caseFollowupLink(c: Row) {
+    if ((!familyCards && !pharmacistDesk) || c.withdrawn) return null;
+    const linked = followups.filter(item => item.caseId === c.id && item.childId === c.childId);
+    if (!linked.length) return null;
+    return <div className="no-print rounded-xl border border-[var(--mano-border)] p-3 space-y-2" data-testid="case-linked-followups">
+      <p className="text-sm font-bold">{linked.length.toLocaleString('fa-IR')} گزارش پیگیری مرتبط با این پرونده</p>
+      <p className="text-xs leading-6 text-[var(--mano-muted)]">گزارش خانواده است؛ به معنی بررسی داروساز یا تأیید درمان نیست.</p>
+      <button type="button" className={button} onClick={() => jumpToCareRecord('followup-record-'+linked[0].id)}>مشاهده گزارش مرتبط</button>
+    </div>;
+  }
   function openCardFollowup(c: Row) {
     setFollowupTarget({childId:c.childId,caseId:c.id});
     setShowFollowupForm(true);
@@ -790,9 +806,10 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             </section>}
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
-          {visibleCases.map(c => <article className={section + (familyCards ? ' !space-y-4' : '')} key={c.id} id={'consultation-' + c.id}>
+          {visibleCases.map(c => <article className={section + (familyCards ? ' !space-y-4' : '')} key={c.id} id={'consultation-' + c.id} tabIndex={-1}>
             <h4 className={familyCards ? 'text-base font-extrabold' : undefined}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p>
             <p className={familyCards ? 'whitespace-pre-wrap break-words text-sm text-[var(--mano-muted)]' : undefined}>{c.question}</p>
+            {caseFollowupLink(c)}
             {!family && !c.withdrawn && data.noticeEmailStates && <details className="rounded-xl border p-3">
               <summary className="cursor-pointer font-bold text-sm">وضعیت اطلاع‌رسانی ایمیلی</summary>
               {data.noticeEmailStates.filter(n=>n.caseId===c.id).length===0?<p className="text-xs mt-2">برای این پرونده اعلان ایمیلی ثبت نشده است.</p>:<ul className="space-y-2 mt-2">{data.noticeEmailStates.filter(n=>n.caseId===c.id).map((n,index)=><li className="text-xs" key={n.kind+':'+n.createdAt+':'+index}>{noticeKinds[n.kind]} — {noticeStates[n.state]} · <time dateTime={n.createdAt}>{dateFormat.format(new Date(n.createdAt))}</time></li>)}</ul>}
@@ -1006,7 +1023,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 {followups.length === 0 ? (
                   <p className="text-xs text-[var(--mano-muted)]">هنوز پیگیری ساختارمندی ثبت نشده است.</p>
                 ) : <div className="mano-list-divided">{followups.map((item) => (
-                  <article key={item.id} className="space-y-1.5 py-2.5 text-xs">
+                  <article key={item.id} id={'followup-record-'+item.id} tabIndex={-1} className="space-y-1.5 py-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">
                       <span>{item.alias}</span>
                       <div className="flex flex-wrap items-center gap-1">
@@ -1022,6 +1039,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     </div>
                     <p className="text-[var(--mano-muted)]">مصرف دارو: {adherenceLabels[item.adherence]}</p>
                     <p className="leading-5">{item.noteText}</p>
+                    {item.caseId && visibleCases.some(row=>row.id===item.caseId && row.childId===item.childId && !row.withdrawn) && <button type="button" className={'no-print '+button} data-testid="followup-open-case" onClick={()=>jumpToCareRecord('consultation-'+item.caseId)}>بازگشت به پرونده مرتبط</button>}
                     <time className="block text-xs text-[var(--mano-muted)]" dateTime={item.createdAt}>
                       {dateFormat.format(new Date(item.createdAt))}
                     </time>
