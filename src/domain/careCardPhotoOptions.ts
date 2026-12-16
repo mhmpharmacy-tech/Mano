@@ -1,3 +1,4 @@
+import { normalizePersian } from './persianNormalizer.ts';
 // Shared browser/server allowlist. Gallery availability alone is not a clinical
 // approval. Only published, individually identified medicine references qualify.
 export type CarePhotoOption={key:string;name:string;sha256:string;path:string;kind:string;identity:{active:string;form:string;strength:string;pack:string;manufacturer:string}};
@@ -30,4 +31,15 @@ export function findCarePhoto(options:CarePhotoOption[],binding:unknown,medicine
   const b=obj(binding);
   if(!str(b.key)||!str(b.sha256))return undefined;
   return options.find(x=>x.key===b.key&&x.sha256===b.sha256&&x.name===medicine&&x.identity.strength===strength);
+}
+
+/** Discovery only: filtering never authorizes a product or binds a photo. */
+export function filterCarePhotoOptions(options:CarePhotoOption[],query:string):CarePhotoOption[]{
+  const normalized=normalizePersian(query).replace(/٫/g,'.');
+  if(!normalized)return query.trim()?[]:options;
+  const tokens=normalized.split(' ');
+  return options.filter(x=>{
+    const text=normalizePersian([x.name,x.identity.active,x.identity.manufacturer,x.identity.form,x.identity.strength,x.identity.pack].join(' ')).replace(/٫/g,'.');
+    return tokens.every(token=>text.includes(token));
+  });
 }

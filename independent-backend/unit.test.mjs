@@ -198,6 +198,18 @@ test('family care notice text is fixed and contains no caller-provided clinical 
   await assert.rejects(send('synthetic@example.invalid','not-a-notice'),/Unknown care notice/);
 });
 
+test('care-card product discovery normalizes Persian queries without changing identity bindings',async()=>{
+  const {filterCarePhotoOptions,findCarePhoto}=await import('../src/domain/careCardPhotoOptions.ts');
+  const a={key:'a',name:'نمونه کید',sha256:'a'.repeat(64),path:'/a',kind:'package_reference',identity:{active:'Test compound',manufacturer:'شرکت نمونه',form:'شربت',strength:'2.5 mg/mL',pack:'60 mL'}};
+  const b={...a,key:'b',sha256:'b'.repeat(64),identity:{...a.identity,strength:'5 mg/mL'}};
+  const options=[a,b];
+  assert.deepEqual(filterCarePhotoOptions(options,'كيد ۲٫۵'),[a]);
+  assert.deepEqual(filterCarePhotoOptions(options,'TEST شربت'),options);
+  assert.deepEqual(filterCarePhotoOptions(options,'نام ناموجود'),[]);
+  assert.deepEqual(filterCarePhotoOptions(options,''),options);
+  assert.equal(findCarePhoto(options,{key:a.key,sha256:a.sha256},a.name,b.identity.strength),undefined);
+});
+
 test('care-card photo selection is exact, optional, current and independently attested',async()=>{
   const {readFileSync}=await import('node:fs');
   const {buildCarePhotoOptions,findCarePhoto}=await import('../src/domain/careCardPhotoOptions.ts');
