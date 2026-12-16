@@ -5,7 +5,7 @@ import { explicitCareEntryRole, getRouteTitleFa, parseHashToRoute, routeToHash, 
 describe('Hash routes', () => {
   it('preserves every top-level destination and its canonical hash', () => {
     const destinations: AppRoute['name'][] = [
-      'home', 'symptoms', 'fever-dose', 'syrup-scanner', 'vaccines', 'growth',
+      'home', 'product-atlas', 'symptoms', 'fever-dose', 'syrup-scanner', 'vaccines', 'growth',
       'nutrition', 'treatment-plan', 'medicines', 'topics', 'faq',
       'supplements-hygiene', 'skin', 'devices', 'ask-pharmacist', 'care-cards', 'labs', 'my-child',
     ];

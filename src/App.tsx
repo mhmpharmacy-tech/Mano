@@ -24,12 +24,16 @@ const CareCardsScreen = React.lazy(() => import('./screens/CareCardsScreen.tsx')
 const LabsScreen = React.lazy(() => import('./screens/LabsScreen.tsx').then((module) => ({ default: module.LabsScreen })));
 const MyChildScreen = React.lazy(() => import('./screens/MyChildScreen.tsx').then((module) => ({ default: module.MyChildScreen })));
 
+const ProductAtlasScreen = React.lazy(() => import('./screens/ProductAtlasScreen.tsx').then(module => ({ default: module.ProductAtlasScreen })));
+
 const RouteView: React.FC = () => {
   const { route } = useMano();
 
   switch (route.name) {
     case 'home':
       return <HomeScreen />;
+    case 'product-atlas':
+      return <ProductAtlasScreen />;
     case 'symptoms':
       return <SymptomNavigatorScreen key={route.initialFlowId || 'default'} initialFlowId={route.initialFlowId} />;
     case 'fever-dose':

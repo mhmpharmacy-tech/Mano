@@ -1,5 +1,6 @@
 export type AppRoute =
   | { name: 'home' }
+  | { name: 'product-atlas' }
   | { name: 'symptoms'; initialFlowId?: string }
   | { name: 'fever-dose'; prefillFormulationId?: string }
   | { name: 'syrup-scanner' }
@@ -85,6 +86,8 @@ export function parseHashToRoute(hash: string): AppRoute {
     const entry = query.get('login');
     const loginEntry = entry === 'family' || entry === 'professional' ? entry : undefined;
     switch (head) {
+      case 'product-atlas':
+        return { name: 'product-atlas' };
       case 'symptoms':
         return { name: 'symptoms', initialFlowId: segs[1] ? decodeURIComponent(segs[1]) : undefined };
       case 'fever-dose':
@@ -158,6 +161,8 @@ export function getRouteTitleFa(route: AppRoute): string {
   switch (route.name) {
     case 'home':
       return `${BASE_SITE_TITLE_FA} — همراه سلامت و مراقبت کودک`;
+    case 'product-atlas':
+      return `اطلس شناسایی محصولات | ${BASE_SITE_TITLE_FA}`;
     case 'symptoms':
       return `بررسی علائم و هشدارهای خطر | ${BASE_SITE_TITLE_FA}`;
     case 'fever-dose':
