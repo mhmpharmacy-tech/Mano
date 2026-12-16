@@ -1,0 +1,152 @@
+name: MANO Command Center real-image smoke
+on:
+  push:
+    branches: [mano-command-center-image-smoke]
+    paths: ['.github/workflows/mano-command-center-image-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cdc6f3ad596685074c2125a3770fe85cfeca0372
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image dependency
+        run: python -m pip install Pillow==11.3.0
+      - name: Test real repository image without publication
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/mano-engine"
+          cd "$RUNNER_TEMP/mano-engine"
+          cat > mano_image_batch.py <<'PYENGINE'
+          #!/usr/bin/env python3
+          """Deterministic candidate preparation; no automated product/clinical approval."""
+          import argparse, hashlib, io, json, os, re, sys, tempfile
+          from pathlib import Path
+          from PIL import Image, ImageChops, ImageOps
+          
+          SIZE, TARGET = 1600, 1312
+          ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$')
+          def sha(data): return hashlib.sha256(data).hexdigest()
+          def white(im): return Image.new('RGB', im.size, (255,255,255))
+          def write_once(path, data):
+              if path.exists():
+                  if path.read_bytes() != data: raise ValueError(f'conflict: {path.name}; use a new revision ID')
+                  return
+              path.parent.mkdir(parents=True, exist_ok=True)
+              try:
+                  with path.open('xb') as f: f.write(data)
+              except FileExistsError:
+                  if path.read_bytes()!=data: raise ValueError(f'concurrent conflict: {path.name}')
+          def normalize(item, base, out):
+              rid=item.get('id'); origin=item.get('origin'); source=item.get('source')
+              if not isinstance(rid,str) or not ID.fullmatch(rid): raise ValueError('invalid revision ID')
+              if origin not in ('real-photo','reconstruction'): raise ValueError('origin must be real-photo or reconstruction')
+              if not isinstance(source,str) or not source.strip(): raise ValueError('source required')
+              if origin=='reconstruction' and not item.get('reference'): raise ValueError('reconstruction needs actual reference')
+              if item.get('rights_status') not in ('authorized','unknown','restricted'): raise ValueError('rights_status required')
+              p=(base/item['path']).resolve(); raw=p.read_bytes()
+              with Image.open(io.BytesIO(raw)) as opened:
+                  if opened.n_frames!=1: raise ValueError('animated/multipage input not supported')
+                  im=ImageOps.exif_transpose(opened).convert('RGBA')
+              alpha=im.getchannel('A'); rgb=white(im); rgb.paste(im,mask=alpha)
+              # Transparent inputs have an explicit silhouette; opaque white backgrounds
+              # must be pre-reviewed. Never guess a mask on a cluttered photograph.
+              if alpha.getextrema()[0]<255:
+                  box=alpha.getbbox()
+              else:
+                  if item.get('white_background_reviewed') is not True: raise ValueError('opaque input needs reviewed pure-white background or a verified transparent cutout')
+                  # Exact difference avoids erasing light colored packaging. Border must be white.
+                  diff=ImageChops.difference(rgb,white(rgb)); box=diff.getbbox()
+                  if box and (box[0]==0 or box[1]==0 or box[2]==rgb.width or box[3]==rgb.height):
+                      raise ValueError('foreground touches edge; inspect crop or cutout')
+              if not box: raise ValueError('empty foreground')
+              if item.get('bbox') is not None:
+                  b=item['bbox']
+                  if not isinstance(b,list) or len(b)!=4 or any(type(x)!=int for x in b): raise ValueError('invalid bbox')
+                  if not(0<=b[0]<=box[0]<box[2]<=b[2]<=rgb.width and 0<=b[1]<=box[1]<box[3]<=b[3]<=rgb.height): raise ValueError('bbox would crop visible pixels')
+                  # Use detected nonwhite/alpha bounds to center, not excess padding.
+              crop=rgb.crop(box); w,h=crop.size
+              if min(w,h)<32: raise ValueError('foreground too small')
+              nw,nh=(TARGET,max(1,round(h*TARGET/w))) if w>=h else (max(1,round(w*TARGET/h)),TARGET)
+              result=Image.new('RGB',(SIZE,SIZE),'white'); xy=((SIZE-nw)//2,(SIZE-nh)//2)
+              result.paste(crop.resize((nw,nh),Image.Resampling.LANCZOS),xy)
+              buf=io.BytesIO(); result.save(buf,'WEBP',lossless=True,method=6); data=buf.getvalue()
+              with Image.open(io.BytesIO(data)) as check:
+                  decoded=check.convert('RGB')
+                  if check.format!='WEBP' or check.size!=(SIZE,SIZE) or ImageChops.difference(result,decoded).getbbox(): raise ValueError('lossless roundtrip failed')
+              original=out/'originals'/f'{rid}-{sha(raw)[:16]}.bin'; candidate=out/'candidates'/f'{rid}.webp'
+              write_once(original,raw); write_once(candidate,data)
+              bbox=ImageChops.difference(result,white(result)).getbbox()
+              return {'id':rid,'source':source,'origin':origin,'reference':item.get('reference'),'rights_status':item['rights_status'], 'original':str(original.relative_to(out)),'original_sha256':sha(raw),'candidate':str(candidate.relative_to(out)), 'candidate_sha256':sha(data),'canvas':[SIZE,SIZE],'planned_foreground_size':[nw,nh],'actual_nonwhite_bbox':bbox,'source_foreground_size':[w,h],'upscaled':max(w,h)<TARGET,'technical_status':'candidate_prepared','identity_status':'pending_human_review','visual_status':'pending_human_review','clinical_status':'not_assessed','publication_status':'not_applied'}
+          
+          def batch(manifest,out):
+              items=json.loads(manifest.read_text(encoding='utf-8'))
+              if not isinstance(items,list): raise ValueError('manifest must be an array')
+              out.mkdir(parents=True,exist_ok=True); rows=[]; ids=set(); seen={}
+              for item in items:
+                  try:
+                      if not isinstance(item,dict): raise ValueError('item must be object')
+                      if item.get('id') in ids: raise ValueError('duplicate revision ID')
+                      ids.add(item.get('id'))
+                      row=normalize(item,manifest.parent,out)
+                      if row['original_sha256'] in seen: row['duplicate_original_of']=seen[row['original_sha256']]; row['technical_status']='duplicate_review'
+                      else: seen[row['original_sha256']]=row['id']
+                  except (ValueError,TypeError,KeyError,OSError) as exc:
+                      row={'id':item.get('id') if isinstance(item,dict) else None,'technical_status':'blocked','reason':str(exc),'publication_status':'not_applied'}
+                  rows.append(row)
+              # Immutable reports by content hash; retries do not erase history.
+              data=(json.dumps(rows,ensure_ascii=False,indent=2)+'\n').encode(); report=out/f'report-{sha(data)[:16]}.json'; write_once(report,data)
+              return rows,report
+          
+          def main():
+              ap=argparse.ArgumentParser(); ap.add_argument('manifest',type=Path); ap.add_argument('output',type=Path); args=ap.parse_args()
+              rows,report=batch(args.manifest,args.output)
+              print(json.dumps({'report':str(report),'prepared':sum(x['technical_status']=='candidate_prepared' for x in rows),'duplicates':sum(x['technical_status']=='duplicate_review' for x in rows),'blocked':sum(x['technical_status']=='blocked' for x in rows)}))
+              return int(any(x['technical_status']=='blocked' for x in rows))
+          if __name__=='__main__': sys.exit(main())
+          PYENGINE
+          cat > smoke.py <<'PYTEST'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          from PIL import Image, ImageChops
+          from mano_image_batch import batch
+          source=Path("public/assets/images/products/sideral-gocce.webp")
+          raw=source.read_bytes()
+          blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+          assert blob=="df9da6b3fb7a690a24b25179bd107d7cc5e9e482", "source differs from expected Git blob"
+          work=Path(os.environ["RUNNER_TEMP"])/"mano-smoke"
+          work.mkdir(exist_ok=True)
+          shutil.copyfile(source,work/"source.webp")
+          with Image.open(source) as im:
+              rgb=im.convert("RGB")
+              box=ImageChops.difference(rgb,Image.new("RGB",rgb.size,"white")).getbbox()
+              dims=rgb.size
+              border_ok=bool(box and box[0]>0 and box[1]>0 and box[2]<rgb.width and box[3]<rgb.height)
+          print(json.dumps({"source_blob":blob,"dimensions":dims,"bbox":box,"white_border":border_ok}))
+          # This is a technical-only experiment, not human review or publication approval.
+          item={"id":"sideral-gocce-smoke","path":"source.webp","source":"https://github.com/mhmpharmacy-tech/Mano/blob/cdc6f3ad596685074c2125a3770fe85cfeca0372/public/assets/images/products/sideral-gocce.webp","origin":"real-photo","rights_status":"unknown","white_background_reviewed":border_ok}
+          manifest=work/"manifest.json"
+          manifest.write_text(json.dumps([item]))
+          rows,report=batch(manifest,work/"output")
+          print(json.dumps(rows,ensure_ascii=False))
+          assert rows[0]["technical_status"]=="candidate_prepared",rows
+          assert rows[0]["publication_status"]=="not_applied"
+          assert rows[0]["identity_status"]=="pending_human_review"
+          PYTEST
+          cd "$GITHUB_WORKSPACE"
+          python "$RUNNER_TEMP/mano-engine/smoke.py"
+      - name: Upload candidate and evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-command-center-sideral-smoke
+          path: ${{ runner.temp }}/mano-smoke/output/
+          if-no-files-found: warn
+          retention-days: 7
