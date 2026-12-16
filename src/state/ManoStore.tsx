@@ -276,7 +276,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setRoute(next);
       if (next.name === 'pharmacist-portal' || ('loginEntry' in next && next.loginEntry === 'professional')) {
         setWorkspaceRole('pharmacist');
-      } else if (next.name === 'home') {
+      } else if (next.name === 'home' || ('loginEntry' in next && next.loginEntry === 'family')) {
         setWorkspaceRole('family');
       }
       const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -304,7 +304,7 @@ export const ManoProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setRoute(next);
     if (next.name === 'pharmacist-portal' || ('loginEntry' in next && next.loginEntry === 'professional')) {
       setWorkspaceRole('pharmacist');
-    } else if (next.name === 'home') {
+    } else if (next.name === 'home' || ('loginEntry' in next && next.loginEntry === 'family')) {
       setWorkspaceRole('family');
     }
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

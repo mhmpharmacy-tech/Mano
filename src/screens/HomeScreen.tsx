@@ -134,6 +134,38 @@ export const HomeScreen: React.FC = () => {
       className="mano-flow-page min-w-0 space-y-7 [overflow-wrap:anywhere] sm:space-y-8"
       data-testid="home-screen"
     >
+      <section aria-label="مسیر ورود به مانوکید" data-testid="home-role-entry" className="space-y-3">
+        <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
+          <button
+            type="button"
+            data-testid="home-family-entry"
+            onClick={() => navigate(privateCareEnabled ? { name: 'my-child', loginEntry: 'family' } : { name: 'my-child' })}
+            className="mano-btn-primary min-h-[64px] min-w-0 flex-col rounded-2xl px-3 py-3 text-center"
+          >
+            <span className="text-sm font-extrabold">{privateCareEnabled ? 'ورود خانواده' : 'فضای خانواده'}</span>
+            <span className="text-[11px] font-medium leading-5">پرونده کودک و مراقبت</span>
+          </button>
+          <button
+            type="button"
+            data-testid="home-pharmacist-entry"
+            onClick={() => navigate(privateCareEnabled ? { name: 'ask-pharmacist', loginEntry: 'professional' } : { name: 'pharmacist-portal' })}
+            className="flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-3 py-3 text-center text-[var(--mano-plum-ink)] focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <span className="text-sm font-extrabold">{privateCareEnabled ? 'ورود داروساز' : 'پرتال داروسازان'}</span>
+            <span className="text-[11px] font-medium leading-5">میز کار مستقل داروخانه</span>
+          </button>
+        </div>
+        {privateCareEnabled ? (
+          <button type="button" data-testid="home-continue-care" onClick={() => navigate({ name: 'care-cards' })}
+            className="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-full border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-4 text-xs font-bold text-[var(--mano-gold-ink)]">
+            <span>ادامهٔ مراقبت داروخانه (کارت مراقبت)</span>
+            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </button>
+        ) : (
+          <p className="text-xs leading-6 text-[var(--mano-muted)]">در این نسخه، ابزارهای آموزشی در دسترس‌اند؛ حساب مستقل مراقبت فعال نیست.</p>
+        )}
+      </section>
+
       {/* 1. Luminous Soft-Glass Hero Sanctuary — Product Introduction & Quick Actions */}
       <section
         aria-labelledby="home-heading"
@@ -377,26 +409,6 @@ export const HomeScreen: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {privateCareEnabled && (
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            className="mano-btn-primary min-h-11 rounded-full px-5 text-xs font-bold"
-            onClick={() => navigate({ name: 'my-child', loginEntry: 'family' })}
-          >
-            ورود به حساب خانواده
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate({ name: 'care-cards' })}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-4 text-xs font-bold text-[var(--mano-gold-ink)] hover:border-[var(--mano-gold)]"
-          >
-            <span>ادامهٔ مراقبت داروخانه (کارت مراقبت)</span>
-            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-          </button>
-        </div>
-      )}
 
       {/* Unified Connected Workspace Sheet — Product Discovery, Quick Tools & Supplements */}
       <div className="mano-sheet">

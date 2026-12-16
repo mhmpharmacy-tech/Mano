@@ -751,6 +751,16 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await assessment.count(), 0);
 
   await openRoute(page, "home", "home-screen");
+  await page.getByTestId("home-role-entry").waitFor();
+  await page.getByTestId("home-family-entry").click();
+  await page.getByTestId("my-child-screen").waitFor();
+  assert.equal(new URL(page.url()).hash, "#/my-child");
+  await openRoute(page, "home", "home-screen");
+  await page.getByTestId("home-pharmacist-entry").click();
+  await page.getByTestId("pharmacist-portal-screen").waitFor();
+  assert.equal(new URL(page.url()).hash, "#/pharmacist-portal");
+  await openRoute(page, "home", "home-screen");
+  assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
   const coreToggle = page.getByTestId("home-drawer-core-toggle");
   assert.equal(await coreToggle.getAttribute("aria-expanded"), "false");
   await coreToggle.click();
