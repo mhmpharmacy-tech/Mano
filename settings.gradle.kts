@@ -16,11 +16,13 @@ pluginManagement {
             "https://storage-download.googleapis.com/maven-central/maven2/"
         ).forEachIndexed { index, endpoint ->
             maven {
-                name = "PinnedComposeMarkerMirror" + index
+                name = "PinnedKotlinMarkerMirror" + index
                 url = uri(endpoint)
                 content {
                     includeVersion("org.jetbrains.kotlin.plugin.compose", "org.jetbrains.kotlin.plugin.compose.gradle.plugin", "2.2.10")
                     includeVersion("org.jetbrains.kotlin", "compose-compiler-gradle-plugin", "2.2.10")
+                    includeVersion("org.jetbrains.kotlin.plugin.serialization", "org.jetbrains.kotlin.plugin.serialization.gradle.plugin", "2.2.10")
+                    includeVersion("org.jetbrains.kotlin", "kotlin-serialization", "2.2.10")
                 }
             }
         }
