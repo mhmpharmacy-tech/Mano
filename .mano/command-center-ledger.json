@@ -68,6 +68,30 @@
         }
       ],
       "note": "Automatic multi-source collector installed; discovery uses available web tools, explicit HTTPS source allowlist, rights and identity remain unreviewed. Network trial against 10 historical source links; report only. No assumption that those products remain missing; no main changes."
+    },
+    {
+      "id": "collector-network-result-49804566689",
+      "type": "test",
+      "observed_main": "2ce906f9004d9a51cda8f61159e456c82e5c4f4f",
+      "status": "partial_network_acquisition_verified",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49804566689",
+      "note": "8 synthetic tests passed. 10 historical sources tested: 2 downloaded unreviewed, 8 blocked/no candidate; artifact contains report only, not image bytes. No new catalog coverage or rights/identity approval inferred."
+    },
+    {
+      "id": "main-2ce906f-push-check-snapshot",
+      "type": "test",
+      "observed_main": "2ce906f9004d9a51cda8f61159e456c82e5c4f4f",
+      "status": "six_success_one_in_progress",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49806269805",
+      "note": "Six of seven push workflows successful, Android running at observation; PR #578 merged. Does not prove deployment."
+    },
+    {
+      "id": "public-probe-49803559526-rerun",
+      "type": "deployment",
+      "observed_main": "2ce906f9004d9a51cda8f61159e456c82e5c4f4f",
+      "status": "failed_probe_rerun_queued",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49803559526",
+      "note": "Previous probe 6 required checks passed; normalized representative HTTP 404 failed, care database TLS false, assetlinks HTTP 404 warnings. Failed-job rerun accepted and queued; production not verified. Probe checks prior main asset, not exact current deployed SHA."
     }
   ]
 }
