@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "repository": "mhmpharmacy-tech/Mano",
+  "records": [
+    {
+      "id": "bootstrap-2026-12-16",
+      "type": "system-check",
+      "observed_main": "cdc6f3ad596685074c2125a3770fe85cfeca0372",
+      "status": "main_read_verified",
+      "note": "Ledger initialized; no product approvals inferred. No production change made."
+    }
+  ]
+}
