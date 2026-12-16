@@ -54,7 +54,10 @@
       "clinicalApproved": false,
       "runtimeImported": false,
       "currentPackVerified": false,
-      "limitation": "Unmodified retailer reference; visible label evidence not physical package verification or clinical approval."
+      "limitation": "Unmodified retailer reference; visible label evidence not physical package verification or clinical approval.",
+      "ownerVisualApproved": true,
+      "ownerVisualApprovalScope": "general_reference_only",
+      "ownerVisualApprovalEvidence": "docs/review/catalog-photo-discovery/20261216-five-gallery-reference-owner-confirmation.json"
     },
     {
       "id": "feroglobin-plus-side",
