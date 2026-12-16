@@ -429,6 +429,10 @@ try{
   assert.equal(labelRows[0],'کودک نمونه');
   assert.deepEqual(labelRows.slice(2),['نمونه medicine','نمونه strength',expectedInstructions]);
   await f.goto(site.origin+'/?autostart=1#/');
+  const continueCare = f.getByTestId('home-continue-care');
+  await continueCare.waitFor({state:'visible'});
+  assert.equal(await continueCare.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('[data-testid="home-family-entry"]')) & Node.DOCUMENT_POSITION_FOLLOWING)),true,'Continue care precedes new family entry');
+  assert.equal(await continueCare.getAttribute('aria-describedby'),'home-continue-care-description');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
   await cards.getByText('مقدار هر نوبت: ۲٫۵ میلی‌لیتر (معادل ۶ میلی‌گرم) نمونه instructions',{exact:true}).waitFor();
   assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
