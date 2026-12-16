@@ -184,6 +184,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/4276f31a2252cc92c13306556f8fc082f2fb27ca"
       ],
       "note": "Fixed TS2367 redundant comparison. Prior Android failure was Maven 429. Reconciled with latest main, behind 0, four intended changed files only. New CI not yet registered. No merge or clinical approval."
+    },
+    {
+      "id": "lockfile-regression-recovery-d3e7d3cd",
+      "type": "system-check",
+      "observed_main": "d3e7d3cd615a66c230d324c8585b347ae63c0316",
+      "status": "lockfiles_restored_on_main_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/d3e7d3cd615a66c230d324c8585b347ae63c0316",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/589",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/583"
+      ],
+      "note": "PR 583 CI failed npm ci because main 84431e8b lost 39 root and 1 backend lock entries; unchanged package manifests and identical common package metadata verified. Created repair PR 589, but concurrent main restored both identical green f0201f9c blobs; closed redundant PR without merging. Main PostgreSQL and catalog checks successful; other checks pending. PR 583 reconciled head 4276f31a; CI pending. No clinical approval, merge of PR 583 or deployment claimed."
     }
   ]
 }
