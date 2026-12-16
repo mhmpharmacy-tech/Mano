@@ -3,7 +3,7 @@ import { useMano } from '../state/ManoStore.tsx';
 
 export function ProductAtlasScreen() {
   const { navigate } = useMano();
-  return <main dir="rtl" className="mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
+  return <div dir="rtl" className="mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
     <button type="button" onClick={() => navigate({ name: 'home' })} className="mano-btn-outline min-h-[44px]">بازگشت به خانه</button>
     <header className="space-y-2 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-5">
       <p className="text-xs font-bold text-[var(--mano-primary)]" lang="en" dir="ltr">MANO ATLAS</p>
@@ -20,5 +20,5 @@ export function ProductAtlasScreen() {
       </div>
       <p className="text-xs leading-6 text-[var(--mano-muted)]">نام، شکل و غلظت روی بسته را هنگام پرسش وارد کنید. در این نسخه تطبیق خودکار انجام نمی‌شود.</p>
     </section>
-  </main>;
+  </div>;
 }
