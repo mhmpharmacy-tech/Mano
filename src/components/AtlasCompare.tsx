@@ -1,33 +1,12 @@
 import { useId, useState } from 'react';
-import catalog from '../data/clinical-rules/unified-product-review.json';
-import published from '../data/catalog-review/published-product-photos.json';
-import representatives from '../data/catalog-review/family-representative-visuals.json';
-import { compareAtlasIdentities, type AtlasIdentity } from '../domain/atlasComparison.ts';
-import { matchesPackageSearch } from '../domain/packagePhotoSearch.ts';
-
-type Visual = { productKey: string; name: string; path: string; representedProductKeys?: string[]; displayScope?: string };
-type Product = { key: string; name: string; reportedIdentity?: AtlasIdentity | null };
-const photos = new Map<string, { photo: Visual; representative: boolean }>();
-for (const photo of published.entries as Visual[]) {
-  for (const key of [photo.productKey, ...(photo.representedProductKeys ?? [])]) {
-    if (!photos.has(key) || key === photo.productKey) photos.set(key, { photo, representative: key !== photo.productKey });
-  }
-}
-for (const photo of representatives.entries as Visual[]) {
-  if (photo.displayScope === 'general_reference') continue;
-  for (const key of [photo.productKey, ...(photo.representedProductKeys ?? [])]) {
-    if (!photos.has(key)) photos.set(key, { photo, representative: true });
-  }
-}
-const products = (catalog.items as Product[]).filter(p => photos.has(p.key));
-const productByKey = new Map(products.map(p => [p.key, p]));
+import { compareAtlasIdentities } from '../domain/atlasComparison.ts';
+import { findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
+const productByKey = new Map(publicAtlasProducts.map(p => [p.key, p]));
 
 function ProductPicker({ label, value, onChange, excluded }: { label: string; value: string; onChange: (key: string) => void; excluded: string }) {
   const id = useId();
   const [query, setQuery] = useState('');
-  const results = products.filter(p => p.key !== excluded && matchesPackageSearch(
-    [p.name, p.key.replace(/[:_-]/g, ' ').replace(/\d+/g, ''), ...Object.values(p.reportedIdentity ?? {}).filter(Boolean)].join(' '), query,
-  ));
+  const results = searchPublicAtlasProducts(query).filter(p => p.key !== excluded);
   const visible = results.slice(0, 40);
   const selected = productByKey.get(value);
   return <div className="min-w-0 space-y-2">
@@ -44,13 +23,13 @@ function ProductPicker({ label, value, onChange, excluded }: { label: string; va
 }
 
 function SelectedPackage({ product }: { product: Product }) {
-  const entry = photos.get(product.key);
+  const entry = findPublicAtlasProduct(product.key);
   const [failed, setFailed] = useState(false);
-  if (!entry) return null;
+  if (!entry) return <p className="text-xs">مرجع تصویری عمومی ثبت نشده؛ مشخصات متنی قابل بررسی است.</p>;
   return <div className="rounded-xl border border-[var(--mano-border)] p-2">
-    {!failed && <img src={entry.photo.path} onError={() => setFailed(true)} alt={'مرجع ظاهر بسته: ' + entry.photo.name} loading="lazy" className="h-32 w-full rounded-lg bg-white object-contain"/>}
+    {!failed && <img src={entry.visual.path} onError={() => setFailed(true)} alt={'مرجع ظاهر بسته: ' + entry.visual.name} loading="lazy" className="h-32 w-full rounded-lg bg-white object-contain"/>}
     {failed && <p className="text-xs">تصویر در دسترس نیست</p>}
-    <p className="mt-1 text-xs leading-6">{entry.representative ? 'تصویر نماینده؛ ممکن است با محصول انتخابی متفاوت باشد.' : 'مرجع ظاهری؛ متن برچسب تأیید نشده است.'}</p>
+    <p className="mt-1 text-xs leading-6">{entry.visual.identityConflictReferenceOnly ? 'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده' : entry.representative ? 'تصویر نماینده؛ ممکن است با محصول انتخابی متفاوت باشد.' : 'مرجع ظاهری؛ متن برچسب تأیید نشده است.'}</p>
   </div>;
 }
 
