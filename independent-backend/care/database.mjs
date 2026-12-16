@@ -66,6 +66,16 @@ export async function verifyDatabase(pool) {
       AND EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid='mano_care.child_profile_revisions'::regclass AND conname='child_profile_past_history_valid' AND convalidated)
       AND has_table_privilege(current_user,'mano_care.child_tracking_records','SELECT')
       AND NOT EXISTS (SELECT 1 FROM unnest(ARRAY['id','child_id','family_id','kind','event_date','value_units','vaccine_label']) AS col(name) WHERE NOT has_column_privilege(current_user,'mano_care.child_tracking_records',col.name,'INSERT'))
+      AND CASE WHEN to_regclass('mano_care.handover_consent_events') IS NULL THEN true ELSE (
+        EXISTS(SELECT 1 FROM pg_class c WHERE c.oid=to_regclass('mano_care.handover_consent_events')
+          AND c.relrowsecurity AND c.relforcerowsecurity AND c.relowner<>r.oid)
+        AND has_table_privilege(current_user,'mano_care.handover_consent_events','SELECT')
+        AND NOT has_any_column_privilege(current_user,'mano_care.handover_consent_events','UPDATE')
+        AND NOT has_table_privilege(current_user,'mano_care.handover_consent_events','DELETE,TRUNCATE')
+        AND NOT has_column_privilege(current_user,'mano_care.handover_consent_events','created_at','INSERT')
+        AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['id','case_id','actor_id','source','decision','version']) AS col(name)
+          WHERE NOT has_column_privilege(current_user,'mano_care.handover_consent_events',col.name,'INSERT'))
+      ) END
       AND (SELECT count(*)=11 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
            WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages','card_recalls','recall_receipts','case_replacements','lab_records','followup_records','child_profile_revisions','child_tracking_records')
              AND c.relrowsecurity AND c.relowner<>r.oid
