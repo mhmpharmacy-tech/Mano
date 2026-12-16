@@ -316,6 +316,9 @@ export async function workspace(client, actor) {
       || CASE WHEN k.review->>'version'='review-v1' AND jsonb_typeof(k.review->'patientSnapshot')='object'
         THEN jsonb_build_object('patientSnapshot',jsonb_build_object('ageMonths',k.review->'patientSnapshot'->'ageMonths','weightGrams',k.review->'patientSnapshot'->'weightGrams','weightDate',k.review->'patientSnapshot'->'weightDate','ageDate',k.review->'patientSnapshot'->'ageDate'))
         ELSE '{}'::jsonb END
+      || CASE WHEN k.review->>'version'='review-v1' AND k.review->>'mode'='liquid' AND jsonb_typeof(k.review->'oralSyringe')='object'
+        THEN jsonb_build_object('oralSyringe',jsonb_build_object('capacityUl',k.review->'oralSyringe'->'capacityUl','stepUl',k.review->'oralSyringe'->'stepUl','confirmed',k.review->'oralSyringe'->'confirmed'))
+        ELSE '{}'::jsonb END
       || CASE WHEN k.review->>'version'='review-v1' AND k.review->>'mode'='liquid'
           AND jsonb_typeof(k.review->'liquid'->'enteredMl')='string' AND jsonb_typeof(k.review->'liquid'->'enteredMg')='string'
         THEN jsonb_build_object('liquidDose',jsonb_build_object('ml',k.review->'liquid'->>'enteredMl','mg',k.review->'liquid'->>'enteredMg'))
@@ -341,6 +344,9 @@ export async function workspace(client, actor) {
           'instructions',i.value->>'instructions','followUp',i.value->>'followUp')
           || CASE WHEN (i.value->'review')->>'version'='review-v1' AND jsonb_typeof((i.value->'review')->'patientSnapshot')='object'
             THEN jsonb_build_object('patientSnapshot',jsonb_build_object('ageMonths',(i.value->'review')->'patientSnapshot'->'ageMonths','weightGrams',(i.value->'review')->'patientSnapshot'->'weightGrams','weightDate',(i.value->'review')->'patientSnapshot'->'weightDate','ageDate',(i.value->'review')->'patientSnapshot'->'ageDate'))
+            ELSE '{}'::jsonb END
+          || CASE WHEN (i.value->'review')->>'version'='review-v1' AND (i.value->'review')->>'mode'='liquid' AND jsonb_typeof((i.value->'review')->'oralSyringe')='object'
+            THEN jsonb_build_object('oralSyringe',jsonb_build_object('capacityUl',(i.value->'review')->'oralSyringe'->'capacityUl','stepUl',(i.value->'review')->'oralSyringe'->'stepUl','confirmed',(i.value->'review')->'oralSyringe'->'confirmed'))
             ELSE '{}'::jsonb END
           || CASE WHEN (i.value->'review')->>'version'='review-v1' AND (i.value->'review')->>'mode'='liquid'
               AND jsonb_typeof((i.value->'review')->'liquid'->'enteredMl')='string' AND jsonb_typeof((i.value->'review')->'liquid'->'enteredMg')='string'
