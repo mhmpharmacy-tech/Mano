@@ -6,7 +6,7 @@ import {connectDatabase,verifyOperatorDatabase} from './database.mjs';
 import {familyKey} from './family-crypto.mjs';
 import {provisionEmailOnlyFamily} from './family-operator.mjs';
 import {listOwnerFamilies,disableOwnerFamily} from './owner-accounts.mjs';
-import {ownerOverview,ownerAudit,ownerCreatePharmacy} from './owner-dashboard.mjs';
+import {ownerOverview,ownerAudit,ownerCreatePharmacy,ownerPharmacyAccess} from './owner-dashboard.mjs';
 import {listOwnerStaff,listOwnerPharmacies,createPendingOwnerStaff,setOwnerStaffAccess,setupOwnerStaffEmail} from './owner-staff.mjs';
 
 // Never mount this handler in the public app. Requires owner-controlled, trusted workstation.
@@ -17,7 +17,7 @@ async function overview(){try{const r=await request('/overview',{}),m=byId('metr
 byId('overviewLoad').onclick=overview;
 const filter=(input,list)=>{const apply=()=>{const q=input.value.trim().toLowerCase();for(const li of list.children)li.hidden=!li.textContent.toLowerCase().includes(q);};input.oninput=apply;new MutationObserver(apply).observe(list,{childList:true});};
 filter(byId('familySearch'),list);filter(byId('staffSearch'),staffList);
-let pCursor=null;async function pharmacyList(after){try{const r=await request('/staff/pharmacies',{after,includeInactive:true}),out=byId('pharmacyList');out.replaceChildren();for(const p of r.pharmacies){const li=document.createElement('li');li.textContent=p.name+' — '+(p.active?'فعال':'غیرفعال');out.append(li);}pCursor=r.next;byId('pharmacyNext').hidden=!pCursor;}catch{status.textContent='دریافت فهرست داروخانه‌ها ناموفق بود.';}}
+let pCursor=null;async function pharmacyList(after){try{const r=await request('/staff/pharmacies',{after,includeInactive:true}),out=byId('pharmacyList');out.replaceChildren();for(const p of r.pharmacies){const li=document.createElement('li');li.textContent=p.name+' — '+(p.active?'فعال':'غیرفعال');const b=document.createElement('button');b.type='button';b.textContent=p.active?'تعلیق داروخانه':'بازگشایی داروخانه';b.onclick=async()=>{const action=p.active?'suspend':'reopen';if(!confirm(action==='suspend'?'داروخانه و حساب داروسازان وابسته تعلیق و نشست‌ها باطل شوند؟ سوابق مراقبت حذف نمی‌شوند.':'مجوز فعالیت داروخانه بررسی شده است؟ داروسازان خودکار فعال نمی‌شوند.'))return;b.disabled=true;try{await request('/pharmacy/access',{pharmacyId:p.id,action,confirmed:true});byId('staffPharmacy').replaceChildren();await pharmacyList(null);await staffLoad(null);await overview();status.textContent=action==='suspend'?'داروخانه و دسترسی کارکنان تعلیق شد.':'داروخانه بازگشایی شد؛ بررسی مستقل داروسازان لازم است.';}catch{status.textContent='تغییر وضعیت تأیید نشد؛ فهرست را تازه‌سازی کنید.';b.disabled=false;}};li.append(b);out.append(li);}pCursor=r.next;byId('pharmacyNext').hidden=!pCursor;}catch{status.textContent='دریافت فهرست داروخانه‌ها ناموفق بود.';}}
 byId('pharmacyListLoad').onclick=()=>pharmacyList(null);byId('pharmacyNext').onclick=()=>pharmacyList(pCursor);
 byId('pharmacyForm').onsubmit=async e=>{e.preventDefault();if(!confirm('نام داروخانه و مجوز ثبت آن بررسی شده است؟'))return;const b=byId('pharmacyCreate');b.disabled=true;try{await request('/pharmacy/create',{name:byId('pharmacyName').value,confirmed:true});e.target.reset();await pharmacyList(null);await overview();status.textContent='داروخانه ثبت شد.';}catch{status.textContent='ثبت داروخانه تأیید نشد؛ از ثبت تکراری خودداری کنید.';}finally{b.disabled=false;}};
 let auditCursor=null;const events={family_created:'ایجاد حساب خانواده',family_enabled:'فعال‌سازی خانواده',family_disabled:'تعلیق خانواده',staff_created:'ثبت داروساز',staff_approved:'تأیید داروساز',staff_suspended:'تعلیق داروساز',staff_verification_changed:'تغییر بررسی صلاحیت',pharmacy_created:'ثبت داروخانه',pharmacy_enabled:'فعال‌سازی داروخانه',pharmacy_disabled:'تعلیق داروخانه'};
@@ -41,7 +41,7 @@ export function createOwnerPanel({provision,list,disable,staff,dashboard,remote=
     const host=address&&typeof address==='object'?'127.0.0.1:'+address.port:'';
     if(req.socket.remoteAddress!=='127.0.0.1'||req.headers.host!==host)return json(res,403,{ok:false});
     if(req.method==='GET'&&req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(html(nonce,remote));}
-    if(req.method!=='POST'||!['/family','/accounts','/disable','/staff/list','/staff/pharmacies','/staff/create','/staff/access','/staff/setup','/overview','/audit','/pharmacy/create','/lock'].includes(req.url))return json(res,404,{ok:false});
+    if(req.method!=='POST'||!['/family','/accounts','/disable','/staff/list','/staff/pharmacies','/staff/create','/staff/access','/staff/setup','/overview','/audit','/pharmacy/create','/pharmacy/access','/lock'].includes(req.url))return json(res,404,{ok:false});
     const provided=Buffer.from(req.headers.authorization??'');
     if(locked||req.headers.origin!=='http://'+host||req.headers['content-type']!=='application/json'||provided.length!==secret.length||!timingSafeEqual(secret,provided))
       return json(res,403,{ok:false});
@@ -52,8 +52,8 @@ export function createOwnerPanel({provision,list,disable,staff,dashboard,remote=
       for await(const chunk of req){size+=chunk.length;if(size>2048){return json(res,413,{ok:false});}chunks.push(chunk);}
       const data=JSON.parse(Buffer.concat(chunks).toString('utf8'));
       if(req.url==='/lock'){if(remote||!data||Object.keys(data).length!==0)return json(res,400,{ok:false});locked=true;return json(res,200,{ok:true});}
-      if(['/overview','/audit','/pharmacy/create'].includes(req.url)){
-        const actions={'/overview':dashboard?.overview,'/audit':dashboard?.audit,'/pharmacy/create':dashboard?.createPharmacy};
+      if(['/overview','/audit','/pharmacy/create','/pharmacy/access'].includes(req.url)){
+        const actions={'/overview':dashboard?.overview,'/audit':dashboard?.audit,'/pharmacy/create':dashboard?.createPharmacy,'/pharmacy/access':dashboard?.pharmacyAccess};
         const action=actions[req.url];
         if(typeof action!=='function')return json(res,503,{ok:false});
         return json(res,200,{ok:true,...await action(data)});
@@ -93,7 +93,7 @@ export async function openOwnerDatabase(env=process.env){
 }
 export function ownerServices(pool,env,databaseTls){
  return {
-  dashboard:{overview:data=>ownerOverview(pool,data),audit:data=>ownerAudit(pool,data),createPharmacy:data=>ownerCreatePharmacy(pool,data)},
+  dashboard:{overview:data=>ownerOverview(pool,data),audit:data=>ownerAudit(pool,data),createPharmacy:data=>ownerCreatePharmacy(pool,data),pharmacyAccess:data=>ownerPharmacyAccess(pool,data)},
   provision:data=>provisionEmailOnlyFamily(pool,data,env),list:data=>listOwnerFamilies(pool,data,env),disable:data=>disableOwnerFamily(pool,data),
   staff:{list:data=>listOwnerStaff(pool,data),pharmacies:data=>listOwnerPharmacies(pool,data),create:data=>createPendingOwnerStaff(pool,data),access:data=>setOwnerStaffAccess(pool,data),setup:databaseTls&&env.MANO_CARE_STAFF_EMAIL_ENABLED==='true'?data=>setupOwnerStaffEmail(pool,data,env):undefined}
  };
