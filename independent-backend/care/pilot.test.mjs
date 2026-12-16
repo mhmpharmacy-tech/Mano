@@ -454,6 +454,12 @@ try{
   assert.equal(await continueCare.getAttribute('aria-describedby'),'home-continue-care-description');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
   await cards.getByText('مقدار هر نوبت: ۲٫۵ میلی‌لیتر (معادل ۶ میلی‌گرم) نمونه instructions',{exact:true}).waitFor();
+  const cardDirections=cards.getByTestId('family-care-directions');
+  await cardDirections.waitFor();
+  assert.equal(await cardDirections.evaluate(el=>{
+    const match=el.closest('article')?.querySelector('[data-testid="care-package-match"]');
+    return Boolean(match && (el.compareDocumentPosition(match) & Node.DOCUMENT_POSITION_FOLLOWING));
+  }),true,'Confirmed instructions precede optional package matching');
   const patientSnapshot=cards.getByTestId('care-patient-snapshot');
   await patientSnapshot.waitFor();
   assert.ok((await patientSnapshot.textContent()).includes('2025-01-01'));
