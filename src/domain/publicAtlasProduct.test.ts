@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
+import { findActiveAtlasProduct, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 
 test('known public visual has a product detail and editable question draft',()=>{
   const key='base:kharazmi-adsol';
@@ -32,4 +32,13 @@ test('explicit duplicate package alias stays visual-only',()=>{
   assert.ok(entry);
   assert.equal(entry.representative,true);
   assert.equal(entry.visual.productKey,'family:kharazmi-calcicare-200');
+});
+
+test('text-only active products support direct detail and consultation without claiming an image',()=>{
+  const product=publicAtlasProducts.find(p=>!findPublicAtlasProduct(p.key));
+  assert.ok(product);
+  assert.equal(findActiveAtlasProduct(product.key)?.name,product.name);
+  assert.equal(findPublicAtlasProduct(product.key),undefined);
+  assert.ok(atlasQuestionDraft('atlas:'+product.key).includes(product.name.slice(0,100)));
+  assert.equal(findActiveAtlasProduct('family:tamavir-60-75'),undefined);
 });
