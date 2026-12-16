@@ -6,6 +6,9 @@ import kotlinx.serialization.Serializable
 data object HomeRoute
 
 @Serializable
+data object ProductAtlasRoute
+
+@Serializable
 data object CareCardsRoute
 
 @Serializable
