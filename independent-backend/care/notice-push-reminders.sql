@@ -128,7 +128,7 @@ CREATE OR REPLACE VIEW mano_care.eligible_push_notices WITH (security_barrier=tr
 REVOKE ALL ON FUNCTION mano_care.push_reminder_preference(),mano_care.set_push_reminder_preference(boolean),mano_care.clear_push_reminder_consent(),mano_care.push_due_slots(jsonb,timestamptz,timestamptz),mano_care.enqueue_due_push_reminders() FROM PUBLIC,mano_care_app,mano_care_push_worker;
 GRANT EXECUTE ON FUNCTION mano_care.push_reminder_preference(),mano_care.set_push_reminder_preference(boolean) TO mano_care_app;
 CREATE OR REPLACE FUNCTION mano_care.push_claim() RETURNS TABLE(session_digest text,subscription_cipher text,endpoint_digest text,valid_until timestamptz)
-LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $push_claim$
 DECLARE candidate record;
 BEGIN
  -- Dedicated worker connection holds session locks until dispatch completes.
@@ -151,5 +151,5 @@ BEGIN
  AND least(q.expires_at,s.expires_at,s.last_seen+interval '30 minutes')>clock_timestamp()
  RETURNING d.session_digest,d.subscription_cipher,d.endpoint_digest,
    least(q.expires_at,s.expires_at,s.last_seen+interval '30 minutes');
-END $;
+END $push_claim$;
 COMMIT;
