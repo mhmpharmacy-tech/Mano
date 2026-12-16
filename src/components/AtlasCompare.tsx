@@ -47,10 +47,14 @@ export function AtlasCompare() {
       <ProductPicker label="محصول دوم" value={second} onChange={setSecond} excluded={first}/>
     </div>
     {a && b && <div className="mt-4 space-y-2" aria-live="polite">
-      {rows.map(row => <div key={row.key} className="rounded-xl border border-[var(--mano-border)] p-3">
+      <div className="grid grid-cols-2 gap-2 rounded-xl bg-[var(--mano-primary-soft)] p-3 text-sm font-bold" aria-label="محصولات مورد مقایسه">
+        <p className="min-w-0 break-words"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span>{a.name}</p>
+        <p className="min-w-0 break-words"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span>{b.name}</p>
+      </div>
+      {rows.map(row => <div key={row.key} className={'rounded-xl border p-3 '+(row.status==='different_text'?'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]':'border-[var(--mano-border)]')}>
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <span className="font-bold">{row.label}</span>
-          <span className="text-xs font-medium">{row.status === 'different_text' ? '⚠ متفاوت؛ بررسی شود' : row.status === 'same_text' ? 'متن یکسان؛ تأیید نشده' : 'اطلاعات کافی نیست'}</span>
+          <span className="text-xs font-bold">{row.status === 'different_text' ? 'متفاوت؛ بررسی شود' : row.status === 'same_text' ? 'متن یکسان؛ تأیید نشده' : 'اطلاعات کافی نیست'}</span>
         </div>
         <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
           <p className="min-w-0 break-words" dir="auto">{row.left || 'نامشخص'}</p>
