@@ -6,6 +6,10 @@ on:
       - 'server/**'
       - 'independent-backend/**'
       - 'package*.json'
+      - 'scripts/**'
+      - 'public/**'
+      - 'docs/review/packshots/**'
+      - 'docs/review/catalog-photo-discovery/**'
       - '.github/workflows/mano-private-passkey-pilot.yml'
   push:
     branches: [main]
@@ -14,6 +18,10 @@ on:
       - 'server/**'
       - 'independent-backend/**'
       - 'package*.json'
+      - 'scripts/**'
+      - 'public/**'
+      - 'docs/review/packshots/**'
+      - 'docs/review/catalog-photo-discovery/**'
       - '.github/workflows/mano-private-passkey-pilot.yml'
   workflow_dispatch:
 permissions:
