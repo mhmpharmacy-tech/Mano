@@ -183,7 +183,7 @@ function CaseHistory({row,followups}:{row:Row;followups:FollowupRecord[]}){
   return <section className="rounded-2xl border border-[var(--mano-border)] p-4 space-y-3" data-testid="case-care-history">
     <h5 className="font-extrabold">تاریخچه این پرونده</h5>
     <p className="text-xs leading-6 text-[var(--mano-muted)]">فقط رویدادهای موجود در پرونده فعلی نمایش داده می‌شوند؛ تاریخچه به معنی تأیید مصرف یا اجازه تکرار درمان نیست.</p>
-    {row.withdrawn && <p className="text-sm font-bold">دسترسی داروخانه لغو شده است.</p>}
+    {row.withdrawn && <p className="text-sm font-bold">سابقه لغو دسترسی (زمان دقیق در دسترس نیست)</p>}
     {row.replacementRequested && <p className="text-sm font-bold">درخواست کارت اصلاحی ثبت شده؛ وضعیت کارت قبلی تغییر نمی‌کند.</p>}
     {events.length ? <ol className="space-y-3 border-s-2 border-[var(--mano-border)] ps-4">{events.map(event=><li key={event.key} className="relative">
       <span className="absolute -start-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--mano-primary)]" aria-hidden="true"/>
