@@ -563,10 +563,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
   const labs = data?.labs ?? [];
   const followups = data?.followups ?? [];
-  const familyCards = family && surface === 'cards' && data;
-  const availableCards = familyCards ? data.cases.filter(c => c.card && !c.recall && !c.withdrawn) : [];
-  const safetyCards = familyCards ? data.cases.filter(c => c.recall || c.withdrawn) : [];
-  const visibleCases = familyCards ? [...safetyCards, ...availableCards, ...data.cases.filter(c => !c.card && !c.recall && !c.withdrawn)] : data?.cases ?? [];
+  const familyCards = family && surface === 'cards' && Boolean(data);
+  const allCases = data?.cases ?? [];
+  const availableCards = familyCards ? allCases.filter(c => c.card && !c.recall && !c.withdrawn) : [];
+  const safetyCards = familyCards ? allCases.filter(c => c.recall || c.withdrawn) : [];
+  const visibleCases = familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : allCases;
   function openCardFollowup(c: Row) {
     setFollowupTarget({childId:c.childId,caseId:c.id});
     setShowFollowupForm(true);
@@ -735,7 +736,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           </div>
           {visibleCases.map(c => <article className={section + (familyCards ? ' !space-y-4' : '')} key={c.id} id={'consultation-' + c.id}>
             <h4 className={familyCards ? 'text-base font-extrabold' : undefined}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p>
-            {familyCards ? <details className="rounded-xl border border-[var(--mano-border)] p-3"><summary className="cursor-pointer text-sm font-bold">پرسش اولیه خانواده</summary><p className="mt-2 whitespace-pre-wrap break-words text-sm">{c.question}</p></details> : <p>{c.question}</p>}
+            <p className={familyCards ? 'whitespace-pre-wrap break-words text-sm text-[var(--mano-muted)]' : undefined}>{c.question}</p>
             {!family && !c.withdrawn && data.noticeEmailStates && <details className="rounded-xl border p-3">
               <summary className="cursor-pointer font-bold text-sm">وضعیت اطلاع‌رسانی ایمیلی</summary>
               {data.noticeEmailStates.filter(n=>n.caseId===c.id).length===0?<p className="text-xs mt-2">برای این پرونده اعلان ایمیلی ثبت نشده است.</p>:<ul className="space-y-2 mt-2">{data.noticeEmailStates.filter(n=>n.caseId===c.id).map((n,index)=><li className="text-xs" key={n.kind+':'+n.createdAt+':'+index}>{noticeKinds[n.kind]} — {noticeStates[n.state]} · <time dateTime={n.createdAt}>{dateFormat.format(new Date(n.createdAt))}</time></li>)}</ul>}
