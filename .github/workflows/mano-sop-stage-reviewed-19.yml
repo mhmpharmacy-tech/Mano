@@ -1,0 +1,76 @@
+name: MANO stage 19 reviewed display corrections
+on:
+  push:
+    branches: [fix/mano-sop-1600-display-20261216]
+    paths: ['.github/workflows/mano-sop-stage-reviewed-19.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    if: github.ref_name == 'fix/mano-sop-1600-display-20261216'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.1.1
+      - name: Retrieve exact completed correction artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/mhmpharmacy-tech/Mano/actions/artifacts/16995073524/zip > "$RUNNER_TEMP/held.zip"
+      - name: Stage reviewed display derivatives only
+        run: |
+          python - <<'PY'
+          import hashlib,io,json,os,zipfile
+          from pathlib import Path
+          from PIL import Image, ImageChops
+          pins=json.loads('{"b69e44266227":"db2cd288fba5f987570fbbe53ac2f80157e706d28e320862bf055f01c1547a68","c3a888f48865":"547b620b7b22bf490092edaf60eb4890ab0b5f046680fa259b720d11f0409333","c65950b7b5ce":"d343fd7c524fbda3cf13677ccdbb7e9fa8b494b9a138fa41520df8b1a19f8f75","a6b41bdb9f5e":"5279b4a4dc28a83e0aff8e85675149f1c814261840eb918936406f090dc87fa6","0b19d5acb40b":"65dc99e3a3ecb247b98f93ecf1ca7400b652bea5f40293d81ef6bb683d89d16f","0be10882de4d":"dc21c2364fce9c0cdd782afcbc5cc09e890089daef465f40ca0352e661bd7481","256d3f0e3543":"9bc6f12827c05ccd7123edeb477780565a9074ac86127ac802e106e342fa626b","393dec694b54":"62b06c9af80c9cb3c0ac09562cfb8ddaa2dfcc39d952ebd97c17a97d24ba3025","40cb40e87270":"2e02949a135f12141213c28c5ba4e273e67a715287f157691a28736cd0d315c8","72231eed3abe":"b5a5a80e4a59d233b186369c5e77bde803dec4dbb775cdc0625fb9b16a0d11b1","95d46fc004f9":"424b034b8238eb6761543e92db475ef4ffd838453663076c42b14aae40c613db","986a46de242e":"c38492635d66bd9a1f0808b5be3d5b9903180fd00b09e98bef43697078315fe2","a4d726da2492":"b96e520ca77233216f654452521bd7fdf7207cc697290003b33efef0b4780d3a","b3d53b22cd3b":"52059ee397dfb3a5dd969f41d066dd44190f62235f409cea096e70cbd42c5b62","b787c3b1a3cb":"50a93a09f10343d1c47d85d1d6a2675439b144bceacb0ab742c6025bf4b4a84a","c726f3991c17":"48eadf9c803aacaec18768c7a1221f2e53e00bfee9fec299f04182c76243bd1f","d2c72c67d831":"a1ae5b0602510308ebbcca3d708519aa297c14faad61b677aae6e76f51b1745b","e57f617015f8":"30174b37844913e3604c939c866bd005bd6e4972e727aa24181ef843a8a38a71","f8fc45930b80":"6eca52d1f1d63ad7dce57f99c399e50720bcadea34260aa451f47b6c6945fb65"}')
+          path=Path('src/data/catalog-review/normalized-display-photos.json')
+          m=json.loads(path.read_text())
+          assert m['purpose']=='display_derivative_only'
+          assert m['clinicalApprovalGranted'] is False
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          z=zipfile.ZipFile(Path(os.environ['RUNNER_TEMP'])/'held.zip')
+          candidate=json.loads(z.read('manifest.json'))['entries']
+          by_hash={r['sourceSha256']:r for r in candidate}
+          assert len(by_hash)==29
+          staged=[]
+          for r in m['entries']:
+              key=r['sourceSha256'][:12]
+              if key not in pins: continue
+              assert not r['displayAllowed']
+              c=by_hash[r['sourceSha256']]
+              assert c['sourcePath']==r['sourcePath'] and c['previousDisplaySha256']==r['displaySha256']
+              assert c['productKeys']==r['productKeys'] and c['clinicalApprovalGranted'] is False
+              assert c['file']==r['sourceSha256']+'.webp'
+              original=Path('public')/r['sourcePath'].lstrip('/')
+              dst=Path('public')/r['displayPath'].lstrip('/')
+              assert sha(original.read_bytes())==r['sourceSha256']
+              assert sha(dst.read_bytes())==r['displaySha256']
+              raw=z.read(c['file'])
+              assert sha(raw)==pins[key]==c['candidateSha256']
+              with Image.open(io.BytesIO(raw)) as im:
+                  assert im.size==(1600,1600) and im.format=='WEBP' and im.mode=='RGB' and im.n_frames==1
+                  box=ImageChops.difference(im,Image.new('RGB',im.size,'white')).getbbox()
+                  assert box and box[0]>=144 and box[1]>=144 and box[2]<=1456 and box[3]<=1456
+              dst.write_bytes(raw)
+              r['displaySha256']=sha(raw)
+              r['backgroundMethod']='source_pinned_mask'
+              r['displayAllowed']=True
+              r['displayCorrectionReview']={'artifactId':16995073524,'previousDisplaySha256':c['previousDisplaySha256'],'scope':'visual presentation only; identity and label not independently verified'}
+              staged.append(key)
+          assert set(staged)==set(pins)
+          assert sum(not r['displayAllowed'] for r in m['entries'])==10
+          path.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps({'staged':len(staged),'allowed':370,'held':10}))
+          PY
+      - name: Commit to dedicated review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/images/normalized-display src/data/catalog-review/normalized-display-photos.json
+          git commit -m "Stage 19 visually reviewed MANO background corrections"
+          git push origin HEAD:refs/heads/fix/mano-sop-1600-display-20261216

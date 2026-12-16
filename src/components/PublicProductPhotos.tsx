@@ -1,3 +1,4 @@
+import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { useId, useState } from 'react';
 import { findPublicAtlasProduct, findActiveAtlasProduct, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
@@ -8,7 +9,31 @@ import { matchesPackageSearch } from '../domain/packagePhotoSearch.ts';
 import catalog from '../data/clinical-rules/unified-product-review.json';
 
 type GalleryIdentity = { active?: string | null; form?: string | null; strength?: string | null };
-type CatalogIdentityRow = { key: string; group: string; reportedIdentity?: GalleryIdentity | null };
+type CatalogIdentityRow = { key: string; group: string; name?: string; sourceCategory?: string | null; drugGroup?: string | null; reportedIdentity?: GalleryIdentity | null };
+const catalogByKey = new Map((catalog.items as CatalogIdentityRow[]).map(item => [item.key, item]));
+const SUBCATEGORIES: Record<string, Record<string, string>> = {
+  medicine: { analgesic: 'تب و درد', antihistamine: 'آنتی‌هیستامین', antibiotic: 'آنتی‌بیوتیک', gastrointestinal: 'گوارش', oral_antifungal: 'ضد قارچ خوراکی', nasal: 'بینی', respiratory: 'تنفسی', ophthalmic: 'چشمی', otic: 'گوشی', dermatologic: 'پوستی', antiparasitic: 'ضد انگل', antiviral: 'ضد ویروس', other: 'سایر / دسته‌بندی نشده' },
+  supplement: { multivitamin: 'مولتی‌ویتامین', iron: 'آهن', zinc: 'روی', vitamin_ad: 'ویتامین A و D', probiotics: 'پروبیوتیک', omega3: 'امگا ۳', calcium_growth: 'کلسیم و استخوان', amino_acid: 'آمینو اسیدها', sleep: 'ملاتونین و خواب', other: 'سایر / دسته‌بندی نشده' },
+};
+function subcategoryFor(key: string, category?: string): string {
+  const item = catalogByKey.get(key);
+  if (!item) return 'other';
+  if (category === 'medicine') return item.drugGroup && SUBCATEGORIES.medicine[item.drugGroup] ? item.drugGroup : 'other';
+  if (category !== 'supplement') return 'other';
+  if (item.sourceCategory && item.sourceCategory !== 'supplement' && SUBCATEGORIES.supplement[item.sourceCategory]) return item.sourceCategory;
+  // Navigation only, from recorded composition; not an indication or clinical recommendation.
+  const active = item.reportedIdentity?.active ?? '';
+  if (/پروبیوتیک|سین‌بیوتیک|Lactobacillus|Lacticaseibacillus|Bifidobacterium|Saccharomyces/i.test(active)) return 'probiotics';
+  if (/امگا|DHA|EPA/i.test(active)) return 'omega3';
+  if (/آرژینین|لیزین|لایزین/.test(active)) return 'amino_acid';
+  if (/مولتی.?ویتامین/.test(active)) return 'multivitamin';
+  if (/آهن/.test(active) || (!active && /قطره آهن/.test(item.name ?? ''))) return 'iron';
+  if (/کلسیم/.test(active)) return 'calcium_growth';
+  if (/روی|زینک/.test(active)) return 'zinc';
+  if (/ویتامین [AD]/i.test(active)) return 'vitamin_ad';
+  if (/ملاتونین/.test(active)) return 'sleep';
+  return 'other';
+}
 const identityByKey = new Map((catalog.items as CatalogIdentityRow[]).filter(item => item.group === 'medicine').map(item => [item.key, item.reportedIdentity]));
 type GalleryPhoto = { productKey: string; name: string; category: string; representedProductKeys?: string[] };
 function galleryTitle(photo: GalleryPhoto): string {
@@ -34,23 +59,39 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const [filter, setFilter] = useState('');
   const category = fixedCategory || filter || undefined;
   const [query, setQuery] = useState('');
+  const [subCategory, setSubCategory] = useState('');
+  const [showMissing, setShowMissing] = useState(false);
+  const subcategories = category ? SUBCATEGORIES[category] : undefined;
+  const matchesSubcategory = (key: string) => !subcategories || !subCategory || subcategoryFor(key, category) === subCategory;
+  const activeProducts = searchPublicAtlasProducts(query, category).filter(p => matchesSubcategory(p.key));
+  // Count image units, not individual brands. A missing per-product link does not
+  // imply a missing package reference for its active/form/strength group.
+  const unitKey = (p: (typeof activeProducts)[number]) => {
+    const identity = p.reportedIdentity;
+    const fields = [identity?.active, identity?.form, identity?.strength];
+    return p.group === 'medicine' && p.key.startsWith('family:') && fields.every(v => typeof v === 'string' && v.trim()) ? JSON.stringify(fields) : p.key;
+  };
+  const allCategoryProducts = searchPublicAtlasProducts('', category);
+  const coveredUnits = new Set(allCategoryProducts.filter(p => findPublicAtlasProduct(p.key)).map(unitKey));
+  const missingUnits = new Map(activeProducts.filter(p => !coveredUnits.has(unitKey(p))).map(p => [unitKey(p), p]));
+  const missingProducts = [...missingUnits.values()];
   const [page, setPage] = useState(0);
   const [layout, setLayout] = useState<'compact'|'grid'>('compact');
   const compact = atlasMode && layout === 'compact';
   const galleryGrid = compact ? 'grid grid-cols-1 gap-3 lg:grid-cols-2' : 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3';
   const [catalogPage,setCatalogPage] = useState(0);
   const searchId = useId();
-  const catalogMatches = atlasMode ? searchPublicAtlasProducts(query,category) : [];
+  const catalogMatches = atlasMode ? activeProducts : [];
   const catalogPageCount=Math.max(1,Math.ceil(catalogMatches.length/20));
   const activeCatalogPage=Math.min(catalogPage,catalogPageCount-1);
-  const rows = photos.entries.filter(p => (!category || p.category === category) &&
+  const rows = photos.entries.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) &&
     (matchesPackageSearch(atlasSearchText(p), query) || (p.productKey === 'family:nan-expertpro-lf' && matchesPackageSearch('نان AL110 ال ۱۱۰ نان ال اف NAN LF', query))));
-  const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && matchesPackageSearch(atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])]), query));
+  const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) && matchesPackageSearch(atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])]), query));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && (matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
-  const showTriamcinoloneRelatedForm = (!category || category === 'medicine') && (matchesPackageSearch('تریامسینولون استوناید پماد کرم عماد تریمیزان ایران دارو', query) || matchesPackageSearch('triamcinolone acetonide cream ointment', query));
-  const showOseltamivirRelatedStrength = (!category || category === 'medicine') && (matchesPackageSearch('اسلتامیویر اوسلتامیویر تاماویر تامیفلو ماه داروی حکیم پودر خوراکی سوسپانسیون ۳۰ ۶۰ ۷۵', query) || matchesPackageSearch('oseltamivir Tamavir Tamiflu 30 60 75 suspension', query));
+  const showTriamcinoloneRelatedForm = (!category || category === 'medicine') && (!subCategory || subCategory === 'dermatologic') && (matchesPackageSearch('تریامسینولون استوناید پماد کرم عماد تریمیزان ایران دارو', query) || matchesPackageSearch('triamcinolone acetonide cream ointment', query));
+  const showOseltamivirRelatedStrength = (!category || category === 'medicine') && (!subCategory || subCategory === 'antiviral') && (matchesPackageSearch('اسلتامیویر اوسلتامیویر تاماویر تامیفلو ماه داروی حکیم پودر خوراکی سوسپانسیون ۳۰ ۶۰ ۷۵', query) || matchesPackageSearch('oseltamivir Tamavir Tamiflu 30 60 75 suspension', query));
   const pageCount = Math.max(1, Math.ceil(rows.length / 24));
   const currentPage = Math.min(page, pageCount - 1);
   return <section className="mano-sheet-section space-y-3" dir="rtl" aria-label="تصاویر محصولات" data-testid="published-product-photos">
@@ -59,10 +100,20 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     <label htmlFor={searchId} className="block text-sm">{atlasMode?'جست‌وجوی محصول':'جست‌وجوی تصویر محصول'}</label>
     <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); setCatalogPage(0); }} placeholder="نام فارسی، انگلیسی، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
     {atlasMode && !fixedCategory && <div className="flex flex-wrap items-end gap-2">
-      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => { setFilter(e.target.value); setPage(0); setCatalogPage(0); }} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
+      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => { setFilter(e.target.value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0); }} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
         <option value="">همه محصولات</option>{Object.entries(ATLAS_CATEGORIES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
-      <button type="button" onClick={() => { setFilter(''); setQuery(''); setPage(0); setCatalogPage(0); }} className="mano-btn-outline min-h-[44px]">پاک‌کردن فیلتر</button>
+      <button type="button" onClick={() => { setFilter(''); setSubCategory(''); setShowMissing(false); setQuery(''); setPage(0); setCatalogPage(0); }} className="mano-btn-outline min-h-[44px]">پاک‌کردن فیلتر</button>
+    </div>}
+    {subcategories && <div className="space-y-2" data-testid="atlas-subcategory-filters">
+      <label className="block text-sm font-bold">زیرگروه {category === 'medicine' ? 'دارو' : 'مکمل'}
+        <select value={subCategory} onChange={e => { setSubCategory(e.target.value); setPage(0); setCatalogPage(0); setShowMissing(false); }} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
+          <option value="">همه زیرگروه‌ها</option>{Object.entries(subcategories).map(([id,label]) => <option key={id} value={id}>{label}</option>)}
+        </select>
+      </label>
+      <p className="text-xs leading-6">{activeProducts.length.toLocaleString('fa-IR')} محصول · {missingProducts.length.toLocaleString('fa-IR')} گروه بدون نگاشت مرجع در اطلس (مراجع عمومی جداگانه محاسبه نمی‌شوند)</p>
+      {missingProducts.length > 0 && <><button type="button" className="mano-btn-outline min-h-[44px]" aria-expanded={showMissing} onClick={() => setShowMissing(v => !v)}>{showMissing ? 'بستن فهرست گروه‌ها' : 'مشاهده گروه‌های بدون نگاشت'}</button>
+      {showMissing && <ul className="space-y-2 text-sm">{missingProducts.map(p => <li key={p.key} className="rounded-lg border border-[var(--mano-border)] p-2"><p>{p.name}</p><AtlasDetailLink productKey={p.key}/></li>)}</ul>}</>}
     </div>}
     {atlasMode&&<section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
       <h3 className="font-bold text-sm">محصولات مطابق جست‌وجو ({catalogMatches.length.toLocaleString('fa-IR')})</h3>
@@ -106,21 +157,21 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     {showTriamcinoloneRelatedForm && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="مرجع تصویری شکل دارویی دیگر" data-testid="triamcinolone-related-form-reference">
       <h3 className="font-bold text-sm">تریامسینولون استوناید — کرم و پماد موضعی</h3>
       <p className="text-sm font-medium">تصویر مشترک خانواده: کرم عماد · پماد ثبت‌شده: ۰٫۱٪</p>
-      <div className="rounded-lg bg-white p-2"><img src="/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp" alt="بسته کرم تریامسینولون عماد، نه پماد" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp')} alt="بسته کرم تریامسینولون عماد، نه پماد" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-xs leading-6">کرم و پماد در یک گروه تصویری نمایش داده می‌شوند؛ عکس متعلق به کرم عماد است و عکس دقیق پماد نیست. کرم معمولاً سبک‌تر و پماد چرب‌تر است؛ شکل دارویی و غلظت نسخه را جداگانه بررسی کنید. این تصویر مجوز جایگزینی کرم و پماد یا تعیین دوز نیست.</p>
       <p className="text-xs leading-6">برندهای پماد (فقط نام): تریامسینولون ایران دارو، تریمیزان بهوزان.</p>
     </section>}
     {showOseltamivirRelatedStrength && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="مرجع تصویری غلظت دیگر اسلتامیویر" data-testid="oseltamivir-related-strength-reference">
       <h3 className="font-bold text-sm">اسلتامیویر — شکل خوراکی مایع و کپسول</h3>
       <p className="text-sm font-medium">تصویر: تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۷۵ میلی‌لیتر</p>
-      <div className="rounded-lg bg-white p-2"><img src="/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp" alt="بسته تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، متفاوت با فرآورده ثبت‌شده" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp')} alt="بسته تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، متفاوت با فرآورده ثبت‌شده" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-sm font-medium">فرآورده مایع فعال کاتالوگ: اسلتامیویر ماه داروی حکیم، ۳۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۶۰ میلی‌لیتر. کپسول‌های ۳۰ و ۷۵ میلی‌گرم در کارت‌های جداگانه همین گالری با تصویر نماینده مهبافلو نمایش داده می‌شوند.</p>
       <p className="text-xs leading-6">غلظت تصویر دو برابر فرآورده ثبت‌شده است. این تصویر فقط برای شناخت خانواده محصول است؛ برای انتخاب فرآورده، جایگزینی، محاسبه حجم مصرف یا تعیین مقدار آب آماده‌سازی از آن استفاده نکنید. غلظت واقعی را روی بسته و با داروساز بررسی کنید. تاماویر همچنان خارج از فهرست فعال کاتالوگ است.</p>
     </section>}
     {showAlfaminoRecall && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="شناسایی بسته مشمول بررسی فراخوان" data-testid="alfamino-recall-identification">
       <h3 className="font-bold text-sm">آلفامینو ۴۰۰ گرم — شناسایی بسته برای بررسی فراخوان</h3>
       <p className="text-xs leading-6 font-medium">برخی سری‌های ساخت مشمول فراخوان هستند. پیش از عرضه یا مصرف، شماره سری ساخت و اطلاعیه جاری را بررسی کنید؛ سری‌های فراخوان‌شده را مصرف یا عرضه نکنید. تصویر به معنی تأیید ایمنی یا موجودی نیست.</p>
-      <div className="rounded-lg bg-white p-2"><img src="/assets/images/recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png" alt="نمای منطقه‌ای قوطی آلفامینو برای شناسایی بسته" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png')} alt="نمای منطقه‌ای قوطی آلفامینو برای شناسایی بسته" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-xs leading-6">تصویر رسمی منطقه‌ای سازنده؛ تطابق دقیق بسته بازار ایران و سری ساخت تأیید نشده است.</p>
       <a className="text-sm underline" href="https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches" target="_blank" rel="noopener noreferrer">اطلاعیه فراخوان نستله و فهرست سری‌های ساخت</a>
     </section>}
@@ -137,7 +188,7 @@ function PublicPackagePhoto({ photo, atlasMode, compact=false }: { photo: (typeo
   return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[88px_minmax(0,1fr)] items-start gap-3":"")} data-product-key={photo.productKey}>
     {failed ? <p className={compact?"text-xs leading-6":"flex h-32 items-center justify-center text-xs"}>تصویر در دسترس نیست</p> :
       <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی ' + galleryTitle(photo) + ' (پنجره جدید)'} className="block rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
-        <img src={photo.path} alt={galleryTitle(photo)} width={200} height={160} loading="lazy" decoding="async" onError={() => setFailed(true)} className={compact?"h-24 w-full object-contain":"h-36 w-full object-contain sm:h-44"} />
+        <img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={galleryTitle(photo)} width={200} height={160} loading="lazy" decoding="async" onError={() => setFailed(true)} className={compact?"block h-24 w-full object-contain object-center":"block h-40 w-full object-contain object-center sm:h-44"} />
       </a>}
     <figcaption className={(compact?"min-w-0":"mt-2")+" space-y-1 text-sm leading-6"}><p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.productKey === 'family:salbutamol-jaber-mdi-200' ? 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
     {atlasMode&&<div className={compact?"col-span-full":""}><AtlasDetailLink productKey={photo.productKey}/></div>}
@@ -146,14 +197,14 @@ function PublicPackagePhoto({ photo, atlasMode, compact=false }: { photo: (typeo
 
 function FamilyRepresentativePhoto({photo,atlasMode,compact=false}: {photo: FamilyRepresentative; atlasMode?:boolean; compact?:boolean}) {
   const [failed,setFailed] = useState(false);
-  return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] p-3 "+(compact?"grid grid-cols-[88px_minmax(0,1fr)] items-start gap-3":"")} data-representative-key={photo.productKey}>
+  return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[88px_minmax(0,1fr)] items-start gap-3":"")} data-representative-key={photo.productKey}>
     <figcaption className={"min-w-0 space-y-1 text-sm leading-6 "+(compact?"col-start-2 row-start-1":"")}>
       <p className="font-bold break-words">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
       <p className="text-xs">{photo.displayScope === "general_reference" ? "مرجع تصویری عمومی؛ توصیه مصرف کودک نیست." : "تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست."}</p>
       <p className="text-xs">{photo.limitation}</p>
       {photo.category === 'medicine' && <p className="text-xs">تصویر فقط برای شناخت ظاهر بسته است؛ متن برچسب و دوز را از تصویر تعیین نکنید.</p>}
     </figcaption>
-    {failed ? <p className={"text-xs "+(compact?"col-start-1 row-start-1":"")}>تصویر در دسترس نیست</p> : <div className={"rounded-lg bg-white p-2 "+(compact?"col-start-1 row-start-1":"mt-2")}><img src={photo.path} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={()=>setFailed(true)} className={compact?"h-24 w-full object-contain":"h-36 w-full object-contain sm:h-44"}/></div>}
+    {failed ? <p className={"text-xs "+(compact?"col-start-1 row-start-1":"")}>تصویر در دسترس نیست</p> : <div className={"rounded-lg bg-white p-2 "+(compact?"col-start-1 row-start-1":"mt-2")}><img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={()=>setFailed(true)} className={compact?"block h-24 w-full object-contain object-center":"block h-40 w-full object-contain object-center sm:h-44"}/></div>}
     <p className={"mt-1 text-xs leading-6 "+(compact?"col-span-full":"")}>بسته مرجع: {photo.sourceName} · متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
     {'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className={"mt-1 text-xs leading-6 "+(compact?"col-span-full":"")}>{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
     {atlasMode&&<div className={compact?"col-span-full":""}><AtlasDetailLink productKey={photo.productKey}/></div>}

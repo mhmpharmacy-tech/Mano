@@ -35,14 +35,16 @@ import { CARE_INSTRUCTION_LIMIT, composeCareInstructions, LIQUID_DIRECTION_LIMIT
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { issuedLiquidDoseDisplay, type IssuedLiquidDose } from '../domain/issuedLiquidDose.ts';
 import { selectedPatientSnapshot, snapshotFormKeys, type CarePatientSnapshot } from '../domain/carePatientSnapshot.ts';
+import { selectedOralSyringe, syringeFormKeys, type OralSyringe } from '../domain/oralSyringe.ts';
+import { OralSyringeGuide, OralVolumeUnitsGuide } from '../components/OralSyringeGuide.tsx';
 import { careCaseHistory, type HistoryEvent } from '../domain/careCaseHistory.ts';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
-type CardItem = { patientSnapshot?: CarePatientSnapshot; liquidDose?: IssuedLiquidDose; medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
-type Card = CardItem & { issuedAt: string; items?: CardItem[]; followupSchedule?: FollowupSchedule };
+type CardItem = { oralSyringe?: OralSyringe; patientSnapshot?: CarePatientSnapshot; liquidDose?: IssuedLiquidDose; medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
+type Card = CardItem & { issuerLabel?: string; issuedAt: string; items?: CardItem[]; followupSchedule?: FollowupSchedule };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
@@ -65,7 +67,8 @@ type NoticeEmailPreference = { verified: boolean; enabled: boolean; reminderEnab
 type NoticeEmailState = { caseId: string; kind: 'card'|'replacement'|'recall'|'message'|'reminder'; state: 'pending'|'cancelled'|'sending'|'accepted'|'uncertain'; createdAt: string };
 const noticeKinds: Record<NoticeEmailState['kind'],string> = {card:'کارت مراقبت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز',reminder:'یادآور برنامه مراقبت'};
 const noticeStates: Record<NoticeEmailState['state'],string> = {pending:'در صف',cancelled:'لغو شد',sending:'در حال ارسال',accepted:'پذیرفته‌شده توسط سرویس ایمیل',uncertain:'نتیجه ارسال نامشخص'};
-type Workspace = { pushDevice?: PushDeviceStatus; noticeEmailPreference?: NoticeEmailPreference; noticeEmailStates?: NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
+type HandoverEvent = {caseId:string;source:'family'|'pharmacist';decision:'granted'|'revoked';version:'handover-v1';createdAt:string};
+type Workspace = { handoverAuditAvailable?:boolean; handoverConsentEvents?:HandoverEvent[]; pushDevice?: PushDeviceStatus; noticeEmailPreference?: NoticeEmailPreference; noticeEmailStates?: NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت پرونده کودک، کلید عبور و ارتباط مستقیم با داروخانه',
@@ -136,9 +139,11 @@ function Field({ name, max, placeholder, initialValue }: { name: keyof typeof la
 function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLFormElement> }) {
   const [mode, setMode] = useState('');
   const [preview, setPreview] = useState<string | null>(null);
+  const [syringeRevision,setSyringeRevision]=useState(0);
   return <form className="space-y-2" data-testid="private-care-issue-form" onChange={e => {
     const target=e.target;
-    if (target instanceof HTMLInputElement && target.type === 'checkbox' && !['structuredCareEnabled','care_snapshotEnabled'].includes(target.name)) return;
+    if(target instanceof HTMLInputElement&&['medicine','strength'].includes(target.name))setSyringeRevision(v=>v+1);
+    if (target instanceof HTMLInputElement && target.type === 'checkbox' && !['structuredCareEnabled','care_snapshotEnabled','care_syringeEnabled'].includes(target.name)) return;
     const values=new FormData(e.currentTarget);
     setMode(String(values.get('reviewMode') ?? ''));
     setPreview(composeCareInstructions(values.get('reviewMode'), structuredCareDirections(Object.fromEntries(values)), values.get('review_enteredMg'), values.get('review_enteredMl')));
@@ -162,7 +167,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
     <Field name="followUp" max={120} />
     <CareReminderFields />
     <FollowupScheduleFields />
-    <PrivateCardReview />
+    <PrivateCardReview syringeRevision={syringeRevision} />
     <section className="space-y-1 rounded-xl border p-3" aria-label="پیش‌نمایش دستور خانواده و برچسب">
       <h5 className="font-bold">پیش‌نمایش دستور خانواده و برچسب</h5>
       <p className="whitespace-pre-wrap" data-testid="private-care-instructions-preview">{preview ?? 'برای دیدن پیش‌نمایش، دستور مصرف و مقادیر لازم را وارد کنید.'}</p>
@@ -198,18 +203,33 @@ function CaseHistory({row,followups}:{row:Row;followups:FollowupRecord[]}){
   </section>;
 }
 
-function FamilyHandoverLink() {
+function HandoverAudit({events,available}:{events:HandoverEvent[];available:boolean}){
+  return <div data-testid="handover-audit" className="space-y-2">
+    {!available?<p className="text-xs">ثبت رضایت در این سرور در دسترس نیست.</p>:events.length===0?<p className="text-xs">هنوز رضایتی ثبت نشده است.</p>:<details open={events[0].decision==='revoked'}>
+      <summary className="text-sm font-bold">{events[0].decision==='granted'?'رضایت ثبت شده':'رضایت پس گرفته شده'} · {events[0].source==='family'?'توسط خانواده':'به گزارش داروساز'}</summary>
+      <ol className="mt-2 space-y-1 text-xs">{events.map((event,i)=><li key={event.createdAt+':'+i}>{event.decision==='granted'?'ثبت رضایت':'پس گرفتن رضایت'} · {event.source==='family'?'خانواده':'گزارش داروساز'} · <time dateTime={event.createdAt}>{new Date(event.createdAt).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'})}</time></li>)}</ol>
+      <p className="text-xs">آخرین ۲۰ رویداد موجود، به وقت تهران</p>
+    </details>}
+  </div>;
+}
+
+function FamilyHandoverLink({events,available,record}:{events:HandoverEvent[];available:boolean;record:()=>void}) {
   const [consent,setConsent]=useState(false);
   const [status,setStatus]=useState('');
   // Deliberately generic: no case identifier, token, patient data or session.
   const link=new URL(routeToHash({name:'care-cards',loginEntry:'family'}),window.location.origin+'/').href;
-  const qr=consent?familyEntryQr(link):null;
+  const granted=available&&events[0]?.decision==='granted';
+  const revoked=events[0]?.decision==='revoked';
+  const qr=consent&&granted?familyEntryQr(link):null;
   return <section className="no-print rounded-2xl border border-[var(--mano-primary-border)] p-4 space-y-3" data-testid="quick-family-handover">
     <h5 className="font-extrabold">تحویل کارت مراقبت به خانواده</h5>
     <p className="text-sm leading-7">کارت در حساب خانواده ثبت شده است. خانواده می‌تواند بدون نصب برنامه، با ورود به حساب خودش کارت را مشاهده کند.</p>
     <p className="text-xs leading-6">این لینک عمومی ورود به کارت‌هاست و هیچ نام، دارو، شناسه پرونده یا مجوز دسترسی در آن نیست. دریافت لینک به معنی مشاهده کارت یا تأیید مصرف نیست.</p>
-    <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={consent} onChange={e=>{setConsent(e.target.checked);setStatus('');}}/> خانواده برای دریافت لینک اعلام رضایت کرده است.</label>
-    {consent && <div className="space-y-2">
+    <HandoverAudit events={events} available={available}/>
+    {available&&!revoked&&<label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={consent} onChange={e=>{setConsent(e.target.checked);setStatus('');}}/> خانواده برای دریافت لینک اعلام رضایت کرده است.</label>}
+    {available&&!revoked&&consent&&!granted&&<button type="button" className="mano-btn-primary" onClick={record}>ثبت رضایت اعلام‌شده خانواده</button>}
+    {revoked&&<p className="text-sm">خانواده رضایت را پس گرفته است؛ فقط خانواده می‌تواند دوباره آن را ثبت کند.</p>}
+    {consent && granted && <div className="space-y-2">
       {qr && <figure className="mx-auto max-w-[240px] rounded-2xl border border-[var(--mano-border)] bg-white p-2 text-slate-900" data-testid="family-entry-qr">
         <svg viewBox="0 0 41 41" width="224" height="224" className="h-auto w-full" shapeRendering="crispEdges" role="img" aria-label="کد QR ورود امن خانواده به حساب مانو">
           <rect width="41" height="41" fill="white"/>
@@ -228,7 +248,7 @@ function FamilyHandoverLink() {
   </section>;
 }
 
-function printCareLabel(card: CardItem, childAlias: string, pharmacy: string) {
+function printCareLabel(card: CardItem, childAlias: string, pharmacy: string, issuerLabel?: string) {
   const tab = window.open('', '_blank', 'popup');
   if (!tab) return false;
   tab.opener = null;
@@ -237,7 +257,7 @@ function printCareLabel(card: CardItem, childAlias: string, pharmacy: string) {
   doc.documentElement.dir = 'rtl';
   doc.title = 'برچسب دارو | مانو';
   doc.body.style.cssText = 'padding:1rem;max-width:32rem;font:16px/1.8 sans-serif;color:#111;overflow-wrap:anywhere';
-  for (const [title, value] of [['لقب کودک', childAlias], ['داروخانه', pharmacy], ['دارو', card.medicine], ['غلظت یا قدرت', card.strength], ['دستور مصرف', card.instructions]]) {
+  for (const [title, value] of [['لقب کودک', childAlias], ['داروخانه', pharmacy], ['دارو', card.medicine], ['غلظت یا قدرت', card.strength], ['دستور مصرف', card.instructions], ...(issuerLabel ? [['داروساز صادرکننده (نام ثبت‌شده)', issuerLabel]] : [])]) {
     const heading = doc.createElement('strong');
     heading.textContent = title;
     const row = doc.createElement('p');
@@ -341,10 +361,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const pending = useRef(false);
   const refreshSequence = useRef(0);
   const attempts = useRef(new WeakMap<HTMLFormElement, { signature: string; id: string }>());
+  const consentAttempts=useRef(new Map<string,string>());
 
   function clear() {
     revision.current++;
     current.current = '';
+    consentAttempts.current.clear();
     setUser(null);
     setData(null);
     setSessionCheck('signed-out');
@@ -578,6 +600,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       body.review={mode,source:body.reviewSource,...Object.fromEntries(keys.map(k=>[k,body[k]==='on'])),
         liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
       try {
+        const syringe=selectedOralSyringe(body);
+        if(syringe)body.review={...(body.review as Record<string,unknown>),oralSyringe:syringe};
         const snapshot=selectedPatientSnapshot(body);
         if(snapshot)body.review={...(body.review as Record<string,unknown>),patientSnapshot:snapshot};
         const photo=selectedCareCardPhoto(body);
@@ -590,7 +614,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         setNotice(error instanceof Error?error.message:'تطبیق تصویر تأیید نشد.');
         return;
       }
-      for(const k of [...snapshotFormKeys,...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed','care_reminderEnabled','care_reminderStart','care_reminderEnd','care_reminderConfirmed','followupScheduleDays','followupScheduleConfirmed',...Array.from({length:4},(_,i)=>'care_reminderTime'+i)]) delete body[k];
+      for(const k of [...syringeFormKeys,...snapshotFormKeys,...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed','care_reminderEnabled','care_reminderStart','care_reminderEnd','care_reminderConfirmed','followupScheduleDays','followupScheduleConfirmed',...Array.from({length:4},(_,i)=>'care_reminderTime'+i)]) delete body[k];
     }
     if (path === 'followups') {
       body.caseId = typeof body.caseId === 'string' && body.caseId.trim() ? body.caseId.trim() : null;
@@ -660,6 +684,21 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       <button type="button" className={button} onClick={() => jumpToCareRecord('followup-record-'+linked[0].id)}>مشاهده گزارش مرتبط</button>
     </div>;
   }
+  function recordHandoverConsent(c:Row,decision:'granted'|'revoked'){
+    if(!user||pending.current)return;
+    const context=user.context;
+    const key=context+':'+c.id+':'+decision;
+    const eventId=consentAttempts.current.get(key)??crypto.randomUUID();
+    consentAttempts.current.set(key,eventId);
+    void run(async()=>{
+      await api('cases/'+c.id+'/handover-consent',{id:eventId,decision,version:'handover-v1'},context);
+      if(!active.current||current.current!==context)return;
+      await refresh();
+      if(!active.current||current.current!==context)return;
+      consentAttempts.current.delete(key);
+      setNotice('رویداد رضایت ثبت شد.');
+    });
+  }
   function openCardFollowup(c: Row) {
     setFollowupTarget({childId:c.childId,caseId:c.id});
     setShowFollowupForm(true);
@@ -686,6 +725,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         <dd className="mt-1 text-sm">معادل {dose.mg} میلی‌گرم</dd>
         <dd className="mt-2 text-xs leading-6 text-[var(--mano-muted)]">این مقدار از دستور داروساز نمایش داده می‌شود، نه محاسبه مجدد. نوع و درجه‌بندی وسیله اندازه‌گیری باید با داروساز تطبیق داده شود.</dd>
       </div>}
+      {dose && item.oralSyringe && <div><dt className="sr-only">راهنمای اندازه‌گیری حجم</dt><dd><OralSyringeGuide device={item.oralSyringe} dose={item.liquidDose} instructions={item.instructions}/></dd></div>}
+      {dose && <div><dt className="sr-only">آموزش واحدهای حجم دارو</dt><dd><OralVolumeUnitsGuide/></dd></div>}
       <div className="rounded-xl bg-[var(--mano-primary-soft)] p-4">
         <dt className="mb-1 text-xs font-extrabold text-[var(--mano-primary)]">دستور مصرف تأییدشده</dt>
         <dd className="whitespace-pre-wrap break-words text-base font-semibold leading-8 text-[var(--mano-ink)]">{item.instructions}</dd>
@@ -888,6 +929,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             </div> : c.card ? <>
               <p className={familyCards ? 'flex flex-wrap items-center gap-2 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 text-sm font-bold text-[var(--mano-primary)]' : undefined}>{familyCards && <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true"/>}کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
               {familyCards && <p className="text-xs leading-6 text-[var(--mano-muted)]">داروخانه صادرکننده: {c.pharmacy} · غلظت روی بسته را با مقدار نوشته‌شده در کارت تطبیق دهید. تصویر به تنهایی مبنای شناسایی غلظت نیست.</p>}
+              <section className="rounded-xl border border-[var(--mano-border)] p-3 space-y-1" data-testid="care-issuer-signature">
+                <h5 className="text-sm font-extrabold">مسئول صدور کارت</h5>
+                {c.card.issuerLabel?<><p className="font-bold">{c.card.issuerLabel}</p><p className="text-xs">نام ثبت‌شده حساب داروساز هنگام صدور</p></>:<p className="text-sm">نام صادرکننده در نسخه قدیمی کارت ثبت نشده است.</p>}
+                <p className="text-xs">داروخانه: {c.pharmacy}</p>
+                <p className="text-xs leading-6 text-[var(--mano-muted)]">این اطلاعات سابقه صدور از حساب داروساز است؛ امضای دیجیتال گواهی‌شده یا تأیید مستقل بالینی نیست.</p>
+              </section>
               {c.card.items && c.card.items.length>=2 ? <>
                 <h5 className="font-bold">کارت مراقبت چنددارویی · {c.card.items.length.toLocaleString('fa-IR')} دارو</h5>
                 {c.card.items.map((item,index)=><section key={index} className="space-y-2 rounded-xl border p-3" aria-label={'داروی '+(index+1).toLocaleString('fa-IR')}>
@@ -898,7 +945,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   <CareReminderDisplay plan={item.reminder}/>
                   {!familyCards && <dl>{cardFields.map(k=><div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{item[k]}</dd></div>)}</dl>}
                   {!family&&surface==='desk'&&!c.withdrawn&&<button type="button" className={button} onClick={()=>{
-                    if(!printCareLabel(item,c.alias,c.pharmacy))setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
+                    if(!printCareLabel(item,c.alias,c.pharmacy,c.card?.issuerLabel))setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
                   }}>چاپ برچسب همین دارو</button>}
                 </section>)}
               </> : <>
@@ -909,7 +956,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 {!familyCards && <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>}
                 {!family && surface === 'desk' && !c.withdrawn &&
                   <button type="button" className={button} onClick={() => {
-                    if (c.card && !printCareLabel(c.card,c.alias,c.pharmacy)) setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
+                    if (c.card && !printCareLabel(c.card,c.alias,c.pharmacy,c.card.issuerLabel)) setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
                   }}>چاپ برچسب دارو</button>}
               </>}
             </> : !family && surface === 'desk' && !c.withdrawn ?
@@ -931,7 +978,16 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     if(active.current)setBusy(false);
                   }
                 }}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
-            {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id}/>}
+            {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id} events={(data.handoverConsentEvents??[]).filter(event=>event.caseId===c.id)} available={data.handoverAuditAvailable===true} record={()=>recordHandoverConsent(c,'granted')}/>}
+            {familyCards && <section className="no-print rounded-xl border p-3 space-y-2" data-testid="family-handover-consent">
+              <h5 className="font-bold">رضایت دریافت لینک ورود</h5>
+              <p className="text-xs leading-6">این انتخاب فقط درباره تحویل لینک یا QR عمومی ورود به حساب است. دسترسی به پرونده، ارسال ایمیل و اعتبار دستور دارو را تغییر نمی‌دهد.</p>
+              <HandoverAudit events={(data.handoverConsentEvents??[]).filter(event=>event.caseId===c.id)} available={data.handoverAuditAvailable===true}/>
+              {data.handoverAuditAvailable&&c.card&&!c.recall&&!c.withdrawn&&<div className="flex flex-wrap gap-2">
+                <button type="button" className={button} onClick={()=>recordHandoverConsent(c,'granted')}>ثبت رضایت توسط خانواده</button>
+                <button type="button" className={button} onClick={()=>recordHandoverConsent(c,'revoked')}>پس گرفتن رضایت دریافت لینک</button>
+              </div>}
+            </section>}
             {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
               onReport={family&&surface==='cards'?()=>openCardFollowup(c):undefined}/>}
             {familyCards && c.card && !c.recall && !c.withdrawn && <div className="no-print space-y-2 rounded-2xl border border-[var(--mano-primary-border)] p-3" data-testid="family-card-quick-followup">

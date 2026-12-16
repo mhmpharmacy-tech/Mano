@@ -1,5 +1,5 @@
 import {transaction} from './database.mjs';
-import {fields,textField} from './records.mjs';
+import {fields,textField,idField} from './records.mjs';
 
 // Owner-only metadata, no medical records or credentials.
 export async function ownerOverview(pool,data){
@@ -31,5 +31,38 @@ export async function ownerCreatePharmacy(pool,data){
   if((await c.query('SELECT id FROM mano_care.pharmacies WHERE lower(name)=lower($1)',[name])).rowCount)throw Error('Existing pharmacy requires review');
   const {rows:[r]}=await c.query('INSERT INTO mano_care.pharmacies(name) VALUES($1) RETURNING id',[name]);
   return {status:'created',pharmacyId:r.id};
+ });
+}
+
+// Owner only. Reopening a pharmacy does not reopen any staff account.
+export async function ownerPharmacyAccess(pool,data){
+ fields(data,['pharmacyId','action','confirmed']);
+ const id=idField(data.pharmacyId),action=data.action;
+ if(data.confirmed!==true||!['suspend','reopen'].includes(action))throw Error('Explicit confirmation required');
+ return transaction(pool,async c=>{
+  const {rows:[audit]}=await c.query("SELECT to_regclass('mano_care.owner_audit') IS NOT NULL AS present");
+  if(!audit.present)throw Error('Owner audit required');
+  // Same pharmacy-level lock as staff creation; then the account locks
+  // used by staff approval, enrollment and session issuance.
+  await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,2))',[id]);
+  const {rows:[pharmacy]}=await c.query('SELECT active FROM mano_care.pharmacies WHERE id=$1',[id]);
+  if(!pharmacy)throw Error('Pharmacy unavailable');
+  const {rows:staff}=await c.query("SELECT id FROM mano_care.accounts WHERE pharmacy_id=$1 AND role='pharmacist' ORDER BY id",[id]);
+  for(const a of staff)await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[a.id]);
+  if(action==='reopen'){
+   if(pharmacy.active)throw Error('Pharmacy already active');
+   if((await c.query("SELECT 1 FROM mano_care.accounts WHERE pharmacy_id=$1 AND role='pharmacist' AND active LIMIT 1",[id])).rowCount)throw Error('Separate staff review required');
+  }
+  await c.query("UPDATE mano_care.accounts SET active=false WHERE pharmacy_id=$1 AND role='pharmacist' AND active",[id]);
+  const ids=staff.map(a=>a.id);
+  for(const table of ['sessions','invitations','challenges']){
+   await c.query('DELETE FROM mano_care.'+table+' WHERE account_id=ANY($1::uuid[])',[ids]);
+  }
+  const {rows:[schema]}=await c.query("SELECT to_regclass('mano_care.staff_login_challenges') IS NOT NULL AS present");
+  if(schema.present){
+   for(const table of ['staff_login_challenges','staff_setup_tokens'])await c.query('DELETE FROM mano_care.'+table+' WHERE account_id=ANY($1::uuid[])',[ids]);
+  }
+  await c.query('UPDATE mano_care.pharmacies SET active=$2 WHERE id=$1',[id,action==='reopen']);
+  return {status:action==='reopen'?'reopened':'suspended',staffCount:ids.length};
  });
 }

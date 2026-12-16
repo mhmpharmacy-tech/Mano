@@ -431,6 +431,23 @@ try{
   await desk.getByText(/صدور کارت متوقف شد/).waitFor();
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
   await issueForm.locator('[name=review_enteredMl]').fill('۲٫۵');
+  await issueForm.locator('[name=care_syringeEnabled]').check();
+  await issueForm.locator('[name=care_syringeCapacity]').fill('5');
+  await issueForm.locator('[name=care_syringeStep]').fill('0.5');
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
+  await issueForm.locator('[name=care_syringeStep]').fill('0.25');
+  assert.equal(await issueForm.locator('[name=care_syringeConfirmed]').isChecked(),false);
+  await issueForm.locator('[name=care_syringeStep]').fill('0.5');
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
+  const originalStrength=await issueForm.locator('[name=strength]').inputValue();
+  await issueForm.locator('[name=strength]').fill('synthetic changed strength');
+  assert.equal(await issueForm.locator('[name=care_syringeConfirmed]').isChecked(),false);
+  await issueForm.locator('[name=strength]').fill(originalStrength);
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
+  await issueForm.locator('[name=review_enteredMg]').fill('7');
+  assert.equal(await issueForm.locator('[name=care_syringeConfirmed]').isChecked(),false);
+  await issueForm.locator('[name=review_enteredMg]').fill('6');
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
   await issueForm.locator('[name=care_snapshotEnabled]').check();
   await issueForm.locator('[name=care_ageMonths]').fill('18');
   await issueForm.locator('[name=care_ageDate]').fill('2025-01-02');
@@ -454,6 +471,9 @@ try{
   assert.equal(await handover.getByRole('textbox').count(),0);
   assert.equal(await handover.getByRole('button',{name:'کپی لینک ورود خانواده'}).count(),0);
   await handover.getByRole('checkbox').check();
+  assert.equal(await handover.getByRole('textbox').count(),0,'Local checkbox alone cannot expose handover');
+  await handover.getByRole('button',{name:'ثبت رضایت اعلام‌شده خانواده',exact:true}).click();
+  await handover.getByRole('textbox').waitFor();
   const genericLink=await handover.getByRole('textbox').inputValue();
   assert.equal(genericLink,site.origin+'/#/care-cards?login=family');
   assert.ok(!genericLink.includes(activeCaseId));
@@ -462,7 +482,7 @@ try{
   assert.equal(await handover.getByRole('textbox').count(),0);
   const labelRows=await s.evaluate(()=>window.__testLabelRows);
   assert.equal(labelRows[0],'کودک نمونه');
-  assert.deepEqual(labelRows.slice(2),['نمونه medicine','نمونه strength',expectedInstructions]);
+  assert.deepEqual(labelRows.slice(2),['نمونه medicine','نمونه strength',expectedInstructions,'داروساز نمونه']);
   await f.goto(site.origin+'/?autostart=1#/');
   const continueCare = f.getByTestId('home-continue-care');
   await continueCare.waitFor({state:'visible'});
@@ -472,12 +492,53 @@ try{
   await cards.getByText('مقدار هر نوبت: ۲٫۵ میلی‌لیتر (معادل ۶ میلی‌گرم) نمونه instructions',{exact:true}).waitFor();
   const cardDirections=cards.getByTestId('family-care-directions');
   await cardDirections.waitFor();
+  const issuer=cards.getByTestId('care-issuer-signature');
+  await issuer.getByText('داروساز نمونه',{exact:true}).waitFor();
+  const issuedIdentity=await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const ws=await fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':context}}).then(r=>r.json());
+    return ws.cases.find(c=>c.card)?.card;
+  });
+  assert.equal(issuedIdentity.issuerLabel,'داروساز نمونه');
+  for(const key of ['author_id','authorId','verification_ref','verificationRef','review','email'])assert.equal(Object.hasOwn(issuedIdentity,key),false);
+  assert.equal(JSON.stringify(issuedIdentity).includes('TEST-ONLY'),false);
+  const consentAudit=cards.getByTestId('family-handover-consent');
+  await consentAudit.getByText('رضایت ثبت شده · به گزارش داروساز',{exact:true}).waitFor();
+  await consentAudit.getByRole('button',{name:'پس گرفتن رضایت دریافت لینک'}).click();
+  await consentAudit.getByText('رضایت پس گرفته شده · توسط خانواده',{exact:true}).waitFor();
+  await refresh(desk);
+  await handover.getByText('خانواده رضایت را پس گرفته است؛ فقط خانواده می‌تواند دوباره آن را ثبت کند.').waitFor();
+  assert.equal(await handover.getByRole('textbox').count(),0);
+  const deniedConsent=await s.evaluate(async caseId=>{
+    const headers={'x-mano-care':'1'};
+    const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const response=await fetch('/api/care/cases/'+caseId+'/handover-consent',{method:'POST',
+      headers:{...headers,'x-mano-context':context,'content-type':'application/json'},
+      body:JSON.stringify({id:crypto.randomUUID(),decision:'granted',version:'handover-v1'})});
+    return response.status;
+  },activeCaseId);
+  assert.equal(deniedConsent,409);
+  await consentAudit.getByRole('button',{name:'ثبت رضایت توسط خانواده'}).click();
+  await consentAudit.getByText('رضایت ثبت شده · توسط خانواده',{exact:true}).waitFor();
+  const auditRows=(await admin.query('SELECT source,decision FROM mano_care.handover_consent_events WHERE case_id=$1 ORDER BY created_at,id',[activeCaseId])).rows;
+  assert.deepEqual(auditRows,[{source:'pharmacist',decision:'granted'},{source:'family',decision:'revoked'},{source:'family',decision:'granted'}]);
   assert.equal(await cardDirections.evaluate(el=>{
     const match=el.closest('article')?.querySelector('[data-testid="care-package-match"]');
     return Boolean(match && (el.compareDocumentPosition(match) & Node.DOCUMENT_POSITION_FOLLOWING));
   }),true,'Confirmed instructions precede optional package matching');
   const patientSnapshot=cards.getByTestId('care-patient-snapshot');
   await patientSnapshot.waitFor();
+  const syringeGuide=cards.getByTestId('oral-syringe-guide');
+  await syringeGuide.waitFor();
+  assert.equal(await syringeGuide.getByRole('img').count(),1);
+  assert.ok((await syringeGuide.textContent()).includes('۰٫۵ mL'));
+  const unitsGuide=cards.getByTestId('oral-volume-units-guide');
+  await unitsGuide.locator('summary').click();
+  assert.equal(await unitsGuide.getByTestId('volume-unit-example').count(),3);
+  assert.ok((await unitsGuide.textContent()).includes('۷٫۵ mL'));
+  assert.ok((await unitsGuide.textContent()).includes('قاشق خانگی چای‌خوری، مرباخوری و غذاخوری حجم ثابتی ندارد'));
+  assert.ok((await unitsGuide.getByTestId('product-specific-drop-note').textContent()).includes('مانو تبدیل خودکار انجام نمی‌دهد'));
   assert.ok((await patientSnapshot.textContent()).includes('2025-01-01'));
   assert.ok((await patientSnapshot.textContent()).includes('۱۰ کیلوگرم'));
   const recordedSnapshot=await f.evaluate(async()=>{

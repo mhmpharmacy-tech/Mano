@@ -798,16 +798,20 @@ private fun BespokeIllustratedHeroBanner(
                 Text(
                   text = "همراه دارویی و مراقبت ایمن کودک مانو",
                   style = MaterialTheme.typography.displayMedium,
+                  fontSize = 25.sp,
                   fontWeight = FontWeight.ExtraBold,
                   lineHeight = 38.sp,
+                  letterSpacing = 0.sp,
                   color = primaryText,
                 )
                 Text(
                   text = "مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.",
                   style = MaterialTheme.typography.bodyMedium,
+                  fontSize = 15.5.sp,
                   fontWeight = FontWeight.Medium,
-                  lineHeight = 26.sp,
-                  color = primaryText.copy(alpha = 0.86f),
+                  lineHeight = 28.sp,
+                  letterSpacing = 0.sp,
+                  color = primaryText.copy(alpha = if (isDark) 0.94f else 0.92f),
                 )
                 HeroEmergencyStatusBadge(
                   isDark = isDark,
@@ -896,8 +900,10 @@ private fun BespokeIllustratedHeroBanner(
                 Text(
                   text = "همراه دارویی و مراقبت ایمن کودک",
                   style = MaterialTheme.typography.headlineSmall,
+                  fontSize = 19.sp,
                   fontWeight = FontWeight.ExtraBold,
-                  lineHeight = 32.sp,
+                  lineHeight = 30.sp,
+                  letterSpacing = 0.sp,
                   color = primaryText,
                   modifier = Modifier.weight(1f),
                 )
@@ -932,9 +938,11 @@ private fun BespokeIllustratedHeroBanner(
               Text(
                 text = "راهنمای علمی مراقبت از کودک در خانه؛ بررسی علائم، نمایش آموزشی حجم دارو و مشاوره منظم با داروساز.",
                 style = MaterialTheme.typography.bodyMedium,
+                fontSize = 14.5.sp,
                 fontWeight = FontWeight.Medium,
-                lineHeight = 24.sp,
-                color = primaryText.copy(alpha = 0.86f),
+                lineHeight = 26.sp,
+                letterSpacing = 0.sp,
+                color = primaryText.copy(alpha = if (isDark) 0.94f else 0.92f),
               )
 
               HeroEmergencyStatusBadge(
@@ -1243,7 +1251,10 @@ private fun HeroEmergencyStatusBadge(
         Text(
           text = statusLabel,
           style = MaterialTheme.typography.labelMedium,
-          fontWeight = FontWeight.Bold,
+          fontSize = 12.5.sp,
+          fontWeight = FontWeight.SemiBold,
+          lineHeight = 20.sp,
+          letterSpacing = 0.sp,
           color = labelColor,
           maxLines = 2,
           overflow = TextOverflow.Ellipsis,
@@ -1257,8 +1268,11 @@ private fun HeroEmergencyStatusBadge(
       ) {
         Text(
           text = statusPill,
-          style = MaterialTheme.typography.labelSmall,
+          style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
+          fontSize = 11.sp,
           fontWeight = FontWeight.Bold,
+          lineHeight = 16.sp,
+          letterSpacing = 0.sp,
           color = pillTextColor,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
@@ -1307,6 +1321,7 @@ private fun HeroQuickActionStrip(
             borderColor = colors.coral.border,
             contentColor = colors.coral.accentInk,
             iconTint = colors.coral.accent,
+            fontWeight = FontWeight.Bold,
             tag = "hero_quick_emergency_btn",
             onClick = onOpenEmergencyGuide,
           )
@@ -1318,6 +1333,8 @@ private fun HeroQuickActionStrip(
             borderColor = colors.coral.accent,
             contentColor = if (isDark) colors.heroDeepStart else colors.onPrimary,
             iconTint = if (isDark) colors.heroDeepStart else colors.onPrimary,
+            fontWeight = FontWeight.ExtraBold,
+            tabularNumerals = true,
             tag = "hero_quick_call_115_btn",
             onClick = dial115,
           )
@@ -1329,6 +1346,7 @@ private fun HeroQuickActionStrip(
             borderColor = colors.lavender.border,
             contentColor = colors.lavender.accentInk,
             iconTint = colors.lavender.accent,
+            fontWeight = FontWeight.SemiBold,
             showTrailingChevron = true,
             tag = "hero_quick_pharmacist_btn",
             onClick = onAskPharmacist,
@@ -1353,6 +1371,7 @@ private fun HeroQuickActionStrip(
               borderColor = colors.coral.border,
               contentColor = colors.coral.accentInk,
               iconTint = colors.coral.accent,
+              fontWeight = FontWeight.Bold,
               tag = "hero_quick_emergency_btn",
               fillWidth = true,
               onClick = onOpenEmergencyGuide,
@@ -1366,6 +1385,8 @@ private fun HeroQuickActionStrip(
               borderColor = colors.coral.accent,
               contentColor = if (isDark) colors.heroDeepStart else colors.onPrimary,
               iconTint = if (isDark) colors.heroDeepStart else colors.onPrimary,
+              fontWeight = FontWeight.ExtraBold,
+              tabularNumerals = true,
               tag = "hero_quick_call_115_btn",
               fillWidth = true,
               onClick = dial115,
@@ -1380,6 +1401,7 @@ private fun HeroQuickActionStrip(
             borderColor = colors.lavender.border,
             contentColor = colors.lavender.accentInk,
             iconTint = colors.lavender.accent,
+            fontWeight = FontWeight.SemiBold,
             showTrailingChevron = true,
             fillWidth = true,
             tag = "hero_quick_pharmacist_btn",
@@ -1402,6 +1424,7 @@ private fun HeroQuickActionStrip(
             borderColor = colors.coral.border,
             contentColor = colors.coral.accentInk,
             iconTint = colors.coral.accent,
+            fontWeight = FontWeight.Bold,
             fillWidth = true,
             tag = "hero_quick_emergency_btn",
             onClick = onOpenEmergencyGuide,
@@ -1415,6 +1438,8 @@ private fun HeroQuickActionStrip(
             borderColor = colors.coral.accent,
             contentColor = if (isDark) colors.heroDeepStart else colors.onPrimary,
             iconTint = if (isDark) colors.heroDeepStart else colors.onPrimary,
+            fontWeight = FontWeight.ExtraBold,
+            tabularNumerals = true,
             fillWidth = true,
             tag = "hero_quick_call_115_btn",
             onClick = dial115,
@@ -1428,6 +1453,7 @@ private fun HeroQuickActionStrip(
             borderColor = colors.lavender.border,
             contentColor = colors.lavender.accentInk,
             iconTint = colors.lavender.accent,
+            fontWeight = FontWeight.SemiBold,
             showTrailingChevron = true,
             fillWidth = true,
             tag = "hero_quick_pharmacist_btn",
@@ -1451,6 +1477,8 @@ private fun HeroQuickPillButton(
   iconTint: Color,
   tag: String,
   onClick: () -> Unit,
+  fontWeight: FontWeight = FontWeight.Bold,
+  tabularNumerals: Boolean = false,
   showTrailingChevron: Boolean = false,
   fillWidth: Boolean = false,
   modifier: Modifier = Modifier,
@@ -1493,9 +1521,14 @@ private fun HeroQuickPillButton(
       )
       Text(
         text = label,
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = FontWeight.Bold,
-        lineHeight = 20.sp,
+        style =
+          MaterialTheme.typography.labelLarge.copy(
+            fontSize = 13.5.sp,
+            fontWeight = fontWeight,
+            lineHeight = 20.sp,
+            letterSpacing = 0.sp,
+            fontFeatureSettings = if (tabularNumerals) "tnum" else null,
+          ),
         color = contentColor,
         maxLines = 1,
         softWrap = false,

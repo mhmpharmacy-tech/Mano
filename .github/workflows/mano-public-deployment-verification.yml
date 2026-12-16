@@ -13,8 +13,16 @@ permissions:
 jobs:
   public-readiness:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Test catalog probe using synthetic responses only
+        run: node --test tests/live-normalized-display.test.mjs
       - name: Check public HTTPS endpoints without patient data or credentials
         shell: bash
         run: |
@@ -46,7 +54,6 @@ jobs:
           });
           await check('pharmacist JavaScript','/pharmacist/portal.js',async r=>/javascript/i.test(r.headers.get('content-type')||''));
           await check('atlas reference bytes','/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp',async r=>r.headers.get('content-type')?.startsWith('image/') && createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex')==='0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8');
-          await check('final normalized representative bytes (main cdc6f3ad)','/assets/images/normalized-display/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp',async r=>r.headers.get('content-type')?.startsWith('image/') && createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex')==='768fe9e15776b21cd2d73e5aa1b6321f7e717451b73dd85befd2d60a750e24b2');
           await check('care readiness (not production authorization)','/api/care/ready',async r=>{
             const j=await r.json();console.log('Care contract recognized: '+(j.contract==='mano-care-v1')+'; encrypted DB transport: '+(j.databaseTls===true));
             return j.ready===true && j.contract==='mano-care-v1' && j.databaseTls===true;
@@ -55,3 +62,6 @@ jobs:
           console.log('No exact deployed commit, authenticated workflow, or release signer verification is implied.');
           process.exitCode=failures?1:0;
           JS
+      - name: Compare live normalized display catalog against this checkout
+        if: always()
+        run: node scripts/verify-live-normalized-display.mjs

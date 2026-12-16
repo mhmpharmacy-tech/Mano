@@ -280,19 +280,19 @@ export const HomeScreen: React.FC = () => {
               </button>
             </div>
 
-            <div className="hero-text relative overflow-hidden space-y-3.5 rounded-[22px] border border-white/70 bg-gradient-to-br from-white/75 via-white/55 to-[var(--mano-glass-tint-sage)] p-5 shadow-[var(--mano-shadow-glass),var(--mano-glass-rim)] backdrop-blur-xl sm:p-6 dark:border-white/15 dark:from-white/[0.12] dark:via-white/[0.07] dark:to-white/[0.03]">
+            <div className="hero-text relative overflow-hidden space-y-3.5 rounded-[22px] border border-white/70 bg-gradient-to-br from-white/75 via-white/55 to-[var(--mano-glass-tint-sage)] p-5 antialiased shadow-[var(--mano-shadow-glass),var(--mano-glass-rim)] backdrop-blur-xl sm:p-6 dark:border-white/15 dark:from-white/[0.12] dark:via-white/[0.07] dark:to-white/[0.03]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-l from-transparent via-white/85 to-transparent dark:via-white/30"
               />
-              <p className="max-w-xl pe-1 text-[13px] font-medium leading-[1.95] tracking-normal text-[var(--mano-family-hero-ink)]/90 sm:text-[15px] sm:leading-[1.9]">
+              <p className="max-w-xl pe-1 text-[14px] font-medium leading-[1.92] tracking-normal text-[var(--mano-family-hero-ink)]/95 sm:text-[15.5px] sm:leading-[1.9]">
                 مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.
               </p>
               <div
                 data-testid="hero-emergency-status"
                 role="status"
                 aria-live="polite"
-                className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[var(--mano-glass-border)] bg-white/70 px-3.5 py-2 text-xs font-bold leading-5 text-[var(--mano-family-hero-ink)] shadow-[var(--mano-glass-rim)] backdrop-blur-md dark:border-white/15 dark:bg-white/[0.08]"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[var(--mano-glass-border)] bg-white/70 px-3.5 py-2 text-[12.5px] font-semibold leading-[1.6] tracking-normal text-[var(--mano-family-hero-ink)] shadow-[var(--mano-glass-rim)] backdrop-blur-md dark:border-white/15 dark:bg-white/[0.08]"
               >
                 <span className="inline-flex min-w-0 items-center gap-2">
                   <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
@@ -314,8 +314,8 @@ export const HomeScreen: React.FC = () => {
                 <span
                   className={
                     isOnline
-                      ? 'inline-flex shrink-0 items-center rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-primary)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-hero-glow)]'
-                      : 'inline-flex shrink-0 items-center rounded-full border border-[var(--mano-warn-border)] bg-[var(--mano-warn-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-warn-ink)]'
+                      ? 'inline-flex shrink-0 items-center rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11.5px] font-bold leading-5 tracking-normal tabular-nums text-[var(--mano-primary)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-hero-glow)]'
+                      : 'inline-flex shrink-0 items-center rounded-full border border-[var(--mano-warn-border)] bg-[var(--mano-warn-soft)] px-2.5 py-0.5 text-[11.5px] font-bold leading-5 tracking-normal text-[var(--mano-warn-ink)]'
                   }
                 >
                   {isOnline ? 'پاسخگویی سریع ۱۱۵' : 'دسترسی آفلاین فعال'}
@@ -327,7 +327,7 @@ export const HomeScreen: React.FC = () => {
                   onClick={() => setEmergencyOpen(true)}
                   data-testid="hero-quick-emergency-btn"
                   aria-haspopup="dialog"
-                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 py-2.5 text-[13px] font-bold leading-5 tracking-normal text-[var(--mano-danger-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid)] hover:text-[var(--mano-on-danger)] active:scale-[0.98] sm:px-4"
+                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 py-2.5 text-[13px] font-bold leading-5 tracking-normal text-[var(--mano-danger-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid)] hover:text-[var(--mano-on-danger)] active:scale-[0.98] sm:px-4 sm:text-[13.5px]"
                 >
                   <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0" />
                   <span className="truncate">راهنمای اورژانس</span>
@@ -337,7 +337,7 @@ export const HomeScreen: React.FC = () => {
                   href="tel:115"
                   data-testid="hero-quick-call-115-btn"
                   aria-label="تماس فوری با اورژانس ۱۱۵"
-                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-danger-solid)] bg-[var(--mano-danger-solid)] px-3.5 py-2.5 text-[13px] font-bold leading-5 tracking-normal text-[var(--mano-on-danger)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid-hover)] active:scale-[0.98] sm:px-4"
+                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-danger-solid)] bg-[var(--mano-danger-solid)] px-3.5 py-2.5 text-[13.5px] font-extrabold leading-5 tracking-normal tabular-nums text-[var(--mano-on-danger)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid-hover)] active:scale-[0.98] sm:px-4 sm:text-[14px]"
                 >
                   <PhoneCall aria-hidden="true" className="h-4 w-4 shrink-0" />
                   <span className="truncate">تماس فوری ۱۱۵</span>
@@ -347,7 +347,7 @@ export const HomeScreen: React.FC = () => {
                   type="button"
                   onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
                   data-testid="hero-quick-pharmacist-btn"
-                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-4 py-2.5 text-[13px] font-bold leading-5 tracking-normal text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-plum)] hover:text-[var(--mano-on-plum)] active:scale-[0.98] min-[360px]:col-span-2 sm:col-span-1 sm:w-auto"
+                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-4 py-2.5 text-[13px] font-semibold leading-5 tracking-normal text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-plum)] hover:text-[var(--mano-on-plum)] active:scale-[0.98] min-[360px]:col-span-2 sm:col-span-1 sm:w-auto sm:text-[13.5px]"
                 >
                   <ManoFeatureGlyph iconKey="NotebookPen" className="h-4 w-4 shrink-0" />
                   <span className="truncate">مشاوره دارویی</span>
