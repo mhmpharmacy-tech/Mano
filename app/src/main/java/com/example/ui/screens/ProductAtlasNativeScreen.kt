@@ -94,7 +94,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
 }
 
 @Composable
-fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, onCareCards: () -> Unit) {
+fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, onCareCards: () -> Unit, onAskAboutProduct: (String) -> Unit) {
     val assets = LocalContext.current.assets
     val data by produceState<AtlasData?>(null, assets) {
         value = withContext(Dispatchers.IO) {
@@ -116,7 +116,7 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
         AtlasCompareDialog(picked[0], picked[1], data?.registry, onClose = { compareOpen = false })
     }
     if (detail != null) {
-        AtlasDetailDialog(detail, data?.registry, onClose = { detailKey = null }, onAskPharmacist = { detailKey = null; onAskPharmacist() }, onCareCards = { detailKey = null; onCareCards() })
+        AtlasDetailDialog(detail, data?.registry, onClose = { detailKey = null }, onAskPharmacist = { detailKey = null; onAskAboutProduct(detail.key) }, onCareCards = { detailKey = null; onCareCards() })
     }
     LazyColumn(
         modifier = Modifier.fillMaxSize().testTag("native_product_atlas"),
@@ -259,3 +259,9 @@ private fun AtlasComparePreview(row: AtlasRow, registry: JSONObject?) {
     if (photo == null) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
     else if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
 }
+
+internal fun resolveNativeAtlasName(key: String?, read: (String) -> String): String? {
+    if (key == null || key.length > 160) return null
+    return runCatching { loadAtlasData(read).rows.singleOrNull { it.key == key }?.name?.takeIf { it.isNotBlank() } }.getOrNull()
+}
+internal fun nativeAtlasQuestion(name: String): String = ("پرسش درباره محصول اطلس: " + name.take(120) + "\nغلظت و شکل روی بسته واقعی: \nپرسش من: ")

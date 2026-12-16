@@ -20,4 +20,10 @@ class PrivateCareUrlTest {
   @Test fun syntheticHostDoesNotUseLiveDomain() {
     assertEquals("https://care-review.invalid/?autostart=1#/care-cards", privateCareUrl("https://care-review.invalid", PrivateCareDestination.CARDS))
   }
+    @Test fun atlasContextOnlyUsesPublicKeyOnDesk() {
+        val origin = "https://care-review.invalid"
+        assertEquals("$origin/?autostart=1#/ask-pharmacist?topic=atlas%3Abase%3Akharazmi-adsol", privateCareUrl(origin, PrivateCareDestination.DESK, "base:kharazmi-adsol"))
+        assertEquals("$origin/?autostart=1#/care-cards", privateCareUrl(origin, PrivateCareDestination.CARDS, "base:kharazmi-adsol"))
+        assertEquals("$origin/?autostart=1#/ask-pharmacist", privateCareUrl(origin, PrivateCareDestination.DESK, "base:x&patient=private"))
+    }
 }

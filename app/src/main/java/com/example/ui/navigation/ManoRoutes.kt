@@ -91,6 +91,7 @@ data class AskPharmacistRoute(
   val referralId: String? = null,
   val initialMode: String = "parent",
   val invitedPharmacyId: String? = null,
+  val atlasProductKey: String? = null,
 )
 
 @Serializable

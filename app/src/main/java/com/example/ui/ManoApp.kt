@@ -1864,6 +1864,7 @@ fun ManoApp(
 
               composable<ProductAtlasRoute> {
                 ProductAtlasNativeScreen(
+                  onAskAboutProduct = { productKey -> navController.navigate(AskPharmacistRoute(categoryId = "otc", atlasProductKey = productKey)) },
                   onBack = { navController.popBackStack() },
                   onAskPharmacist = { navController.navigate(AskPharmacistRoute()) { launchSingleTop = true } },
                   onCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
@@ -2376,6 +2377,7 @@ fun ManoApp(
                     cloudVm?.submitStaffCaseReview(pharmacyId, caseId, note, reply, attestation)
                   },
                   initialMode = args.initialMode,
+                  atlasProductKey = args.atlasProductKey,
                   pendingOfflineConsultationsCount = scopedPendingConsultations.size,
                   isSyncingOfflineQueue = isSyncingOfflineQueue,
                   onRetryOfflineSync = { cloudVm?.syncPendingOfflineQueue(silent = false) },
