@@ -34,6 +34,7 @@ import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency
 import { CARE_INSTRUCTION_LIMIT, composeCareInstructions, LIQUID_DIRECTION_LIMIT } from '../domain/careHandover.ts';
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { issuedLiquidDoseDisplay, type IssuedLiquidDose } from '../domain/issuedLiquidDose.ts';
+import { careCaseHistory, type HistoryEvent } from '../domain/careCaseHistory.ts';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 
@@ -169,6 +170,31 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
     <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
     <button className={button}>صدور کارت مراقبت</button>
   </form>;
+}
+
+const historyLabels:Record<HistoryEvent['kind'],string>={
+  request:'ثبت درخواست مراقبت',
+  'replacement-request':'ثبت درخواست کارت اصلاحی',
+  issued:'صدور کارت توسط داروساز',
+  recalled:'ابطال کارت مراقبت',
+  'recall-ack':'ثبت تأیید دریافت هشدار',
+  followup:'ثبت گزارش پیگیری خانواده',
+};
+
+function CaseHistory({row,followups}:{row:Row;followups:FollowupRecord[]}){
+  const events=careCaseHistory(row,followups);
+  return <section className="rounded-2xl border border-[var(--mano-border)] p-4 space-y-3" data-testid="case-care-history">
+    <h5 className="font-extrabold">تاریخچه این پرونده</h5>
+    <p className="text-xs leading-6 text-[var(--mano-muted)]">فقط رویدادهای موجود در پرونده فعلی نمایش داده می‌شوند؛ تاریخچه به معنی تأیید مصرف یا اجازه تکرار درمان نیست.</p>
+    {row.withdrawn && <p className="text-sm font-bold">سابقه لغو دسترسی (زمان دقیق در دسترس نیست)</p>}
+    {row.replacementRequested && <p className="text-sm font-bold">درخواست کارت اصلاحی ثبت شده؛ وضعیت کارت قبلی تغییر نمی‌کند.</p>}
+    {events.length ? <ol className="space-y-3 border-s-2 border-[var(--mano-border)] ps-4">{events.map(event=><li key={event.key} className="relative">
+      <span className="absolute -start-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--mano-primary)]" aria-hidden="true"/>
+      <p className={'text-sm font-semibold '+(event.kind==='recalled'?'text-[var(--mano-danger)]':'')}>{historyLabels[event.kind]}</p>
+      <time className="text-xs text-[var(--mano-muted)]" dateTime={event.at}>{new Date(event.at).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'})}</time>
+    </li>)}</ol>:<p className="text-sm">رویداد دارای تاریخ در دسترس نیست.</p>}
+    <p className="text-xs leading-6 text-[var(--mano-muted)]">زمان‌ها به وقت تهران هستند. گزارش خصوصی خانواده یا پرونده دیگر در این مسیر نمایش داده نمی‌شود.</p>
+  </section>;
 }
 
 function FamilyHandoverLink() {
@@ -893,6 +919,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <button className={button}>ابطال کارت مراقبت</button>
               </form>
             </details>}
+            {familyCards && <CaseHistory row={c} followups={followups}/>}
             {(c.recall || c.withdrawn) && c.messages.length > 0 && <p>پیام‌های زیر سابقه گفتگو هستند، نه دستور مصرف معتبر.</p>}
             {c.messages.map(m => <div key={m.id}><p>{m.role === 'family' ? 'خانواده' : 'داروساز'} · {m.text}</p><time className="text-xs" dateTime={m.at}>{dateFormat.format(new Date(m.at))}</time></div>)}
             {(c.card || c.recall) && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
