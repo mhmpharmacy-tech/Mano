@@ -54,9 +54,9 @@ export const MIXED_DAY_OFFSET_OPTIONS = [
 ] as const;
 
 export const RECONSTITUTION_CHECKLIST_STEPS_FA = [
-  'آب جوشیده و کاملاً سردشده (هم‌دمای اتاق) آماده شده است.',
-  'آب دقیقاً مطابق بروشور بسته ایرانی در دو مرحله افزوده شده و پودر کامل حل شده است.',
-  'پیش از هر نوبت شیشه دست‌کم ۲۰ ثانیه تکان داده می‌شود و دوز فقط با سرنگ دهانی کشیده می‌شود.',
+  'نوع و مقدار مایع لازم از دستور همان بسته با داروساز تطبیق داده شده است.',
+  'روش آماده‌سازی همان فرآورده بررسی شده است؛ به سوسپانسیون آماده دوباره آب اضافه نشده است.',
+  'روش تکان دادن در صورت نیاز و وسیله اندازه‌گیری مطابق دستور همان فرآورده بررسی شده است.',
 ] as const;
 
 const DAY_MS = 86_400_000;
@@ -161,13 +161,14 @@ export function createTrackedSuspensionBottle(
   const trimmedName = input.drugNameFa.trim().slice(0, 80);
   if (!trimmedName) return null;
   if (!input.leafletConfirmed) return null;
-  const safeShelfDays = Math.trunc(input.shelfLifeDays);
-  if (!Number.isFinite(safeShelfDays) || safeShelfDays < 1 || safeShelfDays > 30) {
+  const safeShelfDays = input.shelfLifeDays;
+  if (!Number.isInteger(safeShelfDays) || safeShelfDays < 1 || safeShelfDays > 30) {
     return null;
   }
   if (!Number.isFinite(input.mixedAtEpochMs) || input.mixedAtEpochMs <= 0) {
     return null;
   }
+  if (input.storageMode !== 'fridge' && input.storageMode !== 'room') return null;
   const id =
     input.id?.trim() ||
     `susp_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -177,7 +178,7 @@ export function createTrackedSuspensionBottle(
     drugNameFa: trimmedName,
     mixedAtEpochMs: input.mixedAtEpochMs,
     shelfLifeDays: safeShelfDays,
-    storageMode: input.storageMode === 'room' ? 'room' : 'fridge',
+    storageMode: input.storageMode,
     leafletConfirmed: true,
     checklistCompleted: Boolean(input.checklistCompleted),
   };
@@ -220,19 +221,19 @@ export function evaluateSuspensionBottle(
       'مهلت مصرف این سوسپانسیون طبق بروشور به پایان رسیده است. نوبت جدید ندهید، باقیمانده شیشه را دور بریزید و در صورت ناتمام بودن دوره با پزشک یا داروساز مشورت کنید.';
   } else if (remainingDays === 0) {
     status = 'expiring_today';
-    statusBadgeFa = 'آخرین روز مصرف';
-    countdownLabelFa = 'امروز آخرین روز مجاز مصرف است';
+    statusBadgeFa = 'تاریخ ثبت‌شده دورریزی';
+    countdownLabelFa = 'امروز تاریخ محاسبه‌شده دورریزی است';
     guidanceFa =
-      'پس از پایان امروز، باقیمانده سوسپانسیون باید دور ریخته شود. رنگ، بو و یکنواختی شربت را پیش از مصرف بررسی کنید.';
+      'مهلت دقیق ممکن است پیش از پایان امروز تمام شود؛ پیش از مصرف بعدی با داروساز تطبیق دهید. ظاهر و بو اعتبار دارو را ثابت نمی‌کند.';
   } else if (remainingDays === 1) {
     status = 'expiring_soon';
     statusBadgeFa = '۱ روز باقی‌مانده';
     countdownLabelFa = 'فردا تاریخ دورریزی است (۱ روز باقی‌مانده)';
     guidanceFa =
-      'پیش از هر نوبت دست‌کم ۲۰ ثانیه تکان دهید و پس از فردا باقیمانده شیشه را دور بریزید.';
+      'مهلت دقیق و روش مصرف را طبق دستور همان فرآورده بررسی کنید؛ تا پایان فردا اعتبار دارو تضمین نمی‌شود.';
   } else {
     status = 'active';
-    statusBadgeFa = 'قابل مصرف';
+    statusBadgeFa = 'پیش از تاریخ ثبت‌شده';
     countdownLabelFa = `${toPersianDigits(remainingDays)} روز تا تاریخ دورریزی باقی است`;
     guidanceFa =
       'مطابق شرایط نگهداری بروشور بسته ایرانی نگهداری شود و دوز فقط با سرنگ دهانی میلی‌لیتری داده شود.';
@@ -240,7 +241,7 @@ export function evaluateSuspensionBottle(
 
   const storageBadgeFa =
     bottle.storageMode === 'fridge'
-      ? 'نگهداری در یخچال (۲ تا ۸ درجه — بدون یخ‌زدگی)'
+      ? 'یخچال (مطابق دمای درج‌شده روی همان بسته)'
       : 'نگهداری در دمای اتاق (مطابق بروشور بسته ایرانی)';
 
   return {
@@ -275,8 +276,8 @@ export function loadTrackedSuspensions(): TrackedSuspensionBottle[] {
               drugNameFa: typeof item.drugNameFa === 'string' ? item.drugNameFa : '',
               mixedAtEpochMs: Number(item.mixedAtEpochMs),
               shelfLifeDays: Number(item.shelfLifeDays),
-              storageMode: item.storageMode === 'room' ? 'room' : 'fridge',
-              leafletConfirmed: Boolean(item.leafletConfirmed),
+              storageMode: item.storageMode,
+              leafletConfirmed: item.leafletConfirmed === true,
               checklistCompleted: Boolean(item.checklistCompleted),
             })
           : null,
