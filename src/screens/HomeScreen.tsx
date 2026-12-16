@@ -135,6 +135,25 @@ export const HomeScreen: React.FC = () => {
       data-testid="home-screen"
     >
       <section aria-label="مسیر ورود به مانوکید" data-testid="home-role-entry" className="space-y-3">
+        {privateCareEnabled && (
+          <button
+            type="button"
+            data-testid="home-continue-care"
+            aria-label="ادامهٔ مراقبت داروخانه (کارت مراقبت)"
+            aria-describedby="home-continue-care-description"
+            onClick={() => navigate({ name: 'care-cards' })}
+            className="flex min-h-[64px] w-full min-w-0 items-center gap-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-4 py-3 text-start text-[var(--mano-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]"
+          >
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--mano-surface)]">
+              <ManoFeatureGlyph iconKey="NotebookPen" className="h-5 w-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-extrabold leading-6">ادامهٔ مراقبت داروخانه (کارت مراقبت)</span>
+              <span id="home-continue-care-description" className="block text-xs leading-6 text-[var(--mano-muted)]">مشاهده دستور داروساز، پیام‌ها و ثبت پیگیری کودک</span>
+            </span>
+            <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
+          </button>
+        )}
         <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
           <button
             type="button"
@@ -155,13 +174,7 @@ export const HomeScreen: React.FC = () => {
             <span className="text-[11px] font-medium leading-5">میز کار مستقل داروخانه</span>
           </button>
         </div>
-        {privateCareEnabled ? (
-          <button type="button" data-testid="home-continue-care" onClick={() => navigate({ name: 'care-cards' })}
-            className="inline-flex min-h-[44px] max-w-full items-center gap-2 rounded-full border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] px-4 text-xs font-bold text-[var(--mano-gold-ink)]">
-            <span>ادامهٔ مراقبت داروخانه (کارت مراقبت)</span>
-            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-          </button>
-        ) : (
+        {!privateCareEnabled && (
           <p className="text-xs leading-6 text-[var(--mano-muted)]">در این نسخه، ابزارهای آموزشی در دسترس‌اند؛ حساب مستقل مراقبت فعال نیست.</p>
         )}
       </section>
