@@ -100,6 +100,17 @@
       "status": "merged_main_verified",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/572",
       "note": "Previous main 2ce906f9004d9a51cda8f61159e456c82e5c4f4f; exact PR head 5052db55a8abe55bd8af41622a20524f20ff7150; four files, seven PR checks passed; immutable registered issuer display label only. Main readback matched merge SHA. Main push CI and public deployment not yet verified."
+    },
+    {
+      "id": "medication-use-education-links-pr579-c5321886",
+      "type": "system-check",
+      "observed_main": "adc1d4c06cbc0138aafac097c845aa74291406fe",
+      "status": "implemented_pr_pending_tests",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/579",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/c53218863ed9c76673edd85bfe518b4a2b59c02d"
+      ],
+      "note": "Shared education access from atlas and care cards, five existing guide destinations and device route test. New clinical instructions not added. Eye/ear and product-specific suspension instructions pending review. Concurrent main changes disjoint; no merge or deployment verified."
     }
   ]
 }
