@@ -13,7 +13,12 @@ function displayAmount(input: unknown): string {
 // Reserved generated dose heading must not appear in liquid free text.
 // Normalize typography only for detection; never modify issued instructions.
 export function containsReservedDoseHeading(text: string): boolean {
-  return /مقدار\s+هر\s+نوبت\s*:/u.test(text.normalize('NFKC').replace(/[\u200c\u200d\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/gu, ''));
+  const normalized = Array.from(text.normalize('NFKC')).filter(ch => {
+    const code = ch.codePointAt(0)!;
+    return code !== 0x061c && !(code >= 0x200c && code <= 0x200f) &&
+      !(code >= 0x202a && code <= 0x202e) && !(code >= 0x2066 && code <= 0x2069);
+  }).join('');
+  return /مقدار\s+هر\s+نوبت\s*:/u.test(normalized);
 }
 
 export function composeCareInstructions(mode: unknown, directions: unknown, mg: unknown, ml: unknown): string | null {
