@@ -119,3 +119,20 @@ test('reconstitution checklist never hardcodes generic fill-to-line wording', ()
     assert.equal(step.includes('تا خط نشانه'), false);
   }
 });
+
+test('suspension tracker rejects fractional shelf life and unknown storage', () => {
+  const valid = { drugNameFa: 'synthetic', mixedAtEpochMs: new Date(2026, 11, 1, 12).getTime(), shelfLifeDays: 7, storageMode: 'fridge' as const, leafletConfirmed: true, checklistCompleted: false };
+  assert.equal(createTrackedSuspensionBottle({...valid, shelfLifeDays: 7.5}), null);
+  assert.equal(createTrackedSuspensionBottle({...valid, storageMode: 'unknown' as unknown as 'fridge'}), null);
+  assert.equal(createTrackedSuspensionBottle({...valid, leafletConfirmed: 'false' as unknown as boolean}), null);
+});
+test('date tracking does not claim medicine remains usable or prescribe universal preparation', () => {
+  const mixedAtEpochMs = new Date(2026, 11, 1, 12).getTime();
+  const bottle = createTrackedSuspensionBottle({drugNameFa:'synthetic',mixedAtEpochMs,shelfLifeDays:7,storageMode:'fridge',leafletConfirmed:true,checklistCompleted:true});
+  assert.ok(bottle);
+  for (const day of [3,7,8]) {
+    const result = evaluateSuspensionBottle(bottle,new Date(2026,11,day,12).getTime());
+    assert.doesNotMatch(result.statusBadgeFa+' '+result.guidanceFa,/قابل مصرف|آخرین روز مجاز|۲۰ ثانیه|پس از پایان امروز|پس از فردا/);
+  }
+  assert.doesNotMatch(RECONSTITUTION_CHECKLIST_STEPS_FA.join(' '),/۲۰ ثانیه|دو مرحله|آب جوشیده/);
+});
