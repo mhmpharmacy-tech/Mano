@@ -137,8 +137,8 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE candidate record;
 BEGIN
  PERFORM mano_care.enqueue_due_email_reminders();
- UPDATE mano_care.notice_outbox SET state='cancelled',settled_at=clock_timestamp()
- WHERE kind='reminder' AND state='pending' AND expires_at<=clock_timestamp();
+ UPDATE mano_care.notice_outbox q SET state='cancelled',settled_at=clock_timestamp()
+ WHERE q.kind='reminder' AND q.state='pending' AND q.expires_at<=clock_timestamp();
  SELECT q.id,q.case_id,q.family_id INTO candidate FROM mano_care.notice_outbox q
  WHERE q.state='pending' ORDER BY (q.kind='recall') DESC,q.created_at,q.id
  LIMIT 1 FOR UPDATE SKIP LOCKED;
