@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import { explicitCareEntryRole, routeToHash } from '../navigation/routes.ts';
+import { familyEntryQr } from '../domain/familyEntryQr.ts';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
@@ -173,12 +174,21 @@ function FamilyHandoverLink() {
   const [status,setStatus]=useState('');
   // Deliberately generic: no case identifier, token, patient data or session.
   const link=new URL(routeToHash({name:'care-cards',loginEntry:'family'}),window.location.origin+'/').href;
+  const qr=consent?familyEntryQr(link):null;
   return <section className="no-print rounded-2xl border border-[var(--mano-primary-border)] p-4 space-y-3" data-testid="quick-family-handover">
     <h5 className="font-extrabold">تحویل کارت مراقبت به خانواده</h5>
     <p className="text-sm leading-7">کارت در حساب خانواده ثبت شده است. خانواده می‌تواند بدون نصب برنامه، با ورود به حساب خودش کارت را مشاهده کند.</p>
     <p className="text-xs leading-6">این لینک عمومی ورود به کارت‌هاست و هیچ نام، دارو، شناسه پرونده یا مجوز دسترسی در آن نیست. دریافت لینک به معنی مشاهده کارت یا تأیید مصرف نیست.</p>
     <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={consent} onChange={e=>{setConsent(e.target.checked);setStatus('');}}/> خانواده برای دریافت لینک اعلام رضایت کرده است.</label>
     {consent && <div className="space-y-2">
+      {qr && <figure className="mx-auto max-w-[240px] rounded-2xl border border-[var(--mano-border)] bg-white p-2 text-slate-900" data-testid="family-entry-qr">
+        <svg viewBox="0 0 41 41" width="224" height="224" className="h-auto w-full" shapeRendering="crispEdges" role="img" aria-label="کد QR ورود امن خانواده به حساب مانو">
+          <rect width="41" height="41" fill="white"/>
+          <path fill="black" d={qr.map((row,y)=>Array.from(row,(cell,x)=>cell==='1'?'M'+x+' '+y+'h1v1h-1z':'').join('')).join('')}/>
+        </svg>
+        <figcaption className="px-2 pb-2 text-center text-xs leading-6">با دوربین گوشی اسکن کنید؛ مشاهده کارت نیازمند ورود به حساب خانواده است.</figcaption>
+      </figure>}
+      {!qr && <p className="text-xs leading-6 text-[var(--mano-muted)]">در این نشانی، QR فعال نیست. از لینک متنی همین محیط استفاده کنید.</p>}
       <label className="block text-xs">لینک ورود خانواده<input readOnly dir="ltr" value={link} className="mano-input mt-1" onFocus={e=>e.currentTarget.select()}/></label>
       <button type="button" className="mano-btn-primary min-h-11 w-full" onClick={async()=>{
         try { await navigator.clipboard.writeText(link); setStatus('لینک ورود کپی شد.'); }
