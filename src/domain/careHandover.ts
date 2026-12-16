@@ -15,10 +15,10 @@ function displayAmount(input: unknown): string {
 export function containsReservedDoseHeading(text: string): boolean {
   const normalized = Array.from(text.normalize('NFKC')).filter(ch => {
     const code = ch.codePointAt(0)!;
-    return code !== 0x061c && !(code >= 0x200c && code <= 0x200f) &&
+    return code !== 0x061c && !(code >= 0x200b && code <= 0x200f) &&
       !(code >= 0x202a && code <= 0x202e) && !(code >= 0x2066 && code <= 0x2069);
   }).join('');
-  return /مقدار\s+هر\s+نوبت\s*:/u.test(normalized);
+  return /مقدارهرنوبت:/u.test(normalized.replace(/\s/gu, ''));
 }
 
 export function composeCareInstructions(mode: unknown, directions: unknown, mg: unknown, ml: unknown): string | null {
