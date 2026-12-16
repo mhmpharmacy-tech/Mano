@@ -20,6 +20,25 @@ on:
       - 'scripts/iran-packshot-review.ts'
       - 'scripts/iran-visual-review.ts'
       - '.github/workflows/mano-package-photo-review.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/**'
+      - 'docs/review/packshots/**'
+      - 'docs/product-photo-review.json'
+      - 'scripts/*photo*'
+      - 'src/data/catalog-review/**'
+      - 'src/data/clinical-rules/**'
+      - 'src/components/**'
+      - 'src/domain/**'
+      - 'tests/catalog-photo-review.mjs'
+      - 'tests/iran-packshots.mjs'
+      - 'tests/fixtures/photo-review*'
+      - 'app/**'
+      - 'vite.config.ts'
+      - 'scripts/iran-packshot-review.ts'
+      - 'scripts/iran-visual-review.ts'
+      - '.github/workflows/mano-package-photo-review.yml'
   workflow_dispatch:
 permissions:
   contents: read
