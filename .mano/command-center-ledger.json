@@ -208,6 +208,14 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49853496182"
       ],
       "note": "Main seven push workflows all success. PR 583 five of six workflows pass; Android blocked at Gradle dependency resolution (Maven Central HTTP 429 protobuf-bom 3.25.5). Failed job rerun accepted, subsequent readback queued. No clinical approval, merge or deployment."
+    },
+    {
+      "id": "merge-pr580-49e04df5",
+      "type": "merge",
+      "observed_main": "49e04df50fca57037a1de97009d8c80e223b4ad2",
+      "status": "merged_main_verified",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/580",
+      "note": "Owner-approved synthetic handover safety hardening; prior main 70154758d066ba8d0178ec802e66f5fac86b864e, exact PR head 714521397207ac5b6a2e22b229953b85ba3e2686. Four paths unchanged from merge base on main; five relevant workflows passed, Android running. No patient activation or deployment; cannot detect all contradictory free text. Final main CI pending."
     }
   ]
 }
