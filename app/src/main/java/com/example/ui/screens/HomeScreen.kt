@@ -340,6 +340,7 @@ fun HomeScreen(
   g6pdShieldEnabled: Boolean? = null,
   treatmentPlanMedNamesFa: List<String> = emptyList(),
   onToggleG6pdShield: ((Boolean) -> Unit)? = null,
+  onNavigateProductAtlas: (() -> Unit)? = null,
 ) {
   if (useCareHomeDesign) {
     ManoCareHomeScreen(
@@ -356,6 +357,7 @@ fun HomeScreen(
       onAskPharmacistCategory = onNavigateAskPharmacistCategory,
       onOpenSupplementsHygiene = onNavigateSupplementsHygiene,
       onMedicines = onNavigateMedicines,
+      onOpenProductAtlas = onNavigateProductAtlas,
       onSyrupScanner = onNavigateSyrupScanner,
       onVaccines = onNavigateVaccines,
       onGrowth = onNavigateGrowth,
