@@ -431,6 +431,14 @@ try{
   await desk.getByText(/صدور کارت متوقف شد/).waitFor();
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
   await issueForm.locator('[name=review_enteredMl]').fill('۲٫۵');
+  await issueForm.locator('[name=care_syringeEnabled]').check();
+  await issueForm.locator('[name=care_syringeCapacity]').fill('5');
+  await issueForm.locator('[name=care_syringeStep]').fill('0.5');
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
+  await issueForm.locator('[name=care_syringeStep]').fill('0.25');
+  assert.equal(await issueForm.locator('[name=care_syringeConfirmed]').isChecked(),false);
+  await issueForm.locator('[name=care_syringeStep]').fill('0.5');
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
   await issueForm.locator('[name=care_snapshotEnabled]').check();
   await issueForm.locator('[name=care_ageMonths]').fill('18');
   await issueForm.locator('[name=care_ageDate]').fill('2025-01-02');
@@ -478,6 +486,10 @@ try{
   }),true,'Confirmed instructions precede optional package matching');
   const patientSnapshot=cards.getByTestId('care-patient-snapshot');
   await patientSnapshot.waitFor();
+  const syringeGuide=cards.getByTestId('oral-syringe-guide');
+  await syringeGuide.waitFor();
+  assert.equal(await syringeGuide.getByRole('img').count(),1);
+  assert.ok((await syringeGuide.textContent()).includes('۰٫۵ mL'));
   assert.ok((await patientSnapshot.textContent()).includes('2025-01-01'));
   assert.ok((await patientSnapshot.textContent()).includes('۱۰ کیلوگرم'));
   const recordedSnapshot=await f.evaluate(async()=>{
