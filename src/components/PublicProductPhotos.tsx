@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { findPublicAtlasProduct } from '../domain/publicAtlasProduct.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 
@@ -59,13 +60,13 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     <p role="status" className="text-xs">{(rows.length + familyRows.length + generalRows.length).toLocaleString('fa-IR')} رکورد تصویری</p>
     {rows.length === 0 && familyRows.length === 0 && generalRows.length === 0 && !showAlfaminoRecall && !showTriamcinoloneRelatedForm && !showOseltamivirRelatedStrength && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
     <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
-      {rows.slice(currentPage * 24, (currentPage + 1) * 24).map(p => <PublicPackagePhoto key={p.productKey} photo={p} />)}
+      {rows.slice(currentPage * 24, (currentPage + 1) * 24).map(p => <PublicPackagePhoto key={p.productKey} photo={p} atlasMode={atlasMode} />)}
     </div>
     {familyRows.length > 0 && <section className="space-y-2 border-t border-[var(--mano-border)] pt-3" aria-label="تصاویر نماینده خانواده" data-testid="family-representative-gallery">
       <h3 className="font-bold text-sm">تصاویر نماینده خانواده محصول</h3>
       <p className="text-xs leading-6">این تصاویر مستقل از پرونده دارویی هستند؛ حجم، غلظت یا فرمول ممکن است متفاوت باشد. از تصویر برای تعیین دوز، انتخاب فرآورده یا جایگزینی استفاده نکنید.</p>
       <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">
-        {familyRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo}/>)}
+        {familyRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo} atlasMode={atlasMode}/>)}
       </div>
     </section>}
     {generalRows.length > 0 && <section className="space-y-2 border-t border-[var(--mano-border)] pt-3" aria-label="مراجع تصویری عمومی" data-testid="general-reference-gallery">
@@ -102,7 +103,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   </section>;
 }
 
-function PublicPackagePhoto({ photo }: { photo: (typeof photos.entries)[number] }) {
+function PublicPackagePhoto({ photo, atlasMode }: { photo: (typeof photos.entries)[number]; atlasMode?:boolean }) {
   const [failed, setFailed] = useState(false);
   return <figure className="m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)]" data-product-key={photo.productKey}>
     {failed ? <p className="flex h-32 items-center justify-center text-xs">تصویر در دسترس نیست</p> :
@@ -110,10 +111,11 @@ function PublicPackagePhoto({ photo }: { photo: (typeof photos.entries)[number] 
         <img src={photo.path} alt={galleryTitle(photo)} width={200} height={160} loading="lazy" decoding="async" onError={() => setFailed(true)} className="h-36 w-full object-contain sm:h-44" />
       </a>}
     <figcaption className="mt-2 space-y-1 text-sm leading-6"><p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.productKey === 'family:salbutamol-jaber-mdi-200' ? 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
+    {atlasMode&&<AtlasDetailLink productKey={photo.productKey}/>}
   </figure>;
 }
 
-function FamilyRepresentativePhoto({photo}: {photo: FamilyRepresentative}) {
+function FamilyRepresentativePhoto({photo,atlasMode}: {photo: FamilyRepresentative; atlasMode?:boolean}) {
   const [failed,setFailed] = useState(false);
   return <figure className="m-0 min-w-0 rounded-xl border border-[var(--mano-border)] p-3" data-representative-key={photo.productKey}>
     <figcaption className="space-y-1 text-sm leading-6">
@@ -125,6 +127,7 @@ function FamilyRepresentativePhoto({photo}: {photo: FamilyRepresentative}) {
     {failed ? <p className="text-xs">تصویر در دسترس نیست</p> : <div className="mt-2 rounded-lg bg-white p-2"><img src={photo.path} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={()=>setFailed(true)} className="h-36 w-full object-contain sm:h-44"/></div>}
     <p className="mt-1 text-xs leading-6">بسته مرجع: {photo.sourceName} · متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
     {'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className="mt-1 text-xs leading-6">{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
+    {atlasMode&&<AtlasDetailLink productKey={photo.productKey}/>}
   </figure>;
 }
 
@@ -137,4 +140,9 @@ function PackageIdentity({ photo }: { photo: GalleryPhoto }) {
     {identity.form && <p>{identity.form}</p>}
     <p>غلظت بسته خود را بررسی کنید؛ تصویر ممکن است نماینده باشد.</p>
   </div>;
+}
+
+function AtlasDetailLink({productKey}:{productKey:string}){
+  if(!findPublicAtlasProduct(productKey))return null;
+  return <a className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--mano-primary)] underline" href={'#/product-atlas/'+encodeURIComponent(productKey)}>مشخصات و پرسش از داروساز</a>;
 }

@@ -25,6 +25,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
+import { atlasQuestionDraft } from '../domain/publicAtlasProduct.ts';
 import { explicitCareEntryRole, routeToHash } from '../navigation/routes.ts';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
@@ -120,10 +121,10 @@ function getActionBadgeClass(action: FollowupRecord['actionLevel']): string {
   }
 }
 
-function Field({ name, max, placeholder }: { name: keyof typeof labels; max: number; placeholder?: string }) {
+function Field({ name, max, placeholder, initialValue }: { name: keyof typeof labels; max: number; placeholder?: string; initialValue?: string }) {
   const multiline = name === 'instructions' || name === 'question' || name === 'text' || name === 'reason' || name === 'summaryText' || name === 'noteText';
   return <label className="block text-sm">{labels[name]}
-    {multiline ? <textarea name={name} required maxLength={max} placeholder={placeholder} className={inputStyle} /> :
+    {multiline ? <textarea name={name} required maxLength={max} placeholder={placeholder} defaultValue={initialValue} className={inputStyle} /> :
       <input name={name} required maxLength={max} placeholder={placeholder} type={name === 'ageMonths' ? 'number' : 'text'}
         min={name === 'ageMonths' ? 0 : undefined} max={name === 'ageMonths' ? 215 : undefined} className={inputStyle} />}
   </label>;
@@ -757,7 +758,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <form className={section} onSubmit={e => send(e, 'cases')}>
             <label>کودک <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} key={data.children.map(c => c.id).join(',')}><option value="">انتخاب کودک</option>{data.children.map(c => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}</select></label>
             <label>داروخانه <select required name="pharmacyId" defaultValue=""><option value="">انتخاب داروخانه</option>{data.pharmacies.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
-            <Field name="question" max={600} />
+            <Field key={route.name==='ask-pharmacist'?route.initialTopic:undefined} name="question" max={600} initialValue={route.name==='ask-pharmacist'?atlasQuestionDraft(route.initialTopic):undefined} />
             <p className="text-xs leading-6">پرسش غیرفوری خود را روشن و دقیق بنویسید؛ لغو دسترسی داروخانه در آینده سوابق ثبت‌شده را حذف نمی‌کند.</p>
             <label><input required type="checkbox" name="consent" value="care-v1" /> با ارسال لقب، سن و پرسش به داروخانهٔ انتخابی موافقم.</label>
             <button className={button}>ارسال درخواست مراقبت</button>
