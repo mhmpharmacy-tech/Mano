@@ -80,6 +80,9 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const compact = atlasMode && layout === 'compact';
   const galleryGrid = compact ? 'grid grid-cols-1 gap-3 lg:grid-cols-2' : 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3';
   const [catalogPage,setCatalogPage] = useState(0);
+  const selectCategory = (value: string) => {
+    setFilter(value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0);
+  };
   const searchId = useId();
   const catalogMatches = atlasMode ? activeProducts : [];
   const catalogPageCount=Math.max(1,Math.ceil(catalogMatches.length/20));
@@ -99,8 +102,22 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     <p className="text-xs leading-6 text-[var(--mano-muted)]">تصویر برای شناخت ظاهر بسته است؛ پیش از مصرف، نام، غلظت و دستور داروساز را روی بسته خود بررسی کنید.</p>
     <label htmlFor={searchId} className="block text-sm">{atlasMode?'جست‌وجوی محصول':'جست‌وجوی تصویر محصول'}</label>
     <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); setCatalogPage(0); }} placeholder="نام فارسی، انگلیسی، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
+    {atlasMode && !fixedCategory && <div className="space-y-2" role="group" aria-label="دسترسی سریع به دسته‌های محصولات" data-testid="atlas-quick-categories">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        {['', 'medicine', 'supplement', 'formula', 'special_formula', 'food'].map(id => (
+          <button key={id || 'all'} type="button" aria-pressed={filter === id}
+            onClick={() => selectCategory(id)}
+            className={'min-h-[48px] min-w-0 break-words rounded-xl border px-2 py-2 text-sm font-bold leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ' +
+              (filter === id ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] ring-1 ring-[var(--mano-primary)]' : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]')}>
+            {id ? ATLAS_CATEGORIES[id] : 'همه محصولات'}
+            {filter === id && <span aria-hidden="true" className="block text-xs">انتخاب‌شده</span>}
+          </button>
+        ))}
+      </div>
+      <p className="text-xs leading-6 text-[var(--mano-muted)]">برای پوست، بهداشت و سایر گروه‌ها از فهرست کامل دسته‌بندی استفاده کنید.</p>
+    </div>}
     {atlasMode && !fixedCategory && <div className="flex flex-wrap items-end gap-2">
-      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => { setFilter(e.target.value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0); }} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
+      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => selectCategory(e.target.value)} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
         <option value="">همه محصولات</option>{Object.entries(ATLAS_CATEGORIES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
       <button type="button" onClick={() => { setFilter(''); setSubCategory(''); setShowMissing(false); setQuery(''); setPage(0); setCatalogPage(0); }} className="mano-btn-outline min-h-[44px]">پاک‌کردن فیلتر</button>
