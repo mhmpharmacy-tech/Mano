@@ -233,6 +233,8 @@ import com.example.ui.navigation.InfoRoute
 import com.example.ui.navigation.LabsRoute
 import com.example.ui.navigation.MedicineDetailRoute
 import com.example.ui.navigation.MedicinesRoute
+import com.example.ui.navigation.ProductAtlasRoute
+import com.example.ui.screens.ProductAtlasNativeScreen
 import com.example.ui.navigation.MyChildRoute
 import com.example.ui.navigation.NutritionRoute
 import com.example.ui.navigation.Pediatric3DStudioRoute
@@ -984,6 +986,7 @@ fun ManoApp(
               DrawerNavItem("کارت مراقبت داروخانه (MANO Care Card)", Icons.AutoMirrored.Rounded.Assignment, CareCardsRoute, TopicAccentRole.GOLD, PediatricIconKind.FOLLOW_UP, testTag = "drawer_care_card_item"),
               DrawerNavItem("بررسی ساختاریافته آزمایش کودک", Icons.AutoMirrored.Rounded.Assignment, LabsRoute, TopicAccentRole.SKY, PediatricIconKind.COMPARE_LAB, testTag = "drawer_labs_item"),
               DrawerNavItem("برنامه درمانی کودک (نسخه)", Icons.AutoMirrored.Rounded.Assignment, TreatmentPlanRoute, TopicAccentRole.PLUM, PediatricIconKind.FOLLOW_UP, testTag = "drawer_treatment_plan_item"),
+              DrawerNavItem("اطلس محصولات مانو", Icons.Rounded.MedicalServices, ProductAtlasRoute, TopicAccentRole.SKY, PediatricIconKind.MEDICINE, testTag = "drawer_product_atlas_item"),
               DrawerNavItem("داروهای کودک و سرنگ دوز", Icons.Rounded.MedicalServices, MedicinesRoute, TopicAccentRole.SKY, PediatricIconKind.MEDICINE, testTag = "drawer_medicines_item"),
               DrawerNavItem("مکمل‌ها و بهداشت کودک", Icons.Rounded.Spa, SupplementsHygieneRoute, TopicAccentRole.GOLD, PediatricIconKind.SUPPLEMENTS, testTag = "drawer_supplements_item"),
               DrawerNavItem("سوال از داروساز (مشاوره دارویی)", Icons.Rounded.LocalPharmacy, AskPharmacistRoute(), TopicAccentRole.PLUM, PediatricIconKind.SAFETY_SHIELD, testTag = "drawer_pharmacist_item"),
@@ -1008,6 +1011,7 @@ fun ManoApp(
                 is CareCardsRoute -> currentDest?.hasRoute<CareCardsRoute>() == true
                 is LabsRoute -> currentDest?.hasRoute<LabsRoute>() == true
                 is TreatmentPlanRoute -> currentDest?.hasRoute<TreatmentPlanRoute>() == true
+                is ProductAtlasRoute -> currentDest?.hasRoute<ProductAtlasRoute>() == true
                 is MedicinesRoute -> currentDest?.hasRoute<MedicinesRoute>() == true
                 is SupplementsHygieneRoute -> currentDest?.hasRoute<SupplementsHygieneRoute>() == true
                 is TopicsRoute -> currentDest?.hasRoute<TopicsRoute>() == true
@@ -1657,6 +1661,7 @@ fun ManoApp(
                   },
                   onNavigateTopicDetail = { slug -> navController.navigate(TopicDetailRoute(slug)) },
                   onNavigateMedicines = { navController.navigate(MedicinesRoute) { launchSingleTop = true } },
+                  onNavigateProductAtlas = { navController.navigate(ProductAtlasRoute) { launchSingleTop = true } },
                   onNavigateGrowth = { navController.navigate(GrowthRoute) },
                   onNavigateSkin = { navController.navigate(SkinRoute) },
                   onNavigateDevices = { navController.navigate(DevicesRoute) },
@@ -1854,6 +1859,14 @@ fun ManoApp(
                     )
                   },
                   onToggleSafetyChecklistItem = safetyTriageAiVm::toggleChecklistItem,
+                )
+              }
+
+              composable<ProductAtlasRoute> {
+                ProductAtlasNativeScreen(
+                  onBack = { navController.popBackStack() },
+                  onAskPharmacist = { navController.navigate(AskPharmacistRoute()) { launchSingleTop = true } },
+                  onCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
                 )
               }
 

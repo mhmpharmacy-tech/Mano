@@ -1,3 +1,4 @@
+import { groupPharmacistQueue } from '../domain/pharmacistCareQueue.ts';
 import {CareInstructionFields} from '../components/CareInstructionFields.tsx';
 import {structuredCareDirections,clearStructuredCareFields} from '../domain/structuredCareDirections.ts';
 import {FollowupScheduleFields,FollowupScheduleDisplay,selectedFollowupSchedule,type FollowupSchedule} from '../components/FollowupSchedule.tsx';
@@ -24,7 +25,9 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
+import { atlasQuestionDraft } from '../domain/publicAtlasProduct.ts';
 import { explicitCareEntryRole, routeToHash } from '../navigation/routes.ts';
+import { familyEntryQr } from '../domain/familyEntryQr.ts';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
@@ -32,6 +35,7 @@ import { CARE_INSTRUCTION_LIMIT, composeCareInstructions, LIQUID_DIRECTION_LIMIT
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { issuedLiquidDoseDisplay, type IssuedLiquidDose } from '../domain/issuedLiquidDose.ts';
 import { selectedPatientSnapshot, snapshotFormKeys, type CarePatientSnapshot } from '../domain/carePatientSnapshot.ts';
+import { careCaseHistory, type HistoryEvent } from '../domain/careCaseHistory.ts';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 
@@ -120,10 +124,10 @@ function getActionBadgeClass(action: FollowupRecord['actionLevel']): string {
   }
 }
 
-function Field({ name, max, placeholder }: { name: keyof typeof labels; max: number; placeholder?: string }) {
+function Field({ name, max, placeholder, initialValue }: { name: keyof typeof labels; max: number; placeholder?: string; initialValue?: string }) {
   const multiline = name === 'instructions' || name === 'question' || name === 'text' || name === 'reason' || name === 'summaryText' || name === 'noteText';
   return <label className="block text-sm">{labels[name]}
-    {multiline ? <textarea name={name} required maxLength={max} placeholder={placeholder} className={inputStyle} /> :
+    {multiline ? <textarea name={name} required maxLength={max} placeholder={placeholder} defaultValue={initialValue} className={inputStyle} /> :
       <input name={name} required maxLength={max} placeholder={placeholder} type={name === 'ageMonths' ? 'number' : 'text'}
         min={name === 'ageMonths' ? 0 : undefined} max={name === 'ageMonths' ? 215 : undefined} className={inputStyle} />}
   </label>;
@@ -169,17 +173,51 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
   </form>;
 }
 
+const historyLabels:Record<HistoryEvent['kind'],string>={
+  request:'ثبت درخواست مراقبت',
+  'replacement-request':'ثبت درخواست کارت اصلاحی',
+  issued:'صدور کارت توسط داروساز',
+  recalled:'ابطال کارت مراقبت',
+  'recall-ack':'ثبت تأیید دریافت هشدار',
+  followup:'ثبت گزارش پیگیری خانواده',
+};
+
+function CaseHistory({row,followups}:{row:Row;followups:FollowupRecord[]}){
+  const events=careCaseHistory(row,followups);
+  return <section className="rounded-2xl border border-[var(--mano-border)] p-4 space-y-3" data-testid="case-care-history">
+    <h5 className="font-extrabold">تاریخچه این پرونده</h5>
+    <p className="text-xs leading-6 text-[var(--mano-muted)]">فقط رویدادهای موجود در پرونده فعلی نمایش داده می‌شوند؛ تاریخچه به معنی تأیید مصرف یا اجازه تکرار درمان نیست.</p>
+    {row.withdrawn && <p className="text-sm font-bold">سابقه لغو دسترسی (زمان دقیق در دسترس نیست)</p>}
+    {row.replacementRequested && <p className="text-sm font-bold">درخواست کارت اصلاحی ثبت شده؛ وضعیت کارت قبلی تغییر نمی‌کند.</p>}
+    {events.length ? <ol className="space-y-3 border-s-2 border-[var(--mano-border)] ps-4">{events.map(event=><li key={event.key} className="relative">
+      <span className="absolute -start-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-[var(--mano-primary)]" aria-hidden="true"/>
+      <p className={'text-sm font-semibold '+(event.kind==='recalled'?'text-[var(--mano-danger)]':'')}>{historyLabels[event.kind]}</p>
+      <time className="text-xs text-[var(--mano-muted)]" dateTime={event.at}>{new Date(event.at).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'})}</time>
+    </li>)}</ol>:<p className="text-sm">رویداد دارای تاریخ در دسترس نیست.</p>}
+    <p className="text-xs leading-6 text-[var(--mano-muted)]">زمان‌ها به وقت تهران هستند. گزارش خصوصی خانواده یا پرونده دیگر در این مسیر نمایش داده نمی‌شود.</p>
+  </section>;
+}
+
 function FamilyHandoverLink() {
   const [consent,setConsent]=useState(false);
   const [status,setStatus]=useState('');
   // Deliberately generic: no case identifier, token, patient data or session.
   const link=new URL(routeToHash({name:'care-cards',loginEntry:'family'}),window.location.origin+'/').href;
+  const qr=consent?familyEntryQr(link):null;
   return <section className="no-print rounded-2xl border border-[var(--mano-primary-border)] p-4 space-y-3" data-testid="quick-family-handover">
     <h5 className="font-extrabold">تحویل کارت مراقبت به خانواده</h5>
     <p className="text-sm leading-7">کارت در حساب خانواده ثبت شده است. خانواده می‌تواند بدون نصب برنامه، با ورود به حساب خودش کارت را مشاهده کند.</p>
     <p className="text-xs leading-6">این لینک عمومی ورود به کارت‌هاست و هیچ نام، دارو، شناسه پرونده یا مجوز دسترسی در آن نیست. دریافت لینک به معنی مشاهده کارت یا تأیید مصرف نیست.</p>
     <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={consent} onChange={e=>{setConsent(e.target.checked);setStatus('');}}/> خانواده برای دریافت لینک اعلام رضایت کرده است.</label>
     {consent && <div className="space-y-2">
+      {qr && <figure className="mx-auto max-w-[240px] rounded-2xl border border-[var(--mano-border)] bg-white p-2 text-slate-900" data-testid="family-entry-qr">
+        <svg viewBox="0 0 41 41" width="224" height="224" className="h-auto w-full" shapeRendering="crispEdges" role="img" aria-label="کد QR ورود امن خانواده به حساب مانو">
+          <rect width="41" height="41" fill="white"/>
+          <path fill="black" d={qr.map((row,y)=>Array.from(row,(cell,x)=>cell==='1'?'M'+x+' '+y+'h1v1h-1z':'').join('')).join('')}/>
+        </svg>
+        <figcaption className="px-2 pb-2 text-center text-xs leading-6">با دوربین گوشی اسکن کنید؛ مشاهده کارت نیازمند ورود به حساب خانواده است.</figcaption>
+      </figure>}
+      {!qr && <p className="text-xs leading-6 text-[var(--mano-muted)]">در این نشانی، QR فعال نیست. از لینک متنی همین محیط استفاده کنید.</p>}
       <label className="block text-xs">لینک ورود خانواده<input readOnly dir="ltr" value={link} className="mano-input mt-1" onFocus={e=>e.currentTarget.select()}/></label>
       <button type="button" className="mano-btn-primary min-h-11 w-full" onClick={async()=>{
         try { await navigator.clipboard.writeText(link); setStatus('لینک ورود کپی شد.'); }
@@ -597,7 +635,31 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const allCases = data?.cases ?? [];
   const availableCards = familyCards ? allCases.filter(c => c.card && !c.recall && !c.withdrawn) : [];
   const safetyCards = familyCards ? allCases.filter(c => c.recall || c.withdrawn) : [];
-  const visibleCases = familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : allCases;
+  const pharmacistDesk = !family && surface === 'desk' && Boolean(data);
+  const queueGroups = groupPharmacistQueue(allCases);
+  const queueSections = [
+    { key: 'recall-unacknowledged', title: 'ابطال بدون تأیید دریافت', note: 'نیازمند پیگیری مستقیم', rows: queueGroups['recall-unacknowledged'] },
+    { key: 'awaiting-card', title: 'در انتظار صدور کارت', note: 'درخواست‌های بدون کارت', rows: queueGroups['awaiting-card'] },
+    { key: 'issued', title: 'کارت صادرشده', note: 'بدون ابطال یا لغو دسترسی ثبت‌شده', rows: queueGroups.issued },
+    { key: 'history', title: 'سوابق', note: 'ابطال تأییدشده یا لغو دسترسی', rows: queueGroups.history },
+  ];
+  const visibleCases = familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : pharmacistDesk ? queueSections.flatMap(g => g.rows) : allCases;
+  function jumpToCareRecord(id: string) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  }
+  function caseFollowupLink(c: Row) {
+    if ((!familyCards && !pharmacistDesk) || c.withdrawn) return null;
+    const linked = followups.filter(item => item.caseId === c.id && item.childId === c.childId);
+    if (!linked.length) return null;
+    return <div className="no-print rounded-xl border border-[var(--mano-border)] p-3 space-y-2" data-testid="case-linked-followups">
+      <p className="text-sm font-bold">{linked.length.toLocaleString('fa-IR')} گزارش پیگیری مرتبط با این پرونده</p>
+      <p className="text-xs leading-6 text-[var(--mano-muted)]">گزارش خانواده است؛ به معنی بررسی داروساز یا تأیید درمان نیست.</p>
+      <button type="button" className={button} onClick={() => jumpToCareRecord('followup-record-'+linked[0].id)}>مشاهده گزارش مرتبط</button>
+    </div>;
+  }
   function openCardFollowup(c: Row) {
     setFollowupTarget({childId:c.childId,caseId:c.id});
     setShowFollowupForm(true);
@@ -757,7 +819,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
           <form className={section} onSubmit={e => send(e, 'cases')}>
             <label>کودک <select required name="childId" defaultValue={data.children.length === 1 ? data.children[0].id : ''} key={data.children.map(c => c.id).join(',')}><option value="">انتخاب کودک</option>{data.children.map(c => <option key={c.id} value={c.id}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}</select></label>
             <label>داروخانه <select required name="pharmacyId" defaultValue=""><option value="">انتخاب داروخانه</option>{data.pharmacies.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
-            <Field name="question" max={600} />
+            <Field key={route.name==='ask-pharmacist'?route.initialTopic:undefined} name="question" max={600} initialValue={route.name==='ask-pharmacist'?atlasQuestionDraft(route.initialTopic):undefined} />
             <p className="text-xs leading-6">پرسش غیرفوری خود را روشن و دقیق بنویسید؛ لغو دسترسی داروخانه در آینده سوابق ثبت‌شده را حذف نمی‌کند.</p>
             <label><input required type="checkbox" name="consent" value="care-v1" /> با ارسال لقب، سن و پرسش به داروخانهٔ انتخابی موافقم.</label>
             <button className={button}>ارسال درخواست مراقبت</button>
@@ -775,11 +837,25 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               </div>
               <p className="text-xs leading-6 text-[var(--mano-muted)]">وجود کارت به معنی فعال بودن درمان یا مجاز بودن مصرف مجدد نیست. زمان و دستور تأییدشده را بررسی کنید.</p>
             </div> : <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>}
+            {pharmacistDesk && <section className="space-y-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4" aria-label="صف کاری داروساز" data-testid="pharmacist-care-queue">
+              <h3 className="font-display-fa text-lg font-extrabold">MANO PRO · صف کاری داروساز</h3>
+              <p className="text-xs leading-6 text-[var(--mano-muted)]">ترتیب عملیاتی بر اساس وضعیت ثبت‌شده است؛ جایگزین ارزیابی بالینی یا تشخیص فوریت نیست.</p>
+              <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+                {queueSections.map(g => <button key={g.key} type="button" disabled={!g.rows.length} data-testid={'pharmacist-queue-'+g.key}
+                  className="min-h-16 rounded-xl border border-[var(--mano-border)] p-3 text-start disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  onClick={() => document.getElementById('consultation-'+g.rows[0]?.id)?.scrollIntoView({block:'start'})}>
+                  <span className="block text-xs font-bold">{g.title}</span>
+                  <strong className="block text-2xl tabular-nums">{g.rows.length.toLocaleString('fa-IR')}</strong>
+                  <span className="block text-xs leading-5 text-[var(--mano-muted)]">{g.note}</span>
+                </button>)}
+              </div>
+            </section>}
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
-          {visibleCases.map(c => <article className={section + (familyCards ? ' !space-y-4' : '')} key={c.id} id={'consultation-' + c.id}>
+          {visibleCases.map(c => <article className={section + (familyCards ? ' !space-y-4' : '')} key={c.id} id={'consultation-' + c.id} tabIndex={-1}>
             <h4 className={familyCards ? 'text-base font-extrabold' : undefined}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p>
             <p className={familyCards ? 'whitespace-pre-wrap break-words text-sm text-[var(--mano-muted)]' : undefined}>{c.question}</p>
+            {caseFollowupLink(c)}
             {!family && !c.withdrawn && data.noticeEmailStates && <details className="rounded-xl border p-3">
               <summary className="cursor-pointer font-bold text-sm">وضعیت اطلاع‌رسانی ایمیلی</summary>
               {data.noticeEmailStates.filter(n=>n.caseId===c.id).length===0?<p className="text-xs mt-2">برای این پرونده اعلان ایمیلی ثبت نشده است.</p>:<ul className="space-y-2 mt-2">{data.noticeEmailStates.filter(n=>n.caseId===c.id).map((n,index)=><li className="text-xs" key={n.kind+':'+n.createdAt+':'+index}>{noticeKinds[n.kind]} — {noticeStates[n.state]} · <time dateTime={n.createdAt}>{dateFormat.format(new Date(n.createdAt))}</time></li>)}</ul>}
@@ -869,6 +945,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <button className={button}>ابطال کارت مراقبت</button>
               </form>
             </details>}
+            {familyCards && <CaseHistory row={c} followups={followups}/>}
             {(c.recall || c.withdrawn) && c.messages.length > 0 && <p>پیام‌های زیر سابقه گفتگو هستند، نه دستور مصرف معتبر.</p>}
             {c.messages.map(m => <div key={m.id}><p>{m.role === 'family' ? 'خانواده' : 'داروساز'} · {m.text}</p><time className="text-xs" dateTime={m.at}>{dateFormat.format(new Date(m.at))}</time></div>)}
             {(c.card || c.recall) && !c.withdrawn && <form onSubmit={e => send(e, 'cases/' + c.id + '/message')}>
@@ -993,7 +1070,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 {followups.length === 0 ? (
                   <p className="text-xs text-[var(--mano-muted)]">هنوز پیگیری ساختارمندی ثبت نشده است.</p>
                 ) : <div className="mano-list-divided">{followups.map((item) => (
-                  <article key={item.id} className="space-y-1.5 py-2.5 text-xs">
+                  <article key={item.id} id={'followup-record-'+item.id} tabIndex={-1} className="space-y-1.5 py-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-1.5 font-bold">
                       <span>{item.alias}</span>
                       <div className="flex flex-wrap items-center gap-1">
@@ -1009,6 +1086,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     </div>
                     <p className="text-[var(--mano-muted)]">مصرف دارو: {adherenceLabels[item.adherence]}</p>
                     <p className="leading-5">{item.noteText}</p>
+                    {item.caseId && visibleCases.some(row=>row.id===item.caseId && row.childId===item.childId && !row.withdrawn) && <button type="button" className={'no-print '+button} data-testid="followup-open-case" onClick={()=>jumpToCareRecord('consultation-'+item.caseId)}>بازگشت به پرونده مرتبط</button>}
                     <time className="block text-xs text-[var(--mano-muted)]" dateTime={item.createdAt}>
                       {dateFormat.format(new Date(item.createdAt))}
                     </time>

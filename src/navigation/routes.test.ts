@@ -21,6 +21,7 @@ describe('Hash routes', () => {
     const parameter = 'تب / کودک?dose=2&note=خواب#شب+۱';
     const routes: AppRoute[] = [
       { name: 'symptoms', initialFlowId: parameter },
+      { name: 'product-atlas', productKey: parameter },
       { name: 'medicine-detail', slug: parameter },
       { name: 'topic-detail', slug: parameter },
       { name: 'fever-dose', prefillFormulationId: parameter },

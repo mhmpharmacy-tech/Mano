@@ -1,5 +1,6 @@
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
+import { atlasQuestionDraft } from '../domain/publicAtlasProduct.ts';
 import {
   ExternalLink,
   Info,
@@ -46,13 +47,13 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
   } = useMano();
 
   const initialLabel =
-    TOPIC_OPTIONS.find((t) => t.id === initialTopic || t.labelFa === initialTopic)?.labelFa ?? TOPIC_OPTIONS[0].labelFa;
+    TOPIC_OPTIONS.find((t) => t.id === initialTopic || t.labelFa === initialTopic)?.labelFa ?? (atlasQuestionDraft(initialTopic) ? TOPIC_OPTIONS[TOPIC_OPTIONS.length-1].labelFa : TOPIC_OPTIONS[0].labelFa);
 
   const [tab, setTab] = useState<'form' | 'history'>('form');
   const [queueFilter, setQueueFilter] = useState<'ALL' | 'URGENT' | 'PENDING' | 'REPLIED'>('ALL');
   const [topicFa, setTopicFa] = useState(initialLabel);
   const [weightKgText, setWeightKgText] = useState(childProfile.weightKgText);
-  const [questionTextFa, setQuestionTextFa] = useState('');
+  const [questionTextFa, setQuestionTextFa] = useState(()=>atlasQuestionDraft(initialTopic));
   const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
 
   const urgencyLevel: ConsultationUrgencyLevel = useMemo(() => {

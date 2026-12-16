@@ -1,9 +1,11 @@
+import { AtlasProductDetail } from '../components/AtlasProductDetail.tsx';
 import { AtlasCompare } from '../components/AtlasCompare.tsx';
 import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
 import { useMano } from '../state/ManoStore.tsx';
 
-export function ProductAtlasScreen() {
+export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
   const { navigate } = useMano();
+  if(productKey) return <AtlasProductDetail key={productKey} productKey={productKey}/>;
   return <div dir="rtl" className="mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
     <button type="button" onClick={() => navigate({ name: 'home' })} className="mano-btn-outline min-h-[44px]">بازگشت به خانه</button>
     <header className="space-y-2 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-5">

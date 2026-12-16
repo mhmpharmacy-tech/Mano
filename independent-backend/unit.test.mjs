@@ -377,3 +377,24 @@ test('isolated push dispatch consumes one claim, verifies binding and never send
   assert.equal(await dispatchOnePush(ambiguous.pool,async()=>{sends++;throw Error('Synthetic transport failure');},key,()=>now),'uncertain');
   ambiguous.check();assert.equal(sends,2);
 });
+
+
+test('pharmacist queue groups operational states without dropping or reclassifying cases',async()=>{
+  const {groupPharmacistQueue}=await import('../src/domain/pharmacistCareQueue.ts');
+  const rows=[
+    {id:'issued',withdrawn:false,recall:null,card:{}},
+    {id:'pending-1',withdrawn:false,recall:null,card:null},
+    {id:'acknowledged',withdrawn:false,recall:{acknowledgedAt:'2026-12-16'},card:{}},
+    {id:'recall',withdrawn:false,recall:{acknowledgedAt:null},card:{}},
+    {id:'withdrawn',withdrawn:true,recall:null,card:null},
+    {id:'pending-2',withdrawn:false,recall:null,card:null},
+    {id:'withdrawn-recall',withdrawn:true,recall:{acknowledgedAt:null},card:{}}
+  ];
+  const groups=groupPharmacistQueue(rows);
+  assert.deepEqual(groups['recall-unacknowledged'].map(x=>x.id),['recall']);
+  assert.deepEqual(groups['awaiting-card'].map(x=>x.id),['pending-1','pending-2']);
+  assert.deepEqual(groups.issued.map(x=>x.id),['issued']);
+  assert.deepEqual(groups.history.map(x=>x.id),['acknowledged','withdrawn','withdrawn-recall']);
+  assert.equal(Object.values(groups).flat().length,rows.length);
+  assert.deepEqual(Object.values(groupPharmacistQueue([])).flat(),[]);
+});
