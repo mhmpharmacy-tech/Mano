@@ -1,3 +1,4 @@
+import { groupPharmacistQueue } from '../domain/pharmacistCareQueue.ts';
 import {CareInstructionFields} from '../components/CareInstructionFields.tsx';
 import {structuredCareDirections,clearStructuredCareFields} from '../domain/structuredCareDirections.ts';
 import {FollowupScheduleFields,FollowupScheduleDisplay,selectedFollowupSchedule,type FollowupSchedule} from '../components/FollowupSchedule.tsx';
@@ -594,7 +595,15 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const allCases = data?.cases ?? [];
   const availableCards = familyCards ? allCases.filter(c => c.card && !c.recall && !c.withdrawn) : [];
   const safetyCards = familyCards ? allCases.filter(c => c.recall || c.withdrawn) : [];
-  const visibleCases = familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : allCases;
+  const pharmacistDesk = !family && surface === 'desk' && Boolean(data);
+  const queueGroups = groupPharmacistQueue(allCases);
+  const queueSections = [
+    { key: 'recall-unacknowledged', title: 'ابطال بدون تأیید دریافت', note: 'نیازمند پیگیری مستقیم', rows: queueGroups['recall-unacknowledged'] },
+    { key: 'awaiting-card', title: 'در انتظار صدور کارت', note: 'درخواست‌های بدون کارت', rows: queueGroups['awaiting-card'] },
+    { key: 'issued', title: 'کارت صادرشده', note: 'بدون ابطال یا لغو دسترسی ثبت‌شده', rows: queueGroups.issued },
+    { key: 'history', title: 'سوابق', note: 'ابطال تأییدشده یا لغو دسترسی', rows: queueGroups.history },
+  ];
+  const visibleCases = familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : pharmacistDesk ? queueSections.flatMap(g => g.rows) : allCases;
   function openCardFollowup(c: Row) {
     setFollowupTarget({childId:c.childId,caseId:c.id});
     setShowFollowupForm(true);
@@ -766,6 +775,19 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               </div>
               <p className="text-xs leading-6 text-[var(--mano-muted)]">وجود کارت به معنی فعال بودن درمان یا مجاز بودن مصرف مجدد نیست. زمان و دستور تأییدشده را بررسی کنید.</p>
             </div> : <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>}
+            {pharmacistDesk && <section className="space-y-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4" aria-label="صف کاری داروساز" data-testid="pharmacist-care-queue">
+              <h3 className="font-display-fa text-lg font-extrabold">MANO PRO · صف کاری داروساز</h3>
+              <p className="text-xs leading-6 text-[var(--mano-muted)]">ترتیب عملیاتی بر اساس وضعیت ثبت‌شده است؛ جایگزین ارزیابی بالینی یا تشخیص فوریت نیست.</p>
+              <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+                {queueSections.map(g => <button key={g.key} type="button" disabled={!g.rows.length} data-testid={'pharmacist-queue-'+g.key}
+                  className="min-h-16 rounded-xl border border-[var(--mano-border)] p-3 text-start disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  onClick={() => document.getElementById('consultation-'+g.rows[0]?.id)?.scrollIntoView({block:'start'})}>
+                  <span className="block text-xs font-bold">{g.title}</span>
+                  <strong className="block text-2xl tabular-nums">{g.rows.length.toLocaleString('fa-IR')}</strong>
+                  <span className="block text-xs leading-5 text-[var(--mano-muted)]">{g.note}</span>
+                </button>)}
+              </div>
+            </section>}
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
           {visibleCases.map(c => <article className={section + (familyCards ? ' !space-y-4' : '')} key={c.id} id={'consultation-' + c.id}>
