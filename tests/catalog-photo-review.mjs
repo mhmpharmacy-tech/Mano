@@ -5,7 +5,9 @@ import { spawn, execFileSync } from 'node:child_process';
 import { chromium, firefox } from 'playwright';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-const ownerNames = JSON.parse(await readFile('src/data/clinical-rules/owner-catalog-scope-v71.json', 'utf8')).displayNames;
+const ownerScope = JSON.parse(await readFile('src/data/clinical-rules/owner-catalog-scope-v71.json', 'utf8'));
+const ownerNames = ownerScope.displayNames;
+const excludedKeys = new Set(ownerScope.excludedKeys);
 const initialApprovals = JSON.parse(await readFile('src/data/catalog-review/photo-approvals.json', 'utf8'));
 const origin = 'http://127.0.0.1:4173';
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { stdio: 'inherit' });
@@ -261,19 +263,19 @@ try {
           assert.equal(row.labelVerified,false);
           assert.equal(row.clinicalApproved,false);
           assert.equal(row.runtimeImported,false);
+          const archivePath=preservedRoot+'/'+folder+'/'+row.file;
+          const bytes=await readFile(archivePath);
+          assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256,'Archived source checksum mismatch '+archivePath);
+          // Verify unassigned, excluded and recall-only evidence as archive
+          // bytes, without requiring a clinical catalog record for it.
+          const [width,height]=JSON.parse(execFileSync('python3',['-c','from PIL import Image; import json,sys; im=Image.open(sys.argv[1]); im.load(); print(json.dumps(im.size))',archivePath],{encoding:'utf8'}));
+          if(row.width!==undefined)assert.equal(row.width,width,'Manifest width mismatch '+archivePath);
+          if(row.height!==undefined)assert.equal(row.height,height,'Manifest height mismatch '+archivePath);
+          if(row.productKey===null||excludedKeys.has(row.productKey)||row.recallHold===true)continue;
+          assert.equal(typeof row.productKey,'string','Invalid archive product association '+archivePath);
           if(exactRegistry.entries.some(e=>'family:'+e.id===row.productKey))continue;
           const refs=evidenceByKey.get(row.productKey)??[];
-          if(!refs.some(r=>r.sha256===row.sha256)){
-            const archivePath=preservedRoot+'/'+folder+'/'+row.file;
-            const bytes=await readFile(archivePath);
-            assert.equal(createHash('sha256').update(bytes).digest('hex'),row.sha256,'Archived source checksum mismatch '+archivePath);
-            // Older manifests omit pixel dimensions. Decode the actual archived
-            // source independently of the browser; never guess from rendered size.
-            const [width,height]=JSON.parse(execFileSync('python3',['-c','from PIL import Image; import json,sys; im=Image.open(sys.argv[1]); im.load(); print(json.dumps(im.size))',archivePath],{encoding:'utf8'}));
-            if(row.width!==undefined)assert.equal(row.width,width,'Manifest width mismatch '+archivePath);
-            if(row.height!==undefined)assert.equal(row.height,height,'Manifest height mismatch '+archivePath);
-            refs.push({...row,width,height,mode:manifest.mode});
-          }
+          if(!refs.some(r=>r.sha256===row.sha256))refs.push({...row,width,height,mode:manifest.mode});
           evidenceByKey.set(row.productKey,refs);
         }
       }
