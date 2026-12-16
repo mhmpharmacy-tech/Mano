@@ -7,6 +7,14 @@ on:
       - 'independent-backend/**'
       - 'package*.json'
       - '.github/workflows/mano-private-passkey-pilot.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'server/**'
+      - 'independent-backend/**'
+      - 'package*.json'
+      - '.github/workflows/mano-private-passkey-pilot.yml'
   workflow_dispatch:
 permissions:
   contents: read
