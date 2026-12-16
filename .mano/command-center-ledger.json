@@ -143,6 +143,14 @@
       "status": "merged_main_verified",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/573",
       "note": "Prior main 08c68f61167e7c73d677756d2fd4dc74778ee1c1; exact PR head d41d5a74d594f171dff9494ff12b205db17fd5f8; 6 PR workflows passed including disposable Passkey and PostgreSQL staging, Android running. Main readback matched merge SHA. Production database migration not performed; consent feature activation, final main CI and public deployment pending."
+    },
+    {
+      "id": "syringe-pr571-reconcile-b9b20745",
+      "type": "system-check",
+      "observed_main": "f0201f9cd3a3fdca1b639bde57ff02b93633bae9",
+      "status": "conflict_resolved_pr_pending_ci_and_clinical_review",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/571",
+      "note": "PR head b9b2074526e08484102a6a013939feea3339cd64 confirmed; 0 commits behind main; 9 intended paths; mergeable true. Preserved issuerLabel and consent changes, exact integer microlitre checks and pharmacist attestation. Old head 8 workflows passed; new head results pending. No merge, real-device usability verification, clinical approval or deployment."
     }
   ]
 }
