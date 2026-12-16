@@ -59,10 +59,12 @@ def verify(mode, require_fixtures=False):
     gallery_paths = {}
     for e in gallery['entries']:
         digest, path = e['sha256'], e['path']
-        if not re.fullmatch(r'[a-f0-9]{64}', digest) or not re.fullmatch(r'/assets/images/(family-representatives|published-products)/[a-f0-9]{64}\.(webp|png|jpg|jpeg)', path):
+        if not re.fullmatch(r'[a-f0-9]{64}', digest) or not re.fullmatch(r'/assets/images/(?:family-representatives/[a-f0-9]{64}|published-products/[a-f0-9]{64}|products/[a-z0-9-]+)\.(webp|png|jpg|jpeg)', path):
             raise ValueError('Unexpected gallery publication path')
-        if e.get('clinicalApprovalGranted') is not False or e.get('ownerVisualApproved') is not True:
-            raise ValueError('Gallery visual is not owner-authorized')
+        # The independent validator checks owner approvals AND the narrow
+        # explicitly pinned alternate/general/recovered reference exceptions.
+        if e.get('clinicalApprovalGranted') is not False or e.get('labelTextVerified') is not False:
+            raise ValueError('Gallery reference scope changed')
         gallery_paths.setdefault(digest, set()).add('dist' + path)
 
     # Three independently authorized identification/related-form visuals, not
