@@ -425,6 +425,16 @@ try{
       focus(){},addEventListener(){},print(){window.__testLabelRows=Array.from(this.document.querySelectorAll('p'),row=>row.textContent);}});
   });
   await desk.getByRole('button',{name:'چاپ برچسب دارو',exact:true}).click();
+  const handover=desk.getByTestId('quick-family-handover');
+  await handover.waitFor();
+  assert.equal(await handover.getByRole('textbox').count(),0);
+  assert.equal(await handover.getByRole('button',{name:'کپی لینک ورود خانواده'}).count(),0);
+  await handover.getByRole('checkbox').check();
+  const genericLink=await handover.getByRole('textbox').inputValue();
+  assert.equal(genericLink,site.origin+'/#/care-cards?login=family');
+  assert.ok(!genericLink.includes(activeCaseId));
+  await handover.getByRole('checkbox').uncheck();
+  assert.equal(await handover.getByRole('textbox').count(),0);
   const labelRows=await s.evaluate(()=>window.__testLabelRows);
   assert.equal(labelRows[0],'کودک نمونه');
   assert.deepEqual(labelRows.slice(2),['نمونه medicine','نمونه strength',expectedInstructions]);
