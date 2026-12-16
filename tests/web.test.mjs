@@ -266,3 +266,17 @@ test('Liara post-build uses explicit review flags and keeps the public dist sepa
   const marker=await readFile(new URL('../scripts/prepare-care-build.mjs',import.meta.url),'utf8');
   assert.match(marker,/MANO_CARE_BUILD_OUT_DIR/);
 });
+
+
+test('Liara CLI preflight fails closed when filtered upload drops required build inputs', async () => {
+  const { runHostPreflight } = await import('../scripts/preflight-host.mjs');
+  const base = {target:'liara',ignoreEnvFile:true,env:{}};
+  const github = runHostPreflight(base);
+  assert.equal(github.ok,true);
+  assert.ok(github.warnings.some(w=>w.includes('Liara CLI upload is not build-complete')));
+  const cli = runHostPreflight({...base,cliUpload:true});
+  assert.equal(cli.ok,false);
+  const message = cli.errors.find(w=>w.includes('Liara CLI upload is not build-complete'));
+  assert.ok(message);
+  for(const folder of ['app/','docs/','preview/']) assert.ok(message.includes(folder));
+});
