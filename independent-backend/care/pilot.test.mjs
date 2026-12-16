@@ -191,6 +191,7 @@ try{
   });
   assert.equal(deniedCheck,403);
   const profile=f.getByTestId('private-care-profile');
+  const createChildForm=profile.getByTestId('private-child-create-form');
   const desk=s.getByTestId('private-care-desk');
   await profile.getByText('ایجاد اولین پرونده کودک',{exact:true}).waitFor();
   await profile.getByText('هنوز پرونده‌ای در این حساب ثبت نشده است.',{exact:true}).waitFor();
@@ -238,7 +239,7 @@ try{
   await guard.getByText('کنترل محاسبات mg و mL',{exact:true}).click();
   const request=f.getByTestId('private-care-desk');
   const cards=f.getByTestId('private-care-cards');
-  await profile.locator('[name=alias]').fill('کودک نمونه');await profile.locator('[name=ageMonths]').fill('12');
+  await createChildForm.locator('[name=alias]').fill('کودک نمونه');await createChildForm.locator('[name=ageMonths]').fill('12');
   // The server commits but the browser loses the response. Repeating the unchanged
   // form must reuse the same operation ID and must not create a duplicate child.
   let lostId, upstreamStatus;
@@ -266,13 +267,13 @@ try{
     });
     await route.abort('failed');
   },{times:1});
-  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await createChildForm.getByRole('button',{name:'ثبت کودک در حساب',exact:true}).click();
   await profile.getByText(/نتیجه ثبت مشخص نیست/).waitFor();
   assert.equal(upstreamStatus,200);
   assert.ok(lostId);
-  assert.equal(await profile.locator('[name=alias]').inputValue(),'کودک نمونه');
+  assert.equal(await createChildForm.locator('[name=alias]').inputValue(),'کودک نمونه');
   const retryRequest=f.waitForRequest(req=>req.url().endsWith('/api/care/children')&&req.method()==='POST');
-  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await createChildForm.getByRole('button',{name:'ثبت کودک در حساب',exact:true}).click();
   assert.equal((await retryRequest).postDataJSON().id,lostId);
   await profile.getByRole('region',{name:'فرزندان حساب خانواده'}).getByText('کودک نمونه · ۱۲ ماه هنگام ثبت',{exact:true}).waitFor();
   await profile.getByText('افزودن فرزند دیگر',{exact:true}).waitFor();
@@ -440,9 +441,9 @@ try{
   await history.getByText('مقدار آزمایشی ثبت‌شده', { exact: true }).waitFor();
 
   await f.goto(site.origin+'/?autostart=1#/my-child');
-  await profile.locator('[name=alias]').fill('کودک دوم آزمایشی');
-  await profile.locator('[name=ageMonths]').fill('48');
-  await profile.getByRole('button',{name:'ثبت کودک در حساب'}).click();
+  await createChildForm.locator('[name=alias]').fill('کودک دوم آزمایشی');
+  await createChildForm.locator('[name=ageMonths]').fill('48');
+  await createChildForm.getByRole('button',{name:'ثبت کودک در حساب',exact:true}).click();
   await profile.getByRole('region',{name:'فرزندان حساب خانواده'}).getByText('کودک دوم آزمایشی · ۴۸ ماه هنگام ثبت',{exact:true}).waitFor();
   const secondChildId = (await admin.query('SELECT id FROM mano_care.children WHERE family_id=$1 AND alias=$2',
     [family.accountId, 'کودک دوم آزمایشی'])).rows[0].id;
