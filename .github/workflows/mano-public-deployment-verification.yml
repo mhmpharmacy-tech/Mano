@@ -1,6 +1,10 @@
 name: MANO public deployment verification
 on:
   workflow_dispatch:
+  push:
+    branches: [mano-postdeploy-public-readiness-probe]
+    paths:
+      - '.github/workflows/mano-public-deployment-verification.yml'
   pull_request:
     paths:
       - '.github/workflows/mano-public-deployment-verification.yml'
@@ -42,6 +46,7 @@ jobs:
           });
           await check('pharmacist JavaScript','/pharmacist/portal.js',async r=>/javascript/i.test(r.headers.get('content-type')||''));
           await check('atlas reference bytes','/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp',async r=>r.headers.get('content-type')?.startsWith('image/') && createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex')==='0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8');
+          await check('final normalized representative bytes (main cdc6f3ad)','/assets/images/normalized-display/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp',async r=>r.headers.get('content-type')?.startsWith('image/') && createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex')==='768fe9e15776b21cd2d73e5aa1b6321f7e717451b73dd85befd2d60a750e24b2');
           await check('care readiness (not production authorization)','/api/care/ready',async r=>{
             const j=await r.json();console.log('Care contract recognized: '+(j.contract==='mano-care-v1')+'; encrypted DB transport: '+(j.databaseTls===true));
             return j.ready===true && j.contract==='mano-care-v1' && j.databaseTls===true;
