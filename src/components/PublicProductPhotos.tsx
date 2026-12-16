@@ -66,7 +66,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         return <li key={product.key} className="rounded-lg border border-[var(--mano-border)] p-2 text-sm">
           <p className="font-bold">{product.name}</p>
           {product.reportedIdentity?.strength&&<p className="text-xs" dir="auto">{product.reportedIdentity.strength}</p>}
-          {entry?<><p className="text-xs">{entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':'مرجع تصویری عمومی'}</p><AtlasDetailLink productKey={product.key}/></>:<p className="text-xs">مرجع تصویری عمومی ثبت نشده است.</p>}
+          {entry?<><p className="text-xs">{entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':'مرجع تصویری عمومی'}</p><AtlasDetailLink productKey={product.key}/></>:<><p className="text-xs">مرجع تصویری عمومی ثبت نشده است.</p><a className="inline-flex min-h-[44px] items-center text-sm underline" href={'#/ask-pharmacist?topic='+encodeURIComponent('atlas:'+product.key)}>پرسش از داروساز درباره این محصول</a></>}
         </li>;
       })}</ul>
       {catalogMatches.length>30&&<p className="text-xs">۳۰ نتیجه نخست؛ برای محدودکردن نتایج عبارت دقیق‌تری وارد کنید.</p>}
