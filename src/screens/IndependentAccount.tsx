@@ -667,7 +667,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
   function medicineDirections(item: CardItem) {
     const dose = issuedLiquidDoseDisplay(item.liquidDose,item.instructions);
-    return <dl className="grid min-w-0 gap-2">
+    return <dl className="grid min-w-0 gap-2" data-testid="family-care-directions">
       <div className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3">
         <dt className="text-xs font-semibold text-[var(--mano-muted)]">نام دارو</dt>
         <dd className="break-words text-base font-extrabold">{item.medicine}</dd>
@@ -892,19 +892,21 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <h5 className="font-bold">کارت مراقبت چنددارویی · {c.card.items.length.toLocaleString('fa-IR')} دارو</h5>
                 {c.card.items.map((item,index)=><section key={index} className="space-y-2 rounded-xl border p-3" aria-label={'داروی '+(index+1).toLocaleString('fa-IR')}>
                   <h6 className="font-bold">داروی {(index+1).toLocaleString('fa-IR')}</h6>
+                  {familyCards && medicineDirections(item)}
                   <CareCardPackagePhoto photo={item.photo} medicine={item.medicine} strength={item.strength}/>
                   {familyCards && <CarePackageMatch key={JSON.stringify([c.card?.issuedAt,item.medicine,item.strength,item.photo])} photo={item.photo} medicine={item.medicine} strength={item.strength}/>}
                   <CareReminderDisplay plan={item.reminder}/>
-                  {familyCards ? medicineDirections(item) : <dl>{cardFields.map(k=><div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{item[k]}</dd></div>)}</dl>}
+                  {!familyCards && <dl>{cardFields.map(k=><div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{item[k]}</dd></div>)}</dl>}
                   {!family&&surface==='desk'&&!c.withdrawn&&<button type="button" className={button} onClick={()=>{
                     if(!printCareLabel(item,c.alias,c.pharmacy))setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
                   }}>چاپ برچسب همین دارو</button>}
                 </section>)}
               </> : <>
+                {familyCards && medicineDirections(c.card)}
                 <CareCardPackagePhoto photo={c.card.photo} medicine={c.card.medicine} strength={c.card.strength}/>
                 {familyCards && <CarePackageMatch key={JSON.stringify([c.card.issuedAt,c.card.medicine,c.card.strength,c.card.photo])} photo={c.card.photo} medicine={c.card.medicine} strength={c.card.strength}/>}
                 <CareReminderDisplay plan={c.card.reminder}/>
-                {familyCards ? medicineDirections(c.card) : <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>}
+                {!familyCards && <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>}
                 {!family && surface === 'desk' && !c.withdrawn &&
                   <button type="button" className={button} onClick={() => {
                     if (c.card && !printCareLabel(c.card,c.alias,c.pharmacy)) setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
