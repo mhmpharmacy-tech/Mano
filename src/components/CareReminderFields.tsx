@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { careToday } from '../domain/careToday.ts';
 const allowed=new Map([['روزی یک بار',1],['روزی دو بار',2],['روزی سه بار',3],['روزی چهار بار',4]]);
 export type CareReminderSelection={zone:'Asia/Tehran';startDate:string;endDate:string;times:string[];confirmed:true};
 export type CareReminderPlan={version:'daily-check-v1';zone:'Asia/Tehran';startDate:string;endDate:string;times:string[]};
@@ -33,11 +34,26 @@ export function selectedCareReminder(body:Record<string,unknown>):CareReminderSe
   return {zone:'Asia/Tehran',startDate,endDate,times,confirmed:true};
 }
 export function CareReminderDisplay({plan}:{plan?:CareReminderPlan}){
-  if(plan?.version!=='daily-check-v1'||plan.zone!=='Asia/Tehran'||!Array.isArray(plan.times))return null;
+  const [now,setNow]=useState(()=>new Date());
+  useEffect(()=>{
+    const refresh=()=>setNow(new Date());
+    const timer=window.setInterval(refresh,30000);
+    window.addEventListener('focus',refresh);
+    return ()=>{window.clearInterval(timer);window.removeEventListener('focus',refresh);};
+  },[]);
+  if(!plan)return null;
+  const today=careToday(plan,now);
+  if(!today)return <p role="note" className="text-sm">برنامه زمان‌بندی قابل نمایش نیست. دستور معتبر را با داروساز بررسی کنید.</p>;
   return <section className="rounded-xl border border-[var(--mano-hairline)] p-3 space-y-2" data-testid="care-reminder-plan">
     <h6 className="font-bold">زمان‌های بررسی نوبت دارو</h6>
     <p className="text-xs">از <bdi>{plan.startDate}</bdi> تا <bdi>{plan.endDate}</bdi> (میلادی، به وقت تهران)</p>
-    <div className="flex flex-wrap gap-2">{plan.times.map(time=><span key={time} className="rounded-lg bg-[var(--mano-primary-soft)] px-3 py-1 font-bold" dir="ltr">{time}</span>)}</div>
+    <div className="rounded-xl bg-[var(--mano-primary-soft)] p-3 space-y-2" data-testid="care-today">
+      <h6 className="font-bold text-[var(--mano-primary)]">برنامه امروز · <bdi>{today.date}</bdi></h6>
+      {today.state==='today'?<div className="flex flex-wrap gap-2">{today.times.map(time=><span key={time} className="rounded-lg border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] px-3 py-2 font-bold tabular-nums" dir="ltr">{time}</span>)}</div>:
+      <p className="text-sm leading-6">{today.state==='before'?'بازه یادآوری هنوز شروع نشده است.':'بازه یادآوری ثبت‌شده پایان یافته است؛ این وضعیت به معنی پایان درمان نیست.'}</p>}
+      <p className="text-xs">ساعت‌های نمایش‌داده‌شده به وقت تهران هستند؛ ثبت یا تأیید مصرف محسوب نمی‌شوند.</p>
+    </div>
+    <details><summary className="cursor-pointer text-sm font-semibold">ساعت‌های ثبت‌شده در کل بازه</summary><div className="mt-2 flex flex-wrap gap-2">{[...plan.times].sort().map(time=><span key={time} className="rounded-lg border px-3 py-1 font-bold" dir="ltr">{time}</span>)}</div></details>
     <p className="text-xs leading-6">فقط طبق دستور معتبر داروساز عمل کنید. این برنامه به معنی ثبت مصرف نیست. نوبت گذشته را خودسرانه جبران نکنید. اعلان دستگاه هنوز فعال نیست.</p>
   </section>;
 }
