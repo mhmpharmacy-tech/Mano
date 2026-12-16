@@ -27,7 +27,7 @@ const ATLAS_CATEGORIES: Record<string, string> = {
   oral_care: 'دهان و دندان', colic_support: 'کولیک', special_nutrition: 'تغذیه تخصصی',
 };
 function atlasSearchText(photo: GalleryPhoto, extras: string[] = []): string {
-  return [photo.name, galleryTitle(photo), photo.productKey.replace(/[:_-]/g, ' '), ...extras].join(' ');
+  return [photo.name, galleryTitle(photo), photo.productKey.replace(/[:_0-9-]/g, ' '), ...extras].join(' ');
 }
 export function PublicProductPhotos({ category: fixedCategory, atlasMode = false }: { category?: string; atlasMode?: boolean }) {
   const [filter, setFilter] = useState('');
@@ -132,8 +132,8 @@ function PackageIdentity({ photo }: { photo: GalleryPhoto }) {
   const identity = identityByKey.get(photo.productKey);
   if (photo.category !== 'medicine' || !identity?.strength) return null;
   return <div className="rounded-lg border border-[var(--mano-border)] p-2 text-xs leading-6">
-    <p className="text-[var(--mano-muted)]">غلظت ثبت‌شده در کاتالوگ (نه تأیید برچسب)</p>
-    <p className="text-base font-extrabold" dir="auto">{identity.strength}</p>
+    <p className="text-[var(--mano-muted)]">غلظت فرآورده اصلی در کاتالوگ (برچسب تأیید نشده) </p>
+    <p className="text-base font-extrabold" dir="auto">{identity.strength}</p><p>{photo.name}</p>
     {identity.form && <p>{identity.form}</p>}
     <p>غلظت بسته خود را بررسی کنید؛ تصویر ممکن است نماینده باشد.</p>
   </div>;
