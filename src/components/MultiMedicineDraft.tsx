@@ -6,6 +6,7 @@ import { CareCardPhotoSelect,CareCardPackagePhoto,selectedCareCardPhoto,type Car
 import { useState, type FormEvent } from 'react';
 import { PrivateCardReview } from './PrivateCardReview.tsx';
 import { selectedPatientSnapshot } from '../domain/carePatientSnapshot.ts';
+import { selectedOralSyringe } from '../domain/oralSyringe.ts';
 import { composeCareInstructions, CARE_INSTRUCTION_LIMIT, LIQUID_DIRECTION_LIMIT } from '../domain/careHandover.ts';
 
 type Item={medicine:string;strength:string;instructions:string;followUp:string;attested:boolean;review:Record<string,unknown>;photo?:CarePhotoSelection;reminder?:CareReminderSelection};
@@ -47,7 +48,7 @@ function DraftEditor({validate,issue}:DraftActions){
     }
     const review:Record<string,unknown>={mode:body.reviewMode,source:body.reviewSource,...Object.fromEntries(checks.map(k=>[k,body[k]==='on'])),
       liquid:body.reviewMode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
-    try{const snapshot=selectedPatientSnapshot(body);if(snapshot)review.patientSnapshot=snapshot;}catch(error){setFeedback(error instanceof Error?error.message:'مشخصات کودک نامعتبر است.');return;}
+    try{const syringe=selectedOralSyringe(body);if(syringe)review.oralSyringe=syringe;const snapshot=selectedPatientSnapshot(body);if(snapshot)review.patientSnapshot=snapshot;}catch(error){setFeedback(error instanceof Error?error.message:'مشخصات کودک نامعتبر است.');return;}
     let photo:CarePhotoSelection|undefined;
     try{photo=selectedCareCardPhoto(body);}catch(error){setFeedback(error instanceof Error?error.message:'تطبیق تصویر تأیید نشد.');return;}
     body.instructions=instructions;
