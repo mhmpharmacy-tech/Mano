@@ -11,10 +11,10 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
     <button type="button" className="mano-btn-outline min-h-[44px]" onClick={()=>navigate({name:'product-atlas'})}>بازگشت به اطلس</button>
     {!entry?<p role="status">این مرجع عمومی در دسترس نیست. از اطلس دوباره جست‌وجو کنید.</p>:<>
       <h1 className="font-display-fa text-xl font-extrabold break-words">{entry.product?.name??entry.visual.name}</h1>
-      <p className="text-sm leading-7">{entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'مرجع ظاهری بسته؛ اصالت و متن برچسب را مستقل بررسی کنید.'}</p>
+      <p className="text-sm leading-7">{entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'مرجع ظاهری بسته؛ اصالت و متن برچسب را مستقل بررسی کنید.'}</p>
       {entry.visual.visualKind==='reference_reconstruction'&&<p className="text-sm font-bold">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
       {failed?<p role="status">تصویر در دسترس نیست</p>:<a href={entry.visual.path} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="block rounded-xl bg-white p-3"><img src={entry.visual.path} alt={'مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name)} className="mx-auto h-64 w-full object-contain" onError={()=>setFailed(true)}/></a>}
-      {entry.visual.sourceName&&<p className="text-xs">بسته مرجع: {entry.visual.sourceName}</p>}
+      {(entry.representative||entry.visual.sourceName)&&<p className="text-xs">بسته مرجع: {entry.visual.sourceName??entry.visual.name}</p>}
       {entry.visual.limitation&&<p className="text-xs leading-6">{entry.visual.limitation}</p>}
       {entry.visual.otherBrandNames?.length?<p className="text-sm">نام‌های مرتبط (فقط برای شناسایی؛ معادل‌بودن تأیید نشده): {entry.visual.otherBrandNames.join('، ')}</p>:null}
       <h2 className="font-bold">مشخصات ثبت‌شده در کاتالوگ (تأیید برچسب نیست)</h2>
