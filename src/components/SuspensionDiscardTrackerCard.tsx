@@ -50,7 +50,7 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
   }, [bottles, now]);
 
   const handleSave = () => {
-    if (!canSave || storageMode === '') return;
+    if (!canSave) return;
     const created = createTrackedSuspensionBottle({
       drugNameFa: effectiveDrugName,
       mixedAtEpochMs: epochFromDaysAgo(daysAgo),
