@@ -215,6 +215,7 @@ fun AskPharmacistScreen(
   onAcknowledgeStaffCaseReceived: (pharmacyId: String, caseId: String, internalNote: String?) -> Unit = { _, _, _ -> },
   onSubmitStaffCaseReview: (pharmacyId: String, caseId: String, internalNote: String?, parentReply: String, pharmacistAttestation: Boolean) -> Unit = { _, _, _, _, _ -> },
   initialMode: String = "parent",
+  atlasProductKey: String? = null,
   onShowFeedback: (String) -> Unit = {},
   pendingOfflineConsultationsCount: Int = 0,
   isSyncingOfflineQueue: Boolean = false,
@@ -223,8 +224,14 @@ fun AskPharmacistScreen(
   onOpenPharmacistPortal: () -> Unit = {},
   onOpenVisitSheet: () -> Unit = {},
 ) {
+  val atlasAssets = LocalContext.current.assets
+  val atlasName by androidx.compose.runtime.produceState<String?>(null, atlasProductKey, atlasAssets) {
+    value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+      resolveNativeAtlasName(atlasProductKey) { path -> atlasAssets.open(path).bufferedReader().use { it.readText() } }
+    }
+  }
   if (BuildConfig.CARE_REVIEW_BUILD) {
-    PrivateCareReviewScreen(PrivateCareDestination.DESK)
+    PrivateCareReviewScreen(PrivateCareDestination.DESK, atlasProductKey = atlasProductKey?.takeIf { atlasName != null })
     return
   }
   val normalizedInitial =
@@ -327,6 +334,11 @@ fun AskPharmacistScreen(
           }
         }
 
+        if (atlasName != null) {
+          Text("محصول انتخاب‌شده از اطلس: " + atlasName, style = MaterialTheme.typography.bodySmall)
+          ManoButton(text = "افزودن مشخصات محصول به پیش‌نویس", enabled = state.questionText.isBlank(), onClick = { atlasName?.let { onConsentChange(false); onQuestionChange(nativeAtlasQuestion(it)) } }, variant = ManoButtonVariant.Outlined)
+          if (state.questionText.isNotBlank()) Text("برای حفظ متن قبلی، ابتدا آن را بررسی یا ویرایش کنید. پیش‌نویس موجود جایگزین نمی‌شود.", style = MaterialTheme.typography.bodySmall)
+        }
         ManoInput(
           value = state.questionText,
           onValueChange = onQuestionChange,
