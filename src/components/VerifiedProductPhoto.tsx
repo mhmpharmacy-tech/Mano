@@ -1,3 +1,4 @@
+import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { useState } from 'react';
 import { Droplets, FlaskConical, Package, Sparkles, ZoomIn } from 'lucide-react';
 import type { IranianPharmacyProductVariant } from '../data/iranianPediatricCatalog.ts';
@@ -113,7 +114,7 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
       data-testid="product-photo-approved"
     >
       <img
-        src={variant.photoPath}
+        src={normalizedPackshotPath(variant.photoPath,registryEntry?.sha256??undefined)}
         alt={variant.nameFa}
         loading="lazy"
         decoding="async"

@@ -22,7 +22,10 @@
       "clinicalApproved": false,
       "runtimeImported": false,
       "productionDisplayAllowed": false,
-      "reason": "Source pack states preconception, pregnancy and breastfeeding; generated visual omits this statement. Pediatric indication and concentration remain unresolved in catalog-storage-brand-review.json. Owner authorizes this generated illustration, not any third-party source photo. No clinical or label evidence."
+      "reason": "Source pack states preconception, pregnancy and breastfeeding; generated visual omits this statement. Pediatric indication and concentration remain unresolved in catalog-storage-brand-review.json. Owner authorizes this generated illustration, not any third-party source photo. No clinical or label evidence.",
+      "width": 600,
+      "height": 600
     }
-  ]
+  ],
+  "mode": "owner_authorized_reconstruction_review_only"
 }

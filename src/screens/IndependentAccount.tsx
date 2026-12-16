@@ -42,7 +42,7 @@ import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
 type CardItem = { patientSnapshot?: CarePatientSnapshot; liquidDose?: IssuedLiquidDose; medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
-type Card = CardItem & { issuedAt: string; items?: CardItem[]; followupSchedule?: FollowupSchedule };
+type Card = CardItem & { issuerLabel?: string; issuedAt: string; items?: CardItem[]; followupSchedule?: FollowupSchedule };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
   isReplacement: boolean; replacementRequested: boolean;
@@ -244,7 +244,7 @@ function FamilyHandoverLink({events,available,record}:{events:HandoverEvent[];av
   </section>;
 }
 
-function printCareLabel(card: CardItem, childAlias: string, pharmacy: string) {
+function printCareLabel(card: CardItem, childAlias: string, pharmacy: string, issuerLabel?: string) {
   const tab = window.open('', '_blank', 'popup');
   if (!tab) return false;
   tab.opener = null;
@@ -253,7 +253,7 @@ function printCareLabel(card: CardItem, childAlias: string, pharmacy: string) {
   doc.documentElement.dir = 'rtl';
   doc.title = 'برچسب دارو | مانو';
   doc.body.style.cssText = 'padding:1rem;max-width:32rem;font:16px/1.8 sans-serif;color:#111;overflow-wrap:anywhere';
-  for (const [title, value] of [['لقب کودک', childAlias], ['داروخانه', pharmacy], ['دارو', card.medicine], ['غلظت یا قدرت', card.strength], ['دستور مصرف', card.instructions]]) {
+  for (const [title, value] of [['لقب کودک', childAlias], ['داروخانه', pharmacy], ['دارو', card.medicine], ['غلظت یا قدرت', card.strength], ['دستور مصرف', card.instructions], ...(issuerLabel ? [['داروساز صادرکننده (نام ثبت‌شده)', issuerLabel]] : [])]) {
     const heading = doc.createElement('strong');
     heading.textContent = title;
     const row = doc.createElement('p');
@@ -921,6 +921,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             </div> : c.card ? <>
               <p className={familyCards ? 'flex flex-wrap items-center gap-2 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 text-sm font-bold text-[var(--mano-primary)]' : undefined}>{familyCards && <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true"/>}کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
               {familyCards && <p className="text-xs leading-6 text-[var(--mano-muted)]">داروخانه صادرکننده: {c.pharmacy} · غلظت روی بسته را با مقدار نوشته‌شده در کارت تطبیق دهید. تصویر به تنهایی مبنای شناسایی غلظت نیست.</p>}
+              <section className="rounded-xl border border-[var(--mano-border)] p-3 space-y-1" data-testid="care-issuer-signature">
+                <h5 className="text-sm font-extrabold">مسئول صدور کارت</h5>
+                {c.card.issuerLabel?<><p className="font-bold">{c.card.issuerLabel}</p><p className="text-xs">نام ثبت‌شده حساب داروساز هنگام صدور</p></>:<p className="text-sm">نام صادرکننده در نسخه قدیمی کارت ثبت نشده است.</p>}
+                <p className="text-xs">داروخانه: {c.pharmacy}</p>
+                <p className="text-xs leading-6 text-[var(--mano-muted)]">این اطلاعات سابقه صدور از حساب داروساز است؛ امضای دیجیتال گواهی‌شده یا تأیید مستقل بالینی نیست.</p>
+              </section>
               {c.card.items && c.card.items.length>=2 ? <>
                 <h5 className="font-bold">کارت مراقبت چنددارویی · {c.card.items.length.toLocaleString('fa-IR')} دارو</h5>
                 {c.card.items.map((item,index)=><section key={index} className="space-y-2 rounded-xl border p-3" aria-label={'داروی '+(index+1).toLocaleString('fa-IR')}>
@@ -931,7 +937,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   <CareReminderDisplay plan={item.reminder}/>
                   {!familyCards && <dl>{cardFields.map(k=><div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{item[k]}</dd></div>)}</dl>}
                   {!family&&surface==='desk'&&!c.withdrawn&&<button type="button" className={button} onClick={()=>{
-                    if(!printCareLabel(item,c.alias,c.pharmacy))setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
+                    if(!printCareLabel(item,c.alias,c.pharmacy,c.card?.issuerLabel))setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
                   }}>چاپ برچسب همین دارو</button>}
                 </section>)}
               </> : <>
@@ -942,7 +948,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 {!familyCards && <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>}
                 {!family && surface === 'desk' && !c.withdrawn &&
                   <button type="button" className={button} onClick={() => {
-                    if (c.card && !printCareLabel(c.card,c.alias,c.pharmacy)) setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
+                    if (c.card && !printCareLabel(c.card,c.alias,c.pharmacy,c.card.issuerLabel)) setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
                   }}>چاپ برچسب دارو</button>}
               </>}
             </> : !family && surface === 'desk' && !c.withdrawn ?

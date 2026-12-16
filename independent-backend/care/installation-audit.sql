@@ -13,9 +13,11 @@ WITH base_tables(name) AS (
   UNION ALL SELECT name FROM family_tables WHERE to_regclass('mano_care.family_passwords') IS NOT NULL
   UNION ALL SELECT name FROM staff_tables WHERE to_regclass('mano_care.staff_email_bindings') IS NOT NULL
   UNION ALL SELECT 'owner_audit' WHERE to_regclass('mano_care.owner_audit') IS NOT NULL
+  UNION ALL SELECT 'handover_consent_events' WHERE to_regclass('mano_care.handover_consent_events') IS NOT NULL
 ), expected_rls(name) AS (
   VALUES ('children'),('cases'),('cards'),('messages'),('card_recalls'),('recall_receipts'),('case_replacements'),
     ('lab_records'),('followup_records'),('child_profile_revisions'),('child_tracking_records')
+  UNION ALL SELECT 'handover_consent_events' WHERE to_regclass('mano_care.handover_consent_events') IS NOT NULL
 ), required_table_grants(rel,priv) AS (
   VALUES ('eligible_accounts','SELECT'),('pharmacies','SELECT'),('credentials','SELECT'),
     ('invitations','SELECT'),('challenges','SELECT'),('challenges','INSERT'),
@@ -60,9 +62,10 @@ SELECT check_name,passed FROM (
     AND NOT EXISTS(SELECT 1 FROM pg_auth_members WHERE member=runtime_role.oid))
   UNION ALL SELECT '03_exact_tables', (SELECT count(*) FROM actual_tables)=(SELECT count(*) FROM expected_tables)
     AND NOT EXISTS(SELECT name FROM expected_tables EXCEPT SELECT name FROM actual_tables)
-  UNION ALL SELECT '04_rls_tables', (SELECT count(*) FROM actual_tables WHERE relrowsecurity)=11
+  UNION ALL SELECT '04_rls_tables', (SELECT count(*) FROM actual_tables WHERE relrowsecurity)=(SELECT count(*) FROM expected_rls)
     AND NOT EXISTS(SELECT name FROM expected_rls EXCEPT SELECT name FROM actual_tables WHERE relrowsecurity)
     AND (SELECT count(*) FROM actual_tables WHERE name IN ('lab_records','followup_records','child_profile_revisions','child_tracking_records') AND relforcerowsecurity)=4
+    AND NOT EXISTS(SELECT 1 FROM actual_tables WHERE name='handover_consent_events' AND NOT relforcerowsecurity)
   UNION ALL SELECT '05_nonruntime_table_owners',NOT EXISTS(SELECT 1 FROM actual_tables t JOIN runtime_role r ON r.oid=t.relowner)
   UNION ALL SELECT '06_schema_usage',has_schema_privilege('mano_care_app','mano_care','USAGE')
   UNION ALL SELECT '07_no_schema_create',NOT has_schema_privilege('mano_care_app','mano_care','CREATE')
@@ -79,6 +82,13 @@ SELECT check_name,passed FROM (
     AND NOT has_any_column_privilege('mano_care_app','mano_care.followup_records','UPDATE')
     AND NOT has_any_column_privilege('mano_care_app','mano_care.child_profile_revisions','UPDATE')
     AND NOT has_any_column_privilege('mano_care_app','mano_care.child_tracking_records','UPDATE')
+    AND CASE WHEN to_regclass('mano_care.handover_consent_events') IS NULL THEN true ELSE (
+      has_table_privilege('mano_care_app','mano_care.handover_consent_events','SELECT')
+      AND NOT has_any_column_privilege('mano_care_app','mano_care.handover_consent_events','UPDATE')
+      AND NOT has_column_privilege('mano_care_app','mano_care.handover_consent_events','created_at','INSERT')
+      AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['id','case_id','actor_id','source','decision','version']) AS col(name)
+        WHERE NOT has_column_privilege('mano_care_app','mano_care.handover_consent_events',col.name,'INSERT'))
+    ) END
   UNION ALL SELECT '14_required_functions',NOT EXISTS (
     SELECT 1 FROM (VALUES ('actor'),('touch_session'),('logout'),('prune_expired')) f(name)
     WHERE NOT has_function_privilege('mano_care_app',format('mano_care.%I()',f.name),'EXECUTE'))

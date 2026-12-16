@@ -210,9 +210,9 @@ export async function updateCase(client, actor, caseId, action, body) {
     const {medicine,strength,instructions,followUp,review}=prepared.card;
     const values=[caseId,actor.id,medicine,strength,instructions,followUp,JSON.stringify(review)];
     const inserted=await client.query(`INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,attested,review)
-      VALUES($1,$2,$3,$4,$5,$6,true,$7::jsonb) ON CONFLICT(case_id) DO NOTHING`,values);
+      VALUES($1,$2,$3,$4,$5,$6,true,$7::jsonb || jsonb_build_object('issuer',jsonb_build_object('version','issuer-v1','label',$8::text))) ON CONFLICT(case_id) DO NOTHING`,[...values,textField(actor.label,80)]);
     await matchesRetry(client,inserted,`SELECT 1 FROM mano_care.cards WHERE case_id=$1 AND author_id=$2 AND medicine=$3
-      AND strength=$4 AND instructions=$5 AND follow_up=$6 AND review=$7::jsonb`,values);
+      AND strength=$4 AND instructions=$5 AND follow_up=$6 AND (review-'issuer')=$7::jsonb`,values);
     return;
   }
   if (action === 'card') {
@@ -241,9 +241,9 @@ export async function updateCase(client, actor, caseId, action, body) {
     const values = [caseId, actor.id, medicine, strength,
       instructions, textField(body.followUp, 120),JSON.stringify(storedReview)];
     const inserted = await client.query(`INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,attested,review)
-      VALUES ($1,$2,$3,$4,$5,$6,true,$7::jsonb) ON CONFLICT(case_id) DO NOTHING`, values);
+      VALUES ($1,$2,$3,$4,$5,$6,true,$7::jsonb || jsonb_build_object('issuer',jsonb_build_object('version','issuer-v1','label',$8::text))) ON CONFLICT(case_id) DO NOTHING`, [...values,textField(actor.label,80)]);
     await matchesRetry(client, inserted, `SELECT 1 FROM mano_care.cards WHERE case_id=$1 AND author_id=$2 AND medicine=$3
-      AND strength=$4 AND instructions=$5 AND follow_up=$6 AND review=$7::jsonb`, values);
+      AND strength=$4 AND instructions=$5 AND follow_up=$6 AND (review-'issuer')=$7::jsonb`, values);
     return;
   }
   requireValue(action === 'message',404,'NOT_FOUND');
@@ -311,6 +311,8 @@ export async function workspace(client, actor) {
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
     CASE WHEN k.case_id IS NOT NULL AND r.case_id IS NULL AND c.withdrawn_at IS NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
       'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at)
+      || CASE WHEN k.review->'issuer'->>'version'='issuer-v1' AND jsonb_typeof(k.review->'issuer'->'label')='string'
+        THEN jsonb_build_object('issuerLabel',k.review->'issuer'->>'label') ELSE '{}'::jsonb END
       || CASE WHEN k.review->>'version'='review-v1' AND jsonb_typeof(k.review->'patientSnapshot')='object'
         THEN jsonb_build_object('patientSnapshot',jsonb_build_object('ageMonths',k.review->'patientSnapshot'->'ageMonths','weightGrams',k.review->'patientSnapshot'->'weightGrams','weightDate',k.review->'patientSnapshot'->'weightDate','ageDate',k.review->'patientSnapshot'->'ageDate'))
         ELSE '{}'::jsonb END
