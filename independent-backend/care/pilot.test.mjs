@@ -517,8 +517,8 @@ try{
   assert.equal(await followupForm.locator('[name=noteText]').inputValue(), '');
   await followupToggle.click();
 
-  await history.getByTestId('family-care-workspace-summary').waitFor();
-  const quickFollowup = history.locator('[id="consultation-'+activeCaseId+'"]').getByTestId('family-card-quick-followup');
+  await cards.getByTestId('family-care-workspace-summary').waitFor();
+  const quickFollowup = cards.locator('[id="consultation-'+activeCaseId+'"]').getByTestId('family-card-quick-followup');
   await quickFollowup.getByRole('button',{name:'ثبت پیگیری این کارت'}).click();
   assert.equal(await followupForm.locator('[name=childId]').inputValue(),lostId);
   assert.equal(await followupForm.locator('[name=caseId]').inputValue(),activeCaseId);
