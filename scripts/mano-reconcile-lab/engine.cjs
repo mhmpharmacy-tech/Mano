@@ -13,8 +13,6 @@ function compare(c){
   if(!keyFields.every(k=>normal(h[k]))||h.labelChecked!==true)add('identity-unverified',h.id);
   const p=cards.get(h.link);if(!p){add('additional-item',h.id);}else{
    seen.add(p.id);
-   if(p.delivered && !equal(p,p.delivered))add('delivery-difference',p.id);
-   if(!p.delivered)add('delivery-unknown',p.id);
    for(const k of keyFields)if(normal(h[k])&&normal(p[k])&&normal(h[k])!==normal(p[k]))add('different-'+k,h.id);
    if(!keyFields.every(k=>normal(p[k])))add('identity-unverified',p.id);
   }
@@ -22,7 +20,12 @@ function compare(c){
    const ingredient=normal(h.ingredient);if(ingredients.has(ingredient))add('possible-duplicate',h.id);else ingredients.set(ingredient,h.id);
   }
  }
- for(const p of c.card)if(!seen.has(p.id))add('missing-report',p.id);
+ // Delivery discrepancies are independent of whether the family reports taking the item.
+ for(const p of c.card){
+  if(p.delivered && !equal(p,p.delivered))add('delivery-difference',p.id);
+  if(!p.delivered)add('delivery-unknown',p.id);
+  if(!seen.has(p.id))add('missing-report',p.id);
+ }
  return flags;
 }
 if(typeof module!=='undefined')module.exports={compare};
