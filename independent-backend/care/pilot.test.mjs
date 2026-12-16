@@ -462,7 +462,7 @@ try{
   assert.equal(await handover.getByRole('textbox').count(),0);
   const labelRows=await s.evaluate(()=>window.__testLabelRows);
   assert.equal(labelRows[0],'کودک نمونه');
-  assert.deepEqual(labelRows.slice(2),['نمونه medicine','نمونه strength',expectedInstructions]);
+  assert.deepEqual(labelRows.slice(2),['نمونه medicine','نمونه strength',expectedInstructions,'داروساز نمونه']);
   await f.goto(site.origin+'/?autostart=1#/');
   const continueCare = f.getByTestId('home-continue-care');
   await continueCare.waitFor({state:'visible'});
@@ -472,6 +472,17 @@ try{
   await cards.getByText('مقدار هر نوبت: ۲٫۵ میلی‌لیتر (معادل ۶ میلی‌گرم) نمونه instructions',{exact:true}).waitFor();
   const cardDirections=cards.getByTestId('family-care-directions');
   await cardDirections.waitFor();
+  const issuer=cards.getByTestId('care-issuer-signature');
+  await issuer.getByText('داروساز نمونه',{exact:true}).waitFor();
+  const issuedIdentity=await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const ws=await fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':context}}).then(r=>r.json());
+    return ws.cases.find(c=>c.card)?.card;
+  });
+  assert.equal(issuedIdentity.issuerLabel,'داروساز نمونه');
+  for(const key of ['author_id','authorId','verification_ref','verificationRef','review','email'])assert.equal(Object.hasOwn(issuedIdentity,key),false);
+  assert.equal(JSON.stringify(issuedIdentity).includes('TEST-ONLY'),false);
   assert.equal(await cardDirections.evaluate(el=>{
     const match=el.closest('article')?.querySelector('[data-testid="care-package-match"]');
     return Boolean(match && (el.compareDocumentPosition(match) & Node.DOCUMENT_POSITION_FOLLOWING));

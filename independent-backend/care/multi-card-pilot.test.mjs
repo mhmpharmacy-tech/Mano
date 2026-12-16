@@ -85,6 +85,9 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal(rows.length,1);assert.equal(rows[0].review.multiMedicine.items.length,2);
     assert.equal(rows[0].review.multiMedicine.combinedNote,draft.combinedNote);
     const familyView=(await request(site,f,'workspace')).data.cases.find(c=>c.id===caseId);
+    assert.deepEqual(rows[0].review.issuer,{version:'issuer-v1',label:'Synthetic multi-card pharmacist'});
+    assert.equal(familyView.card.issuerLabel,'Synthetic multi-card pharmacist');
+    assert.equal(JSON.stringify(familyView.card).includes('TEST-ONLY'),false);
     assert.ok(familyView.card.instructions.includes('Synthetic direction A'));
     assert.ok(familyView.card.instructions.includes('Synthetic direction B'));
     assert.ok(familyView.card.instructions.includes('Synthetic follow-up B'));
