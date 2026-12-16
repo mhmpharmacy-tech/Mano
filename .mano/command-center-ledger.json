@@ -135,6 +135,14 @@
       "status": "merged_main_verified",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/579",
       "note": "Eight files; five PR workflows successful, Android running when merged. Web validation successful. Links to five existing guide destinations, no new clinical content. Main SHA verified; final push CI and deployment pending."
+    },
+    {
+      "id": "merge-pr573-f0201f9c",
+      "type": "merge",
+      "observed_main": "f0201f9cd3a3fdca1b639bde57ff02b93633bae9",
+      "status": "merged_main_verified",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/573",
+      "note": "Prior main 08c68f61167e7c73d677756d2fd4dc74778ee1c1; exact PR head d41d5a74d594f171dff9494ff12b205db17fd5f8; 6 PR workflows passed including disposable Passkey and PostgreSQL staging, Android running. Main readback matched merge SHA. Production database migration not performed; consent feature activation, final main CI and public deployment pending."
     }
   ]
 }
