@@ -1,3 +1,4 @@
+import {composeCareInstructions} from '../../src/domain/careHandover.ts';
 import {checkLiquidConsistency} from './liquid-consistency.mjs';
 
 const checks=['patientReviewed','productReviewed','regimenReviewed','riskReviewed'];
@@ -13,4 +14,19 @@ export function validateCardReview(input) {
   return {status:'recordable',review:{version:'review-v1',mode:input.mode,source:input.source.trim(),
     ...Object.fromEntries(checks.map(k=>[k,true])),liquid:input.mode==='liquid'?Object.fromEntries(
       ['weightKg','labelMg','labelMl','enteredMg','enteredMl'].map(k=>[k,input.liquid[k]])):null}};
+}
+
+// The same formatter used by the pharmacist's browser must produce the exact
+// issued liquid instruction. Do not infer a dose or silently repair a mismatch.
+export function reviewedInstructionsMatch(review,instructions){
+  if(typeof instructions!=='string'||!instructions.trim())return false;
+  if(review?.mode==='other')return true;
+  if(review?.mode!=='liquid'||!review.liquid)return false;
+  const {enteredMg,enteredMl}=review.liquid;
+  const index=instructions.indexOf('\n');
+  if(index<0)return false;
+  const directions=instructions.slice(index+1);
+  // Avoid a second conflicting canonical amount heading in free text.
+  if(directions.split(/\r?\n/).some(line=>line.trimStart().startsWith('مقدار هر نوبت:')))return false;
+  return composeCareInstructions('liquid',directions,enteredMg,enteredMl)===instructions;
 }

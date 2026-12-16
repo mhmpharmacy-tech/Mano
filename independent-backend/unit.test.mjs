@@ -317,3 +317,18 @@ test('structured care instructions preserve explicit choices and never infer a d
   assert.match(liquid,/مقدار هر نوبت: ۲٫۵ میلی‌لیتر/);
   const copy={...base};clearStructuredCareFields(copy);assert.deepEqual(copy,{instructions:base.instructions});
 });
+
+
+test('single and multi-card liquid handover uses the exact reviewed amount',async()=>{
+  const {reviewedInstructionsMatch}=await import('./care/card-review.mjs');
+  const {composeCareInstructions}=await import('../src/domain/careHandover.ts');
+  const review={mode:'liquid',liquid:{enteredMg:'۶',enteredMl:'۲٫۵'}};
+  const correct=composeCareInstructions('liquid','Synthetic directions','۶','۲٫۵');
+  assert.equal(reviewedInstructionsMatch(review,correct),true);
+  assert.equal(reviewedInstructionsMatch(review,'Synthetic directions'),false);
+  assert.equal(reviewedInstructionsMatch(review,correct.replace('۲٫۵','۲۵')),false);
+  assert.equal(reviewedInstructionsMatch(review,correct.replace('۶ میلی‌گرم','۶۰ میلی‌گرم')),false);
+  assert.equal(reviewedInstructionsMatch(review,correct.split('\n')[0]),false);
+  assert.equal(reviewedInstructionsMatch(review,correct+'\nمقدار هر نوبت: ۲۵ میلی‌لیتر'),false);
+  assert.equal(reviewedInstructionsMatch({mode:'other'},'Synthetic directions'),true);
+});

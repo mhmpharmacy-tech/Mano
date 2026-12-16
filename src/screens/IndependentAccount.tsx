@@ -306,6 +306,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       if (error.code === 'EMAIL_UNAVAILABLE' || error.code === 'FAMILY_AUTH_DISABLED') throw Error('ارسال کد ایمیلی اکنون در دسترس نیست. کمی بعد دوباره تلاش کنید یا با داروخانه تماس بگیرید.');
       if (response.status === 429) throw Error('پس از یک دقیقه دوباره تلاش کنید.');
       if (error.code === 'LIQUID_MISMATCH') throw Error('صدور کارت متوقف شد: مقادیر mg و mL با غلظت واردشده سازگار نیستند.');
+      if (error.code === 'INSTRUCTION_MISMATCH') throw Error('صدور کارت متوقف شد: مقدار هر نوبت در متن با مقدار بازبینی‌شده هماهنگ نیست.');
       if (error.code === 'REVIEW_INCOMPLETE') throw Error('بازبینی داروساز یا ثبت مرجع کامل نیست.');
       throw Error('درخواست تأیید نشد. وضعیت پرونده و اتصال را بررسی کنید.');
     }
