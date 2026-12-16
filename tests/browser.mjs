@@ -1153,7 +1153,8 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
   await page.getByRole("button", { name: "دریافت پاسخ مستند", exact: true }).click();
   await page.getByText(localAiError).first().waitFor();
   await openRoute(page, "syrup-scanner", "syrup-scanner-screen");
-  await page.getByTestId("scanner-manual-fallback-toggle").click();
+  assert.equal(await page.getByTestId("scanner-manual-fallback-toggle").getAttribute("aria-expanded"), "false");
+  assert.ok(await page.getByTestId("scanner-manual-btn").isVisible(), "Manual entry must be directly reachable without expanding presets");
   await page.getByTestId("scanner-manual-btn").click();
   const scannerMg = page.locator("#scanner-mg-input");
   const scannerMl = page.locator("#scanner-perml-input");
