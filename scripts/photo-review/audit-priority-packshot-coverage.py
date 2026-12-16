@@ -20,7 +20,13 @@ def verified_bytes(path, entry):
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     require(digest == entry["sha256"], f"hash mismatch: {path}")
     with Image.open(path) as im:
-        require(im.size == (entry["width"], entry["height"]), f"dimension mismatch: {path}")
+        # Historical source manifests may omit both dimensions. Verify actual
+        # decoded dimensions, but never imply a missing recorded size was matched.
+        has_width, has_height = "width" in entry, "height" in entry
+        require(has_width == has_height, f"incomplete dimension metadata: {path}")
+        require(im.width > 0 and im.height > 0 and im.width * im.height <= 40_000_000, f"invalid image dimensions: {path}")
+        if has_width:
+            require(im.size == (entry["width"], entry["height"]), f"dimension mismatch: {path}")
         im.verify()
     return digest
 
@@ -48,7 +54,7 @@ def report(root=ROOT):
             digest = verified_bytes(path,r)
             require(digest not in seen, f"duplicate stored reference: {path}")
             seen[digest] = key
-            rows[key]["preservedReferences"].append({"path":str(path.relative_to(root)), "sha256":digest, "mode":m["mode"]})
+            rows[key]["preservedReferences"].append({"path":str(path.relative_to(root)), "sha256":digest, "mode":m.get("mode","legacy_manifest_mode_not_recorded"), "recordedDimensionsPresent":"width" in r and "height" in r})
     handoff = read(review/"nan-reconstruction-local-handoff-20261206.json")["recoveredLocalArchiveV2"]
     require(all(handoff.get(f) is False for f in FLAGS), "external drafts cannot assert approval")
     draft_path = review/"reconstructed-packshots/20261206-nan"
