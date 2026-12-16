@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { findPublicAtlasProduct, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
+import { findPublicAtlasProduct, findActiveAtlasProduct, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 
@@ -35,8 +35,11 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const category = fixedCategory || filter || undefined;
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
+  const [catalogPage,setCatalogPage] = useState(0);
   const searchId = useId();
-  const catalogMatches = atlasMode && query.trim() ? searchPublicAtlasProducts(query,category) : [];
+  const catalogMatches = atlasMode ? searchPublicAtlasProducts(query,category) : [];
+  const catalogPageCount=Math.max(1,Math.ceil(catalogMatches.length/20));
+  const activeCatalogPage=Math.min(catalogPage,catalogPageCount-1);
   const rows = photos.entries.filter(p => (!category || p.category === category) &&
     (matchesPackageSearch(atlasSearchText(p), query) || (p.productKey === 'family:nan-expertpro-lf' && matchesPackageSearch('نان AL110 ال ۱۱۰ نان ال اف NAN LF', query))));
   const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && matchesPackageSearch(atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])]), query));
@@ -50,26 +53,31 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   return <section className="mano-sheet-section space-y-3" dir="rtl" aria-label="تصاویر محصولات" data-testid="published-product-photos">
     <h2 className="font-display-fa text-base font-bold">تصاویر بسته‌بندی محصولات</h2>
     <p className="text-xs leading-6 text-[var(--mano-muted)]">تصویر برای شناخت ظاهر بسته است؛ پیش از مصرف، نام، غلظت و دستور داروساز را روی بسته خود بررسی کنید.</p>
-    <label htmlFor={searchId} className="block text-sm">جست‌وجوی تصویر محصول</label>
-    <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); }} placeholder="نام فارسی، انگلیسی، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
+    <label htmlFor={searchId} className="block text-sm">{atlasMode?'جست‌وجوی محصول':'جست‌وجوی تصویر محصول'}</label>
+    <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); setCatalogPage(0); }} placeholder="نام فارسی، انگلیسی، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
     {atlasMode && !fixedCategory && <div className="flex flex-wrap items-end gap-2">
-      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => { setFilter(e.target.value); setPage(0); }} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
+      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => { setFilter(e.target.value); setPage(0); setCatalogPage(0); }} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
         <option value="">همه محصولات</option>{Object.entries(ATLAS_CATEGORIES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
-      <button type="button" onClick={() => { setFilter(''); setQuery(''); setPage(0); }} className="mano-btn-outline min-h-[44px]">پاک‌کردن فیلتر</button>
+      <button type="button" onClick={() => { setFilter(''); setQuery(''); setPage(0); setCatalogPage(0); }} className="mano-btn-outline min-h-[44px]">پاک‌کردن فیلتر</button>
     </div>}
-    {catalogMatches.length>0&&<section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
+    {atlasMode&&<section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
       <h3 className="font-bold text-sm">محصولات مطابق جست‌وجو ({catalogMatches.length.toLocaleString('fa-IR')})</h3>
       <p className="text-xs leading-6">نتایج متنی و تصویری از کاتالوگ مرور محصولات؛ موجودی، برچسب و کاربرد بالینی تأیید نشده‌اند.</p>
-      <ul className="space-y-2">{catalogMatches.slice(0,30).map(product=>{
+      <ul className="space-y-2">{catalogMatches.slice(activeCatalogPage*20,(activeCatalogPage+1)*20).map(product=>{
         const entry=findPublicAtlasProduct(product.key);
         return <li key={product.key} className="rounded-lg border border-[var(--mano-border)] p-2 text-sm">
           <p className="font-bold">{product.name}</p>
           {product.reportedIdentity?.strength&&<p className="text-xs" dir="auto">{product.reportedIdentity.strength}</p>}
-          {entry?<><p className="text-xs">{entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':'مرجع تصویری عمومی'}</p><AtlasDetailLink productKey={product.key}/></>:<><p className="text-xs">مرجع تصویری عمومی ثبت نشده است.</p><a className="inline-flex min-h-[44px] items-center text-sm underline" href={'#/ask-pharmacist?topic='+encodeURIComponent('atlas:'+product.key)}>پرسش از داروساز درباره این محصول</a></>}
+          {entry?<><p className="text-xs">{entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':'مرجع تصویری عمومی'}</p><AtlasDetailLink productKey={product.key}/></>:<><p className="text-xs">مرجع تصویری عمومی ثبت نشده است.</p><AtlasDetailLink productKey={product.key}/></>}
         </li>;
       })}</ul>
-      {catalogMatches.length>30&&<p className="text-xs">۳۰ نتیجه نخست؛ برای محدودکردن نتایج عبارت دقیق‌تری وارد کنید.</p>}
+      {catalogMatches.length===0&&<p role="status" className="text-sm">محصول فعالی با این جست‌وجو پیدا نشد.</p>}
+      {catalogPageCount>1&&<nav aria-label="صفحات کاتالوگ محصولات" className="flex flex-wrap items-center gap-3 text-sm">
+        <button type="button" disabled={activeCatalogPage===0} onClick={()=>setCatalogPage(activeCatalogPage-1)} className="mano-btn-outline min-h-[44px] disabled:opacity-40">قبلی</button>
+        <span>صفحه {(activeCatalogPage+1).toLocaleString('fa-IR')} از {catalogPageCount.toLocaleString('fa-IR')}</span>
+        <button type="button" disabled={activeCatalogPage+1>=catalogPageCount} onClick={()=>setCatalogPage(activeCatalogPage+1)} className="mano-btn-outline min-h-[44px] disabled:opacity-40">بعدی</button>
+      </nav>}
     </section>}
     <p role="status" className="text-xs">{(rows.length + familyRows.length + generalRows.length).toLocaleString('fa-IR')} رکورد تصویری</p>
     {rows.length === 0 && familyRows.length === 0 && generalRows.length === 0 && !showAlfaminoRecall && !showTriamcinoloneRelatedForm && !showOseltamivirRelatedStrength && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
@@ -157,6 +165,6 @@ function PackageIdentity({ photo }: { photo: GalleryPhoto }) {
 }
 
 function AtlasDetailLink({productKey}:{productKey:string}){
-  if(!findPublicAtlasProduct(productKey))return null;
+  if(!findActiveAtlasProduct(productKey))return null;
   return <a className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--mano-primary)] underline" href={'#/product-atlas/'+encodeURIComponent(productKey)}>مشخصات و پرسش از داروساز</a>;
 }
