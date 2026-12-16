@@ -1,3 +1,4 @@
+import { MedicationUseEducation } from '../components/MedicationUseEducation.tsx';
 import { PrivateCareScreen, privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useState } from 'react';
 import { CheckCircle2, Copy, History, Plus, Printer, QrCode, Trash2 } from 'lucide-react';
@@ -191,6 +192,8 @@ const LegacyCareCardsScreen: React.FC = () => {
       <div className="mano-sheet-section mano-sheet-band-info">
         <PharmacyClinicSummaryCard embedded />
       </div>
+
+      <div className="mano-sheet-section no-print"><MedicationUseEducation newTab /></div>
 
       {/* Connected 2-column hairline layout on tablets & desktop */}
       <div className="mano-split-grid">
