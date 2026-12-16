@@ -695,7 +695,7 @@
       "sourcePath": "/assets/images/family-representatives/b69e44266227da0dbc6971494ae8b74b8f867c094c458375ee91d5bf99453d6d.webp",
       "sourceSha256": "b69e44266227da0dbc6971494ae8b74b8f867c094c458375ee91d5bf99453d6d",
       "displayPath": "/assets/images/normalized-display/b69e44266227da0dbc6971494ae8b74b8f867c094c458375ee91d5bf99453d6d.webp",
-      "displaySha256": "c0381a035fc91870f59e084227a80b8b55708dc3d16ab4af064174ebf56a0da3",
+      "displaySha256": "db2cd288fba5f987570fbbe53ac2f80157e706d28e320862bf055f01c1547a68",
       "productKeys": [
         "family:bsk-kid3-fort-15"
       ],
@@ -705,9 +705,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "c0381a035fc91870f59e084227a80b8b55708dc3d16ab4af064174ebf56a0da3",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/family-representatives/bbc17d5e36e274ee829e5fea6ec7f5c852b6c8c753ebf368708803b36e6694d8.webp",
@@ -747,7 +752,7 @@
       "sourcePath": "/assets/images/family-representatives/c3a888f48865ee03fb985bba245d991265d8cbe7bf2286327fd18ebc9cb8b0c5.webp",
       "sourceSha256": "c3a888f48865ee03fb985bba245d991265d8cbe7bf2286327fd18ebc9cb8b0c5",
       "displayPath": "/assets/images/normalized-display/c3a888f48865ee03fb985bba245d991265d8cbe7bf2286327fd18ebc9cb8b0c5.webp",
-      "displaySha256": "679b6d4460dfc7bbd17d8743e8848325c4f41a29d81e9c39886a0fae339d33ed",
+      "displaySha256": "547b620b7b22bf490092edaf60eb4890ab0b5f046680fa259b720d11f0409333",
       "productKeys": [
         "family:catosin-plus-sina-mdi-25-125"
       ],
@@ -757,9 +762,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "679b6d4460dfc7bbd17d8743e8848325c4f41a29d81e9c39886a0fae339d33ed",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/family-representatives/c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f.jpg",
@@ -783,7 +793,7 @@
       "sourcePath": "/assets/images/family-representatives/c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b.webp",
       "sourceSha256": "c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b",
       "displayPath": "/assets/images/normalized-display/c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b.webp",
-      "displaySha256": "039e9c0fdd49883e1f09092736437e24a5da3f69a5fb50ee7288cf84b228b130",
+      "displaySha256": "d343fd7c524fbda3cf13677ccdbb7e9fa8b494b9a138fa41520df8b1a19f8f75",
       "productKeys": [
         "family:phenolglycerin-hannan-10"
       ],
@@ -793,9 +803,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "039e9c0fdd49883e1f09092736437e24a5da3f69a5fb50ee7288cf84b228b130",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/family-representatives/c881c67632101bb03ae592fdaa7e06827479d2c90e80cfd5304538911e484660.webp",
@@ -967,7 +982,7 @@
       "sourcePath": "/assets/images/products/fefol-kids-immunity-120.webp",
       "sourceSha256": "a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c",
       "displayPath": "/assets/images/normalized-display/a6b41bdb9f5e2c53913c4c670573616ab617e114ddc30bb929f738c016f8218c.webp",
-      "displaySha256": "905b67003e15669382632f909d59b4ea5715159bf8d48cb99885553acc01e427",
+      "displaySha256": "5279b4a4dc28a83e0aff8e85675149f1c814261840eb918936406f090dc87fa6",
       "productKeys": [
         "variant:var_multi_fefol_kids_immunity",
         "family:fefol-kids-immunity-120"
@@ -978,9 +993,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "905b67003e15669382632f909d59b4ea5715159bf8d48cb99885553acc01e427",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/products/irofix-syrup-150.webp",
@@ -1345,7 +1365,7 @@
       "sourcePath": "/assets/images/published-products/0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a.webp",
       "sourceSha256": "0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a",
       "displayPath": "/assets/images/normalized-display/0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a.webp",
-      "displaySha256": "ef581c2e13b0b184126dd7dc2bec388738a20d762eafc8c774465937eee22a46",
+      "displaySha256": "65dc99e3a3ecb247b98f93ecf1ca7400b652bea5f40293d81ef6bb683d89d16f",
       "productKeys": [
         "family:bsk-klevikids-30"
       ],
@@ -1355,15 +1375,20 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "ef581c2e13b0b184126dd7dc2bec388738a20d762eafc8c774465937eee22a46",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0be10882de4de832c24bd3280914cc804c9b9052cd853a4a8359d6a03522dd0f.webp",
       "sourceSha256": "0be10882de4de832c24bd3280914cc804c9b9052cd853a4a8359d6a03522dd0f",
       "displayPath": "/assets/images/normalized-display/0be10882de4de832c24bd3280914cc804c9b9052cd853a4a8359d6a03522dd0f.webp",
-      "displaySha256": "5b417dc2eec4112e6fe0496d0e48dfb85552d272a239f5eacccb16e45d146a9f",
+      "displaySha256": "dc21c2364fce9c0cdd782afcbc5cc09e890089daef465f40ca0352e661bd7481",
       "productKeys": [
         "family:behestan-prospan-cherry-100"
       ],
@@ -1373,9 +1398,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "5b417dc2eec4112e6fe0496d0e48dfb85552d272a239f5eacccb16e45d146a9f",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2.webp",
@@ -1915,7 +1945,7 @@
       "sourcePath": "/assets/images/published-products/256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495.webp",
       "sourceSha256": "256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495",
       "displayPath": "/assets/images/normalized-display/256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495.webp",
-      "displaySha256": "a3f6e193360e3bc0f01d78682146b084fe03f46bc604bc5ded075632f2d1d022",
+      "displaySha256": "9bc6f12827c05ccd7123edeb477780565a9074ac86127ac802e106e342fa626b",
       "productKeys": [
         "family:liposofer-multi"
       ],
@@ -1925,9 +1955,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "a3f6e193360e3bc0f01d78682146b084fe03f46bc604bc5ded075632f2d1d022",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/2595ac8cb16c7ad743b08c11312f5b4a431601943fb2fe55b5b54067a4992fe9.png",
@@ -2434,7 +2469,7 @@
       "sourcePath": "/assets/images/published-products/393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7.webp",
       "sourceSha256": "393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7",
       "displayPath": "/assets/images/normalized-display/393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7.webp",
-      "displaySha256": "9b12f1af4063e4d2b0899805e8da4acb880f8bb757a36c0f7a45448b37efdd1b",
+      "displaySha256": "62b06c9af80c9cb3c0ac09562cfb8ddaa2dfcc39d952ebd97c17a97d24ba3025",
       "productKeys": [
         "family:bsk-dear-bear-multi-60"
       ],
@@ -2444,9 +2479,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "9b12f1af4063e4d2b0899805e8da4acb880f8bb757a36c0f7a45448b37efdd1b",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/398bda85f7c1e65a90e56dfa9aeba645f53d6df435ea1ce8b508daa25303cf26.png",
@@ -2612,7 +2652,7 @@
       "sourcePath": "/assets/images/published-products/40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0.webp",
       "sourceSha256": "40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0",
       "displayPath": "/assets/images/normalized-display/40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0.webp",
-      "displaySha256": "3f35aa4b93689a9e5f5f247d86a5d685d42f7d889c5977db13ac63795ba50494",
+      "displaySha256": "2e02949a135f12141213c28c5ba4e273e67a715287f157691a28736cd0d315c8",
       "productKeys": [
         "base:razak-zinc-sulfate-5"
       ],
@@ -2622,9 +2662,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "3f35aa4b93689a9e5f5f247d86a5d685d42f7d889c5977db13ac63795ba50494",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db.webp",
@@ -3570,7 +3615,7 @@
       "sourcePath": "/assets/images/published-products/72231eed3abe12068ad76330315ea5ee0f4dcbf37df7be3188a665a0e3e4a1f4.webp",
       "sourceSha256": "72231eed3abe12068ad76330315ea5ee0f4dcbf37df7be3188a665a0e3e4a1f4",
       "displayPath": "/assets/images/normalized-display/72231eed3abe12068ad76330315ea5ee0f4dcbf37df7be3188a665a0e3e4a1f4.webp",
-      "displaySha256": "6662ede256df35e6d3f97e4700d80dfc1813206027df639f3f9bd5de812c1f2f",
+      "displaySha256": "b5a5a80e4a59d233b186369c5e77bde803dec4dbb775cdc0625fb9b16a0d11b1",
       "productKeys": [
         "base:vivakids-multivitamin-liquid"
       ],
@@ -3580,9 +3625,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "6662ede256df35e6d3f97e4700d80dfc1813206027df639f3f9bd5de812c1f2f",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/72fdeaf88ea3cdf58cdb0eac4cd31764a7744bbe99263fd738c7d37fd130d7b2.webp",
@@ -4264,7 +4314,7 @@
       "sourcePath": "/assets/images/published-products/95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660.webp",
       "sourceSha256": "95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660",
       "displayPath": "/assets/images/normalized-display/95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660.webp",
-      "displaySha256": "c955fbe9533e3aab6cfca0805015c6df468403986635565d7bab547d2c933e1b",
+      "displaySha256": "424b034b8238eb6761543e92db475ef4ffd838453663076c42b14aae40c613db",
       "productKeys": [
         "base:osteo-quinone-syrup"
       ],
@@ -4274,9 +4324,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "c955fbe9533e3aab6cfca0805015c6df468403986635565d7bab547d2c933e1b",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/96557534badc9f7f00aa308a29b9c5f2b2ca20d43c847847c0a9c2ca56b10ddd.png",
@@ -4314,7 +4369,7 @@
       "sourcePath": "/assets/images/published-products/986a46de242ef3db0ddc5fd35c3767da8db0c5a289ca50d7b2cbd941c9f33fbc.webp",
       "sourceSha256": "986a46de242ef3db0ddc5fd35c3767da8db0c5a289ca50d7b2cbd941c9f33fbc",
       "displayPath": "/assets/images/normalized-display/986a46de242ef3db0ddc5fd35c3767da8db0c5a289ca50d7b2cbd941c9f33fbc.webp",
-      "displaySha256": "c781d61862bdf341594a085cccb7a45bb558ab832308a78d8298a5d100b987d3",
+      "displaySha256": "c38492635d66bd9a1f0808b5be3d5b9903180fd00b09e98bef43697078315fe2",
       "productKeys": [
         "family:bsk-kid3-15"
       ],
@@ -4324,9 +4379,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "c781d61862bdf341594a085cccb7a45bb558ab832308a78d8298a5d100b987d3",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/99b42ad271b450da54ef75dabb38da0ab0d338e127dadf572cbff4e022b2caa6.webp",
@@ -4556,7 +4616,7 @@
       "sourcePath": "/assets/images/published-products/a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa.webp",
       "sourceSha256": "a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa",
       "displayPath": "/assets/images/normalized-display/a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa.webp",
-      "displaySha256": "a4aab37e5f052dd547f134955ee75fb47b852cef921f051a8913cdc446c8f2d7",
+      "displaySha256": "b96e520ca77233216f654452521bd7fdf7207cc697290003b33efef0b4780d3a",
       "productKeys": [
         "family:plamid-gut-kharazmi-15"
       ],
@@ -4566,9 +4626,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "a4aab37e5f052dd547f134955ee75fb47b852cef921f051a8913cdc446c8f2d7",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
@@ -4836,7 +4901,7 @@
       "sourcePath": "/assets/images/published-products/b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16.webp",
       "sourceSha256": "b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16",
       "displayPath": "/assets/images/normalized-display/b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16.webp",
-      "displaySha256": "e1319171e9cf4b84cbb04754395453581ca233f04753ba8eb3bf661972e7ff8d",
+      "displaySha256": "52059ee397dfb3a5dd969f41d066dd44190f62235f409cea096e70cbd42c5b62",
       "productKeys": [
         "family:mupirocin-najo-oint-15"
       ],
@@ -4846,9 +4911,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "e1319171e9cf4b84cbb04754395453581ca233f04753ba8eb3bf661972e7ff8d",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/b4f3ba7f62224f46209667008c9d725298861b21d6909349114852ec9bc30d7b.webp",
@@ -4870,7 +4940,7 @@
       "sourcePath": "/assets/images/published-products/b787c3b1a3cb8165ce24f6c9b53c8afc562b27d43f6bee7b260c242490fc0cd0.webp",
       "sourceSha256": "b787c3b1a3cb8165ce24f6c9b53c8afc562b27d43f6bee7b260c242490fc0cd0",
       "displayPath": "/assets/images/normalized-display/b787c3b1a3cb8165ce24f6c9b53c8afc562b27d43f6bee7b260c242490fc0cd0.webp",
-      "displaySha256": "10820228a6a87765744118d3b2353719531b74b2a923f362e25b9a8a3aebcdbc",
+      "displaySha256": "50a93a09f10343d1c47d85d1d6a2675439b144bceacb0ab742c6025bf4b4a84a",
       "productKeys": [
         "family:magnum-immumax-200"
       ],
@@ -4880,9 +4950,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "10820228a6a87765744118d3b2353719531b74b2a923f362e25b9a8a3aebcdbc",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/b8aa27fd6b764beb2e9ac9fcd5b56bd79cfa4a0fed7a32c6cd846327a9682232.webp",
@@ -5148,7 +5223,7 @@
       "sourcePath": "/assets/images/published-products/c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e.jpg",
       "sourceSha256": "c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e",
       "displayPath": "/assets/images/normalized-display/c726f3991c17145f76f98b5d6bfcb80b9ea9d57f235215c7606a4d65f0dedd5e.webp",
-      "displaySha256": "e04bc9339f188a3e20e23eddbc12aa5acfbada95f6b99d466d0913f5a56bc756",
+      "displaySha256": "48eadf9c803aacaec18768c7a1221f2e53e00bfee9fec299f04182c76243bd1f",
       "productKeys": [
         "family:olantin-sina-5"
       ],
@@ -5158,9 +5233,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "e04bc9339f188a3e20e23eddbc12aa5acfbada95f6b99d466d0913f5a56bc756",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/c888901563174c3bfbe206d96839b72cd5b2d768e231c65e6a9edeb3dff53611.webp",
@@ -5326,7 +5406,7 @@
       "sourcePath": "/assets/images/published-products/d2c72c67d831c1be2760324764815099199c186c147dbba7048c92c5f659a0b7.webp",
       "sourceSha256": "d2c72c67d831c1be2760324764815099199c186c147dbba7048c92c5f659a0b7",
       "displayPath": "/assets/images/normalized-display/d2c72c67d831c1be2760324764815099199c186c147dbba7048c92c5f659a0b7.webp",
-      "displaySha256": "b21d9f20faa288c8f3f73ac54fe7716e3303667c6b90e339f8c1fbbefa784daf",
+      "displaySha256": "a1ae5b0602510308ebbcca3d708519aa297c14faad61b677aae6e76f51b1745b",
       "productKeys": [
         "family:lovesea-kids-hairbody-pink-300"
       ],
@@ -5336,9 +5416,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "b21d9f20faa288c8f3f73ac54fe7716e3303667c6b90e339f8c1fbbefa784daf",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/d444e5aaf1e837aec82197e75b56b3f7af63b6b5d4015f96d2ae89fc72dc903d.webp",
@@ -5703,7 +5788,7 @@
       "sourcePath": "/assets/images/published-products/e57f617015f81733049dd6ae01b4d00633114bd26685f33a642b108fda70cd73.webp",
       "sourceSha256": "e57f617015f81733049dd6ae01b4d00633114bd26685f33a642b108fda70cd73",
       "displayPath": "/assets/images/normalized-display/e57f617015f81733049dd6ae01b4d00633114bd26685f33a642b108fda70cd73.webp",
-      "displaySha256": "585c4a128f2292fe1f135232d10788d463b525a18f59c219eaba4272a90a08db",
+      "displaySha256": "30174b37844913e3604c939c866bd005bd6e4972e727aa24181ef843a8a38a71",
       "productKeys": [
         "family:apovital-multivitamin-tropfen-30"
       ],
@@ -5713,9 +5798,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "585c4a128f2292fe1f135232d10788d463b525a18f59c219eaba4272a90a08db",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/e6119f38d6e9288198ba1a6e3f04b715eb3ef93d617eb1bd8140d81f8f17165a.webp",
@@ -5995,7 +6085,7 @@
       "sourcePath": "/assets/images/published-products/f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610.webp",
       "sourceSha256": "f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610",
       "displayPath": "/assets/images/normalized-display/f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610.webp",
-      "displaySha256": "c54f363de71318748073ca9d8fef4f7263b812aa84d3b20bd01373e81f957dcc",
+      "displaySha256": "6eca52d1f1d63ad7dce57f99c399e50720bcadea34260aa451f47b6c6945fb65",
       "productKeys": [
         "family:bebelac-premature-400"
       ],
@@ -6005,9 +6095,14 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "artifactId": 16995073524,
+        "previousDisplaySha256": "c54f363de71318748073ca9d8fef4f7263b812aa84d3b20bd01373e81f957dcc",
+        "scope": "visual presentation only; identity and label not independently verified"
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/f9910e3b42cd05114cb0545eb3b0ab0f250117c40ae3916b1c372045afea8055.webp",
