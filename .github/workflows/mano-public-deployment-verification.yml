@@ -1,0 +1,52 @@
+name: MANO public deployment verification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-public-deployment-verification.yml'
+permissions:
+  contents: read
+jobs:
+  public-readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check public HTTPS endpoints without patient data or credentials
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { createHash } from 'node:crypto';
+          const origin = 'https://manokid.com';
+          let failures = 0;
+          async function check(name, pathname, verify, required = true) {
+            try {
+              const r = await fetch(origin + pathname, {redirect:'error',signal:AbortSignal.timeout(12000),headers:{'cache-control':'no-cache'}});
+              const ok = r.status === 200 && await verify(r);
+              console.log((ok?'PASS':required?'FAIL':'WARN')+' '+name+' HTTP '+r.status);
+              if(!ok && required) failures++;
+            } catch {
+              console.log((required?'FAIL':'WARN')+' '+name+' request or verification failed');
+              if(required) failures++;
+            }
+          }
+          await check('health','/api/health',async r=>{
+            const t=await r.text();
+            if(/AIza[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z]{20,}|postgres(?:ql)?:\/\/[^/\s]+:[^@\s]+@|GEMINI_API_KEY|MANO_GATEWAY_ACCESS_TOKEN/i.test(t))return false;
+            const j=JSON.parse(t);return j.ok===true && j.offlineEnginesIndependent===true;
+          });
+          await check('readiness','/api/ready',async r=>(await r.json()).ready===true);
+          await check('family home','/',async r=>(await r.text()).includes('id="root"') && r.headers.get('x-content-type-options')?.toLowerCase()==='nosniff' && r.headers.get('x-frame-options')?.toUpperCase()==='DENY' && !!r.headers.get('content-security-policy'));
+          await check('pharmacist portal','/pharmacist/',async r=>{
+            const csp=(r.headers.get('content-security-policy')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('script-src '))||'';
+            return (await r.text()).includes('/pharmacist/portal.js') && csp.includes("'self'") && !csp.includes("'unsafe-inline'") && !csp.includes("'unsafe-eval'");
+          });
+          await check('pharmacist JavaScript','/pharmacist/portal.js',async r=>/javascript/i.test(r.headers.get('content-type')||''));
+          await check('atlas reference bytes','/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp',async r=>r.headers.get('content-type')?.startsWith('image/') && createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex')==='0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8');
+          await check('care readiness (not production authorization)','/api/care/ready',async r=>{
+            const j=await r.json();console.log('Care contract recognized: '+(j.contract==='mano-care-v1')+'; encrypted DB transport: '+(j.databaseTls===true));
+            return j.ready===true && j.contract==='mano-care-v1' && j.databaseTls===true;
+          },false);
+          await check('Android assetlinks JSON (signer not independently verified)','/.well-known/assetlinks.json',async r=>/^application\/json(?:\s*;|$)/i.test(r.headers.get('content-type')||'') && Array.isArray(await r.json()),false);
+          console.log('No exact deployed commit, authenticated workflow, or release signer verification is implied.');
+          process.exitCode=failures?1:0;
+          JS
