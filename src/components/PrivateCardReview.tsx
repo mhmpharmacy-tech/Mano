@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {tehranDate} from '../domain/carePatientSnapshot.ts';
 
 const checks=[
   ['patientReviewed','سن فعلی، وزن مرتبط و وضعیت کودک را بررسی کردم.'],
@@ -13,6 +14,8 @@ const liquid=[
 
 export function PrivateCardReview() {
   const [mode,setMode]=useState('');
+  const [snapshot,setSnapshot]=useState(false);
+  const today=tehranDate(new Date());
   return <fieldset className="space-y-3 rounded-xl border p-3">
     <legend className="font-bold">بازبینی پیش از صدور</legend>
     <p className="text-sm">ثبت بازبینی داروساز؛ مانو صحت بالینی دوز یا اعتبار منبع را تأیید نمی‌کند.</p>
@@ -27,6 +30,17 @@ export function PrivateCardReview() {
         <input required name={'review_'+name} type="text" inputMode="decimal" maxLength={10} dir="ltr" className="block w-full rounded-lg border bg-transparent p-2"/>
       </label>)}
     </div>}
+    <fieldset className="space-y-2 rounded-xl border p-3" data-testid="patient-snapshot-fields">
+      <legend className="font-bold">مشخصات کودک هنگام بازبینی (اختیاری)</legend>
+      <label className="block text-sm"><input type="checkbox" name="care_snapshotEnabled" checked={snapshot} onChange={e=>setSnapshot(e.target.checked)}/> ثبت سن و وزن بررسی‌شده در کارت خانواده</label>
+      {snapshot&&<>
+        <p className="text-xs leading-6">فقط مشخصات همین کودک را پس از تطبیق ثبت کنید. تاریخ‌ها میلادی هستند؛ این اطلاعات در کارت صادرشده ثابت می‌مانند و مبنای محاسبه خودکار دوز نیستند.</p>
+        <label className="block text-sm">سن بررسی‌شده (ماه)<input className="mano-input" name="care_ageMonths" required inputMode="numeric" maxLength={3}/></label>
+        <label className="block text-sm">تاریخ بررسی سن<input className="mano-input" type="date" name="care_ageDate" required max={today} dir="ltr"/></label>
+        {mode==='liquid'?<p className="text-sm">وزن از ورودی همین بازبینی داروی مایع ثبت می‌شود.</p>:<label className="block text-sm">وزن اندازه‌گیری‌شده (کیلوگرم)<input className="mano-input" name="care_weightKg" required inputMode="decimal" maxLength={10} dir="ltr"/></label>}
+        <label className="block text-sm">تاریخ اندازه‌گیری وزن<input className="mano-input" type="date" name="care_weightDate" required max={today} dir="ltr"/></label>
+      </>}
+    </fieldset>
     <label className="block text-sm">مرجع بررسی (عنوان و نسخه/تاریخ یا شناسه)
       <input name="reviewSource" required minLength={3} maxLength={300} className="block w-full rounded-lg border bg-transparent p-2"/>
     </label>
