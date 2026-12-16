@@ -127,6 +127,14 @@
       "status": "public_probe_failed",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49803559526",
       "note": "Repeat probe completed failure: six required checks passed, normalized representative HTTP 404, care DB transport reported TLS false and Android assetlinks HTTP 404. No exact deployed commit verified."
+    },
+    {
+      "id": "merge-pr579-08c68f61",
+      "type": "merge",
+      "observed_main": "08c68f61167e7c73d677756d2fd4dc74778ee1c1",
+      "status": "merged_main_verified",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/579",
+      "note": "Eight files; five PR workflows successful, Android running when merged. Web validation successful. Links to five existing guide destinations, no new clinical content. Main SHA verified; final push CI and deployment pending."
     }
   ]
 }
