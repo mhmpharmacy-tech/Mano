@@ -533,6 +533,12 @@ try{
   await syringeGuide.waitFor();
   assert.equal(await syringeGuide.getByRole('img').count(),1);
   assert.ok((await syringeGuide.textContent()).includes('۰٫۵ mL'));
+  const unitsGuide=cards.getByTestId('oral-volume-units-guide');
+  await unitsGuide.locator('summary').click();
+  assert.equal(await unitsGuide.getByTestId('volume-unit-example').count(),3);
+  assert.ok((await unitsGuide.textContent()).includes('۷٫۵ mL'));
+  assert.ok((await unitsGuide.textContent()).includes('قاشق خانگی چای‌خوری، مرباخوری و غذاخوری حجم ثابتی ندارد'));
+  assert.ok((await unitsGuide.getByTestId('product-specific-drop-note').textContent()).includes('مانو تبدیل خودکار انجام نمی‌دهد'));
   assert.ok((await patientSnapshot.textContent()).includes('2025-01-01'));
   assert.ok((await patientSnapshot.textContent()).includes('۱۰ کیلوگرم'));
   const recordedSnapshot=await f.evaluate(async()=>{
