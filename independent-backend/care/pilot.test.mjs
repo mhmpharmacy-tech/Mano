@@ -532,6 +532,13 @@ try{
   const syringeGuide=cards.getByTestId('oral-syringe-guide');
   await syringeGuide.waitFor();
   assert.equal(await syringeGuide.getByRole('img').count(),1);
+  const scaleTicks=await syringeGuide.locator('line[data-volume-ul]').evaluateAll(lines=>lines.map(line=>({ul:Number(line.getAttribute('data-volume-ul')),x:Number(line.getAttribute('x1')),selected:line.getAttribute('data-selected')==='true'})));
+  assert.equal(scaleTicks.length,11);
+  assert.deepEqual(scaleTicks[0],{ul:0,x:36,selected:false});
+  assert.deepEqual(scaleTicks.at(-1),{ul:5000,x:284,selected:false});
+  assert.deepEqual(scaleTicks.filter(tick=>tick.selected),[{ul:2500,x:160,selected:true}]);
+  assert.ok(scaleTicks.every((tick,i)=>i===0||tick.x>scaleTicks[i-1].x));
+  assert.equal(await syringeGuide.locator('svg').getAttribute('direction'),'ltr');
   assert.ok((await syringeGuide.textContent()).includes('۰٫۵ mL'));
   const unitsGuide=cards.getByTestId('oral-volume-units-guide');
   await unitsGuide.locator('summary').click();

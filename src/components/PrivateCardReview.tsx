@@ -41,7 +41,7 @@ export function PrivateCardReview({syringeRevision=0}:{syringeRevision?:number}=
         <label className="block text-sm">ظرفیت واقعی (mL)<input name="care_syringeCapacity" className="mano-input" required inputMode="decimal" maxLength={10} dir="ltr"/></label>
         <label className="block text-sm">فاصله دو خط متوالی (mL)<input name="care_syringeStep" className="mano-input" required inputMode="decimal" maxLength={10} dir="ltr"/></label>
         <label className="block text-sm"><input type="checkbox" name="care_syringeConfirmed" required checked={syringeConfirmed} onChange={e=>setSyringeConfirmed(e.target.checked)}/> دارو خوراکی است؛ سرنگ بدون سوزن با درجه‌بندی یکنواخت از صفر و حجم هر نوبت را روی وسیله واقعی بررسی کردم.</label>
-        <p className="text-xs">برای قطره‌چکان، وسیله متفاوت یا حجمی بین دو درجه این راهنما را فعال نکنید.</p>
+        <p className="text-xs">برای قطره‌چکان، وسیله متفاوت، ظرفیت نامتناسب یا حجمی بین دو درجه این راهنما را فعال نکنید. نسخه فعلی راهنمای تصویری فقط تا ۱۰ میلی‌لیتر پشتیبانی می‌کند. در موارد دیگر دستور نوشتاری بدون راهنمای تصویری ثبت شود؛ دوز را برای تطبیق با تصویر تغییر ندهید.</p>
       </>}
     </fieldset>}
     <fieldset className="space-y-2 rounded-xl border p-3" data-testid="patient-snapshot-fields">
