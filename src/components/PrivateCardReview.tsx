@@ -12,13 +12,15 @@ const liquid=[
   ['labelMl','حجم متناظر روی برچسب (mL)'],['enteredMg','مقدار هر نوبت (mg)'],['enteredMl','حجم همان نوبت (mL)'],
 ] as const;
 
-export function PrivateCardReview() {
+export function PrivateCardReview({syringeRevision=0}:{syringeRevision?:number}={}) {
   const [mode,setMode]=useState('');
   const [snapshot,setSnapshot]=useState(false);
   const [syringe,setSyringe]=useState(false);
-  const [syringeConfirmed,setSyringeConfirmed]=useState(false);
+  const [confirmedRevision,setConfirmedRevision]=useState<number|null>(null);
+  const syringeConfirmed=confirmedRevision===syringeRevision;
+  const setSyringeConfirmed=(confirmed:boolean)=>setConfirmedRevision(confirmed?syringeRevision:null);
   const today=tehranDate(new Date());
-  return <fieldset className="space-y-3 rounded-xl border p-3" onChange={e=>{if(e.target instanceof HTMLInputElement && ['review_enteredMl','care_syringeCapacity','care_syringeStep'].includes(e.target.name))setSyringeConfirmed(false);}}> 
+  return <fieldset className="space-y-3 rounded-xl border p-3" onChange={e=>{if(e.target instanceof HTMLInputElement && ['review_labelMg','review_labelMl','review_enteredMg','review_enteredMl','care_syringeCapacity','care_syringeStep'].includes(e.target.name))setSyringeConfirmed(false);}}> 
     <legend className="font-bold">بازبینی پیش از صدور</legend>
     <p className="text-sm">ثبت بازبینی داروساز؛ مانو صحت بالینی دوز یا اعتبار منبع را تأیید نمی‌کند.</p>
     <label className="block text-sm">شکل دارو
