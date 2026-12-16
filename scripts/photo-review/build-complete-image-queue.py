@@ -113,6 +113,29 @@ def family_gallery_aliases(representatives, canonical_by_key, published):
         aliases[target] = source
     return aliases
 
+# Existing special gallery cards are not exact-product coverage.
+SPECIAL_GALLERY_REFERENCES = {
+    frozenset({"family:triamcinolone-irandarou-oint-15", "family:trimizan-behvazan-oint-15"}):
+        ("related_form_reference", "related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp"),
+    frozenset({"family:oseltamivir-mahhakim-60"}):
+        ("related_strength_reference", "related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp"),
+    frozenset({"family:alfamino-400-recall-review"}):
+        ("recall_identification_only", "recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png"),
+}
+
+def residual_gallery_status(row, verified_special_keys):
+    if not row["activeReviewKeys"]:
+        return None
+    if any(row.get(k) for k in ("activePublishedVisualKeys", "activePublishedVisualAliases",
+                               "activeFamilyRepresentativeKeys", "activeFamilyRepresentativeAliases")):
+        return None
+    keys = frozenset(row["activeReviewKeys"])
+    if keys == frozenset(row.get("activeGeneralReferenceKeys", [])):
+        return "general_reference_only"
+    if keys in verified_special_keys and keys in SPECIAL_GALLERY_REFERENCES:
+        return SPECIAL_GALLERY_REFERENCES[keys][0]
+    return "unresolved"
+
 def build(root=ROOT):
     data=root/"src/data"
     review=data/"catalog-review"
@@ -349,6 +372,24 @@ def build(root=ROOT):
     publication_coverage["familyBrandAliasProducts"]=len(family_aliases)
     publication_coverage["combinedGalleryActiveUnits"]=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"] or r["activeFamilyRepresentativeKeys"] or r["activeFamilyRepresentativeAliases"]) for r in active_rows)
     publication_coverage["remainingAfterGalleryReferences"]=len(active_rows)-publication_coverage["combinedGalleryActiveUnits"]
+    gallery_source=(root/"src/components/PublicProductPhotos.tsx").read_text(encoding="utf-8")
+    verified_special_keys=set()
+    for keys, (_, relative) in SPECIAL_GALLERY_REFERENCES.items():
+        asset=root/"public/assets/images"/relative
+        if asset.is_file() and hashlib.sha256(asset.read_bytes()).hexdigest()==asset.stem and "/assets/images/"+relative in gallery_source:
+            verified_special_keys.add(keys)
+    residual_counts=Counter()
+    for row in rows:
+        status=residual_gallery_status(row, verified_special_keys)
+        row["residualGalleryStatus"]=status
+        if status is not None:
+            residual_counts[status]+=1
+    require(sum(residual_counts.values())==publication_coverage["remainingAfterGalleryReferences"],"residual gallery count mismatch")
+    publication_coverage["residualGalleryBreakdown"]=dict(residual_counts)
+    publication_coverage["residualGalleryGroups"]=[
+        dict(status=r["residualGalleryStatus"], keys=r["activeReviewKeys"])
+        for r in rows if r["residualGalleryStatus"] is not None
+    ]
     active_counts=Counter(r["activeStatus"] for r in active_rows)
     require(sum(active_counts.values())==len(active_rows), "active status count mismatch")
     counts=Counter(r["status"] for r in rows)

@@ -55,5 +55,15 @@ class VisualAliasesTest(unittest.TestCase):
         entries[key] = {}
         self.assertEqual(queue.published_visual_aliases(entries, {key}), {})
 
+    def test_residual_references_do_not_inflate_coverage(self):
+        keys=frozenset({"family:oseltamivir-mahhakim-60"})
+        row={"activeReviewKeys":list(keys)}
+        self.assertEqual(queue.residual_gallery_status(row,set()),"unresolved")
+        self.assertEqual(queue.residual_gallery_status(row,{keys}),"related_strength_reference")
+        self.assertEqual(queue.residual_gallery_status({**row,"activePublishedVisualKeys":list(keys)},{keys}),None)
+        self.assertEqual(queue.residual_gallery_status({**row,"activeReviewKeys":[]},{keys}),None)
+        self.assertEqual(queue.residual_gallery_status({**row,"activeGeneralReferenceKeys":list(keys)},set()),"general_reference_only")
+        self.assertEqual(queue.residual_gallery_status({**row,"activeReviewKeys":[*keys,"other"]},{keys}),"unresolved")
+
 if __name__ == "__main__":
     unittest.main()
