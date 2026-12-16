@@ -357,10 +357,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const pending = useRef(false);
   const refreshSequence = useRef(0);
   const attempts = useRef(new WeakMap<HTMLFormElement, { signature: string; id: string }>());
+  const consentAttempts=useRef(new Map<string,string>());
 
   function clear() {
     revision.current++;
     current.current = '';
+    consentAttempts.current.clear();
     setUser(null);
     setData(null);
     setSessionCheck('signed-out');
@@ -679,10 +681,15 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   function recordHandoverConsent(c:Row,decision:'granted'|'revoked'){
     if(!user||pending.current)return;
     const context=user.context;
+    const key=context+':'+c.id+':'+decision;
+    const eventId=consentAttempts.current.get(key)??crypto.randomUUID();
+    consentAttempts.current.set(key,eventId);
     void run(async()=>{
-      await api('cases/'+c.id+'/handover-consent',{id:crypto.randomUUID(),decision,version:'handover-v1'},context);
+      await api('cases/'+c.id+'/handover-consent',{id:eventId,decision,version:'handover-v1'},context);
       if(!active.current||current.current!==context)return;
       await refresh();
+      if(!active.current||current.current!==context)return;
+      consentAttempts.current.delete(key);
       setNotice('رویداد رضایت ثبت شد.');
     });
   }
