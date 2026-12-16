@@ -150,6 +150,22 @@ try{
   console.log('PASS: read-only database TLS, HTTPS trust and fail-closed API connection preflight');
   const pin=createHash('sha256').update(new X509Certificate(cert).publicKey.export({type:'spki',format:'der'})).digest('base64');
   browser=await chromium.launch({executablePath:env.MANO_CHROMIUM,args:['--ignore-certificate-errors-spki-list='+pin]});
+  const atlasPage=await browser.newPage({viewport:{width:360,height:800}});
+  await atlasPage.goto(site.origin+'/?autostart=1#/product-atlas');
+  const atlas=atlasPage.getByTestId('product-atlas-screen');
+  await atlas.waitFor();
+  const atlasLayout=atlas.getByTestId('atlas-layout-controls');
+  const results=atlas.getByTestId('atlas-public-results');
+  assert.equal(await results.getAttribute('data-layout'),'compact');
+  const firstKey=await results.locator('[data-product-key]').first().getAttribute('data-product-key');
+  assert.ok(firstKey);
+  await atlasLayout.getByRole('button',{name:'شبکه تصویری'}).click();
+  assert.equal(await results.getAttribute('data-layout'),'grid');
+  assert.equal(await results.locator('[data-product-key]').first().getAttribute('data-product-key'),firstKey);
+  await atlasLayout.getByRole('button',{name:'فهرست فشرده'}).click();
+  assert.equal(await results.getAttribute('data-layout'),'compact');
+  assert.equal(await atlasLayout.getByRole('button',{name:'فهرست فشرده'}).getAttribute('aria-pressed'),'true');
+  await atlasPage.close();
   async function account(invitation,mobile,role=mobile?'family':'pharmacist'){
     const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});
     const cdp=await page.context().newCDPSession(page);await cdp.send('WebAuthn.enable');
