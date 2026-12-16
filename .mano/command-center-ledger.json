@@ -196,6 +196,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/583"
       ],
       "note": "PR 583 CI failed npm ci because main 84431e8b lost 39 root and 1 backend lock entries; unchanged package manifests and identical common package metadata verified. Created repair PR 589, but concurrent main restored both identical green f0201f9c blobs; closed redundant PR without merging. Main PostgreSQL and catalog checks successful; other checks pending. PR 583 reconciled head 4276f31a; CI pending. No clinical approval, merge of PR 583 or deployment claimed."
+    },
+    {
+      "id": "suspension-pr583-4276f31a-android-rerun-49853496148",
+      "type": "test",
+      "observed_main": "d3e7d3cd615a66c230d324c8585b347ae63c0316",
+      "status": "five_pass_android_dependency_retry_queued",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/583",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49853496148",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49853496182"
+      ],
+      "note": "Main seven push workflows all success. PR 583 five of six workflows pass; Android blocked at Gradle dependency resolution (Maven Central HTTP 429 protobuf-bom 3.25.5). Failed job rerun accepted, subsequent readback queued. No clinical approval, merge or deployment."
     }
   ]
 }
