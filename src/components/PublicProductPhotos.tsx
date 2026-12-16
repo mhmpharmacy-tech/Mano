@@ -63,7 +63,17 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const subcategories = category ? SUBCATEGORIES[category] : undefined;
   const matchesSubcategory = (key: string) => !subcategories || !subCategory || subcategoryFor(key, category) === subCategory;
   const activeProducts = searchPublicAtlasProducts(query, category).filter(p => matchesSubcategory(p.key));
-  const missingProducts = activeProducts.filter(p => !findPublicAtlasProduct(p.key));
+  // Count image units, not individual brands. A missing per-product link does not
+  // imply a missing package reference for its active/form/strength group.
+  const unitKey = (p: (typeof activeProducts)[number]) => {
+    const identity = p.reportedIdentity;
+    const fields = [identity?.active, identity?.form, identity?.strength];
+    return p.group === 'medicine' && p.key.startsWith('family:') && fields.every(v => typeof v === 'string' && v.trim()) ? JSON.stringify(fields) : p.key;
+  };
+  const allCategoryProducts = searchPublicAtlasProducts('', category);
+  const coveredUnits = new Set(allCategoryProducts.filter(p => findPublicAtlasProduct(p.key)).map(unitKey));
+  const missingUnits = new Map(activeProducts.filter(p => !coveredUnits.has(unitKey(p))).map(p => [unitKey(p), p]));
+  const missingProducts = [...missingUnits.values()];
   const [page, setPage] = useState(0);
   const [layout, setLayout] = useState<'compact'|'grid'>('compact');
   const compact = atlasMode && layout === 'compact';
@@ -100,8 +110,8 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
           <option value="">همه زیرگروه‌ها</option>{Object.entries(subcategories).map(([id,label]) => <option key={id} value={id}>{label}</option>)}
         </select>
       </label>
-      <p className="text-xs leading-6">{activeProducts.length.toLocaleString('fa-IR')} محصول · {missingProducts.length.toLocaleString('fa-IR')} بدون مرجع تصویری عمومی ثبت‌شده</p>
-      {missingProducts.length > 0 && <><button type="button" className="mano-btn-outline min-h-[44px]" aria-expanded={showMissing} onClick={() => setShowMissing(v => !v)}>{showMissing ? 'بستن فهرست بدون تصویر' : 'مشاهده محصولات بدون تصویر'}</button>
+      <p className="text-xs leading-6">{activeProducts.length.toLocaleString('fa-IR')} محصول · {missingProducts.length.toLocaleString('fa-IR')} گروه بدون نگاشت مرجع در اطلس (مراجع عمومی جداگانه محاسبه نمی‌شوند)</p>
+      {missingProducts.length > 0 && <><button type="button" className="mano-btn-outline min-h-[44px]" aria-expanded={showMissing} onClick={() => setShowMissing(v => !v)}>{showMissing ? 'بستن فهرست گروه‌ها' : 'مشاهده گروه‌های بدون نگاشت'}</button>
       {showMissing && <ul className="space-y-2 text-sm">{missingProducts.map(p => <li key={p.key} className="rounded-lg border border-[var(--mano-border)] p-2"><p>{p.name}</p><AtlasDetailLink productKey={p.key}/></li>)}</ul>}</>}
     </div>}
     {atlasMode&&<section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
