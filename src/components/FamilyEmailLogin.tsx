@@ -53,7 +53,7 @@ export function FamilyEmailLogin({ api, run, onLogin, onNotice, disabled }: Prop
       {remaining === 0 && <p role="status" className="text-sm">کد منقضی شد؛ کد تازه دریافت کنید.</p>}
       <button type="button" className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" disabled={disabled || remaining > 540} onClick={() => { setMode('login'); onNotice('برای ارسال دوباره، ایمیل را وارد کنید. کد جدید جای کد قبلی را می‌گیرد.'); }}>دریافت کد تازه / تغییر ایمیل</button>
     </> : <>
-      <p className="text-xs leading-6">یک حساب برای همه فرزندان. کد ورود به ایمیل حساب فرستاده می‌شود.</p>
+      <p className="text-xs leading-6">{emailOnly && !usePassword ? 'یک حساب برای همه فرزندان. ایمیل حساب تأییدشده را وارد کنید؛ نیازی به انتخاب رمز نیست.' : 'یک حساب برای همه فرزندان. کد ورود به ایمیل حساب فرستاده می‌شود.'}</p>
       <form key={mode} className="space-y-3" onSubmit={event => {
         event.preventDefault();
         const form = event.currentTarget;
@@ -78,9 +78,11 @@ export function FamilyEmailLogin({ api, run, onLogin, onNotice, disabled }: Prop
         {mode === 'enroll' && <label className="block text-sm">تکرار رمز<input name="confirm" type="password" autoComplete="new-password" required minLength={15} maxLength={256} disabled={disabled} className="mano-input mt-1" /></label>}
         <button className={button} disabled={disabled}>{mode === 'enroll' ? 'ثبت رمز خانواده' : 'دریافت کد ورود'}</button>
       </form>
-      {emailOnly && mode==='login' && <button type="button" disabled={disabled} className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" onClick={()=>setUsePassword(v=>!v)}>{usePassword?'ورود با کد ایمیلی (حساب آزمایشی مجاز)':'ورود با رمز حساب قبلی'}</button>}
-      <button type="button" disabled={disabled} className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" onClick={() => { setMode(mode === 'login' ? 'enroll' : 'login'); onNotice(''); }}>{mode === 'login' ? 'دعوت‌نامه دارم؛ انتخاب رمز' : 'قبلاً رمز انتخاب کرده‌ام'}</button>
-      <p className="text-xs leading-6 text-[var(--mano-muted)]">رمز را فراموش کرده‌اید؟ برای بررسی هویت و دریافت دعوت‌نامه تازه با داروخانه تماس بگیرید.</p>
+      {emailOnly && mode==='login' && <button type="button" disabled={disabled} className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" onClick={()=>setUsePassword(v=>!v)}>{usePassword?'بازگشت به ورود با کد ایمیلی':'فقط حساب‌های قدیمی: ورود با رمز'}</button>}
+      {(!emailOnly || usePassword || mode === 'enroll') ? <>
+        <button type="button" disabled={disabled} className="mano-btn-outline min-h-11 rounded-xl px-3 text-sm" onClick={() => { setMode(mode === 'login' ? 'enroll' : 'login'); onNotice(''); }}>{mode === 'login' ? 'دعوت‌نامه دارم؛ انتخاب رمز' : 'قبلاً رمز انتخاب کرده‌ام'}</button>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">رمز را فراموش کرده‌اید؟ برای بررسی هویت و دریافت دعوت‌نامه تازه با داروخانه تماس بگیرید.</p>
+      </> : <p className="text-xs leading-6 text-[var(--mano-muted)]">اگر حساب شما هنوز آماده نیست، برای تأیید هویت و ایمیل با داروخانه تماس بگیرید.</p>}
     </>}
   </section>;
 }
