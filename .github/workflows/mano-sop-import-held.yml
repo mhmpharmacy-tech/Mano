@@ -1,0 +1,75 @@
+name: MANO import reviewed held packshot derivatives
+on:
+  push:
+    branches: [fix/mano-sop-1600-display-20261216]
+    paths: ['.github/workflows/mano-sop-import-held.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import-reviewed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: mhmpharmacy-tech/Mano
+          run-id: '49790009610'
+          artifact-ids: '16995073524'
+          path: ${{ runner.temp }}/reviewed-held
+      - run: python -m pip install Pillow==12.1.1
+      - name: Import source-pinned derivatives without changing original approvals
+        env:
+          REVIEW_DIR: ${{ runner.temp }}/reviewed-held
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          from PIL import Image, ImageChops
+          root=Path(os.environ['REVIEW_DIR'])
+          p=Path('src/data/catalog-review/normalized-display-photos.json')
+          m=json.loads(p.read_text())
+          incoming=json.loads((root/'manifest.json').read_text())['entries']
+          held={r['sourceSha256']:r for r in m['entries'] if not r['displayAllowed']}
+          assert len(held)==len(incoming)==29
+          assert len({r['sourceSha256'] for r in incoming})==29
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          # Three candidates remain held for edge inspection; do not imply exact
+          # clinical identity or restore label detail from low resolution.
+          needs_edge={'056de1536c659270e7d69962a204d8aadec4d2a73915f21d04e49f6c26f1e3a8','28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114','c3a888f48865ee03fb985bba245d991265d8cbe7bf2286327fd18ebc9cb8b0c5'}
+          for x in incoming:
+              r=held[x['sourceSha256']]
+              assert x['sourcePath']==r['sourcePath'] and x['productKeys']==r['productKeys']
+              assert x['previousDisplaySha256']==r['displaySha256']
+              assert x['clinicalApprovalGranted'] is False and x['displayAllowed'] is False
+              assert x['file']==r['sourceSha256']+'.webp'
+              original=Path('public')/r['sourcePath'].lstrip('/')
+              dst=Path('public')/r['displayPath'].lstrip('/')
+              src=root/x['file']
+              assert sha(original)==r['sourceSha256'] and sha(dst)==r['displaySha256'] and sha(src)==x['candidateSha256']
+              with Image.open(src) as im:
+                  assert im.format=='WEBP' and im.size==(1600,1600) and im.mode=='RGB'
+                  bb=ImageChops.difference(im,Image.new('RGB',im.size,'white')).getbbox()
+                  assert bb and bb[0]>=144 and bb[1]>=144 and bb[2]<=1456 and bb[3]<=1456
+              shutil.copyfile(src,dst)
+              r.update(displaySha256=sha(dst),backgroundMethod='source_pinned_mask',displayAllowed=r['sourceSha256'] not in needs_edge)
+          for r in m['entries']:
+              if r['sourceSha256'] in needs_edge:
+                  r['displayAllowed']=False
+                  r['visualReviewNote']='edge inspection required; original remains available'
+          p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps({'imported':len(incoming),'enabled':sum(r['displayAllowed'] for r in m['entries']),'held':sum(not r['displayAllowed'] for r in m['entries']),'clinicalApprovalGranted':False}))
+          PY
+      - name: Commit only display derivatives and mapping
+        run: |
+          test "${GITHUB_REF_NAME}" = "fix/mano-sop-1600-display-20261216"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/images/normalized-display src/data/catalog-review/normalized-display-photos.json
+          git commit -m "Import 29 reviewed MANO display derivatives; hold 3 edge cases"
+          git push origin HEAD:refs/heads/fix/mano-sop-1600-display-20261216
