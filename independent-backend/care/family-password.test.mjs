@@ -398,7 +398,34 @@ try{
   await assert.rejects(ownerPharmacyAccess(admin,{...requestAccess,confirmed:false}));
   await assert.rejects(ownerPharmacyAccess(pool,requestAccess));
   await admin.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES($1,$2)',['lifecycle-session-fixture',staffLifecycle.accountId]);
-  assert.equal((await ownerPharmacyAccess(admin,requestAccess)).status,'suspended');
+  // A concurrent account operation holds the same transaction lock used by
+  // care requests and session issuance. The owner must wait, then revoke
+  // even a session committed immediately before the suspension.
+  const held=await admin.connect();
+  let suspension;
+  try{
+    await held.query('BEGIN');
+    const {rows:[pid]}=await held.query('SELECT pg_backend_pid() AS id');
+    await held.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[staffLifecycle.accountId]);
+    suspension=ownerPharmacyAccess(admin,requestAccess);
+    // Attach the rejection handler immediately; assert the outcome after releasing.
+    suspension.catch(()=>{});
+    let blocked=false;
+    for(let i=0;i<100&&!blocked;i++){
+      const {rows:[state]}=await admin.query("SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE $1::integer=ANY(pg_blocking_pids(pid)) AND wait_event_type='Lock') AS blocked",[pid.id]);
+      blocked=state.blocked;
+      if(!blocked)await new Promise(resolve=>setTimeout(resolve,25));
+    }
+    assert.equal(blocked,true,'Pharmacy suspension must wait for the account transaction');
+    assert.equal((await held.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[staffLifecycle.accountId])).rowCount,1);
+    await held.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES($1,$2)',['lifecycle-concurrent-session-fixture',staffLifecycle.accountId]);
+    await held.query('COMMIT');
+  }finally{
+    await held.query('ROLLBACK');
+    held.release();
+    if(suspension)await suspension.catch(()=>{});
+  }
+  assert.equal((await suspension).status,'suspended');
   assert.equal((await admin.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[staffLifecycle.accountId])).rowCount,0);
   assert.equal((await admin.query('SELECT 1 FROM mano_care.sessions WHERE account_id=$1',[staffLifecycle.accountId])).rowCount,0);
   await assert.rejects(operate(admin,'pharmacist',{label:'demo-blocked-lifecycle',pharmacyId:lifecycle.pharmacyId,verificationRef:'SYNTHETIC-TEST'}));
