@@ -65,7 +65,8 @@ type NoticeEmailPreference = { verified: boolean; enabled: boolean; reminderEnab
 type NoticeEmailState = { caseId: string; kind: 'card'|'replacement'|'recall'|'message'|'reminder'; state: 'pending'|'cancelled'|'sending'|'accepted'|'uncertain'; createdAt: string };
 const noticeKinds: Record<NoticeEmailState['kind'],string> = {card:'کارت مراقبت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز',reminder:'یادآور برنامه مراقبت'};
 const noticeStates: Record<NoticeEmailState['state'],string> = {pending:'در صف',cancelled:'لغو شد',sending:'در حال ارسال',accepted:'پذیرفته‌شده توسط سرویس ایمیل',uncertain:'نتیجه ارسال نامشخص'};
-type Workspace = { pushDevice?: PushDeviceStatus; noticeEmailPreference?: NoticeEmailPreference; noticeEmailStates?: NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
+type HandoverEvent = {caseId:string;source:'family'|'pharmacist';decision:'granted'|'revoked';version:'handover-v1';createdAt:string};
+type Workspace = { handoverAuditAvailable?:boolean; handoverConsentEvents?:HandoverEvent[]; pushDevice?: PushDeviceStatus; noticeEmailPreference?: NoticeEmailPreference; noticeEmailStates?: NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت پرونده کودک، کلید عبور و ارتباط مستقیم با داروخانه',
@@ -198,18 +199,33 @@ function CaseHistory({row,followups}:{row:Row;followups:FollowupRecord[]}){
   </section>;
 }
 
-function FamilyHandoverLink() {
+function HandoverAudit({events,available}:{events:HandoverEvent[];available:boolean}){
+  return <div data-testid="handover-audit" className="space-y-2">
+    {!available?<p className="text-xs">ثبت رضایت در این سرور در دسترس نیست.</p>:events.length===0?<p className="text-xs">هنوز رضایتی ثبت نشده است.</p>:<details open={events[0].decision==='revoked'}>
+      <summary className="text-sm font-bold">{events[0].decision==='granted'?'رضایت ثبت شده':'رضایت پس گرفته شده'} · {events[0].source==='family'?'توسط خانواده':'به گزارش داروساز'}</summary>
+      <ol className="mt-2 space-y-1 text-xs">{events.map((event,i)=><li key={event.createdAt+':'+i}>{event.decision==='granted'?'ثبت رضایت':'پس گرفتن رضایت'} · {event.source==='family'?'خانواده':'گزارش داروساز'} · <time dateTime={event.createdAt}>{new Date(event.createdAt).toLocaleString('fa-IR',{timeZone:'Asia/Tehran'})}</time></li>)}</ol>
+      <p className="text-xs">آخرین ۲۰ رویداد موجود، به وقت تهران</p>
+    </details>}
+  </div>;
+}
+
+function FamilyHandoverLink({events,available,record}:{events:HandoverEvent[];available:boolean;record:()=>void}) {
   const [consent,setConsent]=useState(false);
   const [status,setStatus]=useState('');
   // Deliberately generic: no case identifier, token, patient data or session.
   const link=new URL(routeToHash({name:'care-cards',loginEntry:'family'}),window.location.origin+'/').href;
-  const qr=consent?familyEntryQr(link):null;
+  const granted=available&&events[0]?.decision==='granted';
+  const revoked=events[0]?.decision==='revoked';
+  const qr=consent&&granted?familyEntryQr(link):null;
   return <section className="no-print rounded-2xl border border-[var(--mano-primary-border)] p-4 space-y-3" data-testid="quick-family-handover">
     <h5 className="font-extrabold">تحویل کارت مراقبت به خانواده</h5>
     <p className="text-sm leading-7">کارت در حساب خانواده ثبت شده است. خانواده می‌تواند بدون نصب برنامه، با ورود به حساب خودش کارت را مشاهده کند.</p>
     <p className="text-xs leading-6">این لینک عمومی ورود به کارت‌هاست و هیچ نام، دارو، شناسه پرونده یا مجوز دسترسی در آن نیست. دریافت لینک به معنی مشاهده کارت یا تأیید مصرف نیست.</p>
-    <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={consent} onChange={e=>{setConsent(e.target.checked);setStatus('');}}/> خانواده برای دریافت لینک اعلام رضایت کرده است.</label>
-    {consent && <div className="space-y-2">
+    <HandoverAudit events={events} available={available}/>
+    {available&&!revoked&&<label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={consent} onChange={e=>{setConsent(e.target.checked);setStatus('');}}/> خانواده برای دریافت لینک اعلام رضایت کرده است.</label>}
+    {available&&!revoked&&consent&&!granted&&<button type="button" className="mano-btn-primary" onClick={record}>ثبت رضایت اعلام‌شده خانواده</button>}
+    {revoked&&<p className="text-sm">خانواده رضایت را پس گرفته است؛ فقط خانواده می‌تواند دوباره آن را ثبت کند.</p>}
+    {consent && granted && <div className="space-y-2">
       {qr && <figure className="mx-auto max-w-[240px] rounded-2xl border border-[var(--mano-border)] bg-white p-2 text-slate-900" data-testid="family-entry-qr">
         <svg viewBox="0 0 41 41" width="224" height="224" className="h-auto w-full" shapeRendering="crispEdges" role="img" aria-label="کد QR ورود امن خانواده به حساب مانو">
           <rect width="41" height="41" fill="white"/>
@@ -341,10 +357,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const pending = useRef(false);
   const refreshSequence = useRef(0);
   const attempts = useRef(new WeakMap<HTMLFormElement, { signature: string; id: string }>());
+  const consentAttempts=useRef(new Map<string,string>());
 
   function clear() {
     revision.current++;
     current.current = '';
+    consentAttempts.current.clear();
     setUser(null);
     setData(null);
     setSessionCheck('signed-out');
@@ -660,6 +678,21 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       <button type="button" className={button} onClick={() => jumpToCareRecord('followup-record-'+linked[0].id)}>مشاهده گزارش مرتبط</button>
     </div>;
   }
+  function recordHandoverConsent(c:Row,decision:'granted'|'revoked'){
+    if(!user||pending.current)return;
+    const context=user.context;
+    const key=context+':'+c.id+':'+decision;
+    const eventId=consentAttempts.current.get(key)??crypto.randomUUID();
+    consentAttempts.current.set(key,eventId);
+    void run(async()=>{
+      await api('cases/'+c.id+'/handover-consent',{id:eventId,decision,version:'handover-v1'},context);
+      if(!active.current||current.current!==context)return;
+      await refresh();
+      if(!active.current||current.current!==context)return;
+      consentAttempts.current.delete(key);
+      setNotice('رویداد رضایت ثبت شد.');
+    });
+  }
   function openCardFollowup(c: Row) {
     setFollowupTarget({childId:c.childId,caseId:c.id});
     setShowFollowupForm(true);
@@ -937,7 +970,16 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     if(active.current)setBusy(false);
                   }
                 }}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
-            {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id}/>}
+            {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id} events={(data.handoverConsentEvents??[]).filter(event=>event.caseId===c.id)} available={data.handoverAuditAvailable===true} record={()=>recordHandoverConsent(c,'granted')}/>}
+            {familyCards && <section className="no-print rounded-xl border p-3 space-y-2" data-testid="family-handover-consent">
+              <h5 className="font-bold">رضایت دریافت لینک ورود</h5>
+              <p className="text-xs leading-6">این انتخاب فقط درباره تحویل لینک یا QR عمومی ورود به حساب است. دسترسی به پرونده، ارسال ایمیل و اعتبار دستور دارو را تغییر نمی‌دهد.</p>
+              <HandoverAudit events={(data.handoverConsentEvents??[]).filter(event=>event.caseId===c.id)} available={data.handoverAuditAvailable===true}/>
+              {data.handoverAuditAvailable&&c.card&&!c.recall&&!c.withdrawn&&<div className="flex flex-wrap gap-2">
+                <button type="button" className={button} onClick={()=>recordHandoverConsent(c,'granted')}>ثبت رضایت توسط خانواده</button>
+                <button type="button" className={button} onClick={()=>recordHandoverConsent(c,'revoked')}>پس گرفتن رضایت دریافت لینک</button>
+              </div>}
+            </section>}
             {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
               onReport={family&&surface==='cards'?()=>openCardFollowup(c):undefined}/>}
             {familyCards && c.card && !c.recall && !c.withdrawn && <div className="no-print space-y-2 rounded-2xl border border-[var(--mano-primary-border)] p-3" data-testid="family-card-quick-followup">

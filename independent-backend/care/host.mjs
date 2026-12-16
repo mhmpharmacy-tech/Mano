@@ -238,7 +238,7 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       else if(req.path==='/labs') await addLabRecord(client,actor,req.body);
       else if(req.path==='/followups') await addFollowupRecord(client,actor,req.body);
       else {
-        const match=/^\/cases\/([a-f0-9-]{36})\/(card|multi-card|message|withdraw|recall|ack-recall|replacement)$/.exec(req.path);
+        const match=/^\/cases\/([a-f0-9-]{36})\/(card|multi-card|message|withdraw|recall|ack-recall|replacement|handover-consent)$/.exec(req.path);
         requireValue(match,404,'NOT_FOUND');
         if(match[2]==='multi-card') requireValue(options.multiCardIssuanceEnabled===true,404,'NOT_FOUND');
         await updateCase(client,actor,match[1],match[2],req.body);

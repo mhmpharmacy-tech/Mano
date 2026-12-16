@@ -454,6 +454,9 @@ try{
   assert.equal(await handover.getByRole('textbox').count(),0);
   assert.equal(await handover.getByRole('button',{name:'کپی لینک ورود خانواده'}).count(),0);
   await handover.getByRole('checkbox').check();
+  assert.equal(await handover.getByRole('textbox').count(),0,'Local checkbox alone cannot expose handover');
+  await handover.getByRole('button',{name:'ثبت رضایت اعلام‌شده خانواده',exact:true}).click();
+  await handover.getByRole('textbox').waitFor();
   const genericLink=await handover.getByRole('textbox').inputValue();
   assert.equal(genericLink,site.origin+'/#/care-cards?login=family');
   assert.ok(!genericLink.includes(activeCaseId));
@@ -483,6 +486,26 @@ try{
   assert.equal(issuedIdentity.issuerLabel,'داروساز نمونه');
   for(const key of ['author_id','authorId','verification_ref','verificationRef','review','email'])assert.equal(Object.hasOwn(issuedIdentity,key),false);
   assert.equal(JSON.stringify(issuedIdentity).includes('TEST-ONLY'),false);
+  const consentAudit=cards.getByTestId('family-handover-consent');
+  await consentAudit.getByText('رضایت ثبت شده · به گزارش داروساز',{exact:true}).waitFor();
+  await consentAudit.getByRole('button',{name:'پس گرفتن رضایت دریافت لینک'}).click();
+  await consentAudit.getByText('رضایت پس گرفته شده · توسط خانواده',{exact:true}).waitFor();
+  await refresh(desk);
+  await handover.getByText('خانواده رضایت را پس گرفته است؛ فقط خانواده می‌تواند دوباره آن را ثبت کند.').waitFor();
+  assert.equal(await handover.getByRole('textbox').count(),0);
+  const deniedConsent=await s.evaluate(async caseId=>{
+    const headers={'x-mano-care':'1'};
+    const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const response=await fetch('/api/care/cases/'+caseId+'/handover-consent',{method:'POST',
+      headers:{...headers,'x-mano-context':context,'content-type':'application/json'},
+      body:JSON.stringify({id:crypto.randomUUID(),decision:'granted',version:'handover-v1'})});
+    return response.status;
+  },activeCaseId);
+  assert.equal(deniedConsent,409);
+  await consentAudit.getByRole('button',{name:'ثبت رضایت توسط خانواده'}).click();
+  await consentAudit.getByText('رضایت ثبت شده · توسط خانواده',{exact:true}).waitFor();
+  const auditRows=(await admin.query('SELECT source,decision FROM mano_care.handover_consent_events WHERE case_id=$1 ORDER BY created_at,id',[activeCaseId])).rows;
+  assert.deepEqual(auditRows,[{source:'pharmacist',decision:'granted'},{source:'family',decision:'revoked'},{source:'family',decision:'granted'}]);
   assert.equal(await cardDirections.evaluate(el=>{
     const match=el.closest('article')?.querySelector('[data-testid="care-package-match"]');
     return Boolean(match && (el.compareDocumentPosition(match) & Node.DOCUMENT_POSITION_FOLLOWING));

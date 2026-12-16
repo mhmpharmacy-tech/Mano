@@ -22,7 +22,7 @@ source_sql -c "SELECT CASE WHEN count(*)>0 THEN 'seeded' ELSE 'empty' END FROM m
 source_sql -c "SELECT CASE WHEN count(*)>0 THEN 'seeded' ELSE 'empty' END FROM mano_care.child_profile_revisions" | grep -Fxq seeded
 # Preserve row contents and relationships in addition to counts. Only synthetic
 # data are read; neither row contents nor hashes are published or uploaded.
-tables=(children cases cards messages card_recalls recall_receipts case_replacements lab_records followup_records child_profile_revisions child_tracking_records)
+tables=(children cases cards messages card_recalls recall_receipts case_replacements lab_records followup_records child_profile_revisions child_tracking_records handover_consent_events)
 digest_sql() {
   for table in "${tables[@]}"; do
     printf "SELECT '%s', count(*), md5(coalesce(string_agg(to_jsonb(t)::text, E'\\\\n' ORDER BY to_jsonb(t)::text COLLATE \"C\"),'')) FROM mano_care.%s t;\n" "$table" "$table"
@@ -98,4 +98,4 @@ if [ "$(target_sql -c "SELECT to_regclass('mano_care.staff_email_bindings') IS N
 fi
 target_sql < "$work/digests.sql" > "$work/quarantined.digest"
 cmp -s "$work/source.digest" "$work/quarantined.digest"
-echo 'PASS: disposable dump/restore preserved all 11 clinical tables; 19 installation and 10 quarantine checks passed; historic authorizations disabled; no clinical rows or archive uploaded.'
+echo 'PASS: disposable dump/restore preserved all 12 clinical and consent tables; 19 installation and 10 quarantine checks passed; historic authorizations disabled; no clinical rows or archive uploaded.'
