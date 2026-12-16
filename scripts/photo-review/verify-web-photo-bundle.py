@@ -50,8 +50,54 @@ def verify(mode, require_fixtures=False):
     subprocess.run(['node', 'scripts/validate-published-product-photos.mjs'], check=True)
     published = json.loads((root / 'published-product-photos.json').read_text())
     production_allowed.update(e['sha256'] for e in published['entries'])
+    # Gallery-only publications are already pinned and independently checked by
+    # the validator above. Allow their exact public paths, not arbitrary copies
+    # or inline data URLs. They do not become exact-product or clinical photos.
+    gallery = json.loads((root / 'family-representative-visuals.json').read_text())
+    if gallery.get('scope') != 'standalone_gallery_only' or gallery.get('clinicalApprovalGranted') is not False:
+        raise ValueError('Invalid gallery publication scope')
+    gallery_paths = {}
+    for e in gallery['entries']:
+        digest, path = e['sha256'], e['path']
+        if not re.fullmatch(r'[a-f0-9]{64}', digest) or not re.fullmatch(r'/assets/images/(family-representatives|published-products)/[a-f0-9]{64}\.(webp|png|jpg|jpeg)', path):
+            raise ValueError('Unexpected gallery publication path')
+        if e.get('clinicalApprovalGranted') is not False or e.get('ownerVisualApproved') is not True:
+            raise ValueError('Gallery visual is not owner-authorized')
+        gallery_paths.setdefault(digest, set()).add('dist' + path)
+
+    # Three independently authorized identification/related-form visuals, not
+    # approved catalog products. Pin the actual archive and public bytes.
+    special = (
+        ('20261215-alfamino-recall-identification', 'alfamino-regional-original.png',
+         '98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae',
+         'recall-identification', 'family:alfamino-400-recall-review'),
+        ('20261215-owner-emad-tamavir', 'tamavir-60-75.webp',
+         '77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7',
+         'related-form-references', 'family:tamavir-60-75'),
+        ('20261215-owner-emad-tamavir', 'triamcinolone-emad-cream.webp',
+         '0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8',
+         'related-form-references', None),
+    )
+    for folder, filename, digest, directory, key in special:
+        archive = Path('docs/review/packshots') / folder
+        entries = json.loads((archive / 'manifest.json').read_text())['entries']
+        matches = [e for e in entries if e.get('productKey') == key and e.get('file') == filename and e.get('sha256') == digest]
+        if len(matches) != 1 or any(matches[0].get(flag) is not False for flag in ('photoApproved', 'clinicalApproved', 'labelVerified', 'runtimeImported', 'productionDisplayAllowed')):
+            raise ValueError('Special gallery reference changed scope')
+        if directory == 'recall-identification':
+            if matches[0].get('recallHold') is not True:
+                raise ValueError('Recall identification lost its hold')
+        elif matches[0].get('ownerVisualApproved') is not True:
+            raise ValueError('Related form lacks owner authorization')
+        path = f'/assets/images/{directory}/{digest}{Path(filename).suffix}'
+        for file in (archive / filename, Path('public' + path)):
+            if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
+                raise ValueError('Special gallery reference changed bytes')
+        gallery_paths.setdefault(digest, set()).add('dist' + path)
+
     if mode == 'production':
-        leaked = present - production_allowed
+        leaked = {digest for digest in present - production_allowed
+                  if not set(bundled[digest]).issubset(gallery_paths.get(digest, set()))}
         if leaked:
             details = '; '.join(f'{source}:{key} {digest} -> {", ".join(bundled[digest])}' for source, key, digest in records if digest in leaked)
             raise ValueError('Review-only image bytes present in regular web build: ' + details)
