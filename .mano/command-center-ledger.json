@@ -29,6 +29,28 @@
       "observed_main": "cdc6f3ad596685074c2125a3770fe85cfeca0372",
       "status": "queued",
       "note": "Direct raw download unavailable in local runtime; isolated GitHub Actions workflow committed at 159101c8ba6fa8e9c07ff0ab67c8139e8414a307, read-only contents permission, pinned source blob, provisional candidate only. Run 49803324307; conclusion not confirmed. No main merge or production publication."
+    },
+    {
+      "id": "command-center-real-image-run-49803324307-result",
+      "type": "test",
+      "observed_main": "cdc6f3ad596685074c2125a3770fe85cfeca0372",
+      "status": "real_image_processing_verified",
+      "run_id": 49803324307,
+      "artifact_id": 17003670817,
+      "source_blob": "df9da6b3fb7a690a24b25179bd107d7cc5e9e482",
+      "original_sha256": "f00d3c3c9b9d05c64fbbac251f0950f7562ca7abbdbf926e99916bce946ea324",
+      "candidate_sha256": "38868ebf1c29eaff0f807a146406090d4112fc08e77309d1ef86ee52830c54e8",
+      "canvas": [
+        1600,
+        1600
+      ],
+      "bbox": [
+        144,
+        435,
+        1456,
+        1164
+      ],
+      "note": "Workflow completed successfully. ZIP downloaded to local runtime; original and candidate decoded, hashes and dimensions independently matched logs, candidate preview inspected. Upscaled from 864px foreground; no new source detail. Rights unknown; exact Iranian market identity and approval pending. No main merge or production publication."
     }
   ]
 }
