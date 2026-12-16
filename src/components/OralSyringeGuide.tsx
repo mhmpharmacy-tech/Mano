@@ -26,3 +26,25 @@ export function OralSyringeGuide({device,dose,instructions}:{device?:OralSyringe
     <p className="text-xs leading-6">خط سبز فقط درجه متناظر با حجم ثبت‌شده است؛ تصویر اندازه واقعی یا آموزش موقعیت پیستون نیست. شیوه خواندن وسیله واقعی را از داروساز بپرسید. اگر وسیله یا درجات متفاوت است، از این تصویر استفاده نکنید.</p>
   </figure>;
 }
+
+/** Educational unit explanation only: never suggest a new dose or a household spoon. */
+export function OralVolumeUnitsGuide(){
+  return <details className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-7" data-testid="oral-volume-units-guide">
+    <summary className="cursor-pointer font-bold">راهنمای قاشق مدرج، قطره و واحد حجم</summary>
+    <p className="mt-2">واحد اصلی دستور دارو میلی‌لیتر (mL) است. یک سی‌سی (cc) همان یک میلی‌لیتر است.</p>
+    <p className="text-xs">اعداد زیر فقط نمونه درجه‌های حک‌شده روی ابزار مدرج دارویی هستند، نه مقدار پیشنهادی برای این دارو.</p>
+    <div className="mt-2 grid grid-cols-3 gap-2">
+      {['۲٫۵','۵','۷٫۵'].map(value=><div key={value} className="min-w-0 rounded-lg border p-2 text-center" data-testid="volume-unit-example">
+        <svg viewBox="0 0 64 36" className="mx-auto h-9 w-16 max-w-full" aria-hidden="true" focusable="false">
+          <path d="M5 18C5 5 26 5 30 18C26 31 5 31 5 18ZM30 18H59" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M10 18H25" stroke="currentColor" strokeWidth="2" strokeDasharray="2 2"/>
+        </svg>
+        <p className="font-bold"><bdi>{value} mL</bdi></p>
+        <p className="text-xs"><bdi>{value} cc</bdi></p>
+      </div>)}
+    </div>
+    <p className="mt-2 font-semibold">قاشق خانگی چای‌خوری، مرباخوری و غذاخوری حجم ثابتی ندارد؛ با آن دارو اندازه نگیرید.</p>
+    <p>برای حجم ثبت‌شده فقط از سرنگ خوراکی یا ابزار مدرج متناسب با همان دارو که داروساز تأیید کرده است استفاده کنید.</p>
+    <p className="mt-2" data-testid="product-specific-drop-note"><strong>قطره:</strong> تعداد قطره در هر میلی‌لیتر ثابت نیست و به فرآورده و قطره‌چکان آن بستگی دارد. اگر دستور برحسب قطره است، فقط تعداد تأییدشده برای همان فرآورده و وسیله را به کار ببرید؛ مانو تبدیل خودکار انجام نمی‌دهد.</p>
+  </details>;
+}
