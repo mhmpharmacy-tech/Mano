@@ -151,6 +151,17 @@
       "status": "conflict_resolved_pr_pending_ci_and_clinical_review",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/571",
       "note": "PR head b9b2074526e08484102a6a013939feea3339cd64 confirmed; 0 commits behind main; 9 intended paths; mergeable true. Preserved issuerLabel and consent changes, exact integer microlitre checks and pharmacist attestation. Old head 8 workflows passed; new head results pending. No merge, real-device usability verification, clinical approval or deployment."
+    },
+    {
+      "id": "medication-use-education-v2-pr582",
+      "type": "system-check",
+      "observed_main": "f0201f9cd3a3fdca1b639bde57ff02b93633bae9",
+      "status": "review_draft_created_publication_disabled",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/582",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/2422bb45febdb4f153102767a750ddd976cf017c"
+      ],
+      "note": "PR 579 previously merged and seven workflows on main succeeded. PR 582 contains three source-backed review lessons and 12 schematic steps in docs/review, not runtime. Readback structural assertions passed; browser visual QA, exact Iranian product preparation data and pharmacist approval pending. No clinical publication or deployment."
     }
   ]
 }
