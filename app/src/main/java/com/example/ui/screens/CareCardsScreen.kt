@@ -737,6 +737,11 @@ private fun CareCardPresentation(
     }
 
     if (expanded) {
+      if (!staff && !card.isEducationalSample && card.closedAtMs == null) {
+        key(card.version, card.medicine, card.strength, card.dosageForm) {
+          NativeCarePackageMatch(card.medicine, card.strength, card.dosageForm, onAskPharmacist)
+        }
+      }
       // Structured Dosage Details Grid
       val specPairs =
         listOf(
