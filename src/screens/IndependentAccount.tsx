@@ -563,6 +563,34 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   }
   const labs = data?.labs ?? [];
   const followups = data?.followups ?? [];
+  const familyCards = family && surface === 'cards' && Boolean(data);
+  const allCases = data?.cases ?? [];
+  const availableCards = familyCards ? allCases.filter(c => c.card && !c.recall && !c.withdrawn) : [];
+  const safetyCards = familyCards ? allCases.filter(c => c.recall || c.withdrawn) : [];
+  const visibleCases = familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : allCases;
+  function openCardFollowup(c: Row) {
+    setFollowupTarget({childId:c.childId,caseId:c.id});
+    setShowFollowupForm(true);
+    requestAnimationFrame(() => document.querySelector('[data-testid="private-care-labs-followups"]')?.scrollIntoView({block:'start'}));
+  }
+  function medicineDirections(item: CardItem) {
+    return <dl className="grid min-w-0 gap-2">
+      <div className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3">
+        <dt className="text-xs font-semibold text-[var(--mano-muted)]">نام دارو</dt>
+        <dd className="break-words text-base font-extrabold">{item.medicine}</dd>
+        <dt className="mt-2 text-xs font-semibold text-[var(--mano-muted)]">غلظت یا قدرت تأییدشده</dt>
+        <dd className="break-words text-lg font-extrabold text-[var(--mano-primary)]">{item.strength}</dd>
+      </div>
+      <div className="rounded-xl bg-[var(--mano-primary-soft)] p-4">
+        <dt className="mb-1 text-xs font-extrabold text-[var(--mano-primary)]">دستور مصرف تأییدشده</dt>
+        <dd className="whitespace-pre-wrap break-words text-base font-semibold leading-8 text-[var(--mano-ink)]">{item.instructions}</dd>
+      </div>
+      <div className="rounded-xl border border-[var(--mano-border)] p-3">
+        <dt className="text-xs font-semibold text-[var(--mano-muted)]">برنامه پیگیری</dt>
+        <dd className="whitespace-pre-wrap break-words text-sm leading-7">{item.followUp}</dd>
+      </div>
+    </dl>;
+  }
   return <section className="mano-sheet" aria-label={titles[surface]} data-testid={'private-care-' + surface}>
     <ManoPageHeader
       titleFa={titles[surface]}
@@ -694,11 +722,21 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         )}
         {surface !== 'profile' && data && <>
           <div id="care-cases-list" className="mano-sheet-section space-y-2">
-            <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>
+            {familyCards ? <div className="space-y-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-4" data-testid="family-care-workspace-summary">
+              <p className="text-xs font-bold text-[var(--mano-primary)]">MANO CARE • ادامه مراقبت در منزل</p>
+              <h3 className="font-display-fa text-xl font-extrabold">برنامه‌های مراقبت کودک</h3>
+              <p className="text-sm leading-7">دستور داروساز، تطبیق دارو و ثبت وضعیت کودک در یک مسیر.</p>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="rounded-xl bg-[var(--mano-surface)] p-3"><strong className="block text-2xl tabular-nums">{availableCards.length.toLocaleString('fa-IR')}</strong><span className="text-xs">کارت صادرشده و بدون ابطال ثبت‌شده</span></div>
+                <div className="rounded-xl bg-[var(--mano-surface)] p-3"><strong className="block text-2xl tabular-nums">{safetyCards.length.toLocaleString('fa-IR')}</strong><span className="text-xs">سوابق نیازمند بررسی اعتبار</span></div>
+              </div>
+              <p className="text-xs leading-6 text-[var(--mano-muted)]">وجود کارت به معنی فعال بودن درمان یا مجاز بودن مصرف مجدد نیست. زمان و دستور تأییدشده را بررسی کنید.</p>
+            </div> : <h3 className="font-display-fa text-sm font-extrabold">{family ? 'درخواست‌های خانواده' : 'صندوق داروخانه'}</h3>}
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
-          {data.cases.map(c => <article className={section} key={c.id} id={'consultation-' + c.id}>
-            <h4>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p><p>{c.question}</p>
+          {visibleCases.map(c => <article className={section + (familyCards ? ' !space-y-4' : '')} key={c.id} id={'consultation-' + c.id}>
+            <h4 className={familyCards ? 'text-base font-extrabold' : undefined}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p>
+            <p className={familyCards ? 'whitespace-pre-wrap break-words text-sm text-[var(--mano-muted)]' : undefined}>{c.question}</p>
             {!family && !c.withdrawn && data.noticeEmailStates && <details className="rounded-xl border p-3">
               <summary className="cursor-pointer font-bold text-sm">وضعیت اطلاع‌رسانی ایمیلی</summary>
               {data.noticeEmailStates.filter(n=>n.caseId===c.id).length===0?<p className="text-xs mt-2">برای این پرونده اعلان ایمیلی ثبت نشده است.</p>:<ul className="space-y-2 mt-2">{data.noticeEmailStates.filter(n=>n.caseId===c.id).map((n,index)=><li className="text-xs" key={n.kind+':'+n.createdAt+':'+index}>{noticeKinds[n.kind]} — {noticeStates[n.state]} · <time dateTime={n.createdAt}>{dateFormat.format(new Date(n.createdAt))}</time></li>)}</ul>}
@@ -729,14 +767,15 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p className="font-bold">اعتبار دستور قبلی پس از لغو دسترسی قابل بررسی نیست.</p>
               <p>برای بررسی دستور مصرف با داروساز یا پزشک تماس بگیرید. صرفاً به دلیل لغو دسترسی، درمان را خودسرانه تغییر ندهید یا قطع نکنید.</p>
             </div> : c.card ? <>
-              <p>کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
+              <p className={familyCards ? 'flex flex-wrap items-center gap-2 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 text-sm font-bold text-[var(--mano-primary)]' : undefined}>{familyCards && <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true"/>}کارت تأییدشدهٔ داروساز · <time dateTime={c.card.issuedAt}>{dateFormat.format(new Date(c.card.issuedAt))}</time></p>
+              {familyCards && <p className="text-xs leading-6 text-[var(--mano-muted)]">داروخانه صادرکننده: {c.pharmacy} · غلظت روی بسته را با مقدار نوشته‌شده در کارت تطبیق دهید. تصویر به تنهایی مبنای شناسایی غلظت نیست.</p>}
               {c.card.items && c.card.items.length>=2 ? <>
                 <h5 className="font-bold">کارت مراقبت چنددارویی · {c.card.items.length.toLocaleString('fa-IR')} دارو</h5>
                 {c.card.items.map((item,index)=><section key={index} className="space-y-2 rounded-xl border p-3" aria-label={'داروی '+(index+1).toLocaleString('fa-IR')}>
                   <h6 className="font-bold">داروی {(index+1).toLocaleString('fa-IR')}</h6>
                   <CareCardPackagePhoto photo={item.photo} medicine={item.medicine} strength={item.strength}/>
                   <CareReminderDisplay plan={item.reminder}/>
-                  <dl>{cardFields.map(k=><div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{item[k]}</dd></div>)}</dl>
+                  {familyCards ? medicineDirections(item) : <dl>{cardFields.map(k=><div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{item[k]}</dd></div>)}</dl>}
                   {!family&&surface==='desk'&&!c.withdrawn&&<button type="button" className={button} onClick={()=>{
                     if(!printCareLabel(item,c.alias,c.pharmacy))setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
                   }}>چاپ برچسب همین دارو</button>}
@@ -744,7 +783,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               </> : <>
                 <CareCardPackagePhoto photo={c.card.photo} medicine={c.card.medicine} strength={c.card.strength}/>
                 <CareReminderDisplay plan={c.card.reminder}/>
-                <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>
+                {familyCards ? medicineDirections(c.card) : <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>}
                 {!family && surface === 'desk' && !c.withdrawn &&
                   <button type="button" className={button} onClick={() => {
                     if (c.card && !printCareLabel(c.card,c.alias,c.pharmacy)) setNotice('مرورگر پنجره چاپ را مسدود کرد؛ اجازه باز شدن پنجره را بررسی کنید.');
@@ -770,7 +809,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   }
                 }}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
             {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
-              onReport={family&&surface==='cards'?()=>{setFollowupTarget({childId:c.childId,caseId:c.id});setShowFollowupForm(true);document.querySelector('[data-testid="private-care-labs-followups"]')?.scrollIntoView({block:'start'});}:undefined}/>}
+              onReport={family&&surface==='cards'?()=>openCardFollowup(c):undefined}/>}
+            {familyCards && c.card && !c.recall && !c.withdrawn && <div className="no-print space-y-2 rounded-2xl border border-[var(--mano-primary-border)] p-3" data-testid="family-card-quick-followup">
+              <h5 className="font-bold">وضعیت کودک چگونه است؟</h5>
+              <p className="text-xs leading-6">گزارش وضعیت و مصرف به همین پرونده متصل می‌شود. در وضعیت فوری منتظر پاسخ داروخانه نمانید.</p>
+              <button type="button" className="mano-btn-primary min-h-11 w-full" onClick={()=>openCardFollowup(c)}>ثبت پیگیری این کارت</button>
+            </div>}
             {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
               <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
               <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/recall')}>
