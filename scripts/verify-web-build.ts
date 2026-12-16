@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -24,6 +25,28 @@ for (const entry of entries) {
 
 const mascot = await readFile(path.join(dist, 'assets/images/mano-orbit-transparent.png'));
 if (mascot.length < 32 || mascot[25] !== 6) throw new Error('Mascot must be a true RGBA PNG');
+
+// Verify the actual deployable bytes, not just the source tree or manifest.
+const manifest = JSON.parse(await readFile(new URL('../src/data/catalog-review/normalized-display-photos.json', import.meta.url), 'utf8')) as {
+  entries: { displayAllowed: boolean; displayPath: string; displaySha256: string }[];
+};
+if (!Array.isArray(manifest.entries) || !manifest.entries.length) throw new Error('Missing normalized display registry');
+const verifiedPaths = new Set<string>();
+for (const row of manifest.entries) {
+  if (row.displayAllowed !== true) continue;
+  if (!/^\/assets\/images\/normalized-display\/[0-9a-f]{64}\.webp$/.test(row.displayPath) ||
+      !/^[0-9a-f]{64}$/.test(row.displaySha256) || verifiedPaths.has(row.displayPath)) {
+    throw new Error('Invalid or duplicate normalized display registry entry');
+  }
+  const filename = path.resolve(dist, '.' + row.displayPath);
+  const bytes = await readFile(filename);
+  if (createHash('sha256').update(bytes).digest('hex') !== row.displaySha256) {
+    throw new Error('Built normalized display hash mismatch: ' + row.displayPath);
+  }
+  verifiedPaths.add(row.displayPath);
+}
+if (!verifiedPaths.size) throw new Error('No normalized display assets verified');
+console.log('Verified ' + verifiedPaths.size + ' normalized display assets in ' + outputDirectory);
 
 const secretValues = ['GEMINI_API_KEY', 'MANO_GATEWAY_ACCESS_TOKEN']
   .map((name) => process.env[name]).filter((value): value is string => Boolean(value && value.length >= 16));
