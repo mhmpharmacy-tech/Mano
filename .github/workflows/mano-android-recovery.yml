@@ -60,14 +60,14 @@ jobs:
           JSON
           gradle_log="$(mktemp)"
           trap 'rm -f "$gradle_log"' EXIT
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4; do
             if gradle :app:assembleDebug :app:testDebugUnitTest --no-daemon --no-build-cache --no-configuration-cache --stacktrace 2>&1 | tee "$gradle_log"; then
               break
             fi
-            if [ "$attempt" = 3 ] || ! grep -Fq 'Received status code 429' "$gradle_log"; then
+            if [ "$attempt" = 4 ] || ! grep -Fq 'Received status code 429' "$gradle_log"; then
               exit 1
             fi
-            sleep "$((attempt * 30))"
+            sleep "$((60 * (1 << (attempt - 1))))"
           done
           apk=$(find app/build/outputs/apk/debug -name '*.apk' -type f -print -quit)
           test -n "$apk"
