@@ -87,7 +87,7 @@ jobs:
           docker exec -u postgres "$PG_CONTAINER" createdb mano_care
           docker exec -u postgres "$PG_CONTAINER" psql -d mano_care -v ON_ERROR_STOP=1 -c "CREATE ROLE mano_care_app LOGIN PASSWORD 'ci-care-only'"
           MANO_CARE_LIARA_REVIEW=true VITE_MANO_PRIVATE_CARE=true VITE_MANO_ONLINE_ENABLED=false npm run build --prefix ..
-          node care/pilot.test.mjs
+          MANO_CARE_TEST_BASE_ONLY=true node care/pilot.test.mjs
           node --test unit.test.mjs care/family-crypto.test.mjs
           node care/family-password.test.mjs
       - name: Restore synthetic care backup into an isolated disposable container
@@ -95,3 +95,21 @@ jobs:
           PG_CONTAINER: ${{ job.services.postgres.id }}
           MANO_CARE_TEST_DISPOSABLE: 'true'
         run: bash care/synthetic-restore-drill.sh
+      - name: Verify all care extensions on an independent disposable fixture
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+          MANO_CARE_TEST_DISPOSABLE: 'true'
+          MANO_CARE_DATABASE_URL: postgresql://mano_care_app:ci-care-only@localhost:5432/mano_care
+          MANO_CARE_OPERATOR_URL: postgresql://postgres:ci-admin-synthetic-only@localhost:5432/mano_care
+          MANO_CARE_DB_CA_FILE: ${{ runner.temp }}/mano-ci-tls/ca.crt
+          MANO_CARE_TLS_CERT_FILE: ${{ runner.temp }}/mano-ci-tls/server.crt
+          MANO_CARE_TLS_KEY_FILE: ${{ runner.temp }}/mano-ci-tls/server.key
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTIONS" = true
+          test "$MANO_CARE_TEST_DISPOSABLE" = true
+          test "$(docker inspect --format '{{.Config.Image}}' "$PG_CONTAINER")" = postgres:18
+          # Keep the original auth/restore fixture; no DROP or reuse of a live database.
+          docker exec -u postgres "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -d mano_stage -c "ALTER DATABASE mano_care RENAME TO mano_care_auth_restore_fixture"
+          docker exec -u postgres "$PG_CONTAINER" createdb mano_care
+          node care/pilot.test.mjs
