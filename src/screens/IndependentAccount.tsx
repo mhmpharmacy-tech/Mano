@@ -30,12 +30,13 @@ import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
 import { CARE_INSTRUCTION_LIMIT, composeCareInstructions, LIQUID_DIRECTION_LIMIT } from '../domain/careHandover.ts';
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
+import { issuedLiquidDoseDisplay, type IssuedLiquidDose } from '../domain/issuedLiquidDose.ts';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
-type CardItem = { medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
+type CardItem = { liquidDose?: IssuedLiquidDose; medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
 type Card = CardItem & { issuedAt: string; items?: CardItem[]; followupSchedule?: FollowupSchedule };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
@@ -574,6 +575,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     requestAnimationFrame(() => document.querySelector('[data-testid="private-care-labs-followups"]')?.scrollIntoView({block:'start'}));
   }
   function medicineDirections(item: CardItem) {
+    const dose = issuedLiquidDoseDisplay(item.liquidDose,item.instructions);
     return <dl className="grid min-w-0 gap-2">
       <div className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3">
         <dt className="text-xs font-semibold text-[var(--mano-muted)]">نام دارو</dt>
@@ -581,6 +583,12 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         <dt className="mt-2 text-xs font-semibold text-[var(--mano-muted)]">غلظت یا قدرت تأییدشده</dt>
         <dd className="break-words text-lg font-extrabold text-[var(--mano-primary)]">{item.strength}</dd>
       </div>
+      {dose && <div className="rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4" data-testid="issued-liquid-dose">
+        <dt className="text-sm font-bold text-[var(--mano-primary)]">حجم هر نوبت طبق دستور ثبت‌شده</dt>
+        <dd className="mt-2 flex flex-wrap items-baseline gap-2"><bdi className="text-4xl font-extrabold tabular-nums">{dose.ml}</bdi><span className="text-lg font-bold">میلی‌لیتر</span></dd>
+        <dd className="mt-1 text-sm">معادل {dose.mg} میلی‌گرم</dd>
+        <dd className="mt-2 text-xs leading-6 text-[var(--mano-muted)]">این مقدار از دستور داروساز نمایش داده می‌شود، نه محاسبه مجدد. نوع و درجه‌بندی وسیله اندازه‌گیری باید با داروساز تطبیق داده شود.</dd>
+      </div>}
       <div className="rounded-xl bg-[var(--mano-primary-soft)] p-4">
         <dt className="mb-1 text-xs font-extrabold text-[var(--mano-primary)]">دستور مصرف تأییدشده</dt>
         <dd className="whitespace-pre-wrap break-words text-base font-semibold leading-8 text-[var(--mano-ink)]">{item.instructions}</dd>

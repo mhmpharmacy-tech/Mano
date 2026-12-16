@@ -289,6 +289,10 @@ export async function workspace(client, actor) {
     outgoing.previous_case_id IS NOT NULL AS "replacementRequested",
     CASE WHEN k.case_id IS NOT NULL AND r.case_id IS NULL AND c.withdrawn_at IS NULL THEN jsonb_build_object('medicine',k.medicine,'strength',k.strength,
       'instructions',k.instructions,'followUp',k.follow_up,'issuedAt',k.issued_at)
+      || CASE WHEN k.review->>'version'='review-v1' AND k.review->>'mode'='liquid'
+          AND jsonb_typeof(k.review->'liquid'->'enteredMl')='string' AND jsonb_typeof(k.review->'liquid'->'enteredMg')='string'
+        THEN jsonb_build_object('liquidDose',jsonb_build_object('ml',k.review->'liquid'->>'enteredMl','mg',k.review->'liquid'->>'enteredMg'))
+        ELSE '{}'::jsonb END
       || CASE WHEN jsonb_typeof(k.review->'photo')='object' THEN jsonb_build_object('photo',jsonb_build_object('key',k.review->'photo'->>'key','sha256',k.review->'photo'->>'sha256')) ELSE '{}'::jsonb END
       || CASE WHEN jsonb_typeof(k.review->'reminder')='object' THEN jsonb_build_object('reminder',k.review->'reminder') ELSE '{}'::jsonb END
       || CASE WHEN k.review->'followupSchedule'->>'version'='followup-v1'
@@ -308,6 +312,10 @@ export async function workspace(client, actor) {
         THEN jsonb_build_object('items',(SELECT jsonb_agg(jsonb_build_object(
           'medicine',i.value->>'medicine','strength',i.value->>'strength',
           'instructions',i.value->>'instructions','followUp',i.value->>'followUp')
+          || CASE WHEN (i.value->'review')->>'version'='review-v1' AND (i.value->'review')->>'mode'='liquid'
+              AND jsonb_typeof((i.value->'review')->'liquid'->'enteredMl')='string' AND jsonb_typeof((i.value->'review')->'liquid'->'enteredMg')='string'
+            THEN jsonb_build_object('liquidDose',jsonb_build_object('ml',(i.value->'review')->'liquid'->>'enteredMl','mg',(i.value->'review')->'liquid'->>'enteredMg'))
+            ELSE '{}'::jsonb END
           || CASE WHEN jsonb_typeof(i.value->'photo')='object' THEN jsonb_build_object('photo',jsonb_build_object('key',i.value->'photo'->>'key','sha256',i.value->'photo'->>'sha256')) ELSE '{}'::jsonb END
           || CASE WHEN jsonb_typeof(i.value->'reminder')='object' THEN jsonb_build_object('reminder',i.value->'reminder') ELSE '{}'::jsonb END ORDER BY i.ordinality)
           FROM jsonb_array_elements(k.review->'multiMedicine'->'items') WITH ORDINALITY AS i(value,ordinality)))
