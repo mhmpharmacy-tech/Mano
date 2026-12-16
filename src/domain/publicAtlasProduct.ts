@@ -87,6 +87,7 @@ export function findPublicAtlasProduct(key: string) {
   return {...visual, product, key};
 }
 export const publicAtlasProducts = [...products.values()];
+export function findActiveAtlasProduct(key: string) { return products.get(key); }
 export function searchPublicAtlasProducts(query: string, category?: string) {
   return publicAtlasProducts.filter(p=>(!category || p.group===category) && matchesPackageSearch([p.name,p.key.replace(/[:_0-9-]/g,' '),...Object.values(p.reportedIdentity??{}).filter(Boolean)].join(' '),query));
 }
