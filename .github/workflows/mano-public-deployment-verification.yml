@@ -18,9 +18,9 @@ jobs:
           import { createHash } from 'node:crypto';
           const origin = 'https://manokid.com';
           let failures = 0;
-          async function check(name, pathname, verify, required = true) {
+          async function check(name, pathname, verify, required = true, extraHeaders = {}) {
             try {
-              const r = await fetch(origin + pathname, {redirect:'error',signal:AbortSignal.timeout(12000),headers:{'cache-control':'no-cache'}});
+              const r = await fetch(origin + pathname, {redirect:'error',signal:AbortSignal.timeout(12000),headers:{'cache-control':'no-cache',...extraHeaders}});
               const ok = r.status === 200 && await verify(r);
               console.log((ok?'PASS':required?'FAIL':'WARN')+' '+name+' HTTP '+r.status);
               if(!ok && required) failures++;
@@ -45,7 +45,7 @@ jobs:
           await check('care readiness (not production authorization)','/api/care/ready',async r=>{
             const j=await r.json();console.log('Care contract recognized: '+(j.contract==='mano-care-v1')+'; encrypted DB transport: '+(j.databaseTls===true));
             return j.ready===true && j.contract==='mano-care-v1' && j.databaseTls===true;
-          },false);
+          },false,{'x-mano-care':'1'});
           await check('Android assetlinks JSON (signer not independently verified)','/.well-known/assetlinks.json',async r=>/^application\/json(?:\s*;|$)/i.test(r.headers.get('content-type')||'') && Array.isArray(await r.json()),false);
           console.log('No exact deployed commit, authenticated workflow, or release signer verification is implied.');
           process.exitCode=failures?1:0;
