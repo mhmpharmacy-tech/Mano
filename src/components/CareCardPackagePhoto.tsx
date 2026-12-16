@@ -3,7 +3,7 @@ import published from '../data/catalog-review/published-product-photos.json';
 import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import review from '../data/clinical-rules/catalog-storage-brand-review.json';
-import { buildCarePhotoOptions,findCarePhoto,type CarePhotoBinding } from '../domain/careCardPhotoOptions.ts';
+import { buildCarePhotoOptions,filterCarePhotoOptions,findCarePhoto,type CarePhotoBinding } from '../domain/careCardPhotoOptions.ts';
 
 const options=buildCarePhotoOptions(published,catalog,scope,review);
 export type {CarePhotoBinding};
@@ -18,14 +18,22 @@ export function selectedCareCardPhoto(body:Record<string,unknown>):CarePhotoSele
 }
 export function CareCardPhotoSelect(){
   const [key,setKey]=useState('');
+  const [query,setQuery]=useState('');
   const [confirmed,setConfirmed]=useState(false);
   const [failed,setFailed]=useState('');
   const option=options.find(x=>x.key===key);
+  const matches=filterCarePhotoOptions(options,query);
+  const visible=option&&!matches.some(x=>x.key===key)?[option,...matches]:matches;
   return <fieldset className="space-y-2 rounded-xl border p-3" data-testid="care-card-photo-select">
     <legend className="font-bold">تصویر بسته دارو (اختیاری)</legend>
     <p className="text-xs">فقط فرآورده‌های دارای مرجع تصویری و اطلاعات هویتی کافی در این فهرست هستند. نبود تصویر مانع صدور کارت نیست.</p>
+    <label className="block text-sm">جست‌وجوی نام، ماده مؤثره، شرکت، شکل یا غلظت
+      <input type="search" className="mano-input" value={query} maxLength={120} onChange={e=>setQuery(e.target.value)} autoComplete="off" data-testid="care-photo-search"/>
+    </label>
+    <p role="status" className="text-xs" data-testid="care-photo-result-count">{matches.length.toLocaleString('fa-IR')} نتیجه{option&&!matches.some(x=>x.key===key)?' · انتخاب قبلی حفظ شده است':''}</p>
+    {matches.length===0&&<p className="text-xs">مرجع تصویری واجد شرایط مطابق جست‌وجو یافت نشد. می‌توانید بدون عکس ادامه دهید.</p>}
     <label className="block text-sm">انتخاب فرآورده<select className="mano-input" name="care_photoKey" value={key} onChange={e=>{setKey(e.target.value);setConfirmed(false);setFailed('');}}>
-      <option value="">بدون عکس</option>{options.map(x=><option key={x.key} value={x.key}>{x.name}</option>)}
+      <option value="">بدون عکس</option>{visible.map(x=><option key={x.key} value={x.key}>{x.name} · {x.identity.strength} · {x.identity.form}</option>)}
     </select></label>
     {option&&<>
       <input type="hidden" name="care_photoHash" value={option.sha256}/>
