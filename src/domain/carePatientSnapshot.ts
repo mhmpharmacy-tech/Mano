@@ -9,7 +9,8 @@ export function snapshotWeightGrams(raw:unknown):number|null{
   return grams>=1&&grams<=300000?grams:null;
 }
 export function tehranDate(now:Date):string{
-  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  return ['year','month','day'].map(k=>parts.find(p=>p.type===k)?.value??'').join('-');
 }
 function dateValid(value:unknown,today:string):value is string{
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value)||value<'1900-01-01'||value>today)return false;
