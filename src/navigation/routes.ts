@@ -21,6 +21,16 @@ export type AppRoute =
   | { name: 'labs' }
   | { name: 'my-child'; loginEntry?: 'family' | 'professional' };
 
+// Explicit account entry is a UI intent, never a grant of server privileges.
+export function explicitCareEntryRole(route: AppRoute): 'family' | 'pharmacist' | null {
+  if (route.name === 'pharmacist-portal') return 'pharmacist';
+  if ('loginEntry' in route) {
+    if (route.loginEntry === 'family') return 'family';
+    if (route.loginEntry === 'professional') return 'pharmacist';
+  }
+  return null;
+}
+
 export function routeToHash(route: AppRoute): string {
   if ('loginEntry' in route && route.loginEntry) {
     if(route.name === 'my-child' && route.loginEntry === 'family') return '#/family-login';

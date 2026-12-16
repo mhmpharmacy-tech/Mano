@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { getRouteTitleFa, parseHashToRoute, routeToHash, type AppRoute } from './routes.ts';
+import { explicitCareEntryRole, getRouteTitleFa, parseHashToRoute, routeToHash, type AppRoute } from './routes.ts';
 
 describe('Hash routes', () => {
   it('preserves every top-level destination and its canonical hash', () => {
@@ -85,4 +85,12 @@ it('keeps family and professional sign-in URLs distinct',()=>{
   assert.doesNotMatch(getRouteTitleFa(professional), /پزشک/);
   const legacyDesk={name:'ask-pharmacist',loginEntry:'family',initialTopic:'سؤال'} as const;
   assert.deepEqual(parseHashToRoute(routeToHash(legacyDesk)),legacyDesk);
+});
+it('keeps the staff portal explicitly professional and shared care surfaces role-neutral', () => {
+  assert.equal(explicitCareEntryRole(parseHashToRoute('#/pharmacist-portal')), 'pharmacist');
+  assert.equal(explicitCareEntryRole(parseHashToRoute('#/professional-login')), 'pharmacist');
+  assert.equal(explicitCareEntryRole(parseHashToRoute('#/family-login')), 'family');
+  assert.equal(explicitCareEntryRole(parseHashToRoute('#/ask-pharmacist')), null);
+  assert.equal(explicitCareEntryRole(parseHashToRoute('#/care-cards')), null);
+  assert.equal(explicitCareEntryRole(parseHashToRoute('#/my-child')), null);
 });
