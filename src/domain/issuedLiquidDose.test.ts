@@ -23,5 +23,7 @@ test('synthetic reserved dose heading variants suppress conflicting issued visua
     '؛ مقدار هر نوبت: ۲۵ میلی‌لیتر',
     '\nمقدار هر نوبت： ۲۵ میلی‌لیتر',
     '\u2028مقدار هر نوبت: ۲۵ میلی‌لیتر',
+    '؛ مقدار\u200cهر\u200bنوبت: ۲۵ میلی‌لیتر',
+    '؛ مقدارهرنوبت: ۲۵ میلی‌لیتر',
   ]) assert.equal(issuedLiquidDoseDisplay(dose,directions+suffix),null);
 });
