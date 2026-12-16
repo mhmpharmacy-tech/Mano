@@ -166,6 +166,11 @@ export const HomeScreen: React.FC = () => {
         )}
       </section>
 
+      <button type="button" data-testid="home-product-atlas" onClick={() => navigate({ name: 'product-atlas' })} className="flex min-h-[64px] w-full items-center justify-between gap-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4 text-right focus-visible:outline-2 focus-visible:outline-offset-2">
+        <span><span className="block font-extrabold text-[var(--mano-primary)]">اطلس محصولات مانو</span><span className="block text-xs leading-6 text-[var(--mano-muted)]">شناخت بسته‌بندی دارو، مکمل و شیر خشک</span></span>
+        <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
+      </button>
+
       {/* 1. Luminous Soft-Glass Hero Sanctuary — Product Introduction & Quick Actions */}
       <section
         aria-labelledby="home-heading"
