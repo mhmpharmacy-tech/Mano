@@ -609,19 +609,19 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <button className={button} onClick={() => void run(async () => { await api('logout', {}); clear(); })}>خروج از حساب مستقل</button>
           </div>
         </div>
-        {family && data && <CurrentCareReminders key={user.context} context={user.context}
+        {family && data && <CurrentCareReminders key={'reminders:'+user.context} context={user.context}
           check={signal=>api<{count:number;scope:string}>('current-reminders',undefined,user.context,signal)}
           onOpen={()=>{if(surface!=='cards')navigate({name:'care-cards'});else document.getElementById('care-cases-list')?.scrollIntoView({block:'start'});}}/>}
-        {!family && data && <ConsultationNotifications key={user.context} context={user.context} api={api} onOpen={caseId => {
+        {!family && data && <ConsultationNotifications key={'consultation-notices:'+user.context} context={user.context} api={api} onOpen={caseId => {
           if (surface !== 'desk') navigate({ name: 'ask-pharmacist', loginEntry: 'professional' });
           else document.getElementById('consultation-' + caseId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }} />}
         {surface === 'desk' && !family && data && <div className={section}><UnifiedProductReviewDesk /></div>}
-        {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={user.context}
+        {surface === 'desk' && !family && data && <div className={section}><PrivateLiquidConsistency key={'liquid-check:'+user.context}
           check={body=>api<{status:'consistent'|'mismatch'|'invalid';invalidFields?:string[]}>('liquid-consistency',body,user.context)}/></div>}
         {surface === 'profile' && family && !data && <p role="status" className="mano-sheet-section text-sm leading-6">فهرست پرونده‌ها هنوز از سرور تأیید نشده است. برای جلوگیری از ثبت تکراری، ابتدا اتصال را بررسی و پرونده‌ها را به‌روزرسانی کنید.</p>}
         {surface === 'profile' && family && data && <>
-          {data.pushDevice && (data.pushDevice.registered||data.pushDevice.registrationEnabled) && <FamilyPushDevice key={user.context} status={data.pushDevice} save={async request=>{
+          {data.pushDevice && (data.pushDevice.registered||data.pushDevice.registrationEnabled) && <FamilyPushDevice key={'push-device:'+user.context} status={data.pushDevice} save={async request=>{
             const context=user.context;
             if(pending.current||!active.current||current.current!==context||document.visibilityState==='hidden')throw Error('Session changed');
             pending.current=true;setBusy(true);
@@ -653,15 +653,15 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             <h3 className="text-base font-extrabold">پرونده‌های فرزندان</h3><p className="text-xs leading-6 text-[var(--mano-muted)]">سن نمایش‌داده‌شده مربوط به زمان ایجاد پرونده است، نه سن فعلی. برای هر ارزیابی، سن و وزن فعلی باید جداگانه تأیید شود.</p>
             {data.children.length > 0 ? <ul className="mano-list-divided">{data.children.map(c => <li key={c.id} className="break-words py-2.5"><span className="font-bold">{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</span><p className="mt-1 text-xs text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}</p></li>)}</ul> : <p className="text-sm text-[var(--mano-muted)]">هنوز پرونده‌ای در این حساب ثبت نشده است.</p>}
           </section>
-          <form data-testid="private-child-create-form" key={user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
+          <form data-testid="private-child-create-form" key={'create-child:'+user.context} className={'no-print ' + section} onSubmit={e => send(e, 'children')}>
             <h3 className="text-base font-extrabold">{data.children.length ? 'افزودن فرزند دیگر' : 'ایجاد اولین پرونده کودک'}</h3>
             <p className="text-xs leading-6 text-[var(--mano-muted)]">نام مستعار و سن کودک را در زمان ثبت وارد کنید. پس از ثبت کودک، می‌توانید سن دقیق، وزن، حساسیت‌های دارویی و سابقه بیماری‌های قبلی را در بخش پرونده تکمیلی پایین ثبت کنید.</p>
             <Field name="alias" max={80} placeholder="مثلاً نازنین یا کودک اول" /><Field name="ageMonths" max={3} placeholder="مثلاً ۱۸" />
             <button type="submit" className={button}>ثبت کودک در حساب</button>
           </form>
-          {data.children.length > 0 && Array.isArray(data.profileRevisions) && <div className={section}><ChildProfileRevisionPanel key={user.context} children={data.children} revisions={data.profileRevisions} onSubmit={e=>send(e,'child-profile-revisions')} /></div>}
-          {data.children.length > 0 && Array.isArray(data.trackingRecords) && <div className={section}><ChildTrackingPanel key={user.context} children={data.children} records={data.trackingRecords} onSubmit={e=>send(e,'child-tracking-records')} /></div>}
-          <LabRangeWorksheet key={user.context} embedded />
+          {data.children.length > 0 && Array.isArray(data.profileRevisions) && <div className={section}><ChildProfileRevisionPanel key={'child-revision:'+user.context} children={data.children} revisions={data.profileRevisions} onSubmit={e=>send(e,'child-profile-revisions')} /></div>}
+          {data.children.length > 0 && Array.isArray(data.trackingRecords) && <div className={section}><ChildTrackingPanel key={'child-tracking:'+user.context} children={data.children} records={data.trackingRecords} onSubmit={e=>send(e,'child-tracking-records')} /></div>}
+          <LabRangeWorksheet key={'lab-worksheet:'+user.context} embedded />
         </>}
         <div className="mano-sheet-section no-print flex flex-wrap gap-2">
           {surface !== 'desk' && <button className={button} onClick={() => navigate({ name: 'ask-pharmacist' })}>{family ? 'درخواست از داروخانه' : 'ورود به میز داروساز'}</button>}

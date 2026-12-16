@@ -60,7 +60,16 @@ export function PreservedPackshotEvidence({productKey}:{productKey:string}){
   const iran=iranPackshots.find(({r})=>r.productKey===productKey);
   if(iran)found.push({...iran,mode:'private_iran_reference_review_only',alias:false});
   const exact=found.filter(row=>!row.alias);
-  const rows=exact.length?exact:found.filter(row=>row.alias);
+  const candidates=exact.length?exact:found.filter(row=>row.alias);
+  // The same archived bytes may exist in multiple reviewed source manifests.
+  // Preserve their evidence in the archive, but render each visual only once.
+  const seen=new Set<string>();
+  const rows=candidates.filter(row=>{
+    const identity=row.r.sha256&&/^[a-f0-9]{64}$/.test(row.r.sha256)?row.r.sha256:row.src;
+    if(seen.has(identity))return false;
+    seen.add(identity);
+    return true;
+  });
   if(!rows.length)return null;
   const visualLabel=(r:Evidence)=>r.origin==='iran_package_reference'?(r.visualMatchApproved?'تطبیق بصری تأییدشده · '+(r.visualKind==='manufacturer_visual'?'تصویر سازنده':'عکس بسته‌بندی'):'در انتظار تطبیق'): 'در انتظار تطبیق';
   return <details key={productKey} className="space-y-2 rounded-[14px] border border-[var(--mano-border)] p-3" data-testid="preserved-packshot-evidence">
