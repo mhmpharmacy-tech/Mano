@@ -24,6 +24,7 @@ pluginManagement {
                     includeVersion("org.jetbrains.kotlin.plugin.serialization", "org.jetbrains.kotlin.plugin.serialization.gradle.plugin", "2.2.10")
                     includeVersion("org.jetbrains.kotlin", "kotlin-serialization", "2.2.10")
                     includeVersion("org.jetbrains.kotlin", "kotlin-gradle-plugins-bom", "2.2.10")
+                    includeVersion("org.apache.httpcomponents", "httpmime", "4.5.6")
                 }
             }
         }
