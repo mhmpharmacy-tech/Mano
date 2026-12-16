@@ -118,10 +118,10 @@ export const HomeScreen: React.FC = () => {
           />
         </div>
         <div className="w-full min-w-0 space-y-0.5">
-          <span className="font-display-fa block w-full min-w-0 text-sm font-extrabold leading-6 text-[var(--mano-ink)] [overflow-wrap:anywhere] group-hover:text-[var(--mano-primary)]">
+          <span className="font-display-fa block w-full min-w-0 text-sm font-extrabold leading-[1.4] text-[var(--mano-ink)] [overflow-wrap:anywhere] group-hover:text-[var(--mano-primary)]">
             {feature.labelFa}
           </span>
-          <span className="block w-full min-w-0 break-words text-xs leading-5 text-[var(--mano-muted)]">
+          <span className="block w-full min-w-0 break-words text-xs leading-[1.5] text-[var(--mano-muted)]">
             {feature.descriptionFa}
           </span>
         </div>
@@ -827,7 +827,7 @@ export const HomeScreen: React.FC = () => {
           {/* Scrollable Sheet Content */}
           <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
             {activeSheet === 'core' ? (
-              <div className="mano-stagger-grid grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              <div className="mano-stagger-grid grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {PRACTICAL_TOOL_IDS.map(renderFeature)}
               </div>
             ) : activeSheet === 'supplements' ? (
@@ -880,7 +880,7 @@ export const HomeScreen: React.FC = () => {
                 {GUIDE_GROUPS.map((group) => (
                   <div key={group.id} data-testid={`home-guide-group-${group.id}`} className="space-y-2">
                     <p className="px-0.5 text-[11px] font-extrabold text-[var(--mano-muted)]">{group.titleFa}</p>
-                    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                       {group.featureIds.map(renderFeature)}
                     </div>
                   </div>
