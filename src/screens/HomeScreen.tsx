@@ -118,10 +118,10 @@ export const HomeScreen: React.FC = () => {
           />
         </div>
         <div className="w-full min-w-0 space-y-0.5">
-          <span className="font-display-fa line-clamp-1 block w-full min-w-0 text-xs font-extrabold leading-[1.4] text-[var(--mano-ink)] [overflow-wrap:anywhere] group-hover:text-[var(--mano-primary)]">
+          <span className="font-display-fa block w-full min-w-0 text-sm font-extrabold leading-6 text-[var(--mano-ink)] [overflow-wrap:anywhere] group-hover:text-[var(--mano-primary)]">
             {feature.labelFa}
           </span>
-          <span className="line-clamp-2 block w-full min-w-0 text-[11px] leading-[1.45] text-[var(--mano-muted)]">
+          <span className="block w-full min-w-0 break-words text-xs leading-5 text-[var(--mano-muted)]">
             {feature.descriptionFa}
           </span>
         </div>
@@ -161,6 +161,7 @@ export const HomeScreen: React.FC = () => {
             onClick={() => navigate(privateCareEnabled ? { name: 'my-child', loginEntry: 'family' } : { name: 'my-child' })}
             className="mano-btn-primary min-h-[64px] min-w-0 flex-col rounded-2xl px-3 py-3 text-center"
           >
+            <ManoFeatureGlyph iconKey="Baby" className="h-6 w-6 shrink-0" />
             <span className="text-sm font-extrabold">{privateCareEnabled ? 'ورود خانواده' : 'فضای خانواده'}</span>
             <span className="text-[11px] font-medium leading-5">پرونده کودک و مراقبت</span>
           </button>
@@ -170,6 +171,7 @@ export const HomeScreen: React.FC = () => {
             onClick={() => navigate(privateCareEnabled ? { name: 'ask-pharmacist', loginEntry: 'professional' } : { name: 'pharmacist-portal' })}
             className="flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-3 py-3 text-center text-[var(--mano-plum-ink)] focus-visible:outline-2 focus-visible:outline-offset-2"
           >
+            <ManoFeatureGlyph iconKey="NotebookPen" className="h-6 w-6 shrink-0" />
             <span className="text-sm font-extrabold">{privateCareEnabled ? 'ورود داروساز' : 'پرتال داروسازان'}</span>
             <span className="text-[11px] font-medium leading-5">میز کار مستقل داروخانه</span>
           </button>
@@ -180,7 +182,7 @@ export const HomeScreen: React.FC = () => {
       </section>
 
       <button type="button" data-testid="home-product-atlas" onClick={() => navigate({ name: 'product-atlas' })} className="flex min-h-[64px] w-full items-center justify-between gap-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4 text-right focus-visible:outline-2 focus-visible:outline-offset-2">
-        <span><span className="block font-extrabold text-[var(--mano-primary)]">اطلس محصولات مانو</span><span className="block text-xs leading-6 text-[var(--mano-muted)]">شناخت بسته‌بندی دارو، مکمل و شیر خشک</span></span>
+        <span className="flex min-w-0 flex-1 items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]"><ManoFeatureGlyph iconKey="Pill" className="h-6 w-6" /></span><span className="min-w-0"><span className="block font-extrabold text-[var(--mano-primary)]">اطلس محصولات مانو</span><span className="block text-xs leading-6 text-[var(--mano-muted)]">شناخت بسته‌بندی دارو، مکمل و شیر خشک</span></span></span>
         <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
       </button>
 
@@ -252,7 +254,7 @@ export const HomeScreen: React.FC = () => {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/16">
                   <ManoFeatureGlyph iconKey="Stethoscope" className="h-[18px] w-[18px] shrink-0" />
                 </span>
-                <span className="truncate">بررسی علائم کودک</span>
+                <span className="min-w-0 break-words text-center leading-5">بررسی علائم کودک</span>
               </button>
 
               <button
@@ -264,7 +266,7 @@ export const HomeScreen: React.FC = () => {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-white/15 dark:text-[var(--mano-hero-glow)]">
                   <ManoFeatureGlyph iconKey="Calculator" className="h-[18px] w-[18px] shrink-0" />
                 </span>
-                <span className="truncate">نمایش حجم تب‌بر</span>
+                <span className="min-w-0 break-words text-center leading-5">نمایش حجم تب‌بر</span>
               </button>
 
               <button
@@ -276,7 +278,7 @@ export const HomeScreen: React.FC = () => {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/18">
                   <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
                 </span>
-                <span className="truncate">ارتباط با داروساز</span>
+                <span className="min-w-0 break-words text-center leading-5">ارتباط با داروساز</span>
               </button>
             </div>
 
@@ -298,17 +300,16 @@ export const HomeScreen: React.FC = () => {
                   <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
                     {isOnline ? (
                       <>
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--mano-primary)] opacity-60 motion-reduce:hidden" />
                         <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--mano-primary)]" />
                       </>
                     ) : (
                       <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--mano-warn)]" />
                     )}
                   </span>
-                  <span className="truncate">
+                  <span className="min-w-0 break-words">
                     {isOnline
-                      ? 'آماده‌باش اورژانس ۲۴ ساعته · آنلاین'
-                      : 'حالت آفلاین · راهنمای اورژانس و ۱۱۵ آماده است'}
+                      ? 'اتصال اینترنت دستگاه برقرار است'
+                      : 'اتصال اینترنت دستگاه قطع است؛ راهنمای آفلاین را ببینید'}
                   </span>
                 </span>
                 <span
@@ -318,7 +319,7 @@ export const HomeScreen: React.FC = () => {
                       : 'inline-flex shrink-0 items-center rounded-full border border-[var(--mano-warn-border)] bg-[var(--mano-warn-soft)] px-2.5 py-0.5 text-[11.5px] font-bold leading-5 tracking-normal text-[var(--mano-warn-ink)]'
                   }
                 >
-                  {isOnline ? 'پاسخگویی سریع ۱۱۵' : 'دسترسی آفلاین فعال'}
+                  راهنمای تماس ۱۱۵
                 </span>
               </div>
               <div className="grid grid-cols-1 gap-2.5 pt-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
@@ -330,7 +331,7 @@ export const HomeScreen: React.FC = () => {
                   className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 py-2.5 text-[13px] font-bold leading-5 tracking-normal text-[var(--mano-danger-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid)] hover:text-[var(--mano-on-danger)] active:scale-[0.98] sm:px-4 sm:text-[13.5px]"
                 >
                   <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  <span className="truncate">راهنمای اورژانس</span>
+                  <span className="min-w-0 break-words text-center">راهنمای اورژانس</span>
                 </button>
 
                 <a
@@ -340,7 +341,7 @@ export const HomeScreen: React.FC = () => {
                   className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-danger-solid)] bg-[var(--mano-danger-solid)] px-3.5 py-2.5 text-[13.5px] font-extrabold leading-5 tracking-normal tabular-nums text-[var(--mano-on-danger)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid-hover)] active:scale-[0.98] sm:px-4 sm:text-[14px]"
                 >
                   <PhoneCall aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  <span className="truncate">تماس فوری ۱۱۵</span>
+                  <span className="min-w-0 break-words text-center">تماس فوری ۱۱۵</span>
                 </a>
 
                 <button
@@ -350,7 +351,7 @@ export const HomeScreen: React.FC = () => {
                   className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-4 py-2.5 text-[13px] font-semibold leading-5 tracking-normal text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-plum)] hover:text-[var(--mano-on-plum)] active:scale-[0.98] min-[360px]:col-span-2 sm:col-span-1 sm:w-auto sm:text-[13.5px]"
                 >
                   <ManoFeatureGlyph iconKey="NotebookPen" className="h-4 w-4 shrink-0" />
-                  <span className="truncate">مشاوره دارویی</span>
+                  <span className="min-w-0 break-words text-center">مشاوره دارویی</span>
                   <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-[var(--mano-ease-spring)] group-hover:-translate-x-0.5" />
                 </button>
               </div>
