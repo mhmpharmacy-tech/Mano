@@ -411,6 +411,10 @@ try{
   await desk.getByText(/صدور کارت متوقف شد/).waitFor();
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
   await issueForm.locator('[name=review_enteredMl]').fill('۲٫۵');
+  await issueForm.locator('[name=care_snapshotEnabled]').check();
+  await issueForm.locator('[name=care_ageMonths]').fill('18');
+  await issueForm.locator('[name=care_ageDate]').fill('2025-01-02');
+  await issueForm.locator('[name=care_weightDate]').fill('2025-01-01');
   for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested']) {
     assert.equal(await issueForm.locator('[name='+name+']').isChecked(),false, name+' must be cleared after editing');
   }
@@ -445,6 +449,17 @@ try{
   assert.equal(await continueCare.getAttribute('aria-describedby'),'home-continue-care-description');
   await f.getByRole('button',{name:'ادامهٔ مراقبت داروخانه (کارت مراقبت)',exact:true}).click();
   await cards.getByText('مقدار هر نوبت: ۲٫۵ میلی‌لیتر (معادل ۶ میلی‌گرم) نمونه instructions',{exact:true}).waitFor();
+  const patientSnapshot=cards.getByTestId('care-patient-snapshot');
+  await patientSnapshot.waitFor();
+  assert.ok((await patientSnapshot.textContent()).includes('2025-01-01'));
+  assert.ok((await patientSnapshot.textContent()).includes('۱۰ کیلوگرم'));
+  const recordedSnapshot=await f.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const ws=await fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':context}}).then(r=>r.json());
+    return ws.cases.find(c=>c.card)?.card.patientSnapshot;
+  });
+  assert.deepEqual(recordedSnapshot,{ageMonths:18,weightGrams:10000,weightDate:'2025-01-01',ageDate:'2025-01-02'});
   assert.equal(await f.locator('form').count(),1,'Private cards must not show a local card builder');
   const history = cards.getByTestId('private-care-labs-followups');
   await history.getByTestId('private-lab-toggle-btn').click();
