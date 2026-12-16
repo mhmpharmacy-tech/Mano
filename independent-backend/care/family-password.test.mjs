@@ -384,6 +384,13 @@ try{
   const auditStaff=await createPendingOwnerStaff(admin,{label:'Dashboard staff fixture',pharmacyId:fixture.pharmacyId,confirmed:true});
   await setOwnerStaffAccess(admin,{accountId:auditStaff.accountId,action:'approve',confirmed:true,verificationRef:'fixture-owner-reviewed'});
   await setOwnerStaffAccess(admin,{accountId:auditStaff.accountId,action:'suspend',confirmed:true,verificationRef:null});
+  // Inactive pharmacies remain discoverable to the owner, but not assignable.
+  const inactiveFixture=await ownerCreatePharmacy(admin,{name:'Inactive pharmacy inventory fixture',confirmed:true});
+  await admin.query('UPDATE mano_care.pharmacies SET active=false WHERE id=$1',[inactiveFixture.pharmacyId]);
+  assert.ok(!(await listOwnerPharmacies(admin,{after:null})).pharmacies.some(p=>p.id===inactiveFixture.pharmacyId));
+  assert.ok((await listOwnerPharmacies(admin,{after:null,includeInactive:true})).pharmacies.some(p=>p.id===inactiveFixture.pharmacyId&&p.active===false));
+  await assert.rejects(listOwnerPharmacies(admin,{after:null,includeInactive:'true'}));
+  await assert.rejects(createPendingOwnerStaff(admin,{label:'Blocked inactive assignment fixture',pharmacyId:inactiveFixture.pharmacyId,confirmed:true}));
   const overview=await ownerOverview(admin,{});
   assert.ok(overview.pharmacies>0&&overview.suspended>0&&overview.audit&&overview.staffEmailSchema);
   const history=await ownerAudit(admin,{before:null});
@@ -442,8 +449,11 @@ try{
       await mobile.locator('#status').getByText('داروخانه ثبت شد.',{exact:true}).waitFor();
       const {rows:[createdPharmacy]}=await admin.query('SELECT id FROM mano_care.pharmacies WHERE name=$1',[pharmacyName]);
       assert.ok(createdPharmacy);
+      await mobile.locator('#pharmacyListLoad').click();
+      await mobile.locator('#pharmacyList li').filter({hasText:'Inactive pharmacy inventory fixture — غیرفعال'}).waitFor();
       await mobile.locator('#pharmacyLoad').click();
       await mobile.locator('#staffPharmacy option').filter({hasText:pharmacyName}).waitFor({state:'attached'});
+      assert.equal(await mobile.locator('#staffPharmacy option').filter({hasText:'Inactive pharmacy inventory fixture'}).count(),0);
       await mobile.locator('#staffPharmacy').selectOption(createdPharmacy.id);
       await mobile.locator('#staffLabel').fill(staffLabel);
       confirmNext();
