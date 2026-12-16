@@ -803,8 +803,16 @@ try{
   await fresh.getByRole('button',{name:'ورود با کلید عبور',exact:true}).waitFor();
   console.log('PASS: verified account recovery, old key and session rejected, preserved recall history, explicit child selection and family isolation');
   console.log('PASS: independent passkeys, family profile, pharmacist issuance, bidirectional follow-up, session reload, safety recall, withdrawal and logout');
-  await testClinicalGovernance(admin,pool);
-  await testMultiCardIssuance(admin,pool,site,env);
-  await testNoticeOutbox(admin,pool);
-  await testPushRegistration(admin,pool,site,env);
+  // The restore/auth fixture must retain the base schema until its own auth
+  // migrations are installed. CI also runs this entire pilot on a fresh
+  // database without this flag, so all extension tests remain mandatory.
+  if(env.MANO_CARE_TEST_BASE_ONLY==='true'){
+    if(env.GITHUB_ACTIONS!=='true')throw Error('Base-only fixture is CI-only');
+    console.log('Base fixture complete; extension tests run separately on a fresh disposable database.');
+  }else{
+    await testClinicalGovernance(admin,pool);
+    await testMultiCardIssuance(admin,pool,site,env);
+    await testNoticeOutbox(admin,pool);
+    await testPushRegistration(admin,pool,site,env);
+  }
 }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await pool.end();await admin.end();}
