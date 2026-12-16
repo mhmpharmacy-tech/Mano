@@ -4,7 +4,7 @@ import { bindCareCardPhoto } from './card-photo.mjs';
 import { prepareMultiMedicineCard } from './multi-medicine-draft.mjs';
 import { uuidPattern } from '../policy.mjs';
 import { requireValue } from './database.mjs';
-import { validateCardReview } from './card-review.mjs';
+import { validateCardReview, reviewedInstructionsMatch } from './card-review.mjs';
 
 export function fields(body, names) {
   requireValue(body && typeof body === 'object' && !Array.isArray(body) &&
@@ -184,7 +184,7 @@ export async function updateCase(client, actor, caseId, action, body) {
     fields(body,['draft','confirmed']);
     requireValue(body.confirmed===true,400,'REVIEW_INCOMPLETE');
     const prepared=prepareMultiMedicineCard(body.draft);
-    requireValue(prepared.status==='recordable-card',400,prepared.status==='legacy-limit'?'MULTI_CARD_TOO_LONG':prepared.status==='liquid-mismatch'?'LIQUID_MISMATCH':'REVIEW_INCOMPLETE');
+    requireValue(prepared.status==='recordable-card',400,prepared.status==='legacy-limit'?'MULTI_CARD_TOO_LONG':prepared.status==='liquid-mismatch'?'LIQUID_MISMATCH':prepared.status==='instruction-mismatch'?'INSTRUCTION_MISMATCH':'REVIEW_INCOMPLETE');
     const {medicine,strength,instructions,followUp,review}=prepared.card;
     const values=[caseId,actor.id,medicine,strength,instructions,followUp,JSON.stringify(review)];
     const inserted=await client.query(`INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,attested,review)
@@ -208,6 +208,7 @@ export async function updateCase(client, actor, caseId, action, body) {
     const photo=hasPhoto?bindCareCardPhoto(body.photo,medicine,strength):null;
     requireValue(!hasPhoto||photo,400,'PHOTO_MISMATCH');
     const directions=textField(body.instructions,1500);
+    requireValue(reviewedInstructionsMatch(review.review,directions),400,'INSTRUCTION_MISMATCH');
     const reminder=hasReminder?bindCareReminder(body.reminder,directions):null;
     requireValue(!hasReminder||reminder,400,'REMINDER_MISMATCH');
     const instructions=reminder?directions+'\n'+reminder.text:directions;
