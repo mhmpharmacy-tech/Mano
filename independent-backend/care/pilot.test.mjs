@@ -437,6 +437,7 @@ try{
   const genericLink=await handover.getByRole('textbox').inputValue();
   assert.equal(genericLink,site.origin+'/#/care-cards?login=family');
   assert.ok(!genericLink.includes(activeCaseId));
+  assert.equal(await handover.getByTestId('family-entry-qr').count(),0,'Do not send families to another environment from the local pilot');
   await handover.getByRole('checkbox').uncheck();
   assert.equal(await handover.getByRole('textbox').count(),0);
   const labelRows=await s.evaluate(()=>window.__testLabelRows);
