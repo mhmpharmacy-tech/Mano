@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useMano } from '../state/ManoStore.tsx';
+import { compareCarePackage, type CareMatchFields } from '../domain/carePackageMatch.ts';
 import published from '../data/catalog-review/published-product-photos.json';
 import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
@@ -63,4 +65,36 @@ export function CareCardPackagePhoto({photo,medicine,strength}:{photo?:CarePhoto
     <img src={option.path} alt={option.name} width={160} height={160} className="mx-auto h-36 w-full object-contain" referrerPolicy="no-referrer" onError={()=>setFailed(option.sha256)}/>
     <figcaption className="text-xs leading-6 text-slate-700">مرجع تصویری بسته · {option.name}. نام و غلظت روی بسته واقعی را پیش از مصرف بررسی کنید؛ تصویر مبنای دستور مصرف نیست.</figcaption>
   </figure>;
+}
+
+const matchLabels: Record<keyof CareMatchFields,string> = {
+  medicine:'نام کامل دارو', strength:'غلظت یا قدرت', form:'شکل دارویی', manufacturer:'شرکت', pack:'حجم یا اندازه بسته',
+};
+export function CarePackageMatch({photo,medicine,strength}:{photo?:CarePhotoBinding;medicine:string;strength:string}){
+  const {navigate}=useMano();
+  const option=findCarePhoto(options,photo,medicine,strength);
+  const expected:CareMatchFields={medicine,strength,...(option?{form:option.identity.form,manufacturer:option.identity.manufacturer,pack:option.identity.pack}:{})};
+  const [observed,setObserved]=useState<CareMatchFields>({medicine:'',strength:''});
+  const [checked,setChecked]=useState(false);
+  const result=compareCarePackage(expected,observed);
+  return <details className="no-print space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="care-package-match">
+    <summary className="min-h-[44px] cursor-pointer font-bold text-[var(--mano-primary)]">MANO Match · بررسی بسته دارو</summary>
+    <p className="text-xs leading-6">عبارت‌های روی بسته واقعی را وارد کنید؛ از عکس اطلس رونویسی نکنید. این بررسی صرفاً مقایسه متن است، نه تأیید ایمنی یا اجازه مصرف. اطلاعات واردشده ذخیره یا ارسال نمی‌شوند.</p>
+    {!option&&<p className="text-xs leading-6">مرجع تصویری دقیق برای این کارت در دسترس نیست؛ فقط نام و غلظت ثبت‌شده در کارت قابل مقایسه است.</p>}
+    {result.rows.map(({key,status})=><label key={key} className="block space-y-1 text-sm">
+      <span className="font-bold">{matchLabels[key]}</span>
+      <span className="block break-words text-xs text-[var(--mano-muted)]">در کارت / مرجع مرتبط: <bdi>{expected[key]||'ثبت نشده'}</bdi></span>
+      <input type="text" maxLength={160} value={observed[key]??''} onChange={e=>{setObserved(prev=>({...prev,[key]:e.target.value}));setChecked(false);}} className="mano-input" placeholder="عبارت روی بسته واقعی"/>
+      {checked&&<span className="block text-xs">{status==='different_text'?'عبارت متفاوت؛ نیازمند بررسی':status==='unknown'?'اطلاعات ناکافی':'عبارت یکسان؛ تأیید نشده'}</span>}
+    </label>)}
+    <div className="flex flex-wrap gap-2">
+      <button type="button" className="mano-btn-primary min-h-[44px]" onClick={()=>setChecked(true)}>بررسی مشخصات</button>
+      <button type="button" className="mano-btn-outline min-h-[44px]" onClick={()=>{setObserved({medicine:'',strength:''});setChecked(false);}}>پاک کردن</button>
+      <button type="button" className="mano-btn-outline min-h-[44px]" onClick={()=>navigate({name:'product-atlas'})}>مشاهده اطلس محصولات</button>
+    </div>
+    {checked&&<div role="status" className={'rounded-xl border p-3 text-sm leading-7 '+(result.outcome==='review_difference'?'border-[var(--mano-danger-border)] text-[var(--mano-danger)]':'border-[var(--mano-border)]')}>
+      <p className="font-bold">{result.outcome==='review_difference'?'تفاوت در مشخصات ثبت‌شده':result.outcome==='incomplete'?'اطلاعات برای بررسی کافی نیست':'عبارت‌های واردشده یکسان‌اند؛ تطابق دارویی تأیید نشده است.'}</p>
+      <p>اگر مشخصات متفاوت، نامعلوم یا مشکوک است، پیش از مصرف فرآورده مورد تردید با داروساز تماس بگیرید. این ابزار دستور درمان را تغییر نمی‌دهد.</p>
+    </div>}
+  </details>;
 }

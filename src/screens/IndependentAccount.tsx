@@ -4,7 +4,7 @@ import {FollowupScheduleFields,FollowupScheduleDisplay,selectedFollowupSchedule,
 import {FamilyPushDevice,type PushDeviceStatus} from '../components/FamilyPushDevice.tsx';
 import { CareReminderFields,CareReminderDisplay,selectedCareReminder,type CareReminderPlan } from '../components/CareReminderFields.tsx';
 import { CurrentCareReminders } from '../components/CurrentCareReminders.tsx';
-import { CareCardPhotoSelect,CareCardPackagePhoto,selectedCareCardPhoto,type CarePhotoBinding } from '../components/CareCardPackagePhoto.tsx';
+import { CareCardPhotoSelect,CareCardPackagePhoto,CarePackageMatch,selectedCareCardPhoto,type CarePhotoBinding } from '../components/CareCardPackagePhoto.tsx';
 import { MultiMedicineDraft } from '../components/MultiMedicineDraft.tsx';
 import { ConsultationNotifications } from '../components/ConsultationNotifications.tsx';
 import { ChildTrackingPanel, type TrackingRecord } from '../components/ChildTrackingPanel.tsx';
@@ -808,6 +808,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 {c.card.items.map((item,index)=><section key={index} className="space-y-2 rounded-xl border p-3" aria-label={'داروی '+(index+1).toLocaleString('fa-IR')}>
                   <h6 className="font-bold">داروی {(index+1).toLocaleString('fa-IR')}</h6>
                   <CareCardPackagePhoto photo={item.photo} medicine={item.medicine} strength={item.strength}/>
+                  {familyCards && <CarePackageMatch key={JSON.stringify([c.card?.issuedAt,item.medicine,item.strength,item.photo])} photo={item.photo} medicine={item.medicine} strength={item.strength}/>}
                   <CareReminderDisplay plan={item.reminder}/>
                   {familyCards ? medicineDirections(item) : <dl>{cardFields.map(k=><div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{item[k]}</dd></div>)}</dl>}
                   {!family&&surface==='desk'&&!c.withdrawn&&<button type="button" className={button} onClick={()=>{
@@ -816,6 +817,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 </section>)}
               </> : <>
                 <CareCardPackagePhoto photo={c.card.photo} medicine={c.card.medicine} strength={c.card.strength}/>
+                {familyCards && <CarePackageMatch key={JSON.stringify([c.card.issuedAt,c.card.medicine,c.card.strength,c.card.photo])} photo={c.card.photo} medicine={c.card.medicine} strength={c.card.strength}/>}
                 <CareReminderDisplay plan={c.card.reminder}/>
                 {familyCards ? medicineDirections(c.card) : <dl>{cardFields.map(k => <div key={k}><dt>{labels[k]}</dt><dd className="whitespace-pre-wrap">{c.card![k]}</dd></div>)}</dl>}
                 {!family && surface === 'desk' && !c.withdrawn &&
