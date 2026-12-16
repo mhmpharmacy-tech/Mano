@@ -182,6 +182,7 @@ fun ManoCareHomeScreen(
   treatmentPlanMedNamesFa: List<String> = emptyList(),
   onToggleG6pdShield: ((Boolean) -> Unit)? = null,
   scrollToTopTrigger: Int = 0,
+  onOpenProductAtlas: (() -> Unit)? = null,
 ) {
   val colors = ManoTheme.colors
   val isDark = LocalManoDarkTheme.current
@@ -408,6 +409,17 @@ fun ManoCareHomeScreen(
           onAskPharmacist = onAskPharmacist,
           onOpenEmergencyGuide = { showEmergencyDialog = true },
         )
+      }
+
+      if (onOpenProductAtlas != null) {
+        item {
+          ManoButton(
+            text = "اطلس محصولات مانو · شناخت بسته‌بندی",
+            onClick = onOpenProductAtlas,
+            variant = ManoButtonVariant.Outlined,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).testTag("home_product_atlas"),
+          )
+        }
       }
 
       // 2. Bold Pharmacist Consultation Spotlight Band
