@@ -227,6 +227,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/3d2e4cf0a7592c05757bfbbbd610b0979d53c12e"
       ],
       "note": "Reconciled existing deployment probe with current main; replaced one hardcoded normalized image with registry-based SHA-256 verification, 3 sentinels then 3 concurrent workers, explicit skipped count and size/timeout limits; four synthetic tests and live check gated on test success. Registry observed 380 allowed entries at 49e04df5; actual checkout count reported by script. No deployment, no patient data, no production readiness claimed. Concurrent PR 571 merge observed on main 7c0ba971; no real-device validation independently verified."
+    },
+    {
+      "id": "liara-cli-upload-pr599-02ae96c0",
+      "type": "system-check",
+      "observed_main": "7c0ba971c611349f520f1783fa3c816cc63dcf95",
+      "status": "preflight_guard_implemented_pr_pending_ci",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/599",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/02ae96c023c351ff41163c965dc23ed9d6d73e4d"
+      ],
+      "note": "Verified .liaraignore excludes app/, docs/, preview/ required by mascot equality, photo provenance validation and Vite preview entry. Added explicit CLI fail-closed preflight, warning on ordinary preflight, regression in default web test and docs. No filter relaxation, no deployment, no claim of actual CLI archive or root cause of production 404. PR verified three intended paths and zero behind main at readback. PR583 and PR574 checks still pending."
     }
   ]
 }
