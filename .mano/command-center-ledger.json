@@ -162,6 +162,28 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/2422bb45febdb4f153102767a750ddd976cf017c"
       ],
       "note": "PR 579 previously merged and seven workflows on main succeeded. PR 582 contains three source-backed review lessons and 12 schematic steps in docs/review, not runtime. Readback structural assertions passed; browser visual QA, exact Iranian product preparation data and pharmacist approval pending. No clinical publication or deployment."
+    },
+    {
+      "id": "restore-lockfiles-pr588-d3e7d3cd",
+      "type": "merge",
+      "observed_main": "d3e7d3cd615a66c230d324c8585b347ae63c0316",
+      "status": "merged_exact_previously_passing_blobs_verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/588",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/d3e7d3cd615a66c230d324c8585b347ae63c0316"
+      ],
+      "note": "Main npm ci EUSAGE; unchanged manifests, root lock lost 38 package entries and backend lost nodemailer. Restored exact passing lockfile blobs from f0201f9c; verified on main. New main CI in progress; no production deployment."
+    },
+    {
+      "id": "suspension-pr583-reconciled-4276f31a",
+      "type": "system-check",
+      "observed_main": "d3e7d3cd615a66c230d324c8585b347ae63c0316",
+      "status": "updated_pr_pending_ci",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/583",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/4276f31a2252cc92c13306556f8fc082f2fb27ca"
+      ],
+      "note": "Fixed TS2367 redundant comparison. Prior Android failure was Maven 429. Reconciled with latest main, behind 0, four intended changed files only. New CI not yet registered. No merge or clinical approval."
     }
   ]
 }
