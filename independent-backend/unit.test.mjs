@@ -332,3 +332,39 @@ test('single and multi-card liquid handover uses the exact reviewed amount',asyn
   assert.equal(reviewedInstructionsMatch(review,correct+'\nمقدار هر نوبت: ۲۵ میلی‌لیتر'),false);
   assert.equal(reviewedInstructionsMatch({mode:'other'},'Synthetic directions'),true);
 });
+
+
+test('generic push dispatch consumes one claim and never retries ambiguous delivery',async()=>{
+  const {createECDH}=await import('node:crypto');
+  const {sealPushSubscription}=await import('./care/push-subscription.mjs');
+  const {dispatchOnePush}=await import('./care/push-dispatch.mjs');
+  const ec=createECDH('prime256v1');ec.generateKeys();
+  const subscription={endpoint:'https://fcm.googleapis.com/fcm/send/synthetic-dispatch',keys:{p256dh:ec.getPublicKey().toString('base64url'),auth:Buffer.alloc(16,7).toString('base64url')}};
+  const key=Buffer.alloc(32,7),session='a'.repeat(64);
+  const sealed=sealPushSubscription({...subscription,consent:true},session,key);
+  const job={session_digest:session,subscription_cipher:sealed.subscriptionCipher};
+  function fake(claim=job,acquired=true){
+    let released=0,claims=0;
+    const pool={connect:async()=>({query:async sql=>{
+      if(sql.includes('pg_try_advisory_lock'))return {rows:[{acquired}]};
+      if(sql.includes('claim_push_notice')){claims++;const item=claim;claim=null;return {rows:item?[item]:[]};}
+      throw Error('Unexpected SQL');
+    },release:destroy=>{assert.equal(destroy,true);released++;}})};
+    return {pool,counts:()=>({released,claims})};
+  }
+  let sends=0;
+  const fixture=fake();
+  assert.equal(await dispatchOnePush(fixture.pool,async(sub,payload)=>{
+    sends++;assert.deepEqual(sub,subscription);assert.deepEqual(payload,{version:1,type:'care-check'});return {acceptedByProvider:true};
+  },key),'accepted');
+  assert.equal(await dispatchOnePush(fixture.pool,async()=>{sends++;},key),'idle');
+  const ambiguous=fake();
+  assert.equal(await dispatchOnePush(ambiguous.pool,async()=>{sends++;throw Error('Synthetic timeout');},key),'uncertain');
+  assert.equal(await dispatchOnePush(ambiguous.pool,async()=>{sends++;},key),'idle');
+  const invalid=fake({...job,session_digest:'b'.repeat(64)});
+  assert.equal(await dispatchOnePush(invalid.pool,async()=>{sends++;},key),'uncertain');
+  const busy=fake(job,false);
+  assert.equal(await dispatchOnePush(busy.pool,async()=>{sends++;},key),'busy');
+  assert.deepEqual(busy.counts(),{released:1,claims:0});
+  assert.equal(sends,2);
+});
