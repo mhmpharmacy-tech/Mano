@@ -16,3 +16,37 @@ export function theoreticalDropCount(i:{product:string;device:string;source:stri
  if(ml===null||factor===null)return null;
  const n=ml*factor;return Number.isFinite(n)&&n>0&&n<=Number.MAX_SAFE_INTEGER?n:null;
 }
+
+// Review-only consistency gate for a future care-card attestation. The
+// pharmacist supplies BOTH counts and the exact label reference; no dose
+// is generated, no universal factor is assumed, and no rounding is allowed.
+export type DocumentedDropEquivalent = {
+ productKey:string; device:string; source:string; confirmed:true;
+ referenceDrops:string; referenceMl:string; reviewedDrops:string; reviewedMl:string;
+};
+const exactDecimal=(value:unknown,integerOnly=false):bigint|null=>{
+ if(typeof value!=='string'||value.length>16)return null;
+ const s=value.trim().replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/٫/g,'.');
+ if(!(integerOnly?/^(?:0|[1-9][0-9]{0,5})$/:/^(?:0|[1-9][0-9]{0,5})(?:\.[0-9]{1,3})?$/).test(s))return null;
+ const [whole,fraction='']=s.split('.');
+ const n=BigInt(whole)*1000n+BigInt(fraction.padEnd(3,'0'));
+ return n>0n?n:null;
+};
+const boundedText=(value:unknown,max:number):value is string=>typeof value==='string'&&value.length<=max&&value.trim().length>0&&!value.includes('\0');
+export function validateDocumentedDropEquivalent(raw:unknown,expectedProductKey:unknown,issuedMl:unknown):DocumentedDropEquivalent|null{
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+ const v=raw as Record<string,unknown>;
+ const keys=['productKey','device','source','confirmed','referenceDrops','referenceMl','reviewedDrops','reviewedMl'];
+ if(Object.keys(v).length!==keys.length||!keys.every(k=>Object.hasOwn(v,k))||v.confirmed!==true||
+   !boundedText(v.productKey,160)||v.productKey!==expectedProductKey||
+   !boundedText(v.device,160)||!boundedText(v.source,300))return null;
+ const refDrops=exactDecimal(v.referenceDrops,true),refMl=exactDecimal(v.referenceMl);
+ const drops=exactDecimal(v.reviewedDrops,true),ml=exactDecimal(v.reviewedMl),issued=exactDecimal(issuedMl);
+ if(refDrops===null||refMl===null||drops===null||ml===null||issued===null||
+   ml!==issued||drops*refMl!==refDrops*ml)return null;
+ // This only confirms arithmetic consistency of the provided attestation.
+ // It cannot establish label authenticity, clinical suitability or device accuracy.
+ return {productKey:v.productKey,device:v.device.trim(),source:v.source.trim(),confirmed:true,
+   referenceDrops:v.referenceDrops as string,referenceMl:v.referenceMl as string,
+   reviewedDrops:v.reviewedDrops as string,reviewedMl:v.reviewedMl as string};
+}
