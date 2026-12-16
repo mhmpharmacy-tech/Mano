@@ -33,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -54,6 +55,7 @@ import java.util.Calendar
 import java.util.TimeZone
 import kotlin.math.abs
 import kotlin.math.max
+import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -359,19 +361,23 @@ object SuspensionDiscardTrackerEngine {
       buildList {
         for (idx in 0 until array.length()) {
           val obj = array.optJSONObject(idx) ?: continue
-          val mode = if (obj.optString("storageMode") == SuspensionStorageMode.ROOM.wireValue) {
-            SuspensionStorageMode.ROOM
-          } else {
-            SuspensionStorageMode.FRIDGE
+          val mode = when (obj.opt("storageMode")) {
+            SuspensionStorageMode.ROOM.wireValue -> SuspensionStorageMode.ROOM
+            SuspensionStorageMode.FRIDGE.wireValue -> SuspensionStorageMode.FRIDGE
+            else -> continue
           }
+          val shelfDays = obj.opt("shelfLifeDays") as? Number ?: continue
+          val mixedAt = obj.opt("mixedAtEpochMs") as? Number ?: continue
+          if (!shelfDays.toDouble().isFinite() || shelfDays.toDouble() != shelfDays.toInt().toDouble()) continue
+          if (!mixedAt.toDouble().isFinite() || mixedAt.toDouble() != mixedAt.toLong().toDouble()) continue
           val bottle = createBottle(
-            id = obj.optString("id"),
-            drugNameFa = obj.optString("drugNameFa"),
-            mixedAtEpochMs = obj.optLong("mixedAtEpochMs", 0L),
-            shelfLifeDays = obj.optInt("shelfLifeDays", 0),
+            id = obj.opt("id") as? String,
+            drugNameFa = obj.opt("drugNameFa") as? String ?: continue,
+            mixedAtEpochMs = mixedAt.toLong(),
+            shelfLifeDays = shelfDays.toInt(),
             storageMode = mode,
-            leafletConfirmed = obj.optBoolean("leafletConfirmed", false),
-            checklistCompleted = obj.optBoolean("checklistCompleted", false),
+            leafletConfirmed = obj.opt("leafletConfirmed") == true,
+            checklistCompleted = obj.opt("checklistCompleted") == true,
           )
           if (bottle != null) add(bottle)
         }
@@ -417,9 +423,15 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
   val checklistAllDone = check1 && check2 && check3
   val canSave = effectiveDrugName.isNotEmpty() && daysAgo >= 0 && shelfLifeDays > 0 && storageIsFridge != null && leafletConfirmed
 
-  val evaluations = remember(bottles.toList()) {
-    val now = System.currentTimeMillis()
-    bottles.map { SuspensionDiscardTrackerEngine.evaluate(it, now) }
+  var nowMs by remember { mutableStateOf(System.currentTimeMillis()) }
+  LaunchedEffect(Unit) {
+    while (true) {
+      nowMs = System.currentTimeMillis()
+      delay(30_000L)
+    }
+  }
+  val evaluations = remember(bottles.toList(), nowMs) {
+    bottles.map { SuspensionDiscardTrackerEngine.evaluate(it, nowMs) }
   }
 
   Surface(
