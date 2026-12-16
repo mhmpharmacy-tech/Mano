@@ -1,4 +1,4 @@
-import { composeCareInstructions } from './careHandover.ts';
+import { composeCareInstructions, containsReservedDoseHeading } from './careHandover.ts';
 
 export type IssuedLiquidDose = { ml: string; mg: string };
 
@@ -9,7 +9,7 @@ export function issuedLiquidDoseDisplay(dose: IssuedLiquidDose | undefined, inst
   const canonical = composeCareInstructions('liquid','visual-check',dose.mg,dose.ml);
   const first = canonical?.split('\n')[0];
   if (!first || instructions.split('\n')[0] !== first) return null;
-  if (instructions.split('\n').slice(1).some(line => line.trimStart().startsWith('مقدار هر نوبت:'))) return null;
+  if (containsReservedDoseHeading(instructions.split('\n').slice(1).join('\n'))) return null;
   const match = /^مقدار هر نوبت: ([۰-۹٫]+) میلی‌لیتر \(معادل ([۰-۹٫]+) میلی‌گرم\)$/.exec(first);
   return match ? {ml:match[1],mg:match[2]} : null;
 }
