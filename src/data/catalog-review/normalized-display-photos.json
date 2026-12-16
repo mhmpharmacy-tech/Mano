@@ -431,7 +431,7 @@
       "sourcePath": "/assets/images/family-representatives/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp",
       "sourceSha256": "72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b",
       "displayPath": "/assets/images/normalized-display/72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b.webp",
-      "displaySha256": "05582997339d89bcc18d76c0c5dc2b91af9892f022757c7ced0ac62edf2e2ac6",
+      "displaySha256": "768fe9e15776b21cd2d73e5aa1b6321f7e717451b73dd85befd2d60a750e24b2",
       "productKeys": [
         "family:famotidine-shayegan"
       ],
@@ -441,9 +441,10 @@
       "sourceFlags": [
         "inspect_nonwhite_edge_or_tight_crop"
       ],
-      "backgroundMethod": "white_canvas_only",
-      "displayAllowed": false,
-      "clinicalApprovalGranted": false
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false,
+      "visualReviewNote": "Lusidamin 120 mL family representative only; not exact Famokid packaging or clinical approval"
     },
     {
       "sourcePath": "/assets/images/family-representatives/7618a40751c8bb7c173ccf6865363a7337bab6ffc60e1bc75fec3cd7d0c974a4.webp",
