@@ -113,7 +113,7 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
         data?.rows.orEmpty().filter { (category.isEmpty() || it.category == category) && matchesAtlasSearch(it.searchText, query) }
     }
     if (compareOpen && picked.size == 2) {
-        AtlasCompareDialog(picked[0], picked[1], onClose = { compareOpen = false })
+        AtlasCompareDialog(picked[0], picked[1], data?.registry, onClose = { compareOpen = false })
     }
     if (detail != null) {
         AtlasDetailDialog(detail, data?.registry, onClose = { detailKey = null }, onAskPharmacist = { detailKey = null; onAskPharmacist() }, onCareCards = { detailKey = null; onCareCards() })
@@ -188,7 +188,7 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
 private fun AtlasRow.fields() = listOf("ترکیب ثبت‌شده" to active, "شکل" to form, "غلظت" to strength, "حجم" to pack, "شرکت" to manufacturer)
 
 @Composable
-private fun AtlasCompareDialog(a: AtlasRow, b: AtlasRow, onClose: () -> Unit) {
+private fun AtlasCompareDialog(a: AtlasRow, b: AtlasRow, registry: JSONObject?, onClose: () -> Unit) {
     Dialog(onDismissRequest = onClose) {
         Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
             Column(Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(16.dp).testTag("native_atlas_comparison_result"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -197,6 +197,10 @@ private fun AtlasCompareDialog(a: AtlasRow, b: AtlasRow, onClose: () -> Unit) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(a.name, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
                     Text(b.name, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(Modifier.weight(1f)) { AtlasComparePreview(a, registry) }
+                    Column(Modifier.weight(1f)) { AtlasComparePreview(b, registry) }
                 }
                 a.fields().zip(b.fields()).forEach { (left, right) ->
                     val status = compareAtlasText(left.second, right.second)
@@ -241,4 +245,17 @@ private fun AtlasDetailDialog(row: AtlasRow, registry: JSONObject?, onClose: () 
             }
         }
     }
+}
+
+@Composable
+private fun AtlasComparePreview(row: AtlasRow, registry: JSONObject?) {
+    val assets = LocalContext.current.assets
+    val visual by produceState<PublishedNativeVisual?>(null, row.key, registry) {
+        value = withContext(Dispatchers.IO) {
+            registry?.let { readPublishedNativeVisual(it, row.key.substringBefore(':'), row.key.substringAfter(':')) { path -> assets.open(path).use { input -> input.readBytes() } } }
+        }
+    }
+    val photo = visual
+    if (photo == null) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+    else if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
 }
