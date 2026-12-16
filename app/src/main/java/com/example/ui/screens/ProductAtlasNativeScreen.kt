@@ -81,15 +81,14 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
     val byKey = (0 until products.length()).mapNotNull { products.optJSONObject(it) }.associateBy { it.optString("key") }
     val exclusions = JSONObject(read("owner-catalog-scope-v71.json")).getJSONArray("excludedKeys")
     val excluded = (0 until exclusions.length()).map { exclusions.getString(it) }.toSet()
-    val entries = registry.getJSONArray("entries")
-    val rows = (0 until entries.length()).mapNotNull { entries.optJSONObject(it) }.mapNotNull { entry ->
-        val key = entry.optString("productKey")
-        if (key in excluded || !(key.startsWith("base:") || key.startsWith("family:"))) return@mapNotNull null
-        if (entry.opt("clinicalApprovalGranted") != false) return@mapNotNull null
-        val identity = byKey[key]?.optJSONObject("reportedIdentity")
+    val rows = byKey.values.mapNotNull { product ->
+        val key = product.optString("key")
+        val name = product.optString("name")
+        if (key in excluded || name.isBlank() || !(key.startsWith("base:") || key.startsWith("family:"))) return@mapNotNull null
+        val identity = product.optJSONObject("reportedIdentity")
         fun field(name: String): String = if (identity == null || identity.isNull(name)) "" else identity.optString(name)
-        AtlasRow(key, entry.optString("name"), entry.optString("category"), field("active"), field("form"), field("strength"), field("pack"), field("manufacturer"))
-    }.distinctBy { it.key }
+        AtlasRow(key, name, product.optString("group"), field("active"), field("form"), field("strength"), field("pack"), field("manufacturer"))
+    }.sortedBy { it.name }
     return AtlasData(registry, rows)
 }
 
@@ -128,7 +127,7 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
             Text("MANO ATLAS", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Text("اطلس شناسایی محصولات", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Text("تصویر برای شناخت بسته است؛ مبنای انتخاب، جایگزینی یا تعیین دوز نیست.", style = MaterialTheme.typography.bodySmall)
-            Text("فقط تصاویر عمومی مجاز در بسته Android نمایش داده می‌شوند؛ نبود عکس به معنی نبود محصول نیست.", style = MaterialTheme.typography.bodySmall)
+            Text("همه محصولات فعال قابل جست‌وجو هستند؛ فقط تصاویر مجاز در APK نمایش داده می‌شوند. اطلاعات کاتالوگ و موجودی تأیید نشده‌اند.", style = MaterialTheme.typography.bodySmall)
             OutlinedTextField(
                 value = query, onValueChange = { query = it.take(100) },
                 label = { Text("نام، برند یا غلظت") }, singleLine = true,
@@ -143,7 +142,7 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
                 }
             }
             TextButton(onClick = { query = ""; category = "" }) { Text("پاک کردن فیلتر") }
-            Text(if (data == null) "فهرست عمومی هنوز در دسترس نیست." else "${results.size} مرجع تصویری")
+            Text(if (data == null) "فهرست عمومی هنوز در دسترس نیست." else "${results.size} محصول در کاتالوگ مرور")
             Text("برای مقایسه، دو محصول را انتخاب کنید؛ انتخاب‌ها هنگام تغییر فیلتر باقی می‌مانند.", style = MaterialTheme.typography.bodySmall)
             picked.forEach { Text(it.name, style = MaterialTheme.typography.bodySmall) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -167,8 +166,11 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
                     Text(row.name, fontWeight = FontWeight.Bold)
                     Text(categoryLabels[row.category] ?: row.category, style = MaterialTheme.typography.labelSmall)
                     val photo = visual
-                    if (photo == null) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
-                    else if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+                    if (photo == null) Text("مرجع تصویری در این نسخه در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+                    else {
+                        if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+                        if (photo.productKey != row.key) Text("مرجع تصویری مرتبط: " + photo.name + "؛ عکس دقیق محصول انتخابی نیست.", style = MaterialTheme.typography.bodySmall)
+                    }
                     if (row.strength.isNotBlank()) {
                         Text("غلظت ثبت‌شده (تأیید برچسب نیست)", style = MaterialTheme.typography.labelSmall)
                         Text(row.strength, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -231,8 +233,11 @@ private fun AtlasDetailDialog(row: AtlasRow, registry: JSONObject?, onClose: () 
             Column(Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(16.dp).testTag("native_atlas_product_detail"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(row.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 val photo = visual
-                if (photo == null) Text("تصویر در دسترس نیست")
-                else if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست")
+                if (photo == null) Text("مرجع تصویری در این نسخه در دسترس نیست")
+                else {
+                    if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست")
+                    if (photo.productKey != row.key) Text("مرجع تصویری مرتبط: " + photo.name + "؛ عکس دقیق محصول انتخابی نیست.", style = MaterialTheme.typography.bodySmall)
+                }
                 Text("اطلاعات ثبت‌شده؛ متن برچسب تأیید نشده است.", style = MaterialTheme.typography.bodySmall)
                 row.fields().forEach { (label, value) ->
                     Text(label, style = MaterialTheme.typography.labelMedium)
@@ -256,8 +261,11 @@ private fun AtlasComparePreview(row: AtlasRow, registry: JSONObject?) {
         }
     }
     val photo = visual
-    if (photo == null) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
-    else if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+    if (photo == null) Text("مرجع تصویری در این نسخه در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+    else {
+                        if (!PublishedNativePackagePhoto(photo)) Text("تصویر در دسترس نیست", style = MaterialTheme.typography.bodySmall)
+                        if (photo.productKey != row.key) Text("مرجع تصویری مرتبط: " + photo.name + "؛ عکس دقیق محصول انتخابی نیست.", style = MaterialTheme.typography.bodySmall)
+                    }
 }
 
 internal fun resolveNativeAtlasName(key: String?, read: (String) -> String): String? {
