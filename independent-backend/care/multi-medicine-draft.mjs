@@ -1,7 +1,7 @@
 import { bindFollowupSchedule } from './followup-schedule.mjs';
 import { bindCareReminder } from './care-reminder-plan.mjs';
 import { bindCareCardPhoto } from './card-photo.mjs';
-import { validateCardReview } from './card-review.mjs';
+import { validateCardReview, reviewedInstructionsMatch } from './card-review.mjs';
 
 // Selective recovery of PR #387 for the current synthetic care pilot.
 // Pure validation/serialization only; persistence is handled by the case transaction.
@@ -10,13 +10,6 @@ const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&
 const bounded=(value,max)=>typeof value==='string'&&value.trim().length>0&&value.length<=max&&!value.includes('\0');
 const normal=value=>value.normalize('NFKC').replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776)).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\s+/g,' ').trim().toLowerCase();
 
-// Match the existing client handover format to prevent inconsistent liquid
-// amounts between the reviewed arithmetic and the public instructions.
-function displayAmount(raw){
-  return raw.replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776))
-    .replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/٫/g,'.')
-    .replace(/\./g,'٫').replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
-}
 export function prepareMultiMedicineCard(input){
   const hasSchedule=input&&Object.hasOwn(input,'followupSchedule');
   if(!exact(input,['items','combinedReviewed','combinedNote',...(hasSchedule?['followupSchedule']:[])])||
@@ -38,11 +31,7 @@ export function prepareMultiMedicineCard(input){
     if(seen.has(key))return {status:'duplicate-item',index};
     seen.add(key);
     const instructions=item.instructions.trim();
-    if(review.review.mode==='liquid'){
-      const {enteredMg,enteredMl}=review.review.liquid;
-      const prefix='مقدار هر نوبت: '+displayAmount(enteredMl)+' میلی‌لیتر (معادل '+displayAmount(enteredMg)+' میلی‌گرم)\n';
-      if(!instructions.startsWith(prefix)||!instructions.slice(prefix.length).trim())return {status:'instruction-mismatch',index};
-    }
+    if(!reviewedInstructionsMatch(review.review,instructions))return {status:'instruction-mismatch',index};
     const photo=hasPhoto?bindCareCardPhoto(item.photo,medicine,strength):null;
     if(hasPhoto&&!photo)return {status:'photo-mismatch',index};
     const reminder=hasReminder?bindCareReminder(item.reminder,instructions):null;
