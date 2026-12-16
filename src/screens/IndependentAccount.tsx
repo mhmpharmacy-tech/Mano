@@ -139,8 +139,10 @@ function Field({ name, max, placeholder, initialValue }: { name: keyof typeof la
 function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLFormElement> }) {
   const [mode, setMode] = useState('');
   const [preview, setPreview] = useState<string | null>(null);
+  const [syringeRevision,setSyringeRevision]=useState(0);
   return <form className="space-y-2" data-testid="private-care-issue-form" onChange={e => {
     const target=e.target;
+    if(target instanceof HTMLInputElement&&['medicine','strength'].includes(target.name))setSyringeRevision(v=>v+1);
     if (target instanceof HTMLInputElement && target.type === 'checkbox' && !['structuredCareEnabled','care_snapshotEnabled','care_syringeEnabled'].includes(target.name)) return;
     const values=new FormData(e.currentTarget);
     setMode(String(values.get('reviewMode') ?? ''));
@@ -165,7 +167,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
     <Field name="followUp" max={120} />
     <CareReminderFields />
     <FollowupScheduleFields />
-    <PrivateCardReview />
+    <PrivateCardReview syringeRevision={syringeRevision} />
     <section className="space-y-1 rounded-xl border p-3" aria-label="پیش‌نمایش دستور خانواده و برچسب">
       <h5 className="font-bold">پیش‌نمایش دستور خانواده و برچسب</h5>
       <p className="whitespace-pre-wrap" data-testid="private-care-instructions-preview">{preview ?? 'برای دیدن پیش‌نمایش، دستور مصرف و مقادیر لازم را وارد کنید.'}</p>
