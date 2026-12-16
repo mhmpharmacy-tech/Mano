@@ -8,6 +8,13 @@
       "observed_main": "cdc6f3ad596685074c2125a3770fe85cfeca0372",
       "status": "main_read_verified",
       "note": "Ledger initialized; no product approvals inferred. No production change made."
+    },
+    {
+      "id": "command-center-v1.1.0-local-image-tests",
+      "type": "test",
+      "observed_main": "cdc6f3ad596685074c2125a3770fe85cfeca0372",
+      "status": "local_tests_passed",
+      "note": "7 synthetic image-processing unit tests passed; plugin release saved; live invocation of new skills and production deployment not tested."
     }
   ]
 }
