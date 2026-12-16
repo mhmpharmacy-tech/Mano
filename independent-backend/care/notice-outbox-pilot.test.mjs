@@ -63,6 +63,11 @@ export async function testNoticeOutbox(admin,pool) {
   assert.equal(captured.attachments[0].cid,'mano-care-brand@manokid');
   assert.doesNotMatch(captured.html,/https?:\/\//);
   assert.doesNotMatch(captured.html,/synthetic@example/);
+  assert.deepEqual(await send(address,'reminder'),{acceptedByProvider:true});
+  assert.match(captured.subject,/یادآور بررسی برنامه مراقبت/);
+  assert.match(captured.text,/دستور مصرف یا زمان مصرف دارو نیست/);
+  assert.match(captured.html,/دستور مصرف یا زمان مصرف دارو نیست/);
+  assert.doesNotMatch(captured.html,/https?:\/\/|synthetic@example/);
   const reject=createCareNoticeMailer(env,()=>({sendMail:async()=>({accepted:[],rejected:[address]})}));
   await assert.rejects(reject(address,'card'),/acceptance not confirmed/);
 
@@ -122,4 +127,42 @@ export async function testNoticeOutbox(admin,pool) {
     await client.query('ROLLBACK');
     assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.notice_outbox WHERE family_id=$1',[family])).rows[0].n,0);
   }finally{await client.query('ROLLBACK').catch(()=>{});client.release();}
+  await admin.query('CREATE ROLE mano_care_notice_worker LOGIN NOINHERIT');
+  await admin.query(readFileSync(new URL('notice-worker.sql',import.meta.url),'utf8'));
+  await admin.query(readFileSync(new URL('notice-email-reminders.sql',import.meta.url),'utf8'));
+  const db=await admin.connect();
+  try{
+    await db.query('BEGIN');
+    const {rows:[fixture]}=await db.query('SELECT k.author_id,c.pharmacy_id,k.review FROM mano_care.cards k JOIN mano_care.cases c ON c.id=k.case_id JOIN mano_care.pharmacies p ON p.id=c.pharmacy_id AND p.active LIMIT 1');
+    assert.ok(fixture);
+    const family=randomUUID(),child=randomUUID(),caseId=randomUUID(),lookup='e'.repeat(64);
+    await db.query("INSERT INTO mano_care.accounts(id,label,role) VALUES($1,'Synthetic email reminder family','family')",[family]);
+    await db.query("INSERT INTO mano_care.children(id,family_id,alias,age_months) VALUES($1,$2,'Synthetic child',12)",[child,family]);
+    await db.query("INSERT INTO mano_care.cases(id,child_id,family_id,pharmacy_id,question,consent_version) VALUES($1,$2,$3,$4,'Synthetic reminder','care-v1')",[caseId,child,family,fixture.pharmacy_id]);
+    const {rows:[clock]}=await db.query("SELECT to_char(statement_timestamp() AT TIME ZONE 'Asia/Tehran','YYYY-MM-DD') AS day,to_char(statement_timestamp() AT TIME ZONE 'Asia/Tehran','HH24:MI') AS hour,date_trunc('minute',statement_timestamp()) AS due");
+    const review={...fixture.review};delete review.multiMedicine;review.reminder={version:'daily-check-v1',zone:'Asia/Tehran',startDate:clock.day,endDate:clock.day,times:[clock.hour]};
+    await db.query("INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,review,attested,issued_at) VALUES($1,$2,'Synthetic medicine','Synthetic strength','Synthetic instructions','Synthetic follow-up',$3,true,$4::timestamptz-interval '1 minute')",[caseId,fixture.author_id,review,clock.due]);
+    await db.query('INSERT INTO mano_care.family_email_bindings(account_id,email_lookup,email_cipher) VALUES($1,$2,$3)',[family,lookup,encryptEmail('synthetic-reminder@example.invalid',family,Buffer.alloc(32,5))]);
+    await db.query("INSERT INTO mano_care.notice_verified_binding(account_id,binding_lookup,verified_at) VALUES($1,$2,$3::timestamptz-interval '1 minute')",[family,lookup,clock.due]);
+    const {rows:[consent]}=await db.query("INSERT INTO mano_care.notice_email_consent(account_id,binding_lookup,granted_at) VALUES($1,$2,$3::timestamptz-interval '1 minute') RETURNING revision",[family,lookup,clock.due]);
+    const count=async()=>(await db.query("SELECT count(*)::int AS n FROM mano_care.notice_outbox WHERE case_id=$1 AND kind='reminder'",[caseId])).rows[0].n;
+    await db.query('SELECT mano_care.enqueue_due_email_reminders()');assert.equal(await count(),0);
+    await db.query("INSERT INTO mano_care.notice_reminder_consent(account_id,consent_revision,granted_at) VALUES($1,$2,$3::timestamptz-interval '1 minute')",[family,consent.revision,clock.due]);
+    assert.equal((await db.query('SELECT count(*)::int AS n FROM mano_care.sessions WHERE account_id=$1',[family])).rows[0].n,0);
+    await db.query('SELECT mano_care.enqueue_due_email_reminders()');assert.equal(await count(),1);
+    await db.query('SELECT mano_care.enqueue_due_email_reminders()');assert.equal(await count(),1);
+    // Worker has no direct access to consent, slots or clinical data.
+    assert.equal((await db.query("SELECT has_table_privilege('mano_care_notice_worker','mano_care.notice_reminder_consent','SELECT,INSERT,UPDATE,DELETE') AS allowed")).rows[0].allowed,false);
+    await db.query('SET LOCAL ROLE mano_care_notice_worker');
+    const {rows:[job]}=await db.query('SELECT * FROM mano_care.notice_claim()');
+    assert.equal(job.kind,'reminder');assert.equal(job.family_id,family);
+    assert.deepEqual(Object.keys(job).sort(),['email_cipher','email_lookup','family_id','id','kind']);
+    await db.query("SELECT mano_care.notice_settle($1,'accepted')",[job.id]);
+    assert.equal((await db.query('SELECT * FROM mano_care.notice_claim()')).rowCount,0);
+    await db.query('RESET ROLE');
+    await db.query("UPDATE mano_care.notice_email_consent SET revoked_at=clock_timestamp() WHERE account_id=$1",[family]);
+    assert.equal((await db.query('SELECT count(*)::int AS n FROM mano_care.notice_reminder_consent WHERE account_id=$1',[family])).rows[0].n,0);
+    await db.query('ROLLBACK');
+  }finally{await db.query('ROLLBACK').catch(()=>{});db.release(true);}
+  console.log('PASS: separately consented generic email reminder, independent of any active session, no replay or worker table access.');
 }

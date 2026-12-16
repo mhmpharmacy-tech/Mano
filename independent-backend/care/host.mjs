@@ -186,10 +186,22 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
         if(!schema.ready)return data;
         if(actor.role==='family'){
           const {rows:[row]}=await client.query('SELECT mano_care.notice_email_preference() AS preference');
-          return {...data,noticeEmailPreference:row.preference};
+          const {rows:[reminders]}=await client.query("SELECT to_regprocedure('mano_care.notice_reminder_preference()') IS NOT NULL AS ready");
+          const reminderEnabled=reminders.ready?(await client.query('SELECT mano_care.notice_reminder_preference() AS enabled')).rows[0].enabled:undefined;
+          return {...data,noticeEmailPreference:{...row.preference,...(reminders.ready?{reminderEnabled}:{})}};
         }
         const {rows}=await client.query('SELECT case_id AS "caseId",kind,state,created_at AS "createdAt" FROM mano_care.notice_case_status()');
         return {...data,noticeEmailStates:rows};
+      }
+      if(req.method==='POST' && req.path==='/notice-reminder-preference'){
+        requireValue(actor.role==='family',403,'NOT_ALLOWED');
+        requireValue(exactBodyFields(req.body,['enabled']) && typeof req.body.enabled==='boolean',400,'INVALID_INPUT');
+        const {rows:[schema]}=await client.query("SELECT to_regprocedure('mano_care.set_notice_reminder_preference(boolean)') IS NOT NULL AS ready");
+        requireValue(schema.ready,503,'NOTICE_EMAIL_UNAVAILABLE');
+        const {rows:[row]}=await client.query('SELECT mano_care.notice_email_preference() AS preference');
+        requireValue(!req.body.enabled || (row.preference?.verified===true && row.preference?.enabled===true),403,'EMAIL_PROOF_REQUIRED');
+        const {rows:[updated]}=await client.query('SELECT mano_care.set_notice_reminder_preference($1) AS enabled',[req.body.enabled]);
+        return {ok:true,enabled:updated.enabled};
       }
       if(req.method==='POST' && req.path==='/notice-email-preference'){
         requireValue(actor.role==='family',403,'NOT_ALLOWED');
