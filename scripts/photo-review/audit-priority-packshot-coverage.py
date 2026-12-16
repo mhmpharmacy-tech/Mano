@@ -52,7 +52,9 @@ def report(root=ROOT):
             require(all(r.get(f) is False for f in FLAGS), "source evidence cannot assert approval")
             path = manifest_path.parent/r["file"]
             digest = verified_bytes(path,r)
-            require(digest not in seen, f"duplicate stored reference: {path}")
+            # Several owner archives intentionally preserve the same bytes for the
+            # same product. Count the digest once; reject cross-product reuse.
+            require(digest not in seen or seen[digest] == key, f"cross-product duplicate reference: {path}")
             seen[digest] = key
             rows[key]["preservedReferences"].append({"path":str(path.relative_to(root)), "sha256":digest, "mode":m.get("mode","legacy_manifest_mode_not_recorded"), "recordedDimensionsPresent":"width" in r and "height" in r})
     handoff = read(review/"nan-reconstruction-local-handoff-20261206.json")["recoveredLocalArchiveV2"]
