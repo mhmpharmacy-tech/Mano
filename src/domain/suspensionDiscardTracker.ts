@@ -160,7 +160,7 @@ export function createTrackedSuspensionBottle(
 ): TrackedSuspensionBottle | null {
   const trimmedName = input.drugNameFa.trim().slice(0, 80);
   if (!trimmedName) return null;
-  if (!input.leafletConfirmed) return null;
+  if (input.leafletConfirmed !== true) return null;
   const safeShelfDays = input.shelfLifeDays;
   if (!Number.isInteger(safeShelfDays) || safeShelfDays < 1 || safeShelfDays > 30) {
     return null;
