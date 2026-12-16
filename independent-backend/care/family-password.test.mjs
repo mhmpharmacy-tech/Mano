@@ -306,8 +306,14 @@ try{
       assert.equal(await simplePage.getByTestId('family-email-login').count(),0);
       await simplePage.goto(site2.origin+'/?autostart=1#/family-login');
       const simpleForm=simplePage.getByTestId('family-email-login');
-      await simpleForm.getByLabel('ایمیل خانواده',{exact:true}).fill('simple-browser@example.com');
+      await simpleForm.getByLabel('ایمیل خانواده',{exact:true}).waitFor();
       assert.equal(await simpleForm.locator('input[type=password]').count(),0);
+      assert.equal(await simpleForm.getByRole('button',{name:'دعوت‌نامه دارم؛ انتخاب رمز',exact:true}).count(),0);
+      await simpleForm.getByRole('button',{name:'فقط حساب‌های قدیمی: ورود با رمز',exact:true}).click();
+      await simpleForm.getByLabel('رمز خانواده',{exact:true}).waitFor();
+      await simpleForm.getByRole('button',{name:'بازگشت به ورود با کد ایمیلی',exact:true}).click();
+      assert.equal(await simpleForm.locator('input[type=password]').count(),0);
+      await simpleForm.getByLabel('ایمیل خانواده',{exact:true}).fill('simple-browser@example.com');
       const beginResponse=simplePage.waitForResponse(r=>r.url().endsWith('/api/care/auth/family/begin')&&r.request().method()==='POST');
       await simpleForm.getByRole('button',{name:'دریافت کد ورود',exact:true}).click();
       assert.equal((await beginResponse).status(),200);
@@ -318,6 +324,12 @@ try{
       await simpleForm.getByLabel('کد ورود',{exact:true}).fill(delivered.code);
       await simpleForm.getByRole('button',{name:'تأیید کد و ورود',exact:true}).click();
       await simplePage.getByTestId('private-child-create-form').waitFor();
+      await simplePage.goto(site2.origin+'/?autostart=1#/pharmacist-portal');
+      await simplePage.getByRole('heading',{name:'حساب دیگری فعال است',exact:true}).waitFor();
+      assert.equal(await simplePage.getByTestId('family-email-login').count(),0);
+      await simplePage.getByRole('button',{name:'بازگشت به حساب فعلی',exact:true}).click();
+      await simplePage.getByTestId('private-child-create-form').waitFor();
+      assert.equal(new URL(simplePage.url()).hash,'#/family-login');
       await simplePage.close();
     }finally{await disable(simpleBrowser.accountId);await new Promise(resolve=>server2.close(resolve));}
     console.log('PASS: mobile Chromium family invitation -> password selection -> email code -> existing family workspace, without Passkey; credentials absent from browser storage.');
