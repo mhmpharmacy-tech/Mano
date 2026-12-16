@@ -57,6 +57,12 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     const bound=bindCareReminder(reminder,directions);
     assert.ok(bound);
     const draft={items:[{...item,medicine:option.name,strength:option.identity.strength,photo},{...item,medicine:'Synthetic B',strength:'Synthetic strength B',instructions:directions,followUp:'Synthetic follow-up B',reminder}],combinedReviewed:true,combinedNote:'Private synthetic combined note',followupSchedule:{days:2,confirmed:true}};
+    const liquidReview={...review,mode:'liquid',liquid:{weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'}};
+    const invalidSingle={...item,review:liquidReview,instructions:'مقدار هر نوبت: ۲۵ میلی‌لیتر (معادل ۶ میلی‌گرم)\nSynthetic directions'};
+    const mismatch=await request(site,s,path+'card',invalidSingle);
+    assert.equal(mismatch.status,400);
+    assert.equal(mismatch.data.code,'INSTRUCTION_MISMATCH');
+    assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards WHERE case_id=$1',[caseId])).rows[0].n,0);
     const body={draft,confirmed:true};
     assert.deepEqual((await request(defaultSite,s,path+'multi-medicine-draft',draft)).data,{status:'recordable-draft',count:2,issuable:false});
     assert.equal((await request(defaultSite,s,path+'multi-card',body)).status,404);
