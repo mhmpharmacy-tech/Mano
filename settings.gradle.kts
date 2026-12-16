@@ -29,6 +29,10 @@ pluginManagement {
                     includeVersion("com.google.protobuf", "protobuf-java-util", "3.25.5")
                     includeVersion("com.google.code.gson", "gson", "2.11.0")
                     includeVersion("com.google.crypto.tink", "tink", "1.7.0")
+                    // Exact parent POMs identified in the Android CI HTTP 429 logs.
+                    includeVersion("com.google.protobuf", "protobuf-parent", "3.25.5")
+                    includeVersion("com.google.code.gson", "gson-parent", "2.11.0")
+                    includeVersion("org.sonatype.oss", "oss-parent", "7")
                 }
             }
         }
