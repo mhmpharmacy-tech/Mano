@@ -61,6 +61,10 @@ export async function testPushRegistration(admin,pool,defaultSite,env){
     await admin.query(readFileSync(new URL('notice-push-outbox.sql',import.meta.url),'utf8'));
     const {rows:[access]}=await pool.query("SELECT has_table_privilege(current_user,'mano_care.notice_push_outbox','SELECT,INSERT,UPDATE,DELETE') AS queue,has_table_privilege(current_user,'mano_care.eligible_push_notices','SELECT') AS eligible,has_function_privilege(current_user,'mano_care.enqueue_push_notice()','EXECUTE') AS trigger");
     assert.deepEqual(access,{queue:false,eligible:false,trigger:false});
+    await admin.query('CREATE ROLE mano_care_push_worker LOGIN NOINHERIT');
+    await admin.query(readFileSync(new URL('notice-push-worker.sql',import.meta.url),'utf8'));
+    const {rows:[workerAccess]}=await admin.query("SELECT has_table_privilege('mano_care_push_worker','mano_care.notice_push_outbox','SELECT,INSERT,UPDATE,DELETE') AS queue,has_table_privilege('mano_care_push_worker','mano_care.notice_push_devices','SELECT') AS devices,has_table_privilege('mano_care_push_worker','mano_care.cards','SELECT') AS cards,has_function_privilege('mano_care_app','mano_care.push_claim()','EXECUTE') AS runtime,has_function_privilege('mano_care_push_worker','mano_care.push_claim()','EXECUTE') AS claim");
+    assert.deepEqual(workerAccess,{queue:false,devices:false,cards:false,runtime:false,claim:true});
     const client=await admin.connect();
     try{
       await client.query('BEGIN');
@@ -90,9 +94,20 @@ export async function testPushRegistration(admin,pool,defaultSite,env){
       assert.deepEqual(await queue(case3),[]);
       await client.query('UPDATE mano_care.notice_push_devices SET consent_at=now() WHERE session_digest=$1',[f.digest]);
       assert.equal((await client.query('SELECT count(*)::int AS n FROM mano_care.notice_push_outbox WHERE session_digest=$1',[f.digest])).rows[0].n,0);
+      const case4=randomUUID();
+      await makeCase(case4);await issue(case4);
+      await client.query('SET LOCAL ROLE mano_care_push_worker');
+      const {rows:claimed}=await client.query('SELECT * FROM mano_care.push_claim()');
+      assert.equal(claimed.length,1);
+      assert.deepEqual(Object.keys(claimed[0]).sort(),['endpoint_digest','session_digest','subscription_cipher','valid_until']);
+      assert.equal(claimed[0].session_digest,f.digest);
+      assert.equal(openPushSubscription(claimed[0].subscription_cipher,f.digest,pushKey).endpoint,subscription.endpoint);
+      assert.equal((await client.query('SELECT * FROM mano_care.push_claim()')).rowCount,0);
+      await client.query('RESET ROLE');
+      assert.deepEqual(await queue(case4),[]);
       await client.query('ROLLBACK');
       console.log('PASS: push queue authorization, event deduplication, recall/withdrawal, expiration and renewed consent; no delivery.');
-    }finally{await client.query('ROLLBACK').catch(()=>{});client.release();}
+    }finally{await client.query('ROLLBACK').catch(()=>{});client.release(true);}
     assert.equal((await request(site,o,'push-device',{enabled:false})).status,200);
     assert.equal((await request(site,f,'push-device')).data.registered,true);
     assert.equal((await request(site,f,'push-device',{enabled:false})).status,200);

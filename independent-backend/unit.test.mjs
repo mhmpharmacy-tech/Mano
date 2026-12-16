@@ -332,3 +332,36 @@ test('single and multi-card liquid handover uses the exact reviewed amount',asyn
   assert.equal(reviewedInstructionsMatch(review,correct+'\nمقدار هر نوبت: ۲۵ میلی‌لیتر'),false);
   assert.equal(reviewedInstructionsMatch({mode:'other'},'Synthetic directions'),true);
 });
+
+test('isolated push dispatch consumes one claim, verifies binding and never sends clinical data',async()=>{
+  const {createECDH}=await import('node:crypto');
+  const {sealPushSubscription}=await import('./care/push-subscription.mjs');
+  const {dispatchOnePush}=await import('./care/push-dispatch.mjs');
+  const ec=createECDH('prime256v1');ec.generateKeys();
+  const key=Buffer.alloc(32,8),session='a'.repeat(64);
+  const subscription={endpoint:'https://fcm.googleapis.com/fcm/send/synthetic-test',keys:{p256dh:ec.getPublicKey().toString('base64url'),auth:Buffer.alloc(16,9).toString('base64url')}};
+  const sealed=sealPushSubscription({...subscription,consent:true},session,key);
+  const now=Date.parse('2026-12-16T05:00:00Z');
+  const job={session_digest:session,subscription_cipher:sealed.subscriptionCipher,endpoint_digest:sealed.endpointDigest,valid_until:new Date(now+9000).toISOString()};
+  function fixture(rows){
+    let released=0,queries=0;
+    return {pool:{connect:async()=>({query:async sql=>{assert.equal(sql,'SELECT * FROM mano_care.push_claim()');queries++;return {rows};},release:destroy=>{assert.equal(destroy,true);released++;}})},check:()=>{assert.equal(released,1);assert.equal(queries,1);}};
+  }
+  let sends=0;
+  const valid=fixture([job]);
+  assert.equal(await dispatchOnePush(valid.pool,async(sub,payload,options)=>{
+    sends++;
+    assert.deepEqual(sub,subscription);
+    assert.deepEqual(payload,{version:1,type:'care-check'});
+    assert.deepEqual(options,{timeoutMs:5000,ttlSeconds:4,redirect:'error'});
+    return {acceptedByProvider:true};
+  },key,()=>now),'accepted');
+  valid.check();
+  for(const [rows,expected] of [[[],'idle'],[[{...job,endpoint_digest:'0'.repeat(64)}],'invalid'],[[{...job,valid_until:new Date(now+1000).toISOString()}],'expired'],[[{...job,session_digest:'b'.repeat(64)}],'uncertain']]){
+    const f=fixture(rows);
+    assert.equal(await dispatchOnePush(f.pool,async()=>{sends++;},key,()=>now),expected);f.check();
+  }
+  const ambiguous=fixture([job]);
+  assert.equal(await dispatchOnePush(ambiguous.pool,async()=>{sends++;throw Error('Synthetic transport failure');},key,()=>now),'uncertain');
+  ambiguous.check();assert.equal(sends,2);
+});
