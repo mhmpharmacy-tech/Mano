@@ -51,6 +51,23 @@
         1164
       ],
       "note": "Workflow completed successfully. ZIP downloaded to local runtime; original and candidate decoded, hashes and dimensions independently matched logs, candidate preview inspected. Upscaled from 864px foreground; no new source detail. Rights unknown; exact Iranian market identity and approval pending. No main merge or production publication."
+    },
+    {
+      "id": "command-center-1.2.0-collector",
+      "type": "plugin-release",
+      "status": "saved_local_tests_passed_network_trial_pending",
+      "observed_main": "cdc6f3ad596685074c2125a3770fe85cfeca0372",
+      "release": "1.2.0",
+      "local_tests": 15,
+      "workflow_commit": "e5f2ce879cc2f6969ae8be460cea23d69200c8be",
+      "runs": [
+        {
+          "id": 49804566689,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "note": "Automatic multi-source collector installed; discovery uses available web tools, explicit HTTPS source allowlist, rights and identity remain unreviewed. Network trial against 10 historical source links; report only. No assumption that those products remain missing; no main changes."
     }
   ]
 }
