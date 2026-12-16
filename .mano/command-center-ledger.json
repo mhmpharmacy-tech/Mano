@@ -111,6 +111,22 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/c53218863ed9c76673edd85bfe518b4a2b59c02d"
       ],
       "note": "Shared education access from atlas and care cards, five existing guide destinations and device route test. New clinical instructions not added. Eye/ear and product-specific suspension instructions pending review. Concurrent main changes disjoint; no merge or deployment verified."
+    },
+    {
+      "id": "consent-pr573-reconcile-d41d5a74",
+      "type": "system-check",
+      "observed_main": "adc1d4c06cbc0138aafac097c845aa74291406fe",
+      "status": "conflict_resolved_pr_pending_ci",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/573",
+      "note": "PR head d41d5a74d594f171dff9494ff12b205db17fd5f8 verified; 0 commits behind main; mergeable true. Combined issuer and consent browser assertions; installation audit checks optional consent table and restore verifies 12 tables. No main merge, clinical or production migration approval."
+    },
+    {
+      "id": "public-probe-49803559526-attempt2-result",
+      "type": "deployment",
+      "observed_main": "adc1d4c06cbc0138aafac097c845aa74291406fe",
+      "status": "public_probe_failed",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49803559526",
+      "note": "Repeat probe completed failure: six required checks passed, normalized representative HTTP 404, care DB transport reported TLS false and Android assetlinks HTTP 404. No exact deployed commit verified."
     }
   ]
 }
