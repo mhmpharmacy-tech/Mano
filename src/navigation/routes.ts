@@ -15,7 +15,7 @@ export type AppRoute =
   | { name: 'faq'; initialQuery?: string }
   | { name: 'supplements-hygiene'; initialTab?: 'supplements' | 'hygiene'; initialGuideId?: string }
   | { name: 'skin' }
-  | { name: 'devices' }
+  | { name: 'devices'; initialGuideId?: string }
   | { name: 'ask-pharmacist'; initialTopic?: string; loginEntry?: 'family' | 'professional' }
   | { name: 'pharmacist-portal' }
   | { name: 'care-cards'; loginEntry?: 'family' | 'professional' }
@@ -68,6 +68,8 @@ export function routeToHash(route: AppRoute): string {
       const qs = search.toString();
       return qs ? `#/supplements-hygiene?${qs}` : '#/supplements-hygiene';
     }
+    case 'devices':
+      return route.initialGuideId ? '#/devices?'+new URLSearchParams({guide:route.initialGuideId}).toString() : '#/devices';
     case 'ask-pharmacist':
       return route.initialTopic
         ? `#/ask-pharmacist?topic=${encodeURIComponent(route.initialTopic)}`
@@ -132,8 +134,10 @@ export function parseHashToRoute(hash: string): AppRoute {
       }
       case 'skin':
         return { name: 'skin' };
-      case 'devices':
-        return { name: 'devices' };
+      case 'devices': {
+        const initialGuideId = query.get('guide') || undefined;
+        return { name: 'devices', ...(initialGuideId ? {initialGuideId} : {}) };
+      }
       case 'family-login': return {name:'my-child',loginEntry:'family'};
       case 'professional-login': return {name:'ask-pharmacist',loginEntry:'professional'};
       case 'pharmacist-portal':
