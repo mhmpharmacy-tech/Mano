@@ -127,4 +127,29 @@ CREATE OR REPLACE VIEW mano_care.eligible_push_notices WITH (security_barrier=tr
  AND (q.kind<>'reminder' OR EXISTS(SELECT 1 FROM mano_care.push_reminder_consent x WHERE x.session_digest=q.session_digest AND x.consent_at<=q.created_at));
 REVOKE ALL ON FUNCTION mano_care.push_reminder_preference(),mano_care.set_push_reminder_preference(boolean),mano_care.clear_push_reminder_consent(),mano_care.push_due_slots(jsonb,timestamptz,timestamptz),mano_care.enqueue_due_push_reminders() FROM PUBLIC,mano_care_app,mano_care_push_worker;
 GRANT EXECUTE ON FUNCTION mano_care.push_reminder_preference(),mano_care.set_push_reminder_preference(boolean) TO mano_care_app;
+CREATE OR REPLACE FUNCTION mano_care.push_claim() RETURNS TABLE(session_digest text,subscription_cipher text,endpoint_digest text,valid_until timestamptz)
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $
+DECLARE candidate record;
+BEGIN
+ -- Dedicated worker connection holds session locks until dispatch completes.
+ IF NOT pg_try_advisory_lock(hashtextextended('mano-push-worker-v1',9)) THEN RETURN; END IF;
+ PERFORM mano_care.enqueue_due_push_reminders();
+ SELECT e.session_digest,e.case_id,e.kind,e.event_id,c.family_id INTO candidate
+ FROM mano_care.eligible_push_notices e JOIN mano_care.cases c ON c.id=e.case_id
+ ORDER BY (e.kind='recall') DESC,e.created_at,e.event_id,e.session_digest LIMIT 1;
+ IF NOT FOUND THEN RETURN; END IF;
+ IF NOT pg_try_advisory_lock(hashtextextended(candidate.family_id::text,0)) THEN RETURN; END IF;
+ IF NOT pg_try_advisory_lock(hashtextextended(candidate.case_id::text,1)) THEN RETURN; END IF;
+ -- Recheck against current consent and session, not the pre-lock snapshot.
+ -- Never expose case identifiers, clinical records or message text to the worker.
+ RETURN QUERY
+ DELETE FROM mano_care.notice_push_outbox q
+ USING mano_care.eligible_push_notices e,mano_care.notice_push_devices d,mano_care.sessions s
+ WHERE q.session_digest=candidate.session_digest AND q.kind=candidate.kind AND q.event_id=candidate.event_id
+ AND e.session_digest=q.session_digest AND e.kind=q.kind AND e.event_id=q.event_id
+ AND d.session_digest=q.session_digest AND s.digest=d.session_digest
+ AND least(q.expires_at,s.expires_at,s.last_seen+interval '30 minutes')>clock_timestamp()
+ RETURNING d.session_digest,d.subscription_cipher,d.endpoint_digest,
+   least(q.expires_at,s.expires_at,s.last_seen+interval '30 minutes');
+END $;
 COMMIT;
