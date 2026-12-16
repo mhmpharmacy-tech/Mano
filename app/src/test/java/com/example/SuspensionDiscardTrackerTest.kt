@@ -142,6 +142,51 @@ class SuspensionDiscardTrackerTest {
   }
 
   @Test
+  fun restoreRejectsUnknownStorageFractionalDaysAndNonBooleanConfirmation() {
+    val bottle = requireNotNull(SuspensionDiscardTrackerEngine.createBottle(
+      drugNameFa = "synthetic",
+      mixedAtEpochMs = localNoonMs(2026, 12, 1),
+      shelfLifeDays = 7,
+      storageMode = SuspensionStorageMode.FRIDGE,
+      leafletConfirmed = true,
+      checklistCompleted = true,
+    ))
+    val valid = SuspensionDiscardTrackerEngine.serializeBottles(listOf(bottle))
+    assertEquals(1, SuspensionDiscardTrackerEngine.deserializeBottles(valid).size)
+    for ((field, value) in listOf(
+      "storageMode" to "unknown",
+      "shelfLifeDays" to 7.5,
+      "shelfLifeDays" to "7",
+      "leafletConfirmed" to "true",
+      "mixedAtEpochMs" to 1.5,
+    )) {
+      val array = org.json.JSONArray(valid)
+      array.getJSONObject(0).put(field, value)
+      assertTrue(SuspensionDiscardTrackerEngine.deserializeBottles(array.toString()).isEmpty())
+    }
+  }
+
+  @Test
+  fun dateEstimateDoesNotAssertUsabilityOrUniversalPreparation() {
+    val bottle = requireNotNull(SuspensionDiscardTrackerEngine.createBottle(
+      drugNameFa = "synthetic",
+      mixedAtEpochMs = localNoonMs(2026, 12, 1),
+      shelfLifeDays = 7,
+      storageMode = SuspensionStorageMode.FRIDGE,
+      leafletConfirmed = true,
+      checklistCompleted = true,
+    ))
+    val forbidden = Regex("قابل مصرف|آخرین روز مجاز|۲۰ ثانیه|پس از پایان امروز|پس از فردا")
+    for (day in listOf(3, 7, 8)) {
+      val evaluation = SuspensionDiscardTrackerEngine.evaluate(bottle, localNoonMs(2026, 12, day))
+      assertFalse(forbidden.containsMatchIn(evaluation.statusBadgeFa + " " + evaluation.guidanceFa))
+    }
+    assertFalse(Regex("۲۰ ثانیه|دو مرحله|آب جوشیده").containsMatchIn(
+      SuspensionDiscardTrackerEngine.RECONSTITUTION_CHECKLIST_FA.joinToString(" ")
+    ))
+  }
+
+  @Test
   fun checklist_neverHardcodesGenericFillToLineInstruction() {
     SuspensionDiscardTrackerEngine.RECONSTITUTION_CHECKLIST_FA.forEach { step ->
       assertFalse(step.contains("تا خط نشانه"))
