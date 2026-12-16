@@ -55,9 +55,9 @@ type FollowupRecord = {
   actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
   noteText: string; createdAt: string;
 };
-type NoticeEmailPreference = { verified: boolean; enabled: boolean };
-type NoticeEmailState = { caseId: string; kind: 'card'|'replacement'|'recall'|'message'; state: 'pending'|'cancelled'|'sending'|'accepted'|'uncertain'; createdAt: string };
-const noticeKinds: Record<NoticeEmailState['kind'],string> = {card:'کارت مراقبت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز'};
+type NoticeEmailPreference = { verified: boolean; enabled: boolean; reminderEnabled?: boolean };
+type NoticeEmailState = { caseId: string; kind: 'card'|'replacement'|'recall'|'message'|'reminder'; state: 'pending'|'cancelled'|'sending'|'accepted'|'uncertain'; createdAt: string };
+const noticeKinds: Record<NoticeEmailState['kind'],string> = {card:'کارت مراقبت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز',reminder:'یادآور برنامه مراقبت'};
 const noticeStates: Record<NoticeEmailState['state'],string> = {pending:'در صف',cancelled:'لغو شد',sending:'در حال ارسال',accepted:'پذیرفته‌شده توسط سرویس ایمیل',uncertain:'نتیجه ارسال نامشخص'};
 type Workspace = { pushDevice?: PushDeviceStatus; noticeEmailPreference?: NoticeEmailPreference; noticeEmailStates?: NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
@@ -646,6 +646,19 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 setNotice(enabled?'رضایت اطلاع‌رسانی ایمیلی ثبت شد.':'رضایت لغو شد؛ ایمیل‌های در صف لغو می‌شوند.');
                 await refresh();
               })}>{data.noticeEmailPreference.enabled?'لغو رضایت دریافت ایمیل':'رضایت و فعال‌سازی اطلاع‌رسانی ایمیلی'}</button>
+            {typeof data.noticeEmailPreference.reminderEnabled==='boolean' && <div className="space-y-2 border-t border-[var(--mano-hairline)] pt-3" data-testid="email-reminder-consent">
+              <p className="text-sm leading-6">با رضایت جداگانه، حتی پس از خروج از حساب، یادآور عمومی بررسی برنامهٔ تأییدشده داروساز به ایمیل تأییدشده شما ارسال می‌شود. نام کودک، دارو، دوز و زمان مصرف در ایمیل درج نمی‌شود. ایمیل ممکن است دیر برسد؛ تنها برنامه معتبر داخل حساب را بررسی کنید.</p>
+              <p role="status">{data.noticeEmailPreference.reminderEnabled?'رضایت یادآور ایمیلی ثبت شده است؛ ارسال تضمین‌شده نیست.':'یادآور ایمیلی مستقل غیرفعال است.'}</p>
+              <button type="button" className={button} disabled={busy||(!data.noticeEmailPreference.reminderEnabled&&(!data.noticeEmailPreference.enabled||!data.noticeEmailPreference.verified))}
+                onClick={()=>void run(async()=>{
+                  const enabled=!data.noticeEmailPreference?.reminderEnabled,context=user.context;
+                  if(current.current!==context)throw Error('Session changed');
+                  await api('notice-reminder-preference',{enabled},context);
+                  if(!active.current||current.current!==context)return;
+                  setNotice(enabled?'رضایت مستقل یادآور ایمیلی ثبت شد.':'رضایت یادآور ایمیلی لغو شد.');
+                  await refresh();
+                })}>{data.noticeEmailPreference.reminderEnabled?'لغو رضایت یادآور ایمیلی':'موافقم؛ یادآور ایمیلی پس از خروج'}</button>
+            </div>}
             <p className="text-xs">برای وضعیت فوری منتظر ایمیل نمانید؛ ایمیل‌های قبلاً ارسال‌شده قابل بازپس‌گیری نیستند.</p>
           </section>}
           <details className="mano-disclosure px-4 py-3.5 text-xs leading-6 sm:px-6" data-testid="private-care-privacy-notice"><summary className="cursor-pointer font-bold">حریم خصوصی و نگهداری سوابق</summary><p className="mt-2">در این پایلوت برای تمام فیلدها، از جمله تاریخ تولد، وزن و حساسیت، فقط اطلاعات کاملاً ساختگی وارد کنید؛ نام واقعی، کد ملی، شماره تماس، تصویر گزارش پزشکی یا سایر اطلاعات شناسایی را وارد نکنید.</p><p>لغو دسترسی داروخانه، حذف پرونده یا پیام‌ها نیست. حذف دائمی داده، مدت نگهداری و حذف از نسخه‌های پشتیبان هنوز در این سامانه فعال یا تعیین نشده‌اند. از این پایلوت برای اطلاعات واقعی استفاده نکنید.</p></details>
