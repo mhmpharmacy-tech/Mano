@@ -124,14 +124,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const isNavActive = (name: AppRoute['name']) => route.name === name;
 
   const navLinkClass = (active: boolean) =>
-    `whitespace-nowrap shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold transition-all duration-150 ${
+    `inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
       active
         ? 'border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/95 text-[var(--mano-primary)]'
         : 'border border-transparent text-[var(--mano-muted)] hover:bg-[var(--mano-surface-soft)] hover:text-[var(--mano-ink)]'
     }`;
 
   const pharmacistNavClass = (active: boolean) =>
-    `inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-[13px] font-extrabold transition-all duration-150 ${
+    `inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-[13px] font-extrabold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-plum)] ${
       active
         ? 'border border-[var(--mano-plum)] bg-[var(--mano-plum)] text-[var(--mano-on-plum)] ring-2 ring-[var(--mano-plum-border)] shadow-[var(--mano-shadow-elevated)]'
         : 'border border-[var(--mano-plum)] bg-[var(--mano-plum)] text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-card)] hover:opacity-95'
@@ -209,7 +209,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 aria-current={isNavActive('pharmacist-portal') ? 'page' : undefined}
                 className={navLinkClass(isNavActive('pharmacist-portal'))}
               >
-                میز کار داروساز
+                <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
+                <span>میز کار داروساز</span>
               </button>
               <button
                 type="button"
@@ -217,7 +218,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 aria-current={isNavActive('care-cards') ? 'page' : undefined}
                 className={navLinkClass(isNavActive('care-cards'))}
               >
-                کارت مراقبت
+                <ManoFeatureGlyph iconKey="FileText" className="h-[18px] w-[18px] shrink-0" />
+                <span>کارت مراقبت</span>
               </button>
               <button
                 type="button"
@@ -225,7 +227,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 aria-current={isNavActive('medicines') || isNavActive('medicine-detail') ? 'page' : undefined}
                 className={navLinkClass(isNavActive('medicines') || isNavActive('medicine-detail'))}
               >
-                مرجع دارویی
+                <ManoFeatureGlyph iconKey="Pill" className="h-[18px] w-[18px] shrink-0" />
+                <span>مرجع دارویی</span>
               </button>
               <button
                 type="button"
@@ -233,19 +236,23 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 aria-current={isNavActive('syrup-scanner') ? 'page' : undefined}
                 className={navLinkClass(isNavActive('syrup-scanner'))}
               >
-                اسکنر شربت
+                <ManoFeatureGlyph iconKey="ScanLine" className="h-[18px] w-[18px] shrink-0" />
+                <span>اسکنر شربت</span>
               </button>
             </nav>
           ) : (
             <nav aria-label="ناوبری اصلی" className="hidden min-w-0 flex-wrap items-center justify-center gap-1 lg:flex">
               <button type="button" onClick={() => navigate({ name: 'home' })} aria-current={isNavActive('home') ? 'page' : undefined} className={navLinkClass(isNavActive('home'))}>
-                خانه
+                <ManoFeatureGlyph iconKey="Home" className="h-[18px] w-[18px] shrink-0" />
+                <span>خانه</span>
               </button>
               <button type="button" onClick={() => navigate({ name: 'symptoms' })} aria-current={isNavActive('symptoms') ? 'page' : undefined} className={navLinkClass(isNavActive('symptoms'))}>
-                بررسی علائم
+                <ManoFeatureGlyph iconKey="Stethoscope" className="h-[18px] w-[18px] shrink-0" />
+                <span>بررسی علائم</span>
               </button>
               <button type="button" onClick={() => navigate({ name: 'fever-dose' })} aria-current={isNavActive('fever-dose') ? 'page' : undefined} className={navLinkClass(isNavActive('fever-dose'))}>
-                تب‌بر و دوز
+                <ManoFeatureGlyph iconKey="Calculator" className="h-[18px] w-[18px] shrink-0" />
+                <span>تب‌بر و دوز</span>
               </button>
               <button
                 type="button"
@@ -253,7 +260,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 aria-current={isNavActive('medicines') || isNavActive('medicine-detail') || isNavActive('supplements-hygiene') ? 'page' : undefined}
                 className={navLinkClass(isNavActive('medicines') || isNavActive('medicine-detail') || isNavActive('supplements-hygiene'))}
               >
-                دارو و مکمل
+                <ManoFeatureGlyph iconKey="Pill" className="h-[18px] w-[18px] shrink-0" />
+                <span>دارو و مکمل</span>
               </button>
               <button
                 type="button"
@@ -262,7 +270,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 aria-current={isNavActive('my-child') ? 'page' : undefined}
                 className={navLinkClass(isNavActive('my-child'))}
               >
-                پروفایل کودک
+                <ManoFeatureGlyph iconKey="Baby" className="h-[18px] w-[18px] shrink-0" />
+                <span>پروفایل کودک</span>
               </button>
               <button
                 type="button"
@@ -441,7 +450,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       <nav
         ref={mobileNavRef}
         aria-label={isPharmacistWorkspace ? 'ناوبری موبایل پرتال داروسازان' : 'ناوبری موبایل'}
-        className={`fixed bottom-0 left-0 right-0 z-30 rounded-t-[24px] border-t px-1.5 shadow-[var(--mano-shadow-nav)] md:hidden ${
+        className={`fixed bottom-0 left-0 right-0 z-30 rounded-t-[24px] border-t px-1.5 shadow-[var(--mano-shadow-nav)] lg:hidden ${
           isPharmacistWorkspace
             ? 'border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)]/95 backdrop-blur-xl'
             : 'mano-glass-bar'

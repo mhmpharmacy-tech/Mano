@@ -696,6 +696,19 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
   assert.equal(await page.getByTestId("mobile-nav-pharmacist").count(), 0);
 
+  // The compact navigation must bridge the tablet widths before desktop navigation begins.
+  const navigationTestViewport = page.viewportSize();
+  try {
+    await page.setViewportSize({ width: 820, height: 1180 });
+    assert.ok(await page.getByTestId("mobile-nav-family").isVisible(), "Tablet must retain direct family navigation");
+    assert.equal(await page.getByRole("navigation", { name: "ناوبری اصلی", exact: true }).isVisible(), false);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    assert.ok(await page.getByRole("navigation", { name: "ناوبری اصلی", exact: true }).isVisible());
+    assert.equal(await page.getByTestId("mobile-nav-family").isVisible(), false);
+  } finally {
+    if (navigationTestViewport) await page.setViewportSize(navigationTestViewport);
+  }
+
   const destinations = [
     ["symptoms", "symptom-navigator-screen"], ["fever-dose", "fever-dose-screen"],
     ["syrup-scanner", "syrup-scanner-screen"], ["medicines", "medicines-screen"],
