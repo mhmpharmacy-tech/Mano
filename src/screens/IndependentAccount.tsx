@@ -24,7 +24,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
-import { explicitCareEntryRole } from '../navigation/routes.ts';
+import { explicitCareEntryRole, routeToHash } from '../navigation/routes.ts';
 import type { CareSurface } from '../components/PrivateCarePanel.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PrivateLiquidConsistency } from '../components/PrivateLiquidConsistency.tsx';
@@ -141,6 +141,12 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
       if (input instanceof HTMLInputElement) input.checked=false;
     }
   }} onSubmit={onSubmit}>
+    <div className="rounded-xl bg-[var(--mano-primary-soft)] p-3 space-y-1" data-testid="quick-handover-guide">
+      <h5 className="font-extrabold text-[var(--mano-primary)]">صدور کارت هنگام تحویل دارو</h5>
+      <p className="text-xs leading-6">۱. تطبیق فرآورده و غلظت · ۲. ثبت دستور و پیگیری · ۳. بازبینی و صدور. نام و غلظت را می‌توانید از مرجع تصویری به فرم منتقل کنید.</p>
+      <p className="text-xs leading-6">سن و وزن فعلی کودک و خود بسته دارو را در داروخانه بررسی کنید.</p>
+    </div>
+    <CareCardPhotoSelect />
     <Field name="medicine" max={120} /><Field name="strength" max={100} />
     <label className="block text-sm">
       {mode === 'liquid' ? 'زمان‌بندی، روش مصرف و هشدارها (بدون تکرار مقدار هر نوبت)' : 'دستور مصرف'}
@@ -148,7 +154,6 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
     </label>
     <CareInstructionFields />
     <Field name="followUp" max={120} />
-    <CareCardPhotoSelect />
     <CareReminderFields />
     <FollowupScheduleFields />
     <PrivateCardReview />
@@ -160,6 +165,27 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
     <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
     <button className={button}>صدور کارت مراقبت</button>
   </form>;
+}
+
+function FamilyHandoverLink() {
+  const [consent,setConsent]=useState(false);
+  const [status,setStatus]=useState('');
+  // Deliberately generic: no case identifier, token, patient data or session.
+  const link=new URL(routeToHash({name:'care-cards',loginEntry:'family'}),window.location.origin+'/').href;
+  return <section className="no-print rounded-2xl border border-[var(--mano-primary-border)] p-4 space-y-3" data-testid="quick-family-handover">
+    <h5 className="font-extrabold">تحویل کارت مراقبت به خانواده</h5>
+    <p className="text-sm leading-7">کارت در حساب خانواده ثبت شده است. خانواده می‌تواند بدون نصب برنامه، با ورود به حساب خودش کارت را مشاهده کند.</p>
+    <p className="text-xs leading-6">این لینک عمومی ورود به کارت‌هاست و هیچ نام، دارو، شناسه پرونده یا مجوز دسترسی در آن نیست. دریافت لینک به معنی مشاهده کارت یا تأیید مصرف نیست.</p>
+    <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={consent} onChange={e=>{setConsent(e.target.checked);setStatus('');}}/> خانواده برای دریافت لینک اعلام رضایت کرده است.</label>
+    {consent && <div className="space-y-2">
+      <label className="block text-xs">لینک ورود خانواده<input readOnly dir="ltr" value={link} className="mano-input mt-1" onFocus={e=>e.currentTarget.select()}/></label>
+      <button type="button" className="mano-btn-primary min-h-11 w-full" onClick={async()=>{
+        try { await navigator.clipboard.writeText(link); setStatus('لینک ورود کپی شد.'); }
+        catch { setStatus('کپی خودکار ممکن نشد؛ لینک را دستی کپی کنید.'); }
+      }}>کپی لینک ورود خانواده</button>
+    </div>}
+    {status && <p role="status" className="text-xs">{status}</p>}
+  </section>;
 }
 
 function printCareLabel(card: CardItem, childAlias: string, pharmacy: string) {
@@ -808,6 +834,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     if(active.current)setBusy(false);
                   }
                 }}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
+            {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id}/>}
             {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
               onReport={family&&surface==='cards'?()=>openCardFollowup(c):undefined}/>}
             {familyCards && c.card && !c.recall && !c.withdrawn && <div className="no-print space-y-2 rounded-2xl border border-[var(--mano-primary-border)] p-3" data-testid="family-card-quick-followup">
