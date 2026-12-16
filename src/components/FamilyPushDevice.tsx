@@ -1,6 +1,6 @@
 import { useState } from 'react';
-export type PushDeviceStatus={registered:boolean;registrationEnabled:boolean;deliveryEnabled:false;publicKey?:string};
-type Request={endpoint:string;keys:{p256dh:string;auth:string};consent:true}|{enabled:false};
+export type PushDeviceStatus={registered:boolean;registrationEnabled:boolean;deliveryEnabled:false;publicKey?:string;reminderAvailable?:boolean;reminderEnabled?:boolean};
+type Request={endpoint:string;keys:{p256dh:string;auth:string};consent:true}|{enabled:false}|{reminders:boolean};
 const scope='/mano-push/';
 function decodePublicKey(value:string){
   if(!/^[A-Za-z0-9_-]{87}$/.test(value))throw Error('Invalid key');
@@ -61,12 +61,24 @@ export function FamilyPushDevice({status,save}:{status:PushDeviceStatus;save:(re
     catch{setMessage('لغو مجوز تأیید نشد؛ دوباره وضعیت حساب را بررسی کنید یا از حساب خارج شوید.');}
     finally{setBusy(false);}
   }
+  async function setReminders(enabled:boolean){
+    if(busy||!status.registered||(!status.reminderAvailable&&enabled))return;
+    setBusy(true);setMessage('');
+    try{await save({reminders:enabled});setMessage(enabled?'رضایت یادآورهای زمان‌دار این نشست ثبت شد؛ دریافت اعلان تضمین‌شده نیست.':'رضایت یادآورها لغو شد.');}
+    catch{setMessage('تغییر رضایت یادآورها تأیید نشد؛ وضعیت حساب را به‌روزرسانی کنید.');}
+    finally{setBusy(false);}
+  }
   return <section className="space-y-2 rounded-xl border border-[var(--mano-hairline)] p-3" data-testid="family-push-device">
     <h3 className="font-bold">اعلان دستگاه خانواده</h3>
     <p className="text-sm leading-7">ثبت اختیاری همین دستگاه برای پیام عمومی مانو؛ نام کودک و اطلاعات دارو در اعلان نمایش داده نمی‌شود. مجوز با پایان نشست یا خروج از حساب لغو می‌شود.</p>
     <p className="text-xs">ثبت دستگاه به معنی فعال بودن ارسال نیست؛ این نسخه هنوز اعلان پس‌زمینه ارسال نمی‌کند.</p>
     <p className="text-xs" role="status">{status.registered?'دستگاه برای این نشست ثبت شده است.':'دستگاه ثبت نشده است.'}</p>
     {status.registered?<button type="button" className="mano-btn-outline" disabled={busy} onClick={()=>void revoke()}>لغو ثبت دستگاه</button>:status.registrationEnabled&&<button type="button" className="mano-btn-outline" disabled={busy} onClick={()=>void register()}>موافقم؛ ثبت دستگاه برای اعلان</button>}
+    {status.registered&&(status.reminderAvailable||status.reminderEnabled)&&<div className="space-y-2 border-t border-[var(--mano-hairline)] pt-2" data-testid="push-reminder-consent">
+      <p className="text-sm">یادآورهای زمان‌دار فقط بر اساس برنامه صریح داروساز، به‌صورت پیام عمومی و تا زمان اعتبار همین نشست بررسی می‌شوند. پس از خروج یا انقضای نشست ارسال نمی‌شوند و جایگزین دستور مصرف نیستند.</p>
+      <p className="text-xs" role="status">{status.reminderEnabled?'رضایت یادآورها ثبت شده است.':'رضایت مستقل یادآورها ثبت نشده است.'}</p>
+      <button type="button" className="mano-btn-outline" disabled={busy} onClick={()=>void setReminders(!status.reminderEnabled)}>{status.reminderEnabled?'لغو رضایت یادآورهای زمان‌دار':'موافقم؛ ثبت رضایت یادآورهای زمان‌دار'}</button>
+    </div>}
     {message&&<p role="status" className="text-xs leading-6">{message}</p>}
   </section>;
 }
