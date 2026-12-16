@@ -19,6 +19,11 @@ export async function operate(pool, kind, data) {
     if (['family','pharmacist'].includes(kind)) {
       const staff = kind === 'pharmacist';
       fields(data, staff ? ['label','pharmacyId','verificationRef'] : ['label']);
+      if(staff){
+        const pharmacyId=idField(data.pharmacyId);
+        await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,2))',[pharmacyId]);
+        if(!(await client.query('SELECT id FROM mano_care.pharmacies WHERE id=$1 AND active FOR SHARE',[pharmacyId])).rowCount)throw Error('Active pharmacy required');
+      }
       const { rows: [account] } = await client.query(`INSERT INTO mano_care.accounts(label,role,pharmacy_id,verification_ref)
         VALUES ($1,$2,$3,$4) RETURNING id`,[textField(data.label,80),kind,staff ? idField(data.pharmacyId) : null,
         staff ? textField(data.verificationRef,160) : null]);
