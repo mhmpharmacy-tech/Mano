@@ -98,7 +98,7 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
     },
     {
       id: 'pharmacist',
-      labelFa: 'مشاوره با دکتر داروساز',
+      labelFa: 'مشاوره با داروساز',
       iconKey: 'NotebookPen',
       familyKey: 'iris',
       onClick: () => onNavigate({ name: 'ask-pharmacist' }),
