@@ -105,7 +105,7 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal((await request(site,s,'current-reminders')).status,403);
     const expected=(await admin.query("SELECT ((issued_at AT TIME ZONE 'Asia/Tehran')::date+2)::text AS due FROM mano_care.cards WHERE case_id=$1",[caseId])).rows[0].due;
     assert.deepEqual(familyView.card.followupSchedule,{dueDate:expected,status:'upcoming'});
-    const early={id:randomUUID(),childId,caseId,symptomTrend:'improving',adherence:'as_directed',actionLevel:'continue_home_monitoring',noteText:'Synthetic early report'};
+    const early={id:randomUUID(),childId,caseId,symptomTrend:'improving',adherence:'as_directed',actionLevel:'continue_home_monitoring',noteText:'Synthetic early report',shareConsent:'followup-share-v1'};
     assert.equal((await request(site,f,'followups',early)).status,200);
     const receipt={followupId:early.id,confirmed:true};
     assert.equal((await request(site,f,'followup-receipt',receipt)).status,403);

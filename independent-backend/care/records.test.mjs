@@ -87,6 +87,14 @@ describe('private care lab and followup records', () => {
       (err) => err instanceof CareError && err.status === 400,
     );
 
+    const noQuery = { query: async () => { throw new Error('must reject before database access'); } };
+    for (const patch of [{}, {shareConsent:'invalid'}, {shareConsent:'followup-share-v1',symptomTrend:'worsening'}, {shareConsent:'followup-share-v1',actionLevel:'physician_today'}, {shareConsent:'followup-share-v1',actionLevel:'emergency_115'}]) {
+      await assert.rejects(addFollowupRecord(noQuery,familyActor,{...validFollowup,...patch}),err=>err instanceof CareError && err.status===400);
+    }
+    const sharedCalls = [];
+    await addFollowupRecord({query:async(sql,params)=>{sharedCalls.push({sql,params});return {rowCount:1,rows:[]};}},familyActor,{...validFollowup,shareConsent:'followup-share-v1'});
+    assert.equal(sharedCalls.length,2);
+    assert.equal(sharedCalls[1].params[3],caseId);
     const calls = [];
     await addFollowupRecord({
       async query(sql, params) {

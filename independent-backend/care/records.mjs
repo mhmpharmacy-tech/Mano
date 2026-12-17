@@ -298,10 +298,14 @@ export async function addLabRecord(client, actor, body) {
 
 export async function addFollowupRecord(client, actor, body) {
   requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
-  fields(body, ['id', 'childId', 'caseId', 'symptomTrend', 'adherence', 'actionLevel', 'noteText']);
+  fields(body, ['id', 'childId', 'caseId', 'symptomTrend', 'adherence', 'actionLevel', 'noteText', ...(body?.caseId !== null ? ['shareConsent'] : [])]);
   requireValue(SYMPTOM_TRENDS.has(body.symptomTrend) && ADHERENCE_STATES.has(body.adherence) && FOLLOWUP_LEVELS.has(body.actionLevel));
   const childId = idField(body.childId);
   const caseId = body.caseId === null ? null : idField(body.caseId);
+  if (caseId) {
+    requireValue(body.shareConsent === 'followup-share-v1', 400, 'FOLLOWUP_CONSENT_REQUIRED');
+    requireValue(body.symptomTrend !== 'worsening' && !['physician_today','emergency_115'].includes(body.actionLevel), 400, 'FOLLOWUP_URGENT_PRIVATE_ONLY');
+  }
   const values = [idField(body.id), childId, actor.id, caseId, body.symptomTrend, body.adherence,
     body.actionLevel, textField(body.noteText, 1000)];
   if (caseId) {

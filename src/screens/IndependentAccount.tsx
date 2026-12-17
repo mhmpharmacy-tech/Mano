@@ -279,13 +279,19 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
 }) {
   const [childId, setChildId] = useState(initialTarget?.childId ?? (children.length === 1 ? children[0].id : ''));
   const [caseId, setCaseId] = useState(initialTarget?.caseId ?? '');
+  const [trend, setTrend] = useState('');
+  const [action, setAction] = useState('');
+  const [shareConsent, setShareConsent] = useState(false);
+  const urgent = trend === 'worsening' || action === 'physician_today' || action === 'emergency_115';
   const selectedChild = children.find((child) => child.id === childId);
   const shareableCases = selectedChild ? cases.filter((row) => row.childId === childId && !row.withdrawn) : [];
   const selectedCase = shareableCases.find((row) => row.id === caseId);
   const unavailableCase = Boolean(caseId && !selectedCase);
 
-  return <form className={'no-print ' + section} data-testid="private-followup-form" onSubmit={(event) => {
-    if (!selectedChild || unavailableCase) {
+  return <form className={'no-print ' + section} data-testid="private-followup-form" onChange={(event) => {
+    if ((event.target as HTMLInputElement).name !== 'shareConsent') setShareConsent(false);
+  }} onSubmit={(event) => {
+    if (!selectedChild || unavailableCase || (caseId && (urgent || !shareConsent))) {
       event.preventDefault();
       return;
     }
@@ -296,6 +302,7 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
       <select required name="childId" value={selectedChild?.id ?? ''} className={inputStyle} onChange={(event) => {
         setChildId(event.target.value);
         setCaseId('');
+        setTrend(''); setAction(''); setShareConsent(false);
       }}>
         <option value="">انتخاب کودک</option>
         {children.map((child) => <option key={child.id} value={child.id}>{child.alias} · {child.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}
@@ -315,7 +322,7 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
       {selectedCase && <p className="break-words text-xs text-[var(--mano-muted)]">پرسش پروندهٔ انتخاب‌شده: {selectedCase.question}</p>}
       {unavailableCase && <p role="status" className="text-xs text-[var(--mano-danger-ink)]">دسترسی به پروندهٔ انتخاب‌شده برقرار نیست. مقصد دیگری انتخاب کنید.</p>}
       <label className="block text-sm">روند علائم
-        <select required name="symptomTrend" defaultValue="" className={inputStyle}>
+        <select required name="symptomTrend" value={trend} onChange={e=>setTrend(e.target.value)} className={inputStyle}>
           <option value="">انتخاب کنید</option>
           {Object.entries(trendLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
@@ -327,13 +334,18 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
         </select>
       </label>
       <label className="block text-sm">اقدام بعدی والد
-        <select required name="actionLevel" defaultValue="" className={inputStyle}>
+        <select required name="actionLevel" value={action} onChange={e=>setAction(e.target.value)} className={inputStyle}>
           <option value="">انتخاب کنید</option>
           {Object.entries(actionLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
       </label>
+      {urgent && <p role="alert" data-testid="private-followup-urgent" className="font-bold text-[var(--mano-danger-ink)]">منتظر تکمیل فرم یا پاسخ آنلاین نمانید. برای ارزیابی پزشکی اقدام کنید؛ در وضعیت اورژانسی با ۱۱۵ تماس بگیرید. این گزارش وارد صف عادی داروخانه نمی‌شود. برای ثبت خصوصی، مقصد را به حساب خانواده تغییر دهید.</p>}
       <Field name="noteText" max={1000} placeholder="تغییر تب، اشتها، مصرف مایعات یا علائم جدید" />
-      <button className={button} disabled={unavailableCase}>ثبت پیگیری منزل</button>
+      {selectedCase && !urgent && <div className="space-y-2 rounded-xl border p-3" data-testid="private-followup-share-preview">
+        <p className="text-xs">مقصد: {selectedCase.pharmacy} · کودک: {selectedChild?.alias}. روند علائم، وضعیت مصرف، اقدام انتخابی و متن یادداشت همین فرم با داروخانهٔ این پرونده به اشتراک گذاشته می‌شود؛ ثبت به معنی مشاهده یا پاسخ داروساز نیست.</p>
+        <label className="flex items-start gap-2 text-sm"><input type="checkbox" name="shareConsent" value="followup-share-v1" checked={shareConsent} onChange={e=>setShareConsent(e.target.checked)} required /> با اشتراک همین اطلاعات با داروخانهٔ مشخص‌شده موافقم.</label>
+      </div>}
+      <button className={button} disabled={unavailableCase || Boolean(caseId && (urgent || !shareConsent))}>ثبت پیگیری منزل</button>
     </fieldset>
   </form>;
 }
