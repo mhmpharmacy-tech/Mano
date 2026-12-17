@@ -194,7 +194,7 @@ const LegacyCareCardsScreen: React.FC = () => {
         <PharmacyClinicSummaryCard embedded />
       </div>
 
-      <div className="mano-sheet-section no-print"><MedicationUseEducation newTab /></div>
+      <p className="mano-sheet-section text-sm leading-7 text-[var(--mano-muted)]" data-testid="local-care-summary-notice">این کارت‌ها خلاصه اطلاعات ثبت‌شده در همین دستگاه هستند؛ دستور صادرشده یا تأییدشده داروساز نیستند.</p>
 
       {/* Connected 2-column hairline layout on tablets & desktop */}
       <div className="mano-split-grid">
@@ -244,6 +244,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                 <button
                   key={opt.id}
                   type="button"
+                  aria-pressed={cardType === opt.id}
                   onClick={() => setCardType(opt.id)}
                   className={`mano-tactile min-h-[48px] rounded-xl border px-3.5 text-xs font-bold ${
                     cardType === opt.id
@@ -445,6 +446,12 @@ const LegacyCareCardsScreen: React.FC = () => {
             )}
           </DisclosureSection>
         </div>
+      </div>
+      <div className="mano-sheet-section no-print">
+        <details className="rounded-xl border border-[var(--mano-border)]" data-testid="care-general-education">
+          <summary className="min-h-[48px] cursor-pointer p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">راهنمای عمومی مصرف دارو</summary>
+          <MedicationUseEducation newTab />
+        </details>
       </div>
     </div>
   );
