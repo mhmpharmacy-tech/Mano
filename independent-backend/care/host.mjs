@@ -13,7 +13,7 @@ import { connectDatabase, verifyDatabase, transaction, setSession, requireValue,
 import { beginAuthentication, finishAuthentication } from './auth.mjs';
 import { createAuthLimiter } from './auth-limiter.mjs';
 import { careRequestAllowed, exactBodyFields } from './request-policy.mjs';
-import { addFollowupRecord, addChild, addChildProfileRevision, addChildTrackingRecord, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
+import { acknowledgeFollowupReview, addFollowupRecord, addChild, addChildProfileRevision, addChildTrackingRecord, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
@@ -167,11 +167,11 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       }
       if(req.method==='GET' && req.path==='/current-reminders') {
         requireValue(actor.role==='family',403,'NOT_ALLOWED');
-        const data=await workspace(client,actor);
+        const data=await workspace(client,actor,options.followupReceiptsEnabled===true);
         return {count:currentCareReminderCount(data.cases),scope:'current-workspace'};
       }
       if(req.method==='GET' && req.path==='/workspace') {
-        let data=await workspace(client,actor);
+        let data=await workspace(client,actor,options.followupReceiptsEnabled===true);
         if(actor.role==='family'){
           const {rows:[pushSchema]}=await client.query("SELECT to_regprocedure('mano_care.notice_push_device_status()') IS NOT NULL AS ready");
           if(pushSchema.ready){
@@ -237,6 +237,10 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       else if(req.path==='/cases') await requestCare(client,actor,req.body);
       else if(req.path==='/labs') await addLabRecord(client,actor,req.body);
       else if(req.path==='/followups') await addFollowupRecord(client,actor,req.body);
+      else if(req.path==='/followup-receipt') {
+        requireValue(options.followupReceiptsEnabled===true,404,'NOT_FOUND');
+        await acknowledgeFollowupReview(client,actor,req.body);
+      }
       else {
         const match=/^\/cases\/([a-f0-9-]{36})\/(card|multi-card|message|withdraw|recall|ack-recall|replacement|handover-consent)$/.exec(req.path);
         requireValue(match,404,'NOT_FOUND');
