@@ -36,3 +36,4 @@ jobs:
       - run: node scripts/clinical-review-dashboard.mjs --check
       - run: node scripts/clinical-precision-comparison.mjs --check
       - run: node scripts/clinical-personalization-review.mjs --check
+      - run: node scripts/clinical-release-boundary.mjs --check
