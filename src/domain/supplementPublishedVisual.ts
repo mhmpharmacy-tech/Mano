@@ -3,6 +3,7 @@ import { publishedPackageVisualCaption, type PublishedPackageVisual } from './pu
 
 // Explicit visual-only associations. Never infer product identity from names or photo paths.
 const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
+  "var_iron_ferrofort": {"productKey":"base:abidi-ferro-fort-children","path":"/assets/images/published-products/090bcf63bc51f5e4b0240d12aba53038c8e8dd5622ef2f336fa7e28c56a76cd4.jpg","sha256":"090bcf63bc51f5e4b0240d12aba53038c8e8dd5622ef2f336fa7e28c56a76cd4"},
   "var_vit_ad_adokid": {
     "productKey": "base:alhavi-adokid",
     "sha256": "9c5baa395a2c9f5bf7f24308d7a29c215b20cd89eefddc50ac22dc3241203304",
@@ -105,8 +106,8 @@ const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
   }
 };
 export function supplementPublishedVisualFor(variantId:string) {
+  if (!Object.hasOwn(pins, variantId)) return undefined;
   const pin=pins[variantId];
-  if(!pin)return undefined;
   const matches=registry.entries.filter(row=>row.productKey===pin.productKey);
   if(matches.length!==1)return undefined;
   const row=matches[0];
