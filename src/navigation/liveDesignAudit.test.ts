@@ -12,3 +12,14 @@ test('atlas search precedes comparison and shared Web role labels use pharmacist
     assert.doesNotMatch(readFileSync(new URL(path, import.meta.url), 'utf8'), /دکتر داروساز/);
   }
 });
+
+ test('educational scope notice wraps instead of hiding the safety boundary', () => {
+  const shell = readFileSync(new URL('../components/AppShell.tsx', import.meta.url), 'utf8');
+  const start = shell.indexOf('data-testid="preview-notice-banner"');
+  const end = shell.indexOf('data-testid="dismiss-preview-banner-btn"', start);
+  assert.ok(start >= 0 && end > start);
+  const notice = shell.slice(start,end);
+  assert.match(notice, /whitespace-normal break-words/);
+  assert.doesNotMatch(notice, /\btruncate\b/);
+  assert.match(notice, /جایگزین معاینه پزشک یا نسخه رسمی نیست/);
+});
