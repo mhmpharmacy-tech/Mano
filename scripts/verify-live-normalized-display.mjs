@@ -59,7 +59,7 @@ export async function verifyLiveNormalizedDisplay(manifest, fetcher = fetch) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const manifest = JSON.parse(await readFile(new URL('../src/data/catalog-review/normalized-display-photos.json',import.meta.url),'utf8'));
+  const manifest = JSON.parse(await readFile(process.env.MANO_EXPECTED_REGISTRY || new URL('../src/data/catalog-review/normalized-display-photos.json',import.meta.url),'utf8'));
   const report = await verifyLiveNormalizedDisplay(manifest);
   console.log('Expected '+report.expected+'; checked '+report.checked+'; byte matches '+report.passed+'; failed '+report.failed.length+'; skipped '+report.skipped);
   for (const item of report.failed) console.log('FAIL '+item.path+' '+item.reason);
