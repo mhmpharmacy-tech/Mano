@@ -154,7 +154,7 @@ export const HomeScreen: React.FC = () => {
             <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
           </button>
         )}
-        <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-2.5">
           <button
             type="button"
             data-testid="home-family-entry"
