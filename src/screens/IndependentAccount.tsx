@@ -663,8 +663,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
   const queueGroups = groupPharmacistQueue(allCases);
   const queueSections = [
     { key: 'recall-unacknowledged', title: 'ابطال بدون تأیید دریافت', note: 'نیازمند پیگیری مستقیم', rows: queueGroups['recall-unacknowledged'] },
+    { key: 'followup-due', title: 'موعد پیگیری امروز یا گذشته', note: 'گزارش موعد ثبت نشده؛ بررسی عملیاتی، نه فوریت بالینی', rows: queueGroups['followup-due'] },
     { key: 'awaiting-card', title: 'در انتظار صدور کارت', note: 'درخواست‌های بدون کارت', rows: queueGroups['awaiting-card'] },
-    { key: 'issued', title: 'کارت صادرشده', note: 'بدون ابطال یا لغو دسترسی ثبت‌شده', rows: queueGroups.issued },
+    { key: 'issued', title: 'کارت صادرشده', note: 'بدون موعد پیگیری رسیده و گزارش‌نشده یا ابطال ثبت‌شده', rows: queueGroups.issued },
     { key: 'history', title: 'سوابق', note: 'ابطال تأییدشده یا لغو دسترسی', rows: queueGroups.history },
   ];
   const visibleCases = familyCards ? [...safetyCards, ...availableCards, ...allCases.filter(c => !c.card && !c.recall && !c.withdrawn)] : pharmacistDesk ? queueSections.flatMap(g => g.rows) : allCases;
