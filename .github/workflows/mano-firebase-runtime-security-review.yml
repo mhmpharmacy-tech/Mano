@@ -64,6 +64,18 @@ jobs:
           cp package.json package-lock.json "$RUNNER_TEMP/mano-firebase-review/"
           git diff -- package.json package-lock.json > "$RUNNER_TEMP/mano-firebase-review/dependency.patch"
           git rev-parse HEAD > "$RUNNER_TEMP/mano-firebase-review/checkout.txt"
+          # Public tracked manifests only. Emit bounded reproducible patch evidence for review.
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"mano-firebase-review"
+          patch=(root/"dependency.patch").read_text()
+          assert len(patch)<250000
+          for i,line in enumerate(patch.splitlines()):
+              print("MANO_DEP_PATCH",json.dumps([i,line],ensure_ascii=True))
+          for name in ("package.json","package-lock.json"):
+              print("MANO_DEP_SHA256",name,hashlib.sha256((root/name).read_bytes()).hexdigest())
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: mano-firebase-security-candidate
