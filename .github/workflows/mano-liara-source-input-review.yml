@@ -45,7 +45,9 @@ jobs:
           for folder in ("20261215-owner-selected-ten","20261215-owner-nine-originals","20261215-owner-cetadin-eight-originals"):
               manifest = f"docs/review/packshots/{folder}/manifest.json"
               selected.add(manifest)
-              for entry in json.loads((root / manifest).read_text())["entries"]:
+              archive = json.loads((root / manifest).read_text())
+              # Published selections are also verified against original bytes by the existing validator.
+              for entry in archive["entries"] + archive.get("publishedSelections", []):
                   name = entry.get("file")
                   if not isinstance(name,str) or not re.fullmatch(r"[a-zA-Z0-9._-]+\.(?:png|webp|jpg|jpeg)",name):
                       raise SystemExit("Unexpected provenance file name; review required")
