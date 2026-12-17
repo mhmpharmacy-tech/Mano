@@ -38,13 +38,18 @@ export async function verifyLiveRelease(registryBytes,fetcher=fetch) {
   const registryMatches=v.displayRegistrySha256===hash(registryBytes)&&v.displayAssetCount===expectedCount;
   let indexMatches=false;
   try {const index=await getBytes(fetcher,'/',/^text\/html(?:\s*;|$)/i,2*1024*1024);indexMatches=!!index.bytes&&hash(index.bytes)===v.indexSha256;}catch{/* fail closed */}
-  return {ok:registryMatches&&indexMatches,reason:!registryMatches?'registry-mismatch':!indexMatches?'index-mismatch':'matched',
+  const consistencyMatches=registryMatches&&indexMatches;
+  const publicBuildMatches=v.buildKind==='public';
+  const checkoutCommitReported=v.checkoutCommit!==null;
+  return {ok:consistencyMatches&&publicBuildMatches&&checkoutCommitReported,
+    reason:!registryMatches?'registry-mismatch':!indexMatches?'index-mismatch':!publicBuildMatches?'not-public-build':!checkoutCommitReported?'checkout-commit-unreported':'matched',
+    consistencyMatches,publicBuildMatches,checkoutCommitReported,
     registryMatches,indexMatches,checkoutCommit:v.checkoutCommit,buildKind:v.buildKind,expectedCount,reportedCount:v.displayAssetCount};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href) {
   const registryBytes=await readFile(new URL('../src/data/catalog-review/normalized-display-photos.json',import.meta.url));
   const report=await verifyLiveRelease(registryBytes);
   console.log(JSON.stringify(report));
-  console.log('Marker and index are consistency evidence only; exact application commit, signer and clinical readiness are not established.');
+  console.log('Public build kind and a reported checkout commit are required in addition to marker/index consistency. A reported commit is not independent proof of the exact application commit, signer or clinical readiness.');
   process.exitCode=report.ok?0:1;
 }
