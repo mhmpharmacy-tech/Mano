@@ -393,7 +393,7 @@ class ManoSyrupScannerViewModel(
 
   private fun formatConcentration(mg: Double?, perMl: Double?): String =
     if (mg != null && perMl != null && verifiedLabelRatio(mg, perMl) != null) {
-      "${FeverDoseTimelineEngine.formatDecimalFa(mg.toFloat())} mg / ${FeverDoseTimelineEngine.formatDecimalFa(perMl.toFloat())} mL"
+      "${java.math.BigDecimal.valueOf(mg).stripTrailingZeros().toPlainString()} mg / ${java.math.BigDecimal.valueOf(perMl).stripTrailingZeros().toPlainString()} mL"
     } else {
       "نامشخص"
     }
@@ -405,9 +405,9 @@ class ManoSyrupScannerViewModel(
     matched: LiquidFormulationId?,
   ): Pair<String?, Boolean> {
     if (ingredientKey == "ACETAMINOPHEN" && (dosageForm == "DROPS" || matched == LiquidFormulationId.ACETAMINOPHEN_DROPS_100 || (mgPerMl != null && mgPerMl >= 80.0))) {
-      return "قطرهٔ استامینوفن (۱۰۰ mg/mL) بیش از ۴ برابر غلیظ‌تر از شربت ۱۲۰ mg/5mL است؛ هرگز با قاشق یا حجم شربت اندازه‌گیری نشود." to true
+      return "هشدار تفاوت غلظت قطره و شربت استامینوفن: حجم مصرف یک فرآورده را به فرآورده دیگر تعمیم ندهید. غلظت دقیق و وسیله اندازه‌گیری همان محصول را با داروساز بررسی کنید." to true
     }
-    if (ingredientKey == "ACETAMINOPHEN" && (matched == LiquidFormulationId.ACETAMINOPHEN_SYRUP_160_5 || (mgPerMl != null && mgPerMl in 28.0..40.0))) {
+    if (ingredientKey == "ACETAMINOPHEN" && matched == LiquidFormulationId.ACETAMINOPHEN_SYRUP_160_5) {
       return "توجه به غلظت ۱۶۰ mg/5mL: این غلظت با شربت ۱۲۰ mg/5mL متفاوت است؛ عدد دقیق روی بطری را کنترل کنید." to true
     }
     if (ingredientKey == "IBUPROFEN") {
