@@ -209,6 +209,13 @@ async function verifyRemainingFormDialogs(browser, errors) {
   const productPage = page.getByTestId(`supplement-variant-page-${productId}`);
   await productPage.waitFor();
   assert.equal(await productPage.locator('[data-testid^="iranian-variant-"]').count(), 1);
+  assert.ok(await productPage.getByTestId('supplement-audience').isVisible());
+  const productFaq = productPage.getByTestId('supplement-product-faq');
+  assert.ok(await productFaq.locator('details').count() >= 5);
+  const question = productFaq.locator('details').first();
+  assert.equal(await question.getAttribute('open'), null);
+  await question.locator('summary').click();
+  assert.ok(await question.locator('p').isVisible());
   assert.ok(page.url().includes('variant='));
   await assertNoPageOverflow(page, '320px supplement product');
   await page.reload({waitUntil:'networkidle'});

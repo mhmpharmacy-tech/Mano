@@ -23,6 +23,7 @@ import { IranianBrandComparator } from './IranianBrandComparator.tsx';
 import { VerifiedInfantFormulaGuideCard } from './VerifiedInfantFormulaGuideCard.tsx';
 import { SeverityAlert } from './SeverityAlert.tsx';
 import { DisclosureSection } from './DisclosureSection.tsx';
+import { buildSupplementProductCounseling } from '../domain/supplementProductCounseling.ts';
 
 function accentClasses(tone: CategoryAccentTone) {
   switch (tone) {
@@ -228,10 +229,18 @@ export const DedicatedSupplementCategoryHub: React.FC<{
     }
   }, [guide.id, initialVariantId, selectedVariant]);
 
+  const counseling = selectedVariant ? buildSupplementProductCounseling(selectedVariant) : null;
+
   if (selectedVariant && catalog) return (
     <section data-testid={`supplement-variant-page-${selectedVariant.id}`} className="mano-sheet space-y-4 p-3 sm:p-5">
       <button ref={backRef} type="button" data-testid="supplement-variant-back" onClick={onBackToProducts ?? onBack} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-bold text-[var(--mano-primary)] focus-visible:outline-2"><ArrowRight aria-hidden="true" className="h-4 w-4" />بازگشت به محصولات</button>
       <h1 className="break-words font-display-fa text-lg font-extrabold text-[var(--mano-ink)]">{selectedVariant.nameFa}</h1>
+      <section data-testid="supplement-audience" className="space-y-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3">
+        <h2 className="text-sm font-extrabold text-[var(--mano-ink)]">بیشتر برای چه کودکانی کاربرد دارد؟</h2>
+        <p className="text-sm leading-7 text-[var(--mano-ink)]">{counseling?.audienceFa ?? 'کاربرد اختصاصی این فرآورده هنوز نیاز به بررسی دارد.'}</p>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">بازه سنی ثبت‌شده: {selectedVariant.ageRangeFa} — تأیید برچسب واقعی و نظر داروساز لازم است.</p>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">راهنمای آموزشی در انتظار بازبینی بالینی؛ نه تجویز یا تأیید اختصاصی برند.</p>
+      </section>
       <IranianProductVariantsSection catalog={catalog} onlyVariantId={selectedVariant.id} childAgeMonths={childAgeMonths} />
       <section className="rounded-xl border border-[var(--mano-danger-border)] p-3 text-xs leading-6 text-[var(--mano-ink)]">
         <h2 className="font-extrabold text-[var(--mano-danger)]">نکات ایمنی این گروه</h2>
@@ -239,6 +248,17 @@ export const DedicatedSupplementCategoryHub: React.FC<{
         {guide.commonInteractionsFa ? <p>{guide.commonInteractionsFa}</p> : null}
         {[...guide.safetyChecksFa, ...guide.avoidOrCautionFa].map((note, i) => <p key={i}>• {note}</p>)}
       </section>
+      {counseling ? <section data-testid="supplement-product-faq" className="space-y-2">
+        <h2 className="text-base font-extrabold text-[var(--mano-ink)]">پرسش‌های متداول همین محصول</h2>
+        {counseling.faqs.map(item => <details key={item.questionFa} className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)]">
+          <summary className="min-h-[44px] cursor-pointer break-words px-3 py-3 text-sm font-bold text-[var(--mano-ink)]">{item.questionFa}</summary>
+          <p className="break-words border-t border-[var(--mano-hairline)] px-3 py-3 text-sm leading-7 text-[var(--mano-muted)]">{item.answerFa}</p>
+        </details>)}
+        <DisclosureSection titleFa="منابع آموزشی و محدودیت‌ها">
+          <p className="text-xs leading-6 text-[var(--mano-muted)]">منابع درباره مواد مؤثره و گروه درمانی هستند؛ صحت مشخصات برند ایرانی و برچسب سری ساخت نیازمند تأیید جداگانه است.</p>
+          {counseling.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="block min-h-[44px] break-words py-2 text-sm text-[var(--mano-primary)] underline">{s.label}</a>)}
+        </DisclosureSection>
+      </section> : null}
       {banner ? <DisclosureSection titleFa="راهنمای علمی این گروه"><CategoryScienceBanner spec={banner} unifiedGuide={guide} /></DisclosureSection> : null}
       <button type="button" onClick={() => onAskPharmacist('supplement')} className="mano-btn-primary min-h-[48px] w-full">پرسش از داروساز</button>
     </section>
