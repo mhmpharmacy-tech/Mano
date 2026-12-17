@@ -191,7 +191,7 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
                 <div className="font-display-fa text-xs font-extrabold text-[var(--mano-ink)]">
                   {rel.titleFa}
                 </div>
-                <p className="line-clamp-2 text-xs leading-5 text-[var(--mano-muted)]">
+                <p className="break-words text-xs leading-6 text-[var(--mano-muted)]">
                   {rel.subtitleFa}
                 </p>
               </button>

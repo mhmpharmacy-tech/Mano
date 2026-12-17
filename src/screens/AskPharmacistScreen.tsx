@@ -4,6 +4,7 @@ import { atlasQuestionDraft } from '../domain/publicAtlasProduct.ts';
 import {
   ExternalLink,
   Info,
+  Stethoscope,
   Send,
   ShieldCheck,
 } from 'lucide-react';
@@ -97,8 +98,8 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
     <div className="mano-sheet" data-testid="ask-pharmacist-screen">
       <ManoPageHeader
         variant="sheet"
-        titleFa="مشاوره با دکتر داروساز و تنظیم پرسش دارویی"
-        descriptionFa="مسیر روشن ارتباط با دکتر داروساز برای پرسش‌های غیرفوری و آماده‌سازی یادداشت مراجعه به داروخانه"
+        titleFa="ارتباط با داروساز و تنظیم پرسش دارویی"
+        descriptionFa="ارتباط غیرفوری با داروساز و آماده‌سازی یادداشت مراجعه حضوری به داروخانه"
         accentTone="lavender"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
@@ -125,7 +126,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
         <div className="grid w-full grid-cols-2 gap-1.5 rounded-2xl bg-[var(--mano-surface-soft)] p-1 sm:w-auto sm:min-w-[340px]" role="tablist" aria-label="تب‌های پرسش والدین">
           {[
             { id: 'form', label: 'ثبت پرسش و مشاوره' },
-            { id: 'history', label: `صف و سابقه (${toPersianDigits(pharmacistConsultations.length)})` },
+            { id: 'history', label: `یادداشت‌های محلی (${toPersianDigits(pharmacistConsultations.length)})` },
           ].map((t) => (
             <button
               key={t.id}
@@ -164,11 +165,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
 
           <section className="mano-sheet-section mano-sheet-band-warm space-y-4">
           <div className="flex items-center gap-3.5 pb-1">
-            <img
-              src="/assets/images/img_pharmacist_avatar.jpg"
-              alt="راهنمای داروساز کودک"
-              className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-[var(--mano-surface)]"
-            />
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]"><Stethoscope aria-hidden="true" className="h-6 w-6" /></span>
             <div>
               <div className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                 تنظیم برگه پرسش برای داروساز داروخانه
@@ -206,6 +203,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                 </label>
                 <input
                   id="pharm-weight"
+                  dir="ltr"
                   type="text"
                   inputMode="decimal"
                   value={weightKgText}
@@ -225,6 +223,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                     <button
                       key={chip.label}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => toggleSymptomChip(chip.label)}
                       className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
                         active
@@ -274,7 +273,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
               disabled={!questionTextFa.trim()}
               className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:opacity-50"
             >
-              <Send className="h-[18px] w-[18px] shrink-0" />
+              <Send aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
               <span>ذخیره پرسش در این دستگاه</span>
             </button>
           </form>
@@ -287,21 +286,22 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
           <section className="mano-sheet-section space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
-                صف پرسش‌ها و پیگیری‌های ذخیره‌شده ({toPersianDigits(pharmacistConsultations.length)})
+                یادداشت‌های ذخیره‌شده روی این دستگاه ({toPersianDigits(pharmacistConsultations.length)})
               </h2>
               <div className="flex flex-wrap gap-1.5" data-testid="pharmacist-queue-filters">
                 {(
                   [
                     { id: 'ALL', label: 'همه' },
                     { id: 'URGENT', label: 'فوری / اولویت بالا' },
-                    { id: 'PENDING', label: 'در انتظار پاسخ' },
-                    { id: 'REPLIED', label: 'پاسخ‌داده‌شده' },
+                    { id: 'PENDING', label: 'بدون یادداشت پاسخ' },
+                    { id: 'REPLIED', label: 'دارای یادداشت پاسخ' },
                   ] as const
                 ).map((f) => (
                   <button
                     key={f.id}
                     type="button"
                     data-testid={`queue-filter-${f.id}`}
+                    aria-pressed={queueFilter === f.id}
                     onClick={() => setQueueFilter(f.id)}
                     className={`min-h-[44px] rounded-full border px-3.5 text-xs font-bold transition-colors ${
                       queueFilter === f.id
@@ -366,7 +366,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
                           {c.createdAtLabelFa} · {c.statusFa}
                         </span>
                       </div>
-                      <p className="whitespace-pre-wrap text-sm leading-6 text-[var(--mano-ink)]">{c.questionTextFa}</p>
+                      <p className="whitespace-pre-wrap break-words text-sm leading-6 text-[var(--mano-ink)]">{c.questionTextFa}</p>
                       <div className="text-xs text-[var(--mano-muted)]">
                         وزن: {c.weightKgText}
                         {c.symptomsSelectedFa.length > 0 ? ` · علائم: ${c.symptomsSelectedFa.join('، ')}` : ''}

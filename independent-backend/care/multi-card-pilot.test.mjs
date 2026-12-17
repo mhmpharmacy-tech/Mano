@@ -24,7 +24,7 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
   const server=https.createServer({cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE),key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)});
   server.listen(0,'127.0.0.1');await once(server,'listening');
   const site=new URL('https://localhost:'+server.address().port);
-  server.on('request',careApp(pool,site,new URL('../../dist',import.meta.url).pathname,null,null,null,{multiCardIssuanceEnabled:true}));
+  server.on('request',careApp(pool,site,new URL('../../dist',import.meta.url).pathname,null,null,null,{multiCardIssuanceEnabled:true,followupReceiptsEnabled:true}));
   function request(origin,actor,path,body){
     return new Promise((resolve,reject)=>{
       const data=body===undefined?undefined:JSON.stringify(body);
@@ -107,6 +107,33 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.deepEqual(familyView.card.followupSchedule,{dueDate:expected,status:'upcoming'});
     const early={id:randomUUID(),childId,caseId,symptomTrend:'improving',adherence:'as_directed',actionLevel:'continue_home_monitoring',noteText:'Synthetic early report'};
     assert.equal((await request(site,f,'followups',early)).status,200);
+    const receipt={followupId:early.id,confirmed:true};
+    assert.equal((await request(site,f,'followup-receipt',receipt)).status,403);
+    assert.equal((await request(site,o,'followup-receipt',receipt)).status,409);
+    assert.equal((await request(site,s,'followup-receipt',{...receipt,confirmed:false})).status,400);
+    const reply={id:randomUUID(),followupId:early.id,text:'Synthetic linked pharmacist reply',confirmed:true};
+    assert.equal((await request(site,s,path+'followup-reply',reply)).status,409);
+    assert.equal((await request(site,s,'followup-receipt',receipt)).status,200);
+    assert.equal((await request(site,s,'followup-receipt',receipt)).status,200);
+    assert.equal((await request(site,f,path+'followup-reply',reply)).status,403);
+    assert.notEqual((await request(site,o,path+'followup-reply',reply)).status,200);
+    assert.equal((await request(site,s,path+'followup-reply',{...reply,followupId:randomUUID()})).status,409);
+    assert.equal((await request(site,s,path+'followup-reply',{...reply,confirmed:false})).status,400);
+    assert.equal((await request(site,s,path+'followup-reply',reply)).status,200);
+    assert.equal((await request(site,s,path+'followup-reply',reply)).status,200);
+    assert.equal((await request(site,s,path+'followup-reply',{...reply,id:randomUUID()})).status,409);
+    assert.equal((await request(site,s,path+'followup-reply',{...reply,text:'changed'})).status,409);
+    assert.equal((await admin.query('SELECT id FROM mano_care.messages WHERE followup_id=$1',[early.id])).rowCount,1);
+    const receiptRows=(await admin.query('SELECT reviewer_id FROM mano_care.followup_review_receipts WHERE followup_id=$1',[early.id])).rows;
+    assert.deepEqual(receiptRows,[{reviewer_id:staff.accountId}]);
+    const afterReceipt=(await request(site,f,'workspace')).data;
+    assert.equal(afterReceipt.followupReceiptsAvailable,true);
+    assert.equal(afterReceipt.followupRepliesAvailable,true);
+    assert.equal(afterReceipt.followups.find(r=>r.id===early.id)?.reply?.messageId,reply.id);
+    assert.equal(afterReceipt.followups.find(r=>r.id===early.id)?.reply?.text,reply.text);
+    assert.ok(afterReceipt.followups.find(r=>r.id===early.id)?.acknowledgedAt);
+    assert.equal(Object.hasOwn(afterReceipt.followups.find(r=>r.id===early.id),'reviewer_id'),false);
+    assert.equal((await request(site,o,'workspace')).data.followups.some(r=>r.id===early.id),false);
     assert.equal((await request(site,f,'workspace')).data.cases.find(c=>c.id===caseId).card.followupSchedule.status,'upcoming');
     assert.deepEqual((await request(site,s,'workspace')).data.cases.find(c=>c.id===caseId).card.followupSchedule,{dueDate:expected,status:'upcoming'});
     assert.ok(!JSON.stringify(familyView).includes(draft.combinedNote));
@@ -114,6 +141,7 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal((await request(site,o,'workspace')).data.cases.length,0);
     assert.equal((await request(site,s,path+'recall',{reason:'Synthetic safety recall',confirmed:true})).status,200);
     assert.equal((await request(site,s,path+'multi-card',body)).status,409);
+    assert.equal((await request(site,s,path+'followup-reply',reply)).status,409);
     const recalled=(await request(site,f,'workspace')).data.cases.find(c=>c.id===caseId);
     assert.equal(recalled.card,null);assert.equal(recalled.recall.reason,'Synthetic safety recall');
     assert.deepEqual(rows[0].review.multiMedicine.items[0].photo,{key:photo.key,sha256:photo.sha256});

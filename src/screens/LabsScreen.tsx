@@ -219,6 +219,7 @@ export const LabsScreen: React.FC = () => {
                     key={p.id}
                     type="button"
                     data-testid={`lab-panel-${p.id}`}
+                    aria-pressed={active}
                     onClick={() => handleSelectPanel(p.id)}
                     className={`min-h-[48px] rounded-[14px] border p-3 text-right transition-colors ${
                       active
@@ -237,6 +238,7 @@ export const LabsScreen: React.FC = () => {
             <div className="border-t border-[var(--mano-hairline)] pt-2">
               <button
                 type="button"
+                aria-expanded={showAgeContext}
                 onClick={() => setShowAgeContext((v) => !v)}
                 className="flex min-h-[44px] w-full items-center justify-between gap-2 text-right text-xs font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]"
               >
@@ -371,7 +373,7 @@ export const LabsScreen: React.FC = () => {
                       ) : null}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
                       <div>
                         <label className="block text-xs font-bold text-[var(--mano-muted)]">
                           مقدار نتیجه (Result)
@@ -379,6 +381,8 @@ export const LabsScreen: React.FC = () => {
                         <input
                           type="text"
                           inputMode="decimal"
+                          dir="ltr"
+                          aria-label={param.labelFa + ' — مقدار نتیجه'}
                           data-testid={`lab-val-${param.id}`}
                           value={entry.measuredValueText}
                           onChange={(e) => updateEntry(param.id, { measuredValueText: e.target.value })}
@@ -391,6 +395,8 @@ export const LabsScreen: React.FC = () => {
                           واحد (Unit)
                         </label>
                         <select
+                          aria-label={param.labelFa + ' — واحد'}
+                          dir="ltr"
                           value={entry.unitText}
                           onChange={(e) => updateEntry(param.id, { unitText: e.target.value })}
                           className="mt-1 min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-2 text-xs dark:bg-[var(--mano-surface-soft)]"
@@ -409,6 +415,8 @@ export const LabsScreen: React.FC = () => {
                         <input
                           type="text"
                           inputMode="decimal"
+                          dir="ltr"
+                          aria-label={param.labelFa + ' — حداقل مرجع برگه'}
                           data-testid={`lab-min-${param.id}`}
                           value={entry.refMinText}
                           onChange={(e) => updateEntry(param.id, { refMinText: e.target.value })}
@@ -423,6 +431,8 @@ export const LabsScreen: React.FC = () => {
                         <input
                           type="text"
                           inputMode="decimal"
+                          dir="ltr"
+                          aria-label={param.labelFa + ' — حداکثر مرجع برگه'}
                           data-testid={`lab-max-${param.id}`}
                           value={entry.refMaxText}
                           onChange={(e) => updateEntry(param.id, { refMaxText: e.target.value })}

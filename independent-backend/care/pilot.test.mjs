@@ -136,7 +136,7 @@ try{
     assert.equal(opts.body.get('token'),family.invitation);return Response.json({return:{status:200},entries:[{messageid:1}]});});
   const site=new URL('https://localhost:18348');
   const cert=readFileSync(env.MANO_CARE_TLS_CERT_FILE);
-  server=https.createServer({cert,key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)},careApp(pool,site,new URL('../../dist',import.meta.url).pathname));
+  server=https.createServer({cert,key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)},careApp(pool,site,new URL('../../dist',import.meta.url).pathname,null,null,null,{followupReceiptsEnabled:true}));
   server.listen(18348,'127.0.0.1');await once(server,'listening');
   const preflightEnv={...env,MANO_CARE_ORIGIN:site.origin,MANO_CARE_PREFLIGHT_READONLY:'true',MANO_CARE_WEB_CA_FILE:env.MANO_CARE_DB_CA_FILE};
   const readiness=await connectionPreflight(preflightEnv);
@@ -520,6 +520,32 @@ try{
     return response.status;
   },activeCaseId);
   assert.equal(deniedConsent,409);
+  // An identical retry of the original staff grant must never supersede a
+  // later family revocation, even if the original HTTP response was lost.
+  const originalGrant=(await admin.query("SELECT id FROM mano_care.handover_consent_events WHERE case_id=$1 AND source='pharmacist' AND decision='granted'",[activeCaseId])).rows[0].id;
+  async function submitConsentAs(page,eventId,decision){
+    return page.evaluate(async ({caseId,eventId,decision})=>{
+      const headers={'x-mano-care':'1'};
+      const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+      const response=await fetch('/api/care/cases/'+caseId+'/handover-consent',{method:'POST',
+        headers:{...headers,'x-mano-context':context,'content-type':'application/json'},
+        body:JSON.stringify({id:eventId,decision,version:'handover-v1'})});
+      return response.status;
+    },{caseId:activeCaseId,eventId,decision});
+  }
+  assert.equal(await submitConsentAs(s,originalGrant,'granted'),200);
+  assert.equal(await submitConsentAs(otherStaffPage,originalGrant,'granted'),404);
+  const stillRevoked=(await admin.query('SELECT source,decision FROM mano_care.handover_consent_events WHERE case_id=$1 ORDER BY created_at,id',[activeCaseId])).rows;
+  assert.deepEqual(stillRevoked,[{source:'pharmacist',decision:'granted'},{source:'family',decision:'revoked'}]);
+  const foreignAudit=await otherStaffPage.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const ws=await fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':context}}).then(r=>r.json());
+    return ws.handoverConsentEvents;
+  });
+  assert.deepEqual(foreignAudit,[]);
+  await refresh(desk);
+  assert.equal(await handover.getByRole('textbox').count(),0);
   await consentAudit.getByRole('button',{name:'ثبت رضایت توسط خانواده'}).click();
   await consentAudit.getByText('رضایت ثبت شده · توسط خانواده',{exact:true}).waitFor();
   const auditRows=(await admin.query('SELECT source,decision FROM mano_care.handover_consent_events WHERE case_id=$1 ORDER BY created_at,id',[activeCaseId])).rows;
@@ -692,6 +718,31 @@ try{
   }
   assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-open-case').count(),0);
   assert.equal(await desk.getByText('پیگیری ساختگی خصوصی',{exact:true}).count(),0);
+  const staffReport=desk.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی مشترک'});
+  const familyReport=cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی مشترک'});
+  const receiptStatus=staffReport.getByTestId('followup-receipt-status');
+  await receiptStatus.getByText('هنوز تأیید مشاهده ثبت نشده است.',{exact:true}).waitFor();
+  assert.equal(await familyReport.getByRole('button',{name:'ثبت مشاهده گزارش'}).count(),0);
+  s.once('dialog',dialog=>dialog.dismiss());
+  await receiptStatus.getByRole('button',{name:'ثبت مشاهده گزارش'}).click();
+  await receiptStatus.getByText('هنوز تأیید مشاهده ثبت نشده است.',{exact:true}).waitFor();
+  s.once('dialog',dialog=>dialog.accept());
+  await receiptStatus.getByRole('button',{name:'ثبت مشاهده گزارش'}).click();
+  await receiptStatus.getByText(/مشاهده توسط داروساز ثبت شد/).waitFor();
+  await f.reload();
+  await familyReport.getByTestId('followup-receipt-status').getByText(/مشاهده توسط داروساز ثبت شد/).waitFor();
+  const linkedReply=staffReport.getByTestId('followup-linked-reply');
+  const replyForm=linkedReply.locator('form');
+  await replyForm.locator('[name=replyText]').fill('پاسخ اختصاصی ساختگی');
+  await replyForm.locator('[name=confirmed]').check();
+  await replyForm.getByRole('button',{name:'ثبت پاسخ اختصاصی'}).click();
+  await linkedReply.getByText('پاسخ اختصاصی ساختگی',{exact:true}).waitFor();
+  assert.equal(await linkedReply.locator('form').count(),0);
+  await f.reload();
+  await familyReport.getByTestId('followup-linked-reply').getByText('پاسخ اختصاصی ساختگی',{exact:true}).waitFor();
+  assert.equal(await familyReport.getByTestId('followup-linked-reply').locator('form').count(),0);
+  assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-linked-reply').count(),0);
+  assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-receipt-status').count(),0);
   await otherStaffPage.close();
   console.log('PASS: history forms persist lab and follow-up records; migration retry preserves rows, access follows the linked pharmacy case');
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();

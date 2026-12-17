@@ -490,6 +490,7 @@ details[open] > *:not(summary) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -645,11 +646,20 @@ details[open] > *:not(summary) {
   outline: none;
 }
 
+.mano-input:focus-visible {
+  outline: 3px solid var(--mano-primary);
+  outline-offset: 2px;
+}
+
 .mano-btn-primary,
 .mano-btn-outline,
 .mano-btn-danger {
   display: inline-flex;
-  min-height: 44px;
+  min-height: var(--mano-touch-min);
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;

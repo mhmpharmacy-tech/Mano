@@ -210,4 +210,49 @@ REVOKE ALL ON handover_consent_events FROM PUBLIC, mano_care_app;
 GRANT SELECT ON handover_consent_events TO mano_care_app;
 GRANT INSERT(id,case_id,actor_id,source,decision,version) ON handover_consent_events TO mano_care_app;
 
+-- A receipt confirms a pharmacist explicitly acknowledged one shared report.
+-- It is NOT a clinical assessment, treatment approval, or reply.
+CREATE TABLE IF NOT EXISTS followup_review_receipts (
+  followup_id uuid PRIMARY KEY REFERENCES followup_records(id),
+  reviewer_id uuid NOT NULL REFERENCES accounts(id),
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+ALTER TABLE followup_review_receipts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE followup_review_receipts FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS followup_receipt_read ON followup_review_receipts;
+CREATE POLICY followup_receipt_read ON followup_review_receipts FOR SELECT USING (
+  EXISTS(SELECT 1 FROM followup_records f JOIN cases c ON c.id=f.case_id
+    AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    CROSS JOIN actor() a WHERE f.id=followup_review_receipts.followup_id
+    AND c.withdrawn_at IS NULL AND ((a.role='family' AND a.id=f.family_id)
+      OR (a.role='pharmacist' AND a.pharmacy_id=c.pharmacy_id)))
+);
+DROP POLICY IF EXISTS followup_receipt_create ON followup_review_receipts;
+CREATE POLICY followup_receipt_create ON followup_review_receipts FOR INSERT WITH CHECK (
+  EXISTS(SELECT 1 FROM followup_records f JOIN cases c ON c.id=f.case_id
+    AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    CROSS JOIN actor() a WHERE f.id=followup_review_receipts.followup_id
+    AND c.withdrawn_at IS NULL AND a.role='pharmacist'
+    AND a.id=followup_review_receipts.reviewer_id AND a.pharmacy_id=c.pharmacy_id)
+);
+REVOKE ALL ON followup_review_receipts FROM PUBLIC, mano_care_app;
+GRANT SELECT ON followup_review_receipts TO mano_care_app;
+GRANT INSERT(followup_id,reviewer_id) ON followup_review_receipts TO mano_care_app;
+
+-- An optional immutable first reply uses the existing message and notice path.
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS followup_id uuid REFERENCES followup_records(id);
+CREATE UNIQUE INDEX IF NOT EXISTS messages_first_followup_reply_idx ON messages(followup_id) WHERE followup_id IS NOT NULL;
+DROP POLICY IF EXISTS message_followup_scope ON messages;
+CREATE POLICY message_followup_scope ON messages AS RESTRICTIVE FOR INSERT WITH CHECK (
+  followup_id IS NULL OR (author_role='pharmacist' AND EXISTS(
+    SELECT 1 FROM followup_records f JOIN cases c ON c.id=f.case_id
+      AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    CROSS JOIN actor() a WHERE f.id=messages.followup_id AND c.id=messages.case_id
+      AND a.role='pharmacist' AND a.id=messages.author_id AND a.pharmacy_id=c.pharmacy_id
+      AND c.withdrawn_at IS NULL AND NOT EXISTS(SELECT 1 FROM card_recalls r WHERE r.case_id=c.id)
+      AND EXISTS(SELECT 1 FROM followup_review_receipts receipt WHERE receipt.followup_id=f.id)
+  ))
+);
+GRANT INSERT(followup_id) ON messages TO mano_care_app;
+
 COMMIT;
