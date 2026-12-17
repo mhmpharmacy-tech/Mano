@@ -20,7 +20,9 @@ async function getBytes(fetcher,path,mime,limit) {
   }
   return {status:r.status,bytes:Buffer.concat(chunks)};
 }
-export async function verifyLiveRelease(registryBytes,fetcher=fetch) {
+// Expected SHA must come from the independently selected GitHub checkout,
+ // never from the served marker. Equality is reported identity, not binary attestation.
+export async function verifyLiveRelease(registryBytes,fetcher=fetch,expectedCommit=null) {
   const registry=JSON.parse(registryBytes.toString('utf8'));
   if(!Array.isArray(registry.entries)) throw Error('Invalid expected registry');
   const expectedCount=registry.entries.filter(x=>x.displayAllowed===true).length;
@@ -41,15 +43,18 @@ export async function verifyLiveRelease(registryBytes,fetcher=fetch) {
   const consistencyMatches=registryMatches&&indexMatches;
   const publicBuildMatches=v.buildKind==='public';
   const checkoutCommitReported=v.checkoutCommit!==null;
-  return {ok:consistencyMatches&&publicBuildMatches&&checkoutCommitReported,
-    reason:!registryMatches?'registry-mismatch':!indexMatches?'index-mismatch':!publicBuildMatches?'not-public-build':!checkoutCommitReported?'checkout-commit-unreported':'matched',
-    consistencyMatches,publicBuildMatches,checkoutCommitReported,
+  const expectedCommitKnown=hex(expectedCommit,40);
+  const checkoutCommitMatches=expectedCommitKnown&&checkoutCommitReported&&v.checkoutCommit===expectedCommit;
+  return {ok:consistencyMatches&&publicBuildMatches&&checkoutCommitMatches,
+    reason:!registryMatches?'registry-mismatch':!indexMatches?'index-mismatch':!publicBuildMatches?'not-public-build':!checkoutCommitReported?'checkout-commit-unreported':!expectedCommitKnown?'expected-commit-unavailable':!checkoutCommitMatches?'checkout-commit-mismatch':'matched',
+    consistencyMatches,publicBuildMatches,checkoutCommitReported,expectedCommitKnown,checkoutCommitMatches,
+    expectedCommit:expectedCommitKnown?expectedCommit:null,
     registryMatches,indexMatches,checkoutCommit:v.checkoutCommit,buildKind:v.buildKind,expectedCount,reportedCount:v.displayAssetCount};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href) {
-  const registryBytes=await readFile(new URL('../src/data/catalog-review/normalized-display-photos.json',import.meta.url));
-  const report=await verifyLiveRelease(registryBytes);
+  const registryBytes=await readFile(process.env.MANO_EXPECTED_REGISTRY || new URL('../src/data/catalog-review/normalized-display-photos.json',import.meta.url));
+  const report=await verifyLiveRelease(registryBytes,fetch,process.env.MANO_EXPECTED_COMMIT??null);
   console.log(JSON.stringify(report));
-  console.log('Public build kind and a reported checkout commit are required in addition to marker/index consistency. A reported commit is not independent proof of the exact application commit, signer or clinical readiness.');
+  console.log('Public build kind, matching independently selected GitHub SHA and marker/index/catalog consistency are required. Marker equality is not independent proof of the application binary, signer or clinical readiness.');
   process.exitCode=report.ok?0:1;
 }
