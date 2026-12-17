@@ -23,7 +23,7 @@ jobs:
           node-version: "24"
       - name: Test catalog probe using synthetic responses only
         id: catalog-test
-        run: node --test tests/live-normalized-display.test.mjs
+        run: node --test tests/live-normalized-display.test.mjs tests/live-release.test.mjs
       - name: Check public HTTPS endpoints without patient data or credentials
         shell: bash
         run: |
@@ -66,3 +66,6 @@ jobs:
       - name: Compare live normalized display catalog against this checkout
         if: ${{ !cancelled() && steps.catalog-test.outcome == 'success' }}
         run: node scripts/verify-live-normalized-display.mjs
+      - name: Compare served release marker and index against current catalog
+        if: ${{ !cancelled() && steps.catalog-test.outcome == 'success' }}
+        run: node scripts/verify-live-release.mjs

@@ -696,6 +696,19 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
   assert.equal(await page.getByTestId("mobile-nav-pharmacist").count(), 0);
 
+  // The compact navigation must bridge the tablet widths before desktop navigation begins.
+  const navigationTestViewport = page.viewportSize();
+  try {
+    await page.setViewportSize({ width: 820, height: 1180 });
+    assert.ok(await page.getByTestId("mobile-nav-family").isVisible(), "Tablet must retain direct family navigation");
+    assert.equal(await page.getByRole("navigation", { name: "ناوبری اصلی", exact: true }).isVisible(), false);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    assert.ok(await page.getByRole("navigation", { name: "ناوبری اصلی", exact: true }).isVisible());
+    assert.equal(await page.getByTestId("mobile-nav-family").isVisible(), false);
+  } finally {
+    if (navigationTestViewport) await page.setViewportSize(navigationTestViewport);
+  }
+
   const destinations = [
     ["symptoms", "symptom-navigator-screen"], ["fever-dose", "fever-dose-screen"],
     ["syrup-scanner", "syrup-scanner-screen"], ["medicines", "medicines-screen"],
@@ -730,7 +743,10 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
 
   await openRoute(page, "growth", "growth-screen");
   await page.getByTestId("growth-sex-boy").click();
+  assert.equal(await page.getByTestId("growth-sex-boy").getAttribute("aria-pressed"), "true");
+  assert.equal(await page.getByTestId("growth-sex-girl").getAttribute("aria-pressed"), "false");
   await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).click();
+  assert.equal(await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).getAttribute("aria-pressed"), "true");
   await page.getByTestId("growth-age-input").fill("23");
   await page.getByTestId("growth-value-input").fill("84");
   const method = page.getByTestId("growth-height-method-confirm");
@@ -1140,7 +1156,8 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
   await page.getByRole("button", { name: "دریافت پاسخ مستند", exact: true }).click();
   await page.getByText(localAiError).first().waitFor();
   await openRoute(page, "syrup-scanner", "syrup-scanner-screen");
-  await page.getByTestId("scanner-manual-fallback-toggle").click();
+  assert.equal(await page.getByTestId("scanner-manual-fallback-toggle").getAttribute("aria-expanded"), "false");
+  assert.ok(await page.getByTestId("scanner-manual-btn").isVisible(), "Manual entry must be directly reachable without expanding presets");
   await page.getByTestId("scanner-manual-btn").click();
   const scannerMg = page.locator("#scanner-mg-input");
   const scannerMl = page.locator("#scanner-perml-input");
@@ -1256,8 +1273,11 @@ try {
   await weight.fill("11");
   await checkbox.waitFor({ state: "visible" });
   assert.equal(await result.count(), 0, "Valid measurements still require bottle confirmation");
+  assert.equal(await page.getByTestId("educational-syringe-scale").count(), 0, "Unconfirmed volume must not reveal a syringe marker");
   await checkbox.check();
   await result.waitFor({ state: "visible" });
+  assert.ok(await page.getByTestId("educational-syringe-scale").isVisible(), "Confirmed in-range educational volume can show a schematic");
+  assert.ok(await page.getByTestId("oral-volume-units-guide").isVisible(), "Existing safe unit guide is reachable from calculator");
   assert.ok(await save.isVisible());
   assert.ok(await save.isDisabled(), "A calculated dose is not an administered dose until explicitly confirmed");
   const actualVolume = page.getByTestId("dose-actual-volume");

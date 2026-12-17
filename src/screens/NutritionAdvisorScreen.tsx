@@ -142,7 +142,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
       />
 
       <div
-        className="mano-sheet-section grid grid-cols-3 gap-2"
+        className="mano-sheet-section grid grid-cols-1 gap-2 sm:grid-cols-3"
         role="tablist"
         aria-label="بخش‌های تغذیه کودک"
         data-testid="nutrition-section-tabs"
@@ -153,7 +153,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
           data-testid="nutrition-tab-planner"
           aria-selected={nutritionSection === 'planner'}
           onClick={() => setNutritionSection('planner')}
-          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+          className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
             nutritionSection === 'planner'
               ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
               : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -168,7 +168,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
           data-testid="nutrition-tab-formula"
           aria-selected={nutritionSection === 'formula'}
           onClick={() => setNutritionSection('formula')}
-          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+          className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
             nutritionSection === 'formula'
               ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
               : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -183,7 +183,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
           data-testid="nutrition-tab-food-cereal"
           aria-selected={nutritionSection === 'food_cereal'}
           onClick={() => setNutritionSection('food_cereal')}
-          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+          className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
             nutritionSection === 'food_cereal'
               ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
               : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -228,6 +228,7 @@ export const NutritionAdvisorScreen: React.FC = () => {
               id="nutrition-age-input"
               data-testid="nutrition-age-input"
               type="text"
+              dir="ltr"
               inputMode="decimal"
               value={ageMonthsText}
               readOnly={ageResolution.status === 'known'}
@@ -243,8 +244,11 @@ export const NutritionAdvisorScreen: React.FC = () => {
             ) : null}
           </div>
           <div>
-            <label className="block text-xs font-bold">وزن فعلی (کیلوگرم، اختیاری)</label>
+            <label htmlFor="nutrition-weight-input" className="block text-xs font-bold">وزن فعلی (کیلوگرم، اختیاری)</label>
             <input
+              id="nutrition-weight-input"
+              dir="ltr"
+              inputMode="decimal"
               type="text"
               value={weightKg}
               onChange={(e) => {
@@ -256,23 +260,25 @@ export const NutritionAdvisorScreen: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold">سابقه حساسیت غذایی</label>
+            <label htmlFor="nutrition-allergy-input" className="block text-xs font-bold">سابقه حساسیت غذایی</label>
             <input
+              id="nutrition-allergy-input"
               type="text"
               value={allergiesFa}
               onChange={(e) => {
                 resetRequest();
                 setAllergiesFa(e.target.value);
               }}
-              placeholder="ندارد (یا نام حساسیت)"
+              placeholder="نام حساسیت، یا وضعیت ثبت‌شده"
               className="mano-input mt-1.5"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-bold">هدف یا تمرکز تغذیه‌ای</label>
+          <label htmlFor="nutrition-goal-input" className="block text-xs font-bold">هدف یا تمرکز تغذیه‌ای</label>
           <input
+            id="nutrition-goal-input"
             type="text"
             value={dietGoalFa}
             onChange={(e) => {

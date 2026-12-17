@@ -58,6 +58,11 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.ok(bound);
     const draft={items:[{...item,medicine:option.name,strength:option.identity.strength,photo},{...item,medicine:'Synthetic B',strength:'Synthetic strength B',instructions:directions,followUp:'Synthetic follow-up B',reminder}],combinedReviewed:true,combinedNote:'Private synthetic combined note',followupSchedule:{days:2,confirmed:true}};
     const liquidReview={...review,mode:'liquid',liquid:{weightKg:'10',labelMg:'12',labelMl:'5',enteredMg:'6',enteredMl:'2.5'}};
+    const syringe={capacityUl:5000,stepUl:500,confirmed:true};
+    const {composeCareInstructions}=await import('../../src/domain/careHandover.ts');
+    draft.items[1].review={...liquidReview,oralSyringe:syringe};
+    draft.items[1].instructions=composeCareInstructions('liquid',directions,'6','2.5');
+    assert.ok(draft.items[1].instructions);
     const invalidSingle={...item,review:liquidReview,instructions:'مقدار هر نوبت: ۲۵ میلی‌لیتر (معادل ۶ میلی‌گرم)\nSynthetic directions'};
     const mismatch=await request(site,s,path+'card',invalidSingle);
     assert.equal(mismatch.status,400);
@@ -73,6 +78,8 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal((await request(site,s,path+'multi-card',{draft,confirmed:false})).status,400);
     const wrongPhoto={...draft,items:[{...draft.items[0],photo:{...photo,sha256:'0'.repeat(64)}},draft.items[1]]};
     assert.equal((await request(site,s,path+'multi-card',{draft:wrongPhoto,confirmed:true})).status,400);
+    const wrongSyringe={...draft,items:[draft.items[0],{...draft.items[1],review:{...draft.items[1].review,oralSyringe:{...syringe,stepUl:1000}}}]};
+    assert.equal((await request(site,s,path+'multi-card',{draft:wrongSyringe,confirmed:true})).status,400);
     const wrongReminder={...draft,items:[draft.items[0],{...draft.items[1],reminder:{...reminder,times:['08:00']}}]};
     assert.equal((await request(site,s,path+'multi-card',{draft:wrongReminder,confirmed:true})).status,400);
     assert.equal((await request(site,s,path+'multi-card',{draft:{...draft,followupSchedule:{days:0,confirmed:true}},confirmed:true})).status,400);
@@ -91,7 +98,9 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.ok(familyView.card.instructions.includes('Synthetic direction A'));
     assert.ok(familyView.card.instructions.includes('Synthetic direction B'));
     assert.ok(familyView.card.instructions.includes('Synthetic follow-up B'));
-    assert.deepEqual(familyView.card.items,draft.items.map(({medicine,strength,instructions,followUp,photo,reminder})=>({medicine,strength,instructions:reminder?instructions+'\n'+bound.text:instructions,followUp,...(photo?{photo:{key:photo.key,sha256:photo.sha256}}:{}),...(reminder?{reminder:bound.plan}:{})})));
+    assert.deepEqual(familyView.card.items,draft.items.map(({medicine,strength,instructions,followUp,photo,reminder},index)=>({medicine,strength,instructions:reminder?instructions+'\n'+bound.text:instructions,followUp,...(photo?{photo:{key:photo.key,sha256:photo.sha256}}:{}),...(reminder?{reminder:bound.plan}:{}),...(index===1?{liquidDose:{ml:'2.5',mg:'6'},oralSyringe:syringe}:{})})));
+    const {issuedLiquidDoseDisplay}=await import('../../src/domain/issuedLiquidDose.ts');
+    assert.deepEqual(issuedLiquidDoseDisplay(familyView.card.items[1].liquidDose,familyView.card.items[1].instructions),{ml:'۲٫۵',mg:'۶'});
     assert.deepEqual((await request(site,f,'current-reminders')).data,{count:0,scope:'current-workspace'});
     assert.equal((await request(site,s,'current-reminders')).status,403);
     const expected=(await admin.query("SELECT ((issued_at AT TIME ZONE 'Asia/Tehran')::date+2)::text AS due FROM mano_care.cards WHERE case_id=$1",[caseId])).rows[0].due;

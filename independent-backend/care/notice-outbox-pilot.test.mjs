@@ -90,6 +90,19 @@ export async function testNoticeOutbox(admin,pool) {
     const unverified=randomUUID();await makeCase(unverified);await issue(unverified);
     assert.deepEqual(await states(unverified),[]);
     await client.query('INSERT INTO mano_care.notice_verified_binding(account_id,binding_lookup) VALUES($1,$2)',[family,lookup]);
+    // The actual reviewed multi-card payload from the preceding synthetic
+    // HTTP pilot must also create exactly one generic card notice, not one
+    // per medicine, without exposing its contents in the email.
+    const {rows:[multi]}=await client.query("SELECT k.author_id,k.medicine,k.strength,k.instructions,k.follow_up,k.review,c.pharmacy_id FROM mano_care.cards k JOIN mano_care.cases c ON c.id=k.case_id WHERE k.review->'multiMedicine'->>'version'='multi-medicine-v1' LIMIT 1");
+    assert.ok(multi,'Synthetic multi-card issuance fixture required');
+    const multiCase=randomUUID();
+    await client.query("INSERT INTO mano_care.cases(id,child_id,family_id,pharmacy_id,question,consent_version) VALUES($1,$2,$3,$4,'Synthetic multi notice question','care-v1')",[multiCase,child,family,multi.pharmacy_id]);
+    const issueMulti=()=>client.query("INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,review,attested) VALUES($1,$2,$3,$4,$5,$6,$7,true) ON CONFLICT(case_id) DO NOTHING",[multiCase,multi.author_id,multi.medicine,multi.strength,multi.instructions,multi.follow_up,multi.review]);
+    await issueMulti();await issueMulti();
+    assert.deepEqual(await states(multiCase),[{kind:'card',state:'pending'}]);
+    const {buildCareNotice}=await import('./care-notice-template.mjs');
+    assert.ok(!JSON.stringify(buildCareNotice('card')).includes(multi.review.multiMedicine.combinedNote));
+    assert.ok(!JSON.stringify(buildCareNotice('card')).includes(multi.instructions));
     await makeCase(case2);await issue(case2);await issue(case2);
     assert.deepEqual(await states(case2),[{kind:'card',state:'pending'}]);
     await client.query("INSERT INTO mano_care.messages(id,case_id,author_id,author_role,body) VALUES($1,$2,$3,'family','Synthetic family message')",[randomUUID(),case2,family]);

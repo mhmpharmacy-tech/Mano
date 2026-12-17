@@ -33,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -54,6 +55,7 @@ import java.util.Calendar
 import java.util.TimeZone
 import kotlin.math.abs
 import kotlin.math.max
+import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -124,9 +126,9 @@ object SuspensionDiscardTrackerEngine {
   )
 
   val RECONSTITUTION_CHECKLIST_FA = listOf(
-    "آب جوشیده و کاملاً سردشده (هم‌دمای اتاق) آماده شده است.",
-    "آب دقیقاً مطابق بروشور بسته ایرانی در دو مرحله افزوده شده و پودر کامل حل شده است.",
-    "پیش از هر نوبت شیشه دست‌کم ۲۰ ثانیه تکان داده می‌شود و دوز فقط با سرنگ دهانی کشیده می‌شود.",
+    "نوع و مقدار مایع لازم از دستور همان بسته با داروساز تطبیق داده شده است.",
+    "روش آماده‌سازی همان فرآورده بررسی شده است؛ به سوسپانسیون آماده دوباره آب اضافه نشده است.",
+    "روش تکان دادن در صورت نیاز و وسیله اندازه‌گیری مطابق دستور همان فرآورده بررسی شده است.",
   )
 
   private val PERSIAN_DIGITS = charArrayOf('۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹')
@@ -290,21 +292,21 @@ object SuspensionDiscardTrackerEngine {
       }
       remainingDays == 0 -> {
         status = SuspensionBottleStatus.EXPIRING_TODAY
-        statusBadgeFa = "آخرین روز مصرف"
-        countdownLabelFa = "امروز آخرین روز مجاز مصرف است"
+        statusBadgeFa = "تاریخ ثبت‌شده دورریزی"
+        countdownLabelFa = "امروز تاریخ محاسبه‌شده دورریزی است"
         guidanceFa =
-          "پس از پایان امروز، باقیمانده سوسپانسیون باید دور ریخته شود. رنگ، بو و یکنواختی شربت را پیش از مصرف بررسی کنید."
+          "مهلت دقیق ممکن است پیش از پایان امروز تمام شود؛ پیش از مصرف بعدی با داروساز تطبیق دهید. ظاهر و بو اعتبار دارو را ثابت نمی‌کند."
       }
       remainingDays == 1 -> {
         status = SuspensionBottleStatus.EXPIRING_SOON
         statusBadgeFa = "۱ روز باقی‌مانده"
         countdownLabelFa = "فردا تاریخ دورریزی است (۱ روز باقی‌مانده)"
         guidanceFa =
-          "پیش از هر نوبت دست‌کم ۲۰ ثانیه تکان دهید و پس از فردا باقیمانده شیشه را دور بریزید."
+          "مهلت دقیق و روش مصرف را طبق دستور همان فرآورده بررسی کنید؛ تا پایان فردا اعتبار دارو تضمین نمی‌شود."
       }
       else -> {
         status = SuspensionBottleStatus.ACTIVE
-        statusBadgeFa = "قابل مصرف"
+        statusBadgeFa = "پیش از تاریخ ثبت‌شده"
         countdownLabelFa = "${toPersianDigits(remainingDays.toString())} روز تا تاریخ دورریزی باقی است"
         guidanceFa =
           "مطابق شرایط نگهداری بروشور بسته ایرانی نگهداری شود و دوز فقط با سرنگ دهانی میلی‌لیتری داده شود."
@@ -312,7 +314,7 @@ object SuspensionDiscardTrackerEngine {
     }
 
     val storageBadgeFa = if (bottle.storageMode == SuspensionStorageMode.FRIDGE) {
-      "نگهداری در یخچال (۲ تا ۸ درجه — بدون یخ‌زدگی)"
+      "یخچال (مطابق دمای درج‌شده روی همان بسته)"
     } else {
       "نگهداری در دمای اتاق (مطابق بروشور بسته ایرانی)"
     }
@@ -359,19 +361,23 @@ object SuspensionDiscardTrackerEngine {
       buildList {
         for (idx in 0 until array.length()) {
           val obj = array.optJSONObject(idx) ?: continue
-          val mode = if (obj.optString("storageMode") == SuspensionStorageMode.ROOM.wireValue) {
-            SuspensionStorageMode.ROOM
-          } else {
-            SuspensionStorageMode.FRIDGE
+          val mode = when (obj.opt("storageMode")) {
+            SuspensionStorageMode.ROOM.wireValue -> SuspensionStorageMode.ROOM
+            SuspensionStorageMode.FRIDGE.wireValue -> SuspensionStorageMode.FRIDGE
+            else -> continue
           }
+          val shelfDays = obj.opt("shelfLifeDays") as? Number ?: continue
+          val mixedAt = obj.opt("mixedAtEpochMs") as? Number ?: continue
+          if (!shelfDays.toDouble().isFinite() || shelfDays.toDouble() != shelfDays.toInt().toDouble()) continue
+          if (!mixedAt.toDouble().isFinite() || mixedAt.toDouble() != mixedAt.toLong().toDouble()) continue
           val bottle = createBottle(
-            id = obj.optString("id"),
-            drugNameFa = obj.optString("drugNameFa"),
-            mixedAtEpochMs = obj.optLong("mixedAtEpochMs", 0L),
-            shelfLifeDays = obj.optInt("shelfLifeDays", 0),
+            id = obj.opt("id") as? String,
+            drugNameFa = obj.opt("drugNameFa") as? String ?: continue,
+            mixedAtEpochMs = mixedAt.toLong(),
+            shelfLifeDays = shelfDays.toInt(),
             storageMode = mode,
-            leafletConfirmed = obj.optBoolean("leafletConfirmed", false),
-            checklistCompleted = obj.optBoolean("checklistCompleted", false),
+            leafletConfirmed = obj.opt("leafletConfirmed") == true,
+            checklistCompleted = obj.opt("checklistCompleted") == true,
           )
           if (bottle != null) add(bottle)
         }
@@ -403,11 +409,11 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
     }
   }
   var showForm by rememberSaveable { mutableStateOf(bottles.isEmpty()) }
-  var selectedDrug by rememberSaveable { mutableStateOf(SuspensionDiscardTrackerEngine.COMMON_PRESETS_FA.first()) }
+  var selectedDrug by rememberSaveable { mutableStateOf("") }
   var customDrugName by rememberSaveable { mutableStateOf("") }
-  var daysAgo by rememberSaveable { mutableIntStateOf(0) }
-  var shelfLifeDays by rememberSaveable { mutableIntStateOf(7) }
-  var storageIsFridge by rememberSaveable { mutableStateOf(true) }
+  var daysAgo by rememberSaveable { mutableIntStateOf(-1) }
+  var shelfLifeDays by rememberSaveable { mutableIntStateOf(0) }
+  var storageIsFridge by rememberSaveable { mutableStateOf<Boolean?>(null) }
   var leafletConfirmed by rememberSaveable { mutableStateOf(false) }
   var check1 by rememberSaveable { mutableStateOf(false) }
   var check2 by rememberSaveable { mutableStateOf(false) }
@@ -415,11 +421,17 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
 
   val effectiveDrugName = customDrugName.trim().ifEmpty { selectedDrug }
   val checklistAllDone = check1 && check2 && check3
-  val canSave = effectiveDrugName.isNotEmpty() && leafletConfirmed
+  val canSave = effectiveDrugName.isNotEmpty() && daysAgo >= 0 && shelfLifeDays > 0 && storageIsFridge != null && leafletConfirmed
 
-  val evaluations = remember(bottles.toList()) {
-    val now = System.currentTimeMillis()
-    bottles.map { SuspensionDiscardTrackerEngine.evaluate(it, now) }
+  var nowMs by remember { mutableStateOf(System.currentTimeMillis()) }
+  LaunchedEffect(Unit) {
+    while (true) {
+      nowMs = System.currentTimeMillis()
+      delay(30_000L)
+    }
+  }
+  val evaluations = remember(bottles.toList(), nowMs) {
+    bottles.map { SuspensionDiscardTrackerEngine.evaluate(it, nowMs) }
   }
 
   Surface(
@@ -661,6 +673,7 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
                   onClick = {
                     selectedDrug = preset
                     customDrugName = ""
+                    leafletConfirmed = false
                   },
                   testTag = "suspension_preset_${preset.hashCode()}",
                 )
@@ -668,7 +681,7 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
             }
             ManoInput(
               value = customDrugName,
-              onValueChange = { customDrugName = it },
+              onValueChange = { customDrugName = it; leafletConfirmed = false },
               label = "نام دلخواه دارو (اختیاری)",
               placeholder = "مثلاً: کوآموکسی‌کلاو ۳۱۲ فارابی",
               testTag = "suspension_custom_name_input",
@@ -688,7 +701,7 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
                 TrackerSelectChip(
                   label = label,
                   selected = daysAgo == offset,
-                  onClick = { daysAgo = offset },
+                  onClick = { daysAgo = offset; leafletConfirmed = false },
                   testTag = "suspension_days_ago_$offset",
                 )
               }
@@ -708,7 +721,7 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
                 TrackerSelectChip(
                   label = "${SuspensionDiscardTrackerEngine.toPersianDigits(days.toString())} روز",
                   selected = shelfLifeDays == days,
-                  onClick = { shelfLifeDays = days },
+                  onClick = { shelfLifeDays = days; leafletConfirmed = false },
                   testTag = "suspension_shelf_days_$days",
                 )
               }
@@ -725,15 +738,15 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
               verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
               TrackerSelectChip(
-                label = "یخچال (۲ تا ۸ درجه)",
-                selected = storageIsFridge,
-                onClick = { storageIsFridge = true },
+                label = "یخچال (طبق بروشور)",
+                selected = storageIsFridge == true,
+                onClick = { storageIsFridge = true; leafletConfirmed = false },
                 testTag = "suspension_storage_fridge",
               )
               TrackerSelectChip(
                 label = "دمای اتاق (طبق بروشور)",
-                selected = !storageIsFridge,
-                onClick = { storageIsFridge = false },
+                selected = storageIsFridge == false,
+                onClick = { storageIsFridge = false; leafletConfirmed = false },
                 testTag = "suspension_storage_room",
               )
             }
@@ -765,7 +778,7 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
               modifier = Modifier.fillMaxWidth(),
             ) {
               TrackerCheckRow(
-                label = "تأیید می‌کنم مدت نگهداری انتخاب‌شده (${SuspensionDiscardTrackerEngine.toPersianDigits(shelfLifeDays.toString())} روز) را دقیقاً از روی جعبه یا بروشور همین بسته ایرانی خوانده‌ام.",
+                label = "تأیید می‌کنم نام دقیق، تاریخ آماده‌سازی، مدت و شرایط نگهداری را برای همین بسته با دستور داروساز یا بروشور تطبیق داده‌ام.",
                 checked = leafletConfirmed,
                 onToggle = { leafletConfirmed = !leafletConfirmed },
                 testTag = "suspension_leaflet_confirm_checkbox",
@@ -775,11 +788,12 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
 
             Button(
               onClick = {
+                if (!canSave) return@Button
                 val created = SuspensionDiscardTrackerEngine.createBottle(
                   drugNameFa = effectiveDrugName,
                   mixedAtEpochMs = SuspensionDiscardTrackerEngine.epochFromDaysAgo(daysAgo),
                   shelfLifeDays = shelfLifeDays,
-                  storageMode = if (storageIsFridge) SuspensionStorageMode.FRIDGE else SuspensionStorageMode.ROOM,
+                  storageMode = if (storageIsFridge == true) SuspensionStorageMode.FRIDGE else SuspensionStorageMode.ROOM,
                   leafletConfirmed = leafletConfirmed,
                   checklistCompleted = checklistAllDone,
                 )
@@ -787,6 +801,10 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
                   bottles.add(0, created)
                   SuspensionDiscardTrackerEngine.saveToPreferences(context, bottles.toList())
                   customDrugName = ""
+                  selectedDrug = ""
+                  daysAgo = -1
+                  shelfLifeDays = 0
+                  storageIsFridge = null
                   leafletConfirmed = false
                   check1 = false
                   check2 = false
