@@ -61,7 +61,7 @@ type FollowupRecord = {
   symptomTrend: 'improving' | 'unchanged' | 'worsening';
   adherence: 'as_directed' | 'missed_or_partial' | 'refused_or_vomited' | 'not_started';
   actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
-  noteText: string; createdAt: string; acknowledgedAt?: string; reply?: {messageId:string;text:string;at:string};
+  noteText: string; createdAt: string; shareConsentVersion?: string | null; acknowledgedAt?: string; reply?: {messageId:string;text:string;at:string};
 };
 type NoticeEmailPreference = { verified: boolean; enabled: boolean; reminderEnabled?: boolean };
 type NoticeEmailState = { caseId: string; kind: 'card'|'replacement'|'recall'|'message'|'reminder'; state: 'pending'|'cancelled'|'sending'|'accepted'|'uncertain'; createdAt: string };
@@ -1199,6 +1199,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     </div>
                     <p className="text-[var(--mano-muted)]">مصرف دارو: {adherenceLabels[item.adherence]}</p>
                     <p className="leading-5">{item.noteText}</p>
+                    {item.caseId && <p className="text-[var(--mano-muted)]" data-testid="followup-consent-evidence">{item.shareConsentVersion==='followup-share-v1'?'رضایت اشتراک هنگام ثبت گزارش ثبت شده است.':'مدرک نسخه رضایت این گزارش در دسترس نیست.'}</p>}
                     {data.followupReceiptsAvailable&&item.caseId&&visibleCases.some(row=>row.id===item.caseId&&row.childId===item.childId&&!row.withdrawn)&&<div className="no-print space-y-2 rounded-lg border p-2" data-testid="followup-receipt-status">
                       {item.acknowledgedAt?<p>مشاهده توسط داروساز ثبت شد. <time dateTime={item.acknowledgedAt}>{dateFormat.format(new Date(item.acknowledgedAt))}</time></p>:<p>هنوز تأیید مشاهده ثبت نشده است.</p>}
                       <p className="text-[var(--mano-muted)]">این وضعیت به معنی پاسخ بالینی، تأیید درمان یا رفع خطر نیست. در وضعیت فوری منتظر پاسخ نمانید.</p>

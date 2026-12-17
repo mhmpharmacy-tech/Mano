@@ -95,6 +95,8 @@ describe('private care lab and followup records', () => {
     await addFollowupRecord({query:async(sql,params)=>{sharedCalls.push({sql,params});return {rowCount:1,rows:[]};}},familyActor,{...validFollowup,shareConsent:'followup-share-v1'});
     assert.equal(sharedCalls.length,2);
     assert.equal(sharedCalls[1].params[3],caseId);
+    assert.equal(sharedCalls[1].params[8],'followup-share-v1');
+    assert.match(sharedCalls[1].sql,/share_consent_version/);
     const calls = [];
     await addFollowupRecord({
       async query(sql, params) {
@@ -105,6 +107,7 @@ describe('private care lab and followup records', () => {
     assert.equal(calls.length, 1);
     assert.match(calls[0].sql, /INSERT INTO mano_care\.followup_records/);
     assert.equal(calls[0].params[3], null);
+    assert.equal(calls[0].params[8], null);
   });
 
   it('includes labs and followups in workspace result', async () => {
