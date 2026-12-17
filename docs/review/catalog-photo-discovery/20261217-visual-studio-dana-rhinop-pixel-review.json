@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "scope": "review_only_no_publication",
+  "baseMain": "9c37c2ab14cab1c0bbe85e8c075de716d384d7d2",
+  "discoveryRun": 50070807867,
+  "transferRun": 50071106017,
+  "artifactId": 17125575175,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "publicationAllowed": false,
+  "runtimeImported": false,
+  "entries": [
+    {
+      "name": "dana-1.webp",
+      "source": "https://darunex.com/wp-content/uploads/2024/12/85005d.webp",
+      "originalSha256": "e970383227e5fc2547466fe2abcce5d534525a2825b19c41799a561a23f14c6b",
+      "normalizedSha256": "c8f87c6f41e2ca27a920d08436dcb123f5db1559759bdee8ddc8781c7079993a",
+      "sourcePixels": [
+        827,
+        800
+      ],
+      "contentSize": [
+        1312,
+        1015
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "productKey": "family:dana-omega3-plus-kids-100",
+      "disposition": "review_only_rights_unverified"
+    },
+    {
+      "name": "dana-2.jpg",
+      "source": "https://darunex.com/wp-content/uploads/2024/12/dbc6a7.jpg",
+      "originalSha256": "26ff777e52d41cf7e056bcee831716396f6d67f8df72999022ce95f1e7bad9ed",
+      "normalizedSha256": "b3ba9cffd1bb6ac6d6b21cbc99bc8de3f587289a5e1ca8270aab78a075a9eb2b",
+      "sourcePixels": [
+        1874,
+        1862
+      ],
+      "contentSize": [
+        1312,
+        771
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "productKey": "family:dana-omega3-plus-kids-100",
+      "disposition": "review_only_rights_unverified"
+    },
+    {
+      "name": "dana-3.jpg",
+      "source": "https://darunex.com/wp-content/uploads/2024/12/6097d1.jpg",
+      "originalSha256": "602d804d2a238034ea537efde6e5b0bc974b097f6def1ac1560d354c9a53a6c0",
+      "normalizedSha256": "17410632e90dbd548d9aa3c112c28c4fb5877c24fbd5b167500348a527383baf",
+      "sourcePixels": [
+        2507,
+        2436
+      ],
+      "contentSize": [
+        1312,
+        898
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "productKey": "family:dana-omega3-plus-kids-100",
+      "disposition": "review_only_rights_unverified"
+    },
+    {
+      "name": "dana-asam.webp",
+      "source": "https://asamdaroo.com/wp-content/uploads/2024/06/daana-omega-3-plus-kids-softgel100.webp",
+      "originalSha256": "b083c5e5053b18c6f1711d654caf62687e6639c4ab903ef26143283c4dfea6e4",
+      "normalizedSha256": "30ad2d5b96d8544b8275baeb2261d6ada826e827cb3bdc8fa3880b32155e86d7",
+      "sourcePixels": [
+        1024,
+        1024
+      ],
+      "contentSize": [
+        1312,
+        991
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "productKey": "family:dana-omega3-plus-kids-100",
+      "disposition": "review_only_rights_unverified"
+    },
+    {
+      "name": "dana-asam-2.webp",
+      "source": "https://asamdaroo.com/wp-content/uploads/2024/06/1521281544120254511.webp",
+      "originalSha256": "7127a326f5fb1ef3809ae4f8c3f5b9d3e8bded0cf55ded0a4b185ce79cc71e10",
+      "normalizedSha256": "2ecc5a6346978b40a77becb7cc15fdbb7158eb8ee7a865b9689c374c36560eed",
+      "sourcePixels": [
+        900,
+        900
+      ],
+      "contentSize": [
+        1312,
+        720
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "productKey": "family:dana-omega3-plus-kids-100",
+      "disposition": "review_only_rights_unverified"
+    },
+    {
+      "name": "rhinop-1.png",
+      "source": "https://iranavandfarpharma.com/wp-content/uploads/2021/05/Rhnop-0.9-.png",
+      "originalSha256": "923f109d7b86c84100fb0add44b687bc54076e8af6468e547ad18756f98c6d84",
+      "normalizedSha256": "2af1cc72d1693bdf1f41ab8a313555cb2e3deff5dd59da3426f9ca7848f0ec6c",
+      "sourcePixels": [
+        600,
+        600
+      ],
+      "contentSize": [
+        346,
+        1312
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "productKey": "family:rhinop-spray-09",
+      "disposition": "review_only_rights_unverified"
+    },
+    {
+      "name": "rhinop-2.png",
+      "source": "https://iranavandfar.com/wp-content/uploads/2020/12/Rhnop-0.9-.png",
+      "originalSha256": "b6f00947a8422650bedd691c5effd8a666dd5af1cd4b3e423deefa379f83b713",
+      "normalizedSha256": "5c49f75e9b595a5d9c4b54d019e9ed884e80f9a2cf427f0a193dd59b23cf1a80",
+      "sourcePixels": [
+        600,
+        600
+      ],
+      "contentSize": [
+        346,
+        1312
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "productKey": "family:rhinop-spray-09",
+      "disposition": "review_only_rights_unverified"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "dana-mer30.jpg",
+      "source": "https://mer30daru.com/wp-content/uploads/2025/12/Mer30daru-daana-omega-3-plus-for-kids-teens-100-capsules.jpg",
+      "sha256": "0a0892eac30f5aa4c8e64edfd71416873088d21d0ec8ab6058fa2e6cbb15e7db",
+      "reason": "retailer watermark"
+    }
+  ],
+  "notes": "All eight original hashes verified, seven derivatives visually inspected and lossless roundtrip validated. Dana higher-resolution English box/blister and Persian front/back provide review value; Rhinop near-identical official views do not establish improved intrinsic detail. No source rights verified. Keep existing publication assets unchanged."
+}
