@@ -17,10 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b95c3898417d7157820618fc5c31314dfcf4761c
+          ref: 203739d4d450dcb96b1b5c3e5cd61ce3fb0cc01f
           persist-credentials: false
       - name: Verify pinned source commit
-        run: test "$(git rev-parse HEAD)" = b95c3898417d7157820618fc5c31314dfcf4761c
+        run: test "$(git rev-parse HEAD)" = 203739d4d450dcb96b1b5c3e5cd61ce3fb0cc01f
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -205,7 +205,7 @@ jobs:
           compact = temp / "mano-liara-network-roundtrip"
           manifest = json.loads((out / "review-manifest.json").read_text())
           pin = manifest["checkoutCommit"]
-          assert pin == "b95c3898417d7157820618fc5c31314dfcf4761c"
+          assert pin == "203739d4d450dcb96b1b5c3e5cd61ce3fb0cc01f"
           with zipfile.ZipFile(out / "mano-liara-code-review.zip") as z:
               z.extractall(compact)
           assert not (compact / "public/assets/images/normalized-display").exists()
@@ -213,7 +213,7 @@ jobs:
           helper = out / "restore-display-assets-review.py"
           helper.write_text(r'''import concurrent.futures, hashlib, json, pathlib, re, sys, time, urllib.request
           ROOT = pathlib.Path(sys.argv[1]).resolve()
-          PIN = "b95c3898417d7157820618fc5c31314dfcf4761c"
+          PIN = "203739d4d450dcb96b1b5c3e5cd61ce3fb0cc01f"
           REGISTRY = ROOT / "src/data/catalog-review/normalized-display-photos.json"
           entries = json.loads(REGISTRY.read_text())["entries"]
           expected = {}
@@ -329,13 +329,13 @@ jobs:
               z.extractall(stage)
           helper=stage/"scripts/restore-pinned-display-assets.mjs"
           assert not helper.exists()
-          helper.write_text("import {readFile,writeFile,mkdir,readdir,rename,rm,lstat} from 'node:fs/promises';\nimport {createHash} from 'node:crypto';\nimport {fileURLToPath} from 'node:url';\nimport path from 'node:path';\nconst root=fileURLToPath(new URL('../',import.meta.url));\nconst pin='b95c3898417d7157820618fc5c31314dfcf4761c';\nconst manifest=JSON.parse(await readFile(path.join(root,'src/data/catalog-review/normalized-display-photos.json'),'utf8'));\nconst expected=new Map();\nfor(const row of manifest.entries){\n  const p=row.displayPath,h=row.displaySha256;\n  if(!/^\\/assets\\/images\\/normalized-display\\/[a-f0-9]{64}\\.webp$/.test(p)||!/^[a-f0-9]{64}$/.test(h))throw Error('Invalid display registry');\n  const name=p.split('/').at(-1);\n  if(expected.has(name)&&expected.get(name)!==h)throw Error('Conflicting hashes');\n  expected.set(name,h);\n}\nif(expected.size!==380)throw Error('Pinned registry count changed');\nconst dest=path.join(root,'public/assets/images/normalized-display');\nconst hash=b=>createHash('sha256').update(b).digest('hex');\nfunction valid(b,h){return b.length<=16777216&&b.subarray(0,4).toString()==='RIFF'&&b.subarray(8,12).toString()==='WEBP'&&hash(b)===h}\nasync function verify(dir){\n  const st=await lstat(dir);if(!st.isDirectory()||st.isSymbolicLink())throw Error('Unsafe asset directory');\n  const files=await readdir(dir);if(files.length!==expected.size)throw Error('Wrong asset count');\n  for(const name of files){\n    const st=await lstat(path.join(dir,name));\n    if(!expected.has(name)||!st.isFile()||st.isSymbolicLink()||st.size>16777216||!valid(await readFile(path.join(dir,name)),expected.get(name)))throw Error('Asset verification failed: '+name);\n  }\n}\nlet exists=true;try{await lstat(dest)}catch(e){if(e.code!=='ENOENT')throw e;exists=false}\nif(exists){await verify(dest);console.log('Pinned display assets already verified:',expected.size)}\nelse{\n  const tmp=dest+'.download-'+process.pid;\n  await mkdir(tmp,{recursive:false});\n  try{\n    const rows=[...expected];let cursor=0;\n    async function worker(){while(cursor<rows.length){const [name,h]=rows[cursor++];let ok=false;\n      for(let attempt=0;attempt<3&&!ok;attempt++){\n        try{\n          const url='https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/'+pin+'/public/assets/images/normalized-display/'+name;\n          const response=await fetch(url,{redirect:'error',credentials:'omit',signal:AbortSignal.timeout(45000)});\n          if(response.status!==200||!response.body)throw Error('HTTP download failure');\n          const chunks=[];let count=0;\n          for await(const chunk of response.body){count+=chunk.byteLength;if(count>16777216)throw Error('Image exceeds bound');chunks.push(Buffer.from(chunk))}\n          const b=Buffer.concat(chunks);if(!valid(b,h))throw Error('Hash or format mismatch');\n          await writeFile(path.join(tmp,name),b,{flag:'wx'});ok=true;\n        }catch{if(attempt===2)throw Error('Pinned image recovery failed: '+name);await new Promise(r=>setTimeout(r,1000*(2**attempt)))}\n      }\n    }}\n    const results=await Promise.allSettled(Array.from({length:6},()=>worker()));\n    if(results.some(r=>r.status==='rejected'))throw Error('Display recovery failed; release stopped');\n    await verify(tmp);await rename(tmp,dest);\n    console.log('Pinned display assets recovered and verified:',expected.size);\n  }catch(e){await rm(tmp,{recursive:true,force:true});throw e}\n}\n")
+          helper.write_text("import {readFile,writeFile,mkdir,readdir,rename,rm,lstat} from 'node:fs/promises';\nimport {createHash} from 'node:crypto';\nimport {fileURLToPath} from 'node:url';\nimport path from 'node:path';\nconst root=fileURLToPath(new URL('../',import.meta.url));\nconst pin='203739d4d450dcb96b1b5c3e5cd61ce3fb0cc01f';\nconst manifest=JSON.parse(await readFile(path.join(root,'src/data/catalog-review/normalized-display-photos.json'),'utf8'));\nconst expected=new Map();\nfor(const row of manifest.entries){\n  const p=row.displayPath,h=row.displaySha256;\n  if(!/^\\/assets\\/images\\/normalized-display\\/[a-f0-9]{64}\\.webp$/.test(p)||!/^[a-f0-9]{64}$/.test(h))throw Error('Invalid display registry');\n  const name=p.split('/').at(-1);\n  if(expected.has(name)&&expected.get(name)!==h)throw Error('Conflicting hashes');\n  expected.set(name,h);\n}\nif(expected.size!==380)throw Error('Pinned registry count changed');\nconst dest=path.join(root,'public/assets/images/normalized-display');\nconst hash=b=>createHash('sha256').update(b).digest('hex');\nfunction valid(b,h){return b.length<=16777216&&b.subarray(0,4).toString()==='RIFF'&&b.subarray(8,12).toString()==='WEBP'&&hash(b)===h}\nasync function verify(dir){\n  const st=await lstat(dir);if(!st.isDirectory()||st.isSymbolicLink())throw Error('Unsafe asset directory');\n  const files=await readdir(dir);if(files.length!==expected.size)throw Error('Wrong asset count');\n  for(const name of files){\n    const st=await lstat(path.join(dir,name));\n    if(!expected.has(name)||!st.isFile()||st.isSymbolicLink()||st.size>16777216||!valid(await readFile(path.join(dir,name)),expected.get(name)))throw Error('Asset verification failed: '+name);\n  }\n}\nlet exists=true;try{await lstat(dest)}catch(e){if(e.code!=='ENOENT')throw e;exists=false}\nif(exists){await verify(dest);console.log('Pinned display assets already verified:',expected.size)}\nelse{\n  const tmp=dest+'.download-'+process.pid;\n  await mkdir(tmp,{recursive:false});\n  try{\n    const rows=[...expected];let cursor=0;\n    async function worker(){while(cursor<rows.length){const [name,h]=rows[cursor++];let ok=false;\n      for(let attempt=0;attempt<3&&!ok;attempt++){\n        try{\n          const url='https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/'+pin+'/public/assets/images/normalized-display/'+name;\n          const response=await fetch(url,{redirect:'error',credentials:'omit',signal:AbortSignal.timeout(45000)});\n          if(response.status!==200||!response.body)throw Error('HTTP download failure');\n          const chunks=[];let count=0;\n          for await(const chunk of response.body){count+=chunk.byteLength;if(count>16777216)throw Error('Image exceeds bound');chunks.push(Buffer.from(chunk))}\n          const b=Buffer.concat(chunks);if(!valid(b,h))throw Error('Hash or format mismatch');\n          await writeFile(path.join(tmp,name),b,{flag:'wx'});ok=true;\n        }catch{if(attempt===2)throw Error('Pinned image recovery failed: '+name);await new Promise(r=>setTimeout(r,1000*(2**attempt)))}\n      }\n    }}\n    const results=await Promise.allSettled(Array.from({length:6},()=>worker()));\n    if(results.some(r=>r.status==='rejected'))throw Error('Display recovery failed; release stopped');\n    await verify(tmp);await rename(tmp,dest);\n    console.log('Pinned display assets recovered and verified:',expected.size);\n  }catch(e){await rm(tmp,{recursive:true,force:true});throw e}\n}\n")
           pkg=stage/"package.json"
           data=json.loads(pkg.read_text())
           assert data["scripts"]["prebuild"].startswith("node scripts/validate-published-product-photos.mjs")
           data["scripts"]["prebuild"]="node scripts/restore-pinned-display-assets.mjs && "+data["scripts"]["prebuild"]
           assert data["scripts"]["postbuild"]=="node scripts/prepare-care-build.mjs finish && node scripts/write-web-release.mjs"
-          data["scripts"]["postbuild"]="node scripts/prepare-care-build.mjs finish && MANO_BUILD_SOURCE_SHA=b95c3898417d7157820618fc5c31314dfcf4761c node scripts/write-web-release.mjs"
+          data["scripts"]["postbuild"]="node scripts/prepare-care-build.mjs finish && MANO_BUILD_SOURCE_SHA=203739d4d450dcb96b1b5c3e5cd61ce3fb0cc01f node scripts/write-web-release.mjs"
           pkg.write_text(json.dumps(data,indent=2)+"\n")
           # Only the already bounded compact stage receives a filter adjustment.
           # Never weaken the original repository's upload filter or preflight.
@@ -356,7 +356,7 @@ jobs:
               assert z.testzip() is None
               restored=temp/"mano-liara-compact-upload-rebuild"
               z.extractall(restored)
-          report={"sourceCommit":"b95c3898417d7157820618fc5c31314dfcf4761c","archiveBytes":archive.stat().st_size,"archiveSha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"modifiedSourceFiles":["package.json",".liaraignore"],"addedSourceFiles":["scripts/restore-pinned-display-assets.mjs"],"providerVerified":False,"purpose":"isolated public app review only"}
+          report={"sourceCommit":"203739d4d450dcb96b1b5c3e5cd61ce3fb0cc01f","archiveBytes":archive.stat().st_size,"archiveSha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"modifiedSourceFiles":["package.json",".liaraignore"],"addedSourceFiles":["scripts/restore-pinned-display-assets.mjs"],"providerVerified":False,"purpose":"isolated public app review only"}
           (out/"compact-candidate.json").write_text(json.dumps(report,indent=2)+"\n")
           print("Compact upload candidate:",json.dumps(report))
           PY
@@ -426,7 +426,7 @@ jobs:
           # CI orchestrator supplies the independently checked source pin; archive has no Git metadata.
           # This validates reported identity, not provider attestation.
           unset MANO_BUILD_SOURCE_SHA
-          export EXPECTED_REVIEW_SOURCE_SHA=b95c3898417d7157820618fc5c31314dfcf4761c
+          export EXPECTED_REVIEW_SOURCE_SHA=203739d4d450dcb96b1b5c3e5cd61ce3fb0cc01f
           sha256sum package-lock.json > "$RUNNER_TEMP/mano-compact-lock.sha256"
           npm ci
           sha256sum -c "$RUNNER_TEMP/mano-compact-lock.sha256"
@@ -462,11 +462,19 @@ jobs:
           path: ${{ runner.temp }}/mano-liara-compact-candidate/
           if-no-files-found: error
           retention-days: 7
+      - name: Publish standalone compact ZIP for manual review
+        if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-liara-compact-zip-review-203739d4d450dcb96b1b5c3e5cd61ce3fb0cc01f
+          path: ${{ runner.temp }}/mano-liara-compact-candidate/mano-liara-compact-upload-review.zip
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload review-only split archives and evidence after successful rebuild
         if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
         uses: actions/upload-artifact@v4
         with:
-          name: mano-liara-source-review-b95c3898417d7157820618fc5c31314dfcf4761c
+          name: mano-liara-source-review-203739d4d450dcb96b1b5c3e5cd61ce3fb0cc01f
           path: ${{ runner.temp }}/mano-liara-review-artifact/
           if-no-files-found: error
           retention-days: 7
