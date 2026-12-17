@@ -195,21 +195,21 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     {showTriamcinoloneRelatedForm && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="مرجع تصویری شکل دارویی دیگر" data-testid="triamcinolone-related-form-reference">
       <h3 className="font-bold text-sm">تریامسینولون استوناید — کرم و پماد موضعی</h3>
       <p className="text-sm font-medium">تصویر مشترک خانواده: کرم عماد · پماد ثبت‌شده: ۰٫۱٪</p>
-      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp')} alt="بسته کرم تریامسینولون عماد، نه پماد" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp')} alt="بسته کرم تریامسینولون عماد، نه پماد" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-xs leading-6">کرم و پماد در یک گروه تصویری نمایش داده می‌شوند؛ عکس متعلق به کرم عماد است و عکس دقیق پماد نیست. کرم معمولاً سبک‌تر و پماد چرب‌تر است؛ شکل دارویی و غلظت نسخه را جداگانه بررسی کنید. این تصویر مجوز جایگزینی کرم و پماد یا تعیین دوز نیست.</p>
       <p className="text-xs leading-6">برندهای پماد (فقط نام): تریامسینولون ایران دارو، تریمیزان بهوزان.</p>
     </section>}
     {showOseltamivirRelatedStrength && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="مرجع تصویری غلظت دیگر اسلتامیویر" data-testid="oseltamivir-related-strength-reference">
       <h3 className="font-bold text-sm">اسلتامیویر — شکل خوراکی مایع و کپسول</h3>
       <p className="text-sm font-medium">تصویر: تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۷۵ میلی‌لیتر</p>
-      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp')} alt="بسته تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، متفاوت با فرآورده ثبت‌شده" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp')} alt="بسته تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، متفاوت با فرآورده ثبت‌شده" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-sm font-medium">فرآورده مایع فعال کاتالوگ: اسلتامیویر ماه داروی حکیم، ۳۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۶۰ میلی‌لیتر. کپسول‌های ۳۰ و ۷۵ میلی‌گرم در کارت‌های جداگانه همین گالری با تصویر نماینده مهبافلو نمایش داده می‌شوند.</p>
       <p className="text-xs leading-6">غلظت تصویر دو برابر فرآورده ثبت‌شده است. این تصویر فقط برای شناخت خانواده محصول است؛ برای انتخاب فرآورده، جایگزینی، محاسبه حجم مصرف یا تعیین مقدار آب آماده‌سازی از آن استفاده نکنید. غلظت واقعی را روی بسته و با داروساز بررسی کنید. تاماویر همچنان خارج از فهرست فعال کاتالوگ است.</p>
     </section>}
     {showAlfaminoRecall && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="شناسایی بسته مشمول بررسی فراخوان" data-testid="alfamino-recall-identification">
       <h3 className="font-bold text-sm">آلفامینو ۴۰۰ گرم — شناسایی بسته برای بررسی فراخوان</h3>
       <p className="text-xs leading-6 font-medium">برخی سری‌های ساخت مشمول فراخوان هستند. پیش از عرضه یا مصرف، شماره سری ساخت و اطلاعیه جاری را بررسی کنید؛ سری‌های فراخوان‌شده را مصرف یا عرضه نکنید. تصویر به معنی تأیید ایمنی یا موجودی نیست.</p>
-      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png')} alt="نمای منطقه‌ای قوطی آلفامینو برای شناسایی بسته" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png')} alt="نمای منطقه‌ای قوطی آلفامینو برای شناسایی بسته" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-xs leading-6">تصویر رسمی منطقه‌ای سازنده؛ تطابق دقیق بسته بازار ایران و سری ساخت تأیید نشده است.</p>
       <a className="text-sm underline" href="https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches" target="_blank" rel="noopener noreferrer">اطلاعیه فراخوان نستله و فهرست سری‌های ساخت</a>
     </section>}
