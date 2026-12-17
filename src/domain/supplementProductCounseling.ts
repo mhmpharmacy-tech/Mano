@@ -21,7 +21,9 @@ const idsByTopic: Record<Topic, readonly string[]> = {
 };
 const aap = 'https://www.healthychildren.org/english/healthy-living/nutrition/pages/where-we-stand-vitamins.aspx';
 const ods = 'https://ods.od.nih.gov/factsheets/';
-const espghan = 'https://www.espghan.org/knowledge-center/publications/Gastroenterology/2023-Synbiotics-in-the-Management-of-Pediatric-Gastrointestinal-Disorders0';
+const espghan = 'https://www.espghan.org/dam/jcr%3A299e3330-b1b6-4940-aa72-786501bffff1/2023_Probiotics_ESPGHAN.pdf';
+const ironClinical = 'https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/';
+const formulaPreparation = 'https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html';
 type FAQ = { questionFa: string; answerFa: string };
 type Profile = { audienceFa: string; faq: FAQ; sources: { label: string; url: string }[] };
 const source = (label: string, url: string) => ({label,url});
@@ -70,6 +72,19 @@ export function buildSupplementProductCounseling(variant: IranianPharmacyProduct
   if (!topic && !Object.hasOwn(nutritionProfiles, variant.id)) return null;
   if (!profile) return null;
   const specific: FAQ[] = [];
+  const extraSources: Profile['sources'] = [];
+  if (topic === 'iron' || topic === 'ironMulti') {
+    specific.push(faq('سیاه شدن مدفوع یا یبوست بعد از مصرف آهن طبیعی است؟','تیره شدن مدفوع و یبوست می‌توانند از عوارض آهن خوراکی باشند. اگر کودک درد شدید، خون در مدفوع، استفراغ مکرر یا بدحالی دارد، ارزیابی پزشکی لازم است. مقدار مصرف را خودسرانه تغییر ندهید.'));
+    extraSources.push(source('AAP — Iron deficiency and iron deficiency anemia, 2026',ironClinical));
+  }
+  if (variant.id === 'var_iron_sideral') specific.push(faq('بعد از ترکیب پودر و حلال، بطری را کجا بگذارم؟','شرایط پس از آماده‌سازی را از بروشور همین بسته بررسی کنید. رجیستری فعلی مانو نگهداری در یخچال و مدت محدود پس از ترکیب را ثبت کرده است؛ برچسب سری ساخت ملاک است.'));
+  if (variant.id === 'var_iron_liposofer_forte') specific.push(faq('فورت و معمولی را با تعداد قطره یکسان بدهم؟','خیر؛ غلظت آهن عنصری فورت و معمولی در رجیستری متفاوت است. دوز و وسیله اندازه‌گیری را با داروساز و برچسب تطبیق دهید.'));
+  if (variant.id === 'var_prob_yomogi_caps') specific.push(faq('آیا برای اسهال همراه آنتی‌بیوتیک کاربرد دارد؟','برای مخمر ساکارومایسس بولاردی در برخی وضعیت‌های گوارشی شواهد وجود دارد، اما ضرورت مصرف و مقدار آن باید بررسی شود. محلول جبران آب و املاح در اسهال اولویت دارد. در نقص ایمنی شدید یا وجود کاتتر وریدی مرکزی مصرف نشود.'));
+  if (variant.id === 'var_prob_wellgut_gg') specific.push(faq('وجود GG در نام محصول یعنی برای اسهال حتماً مؤثر است؟','خیر؛ نام تجاری کافی نیست. شناسه دقیق سویه، تعداد میکروارگانیسم زنده، شرایط نگهداری و شواهد همان کاربرد باید روی برچسب و منابع بررسی شوند.'));
+  if (variant.id.startsWith('var_form_')) {
+    specific.push(faq('باقی‌مانده شیر آماده‌شده را برای وعده بعد نگه دارم؟','باقی‌مانده شیشه پس از شیر خوردن دور ریخته شود. طبق راهنمای CDC شیر آماده حداکثر تا دو ساعت پس از آماده‌سازی و یک ساعت از شروع تغذیه مصرف می‌شود؛ دستور اختصاصی فرآورده و توصیه پزشک برای کودک پرخطر نیز رعایت شود.'));
+    extraSources.push(source('CDC — Infant formula preparation and storage',formulaPreparation));
+  }
   if (variant.id === 'var_vit_ad_eurhovital') specific.push(faq('با سایر قطره‌های A+D حجم یکسان دارد؟','در رجیستری مانو مقدار D3 این محصول با بعضی قطره‌های A+D متفاوت ثبت شده است. برچسب همین بسته را بررسی کنید؛ حجم محصول دیگر را تکرار نکنید.'));
   if (variant.id === 'var_zinc_razak_10mg_syrup') specific.push(faq('با شربت ۵ میلی‌گرم در ۵ میلی‌لیتر رازک یکسان است؟','خیر؛ نسخه ۱۰ میلی‌گرمی در حجم یکسان دو برابر ماده مؤثره دارد. حجم را فقط پس از تأیید داروساز تغییر دهید.'));
   if (variant.id === 'var_iron_feroglobin') specific.push(faq('برای شیرخوار زیر یک سال مناسب است؟','خیر؛ در رجیستری این محصول وجود عسل ثبت شده است و برای زیر یک سال نباید مصرف شود. برچسب را نیز بررسی کنید.'));
@@ -79,7 +94,7 @@ export function buildSupplementProductCounseling(variant: IranianPharmacyProduct
     productId: variant.id,
     ageRangeFa: variant.ageRangeFa,
     audienceFa: profile.audienceFa,
-    sources: profile.sources,
+    sources: [...profile.sources, ...extraSources],
     faqs: [
       ...specific,
       profile.faq,

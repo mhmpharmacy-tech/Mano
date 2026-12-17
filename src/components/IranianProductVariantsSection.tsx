@@ -164,15 +164,13 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                   </div>
                 </div>
 
-                {ageSuitability ? (
+                {ageSuitability && ageSuitability.status !== 'suitable' ? (
                   <div
                     data-testid={`variant-age-badge-${variant.id}`}
                     className={`flex items-center gap-1.5 rounded-[10px] border px-2.5 py-1.5 text-xs font-bold ${
                       ageSuitability.status === 'avoid_under_12m'
                         ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
-                        : ageSuitability.status === 'caution'
-                          ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
-                          : 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                        : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
                     }`}
                   >
                     <ShieldAlert className="h-3.5 w-3.5 shrink-0" />

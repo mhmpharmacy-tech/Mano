@@ -21,8 +21,8 @@ test('each registered base supplement has identity-bound audience and FAQ covera
 test('nutrition products distinguish honey, HA and lactose-free formulas',()=>{
   const get=(id:string)=>buildSupplementProductCounseling(products.find(v=>v.id===id)!)!;
   assert.ok(get('var_food_cerelac_wheat_honey').faqs[0].answerFa.includes('بوتولیسم'));
-  assert.ok(get('var_form_nan_ha_1').faqs[0].answerFa.includes('هیدرولیز'));
-  assert.ok(get('var_form_bebelac_lf').faqs[0].answerFa.includes('پروتئین'));
+  assert.ok(get('var_form_nan_ha_1').faqs.some(q=>q.answerFa.includes('هیدرولیز')));
+  assert.ok(get('var_form_bebelac_lf').faqs.some(q=>q.answerFa.includes('پروتئین')));
 });
 test('unknown identity never borrows counseling from another product',()=>{
   assert.equal(buildSupplementProductCounseling({...products[0],id:'unknown'}),null);
@@ -33,4 +33,15 @@ test('concentrated zinc, honey-containing iron and growth products retain distin
   assert.ok(get('var_iron_feroglobin').faqs.some(q=>q.answerFa.includes('عسل')));
   assert.ok(get('var_growth_argitall_syrup').audienceFa.includes('سود قطعی'));
   assert.ok(get('var_prob_yomogi_caps').faqs.some(q=>q.answerFa.includes('خفگی')));
+});
+
+test('practical FAQ distinguishes iron formulations, strain claims and safe formula storage',()=>{
+  const get=(id:string)=>buildSupplementProductCounseling(products.find(v=>v.id===id)!)!;
+  assert.ok(get('var_iron_sideral').faqs.some(q=>q.questionFa.includes('حلال')));
+  assert.ok(get('var_iron_liposofer_forte').faqs.some(q=>q.questionFa.includes('فورت')));
+  assert.ok(get('var_prob_wellgut_gg').faqs.some(q=>q.answerFa.includes('شناسه دقیق سویه')));
+  for(const v of products.filter(v=>v.id.startsWith('var_form_'))) {
+    assert.ok(get(v.id).faqs.some(q=>q.answerFa.includes('دور ریخته')));
+    assert.ok(get(v.id).sources.some(s=>s.url.includes('cdc.gov')));
+  }
 });
