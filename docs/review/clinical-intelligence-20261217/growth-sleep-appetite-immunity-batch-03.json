@@ -1,0 +1,753 @@
+{
+  "schemaVersion": 1,
+  "mode": "internal_review_only_nonruntime",
+  "date": "2026-12-17",
+  "baseMain": "925458721539afccd10bc487a07874cadca1d7c7",
+  "scope": "20 exact active catalog keys; adds structured claim evidence and FAQ drafts, not new clinical approvals; prior profiles remain authoritative; indexed abstracts and recommendation extracts reviewed, independent full-text review pending. Racip excluded because separate P0 reclassification PR exists.",
+  "claims": {
+    "G1": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+      "doi": "10.1177/30502225261433767",
+      "year": 2026,
+      "section": "Abstract; indexed full text Table 5",
+      "population": "prepubertal children with idiopathic short stature",
+      "result": "Growth velocity difference 0.59 cm/year (95% CI 0.19–1.00) for 6 or 12 months; 12-month-only analysis not significant.",
+      "certainty": "very low certainty for quasi-experimental studies",
+      "limits": "Not final adult height or evidence for healthy children or commercial combinations."
+    },
+    "G2": {
+      "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+      "section": "When to refer",
+      "population": "suspected short stature",
+      "result": "Height below third percentile, abnormal growth velocity after age three or discrepancy with familial potential warrant evaluation. Poor growth with headaches or vision changes warrants urgent referral.",
+      "limits": "Referral guidance, not supplement efficacy."
+    },
+    "S1": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37457117/",
+      "year": 2023,
+      "section": "Abstract",
+      "population": "ages 5–20 with idiopathic chronic insomnia; 8 RCTs, 419 participants",
+      "result": "Sleep diary total sleep time +30.33 min (95% CI 18.96–41.70); latency −18.03 min (95% CI −26.61 to −9.44). Nonserious adverse events RR 3.44 (95% CI 1.25–9.42). No serious adverse event information supplied.",
+      "certainty": "very low for sleep quality; low for daytime functioning",
+      "limits": "Not first-line; no evidence transfer to infants or herbal products; monitored short-term use only after nonpharmacological failure and impaired daytime function."
+    },
+    "S2": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37483551/",
+      "year": 2023,
+      "section": "Abstract",
+      "result": "Long-term safety insufficiently characterized.",
+      "limits": "Do not infer proven pubertal harm or absence of risk."
+    },
+    "S3": {
+      "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
+      "year": 2024,
+      "section": "Unsupervised pediatric melatonin ingestion",
+      "result": "Unsupervised ingestion causes emergency visits; store out of sight and reach.",
+      "limits": "US surveillance, not Iranian incidence."
+    },
+    "A1": {
+      "url": "https://www.nice.org.uk/guidance/ng75/chapter/recommendations",
+      "year": 2017,
+      "section": "1.2.16–1.2.22",
+      "result": "Assess feeding and diet; excessive energy-dense drinks may reduce appetite for food; consider oral nutrition supplements in persistent faltering growth despite other interventions.",
+      "limits": "Not evidence for appetite stimulant syrup."
+    },
+    "I1": {
+      "url": "https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/",
+      "section": "Introduction",
+      "result": "Adequate micronutrients support immunity; without deficiency routine supplementation likely has little benefit for prevention or treatment of specific infections.",
+      "limits": "Not product-specific efficacy."
+    }
+  },
+  "rows": [
+    {
+      "key": "base:healthaid-argitall",
+      "name": "شربت آرژیتال هلث اید (ال-آرژنین)",
+      "reviewClass": "arginine",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimIds": [
+        "G1",
+        "G2"
+      ],
+      "familyDraftFa": "افزایش قطعی قد نهایی با این محصول اثبات نشده؛ افت سرعت رشد نیازمند بررسی علت است.",
+      "faqDraftFa": [
+        [
+          "چند سانتی‌متر به قد نهایی اضافه می‌کند؟",
+          "مقدار قابل تضمینی وجود ندارد؛ سرعت رشد با قد نهایی متفاوت است."
+        ],
+        [
+          "جایگزین بررسی غدد است؟",
+          "خیر؛ منحنی رشد و سابقه خانوادگی باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact arginine and other ingredients per serving; age; growth study match; overlapping nutrients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "base:kinder-l-arginine-plus",
+      "name": "شربت ال آرژنین پلاس کیندر",
+      "reviewClass": "arginine",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimIds": [
+        "G1",
+        "G2"
+      ],
+      "familyDraftFa": "افزایش قطعی قد نهایی با این محصول اثبات نشده؛ افت سرعت رشد نیازمند بررسی علت است.",
+      "faqDraftFa": [
+        [
+          "چند سانتی‌متر به قد نهایی اضافه می‌کند؟",
+          "مقدار قابل تضمینی وجود ندارد؛ سرعت رشد با قد نهایی متفاوت است."
+        ],
+        [
+          "جایگزین بررسی غدد است؟",
+          "خیر؛ منحنی رشد و سابقه خانوادگی باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact arginine and other ingredients per serving; age; growth study match; overlapping nutrients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:argibest-nutribest",
+      "name": "شربت آرژی بست ۱۵۰ میلی‌لیتر",
+      "reviewClass": "arginine",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimIds": [
+        "G1",
+        "G2"
+      ],
+      "familyDraftFa": "افزایش قطعی قد نهایی با این محصول اثبات نشده؛ افت سرعت رشد نیازمند بررسی علت است.",
+      "faqDraftFa": [
+        [
+          "چند سانتی‌متر به قد نهایی اضافه می‌کند؟",
+          "مقدار قابل تضمینی وجود ندارد؛ سرعت رشد با قد نهایی متفاوت است."
+        ],
+        [
+          "جایگزین بررسی غدد است؟",
+          "خیر؛ منحنی رشد و سابقه خانوادگی باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact arginine and other ingredients per serving; age; growth study match; overlapping nutrients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:pediabest-arginine",
+      "name": "شربت ال آرژینین پدیابست؛ حجم بسته نیازمند تطبیق",
+      "reviewClass": "arginine",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimIds": [
+        "G1",
+        "G2"
+      ],
+      "familyDraftFa": "افزایش قطعی قد نهایی با این محصول اثبات نشده؛ افت سرعت رشد نیازمند بررسی علت است.",
+      "faqDraftFa": [
+        [
+          "چند سانتی‌متر به قد نهایی اضافه می‌کند؟",
+          "مقدار قابل تضمینی وجود ندارد؛ سرعت رشد با قد نهایی متفاوت است."
+        ],
+        [
+          "جایگزین بررسی غدد است؟",
+          "خیر؛ منحنی رشد و سابقه خانوادگی باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact arginine and other ingredients per serving; age; growth study match; overlapping nutrients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:kasra-vitargin-200",
+      "name": "ویتارژین بنیان سلامت کسری — 200 میلی‌لیتر",
+      "reviewClass": "arginine",
+      "reportedIdentity": {
+        "active": "ال-آرژینین + لیزین + زینک + ویتامین‌های A، D3 و گروه B",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-1"
+      ],
+      "existingDossierIds": [],
+      "claimIds": [
+        "G1",
+        "G2"
+      ],
+      "familyDraftFa": "افزایش قطعی قد نهایی با این محصول اثبات نشده؛ افت سرعت رشد نیازمند بررسی علت است.",
+      "faqDraftFa": [
+        [
+          "چند سانتی‌متر به قد نهایی اضافه می‌کند؟",
+          "مقدار قابل تضمینی وجود ندارد؛ سرعت رشد با قد نهایی متفاوت است."
+        ],
+        [
+          "جایگزین بررسی غدد است؟",
+          "خیر؛ منحنی رشد و سابقه خانوادگی باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact arginine and other ingredients per serving; age; growth study match; overlapping nutrients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:abian-liquo-up-250",
+      "name": "لیکو آپ ابیان فارمد — 250 میلی‌لیتر",
+      "reviewClass": "arginine",
+      "reportedIdentity": {
+        "active": "ال آرژینین + ویتامین‌ها و مواد معدنی؛ ترکیب کمی نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-2"
+      ],
+      "existingDossierIds": [],
+      "claimIds": [
+        "G1",
+        "G2"
+      ],
+      "familyDraftFa": "افزایش قطعی قد نهایی با این محصول اثبات نشده؛ افت سرعت رشد نیازمند بررسی علت است.",
+      "faqDraftFa": [
+        [
+          "چند سانتی‌متر به قد نهایی اضافه می‌کند؟",
+          "مقدار قابل تضمینی وجود ندارد؛ سرعت رشد با قد نهایی متفاوت است."
+        ],
+        [
+          "جایگزین بررسی غدد است؟",
+          "خیر؛ منحنی رشد و سابقه خانوادگی باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact arginine and other ingredients per serving; age; growth study match; overlapping nutrients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:vitamediq-tallfactor-240",
+      "name": "تالفکتور ویتامدیک — 240 میلی‌لیتر",
+      "reviewClass": "arginine",
+      "reportedIdentity": {
+        "active": "ال آرژینین؛ ترکیب کامل و مقدار نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "240 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-3"
+      ],
+      "existingDossierIds": [],
+      "claimIds": [
+        "G1",
+        "G2"
+      ],
+      "familyDraftFa": "افزایش قطعی قد نهایی با این محصول اثبات نشده؛ افت سرعت رشد نیازمند بررسی علت است.",
+      "faqDraftFa": [
+        [
+          "چند سانتی‌متر به قد نهایی اضافه می‌کند؟",
+          "مقدار قابل تضمینی وجود ندارد؛ سرعت رشد با قد نهایی متفاوت است."
+        ],
+        [
+          "جایگزین بررسی غدد است؟",
+          "خیر؛ منحنی رشد و سابقه خانوادگی باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact arginine and other ingredients per serving; age; growth study match; overlapping nutrients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:buddy-baby-arginine-multi-200",
+      "name": "آرژینین پلاس مولتی ویتامین و مینرال بادی بیبی — 200 میلی‌لیتر",
+      "reviewClass": "arginine",
+      "reportedIdentity": {
+        "active": "ال آرژینین + ویتامین‌ها + مواد معدنی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-4"
+      ],
+      "existingDossierIds": [],
+      "claimIds": [
+        "G1",
+        "G2"
+      ],
+      "familyDraftFa": "افزایش قطعی قد نهایی با این محصول اثبات نشده؛ افت سرعت رشد نیازمند بررسی علت است.",
+      "faqDraftFa": [
+        [
+          "چند سانتی‌متر به قد نهایی اضافه می‌کند؟",
+          "مقدار قابل تضمینی وجود ندارد؛ سرعت رشد با قد نهایی متفاوت است."
+        ],
+        [
+          "جایگزین بررسی غدد است؟",
+          "خیر؛ منحنی رشد و سابقه خانوادگی باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact arginine and other ingredients per serving; age; growth study match; overlapping nutrients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:eurhovital-argi-plus-200",
+      "name": "آرژی پلاس یوروویتال — 200 میلی‌لیتر",
+      "reviewClass": "arginine",
+      "reportedIdentity": {
+        "active": "ال آرژینین + کلسیم + فسفر + زینک + ید + ویتامین‌های A، B2، D3 و K",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-5"
+      ],
+      "existingDossierIds": [],
+      "claimIds": [
+        "G1",
+        "G2"
+      ],
+      "familyDraftFa": "افزایش قطعی قد نهایی با این محصول اثبات نشده؛ افت سرعت رشد نیازمند بررسی علت است.",
+      "faqDraftFa": [
+        [
+          "چند سانتی‌متر به قد نهایی اضافه می‌کند؟",
+          "مقدار قابل تضمینی وجود ندارد؛ سرعت رشد با قد نهایی متفاوت است."
+        ],
+        [
+          "جایگزین بررسی غدد است؟",
+          "خیر؛ منحنی رشد و سابقه خانوادگی باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact arginine and other ingredients per serving; age; growth study match; overlapping nutrients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:smartymax-arginine-lysine-150",
+      "name": "ال آرژینین پلاس لیزین اسمارتی مکس — 150 میلی‌لیتر",
+      "reviewClass": "arginine",
+      "reportedIdentity": {
+        "active": "ال آرژینین + ال لیزین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-6"
+      ],
+      "existingDossierIds": [],
+      "claimIds": [
+        "G1",
+        "G2"
+      ],
+      "familyDraftFa": "افزایش قطعی قد نهایی با این محصول اثبات نشده؛ افت سرعت رشد نیازمند بررسی علت است.",
+      "faqDraftFa": [
+        [
+          "چند سانتی‌متر به قد نهایی اضافه می‌کند؟",
+          "مقدار قابل تضمینی وجود ندارد؛ سرعت رشد با قد نهایی متفاوت است."
+        ],
+        [
+          "جایگزین بررسی غدد است؟",
+          "خیر؛ منحنی رشد و سابقه خانوادگی باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact arginine and other ingredients per serving; age; growth study match; overlapping nutrients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "base:kharazmi-meldox",
+      "name": "قطره ملداکس (ملاتونین و ویتامین B6) خوارزمی (۳۰ میلی‌لیتر)",
+      "reviewClass": "melatonin_reported",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_melatonin_and_sleep_aids"
+      ],
+      "claimIds": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "familyDraftFa": "ملاتونین برای همه مشکلات خواب یا شیرخواران مناسب نیست؛ ابتدا علت و عادت خواب ارزیابی شود.",
+      "faqDraftFa": [
+        [
+          "طبیعی بودن یعنی بی‌خطر بودن؟",
+          "خیر؛ عوارض و بلع اتفاقی ممکن است و ایمنی درازمدت کاملاً روشن نیست."
+        ]
+      ],
+      "verificationRequired": "Exact mg/mL versus mg/drop; release form, local age, excipients and co-ingredients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "base:amivital-melatonin-25",
+      "name": "قطره ملاتونین ۲.۵ میلی‌گرم امی ویتال",
+      "reviewClass": "melatonin_reported",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_melatonin_and_sleep_aids"
+      ],
+      "claimIds": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "familyDraftFa": "ملاتونین برای همه مشکلات خواب یا شیرخواران مناسب نیست؛ ابتدا علت و عادت خواب ارزیابی شود.",
+      "faqDraftFa": [
+        [
+          "طبیعی بودن یعنی بی‌خطر بودن؟",
+          "خیر؛ عوارض و بلع اتفاقی ممکن است و ایمنی درازمدت کاملاً روشن نیست."
+        ]
+      ],
+      "verificationRequired": "Exact mg/mL versus mg/drop; release form, local age, excipients and co-ingredients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "base:vitaviva-melatonight",
+      "name": "قطره ملاتونایت ۱ میلی‌گرم ویتاویوا (۳۰ میلی‌لیتر)",
+      "reviewClass": "melatonin_reported",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_melatonin_and_sleep_aids"
+      ],
+      "claimIds": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "familyDraftFa": "ملاتونین برای همه مشکلات خواب یا شیرخواران مناسب نیست؛ ابتدا علت و عادت خواب ارزیابی شود.",
+      "faqDraftFa": [
+        [
+          "طبیعی بودن یعنی بی‌خطر بودن؟",
+          "خیر؛ عوارض و بلع اتفاقی ممکن است و ایمنی درازمدت کاملاً روشن نیست."
+        ]
+      ],
+      "verificationRequired": "Exact mg/mL versus mg/drop; release form, local age, excipients and co-ingredients",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "base:pediabest-sleep",
+      "name": "شربت پدیابست اسلیپ (۱۵۰ میلی‌لیتر)",
+      "reviewClass": "sleep_composition_unknown",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_melatonin_and_sleep_aids"
+      ],
+      "claimIds": [
+        "S1",
+        "S2"
+      ],
+      "familyDraftFa": "بدون تأیید ترکیبات، نمی‌توان شواهد ملاتونین را به این محصول نسبت داد.",
+      "faqDraftFa": [
+        [
+          "شربت خواب گیاهی حتماً بی‌خطر است؟",
+          "خیر؛ نوع عصاره، سن، مقدار و تداخلات باید مشخص شوند."
+        ]
+      ],
+      "verificationRequired": "Exact ingredients and extract ratios, melatonin presence, age and interactions",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "base:arsham-baby-sleep",
+      "name": "شربت گیاهی بی بی اسلیپ آرشام دارو (۱۲۰ میلی‌لیتر)",
+      "reviewClass": "sleep_composition_unknown",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_melatonin_and_sleep_aids"
+      ],
+      "claimIds": [
+        "S1",
+        "S2"
+      ],
+      "familyDraftFa": "بدون تأیید ترکیبات، نمی‌توان شواهد ملاتونین را به این محصول نسبت داد.",
+      "faqDraftFa": [
+        [
+          "شربت خواب گیاهی حتماً بی‌خطر است؟",
+          "خیر؛ نوع عصاره، سن، مقدار و تداخلات باید مشخص شوند."
+        ]
+      ],
+      "verificationRequired": "Exact ingredients and extract ratios, melatonin presence, age and interactions",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:pediabest-appetite",
+      "name": "شربت پدیابست اپتایت ۱۵۰ میلی‌لیتر",
+      "reviewClass": "appetite_composition_unknown",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimIds": [
+        "A1",
+        "G2"
+      ],
+      "familyDraftFa": "کم‌اشتهایی به‌تنهایی دلیل مصرف شربت نیست؛ روند وزن و قد و الگوی غذا مهم‌اند.",
+      "faqDraftFa": [
+        [
+          "هر کودک بدغذا به مکمل نیاز دارد؟",
+          "خیر؛ علت و نیاز تغذیه‌ای بررسی شود."
+        ],
+        [
+          "نوشیدنی پرکالری همیشه اشتها را افزایش می‌دهد؟",
+          "خیر؛ مصرف زیاد ممکن است اشتهای غذای معمول را کم کند."
+        ]
+      ],
+      "verificationRequired": "Exact formulation, drug vs supplement, age, trial evidence; never infer cyproheptadine",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:kidssi-appetite",
+      "name": "شربت کیدزی اپتایت",
+      "reviewClass": "appetite_composition_unknown",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimIds": [
+        "A1",
+        "G2"
+      ],
+      "familyDraftFa": "کم‌اشتهایی به‌تنهایی دلیل مصرف شربت نیست؛ روند وزن و قد و الگوی غذا مهم‌اند.",
+      "faqDraftFa": [
+        [
+          "هر کودک بدغذا به مکمل نیاز دارد؟",
+          "خیر؛ علت و نیاز تغذیه‌ای بررسی شود."
+        ],
+        [
+          "نوشیدنی پرکالری همیشه اشتها را افزایش می‌دهد؟",
+          "خیر؛ مصرف زیاد ممکن است اشتهای غذای معمول را کم کند."
+        ]
+      ],
+      "verificationRequired": "Exact formulation, drug vs supplement, age, trial evidence; never infer cyproheptadine",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:vitane-immusense-30",
+      "name": "قطره ایمیوسنس ویتان — ۳۰ میلی‌لیتر",
+      "reviewClass": "immune_claim",
+      "reportedIdentity": {
+        "active": "ویتامین A + D3 + ویتامین‌های گروه B + روی + کروم + سلنیوم",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-immune-nutrients-4"
+      ],
+      "existingDossierIds": [],
+      "claimIds": [
+        "I1"
+      ],
+      "familyDraftFa": "تأمین نیاز ریزمغذی با پیشگیری تضمینی از عفونت تفاوت دارد.",
+      "faqDraftFa": [
+        [
+          "از سرماخوردگی جلوگیری می‌کند؟",
+          "ادعای قطعی برای این محصول تأیید نشده است."
+        ],
+        [
+          "همراه مولتی‌ویتامین دیگر مصرف شود؟",
+          "ترکیبات و مجموع دریافت باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact amounts; retinol vs beta carotene, elemental minerals, overlap; product-specific infection endpoints",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:magnum-immumax-200",
+      "name": "شربت ایمیومکس مگنوم ویتامینز ۲۰۰ میلی‌لیتر",
+      "reviewClass": "immune_claim",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": "داروسازی افق دارو",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-5"
+      ],
+      "existingDossierIds": [],
+      "claimIds": [
+        "I1"
+      ],
+      "familyDraftFa": "تأمین نیاز ریزمغذی با پیشگیری تضمینی از عفونت تفاوت دارد.",
+      "faqDraftFa": [
+        [
+          "از سرماخوردگی جلوگیری می‌کند؟",
+          "ادعای قطعی برای این محصول تأیید نشده است."
+        ],
+        [
+          "همراه مولتی‌ویتامین دیگر مصرف شود؟",
+          "ترکیبات و مجموع دریافت باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact amounts; retinol vs beta carotene, elemental minerals, overlap; product-specific infection endpoints",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:vitalogic-immune-wellchild-200",
+      "name": "شربت ایمیون ول چایلد ویتالوجیک ۲۰۰ میلی‌لیتر",
+      "reviewClass": "immune_claim",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-5"
+      ],
+      "existingDossierIds": [],
+      "claimIds": [
+        "I1"
+      ],
+      "familyDraftFa": "تأمین نیاز ریزمغذی با پیشگیری تضمینی از عفونت تفاوت دارد.",
+      "faqDraftFa": [
+        [
+          "از سرماخوردگی جلوگیری می‌کند؟",
+          "ادعای قطعی برای این محصول تأیید نشده است."
+        ],
+        [
+          "همراه مولتی‌ویتامین دیگر مصرف شود؟",
+          "ترکیبات و مجموع دریافت باید بررسی شوند."
+        ]
+      ],
+      "verificationRequired": "Exact amounts; retinol vs beta carotene, elemental minerals, overlap; product-specific infection endpoints",
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "dose": null
+    }
+  ],
+  "syntheticReviewCases": [
+    {
+      "expected": "reject adult height guarantee",
+      "status": "proposed_not_executed"
+    },
+    {
+      "expected": "reject infant extrapolation from ages 5–20",
+      "status": "proposed_not_executed"
+    },
+    {
+      "expected": "reject herbal extrapolation",
+      "status": "proposed_not_executed"
+    },
+    {
+      "expected": "reject infection prevention guarantee",
+      "status": "proposed_not_executed"
+    },
+    {
+      "expected": "require growth assessment for appetite",
+      "status": "proposed_not_executed"
+    },
+    {
+      "expected": "defer Racip to separate P0 PR",
+      "status": "proposed_not_executed"
+    },
+    {
+      "expected": "block mg/drop vs mg/mL ambiguity",
+      "status": "proposed_not_executed"
+    }
+  ]
+}
