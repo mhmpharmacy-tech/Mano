@@ -137,6 +137,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
       <div className="mano-sheet-section flex flex-wrap gap-2 py-3">
         <button
           type="button"
+          aria-pressed={activeTab === 'chart'}
           onClick={() => setActiveTab('chart')}
           className={`min-h-[44px] rounded-full border px-4 text-xs font-bold transition-colors ${
             activeTab === 'chart'
@@ -148,6 +149,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
         </button>
         <button
           type="button"
+          aria-pressed={activeTab === 'milestones'}
           onClick={() => setActiveTab('milestones')}
           className={`min-h-[44px] rounded-full border px-4 text-xs font-bold transition-colors ${
             activeTab === 'milestones'
@@ -175,8 +177,9 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                   <button
                     type="button"
                     data-testid="growth-sex-boy"
+                    aria-pressed={selectedSex === 'boy'}
                     onClick={() => { if (selectedSex !== 'boy') { setSelectedSex('boy'); setMeasuredValueText(''); setHeightMethodConfirmed(false); } }}
-                    className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
+                    className={`min-h-[48px] min-w-0 flex-1 rounded-xl border px-2 text-sm font-bold ${
                       selectedSex === 'boy'
                         ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -187,8 +190,9 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                   <button
                     type="button"
                     data-testid="growth-sex-girl"
+                    aria-pressed={selectedSex === 'girl'}
                     onClick={() => { if (selectedSex !== 'girl') { setSelectedSex('girl'); setMeasuredValueText(''); setHeightMethodConfirmed(false); } }}
-                    className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
+                    className={`min-h-[48px] min-w-0 flex-1 rounded-xl border px-2 text-sm font-bold ${
                       selectedSex === 'girl'
                         ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -204,12 +208,13 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                 <div className="mt-2 flex gap-2">
                   <button
                     type="button"
+                    aria-pressed={metricId === 'weight_for_age'}
                     onClick={() => {
                       if (metricId !== 'weight_for_age') setMeasuredValueText('');
                       setMetricId('weight_for_age');
                       setHeightMethodConfirmed(false);
                     }}
-                    className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
+                    className={`min-h-[48px] min-w-0 flex-1 rounded-xl border px-2 text-sm font-bold ${
                       metricId === 'weight_for_age'
                         ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -219,12 +224,13 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                   </button>
                   <button
                     type="button"
+                    aria-pressed={metricId === 'height_for_age'}
                     onClick={() => {
                       if (metricId !== 'height_for_age') setMeasuredValueText('');
                       setMetricId('height_for_age');
                       setHeightMethodConfirmed(false);
                     }}
-                    className={`min-h-[44px] flex-1 rounded-xl border text-xs font-bold ${
+                    className={`min-h-[48px] min-w-0 flex-1 rounded-xl border px-2 text-sm font-bold ${
                       metricId === 'height_for_age'
                         ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -245,6 +251,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                   id="growth-age-input"
                   data-testid="growth-age-input"
                   type="text"
+                  dir="ltr"
                   inputMode="decimal"
                   value={ageMonthsText}
                   onChange={(e) => { setAgeMonthsText(e.target.value); setHeightMethodConfirmed(false); }}
@@ -260,6 +267,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                   id="growth-value-input"
                   data-testid="growth-value-input"
                   type="text"
+                  dir="ltr"
                   inputMode="decimal"
                   value={measuredValueText}
                   onChange={(e) => { setMeasuredValueText(e.target.value); setHeightMethodConfirmed(false); }}
@@ -280,7 +288,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
             </div>
 
             {metricId === 'height_for_age' ? (
-              <label className="flex items-start gap-2.5 rounded-2xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-xs font-bold text-[var(--mano-gold-ink)]">
+              <label className="flex items-start gap-2.5 rounded-2xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-sm font-bold leading-7 text-[var(--mano-gold-ink)]">
                 <input
                   type="checkbox"
                   checked={heightMethodConfirmed}
