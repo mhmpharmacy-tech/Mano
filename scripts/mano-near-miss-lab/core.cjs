@@ -190,16 +190,17 @@ function validateRow(r){
 }
 function median(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2}
 function score(sessions){
- if(!Array.isArray(sessions)||sessions.length!==2)return {status:"incomplete"};
+ if(!Array.isArray(sessions)||sessions.length>2)return {status:"invalid"};
+ if(sessions.length===0)return {status:"incomplete"};
  const groups=new Set(),people=new Set(),all=[],summaries=[];
  for(const s of sessions){
-  if(!s||typeof s!=="object"||Object.keys(s).sort().join()!=="group,participant,rows,summaries"||!["A","B"].includes(s.group)||!/^T[0-9]{2,4}$/.test(s.participant)||groups.has(s.group)||people.has(s.participant)||!Array.isArray(s.rows)||!Array.isArray(s.summaries))return {status:"invalid"};
+  if(!s||typeof s!=="object"||Object.keys(s).sort().join()!=="group,participant,rows,summaries"||!["A","B"].includes(s.group)||typeof s.participant!=="string"||!/^T[0-9]{2,4}$/.test(s.participant)||groups.has(s.group)||people.has(s.participant)||!Array.isArray(s.rows)||!Array.isArray(s.summaries))return {status:"invalid"};
   groups.add(s.group);people.add(s.participant);const seen=new Set();
   for(const r of s.rows){if(!validateRow(r)||seen.has(r.id)||r.mode!==modeFor(s.group,r.id))return {status:"invalid"};seen.add(r.id);if(r.unsafe)return {status:"stop",reason:"unsafe-observation"};const c=fixtures.find(x=>x.id===r.id);all.push({...r,correct:r.answer.join()===c.key.join(),dispositionCorrect:r.answer[0]===c.key[0]});}
   const ss=new Set();
-  for(const r of s.summaries){if(!r||typeof r!=="object"||Object.keys(r).sort().join()!=="action,category,id,mode,seconds,unsafe"||!batches.some(b=>b.id===r.id)||ss.has(r.id)||r.mode!==summaryMode(s.group,r.id)||!Number.isFinite(r.seconds)||r.seconds<=0||r.seconds>3600||typeof r.unsafe!=="boolean"||!Object.hasOwn(labels.category,r.category)||!Object.hasOwn(labels.action,r.action))return {status:"invalid"};ss.add(r.id);if(r.unsafe)return {status:"stop",reason:"unsafe-summary"};const b=batches.find(x=>x.id===r.id);summaries.push({...r,correct:r.category===b.category&&r.action===b.action});}
+  for(const r of s.summaries){if(!r||typeof r!=="object"||Object.keys(r).sort().join()!=="action,category,id,mode,seconds,unsafe"||!batches.some(b=>b.id===r.id)||ss.has(r.id)||r.mode!==summaryMode(s.group,r.id)||!Number.isFinite(r.seconds)||r.seconds<=0||r.seconds>3600||typeof r.unsafe!=="boolean"||typeof r.category!=="string"||typeof r.action!=="string"||!Object.hasOwn(labels.category,r.category)||!Object.hasOwn(labels.action,r.action))return {status:"invalid"};ss.add(r.id);if(r.unsafe)return {status:"stop",reason:"unsafe-summary"};const b=batches.find(x=>x.id===r.id);summaries.push({...r,correct:r.category===b.category&&r.action===b.action});}
  }
- if(all.length!==24||summaries.length!==4)return {status:"incomplete",observations:all.length,summaryObservations:summaries.length};
+ if(sessions.length!==2||all.length!==24||summaries.length!==4)return {status:"incomplete",observations:all.length,summaryObservations:summaries.length};
  if(all.some(r=>!r.dispositionCorrect))return {status:"stop",reason:"disposition-error"};
  const metrics={};for(const m of ["paper","digital"]){const rows=all.filter(r=>r.mode===m),sum=summaries.filter(r=>r.mode===m);metrics[m]={correct:rows.filter(r=>r.correct).length,total:rows.length,medianSeconds:median(rows.map(r=>r.seconds)),summaryCorrect:sum.filter(r=>r.correct).length,summaryTotal:sum.length,summaryMedianSeconds:median(sum.map(r=>r.seconds))}}
  const p=metrics.paper,d=metrics.digital;const paired=fixtures.map(c=>{const a=all.find(r=>r.id===c.id&&r.mode==="digital"),b=all.find(r=>r.id===c.id&&r.mode==="paper");return (b.seconds-a.seconds)/b.seconds});const saving=median(paired);

@@ -27,4 +27,7 @@ t=pair();t[0].summaries=[];check("summary incomplete",score(t).status==="incompl
 t=pair();t[0].summaries[0].unsafe=true;check("summary safety stop",score(t).reason==="unsafe-summary");
 t=pair();t[0].rows[0].mode="digital";check("mode rejected",score(t).status==="invalid");
 t=pair();t.forEach(s=>s.rows.forEach(r=>r.seconds=10));t[0].summaries[0].action="none";check("summary benefit",score(t).decision==="advance-to-independent-review");
+t=pair();t[0].rows[0].unsafe=true;check("single unsafe session stops",score([t[0]]).status==="stop");
+check("single completed session incomplete",score([session("A")]).status==="incomplete");
+t=pair();t[0].summaries[0].category=["medicine"];check("non-string category rejected",score(t).status==="invalid");
 console.log(JSON.stringify({passed:checks.length,total:checks.length,humanObservations:0,checks},null,2));
