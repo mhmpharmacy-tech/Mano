@@ -27,7 +27,8 @@ const mascot = await readFile(path.join(dist, 'assets/images/mano-orbit-transpar
 if (mascot.length < 32 || mascot[25] !== 6) throw new Error('Mascot must be a true RGBA PNG');
 
 // Verify the actual deployable bytes, not just the source tree or manifest.
-const manifest = JSON.parse(await readFile(new URL('../src/data/catalog-review/normalized-display-photos.json', import.meta.url), 'utf8')) as {
+const registryBytes = await readFile(new URL('../src/data/catalog-review/normalized-display-photos.json', import.meta.url));
+const manifest = JSON.parse(registryBytes.toString('utf8')) as {
   entries: { displayAllowed: boolean; displayPath: string; displaySha256: string }[];
 };
 if (!Array.isArray(manifest.entries) || !manifest.entries.length) throw new Error('Missing normalized display registry');
@@ -46,6 +47,15 @@ for (const row of manifest.entries) {
   verifiedPaths.add(row.displayPath);
 }
 if (!verifiedPaths.size) throw new Error('No normalized display assets verified');
+const release = JSON.parse(await readFile(path.join(dist,'mano-release.json'),'utf8'));
+if (release.schemaVersion !== 1 || release.buildKind !== (outputDirectory==='dist'?'public':'care-review') ||
+    !(release.checkoutCommit === null || (typeof release.checkoutCommit==='string' && /^[0-9a-f]{40}$/.test(release.checkoutCommit))) ||
+    release.indexSha256 !== createHash('sha256').update(await readFile(path.join(dist,'index.html'))).digest('hex') ||
+    release.displayRegistrySha256 !== createHash('sha256').update(registryBytes).digest('hex') ||
+    release.displayAssetCount !== verifiedPaths.size ||
+    Object.keys(release).sort().join(',') !== ['buildKind','checkoutCommit','displayAssetCount','displayRegistrySha256','indexSha256','schemaVersion'].sort().join(',')) {
+  throw new Error('Built release marker does not match verified build inputs');
+}
 console.log('Verified ' + verifiedPaths.size + ' normalized display assets in ' + outputDirectory);
 
 const secretValues = ['GEMINI_API_KEY', 'MANO_GATEWAY_ACCESS_TOKEN']

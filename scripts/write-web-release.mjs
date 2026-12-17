@@ -1,0 +1,28 @@
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+export function createReleaseMarker({indexBytes,registryBytes,checkoutCommit,buildDirectory}) {
+  if (!['dist','dist-care-review'].includes(buildDirectory)) throw Error('Unknown build directory');
+  const registry=JSON.parse(registryBytes.toString('utf8'));
+  if (!Array.isArray(registry.entries)) throw Error('Missing normalized display registry');
+  const rows=registry.entries.filter(row=>row.displayAllowed===true);
+  if (!rows.length) throw Error('No normalized display entries');
+  return {schemaVersion:1,buildKind:buildDirectory==='dist'?'public':'care-review',
+    checkoutCommit:typeof checkoutCommit==='string'&&/^[0-9a-f]{40}$/.test(checkoutCommit)?checkoutCommit:null,
+    indexSha256:digest(indexBytes),displayRegistrySha256:digest(registryBytes),displayAssetCount:rows.length};
+}
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const buildDirectory=process.env.MANO_CARE_BUILD_OUT_DIR??'dist';
+  if (!['dist','dist-care-review'].includes(buildDirectory)) throw Error('Unknown build directory');
+  const root=new URL('../',import.meta.url);
+  const output=new URL(buildDirectory+'/',root);
+  let checkoutCommit=null;
+  try { checkoutCommit=execFileSync('git',['rev-parse','--verify','HEAD'],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore'],timeout:3000}).trim(); } catch { /* A filtered source archive may not contain Git metadata. */ }
+  const marker=createReleaseMarker({indexBytes:await readFile(new URL('index.html',output)),
+    registryBytes:await readFile(new URL('src/data/catalog-review/normalized-display-photos.json',root)),checkoutCommit,buildDirectory});
+  await writeFile(new URL('mano-release.json',output),JSON.stringify(marker)+'\n');
+  console.log('Wrote '+buildDirectory+'/mano-release.json; checkout commit is informational, not deployment authorization.');
+}
