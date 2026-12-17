@@ -67,7 +67,8 @@ const nutritionProfiles: Record<string,Profile> = {
 export function buildSupplementProductCounseling(variant: IranianPharmacyProductVariant) {
   const topic = (Object.keys(idsByTopic) as Topic[]).find(key=>idsByTopic[key].includes(variant.id));
   const profile = topic ? profiles[topic] : nutritionProfiles[variant.id];
-  if (!profile || !Object.hasOwn(nutritionProfiles,variant.id) && !topic) return null;
+  if (!topic && !Object.hasOwn(nutritionProfiles, variant.id)) return null;
+  if (!profile) return null;
   const specific: FAQ[] = [];
   if (variant.id === 'var_vit_ad_eurhovital') specific.push(faq('با سایر قطره‌های A+D حجم یکسان دارد؟','در رجیستری مانو مقدار D3 این محصول با بعضی قطره‌های A+D متفاوت ثبت شده است. برچسب همین بسته را بررسی کنید؛ حجم محصول دیگر را تکرار نکنید.'));
   if (variant.id === 'var_zinc_razak_10mg_syrup') specific.push(faq('با شربت ۵ میلی‌گرم در ۵ میلی‌لیتر رازک یکسان است؟','خیر؛ نسخه ۱۰ میلی‌گرمی در حجم یکسان دو برابر ماده مؤثره دارد. حجم را فقط پس از تأیید داروساز تغییر دهید.'));

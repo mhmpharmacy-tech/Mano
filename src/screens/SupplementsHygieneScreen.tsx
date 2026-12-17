@@ -243,7 +243,14 @@ export const SupplementsHygieneScreen: React.FC<{
   const completedCount = DAILY_HYGIENE_CHECKLIST.filter((c) => checkedHygieneIds.includes(c.id)).length;
 
   if (initialGuideId === 'supp_formula' && initialVariantId) {
-    const formulaGuide: SupplementOrHygieneGuide = { ...SUPPLEMENTS_AND_HYGIENE_GUIDES.find(g=>g.id === 'supp_food_cereal')!, id:'supp_formula', titleFa:'شیرخشک', maxDoseFa:undefined, commonInteractionsFa:undefined, safetyChecksFa:[], avoidOrCautionFa:[], recommendedDosageFa:undefined };
+    const formulaGuide: SupplementOrHygieneGuide = {
+      id:'supp_formula', tab:'supplements', shortTitleFa:'شیرخشک', titleFa:'شیرخشک کودک', categoryFa:'شناسایی فرآورده تغذیه شیرخوار',
+      ageGroupFa:'طبق مرحله و برچسب', ageFilters:['0_6m','6_24m','2_6y'], accentRole:'sky',
+      summaryFa:'شناخت فرآورده؛ نه انتخاب یا تغییر شیرخشک.', howToUseTitleFa:'آماده‌سازی ایمن',
+      howToUseFa:['نسبت آب و پودر و پیمانه فقط از برچسب همان بسته تعیین شود.'],
+      safetyChecksFa:['فرآورده تخصصی تنها با نظر پزشک.'], avoidOrCautionFa:['نسبت آب و پودر را خودسرانه تغییر ندهید.'],
+      pharmacistNoteFa:'مرحله و ترکیب برچسب واقعی را تطبیق دهید.', sourceIds:[], sourceLabelFa:'WHO • ESPGHAN',
+    };
     return <div className="mano-flow-page space-y-6" data-testid="supplements-hygiene-screen"><DedicatedSupplementCategoryHub guide={formulaGuide} childAgeMonths={effectiveChildAgeMonths} initialVariantId={initialVariantId} onBack={()=>navigate({name:'supplements-hygiene',initialTab:'formula'})} onBackToProducts={()=>navigate({name:'supplements-hygiene',initialTab:'formula'})} onAskPharmacist={()=>navigate({name:'ask-pharmacist',initialTopic:'supplement'})} /></div>;
   }
   if (selectedGuide && selectedGuide.tab === 'supplements') {

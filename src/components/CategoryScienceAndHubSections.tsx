@@ -231,6 +231,8 @@ export const DedicatedSupplementCategoryHub: React.FC<{
 
   const counseling = selectedVariant ? buildSupplementProductCounseling(selectedVariant) : null;
 
+  if (initialVariantId && !selectedVariant) return <section role="status" className="mano-sheet space-y-3 p-4"><h1 className="font-display-fa font-extrabold">محصول پیدا نشد</h1><p className="text-sm">شناسه محصول با این دسته تطابق ندارد.</p><button type="button" className="mano-btn-secondary min-h-[44px]" onClick={onBackToProducts ?? onBack}>بازگشت به محصولات</button></section>;
+
   if (selectedVariant && catalog) return (
     <section data-testid={`supplement-variant-page-${selectedVariant.id}`} className="mano-sheet space-y-4 p-3 sm:p-5">
       <button ref={backRef} type="button" data-testid="supplement-variant-back" onClick={onBackToProducts ?? onBack} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-bold text-[var(--mano-primary)] focus-visible:outline-2"><ArrowRight aria-hidden="true" className="h-4 w-4" />بازگشت به محصولات</button>
