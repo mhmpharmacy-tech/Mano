@@ -136,7 +136,7 @@ try{
     assert.equal(opts.body.get('token'),family.invitation);return Response.json({return:{status:200},entries:[{messageid:1}]});});
   const site=new URL('https://localhost:18348');
   const cert=readFileSync(env.MANO_CARE_TLS_CERT_FILE);
-  server=https.createServer({cert,key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)},careApp(pool,site,new URL('../../dist',import.meta.url).pathname));
+  server=https.createServer({cert,key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)},careApp(pool,site,new URL('../../dist',import.meta.url).pathname,null,null,null,{followupReceiptsEnabled:true}));
   server.listen(18348,'127.0.0.1');await once(server,'listening');
   const preflightEnv={...env,MANO_CARE_ORIGIN:site.origin,MANO_CARE_PREFLIGHT_READONLY:'true',MANO_CARE_WEB_CA_FILE:env.MANO_CARE_DB_CA_FILE};
   const readiness=await connectionPreflight(preflightEnv);
@@ -692,6 +692,20 @@ try{
   }
   assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-open-case').count(),0);
   assert.equal(await desk.getByText('پیگیری ساختگی خصوصی',{exact:true}).count(),0);
+  const staffReport=desk.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی مشترک'});
+  const familyReport=cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی مشترک'});
+  const receiptStatus=staffReport.getByTestId('followup-receipt-status');
+  await receiptStatus.getByText('هنوز تأیید مشاهده ثبت نشده است.',{exact:true}).waitFor();
+  assert.equal(await familyReport.getByRole('button',{name:'ثبت مشاهده گزارش'}).count(),0);
+  s.once('dialog',dialog=>dialog.dismiss());
+  await receiptStatus.getByRole('button',{name:'ثبت مشاهده گزارش'}).click();
+  await receiptStatus.getByText('هنوز تأیید مشاهده ثبت نشده است.',{exact:true}).waitFor();
+  s.once('dialog',dialog=>dialog.accept());
+  await receiptStatus.getByRole('button',{name:'ثبت مشاهده گزارش'}).click();
+  await receiptStatus.getByText(/مشاهده توسط داروساز ثبت شد/).waitFor();
+  await f.reload();
+  await familyReport.getByTestId('followup-receipt-status').getByText(/مشاهده توسط داروساز ثبت شد/).waitFor();
+  assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-receipt-status').count(),0);
   await otherStaffPage.close();
   console.log('PASS: history forms persist lab and follow-up records; migration retry preserves rows, access follows the linked pharmacy case');
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();
