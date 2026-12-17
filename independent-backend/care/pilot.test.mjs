@@ -157,6 +157,11 @@ try{
   const atlasLayout=atlas.getByTestId('atlas-layout-controls');
   const results=atlas.getByTestId('atlas-public-results');
   assert.equal(await results.getAttribute('data-layout'),'compact');
+  const catalogResults=atlas.getByTestId('atlas-catalog-results');
+  assert.equal(await catalogResults.evaluate(el=>el.open),false,'Visual results are prioritized over the full textual list');
+  await catalogResults.locator('summary').click();
+  assert.equal(await catalogResults.evaluate(el=>el.open),true,'All product records remain reachable');
+  await catalogResults.locator('summary').click();
   const firstKey=await results.locator('[data-product-key]').first().getAttribute('data-product-key');
   assert.ok(firstKey);
   await atlasLayout.getByRole('button',{name:'شبکه تصویری'}).click();
@@ -165,6 +170,12 @@ try{
   await atlasLayout.getByRole('button',{name:'فهرست فشرده'}).click();
   assert.equal(await results.getAttribute('data-layout'),'compact');
   assert.equal(await atlasLayout.getByRole('button',{name:'فهرست فشرده'}).getAttribute('aria-pressed'),'true');
+  const search=atlas.getByLabel('جست‌وجوی محصول',{exact:true});
+  await search.fill('zzzz-mano-no-match-987654321');
+  await atlas.getByText('محصول فعالی با این جست‌وجو پیدا نشد.',{exact:true}).waitFor();
+  assert.equal(await catalogResults.evaluate(el=>el.open),true,'Textual results open when no package matches');
+  await search.fill('');
+  assert.equal(await catalogResults.evaluate(el=>el.open),false,'Returning to visual discovery restores compact presentation');
   await atlasPage.close();
   async function account(invitation,mobile,role=mobile?'family':'pharmacist'){
     const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});
