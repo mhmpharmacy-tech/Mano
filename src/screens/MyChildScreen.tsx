@@ -360,7 +360,7 @@ const LegacyMyChildScreen: React.FC = () => {
                 <Baby aria-hidden="true" className="h-6 w-6 shrink-0" />
               </span>
               <div className="min-w-0">
-                <h2 className="font-display-fa truncate text-lg font-extrabold text-[var(--mano-ink)]">
+                <h2 className="font-display-fa break-words text-lg font-extrabold text-[var(--mano-ink)]">
                   {childProfile.aliasFa.trim() || 'کودک من'}
                 </h2>
                 <p className="mt-0.5 text-xs font-medium text-[var(--mano-muted)]">
@@ -379,8 +379,8 @@ const LegacyMyChildScreen: React.FC = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[var(--mano-hairline)] border-t border-b border-[var(--mano-hairline)] py-3 text-center">
-            <div className="space-y-1 px-2">
+          <div className="grid grid-cols-1 gap-2 border-y border-[var(--mano-hairline)] py-3 sm:grid-cols-2">
+            <div className="min-w-0 space-y-1 rounded-xl border border-[var(--mano-border)] p-3">
               <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--mano-muted)]">
                 <Scale aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
                 <span>وزن</span>
@@ -389,7 +389,7 @@ const LegacyMyChildScreen: React.FC = () => {
                 {childProfile.weightKgText.trim() ? `${toPersianDigits(childProfile.weightKgText.trim())} کیلوگرم` : 'ثبت نشده'}
               </div>
             </div>
-            <div className="space-y-1 px-2">
+            <div className="min-w-0 space-y-1 rounded-xl border border-[var(--mano-border)] p-3">
               <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--mano-muted)]">
                 <Ruler aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-info)]" />
                 <span>قد</span>
@@ -398,12 +398,12 @@ const LegacyMyChildScreen: React.FC = () => {
                 {latestHeightCm !== null ? `${toPersianDigits(String(latestHeightCm))} سانتی‌متر` : 'ثبت نشده'}
               </div>
             </div>
-            <div className="space-y-1 px-2">
+            <div className="min-w-0 space-y-1 rounded-xl border border-[var(--mano-border)] p-3 sm:col-span-2">
               <div className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--mano-muted)]">
                 <ShieldAlert aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-danger)]" />
                 <span>حساسیت</span>
               </div>
-              <div className="truncate text-xs font-extrabold text-[var(--mano-ink)]">
+              <div className="break-words text-sm font-extrabold text-[var(--mano-ink)]">
                 {childProfile.allergiesFa.trim() || 'ثبت نشده'}
               </div>
             </div>
@@ -466,7 +466,7 @@ const LegacyMyChildScreen: React.FC = () => {
               <div className="font-display-fa text-sm font-extrabold text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
                 اطلاعات اضطراری و نکات حیاتی
               </div>
-              <div className="mt-0.5 truncate text-xs font-medium text-[var(--mano-ink)]">
+              <div className="mt-0.5 break-words text-xs leading-6 font-medium text-[var(--mano-ink)]">
                 {childProfile.allergiesFa.trim()
                   ? `حساسیت ثبت‌شده: ${childProfile.allergiesFa.trim()} · مشاهده راهنمای اورژانس ۱۱۵`
                   : 'کپی مشخصات فوری کودک و راهنمای شرایط اورژانسی ۱۱۵'}
@@ -512,7 +512,7 @@ const LegacyMyChildScreen: React.FC = () => {
               </span>
               <div className="min-w-0">
                 <div className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">آلرژی‌ها و فاویسم</div>
-                <div className="mt-0.5 truncate text-xs text-[var(--mano-muted)]">
+                <div className="mt-0.5 break-words text-xs leading-6 text-[var(--mano-muted)]">
                   {childProfile.allergiesFa.trim() || 'بررسی فوری دارو و سپر G6PD'}
                 </div>
               </div>
@@ -532,7 +532,7 @@ const LegacyMyChildScreen: React.FC = () => {
               </span>
               <div className="min-w-0">
                 <div className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">واکسن‌ها</div>
-                <div className="mt-0.5 truncate text-xs text-[var(--mano-muted)]">
+                <div className="mt-0.5 break-words text-xs leading-6 text-[var(--mano-muted)]">
                   {vaccineSummary.nextUpcoming?.definition.titleFa
                     ? `نوبت بعدی: ${vaccineSummary.nextUpcoming.definition.titleFa}`
                     : 'تقویم واکسیناسیون و دریافت‌ها'}
