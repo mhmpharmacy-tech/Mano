@@ -99,7 +99,7 @@ jobs:
               reference=root/"release-reference"
               reference.mkdir()
               subprocess.run(["git","init","-q",str(reference)],check=True)
-              files={"package.json":json.dumps({"scripts":{"prebuild":"node scripts/validate-published-product-photos.mjs"}}),
+              files={"package.json":json.dumps({"scripts":{"prebuild":"node scripts/validate-published-product-photos.mjs","postbuild":"node scripts/prepare-care-build.mjs finish && node scripts/write-web-release.mjs"}}),
                      ".liaraignore":"app/\ndocs/\npreview/\n.git/\n",
                      "package-lock.json":"{}",
                      "liara.json":json.dumps({"port":3000,"node":{"version":"24"},"build":{"location":"iran"},"disks":[]}),
@@ -113,7 +113,7 @@ jobs:
                   p=reference/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(value)
               subprocess.run(["git","-C",str(reference),"add","."],check=True)
               candidate=dict(files)
-              candidate["package.json"]=json.dumps({"scripts":{"prebuild":"node scripts/restore-pinned-display-assets.mjs && node scripts/validate-published-product-photos.mjs"}})
+              candidate["package.json"]=json.dumps({"scripts":{"prebuild":"node scripts/restore-pinned-display-assets.mjs && node scripts/validate-published-product-photos.mjs","postbuild":"node scripts/prepare-care-build.mjs finish && MANO_BUILD_SOURCE_SHA="+pin+" node scripts/write-web-release.mjs"}})
               candidate[".liaraignore"]=".git/\n\n# Staged review inputs only; retain mascot and provenance files\n*.pem\n*.cms\n*.zip\n*.tar\n*.gz\n*.base64\n".replace(".git/\n\n",".git/\n")
               candidate["scripts/restore-pinned-display-assets.mjs"]="const pin='"+pin+"';"
               artifact=root/"mano-release-artifact";artifact.mkdir()
@@ -132,6 +132,8 @@ jobs:
               for name,value in [("server.ts","tampered"),("package.json","{}"),(".liaraignore","")]:
                   target=dest/name;original=target.read_text();target.write_text(value)
                   run(compare,env,root,False,"tampered "+name);target.write_text(original)
+              target=dest/"package.json";original=target.read_text();target.write_text(original.replace(pin,"d"*40))
+              run(compare,env,root,False,"wrong embedded build source SHA");target.write_text(original)
               (dest/"untracked.js").write_text("unexpected")
               run(compare,env,root,False,"unexpected added source")
               (dest/"untracked.js").unlink()
