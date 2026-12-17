@@ -281,7 +281,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 className={pharmacistNavClass(isNavActive('ask-pharmacist'))}
               >
                 <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
-                <span>مشاوره با دکتر داروساز</span>
+                <span>مشاوره با داروساز</span>
               </button>
             </nav>
           )}
@@ -418,7 +418,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-plum)] bg-[var(--mano-plum)] px-4 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-card)] transition-opacity hover:opacity-95"
               >
                 <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
-                <span>ارتباط با دکتر داروساز</span>
+                <span>ارتباط با داروساز</span>
               </button>
               <button
                 type="button"
