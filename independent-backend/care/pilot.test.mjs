@@ -421,6 +421,7 @@ try{
   await queue.waitFor({state:'visible'});
   assert.equal(await queue.getByTestId('pharmacist-queue-awaiting-card').isEnabled(),true);
   assert.equal(await queue.getByTestId('pharmacist-queue-recall-unacknowledged').isDisabled(),true);
+  assert.equal(await queue.getByTestId('pharmacist-queue-followup-due').isDisabled(),true);
   const attest=async form=>{for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested']) await form.locator('[name='+name+']').check();};
   for(const name of ['medicine','strength','instructions','followUp'])await issueForm.locator('[name='+name+']').fill('نمونه '+name);
   await issueForm.locator('[name=reviewMode]').selectOption('liquid');
