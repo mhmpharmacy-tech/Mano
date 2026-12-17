@@ -1,89 +1,116 @@
-name: MANO Visual Studio Asmavit original source review
+name: MANO Visual Studio high-resolution recovery 02
 on:
   push:
     branches: [review/visual-studio-highres-batch01-20261217]
 permissions:
   contents: read
 jobs:
-  review:
+  review-candidates:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.1.1
-      - name: Retrieve candidate originals into temporary private review envelope
+      - name: Recover candidate originals, without approving or importing
         run: |
-          set -eu
-          umask 077
-          cd "$RUNNER_TEMP"
-          cat > recipient.pem <<'CERT'
-          -----BEGIN CERTIFICATE-----
-          MIIEPTCCAqWgAwIBAgIUZRrtKyXvH80Pw0puATv9r8xZVy4wDQYJKoZIhvcNAQEL
-          BQAwLjEsMCoGA1UEAwwjTUFOTyBWaXN1YWwgU3R1ZGlvIHRlbXBvcmFyeSByZXZp
-          ZXcwHhcNMjYxMjE3MTI1MzI3WhcNMjYxMjE5MTI1MzI3WjAuMSwwKgYDVQQDDCNN
-          QU5PIFZpc3VhbCBTdHVkaW8gdGVtcG9yYXJ5IHJldmlldzCCAaIwDQYJKoZIhvcN
-          AQEBBQADggGPADCCAYoCggGBAPoj85czAB78hnh+DgC4vWKQJK8iHCRpc92Ejzng
-          pSWWXiutiwoy7M/jcoYud25vM4Gd1Ms5ZEFovJAnwvY1dkci2fmL9BS+eUjpO+tX
-          xHG9+0yMtJPHviILCG/Rku/cY5ua6c0k5/FUsem0mQK/Y91NwsK8MQm0Ju69Bvx+
-          MFvjargLmfeZ+EA01vnByZIr0bSQoBQ7DVdnXv6+4w0bpf2dFWnU3rRjP5In/6h4
-          uGerpvYR0rVnQabh7vqgvTG8PYwJwZX0OZa8rsJGPwqTySmjHbW+deCmCinnB0D4
-          VL4p6+beL4eUFkUIu91G82qq9LB9EomMc/ShKalTJ49jry88D379M51dGFNO4hto
-          lpDIGXcfExLOPXWJg2D1EXp5NFvRfmQXPS5X3lW2jHRL8DSfpY9VpA8kTahIIFuT
-          lMdB6OvMx5m0Ya/vNvig1c4ptofLjB340TWQ6LH6DjUH//9vBNcpBSIXHSg+CBS8
-          wibAdUerfX1vhsY+64eb7shFywIDAQABo1MwUTAdBgNVHQ4EFgQUPaWA3eeNMy82
-          y/+oINdwDmG7bPgwHwYDVR0jBBgwFoAUPaWA3eeNMy82y/+oINdwDmG7bPgwDwYD
-          VR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAm+DjhhdlurVPp0gs1eFD
-          zeeOX3hCvdPbODA0ObtHwWF9zEgaObcLaOEMGOxlYXoVXoSXiQCKbjhvIyllD4u2
-          tbnVtW/VU4AsvwRv8ritLbTiQhohV+WM0gKcrOHvcQ5mGRmwA9stTFSKTMdlOBlS
-          rhaBj0rje0aIvIImFsGC0vMeEIBMv9QOSqin16uYh2MnngNmi4CSHSuOGOP3h2T/
-          Y/xhb18hdN/L5MGIkNxTJRyAto08YTwAncD/Dm0d7qmesqJJ7QgJg18KnJYrhG7w
-          vJLB/2EKYVE3L5popyDOm94r5OhuahN471Pu9zP3u5p1xPyO8kNVDDw6dFj5pwFy
-          tMFXRKyfO7EJ/CehpXGzN7072qFfvEht93kCWt/kLbIeYGJiHzIjrGI1LWPIU/3K
-          eGBVLZYw5YzUpHC+E85IBMCzPwP04gn8miyrnGI2SxiyjKgypr3wbKGn0Pm1mo8L
-          yEgofuTesXdQ3oeua6PlgwZfL41z2VALA2zCH251S6cw
-          -----END CERTIFICATE-----
-          CERT
           python - <<'PY'
-          import hashlib, io, json, pathlib, urllib.request, urllib.parse, zipfile
-          from PIL import Image
+          import hashlib, io, json, pathlib, urllib.request, urllib.parse, concurrent.futures
+          from html.parser import HTMLParser
+          from PIL import Image, ImageOps, ImageChops
+          ROOT=pathlib.Path('review-output'); ROOT.mkdir(exist_ok=True)
           Image.MAX_IMAGE_PIXELS=16000000
-          pins=[
-            ('asmavit-front.jpg','https://darunex.com/wp-content/uploads/2025/01/a83f48ea574bec7c74de37b819b8475334c7e144_1685458663.jpg',None),
-            ('asmavit-2.jpg','https://darunex.com/wp-content/uploads/2025/01/97697c8bafda4eaa0f6322701a80385ec0ad0200_1685458668.jpg',None),
-            ('asmavit-3.jpg','https://darunex.com/wp-content/uploads/2025/01/a0a048a588f681ab544554c7d00f558be567cba9_1685458672.jpg',None)]
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self,*args,**kwargs): raise ValueError('redirect refused')
-          op=urllib.request.build_opener(NoRedirect())
-          report=[]
-          with zipfile.ZipFile('originals.zip','w',zipfile.ZIP_DEFLATED) as archive:
-              for name,url,expected in pins:
-                  row={'name':name,'url':url,'expected':expected,'approved':False}
-                  try:
-                      with op.open(urllib.request.Request(url,headers={'User-Agent':'MANO product reference review/1.0'}),timeout=15) as r: data=r.read(8000001)
-                      if len(data)>8000000 or (expected and hashlib.sha256(data).hexdigest()!=expected): raise ValueError('size or pinned hash mismatch')
-                      row['sha256']=hashlib.sha256(data).hexdigest()
-                      with Image.open(io.BytesIO(data)) as im:
-                          im.load()
-                          if im.format not in ('JPEG','WEBP') or getattr(im,'n_frames',1)!=1: raise ValueError('invalid format')
-                          row['pixels']=list(im.size)
-                      archive.writestr(name,data)
-                      row['retrieved']=True
-                  except Exception as exc: row.update(retrieved=False,error=str(exc)[:200])
-                  report.append(row)
-              archive.writestr('manifest.json',json.dumps(report,indent=2))
-          print(json.dumps(report,indent=2))
-          if not any(r['retrieved'] for r in report): raise SystemExit('no candidate originals recovered')
+          PLAN={
+            'demitron': (None,['https://pillix.ir/medicine/med-7tsk','https://daroomaroo.com/product/%D9%85%D8%AD%D9%84%D9%88%D9%84-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%AF%D9%85%DB%8C%D8%AA%D8%B1%D9%88%D9%86-4-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-5-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/']),
+            'hydrocortisone-emad':(None,['https://pillix.ir/medicine/med-kknt','https://pillix.ir/medicine/med-nips']),
+            'clotrimazole-emad':(None,['https://pillix.ir/medicine/med-zbff']),
+            'hydroderm-sun-spray':(None,['https://darumika.com/?p=6385','https://www.rosheh.com/products/6260147703941']),
+            'seagull-kids-spf50':(None,['https://www.davacenter.com/product/seagull-kids-sunscreen-spray-green-150ml/','https://mer30daru.com/product/22505/seagull-kids-sunscreen-spray/']),
+          }
+          HOSTS={urllib.parse.urlsplit(p).hostname for _,urls in PLAN.values() for p in urls}
+          def safe(url):
+              u=urllib.parse.urlsplit(url)
+              return u.scheme=='https' and u.hostname in HOSTS and u.port in (None,443) and not u.username and not u.password
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  if not safe(newurl): raise ValueError('redirect outside allowed host')
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          def get(url,limit):
+              if not safe(url): raise ValueError('outside allowed host')
+              op=urllib.request.build_opener(Redirect())
+              with op.open(urllib.request.Request(url,headers={'User-Agent':'MANO product reference review/1.0'}),timeout=12) as r:
+                  raw=r.read(limit+1)
+                  if len(raw)>limit: raise ValueError('response too large')
+                  return raw,r.geturl()
+          class Page(HTMLParser):
+              def __init__(self): super().__init__(); self.images=[]; self.jsonld=[]; self.active=False
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='meta' and a.get('property') in ('og:image','og:image:secure_url'):
+                      self.images.append(a.get('content',''))
+                  if tag=='img' and a.get('data-large_image'): self.images.append(a['data-large_image'])
+                  if tag=='script' and a.get('type')=='application/ld+json': self.active=True; self.jsonld.append('')
+              def handle_data(self,s):
+                  if self.active: self.jsonld[-1]+=s
+              def handle_endtag(self,tag):
+                  if tag=='script': self.active=False
+          def product_images(x):
+              if isinstance(x,dict):
+                  if 'Product' in ([x.get('@type')] if isinstance(x.get('@type'),str) else x.get('@type',[]) or []):
+                      a=x.get('image',[])
+                      for v in ([a] if isinstance(a,(str,dict)) else a or []):
+                          if isinstance(v,str): yield v
+                          elif isinstance(v,dict): yield v.get('url') or v.get('contentUrl') or ''
+                  for k in ('@graph','mainEntity'): yield from product_images(x.get(k))
+              elif isinstance(x,list):
+                  for v in x: yield from product_images(v)
+          def box_size(im):
+              rgba=ImageOps.exif_transpose(im).convert('RGBA')
+              bg=Image.new('RGBA',rgba.size,'white'); bg.alpha_composite(rgba)
+              rgb=bg.convert('RGB')
+              mask=ImageChops.difference(rgb,Image.new('RGB',rgb.size,'white')).convert('L').point(lambda x:255 if x>18 else 0)
+              box=mask.getbbox()
+              return [box[2]-box[0],box[3]-box[1]] if box else [0,0]
+          def review(task):
+              slug,page=task
+              out={'product':slug,'source_page':page,'candidates':[],'errors':[]}
+              try:
+                  raw,final=get(page,3000000); p=Page();p.feed(raw.decode('utf-8','replace'))
+                  links=[]
+                  for s in p.jsonld:
+                      try: links.extend(product_images(json.loads(s)))
+                      except (ValueError,TypeError): pass
+                  links+=p.images
+                  urls=list(dict.fromkeys(urllib.parse.urljoin(final,u) for u in links if isinstance(u,str) and u))[:5]
+                  for url in urls:
+                      try:
+                          data,actual=get(url,8000000)
+                          with Image.open(io.BytesIO(data)) as im:
+                              im.load()
+                              if url.endswith('/molecule.jpg'): raise ValueError('generic molecule placeholder')
+                              if im.format not in ('JPEG','PNG','WEBP') or getattr(im,'n_frames',1)!=1: raise ValueError('unsupported image')
+                              ext={'JPEG':'jpg','PNG':'png','WEBP':'webp'}[im.format]
+                              digest=hashlib.sha256(data).hexdigest()
+                              # No publication or identity approval: preserve only the measurements and URL.
+                              out['candidates'].append({'url':actual,'sha256':digest,'pixels':list(im.size),'approx_content_pixels':box_size(im),'format':ext,'approved':False,'rights':'unverified'})
+                      except Exception as e: out['errors'].append({'url':url,'error':str(e)[:300]})
+              except Exception as e: out['errors'].append({'error':str(e)[:300]})
+              return out
+          tasks=[(k,p) for k,(_,pages) in PLAN.items() for p in pages]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex: results=list(ex.map(review,tasks))
+          baseline={}
+          for k,(h,_) in PLAN.items():
+              if h:
+                  with Image.open(pathlib.Path('public/assets/images/published-products')/(h+'.webp')) as im:
+                      baseline[k]={'stored_pixels':list(im.size),'approx_content_pixels':box_size(im),'sha256':h}
+          report={'scope':'review_only_no_publication','baseline':baseline,'results':results}
+          (ROOT/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False,indent=2))
           PY
-          openssl cms -encrypt -binary -aes-256-gcm -in originals.zip -outform DER -out asmavit-review.cms recipient.pem
-          rm -f originals.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: mano-asmavit-encrypted-review-only
-          path: ${{ runner.temp }}/asmavit-review.cms
+          name: mano-visual-studio-highres-source-review-02
+          path: review-output/report.json
           retention-days: 1
-          if-no-files-found: error
