@@ -149,6 +149,8 @@ jobs:
               assert hashlib.sha256(original.read_bytes()).digest()==hashlib.sha256((stage/name).read_bytes()).digest(),"Source bytes differ: "+name
           expected=json.loads((reference/"package.json").read_text())
           expected["scripts"]["prebuild"]="node scripts/restore-pinned-display-assets.mjs && "+expected["scripts"]["prebuild"]
+          assert expected["scripts"]["postbuild"]=="node scripts/prepare-care-build.mjs finish && node scripts/write-web-release.mjs"
+          expected["scripts"]["postbuild"]="node scripts/prepare-care-build.mjs finish && MANO_BUILD_SOURCE_SHA="+os.environ["SOURCE_SHA"]+" node scripts/write-web-release.mjs"
           assert json.loads((stage/"package.json").read_text())==expected,"Unexpected package manifest modification"
           remove={"app/","docs/","preview/"}
           original=(reference/".liaraignore").read_text().splitlines()
