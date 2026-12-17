@@ -43,10 +43,31 @@ const profiles: Record<Topic, Profile> = {
   omegaZinc: {audienceFa:'کودکانی که هم دریافت امگا-۳ و هم نیاز به روی در آنان بررسی شده و ترکیب همین محصول مناسب تشخیص داده شده است.',faq:faq('با شربت زینک دیگر می‌توان مصرف کرد؟','پیش از مصرف هم‌زمان مجموع روی همه مکمل‌ها را با داروساز بررسی کنید.'),sources:[source('NIH ODS — Omega-3',ods+'Omega3FattyAcids-Consumer/'),source('NIH ODS — Zinc',ods+'Zinc-Consumer/')]},
 };
 
+const nutritionSource = source('WHO — Complementary feeding', 'https://www.who.int/publications/i/item/9789240081864');
+const honeySource = source('CDC — Foods to avoid', 'https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html');
+const feedingSource = source('WHO — Infant and young child feeding','https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding');
+const allergySource = source('ESPGHAN — Cow’s milk allergy, 2024','https://www.espghan.org/dam/jcr%3Aaaf17bec-ca96-403a-8677-eafc202bb35d/J%20pediatr%20gastroenterol%20nutr%20-%202024%20-%20Vandenplas%20-%20An%20ESPGHAN%20Position%20Paper%20on%20the%20Diagnosis%20Management%20and.pdf');
+const nutritionProfiles: Record<string,Profile> = {
+  var_food_cerelac_rice: {audienceFa:'شیرخوار آماده غذای کمکی از حدود ۶ ماهگی؛ در صورت تأیید ترکیبات بسته، برای تنوع غلات کنار شیر و غذاهای متنوع. در حساسیت به شیر، ترکیبات باید جداگانه بررسی شوند.',faq:faq('جایگزین شیر یا قطره آهن است؟','خیر؛ غذای کمکی جایگزین شیر یا مکمل تجویزشده نیست.'),sources:[nutritionSource]},
+  var_food_cerelac_almond: {audienceFa:'شیرخوار آماده غذای کمکی از حدود ۶ ماهگی، در صورت سازگاری با ترکیبات بادام و شیر. سابقه حساسیت یا اگزمای شدید نیازمند بررسی است.',faq:faq('اگر کودک به مغزها حساسیت دارد چه کنم؟','قبل از مصرف با پزشک بررسی کنید؛ نام غله به معنی بی‌خطر بودن سایر ترکیبات نیست.'),sources:[nutritionSource]},
+  var_food_truevital_rice_milk: {audienceFa:'شیرخوار آماده تغذیه تکمیلی از حدود ۶ ماهگی که ترکیبات برنج و شیر را تحمل می‌کند؛ در کنار شیر و غذاهای متنوع.',faq:faq('در حساسیت به پروتئین شیر گاو مناسب است؟','وجود شیر در ترکیبات ثبت شده است؛ بدون تأیید پزشک استفاده نشود.'),sources:[nutritionSource,allergySource]},
+  var_food_cerelac_wheat_honey: {audienceFa:'کودک ۱۲ ماه به بالا، در صورت تطابق برچسب و تحمل ترکیبات گندم و شیر؛ نه برای شیرخوار زیر یک سال.',faq:faq('چرا برای زیر یک سال مجاز نیست؟','عسل در این سن خطر بوتولیسم شیرخوار دارد؛ حتی به مقدار کم به غذا اضافه نشود.'),sources:[nutritionSource,honeySource]},
+  var_food_gainup_pediatric: {audienceFa:'کودک با دریافت انرژی ناکافی یا اختلال وزن‌گیری که پس از بررسی منحنی رشد و تغذیه، به مکمل غذایی نیاز دارد؛ سن دقیق طبق برچسب و نظر پزشک.',faq:faq('برای هر کودک بدغذا مناسب است؟','خیر؛ ابتدا علت و وضعیت رشد بررسی شود. مکمل جایگزین وعده‌های متنوع یا درمان علت زمینه‌ای نیست.'),sources:[feedingSource]},
+  var_food_pediasure_complete: {audienceFa:'کودک بالای یک سال با نیاز تغذیه‌ای مشخص پس از ارزیابی دریافت غذا و رشد؛ مناسب بودن فرمول و آلرژن‌ها باید تأیید شود.',faq:faq('می‌توان به جای شیرخشک شیرخوار استفاده کرد؟','خیر؛ برای زیر یک سال استفاده نشود و جایگزینی غذای اصلی نیازمند برنامه تخصصی است.'),sources:[feedingSource]},
+  var_form_aptamil_1: {audienceFa:'شیرخوار در محدوده سنی مرحله ۱ که به شیرخشک استاندارد نیاز دارد؛ برچسب و شرایط تغذیه کودک ملاک است.',faq:faq('آیا برای رفلاکس یا حساسیت شیر مناسب است؟','شیرخشک استاندارد درمان اختصاصی رفلاکس یا حساسیت به پروتئین شیر نیست؛ پزشک باید بررسی کند.'),sources:[feedingSource,allergySource]},
+  var_form_nan_optipro_1: {audienceFa:'شیرخوار در محدوده سنی مرحله ۱ با نیاز به شیرخشک استاندارد؛ انتخاب برند به وضعیت تغذیه و تحمل کودک بستگی دارد.',faq:faq('می‌توان پیمانه برند قبلی را استفاده کرد؟','خیر؛ فقط پیمانه همین بسته و نسبت آب و پودر درج‌شده روی آن.'),sources:[feedingSource]},
+  var_form_biomil_plus_1: {audienceFa:'شیرخوار در محدوده سنی مرحله ۱ با نیاز به شیرخشک استاندارد؛ ترکیب و مرحله دقیق بسته را بررسی کنید.',faq:faq('برای وزن‌گیری، پودر بیشتری اضافه کنم؟','خیر؛ تغییر خودسرانه نسبت آب و پودر خطرناک است. وزن‌گیری ناکافی نیازمند ارزیابی است.'),sources:[feedingSource]},
+  var_form_aptamil_2: {audienceFa:'شیرخوار در محدوده سنی ثبت‌شده مرحله ۲ که همراه غذای کمکی به شیرخشک نیاز دارد؛ عبور از مرز سنی به تنهایی دلیل تغییر خودکار نیست.',faq:faq('از شش ماهگی حتماً باید برند یا مرحله را عوض کنم؟','تغییر را بر اساس برچسب، تغذیه و نظر متخصص بررسی کنید؛ صرف سن به معنی ضرورت تغییر برند نیست.'),sources:[nutritionSource]},
+  var_form_supramil_2: {audienceFa:'شیرخوار در محدوده سنی مرحله ۲ با نیاز به شیرخشک، در کنار غذای کمکی مناسب سن.',faq:faq('آیا نسبت آماده‌سازی همه شیرخشک‌های مرحله ۲ یکسان است؟','خیر؛ فقط دستور و پیمانه همان بسته ملاک است.'),sources:[nutritionSource]},
+  var_form_bebelac_ar: {audienceFa:'شیرخوارانی که پس از ارزیابی پزشکی، ممکن است از فرمول غلیظ‌شده ضدبرگشت سود ببرند؛ نه هر کودک با بی‌قراری یا استفراغ.',faq:faq('برای هر استفراغی می‌توان AR داد؟','خیر؛ استفراغ شدید، سبز، خونی یا همراه بدحالی نیاز به ارزیابی فوری دارد. انتخاب AR با پزشک است.'),sources:[feedingSource]},
+  var_form_nan_ha_1: {audienceFa:'شیرخوارانی که پزشک پس از بررسی، فرمول نیمه‌هیدرولیزشده را برای شرایط آنان انتخاب کرده است؛ این نوع درمان آلرژی پروتئین شیر گاو نیست.',faq:faq('آیا HA همان شیرخشک درمانی eHF است؟','خیر؛ هیدرولیز جزئی با هیدرولیز گسترده یکسان نیست و برای درمان آلرژی پروتئین شیر گاو توصیه نمی‌شود.'),sources:[allergySource]},
+  var_form_bebelac_lf: {audienceFa:'شیرخوارانی که پزشک نیاز مشخص به فرمول بدون لاکتوز تشخیص داده است. این رکورد چند برند را نمایندگی می‌کند؛ بسته واقعی باید جداگانه تطبیق داده شود.',faq:faq('بدون لاکتوز یعنی بدون پروتئین شیر؟','خیر؛ لاکتوز قند شیر است و حذف آن به معنی حذف پروتئین شیر نیست. در آلرژی به پروتئین شیر، انتخاب درمانی با پزشک است.'),sources:[allergySource]},
+};
+
 export function buildSupplementProductCounseling(variant: IranianPharmacyProductVariant) {
   const topic = (Object.keys(idsByTopic) as Topic[]).find(key=>idsByTopic[key].includes(variant.id));
-  if (!topic) return null;
-  const profile = profiles[topic];
+  const profile = topic ? profiles[topic] : nutritionProfiles[variant.id];
+  if (!profile || !Object.hasOwn(nutritionProfiles,variant.id) && !topic) return null;
   const specific: FAQ[] = [];
   if (variant.id === 'var_vit_ad_eurhovital') specific.push(faq('با سایر قطره‌های A+D حجم یکسان دارد؟','در رجیستری مانو مقدار D3 این محصول با بعضی قطره‌های A+D متفاوت ثبت شده است. برچسب همین بسته را بررسی کنید؛ حجم محصول دیگر را تکرار نکنید.'));
   if (variant.id === 'var_zinc_razak_10mg_syrup') specific.push(faq('با شربت ۵ میلی‌گرم در ۵ میلی‌لیتر رازک یکسان است؟','خیر؛ نسخه ۱۰ میلی‌گرمی در حجم یکسان دو برابر ماده مؤثره دارد. حجم را فقط پس از تأیید داروساز تغییر دهید.'));

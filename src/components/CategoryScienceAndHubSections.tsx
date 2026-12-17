@@ -241,6 +241,8 @@ export const DedicatedSupplementCategoryHub: React.FC<{
         <p className="text-xs leading-6 text-[var(--mano-muted)]">بازه سنی ثبت‌شده: {selectedVariant.ageRangeFa} — تأیید برچسب واقعی و نظر داروساز لازم است.</p>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">راهنمای آموزشی در انتظار بازبینی بالینی؛ نه تجویز یا تأیید اختصاصی برند.</p>
       </section>
+      {guide.id === 'supp_food_cereal' && childAgeMonths !== null && (childAgeMonths < 6 || (childAgeMonths < 12 && ['var_food_cerelac_wheat_honey','var_food_gainup_pediatric','var_food_pediasure_complete'].includes(selectedVariant.id)) || (childAgeMonths < 24 && selectedVariant.id === 'var_food_gainup_pediatric')) ? <SeverityAlert severity="danger" title="محدودیت سنی؛ مصرف خودسرانه مجاز نیست" body="سن کودک و برچسب دقیق محصول باید پیش از مصرف بررسی شود." /> : null}
+      {guide.id === 'supp_formula' ? <SeverityAlert severity="caution" title="شناسایی شیرخشک، نه توصیه تغییر" body="مرحله، ترکیب، نسبت آب و پودر و نیاز کودک باید با پزشک یا داروساز تأیید شوند؛ فرآورده‌های تخصصی صرفاً با نظر پزشک." /> : null}
       <IranianProductVariantsSection catalog={catalog} onlyVariantId={selectedVariant.id} childAgeMonths={childAgeMonths} />
       <section className="rounded-xl border border-[var(--mano-danger-border)] p-3 text-xs leading-6 text-[var(--mano-ink)]">
         <h2 className="font-extrabold text-[var(--mano-danger)]">نکات ایمنی این گروه</h2>
@@ -364,7 +366,8 @@ export const FoodSupplementsHubSection: React.FC<{
   childAgeMonths: number | null;
   onAskPharmacist?: (categoryId: string) => void;
   embedded?: boolean;
-}> = ({ childAgeMonths, onAskPharmacist, embedded = false }) => {
+  onOpenVariant?: (id:string)=>void;
+}> = ({ childAgeMonths, onAskPharmacist, embedded = false, onOpenVariant }) => {
   const banner = getCategoryScienceBanner('supp_food_cereal')!;
   const [subFilter, setSubFilter] = useState<'all' | 'cereals' | 'growth'>('all');
   const [compareLeftId, setCompareLeftId] = useState<string | null>(null);
@@ -385,7 +388,7 @@ export const FoodSupplementsHubSection: React.FC<{
       data-testid="food-supplements-hub-section"
       className={embedded ? 'space-y-4' : 'space-y-5'}
     >
-      <CategoryScienceBanner spec={banner} />
+      <DisclosureSection titleFa="راهنمای تغذیه تکمیلی"><CategoryScienceBanner spec={banner} /></DisclosureSection>
 
       {childAgeMonths !== null && childAgeMonths < 6 ? (
         <SeverityAlert
@@ -430,12 +433,14 @@ export const FoodSupplementsHubSection: React.FC<{
       <IranianProductVariantsSection
         catalog={filteredCatalog}
         childAgeMonths={childAgeMonths}
+        onOpenVariant={onOpenVariant ? v=>onOpenVariant(v.id) : undefined}
         onCompareVariant={(variant) => {
           setCompareLeftId(variant.id);
           comparatorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }}
       />
 
+      <DisclosureSection titleFa="مقایسه مکمل‌های غذایی">
       <div ref={comparatorRef} data-testid="food-supplements-comparator-wrap">
         <IranianBrandComparator
           preferredCategoryId="cmp_food_cereal"
@@ -443,6 +448,7 @@ export const FoodSupplementsHubSection: React.FC<{
           lockedCategoryId="cmp_food_cereal"
         />
       </div>
+      </DisclosureSection>
 
       {onAskPharmacist ? (
         <button
@@ -464,7 +470,8 @@ export const InfantFormulaHubAndComparatorSection: React.FC<{
   childAliasFa?: string;
   onAskPharmacist?: (categoryId: string) => void;
   embedded?: boolean;
-}> = ({ childAgeMonths, childAliasFa = '', onAskPharmacist, embedded = false }) => {
+  onOpenVariant?: (id:string)=>void;
+}> = ({ childAgeMonths, childAliasFa = '', onAskPharmacist, embedded = false, onOpenVariant }) => {
   const banner = getCategoryScienceBanner('supp_formula')!;
 
   return (
@@ -472,21 +479,26 @@ export const InfantFormulaHubAndComparatorSection: React.FC<{
       data-testid="infant-formula-hub-section"
       className={embedded ? 'space-y-4' : 'space-y-5'}
     >
-      <CategoryScienceBanner spec={banner} />
+      <DisclosureSection titleFa="راهنمای علمی شیرخشک"><CategoryScienceBanner spec={banner} /></DisclosureSection>
 
       <p className="rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] p-3 text-sm leading-7 text-[var(--mano-info)]">این بخش برای شناخت و مقایسه ترکیبات است؛ انتخاب یا تغییر شیرخشک، به‌ویژه فرآورده‌های ویژه، نیازمند بررسی شرایط کودک با پزشک یا داروساز است.</p>
+      {onOpenVariant ? <IranianProductVariantsSection catalog={getIranianCatalogForGuideId('supp_formula')!} childAgeMonths={childAgeMonths} onOpenVariant={v=>onOpenVariant(v.id)} /> : null}
+      <DisclosureSection titleFa="راهنمای رده‌های شیرخشک و تصاویر">
       <VerifiedInfantFormulaGuideCard
         childAgeMonths={childAgeMonths}
         childAliasFa={childAliasFa}
         embedded={embedded}
       />
+      </DisclosureSection>
 
+      <DisclosureSection titleFa="مقایسه شیرخشک‌ها">
       <div data-testid="infant-formula-comparator-wrap">
         <IranianBrandComparator
           preferredCategoryId="cmp_formula"
           lockedCategoryId="cmp_formula"
         />
       </div>
+      </DisclosureSection>
 
       {onAskPharmacist ? (
         <button

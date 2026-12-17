@@ -173,7 +173,7 @@ export const SupplementsHygieneScreen: React.FC<{
     ? SUPPLEMENTS_AND_HYGIENE_GUIDES.find((g) => g.id === initialGuideId) ?? null
     : null;
   const { checkedHygieneIds, toggleHygieneItem, navigate, childProfile, vaccineBirthDateEpochMs } = useMano();
-  const [activeTab, setActiveTab] = useState<CareGuideTab>(preselectedGuide?.tab ?? initialTab);
+  const [activeTab, setActiveTab] = useState<CareGuideTab>(initialGuideId === 'supp_food_cereal' ? 'food_supplements' : initialGuideId === 'supp_formula' ? 'formula' : preselectedGuide?.tab ?? initialTab);
   const [supplementTopicFilter, setSupplementTopicFilter] = useState<SupplementTopicId>('all');
   const [hygieneTopicFilter, setHygieneTopicFilter] = useState<HygieneTopicId>('all');
   const [ageFilter, setAgeFilter] = useState<AgeFilter>('ALL');
@@ -242,6 +242,10 @@ export const SupplementsHygieneScreen: React.FC<{
 
   const completedCount = DAILY_HYGIENE_CHECKLIST.filter((c) => checkedHygieneIds.includes(c.id)).length;
 
+  if (initialGuideId === 'supp_formula' && initialVariantId) {
+    const formulaGuide: SupplementOrHygieneGuide = { ...SUPPLEMENTS_AND_HYGIENE_GUIDES.find(g=>g.id === 'supp_food_cereal')!, id:'supp_formula', titleFa:'شیرخشک', maxDoseFa:undefined, commonInteractionsFa:undefined, safetyChecksFa:[], avoidOrCautionFa:[], recommendedDosageFa:undefined };
+    return <div className="mano-flow-page space-y-6" data-testid="supplements-hygiene-screen"><DedicatedSupplementCategoryHub guide={formulaGuide} childAgeMonths={effectiveChildAgeMonths} initialVariantId={initialVariantId} onBack={()=>navigate({name:'supplements-hygiene',initialTab:'formula'})} onBackToProducts={()=>navigate({name:'supplements-hygiene',initialTab:'formula'})} onAskPharmacist={()=>navigate({name:'ask-pharmacist',initialTopic:'supplement'})} /></div>;
+  }
   if (selectedGuide && selectedGuide.tab === 'supplements') {
     return (
       <div className="mano-flow-page space-y-6" data-testid="supplements-hygiene-screen">
@@ -250,7 +254,7 @@ export const SupplementsHygieneScreen: React.FC<{
           childAgeMonths={effectiveChildAgeMonths}
           initialVariantId={initialVariantId}
           onOpenVariant={(id) => navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id, initialVariantId: id })}
-          onBackToProducts={() => navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id })}
+          onBackToProducts={() => selectedGuide.id === 'supp_food_cereal' ? navigate({name:'supplements-hygiene',initialTab:'food_supplements'}) : navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id })}
           onBack={() => initialGuideId ? navigate({ name: 'supplements-hygiene' }) : setSelectedGuide(null)}
           onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
         />
@@ -490,6 +494,7 @@ export const SupplementsHygieneScreen: React.FC<{
         {activeTab === 'food_supplements' ? (
           <section className="mano-sheet-section">
             <FoodSupplementsHubSection
+              onOpenVariant={id=>navigate({name:'supplements-hygiene',initialTab:'food_supplements',initialGuideId:'supp_food_cereal',initialVariantId:id})}
               childAgeMonths={effectiveChildAgeMonths}
               onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
             />
@@ -497,6 +502,7 @@ export const SupplementsHygieneScreen: React.FC<{
         ) : activeTab === 'formula' ? (
           <section className="mano-sheet-section">
             <InfantFormulaHubAndComparatorSection
+              onOpenVariant={id=>navigate({name:'supplements-hygiene',initialTab:'formula',initialGuideId:'supp_formula',initialVariantId:id})}
               childAgeMonths={effectiveChildAgeMonths}
               childAliasFa={childDisplayName}
               onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}

@@ -226,6 +226,18 @@ async function verifyRemainingFormDialogs(browser, errors) {
   await categoryHub.getByTestId('category-hub-back-btn').click();
   await categoryHub.waitFor({ state: "hidden" });
   assert.ok(await categoryTrigger.isVisible(), 'Returning from a product and category must restore the list');
+  await page.getByTestId('tab-food-supplements').click();
+  await page.getByTestId('open-supplement-variant-var_food_cerelac_wheat_honey').click();
+  const honeyPage=page.getByTestId('supplement-variant-page-var_food_cerelac_wheat_honey');
+  await honeyPage.waitFor();
+  assert.ok(await honeyPage.getByTestId('supplement-audience').isVisible());
+  await honeyPage.getByTestId('supplement-variant-back').click();
+  await page.getByTestId('tab-formula').click();
+  await page.getByTestId('open-supplement-variant-var_form_nan_ha_1').click();
+  const formulaPage=page.getByTestId('supplement-variant-page-var_form_nan_ha_1');
+  await formulaPage.waitFor();
+  assert.ok(await formulaPage.getByTestId('supplement-product-faq').isVisible());
+  await formulaPage.getByTestId('supplement-variant-back').click();
   // Supplement guides now use dedicated pages; hygiene guides still exercise the modal contract.
   await page.getByTestId("tab-hygiene").click();
   const guideTrigger = page.locator('[data-testid^="supplement-guide-"][aria-haspopup="dialog"]').first();

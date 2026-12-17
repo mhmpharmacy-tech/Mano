@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {IRANIAN_GUIDE_CATALOGS} from '../data/iranianPediatricCatalog.ts';
 import {buildSupplementProductCounseling} from './supplementProductCounseling.ts';
-const groups=['supp_vit_ad_d3','supp_iron','supp_zinc_multi','supp_probiotic','supp_omega3'];
+const groups=['supp_vit_ad_d3','supp_iron','supp_zinc_multi','supp_probiotic','supp_omega3','supp_food_cereal','supp_formula'];
 const products=groups.flatMap(id=>IRANIAN_GUIDE_CATALOGS[id].variants);
 test('each registered base supplement has identity-bound audience and FAQ coverage',()=>{
   assert.equal(new Set(products.map(v=>v.id)).size,products.length);
@@ -17,6 +17,12 @@ test('each registered base supplement has identity-bound audience and FAQ covera
     assert.ok(c.faqs.some(q=>q.answerFa.includes(v.storageOrSafetyNoteFa)));
     assert.ok(c.sources.every(s=>s.url.startsWith('https://')));
   }
+});
+test('nutrition products distinguish honey, HA and lactose-free formulas',()=>{
+  const get=(id:string)=>buildSupplementProductCounseling(products.find(v=>v.id===id)!)!;
+  assert.ok(get('var_food_cerelac_wheat_honey').faqs[0].answerFa.includes('بوتولیسم'));
+  assert.ok(get('var_form_nan_ha_1').faqs[0].answerFa.includes('هیدرولیز'));
+  assert.ok(get('var_form_bebelac_lf').faqs[0].answerFa.includes('پروتئین'));
 });
 test('unknown identity never borrows counseling from another product',()=>{
   assert.equal(buildSupplementProductCounseling({...products[0],id:'unknown'}),null);

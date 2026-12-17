@@ -13,7 +13,7 @@ export type AppRoute =
   | { name: 'topics' }
   | { name: 'topic-detail'; slug: string }
   | { name: 'faq'; initialQuery?: string }
-  | { name: 'supplements-hygiene'; initialTab?: 'supplements' | 'hygiene'; initialGuideId?: string; initialVariantId?: string }
+  | { name: 'supplements-hygiene'; initialTab?: 'supplements' | 'hygiene' | 'food_supplements' | 'formula'; initialGuideId?: string; initialVariantId?: string }
   | { name: 'skin' }
   | { name: 'devices'; initialGuideId?: string }
   | { name: 'ask-pharmacist'; initialTopic?: string; loginEntry?: 'family' | 'professional' }
@@ -63,7 +63,7 @@ export function routeToHash(route: AppRoute): string {
         : '#/faq';
     case 'supplements-hygiene': {
       const search = new URLSearchParams();
-      if (route.initialTab === 'hygiene') search.set('tab', 'hygiene');
+      if (route.initialTab && route.initialTab !== 'supplements') search.set('tab', route.initialTab);
       if (route.initialGuideId) search.set('guide', route.initialGuideId);
       if (route.initialGuideId && route.initialVariantId) search.set('variant', route.initialVariantId);
       const qs = search.toString();
@@ -130,7 +130,7 @@ export function parseHashToRoute(hash: string): AppRoute {
         const initialVariantId = initialGuideId ? query.get('variant') || undefined : undefined;
         return {
           name: 'supplements-hygiene',
-          initialTab: query.get('tab') === 'hygiene' ? 'hygiene' : 'supplements',
+          initialTab: query.get('tab') === 'hygiene' ? 'hygiene' : query.get('tab') === 'food_supplements' ? 'food_supplements' : query.get('tab') === 'formula' ? 'formula' : 'supplements',
           ...(initialGuideId ? { initialGuideId } : {}),
           ...(initialVariantId ? { initialVariantId } : {}),
         };
