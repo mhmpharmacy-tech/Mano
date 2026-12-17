@@ -17,10 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 925458721539afccd10bc487a07874cadca1d7c7
+          ref: 0731c7768e8afe7164adb6b64e1a27d4daf1c24f
           persist-credentials: false
       - name: Verify pinned source commit
-        run: test "$(git rev-parse HEAD)" = 925458721539afccd10bc487a07874cadca1d7c7
+        run: test "$(git rev-parse HEAD)" = 0731c7768e8afe7164adb6b64e1a27d4daf1c24f
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -135,6 +135,14 @@ jobs:
           shutil.rmtree(stage)
           extracted.rename(stage)
           print("Verified archive round-trip:",len(expected),"files",archive.stat().st_size,"bytes")
+          # Measure compressed size by directory without removing required inputs.
+          with zipfile.ZipFile(archive) as z:
+              totals={}
+              for item in z.infolist():
+                  group=item.filename.split("/")[0]
+                  totals[group]=totals.get(group,0)+item.compress_size
+          print("ZIP compressed bytes by root:",json.dumps(dict(sorted(totals.items(),key=lambda kv:-kv[1]))))
+          (out/"archive-size-report.json").write_text(json.dumps({"archiveBytes":archive.stat().st_size,"compressedBytesByRoot":totals,"providerLimitVerified":False},indent=2)+"\n")
           PY
       - name: Build candidate with unchanged provenance and mascot validators
         shell: bash
@@ -176,7 +184,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
         uses: actions/upload-artifact@v4
         with:
-          name: mano-liara-source-review-925458721539afccd10bc487a07874cadca1d7c7
+          name: mano-liara-source-review-0731c7768e8afe7164adb6b64e1a27d4daf1c24f
           path: ${{ runner.temp }}/mano-liara-review-artifact/
           if-no-files-found: error
           retention-days: 7
