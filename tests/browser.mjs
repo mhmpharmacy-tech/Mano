@@ -778,6 +778,25 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(await adherence.getAttribute("aria-pressed"), "false");
   assert.equal(await report.count(), 0);
   assert.equal(await followup.getByTestId("care-followup-send-queue-btn").count(), 0);
+  const earlyUrgent = followup.getByTestId("care-followup-early-urgent");
+  const askPharmacist = followup.getByTestId("care-followup-ask-pharmacist-btn");
+  assert.ok(await askPharmacist.isVisible(), "Consultation must be available before answers");
+  assert.equal(await earlyUrgent.count(), 0);
+  await followup.getByTestId("followup-trend-WORSENING").click();
+  assert.ok(await earlyUrgent.isVisible());
+  assert.match(await earlyUrgent.textContent(), /منتظر تکمیل فرم یا پاسخ آنلاین نمانید/);
+  assert.equal(await report.count(), 0);
+  assert.ok(await askPharmacist.isEnabled());
+  await followup.getByRole("button", {name:"شروع مجدد"}).click();
+  assert.equal(await earlyUrgent.count(), 0);
+  await followup.getByTestId("followup-flag-breathing_trouble").check();
+  assert.ok(await earlyUrgent.isVisible(), "Red flag alone triggers urgent warning");
+  assert.equal(await report.count(), 0);
+  for (const id of ["care-followup-save-btn","care-followup-print-btn","care-followup-copy-btn","care-followup-send-queue-btn"]) {
+    assert.equal(await followup.getByTestId(id).count(), 0, "Incomplete report actions must remain absent");
+  }
+  await followup.getByRole("button", {name:"شروع مجدد"}).click();
+  assert.equal(await earlyUrgent.count(), 0);
   await trend.click();
   assert.equal(await report.count(), 0);
   await adherence.click();

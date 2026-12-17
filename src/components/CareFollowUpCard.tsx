@@ -123,6 +123,8 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
     setSentQueueFingerprint(draftFingerprint);
   };
 
+  const urgentBeforeCompletion = !evaluation && (symptomTrend === 'WORSENING' || CARE_FOLLOWUP_ADVERSE_FLAGS.some(flag => flag.isRedFlag && adverseFlagIds.includes(flag.id)));
+
   const severity =
     evaluation?.actionLevel === 'URGENT_ESCALATION'
       ? 'danger'
@@ -254,6 +256,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
         />
       </div>
 
+      {urgentBeforeCompletion && <p data-testid="care-followup-early-urgent" role="alert" className="font-bold text-[var(--mano-danger)]">نشانه هشدار یا بدتر شدن علائم ثبت شده است. منتظر تکمیل فرم یا پاسخ آنلاین نمانید؛ فوراً برای ارزیابی پزشکی اقدام کنید. در وضعیت اورژانسی با ۱۱۵ تماس بگیرید.</p>}
       {!evaluation && <p role="status" className="text-sm">روند علائم و وضعیت مصرف دارو را مشخص کنید. در صورت وجود نشانه خطر، منتظر تکمیل فرم یا پاسخ داروساز نمانید و فوراً به پزشک یا اورژانس مراجعه کنید.</p>}
       {evaluation && <SeverityAlert
         severity={severity}
@@ -325,7 +328,10 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
             <ClipboardCopy className="h-4 w-4" />
             <span>کپی خلاصه</span>
           </button>
-          <button
+
+        </div>
+      </div>}
+      <button
             type="button"
             data-testid="care-followup-ask-pharmacist-btn"
             onClick={onAskPharmacist}
@@ -334,8 +340,6 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
             <Stethoscope className="h-4 w-4" />
             <span>صفحه مشاوره داروساز</span>
           </button>
-        </div>
-      </div>}
     </section>
   );
 };
