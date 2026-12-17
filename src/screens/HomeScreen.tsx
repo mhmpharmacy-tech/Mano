@@ -181,9 +181,9 @@ export const HomeScreen: React.FC = () => {
         )}
       </section>
 
-      <button type="button" data-testid="home-product-atlas" onClick={() => navigate({ name: 'product-atlas' })} className="flex min-h-[64px] w-full items-center justify-between gap-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-4 text-right focus-visible:outline-2 focus-visible:outline-offset-2">
-        <span className="flex min-w-0 flex-1 items-center gap-3"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]"><ManoFeatureGlyph iconKey="Pill" className="h-6 w-6" /></span><span className="min-w-0"><span className="block font-extrabold text-[var(--mano-primary)]">اطلس محصولات مانو</span><span className="block text-xs leading-6 text-[var(--mano-muted)]">شناخت بسته‌بندی دارو، مکمل و شیر خشک</span></span></span>
-        <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
+      <button type="button" data-testid="home-product-atlas" onClick={() => navigate({ name: 'product-atlas' })} className="flex min-h-[64px] w-full items-center justify-between gap-[8px] rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-[12px] text-right focus-visible:outline-2 focus-visible:outline-offset-2">
+        <span className="flex min-w-0 flex-1 items-center gap-[8px]"><span className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[14px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]"><ManoFeatureGlyph iconKey="Pill" className="h-[24px] w-[24px]" /></span><span data-testid="home-atlas-copy" className="min-w-0 flex-1"><span className="block font-extrabold text-[var(--mano-primary)]">اطلس محصولات مانو</span><span className="block text-xs leading-6 text-[var(--mano-muted)]">شناخت بسته‌بندی دارو، مکمل و شیر خشک</span></span></span>
+        <ArrowLeft aria-hidden="true" className="h-[20px] w-[20px] shrink-0" />
       </button>
 
       {/* 1. Luminous Soft-Glass Hero Sanctuary — Product Introduction & Quick Actions */}
