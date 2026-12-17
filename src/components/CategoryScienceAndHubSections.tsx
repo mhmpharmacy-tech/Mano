@@ -346,7 +346,7 @@ export const FoodSupplementsHubSection: React.FC<{
 
       <div className="flex flex-wrap gap-2" role="group" aria-label="فیلتر دسته مکمل غذایی">
         {[
-          { id: 'all' as const, label: 'همه مکمل‌های غذایی (۶)' },
+          { id: 'all' as const, label: `همه مکمل‌های غذایی (${FOOD_SUPPLEMENTS_CATALOG.variants.length.toLocaleString('fa-IR')})` },
           { id: 'cereals' as const, label: 'سرلاک و غلات کمکی (۶ ماه+)' },
           { id: 'growth' as const, label: 'گین‌آپ و پدیاشور (وزن‌گیری ۱–۲ سال+)' },
         ].map((f) => (
@@ -354,6 +354,7 @@ export const FoodSupplementsHubSection: React.FC<{
             key={f.id}
             type="button"
             data-testid={`food-filter-${f.id}`}
+            aria-pressed={subFilter === f.id}
             onClick={() => setSubFilter(f.id)}
             className={`min-h-[44px] rounded-full border px-3.5 text-xs font-extrabold transition-colors ${
               subFilter === f.id
@@ -366,6 +367,7 @@ export const FoodSupplementsHubSection: React.FC<{
         ))}
       </div>
 
+      <p role="status" className="text-xs leading-6 text-[var(--mano-muted)]">{filteredCatalog.variants.length.toLocaleString('fa-IR')} گونه محصول در این دسته ثبت شده است؛ فیلتر به معنی تأیید مصرف یا موجودی نیست.</p>
       <IranianProductVariantsSection
         catalog={filteredCatalog}
         childAgeMonths={childAgeMonths}
@@ -413,6 +415,7 @@ export const InfantFormulaHubAndComparatorSection: React.FC<{
     >
       <CategoryScienceBanner spec={banner} />
 
+      <p className="rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] p-3 text-sm leading-7 text-[var(--mano-info)]">این بخش برای شناخت و مقایسه ترکیبات است؛ انتخاب یا تغییر شیرخشک، به‌ویژه فرآورده‌های ویژه، نیازمند بررسی شرایط کودک با پزشک یا داروساز است.</p>
       <VerifiedInfantFormulaGuideCard
         childAgeMonths={childAgeMonths}
         childAliasFa={childAliasFa}
