@@ -77,12 +77,66 @@ jobs:
           print("Staged regular tracked files:",copied)
           print("Candidate source input review only; existing .liaraignore and CLI preflight remain unchanged.")
           PY
+      - name: Create and independently round-trip review source ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, shutil, subprocess, zipfile
+          from pathlib import Path
+          temp = Path(os.environ["RUNNER_TEMP"])
+          stage = temp / "mano-liara-source-review"
+          out = temp / "mano-liara-review-artifact"
+          out.mkdir(exist_ok=False)
+          archive = out / "mano-liara-source-review.zip"
+          files = sorted(p for p in stage.rglob("*") if p.is_file())
+          def digest(p):
+              with p.open("rb") as h:
+                  return hashlib.file_digest(h,"sha256").hexdigest()
+          expected = {p.relative_to(stage).as_posix(): digest(p) for p in files}
+          with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+              for p in files:
+                  z.write(p,p.relative_to(stage).as_posix())
+          extracted = temp / "mano-liara-source-roundtrip"
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              assert len(z.namelist()) == len(expected) and set(z.namelist()) == set(expected)
+              for item in z.infolist():
+                  assert not item.filename.startswith("/") and ".." not in Path(item.filename).parts
+                  assert not item.is_dir()
+              z.extractall(extracted)
+          actual = {p.relative_to(extracted).as_posix(): digest(p) for p in extracted.rglob("*") if p.is_file()}
+          assert actual == expected, "ZIP round-trip changed source inputs"
+          sha = subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          (out / "review-manifest.json").write_text(json.dumps({"checkoutCommit":sha,"archiveSha256":digest(archive),"archiveBytes":archive.stat().st_size,"fileCount":len(expected),"purpose":"review-only; not provider upload approval","files":expected},indent=2)+"\n")
+          shutil.rmtree(stage)
+          extracted.rename(stage)
+          print("Verified archive round-trip:",len(expected),"files",archive.stat().st_size,"bytes")
+          PY
       - name: Build candidate with unchanged provenance and mascot validators
         shell: bash
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/mano-liara-source-review"
           npm ci
+          # Record advisory evidence; never force-upgrade dependencies or treat a failed audit as clean.
+          set +e
+          npm audit --omit=dev --json > "$RUNNER_TEMP/mano-runtime-audit.json"
+          audit_status=$?
+          set -e
+          python3 - "$audit_status" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          temp=Path(os.environ["RUNNER_TEMP"])
+          data=json.loads((temp/"mano-runtime-audit.json").read_text())
+          counts=data.get("metadata",{}).get("vulnerabilities")
+          if not isinstance(counts,dict):
+              raise SystemExit("npm audit result unavailable; do not infer safety")
+          items=[{"package":name,"severity":item.get("severity"),"direct":item.get("isDirect"),"fixAvailable":item.get("fixAvailable")} for name,item in sorted(data.get("vulnerabilities",{}).items())]
+          summary={"auditExitCode":int(sys.argv[1]),"productionOnly":True,"counts":counts,"packages":items}
+          (temp/"mano-liara-review-artifact"/"runtime-audit-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print("Production dependency advisory counts:",json.dumps(counts))
+          PY
           MANO_CARE_LIARA_REVIEW=false VITE_MANO_PRIVATE_CARE=false VITE_MANO_ONLINE_ENABLED=false VITE_MANO_CATALOG_REVIEW=false npm run build
           npm run verify:web-build
           node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; const m=JSON.parse(fs.readFileSync("dist/mano-release.json","utf8")); assert.equal(m.buildKind,"public"); assert.equal(m.checkoutCommit,null); assert.ok(m.displayAssetCount>0);'
@@ -90,4 +144,12 @@ jobs:
           env -u MANO_CARE_LIARA_REVIEW -u VITE_MANO_PRIVATE_CARE -u VITE_MANO_ONLINE_ENABLED sh liara_post_build.sh
           sha256sum --quiet -c "$RUNNER_TEMP/mano-public-source-review.sha256"
           npm run verify:web-build -- dist-care-review
-          echo "Candidate build succeeded; this is not provider-filter or deployment proof. No source archive exported, no token used, no application deployed."
+          echo "Candidate ZIP rebuilt successfully; provider upload and deployment remain unverified. No token used, no application deployed."
+      - name: Upload review-only ZIP and evidence after successful rebuild
+        if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-liara-source-review-${{ github.sha }}
+          path: ${{ runner.temp }}/mano-liara-review-artifact/
+          if-no-files-found: error
+          retention-days: 7
