@@ -131,7 +131,7 @@ export const HomeScreen: React.FC = () => {
 
   return (
     <div
-      className="mano-flow-page min-w-0 space-y-7 [overflow-wrap:anywhere] sm:space-y-8"
+      className="mano-flow-page min-w-0 space-y-5 [overflow-wrap:anywhere] sm:space-y-8"
       data-testid="home-screen"
     >
       <section aria-label="مسیر ورود به مانوکید" data-testid="home-role-entry" className="space-y-3">
@@ -181,11 +181,6 @@ export const HomeScreen: React.FC = () => {
         )}
       </section>
 
-      <button type="button" data-testid="home-product-atlas" onClick={() => navigate({ name: 'product-atlas' })} className="flex min-h-[64px] w-full items-center justify-between gap-[8px] rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-[12px] text-right focus-visible:outline-2 focus-visible:outline-offset-2">
-        <span className="flex min-w-0 flex-1 items-center gap-[8px]"><span className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[14px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]"><ManoFeatureGlyph iconKey="Pill" className="h-[24px] w-[24px]" /></span><span data-testid="home-atlas-copy" className="min-w-0 flex-1"><span className="block font-extrabold text-[var(--mano-primary)]">اطلس محصولات مانو</span><span className="block text-xs leading-6 text-[var(--mano-muted)]">شناخت بسته‌بندی دارو، مکمل و شیر خشک</span></span></span>
-        <ArrowLeft aria-hidden="true" className="h-[20px] w-[20px] shrink-0" />
-      </button>
-
       {/* 1. Luminous Soft-Glass Hero Sanctuary — Product Introduction & Quick Actions */}
       <section
         aria-labelledby="home-heading"
@@ -216,7 +211,7 @@ export const HomeScreen: React.FC = () => {
           className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/40 via-white/10 to-transparent dark:from-white/[0.08] dark:via-white/[0.02] dark:to-transparent"
         />
 
-        <div className="relative z-10 grid grid-cols-1 items-center gap-5 md:grid-cols-12 md:gap-7">
+        <div className="relative z-10 grid grid-cols-1 items-center gap-4 md:grid-cols-12 md:gap-7">
           <div className="min-w-0 space-y-3 md:col-span-7 md:space-y-3.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-white/80 px-3 py-1 text-xs font-bold text-[var(--mano-primary)] backdrop-blur-md dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-muted)]">
@@ -282,7 +277,7 @@ export const HomeScreen: React.FC = () => {
               </button>
             </div>
 
-            <div className="hero-text relative overflow-hidden space-y-3.5 rounded-[22px] border border-white/70 bg-gradient-to-br from-white/75 via-white/55 to-[var(--mano-glass-tint-sage)] p-5 antialiased shadow-[var(--mano-shadow-glass),var(--mano-glass-rim)] backdrop-blur-xl sm:p-6 dark:border-white/15 dark:from-white/[0.12] dark:via-white/[0.07] dark:to-white/[0.03]">
+            <div className="hero-text relative overflow-hidden space-y-3 rounded-[22px] border border-white/70 bg-gradient-to-br from-white/75 via-white/55 to-[var(--mano-glass-tint-sage)] p-3.5 antialiased shadow-[var(--mano-shadow-glass),var(--mano-glass-rim)] backdrop-blur-xl sm:p-6 dark:border-white/15 dark:from-white/[0.12] dark:via-white/[0.07] dark:to-white/[0.03]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-l from-transparent via-white/85 to-transparent dark:via-white/30"
@@ -419,6 +414,12 @@ export const HomeScreen: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Product discovery follows the primary care actions; keep its direct entry. */}
+      <button type="button" data-testid="home-product-atlas" onClick={() => navigate({ name: 'product-atlas' })} className="flex min-h-[64px] w-full items-center justify-between gap-[8px] rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-[12px] text-right focus-visible:outline-2 focus-visible:outline-offset-2">
+        <span className="flex min-w-0 flex-1 items-center gap-[8px]"><span className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[14px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]"><ManoFeatureGlyph iconKey="Pill" className="h-[24px] w-[24px]" /></span><span data-testid="home-atlas-copy" className="min-w-0 flex-1"><span className="block font-extrabold text-[var(--mano-primary)]">اطلس محصولات مانو</span><span className="block text-xs leading-6 text-[var(--mano-muted)]">شناخت بسته‌بندی دارو، مکمل و شیر خشک</span></span></span>
+        <ArrowLeft aria-hidden="true" className="h-[20px] w-[20px] shrink-0" />
+      </button>
 
       {/* Unified Connected Workspace Sheet — Product Discovery, Quick Tools & Supplements */}
       <div className="mano-sheet">
