@@ -1,4 +1,4 @@
-name: MANO Visual Studio pinned encrypted source review
+name: MANO Visual Studio Asmavit original source review
 on:
   push:
     branches: [review/visual-studio-highres-batch01-20261217]
@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==12.1.1
-      - name: Retrieve pinned originals into temporary private review envelope
+      - name: Retrieve candidate originals into temporary private review envelope
         run: |
           set -eu
           umask 077
@@ -53,11 +53,9 @@ jobs:
           from PIL import Image
           Image.MAX_IMAGE_PIXELS=16000000
           pins=[
-            ('asam-front.jpg','https://asamdaroo.com/wp-content/uploads/2024/06/Iran-Darouk-Thymex-Plus-Anti-Tussive-And-Expectorant-140-ml.jpg','c9c7dd73dd5c2ac3e1ee9d2b5a8cc129257b37e1086ce9be67513b8a6df9ef81'),
-            ('asam-box.jpg','https://asamdaroo.com/wp-content/uploads/2024/06/Iran-Darouk-Thymex-Plus-Anti-Tussive-And-Expectorant.jpg','5ade3d40f6e0065edf1cffa204d76533b10b8f9503e13038626910929415401b'),
-            ('balad-1.webp','https://baladdaroo.com/wp-content/uploads/2024/12/Thymex-plus-syrup-1-1.webp','ce70c3a0fcea20236293c1abf7e8e780ff90d10a0893074ebeaafc4f2179c662'),
-            ('balad-2.webp','https://baladdaroo.com/wp-content/uploads/2024/12/Thymex-plus-syrup-2-1.webp','b4857713105347ff61575d687683f736f4cff53933bd7dec3768ab0b7c0e8e1e'),
-            ('balad-3.webp','https://baladdaroo.com/wp-content/uploads/2024/12/Thymex-plus-syrup-3-1.webp','5baed937e07c764ee44137f8747b79b95fef681edb3f954f423977834104988f')]
+            ('asmavit-front.jpg','https://darunex.com/wp-content/uploads/2025/01/a83f48ea574bec7c74de37b819b8475334c7e144_1685458663.jpg',None),
+            ('asmavit-2.jpg','https://darunex.com/wp-content/uploads/2025/01/97697c8bafda4eaa0f6322701a80385ec0ad0200_1685458668.jpg',None),
+            ('asmavit-3.jpg','https://darunex.com/wp-content/uploads/2025/01/a0a048a588f681ab544554c7d00f558be567cba9_1685458672.jpg',None)]
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args,**kwargs): raise ValueError('redirect refused')
           op=urllib.request.build_opener(NoRedirect())
@@ -67,7 +65,8 @@ jobs:
                   row={'name':name,'url':url,'expected':expected,'approved':False}
                   try:
                       with op.open(urllib.request.Request(url,headers={'User-Agent':'MANO product reference review/1.0'}),timeout=15) as r: data=r.read(8000001)
-                      if len(data)>8000000 or hashlib.sha256(data).hexdigest()!=expected: raise ValueError('size or pinned hash mismatch')
+                      if len(data)>8000000 or (expected and hashlib.sha256(data).hexdigest()!=expected): raise ValueError('size or pinned hash mismatch')
+                      row['sha256']=hashlib.sha256(data).hexdigest()
                       with Image.open(io.BytesIO(data)) as im:
                           im.load()
                           if im.format not in ('JPEG','WEBP') or getattr(im,'n_frames',1)!=1: raise ValueError('invalid format')
@@ -78,13 +77,13 @@ jobs:
                   report.append(row)
               archive.writestr('manifest.json',json.dumps(report,indent=2))
           print(json.dumps(report,indent=2))
-          if not any(r['retrieved'] for r in report): raise SystemExit('no pinned originals recovered')
+          if not any(r['retrieved'] for r in report): raise SystemExit('no candidate originals recovered')
           PY
-          openssl cms -encrypt -binary -aes-256-gcm -in originals.zip -outform DER -out thymex-review.cms recipient.pem
+          openssl cms -encrypt -binary -aes-256-gcm -in originals.zip -outform DER -out asmavit-review.cms recipient.pem
           rm -f originals.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: mano-thymex-encrypted-review-only
-          path: ${{ runner.temp }}/thymex-review.cms
+          name: mano-asmavit-encrypted-review-only
+          path: ${{ runner.temp }}/asmavit-review.cms
           retention-days: 1
           if-no-files-found: error
