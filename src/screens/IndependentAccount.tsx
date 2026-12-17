@@ -289,7 +289,7 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
   const unavailableCase = Boolean(caseId && !selectedCase);
 
   return <form className={'no-print ' + section} data-testid="private-followup-form" onChange={(event) => {
-    if ((event.target as HTMLInputElement).name !== 'shareConsent') setShareConsent(false);
+    if (!(event.target instanceof HTMLInputElement && event.target.name === 'shareConsent')) setShareConsent(false);
   }} onSubmit={(event) => {
     if (!selectedChild || unavailableCase || (caseId && (urgent || !shareConsent))) {
       event.preventDefault();
