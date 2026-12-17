@@ -277,14 +277,14 @@ export const SupplementsHygieneScreen: React.FC<{
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="بخش‌های مکمل، سرلاک، شیرخشک و بهداشت">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="بخش‌های مکمل، سرلاک، شیرخشک و بهداشت">
             <button
               type="button"
               role="tab"
               data-testid="tab-supplements"
               aria-selected={activeTab === 'supplements'}
               onClick={() => setActiveTab('supplements')}
-              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+              className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'supplements'
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -299,7 +299,7 @@ export const SupplementsHygieneScreen: React.FC<{
               data-testid="tab-food-supplements"
               aria-selected={activeTab === 'food_supplements'}
               onClick={() => setActiveTab('food_supplements')}
-              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+              className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'food_supplements'
                   ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -314,7 +314,7 @@ export const SupplementsHygieneScreen: React.FC<{
               data-testid="tab-formula"
               aria-selected={activeTab === 'formula'}
               onClick={() => setActiveTab('formula')}
-              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+              className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'formula'
                   ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -329,7 +329,7 @@ export const SupplementsHygieneScreen: React.FC<{
               data-testid="tab-hygiene"
               aria-selected={activeTab === 'hygiene'}
               onClick={() => setActiveTab('hygiene')}
-              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+              className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'hygiene'
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -355,6 +355,7 @@ export const SupplementsHygieneScreen: React.FC<{
                     <button
                       key={f.id}
                       type="button"
+                      aria-pressed={ageFilter === f.id}
                       onClick={() => setAgeFilter(f.id)}
                       className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold ${
                         ageFilter === f.id
@@ -372,6 +373,7 @@ export const SupplementsHygieneScreen: React.FC<{
                   <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mano-muted)]" />
                   <input
                     type="search"
+                    aria-label="جست‌وجوی راهنمای مکمل و بهداشت"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="جست‌وجو: سیدرال، پدی‌لاکت، سرلاک، گین‌آپ، فیروز..."
@@ -397,6 +399,7 @@ export const SupplementsHygieneScreen: React.FC<{
                       key={topic.id}
                       type="button"
                       data-testid={`supp-topic-chip-${topic.id}`}
+                      aria-pressed={supplementTopicFilter === topic.id}
                       onClick={() => setSupplementTopicFilter(topic.id)}
                       className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
                         supplementTopicFilter === topic.id
@@ -416,6 +419,7 @@ export const SupplementsHygieneScreen: React.FC<{
                       key={topic.id}
                       type="button"
                       data-testid={`hyg-topic-chip-${topic.id}`}
+                      aria-pressed={hygieneTopicFilter === topic.id}
                       onClick={() => setHygieneTopicFilter(topic.id)}
                       className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
                         hygieneTopicFilter === topic.id
@@ -447,6 +451,7 @@ export const SupplementsHygieneScreen: React.FC<{
                 <button
                   type="button"
                   data-testid="supplements-match-child-age-btn"
+                  aria-pressed={ageFilter === recommendedChildBracket}
                   onClick={() =>
                     setAgeFilter(ageFilter === recommendedChildBracket ? 'ALL' : recommendedChildBracket)
                   }
@@ -505,7 +510,7 @@ export const SupplementsHygieneScreen: React.FC<{
 
             {filteredGuides.length === 0 ? (
               <div className="space-y-3 py-6 text-center">
-                <p className="text-sm font-bold text-[var(--mano-ink)]">
+                <p role="status" className="text-sm font-bold text-[var(--mano-ink)]">
                   موردی با این فیلتر سنی یا جست‌وجو پیدا نشد.
                 </p>
                 <button
@@ -559,12 +564,12 @@ export const SupplementsHygieneScreen: React.FC<{
                             </span>
                           ) : null}
                         </div>
-                        <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
+                        <h3 className="font-display-fa break-words text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
                         <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p>
                         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                           {catalogCount > 0 ? (
                             <span className="inline-block rounded-[8px] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
-                              {toPersianDigits(catalogCount)} برند ایرانی + مقایسه اختصاصی
+                              {toPersianDigits(catalogCount)} گونه محصول ثبت‌شده + مقایسه
                             </span>
                           ) : null}
                           {guide.shortHighlightFa ? (
