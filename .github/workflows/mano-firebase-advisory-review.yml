@@ -1,0 +1,57 @@
+name: MANO Firebase runtime advisory remediation review
+on:
+  push:
+    branches: [review/firebase-runtime-advisory-20261217]
+    paths:
+      - '.github/workflows/mano-firebase-advisory-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  locked-update-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Generate targeted non-major lockfile update
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp package.json "$RUNNER_TEMP/mano-package-before.json"
+          npm install --package-lock-only --ignore-scripts --save-exact firebase@13.5.1 --no-audit --no-fund
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const before=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/mano-package-before.json','utf8'));
+          const after=JSON.parse(fs.readFileSync('package.json','utf8'));
+          assert.equal(before.dependencies.firebase,'13.4.0');
+          assert.equal(after.dependencies.firebase,'13.5.1');
+          before.dependencies.firebase=after.dependencies.firebase;
+          assert.deepEqual(before,after,'No unrelated package.json changes permitted');
+          const lock=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          assert.equal(lock.packages[''].dependencies.firebase,'13.5.1');
+          assert.equal(lock.packages['node_modules/firebase'].version,'13.5.1');
+          JS
+      - name: Verify resolved dependencies and audit production packages
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high
+      - name: Run existing application validations
+        run: |
+          npm run check
+          npm run build
+          npm run verify:web-build
+      - name: Preserve verified proposed manifests for independent review
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-firebase-13-5-1-reviewed-manifests
+          path: |
+            package.json
+            package-lock.json
+          if-no-files-found: error
+          retention-days: 7
