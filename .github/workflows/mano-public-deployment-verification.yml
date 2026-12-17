@@ -18,6 +18,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Fetch independent current main reference (read-only)
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          path: release-reference
+          persist-credentials: false
+      - name: Pin expected GitHub commit and registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected="$(git -C release-reference rev-parse --verify HEAD)"
+          [[ "$expected" =~ ^[0-9a-f]{40}$ ]]
+          registry="$GITHUB_WORKSPACE/release-reference/src/data/catalog-review/normalized-display-photos.json"
+          test -s "$registry"
+          printf 'MANO_EXPECTED_COMMIT=%s\nMANO_EXPECTED_REGISTRY=%s\n' "$expected" "$registry" >> "$GITHUB_ENV"
+          echo "Expected main snapshot: $expected"
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -31,6 +47,8 @@ jobs:
           import { createHash } from 'node:crypto';
           const origin = 'https://manokid.com';
           let failures = 0;
+          let careTransportReady = false;
+          let appLinksAvailable = false;
           async function check(name, pathname, verify, required = true, extraHeaders = {}) {
             try {
               const r = await fetch(origin + pathname, {redirect:'error',signal:AbortSignal.timeout(12000),headers:{'cache-control':'no-cache',...extraHeaders}});
@@ -57,15 +75,21 @@ jobs:
           await check('atlas reference bytes','/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp',async r=>r.headers.get('content-type')?.startsWith('image/') && createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex')==='0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8');
           await check('care readiness (not production authorization)','/api/care/ready',async r=>{
             const j=await r.json();console.log('Care contract recognized: '+(j.contract==='mano-care-v1')+'; encrypted DB transport: '+(j.databaseTls===true));
-            return j.ready===true && j.contract==='mano-care-v1' && j.databaseTls===true;
+            careTransportReady=j.ready===true && j.contract==='mano-care-v1' && j.databaseTls===true;
+            return careTransportReady;
           },false,{'x-mano-care':'1'});
-          await check('Android assetlinks JSON (signer not independently verified)','/.well-known/assetlinks.json',async r=>/^application\/json(?:\s*;|$)/i.test(r.headers.get('content-type')||'') && Array.isArray(await r.json()),false);
-          console.log('No exact deployed commit, authenticated workflow, or release signer verification is implied.');
+          await check('Android assetlinks JSON (signer not independently verified)','/.well-known/assetlinks.json',async r=>{
+            const statements=await r.json();
+            appLinksAvailable=/^application\/json(?:\s*;|$)/i.test(r.headers.get('content-type')||'') && Array.isArray(statements) && statements.length>0;
+            return appLinksAvailable;
+          },false);
+          console.log(JSON.stringify({scope:'separate-release-gates',careTransportReady,appLinksAvailable,androidSignerVerified:false,clinicalReleaseAuthorized:false,careRelease:'HOLD',androidRelease:'HOLD'}));
+          console.log('Public web probe is separate from care and Android release gates; no authenticated workflow, signer or clinical readiness verification is implied.');
           process.exitCode=failures?1:0;
           JS
-      - name: Compare live normalized display catalog against this checkout
+      - name: Compare live normalized display catalog against pinned main
         if: ${{ !cancelled() && steps.catalog-test.outcome == 'success' }}
         run: node scripts/verify-live-normalized-display.mjs
-      - name: Compare served release marker and index against current catalog
+      - name: Compare served release marker, reported SHA and index against pinned main
         if: ${{ !cancelled() && steps.catalog-test.outcome == 'success' }}
         run: node scripts/verify-live-release.mjs
