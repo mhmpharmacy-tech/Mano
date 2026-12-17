@@ -69,7 +69,6 @@ import {
   InfantFormulaHubAndComparatorSection,
 } from '../components/CategoryScienceAndHubSections.tsx';
 import { PopularSupplementsQuickShowcase } from '../components/PopularSupplementsQuickShowcase.tsx';
-import { getCategoryScienceBanner } from '../data/categoryScienceAndFoodCatalog.ts';
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
 type CareGuideTab = 'supplements' | 'food_supplements' | 'formula' | 'hygiene';
@@ -537,7 +536,6 @@ export const SupplementsHygieneScreen: React.FC<{
               <div className={activeTab === 'supplements' ? 'grid grid-cols-1 gap-2 sm:grid-cols-2' : 'mano-list-divided border-t border-[var(--mano-hairline)]'}>
                 {filteredGuides.map((guide) => {
                   const catalogCount = getIranianCatalogForGuideId(guide.id)?.variants.length ?? 0;
-                  const scienceBanner = guide.tab === 'supplements' ? getCategoryScienceBanner(guide.id) : null;
                   return (
                     <button
                       key={guide.id}
@@ -565,11 +563,6 @@ export const SupplementsHygieneScreen: React.FC<{
                         <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--mano-success)]">
                           <GuideTopicIcon guideId={guide.id} className="h-4 w-4 shrink-0" />
                           <span>{guide.ageGroupFa}{guide.tab !== 'supplements' ? ` · ${guide.sourceLabelFa}` : ''}</span>
-                          {scienceBanner && guide.tab !== 'supplements' ? (
-                            <span className="inline-flex items-center rounded-full bg-[var(--mano-gold-soft)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
-                              {scienceBanner.characterNameFa}
-                            </span>
-                          ) : null}
                         </div>
                         <h3 className="font-display-fa break-words text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
                         {guide.tab !== 'supplements' ? <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p> : null}

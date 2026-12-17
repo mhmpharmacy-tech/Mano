@@ -197,6 +197,11 @@ async function verifyRemainingFormDialogs(browser, errors) {
   const back = categoryHub.getByTestId("category-hub-back-btn");
   assert.equal(await back.evaluate(element => element === document.activeElement), true, "Category navigation must move focus to a usable control");
   await assertNoPageOverflow(page, "320px supplement category");
+  await back.click();
+  await categoryHub.waitFor({ state: "hidden" });
+  assert.equal(await categoryTrigger.evaluate(element => element === document.activeElement), true, "Returning from a category must restore focus");
+  await categoryTrigger.click();
+  await categoryHub.waitFor();
   const productTrigger = categoryHub.locator('[data-testid^="open-supplement-variant-"]').first();
   const productId = (await productTrigger.getAttribute('data-testid')).replace('open-supplement-variant-', '');
   assert.equal(await categoryHub.locator('[data-testid^="variant-ingredients-table-"]').count(), 0, 'Category list must not contain expanded product ingredient tables');
@@ -210,6 +215,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   await productPage.waitFor();
   await productPage.getByTestId('supplement-variant-back').click();
   await categoryHub.waitFor();
+  assert.equal(await categoryHub.getByTestId(`open-supplement-variant-${productId}`).evaluate(element => element === document.activeElement), true, 'Returning to products restores focus to the selected product');
   await categoryHub.getByTestId('category-hub-back-btn').click();
   await categoryHub.waitFor({ state: "hidden" });
   assert.ok(await categoryTrigger.isVisible(), 'Returning from a product and category must restore the list');

@@ -214,7 +214,19 @@ export const DedicatedSupplementCategoryHub: React.FC<{
   const comparatorRef = useRef<HTMLDivElement>(null);
   const backRef = useRef<HTMLButtonElement>(null);
   const selectedVariant = catalog?.variants.find(variant => variant.id === initialVariantId);
-  useEffect(() => { backRef.current?.focus(); }, [guide.id, initialVariantId]);
+  const lastVariantRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (initialVariantId && selectedVariant) {
+      lastVariantRef.current = selectedVariant.id;
+      backRef.current?.focus();
+    } else if (lastVariantRef.current) {
+      const target = document.querySelector<HTMLElement>(`[data-testid="open-supplement-variant-${CSS.escape(lastVariantRef.current)}"]`);
+      (target ?? backRef.current)?.focus();
+      lastVariantRef.current = null;
+    } else {
+      backRef.current?.focus();
+    }
+  }, [guide.id, initialVariantId, selectedVariant]);
 
   if (selectedVariant && catalog) return (
     <section data-testid={`supplement-variant-page-${selectedVariant.id}`} className="mano-sheet space-y-4 p-3 sm:p-5">
