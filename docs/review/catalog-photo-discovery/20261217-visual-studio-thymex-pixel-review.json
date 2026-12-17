@@ -1,0 +1,94 @@
+{
+  "productKey": "family:thymex-plus-irandarouk-140",
+  "baseMain": "efb47a460cd32848a97048a899a8947ebad7b790",
+  "sourceRun": 50057569970,
+  "encryptedArtifact": 17118976802,
+  "originalsTransferredAndHashVerified": 5,
+  "reviewed": 5,
+  "normalized": 2,
+  "rejected": 3,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "publicationAllowed": false,
+  "runtimeImported": false,
+  "priorReference": {
+    "sha256": "1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758",
+    "pixels": [
+      150,
+      150
+    ],
+    "note": "Existing owner-approved gallery-only image is a thumbnail of the same Asam bottle URL. Retain prior authorization scope; no independent reuse rights verified."
+  },
+  "candidates": [
+    {
+      "name": "asam-front.jpg",
+      "original": "c9c7dd73dd5c2ac3e1ee9d2b5a8cc129257b37e1086ce9be67513b8a6df9ef81",
+      "normalized": "3ad04fdbb0202b539cac5227460c2261624f0a9dcf1cb11d82e8269f58aaa602",
+      "sourcePixels": [
+        1024,
+        1024
+      ],
+      "crop": [
+        342,
+        56,
+        681,
+        969
+      ],
+      "output": [
+        1600,
+        1600
+      ],
+      "estimatedLongSide": 1306,
+      "center": [
+        799.5,
+        800
+      ],
+      "lossless": true,
+      "visual": "matching bottle, clean white background; same photograph as prior thumbnail",
+      "disposition": "hold_reuse_rights"
+    },
+    {
+      "name": "asam-box.jpg",
+      "original": "5ade3d40f6e0065edf1cffa204d76533b10b8f9503e13038626910929415401b",
+      "normalized": "1501c96e303b8d8751a724c2961fa3f3e5e1f70de897668662889fda285a7803",
+      "sourcePixels": [
+        1024,
+        1024
+      ],
+      "crop": [
+        246,
+        54,
+        778,
+        969
+      ],
+      "output": [
+        1600,
+        1600
+      ],
+      "estimatedLongSide": 1306,
+      "center": [
+        799.5,
+        800
+      ],
+      "lossless": true,
+      "visual": "matching box and bottle, readable Thymex Plus and Iran Darouk, 140 mL label; preferred candidate, no clinical claim",
+      "disposition": "hold_reuse_rights"
+    },
+    {
+      "name": "balad-1.webp",
+      "sha256": "ce70c3a0fcea20236293c1abf7e8e780ff90d10a0893074ebeaafc4f2179c662",
+      "disposition": "reject_retailer_watermark"
+    },
+    {
+      "name": "balad-2.webp",
+      "sha256": "b4857713105347ff61575d687683f736f4cff53933bd7dec3768ab0b7c0e8e1e",
+      "disposition": "reject_retailer_watermark_and_measurement_overlay"
+    },
+    {
+      "name": "balad-3.webp",
+      "sha256": "5baed937e07c764ee44137f8747b79b95fef681edb3f954f423977834104988f",
+      "disposition": "reject_retailer_watermark_and_side_view"
+    }
+  ],
+  "note": "Source bytes and derivatives verified in private processing environment. No image bytes published to repository; original hashes preserved. Existing main assets unchanged. Rights unverified; do not merge temporary encrypted acquisition workflow."
+}
