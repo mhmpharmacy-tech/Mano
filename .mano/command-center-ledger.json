@@ -265,6 +265,14 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49866751706"
       ],
       "note": "Live probe synthetic tests 4/4, six public checks passed, three normalized image sentinels HTTP404, 377 skipped, DB TLS false, assetlinks 404. PR611 emits build kind, optional checkout SHA, built index SHA256, registry SHA256 and display count; verifies artifact fields in both builds. No provider access, exact deployment, production activation or deployment claimed."
+    },
+    {
+      "id": "public-probe-release-marker-c3606030",
+      "type": "system-check",
+      "observed_main": "e24405a51a1140b47c542ad90ce2b1fdabcf3981",
+      "status": "updated_pr_pending_ci",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/574",
+      "note": "Reconciled probe with current main and added independent bounded GET-only release marker/index/registry consistency check with four synthetic tests. Missing marker, wrong registry, wrong index, invalid metadata fail distinctly. No deployment or exact deployed SHA proof; PR611 CI still pending."
     }
   ]
 }
