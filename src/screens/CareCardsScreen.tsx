@@ -119,7 +119,8 @@ const LegacyCareCardsScreen: React.FC = () => {
       titleFa: card.titleFa,
       subtitleFa: card.subtitleFa,
       badgeFa: card.badgeFa,
-      childSummaryFa: `کودک: ${childProfile.aliasFa} · رده سنی: ${ageLabel}`,
+      // The saved summary already contains the child's identity at card creation.
+      // Never add the currently selected child's identity to a historical card.
       generatedAtFa: card.createdAtLabelFa,
       sections: [
         {
