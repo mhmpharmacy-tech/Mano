@@ -1,3 +1,4 @@
+import { buildAtlasBabyCareCounseling } from '../domain/atlasBabyCareCounseling.ts';
 import { buildAtlasDermatologyCounseling } from '../domain/atlasDermatologyCounseling.ts';
 import { buildAtlasRespiratoryCounseling } from '../domain/atlasRespiratoryCounseling.ts';
 import { AtlasNutritionCounseling } from './AtlasNutritionCounseling.tsx';
@@ -14,6 +15,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
   const product=findActiveAtlasProduct(productKey);
   const entry=findPublicAtlasProduct(productKey);
   const residual=atlasResidualReference(productKey);
+  const babyCare=buildAtlasBabyCareCounseling(productKey);
   const dermatology=buildAtlasDermatologyCounseling(productKey);
   const respiratory=buildAtlasRespiratoryCounseling(productKey);
   const [failed,setFailed]=useState(false);
@@ -56,6 +58,12 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         <p className="text-xs leading-6 text-[var(--mano-muted)]">پرسش دارویی غیرفوری است؛ در صورت علائم خطر منتظر پاسخ نمانید.</p>
       </section>
       <AtlasNutritionCounseling productKey={product.key} />
+      {babyCare&&<section data-testid="atlas-baby-care-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
+        <h2 className="font-bold">پرسش متداول این فرآورده مراقبتی</h2>
+        <p className="text-sm font-semibold leading-7">{babyCare.warning}</p>
+        <details><summary className="min-h-[44px] cursor-pointer break-words py-2 text-sm font-bold">{babyCare.question}</summary><p className="break-words text-sm leading-7">{babyCare.answer}</p></details>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">{babyCare.limitation}</p>
+      </section>}
       {dermatology&&<section data-testid="atlas-dermatology-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده پوستی</h2>
         <p className="text-sm font-semibold leading-7">{dermatology.warning}</p>
