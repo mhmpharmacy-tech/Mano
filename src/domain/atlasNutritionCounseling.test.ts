@@ -112,3 +112,17 @@ test('25 infant nutrition records have exact-key education and preserve feeding 
  assert.match(get('family:majan-kid-350').faqs[0].answer,/فرمول شیرخوار/);
  assert.match(get('family:kidowit-junior-vitap-500').faqs[0].answer,/احراز نشده/);
 });
+
+test('24 probiotic records preserve strain-specific education and safety boundaries',()=>{
+ const keys=["base:zisttakhmir-pedilact","base:zisttakhmir-kidilact","base:zisttakhmir-kidilact-zinc","base:zisttakhmir-kidiguard","base:biogaia-drops","base:takgene-biolact","base:takgene-biokid","base:gmp-prokid-drops","base:gmp-prokid-sachet","base:gmp-protect-pouya","base:parsilact-kidiflora","base:yomogi-capsule","family:farabiotic-ramnoflor-drops-5","family:farabiotic-ramnoflor-sachet-10","family:farabiotic-atoflor-drops-5","family:farabiotic-sabular-sachet-10","family:farabiotic-reuteflor-sachet-10","family:arta-baby-synbiotic-30","family:zist-bbcare-15","family:zist-wellgut-d3-15","family:zist-wellgut-one-15","family:zist-wellgut-eczema-30","family:zist-wellgut-gum-gut-30","family:zist-wellgut-multi-kids-30"];
+ const questions=new Set<string>();
+ for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
+ const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
+ assert.match(get('base:zisttakhmir-kidilact').faqs[0].answer,/متعارض/);
+ assert.match(get('base:biogaia-drops').faqs[0].answer,/نسخه معمولی/);
+ assert.match(get('base:gmp-protect-pouya').faqs[0].answer,/LGG/);
+ assert.match(get('base:yomogi-capsule').faqs[0].answer,/کاتتر وریدی مرکزی/);
+ assert.match(get('family:farabiotic-sabular-sachet-10').faqs[0].answer,/ضدقارچ/);
+ assert.match(get('family:farabiotic-reuteflor-sachet-10').faqs[0].answer,/شواهد کافی/);
+ assert.match(get('family:zist-wellgut-multi-kids-30').faqs[0].answer,/مجموع دریافت/);
+});
