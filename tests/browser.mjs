@@ -743,7 +743,10 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
 
   await openRoute(page, "growth", "growth-screen");
   await page.getByTestId("growth-sex-boy").click();
+  assert.equal(await page.getByTestId("growth-sex-boy").getAttribute("aria-pressed"), "true");
+  assert.equal(await page.getByTestId("growth-sex-girl").getAttribute("aria-pressed"), "false");
   await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).click();
+  assert.equal(await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).getAttribute("aria-pressed"), "true");
   await page.getByTestId("growth-age-input").fill("23");
   await page.getByTestId("growth-value-input").fill("84");
   const method = page.getByTestId("growth-height-method-confirm");
