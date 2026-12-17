@@ -202,10 +202,10 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await categoryTrigger.evaluate(element => element === document.activeElement), true, "Returning from a category must restore focus");
   await categoryTrigger.click();
   await categoryHub.waitFor();
-  const productTrigger = categoryHub.locator('[data-testid^="open-supplement-variant-"]').first();
-  const productId = (await productTrigger.getAttribute('data-testid')).replace('open-supplement-variant-', '');
+  const supplementVariantTrigger = categoryHub.locator('[data-testid^="open-supplement-variant-"]').first();
+  const productId = (await supplementVariantTrigger.getAttribute('data-testid')).replace('open-supplement-variant-', '');
   assert.equal(await categoryHub.locator('[data-testid^="variant-ingredients-table-"]').count(), 0, 'Category list must not contain expanded product ingredient tables');
-  await productTrigger.click();
+  await supplementVariantTrigger.click();
   const productPage = page.getByTestId(`supplement-variant-page-${productId}`);
   await productPage.waitFor();
   assert.equal(await productPage.locator('[data-testid^="iranian-variant-"]').count(), 1);
