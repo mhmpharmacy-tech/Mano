@@ -278,7 +278,7 @@ export const HomeScreen: React.FC = () => {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/18">
                   <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
                 </span>
-                <span className="min-w-0 break-words text-center leading-5">ارتباط با داروساز</span>
+                <span className="min-w-0 break-words text-center leading-5">پرسش غیرفوری از داروساز</span>
               </button>
             </div>
 
@@ -308,18 +308,9 @@ export const HomeScreen: React.FC = () => {
                   </span>
                   <span className="min-w-0 break-words">
                     {isOnline
-                      ? 'اتصال اینترنت دستگاه برقرار است'
-                      : 'اتصال اینترنت دستگاه قطع است؛ راهنمای آفلاین را ببینید'}
+                      ? 'دستگاه به شبکه متصل است؛ دسترسی به خدمات آنلاین تأیید نشده است'
+                      : 'دستگاه آفلاین است؛ راهنمای اورژانس همچنان در دسترس است'}
                   </span>
-                </span>
-                <span
-                  className={
-                    isOnline
-                      ? 'inline-flex shrink-0 items-center rounded-full border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-[11.5px] font-bold leading-5 tracking-normal tabular-nums text-[var(--mano-primary)] dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-hero-glow)]'
-                      : 'inline-flex shrink-0 items-center rounded-full border border-[var(--mano-warn-border)] bg-[var(--mano-warn-soft)] px-2.5 py-0.5 text-[11.5px] font-bold leading-5 tracking-normal text-[var(--mano-warn-ink)]'
-                  }
-                >
-                  راهنمای تماس ۱۱۵
                 </span>
               </div>
               <div className="grid grid-cols-1 gap-2.5 pt-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
@@ -351,7 +342,7 @@ export const HomeScreen: React.FC = () => {
                   className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-4 py-2.5 text-[13px] font-semibold leading-5 tracking-normal text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-plum)] hover:text-[var(--mano-on-plum)] active:scale-[0.98] min-[360px]:col-span-2 sm:col-span-1 sm:w-auto sm:text-[13.5px]"
                 >
                   <ManoFeatureGlyph iconKey="NotebookPen" className="h-4 w-4 shrink-0" />
-                  <span className="min-w-0 break-words text-center">مشاوره دارویی</span>
+                  <span className="min-w-0 break-words text-center">تنظیم پرسش دارویی</span>
                   <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-[var(--mano-ease-spring)] group-hover:-translate-x-0.5" />
                 </button>
               </div>
@@ -485,14 +476,14 @@ export const HomeScreen: React.FC = () => {
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 id="home-pharmacist-heading" className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
-                    ارتباط و مشاوره با دکتر داروساز
+                    پرسش دارویی و مشاوره غیرفوری
                   </h2>
                   <span className="rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-surface)]/85 px-2.5 py-0.5 text-[11px] font-bold text-[var(--mano-plum-ink)]">
                     آماده‌سازی پرسش دارویی
                   </span>
                 </div>
                 <p className="text-xs leading-6 text-[var(--mano-muted)]">
-                  پرسش درباره دوز شربت، تداخل دارویی، فاویسم یا مکمل کودک را منظم ثبت کنید تا در گفتگو با دکتر داروساز مرور شود.
+                  پرسش دارویی کودک را برای گفت‌وگو با داروساز آماده کنید. ارسال آنلاین به فعال‌بودن حساب و داروخانه پذیرنده بستگی دارد؛ برای علائم خطر منتظر پاسخ نمانید.
                 </p>
               </div>
             </div>
@@ -502,7 +493,7 @@ export const HomeScreen: React.FC = () => {
               data-testid="home-pharmacist-spotlight-btn"
               className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2.5 rounded-full bg-[var(--mano-plum)] px-5 py-3 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-elevated)] transition-all hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-plum)] sm:text-sm"
             >
-              <span>شروع ارتباط با داروساز</span>
+              <span>آماده‌سازی پرسش دارویی</span>
               <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
             </button>
           </div>
