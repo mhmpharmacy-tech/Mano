@@ -1,5 +1,5 @@
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
 import { findPublicAtlasProduct, findActiveAtlasProduct, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
@@ -56,7 +56,7 @@ const ATLAS_CATEGORIES: Record<string, string> = {
 function atlasSearchText(photo: GalleryPhoto, extras: string[] = []): string {
   return [photo.name, galleryTitle(photo), photo.productKey.replace(/[:_0-9-]/g, ' '), ...extras].join(' ');
 }
-export function PublicProductPhotos({ category: fixedCategory, atlasMode = false }: { category?: string; atlasMode?: boolean }) {
+export function PublicProductPhotos({ category: fixedCategory, atlasMode = false, afterSearch }: { category?: string; atlasMode?: boolean; afterSearch?: ReactNode }) {
   const [filter, setFilter] = useState('');
   const category = fixedCategory || filter || undefined;
   const [query, setQuery] = useState('');
@@ -107,6 +107,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     <p className="text-xs leading-6 text-[var(--mano-muted)]">تصویر برای شناخت ظاهر بسته است؛ پیش از مصرف، نام، غلظت و دستور داروساز را روی بسته خود بررسی کنید.</p>
     <label htmlFor={searchId} className="block text-sm">{atlasMode?'جست‌وجوی محصول':'جست‌وجوی تصویر محصول'}</label>
     <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); setCatalogPage(0); setFamilyLimit(12); }} placeholder="نام فارسی، انگلیسی، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
+    {afterSearch}
     {atlasMode && !fixedCategory && <div className="space-y-2" role="group" aria-label="دسترسی سریع به دسته‌های محصولات" data-testid="atlas-quick-categories">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {([
