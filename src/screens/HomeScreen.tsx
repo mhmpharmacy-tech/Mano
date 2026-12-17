@@ -154,12 +154,12 @@ export const HomeScreen: React.FC = () => {
             <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
           </button>
         )}
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-2.5">
+        <div className="flex min-w-0 flex-wrap gap-2.5">
           <button
             type="button"
             data-testid="home-family-entry"
             onClick={() => navigate(privateCareEnabled ? { name: 'my-child', loginEntry: 'family' } : { name: 'my-child' })}
-            className="mano-btn-primary min-h-[64px] min-w-0 flex-col rounded-2xl px-3 py-3 text-center"
+            className="mano-btn-primary min-h-[64px] min-w-0 max-w-full flex-[1_1_9.5rem] flex-col rounded-2xl px-3 py-3 text-center"
           >
             <ManoFeatureGlyph iconKey="Baby" className="h-6 w-6 shrink-0" />
             <span className="text-sm font-extrabold">{privateCareEnabled ? 'ورود خانواده' : 'فضای خانواده'}</span>
@@ -169,7 +169,7 @@ export const HomeScreen: React.FC = () => {
             type="button"
             data-testid="home-pharmacist-entry"
             onClick={() => navigate(privateCareEnabled ? { name: 'ask-pharmacist', loginEntry: 'professional' } : { name: 'pharmacist-portal' })}
-            className="flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-3 py-3 text-center text-[var(--mano-plum-ink)] focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="flex min-h-[64px] min-w-0 max-w-full flex-[1_1_9.5rem] flex-col items-center justify-center gap-1 rounded-2xl border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-3 py-3 text-center text-[var(--mano-plum-ink)] focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <ManoFeatureGlyph iconKey="NotebookPen" className="h-6 w-6 shrink-0" />
             <span className="text-sm font-extrabold">{privateCareEnabled ? 'ورود داروساز' : 'پرتال داروسازان'}</span>
