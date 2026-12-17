@@ -238,6 +238,22 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/02ae96c023c351ff41163c965dc23ed9d6d73e4d"
       ],
       "note": "Verified .liaraignore excludes app/, docs/, preview/ required by mascot equality, photo provenance validation and Vite preview entry. Added explicit CLI fail-closed preflight, warning on ordinary preflight, regression in default web test and docs. No filter relaxation, no deployment, no claim of actual CLI archive or root cause of production 404. PR verified three intended paths and zero behind main at readback. PR583 and PR574 checks still pending."
+    },
+    {
+      "id": "merge-pr583-ae83c004",
+      "type": "merge",
+      "observed_main": "ae83c0049e89b1ddcf6553e46993888256c7af8c",
+      "status": "merged_main_verified",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/583",
+      "note": "Owner-approved exact head b28b6a3f2a041e910bd1a1d70ca881f858f2629a; six workflows passed; verified main readback. No production activation."
+    },
+    {
+      "id": "merge-pr599-6ed35cda",
+      "type": "merge",
+      "observed_main": "6ed35cda3043a3575c4737735793d2b7c742f236",
+      "status": "merged_main_verified",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/599",
+      "note": "Exact head 02ae96c023c351ff41163c965dc23ed9d6d73e4d; both workflows passed. Main readback verified. CLI package remains blocked until independently validated; no deployment."
     }
   ]
 }
