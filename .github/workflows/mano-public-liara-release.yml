@@ -6,6 +6,14 @@ on:
         description: Successful compact source review run ID
         required: true
         type: string
+      review_sha:
+        description: Independently reviewed source-review workflow commit SHA
+        required: true
+        type: string
+      archive_sha256:
+        description: Independently reviewed compact ZIP SHA-256
+        required: true
+        type: string
       source_sha:
         description: Exact fully tested current main SHA
         required: true
@@ -35,6 +43,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REVIEW_RUN: ${{ inputs.candidate_run }}
           SOURCE_SHA: ${{ inputs.source_sha }}
+          REVIEW_SHA: ${{ inputs.review_sha }}
+          ARCHIVE_SHA: ${{ inputs.archive_sha256 }}
           CONFIRM: ${{ inputs.confirm }}
         shell: bash
         run: |
@@ -42,6 +52,8 @@ jobs:
           [[ "$CONFIRM" == "DEPLOY manokid-public" ]]
           [[ "$REVIEW_RUN" =~ ^[0-9]{1,20}$ ]]
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$REVIEW_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$ARCHIVE_SHA" =~ ^[0-9a-f]{64}$ ]]
           [[ "$GITHUB_REPOSITORY" == "mhmpharmacy-tech/Mano" ]]
           test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$SOURCE_SHA"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REVIEW_RUN" > "$RUNNER_TEMP/review-run.json"
@@ -55,6 +67,7 @@ jobs:
           assert run["path"].split("@")[0]==".github/workflows/mano-liara-source-input-review.yml"
           assert run["head_branch"]=="review/liara-public-source-bundle-20261217"
           assert run["event"]=="push" and run["conclusion"]=="success"
+          assert run["head_sha"]==os.environ["REVIEW_SHA"],"Review workflow commit not approved"
           required={"MANO web validation","MANO Android recovery build and tests","MANO complete catalog image inventory","MANO independent PostgreSQL staging","MANO private passkey pilot (disposable)","MANO cross-platform synthetic care contract","MANO Persian care browser flow (synthetic)"}
           latest={}
           for line in (root/"source-runs.jsonl").read_text().splitlines():
@@ -78,7 +91,7 @@ jobs:
           assert cli["cliVersion"]=="9.7.0" and cli["allFileHashesMatch"] is True
           archive=source/"mano-liara-compact-upload-review.zip"
           assert archive.stat().st_size==report["archiveBytes"] and archive.stat().st_size<128000000
-          assert hashlib.sha256(archive.read_bytes()).hexdigest()==report["archiveSha256"]
+          assert hashlib.sha256(archive.read_bytes()).hexdigest()==report["archiveSha256"]==os.environ["ARCHIVE_SHA"],"Archive not independently approved"
           dest=root/"mano-release-source"
           dest.mkdir(exist_ok=False)
           denied={".git",".github","node_modules","dist","dist-care-review"}
@@ -128,6 +141,9 @@ jobs:
           assert(p?.project_id==='manokid-public'&&p.type==='node'&&p.network?.name==='mano-public-network'&&p.scale>0,'Wrong target or network');
           assert(Array.isArray(p.envs),'Environment inventory unavailable');
           const e=new Map(p.envs.map(x=>[x.key,x.value]));
+          const allowed=new Set(['PORT','NODE_ENV','MANO_CARE_LIARA_REVIEW','MANO_CARE_ENABLED','VITE_MANO_PRIVATE_CARE','VITE_MANO_ONLINE_ENABLED','MANO_CLINICAL_SERVICE_ENABLED','VITE_MANO_CATALOG_REVIEW']);
+          assert(e.size===p.envs.length,'Duplicate environment keys');
+          assert([...e.keys()].every(k=>allowed.has(k)),'Unexpected public environment variable; review privately');
           for(const k of ['MANO_CARE_LIARA_REVIEW','MANO_CARE_ENABLED','VITE_MANO_PRIVATE_CARE','VITE_MANO_ONLINE_ENABLED','MANO_CLINICAL_SERVICE_ENABLED','VITE_MANO_CATALOG_REVIEW']){
             if(e.get(k)!=='false')throw Error('Public release flag not explicitly disabled: '+k);
           }
