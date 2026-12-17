@@ -34,3 +34,4 @@ jobs:
       - run: node scripts/clinical-conflict-triage.mjs --check
       - run: node scripts/clinical-evidence-grading.mjs --check
       - run: node scripts/clinical-review-dashboard.mjs --check
+      - run: node scripts/clinical-precision-comparison.mjs --check
