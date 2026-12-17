@@ -98,3 +98,17 @@ test('all thirteen reviewed calcium records retain exact-key FAQ and composition
  assert.match(get('family:coral-calcium-d-citrate-180').faqs[0].answer,/جرم نمک/);
  assert.match(get('base:osteo-quinone-syrup').faqs[0].answer,/وارفارین/);
 });
+
+test('25 infant nutrition records have exact-key education and preserve feeding safety boundaries',()=>{
+ const keys=["family:cerelac-wheat-milk","family:cerelac-wheat-apple-milk","family:cerelac-rice-milk","family:cerelac-wheat-date-milk","family:tru-vital-rice-milk","family:trulac-wheat-milk","family:cerelac-wheat-fruit-milk","family:cerelac-wheat-honey-milk","family:cerelac-wheat-banana-milk","family:cerelac-multigrain-fruit","family:cerelac-almond-puree","family:cerelac-nutribiscuit","family:majan-rice-135","family:majan-grains-date","family:majan-wheat-honey-135","family:majan-wheat-135","family:majan-almond-135","family:majan-kid-350","family:truvital-3-400","family:bebjunior-400","family:supramil-3-400","family:aptakid-pronutra-3plus-400","family:biomil-plus-junior-400","family:kidowit-junior-vitap-500","family:cerelac-wheat-date-pieces"];
+ const questions=new Set<string>();
+ for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
+ const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
+ assert.match(get('family:cerelac-wheat-honey-milk').faqs[0].answer,/زیر ۱۲ ماه/);
+ assert.match(get('family:majan-wheat-honey-135').faqs[0].answer,/زیر ۱۲ ماه/);
+ assert.match(get('family:cerelac-wheat-fruit-milk').faqs[0].answer,/زیر یک سال/);
+ assert.match(get('family:cerelac-rice-milk').faqs[0].answer,/تنوع غلات/);
+ assert.match(get('family:cerelac-multigrain-fruit').faqs[0].answer,/سویه/);
+ assert.match(get('family:majan-kid-350').faqs[0].answer,/فرمول شیرخوار/);
+ assert.match(get('family:kidowit-junior-vitap-500').faqs[0].answer,/احراز نشده/);
+});
