@@ -483,7 +483,7 @@ test('representative grouping ledger matches conflict-aware runtime and preserve
  const registry=JSON.parse(readFileSync(new URL('../data/clinical-rules/catalog-storage-brand-review.json',import.meta.url),'utf8'));
  const conflicts=new Set<string>(registry.identityConflicts.map((c:{key:string})=>c.key));
  const groups=medicineFormulationGroups(d.items,conflicts);
- assert.equal(groups.length,100);
+ assert.equal(groups.length,101);
  assert.equal(ledger.counts.groups,groups.length);
  assert.equal(ledger.counts.medicineRecords,groups.flatMap(g=>g.members).length);
  assert.equal(ledger.counts.multiRecordGroups,groups.filter(g=>g.members.length>1).length);
@@ -625,3 +625,5 @@ test('PediaBest iron conflicting retail strengths never authorize comparison or 
  assert.equal(compare([row.key,'family:dayonix-irofix-drops-30']),null);
  assert.equal(compare(['family:dayonix-irofix-drops-30',row.key]),null);
 });
+
+ test('Racip exact key is reclassified without clinical or label approval',()=>{const p=d.items.find(x=>x.key==='family:rasip-raha');assert.ok(p);assert.equal(p.group,'medicine');assert.equal(p.drugGroup,'antihistamine');assert.equal(p.reportedIdentity?.strength,'2 mg/5 mL');assert.equal(p.clinicalApproved,false);assert.equal(p.labelVerified,false);assert.ok(!search('','appetite_growth','all','all').some(x=>x.key===p.key));assert.equal(ingredientReviewFor(p),null);assert.equal(validate(),true);});
