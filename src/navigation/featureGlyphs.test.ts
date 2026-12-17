@@ -318,3 +318,12 @@ test('supplement category sliding bars, disclosures, and sheets use smooth frame
   const webQuick = readFileSync(new URL('../components/PopularSupplementsQuickShowcase.tsx', import.meta.url), 'utf8');
   assert.match(webQuick, /mano-drawer-panel-in/);
 });
+
+
+test('shared web controls preserve the MANO touch target and keyboard focus', () => {
+  const css = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
+  assert.match(css, /--mano-touch-min:\s*48px/);
+  assert.match(css, /\.mano-btn-danger\s*\{\s*display:\s*inline-flex;\s*min-height:\s*var\(--mano-touch-min\)/);
+  assert.match(css, /\.mano-input:focus-visible\s*\{\s*outline:\s*3px solid var\(--mano-primary\)/);
+  assert.match(css, /scroll-behavior:\s*auto !important/);
+});
