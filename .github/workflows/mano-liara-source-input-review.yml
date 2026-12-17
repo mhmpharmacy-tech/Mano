@@ -1,5 +1,9 @@
 name: MANO isolated Liara source input review
 on:
+  push:
+    branches: [review/liara-public-source-bundle-20261217]
+    paths:
+      - '.github/workflows/mano-liara-source-input-review.yml'
   pull_request:
     paths:
       - '.github/workflows/mano-liara-source-input-review.yml'
