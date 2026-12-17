@@ -1,0 +1,37 @@
+name: MANO internal clinical workbench checks
+on:
+  pull_request:
+    paths:
+      - 'scripts/clinical-*.mjs'
+      - 'src/data/clinical-rules/**'
+      - 'docs/review/clinical-intelligence-20261217/**'
+      - '.github/workflows/mano-clinical-workbench-check.yml'
+  push:
+    branches: [main, review/clinical-workbench-ci-20261217]
+    paths:
+      - 'scripts/clinical-*.mjs'
+      - 'src/data/clinical-rules/**'
+      - 'docs/review/clinical-intelligence-20261217/**'
+      - '.github/workflows/mano-clinical-workbench-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  internal-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Execute internal evidence tools against checked out data
+        run: |
+          set -euo pipefail
+          node --test scripts/clinical-intelligence-review.test.mjs
+          node scripts/clinical-evidence-index.mjs --check
+          node scripts/clinical-conflict-triage.mjs --check
+          node scripts/clinical-evidence-grading.mjs --check
+          echo "Internal review integrity checked; no clinical approval or publication."
