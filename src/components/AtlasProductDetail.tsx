@@ -1,3 +1,6 @@
+import { buildAtlasBabyCareCounseling } from '../domain/atlasBabyCareCounseling.ts';
+import { buildAtlasDermatologyCounseling } from '../domain/atlasDermatologyCounseling.ts';
+import { buildAtlasRespiratoryCounseling } from '../domain/atlasRespiratoryCounseling.ts';
 import { AtlasNutritionCounseling } from './AtlasNutritionCounseling.tsx';
 import { MedicationUseEducation } from './MedicationUseEducation.tsx';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
@@ -12,6 +15,9 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
   const product=findActiveAtlasProduct(productKey);
   const entry=findPublicAtlasProduct(productKey);
   const residual=atlasResidualReference(productKey);
+  const babyCare=buildAtlasBabyCareCounseling(productKey);
+  const dermatology=buildAtlasDermatologyCounseling(productKey);
+  const respiratory=buildAtlasRespiratoryCounseling(productKey);
   const [failed,setFailed]=useState(false);
   return <section className="space-y-4 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4" dir="rtl" data-testid="atlas-product-detail">
     <button type="button" className="mano-btn-outline min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'product-atlas'})}>بازگشت به اطلس</button>
@@ -52,6 +58,24 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         <p className="text-xs leading-6 text-[var(--mano-muted)]">پرسش دارویی غیرفوری است؛ در صورت علائم خطر منتظر پاسخ نمانید.</p>
       </section>
       <AtlasNutritionCounseling productKey={product.key} />
+      {babyCare&&<section data-testid="atlas-baby-care-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
+        <h2 className="font-bold">پرسش متداول این فرآورده مراقبتی</h2>
+        <p className="text-sm font-semibold leading-7">{babyCare.warning}</p>
+        <details><summary className="min-h-[44px] cursor-pointer break-words py-2 text-sm font-bold">{babyCare.question}</summary><p className="break-words text-sm leading-7">{babyCare.answer}</p></details>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">{babyCare.limitation}</p>
+      </section>}
+      {dermatology&&<section data-testid="atlas-dermatology-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
+        <h2 className="font-bold">پرسش متداول این فرآورده پوستی</h2>
+        <p className="text-sm font-semibold leading-7">{dermatology.warning}</p>
+        <details><summary className="min-h-[44px] cursor-pointer break-words py-2 text-sm font-bold">{dermatology.question}</summary><p className="break-words text-sm leading-7">{dermatology.answer}</p></details>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">{dermatology.limitation}</p>
+      </section>}
+      {respiratory&&<section data-testid="atlas-respiratory-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
+        <h2 className="font-bold">پرسش متداول این فرآورده تنفسی</h2>
+        <p className="text-sm font-semibold leading-7">{respiratory.warning}</p>
+        <details><summary className="min-h-[44px] cursor-pointer break-words py-2 text-sm font-bold">{respiratory.question}</summary><p className="break-words text-sm leading-7">{respiratory.answer}</p></details>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">{respiratory.limitation}</p>
+      </section>}
       <details className="rounded-xl border border-[var(--mano-border)]"><summary className="min-h-[48px] cursor-pointer p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">آموزش عمومی مصرف دارو</summary><MedicationUseEducation /></details>
     </>}
   </section>;
