@@ -151,6 +151,10 @@ def eligibility(row, main, protection, active, references, include_equivalent):
 
 
 def build_plan(rows, include_equivalent):
+    origin, _ = git("remote", "get-url", "--push", "origin")
+    allowed = {"https://github.com/" + REPO, "https://github.com/" + REPO + ".git", "git@github.com:" + REPO + ".git", "ssh://git@github.com/" + REPO + ".git"}
+    if origin.strip().lower() not in {u.lower() for u in allowed}:
+        raise RuntimeError("Unexpected origin push destination")
     repo = api(f"repos/{REPO}")
     if repo["full_name"].lower() != REPO.lower() or repo["default_branch"] != "main":
         raise RuntimeError("Repository/default branch mismatch")
@@ -192,10 +196,9 @@ def apply_plan(plan, max_deletions):
     main = plan["main"]
     results = []
     candidates = [r for r in plan["rows"] if r["decision"].startswith("eligible-")]
-    # Recheck full live dependencies after every ten removals. Each ref deletion also has an exact SHA lease.
-    for i, row in enumerate(candidates[:max_deletions]):
-        if i % 10 == 0:
-            active = active_refs()
+    # Recheck dependencies immediately before every removal; exact SHA lease protects the target ref.
+    for row in candidates[:max_deletions]:
+        active = active_refs()
         b, sha = row["branch"], row["sha"]
         if remote_sha("main") != main:
             raise RuntimeError("Main changed; stop and rerun preflight")
@@ -219,6 +222,7 @@ def apply_plan(plan, max_deletions):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--apply", action="store_true")
+    p.add_argument("--plan-only", action="store_true", help="Read-only dependency and eligibility preview, without creating a bundle")
     p.add_argument("--external-dependencies-verified", action="store_true")
     p.add_argument("--include-equivalent", action="store_true")
     p.add_argument("--equivalent-backup-confirmed", action="store_true")
@@ -226,6 +230,8 @@ def main():
     args = p.parse_args()
     if not 1 <= args.max_deletions <= 290:
         p.error("max-deletions must be 1..290")
+    if args.apply and args.plan_only:
+        p.error("plan-only cannot mutate refs")
     if args.apply and not args.external_dependencies_verified:
         p.error("Verify external automation/deployment dependencies before applying")
     if args.apply and args.include_equivalent and not args.equivalent_backup_confirmed:
@@ -235,7 +241,8 @@ def main():
     rows = load_manifest()
     plan = build_plan(rows, args.include_equivalent)
     write_plan(plan, "retirement-plan.json")
-    create_backup(plan, "retirement-equivalent-history.bundle")
+    if not args.plan_only:
+        create_backup(plan, "retirement-equivalent-history.bundle")
     if args.apply:
         apply_plan(plan, args.max_deletions)
     else:
