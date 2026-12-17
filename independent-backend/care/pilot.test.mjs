@@ -705,6 +705,17 @@ try{
   await receiptStatus.getByText(/مشاهده توسط داروساز ثبت شد/).waitFor();
   await f.reload();
   await familyReport.getByTestId('followup-receipt-status').getByText(/مشاهده توسط داروساز ثبت شد/).waitFor();
+  const linkedReply=staffReport.getByTestId('followup-linked-reply');
+  const replyForm=linkedReply.locator('form');
+  await replyForm.locator('[name=replyText]').fill('پاسخ اختصاصی ساختگی');
+  await replyForm.locator('[name=confirmed]').check();
+  await replyForm.getByRole('button',{name:'ثبت پاسخ اختصاصی'}).click();
+  await linkedReply.getByText('پاسخ اختصاصی ساختگی',{exact:true}).waitFor();
+  assert.equal(await linkedReply.locator('form').count(),0);
+  await f.reload();
+  await familyReport.getByTestId('followup-linked-reply').getByText('پاسخ اختصاصی ساختگی',{exact:true}).waitFor();
+  assert.equal(await familyReport.getByTestId('followup-linked-reply').locator('form').count(),0);
+  assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-linked-reply').count(),0);
   assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-receipt-status').count(),0);
   await otherStaffPage.close();
   console.log('PASS: history forms persist lab and follow-up records; migration retry preserves rows, access follows the linked pharmacy case');
