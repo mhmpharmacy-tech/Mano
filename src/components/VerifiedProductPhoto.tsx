@@ -1,4 +1,6 @@
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
+import publishedPhotos from '../data/catalog-review/published-product-photos.json';
+import { publishedPackageVisualCaption, type PublishedPackageVisual } from '../domain/publishedPackageVisual.ts';
 import { useState } from 'react';
 import { Droplets, FlaskConical, Package, Sparkles, ZoomIn } from 'lucide-react';
 import type { IranianPharmacyProductVariant } from '../data/iranianPediatricCatalog.ts';
@@ -57,6 +59,21 @@ function getDosageVisualStyle(dosageFormFa: string) {
 
 export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProductVariant }) {
   const [failedPath, setFailedPath] = useState<string | null>(null);
+  const publishedMatches = publishedPhotos.entries.filter(entry => entry.productKey === 'variant:' + variant.id);
+  const published = publishedMatches.length === 1 ? publishedMatches[0] : undefined;
+  if (published && published.clinicalApprovalGranted === false &&
+      published.visualKind === 'photographic_reference' &&
+      published.path === variant.photoPath &&
+      /^\/assets\/images\/products\/[a-z0-9-]+\.webp$/.test(published.path) &&
+      /^[a-f0-9]{64}$/.test(published.sha256) &&
+      failedPath !== published.path) {
+    return <figure className="w-28 max-w-[36%] shrink-0">
+      <a href={published.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهده تصویر بزرگ ${variant.nameFa} (پنجره جدید)`} data-testid="product-photo-published">
+        <img src={normalizedPackshotPath(published.path,published.sha256)} alt={published.name} width={1600} height={1600} loading="lazy" decoding="async" onError={()=>setFailedPath(published.path)} className="aspect-square w-full rounded-[18px] bg-white object-contain" />
+      </a>
+      <figcaption className="mt-1 text-xs leading-5">{publishedPackageVisualCaption(published as PublishedPackageVisual)} · تصویر تأیید بالینی نیست.</figcaption>
+    </figure>;
+  }
   const review = photoReview.records.find((record) => record.id === variant.id) as
     | ((typeof photoReview.records)[number] & {
         watermarkAudit?: { status?: string; detectedWatermark?: string };
