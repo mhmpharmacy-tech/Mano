@@ -18,7 +18,7 @@ test('specific medicine families remain separate',()=>{assert.equal(filterFamily
 
 test('saline concentration and route variants remain separate',()=>{const p=filterFamilyMarket('راینوپ','medicine','all','nasal');assert.equal(p.length,3);assert.equal(new Set(p.map(x=>x.source)).size,3);assert.ok(p.some(x=>x.name.includes('0.9%')));assert.ok(p.some(x=>x.name.includes('قطره')));});
 
-test('new market groups are distinct review-only records',()=>{for(const [category,count] of [['appetite_growth',5],['colic_support',4],['teething',2],['oral_care',5]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null));}assert.equal(filterFamilyMarket('','appetite_growth','linked').length,4);assert.equal(filterFamilyMarket('','colic_support','linked').length,3);assert.equal(filterFamilyMarket('آرژیتال','all','all').length,0);});
+test('new market groups are distinct review-only records',()=>{for(const [category,count] of [['appetite_growth',4],['colic_support',4],['teething',2],['oral_care',5]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null));}assert.equal(filterFamilyMarket('','appetite_growth','linked').length,3);assert.equal(filterFamilyMarket('','colic_support','linked').length,3);assert.equal(filterFamilyMarket('آرژیتال','all','all').length,0);});
 
 test('skin and special nutrition products are identity-only and separately grouped',()=>{for(const [category,count] of [['diaper_care',7],['skin_care',6],['baby_cleanser',12],['sun_care',8],['special_formula',20],['special_nutrition',2]] as const){const p=filterFamilyMarket('',category,'all');assert.equal(p.length,count);assert.ok(p.every(x=>x.drugGroup===null&&x.clinicalApproval===null&&x.verifiedLabel===null&&x.stock==='unknown'));}assert.equal(filterFamilyMarket('','diaper_care','linked').length,1);assert.deepEqual(filterFamilyMarket('','special_formula','linked').map(p=>p.id),['pre-nan-400']);});
 
@@ -67,3 +67,5 @@ test('manufacturer quantities retain their denominator and grain variants retain
 
 
 test('Iran NAN AR is a separate non-approved specialty formula',()=>{const p=filterFamilyMarket('','special_formula','all').find(x=>x.id==='nan-ar-iran-370');assert.ok(p);assert.equal(p.reportedIdentity?.pack,'370 گرم');assert.equal(p.clinicalApproval,null);assert.equal(p.verifiedLabel,null);assert.equal(p.photoApproval,null);});
+
+ test('Racip is a drug identity record, never a routine growth supplement',()=>{const p=filterFamilyMarket('','medicine','all','antihistamine').find(x=>x.id==='rasip-raha');assert.ok(p);assert.equal(p.reportedIdentity?.strength,'2 mg/5 mL');assert.equal(p.clinicalApproval,null);assert.equal(p.verifiedLabel,null);assert.ok(!filterFamilyMarket('','appetite_growth','all').some(x=>x.id==='rasip-raha'));});
