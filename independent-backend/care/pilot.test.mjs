@@ -648,7 +648,7 @@ try{
     return (await fetch('/api/care/followups', {
       method: 'POST', headers: { ...headers, 'x-mano-context': context, 'content-type': 'application/json' },
       body: JSON.stringify({ id: crypto.randomUUID(), caseId, childId, symptomTrend: 'unchanged',
-        adherence: 'as_directed', actionLevel: 'pharmacist_review', noteText: 'پیگیری ساختگی ناسازگار' }),
+        adherence: 'as_directed', actionLevel: 'pharmacist_review', noteText: 'پیگیری ساختگی ناسازگار', shareConsent:'followup-share-v1' }),
     })).status;
   }, { caseId: activeCaseId, childId: secondChildId });
   assert.equal(rejectedSibling, 409);
@@ -673,6 +673,19 @@ try{
   await quickFollowup.getByRole('button',{name:'ثبت پیگیری این کارت'}).click();
   assert.equal(await followupForm.locator('[name=childId]').inputValue(),lostId);
   assert.equal(await followupForm.locator('[name=caseId]').inputValue(),activeCaseId);
+  const shareBox = followupForm.locator('[name=shareConsent]');
+  assert.equal(await shareBox.isChecked(),false);
+  const followupSubmit = followupForm.getByRole('button',{name:'ثبت پیگیری منزل'});
+  assert.equal(await followupSubmit.isDisabled(),true);
+  await shareBox.check();
+  await followupForm.locator('[name=noteText]').fill('ویرایش ساختگی');
+  assert.equal(await shareBox.isChecked(),false);
+  await followupForm.locator('[name=symptomTrend]').selectOption('worsening');
+  assert.ok(await followupForm.getByTestId('private-followup-urgent').isVisible());
+  assert.equal(await followupSubmit.isDisabled(),true);
+  assert.equal(await shareBox.count(),0);
+  await followupForm.locator('[name=caseId]').selectOption('');
+  assert.equal(await followupSubmit.isDisabled(),false);
   await followupToggle.click();
 
   for (const [caseId, note] of [[activeCaseId, 'پیگیری ساختگی مشترک'], ['', 'پیگیری ساختگی خصوصی']]) {
@@ -683,6 +696,7 @@ try{
     await followupForm.locator('[name=adherence]').selectOption('as_directed');
     await followupForm.locator('[name=actionLevel]').selectOption('pharmacist_review');
     await followupForm.locator('[name=noteText]').fill(note);
+    if(caseId) await followupForm.locator('[name=shareConsent]').check();
     await followupForm.getByRole('button', { name: 'ثبت پیگیری منزل' }).click();
     await history.getByText(note, { exact: true }).waitFor();
   }
