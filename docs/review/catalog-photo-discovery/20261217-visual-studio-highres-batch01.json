@@ -1,0 +1,234 @@
+{
+  "scope": "review_only_no_publication",
+  "baseline": {
+    "tacril-003": {
+      "stored_pixels": [
+        800,
+        800
+      ],
+      "approx_content_pixels": [
+        533,
+        141
+      ],
+      "sha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30"
+    },
+    "tacril-01": {
+      "stored_pixels": [
+        800,
+        800
+      ],
+      "approx_content_pixels": [
+        516,
+        121
+      ],
+      "sha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3"
+    }
+  },
+  "results": [
+    {
+      "product": "tacril-003",
+      "source_page": "https://digionlinepharmacy.com/product/tacril-0-03-topical-oint/",
+      "candidates": [],
+      "errors": [
+        {
+          "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+        }
+      ]
+    },
+    {
+      "product": "tacril-003",
+      "source_page": "https://ebneyamin.ir/Store/tacril-003-30g/",
+      "candidates": [],
+      "errors": [
+        {
+          "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+        }
+      ]
+    },
+    {
+      "product": "tacril-003",
+      "source_page": "https://pillix.ir/medicine/med-kdd3",
+      "candidates": [
+        {
+          "url": "https://pillix.ir/images/medicine/molecule.jpg",
+          "sha256": "06018cc808ecf41633f661496a3be796416139ce1d7af38801854cd14a346274",
+          "pixels": [
+            400,
+            267
+          ],
+          "approx_content_pixels": [
+            400,
+            267
+          ],
+          "format": "jpg",
+          "approved": false,
+          "rights": "unverified",
+          "disposition": "reject_generic_placeholder"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "product": "tacril-01",
+      "source_page": "https://digionlinepharmacy.com/product/tacril-0-1-topical-oint/",
+      "candidates": [],
+      "errors": [
+        {
+          "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+        }
+      ]
+    },
+    {
+      "product": "tacril-01",
+      "source_page": "https://pillix.ir/medicine/med-cnyj",
+      "candidates": [
+        {
+          "url": "https://pillix.ir/images/medicine/molecule.jpg",
+          "sha256": "06018cc808ecf41633f661496a3be796416139ce1d7af38801854cd14a346274",
+          "pixels": [
+            400,
+            267
+          ],
+          "approx_content_pixels": [
+            400,
+            267
+          ],
+          "format": "jpg",
+          "approved": false,
+          "rights": "unverified",
+          "disposition": "reject_generic_placeholder"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "product": "thymex-plus",
+      "source_page": "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+      "candidates": [
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2024/06/Iran-Darouk-Thymex-Plus-Anti-Tussive-And-Expectorant-140-ml.jpg",
+          "sha256": "c9c7dd73dd5c2ac3e1ee9d2b5a8cc129257b37e1086ce9be67513b8a6df9ef81",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "approx_content_pixels": [
+            328,
+            905
+          ],
+          "format": "jpg",
+          "approved": false,
+          "rights": "unverified",
+          "disposition": "hold_visual_and_rights_review"
+        },
+        {
+          "url": "https://asamdaroo.com/wp-content/uploads/2024/06/Iran-Darouk-Thymex-Plus-Anti-Tussive-And-Expectorant.jpg",
+          "sha256": "5ade3d40f6e0065edf1cffa204d76533b10b8f9503e13038626910929415401b",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "approx_content_pixels": [
+            521,
+            906
+          ],
+          "format": "jpg",
+          "approved": false,
+          "rights": "unverified",
+          "disposition": "hold_visual_and_rights_review"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "product": "thymex-plus",
+      "source_page": "https://digionlinepharmacy.com/product/thymex-plus/",
+      "candidates": [],
+      "errors": [
+        {
+          "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+        }
+      ]
+    },
+    {
+      "product": "thymex-plus",
+      "source_page": "https://baladdaroo.com/product/iran-darouk-thymex-plus-syrup/",
+      "candidates": [
+        {
+          "url": "https://baladdaroo.com/wp-content/uploads/2024/12/Thymex-plus-syrup-1-1.webp",
+          "sha256": "ce70c3a0fcea20236293c1abf7e8e780ff90d10a0893074ebeaafc4f2179c662",
+          "pixels": [
+            2363,
+            2363
+          ],
+          "approx_content_pixels": [
+            2363,
+            2347
+          ],
+          "format": "webp",
+          "approved": false,
+          "rights": "unverified",
+          "disposition": "hold_visual_and_rights_review"
+        },
+        {
+          "url": "https://baladdaroo.com/wp-content/uploads/2024/12/Thymex-plus-syrup-2-1.webp",
+          "sha256": "b4857713105347ff61575d687683f736f4cff53933bd7dec3768ab0b7c0e8e1e",
+          "pixels": [
+            2363,
+            2363
+          ],
+          "approx_content_pixels": [
+            2363,
+            2347
+          ],
+          "format": "webp",
+          "approved": false,
+          "rights": "unverified",
+          "disposition": "hold_visual_and_rights_review"
+        },
+        {
+          "url": "https://baladdaroo.com/wp-content/uploads/2024/12/Thymex-plus-syrup-3-1.webp",
+          "sha256": "5baed937e07c764ee44137f8747b79b95fef681edb3f954f423977834104988f",
+          "pixels": [
+            2363,
+            2363
+          ],
+          "approx_content_pixels": [
+            443,
+            2081
+          ],
+          "format": "webp",
+          "approved": false,
+          "rights": "unverified",
+          "disposition": "hold_visual_and_rights_review"
+        },
+        {
+          "url": "https://baladdaroo.com/wp-content/uploads/2024/12/Thymex-plus-syrup-1-1-1024x1024.webp",
+          "sha256": "c9cc0d224ce222ad17f1796dea966e5723f152075d095b0e5987968d7eb58bd5",
+          "pixels": [
+            1024,
+            1024
+          ],
+          "approx_content_pixels": [
+            1024,
+            1017
+          ],
+          "format": "webp",
+          "approved": false,
+          "rights": "unverified",
+          "disposition": "hold_visual_and_rights_review"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "runId": 50056018399,
+  "sourceCommit": "906596358296da9d10aa0d1dd8bfaf0ba423ca30",
+  "baseMain": "efb47a460cd32848a97048a899a8947ebad7b790",
+  "photoApproved": false,
+  "clinicalApproved": false,
+  "runtimeImported": false,
+  "productionDisplayAllowed": false,
+  "originalsPersisted": false,
+  "notes": "Decoded bytes measured in runner only, no original image files retained; generic molecule placeholders rejected. Higher pixel dimensions do not establish actual package fidelity or permission. Preserve existing assets pending review."
+}
