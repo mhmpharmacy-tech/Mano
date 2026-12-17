@@ -5,7 +5,11 @@ import {buildAtlasNutritionCounseling} from './atlasNutritionCounseling.ts';
 const eligible=new Set(['supplement','appetite_growth','formula','special_formula','food','special_nutrition']);
 test('every active nutrition record has identity-bound educational FAQ without implying clinical approval',()=>{
  const rows=publicAtlasProducts.filter(p=>eligible.has(p.group));
- assert.ok(rows.length>=222);
+ // Racip is a medicine, not an eligible nutrition product. Preserve the adjusted coverage floor.
+ assert.ok(rows.length>=221);
+ const racip=publicAtlasProducts.find(p=>p.key==='family:rasip-raha');
+ assert.equal(racip?.group,'medicine');
+ assert.equal(buildAtlasNutritionCounseling('family:rasip-raha'),null);
  for(const p of rows){const g=buildAtlasNutritionCounseling(p.key);assert.ok(g,p.key);assert.equal(g.key,p.key);assert.equal(g.name,p.name);assert.ok(g.faqs.length>=4);assert.ok(g.source.url.startsWith('https://'));}
  for(const p of publicAtlasProducts.filter(p=>!eligible.has(p.group)))assert.equal(buildAtlasNutritionCounseling(p.key),null);
  assert.equal(buildAtlasNutritionCounseling('family:tamavir-60-75'),null);
