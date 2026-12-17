@@ -1,0 +1,66 @@
+name: MANO residual packshot recovery (review only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/mano-residual-photo-recovery-20261217.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.head_ref == 'mano/residual-attachment-leads-20261217' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Acquire bounded public product-image candidates
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, urllib.request, urllib.parse
+          out = pathlib.Path(os.environ["RUNNER_TEMP"]) / "residual-packshots"
+          out.mkdir()
+          targets = [
+            ("trilotop-1", "https://daroosanj.com/drug/triamcinolone/trilotop", "https://daroosanj.com/uploads/drugs/8409649416236881/1-4a5fa305-6cee-450a-9521-8da8375e80c0.webp"),
+            ("trilotop-2", "https://daroosanj.com/drug/triamcinolone/trilotop", "https://daroosanj.com/uploads/drugs/8409649416236881/2-38c44af5-9e3e-4b64-abdc-536b6e4d2679.webp"),
+          ]
+          for key, page, ids in [
+            ("trimizan", "med-3ilw", ["a97992d7-d172-4823-bdf4-040e0415e170", "8082b6e0-d9b7-48d1-82c3-113cc9fd4974", "16d3fcaa-803c-4366-b59f-cc4b231e8238", "e6bacd96-35ad-4947-a6c5-f0f734aab1b2"]),
+            ("behvazan", "med-9fco", ["afc40011-0f5c-4e03-9561-66a418a3634e", "82619523-3fe8-4857-a225-2cfd94932755"]),
+            ("sobhan", "med-detp", ["04a12a57-2c03-4f55-8672-686084c59f9b", "5846fa21-c578-4a72-b634-caeee679d93b", "5dbc26c6-2509-4385-9105-f90d0ba630f0"]),
+            ("oseltamivir-mahhakim", "med-yo77", ["1cb402a2-a6bc-41d1-9557-03f1a1599d3b", "9e512e68-8a4a-41f1-b738-1cc7b3f19001"])
+          ]:
+            for i, identifier in enumerate(ids, 1):
+              targets.append((f"{key}-{i}", "https://pillix.ir/medicine/"+page, "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id="+identifier))
+          class SameHost(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+              if urllib.parse.urlsplit(newurl).scheme != "https" or urllib.parse.urlsplit(newurl).hostname != urllib.parse.urlsplit(req.full_url).hostname:
+                raise ValueError("cross-host or insecure redirect blocked")
+              return super().redirect_request(req, fp, code, msg, headers, newurl)
+          opener = urllib.request.build_opener(SameHost())
+          rows = []
+          for name, page, url in targets:
+            row = dict(id=name, sourcePage=page, sourceImageUrl=url, disposition="source_required", rightsStatus="unverified", photoApproved=False, labelVerified=False, clinicalApproved=False, runtimeImported=False, productionDisplayAllowed=False)
+            try:
+              with opener.open(urllib.request.Request(url, headers={"User-Agent":"MANO-image-review/1.0", "Accept":"image/*"}), timeout=10) as response:
+                data = response.read(8*1024*1024+1)
+              if len(data)>8*1024*1024:
+                raise ValueError("file exceeds bounded size")
+              if data.startswith(b"RIFF") and data[8:12]==b"WEBP": ext="webp"
+              elif data.startswith(bytes.fromhex("89504e470d0a1a0a")): ext="png"
+              elif data.startswith(bytes.fromhex("ffd8ff")): ext="jpg"
+              else: raise ValueError("not a supported image signature")
+              file = name+"."+ext
+              (out/file).write_bytes(data)
+              row.update(disposition="downloaded_unreviewed", originalSha256=hashlib.sha256(data).hexdigest(), bytes=len(data), file=file)
+            except Exception as exc:
+              row.update(errorType=type(exc).__name__, error=str(exc)[:240])
+            rows.append(row)
+          (out/"manifest.json").write_text(json.dumps({"mode":"review_only","entries":rows}, indent=2)+"\n")
+          print(json.dumps({"attempted":len(rows),"downloadedUnreviewed":sum(r["disposition"]=="downloaded_unreviewed" for r in rows)}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: residual-packshots-unreviewed
+          path: ${{ runner.temp }}/residual-packshots/
+          retention-days: 7
+          if-no-files-found: error
