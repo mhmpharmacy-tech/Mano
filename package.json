@@ -14,7 +14,7 @@
     "validate:assets": "node scripts/validate-asset-registry.mjs",
     "prebuild": "node scripts/validate-published-product-photos.mjs && node scripts/prepare-mascot.mjs && node scripts/prepare-care-build.mjs prepare",
     "build": "vite build",
-    "postbuild": "node scripts/prepare-care-build.mjs finish",
+    "postbuild": "node scripts/prepare-care-build.mjs finish && node scripts/write-web-release.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test src/domain/*.test.ts src/state/*.test.ts src/api/*.test.ts src/navigation/*.test.ts src/online/*.test.ts server/*.test.ts server/aiGateway/*.test.ts",
