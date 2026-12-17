@@ -18,3 +18,15 @@ test('five residual groups retain distinct limitations without becoming ordinary
   assert.equal(atlasResidualReference('family:tamavir-60-75'),undefined);
   assert.equal(atlasResidualReference('unknown'),undefined);
 });
+
+test('oseltamivir reference leads with the selected concentration and distinguishes the mismatched package',()=>{
+  const ref=atlasResidualReference('family:oseltamivir-mahhakim-60');
+  assert.ok(ref);
+  assert.equal(ref.kind,'related_strength');
+  assert.ok(ref.title.startsWith('غلظت ثبت‌شده اوسلتامیویر: ۳۰ mg/5 mL'));
+  assert.ok(ref.title.includes('تاماویر ۶۰ mg/5 mL'));
+  assert.ok(ref.warning.includes('حجم نهایی ۶۰ mL'));
+  assert.ok(ref.warning.includes('۷۵ mL'));
+  assert.ok(ref.warning.includes('استفاده نشود'));
+  assert.equal(findPublicAtlasProduct('family:oseltamivir-mahhakim-60'),undefined);
+});
