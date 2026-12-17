@@ -1,5 +1,6 @@
 import { AtlasProductDetail } from '../components/AtlasProductDetail.tsx';
 import { AtlasCompare } from '../components/AtlasCompare.tsx';
+import { LensLabelLookup } from '../components/LensLabelLookup.tsx';
 import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
 import { useMano } from '../state/ManoStore.tsx';
 
@@ -14,6 +15,7 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
       <p className="text-sm leading-7">نام فارسی یا انگلیسی، برند یا غلظت را جست‌وجو کنید و بسته‌بندی را با محصول خود مقایسه کنید.</p>
       <p className="text-xs leading-6 text-[var(--mano-muted)]">این اطلس برای شناسایی ظاهر است؛ انتخاب دارو، جایگزینی و تعیین دوز نیازمند بررسی مشخصات واقعی و نظر داروساز است.</p>
     </header>
+    <LensLabelLookup />
     <AtlasCompare />
     <PublicProductPhotos atlasMode />
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">
