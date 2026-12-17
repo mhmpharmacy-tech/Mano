@@ -292,6 +292,8 @@ test('public build marker contains only bounded release metadata and changes wit
   assert.equal(result.displayAssetCount,1);
   assert.equal(result.buildKind,'public');
   assert.equal(createReleaseMarker({...input,buildDirectory:'dist-care-review'}).buildKind,'care-review');
+  assert.equal(createReleaseMarker({...input,careReview:true}).buildKind,'care-review');
+  assert.throws(()=>createReleaseMarker({...input,careReview:'true'}));
   assert.equal(createReleaseMarker({...input,checkoutCommit:'SYNTHETIC_SECRET'}).checkoutCommit,null);
   assert.notEqual(createReleaseMarker({...input,indexBytes:Buffer.from('changed')}).indexSha256,result.indexSha256);
   assert.notEqual(createReleaseMarker({...input,registryBytes:Buffer.from('{"entries":[{"displayAllowed":true}]}')}).displayRegistrySha256,result.displayRegistrySha256);
