@@ -78,6 +78,23 @@ class ManoSyrupScannerViewModelTest {
   }
 
   @Test
+  fun labelDisplayDoesNotRoundOrInventConcentration() {
+    val vm = ManoSyrupScannerViewModel(gateway = ManoRestrictedAiGateway(transport = object : AiGatewayTransport {
+      override suspend fun generateStructuredJson(request: AiTransportRequest): String = "{}"
+    }))
+    vm.selectCalibratedPreset(LiquidFormulationId.ACETAMINOPHEN_DROPS_100, sampleChild, null)
+    vm.updateStrength(mgAmount = 0.125, perMlAmount = 0.05, childProfile = sampleChild, birthDateEpochMs = null)
+    val first = (vm.uiState.value as SyrupScannerUiState.Review).analysis
+    assertEquals("0.125 mg / 0.05 mL", first.concentrationDisplayFa)
+    assertFalse(first.mixUpWarningFa.orEmpty().contains("۱۰۰"))
+    vm.selectCalibratedPreset(LiquidFormulationId.ACETAMINOPHEN_SYRUP_120_5, sampleChild, null)
+    vm.updateStrength(mgAmount = 150.0, perMlAmount = 5.0, childProfile = sampleChild, birthDateEpochMs = null)
+    val second = (vm.uiState.value as SyrupScannerUiState.Review).analysis
+    assertEquals("150 mg / 5 mL", second.concentrationDisplayFa)
+    assertFalse(second.mixUpWarningFa.orEmpty().contains("۱۶۰"))
+  }
+
+  @Test
   fun highRiskMixUpWarnings_triggerForAcetaminophenDropsAndIbuprofen() {
     val vm = ManoSyrupScannerViewModel(gateway = ManoRestrictedAiGateway(transport = object : AiGatewayTransport {
       override suspend fun generateStructuredJson(request: AiTransportRequest): String = "{}"
