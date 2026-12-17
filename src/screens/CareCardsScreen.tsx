@@ -173,10 +173,10 @@ const LegacyCareCardsScreen: React.FC = () => {
       statusFa:
         urgencyLevel === 'EMERGENCY_BYPASS'
           ? 'فوری — نیازمند ارزیابی اورژانس و بازبینی اولویت‌دار'
-          : 'در صف بازبینی داروساز (پیگیری خانواده)',
+          : 'در صف محلی (پیگیری خانواده؛ ارسال نشده)',
     });
     handleSaveFollowUp(draft, true);
-    notify('گزارش پیگیری خانواده به صف بازبینی داروساز ارسال و در تاریخچه پرونده ذخیره شد.', 'success');
+    notify('گزارش پیگیری در همین دستگاه ثبت شد؛ برای داروساز ارسال نشده است.', 'success');
   };
 
   return (
@@ -398,7 +398,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                       {rec.sentToPharmacistQueue ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-[var(--mano-plum-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-plum)]">
                           <CheckCircle2 className="h-4 w-4 shrink-0" />
-                          <span>ارسال‌شده به صف داروساز</span>
+                          <span>ثبت‌شده در صف محلی؛ ارسال آنلاین تأیید نشده</span>
                         </span>
                       ) : null}
                     </div>

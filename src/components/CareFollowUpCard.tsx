@@ -276,6 +276,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
       )}
 
       {evaluation && <div className="space-y-3">
+        <p className="text-xs leading-6">این گزارش محلی است؛ ثبت در صف محلی به معنی دریافت توسط داروساز نیست. برای ارتباط واقعی از مسیر مشاوره آنلاین فعال یا مراجعه حضوری استفاده کنید.</p>
         <pre
           data-testid="care-followup-handoff-preview"
           className="whitespace-pre-wrap rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 font-sans text-xs leading-6 text-[var(--mano-ink)]"
@@ -292,7 +293,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
               className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl bg-[var(--mano-plum)] px-4 text-xs font-bold text-[var(--mano-on-plum)] hover:bg-[var(--mano-plum-ink)] disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
-              <span>{alreadySentToQueue ? 'به صف داروساز ارسال شد ✓' : 'ارسال مستقیم به صف داروساز'}</span>
+              <span>{alreadySentToQueue ? 'در صف محلی ثبت شد ✓' : 'ثبت در صف محلی (بدون ارسال آنلاین)'}</span>
             </button>
           ) : null}
           {onSaveFollowUp ? (
