@@ -17,10 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 0731c7768e8afe7164adb6b64e1a27d4daf1c24f
+          ref: efb47a460cd32848a97048a899a8947ebad7b790
           persist-credentials: false
       - name: Verify pinned source commit
-        run: test "$(git rev-parse HEAD)" = 0731c7768e8afe7164adb6b64e1a27d4daf1c24f
+        run: test "$(git rev-parse HEAD)" = efb47a460cd32848a97048a899a8947ebad7b790
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -143,8 +143,57 @@ jobs:
                   totals[group]=totals.get(group,0)+item.compress_size
           print("ZIP compressed bytes by root:",json.dumps(dict(sorted(totals.items(),key=lambda kv:-kv[1]))))
           (out/"archive-size-report.json").write_text(json.dumps({"archiveBytes":archive.stat().st_size,"compressedBytesByRoot":totals,"providerLimitVerified":False},indent=2)+"\n")
+          # Review-only split, not a claim that Liara accepts multi-part uploads.
+          # Keep every byte and path; restore both archives before normal validators run.
+          prefix = "public/assets/images/normalized-display/"
+          buckets = {
+              "mano-liara-code-review.zip": sorted(p for p in expected if not p.startswith(prefix)),
+              "mano-liara-display-assets-review.zip": sorted(p for p in expected if p.startswith(prefix)),
+          }
+          limit = 256_000_000  # conservative decimal comparison with Gold plan's advertised 256 MB
+          assert all(buckets.values()), "Missing source or display assets"
+          restored = temp / "mano-liara-split-roundtrip"
+          restored.mkdir(exist_ok=False)
+          seen = set()
+          split_parts = []
+          for name, names in buckets.items():
+              part = out / name
+              with zipfile.ZipFile(part, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=3) as z:
+                  for name_in_archive in names:
+                      z.write(stage / name_in_archive, name_in_archive)
+              if part.stat().st_size > limit:
+                  raise SystemExit("Review part exceeds conservative Gold source size comparison")
+              with zipfile.ZipFile(part) as z:
+                  assert z.testzip() is None
+                  assert len(z.namelist()) == len(names) and set(z.namelist()) == set(names)
+                  assert not seen.intersection(names)
+                  for item in z.infolist():
+                      assert not item.filename.startswith("/") and ".." not in Path(item.filename).parts
+                      assert not item.is_dir()
+                  z.extractall(restored)
+              seen.update(names)
+              split_parts.append({"name": name, "bytes": part.stat().st_size, "sha256": digest(part), "fileCount": len(names)})
+          assert seen == set(expected)
+          assert {p.relative_to(restored).as_posix(): digest(p) for p in restored.rglob("*") if p.is_file()} == expected
+          shutil.rmtree(stage)
+          restored.rename(stage)
+          full_reference = {"name": archive.name, "bytes": archive.stat().st_size, "sha256": digest(archive)}
+          (out / "split-review-manifest.json").write_text(json.dumps({
+              "checkoutCommit": sha, "parts": split_parts, "fileCount": len(expected),
+              "comparisonLimitBytesPerPart": limit, "providerMultiPartSupportVerified": False,
+              "fullReferenceArchive": full_reference, "fullReferenceArchiveIncluded": False,
+              "purpose": "review-only; both parts required; reconstructed source must pass unchanged validators"
+          }, indent=2)+"\n")
+          manifest_path = out / "review-manifest.json"
+          manifest = json.loads(manifest_path.read_text())
+          manifest["purpose"] = "full reference archive metadata and exact file hashes; full ZIP not included; use both split review archives"
+          manifest["archiveIncluded"] = False
+          manifest_path.write_text(json.dumps(manifest, indent=2)+"\n")
+          archive.unlink()
+          print("Verified split round-trip:", len(expected), "files", json.dumps(split_parts))
+          print("Each part is below 256,000,000 bytes; combined upload support remains unverified.")
           PY
-      - name: Build candidate with unchanged provenance and mascot validators
+      - name: Build reconstructed split candidate with unchanged provenance and mascot validators
         shell: bash
         run: |
           set -euo pipefail
@@ -180,11 +229,11 @@ jobs:
           sha256sum --quiet -c "$RUNNER_TEMP/mano-public-source-review.sha256"
           npm run verify:web-build -- dist-care-review
           echo "Candidate ZIP rebuilt successfully; provider upload and deployment remain unverified. No token used, no application deployed."
-      - name: Upload review-only ZIP and evidence after successful rebuild
+      - name: Upload review-only split archives and evidence after successful rebuild
         if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
         uses: actions/upload-artifact@v4
         with:
-          name: mano-liara-source-review-0731c7768e8afe7164adb6b64e1a27d4daf1c24f
+          name: mano-liara-source-review-efb47a460cd32848a97048a899a8947ebad7b790
           path: ${{ runner.temp }}/mano-liara-review-artifact/
           if-no-files-found: error
           retention-days: 7
