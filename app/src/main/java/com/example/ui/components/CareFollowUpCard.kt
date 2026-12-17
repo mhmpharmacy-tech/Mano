@@ -79,36 +79,40 @@ fun CareFollowUpCard(
   val dangerAccent = manoSemanticAccent(DangerCrimson, DarkCoral)
   val cautionAccent = manoSemanticAccent(CautionAmber, DarkGold)
 
-  var symptomTrend by remember { mutableStateOf(SymptomTrend.IMPROVING) }
-  var adherence by remember { mutableStateOf(MedicationAdherence.TAKEN_AS_DIRECTED) }
+  var symptomTrend by remember { mutableStateOf<SymptomTrend?>(null) }
+  var adherence by remember { mutableStateOf<MedicationAdherence?>(null) }
   val selectedFlags = remember { mutableStateMapOf<String, Boolean>() }
   var parentNoteFa by remember { mutableStateOf("") }
   var sentFingerprint by remember { mutableStateOf("") }
 
   val activeFlags = selectedFlags.filterValues { it }.keys.sorted()
-  val input =
+  val trendAnswer = symptomTrend
+  val adherenceAnswer = adherence
+  val input = if (trendAnswer != null && adherenceAnswer != null)
     CareFollowUpInput(
-      symptomTrend = symptomTrend,
-      adherence = adherence,
+      symptomTrend = trendAnswer,
+      adherence = adherenceAnswer,
       adverseFlagIds = activeFlags.toSet(),
       parentNoteFa = parentNoteFa,
-    )
-  val evaluation = CareFollowUp.evaluate(input)
-  val handoffText = CareFollowUp.buildContinueCareSummaryFa(input, evaluation, careContext)
-  val draftFingerprint = "${symptomTrend.id}|${adherence.id}|${activeFlags.joinToString(",")}|${parentNoteFa.trim()}"
+    ) else null
+  val evaluation = input?.let { CareFollowUp.evaluate(it) }
+  val handoffText = if (input != null && evaluation != null) CareFollowUp.buildContinueCareSummaryFa(input, evaluation, careContext) else ""
+  val draftFingerprint = "${trendAnswer?.id}|${adherenceAnswer?.id}|${activeFlags.joinToString(",")}|${parentNoteFa.trim()}"
   val alreadySentToQueue = sentFingerprint == draftFingerprint
 
   fun buildRecord(sentToQueue: Boolean): SavedCareFollowUpRecord {
+    val checkedInput = requireNotNull(input)
+    val checkedEvaluation = requireNotNull(evaluation)
     val nowMs = System.currentTimeMillis()
     val timeLabel = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Locale.forLanguageTag("fa-IR")).format(Date(nowMs))
     val flagLabels = CareFollowUp.ADVERSE_FLAGS.filter { it.id in activeFlags }.map { it.labelFa }
     return SavedCareFollowUpRecord(
       id = "followup_$nowMs",
       careCardTitleFa = careContext.activeCareCardTitleFa.ifBlank { careContext.childAliasFa.ifBlank { "کارت مراقبت کودک" } },
-      symptomTrend = symptomTrend.id,
-      adherence = adherence.id,
-      actionLevel = evaluation.actionLevel.name,
-      headlineFa = evaluation.headlineFa,
+      symptomTrend = checkedInput.symptomTrend.id,
+      adherence = checkedInput.adherence.id,
+      actionLevel = checkedEvaluation.actionLevel.name,
+      headlineFa = checkedEvaluation.headlineFa,
       adverseFlagsFa = flagLabels,
       parentNoteFa = parentNoteFa.trim(),
       handoffSummaryFa = handoffText,
@@ -119,10 +123,11 @@ fun CareFollowUpCard(
   }
 
   val alertSeverity =
-    when (evaluation.actionLevel) {
+    when (evaluation?.actionLevel) {
       CareFollowUpActionLevel.URGENT_ESCALATION -> AlertSeverity.DANGER
       CareFollowUpActionLevel.PHARMACIST_REVIEW -> AlertSeverity.CAUTION
       CareFollowUpActionLevel.CONTINUE_HOME_MONITORING -> AlertSeverity.SUCCESS
+      null -> AlertSeverity.CAUTION
     }
 
   SectionCard(modifier = modifier.testTag("care_followup_panel")) {
@@ -154,8 +159,8 @@ fun CareFollowUpCard(
       ManoButton(
         text = "بازنشانی",
         onClick = {
-          symptomTrend = SymptomTrend.IMPROVING
-          adherence = MedicationAdherence.TAKEN_AS_DIRECTED
+          symptomTrend = null
+          adherence = null
           selectedFlags.clear()
           parentNoteFa = ""
           sentFingerprint = ""
@@ -231,6 +236,9 @@ fun CareFollowUpCard(
       testTag = "care_followup_note_input",
     )
 
+    if (evaluation == null) {
+      Text("روند علائم و وضعیت مصرف دارو را مشخص کنید. در صورت وجود نشانه خطر، منتظر تکمیل فرم یا پاسخ داروساز نمانید و فوراً به پزشک یا اورژانس مراجعه کنید.", modifier = Modifier.testTag("care_followup_incomplete"))
+    } else {
     SeverityAlert(
       severity = alertSeverity,
       title = evaluation.headlineFa,
@@ -331,6 +339,7 @@ fun CareFollowUpCard(
         modifier = Modifier.weight(1f),
         testTag = "care_followup_ask_pharmacist_btn",
       )
+    }
     }
   }
 }
