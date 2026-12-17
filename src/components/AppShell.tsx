@@ -354,7 +354,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         >
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
             <p className="flex-1 truncate text-center text-[11px] font-medium leading-5 sm:whitespace-normal">
-              مانو کید همراه آموزشی مراقبت کودک است و جایگزین معاینه پزشک، نسخه رسمی یا اورژانس ۱۱۵ نیست.
+              مانو کید همراه آموزشی مراقبت کودک است و جایگزین معاینه پزشک یا نسخه رسمی نیست.
             </p>
             <button
               type="button"
@@ -398,7 +398,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   مانو کید — همراه علمی و آرام مراقبت کودک
                 </div>
                 <p className="mt-0.5 text-xs leading-6 text-[var(--mano-muted)]">
-                  اطلاعات آموزشی در کنار پزشک و داروساز؛ جایگزین معاینه حضوری، نسخه رسمی یا اورژانس ۱۱۵ نیست.
+                  اطلاعات آموزشی در کنار پزشک و داروساز؛ جایگزین معاینه حضوری یا نسخه رسمی نیست.
                 </p>
               </div>
             </div>
@@ -410,7 +410,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-3.5 text-xs font-bold text-[var(--mano-danger-ink)] transition-colors hover:bg-[var(--mano-danger-soft-hover)]"
               >
                 <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-danger)]" />
-                <span>علائم خطر و ۱۱۵</span>
+                <span>راهنمای علائم خطر</span>
               </button>
               <button
                 type="button"
@@ -616,7 +616,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               >
                 <span className="flex items-center gap-2">
                   <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  <span>راهنمای علائم خطر و تماس ۱۱۵</span>
+                  <span>راهنمای علائم خطر</span>
                 </span>
               </button>
 
