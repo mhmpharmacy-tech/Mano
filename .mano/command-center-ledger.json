@@ -273,6 +273,18 @@
       "status": "updated_pr_pending_ci",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/574",
       "note": "Reconciled probe with current main and added independent bounded GET-only release marker/index/registry consistency check with four synthetic tests. Missing marker, wrong registry, wrong index, invalid metadata fail distinctly. No deployment or exact deployed SHA proof; PR611 CI still pending."
+    },
+    {
+      "id": "merge-pr611-c5817b8b",
+      "type": "merge",
+      "observed_main": "c5817b8b59cb557c24606f7abd39101bb4e465e1",
+      "status": "merged_main_verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/611",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49994727047",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49995174283"
+      ],
+      "note": "Five PR workflows passed, including all four web jobs, Passkey running; exact head 5a520659770a110f27253d6e6a5e8ab648d38495 merged, main readback verified, no overlap with newer main paths. Updated live probe passed 8 synthetic tests; three image sentinels and marker HTTP404, 377 skipped. No production deployment verified."
     }
   ]
 }
