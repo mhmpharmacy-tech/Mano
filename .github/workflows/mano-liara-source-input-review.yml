@@ -1,0 +1,85 @@
+name: MANO isolated Liara source input review
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-liara-source-input-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-input-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Stage bounded source inputs outside checkout (no upload)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, shutil, subprocess
+          from pathlib import Path, PurePosixPath
+          root = Path.cwd()
+          stage = Path(os.environ["RUNNER_TEMP"]) / "mano-liara-source-review"
+          stage.mkdir(exist_ok=False)
+          tracked = set(os.fsdecode(x) for x in subprocess.check_output(["git","ls-files","-z"]).split(b"\0") if x)
+          root_files = {".liaraignore","package.json","package-lock.json","index.html","server.ts",
+                        "app.cjs","tsconfig.json","vite.config.ts","eslint.config.js","liara.json",
+                        "liara.care.json","liara_post_build.sh"}
+          roots = {"src","server","public","scripts","preview","independent-backend"}
+          selected = {p for p in tracked if p in root_files or PurePosixPath(p).parts[0] in roots}
+          selected.add("app/src/main/res/drawable/img_mano_orbit_hero.png")
+          # Explicit provenance files only: no entire historical archive or Android tree.
+          validator = (root / "scripts/validate-published-product-photos.mjs").read_text()
+          for value in re.findall(r"""['"](docs/review/[^'"]+)['"]""", validator):
+              if value in tracked:
+                  selected.add(value)
+                  manifest = str(PurePosixPath(value).parent / "manifest.json")
+                  if manifest in tracked:
+                      selected.add(manifest)
+          for folder in ("20261215-owner-selected-ten","20261215-owner-nine-originals","20261215-owner-cetadin-eight-originals"):
+              manifest = f"docs/review/packshots/{folder}/manifest.json"
+              selected.add(manifest)
+              for entry in json.loads((root / manifest).read_text())["entries"]:
+                  name = entry.get("file")
+                  if not isinstance(name,str) or not re.fullmatch(r"[a-zA-Z0-9._-]+\.(?:png|webp|jpg|jpeg)",name):
+                      raise SystemExit("Unexpected provenance file name; review required")
+                  selected.add(f"docs/review/packshots/{folder}/{name}")
+          denied = {".git",".github","node_modules",".gradle",".kotlin","build",".build-outputs","dist","dist-care-review"}
+          denied_suffix = {".key",".pem",".p12",".pfx",".jks",".keystore",".apk",".aab",".base64",".zip",".tar",".gz",".cms"}
+          copied = 0
+          for p in sorted(selected):
+              parts = PurePosixPath(p).parts
+              if not parts or ".." in parts or p.startswith("/") or denied.intersection(parts):
+                  continue
+              if any(x == ".env" or x.startswith(".env.") for x in parts) or PurePosixPath(p).suffix.lower() in denied_suffix:
+                  continue
+              src = root / p
+              if p not in tracked or not src.is_file() or src.is_symlink() or any(parent.is_symlink() for parent in src.parents if parent != root):
+                  raise SystemExit("Missing or nonregular tracked input: " + p)
+              dst = stage / p
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(src,dst)
+              copied += 1
+          print("Staged regular tracked files:",copied)
+          print("Candidate source input review only; existing .liaraignore and CLI preflight remain unchanged.")
+          PY
+      - name: Build candidate with unchanged provenance and mascot validators
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mano-liara-source-review"
+          npm ci
+          MANO_CARE_LIARA_REVIEW=false VITE_MANO_PRIVATE_CARE=false VITE_MANO_ONLINE_ENABLED=false VITE_MANO_CATALOG_REVIEW=false npm run build
+          npm run verify:web-build
+          node --input-type=module -e 'import assert from "node:assert/strict"; import fs from "node:fs"; const m=JSON.parse(fs.readFileSync("dist/mano-release.json","utf8")); assert.equal(m.buildKind,"public"); assert.equal(m.checkoutCommit,null); assert.ok(m.displayAssetCount>0);'
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/mano-public-source-review.sha256"
+          env -u MANO_CARE_LIARA_REVIEW -u VITE_MANO_PRIVATE_CARE -u VITE_MANO_ONLINE_ENABLED sh liara_post_build.sh
+          sha256sum --quiet -c "$RUNNER_TEMP/mano-public-source-review.sha256"
+          npm run verify:web-build -- dist-care-review
+          echo "Candidate build succeeded; this is not provider-filter or deployment proof. No source archive exported, no token used, no application deployed."
