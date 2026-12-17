@@ -731,6 +731,27 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     assert.equal(await tools.count(), 0);
   }
 
+  await openRoute(page, "care-cards", "care-cards-screen");
+  const followup = page.getByTestId("care-followup-panel");
+  const trend = followup.getByTestId("followup-trend-IMPROVING");
+  const adherence = followup.getByTestId("followup-adherence-TAKEN_AS_DIRECTED");
+  const report = followup.getByTestId("care-followup-handoff-preview");
+  assert.equal(await trend.getAttribute("aria-pressed"), "false");
+  assert.equal(await adherence.getAttribute("aria-pressed"), "false");
+  assert.equal(await report.count(), 0);
+  assert.equal(await followup.getByTestId("care-followup-send-queue-btn").count(), 0);
+  await trend.click();
+  assert.equal(await report.count(), 0);
+  await adherence.click();
+  await report.waitFor();
+  assert.match(await report.textContent(), /علائم بهتر شده/);
+  await followup.getByTestId("followup-flag-breathing_trouble").check();
+  assert.match(await report.textContent(), /ارجاع فوری/);
+  await followup.getByRole("button", {name:"شروع مجدد"}).click();
+  assert.equal(await trend.getAttribute("aria-pressed"), "false");
+  assert.equal(await adherence.getAttribute("aria-pressed"), "false");
+  assert.equal(await report.count(), 0);
+
   await openRoute(page, "fever-dose", "fever-dose-screen");
   await page.getByTestId("dose-age-input").fill("18");
   await page.getByTestId("dose-weight-input").fill("11");
