@@ -5,9 +5,11 @@ on:
     branches: [mano-postdeploy-public-readiness-probe]
     paths:
       - '.github/workflows/mano-public-deployment-verification.yml'
+      - 'scripts/verify-live-design.mjs'
   pull_request:
     paths:
       - '.github/workflows/mano-public-deployment-verification.yml'
+      - 'scripts/verify-live-design.mjs'
 permissions:
   contents: read
 jobs:
@@ -93,3 +95,26 @@ jobs:
       - name: Compare served release marker, reported SHA and index against pinned main
         if: ${{ !cancelled() && steps.catalog-test.outcome == 'success' }}
         run: node scripts/verify-live-release.mjs
+
+  public-design:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Check public MANO design routes without login
+        run: node scripts/verify-live-design.mjs
+      - name: Preserve actual browser viewport screenshots for review
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-public-design-review
+          path: public-design-review/
+          if-no-files-found: warn
+          retention-days: 7
