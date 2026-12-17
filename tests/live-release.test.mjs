@@ -26,3 +26,14 @@ test('invalid or additional marker data is rejected without echoing it',async()=
   const r=await verifyLiveRelease(registry,fake({...marker,extra:'SYNTHETIC_SECRET'}));
   assert.deepEqual(r,{ok:false,reason:'marker-invalid'});
 });
+
+test('matching care-review build is consistency evidence, not public release readiness',async()=>{
+  const r=await verifyLiveRelease(registry,fake({...marker,buildKind:'care-review',checkoutCommit:null}));
+  assert.equal(r.consistencyMatches,true);assert.equal(r.publicBuildMatches,false);assert.equal(r.checkoutCommitReported,false);
+  assert.equal(r.ok,false);assert.equal(r.reason,'not-public-build');
+});
+test('matching public build without checkout commit remains unverified',async()=>{
+  const r=await verifyLiveRelease(registry,fake({...marker,checkoutCommit:null}));
+  assert.equal(r.consistencyMatches,true);assert.equal(r.publicBuildMatches,true);assert.equal(r.checkoutCommitReported,false);
+  assert.equal(r.ok,false);assert.equal(r.reason,'checkout-commit-unreported');
+});
