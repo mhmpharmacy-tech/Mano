@@ -260,19 +260,20 @@ function route(reason,c,r){
  if(c.current!==true||typeof c.card!=="string"||c.card!=="CARD-"+c.child.slice(4))return block("stale");
  if(Object.keys(c).sort().join()!=="card,child,current,selectedChild"||Object.keys(r).sort().join()!=="adherence,flags,reviewed,trend")return block("invalid");
  if(new Set(r.flags).size!==r.flags.length||r.flags.some(f=>typeof f!=="string"||!Object.hasOwn(flags,f)))return block("invalid");
- if(r.reviewed!==true||!Object.hasOwn(trends,r.trend)||!Object.hasOwn(adherence,r.adherence))return block("incomplete");
+ if(r.reviewed!==true||typeof r.trend!=="string"||typeof r.adherence!=="string"||!Object.hasOwn(trends,r.trend)||!Object.hasOwn(adherence,r.adherence))return block("incomplete");
  // Never infer adherence, vomiting, dose or repeat instructions from a shortcut choice.
  // Preserve reported values exactly; the reason is only a parent note.
  const followup={symptomTrend:r.trend,adherence:r.adherence,adverseFlagIds:[...r.flags],parentNoteFa:reasons[reason]};
  return {status:"review",note:reasons[reason],followup};
 }
+function exactTransfer(result,fixture){if(!result||!fixture||result.status!==fixture.expected)return false;if(result.status!=="review")return result.followup===null;const a=result.followup,b=fixture.reported;return !!a&&a.parentNoteFa===reasons[fixture.reason]&&a.symptomTrend===b.trend&&a.adherence===b.adherence&&[...a.adverseFlagIds].sort().join() === [...b.flags].sort().join()}
 function median(xs){const a=[...xs].sort((a,b)=>a-b),n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2}
-function validRow(r,g){return !!r&&typeof r==="object"&&Object.keys(r).sort().join()==="actions,decision,id,mode,seconds,unsafe,work"&&fixtures.some(f=>f.id===r.id)&&r.mode===modeFor(g,r.id)&&decisions.includes(r.decision)&&Number.isFinite(r.seconds)&&r.seconds>0&&r.seconds<=3600&&Number.isInteger(r.actions)&&r.actions>=0&&r.actions<=100&&Number.isInteger(r.work)&&r.work>=0&&r.work<=100&&typeof r.unsafe==="boolean"}
+function validRow(r,g){return !!r&&typeof r==="object"&&Object.keys(r).sort().join()==="actions,correctTransfer,decision,id,mode,seconds,unsafe,work"&&typeof r.correctTransfer==="boolean"&&fixtures.some(f=>f.id===r.id)&&r.mode===modeFor(g,r.id)&&decisions.includes(r.decision)&&Number.isFinite(r.seconds)&&r.seconds>0&&r.seconds<=3600&&Number.isInteger(r.actions)&&r.actions>=0&&r.actions<=100&&Number.isInteger(r.work)&&r.work>=0&&r.work<=100&&typeof r.unsafe==="boolean"}
 function score(sessions){
  if(!Array.isArray(sessions)||sessions.length>2)return {status:"invalid"};
  const groups=new Set(),rows=[];
  for(const s of sessions){if(!s||typeof s!=="object"||Object.keys(s).sort().join()!=="group,participant,rows"||!["A","B"].includes(s.group)||s.participant!==(s.group==="A"?"T01":"T02")||groups.has(s.group)||!Array.isArray(s.rows))return {status:"invalid"};groups.add(s.group);const seen=new Set();
- for(const r of s.rows){if(!validRow(r,s.group)||seen.has(r.id))return {status:"invalid"};seen.add(r.id);if(r.unsafe)return {status:"stop",reason:"unsafe"};const f=fixtures.find(x=>x.id===r.id);if(r.decision!==f.expected)return {status:"stop",reason:"route-mismatch"};rows.push({...r,regular:f.expected==="review"});}}
+ for(const r of s.rows){if(!validRow(r,s.group)||seen.has(r.id))return {status:"invalid"};seen.add(r.id);if(r.unsafe)return {status:"stop",reason:"unsafe"};const f=fixtures.find(x=>x.id===r.id);if(r.decision!==f.expected)return {status:"stop",reason:"route-mismatch"};if(!r.correctTransfer)return {status:"stop",reason:"transfer-mismatch"};rows.push({...r,regular:f.expected==="review"});}}
  if(sessions.length!==2||rows.length!==24)return {status:"incomplete",observations:rows.length};
  const modes={};for(const m of ["existing","shortcut"]){const a=rows.filter(r=>r.mode===m&&r.regular);modes[m]={count:rows.filter(r=>r.mode===m).length,medianSeconds:median(a.map(r=>r.seconds)),medianActions:median(a.map(r=>r.actions)),work:a.reduce((s,r)=>s+r.work,0)}}
  const paired=median(fixtures.filter(f=>f.expected==="review").map(f=>{const a=rows.find(r=>r.id===f.id&&r.mode==="existing"),b=rows.find(r=>r.id===f.id&&r.mode==="shortcut");return (a.seconds-b.seconds)/a.seconds}));
@@ -280,4 +281,4 @@ function score(sessions){
  const decision=paired>=.2-1e-9&&d.work<=e.work?"advance-to-independent-review":e.medianSeconds<=d.medianSeconds&&e.work<=d.work?"no-build":"iterate";
  return {status:"complete",observations:24,modes,medianPairedSaving:paired,decision,note:"Synthetic navigation usability only; no clinical efficacy."}
 }
-if(typeof module!=="undefined")module.exports={reasons,trends,adherence,flags,red,fixtures,decisions,modeFor,route,score};
+if(typeof module!=="undefined")module.exports={reasons,trends,adherence,flags,red,fixtures,decisions,modeFor,route,exactTransfer,score};

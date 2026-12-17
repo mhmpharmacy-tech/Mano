@@ -53,7 +53,7 @@ with sync_playwright() as pw:
                 assert p.locator("#outcome").is_visible()
                 assert not p.locator("#form").is_visible()
                 verify(p,err,req);p.select_option("#workCount","0");p.click("#finish");total+=1
-            d=export(p);assert len(d["rows"])==12
+            d=export(p);assert len(d["rows"])==12 and all(x["correctTransfer"] for x in d["rows"])
             assert all(x["decision"]==next(f["expected"] for f in cases if f["id"]==x["id"]) for x in d["rows"])
             assert sum(x["mode"]=="shortcut" for x in d["rows"])==6
             sessions.append(d)
