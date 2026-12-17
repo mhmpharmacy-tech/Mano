@@ -34,6 +34,8 @@ jobs:
           roots = {"src","server","public","scripts","preview","independent-backend"}
           selected = {p for p in tracked if p in root_files or PurePosixPath(p).parts[0] in roots}
           selected.add("app/src/main/res/drawable/img_mano_orbit_hero.png")
+          # Explicit runtime JSON dependency imported by the public catalog UI.
+          selected.add("docs/product-photo-review.json")
           # Explicit provenance files only: no entire historical archive or Android tree.
           validator = (root / "scripts/validate-published-product-photos.mjs").read_text()
           for value in re.findall(r"""['"](docs/review/[^'"]+)['"]""", validator):
