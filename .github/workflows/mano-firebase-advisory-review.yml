@@ -23,6 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           cp package.json "$RUNNER_TEMP/mano-package-before.json"
+          cp package-lock.json "$RUNNER_TEMP/mano-lock-before.json"
           npm install --package-lock-only --ignore-scripts --save-exact firebase@13.5.1 --no-audit --no-fund
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
@@ -46,6 +47,27 @@ jobs:
           npm run check
           npm run build
           npm run verify:web-build
+      - name: Emit exact verified manifest delta for repository transfer
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import { createHash } from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const bytes=fs.readFileSync('package-lock.json');
+          const before=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/mano-lock-before.json','utf8'));
+          const after=JSON.parse(bytes);
+          const {packages:old,...oldTop}=before;
+          const {packages:updated,...newTop}=after;
+          assert.deepEqual(oldTop,newTop);
+          const keys=Object.keys(updated);
+          const changed=Object.fromEntries(keys.filter(k=>JSON.stringify(old[k])!==JSON.stringify(updated[k])).map(k=>[k,updated[k]]));
+          const removed=Object.keys(old).filter(k=>!Object.hasOwn(updated,k));
+          const reconstructed={...oldTop,packages:Object.fromEntries(keys.map(k=>[k,Object.hasOwn(changed,k)?changed[k]:old[k]]))};
+          assert.equal(JSON.stringify(reconstructed,null,2)+'\n',bytes.toString('utf8'));
+          const delta=JSON.stringify({changed,removed,sha256:createHash('sha256').update(bytes).digest('hex'),gitBlob:createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),packageJson:fs.readFileSync('package.json','utf8')});
+          for(let i=0;i<delta.length;i+=800)console.log('MANO_MANIFEST_DELTA '+(i/800)+' '+Buffer.from(delta.slice(i,i+800),'utf8').toString('base64'));
+          JS
       - name: Preserve verified proposed manifests for independent review
         uses: actions/upload-artifact@v4
         with:
