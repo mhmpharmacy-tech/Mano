@@ -104,6 +104,26 @@ jobs:
           with zipfile.ZipFile(archive) as z:
               assert z.testzip() is None
               assert len(z.namelist()) == len(expected) and set(z.namelist()) == set(expected)
+              # ZIP compressed size breakdown: measure before proposing any exclusion.
+              from collections import defaultdict
+              groups = defaultdict(lambda: {"files":0,"rawBytes":0,"compressedBytes":0})
+              for item in z.infolist():
+                  parts = item.filename.split("/")
+                  group = "/".join(parts[:3]) if item.filename.startswith(("public/assets/","docs/review/")) else parts[0]
+                  if item.filename.startswith("public/assets/images/"):
+                      group = "/".join(parts[:4])
+                  bucket = groups[group]
+                  bucket["files"] += 1
+                  bucket["rawBytes"] += item.file_size
+                  bucket["compressedBytes"] += item.compress_size
+              duplicates = defaultdict(list)
+              for name, sha256 in expected.items():
+                  duplicates[sha256].append(name)
+              compressed_by_name = {item.filename:item.compress_size for item in z.infolist()}
+              duplicate_groups = [{"sha256":h,"paths":names,"potentialDuplicateCompressedBytes":sum(compressed_by_name[n] for n in names)-min(compressed_by_name[n] for n in names)} for h,names in duplicates.items() if len(names)>1]
+              size_report = {"zipBytes":archive.stat().st_size,"comparisonLimitBytes":128000000,"withinComparisonLimit":archive.stat().st_size<=128000000,"limitIsNotProviderVerified":True,"groups":dict(sorted(groups.items(),key=lambda pair:pair[1]["compressedBytes"],reverse=True)),"largestFiles":[{"path":item.filename,"compressedBytes":item.compress_size,"rawBytes":item.file_size} for item in sorted(z.infolist(),key=lambda item:item.compress_size,reverse=True)[:30]],"duplicateGroups":sorted(duplicate_groups,key=lambda item:item["potentialDuplicateCompressedBytes"],reverse=True),"note":"Identical bytes do not establish that a path can be removed; no files are removed."}
+              (out / "source-size-review.json").write_text(json.dumps(size_report,indent=2)+"\n")
+              print("ZIP size profile:",json.dumps({"zipBytes":size_report["zipBytes"],"withinComparisonLimit":size_report["withinComparisonLimit"],"largestGroups":list(size_report["groups"].items())[:15],"potentialDuplicateCompressedBytes":sum(item["potentialDuplicateCompressedBytes"] for item in duplicate_groups)}))
               for item in z.infolist():
                   assert not item.filename.startswith("/") and ".." not in Path(item.filename).parts
                   assert not item.is_dir()
