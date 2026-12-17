@@ -1322,7 +1322,7 @@ private fun SavedFollowUpHistorySectionCard(
             }
             if (rec.sentToPharmacistQueue) {
               Text(
-                text = "✓ ارسال‌شده به صف بازبینی داروساز",
+                text = "✓ ثبت‌شده در صف محلی؛ ارسال آنلاین تأیید نشده",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = sageAccent,
