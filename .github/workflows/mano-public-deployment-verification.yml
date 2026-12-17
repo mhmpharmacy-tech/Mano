@@ -6,10 +6,12 @@ on:
     paths:
       - '.github/workflows/mano-public-deployment-verification.yml'
       - 'scripts/verify-live-design.mjs'
+      - 'tests/design-token-contrast.test.mjs'
   pull_request:
     paths:
       - '.github/workflows/mano-public-deployment-verification.yml'
       - 'scripts/verify-live-design.mjs'
+      - 'tests/design-token-contrast.test.mjs'
 permissions:
   contents: read
 jobs:
@@ -39,6 +41,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - name: Check 62 opaque design token contrast pairs against pinned main
+        env:
+          MANO_EXPECTED_STYLESHEET: ${{ github.workspace }}/release-reference/src/index.css
+        run: node --test tests/design-token-contrast.test.mjs
       - name: Test catalog probe using synthetic responses only
         id: catalog-test
         run: node --test tests/live-normalized-display.test.mjs tests/live-release.test.mjs
