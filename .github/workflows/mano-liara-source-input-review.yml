@@ -335,6 +335,13 @@ jobs:
           assert data["scripts"]["prebuild"].startswith("node scripts/validate-published-product-photos.mjs")
           data["scripts"]["prebuild"]="node scripts/restore-pinned-display-assets.mjs && "+data["scripts"]["prebuild"]
           pkg.write_text(json.dumps(data,indent=2)+"\n")
+          # Only the already bounded compact stage receives a filter adjustment.
+          # Never weaken the original repository's upload filter or preflight.
+          ignore=stage/".liaraignore"
+          original=ignore.read_text().splitlines()
+          remove={"app/","docs/","preview/"}
+          assert remove.issubset(original)
+          ignore.write_text("\n".join(line for line in original if line not in remove)+"\n# Staged review inputs only; retain mascot and provenance files\n*.pem\n*.cms\n*.zip\n*.tar\n*.gz\n*.base64\n")
           assert not (stage/"public/assets/images/normalized-display").exists()
           out=temp/"mano-liara-compact-candidate"
           out.mkdir(exist_ok=False)
@@ -347,11 +354,59 @@ jobs:
               assert z.testzip() is None
               restored=temp/"mano-liara-compact-upload-rebuild"
               z.extractall(restored)
-          report={"sourceCommit":"efb47a460cd32848a97048a899a8947ebad7b790","archiveBytes":archive.stat().st_size,"archiveSha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"modifiedSourceFiles":["package.json"],"addedSourceFiles":["scripts/restore-pinned-display-assets.mjs"],"providerVerified":False,"purpose":"isolated public app review only"}
+          report={"sourceCommit":"efb47a460cd32848a97048a899a8947ebad7b790","archiveBytes":archive.stat().st_size,"archiveSha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"modifiedSourceFiles":["package.json",".liaraignore"],"addedSourceFiles":["scripts/restore-pinned-display-assets.mjs"],"providerVerified":False,"purpose":"isolated public app review only"}
           (out/"compact-candidate.json").write_text(json.dumps(report,indent=2)+"\n")
           print("Compact upload candidate:",json.dumps(report))
           PY
-          cd "$RUNNER_TEMP/mano-liara-compact-upload-rebuild"
+          # Exercise the actual published CLI archiver locally, without running deploy or authentication.
+          tool="$RUNNER_TEMP/mano-liara-cli-tool"
+          mkdir -p "$tool"
+          npm install --prefix "$tool" --ignore-scripts --no-audit --no-fund --save-exact @liara/cli@9.7.0
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          const tmp=process.env.RUNNER_TEMP;
+          const base=path.join(tmp,'mano-liara-cli-tool/node_modules/@liara/cli');
+          const pkg=JSON.parse(fs.readFileSync(path.join(base,'package.json'),'utf8'));
+          if(pkg.version!=='9.7.0')throw Error('CLI version mismatch');
+          const {default:createArchive}=await import(pathToFileURL(path.join(base,'lib/utils/create-archive.js')).href);
+          await createArchive(path.join(tmp,'mano-liara-compact-candidate/mano-liara-cli-source-review.tar.gz'),path.join(tmp,'mano-liara-compact-upload-rebuild'),'node');
+          JS
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,tarfile
+          tmp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          stage=tmp/"mano-liara-compact-upload-rebuild"
+          out=tmp/"mano-liara-compact-candidate"
+          archive=out/"mano-liara-cli-source-review.tar.gz"
+          assert archive.stat().st_size < 128000000
+          def digest(p):
+              with p.open("rb") as f:
+                  return hashlib.file_digest(f,"sha256").hexdigest()
+          expected={p.relative_to(stage).as_posix():digest(p) for p in stage.rglob("*") if p.is_file()}
+          # Liara CLI reads liara.json before archiving and excludes it by default.
+          assert "liara.json" in expected
+          expected.pop("liara.json")
+          dest=tmp/"mano-liara-cli-source-rebuild"
+          dest.mkdir(exist_ok=False)
+          with tarfile.open(archive,"r:gz") as tar:
+              names=[]
+              for member in tar.getmembers():
+                  name=pathlib.PurePosixPath(member.name)
+                  assert not name.is_absolute() and ".." not in name.parts
+                  assert member.isdir() or member.isfile(), "Unexpected tar entry type"
+                  if member.isfile():
+                      names.append(name.as_posix())
+              assert len(names)==len(set(names)), "Duplicate archive paths"
+              assert set(names)==set(expected), "Missing or unexpected CLI archived paths: "+str(sorted(set(expected)^set(names))[:25])
+              tar.extractall(dest,filter="data")
+          actual={p.relative_to(dest).as_posix():digest(p) for p in dest.rglob("*") if p.is_file()}
+          assert actual==expected
+          report={"cliVersion":"9.7.0","archiveBytes":archive.stat().st_size,"archiveSha256":digest(archive),"verifiedFiles":len(actual),"allFileHashesMatch":True,"providerNetworkVerified":False,"deploymentPerformed":False}
+          (out/"cli-archive-review.json").write_text(json.dumps(report,indent=2)+"\n")
+          print("Actual Liara CLI archive round-trip:",json.dumps(report))
+          PY
+          cd "$RUNNER_TEMP/mano-liara-cli-source-rebuild"
           sha256sum package-lock.json > "$RUNNER_TEMP/mano-compact-lock.sha256"
           npm ci
           sha256sum -c "$RUNNER_TEMP/mano-compact-lock.sha256"
