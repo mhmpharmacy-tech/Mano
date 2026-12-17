@@ -1,4 +1,4 @@
-name: MANO Visual Studio manufacturer source recovery 07
+name: MANO Visual Studio Tehran Chemie recovery 08
 on:
   push:
     branches: [review/visual-studio-highres-batch01-20261217]
@@ -23,8 +23,8 @@ jobs:
           ROOT=pathlib.Path('review-output'); ROOT.mkdir(exist_ok=True)
           Image.MAX_IMAGE_PIXELS=16000000
           PLAN={
-            'thymex-plus-official': (None,['https://irandarouk.com/wp-content/themes/irandarouk-theme/assets/images/sku-53506.webp']),
-            'advikid-official': (None,['https://www.alhavipharma.com/kids/','https://www.alhavipharma.com/painkiller/'])
+            'demitron-official': (None,['https://tehranchemie.com/product/demitron-syr/','https://tehranchemie.com/wp-content/uploads/2025/01/Demetic-SRP-FA-300x300.webp','https://tehranchemie.com/wp-content/uploads/2025/01/Demetic-SRP-FA.webp','https://tehranchemie.com/wp-content/uploads/elementor/thumbs/Demetic-SRP-EN-r48joci627fhilnfopxcyjz3xmylihea78rrlo7usg.webp']),
+            'tacril-official': (None,['https://tehranchemie.com/product/tacril-topical/'])
           }
           HOSTS={urllib.parse.urlsplit(p).hostname for _,urls in PLAN.values() for p in urls}
           def safe(url):
@@ -49,7 +49,7 @@ jobs:
                       self.images.append(a.get('content',''))
                   if tag=='img':
                       hint=urllib.parse.unquote(' '.join(str(a.get(k,'')) for k in ('src','data-src','alt','title','data-lazy-src'))).lower()
-                      if re.search(r'advikid|adwikid|adv[iy][-_ ]?kid|ادوی[‌ ]?کید|ادویکید', hint):
+                      if re.search(r'demetic|demitron|tacril|دمیترون|تاکریل', hint):
                           self.target_images.extend(a.get(k,'') for k in ('src','data-src','data-lazy-src','data-large_image'))
                   if tag=='img' and a.get('data-large_image'): self.images.append(a['data-large_image'])
                   if tag=='script' and a.get('type')=='application/ld+json': self.active=True; self.jsonld.append('')
@@ -84,7 +84,7 @@ jobs:
                       try: links.extend(product_images(json.loads(s)))
                       except (ValueError,TypeError): pass
                   links+=p.images
-                  if slug=='advikid-official': links=p.target_images
+                  if not urllib.parse.urlsplit(final).path.lower().endswith(('.jpg','.jpeg','.png','.webp')): links=p.target_images
                   urls=list(dict.fromkeys(urllib.parse.urljoin(final,u) for u in links if isinstance(u,str) and u))[:5]
                   for url in urls:
                       try:
@@ -113,6 +113,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: mano-visual-studio-manufacturer-source-review-07
+          name: mano-visual-studio-tehranchemie-source-review-08
           path: review-output/report.json
           retention-days: 1
