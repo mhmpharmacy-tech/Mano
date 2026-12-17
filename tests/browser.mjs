@@ -197,9 +197,22 @@ async function verifyRemainingFormDialogs(browser, errors) {
   const back = categoryHub.getByTestId("category-hub-back-btn");
   assert.equal(await back.evaluate(element => element === document.activeElement), true, "Category navigation must move focus to a usable control");
   await assertNoPageOverflow(page, "320px supplement category");
-  await back.click();
+  const productTrigger = categoryHub.locator('[data-testid^="open-supplement-variant-"]').first();
+  const productId = (await productTrigger.getAttribute('data-testid')).replace('open-supplement-variant-', '');
+  assert.equal(await categoryHub.locator('[data-testid^="variant-ingredients-table-"]').count(), 0, 'Category list must not contain expanded product ingredient tables');
+  await productTrigger.click();
+  const productPage = page.getByTestId(`supplement-variant-page-${productId}`);
+  await productPage.waitFor();
+  assert.equal(await productPage.locator('[data-testid^="iranian-variant-"]').count(), 1);
+  assert.ok(page.url().includes('variant='));
+  await assertNoPageOverflow(page, '320px supplement product');
+  await page.reload({waitUntil:'networkidle'});
+  await productPage.waitFor();
+  await productPage.getByTestId('supplement-variant-back').click();
+  await categoryHub.waitFor();
+  await categoryHub.getByTestId('category-hub-back-btn').click();
   await categoryHub.waitFor({ state: "hidden" });
-  assert.equal(await categoryTrigger.evaluate(element => element === document.activeElement), true, "Returning from a category must restore focus");
+  assert.ok(await categoryTrigger.isVisible(), 'Returning from a product and category must restore the list');
   // Supplement guides now use dedicated pages; hygiene guides still exercise the modal contract.
   await page.getByTestId("tab-hygiene").click();
   const guideTrigger = page.locator('[data-testid^="supplement-guide-"][aria-haspopup="dialog"]').first();

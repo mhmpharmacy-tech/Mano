@@ -164,9 +164,11 @@ function AgeFilterIcon({ id }: { id: AgeFilter }) {
 export const SupplementsHygieneScreen: React.FC<{
   initialTab?: CareGuideTab;
   initialGuideId?: string;
+  initialVariantId?: string;
 }> = ({
   initialTab = 'supplements',
   initialGuideId,
+  initialVariantId,
 }) => {
   const preselectedGuide = initialGuideId
     ? SUPPLEMENTS_AND_HYGIENE_GUIDES.find((g) => g.id === initialGuideId) ?? null
@@ -247,7 +249,10 @@ export const SupplementsHygieneScreen: React.FC<{
         <DedicatedSupplementCategoryHub
           guide={selectedGuide}
           childAgeMonths={effectiveChildAgeMonths}
-          onBack={() => setSelectedGuide(null)}
+          initialVariantId={initialVariantId}
+          onOpenVariant={(id) => navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id, initialVariantId: id })}
+          onBackToProducts={() => navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id })}
+          onBack={() => initialGuideId ? navigate({ name: 'supplements-hygiene' }) : setSelectedGuide(null)}
           onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
         />
       </div>
@@ -259,8 +264,8 @@ export const SupplementsHygieneScreen: React.FC<{
       <div className="mano-sheet">
         <ManoPageHeader
           variant="sheet"
-          titleFa="راهنمای آموزشی مکمل و بهداشت کودک"
-          descriptionFa="مرور کاربرد مکمل، دوز پیشنهادی، سقف ایمنی، تداخل‌ها و مراقبت‌های بهداشتی کودک"
+          titleFa="مکمل و بهداشت کودک"
+          descriptionFa="دسته موردنظر را انتخاب کنید."
           accentTone="olive"
           className="mano-page-intro"
           onBackHome={() => navigate({ name: 'home' })}
@@ -277,7 +282,7 @@ export const SupplementsHygieneScreen: React.FC<{
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="بخش‌های مکمل، سرلاک، شیرخشک و بهداشت">
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" role="tablist" aria-label="بخش‌های مکمل، سرلاک، شیرخشک و بهداشت">
             <button
               type="button"
               role="tab"
@@ -472,12 +477,14 @@ export const SupplementsHygieneScreen: React.FC<{
 
         {/* Quick Showcase of Most Popular Child Supplements + Instant Brand Comparison */}
         {activeTab === 'supplements' ? (
+          <DisclosureSection titleFa="مرور سریع و مقایسه مکمل‌ها">
           <PopularSupplementsQuickShowcase
             onOpenCategoryHub={(categoryId) => {
               const target = SUPPLEMENTS_AND_HYGIENE_GUIDES.find((g) => g.id === categoryId) ?? null;
               if (target) setSelectedGuide(target);
             }}
           />
+          </DisclosureSection>
         ) : null}
 
         {/* Step 2: Dedicated Hub Content per Active Tab */}
@@ -502,7 +509,7 @@ export const SupplementsHygieneScreen: React.FC<{
               <div>
                 <h2 id="supplements-step2-heading" className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                   {activeTab === 'supplements'
-                    ? 'دسته‌های مکمل کودک (با انتخاب هر دسته، صفحه علمی + کارت برندها + مقایسه اختصاصی باز می‌شود)'
+                    ? 'دسته‌های مکمل کودک'
                     : 'راهنمای ۴بخشی و فرم‌های بهداشتی داروخانه ایران'}
                 </h2>
               </div>
@@ -527,7 +534,7 @@ export const SupplementsHygieneScreen: React.FC<{
                 </button>
               </div>
             ) : (
-              <div className="mano-list-divided border-t border-[var(--mano-hairline)]">
+              <div className={activeTab === 'supplements' ? 'grid grid-cols-1 gap-2 sm:grid-cols-2' : 'mano-list-divided border-t border-[var(--mano-hairline)]'}>
                 {filteredGuides.map((guide) => {
                   const catalogCount = getIranianCatalogForGuideId(guide.id)?.variants.length ?? 0;
                   const scienceBanner = guide.tab === 'supplements' ? getCategoryScienceBanner(guide.id) : null;
@@ -541,7 +548,7 @@ export const SupplementsHygieneScreen: React.FC<{
                       }}
                       data-testid={`supplement-guide-${guide.id}`}
                       aria-haspopup={guide.tab === 'hygiene' ? 'dialog' : undefined}
-                      className="mano-subrow group flex w-full min-w-0 items-start justify-between gap-3 px-2 py-4 text-right"
+                      className="mano-subrow group flex w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-[var(--mano-border)] px-2 py-3 text-right"
                     >
                       {guide.photoPath ? (
                         <img
@@ -557,22 +564,22 @@ export const SupplementsHygieneScreen: React.FC<{
                       <div className="min-w-0 flex-1 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--mano-success)]">
                           <GuideTopicIcon guideId={guide.id} className="h-4 w-4 shrink-0" />
-                          <span>{guide.ageGroupFa} · {guide.sourceLabelFa}</span>
-                          {scienceBanner ? (
+                          <span>{guide.ageGroupFa}{guide.tab !== 'supplements' ? ` · ${guide.sourceLabelFa}` : ''}</span>
+                          {scienceBanner && guide.tab !== 'supplements' ? (
                             <span className="inline-flex items-center rounded-full bg-[var(--mano-gold-soft)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
                               {scienceBanner.characterNameFa}
                             </span>
                           ) : null}
                         </div>
                         <h3 className="font-display-fa break-words text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
-                        <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p>
+                        {guide.tab !== 'supplements' ? <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p> : null}
                         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                           {catalogCount > 0 ? (
                             <span className="inline-block rounded-[8px] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
-                              {toPersianDigits(catalogCount)} گونه محصول ثبت‌شده + مقایسه
+                              {toPersianDigits(catalogCount)} محصول
                             </span>
                           ) : null}
-                          {guide.shortHighlightFa ? (
+                          {guide.tab !== 'supplements' && guide.shortHighlightFa ? (
                             <span className="inline-block rounded-[8px] bg-[var(--mano-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]/80">
                               {guide.shortHighlightFa}
                             </span>
@@ -580,7 +587,7 @@ export const SupplementsHygieneScreen: React.FC<{
                         </div>
                       </div>
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-primary)] transition-colors group-hover:bg-[var(--mano-primary-soft)]">
-                        <span>{guide.tab === 'supplements' ? 'صفحه دسته' : 'جزئیات'}</span>
+                        {guide.tab !== 'supplements' ? <span>جزئیات</span> : null}
                         <ChevronLeft className="h-4 w-4 shrink-0" />
                       </span>
                     </button>
@@ -680,7 +687,7 @@ export const SupplementsHygieneScreen: React.FC<{
         </section>
       </div>
 
-      <PublicProductPhotos />
+      {activeTab === 'supplements' ? <DisclosureSection titleFa="اطلس تصاویر محصولات"><PublicProductPhotos /></DisclosureSection> : <PublicProductPhotos />}
 
       {import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' && (
         <CatalogIntakeReview />
