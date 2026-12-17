@@ -855,6 +855,13 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(new URL(page.url()).hash, "#/pharmacist-portal");
   await openRoute(page, "home", "home-screen");
   assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
+  const connectionStatus = page.getByTestId("hero-emergency-status");
+  assert.match(await connectionStatus.textContent(), /دسترسی به خدمات آنلاین تأیید نشده است/);
+  assert.doesNotMatch(await connectionStatus.textContent(), /۱۱۵/, "Network status must not imply emergency service readiness");
+  assert.equal(await page.getByTestId("hero-quick-call-115-btn").getAttribute("href"), "tel:115");
+  assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
+  assert.doesNotMatch(await page.getByTestId("orbit-hero-trust-strip").textContent(), /پاسخ سریع/);
+  assert.match(await page.getByTestId("home-pharmacist-spotlight").textContent(), /برای علائم خطر منتظر پاسخ نمانید/);
   const coreToggle = page.getByTestId("home-drawer-core-toggle");
   assert.equal(await coreToggle.getAttribute("aria-expanded"), "false");
   await coreToggle.click();
