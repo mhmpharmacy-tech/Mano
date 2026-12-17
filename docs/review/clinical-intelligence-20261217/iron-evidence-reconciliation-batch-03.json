@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "0731c7768e8afe7164adb6b64e1a27d4daf1c24f",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Targeted iron inventory, not exhaustive ingredient exposure screen. Existing conflicts and approvals preserved. No numerical value exported to runtime. No inference of exact salt, elemental amount or dosage from marketing. New observations are not product-specific clinical approval.",
+  "sourceRegister": {
+    "AAP": {
+      "url": "https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2026-077414/207901/Prevention-Screening-Diagnosis-and-Treatment-of",
+      "year": 2026,
+      "access": "indexed recommendations; direct article open failed"
+    },
+    "BEST": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28609534/",
+      "year": 2017,
+      "access": "abstract"
+    },
+    "META": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42183880/",
+      "year": 2026,
+      "access": "abstract, not full text"
+    },
+    "SUC": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39534711/",
+      "year": 2024,
+      "access": "abstract and indexed results"
+    },
+    "PROPH": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40833123/",
+      "year": 2025,
+      "access": "indexed abstract"
+    },
+    "RCH": {
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_poisoning/",
+      "access": "direct HTML"
+    },
+    "FERRO_FA": {
+      "url": "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
+      "access": "direct HTML, product section and historical comments separated"
+    },
+    "FERRO_EN": {
+      "url": "https://hakimanteb.com/en/products/ferrokids-drops/",
+      "access": "direct HTML, nutrition table"
+    },
+    "SID": {
+      "url": "https://www.sideral.it/en/sideral-range/sideral-gocce/",
+      "access": "direct manufacturer HTML, international version"
+    },
+    "LIP": {
+      "url": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81/",
+      "access": "indexed manufacturer text"
+    },
+    "LIPF": {
+      "url": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
+      "access": "direct manufacturer HTML"
+    },
+    "ZAD": {
+      "url": "https://hakimanteb.com/en/products/zadiron-2/",
+      "access": "indexed manufacturer text"
+    },
+    "FEL": {
+      "url": "https://digionlinepharmacy.com/product/felip-fort-iron-drops/",
+      "access": "indexed retailer, not independent label verification"
+    },
+    "AB": {
+      "url": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D8%B1%D9%88%D9%81%D9%88%D8%B1%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/",
+      "access": "indexed retailer; existing quarantine remains"
+    },
+    "FEROS": {
+      "url": "https://darunex.com/product/ferocis-vivakides-drops/",
+      "access": "indexed retailer"
+    },
+    "BSK": {
+      "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/",
+      "access": "indexed manufacturer marketing text"
+    }
+  },
+  "claims": [
+    {
+      "id": "AAP26_INITIAL",
+      "sources": [
+        "AAP"
+      ],
+      "fa": "AAP ژوئن ۲۰۲۶ فروس سولفات را برای درمان اولیه IDA کودک خردسال مطرح می‌کند؛ دوز اختصاصی آن به سایر فرمول‌ها یا برنامه پیشگیری ایران منتقل نشود.",
+      "scope": "professional evidence only"
+    },
+    {
+      "id": "BEST17",
+      "sources": [
+        "BEST"
+      ],
+      "fa": "در ۸۰ کودک تصادفی‌سازی‌شده ۹ تا ۴۸ ماه با IDA تغذیه‌ای، اختلاف افزایش Hb در ۱۲ هفته حدود ۱ g/dL به نفع فروس سولفات بود؛ مقایسه با کمپلکس پلی‌ساکاریدی است نه آهن لیپوزومال.",
+      "scope": "single RCT, comparator-specific"
+    },
+    {
+      "id": "LIPO26",
+      "sources": [
+        "META"
+      ],
+      "fa": "متاآنالیز ۴ RCT و ۴۵۴ کودک کاهش عوارض (RR 0.29) و یبوست (RR 0.56) را گزارش کرد؛ اختلاف Hb در ۶ ماه 0.96 g/dL (95% CI 0.09–1.82) با ناهمگنی I²=92.9%؛ در زمان‌های زودتر اختلاف معنی‌دار نبود. شواهد مقدماتی، بدون ادعای برتری تمام برندها یا اثبات رسمی noninferiority.",
+      "scope": "abstract only, full text and bias review pending"
+    },
+    {
+      "id": "SUC24",
+      "sources": [
+        "SUC"
+      ],
+      "fa": "مطالعه کوچک ۵۶ بیمار ۶ ماه تا ۱۶ سال، آهن سوکروزومیال و پلی‌مالتوز را با مقدارهای متفاوت مقایسه کرده؛ فریتین هر دو گروه بهبود یافت؛ دوزهای مطالعه ضریب تبدیل یا معادل بالینی عمومی ایجاد نمی‌کنند.",
+      "scope": "single study, mixed ID/IDA"
+    },
+    {
+      "id": "PROPH25",
+      "sources": [
+        "PROPH"
+      ],
+      "fa": "مطالعه مشاهده‌ای شیرخواران ارجاعی در ترکیه شاخص‌های آهن پایین‌تر در گروه سوکروزومیال گزارش کرد؛ به علت انتخاب جمعیت و احتمال مخدوش‌گری، برتری علّی یا تغییر برنامه پیشگیری ایران استنتاج نشود.",
+      "scope": "observational, abstract"
+    },
+    {
+      "id": "POISON",
+      "sources": [
+        "RCH"
+      ],
+      "fa": "در مصرف اتفاقی یا مقدار نامعلوم آهن ارزیابی فوری لازم است؛ آهن المنتال مبنای ارزیابی تخصصی است و نبود علامت اولیه اطمینان‌بخش نیست؛ راهنمای عمومی دوز یا آستانه خودارزیابی تولید نشود.",
+      "scope": "safety"
+    }
+  ],
+  "rows": [
+    {
+      "key": "base:bsk-liposofer",
+      "name": "قطره آهن لیپوزوفر بنیان سلامت کسری",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:pharmanutra-sideral-gocce",
+      "name": "قطره آهن سیدرال گوچه فارمانوترا (۳۰ میلی‌لیتر همراه ساشه)",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_iron_drops_and_liposomal"
+      ],
+      "observation": {
+        "sources": [
+          "SID",
+          "SUC",
+          "PROPH"
+        ],
+        "status": "SOURCE_LEAD",
+        "fa": "صفحه رسمی بین‌المللی آهن سوکروزومیال ۷ mg در ۱ mL را گزارش می‌کند؛ محصول ایران همراه ساشه باید از لحاظ نسخه، روش بازسازی، مدت و دمای نگهداری تطبیق یابد. شواهد سوکروزومیال به همه لیپوزومال‌ها یا مقدار کمتر آهن تعمیم ندارد.",
+        "faq": "آیا سوکروزومیال همان لیپوزومال است؟ نام فناوری‌ها برای جایگزینی یا تبدیل دوز کافی نیست."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "name": "قطره آهن فروکیدز یوروویتال",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_iron_drops_and_liposomal"
+      ],
+      "observation": {
+        "sources": [
+          "FERRO_FA",
+          "FERRO_EN"
+        ],
+        "status": "P0_CONFLICT",
+        "fa": "صفحه فارسی ۱۰ mg آهن پیروفسفات میکروکپسوله در ۱ mL و جدول انگلیسی همان شرکت ۱۵ mg آهن در ۱ mL گزارش می‌کند. نظرات قدیمی شرکت حتی فروس سولفات را ذکر کرده‌اند؛ به نسخه جاری تعمیم داده نشوند. بسته فیزیکی، تاریخ بازنگری برچسب، شکل شیمیایی و نگهداری پس از باز شدن نیازمند تطبیق است.",
+        "faq": "آیا فروکیدز همیشه غلظت ثابتی دارد؟ منابع فعلی متعارض‌اند؛ مقدار آهن روی بسته فعلی را داروساز بررسی کند."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:kimiakala-lipiferr-forte",
+      "name": "قطره آهن لیپیفر فورت کیمیا کالای رازی",
+      "reportedIdentity": {
+        "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-2"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "LIPF",
+          "LIP"
+        ],
+        "status": "SOURCE_LEAD",
+        "fa": "سازنده ۱۵ mg آهن المنتال و مصرف گزارش‌شده ۱ mL، در برابر ۷ mg نسخه معمولی، همراه B12 و فولیک اسید را ذکر کرده است؛ مبنا و جدول کامل بسته ایران تأیید نشده. ادعای نبود مطلق عوارض قابل پذیرش نیست.",
+        "faq": "آیا فورت برای هر کودک بهتر است؟ خیر؛ غلظت بیشتر معادل برتری یا نیاز بیشتر نیست."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:abidi-ferro-fort-children",
+      "name": "قطره آهن فروفورت کودکان عبیدی",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": "داروسازی دکتر عبیدی",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "AB"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "فروشنده ۱۵ mg/mL در بسته ۳۰ mL گزارش کرده؛ این شاهد جدید مجوز رفع قرنطینه عکس یا فعال‌سازی دوز نیست.",
+        "faq": "آیا لیپوزومال بودن یعنی هیچ عارضه‌ای ندارد؟ خیر."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "name": "قطره آهن ففول کیدز اینترافارم",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:freshmorning-lipoferrous",
+      "name": "قطره آهن لیپوفروس فرش مورنینگ",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_iron_drops_and_liposomal"
+      ],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:vivakids-ferosis-liposomal",
+      "name": "شربت آهن فروسیس لیپوزومال ویوا کیدز",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_iron_drops_and_liposomal"
+      ],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-iron",
+      "name": "قطره آهن پدیابست",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_iron_drops_and_liposomal"
+      ],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:zadiron-30",
+      "name": "قطره خوراکی زادیرون ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن + روی + ویتامین A + ویتامین D",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "zadiron-iron-zinc-ad-review"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "ZAD"
+        ],
+        "status": "SOURCE_LEAD",
+        "fa": "معرفی رسمی ۳۰ mL حاوی آهن، روی، A و D؛ مقدار هر ماده و شکل شیمیایی تأیید نشده؛ همپوشانی با قطره A+D و آهن جداگانه بررسی شود.",
+        "faq": "آیا همزمان قطره A+D لازم است؟ بدون تطبیق مجموع دریافت و برنامه پیشگیری ملی نمی‌توان نتیجه گرفت."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:liposofer-multi",
+      "name": "قطره لیپوزوفر مولتی",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-multivitamin-drops-review"
+      ],
+      "existingDossierIds": [],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vivakids-ferosis-drops-30",
+      "name": "قطره فروسیس ویواکیدز — 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن + فولیک اسید + ویتامین C + B12",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-1"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "FEROS"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "فروشنده آهن لیپوزومال، B12 و فولیک اسید را گزارش می‌کند؛ وجود و مقدار C در کاتالوگ همچنان نیازمند تطبیق است؛ نبود ذکر C اثبات عدم وجود نیست.",
+        "faq": "آیا ترکیب قطره و شربت فروسیس یکسان است؟ خیر؛ هر بسته مستقل بررسی شود."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:kimazi-lipiferr-drops-30",
+      "name": "قطره لیپیفر کیمازی — 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-2"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "LIP",
+          "LIPF"
+        ],
+        "status": "SOURCE_LEAD",
+        "fa": "سازنده مقدار ۷ mg آهن و B12 و فولات را گزارش کرده؛ با فورت مستقل بماند. جدول کامل و مخرج حجم در بسته واقعی لازم است.",
+        "faq": "آیا می‌توان نسخه عادی را با فورت به همان حجم جایگزین کرد؟ خیر؛ غلظت باید مستقلاً تأیید شود."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:hihealth-felip-fort-30",
+      "name": "قطره فلیپ فورت های هلث — 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "FEL"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "فروشنده ۱۵ mg آهن فریک پیروفسفات لیپوزومال در ۱ mL گزارش کرده؛ به نسخه معمولی یا برچسب تأییدشده منتقل نشود.",
+        "faq": "فلیپ معمولی و فورت یکی هستند؟ خیر؛ جدول همان بسته لازم است."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:hihealth-felip-30",
+      "name": "قطره فلیپ های هلث — 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:simorgh-ferrosomal-30",
+      "name": "قطره فروزومال سیمرغ داروی عطار — 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-wellbaby-iron-30",
+      "name": "قطره آهن ول بیبی ویتابیوتیکس — 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": "7.5 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "ویتابیوتیکس فارمد",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-vitaglobin-drops-30",
+      "name": "قطره ویتاگلوبین ویتان — 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-4"
+      ],
+      "existingDossierIds": [],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-adzofer-30",
+      "name": "قطره آدزوفر بنیان سلامت کسری — 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "ویتامین A + ویتامین D + روی + آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-immune-nutrients-2"
+      ],
+      "existingDossierIds": [],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "name": "شربت ول کید آهن لیپوزومال ویتابیوتیکس ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + فولیک اسید + ویتامین B12",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-6"
+      ],
+      "existingDossierIds": [],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-liposofer-forte-30",
+      "name": "قطره لیپوزوفر فورت BSK — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره سوسپانسیون خوراکی",
+        "strength": "14 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_liposofer_forte_review"
+      ],
+      "observation": {
+        "sources": [
+          "BSK",
+          "META"
+        ],
+        "status": "CLAIM_CHECK",
+        "fa": "هویت ۱۴ mg/mL از پرونده قبلی حفظ شود؛ صفحه سازنده ادعای عدم عوارض و تداخل دارد. متاآنالیز ۲۰۲۶ کاهش برخی عوارض را گزارش می‌کند، نه نبود عارضه یا همه تداخل‌ها؛ هیچ مجوز حذف هشدار تعامل دارویی نیست.",
+        "faq": "آیا با شیر یا هر دارویی بدون محدودیت قابل مصرف است؟ به برچسب و نظر داروساز بستگی دارد."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:dayonix-irofix-drops-30",
+      "name": "قطره آیروفیکس معمولی دایونیکس — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_irofix_drops_iron_d3_review"
+      ],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:fefol-kids-immunity-120",
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_fefol_kids_immunity_review"
+      ],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:dayonix-irofix-syrup-150",
+      "name": "شربت آیروفیکس دایونیکس — ۱۵۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین‌های گروه B؛ ترکیب کامل نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_irofix_syrup_review"
+      ],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-vitaglobin-tonic-200",
+      "name": "تونیک ویتاگلوبین ویتان — ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی؛ ترکیب کامل نیازمند تطبیق",
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_vitaglobin_tonic_review"
+      ],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "name": "شربت فروگلوبین B12 ویتابیوتیکس — ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_feroglobin_liquid_b12_review"
+      ],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
+      "reportedIdentity": {
+        "active": null,
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_feroglobin_liquid_plus_review"
+      ],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "آهن میکروکپسوله (گزارش سازنده)",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_irofix_forte_iron_review"
+      ],
+      "observation": null,
+      "reviewStatus": "existing_registry_inventory_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    }
+  ],
+  "proposedTests": [
+    "FerroKids Persian and English strength conflict prevents dose",
+    "standard and Forte never share concentration",
+    "drop count not converted to mL without exact calibrated device",
+    "total salt mass never treated as elemental mass",
+    "unknown iron quantity never treated as zero",
+    "IDA treatment evidence not applied to routine prophylaxis",
+    "RCT result not generalized to untested brands",
+    "liposomal claims never suppress drug interaction screening",
+    "unknown ingestion triggers urgent assessment"
+  ],
+  "testsExecuted": [
+    "unique active keys",
+    "all observation and claim source IDs resolve",
+    "all approval and publication flags false"
+  ]
+}
