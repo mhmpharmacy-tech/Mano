@@ -269,7 +269,7 @@ fun CareFollowUpCard(
 
     if (onSendToPharmacistQueue != null) {
       ManoButton(
-        text = if (alreadySentToQueue) "به صف بازبینی داروساز ارسال شد ✓" else "ارسال مستقیم پیگیری به صف داروساز",
+        text = if (alreadySentToQueue) "در صف محلی ثبت شد ✓" else "ثبت در صف محلی (بدون ارسال آنلاین)",
         onClick = {
           if (!alreadySentToQueue) {
             onSendToPharmacistQueue(buildRecord(sentToQueue = true))
