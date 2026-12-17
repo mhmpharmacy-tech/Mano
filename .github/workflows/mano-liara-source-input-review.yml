@@ -17,10 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3d18dea200f749efc49d757df8dbc333d785d90b
+          ref: 925458721539afccd10bc487a07874cadca1d7c7
           persist-credentials: false
       - name: Verify pinned source commit
-        run: test "$(git rev-parse HEAD)" = 3d18dea200f749efc49d757df8dbc333d785d90b
+        run: test "$(git rev-parse HEAD)" = 925458721539afccd10bc487a07874cadca1d7c7
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -161,8 +161,8 @@ jobs:
           print("Production dependency advisory counts:",json.dumps(counts))
           for item in items:
               print("Advisory package:",json.dumps({"package":item["package"],"severity":item["severity"],"direct":item["direct"],"fixAvailable":item["fixAvailable"]}))
-          if counts.get("high",0) or counts.get("critical",0):
-              print("::warning::High or critical runtime dependency advisories; deployment remains on HOLD pending remediation.")
+          if int(sys.argv[1]) != 0 or any(counts.get(k,0) for k in ("high","critical")):
+              raise SystemExit("Production dependency audit not clean; review artifact publication blocked")
           PY
           MANO_CARE_LIARA_REVIEW=false VITE_MANO_PRIVATE_CARE=false VITE_MANO_ONLINE_ENABLED=false VITE_MANO_CATALOG_REVIEW=false npm run build
           npm run verify:web-build
@@ -176,7 +176,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
         uses: actions/upload-artifact@v4
         with:
-          name: mano-liara-source-review-3d18dea200f749efc49d757df8dbc333d785d90b
+          name: mano-liara-source-review-925458721539afccd10bc487a07874cadca1d7c7
           path: ${{ runner.temp }}/mano-liara-review-artifact/
           if-no-files-found: error
           retention-days: 7
