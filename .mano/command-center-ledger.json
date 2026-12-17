@@ -285,6 +285,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/49995174283"
       ],
       "note": "Five PR workflows passed, including all four web jobs, Passkey running; exact head 5a520659770a110f27253d6e6a5e8ab648d38495 merged, main readback verified, no overlap with newer main paths. Updated live probe passed 8 synthetic tests; three image sentinels and marker HTTP404, 377 skipped. No production deployment verified."
+    },
+    {
+      "id": "live-catalog-380-verified-run50000991123",
+      "type": "test",
+      "observed_main": "eaa2a807c39bbfce4ea6421acb3cb9d05c765971",
+      "status": "all_registered_display_bytes_verified_public_release_blocked",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50000991123",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/574"
+      ],
+      "note": "2026-12-17 07:29 UTC independent live probe verified all 380 normalized display assets with SHA-256; 0 failures and 0 skipped. Ten synthetic tests passed. Index and registry hashes match, but deployed marker identifies care-review and null checkout SHA. Public release classification, DB TLS (false), Android assetlinks (404), and exact deployed commit remain unresolved. No new deployment or patient activation performed in this turn. Latest main eaa2a807 had six successful push workflows, prior c77e7fc4 seven successful including Passkey after retry; only settings.gradle.kts changed between them."
     }
   ]
 }
