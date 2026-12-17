@@ -323,3 +323,17 @@ test('followup receipt and reply runtime switch defaults off and is shared by ca
   assert.throws(()=>resolveCheckoutCommit(a,b));
   for(const value of ['', 'main', 'A'.repeat(40), 'synthetic-secret']) assert.throws(()=>resolveCheckoutCommit(null,value));
  });
+
+test('release source identity accepts Git archive substitution without guessing', async () => {
+  const {parseArchiveCommit,resolveCheckoutCommit}=await import('../scripts/write-web-release.mjs');
+  const sha='a'.repeat(40), other='b'.repeat(40);
+  assert.equal(parseArchiveCommit(undefined),null);
+  assert.equal(parseArchiveCommit('$Format:%H$\n'),null);
+  assert.equal(parseArchiveCommit(sha+'\n'),sha);
+  assert.throws(()=>parseArchiveCommit('main'));
+  assert.throws(()=>parseArchiveCommit(''));
+  assert.equal(resolveCheckoutCommit(null,undefined,sha),sha);
+  assert.equal(resolveCheckoutCommit(sha,sha,sha),sha);
+  assert.throws(()=>resolveCheckoutCommit(sha,undefined,other));
+  assert.throws(()=>resolveCheckoutCommit(null,sha,other));
+});
