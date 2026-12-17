@@ -33,3 +33,16 @@ test('conflicting strength is not shown as a quantitative table and specialty pr
  assert.ok(get('family:majan-kid-350').audience.includes('در حال رشد'));
  assert.ok(get('family:vitabiotics-feroglobin-plus-liquid-200').audience.includes('احراز نشده'));
 });
+
+test('all thirteen reviewed calcium records retain exact-key FAQ and composition safeguards',()=>{
+ const keys=["base:vitabiotics-osteocare","base:eurhovital-osteo-juice","base:kharazmi-calcicare","base:vitalogic-osteo-wellchild","base:osteo-quinone-syrup","family:eurhovital-calcikid-200","family:alltone-albone-150","family:vitane-calcisure-200","family:vanda-bonizom-plus-150","family:kharazmi-calcicare-200","family:arian-calcipower-300","family:apovital-calcium-saft-150","family:coral-calcium-d-citrate-180"];
+ const questions=new Set<string>();
+ for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
+ const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
+ assert.match(get('base:vitabiotics-osteocare').faqs[0].answer,/اختلاف/);
+ assert.match(get('family:eurhovital-calcikid-200').faqs[0].answer,/متعارض/);
+ assert.match(get('family:alltone-albone-150').faqs[0].answer,/مخرج حجمی/);
+ assert.match(get('family:kharazmi-calcicare-200').faqs[0].answer,/دوبار محاسبه نکنید/);
+ assert.match(get('family:coral-calcium-d-citrate-180').faqs[0].answer,/جرم نمک/);
+ assert.match(get('base:osteo-quinone-syrup').faqs[0].answer,/وارفارین/);
+});
