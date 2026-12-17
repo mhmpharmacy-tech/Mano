@@ -2,7 +2,21 @@
   "schemaVersion": 1,
   "mode": "review_only_grouping_plan",
   "sourceCommit": "4bc8bf7748f27e9df40ecd1ca7ca5a1bc91dd0e9",
-  "policy": "[object Object]; 2026-12-17: Racip reclassified from appetite/growth to medicine, reported identity only; no equivalence or approval.",
+  "policy": {
+    "groupBy": [
+      "active",
+      "form",
+      "strength"
+    ],
+    "exactMatchOnly": true,
+    "retainAllSourceRecords": true,
+    "excludeUnverifiedBrandsFromPublicDisplay": true,
+    "doNotMergeStorageOrPreparationInstructions": true,
+    "representativePhotoRequiresVerifiedIdentityAndPackaging": true,
+    "neverUseReconstructionAsVerifiedPhysicalLabel": true,
+    "excludeSupplementsAndFormula": true,
+    "separateConflictAndSpecialVariantRecords": true
+  },
   "counts": {
     "medicineRecords": 252,
     "groups": 101,
@@ -1174,5 +1188,6 @@
       "representativePhotoKey": null
     }
   ],
-  "unresolved": []
+  "unresolved": [],
+  "racipReclassificationNote": "2026-12-17: reported identity only; no equivalence or approval."
 }
