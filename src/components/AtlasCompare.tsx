@@ -50,7 +50,7 @@ export function AtlasCompare() {
       <ProductPicker label="محصول دوم" value={second} onChange={setSecond} excluded={first}/>
     </div>
     {a && b && <div className="mt-4 space-y-2" aria-live="polite">
-      <div className="grid grid-cols-2 gap-2 rounded-xl bg-[var(--mano-primary-soft)] p-3 text-sm font-bold" aria-label="محصولات مورد مقایسه">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-xl bg-[var(--mano-primary-soft)] p-3 text-sm font-bold" aria-label="محصولات مورد مقایسه">
         <p className="min-w-0 break-words"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span>{a.name}</p>
         <p className="min-w-0 break-words"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span>{b.name}</p>
       </div>
@@ -59,9 +59,9 @@ export function AtlasCompare() {
           <span className="font-bold">{row.label}</span>
           <span className="text-xs font-bold">{row.status === 'different_text' ? 'متفاوت؛ بررسی شود' : row.status === 'same_text' ? 'متن یکسان؛ تأیید نشده' : 'اطلاعات کافی نیست'}</span>
         </div>
-        <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
-          <p className="min-w-0 break-words" dir="auto">{row.left || 'نامشخص'}</p>
-          <p className="min-w-0 break-words" dir="auto">{row.right || 'نامشخص'}</p>
+        <div className="mt-2 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+          <div className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span><p className="break-words" dir="auto">{row.left || 'نامشخص'}</p></div>
+          <div className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span><p className="break-words" dir="auto">{row.right || 'نامشخص'}</p></div>
         </div>
       </div>)}
       <p className="text-xs leading-6">برای مصرف، غلظت و شکل واقعی روی بسته را با دستور داروساز بررسی کنید.</p>
