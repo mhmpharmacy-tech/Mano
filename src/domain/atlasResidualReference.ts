@@ -14,8 +14,8 @@ const special:Record<string,ResidualReference>={
   'family:oseltamivir-mahhakim-60':{
     kind:'related_strength',
     path:'/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp',
-    title:'مرجع مرتبط: تاماویر ۶۰ mg/5 mL، ۷۵ mL',
-    warning:'غلظت تصویر دو برابر فرآورده ثبت‌شده ماه داروی حکیم (۳۰ mg/5 mL، ۶۰ mL) است. برای تعیین دوز، حجم مصرف، مقدار آب آماده‌سازی یا جایگزینی استفاده نشود. تاماویر خارج از فهرست فعال است.',
+    title:'غلظت ثبت‌شده اوسلتامیویر: ۳۰ mg/5 mL؛ تصویر مرجع متفاوت (تاماویر ۶۰ mg/5 mL)',
+    warning:'محصول ثبت‌شده ماه داروی حکیم: ۳۰ mg/5 mL، حجم نهایی ۶۰ mL. عکس مربوط به تاماویر ۶۰ mg/5 mL، ۷۵ mL است؛ دو برابر غلظت ثبت‌شده و خارج از فهرست فعال. برای تعیین دوز، حجم مصرف، مقدار آب آماده‌سازی یا جایگزینی از این عکس استفاده نشود. بسته واقعی را با داروساز بررسی کنید.',
   },
   'family:alfamino-400-recall-review':{
     kind:'recall_only',
