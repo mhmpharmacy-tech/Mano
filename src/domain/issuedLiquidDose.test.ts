@@ -15,3 +15,15 @@ test('fails closed on missing, conflicting or invalid data',()=>{
   assert.equal(issuedLiquidDoseDisplay(dose,'دستور آزمایشی'),null);
   assert.equal(issuedLiquidDoseDisplay(dose,directions+'\n مقدار هر نوبت: ۲۵ میلی‌لیتر'),null);
 });
+
+test('synthetic reserved dose heading variants suppress conflicting issued visual amount',()=>{
+  for(const suffix of [
+    '\nمقدار هر نوبت: ۲۵ میلی‌لیتر',
+    '\nمقدار هر نوبت : ۲۵ میلی‌لیتر',
+    '؛ مقدار هر نوبت: ۲۵ میلی‌لیتر',
+    '\nمقدار هر نوبت： ۲۵ میلی‌لیتر',
+    '\u2028مقدار هر نوبت: ۲۵ میلی‌لیتر',
+    '؛ مقدار\u200cهر\u200bنوبت: ۲۵ میلی‌لیتر',
+    '؛ مقدارهرنوبت: ۲۵ میلی‌لیتر',
+  ]) assert.equal(issuedLiquidDoseDisplay(dose,directions+suffix),null);
+});

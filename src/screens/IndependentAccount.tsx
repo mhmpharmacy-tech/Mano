@@ -35,13 +35,15 @@ import { CARE_INSTRUCTION_LIMIT, composeCareInstructions, LIQUID_DIRECTION_LIMIT
 import { PrivateCardReview } from '../components/PrivateCardReview.tsx';
 import { issuedLiquidDoseDisplay, type IssuedLiquidDose } from '../domain/issuedLiquidDose.ts';
 import { selectedPatientSnapshot, snapshotFormKeys, type CarePatientSnapshot } from '../domain/carePatientSnapshot.ts';
+import { selectedOralSyringe, syringeFormKeys, type OralSyringe } from '../domain/oralSyringe.ts';
+import { OralSyringeGuide, OralVolumeUnitsGuide } from '../components/OralSyringeGuide.tsx';
 import { careCaseHistory, type HistoryEvent } from '../domain/careCaseHistory.ts';
 import { FamilyEmailLogin } from '../components/FamilyEmailLogin.tsx';
 import { StaffEmailLogin } from '../components/StaffEmailLogin.tsx';
 
 type Account = { role: 'family' | 'pharmacist'; label: string; context: string };
 type Child = { id: string; alias: string; ageMonths: number; ageRecordedAt?: string };
-type CardItem = { patientSnapshot?: CarePatientSnapshot; liquidDose?: IssuedLiquidDose; medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
+type CardItem = { oralSyringe?: OralSyringe; patientSnapshot?: CarePatientSnapshot; liquidDose?: IssuedLiquidDose; medicine: string; strength: string; instructions: string; followUp: string; photo?: CarePhotoBinding; reminder?: CareReminderPlan };
 type Card = CardItem & { issuerLabel?: string; issuedAt: string; items?: CardItem[]; followupSchedule?: FollowupSchedule };
 type Row = {
   id: string; childId: string; alias: string; ageMonths: number; ageRecordedAt?: string; pharmacy: string; question: string; sharedAt: string; withdrawn: boolean;
@@ -137,9 +139,11 @@ function Field({ name, max, placeholder, initialValue }: { name: keyof typeof la
 function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLFormElement> }) {
   const [mode, setMode] = useState('');
   const [preview, setPreview] = useState<string | null>(null);
-  return <form className="space-y-2" data-testid="private-care-issue-form" onChange={e => {
+  const [syringeRevision,setSyringeRevision]=useState(0);
+  return <form className="min-w-0 space-y-4 rounded-2xl border border-[var(--mano-plum-border)] bg-[var(--mano-surface)] p-3 sm:p-4" data-testid="private-care-issue-form" onChange={e => {
     const target=e.target;
-    if (target instanceof HTMLInputElement && target.type === 'checkbox' && !['structuredCareEnabled','care_snapshotEnabled'].includes(target.name)) return;
+    if(target instanceof HTMLInputElement&&['medicine','strength'].includes(target.name))setSyringeRevision(v=>v+1);
+    if (target instanceof HTMLInputElement && target.type === 'checkbox' && !['structuredCareEnabled','care_snapshotEnabled','care_syringeEnabled'].includes(target.name)) return;
     const values=new FormData(e.currentTarget);
     setMode(String(values.get('reviewMode') ?? ''));
     setPreview(composeCareInstructions(values.get('reviewMode'), structuredCareDirections(Object.fromEntries(values)), values.get('review_enteredMg'), values.get('review_enteredMl')));
@@ -154,7 +158,7 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
       <p className="text-xs leading-6">سن و وزن فعلی کودک و خود بسته دارو را در داروخانه بررسی کنید.</p>
     </div>
     <CareCardPhotoSelect />
-    <Field name="medicine" max={120} /><Field name="strength" max={100} />
+    <div className="grid min-w-0 gap-3 sm:grid-cols-2"><Field name="medicine" max={120} /><Field name="strength" max={100} /></div>
     <label className="block text-sm">
       {mode === 'liquid' ? 'زمان‌بندی، روش مصرف و هشدارها (بدون تکرار مقدار هر نوبت)' : 'دستور مصرف'}
       <textarea name="instructions" required maxLength={mode === 'liquid' ? LIQUID_DIRECTION_LIMIT : CARE_INSTRUCTION_LIMIT} className={inputStyle}/>
@@ -163,14 +167,14 @@ function CareIssueForm({ onSubmit }: { onSubmit: React.FormEventHandler<HTMLForm
     <Field name="followUp" max={120} />
     <CareReminderFields />
     <FollowupScheduleFields />
-    <PrivateCardReview />
+    <PrivateCardReview syringeRevision={syringeRevision} />
     <section className="space-y-1 rounded-xl border p-3" aria-label="پیش‌نمایش دستور خانواده و برچسب">
       <h5 className="font-bold">پیش‌نمایش دستور خانواده و برچسب</h5>
-      <p className="whitespace-pre-wrap" data-testid="private-care-instructions-preview">{preview ?? 'برای دیدن پیش‌نمایش، دستور مصرف و مقادیر لازم را وارد کنید.'}</p>
+      <p className="min-w-0 whitespace-pre-wrap break-words text-base leading-7" data-testid="private-care-instructions-preview">{preview ?? 'برای دیدن پیش‌نمایش، دستور مصرف و مقادیر لازم را وارد کنید.'}</p>
       <p className="text-xs">نمایش پیش‌نویس به معنی تأیید بالینی نیست. متن و قدرت دارو را پیش از صدور تطبیق دهید.</p>
     </section>
-    <label><input required type="checkbox" name="attested" /> پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</label>
-    <button className={button}>صدور کارت مراقبت</button>
+    <label className="flex min-h-[48px] items-start gap-3 rounded-xl border border-[var(--mano-plum-border)] p-3 text-sm leading-6"><input required type="checkbox" name="attested" className="mt-1 h-5 w-5 shrink-0 accent-[var(--mano-primary)]" /> <span>پرونده و دستور این کارت را شخصاً بررسی و تأیید کردم.</span></label>
+    <button type="submit" className={button + " w-full min-h-[48px] sm:w-auto"}>صدور کارت مراقبت</button>
   </form>;
 }
 
@@ -596,6 +600,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
       body.review={mode,source:body.reviewSource,...Object.fromEntries(keys.map(k=>[k,body[k]==='on'])),
         liquid:mode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
       try {
+        const syringe=selectedOralSyringe(body);
+        if(syringe)body.review={...(body.review as Record<string,unknown>),oralSyringe:syringe};
         const snapshot=selectedPatientSnapshot(body);
         if(snapshot)body.review={...(body.review as Record<string,unknown>),patientSnapshot:snapshot};
         const photo=selectedCareCardPhoto(body);
@@ -608,7 +614,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         setNotice(error instanceof Error?error.message:'تطبیق تصویر تأیید نشد.');
         return;
       }
-      for(const k of [...snapshotFormKeys,...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed','care_reminderEnabled','care_reminderStart','care_reminderEnd','care_reminderConfirmed','followupScheduleDays','followupScheduleConfirmed',...Array.from({length:4},(_,i)=>'care_reminderTime'+i)]) delete body[k];
+      for(const k of [...syringeFormKeys,...snapshotFormKeys,...keys,...numbers.map(k=>'review_'+k),'reviewMode','reviewSource','care_photoKey','care_photoHash','care_photoConfirmed','care_reminderEnabled','care_reminderStart','care_reminderEnd','care_reminderConfirmed','followupScheduleDays','followupScheduleConfirmed',...Array.from({length:4},(_,i)=>'care_reminderTime'+i)]) delete body[k];
     }
     if (path === 'followups') {
       body.caseId = typeof body.caseId === 'string' && body.caseId.trim() ? body.caseId.trim() : null;
@@ -705,7 +711,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         <dt className="text-xs font-semibold text-[var(--mano-muted)]">نام دارو</dt>
         <dd className="break-words text-base font-extrabold">{item.medicine}</dd>
         <dt className="mt-2 text-xs font-semibold text-[var(--mano-muted)]">غلظت یا قدرت تأییدشده</dt>
-        <dd className="break-words text-lg font-extrabold text-[var(--mano-primary)]">{item.strength}</dd>
+        <dd className="break-words text-lg font-extrabold tabular-nums text-[var(--mano-primary)]" dir="auto">{item.strength}</dd>
       </div>
       {item.patientSnapshot && <div className="rounded-xl border border-[var(--mano-border)] p-3 space-y-1" data-testid="care-patient-snapshot">
         <dt className="font-bold">مشخصات ثبت‌شده هنگام صدور</dt>
@@ -719,6 +725,8 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
         <dd className="mt-1 text-sm">معادل {dose.mg} میلی‌گرم</dd>
         <dd className="mt-2 text-xs leading-6 text-[var(--mano-muted)]">این مقدار از دستور داروساز نمایش داده می‌شود، نه محاسبه مجدد. نوع و درجه‌بندی وسیله اندازه‌گیری باید با داروساز تطبیق داده شود.</dd>
       </div>}
+      {dose && item.oralSyringe && <div><dt className="sr-only">راهنمای اندازه‌گیری حجم</dt><dd><OralSyringeGuide device={item.oralSyringe} dose={item.liquidDose} instructions={item.instructions}/></dd></div>}
+      {dose && <div><dt className="sr-only">آموزش واحدهای حجم دارو</dt><dd><OralVolumeUnitsGuide/></dd></div>}
       <div className="rounded-xl bg-[var(--mano-primary-soft)] p-4">
         <dt className="mb-1 text-xs font-extrabold text-[var(--mano-primary)]">دستور مصرف تأییدشده</dt>
         <dd className="whitespace-pre-wrap break-words text-base font-semibold leading-8 text-[var(--mano-ink)]">{item.instructions}</dd>
@@ -875,9 +883,9 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p className="text-xs leading-6 text-[var(--mano-muted)]">ترتیب عملیاتی بر اساس وضعیت ثبت‌شده است؛ جایگزین ارزیابی بالینی یا تشخیص فوریت نیست.</p>
               <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
                 {queueSections.map(g => <button key={g.key} type="button" disabled={!g.rows.length} data-testid={'pharmacist-queue-'+g.key}
-                  className="min-h-16 rounded-xl border border-[var(--mano-border)] p-3 text-start disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2"
-                  onClick={() => document.getElementById('consultation-'+g.rows[0]?.id)?.scrollIntoView({block:'start'})}>
-                  <span className="block text-xs font-bold">{g.title}</span>
+                  className={'min-h-[88px] min-w-0 rounded-xl border p-3 text-start disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 ' + (g.key === 'recall-unacknowledged' && g.rows.length > 0 ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger-ink)]' : 'border-[var(--mano-border)] bg-[var(--mano-surface)]')}
+                  onClick={() => { if (g.rows.length) jumpToCareRecord('consultation-'+g.rows[0].id); }}>
+                  <span className="block break-words text-sm font-bold leading-6">{g.title}</span>
                   <strong className="block text-2xl tabular-nums">{g.rows.length.toLocaleString('fa-IR')}</strong>
                   <span className="block text-xs leading-5 text-[var(--mano-muted)]">{g.note}</span>
                 </button>)}
@@ -885,7 +893,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
             </section>}
             {data.cases.length === 0 && <p className="text-xs text-[var(--mano-muted)]">هنوز درخواستی ثبت نشده است.</p>}
           </div>
-          {visibleCases.map(c => <article className={section + (familyCards ? ' !space-y-4' : '')} key={c.id} id={'consultation-' + c.id} tabIndex={-1}>
+          {visibleCases.map(c => <article className={section + " min-w-0 break-words focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" + (familyCards ? ' !space-y-4' : '')} key={c.id} id={'consultation-' + c.id} tabIndex={-1}>
             <h4 className={familyCards ? 'text-base font-extrabold' : undefined}>{c.alias} · {c.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت · {c.pharmacy}</h4><p className="text-xs leading-6 text-[var(--mano-muted)]">{ageRecordedLabel(c.ageRecordedAt)}؛ این سن فعلی یا مبنای تعیین دوز نیست. سن و وزن فعلی را تأیید کنید.</p>
             <p className={familyCards ? 'whitespace-pre-wrap break-words text-sm text-[var(--mano-muted)]' : undefined}>{c.question}</p>
             {caseFollowupLink(c)}

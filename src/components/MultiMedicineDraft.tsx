@@ -6,6 +6,7 @@ import { CareCardPhotoSelect,CareCardPackagePhoto,selectedCareCardPhoto,type Car
 import { useState, type FormEvent } from 'react';
 import { PrivateCardReview } from './PrivateCardReview.tsx';
 import { selectedPatientSnapshot } from '../domain/carePatientSnapshot.ts';
+import { selectedOralSyringe } from '../domain/oralSyringe.ts';
 import { composeCareInstructions, CARE_INSTRUCTION_LIMIT, LIQUID_DIRECTION_LIMIT } from '../domain/careHandover.ts';
 
 type Item={medicine:string;strength:string;instructions:string;followUp:string;attested:boolean;review:Record<string,unknown>;photo?:CarePhotoSelection;reminder?:CareReminderSelection};
@@ -26,6 +27,7 @@ function DraftEditor({validate,issue}:DraftActions){
   const [items,setItems]=useState<Item[]>([]);
   const [version,setVersion]=useState(0);
   const [mode,setMode]=useState('');
+  const [syringeRevision,setSyringeRevision]=useState(0);
   const [combinedReviewed,setCombinedReviewed]=useState(false);
   const [combinedNote,setCombinedNote]=useState('');
   const [followupSchedule,setFollowupSchedule]=useState<FollowupSelection|undefined>();
@@ -47,7 +49,7 @@ function DraftEditor({validate,issue}:DraftActions){
     }
     const review:Record<string,unknown>={mode:body.reviewMode,source:body.reviewSource,...Object.fromEntries(checks.map(k=>[k,body[k]==='on'])),
       liquid:body.reviewMode==='liquid'?Object.fromEntries(numbers.map(k=>[k,body['review_'+k]])):null};
-    try{const snapshot=selectedPatientSnapshot(body);if(snapshot)review.patientSnapshot=snapshot;}catch(error){setFeedback(error instanceof Error?error.message:'مشخصات کودک نامعتبر است.');return;}
+    try{const syringe=selectedOralSyringe(body);if(syringe)review.oralSyringe=syringe;const snapshot=selectedPatientSnapshot(body);if(snapshot)review.patientSnapshot=snapshot;}catch(error){setFeedback(error instanceof Error?error.message:'مشخصات کودک نامعتبر است.');return;}
     let photo:CarePhotoSelection|undefined;
     try{photo=selectedCareCardPhoto(body);}catch(error){setFeedback(error instanceof Error?error.message:'تطبیق تصویر تأیید نشد.');return;}
     body.instructions=instructions;
@@ -90,6 +92,7 @@ function DraftEditor({validate,issue}:DraftActions){
     </article>)}
     {items.length<8&&<form key={version} onSubmit={add} className="space-y-3" onChange={e=>{
       const target=e.target;
+      if(target instanceof HTMLInputElement&&['medicine','strength'].includes(target.name))setSyringeRevision(v=>v+1);
       const body=new FormData(e.currentTarget);setMode(String(body.get('reviewMode')??''));
       if(!(target instanceof HTMLInputElement&&target.type==='checkbox'&&['attested','care_photoConfirmed','care_reminderConfirmed',...checks].includes(target.name)))
         for(const name of ['attested',...checks]){const field=e.currentTarget.elements.namedItem(name);if(field instanceof HTMLInputElement)field.checked=false;}
@@ -103,7 +106,7 @@ function DraftEditor({validate,issue}:DraftActions){
       <CareInstructionFields/>
       <CareCardPhotoSelect/>
       <CareReminderFields/>
-      <PrivateCardReview/>
+      <PrivateCardReview syringeRevision={syringeRevision}/>
       <label><input type="checkbox" required name="attested"/> دستور این دارو را شخصاً بررسی کردم.</label>
       <button className="mano-btn-outline" type="submit">افزودن به پیش‌نویس</button>
     </fieldset></form>}

@@ -1,5 +1,6 @@
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { useId, useState } from 'react';
+import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
 import { findPublicAtlasProduct, findActiveAtlasProduct, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
@@ -80,6 +81,9 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const compact = atlasMode && layout === 'compact';
   const galleryGrid = compact ? 'grid grid-cols-1 gap-3 lg:grid-cols-2' : 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3';
   const [catalogPage,setCatalogPage] = useState(0);
+  const selectCategory = (value: string) => {
+    setFilter(value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0);
+  };
   const searchId = useId();
   const catalogMatches = atlasMode ? activeProducts : [];
   const catalogPageCount=Math.max(1,Math.ceil(catalogMatches.length/20));
@@ -99,8 +103,30 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     <p className="text-xs leading-6 text-[var(--mano-muted)]">تصویر برای شناخت ظاهر بسته است؛ پیش از مصرف، نام، غلظت و دستور داروساز را روی بسته خود بررسی کنید.</p>
     <label htmlFor={searchId} className="block text-sm">{atlasMode?'جست‌وجوی محصول':'جست‌وجوی تصویر محصول'}</label>
     <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); setCatalogPage(0); }} placeholder="نام فارسی، انگلیسی، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
+    {atlasMode && !fixedCategory && <div className="space-y-2" role="group" aria-label="دسترسی سریع به دسته‌های محصولات" data-testid="atlas-quick-categories">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        {([
+          { id: '', icon: 'GridView' },
+          { id: 'medicine', icon: 'Pill' },
+          { id: 'supplement', icon: 'Droplets' },
+          { id: 'formula', icon: 'Baby' },
+          { id: 'special_formula', icon: 'Baby' },
+          { id: 'food', icon: 'Utensils' },
+        ] as const).map(({ id, icon }) => (
+          <button key={id || 'all'} type="button" aria-pressed={filter === id}
+            onClick={() => selectCategory(id)}
+            className={'flex min-h-[48px] min-w-0 flex-col items-center justify-center gap-1 break-words rounded-xl border px-2 py-2 text-sm font-bold leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ' +
+              (filter === id ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)] ring-1 ring-[var(--mano-primary)]' : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]')}>
+            <ManoFeatureGlyph iconKey={icon} className="h-6 w-6 shrink-0" />
+            <span className="max-w-full break-words">{id ? ATLAS_CATEGORIES[id] : 'همه محصولات'}</span>
+            {filter === id && <span aria-hidden="true" className="block text-xs">انتخاب‌شده</span>}
+          </button>
+        ))}
+      </div>
+      <p className="text-xs leading-6 text-[var(--mano-muted)]">برای پوست، بهداشت و سایر گروه‌ها از فهرست کامل دسته‌بندی استفاده کنید.</p>
+    </div>}
     {atlasMode && !fixedCategory && <div className="flex flex-wrap items-end gap-2">
-      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => { setFilter(e.target.value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0); }} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
+      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => selectCategory(e.target.value)} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
         <option value="">همه محصولات</option>{Object.entries(ATLAS_CATEGORIES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
       <button type="button" onClick={() => { setFilter(''); setSubCategory(''); setShowMissing(false); setQuery(''); setPage(0); setCatalogPage(0); }} className="mano-btn-outline min-h-[44px]">پاک‌کردن فیلتر</button>
@@ -185,10 +211,10 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
 
 function PublicPackagePhoto({ photo, atlasMode, compact=false }: { photo: (typeof photos.entries)[number]; atlasMode?:boolean; compact?:boolean }) {
   const [failed, setFailed] = useState(false);
-  return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[88px_minmax(0,1fr)] items-start gap-3":"")} data-product-key={photo.productKey}>
-    {failed ? <p className={compact?"text-xs leading-6":"flex h-32 items-center justify-center text-xs"}>تصویر در دسترس نیست</p> :
-      <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی ' + galleryTitle(photo) + ' (پنجره جدید)'} className="block rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
-        <img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={galleryTitle(photo)} width={200} height={160} loading="lazy" decoding="async" onError={() => setFailed(true)} className={compact?"block h-24 w-full object-contain object-center":"block h-40 w-full object-contain object-center sm:h-44"} />
+  return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3":"")} data-product-key={photo.productKey}>
+    {failed ? <p role="status" className="flex aspect-square w-full items-center justify-center rounded-lg border border-[var(--mano-border)] p-2 text-center text-xs leading-5">تصویر در دسترس نیست</p> :
+      <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={'بزرگ‌نمایی ' + galleryTitle(photo) + ' (پنجره جدید)'} className="block aspect-square w-full overflow-hidden rounded-lg bg-white p-2 focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
+        <img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={galleryTitle(photo)} width={1600} height={1600} loading="lazy" decoding="async" onError={() => setFailed(true)} className="block h-full w-full object-contain object-center" />
       </a>}
     <figcaption className={(compact?"min-w-0":"mt-2")+" space-y-1 text-sm leading-6"}><p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/><p className="text-[var(--mano-muted)]">{photo.visualKind === 'manufacturer_visual' ? 'تصویر رسمی سازنده' : photo.visualKind === 'reference_reconstruction' ? 'بازسازی تصویری بسته · متن برچسب قابل استناد نیست' : photo.productKey === 'family:salbutamol-jaber-mdi-200' ? 'مرجع تصویری بسته · اصالت تصویر و متن برچسب تأیید نشده' : photo.visualKind === 'package_reference' ? 'مرجع تصویری بسته' : 'عکس بسته‌بندی'}</p></figcaption>
     {atlasMode&&<div className={compact?"col-span-full":""}><AtlasDetailLink productKey={photo.productKey}/></div>}
@@ -197,14 +223,14 @@ function PublicPackagePhoto({ photo, atlasMode, compact=false }: { photo: (typeo
 
 function FamilyRepresentativePhoto({photo,atlasMode,compact=false}: {photo: FamilyRepresentative; atlasMode?:boolean; compact?:boolean}) {
   const [failed,setFailed] = useState(false);
-  return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[88px_minmax(0,1fr)] items-start gap-3":"")} data-representative-key={photo.productKey}>
+  return <figure className={"m-0 min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-[var(--mano-ink)] "+(compact?"grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3":"")} data-representative-key={photo.productKey}>
     <figcaption className={"min-w-0 space-y-1 text-sm leading-6 "+(compact?"col-start-2 row-start-1":"")}>
       <p className="font-bold break-words">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
       <p className="text-xs">{photo.displayScope === "general_reference" ? "مرجع تصویری عمومی؛ توصیه مصرف کودک نیست." : "تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست."}</p>
       <p className="text-xs">{photo.limitation}</p>
       {photo.category === 'medicine' && <p className="text-xs">تصویر فقط برای شناخت ظاهر بسته است؛ متن برچسب و دوز را از تصویر تعیین نکنید.</p>}
     </figcaption>
-    {failed ? <p className={"text-xs "+(compact?"col-start-1 row-start-1":"")}>تصویر در دسترس نیست</p> : <div className={"rounded-lg bg-white p-2 "+(compact?"col-start-1 row-start-1":"mt-2")}><img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={()=>setFailed(true)} className={compact?"block h-24 w-full object-contain object-center":"block h-40 w-full object-contain object-center sm:h-44"}/></div>}
+    {failed ? <p role="status" className={"flex aspect-square w-full items-center justify-center rounded-lg border border-[var(--mano-border)] p-2 text-center text-xs leading-5 "+(compact?"col-start-1 row-start-1":"mt-2")}>تصویر در دسترس نیست</p> : <div className={"aspect-square w-full overflow-hidden rounded-lg bg-white p-2 "+(compact?"col-start-1 row-start-1":"mt-2")}><img src={normalizedPackshotPath(photo.path,photo.sha256)} alt={'نمای بسته مرجع: '+galleryTitle(photo)} loading="lazy" decoding="async" onError={()=>setFailed(true)} className="block h-full w-full object-contain object-center"/></div>}
     <p className={"mt-1 text-xs leading-6 "+(compact?"col-span-full":"")}>بسته مرجع: {photo.sourceName} · متن برچسب و اطلاعات بالینی تأیید نشده‌اند.</p>
     {'otherBrandNames' in photo && Array.isArray(photo.otherBrandNames) && photo.otherBrandNames.length > 0 && <p className={"mt-1 text-xs leading-6 "+(compact?"col-span-full":"")}>{photo.productKey === 'family:cephalexin-dana-125' ? 'غلظت‌های ۱۲۵ و ۲۵۰ mg/5 mL؛ سایر برندها (فقط متن): ' : photo.productKey === 'family:pulmicort-cobel-neb-05' ? 'غلظت دیگر (فقط متن، نه عکس بسته): ' : 'برندهای دیگر این شکل دارویی (فقط نام، نه تصویر بسته): '}{photo.otherBrandNames.join('، ')}</p>}
     {atlasMode&&<div className={compact?"col-span-full":""}><AtlasDetailLink productKey={photo.productKey}/></div>}
@@ -216,7 +242,7 @@ function PackageIdentity({ photo }: { photo: GalleryPhoto }) {
   if (photo.category !== 'medicine' || !identity?.strength) return null;
   return <div className="rounded-lg border border-[var(--mano-border)] p-2 text-xs leading-6">
     <p className="text-[var(--mano-muted)]">غلظت فرآورده اصلی در کاتالوگ (برچسب تأیید نشده) </p>
-    <p className="text-base font-extrabold" dir="auto">{identity.strength}</p><p>{photo.name}</p>
+    <p className="break-words text-base font-extrabold tabular-nums text-[var(--mano-primary)]" dir="auto">{identity.strength}</p><p className="break-words">{photo.name}</p>
     {identity.form && <p>{identity.form}</p>}
     <p>غلظت بسته خود را بررسی کنید؛ تصویر ممکن است نماینده باشد.</p>
   </div>;

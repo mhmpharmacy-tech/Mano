@@ -696,6 +696,19 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
   assert.equal(await page.getByTestId("mobile-nav-pharmacist").count(), 0);
 
+  // The compact navigation must bridge the tablet widths before desktop navigation begins.
+  const navigationTestViewport = page.viewportSize();
+  try {
+    await page.setViewportSize({ width: 820, height: 1180 });
+    assert.ok(await page.getByTestId("mobile-nav-family").isVisible(), "Tablet must retain direct family navigation");
+    assert.equal(await page.getByRole("navigation", { name: "ناوبری اصلی", exact: true }).isVisible(), false);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    assert.ok(await page.getByRole("navigation", { name: "ناوبری اصلی", exact: true }).isVisible());
+    assert.equal(await page.getByTestId("mobile-nav-family").isVisible(), false);
+  } finally {
+    if (navigationTestViewport) await page.setViewportSize(navigationTestViewport);
+  }
+
   const destinations = [
     ["symptoms", "symptom-navigator-screen"], ["fever-dose", "fever-dose-screen"],
     ["syrup-scanner", "syrup-scanner-screen"], ["medicines", "medicines-screen"],
@@ -1140,7 +1153,8 @@ async function verifyClinicalPrivacyAndDeletion(browser, errors) {
   await page.getByRole("button", { name: "دریافت پاسخ مستند", exact: true }).click();
   await page.getByText(localAiError).first().waitFor();
   await openRoute(page, "syrup-scanner", "syrup-scanner-screen");
-  await page.getByTestId("scanner-manual-fallback-toggle").click();
+  assert.equal(await page.getByTestId("scanner-manual-fallback-toggle").getAttribute("aria-expanded"), "false");
+  assert.ok(await page.getByTestId("scanner-manual-btn").isVisible(), "Manual entry must be directly reachable without expanding presets");
   await page.getByTestId("scanner-manual-btn").click();
   const scannerMg = page.locator("#scanner-mg-input");
   const scannerMl = page.locator("#scanner-perml-input");

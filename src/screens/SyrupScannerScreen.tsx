@@ -370,17 +370,17 @@ const SyrupScannerForProfile: React.FC = () => {
                 <Camera className="h-6 w-6 shrink-0" />
               </div>
               <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
-                ۱. عکاسی از برچسب بطری دارو
+                ۱. انتخاب روش بررسی برچسب دارو
               </h2>
               <p className="text-xs leading-6 text-[var(--mano-muted)]">
                 روی عدد <span dir="ltr" className="font-bold">mg / mL</span> بطری فوکوس کنید تا عکس آن را دقیقاً کنار فرم تطبیق ببینید. استخراج خودکار با دوربین در اپلیکیشن اندروید فعال است.
               </p>
-              <div className="mt-1 flex w-full flex-col gap-2 sm:flex-row">
+              <div className="mt-1 grid w-full min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
                 <button
                   type="button"
                   data-testid="scanner-camera-capture-btn"
                   onClick={() => openFilePicker(true)}
-                  className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
+                  className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
                 >
                   <Camera className="h-4 w-4 shrink-0" />
                   <span>عکس با دوربین</span>
@@ -389,10 +389,14 @@ const SyrupScannerForProfile: React.FC = () => {
                   type="button"
                   data-testid="scanner-pick-photo-btn"
                   onClick={() => openFilePicker(false)}
-                  className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-surface)] px-4 text-xs font-bold text-[var(--mano-info)] hover:bg-[var(--mano-info-soft)]"
+                  className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-surface)] px-4 text-xs font-bold text-[var(--mano-info)] hover:bg-[var(--mano-info-soft)]"
                 >
                   <ImageIcon className="h-4 w-4 shrink-0" />
                   <span>انتخاب از گالری</span>
+                </button>
+                <button type="button" data-testid="scanner-manual-btn" onClick={() => startManualEntry(false)} className="mano-btn-outline min-h-[48px] min-w-0 text-xs whitespace-normal">
+                  <Edit3 aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  <span>ورود دستی عدد mg و mL</span>
                 </button>
               </div>
             </div>
@@ -421,24 +425,17 @@ const SyrupScannerForProfile: React.FC = () => {
               type="button"
               data-testid="scanner-manual-fallback-toggle"
               aria-expanded={showManualFallback}
+              aria-controls={showManualFallback ? "scanner-preset-options" : undefined}
               onClick={() => setShowManualFallback((prev) => !prev)}
-              className="flex min-h-[46px] w-full items-center justify-between px-2 py-2 text-xs font-bold text-[var(--mano-muted)]"
+              className="flex min-h-[48px] w-full items-center justify-between px-2 py-2 text-xs font-bold text-[var(--mano-muted)]"
             >
-              <span>دوربین ندارید؟ ورود دستی یا انتخاب غلظت استاندارد</span>
+              <span>انتخاب از غلظت‌های ثبت‌شده در جدول</span>
               {showManualFallback ? <ChevronUp className="h-4 w-4 shrink-0" /> : <ChevronDown className="h-4 w-4 shrink-0" />}
             </button>
 
             {showManualFallback ? (
-              <div className="space-y-3 border-t border-[var(--mano-hairline)] pt-3">
-                <button
-                  type="button"
-                  data-testid="scanner-manual-btn"
-                  onClick={() => startManualEntry(false)}
-                  className="mano-btn-outline w-full text-xs"
-                >
-                  <Edit3 className="h-4 w-4 shrink-0" />
-                  <span>ورود دستی عدد mg و mL</span>
-                </button>
+              <div id="scanner-preset-options" className="space-y-3 border-t border-[var(--mano-hairline)] pt-3">
+                <p className="text-xs leading-6 text-[var(--mano-muted)]">انتخاب یک مورد از جدول، جای بررسی برچسب واقعی را نمی‌گیرد.</p>
                 <div className="text-xs font-bold text-[var(--mano-muted)]">
                   انتخاب سریع غلظت‌های کالیبرهٔ تب‌بر و آلرژی:
                 </div>
@@ -448,6 +445,7 @@ const SyrupScannerForProfile: React.FC = () => {
                       key={f.id}
                       type="button"
                       data-testid={`scanner-preset-${f.id}`}
+                      aria-pressed={presetOverride?.id === f.id}
                       onClick={() => applyPreset(f)}
                       className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold ${
                         presetOverride?.id === f.id
@@ -477,7 +475,7 @@ const SyrupScannerForProfile: React.FC = () => {
             <SeverityAlert
               severity="info"
               title="آمادهٔ بررسی برچسب بطری"
-              body="پس از گرفتن عکس برچسب یا باز کردن بخش ورود دستی، می‌توانید غلظت بطری را با مقادیر کالیبره تطبیق دهید و پس از تأیید مستقیم به محاسبه‌گر سرنگ بروید."
+              body="پس از گرفتن عکس برچسب یا انتخاب ورود دستی، می‌توانید غلظت بطری را با مقادیر کالیبره تطبیق دهید و پس از تأیید مستقیم به محاسبه‌گر سرنگ بروید."
             />
           </div>
         ) : (
@@ -540,12 +538,13 @@ const SyrupScannerForProfile: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <div className="text-xs font-bold text-[var(--mano-ink)]">مادهٔ مؤثره:</div>
-                <div className="flex flex-wrap gap-2">
+                <div id="scanner-ingredient-label" className="text-sm font-bold text-[var(--mano-ink)]">مادهٔ مؤثره:</div>
+                <div role="group" aria-labelledby="scanner-ingredient-label" className="flex flex-wrap gap-2">
                   {INGREDIENT_OPTIONS.map((item) => (
                     <button
                       key={item.key}
                       type="button"
+                      aria-pressed={ingredientKey === item.key}
                       onClick={() => {
                         setIngredientKey(item.key);
                         setPresetOverride(null);
@@ -564,12 +563,13 @@ const SyrupScannerForProfile: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <div className="text-xs font-bold text-[var(--mano-ink)]">شکل دارویی:</div>
-                <div className="flex flex-wrap gap-2">
+                <div id="scanner-form-label" className="text-sm font-bold text-[var(--mano-ink)]">شکل دارویی:</div>
+                <div role="group" aria-labelledby="scanner-form-label" className="flex flex-wrap gap-2">
                   {DOSAGE_FORM_OPTIONS.map((item) => (
                     <button
                       key={item.key}
                       type="button"
+                      aria-pressed={dosageForm === item.key}
                       onClick={() => {
                         setDosageForm(item.key);
                         setPresetOverride(null);
@@ -635,7 +635,7 @@ const SyrupScannerForProfile: React.FC = () => {
                 <h2 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                   {reconciled.drugNameFa}
                 </h2>
-                <span className="tabular-nums text-xs font-extrabold text-[var(--mano-info)]" dir="ltr">
+                <span className="min-w-0 break-words rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] px-3 py-2 tabular-nums text-lg font-extrabold text-[var(--mano-info-ink)]" dir="auto">
                   {reconciled.concentrationDisplayFa}
                 </span>
               </div>
@@ -649,7 +649,7 @@ const SyrupScannerForProfile: React.FC = () => {
               ) : null}
 
               {/* Mandatory Unchecked Verification Checkbox */}
-              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-4 text-xs font-bold leading-5 text-[var(--mano-gold-ink)]">
+              <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-4 text-sm font-bold leading-7 text-[var(--mano-gold-ink)]">
                 <input
                   type="checkbox"
                   data-testid="scanner-parent-verify-checkbox"
@@ -677,7 +677,7 @@ const SyrupScannerForProfile: React.FC = () => {
                 data-testid="scanner-forward-calculator-btn"
                 disabled={scanning || !parentVerified || !reconciled.matchedFormulation}
                 onClick={handleOpenCalculator}
-                className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)] disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <Calculator className="h-4 w-4 shrink-0" />
                 <span>تأیید و انتقال به محاسبه‌گر سرنگ</span>
@@ -696,7 +696,7 @@ const SyrupScannerForProfile: React.FC = () => {
               {savedSyrupScans.slice(0, 5).map((s) => (
                 <div key={s.id} className="flex items-center justify-between gap-2 py-2.5 text-xs first:pt-0 last:pb-0">
                   <div className="min-w-0">
-                    <div className="truncate font-bold text-[var(--mano-ink)]">{s.detectedDrugNameFa}</div>
+                    <div className="break-words font-bold text-[var(--mano-ink)]">{s.detectedDrugNameFa}</div>
                     <div className="tabular-nums text-xs text-[var(--mano-muted)]">
                       {s.mgAmount} mg / {s.perMlAmount} mL • {dosageFormLabelFa(s.dosageForm)}
                     </div>
