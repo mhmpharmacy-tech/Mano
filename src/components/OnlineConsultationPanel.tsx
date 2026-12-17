@@ -9,8 +9,8 @@ import { buildOnlineTriageInput, ONLINE_FLOWS, OnlineIntakeError, onlineRedFlags
 import { ONLINE_CONSENT_VERSION, requestConsentedTriage, submitConsentedCase, type IssuedTriage, type ParentCase, type PharmacyOption } from '../online/contracts.ts';
 import { parseAcceptingPharmacies, parseParentCases } from '../online/responses.ts';
 
-const inputClass = 'mt-1 min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 py-2 text-sm';
-const buttonClass = 'min-h-[44px] rounded-xl border border-[var(--mano-border)] px-3 py-2 text-sm font-bold disabled:opacity-50';
+const inputClass = 'mt-1 min-h-[48px] min-w-0 w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] px-3 py-2 text-sm';
+const buttonClass = 'min-h-[48px] min-w-0 whitespace-normal rounded-xl border border-[var(--mano-border)] px-3 py-2 text-sm font-bold disabled:opacity-50';
 const CATEGORY_LABELS = { SYMPTOMS: 'علائم', OTC: 'داروی بدون نسخه', SKIN: 'پوست', SCALP_HAIR: 'پوست سر و مو', SUPPLEMENT: 'مکمل' };
 const CASE_STATUS_LABELS = { PENDING: 'در انتظار دریافت', RECEIVED: 'دریافت‌شده', REVIEWED: 'بررسی‌شده توسط داروساز' };
 
@@ -64,9 +64,9 @@ const ConsultationForm: React.FC = () => {
         <label className="block text-xs font-bold">داروخانهٔ مقصد<select className={inputClass} value={pharmacy} required disabled={busy || pharmacies.length === 0} onChange={e => { setPharmacy(e.target.value); setConsent(false); setIssued(null); }}><option value="">انتخاب کنید</option>{pharmacies.map(row => <option key={row.pharmacyId} value={row.pharmacyId}>{row.displayNameFa}</option>)}</select></label>
         <label className="block text-xs font-bold">دستهٔ پرسش<select className={inputClass} value={category} required disabled={busy} onChange={e => { setCategory(e.target.value); setConsent(false); setIssued(null); }}><option value="">انتخاب کنید</option>{Object.entries(CATEGORY_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
         <label className="block text-xs font-bold">موضوع و نشانه‌های مرتبط<select className={inputClass} value={draft.flowId} required disabled={busy} onChange={e => change({ flowId: e.target.value, temperature: '', duration: '', selectedFlags: [], flagsReviewed: false })}><option value="">انتخاب کنید</option>{ONLINE_FLOWS.map(flow => <option key={flow.id} value={flow.id}>{flow.titleFa}</option>)}</select></label>
-        <label className="block text-xs font-bold">سن واقعی کودک به ماه<input className={inputClass} value={draft.ageMonths} inputMode="decimal" required maxLength={12} disabled={busy} onChange={e => change({ ageMonths: e.target.value })} placeholder="اعشار سن پذیرفته می‌شود" /></label>
-        {selectedFlow?.asksTemperature && <label className="block text-xs font-bold">دمای اندازه‌گیری‌شده، درجهٔ سانتی‌گراد<input className={inputClass} value={draft.temperature} inputMode="decimal" required maxLength={12} disabled={busy} onChange={e => change({ temperature: e.target.value })} /></label>}
-        {selectedFlow?.asksDuration && <label className="block text-xs font-bold">مدت واقعی علائم، ساعت کامل<input className={inputClass} value={draft.duration} inputMode="numeric" required maxLength={8} disabled={busy} onChange={e => change({ duration: e.target.value })} /></label>}
+        <label className="block text-xs font-bold">سن واقعی کودک به ماه<input className={inputClass} value={draft.ageMonths} dir="ltr" inputMode="decimal" required maxLength={12} disabled={busy} onChange={e => change({ ageMonths: e.target.value })} placeholder="اعشار سن پذیرفته می‌شود" /></label>
+        {selectedFlow?.asksTemperature && <label className="block text-xs font-bold">دمای اندازه‌گیری‌شده، درجهٔ سانتی‌گراد<input className={inputClass} value={draft.temperature} dir="ltr" inputMode="decimal" required maxLength={12} disabled={busy} onChange={e => change({ temperature: e.target.value })} /></label>}
+        {selectedFlow?.asksDuration && <label className="block text-xs font-bold">مدت واقعی علائم، ساعت کامل<input className={inputClass} value={draft.duration} dir="ltr" inputMode="numeric" required maxLength={8} disabled={busy} onChange={e => change({ duration: e.target.value })} /></label>}
       </div>
       {selectedFlow && <fieldset className="space-y-2 rounded-2xl border border-[var(--mano-danger-border)] p-3">
         <legend className="px-1 text-sm font-bold">نشانه‌های هشدار را مرور کنید</legend>
@@ -176,7 +176,7 @@ const PharmacistDesk: React.FC = () => {
 export const OnlineConsultationPanel: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const { enabled, session } = useOnline();
   return <section className={embedded ? 'mano-sheet-section space-y-3' : 'space-y-3 rounded-[18px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-5'} data-testid="online-consultation-panel">
-    <h2 className="text-base font-extrabold">پرسش آنلاین غیرفوری با دکتر داروساز</h2>
+    <h2 className="text-base font-extrabold">پرسش آنلاین غیرفوری با داروساز</h2>
     {!enabled ? <p className="text-xs leading-6">ارسال آنلاین در این نسخه فعال نیست؛ می‌توانید یادداشت ساختارمند زیر را برای مراجعهٔ حضوری آماده کنید یا با داروساز داروخانه هماهنگ شوید.</p> : session.pending ? <p role="status" className="text-xs leading-6">در حال بررسی دسترسی حساب؛ پرونده‌های قبلی نمایش داده نمی‌شوند.</p> : !session.user ? <p className="text-xs leading-6">برای ارسال پرسش آنلاین، از «پرونده کودک» وارد حساب آنلاین شوید. اطلاعات محلی به‌صورت خودکار ارسال نمی‌شود.</p> : !session.user.emailVerified ? <p className="text-xs leading-6">ایمیل را در بخش حساب تأیید کنید و وضعیت را تازه کنید. تا آن زمان اطلاعات مراقبتی ارسال نمی‌شود.</p> : session.user.staffRole ? session.user.staffRole === 'pharmacist' && session.user.staffVerified && session.user.pharmacyId ? <PharmacistDesk key={JSON.stringify([session.generation,session.user.uid,session.user.pharmacyId])} /> : <p className="text-xs leading-6">دسترسی بالینی این حساب کارکنان تأیید نشده است. حساب مدیریتی نیز نمی‌تواند پاسخ بالینی را تأیید کند.</p> : <ConsultationForm key={session.generation} />}
   </section>;
 };
