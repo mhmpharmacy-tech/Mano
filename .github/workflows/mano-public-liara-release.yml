@@ -118,6 +118,46 @@ jobs:
           assert ("const pin='"+os.environ["SOURCE_SHA"]+"'") in helper
           print("Candidate ZIP validated against reviewed metadata.")
           PY
+      - name: Checkout independently approved source (read only)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.source_sha }}
+          path: release-reference
+          persist-credentials: false
+      - name: Independently compare archive source against main before credentials
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C release-reference rev-parse HEAD)" = "$SOURCE_SHA"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,subprocess
+          reference=pathlib.Path("release-reference").resolve()
+          stage=pathlib.Path(os.environ["RUNNER_TEMP"])/"mano-release-source"
+          tracked={os.fsdecode(x) for x in subprocess.check_output(["git","-C",str(reference),"ls-files","-z"]).split(b"\0") if x}
+          modified={"package.json",".liaraignore"}
+          added={"scripts/restore-pinned-display-assets.mjs"}
+          paths={p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()}
+          assert modified|added <= paths
+          required={"package-lock.json","liara.json","server.ts","scripts/validate-published-product-photos.mjs","scripts/write-web-release.mjs","app/src/main/res/drawable/img_mano_orbit_hero.png","docs/product-photo-review.json","src/data/catalog-review/normalized-display-photos.json"}
+          assert required<=paths
+          for name in sorted(paths-added-modified):
+              assert name in tracked,"Unexpected source file: "+name
+              original=reference/name
+              assert original.is_file() and not original.is_symlink()
+              assert hashlib.sha256(original.read_bytes()).digest()==hashlib.sha256((stage/name).read_bytes()).digest(),"Source bytes differ: "+name
+          expected=json.loads((reference/"package.json").read_text())
+          expected["scripts"]["prebuild"]="node scripts/restore-pinned-display-assets.mjs && "+expected["scripts"]["prebuild"]
+          assert json.loads((stage/"package.json").read_text())==expected,"Unexpected package manifest modification"
+          remove={"app/","docs/","preview/"}
+          original=(reference/".liaraignore").read_text().splitlines()
+          assert remove.issubset(original)
+          ignore="\n".join(line for line in original if line not in remove)+"\n# Staged review inputs only; retain mascot and provenance files\n*.pem\n*.cms\n*.zip\n*.tar\n*.gz\n*.base64\n"
+          assert (stage/".liaraignore").read_text()==ignore,"Unexpected upload filter change"
+          assert not (stage/"public/assets/images/normalized-display").exists()
+          print("Independent source comparison passed:",len(paths-added-modified),"unchanged tracked files; exactly two permitted modifications and one independently hash-approved helper.")
+          PY
       - name: Install exact provider CLI without credentials
         run: npm install --prefix "$RUNNER_TEMP/liara-tool" --ignore-scripts --no-audit --no-fund --save-exact @liara/cli@9.7.0
       - name: Verify isolated target and disabled patient functions
