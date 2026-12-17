@@ -103,6 +103,24 @@ export async function testNoticeOutbox(admin,pool) {
     const {buildCareNotice}=await import('./care-notice-template.mjs');
     assert.ok(!JSON.stringify(buildCareNotice('card')).includes(multi.review.multiMedicine.combinedNote));
     assert.ok(!JSON.stringify(buildCareNotice('card')).includes(multi.instructions));
+    // Linked reply must use the existing generic, consent-scoped notice.
+    // The receipt itself must not generate a notification.
+    const linkedCase=randomUUID(),reportId=randomUUID(),replyId=randomUUID();
+    await makeCase(linkedCase);await issue(linkedCase);
+    await client.query("INSERT INTO mano_care.followup_records(id,child_id,family_id,case_id,symptom_trend,adherence,action_level,note_text) VALUES($1,$2,$3,$4,'unchanged','as_directed','pharmacist_review','Synthetic private report body')",[reportId,child,family,linkedCase]);
+    await client.query('INSERT INTO mano_care.followup_review_receipts(followup_id,reviewer_id) VALUES($1,$2)',[reportId,fixture.author_id]);
+    assert.deepEqual(await states(linkedCase),[{kind:'card',state:'pending'}]);
+    const linkedText='Synthetic confidential linked reply';
+    const insertLinked=()=>client.query("INSERT INTO mano_care.messages(id,case_id,author_id,author_role,body,followup_id) VALUES($1,$2,$3,'pharmacist',$4,$5) ON CONFLICT DO NOTHING",[replyId,linkedCase,fixture.author_id,linkedText,reportId]);
+    assert.equal((await insertLinked()).rowCount,1);
+    assert.equal((await insertLinked()).rowCount,0);
+    assert.deepEqual(await states(linkedCase),[{kind:'card',state:'pending'},{kind:'message',state:'pending'}]);
+    const {rows:[linkedNotice]}=await client.query("SELECT event_id FROM mano_care.notice_outbox WHERE case_id=$1 AND kind='message'",[linkedCase]);
+    assert.equal(linkedNotice.event_id,replyId);
+    assert.ok(!JSON.stringify(buildCareNotice('message')).includes(linkedText));
+    assert.ok(!JSON.stringify(buildCareNotice('message')).includes(reportId));
+    await client.query('UPDATE mano_care.cases SET withdrawn_at=now() WHERE id=$1',[linkedCase]);
+    assert.deepEqual(await states(linkedCase),[{kind:'card',state:'cancelled'},{kind:'message',state:'cancelled'}]);
     await makeCase(case2);await issue(case2);await issue(case2);
     assert.deepEqual(await states(case2),[{kind:'card',state:'pending'}]);
     await client.query("INSERT INTO mano_care.messages(id,case_id,author_id,author_role,body) VALUES($1,$2,$3,'family','Synthetic family message')",[randomUUID(),case2,family]);

@@ -85,6 +85,11 @@ export async function verifyDatabase(pool) {
         AND has_column_privilege(current_user,'mano_care.followup_review_receipts','followup_id','INSERT')
         AND has_column_privilege(current_user,'mano_care.followup_review_receipts','reviewer_id','INSERT')
       ) END
+      AND NOT has_any_column_privilege(current_user,'mano_care.messages','UPDATE')
+      AND CASE WHEN EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='messages' AND column_name='followup_id') THEN (
+        has_column_privilege(current_user,'mano_care.messages','followup_id','INSERT')
+        AND EXISTS(SELECT 1 FROM pg_policies WHERE schemaname='mano_care' AND tablename='messages' AND policyname='message_followup_scope' AND permissive='RESTRICTIVE' AND cmd='INSERT')
+      ) ELSE true END
       AND (SELECT count(*)=11 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
            WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages','card_recalls','recall_receipts','case_replacements','lab_records','followup_records','child_profile_revisions','child_tracking_records')
              AND c.relrowsecurity AND c.relowner<>r.oid

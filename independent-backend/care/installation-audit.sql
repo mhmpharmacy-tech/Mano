@@ -98,6 +98,11 @@ SELECT check_name,passed FROM (
       AND has_column_privilege('mano_care_app','mano_care.followup_review_receipts','followup_id','INSERT')
       AND has_column_privilege('mano_care_app','mano_care.followup_review_receipts','reviewer_id','INSERT')
     ) END
+    AND NOT has_any_column_privilege('mano_care_app','mano_care.messages','UPDATE')
+    AND CASE WHEN EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='messages' AND column_name='followup_id') THEN (
+      has_column_privilege('mano_care_app','mano_care.messages','followup_id','INSERT')
+      AND EXISTS(SELECT 1 FROM pg_policies WHERE schemaname='mano_care' AND tablename='messages' AND policyname='message_followup_scope' AND permissive='RESTRICTIVE' AND cmd='INSERT')
+    ) ELSE true END
   UNION ALL SELECT '14_required_functions',NOT EXISTS (
     SELECT 1 FROM (VALUES ('actor'),('touch_session'),('logout'),('prune_expired')) f(name)
     WHERE NOT has_function_privilege('mano_care_app',format('mano_care.%I()',f.name),'EXECUTE'))

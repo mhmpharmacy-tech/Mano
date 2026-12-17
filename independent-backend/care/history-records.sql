@@ -239,4 +239,20 @@ REVOKE ALL ON followup_review_receipts FROM PUBLIC, mano_care_app;
 GRANT SELECT ON followup_review_receipts TO mano_care_app;
 GRANT INSERT(followup_id,reviewer_id) ON followup_review_receipts TO mano_care_app;
 
+-- An optional immutable first reply uses the existing message and notice path.
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS followup_id uuid REFERENCES followup_records(id);
+CREATE UNIQUE INDEX IF NOT EXISTS messages_first_followup_reply_idx ON messages(followup_id) WHERE followup_id IS NOT NULL;
+DROP POLICY IF EXISTS message_followup_scope ON messages;
+CREATE POLICY message_followup_scope ON messages AS RESTRICTIVE FOR INSERT WITH CHECK (
+  followup_id IS NULL OR (author_role='pharmacist' AND EXISTS(
+    SELECT 1 FROM followup_records f JOIN cases c ON c.id=f.case_id
+      AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    CROSS JOIN actor() a WHERE f.id=messages.followup_id AND c.id=messages.case_id
+      AND a.role='pharmacist' AND a.id=messages.author_id AND a.pharmacy_id=c.pharmacy_id
+      AND c.withdrawn_at IS NULL AND NOT EXISTS(SELECT 1 FROM card_recalls r WHERE r.case_id=c.id)
+      AND EXISTS(SELECT 1 FROM followup_review_receipts receipt WHERE receipt.followup_id=f.id)
+  ))
+);
+GRANT INSERT(followup_id) ON messages TO mano_care_app;
+
 COMMIT;
