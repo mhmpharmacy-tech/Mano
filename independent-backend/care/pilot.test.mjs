@@ -520,6 +520,32 @@ try{
     return response.status;
   },activeCaseId);
   assert.equal(deniedConsent,409);
+  // An identical retry of the original staff grant must never supersede a
+  // later family revocation, even if the original HTTP response was lost.
+  const originalGrant=(await admin.query("SELECT id FROM mano_care.handover_consent_events WHERE case_id=$1 AND source='pharmacist' AND decision='granted'",[activeCaseId])).rows[0].id;
+  async function submitConsentAs(page,eventId,decision){
+    return page.evaluate(async ({caseId,eventId,decision})=>{
+      const headers={'x-mano-care':'1'};
+      const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+      const response=await fetch('/api/care/cases/'+caseId+'/handover-consent',{method:'POST',
+        headers:{...headers,'x-mano-context':context,'content-type':'application/json'},
+        body:JSON.stringify({id:eventId,decision,version:'handover-v1'})});
+      return response.status;
+    },{caseId:activeCaseId,eventId,decision});
+  }
+  assert.equal(await submitConsentAs(s,originalGrant,'granted'),200);
+  assert.equal(await submitConsentAs(otherStaffPage,originalGrant,'granted'),404);
+  const stillRevoked=(await admin.query('SELECT source,decision FROM mano_care.handover_consent_events WHERE case_id=$1 ORDER BY created_at,id',[activeCaseId])).rows;
+  assert.deepEqual(stillRevoked,[{source:'pharmacist',decision:'granted'},{source:'family',decision:'revoked'}]);
+  const foreignAudit=await otherStaffPage.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const ws=await fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':context}}).then(r=>r.json());
+    return ws.handoverConsentEvents;
+  });
+  assert.deepEqual(foreignAudit,[]);
+  await refresh(desk);
+  assert.equal(await handover.getByRole('textbox').count(),0);
   await consentAudit.getByRole('button',{name:'ثبت رضایت توسط خانواده'}).click();
   await consentAudit.getByText('رضایت ثبت شده · توسط خانواده',{exact:true}).waitFor();
   const auditRows=(await admin.query('SELECT source,decision FROM mano_care.handover_consent_events WHERE case_id=$1 ORDER BY created_at,id',[activeCaseId])).rows;
