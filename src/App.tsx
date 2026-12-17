@@ -69,6 +69,7 @@ const RouteView: React.FC = () => {
           key={`${route.initialTab || 'supplements'}:${route.initialGuideId || 'none'}`}
           initialTab={route.initialTab}
           initialGuideId={route.initialGuideId}
+          initialVariantId={route.initialVariantId}
         />
       );
     case 'skin':

@@ -2,6 +2,7 @@ import { VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
 import React from 'react';
 import {
   ArrowLeftRight,
+  ChevronLeft,
   Clock,
   FlaskConical,
   Pill,
@@ -26,14 +27,42 @@ interface IranianProductVariantsSectionProps {
   catalog: IranianGuideProductCatalog;
   onCompareVariant?: (variant: IranianPharmacyProductVariant) => void;
   childAgeMonths?: number | null;
+  onOpenVariant?: (variant: IranianPharmacyProductVariant) => void;
+  onlyVariantId?: string;
 }
 
 export const IranianProductVariantsSection: React.FC<IranianProductVariantsSectionProps> = ({
   catalog,
   onCompareVariant,
   childAgeMonths = null,
+  onOpenVariant,
+  onlyVariantId,
 }) => {
-  if (!catalog.variants.length) return null;
+  const variants = onlyVariantId ? catalog.variants.filter(variant => variant.id === onlyVariantId) : catalog.variants;
+  if (!variants.length) return null;
+
+  if (onOpenVariant && !onlyVariantId) return (
+    <section data-testid="compact-supplement-products" className="space-y-2">
+      <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">محصولات این دسته</h3>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {variants.map(variant => {
+          const age = evaluateVariantAgeSuitability(variant.id, childAgeMonths);
+          return <article key={variant.id} className="flex min-w-0 items-center gap-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2">
+            <VerifiedProductPhoto variant={variant} />
+            <button type="button" data-testid={`open-supplement-variant-${variant.id}`} onClick={() => onOpenVariant(variant)} className="flex min-h-[72px] min-w-0 flex-1 items-center gap-2 rounded-xl text-right focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
+              <span className="min-w-0 flex-1 space-y-1">
+                <span className="block break-words text-sm font-extrabold text-[var(--mano-ink)]">{variant.nameFa}</span>
+                <span className="block break-words text-xs text-[var(--mano-muted)]">{variant.dosageFormFa} · {variant.brandMakerFa}</span>
+                {age && (age.status === 'avoid_under_12m' || age.status === 'caution') ? <span className="block text-xs font-bold text-[var(--mano-danger)]">{age.badgeFa}</span> : null}
+              </span>
+              <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
+            </button>
+          </article>;
+        })}
+      </div>
+      <p className="text-xs leading-5 text-[var(--mano-muted)]">برای ترکیبات، مقدار مصرف آموزشی و نکات ایمنی، محصول موردنظر را باز کنید.</p>
+    </section>
+  );
 
   return (
     <div className="space-y-3" data-testid="iranian-product-variants-section">
@@ -68,7 +97,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
         </div>
 
         <div className="space-y-3">
-          {catalog.variants.map((variant) => {
+          {variants.map((variant) => {
             const canCompare =
               onCompareVariant != null &&
               (findCompareCategoryByVariantId(variant.id)?.variants.length ?? 0) >= 2;
@@ -135,15 +164,13 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                   </div>
                 </div>
 
-                {ageSuitability ? (
+                {ageSuitability && ageSuitability.status !== 'suitable' ? (
                   <div
                     data-testid={`variant-age-badge-${variant.id}`}
                     className={`flex items-center gap-1.5 rounded-[10px] border px-2.5 py-1.5 text-xs font-bold ${
                       ageSuitability.status === 'avoid_under_12m'
                         ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
-                        : ageSuitability.status === 'caution'
-                          ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
-                          : 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                        : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
                     }`}
                   >
                     <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
