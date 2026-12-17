@@ -312,3 +312,14 @@ test('followup receipt and reply runtime switch defaults off and is shared by ca
   assert.equal(standalone.split('careRuntimeOptions(env)').length-1,1);
   assert.equal(liara.split('careRuntimeOptions(env)').length-1,2);
 });
+
+ test('release source identity rejects conflicts and malformed build metadata', async()=>{
+  const {resolveCheckoutCommit}=await import('../scripts/write-web-release.mjs');
+  const a='a'.repeat(40), b='b'.repeat(40);
+  assert.equal(resolveCheckoutCommit(null,undefined),null);
+  assert.equal(resolveCheckoutCommit(a,undefined),a);
+  assert.equal(resolveCheckoutCommit(null,a),a);
+  assert.equal(resolveCheckoutCommit(a,a),a);
+  assert.throws(()=>resolveCheckoutCommit(a,b));
+  for(const value of ['', 'main', 'A'.repeat(40), 'synthetic-secret']) assert.throws(()=>resolveCheckoutCommit(null,value));
+ });
