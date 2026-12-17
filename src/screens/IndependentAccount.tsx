@@ -61,14 +61,14 @@ type FollowupRecord = {
   symptomTrend: 'improving' | 'unchanged' | 'worsening';
   adherence: 'as_directed' | 'missed_or_partial' | 'refused_or_vomited' | 'not_started';
   actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
-  noteText: string; createdAt: string;
+  noteText: string; createdAt: string; acknowledgedAt?: string;
 };
 type NoticeEmailPreference = { verified: boolean; enabled: boolean; reminderEnabled?: boolean };
 type NoticeEmailState = { caseId: string; kind: 'card'|'replacement'|'recall'|'message'|'reminder'; state: 'pending'|'cancelled'|'sending'|'accepted'|'uncertain'; createdAt: string };
 const noticeKinds: Record<NoticeEmailState['kind'],string> = {card:'کارت مراقبت',replacement:'کارت اصلاحی',recall:'هشدار ابطال',message:'پیام داروساز',reminder:'یادآور برنامه مراقبت'};
 const noticeStates: Record<NoticeEmailState['state'],string> = {pending:'در صف',cancelled:'لغو شد',sending:'در حال ارسال',accepted:'پذیرفته‌شده توسط سرویس ایمیل',uncertain:'نتیجه ارسال نامشخص'};
 type HandoverEvent = {caseId:string;source:'family'|'pharmacist';decision:'granted'|'revoked';version:'handover-v1';createdAt:string};
-type Workspace = { handoverAuditAvailable?:boolean; handoverConsentEvents?:HandoverEvent[]; pushDevice?: PushDeviceStatus; noticeEmailPreference?: NoticeEmailPreference; noticeEmailStates?: NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
+type Workspace = { followupReceiptsAvailable?:boolean; handoverAuditAvailable?:boolean; handoverConsentEvents?:HandoverEvent[]; pushDevice?: PushDeviceStatus; noticeEmailPreference?: NoticeEmailPreference; noticeEmailStates?: NoticeEmailState[]; children: Child[]; pharmacies: { id: string; name: string }[]; cases: Row[]; labs?: LabRecord[]; followups?: FollowupRecord[]; profileRevisions?: ProfileRevision[]; trackingRecords?: TrackingRecord[] };
 const titles = { profile: 'حساب مستقل مراقبت داروخانه', desk: 'درخواست و پیگیری با داروساز', cards: 'کارت‌ها و پیگیری‌های داروخانه' };
 const surfaceDescriptions: Record<CareSurface, string> = {
   profile: 'مدیریت پرونده کودک، کلید عبور و ارتباط مستقیم با داروخانه',
@@ -675,6 +675,21 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'start'});
   }
+  function acknowledgeFollowup(item:FollowupRecord){
+    if(!user||user.role!=='pharmacist'||!data?.followupReceiptsAvailable||pending.current||item.acknowledgedAt||
+      !visibleCases.some(row=>row.id===item.caseId&&row.childId===item.childId&&!row.withdrawn))return;
+    if(!window.confirm('مشاهده این گزارش ثبت شود؟ این اقدام به معنی تأیید درمان یا پاسخ بالینی نیست.'))return;
+    const context=user.context;
+    void run(async()=>{
+      await api('followup-receipt',{followupId:item.id,confirmed:true},context);
+      if(!active.current||current.current!==context)return;
+      try{await refresh();}catch{
+        if(active.current&&current.current===context)setNotice('مشاهده ثبت شد، اما نمایش به‌روز نشد؛ پرونده را به‌روزرسانی کنید.');
+        return;
+      }
+      if(active.current&&current.current===context)setNotice('مشاهده گزارش ثبت شد؛ پاسخ بالینی جداگانه ارسال می‌شود.');
+    });
+  }
   function caseFollowupLink(c: Row) {
     if ((!familyCards && !pharmacistDesk) || c.withdrawn) return null;
     const linked = followups.filter(item => item.caseId === c.id && item.childId === c.childId);
@@ -1145,6 +1160,11 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     </div>
                     <p className="text-[var(--mano-muted)]">مصرف دارو: {adherenceLabels[item.adherence]}</p>
                     <p className="leading-5">{item.noteText}</p>
+                    {data.followupReceiptsAvailable&&item.caseId&&visibleCases.some(row=>row.id===item.caseId&&row.childId===item.childId&&!row.withdrawn)&&<div className="no-print space-y-2 rounded-lg border p-2" data-testid="followup-receipt-status">
+                      {item.acknowledgedAt?<p>مشاهده توسط داروساز ثبت شد. <time dateTime={item.acknowledgedAt}>{dateFormat.format(new Date(item.acknowledgedAt))}</time></p>:<p>هنوز تأیید مشاهده ثبت نشده است.</p>}
+                      <p className="text-[var(--mano-muted)]">این وضعیت به معنی پاسخ بالینی، تأیید درمان یا رفع خطر نیست. در وضعیت فوری منتظر پاسخ نمانید.</p>
+                      {!family&&!item.acknowledgedAt&&<button type="button" className={button} disabled={busy} onClick={()=>acknowledgeFollowup(item)}>ثبت مشاهده گزارش</button>}
+                    </div>}
                     {item.caseId && visibleCases.some(row=>row.id===item.caseId && row.childId===item.childId && !row.withdrawn) && <button type="button" className={'no-print '+button} data-testid="followup-open-case" onClick={()=>jumpToCareRecord('consultation-'+item.caseId)}>بازگشت به پرونده مرتبط</button>}
                     <time className="block text-xs text-[var(--mano-muted)]" dateTime={item.createdAt}>
                       {dateFormat.format(new Date(item.createdAt))}
