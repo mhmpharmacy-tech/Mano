@@ -33,3 +33,68 @@ test('conflicting strength is not shown as a quantitative table and specialty pr
  assert.ok(get('family:majan-kid-350').audience.includes('در حال رشد'));
  assert.ok(get('family:vitabiotics-feroglobin-plus-liquid-200').audience.includes('احراز نشده'));
 });
+
+test('all 28 reviewed iron records have distinct identity-bound FAQ and preserve safety holds',()=>{
+ const keys=["base:bsk-liposofer","base:pharmanutra-sideral-gocce","base:eurhovital-ferrokids","base:kimiakala-lipiferr-forte","base:abidi-ferro-fort-children","base:intrapharm-fefol-kids","base:freshmorning-lipoferrous","base:vivakids-ferosis-liposomal","family:pediabest-iron","family:zadiron-30","family:liposofer-multi","family:vivakids-ferosis-drops-30","family:kimazi-lipiferr-drops-30","family:hihealth-felip-fort-30","family:hihealth-felip-30","family:simorgh-ferrosomal-30","family:vitabiotics-wellbaby-iron-30","family:vitane-vitaglobin-drops-30","family:bsk-adzofer-30","family:vitabiotics-wellkid-liposomal-iron-200","family:bsk-liposofer-forte-30","family:dayonix-irofix-drops-30","family:fefol-kids-immunity-120","family:dayonix-irofix-syrup-150","family:vitane-vitaglobin-tonic-200","family:vitabiotics-feroglobin-b12-liquid-200","family:vitabiotics-feroglobin-plus-liquid-200","family:dayonix-irofix-forte-drops-30"];
+ const questions=new Set<string>();
+ for(const key of keys){
+  const g=buildAtlasNutritionCounseling(key);
+  assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);
+  assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);
+ }
+ const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
+ assert.equal(get('base:eurhovital-ferrokids').conflict,true);
+ assert.deepEqual(get('base:eurhovital-ferrokids').ingredients,[]);
+ assert.match(get('family:zadiron-30').faqs[0].answer,/مجموع دریافت/);
+ assert.match(get('family:fefol-kids-immunity-120').faqs[0].answer,/تطبیق برچسب/);
+ assert.match(get('family:bsk-liposofer-forte-30').faqs[0].answer,/تداخل/);
+ assert.equal(buildAtlasNutritionCounseling('family:rasip-raha'),null);
+});
+
+test('all 14 reviewed vitamin A/D records retain identity-specific education and measurement warnings',()=>{
+ const keys=["base:alhavi-adokid","base:eurhovital-ad-drops","base:vivakids-ad-drops","base:pediabest-ad-drops","base:hihealth-camvit-ad","base:hegmatan-ad-drops","base:kharazmi-adsol","base:dayonix-kidssi-ad","family:pediabest-d3-30","family:vitabiotics-ultra-d3-30","family:bsk-kid3-15","family:bsk-kid3-fort-15","family:vitane-d-trol-30","family:bsk-dear-bear-d3-60"];
+ const questions=new Set<string>();
+ for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
+ const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
+ assert.match(get('family:bsk-kid3-fort-15').faqs[0].answer,/ده‌برابری/);
+ assert.match(get('base:hihealth-camvit-ad').faqs[0].answer,/متعارض/);
+ assert.match(get('family:bsk-dear-bear-d3-60').faqs[0].answer,/خفگی/);
+ assert.match(get('base:vivakids-ad-drops').faqs[0].answer,/مجموع/);
+});
+
+test('all 12 reviewed zinc records retain identity-specific FAQ and elemental measurement cautions',()=>{
+ const keys=["base:eurhovital-zinc-plus","base:vivakids-zinc-plus","base:alhavi-neo-zinc","base:alborzdarou-zinc-sulfate","base:razak-zinc-sulfate-5","base:razak-zinc-sulfate-10","base:abyan-liqo-zinc","base:hihealth-zinc-sulfate-drops","family:shayegan-quatrekids-zinc-30","family:alhavi-zitokid-15","family:pediabest-zinc-plus-multi-150","family:vitane-multi-iron-zinc-30"];
+ const questions=new Set<string>();
+ for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
+ const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
+ assert.match(get('base:eurhovital-zinc-plus').faqs[0].answer,/متعارض/);
+ assert.match(get('base:alborzdarou-zinc-sulfate').faqs[0].answer,/جرم نمک/);
+ assert.match(get('base:abyan-liqo-zinc').faqs[0].answer,/مجموع دریافت/);
+ assert.match(get('family:shayegan-quatrekids-zinc-30').faqs[0].answer,/کم‌آبی/);
+ assert.match(get('family:pediabest-zinc-plus-multi-150').faqs[0].answer,/تضمین نمی‌شود/);
+});
+
+test('all eleven reviewed omega-3 records retain exact-key FAQ and component uncertainty',()=>{
+ const keys=["base:eurhovital-omega3-plus","base:eurhovital-omega3-zinc-kids","base:sanostol-omega3","base:pediabest-omega3","base:eternivit-omega3","family:apovital-omega3-150","family:bioformula-megakid-200","family:dana-omega3-plus-kids-100","family:eurhovital-omega3-max-200","family:vitabiotics-ultra-omega-d-250","family:nova-liposomag-omega3-120"];
+ const questions=new Set<string>();
+ for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
+ const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
+ assert.match(get('base:sanostol-omega3').faqs[0].answer,/متعارض/);
+ assert.match(get('family:dana-omega3-plus-kids-100').faqs[0].answer,/متعارض/);
+ assert.match(get('family:eurhovital-omega3-max-200').faqs[0].answer,/واحد حجم/);
+ assert.match(get('family:nova-liposomag-omega3-120').faqs[0].answer,/نامشخص/);
+ assert.match(get('base:pediabest-omega3').faqs[0].answer,/اثبات نشده/);
+});
+
+test('all thirteen reviewed calcium records retain exact-key FAQ and composition safeguards',()=>{
+ const keys=["base:vitabiotics-osteocare","base:eurhovital-osteo-juice","base:kharazmi-calcicare","base:vitalogic-osteo-wellchild","base:osteo-quinone-syrup","family:eurhovital-calcikid-200","family:alltone-albone-150","family:vitane-calcisure-200","family:vanda-bonizom-plus-150","family:kharazmi-calcicare-200","family:arian-calcipower-300","family:apovital-calcium-saft-150","family:coral-calcium-d-citrate-180"];
+ const questions=new Set<string>();
+ for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
+ const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
+ assert.match(get('base:vitabiotics-osteocare').faqs[0].answer,/اختلاف/);
+ assert.match(get('family:eurhovital-calcikid-200').faqs[0].answer,/متعارض/);
+ assert.match(get('family:alltone-albone-150').faqs[0].answer,/مخرج حجمی/);
+ assert.match(get('family:kharazmi-calcicare-200').faqs[0].answer,/دوبار محاسبه نکنید/);
+ assert.match(get('family:coral-calcium-d-citrate-180').faqs[0].answer,/جرم نمک/);
+ assert.match(get('base:osteo-quinone-syrup').faqs[0].answer,/وارفارین/);
+});
