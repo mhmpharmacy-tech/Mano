@@ -254,7 +254,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   const secondName = names.getByTestId('iron-compare-right');
   await firstName.selectOption('var_iron_ferrofort');
   assert.equal(await result.count(), 0, 'One selected product does not start a comparison');
-  assert.ok(await secondName.locator('option[value="var_iron_ferrofort"]').isDisabled());
+  await page.waitForFunction(() => document.querySelector('[data-testid=iron-compare-right] option[value=var_iron_ferrofort]')?.disabled === true);
   await secondName.selectOption('var_iron_sideral');
   await result.waitFor();
   assert.match(await result.innerText(), /مقدار ترکیبات فقط در صفحه/);
