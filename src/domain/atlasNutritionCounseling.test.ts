@@ -33,3 +33,14 @@ test('conflicting strength is not shown as a quantitative table and specialty pr
  assert.ok(get('family:majan-kid-350').audience.includes('در حال رشد'));
  assert.ok(get('family:vitabiotics-feroglobin-plus-liquid-200').audience.includes('احراز نشده'));
 });
+
+test('all 14 reviewed vitamin A/D records retain identity-specific education and measurement warnings',()=>{
+ const keys=["base:alhavi-adokid","base:eurhovital-ad-drops","base:vivakids-ad-drops","base:pediabest-ad-drops","base:hihealth-camvit-ad","base:hegmatan-ad-drops","base:kharazmi-adsol","base:dayonix-kidssi-ad","family:pediabest-d3-30","family:vitabiotics-ultra-d3-30","family:bsk-kid3-15","family:bsk-kid3-fort-15","family:vitane-d-trol-30","family:bsk-dear-bear-d3-60"];
+ const questions=new Set<string>();
+ for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
+ const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
+ assert.match(get('family:bsk-kid3-fort-15').faqs[0].answer,/ده‌برابری/);
+ assert.match(get('base:hihealth-camvit-ad').faqs[0].answer,/متعارض/);
+ assert.match(get('family:bsk-dear-bear-d3-60').faqs[0].answer,/خفگی/);
+ assert.match(get('base:vivakids-ad-drops').faqs[0].answer,/مجموع/);
+});
