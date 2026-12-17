@@ -81,8 +81,9 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const compact = atlasMode && layout === 'compact';
   const galleryGrid = compact ? 'grid grid-cols-1 gap-3 lg:grid-cols-2' : 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3';
   const [catalogPage,setCatalogPage] = useState(0);
+  const [familyLimit,setFamilyLimit] = useState(12);
   const selectCategory = (value: string) => {
-    setFilter(value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0);
+    setFilter(value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0); setFamilyLimit(12);
   };
   const searchId = useId();
   const catalogMatches = atlasMode ? activeProducts : [];
@@ -93,6 +94,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) && matchesPackageSearch(atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])]), query));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
+  const visibleFamilyRows = atlasMode ? familyRows.slice(0,familyLimit) : familyRows;
   const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && (matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
   const showTriamcinoloneRelatedForm = (!category || category === 'medicine') && (!subCategory || subCategory === 'dermatologic') && (matchesPackageSearch('تریامسینولون استوناید پماد کرم عماد تریمیزان ایران دارو', query) || matchesPackageSearch('triamcinolone acetonide cream ointment', query));
   const showOseltamivirRelatedStrength = (!category || category === 'medicine') && (!subCategory || subCategory === 'antiviral') && (matchesPackageSearch('اسلتامیویر اوسلتامیویر تاماویر تامیفلو ماه داروی حکیم پودر خوراکی سوسپانسیون ۳۰ ۶۰ ۷۵', query) || matchesPackageSearch('oseltamivir Tamavir Tamiflu 30 60 75 suspension', query));
@@ -104,7 +106,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     <h2 className="font-display-fa text-base font-bold">تصاویر بسته‌بندی محصولات</h2>
     <p className="text-xs leading-6 text-[var(--mano-muted)]">تصویر برای شناخت ظاهر بسته است؛ پیش از مصرف، نام، غلظت و دستور داروساز را روی بسته خود بررسی کنید.</p>
     <label htmlFor={searchId} className="block text-sm">{atlasMode?'جست‌وجوی محصول':'جست‌وجوی تصویر محصول'}</label>
-    <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); setCatalogPage(0); }} placeholder="نام فارسی، انگلیسی، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
+    <input id={searchId} type="search" value={query} onChange={e => { setQuery(e.target.value); setPage(0); setCatalogPage(0); setFamilyLimit(12); }} placeholder="نام فارسی، انگلیسی، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
     {atlasMode && !fixedCategory && <div className="space-y-2" role="group" aria-label="دسترسی سریع به دسته‌های محصولات" data-testid="atlas-quick-categories">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
         {([
@@ -131,11 +133,11 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => selectCategory(e.target.value)} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
         <option value="">همه محصولات</option>{Object.entries(ATLAS_CATEGORIES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
-      <button type="button" onClick={() => { setFilter(''); setSubCategory(''); setShowMissing(false); setQuery(''); setPage(0); setCatalogPage(0); }} className="mano-btn-outline min-h-[44px]">پاک‌کردن فیلتر</button>
+      <button type="button" onClick={() => { setFilter(''); setSubCategory(''); setShowMissing(false); setQuery(''); setPage(0); setCatalogPage(0); setFamilyLimit(12); }} className="mano-btn-outline min-h-[44px]">پاک‌کردن فیلتر</button>
     </div>}
     {subcategories && <div className="space-y-2" data-testid="atlas-subcategory-filters">
       <label className="block text-sm font-bold">زیرگروه {category === 'medicine' ? 'دارو' : 'مکمل'}
-        <select value={subCategory} onChange={e => { setSubCategory(e.target.value); setPage(0); setCatalogPage(0); setShowMissing(false); }} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
+        <select value={subCategory} onChange={e => { setSubCategory(e.target.value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false); }} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
           <option value="">همه زیرگروه‌ها</option>{Object.entries(subcategories).map(([id,label]) => <option key={id} value={id}>{label}</option>)}
         </select>
       </label>
@@ -179,8 +181,10 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       <h3 className="font-bold text-sm">تصاویر نماینده خانواده محصول</h3>
       <p className="text-xs leading-6">این تصاویر مستقل از پرونده دارویی هستند؛ حجم، غلظت یا فرمول ممکن است متفاوت باشد. از تصویر برای تعیین دوز، انتخاب فرآورده یا جایگزینی استفاده نکنید.</p>
       <div className={galleryGrid}>
-        {familyRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo} atlasMode={atlasMode} compact={compact}/>)}
+        {visibleFamilyRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo} atlasMode={atlasMode} compact={compact}/>)}
       </div>
+      {atlasMode && <p className="text-xs leading-6" role="status" data-testid="atlas-family-reference-count">{visibleFamilyRows.length.toLocaleString('fa-IR')} از {familyRows.length.toLocaleString('fa-IR')} تصویر نماینده</p>}
+      {atlasMode && visibleFamilyRows.length < familyRows.length && <button type="button" data-testid="atlas-more-family-references" className="mano-btn-outline min-h-[44px]" onClick={()=>setFamilyLimit(n=>n+12)}>نمایش تصاویر نماینده بیشتر</button>}
     </section>}
     {generalRows.length > 0 && <section className="space-y-2 border-t border-[var(--mano-border)] pt-3" aria-label="مراجع تصویری عمومی" data-testid="general-reference-gallery">
       <h3 className="font-bold text-sm">مراجع تصویری عمومی خانواده</h3>
