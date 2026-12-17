@@ -315,6 +315,63 @@ jobs:
           sha256sum --quiet -c "$RUNNER_TEMP/mano-public-source-review.sha256"
           npm run verify:web-build -- dist-care-review
           echo "Candidate ZIP rebuilt successfully; provider upload and deployment remain unverified. No token used, no application deployed."
+      - name: Build standalone compact Node upload candidate (no provider calls)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          temp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          source=temp/"mano-liara-review-artifact"
+          stage=temp/"mano-liara-standalone-compact"
+          stage.mkdir(exist_ok=False)
+          with zipfile.ZipFile(source/"mano-liara-code-review.zip") as z:
+              z.extractall(stage)
+          helper=stage/"scripts/restore-pinned-display-assets.mjs"
+          assert not helper.exists()
+          helper.write_text("import {readFile,writeFile,mkdir,readdir,rename,rm,lstat} from 'node:fs/promises';\nimport {createHash} from 'node:crypto';\nimport {fileURLToPath} from 'node:url';\nimport path from 'node:path';\nconst root=fileURLToPath(new URL('../',import.meta.url));\nconst pin='efb47a460cd32848a97048a899a8947ebad7b790';\nconst manifest=JSON.parse(await readFile(path.join(root,'src/data/catalog-review/normalized-display-photos.json'),'utf8'));\nconst expected=new Map();\nfor(const row of manifest.entries){\n  const p=row.displayPath,h=row.displaySha256;\n  if(!/^\\/assets\\/images\\/normalized-display\\/[a-f0-9]{64}\\.webp$/.test(p)||!/^[a-f0-9]{64}$/.test(h))throw Error('Invalid display registry');\n  const name=p.split('/').at(-1);\n  if(expected.has(name)&&expected.get(name)!==h)throw Error('Conflicting hashes');\n  expected.set(name,h);\n}\nif(expected.size!==380)throw Error('Pinned registry count changed');\nconst dest=path.join(root,'public/assets/images/normalized-display');\nconst hash=b=>createHash('sha256').update(b).digest('hex');\nfunction valid(b,h){return b.length<=16777216&&b.subarray(0,4).toString()==='RIFF'&&b.subarray(8,12).toString()==='WEBP'&&hash(b)===h}\nasync function verify(dir){\n  const st=await lstat(dir);if(!st.isDirectory()||st.isSymbolicLink())throw Error('Unsafe asset directory');\n  const files=await readdir(dir);if(files.length!==expected.size)throw Error('Wrong asset count');\n  for(const name of files){\n    const st=await lstat(path.join(dir,name));\n    if(!expected.has(name)||!st.isFile()||st.isSymbolicLink()||st.size>16777216||!valid(await readFile(path.join(dir,name)),expected.get(name)))throw Error('Asset verification failed: '+name);\n  }\n}\nlet exists=true;try{await lstat(dest)}catch(e){if(e.code!=='ENOENT')throw e;exists=false}\nif(exists){await verify(dest);console.log('Pinned display assets already verified:',expected.size)}\nelse{\n  const tmp=dest+'.download-'+process.pid;\n  await mkdir(tmp,{recursive:false});\n  try{\n    const rows=[...expected];let cursor=0;\n    async function worker(){while(cursor<rows.length){const [name,h]=rows[cursor++];let ok=false;\n      for(let attempt=0;attempt<3&&!ok;attempt++){\n        try{\n          const url='https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/'+pin+'/public/assets/images/normalized-display/'+name;\n          const response=await fetch(url,{redirect:'error',credentials:'omit',signal:AbortSignal.timeout(45000)});\n          if(response.status!==200||!response.body)throw Error('HTTP download failure');\n          const chunks=[];let count=0;\n          for await(const chunk of response.body){count+=chunk.byteLength;if(count>16777216)throw Error('Image exceeds bound');chunks.push(Buffer.from(chunk))}\n          const b=Buffer.concat(chunks);if(!valid(b,h))throw Error('Hash or format mismatch');\n          await writeFile(path.join(tmp,name),b,{flag:'wx'});ok=true;\n        }catch{if(attempt===2)throw Error('Pinned image recovery failed: '+name);await new Promise(r=>setTimeout(r,1000*(2**attempt)))}\n      }\n    }}\n    const results=await Promise.allSettled(Array.from({length:6},()=>worker()));\n    if(results.some(r=>r.status==='rejected'))throw Error('Display recovery failed; release stopped');\n    await verify(tmp);await rename(tmp,dest);\n    console.log('Pinned display assets recovered and verified:',expected.size);\n  }catch(e){await rm(tmp,{recursive:true,force:true});throw e}\n}\n")
+          pkg=stage/"package.json"
+          data=json.loads(pkg.read_text())
+          assert data["scripts"]["prebuild"].startswith("node scripts/validate-published-product-photos.mjs")
+          data["scripts"]["prebuild"]="node scripts/restore-pinned-display-assets.mjs && "+data["scripts"]["prebuild"]
+          pkg.write_text(json.dumps(data,indent=2)+"\n")
+          assert not (stage/"public/assets/images/normalized-display").exists()
+          out=temp/"mano-liara-compact-candidate"
+          out.mkdir(exist_ok=False)
+          archive=out/"mano-liara-compact-upload-review.zip"
+          with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+              for p in sorted(stage.rglob("*")):
+                  if p.is_file(): z.write(p,p.relative_to(stage).as_posix())
+          assert archive.stat().st_size < 128000000
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              restored=temp/"mano-liara-compact-upload-rebuild"
+              z.extractall(restored)
+          report={"sourceCommit":"efb47a460cd32848a97048a899a8947ebad7b790","archiveBytes":archive.stat().st_size,"archiveSha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"modifiedSourceFiles":["package.json"],"addedSourceFiles":["scripts/restore-pinned-display-assets.mjs"],"providerVerified":False,"purpose":"isolated public app review only"}
+          (out/"compact-candidate.json").write_text(json.dumps(report,indent=2)+"\n")
+          print("Compact upload candidate:",json.dumps(report))
+          PY
+          cd "$RUNNER_TEMP/mano-liara-compact-upload-rebuild"
+          sha256sum package-lock.json > "$RUNNER_TEMP/mano-compact-lock.sha256"
+          npm ci
+          sha256sum -c "$RUNNER_TEMP/mano-compact-lock.sha256"
+          export MANO_CARE_LIARA_REVIEW=false MANO_CARE_ENABLED=false VITE_MANO_PRIVATE_CARE=false VITE_MANO_ONLINE_ENABLED=false MANO_CLINICAL_SERVICE_ENABLED=false VITE_MANO_CATALOG_REVIEW=false
+          npm run build
+          npm run verify:web-build
+          npm audit --omit=dev --audit-level=high
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/mano-compact-public.sha256"
+          sh liara_post_build.sh
+          sha256sum --quiet -c "$RUNNER_TEMP/mano-compact-public.sha256"
+          npm run verify:web-build -- dist-care-review
+          echo "Standalone compact archive rebuilt using normal npm lifecycle; provider acceptance remains unverified."
+      - name: Publish compact upload review candidate
+        if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-liara-compact-upload-review
+          path: ${{ runner.temp }}/mano-liara-compact-candidate/
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload review-only split archives and evidence after successful rebuild
         if: github.event_name == 'push' && github.ref == 'refs/heads/review/liara-public-source-bundle-20261217'
         uses: actions/upload-artifact@v4
