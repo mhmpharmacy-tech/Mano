@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findActiveAtlasProduct, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
+import { findActiveAtlasProduct, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts, findLensLabelCandidates } from './publicAtlasProduct.ts';
 
 test('known public visual has a product detail and editable question draft',()=>{
   const key='base:kharazmi-adsol';
@@ -41,4 +41,26 @@ test('text-only active products support direct detail and consultation without c
   assert.equal(findPublicAtlasProduct(product.key),undefined);
   assert.ok(atlasQuestionDraft('atlas:'+product.key).includes(product.name.slice(0,100)));
   assert.equal(findActiveAtlasProduct('family:tamavir-60-75'),undefined);
+});
+
+
+test('Lens finds active candidates by reported name or brand without inferring identity from an image',()=>{
+ const p=findActiveAtlasProduct('family:cephalexin-dana-250');
+ assert.ok(p);
+ const observed={...p.reportedIdentity,strength:'synthetic conflicting strength'};
+ const r=findLensLabelCandidates(p.name,observed);
+ const row=r.candidates.find(x=>x.product.key===p.key);
+ assert.ok(row);
+ assert.equal(row.referenceKind,'representative');
+ assert.equal(row.rows.find(x=>x.key==='strength')?.status,'different_text');
+ assert.ok(!findLensLabelCandidates('  ').total);
+ assert.ok(!findLensLabelCandidates('250').total);
+ assert.ok(!findLensLabelCandidates('tamavir').candidates.some(x=>x.product.key==='family:tamavir-60-75'));
+});
+test('Lens leaves absent observed attributes unknown rather than borrowing a reference label',()=>{
+ const p=findActiveAtlasProduct('base:kharazmi-adsol');
+ assert.ok(p);
+ const row=findLensLabelCandidates(p.name).candidates.find(x=>x.product.key===p.key);
+ assert.ok(row);
+ assert.ok(row.rows.every(x=>x.status==='unknown'));
 });
