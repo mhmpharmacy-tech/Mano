@@ -301,3 +301,14 @@ test('public build marker contains only bounded release metadata and changes wit
   assert.throws(()=>createReleaseMarker({...input,buildDirectory:'../'}));
   assert.throws(()=>createReleaseMarker({...input,registryBytes:Buffer.from('{"entries":[]}')}));
 });
+
+
+test('followup receipt and reply runtime switch defaults off and is shared by care launchers', async()=>{
+  const {careRuntimeOptions}=await import('../independent-backend/care/runtime-options.mjs');
+  for(const env of [{},{MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'false'},{MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'TRUE'},{MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'1'}]) assert.equal(careRuntimeOptions(env).followupReceiptsEnabled,false);
+  assert.deepEqual(careRuntimeOptions({MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'true',MANO_CARE_MULTI_CARD_ENABLED:'true'}),{multiCardIssuanceEnabled:true,followupReceiptsEnabled:true});
+  const standalone=await readFile(new URL('../independent-backend/care/host.mjs',import.meta.url),'utf8');
+  const liara=await readFile(new URL('../independent-backend/care/liara-host.mjs',import.meta.url),'utf8');
+  assert.equal(standalone.split('careRuntimeOptions(env)').length-1,1);
+  assert.equal(liara.split('careRuntimeOptions(env)').length-1,2);
+});
