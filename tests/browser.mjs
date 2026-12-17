@@ -1004,6 +1004,13 @@ async function verifyHistoricalCareCardPrintIdentity(browser, errors) {
     await page.waitForFunction(() => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.careCards?.some(card => card.titleFa === "qa-historical-card"));
     const card = (await savedSnapshot(page)).careCards.find(entry => entry.titleFa === "qa-historical-card");
     assert.ok(card.summaryLinesFa.some(line => line.includes(originalAlias)));
+    await page.getByTestId("followup-trend-IMPROVING").click();
+    await page.getByTestId("followup-adherence-TAKEN_AS_DIRECTED").click();
+    await page.locator("#care-followup-note").fill("qa-historical-followup");
+    await page.getByTestId("care-followup-save-btn").click();
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.savedCareFollowUps?.some(entry => entry.parentNoteFa === "qa-historical-followup"));
+    const followup = (await savedSnapshot(page)).savedCareFollowUps.find(entry => entry.parentNoteFa === "qa-historical-followup");
+    assert.ok(followup.handoffSummaryFa.includes(originalAlias));
     await openRoute(page, "my-child", "my-child-screen");
     await saveProfile(otherAlias, 48);
     await openRoute(page, "care-cards", "care-cards-screen");
@@ -1022,10 +1029,20 @@ async function verifyHistoricalCareCardPrintIdentity(browser, errors) {
     assert.ok(printed.includes(originalAlias), "Historical card must retain the original child identity");
     assert.ok(!printed.includes(otherAlias), "Historical print must not contain the current profile identity");
     assert.deepEqual((await savedSnapshot(page)).careCards.find(entry => entry.id === card.id), card);
+    const history = page.getByTestId("care-followup-history");
+    if (await history.getAttribute("data-open") !== "true") await history.getByRole("button", {name:/تاریخچه پیگیری‌های منزل/}).click();
+    await page.evaluate(() => { delete window.__manoTestPrintedCareCard; });
+    await page.getByTestId(`saved-followup-item-${followup.id}`).getByRole("button",{name:"چاپ / PDF",exact:true}).click();
+    const printedFollowup = await page.evaluate(() => window.__manoTestPrintedCareCard);
+    assert.equal(typeof printedFollowup,"string","Follow-up print handler must create a document");
+    assert.ok(printedFollowup.includes("qa-historical-followup"),"Must print the saved follow-up, not the previous card");
+    assert.ok(printedFollowup.includes(originalAlias),"Historical follow-up must retain the original child identity");
+    assert.ok(!printedFollowup.includes(otherAlias),"Historical follow-up must not insert the current child's identity");
+    assert.deepEqual((await savedSnapshot(page)).savedCareFollowUps.find(entry=>entry.id===followup.id),followup);
   } finally {
     await context.close();
   }
-  console.log("Historical care-card print identity regression passed.");
+  console.log("Historical care-card and follow-up print identity regressions passed.");
 }
 
 async function verifyClinicalPrivacyAndDeletion(browser, errors) {
