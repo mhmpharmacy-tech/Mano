@@ -33,3 +33,15 @@ test('conflicting strength is not shown as a quantitative table and specialty pr
  assert.ok(get('family:majan-kid-350').audience.includes('در حال رشد'));
  assert.ok(get('family:vitabiotics-feroglobin-plus-liquid-200').audience.includes('احراز نشده'));
 });
+
+test('all eleven reviewed omega-3 records retain exact-key FAQ and component uncertainty',()=>{
+ const keys=["base:eurhovital-omega3-plus","base:eurhovital-omega3-zinc-kids","base:sanostol-omega3","base:pediabest-omega3","base:eternivit-omega3","family:apovital-omega3-150","family:bioformula-megakid-200","family:dana-omega3-plus-kids-100","family:eurhovital-omega3-max-200","family:vitabiotics-ultra-omega-d-250","family:nova-liposomag-omega3-120"];
+ const questions=new Set<string>();
+ for(const key of keys){const g=buildAtlasNutritionCounseling(key);assert.ok(g,key);assert.equal(g.key,key);assert.ok(g.faqs.length>=5,key);assert.ok(!questions.has(g.faqs[0].question),key);questions.add(g.faqs[0].question);}
+ const get=(key:string)=>buildAtlasNutritionCounseling(key)!;
+ assert.match(get('base:sanostol-omega3').faqs[0].answer,/متعارض/);
+ assert.match(get('family:dana-omega3-plus-kids-100').faqs[0].answer,/متعارض/);
+ assert.match(get('family:eurhovital-omega3-max-200').faqs[0].answer,/واحد حجم/);
+ assert.match(get('family:nova-liposomag-omega3-120').faqs[0].answer,/نامشخص/);
+ assert.match(get('base:pediabest-omega3').faqs[0].answer,/اثبات نشده/);
+});
