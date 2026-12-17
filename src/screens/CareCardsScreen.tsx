@@ -413,7 +413,8 @@ const LegacyCareCardsScreen: React.FC = () => {
                             titleFa: 'سابقه پیگیری منزل کودک',
                             subtitleFa: rec.careCardTitleFa,
                             badgeFa: rec.headlineFa,
-                            childSummaryFa: `کودک: ${childProfile.aliasFa}`,
+                            // The persisted handoff retains the identity at the time of follow-up.
+                            // Never attach the currently selected child's identity to a historical report.
                             generatedAtFa: rec.createdAtLabelFa,
                             sections: [
                               {
