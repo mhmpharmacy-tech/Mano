@@ -1,0 +1,1821 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "63e28cb3bd3346bddf6e32579cedd7bb5af3f406",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Addendum to existing 87-record ingredient-overlap registry, not a replacement or runtime change. New retail/manufacturer observations are review candidates, never promoted to positive runtime markers. Unknown is not absence; no exposure totals, dose suggestions, age suitability or therapeutic substitution.",
+  "clinicalSources": {
+    "A": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+    "D": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+    "iron": "https://ods.od.nih.gov/factsheets/iron-HealthProfessional/",
+    "zinc": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+    "multivitamin": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
+  },
+  "safetyRules": [
+    "Separate preformed A from carotenoids; never convert unknown form from IU to RAE.",
+    "For vitamin D, 1 mcg = 40 IU; preserve source conflicts; do not count two unit expressions of the same quantity twice.",
+    "Iron and zinc require elemental quantities, not salt mass; no assumption from missing entry.",
+    "Use age-specific UL as contextual safety reference, not a treatment dose or local policy. Include diet and other products only after verification.",
+    "Positive overlap is a review flag, not proof of overdose. A negative flag is not clearance. Repeated same catalog selection does not prove two exposures."
+  ],
+  "counts": {
+    "scope": 27,
+    "existingPositive": 13,
+    "newSource": 5,
+    "existingRegistry": {
+      "products": 87,
+      "markers": 11,
+      "links": 144
+    }
+  },
+  "rows": [
+    {
+      "key": "base:multi-sanostol",
+      "name": "شربت مولتی سانستول (ساده)",
+      "existingPositiveMarkers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/80eb8a7ff0edf7852a832755d50241ad87ad8441/docs/review/iran-cartons-20261203/multi-sanostol.json",
+          "scope": "pictured_carton_transcription",
+          "entries": [
+            {
+              "component": "A",
+              "valueText": "1200 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "C",
+              "valueText": "100 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "E",
+              "valueText": "14 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "D3",
+              "valueText": "800 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "B1",
+              "valueText": "0.8 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "B2",
+              "valueText": "0.8 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "niacin",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "نیاسین"
+            },
+            {
+              "component": "B5",
+              "valueText": "2 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B5"
+            },
+            {
+              "component": "B6",
+              "valueText": "0.4 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "folic acid",
+              "valueText": "150 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "B12",
+              "valueText": "5 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            }
+          ]
+        }
+      ],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "base:sanostol-plus-iron",
+      "name": "شربت مولتی ویتامین سانستول پلاس آهن",
+      "existingPositiveMarkers": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/80eb8a7ff0edf7852a832755d50241ad87ad8441/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
+          "scope": "pictured_carton_transcription",
+          "entries": [
+            {
+              "component": "A",
+              "valueText": "1200 IU",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"retinyl palmitate\",\"amount\":0.66,\"unit\":\"mg\"}",
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "C",
+              "valueText": "50 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"ascorbic acid\"}",
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "E",
+              "valueText": "9 IU",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"alpha tocopheryl acetate\",\"amount\":9,\"unit\":\"mg\"}",
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "D3",
+              "valueText": "400 IU",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"cholecalciferol\",\"amount\":10,\"unit\":\"mcg\"}",
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "B1",
+              "valueText": "0.8 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"thiamine hydrochloride\",\"amount\":1,\"unit\":\"mg\"}",
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "B2",
+              "valueText": "0.8 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"riboflavin sodium phosphate\",\"amount\":1,\"unit\":\"mg\"}",
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "niacin",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"nicotinamide\"}",
+              "componentFa": "نیاسین"
+            },
+            {
+              "component": "B5",
+              "valueText": "2 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"panthenol\"}",
+              "componentFa": "ویتامین B5"
+            },
+            {
+              "component": "B6",
+              "valueText": "0.4 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"pyridoxine hydrochloride\",\"amount\":0.5,\"unit\":\"mg\"}",
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "calcium",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"calcium gluconate\",\"amount\":25,\"unit\":\"mg\"}",
+              "componentFa": "کلسیم"
+            },
+            {
+              "component": "calcium",
+              "valueText": "2.3 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"calcium phospholactate\",\"amount\":25,\"unit\":\"mg\"}",
+              "componentFa": "کلسیم"
+            },
+            {
+              "component": "folic acid",
+              "valueText": "150 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "B12",
+              "valueText": "5 mcg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"cyanocobalamin\"}",
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "iron",
+              "valueText": "10 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"ferrous gluconate\",\"amount\":86.4,\"unit\":\"mg\"}",
+              "componentFa": "آهن"
+            }
+          ]
+        }
+      ],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "zinc"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "base:sanostol-plus-zinc",
+      "name": "شربت مولتی ویتامین سانستول پلاس زینک",
+      "existingPositiveMarkers": [
+        "vitamin_a",
+        "vitamin_d",
+        "zinc"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/80eb8a7ff0edf7852a832755d50241ad87ad8441/docs/review/iran-cartons-20261203/sanostol-plus-zinc.json",
+          "scope": "pictured_carton_transcription",
+          "entries": [
+            {
+              "component": "A",
+              "valueText": "1000 IU",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"retinyl palmitate\",\"amount\":0.5,\"unit\":\"mg\"}",
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "C",
+              "valueText": "50 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"ascorbic acid\"}",
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "E",
+              "valueText": "1.5 IU",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"alpha tocopheryl acetate\",\"amount\":1.5,\"unit\":\"mg\"}",
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "D3",
+              "valueText": "400 IU",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"cholecalciferol\",\"amount\":10,\"unit\":\"mcg\"}",
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "B1",
+              "valueText": "0.8 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"thiamine hydrochloride\",\"amount\":1,\"unit\":\"mg\"}",
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "B2",
+              "valueText": "0.8 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"riboflavin sodium phosphate\",\"amount\":1,\"unit\":\"mg\"}",
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "niacin",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"nicotinamide\"}",
+              "componentFa": "نیاسین"
+            },
+            {
+              "component": "B5",
+              "valueText": "2 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"panthenol\"}",
+              "componentFa": "ویتامین B5"
+            },
+            {
+              "component": "B6",
+              "valueText": "0.4 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"pyridoxine hydrochloride\",\"amount\":0.5,\"unit\":\"mg\"}",
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "folic acid",
+              "valueText": "150 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "B12",
+              "valueText": "0.5 mcg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"cobalamin\"}",
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "zinc",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": "{\"name\":\"zinc gluconate\",\"amount\":35,\"unit\":\"mg\"}",
+              "componentFa": "روی"
+            }
+          ]
+        }
+      ],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "base:vivakids-multivitamin-liquid",
+      "name": "لیکوئید مولتی ویتامین ویواکیدز",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": {
+        "url": "https://salamdaro.ir/product/solution-multivitamin-liquid/",
+        "access": "retailer HTML lines 156–176",
+        "basis": "10 mL",
+        "entries": [
+          [
+            "vitamin_a",
+            "300 mcg; chemical form/basis unspecified"
+          ],
+          [
+            "vitamin_d",
+            "5 mcg D3"
+          ],
+          [
+            "zinc",
+            "3 mg; elemental basis unverified"
+          ]
+        ],
+        "note": "Chromium reported as 10 mg alongside 25% daily value; suspicious unit, exclude from executable calculations. Retail page lists expired stock date; current formula not confirmed."
+      },
+      "newSourceCandidateMarkers": [
+        "vitamin_a",
+        "vitamin_d",
+        "zinc"
+      ],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "name": "شربت کیندر مولتی ویتامین یوروویتال",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://www.eurho-vital.com/produkte/eurho-vital-kinder-multivitaminsaft/",
+          "scope": "foreign_market_not_local_label",
+          "entries": [
+            {
+              "component": "c",
+              "valueText": "40 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "niacin",
+              "valueText": "6 mg NE",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "نیاسین"
+            },
+            {
+              "component": "a",
+              "valueText": "450 mcg RE",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "b5",
+              "valueText": "2 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B5"
+            },
+            {
+              "component": "b2",
+              "valueText": "0.5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "b1",
+              "valueText": "0.5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b6",
+              "valueText": "0.5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "folicAcid",
+              "valueText": "200 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "b12",
+              "valueText": "1.2 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "biotin",
+              "valueText": "8 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "بیوتین"
+            },
+            {
+              "component": "d",
+              "valueText": "10 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین D"
+            },
+            {
+              "component": "zinc",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "e",
+              "valueText": "4.6 mg alpha-TE",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "k",
+              "valueText": "15 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین K"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://darunet.com/product/شربت-کیندر-مولتی-ویتامین-یوروویتال-۲۰/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "c",
+              "valueText": "40 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "niacin",
+              "valueText": "6 mg NE",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "نیاسین"
+            },
+            {
+              "component": "a",
+              "valueText": "450 mcg RE",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "b5",
+              "valueText": "2 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B5"
+            },
+            {
+              "component": "b2",
+              "valueText": "0.5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "b1",
+              "valueText": "0.5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b6",
+              "valueText": "0.5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "folicAcid",
+              "valueText": "200 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "b12",
+              "valueText": "1.2 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "biotin",
+              "valueText": "8 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "بیوتین"
+            },
+            {
+              "component": "d",
+              "valueText": "10 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین D"
+            },
+            {
+              "component": "zinc",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "e",
+              "valueText": "4.9 mg alpha-TE",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "k",
+              "valueText": "مقدار نامشخص",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین K"
+            }
+          ]
+        }
+      ],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "base:eurhovital-baby-juice",
+      "name": "قطره مولتی ویتامین بیبی جویس یوروویتال",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "base:alhavi-vitokid",
+      "name": "قطره مولتی ویتامین ویتوکید الحاوی",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://darunet.com/product/قطره-ویتوکید-الحاوی-15-میلی-لیتری/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "a",
+              "valueText": "1500 IU",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "d3",
+              "valueText": "400 IU",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "e",
+              "valueText": "5 IU",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "b1",
+              "valueText": "0.5 mg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b2",
+              "valueText": "0.6 mg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "b6",
+              "valueText": "0.4 mg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "b12",
+              "valueText": "1.5 mcg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "c",
+              "valueText": "35 mg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "nicotinamide",
+              "valueText": "8 mg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "نیکوتینامید"
+            },
+            {
+              "component": "folicAcid",
+              "valueText": "100 mcg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://sabads.com/product/alhavi-vitokid/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "a",
+              "valueText": "1500 IU",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "d3",
+              "valueText": "400 IU",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "e",
+              "valueText": "5 IU",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "b1",
+              "valueText": "0.5 mg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b2",
+              "valueText": "0.6 mg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "b6",
+              "valueText": "0.4 mg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "b12",
+              "valueText": "1.5 mcg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "c",
+              "valueText": "35 mg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "nicotinamide",
+              "valueText": "8 mg",
+              "basisText": "1 mL",
+              "detail": null,
+              "componentFa": "نیکوتینامید"
+            }
+          ]
+        }
+      ],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "name": "قطره میم مایر، مولتی‌ویتامین و مینرال حاوی آهن (۳۰ میلی‌لیتر)",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "base:meyer-mim-syrup",
+      "name": "شربت مولتی ویتامین میم اورنج میر",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://darunet.com/product/شربت-میم-اورنج-میر-ویتابیوتیکس-200-میلی-ل/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "b1",
+              "valueText": "4.5 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b2",
+              "valueText": "2.5 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "b6",
+              "valueText": "1.5 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "b12",
+              "valueText": "5 mcg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "iron",
+              "valueText": "18 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "آهن"
+            },
+            {
+              "component": "zinc",
+              "valueText": "7.5 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "iodine",
+              "valueText": "75 mcg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ید"
+            },
+            {
+              "component": "copper",
+              "valueText": "0.45 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "مس"
+            },
+            {
+              "component": "selenium",
+              "valueText": "40 mcg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "سلنیوم"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://digionlinepharmacy.com/product/mimorange-liquid/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "b1",
+              "valueText": "4.5 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b2",
+              "valueText": "2.5 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "b6",
+              "valueText": "1.5 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "b12",
+              "valueText": "5 mcg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "iron",
+              "valueText": "18 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "آهن"
+            },
+            {
+              "component": "zinc",
+              "valueText": "7.5 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "iodine",
+              "valueText": "75 mcg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ید"
+            },
+            {
+              "component": "copper",
+              "valueText": "0.45 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "مس"
+            },
+            {
+              "component": "selenium",
+              "valueText": "40 mcg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "سلنیوم"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://digitandorost.com/product/شربت-میم-اورنج-میر-ویتابیوتیکس/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "iron",
+              "valueText": "87.8 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "آهن"
+            },
+            {
+              "component": "zinc",
+              "valueText": "33 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "potassium",
+              "valueText": "98.12 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "پتاسیم"
+            },
+            {
+              "component": "copper",
+              "valueText": "1.77 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "مس"
+            },
+            {
+              "component": "sodiumSelenate",
+              "valueText": "40 mcg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "سدیم سلنات"
+            }
+          ]
+        }
+      ],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "base:sandrous-multivitamin-zinc",
+      "name": "شربت مولتی ویتامین پلاس زینک سندروس",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://mer30daru.com/product/10846/sandrous-multivitamin-zinc-syrup/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "a",
+              "valueText": "1000 IU",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "d3",
+              "valueText": "600 IU",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "e",
+              "valueText": "14 IU",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "b1",
+              "valueText": "1 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b6",
+              "valueText": "1 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "c",
+              "valueText": "40 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "b12",
+              "valueText": "1 mcg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "biotin",
+              "valueText": "12 mcg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "بیوتین"
+            },
+            {
+              "component": "folicAcid",
+              "valueText": "150 mcg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "calciumAsGluconate",
+              "valueText": "5 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "کلسیم به‌صورت گلوکونات (مطابق منبع)"
+            },
+            {
+              "component": "zincAsGluconate",
+              "valueText": "5 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "روی به‌صورت گلوکونات (مطابق منبع)"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://asamdaroo.com/product/sandrous-zinc-200-ml/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "a",
+              "valueText": "1000 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "d3",
+              "valueText": "100 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "e",
+              "valueText": "4 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "b1",
+              "valueText": "1 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b6",
+              "valueText": "1 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "c",
+              "valueText": "40 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "biotin",
+              "valueText": "200 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "بیوتین"
+            },
+            {
+              "component": "folicAcid",
+              "valueText": "150 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "calciumGluconate",
+              "valueText": "50 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "کلسیم گلوکونات"
+            },
+            {
+              "component": "zincGluconate",
+              "valueText": "35 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "زینک گلوکونات"
+            }
+          ]
+        }
+      ],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:pediabest-multivitamin",
+      "name": "شربت مولتی ویتامین پدیابست ۱۵۰ میلی‌لیتر",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": {
+        "url": "https://digionlinepharmacy.com/product/pedia-best-multivitamin/",
+        "access": "retailer HTML lines 77–89",
+        "basis": "5 mL",
+        "entries": [
+          [
+            "vitamin_a",
+            "1000 IU"
+          ],
+          [
+            "vitamin_d",
+            "600 IU D3"
+          ]
+        ],
+        "note": "Table does not list iron; marketing claims anemia prevention, which does not establish iron content or efficacy. Reported refrigeration after opening, 30 days."
+      },
+      "newSourceCandidateMarkers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:liposofer-multi",
+      "name": "قطره لیپوزوفر مولتی",
+      "existingPositiveMarkers": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [
+        {
+          "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
+          "section": "اجزا و مواد تشکیل دهنده؛ توصیه ها",
+          "access": "direct HTML",
+          "quantities": [
+            [
+              "آهن لیپوزومال",
+              "10 mg",
+              "1 mL"
+            ],
+            [
+              "ویتامین A",
+              "1500 IU",
+              "1 mL"
+            ],
+            [
+              "ویتامین D",
+              "400 IU",
+              "1 mL"
+            ],
+            [
+              "ویتامین E",
+              "3 IU",
+              "1 mL"
+            ],
+            [
+              "فولیک اسید",
+              "80 mcg",
+              "1 mL"
+            ],
+            [
+              "ویتامین B12",
+              "2 mcg",
+              "1 mL"
+            ],
+            [
+              "ویتامین B1",
+              "0.5 mg",
+              "1 mL"
+            ],
+            [
+              "ویتامین B2",
+              "0.5 mg",
+              "1 mL"
+            ],
+            [
+              "ویتامین B3",
+              "4 mg",
+              "1 mL"
+            ],
+            [
+              "ویتامین B6",
+              "0.4 mg",
+              "1 mL"
+            ]
+          ],
+          "storageReported": "less than 25 C; after opening 3 months, manufacturer-reported",
+          "pack": "30 mL"
+        }
+      ],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "zinc"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:shayegan-quatrekids-zinc-30",
+      "name": "قطره کواترکیدز زینک — 30 میلی‌لیتر",
+      "existingPositiveMarkers": [
+        "zinc"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:pediabest-multivitamin-drops-30",
+      "name": "قطره مولتی ویتامین پدیابست — 30 میلی‌لیتر",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": {
+        "url": "https://digionlinepharmacy.com/product/pedia-best-multi-vitamin/",
+        "access": "retailer HTML lines 74–86 and 94–99",
+        "basis": "1 mL",
+        "entries": [
+          [
+            "vitamin_a",
+            "1500 IU"
+          ],
+          [
+            "vitamin_d",
+            "400 IU D3"
+          ]
+        ],
+        "note": "Narrative incorrectly equates 400 IU with 2.5 mcg; standard conversion is 10 mcg. Keep source discrepancy and do not compute from retailer."
+      },
+      "newSourceCandidateMarkers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:bsk-adzofer-30",
+      "name": "قطره آدزوفر بنیان سلامت کسری — 30 میلی‌لیتر",
+      "existingPositiveMarkers": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d",
+        "zinc"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": {
+        "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D8%AF%D8%B2%D9%88%D9%81%D8%B1/",
+        "access": "manufacturer HTML lines 153–158",
+        "basis": "1 mL",
+        "entries": [
+          [
+            "vitamin_a",
+            "1500 IU"
+          ],
+          [
+            "vitamin_d",
+            "400 IU D3"
+          ],
+          [
+            "iron",
+            "15 mg liposomal iron"
+          ],
+          [
+            "zinc",
+            "5 mg zinc gluconate; elemental basis unverified"
+          ]
+        ],
+        "note": "Source reports salt name; do not treat as elemental zinc. Vitamin A chemical form not stated."
+      },
+      "newSourceCandidateMarkers": [
+        "vitamin_a",
+        "vitamin_d",
+        "iron",
+        "zinc"
+      ],
+      "unresolvedMarkers": [],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:apovital-multivitamin-tropfen-30",
+      "name": "قطره مولتی ویتامین تروفن آپوویتال — 30 میلی‌لیتر",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:vitane-kids-plus-drops-30",
+      "name": "قطره کیدز پلاس ویتان — 30 میلی‌لیتر",
+      "existingPositiveMarkers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:vitane-immusense-30",
+      "name": "قطره ایمیوسنس ویتان — ۳۰ میلی‌لیتر",
+      "existingPositiveMarkers": [
+        "vitamin_a",
+        "vitamin_d",
+        "zinc"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:alhavi-zitokid-15",
+      "name": "قطره زیتوکید الحاوی — ۱۵ میلی‌لیتر",
+      "existingPositiveMarkers": [
+        "zinc"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:pediabest-zinc-plus-multi-150",
+      "name": "شربت زینک پلاس مولتی پدیابست — ۱۵۰ میلی‌لیتر",
+      "existingPositiveMarkers": [
+        "zinc"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:vitane-multi-iron-zinc-30",
+      "name": "قطره مولتی‌ویتامین آهن و زینک ویتان — ۳۰ میلی‌لیتر",
+      "existingPositiveMarkers": [
+        "iron",
+        "zinc"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:magnum-immumax-200",
+      "name": "شربت ایمیومکس مگنوم ویتامینز ۲۰۰ میلی‌لیتر",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:vitalogic-immune-wellchild-200",
+      "name": "شربت ایمیون ول چایلد ویتالوجیک ۲۰۰ میلی‌لیتر",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:meyer-kidicare-200",
+      "name": "کیدی کر مایر — 200 میلی‌لیتر",
+      "existingPositiveMarkers": [
+        "iron",
+        "zinc"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:supplex-multivitamin-mineral-300",
+      "name": "مولتی ویتامین و مینرال ساپلکس — 300 میلی‌لیتر",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:bsk-dear-bear-multi-60",
+      "name": "پاستیل خرسی مولتی‌ویتامین دیر بیر — ۶۰ عدد",
+      "existingPositiveMarkers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "markerStatus": "existing_explicit_positive_markers_only",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": null,
+      "newSourceCandidateMarkers": [],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    },
+    {
+      "key": "family:vivakids-multivitamin-drops-30",
+      "name": "قطره مولتی‌ویتامین ویواکیدز — ۳۰ میلی‌لیتر",
+      "existingPositiveMarkers": [],
+      "markerStatus": "unknown_not_absent",
+      "existingQuantitativeObservations": [],
+      "priorBrandObservation": [],
+      "newSourceObservation": {
+        "url": "https://digionlinepharmacy.com/product/multivitamin-drops-for-babies/",
+        "access": "retailer HTML table lines 81–94",
+        "basis": "1 mL",
+        "entries": [
+          [
+            "vitamin_a",
+            "450 mcg RE (1500 IU)"
+          ],
+          [
+            "vitamin_d",
+            "10 mcg D3 (400 IU)"
+          ]
+        ],
+        "note": "Reported refrigeration after opening; manufacturer attribution inconsistent within retailer page."
+      },
+      "newSourceCandidateMarkers": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "unresolvedMarkers": [
+        "iron",
+        "zinc",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false,
+      "hold": "No total exposure calculation or inferred absence. Review exact Iranian package, elemental basis, vitamin A form, serving, and age-specific clinical context."
+    }
+  ],
+  "syntheticMarkerChecks": [
+    {
+      "keys": [
+        "base:multi-sanostol",
+        "base:sanostol-plus-iron"
+      ],
+      "expect": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "observed": [
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "pass": true
+    },
+    {
+      "keys": [
+        "family:liposofer-multi",
+        "family:bsk-adzofer-30"
+      ],
+      "expect": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "observed": [
+        "iron",
+        "vitamin_a",
+        "vitamin_d"
+      ],
+      "pass": true
+    },
+    {
+      "keys": [
+        "family:bsk-adzofer-30",
+        "family:vitane-multi-iron-zinc-30"
+      ],
+      "expect": [
+        "iron",
+        "zinc"
+      ],
+      "observed": [
+        "iron",
+        "zinc"
+      ],
+      "pass": true
+    },
+    {
+      "keys": [
+        "base:vivakids-multivitamin-liquid",
+        "family:pediabest-multivitamin"
+      ],
+      "expect": [],
+      "unknown": true,
+      "observed": [],
+      "pass": true
+    },
+    {
+      "keys": [
+        "base:multi-sanostol",
+        "base:multi-sanostol"
+      ],
+      "expect": [],
+      "duplicateSelection": true,
+      "observed": [],
+      "pass": true
+    }
+  ]
+}
