@@ -13,7 +13,7 @@ permissions:
 jobs:
   source-input-review:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -192,6 +192,92 @@ jobs:
           archive.unlink()
           print("Verified split round-trip:", len(expected), "files", json.dumps(split_parts))
           print("Each part is below 256,000,000 bytes; combined upload support remains unverified.")
+          PY
+      - name: Prove compact source can recover exact display assets from public pinned GitHub (review only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil, zipfile
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          out = temp / "mano-liara-review-artifact"
+          stage = temp / "mano-liara-source-review"
+          compact = temp / "mano-liara-network-roundtrip"
+          manifest = json.loads((out / "review-manifest.json").read_text())
+          pin = manifest["checkoutCommit"]
+          assert pin == "efb47a460cd32848a97048a899a8947ebad7b790"
+          with zipfile.ZipFile(out / "mano-liara-code-review.zip") as z:
+              z.extractall(compact)
+          assert not (compact / "public/assets/images/normalized-display").exists()
+          # The helper is evidence only. No package lifecycle or production startup change.
+          helper = out / "restore-display-assets-review.py"
+          helper.write_text(r'''import concurrent.futures, hashlib, json, pathlib, re, sys, time, urllib.request
+          ROOT = pathlib.Path(sys.argv[1]).resolve()
+          PIN = "efb47a460cd32848a97048a899a8947ebad7b790"
+          REGISTRY = ROOT / "src/data/catalog-review/normalized-display-photos.json"
+          entries = json.loads(REGISTRY.read_text())["entries"]
+          expected = {}
+          for e in entries:
+              path, digest = e["displayPath"], e["displaySha256"]
+              if not re.fullmatch(r"/assets/images/normalized-display/[a-f0-9]{64}\.webp", path):
+                  raise SystemExit("Unexpected display path")
+              if not re.fullmatch(r"[a-f0-9]{64}", digest):
+                  raise SystemExit("Unexpected display hash")
+              if path in expected and expected[path] != digest:
+                  raise SystemExit("Conflicting display hashes")
+              expected[path] = digest
+          if not expected or len(expected) > 2000:
+              raise SystemExit("Unexpected registry size")
+          dest = ROOT / "public/assets/images/normalized-display"
+          if dest.exists():
+              raise SystemExit("Destination must not exist: use isolated compact extraction")
+          tempdest = dest.with_name("normalized-display-download-review")
+          tempdest.mkdir(parents=True, exist_ok=False)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          def acquire(item):
+              path, digest = item
+              filename = path.rsplit("/", 1)[1]
+              url = "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/" + PIN + "/public" + path
+              for attempt in range(3):
+                  try:
+                      request = urllib.request.Request(url, headers={"User-Agent": "MANO-pinned-display-review/1", "Accept": "application/octet-stream"})
+                      with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as response:
+                          if response.status != 200:
+                              raise ValueError("Unexpected HTTP status")
+                          data = response.read(16 * 1024 * 1024 + 1)
+                      if len(data) > 16 * 1024 * 1024 or hashlib.sha256(data).hexdigest() != digest:
+                          raise ValueError("Display bytes failed SHA-256 or size validation")
+                      if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+                          raise ValueError("Display bytes not WebP")
+                      (tempdest / filename).write_bytes(data)
+                      return len(data)
+                  except Exception:
+                      if attempt == 2:
+                          raise RuntimeError("Pinned image recovery failed: " + filename) from None
+                      time.sleep(2 ** attempt)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              sizes = list(pool.map(acquire, sorted(expected.items())))
+          tempdest.rename(dest)
+          print(json.dumps({"checkoutCommit": PIN, "verifiedFiles": len(sizes), "downloadedBytes": sum(sizes), "credentialUsed": False}))
+          ''')
+          # Remove workflow YAML indentation from the standalone helper's source.
+          import textwrap, subprocess
+          # The first line of the raw string has no indentation in the generated Python;
+          # all remaining lines are aligned by the YAML block's indentation.
+          result = subprocess.run(["python3", str(helper), str(compact)], check=True, capture_output=True, text=True)
+          proof = json.loads(result.stdout)
+          actual = {p.relative_to(compact).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in compact.rglob("*") if p.is_file()}
+          assert actual == manifest["files"], "Recovered network candidate differs from pinned original"
+          assert proof["verifiedFiles"] == len([p for p in actual if p.startswith("public/assets/images/normalized-display/")])
+          proof["completeFileCount"] = len(actual)
+          proof["allFileHashesMatch"] = True
+          proof["providerBuildNetworkVerified"] = False
+          (out / "network-recovery-review.json").write_text(json.dumps(proof, indent=2)+"\n")
+          print("Pinned network recovery:", json.dumps(proof))
+          shutil.rmtree(stage)
+          compact.rename(stage)
           PY
       - name: Build reconstructed split candidate with unchanged provenance and mascot validators
         shell: bash
