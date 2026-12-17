@@ -299,7 +299,31 @@ export async function addFollowupRecord(client, actor, body) {
       AND symptom_trend=$5 AND adherence=$6 AND action_level=$7 AND note_text=$8`, values);
 }
 
-export async function workspace(client, actor) {
+export async function acknowledgeFollowupReview(client,actor,body){
+  requireValue(actor.role==='pharmacist'&&actor.pharmacy_id,403,'NOT_ALLOWED');
+  fields(body,['followupId','confirmed']);
+  requireValue(body.confirmed===true,400,'INVALID_INPUT');
+  const id=idField(body.followupId);
+  const {rows:[schema]}=await client.query("SELECT to_regclass('mano_care.followup_review_receipts') IS NOT NULL AS ready");
+  requireValue(schema.ready,503,'UNAVAILABLE');
+  const {rows:[linked]}=await client.query(`SELECT c.id FROM mano_care.followup_records f JOIN mano_care.cases c
+    ON c.id=f.case_id AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    WHERE f.id=$1 AND c.pharmacy_id=$2 AND c.withdrawn_at IS NULL`,[id,actor.pharmacy_id]);
+  requireValue(linked,409,'NOT_ALLOWED');
+  // Same lock used by withdrawal and case writes; recheck after acquiring it.
+  await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,1))',[linked.id]);
+  const {rowCount}=await client.query(`INSERT INTO mano_care.followup_review_receipts(followup_id,reviewer_id)
+    SELECT f.id,$3 FROM mano_care.followup_records f JOIN mano_care.cases c
+    ON c.id=f.case_id AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    WHERE f.id=$1 AND c.pharmacy_id=$2 AND c.withdrawn_at IS NULL
+    ON CONFLICT(followup_id) DO NOTHING`,[id,actor.pharmacy_id,actor.id]);
+  if(!rowCount){
+    const existing=await client.query('SELECT 1 FROM mano_care.followup_review_receipts WHERE followup_id=$1',[id]);
+    requireValue(existing.rowCount===1,409,'NOT_ALLOWED');
+  }
+}
+
+export async function workspace(client, actor, followupReceiptsEnabled=false) {
   // Explicit application-level tenant scope in addition to PostgreSQL RLS.
   requireValue(actor?.role === 'family' || (actor?.role === 'pharmacist' && actor.pharmacy_id),403,'NOT_ALLOWED');
   const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths",created_at AS "ageRecordedAt"
@@ -383,6 +407,13 @@ export async function workspace(client, actor) {
     WHERE ($1::text='family' AND r.family_id=$2::uuid)
        OR ($1::text='pharmacist' AND linked.pharmacy_id=$3::uuid AND linked.withdrawn_at IS NULL)
     ORDER BY r.created_at DESC,r.id DESC LIMIT 40`, [actor.role,actor.id,actor.pharmacy_id??null])).rows;
+  const {rows:[receiptSchema]}=await client.query("SELECT to_regclass('mano_care.followup_review_receipts') IS NOT NULL AS ready");
+  const followupReceiptsAvailable=followupReceiptsEnabled===true&&receiptSchema.ready;
+  if(followupReceiptsAvailable&&followups.length){
+    const {rows:receipts}=await client.query('SELECT followup_id AS id,created_at AS "acknowledgedAt" FROM mano_care.followup_review_receipts WHERE followup_id=ANY($1::uuid[])',[followups.map(r=>r.id)]);
+    const byId=new Map(receipts.map(r=>[r.id,r.acknowledgedAt]));
+    for(const report of followups)if(byId.has(report.id))report.acknowledgedAt=byId.get(report.id);
+  }
   const profileRevisions = actor.role === 'family' ? (await client.query(`SELECT id,"childId","profileAlias","birthDate","exactAgeMonths","weightGrams","weightDate","allergyStatus",allergen,reaction,allergies,"legacyAllergySnapshot","pastHistoryStatus","pastMedicalHistory","createdAt"
     FROM (SELECT id,child_id AS "childId",profile_alias AS "profileAlias",birth_date::text AS "birthDate",
       exact_age_months AS "exactAgeMonths",
@@ -405,5 +436,5 @@ export async function workspace(client, actor) {
       row_number() OVER(PARTITION BY case_id ORDER BY created_at DESC,id DESC) AS rank
       FROM mano_care.handover_consent_events WHERE case_id=ANY($1::uuid[])) events
     WHERE rank<=20 ORDER BY "createdAt" DESC,rank ASC`,[cases.map(c=>c.id)])).rows:[];
-  return { children, pharmacies, cases, labs, followups, profileRevisions, trackingRecords, handoverAuditAvailable:audit.ready, handoverConsentEvents:consentEvents };
+  return { children, pharmacies, cases, labs, followups, followupReceiptsAvailable, profileRevisions, trackingRecords, handoverAuditAvailable:audit.ready, handoverConsentEvents:consentEvents };
 }
