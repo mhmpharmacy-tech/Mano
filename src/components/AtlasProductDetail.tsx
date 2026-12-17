@@ -1,3 +1,4 @@
+import { AtlasNutritionCounseling } from './AtlasNutritionCounseling.tsx';
 import { MedicationUseEducation } from './MedicationUseEducation.tsx';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { useState } from 'react';
@@ -39,7 +40,8 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
       </section>
       </div>
-      <MedicationUseEducation />
+      <AtlasNutritionCounseling productKey={product.key} />
+      <details className="rounded-xl border border-[var(--mano-border)]"><summary className="min-h-[44px] cursor-pointer p-3 text-sm font-bold">آموزش عمومی مصرف دارو</summary><MedicationUseEducation /></details>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="mano-btn-primary min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'ask-pharmacist',initialTopic:'atlas:'+product.key})}>پرسش از داروساز درباره این محصول</button>
         <button type="button" className="mano-btn-outline min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'care-cards'})}>کارت مراقبت و بررسی بسته</button>
