@@ -3,6 +3,66 @@ import { publishedPackageVisualCaption, type PublishedPackageVisual } from './pu
 
 // Explicit visual-only associations. Never infer product identity from names or photo paths.
 const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
+  "var_form_aptamil_1": {
+    "productKey": "base:aptamil-1",
+    "path": "/assets/images/published-products/1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e.png",
+    "sha256": "1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e"
+  },
+  "var_form_nan_optipro_1": {
+    "productKey": "base:nan-optipro-1",
+    "path": "/assets/images/published-products/fe6a70390bbc2f962d509cc81a947bd2e39e1eb2d9b3c0973b59a5ae69fdbdf8.webp",
+    "sha256": "fe6a70390bbc2f962d509cc81a947bd2e39e1eb2d9b3c0973b59a5ae69fdbdf8"
+  },
+  "var_form_biomil_plus_1": {
+    "productKey": "base:biomil-plus-1",
+    "path": "/assets/images/published-products/36e2a880ff0a9c34983e9597d7cdae8224ffdcc22bf0b4a2b8ebda5910ca84f2.webp",
+    "sha256": "36e2a880ff0a9c34983e9597d7cdae8224ffdcc22bf0b4a2b8ebda5910ca84f2"
+  },
+  "var_form_aptamil_2": {
+    "productKey": "base:aptamil-2",
+    "path": "/assets/images/published-products/462bbea113d89044d06488bcc90f7ad63ef4f3805141b2d41625738f4266cf7a.webp",
+    "sha256": "462bbea113d89044d06488bcc90f7ad63ef4f3805141b2d41625738f4266cf7a"
+  },
+  "var_form_supramil_2": {
+    "productKey": "base:supramil-2",
+    "path": "/assets/images/published-products/006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7.jpg",
+    "sha256": "006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7"
+  },
+  "var_form_bebelac_ar": {
+    "productKey": "base:bebelac-ar",
+    "path": "/assets/images/published-products/a98642bbf82fb582aedc2761b3238cbfd44e0a5b094f4006ac906d9fc3563407.webp",
+    "sha256": "a98642bbf82fb582aedc2761b3238cbfd44e0a5b094f4006ac906d9fc3563407"
+  },
+  "var_form_nan_ha_1": {
+    "productKey": "base:nan-ha-1",
+    "path": "/assets/images/published-products/84a5a489225bfa4dcf478b948e0036acdb370e4c75142dcace02d329e204bc4e.png",
+    "sha256": "84a5a489225bfa4dcf478b948e0036acdb370e4c75142dcace02d329e204bc4e"
+  },
+  "var_food_cerelac_rice": {
+    "productKey": "family:cerelac-rice-milk",
+    "path": "/assets/images/published-products/2c254544b8a513ef3b4fbc37defa63f24bd0e92266e1fb6ed3ac3d486bd76eac.webp",
+    "sha256": "2c254544b8a513ef3b4fbc37defa63f24bd0e92266e1fb6ed3ac3d486bd76eac"
+  },
+  "var_food_cerelac_wheat_honey": {
+    "productKey": "family:cerelac-wheat-honey-milk",
+    "path": "/assets/images/published-products/48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a.webp",
+    "sha256": "48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a"
+  },
+  "var_food_truevital_rice_milk": {
+    "productKey": "family:tru-vital-rice-milk",
+    "path": "/assets/images/published-products/34f7918902b4214c95cffc7af24f274a98374eb394f7a92b01f79b8fc6b4a7b8.jpg",
+    "sha256": "34f7918902b4214c95cffc7af24f274a98374eb394f7a92b01f79b8fc6b4a7b8"
+  },
+  "hyg_firooz_face_body_cream_75": {
+    "productKey": "base:firooz-baby-moisturizing-cream",
+    "path": "/assets/images/published-products/a034c2d28e65df95174da7f0736eaa204807dc3a3edc71c1cf98789f5346947b.webp",
+    "sha256": "a034c2d28e65df95174da7f0736eaa204807dc3a3edc71c1cf98789f5346947b"
+  },
+  "hyg_irox_sweet_sleep": {
+    "productKey": "base:irox-sweet-sleep-hair-body",
+    "path": "/assets/images/published-products/54e6d53069d87ec218ae187cc94c94450fd3c74c64534f4496e0d1e7d2f67a0e.webp",
+    "sha256": "54e6d53069d87ec218ae187cc94c94450fd3c74c64534f4496e0d1e7d2f67a0e"
+  },
   "var_iron_ferrofort": {"productKey":"base:abidi-ferro-fort-children","path":"/assets/images/published-products/090bcf63bc51f5e4b0240d12aba53038c8e8dd5622ef2f336fa7e28c56a76cd4.jpg","sha256":"090bcf63bc51f5e4b0240d12aba53038c8e8dd5622ef2f336fa7e28c56a76cd4"},
   "var_vit_ad_adokid": {
     "productKey": "base:alhavi-adokid",
