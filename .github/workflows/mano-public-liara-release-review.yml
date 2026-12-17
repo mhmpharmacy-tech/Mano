@@ -104,6 +104,8 @@ jobs:
                      "package-lock.json":"{}",
                      "liara.json":json.dumps({"port":3000,"node":{"version":"24"},"build":{"location":"iran"},"disks":[]}),
                      "server.ts":"// synthetic server",
+                     "src/synthetic-app.ts":"// required app module",
+                     "public/assets/images/normalized-display/synthetic.webp":"synthetic recoverable image",
                      "scripts/validate-published-product-photos.mjs":"// synthetic validator",
                      "scripts/write-web-release.mjs":"// synthetic release marker",
                      "app/src/main/res/drawable/img_mano_orbit_hero.png":"synthetic mascot",
@@ -113,6 +115,7 @@ jobs:
                   p=reference/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(value)
               subprocess.run(["git","-C",str(reference),"add","."],check=True)
               candidate=dict(files)
+              candidate.pop("public/assets/images/normalized-display/synthetic.webp")
               candidate["package.json"]=json.dumps({"scripts":{"prebuild":"node scripts/restore-pinned-display-assets.mjs && node scripts/validate-published-product-photos.mjs","postbuild":"node scripts/prepare-care-build.mjs finish && MANO_BUILD_SOURCE_SHA="+pin+" node scripts/write-web-release.mjs"}})
               candidate[".liaraignore"]=".git/\n\n# Staged review inputs only; retain mascot and provenance files\n*.pem\n*.cms\n*.zip\n*.tar\n*.gz\n*.base64\n".replace(".git/\n\n",".git/\n")
               candidate["scripts/restore-pinned-display-assets.mjs"]="const pin='"+pin+"';"
@@ -137,6 +140,8 @@ jobs:
               (dest/"untracked.js").write_text("unexpected")
               run(compare,env,root,False,"unexpected added source")
               (dest/"untracked.js").unlink()
+              missing=dest/"src/synthetic-app.ts";original=missing.read_text();missing.unlink()
+              run(compare,env,root,False,"missing tracked application module");missing.write_text(original)
               (dest/"package-lock.json").unlink()
               run(compare,env,root,False,"missing required lockfile")
               archive_case("wrong approved archive hash",candidate,False,wrong_hash=True)
