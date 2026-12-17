@@ -1270,8 +1270,11 @@ try {
   await weight.fill("11");
   await checkbox.waitFor({ state: "visible" });
   assert.equal(await result.count(), 0, "Valid measurements still require bottle confirmation");
+  assert.equal(await page.getByTestId("educational-syringe-scale").count(), 0, "Unconfirmed volume must not reveal a syringe marker");
   await checkbox.check();
   await result.waitFor({ state: "visible" });
+  assert.ok(await page.getByTestId("educational-syringe-scale").isVisible(), "Confirmed in-range educational volume can show a schematic");
+  assert.ok(await page.getByTestId("oral-volume-units-guide").isVisible(), "Existing safe unit guide is reachable from calculator");
   assert.ok(await save.isVisible());
   assert.ok(await save.isDisabled(), "A calculated dose is not an administered dose until explicitly confirmed");
   const actualVolume = page.getByTestId("dose-actual-volume");

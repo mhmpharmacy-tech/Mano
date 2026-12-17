@@ -1,5 +1,6 @@
 import React from 'react';
-import { Eye, AlertCircle, Droplets } from 'lucide-react';
+import { Eye, Droplets } from 'lucide-react';
+import { OralVolumeUnitsGuide } from './OralSyringeGuide.tsx';
 import type { LiquidDoseVisualizationResult, LiquidFormulation } from '../domain/liquidDoseVisualizerEngine.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 
@@ -22,13 +23,11 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   const displayMl = showExactValues
     ? confirmedDoseMl ?? (result && !result.isBlocked ? result.recommendedMl : 0)
     : 0;
-  const clampedMl = Math.min(maxScale, Math.max(0, displayMl));
-  const fillRatio = maxScale > 0 ? clampedMl / maxScale : 0;
-
-  const isDrops = formulation.key === 'ACETAMINOPHEN_DROPS_100';
+  const canShowScale = showExactValues && Number.isFinite(displayMl) && Number.isFinite(maxScale) && maxScale > 0 && displayMl > 0 && displayMl <= maxScale;
+  const fillRatio = canShowScale ? displayMl / maxScale : 0;
   const majorTickStep = maxScale <= 3 ? 0.5 : maxScale <= 10 ? 2 : 5;
   const majorTicks: number[] = [];
-  for (let v = 0; v <= maxScale + 0.001; v += majorTickStep) {
+  for (let v = 0; canShowScale && v <= maxScale + 0.001; v += majorTickStep) {
     majorTicks.push(Math.round(v * 10) / 10);
   }
 
@@ -36,7 +35,8 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
   const barrelW = 290;
   const barrelY = 26;
   const barrelH = 56;
-  const fillWidth = Math.max(0, Math.min(barrelW, barrelW * fillRatio));
+  const targetX = barrelX + barrelW * fillRatio;
+  if (canShowScale && majorTicks[majorTicks.length - 1] !== maxScale) majorTicks.push(maxScale);
 
   return (
     <div
@@ -46,19 +46,20 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs font-bold text-[var(--mano-primary)]">
           <Droplets className="h-4 w-4" />
-          <span>شبیه‌ساز سرنگ خوراکی مدرج ({formulation.shortLabelFa})</span>
+          <span>نمای شماتیک حجم دارو ({formulation.shortLabelFa})</span>
         </div>
         <span className="tabular-nums text-xs font-semibold text-[var(--mano-muted)]">
           مقیاس سرنگ: ۰ تا {toPersianDigits(maxScale)} mL
         </span>
       </div>
 
-      <div className="w-full overflow-x-auto">
+      {canShowScale ? <div className="w-full min-w-0 overflow-x-auto" data-testid="educational-syringe-scale">
         <svg
           viewBox="0 0 420 124"
-          className="h-28 w-full min-w-[300px]"
+          className="h-auto w-full max-w-[540px] mx-auto"
           role="img"
-          aria-label={`سرنگ مدرج با حجم ${displayMl.toFixed(1)} میلی‌لیتر`}
+          direction="ltr"
+          aria-label={`خط شماتیک حجم آموزشی ${displayMl.toFixed(1)} میلی‌لیتر؛ صفر در سمت خروج مایع`}
         >
           {/* Tip / Nozzle on the left */}
           <rect
@@ -90,49 +91,10 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
             strokeWidth="2"
           />
 
-          {/* Liquid Fill inside barrel */}
-          {fillWidth > 0 ? (
-            <rect
-              x={barrelX + 2}
-              y={barrelY + 4}
-              width={Math.max(4, fillWidth - 2)}
-              height={barrelH - 8}
-              rx="6"
-              className={
-                result?.isBlocked
-                  ? 'fill-[var(--mano-danger)]/65'
-                  : isDrops
-                    ? 'fill-[var(--mano-gold)]/75'
-                    : 'fill-[var(--mano-primary)]/75'
-              }
-            />
-          ) : null}
-
-          {/* Plunger Stopper + Rod */}
-          <rect
-            x={barrelX + fillWidth}
-            y={barrelY + 3}
-            width="10"
-            height={barrelH - 6}
-            rx="2"
-            className="fill-[var(--mano-ink)]"
-          />
-          <rect
-            x={barrelX + fillWidth + 10}
-            y={barrelY + 22}
-            width={Math.max(18, 396 - (barrelX + fillWidth + 10))}
-            height="12"
-            rx="3"
-            className="fill-[var(--mano-primary-border)]"
-          />
-          <rect
-            x="396"
-            y={barrelY + 8}
-            width="10"
-            height={barrelH - 16}
-            rx="3"
-            className="fill-[var(--mano-primary)]"
-          />
+          {/* Fixed outline and target marker; not a physical plunger instruction. */}
+          <path d={`M${barrelX + barrelW} 20V88M${barrelX + barrelW} 54H396M396 39V69`} fill="none" strokeWidth="2" className="stroke-[var(--mano-muted)]" />
+          <line x1={targetX} x2={targetX} y1="14" y2={barrelY + barrelH - 2} strokeWidth="3" className="stroke-[var(--mano-primary)]" />
+          <path d={`M${targetX-5} 18L${targetX} 25L${targetX+5} 18`} fill="none" strokeWidth="2" className="stroke-[var(--mano-primary)]" />
 
           {/* Tick Marks & Numbers */}
           {majorTicks.map((tick) => {
@@ -159,11 +121,11 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
             );
           })}
         </svg>
-      </div>
+      </div> : <p role="status" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">{showExactValues ? 'این حجم روی مقیاس شماتیک موجود قابل نمایش نیست؛ وسیله مناسب را با داروساز تطبیق دهید.' : 'نمایش حجم و تصویر پس از تأیید سن، وزن و برچسب امکان‌پذیر است.'}</p>}
 
       <div className="mt-2 grid grid-cols-1 divide-y divide-[var(--mano-hairline)] border-t border-[var(--mano-hairline)] pt-2 text-xs sm:grid-cols-3 sm:divide-y-0 sm:divide-x sm:divide-x-reverse">
         <div className="py-2 sm:pl-3">
-          <div className="text-[var(--mano-muted)]">حجم نمایش‌داده‌شده روی سرنگ</div>
+          <div className="text-[var(--mano-muted)]">حجم محاسبه‌شده آموزشی</div>
           <div className="mt-0.5 tabular-nums text-base font-extrabold text-[var(--mano-primary)]">
             {showExactValues ? `${toPersianDigits(displayMl.toFixed(1))} سی‌سی (mL)` : 'منتظر تأیید برچسب'}
           </div>
@@ -179,17 +141,12 @@ export const VisualSyringeCanvas: React.FC<VisualSyringeCanvasProps> = ({
         <div className="flex items-center gap-2 py-2 sm:pr-3">
           <Eye className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
           <span className="leading-5 text-[var(--mano-muted)]">
-            سرنگ را در سطح چشم بگیرید و خط زیرین منیسک مایع را بخوانید.
+            این تصویر فقط خط شماتیک حجم را نشان می‌دهد، نه اندازه واقعی یا موقعیت پیستون. روش خواندن درجات وسیله واقعی را از داروساز بپرسید.
           </span>
         </div>
       </div>
 
-      {isDrops ? (
-        <div className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-[var(--mano-gold-ink)]">
-          <AlertCircle className="h-4 w-4 shrink-0" />
-          <span>قطره غلیظ ۱۰۰mg/mL فقط با قطره‌چکان اختصاصی یا سرنگ کوچک ۱ تا ۳ سی‌سی کشیده شود.</span>
-        </div>
-      ) : null}
+      <OralVolumeUnitsGuide />
     </div>
   );
 };

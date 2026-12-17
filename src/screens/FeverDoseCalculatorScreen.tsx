@@ -157,21 +157,23 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
                 key={item.id}
                 type="button"
                 data-testid={`formulation-btn-${item.id}`}
+                aria-pressed={active}
                 onClick={() => {
                   setFormulation(item);
                   setConfirmedInputKey(null);
                   clearAdministration();
                 }}
-                className={`min-h-[56px] rounded-[16px] p-3.5 text-right transition-colors ${
+                className={`min-h-[56px] min-w-0 rounded-[16px] p-3.5 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                   active
                     ? 'bg-[var(--mano-primary-soft)] ring-1 ring-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]'
                     : 'bg-[var(--mano-surface-soft)]/55 hover:bg-[var(--mano-primary-soft)]/45'
                 }`}
               >
                 <div className="text-sm font-bold text-[var(--mano-ink)]">{item.shortLabelFa}</div>
-                <div className="mt-1 text-xs font-semibold text-[var(--mano-primary)]">
+                <div className="mt-1 break-words text-sm font-bold tabular-nums text-[var(--mano-primary)]" dir="auto">
                   {item.concentrationLabelFa}
                 </div>
+                {active && <span aria-hidden="true" className="mt-1 block text-xs font-bold text-[var(--mano-primary)]">انتخاب‌شده</span>}
               </button>
             );
           })}
@@ -303,7 +305,7 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
         </div>
       ) : (
         <section className="mano-sheet-section bg-[var(--mano-gold-soft)]">
-          <label className="flex cursor-pointer items-start gap-3 text-sm font-bold text-[var(--mano-gold-ink)]">
+          <label className="flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border border-[var(--mano-gold-border)] p-3 text-sm font-bold leading-7 text-[var(--mano-gold-ink)]">
             <input
               type="checkbox"
               data-testid="dose-label-confirm-checkbox"
@@ -340,8 +342,8 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
                 <ShieldCheck className="h-4 w-4 shrink-0" />
                 <span>{result.alertTitleFa}</span>
               </div>
-              <div className="font-display-fa mt-1 tabular-nums text-2xl font-extrabold text-[var(--mano-ink)]">
-                {toPersianDigits(result.recommendedMl.toFixed(1))} mL{' '}
+              <div className="font-display-fa mt-1 flex flex-wrap items-baseline gap-2 tabular-nums text-3xl font-extrabold text-[var(--mano-ink)]">
+                <bdi>{toPersianDigits(result.recommendedMl.toFixed(1))} mL</bdi>{' '}
                 <span className="text-sm font-semibold text-[var(--mano-muted)]">
                   (معادل {toPersianDigits(result.recommendedMg)} میلی‌گرم)
                 </span>
