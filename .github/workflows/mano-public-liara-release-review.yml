@@ -1,0 +1,60 @@
+name: MANO isolated public release synthetic gate review
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/mano-public-liara-release.yml'
+      - '.github/workflows/mano-public-liara-release-review.yml'
+  push:
+    branches: [review/manual-public-liara-release-gate]
+    paths:
+      - '.github/workflows/mano-public-liara-release.yml'
+      - '.github/workflows/mano-public-liara-release-review.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exercise exact target guard with synthetic provider responses only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,re,subprocess,os,json,copy
+          path=pathlib.Path(".github/workflows/mano-public-liara-release.yml")
+          source=path.read_text()
+          assert "on:\n  workflow_dispatch:" in source
+          assert "environment: mano-public-release" in source
+          assert "if: github.ref == 'refs/heads/main'" in source
+          assert '==report["archiveSha256"]==os.environ["ARCHIVE_SHA"]' in source
+          assert 'run["head_sha"]==os.environ["REVIEW_SHA"]' in source
+          assert "MANO_DEVOPS_LIARA_TOKEN" not in source
+          block=source.split("      - name: Verify isolated target and disabled patient functions\n")[1].split("      - name: Deploy only existing isolated public app\n")[0]
+          js=block.split("          node --input-type=module <<'JS'\n")[1].split("\n          JS")[0]
+          js="\n".join(line.removeprefix("          ") for line in js.splitlines())
+          flags=["MANO_CARE_LIARA_REVIEW","MANO_CARE_ENABLED","VITE_MANO_PRIVATE_CARE","VITE_MANO_ONLINE_ENABLED","MANO_CLINICAL_SERVICE_ENABLED","VITE_MANO_CATALOG_REVIEW"]
+          good={"project_id":"manokid-public","type":"node","network":{"name":"mano-public-network"},"scale":1,"envs":[{"key":k,"value":"false"} for k in flags]+[{"key":"PORT","value":"3000"},{"key":"NODE_ENV","value":"production"}]}
+          cases=[("valid isolated app",good,True,True)]
+          for key,value in [("project_id","manokid"),("type","docker"),("network",{"name":"my-network"}),("scale",0),("envs",None)]:
+              p=copy.deepcopy(good);p[key]=value;cases.append(("wrong "+key,p,False,True))
+          for i,k in enumerate(flags):
+              p=copy.deepcopy(good);p["envs"][i]["value"]="true";cases.append(("enabled "+k,p,False,True))
+          p=copy.deepcopy(good);p["envs"].pop(0);cases.append(("missing flag",p,False,True))
+          for key in ["DATABASE_URL","OTHER_UNKNOWN_FLAG","PORT"]:
+              p=copy.deepcopy(good);p["envs"].append({"key":key,"value":"SYNTHETIC"});cases.append(("unexpected "+key,p,False,True))
+          cases.extend([("unauthorized response",good,False,False),("missing token",good,False,True)])
+          for name,project,expected,ok in cases:
+              prelude="globalThis.fetch=async (url,options)=>{if(String(url)!=='https://api.liara.ir/v1/projects/manokid-public?teamID=')throw Error('unexpected endpoint');if(options.headers.Authorization!=='Bearer synthetic-token')throw Error('unexpected authorization');return {ok:"+json.dumps(ok)+",json:async()=>({project:"+json.dumps(project)+"})}};\n"
+              env=dict(os.environ,LIARA_TOKEN="" if name=="missing token" else "synthetic-token",LIARA_TEAM="")
+              result=subprocess.run(["node","--input-type=module"],input=prelude+js,text=True,capture_output=True,env=env)
+              assert (result.returncode==0)==expected,name
+              print("PASS",name)
+          print("All",len(cases),"synthetic target guard cases passed; no live calls or credentials.")
+          PY
