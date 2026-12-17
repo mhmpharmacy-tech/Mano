@@ -855,6 +855,24 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(new URL(page.url()).hash, "#/pharmacist-portal");
   await openRoute(page, "home", "home-screen");
   assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
+  const homeOrder = await page.getByTestId("home-screen").evaluate(root => {
+    const role = root.querySelector('[data-testid="home-role-entry"]');
+    const hero = root.querySelector('[data-testid="home-hero-banner"]');
+    const atlas = root.querySelector('[data-testid="home-product-atlas"]');
+    const toolbox = root.querySelector('[data-testid="home-apothecary-toolbox"]');
+    return Boolean(role && hero && atlas && toolbox &&
+      (role.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      (hero.compareDocumentPosition(atlas) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
+  });
+  assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
+  const connectionStatus = page.getByTestId("hero-emergency-status");
+  assert.match(await connectionStatus.textContent(), /دسترسی به خدمات آنلاین تأیید نشده است/);
+  assert.doesNotMatch(await connectionStatus.textContent(), /۱۱۵/, "Network status must not imply emergency service readiness");
+  assert.equal(await page.getByTestId("hero-quick-call-115-btn").getAttribute("href"), "tel:115");
+  assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
+  assert.doesNotMatch(await page.getByTestId("orbit-hero-trust-strip").textContent(), /پاسخ سریع/);
+  assert.match(await page.getByTestId("home-pharmacist-spotlight").textContent(), /برای علائم خطر منتظر پاسخ نمانید/);
   const coreToggle = page.getByTestId("home-drawer-core-toggle");
   assert.equal(await coreToggle.getAttribute("aria-expanded"), "false");
   await coreToggle.click();

@@ -107,7 +107,10 @@ test('editorial finish preserves original brand assets and clinical actions', ()
   const minimumHeight = toolButton[1].match(/min-h-\[(\d+)px\]/);
   assert.ok(minimumHeight && Number(minimumHeight[1]) >= 62, 'Preserve at least the previous 62px touch target');
   assert.match(home, /home-cta-symptoms/);
-  assert.match(home, /اتصال اینترنت دستگاه برقرار است/);
+  assert.match(home, /دستگاه به شبکه متصل است؛ دسترسی به خدمات آنلاین تأیید نشده است/);
+  assert.match(home, /دستگاه آفلاین است؛ راهنمای اورژانس همچنان در دسترس است/);
+  const networkStatus = home.slice(home.indexOf('data-testid="hero-emergency-status"'), home.indexOf('data-testid="hero-quick-emergency-btn"'));
+  assert.doesNotMatch(networkStatus, /۱۱۵|آماده‌باش/, 'Connectivity cannot establish emergency readiness');
   assert.doesNotMatch(home, /آماده‌باش اورژانس ۲۴ ساعته|پاسخگویی سریع ۱۱۵/);
   assert.match(home, /data-testid="hero-quick-emergency-btn"/);
   assert.match(home, /href="tel:115"/);
