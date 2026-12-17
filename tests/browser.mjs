@@ -806,6 +806,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   const pharmacistRole = await page.getByTestId('home-pharmacist-entry').boundingBox();
   assert.ok(familyRole && pharmacistRole && pharmacistRole.y >= familyRole.y + familyRole.height - 1,
     'Role entry cards must stack rather than split Persian words into narrow columns at 200% text size');
+  const atlasCopy = await page.getByTestId('home-atlas-copy').boundingBox();
+  assert.ok(atlasCopy && atlasCopy.width >= 160,
+    'Atlas text must retain at least 160px at 360px viewport with 200% text size');
   for (const control of await page.locator('header button').all()) {
     const rect = await control.boundingBox();
     if (rect) assert.ok(rect.x >= 0 && rect.x + rect.width <= 361, "Header controls must not clip at 200% text size");
