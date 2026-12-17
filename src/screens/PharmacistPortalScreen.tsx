@@ -72,12 +72,12 @@ export const PharmacistPortalScreen: React.FC = () => {
         </div>
 
         {/* 3 Core Pharmacist Desk Tools */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
           <button
             type="button"
             onClick={() => navigate({ name: 'care-cards' })}
             data-testid="pharmacist-quick-care-cards"
-            className="group flex min-h-[84px] items-start gap-3 rounded-[18px] border border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/90 p-3.5 text-right shadow-[var(--mano-shadow-card)] transition-all hover:-translate-y-0.5 hover:border-[var(--mano-plum)]"
+            className="group flex min-h-[84px] min-w-0 items-start gap-3 rounded-[18px] border border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/90 p-3.5 text-right shadow-[var(--mano-shadow-card)] transition-all hover:-translate-y-0.5 hover:border-[var(--mano-plum)]"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-plum-soft)] text-[var(--mano-plum)]">
               <ManoFeatureGlyph iconKey="FileText" className="h-5 w-5 shrink-0" />
@@ -86,7 +86,7 @@ export const PharmacistPortalScreen: React.FC = () => {
               <div className="font-display-fa text-xs font-extrabold text-[var(--mano-ink)] group-hover:text-[var(--mano-plum)]">
                 کارت‌های مراقبت داروخانه
               </div>
-              <p className="mt-1 text-[11px] leading-5 text-[var(--mano-muted)]">
+              <p className="mt-1 break-words text-xs leading-6 text-[var(--mano-muted)]">
                 ساخت و مرور کارت تحویل دارو و نکات مصرف ایمن برای والدین
               </p>
             </div>
@@ -97,7 +97,7 @@ export const PharmacistPortalScreen: React.FC = () => {
             type="button"
             onClick={() => navigate({ name: 'medicines' })}
             data-testid="pharmacist-quick-medicines"
-            className="group flex min-h-[84px] items-start gap-3 rounded-[18px] border border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/90 p-3.5 text-right shadow-[var(--mano-shadow-card)] transition-all hover:-translate-y-0.5 hover:border-[var(--mano-plum)]"
+            className="group flex min-h-[84px] min-w-0 items-start gap-3 rounded-[18px] border border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/90 p-3.5 text-right shadow-[var(--mano-shadow-card)] transition-all hover:-translate-y-0.5 hover:border-[var(--mano-plum)]"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
               <ManoFeatureGlyph iconKey="Pill" className="h-5 w-5 shrink-0" />
@@ -106,7 +106,7 @@ export const PharmacistPortalScreen: React.FC = () => {
               <div className="font-display-fa text-xs font-extrabold text-[var(--mano-ink)] group-hover:text-[var(--mano-plum)]">
                 مرجع دارویی و تداخلات
               </div>
-              <p className="mt-1 text-[11px] leading-5 text-[var(--mano-muted)]">
+              <p className="mt-1 break-words text-xs leading-6 text-[var(--mano-muted)]">
                 بررسی غلظت‌های رایج ایران، هشدار فاویسم و تداخل‌های مهم کودکان
               </p>
             </div>
@@ -117,7 +117,7 @@ export const PharmacistPortalScreen: React.FC = () => {
             type="button"
             onClick={() => navigate({ name: 'syrup-scanner' })}
             data-testid="pharmacist-quick-scanner"
-            className="group flex min-h-[84px] items-start gap-3 rounded-[18px] border border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/90 p-3.5 text-right shadow-[var(--mano-shadow-card)] transition-all hover:-translate-y-0.5 hover:border-[var(--mano-plum)]"
+            className="group flex min-h-[84px] min-w-0 items-start gap-3 rounded-[18px] border border-[var(--mano-plum-border)]/75 bg-[var(--mano-surface)]/90 p-3.5 text-right shadow-[var(--mano-shadow-card)] transition-all hover:-translate-y-0.5 hover:border-[var(--mano-plum)]"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)]">
               <ManoFeatureGlyph iconKey="ScanLine" className="h-5 w-5 shrink-0" />
@@ -126,7 +126,7 @@ export const PharmacistPortalScreen: React.FC = () => {
               <div className="font-display-fa text-xs font-extrabold text-[var(--mano-ink)] group-hover:text-[var(--mano-plum)]">
                 اسکنر تطبیق غلظت شربت
               </div>
-              <p className="mt-1 text-[11px] leading-5 text-[var(--mano-muted)]">
+              <p className="mt-1 break-words text-xs leading-6 text-[var(--mano-muted)]">
                 کنترل سریع برچسب بطری و تطبیق غلظت میلی‌گرم بر میلی‌لیتر
               </p>
             </div>

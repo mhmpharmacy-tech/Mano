@@ -43,6 +43,7 @@ export const TopicsScreen: React.FC = () => {
             <button
               key={cat}
               type="button"
+              aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
               className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
                 selectedCategory === cat
@@ -59,6 +60,7 @@ export const TopicsScreen: React.FC = () => {
           <Search className="pointer-events-none absolute right-3 top-4 h-4 w-4 text-[var(--mano-muted)]" />
           <input
             type="search"
+            aria-label="جست‌وجو در کتابخانه مقالات"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="جست‌وجو در مقالات..."
@@ -67,6 +69,7 @@ export const TopicsScreen: React.FC = () => {
         </div>
       </div>
 
+      <p role="status" className="mano-sheet-section text-xs text-[var(--mano-muted)]">{toPersianDigits(visible.length)} مقاله یافت شد.{visible.length === 0 ? ' عبارت جست‌وجو یا دسته را تغییر دهید.' : ''}</p>
       <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] md:grid-cols-2 md:divide-y-0">
         {visible.map((article, idx) => (
           <button

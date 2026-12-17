@@ -55,7 +55,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
               role="tab"
               aria-selected={guide.id === activeGuide.id}
               onClick={() => setSelectedId(guide.id)}
-              className={`min-h-[44px] rounded-[12px] border px-3.5 text-xs font-bold transition-colors ${
+              className={`min-h-[48px] rounded-[12px] border px-3.5 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 guide.id === activeGuide.id
                   ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)] hover:border-[var(--mano-info-border)]'
@@ -66,7 +66,7 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
           ))}
         </div>
 
-        <div className="space-y-4 border-t border-[var(--mano-hairline)] pt-4">
+        <div role="tabpanel" aria-label={activeGuide.titleFa} className="space-y-4 border-t border-[var(--mano-hairline)] pt-4">
           <div>
             <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
               {activeGuide.titleFa}
