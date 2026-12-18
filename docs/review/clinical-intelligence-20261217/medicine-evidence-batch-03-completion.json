@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "667c6e130e4bc16c99c01f26752192f776d5f46d",
+  "mode": "internal_review_only_nonruntime",
+  "complements": "medicine-evidence-batch-03.json",
+  "policy": "All 46 remaining medicine keys screened against retrieved class/indication evidence; no exact Iranian label validation or executable doses. Class evidence for ocular lubricants is not compound-specific. Full monographs and licensed signoff remain outstanding.",
+  "sourceRegister": {
+    "colic": {
+      "url": "https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic",
+      "accessAndSection": "Cochrane 2016, main results and conclusions",
+      "accessDate": "2026-12-17"
+    },
+    "constipation": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13446596/",
+      "accessAndSection": "ESPGHAN/NASPGHAN 2026, good practice statements and rationale, lines 642–665 retrieved",
+      "accessDate": "2026-12-17"
+    },
+    "brom": {
+      "url": "https://www.ema.europa.eu/en/news/ambroxol-bromhexine-expectorants-safety-information-be-updated",
+      "accessAndSection": "EMA safety update, retrieved excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "nasal": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13244055/",
+      "accessAndSection": "2026 narrative review, intranasal steroid technique and monitoring, retrieved excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "eye": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878402/",
+      "accessAndSection": "Brazilian pediatric allergic conjunctivitis guideline, artificial tears and multiple action agents, retrieved excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "fungal": {
+      "url": "https://www.cdc.gov/ringworm/treatment/index.html",
+      "accessAndSection": "CDC reviewed Oct 21 2026, skin vs scalp and steroid cautions, retrieved HTML",
+      "accessDate": "2026-12-17"
+    },
+    "impetigo": {
+      "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/impetigo.html",
+      "accessAndSection": "CDC clinical guidance, topical therapy for limited lesions, retrieved excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "diaper": {
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Diaper-Rash.aspx",
+      "accessAndSection": "AAP irritant diaper dermatitis and barrier protection, retrieved excerpt",
+      "accessDate": "2026-12-17"
+    }
+  },
+  "rows": [
+    {
+      "key": "family:simethicone-amin",
+      "name": "دایمتیکون امین — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+      "existingProfileId": "simethicone-drops",
+      "sourceIds": [
+        "colic"
+      ],
+      "claimFa": "مرور کاکرین مزیتی نسبت به دارونما برای درد کولیک شیرخوار نشان نداده است.",
+      "limitationsFa": "ادعای درمان کولیک حذف از پیش‌نویس تبلیغاتی؛ شناسایی سایمتیکون/دایمتیکون و غلظت دقیق هر محصول لازم است.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:dimetin-toliddaru",
+      "name": "دایمتین — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+      "existingProfileId": "simethicone-drops",
+      "sourceIds": [
+        "colic"
+      ],
+      "claimFa": "مرور کاکرین مزیتی نسبت به دارونما برای درد کولیک شیرخوار نشان نداده است.",
+      "limitationsFa": "ادعای درمان کولیک حذف از پیش‌نویس تبلیغاتی؛ شناسایی سایمتیکون/دایمتیکون و غلظت دقیق هر محصول لازم است.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:dimetimax-shahrdaru",
+      "name": "دایمتیمکس — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+      "existingProfileId": "simethicone-drops",
+      "sourceIds": [
+        "colic"
+      ],
+      "claimFa": "مرور کاکرین مزیتی نسبت به دارونما برای درد کولیک شیرخوار نشان نداده است.",
+      "limitationsFa": "ادعای درمان کولیک حذف از پیش‌نویس تبلیغاتی؛ شناسایی سایمتیکون/دایمتیکون و غلظت دقیق هر محصول لازم است.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:dicolic-kharazmi",
+      "name": "دای کولیک — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+      "existingProfileId": "simethicone-drops",
+      "sourceIds": [
+        "colic"
+      ],
+      "claimFa": "مرور کاکرین مزیتی نسبت به دارونما برای درد کولیک شیرخوار نشان نداده است.",
+      "limitationsFa": "ادعای درمان کولیک حذف از پیش‌نویس تبلیغاتی؛ شناسایی سایمتیکون/دایمتیکون و غلظت دقیق هر محصول لازم است.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:dicolic-gut-kharazmi",
+      "name": "دای کولیک گات — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+      "existingProfileId": "simethicone-drops",
+      "sourceIds": [
+        "colic"
+      ],
+      "claimFa": "مرور کاکرین مزیتی نسبت به دارونما برای درد کولیک شیرخوار نشان نداده است.",
+      "limitationsFa": "ادعای درمان کولیک حذف از پیش‌نویس تبلیغاتی؛ شناسایی سایمتیکون/دایمتیکون و غلظت دقیق هر محصول لازم است.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:salinal-sehat",
+      "name": "سالینال — سایمتیکون (دایمتیکون فعال‌شده)، سوسپانسیون قطره خوراکی 40 mg/mL، ۳۰ میلی‌لیتر",
+      "existingProfileId": "simethicone-drops",
+      "sourceIds": [
+        "colic"
+      ],
+      "claimFa": "مرور کاکرین مزیتی نسبت به دارونما برای درد کولیک شیرخوار نشان نداده است.",
+      "limitationsFa": "ادعای درمان کولیک حذف از پیش‌نویس تبلیغاتی؛ شناسایی سایمتیکون/دایمتیکون و غلظت دقیق هر محصول لازم است.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:lactulose-exir",
+      "name": "لاکتولوز اکسیر — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+      "existingProfileId": "lactulose-syrup",
+      "sourceIds": [
+        "constipation"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ PEG را گزینه دارای توصیه قوی می‌داند؛ لاکتولوز به عنوان جایگزین در مشکل دسترسی، تحمل، هزینه یا پذیرش مطرح است (good practice statement).",
+      "limitationsFa": "نفخ، درد شکم و اسهال؛ غلظت، تشخیص یبوست عملکردی و علائم هشدار باید جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:lactulose-shahrdaru",
+      "name": "لاکتولوز شهردارو — شربت خوراکی 10 g/15 mL، 250 میلی‌لیتر",
+      "existingProfileId": "lactulose-syrup",
+      "sourceIds": [
+        "constipation"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ PEG را گزینه دارای توصیه قوی می‌داند؛ لاکتولوز به عنوان جایگزین در مشکل دسترسی، تحمل، هزینه یا پذیرش مطرح است (good practice statement).",
+      "limitationsFa": "نفخ، درد شکم و اسهال؛ غلظت، تشخیص یبوست عملکردی و علائم هشدار باید جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:lactulose-yarateb",
+      "name": "لاکتولوز یارا طب خاورمیانه — شربت خوراکی 10 g/15 mL، 200 میلی‌لیتر",
+      "existingProfileId": "lactulose-syrup",
+      "sourceIds": [
+        "constipation"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ PEG را گزینه دارای توصیه قوی می‌داند؛ لاکتولوز به عنوان جایگزین در مشکل دسترسی، تحمل، هزینه یا پذیرش مطرح است (good practice statement).",
+      "limitationsFa": "نفخ، درد شکم و اسهال؛ غلظت، تشخیص یبوست عملکردی و علائم هشدار باید جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:lactulose-razak",
+      "name": "لاکتولوز رازک — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+      "existingProfileId": "lactulose-syrup",
+      "sourceIds": [
+        "constipation"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ PEG را گزینه دارای توصیه قوی می‌داند؛ لاکتولوز به عنوان جایگزین در مشکل دسترسی، تحمل، هزینه یا پذیرش مطرح است (good practice statement).",
+      "limitationsFa": "نفخ، درد شکم و اسهال؛ غلظت، تشخیص یبوست عملکردی و علائم هشدار باید جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:lactulose-asa",
+      "name": "لاکتولوز آسا دارو طوس — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+      "existingProfileId": "lactulose-syrup",
+      "sourceIds": [
+        "constipation"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ PEG را گزینه دارای توصیه قوی می‌داند؛ لاکتولوز به عنوان جایگزین در مشکل دسترسی، تحمل، هزینه یا پذیرش مطرح است (good practice statement).",
+      "limitationsFa": "نفخ، درد شکم و اسهال؛ غلظت، تشخیص یبوست عملکردی و علائم هشدار باید جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:lactulose-alborz",
+      "name": "لاکتولوز البرز دارو — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+      "existingProfileId": "lactulose-syrup",
+      "sourceIds": [
+        "constipation"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ PEG را گزینه دارای توصیه قوی می‌داند؛ لاکتولوز به عنوان جایگزین در مشکل دسترسی، تحمل، هزینه یا پذیرش مطرح است (good practice statement).",
+      "limitationsFa": "نفخ، درد شکم و اسهال؛ غلظت، تشخیص یبوست عملکردی و علائم هشدار باید جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:lactulose-ramo",
+      "name": "لاکتولوز رامو فارمین — شربت خوراکی 10 g/15 mL، 240 میلی‌لیتر",
+      "existingProfileId": "lactulose-syrup",
+      "sourceIds": [
+        "constipation"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ PEG را گزینه دارای توصیه قوی می‌داند؛ لاکتولوز به عنوان جایگزین در مشکل دسترسی، تحمل، هزینه یا پذیرش مطرح است (good practice statement).",
+      "limitationsFa": "نفخ، درد شکم و اسهال؛ غلظت، تشخیص یبوست عملکردی و علائم هشدار باید جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:picolaxin-behsa-15",
+      "name": "پیکولاکسین — سدیم پیکوسولفات قطره خوراکی 7.5 mg/mL، 15 میلی‌لیتر",
+      "existingProfileId": "sodium-picosulfate-drops",
+      "sourceIds": [
+        "constipation"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ پیکوسولفات را در صورت پاسخ ناکافی به PEG به‌عنوان جایگزین یا افزودنی قابل بررسی می‌داند؛ داده کارآزمایی محدود است.",
+      "limitationsFa": "ملین محرک، نه جایگزین حجمی لاکتولوز؛ سن، غلظت و عوامل هشدار بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:picodrop-nona-15",
+      "name": "پیکودراپ — سدیم پیکوسولفات قطره خوراکی 7.5 mg/mL، 15 میلی‌لیتر",
+      "existingProfileId": "sodium-picosulfate-drops",
+      "sourceIds": [
+        "constipation"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ پیکوسولفات را در صورت پاسخ ناکافی به PEG به‌عنوان جایگزین یا افزودنی قابل بررسی می‌داند؛ داده کارآزمایی محدود است.",
+      "limitationsFa": "ملین محرک، نه جایگزین حجمی لاکتولوز؛ سن، غلظت و عوامل هشدار بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bromhexine-kharazmi-60",
+      "name": "برم هگزین خوارزمی — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "existingProfileId": "bromhexine-oral",
+      "sourceIds": [
+        "brom"
+      ],
+      "claimFa": "EMA خطر اندک واکنش آلرژیک شدید و واکنش شدید پوستی را گزارش کرده است.",
+      "limitationsFa": "بروز راش پیشرونده یا واکنش حساسیتی نیاز به توقف و ارزیابی دارد؛ سن و کاربرد محصول ایرانی باید جدا تعیین شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bromhexine-kharazmi-120",
+      "name": "برم هگزین خوارزمی — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 120 میلی‌لیتر",
+      "existingProfileId": "bromhexine-oral",
+      "sourceIds": [
+        "brom"
+      ],
+      "claimFa": "EMA خطر اندک واکنش آلرژیک شدید و واکنش شدید پوستی را گزارش کرده است.",
+      "limitationsFa": "بروز راش پیشرونده یا واکنش حساسیتی نیاز به توقف و ارزیابی دارد؛ سن و کاربرد محصول ایرانی باید جدا تعیین شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bromhexine-ramo-60",
+      "name": "برم هگزین رامو — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "existingProfileId": "bromhexine-oral",
+      "sourceIds": [
+        "brom"
+      ],
+      "claimFa": "EMA خطر اندک واکنش آلرژیک شدید و واکنش شدید پوستی را گزارش کرده است.",
+      "limitationsFa": "بروز راش پیشرونده یا واکنش حساسیتی نیاز به توقف و ارزیابی دارد؛ سن و کاربرد محصول ایرانی باید جدا تعیین شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:mucolin-toliddaru-60",
+      "name": "موکولین — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "existingProfileId": "bromhexine-oral",
+      "sourceIds": [
+        "brom"
+      ],
+      "claimFa": "EMA خطر اندک واکنش آلرژیک شدید و واکنش شدید پوستی را گزارش کرده است.",
+      "limitationsFa": "بروز راش پیشرونده یا واکنش حساسیتی نیاز به توقف و ارزیابی دارد؛ سن و کاربرد محصول ایرانی باید جدا تعیین شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bromosil-daroupakhsh-60",
+      "name": "برومسیل — برم هگزین هیدروکلراید محلول خوراکی 4 mg/5 mL، 60 میلی‌لیتر",
+      "existingProfileId": "bromhexine-oral",
+      "sourceIds": [
+        "brom"
+      ],
+      "claimFa": "EMA خطر اندک واکنش آلرژیک شدید و واکنش شدید پوستی را گزارش کرده است.",
+      "limitationsFa": "بروز راش پیشرونده یا واکنش حساسیتی نیاز به توقف و ارزیابی دارد؛ سن و کاربرد محصول ایرانی باید جدا تعیین شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:momenix-jaber-nasal-15",
+      "name": "مومنیکس — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 15 میلی‌لیتر",
+      "existingProfileId": "mometasone-nasal",
+      "sourceIds": [
+        "nasal"
+      ],
+      "claimFa": "کورتیکواستروئید داخل بینی در رینیت آلرژیک متوسط تا شدید جایگاه دارد؛ تکنیک مصرف مهم است.",
+      "limitationsFa": "اسپری بینی با اسپری ریوی متفاوت است؛ سن، پاف، غلظت و پایش مصرف طولانی طبق برچسب.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:mometomax-nasal-20",
+      "name": "مومتومکس — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 20 میلی‌لیتر",
+      "existingProfileId": "mometasone-nasal",
+      "sourceIds": [
+        "nasal"
+      ],
+      "claimFa": "کورتیکواستروئید داخل بینی در رینیت آلرژیک متوسط تا شدید جایگاه دارد؛ تکنیک مصرف مهم است.",
+      "limitationsFa": "اسپری بینی با اسپری ریوی متفاوت است؛ سن، پاف، غلظت و پایش مصرف طولانی طبق برچسب.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:megacort-nasal-15",
+      "name": "مگاکورت — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 15 میلی‌لیتر",
+      "existingProfileId": "mometasone-nasal",
+      "sourceIds": [
+        "nasal"
+      ],
+      "claimFa": "کورتیکواستروئید داخل بینی در رینیت آلرژیک متوسط تا شدید جایگاه دارد؛ تکنیک مصرف مهم است.",
+      "limitationsFa": "اسپری بینی با اسپری ریوی متفاوت است؛ سن، پاف، غلظت و پایش مصرف طولانی طبق برچسب.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ravizone-raha-nasal-20",
+      "name": "راویزون — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 20 میلی‌لیتر",
+      "existingProfileId": "mometasone-nasal",
+      "sourceIds": [
+        "nasal"
+      ],
+      "claimFa": "کورتیکواستروئید داخل بینی در رینیت آلرژیک متوسط تا شدید جایگاه دارد؛ تکنیک مصرف مهم است.",
+      "limitationsFa": "اسپری بینی با اسپری ریوی متفاوت است؛ سن، پاف، غلظت و پایش مصرف طولانی طبق برچسب.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:restanex-sina-nasal-20",
+      "name": "رستانکس — مومتازون فوروآت اسپری سوسپانسیون بینی 0.05%، 20 میلی‌لیتر",
+      "existingProfileId": "mometasone-nasal",
+      "sourceIds": [
+        "nasal"
+      ],
+      "claimFa": "کورتیکواستروئید داخل بینی در رینیت آلرژیک متوسط تا شدید جایگاه دارد؛ تکنیک مصرف مهم است.",
+      "limitationsFa": "اسپری بینی با اسپری ریوی متفاوت است؛ سن، پاف، غلظت و پایش مصرف طولانی طبق برچسب.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:fluticomax-nasal-200",
+      "name": "فلوتیکومکس — فلوتیکازون پروپیونات اسپری بینی 50 µg/puff، 200 پاف",
+      "existingProfileId": "fluticasone-nasal",
+      "sourceIds": [
+        "nasal"
+      ],
+      "claimFa": "کورتیکواستروئید داخل بینی برای رینیت آلرژیک کاربرد دارد؛ تکنیک مصرف و پایش اهمیت دارد.",
+      "limitationsFa": "فرم پروپیونات/فوروآت، سن و دوز هر پاف جدا؛ از جایگزینی با اسپری ریوی خودداری شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:apo-fluticasone-osveh-nasal-120",
+      "name": "آپو فلوتیکازون — فلوتیکازون پروپیونات اسپری بینی 50 µg/puff، 120 پاف",
+      "existingProfileId": "fluticasone-nasal",
+      "sourceIds": [
+        "nasal"
+      ],
+      "claimFa": "کورتیکواستروئید داخل بینی برای رینیت آلرژیک کاربرد دارد؛ تکنیک مصرف و پایش اهمیت دارد.",
+      "limitationsFa": "فرم پروپیونات/فوروآت، سن و دوز هر پاف جدا؛ از جایگزینی با اسپری ریوی خودداری شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ketoftalmic-sina-5",
+      "name": "کتوفتالمیک — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+      "existingProfileId": "ketotifen-ophthalmic",
+      "sourceIds": [
+        "eye"
+      ],
+      "claimFa": "کتوتیفن موضعی عامل چندعملکردی ضدآلرژی چشم است.",
+      "limitationsFa": "برای عفونت باکتریایی جایگزین آنتی‌بیوتیک نیست؛ غلظت و سن و نگهدارنده بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ketozifen-behvazan-5",
+      "name": "کتوزیفن — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+      "existingProfileId": "ketotifen-ophthalmic",
+      "sourceIds": [
+        "eye"
+      ],
+      "claimFa": "کتوتیفن موضعی عامل چندعملکردی ضدآلرژی چشم است.",
+      "limitationsFa": "برای عفونت باکتریایی جایگزین آنتی‌بیوتیک نیست؛ غلظت و سن و نگهدارنده بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ketson-toliddaru-5",
+      "name": "کتسون — کتوتیفن (به صورت فومارات) محلول قطره چشمی 0.025%، 5 میلی‌لیتر",
+      "existingProfileId": "ketotifen-ophthalmic",
+      "sourceIds": [
+        "eye"
+      ],
+      "claimFa": "کتوتیفن موضعی عامل چندعملکردی ضدآلرژی چشم است.",
+      "limitationsFa": "برای عفونت باکتریایی جایگزین آنتی‌بیوتیک نیست؛ غلظت و سن و نگهدارنده بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:olantin-sina-5",
+      "name": "اولانتین — اولوپاتادین (به صورت هیدروکلراید) محلول قطره چشمی 0.1%، 5 میلی‌لیتر",
+      "existingProfileId": "olopatadine-eye",
+      "sourceIds": [
+        "eye"
+      ],
+      "claimFa": "اولوپاتادین موضعی عامل چندعملکردی ضدآلرژی چشم است.",
+      "limitationsFa": "غلظت‌های متفاوت ممکن است دفعات مصرف متفاوت داشته باشند؛ سن و دستور بسته بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:sinatears-sina-10",
+      "name": "سینا تیرز — پلی وینیل الکل محلول قطره چشمی 14 mg/mL، 10 میلی‌لیتر",
+      "existingProfileId": "polyvinyl-alcohol-ophthalmic",
+      "sourceIds": [
+        "eye"
+      ],
+      "claimFa": "اشک مصنوعی در آلرژی چشم نقش حمایتی برای کاهش تماس سطح چشم با آلرژن دارد؛ منبع این ماده خاص را به‌طور مستقل ارزیابی نکرده است.",
+      "limitationsFa": "هویت سیناتیرز، ماده دقیق، نگهدارنده و اندیکاسیون نیازمند بررسی؛ از ادعای برتری پرهیز شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:carbomer-sina-gel-10",
+      "name": "اشک مصنوعی کربومر سینا — کربومر ژل چشمی 0.2%، 10 گرم",
+      "existingProfileId": "carbomer-eye",
+      "sourceIds": [
+        "eye"
+      ],
+      "claimFa": "روان‌کننده‌های چشم نقش حمایتی دارند؛ شواهد این منبع برای کربومر خاص نیست.",
+      "limitationsFa": "ویسکوزیته، سن، نگهدارنده، تاری موقت و برچسب بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:clotrimazole-tehranchemie-cream-15",
+      "name": "کلوتریمازول تهران شیمی — کلوتریمازول کرم موضعی 1%، 15 گرم",
+      "existingProfileId": "clotrimazole-skin",
+      "sourceIds": [
+        "fungal"
+      ],
+      "claimFa": "کلوتریمازول موضعی برای برخی عفونت‌های قارچی پوست کاربرد دارد.",
+      "limitationsFa": "درگیری پوست سر عموماً درمان سیستمیک می‌خواهد؛ کرم و محلول، محل و تشخیص جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:clotrimazole-parsdaru-cream-15",
+      "name": "کلوتریمازول پارس دارو — کلوتریمازول کرم موضعی 1%، 15 گرم",
+      "existingProfileId": "clotrimazole-skin",
+      "sourceIds": [
+        "fungal"
+      ],
+      "claimFa": "کلوتریمازول موضعی برای برخی عفونت‌های قارچی پوست کاربرد دارد.",
+      "limitationsFa": "درگیری پوست سر عموماً درمان سیستمیک می‌خواهد؛ کرم و محلول، محل و تشخیص جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:clotrimazole-pakdaru-sol-20",
+      "name": "کلوتریمازول پاک دارو — کلوتریمازول محلول موضعی 1%، 20 میلی‌لیتر",
+      "existingProfileId": "clotrimazole-skin",
+      "sourceIds": [
+        "fungal"
+      ],
+      "claimFa": "کلوتریمازول موضعی برای برخی عفونت‌های قارچی پوست کاربرد دارد.",
+      "limitationsFa": "درگیری پوست سر عموماً درمان سیستمیک می‌خواهد؛ کرم و محلول، محل و تشخیص جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ketoconazole-daroupakhsh-cream-30",
+      "name": "کتوکونازول داروپخش — کتوکونازول کرم موضعی 2%، 30 گرم",
+      "existingProfileId": "ketoconazole-skin",
+      "sourceIds": [
+        "fungal"
+      ],
+      "claimFa": "کتوکونازول موضعی یکی از گزینه‌های درمان برخی عفونت‌های قارچی پوستی است.",
+      "limitationsFa": "شامپو، کرم و لوسیون دستور یکسان ندارند؛ تینئا کپیتیس با شامپو به تنهایی درمان نمی‌شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ketoconazole-behvazan-shampoo-100",
+      "name": "کتوزانول — کتوکونازول شامپو موضعی 2%، 100 میلی‌لیتر",
+      "existingProfileId": "ketoconazole-skin",
+      "sourceIds": [
+        "fungal"
+      ],
+      "claimFa": "کتوکونازول موضعی یکی از گزینه‌های درمان برخی عفونت‌های قارچی پوستی است.",
+      "limitationsFa": "شامپو، کرم و لوسیون دستور یکسان ندارند؛ تینئا کپیتیس با شامپو به تنهایی درمان نمی‌شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ketoconazole-daroupakhsh-lotion-20",
+      "name": "کتوکونازول داروپخش — کتوکونازول لوسیون موضعی 2%، 20 میلی‌لیتر",
+      "existingProfileId": "ketoconazole-skin",
+      "sourceIds": [
+        "fungal"
+      ],
+      "claimFa": "کتوکونازول موضعی یکی از گزینه‌های درمان برخی عفونت‌های قارچی پوستی است.",
+      "limitationsFa": "شامپو، کرم و لوسیون دستور یکسان ندارند؛ تینئا کپیتیس با شامپو به تنهایی درمان نمی‌شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:afirocin-oint-15",
+      "name": "آفیروسین — موپیروسین پماد موضعی 2%، 15 گرم",
+      "existingProfileId": "mupirocin-skin",
+      "sourceIds": [
+        "impetigo"
+      ],
+      "claimFa": "موپیروسین موضعی برای زردزخم محدود با ضایعات کم یکی از گزینه‌هاست.",
+      "limitationsFa": "برای هر راش یا ضایعه منتشر مناسب نیست؛ تشخیص، تعداد ضایعات و مقاومت محلی بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:mupirocin-daroupakhsh-oint-15",
+      "name": "موپیروسین داروپخش — موپیروسین پماد موضعی 2%، 15 گرم",
+      "existingProfileId": "mupirocin-skin",
+      "sourceIds": [
+        "impetigo"
+      ],
+      "claimFa": "موپیروسین موضعی برای زردزخم محدود با ضایعات کم یکی از گزینه‌هاست.",
+      "limitationsFa": "برای هر راش یا ضایعه منتشر مناسب نیست؛ تشخیص، تعداد ضایعات و مقاومت محلی بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:mupirocin-najo-oint-15",
+      "name": "موپیروسین ناژو — موپیروسین پماد موضعی 2%، 15 گرم",
+      "existingProfileId": "mupirocin-skin",
+      "sourceIds": [
+        "impetigo"
+      ],
+      "claimFa": "موپیروسین موضعی برای زردزخم محدود با ضایعات کم یکی از گزینه‌هاست.",
+      "limitationsFa": "برای هر راش یا ضایعه منتشر مناسب نیست؛ تشخیص، تعداد ضایعات و مقاومت محلی بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zinc-irandarou-oint-30",
+      "name": "زینک اکساید ایران دارو — زینک اکساید پماد موضعی 25%، 30 گرم",
+      "existingProfileId": "zinc-oxide-skin",
+      "sourceIds": [
+        "diaper"
+      ],
+      "claimFa": "زینک اکساید یک محافظ سد پوستی در درماتیت تحریکی پوشک است.",
+      "limitationsFa": "درمان اختصاصی عفونت قارچی یا باکتریایی نیست؛ غلظت، ترکیبات همراه و علائم هشدار بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zinc-sobhan-oint-30",
+      "name": "زینک اکساید سبحان — زینک اکساید پماد موضعی 25%، 30 گرم",
+      "existingProfileId": "zinc-oxide-skin",
+      "sourceIds": [
+        "diaper"
+      ],
+      "claimFa": "زینک اکساید یک محافظ سد پوستی در درماتیت تحریکی پوشک است.",
+      "limitationsFa": "درمان اختصاصی عفونت قارچی یا باکتریایی نیست؛ غلظت، ترکیبات همراه و علائم هشدار بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:behzinc-behvazan-oint-30",
+      "name": "بهزینک — زینک اکساید پماد موضعی 25%، 30 گرم",
+      "existingProfileId": "zinc-oxide-skin",
+      "sourceIds": [
+        "diaper"
+      ],
+      "claimFa": "زینک اکساید یک محافظ سد پوستی در درماتیت تحریکی پوشک است.",
+      "limitationsFa": "درمان اختصاصی عفونت قارچی یا باکتریایی نیست؛ غلظت، ترکیبات همراه و علائم هشدار بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:lactulose-kimazi-120",
+      "name": "لاکتولوز کیمازی — شربت خوراکی 10 g/15 mL، 120 میلی‌لیتر",
+      "existingProfileId": "lactulose-syrup",
+      "sourceIds": [
+        "constipation"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ PEG را گزینه دارای توصیه قوی می‌داند؛ لاکتولوز به عنوان جایگزین در مشکل دسترسی، تحمل، هزینه یا پذیرش مطرح است (good practice statement).",
+      "limitationsFa": "نفخ، درد شکم و اسهال؛ غلظت، تشخیص یبوست عملکردی و علائم هشدار باید جداگانه بررسی شود.",
+      "reviewStatus": "targeted_claim_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

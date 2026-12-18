@@ -92,6 +92,11 @@ class ManoSyrupScannerViewModelTest {
     val second = (vm.uiState.value as SyrupScannerUiState.Review).analysis
     assertEquals("150 mg / 5 mL", second.concentrationDisplayFa)
     assertFalse(second.mixUpWarningFa.orEmpty().contains("۱۶۰"))
+    vm.updateStrength(mgAmount = 320.0, perMlAmount = 10.0, childProfile = sampleChild, birthDateEpochMs = null)
+    val equivalentRatio = (vm.uiState.value as SyrupScannerUiState.Review).analysis
+    assertEquals("320 mg / 10 mL", equivalentRatio.concentrationDisplayFa)
+    assertFalse(equivalentRatio.mixUpWarningFa.orEmpty().contains("۱۶۰"))
+    assertTrue(equivalentRatio.mixUpWarningFa.orEmpty().contains("عدد و واحد"))
   }
 
   @Test

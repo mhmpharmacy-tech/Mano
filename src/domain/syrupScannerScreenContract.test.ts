@@ -75,6 +75,13 @@ describe('Label display preserves entered concentration without invented identit
     assert.equal(r.concentrationDisplayFa,'90 mg / 1 mL');
     assert.doesNotMatch(r.mixUpWarningFa??'',/۱۰۰|۱۲۰|۱ تا ۳/);
   });
+  it('shows the written numerator and denominator for a calibrated equivalent ratio',()=>{
+    const r=reconcileEditableSyrup({drugNameFa:'Synthetic',ingredientKey:'ACETAMINOPHEN',dosageForm:'SYRUP',mgAmount:320,perMlAmount:10});
+    assert.equal(r.matchedFormulation?.key,'ACETAMINOPHEN_SYRUP_160_5');
+    assert.equal(r.concentrationDisplayFa,'320 mg / 10 mL');
+    assert.match(r.mixUpWarningFa??'',/عدد و واحد/);
+    assert.doesNotMatch(r.mixUpWarningFa??'',/۱۶۰|۱۲۰|این بطری/);
+  });
   it('does not assign a universal shaking duration',()=>{
     const r=reconcileEditableSyrup({drugNameFa:'Synthetic',ingredientKey:'ACETAMINOPHEN',dosageForm:'SUSPENSION',mgAmount:120,perMlAmount:5});
     assert.doesNotMatch(r.mixUpWarningFa??'',/۲۰ ثانیه/);

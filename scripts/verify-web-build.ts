@@ -47,8 +47,17 @@ for (const row of manifest.entries) {
   verifiedPaths.add(row.displayPath);
 }
 if (!verifiedPaths.size) throw new Error('No normalized display assets verified');
+let careReview = false;
+try {
+  const reviewMarker = JSON.parse(await readFile(path.join(dist,'.mano-care-review.json'),'utf8'));
+  if (reviewMarker.mode !== 'private-care-review' || reviewMarker.version !== 1) throw new Error('Invalid care review marker');
+  careReview = true;
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+}
+if (outputDirectory === 'dist-care-review' && !careReview) throw new Error('Missing isolated care review marker');
 const release = JSON.parse(await readFile(path.join(dist,'mano-release.json'),'utf8'));
-if (release.schemaVersion !== 1 || release.buildKind !== (outputDirectory==='dist'?'public':'care-review') ||
+if (release.schemaVersion !== 1 || release.buildKind !== (careReview?'care-review':'public') ||
     !(release.checkoutCommit === null || (typeof release.checkoutCommit==='string' && /^[0-9a-f]{40}$/.test(release.checkoutCommit))) ||
     release.indexSha256 !== createHash('sha256').update(await readFile(path.join(dist,'index.html'))).digest('hex') ||
     release.displayRegistrySha256 !== createHash('sha256').update(registryBytes).digest('hex') ||

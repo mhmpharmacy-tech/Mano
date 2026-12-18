@@ -95,8 +95,8 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
       data-testid={testId}
       className={containerClass}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 flex-1 items-center gap-3.5">
+      <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex w-full min-w-0 items-start gap-3.5 sm:w-auto sm:flex-1">
           <span aria-hidden="true" className={`h-11 w-1 shrink-0 rounded-full ${tone.barClass}`} />
 
           {withMascot ? (
@@ -121,21 +121,21 @@ export const ManoPageHeader: React.FC<ManoPageHeaderProps> = ({
                 <span className={`font-extrabold ${tone.eyebrowClass}`}>{eyebrowFa}</span>
               </div>
             ) : null}
-            <h1 className="font-display-fa mt-0.5 text-lg font-bold text-[var(--mano-ink)] sm:text-xl">
+            <h1 className="font-display-fa mt-0.5 break-words text-lg font-bold leading-relaxed text-[var(--mano-ink)] sm:text-xl">
               {titleFa}
             </h1>
-            <p className="mt-1 text-xs leading-6 text-[var(--mano-muted)]">{descriptionFa}</p>
+            <p className="mt-1 break-words text-sm leading-relaxed text-[var(--mano-muted)]">{descriptionFa}</p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
           {actions}
           <button
             type="button"
             onClick={onBackHome}
             className="mano-btn-outline rounded-full text-xs font-bold"
           >
-            <ArrowRight className="h-4 w-4 shrink-0" />
+            <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span>{backLabelFa}</span>
           </button>
         </div>

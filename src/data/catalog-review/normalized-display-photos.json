@@ -1069,7 +1069,7 @@
       "sourcePath": "/assets/images/products/vitaglobin-tonic-200.webp",
       "sourceSha256": "49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740",
       "displayPath": "/assets/images/normalized-display/49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740.webp",
-      "displaySha256": "be9bde02896b5eeca447d75019ef3f6709c3b928195f11626d2ea2fbf2872a6a",
+      "displaySha256": "0264012d0b7f242e967572f32bb77dfac4e8872387aa823d012ae2776b3f7d86",
       "productKeys": [
         "variant:var_iron_vitaglobin_tonic"
       ],
@@ -1077,15 +1077,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "be9bde02896b5eeca447d75019ef3f6709c3b928195f11626d2ea2fbf2872a6a",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/products/vivakids-multivitamin-drops-30.webp",
       "sourceSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
       "displayPath": "/assets/images/normalized-display/5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070.webp",
-      "displaySha256": "3b05851d022b870f37c8275f41c3b65659d7e9938db6810f75f1b8e4af27e9b3",
+      "displaySha256": "38201b269ecbd5bfec103099547c085840e34ac4352fa2abf739b930cde23ce6",
       "productKeys": [
         "variant:var_multi_vivakids_drops"
       ],
@@ -1093,15 +1100,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "3b05851d022b870f37c8275f41c3b65659d7e9938db6810f75f1b8e4af27e9b3",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7.jpg",
       "sourceSha256": "006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7",
       "displayPath": "/assets/images/normalized-display/006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7.webp",
-      "displaySha256": "5ad64ad1b84350d3a6453b244b5334e98b59d0abccd0be0ba94cd84b93fc271e",
+      "displaySha256": "3665e2ce3645c1ceff0319c24149e7ca2166842fe4de315c2d8e6e1daff718b9",
       "productKeys": [
         "base:supramil-2"
       ],
@@ -1109,15 +1123,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "5ad64ad1b84350d3a6453b244b5334e98b59d0abccd0be0ba94cd84b93fc271e",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/007f50c62ace87ca7d74a365371830a5a68142bd3501932f09a65711c5e57f1a.webp",
       "sourceSha256": "007f50c62ace87ca7d74a365371830a5a68142bd3501932f09a65711c5e57f1a",
       "displayPath": "/assets/images/normalized-display/007f50c62ace87ca7d74a365371830a5a68142bd3501932f09a65711c5e57f1a.webp",
-      "displaySha256": "c939861a451fa7b37fbae751ae921b932e9c90261796d8cbc0b9bb7eb3d85de8",
+      "displaySha256": "1f3989e7b440d50c6f4244eb288d8e8655717eaabfe5eed904c07918cb6d9d4a",
       "productKeys": [
         "family:seagull-babyfirst-nappy-lotion-125"
       ],
@@ -1125,9 +1146,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "c939861a451fa7b37fbae751ae921b932e9c90261796d8cbc0b9bb7eb3d85de8",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp",
@@ -1151,7 +1179,7 @@
       "sourcePath": "/assets/images/published-products/019271c4460b787ab2d58ee7d8ee8fd2678b13001c1ad02eb436511b44af4af5.webp",
       "sourceSha256": "019271c4460b787ab2d58ee7d8ee8fd2678b13001c1ad02eb436511b44af4af5",
       "displayPath": "/assets/images/normalized-display/019271c4460b787ab2d58ee7d8ee8fd2678b13001c1ad02eb436511b44af4af5.webp",
-      "displaySha256": "a8e12c69c3309fe7533b869100d9bcf1966237732e2090b718fdf27e750a0e3c",
+      "displaySha256": "3404171b88707d3c3268940f8d647881c82acc8dd4260a5a62b694f71c203934",
       "productKeys": [
         "family:my-kids-roll-spf50plus"
       ],
@@ -1159,15 +1187,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "a8e12c69c3309fe7533b869100d9bcf1966237732e2090b718fdf27e750a0e3c",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/065162d32596c9cff1ca23eb4c853ada13874bab8da4d902def7686ffcad3286.png",
       "sourceSha256": "065162d32596c9cff1ca23eb4c853ada13874bab8da4d902def7686ffcad3286",
       "displayPath": "/assets/images/normalized-display/065162d32596c9cff1ca23eb4c853ada13874bab8da4d902def7686ffcad3286.webp",
-      "displaySha256": "a67a8f84ea222dd0d458ccfd521c545ae5cddfcf73de03baefc9b9303767345a",
+      "displaySha256": "83219e33d8f2ee028fe2196722a09548155922b5e14d32995466132296bcd274",
       "productKeys": [
         "family:seagull-babyfirst-urea-6-100"
       ],
@@ -1175,15 +1210,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "a67a8f84ea222dd0d458ccfd521c545ae5cddfcf73de03baefc9b9303767345a",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514.webp",
       "sourceSha256": "06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514",
       "displayPath": "/assets/images/normalized-display/06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514.webp",
-      "displaySha256": "9bf4df94b9607002a8d80b777c75d96f6453369fc3500ce1d207276a600b1af2",
+      "displaySha256": "a6e453662970a31f184d18bc7e6b889b8ff10b570a0f65687874222c34c75448",
       "productKeys": [
         "family:farabiotic-sabular-sachet-10"
       ],
@@ -1191,9 +1233,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "9bf4df94b9607002a8d80b777c75d96f6453369fc3500ce1d207276a600b1af2",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8.webp",
@@ -1216,7 +1265,7 @@
       "sourcePath": "/assets/images/published-products/073408fcc8715199c96ec0e953d2182700ec23aa1bea36ed13aea76c8e2d0df5.webp",
       "sourceSha256": "073408fcc8715199c96ec0e953d2182700ec23aa1bea36ed13aea76c8e2d0df5",
       "displayPath": "/assets/images/normalized-display/073408fcc8715199c96ec0e953d2182700ec23aa1bea36ed13aea76c8e2d0df5.webp",
-      "displaySha256": "c14450606a8a445c740415713fcd142a5301c7e7c9ffcca212f785170cb3bd11",
+      "displaySha256": "09a9e61cb046fc7ada822db0384d1e02722278e69762092306fd00303b4ee82a",
       "productKeys": [
         "family:majan-grains-date"
       ],
@@ -1224,15 +1273,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "c14450606a8a445c740415713fcd142a5301c7e7c9ffcca212f785170cb3bd11",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/075d8351dd1da710e104f5b020405da93a9cb29f5778f6eb22d433a610208a0b.webp",
       "sourceSha256": "075d8351dd1da710e104f5b020405da93a9cb29f5778f6eb22d433a610208a0b",
       "displayPath": "/assets/images/normalized-display/075d8351dd1da710e104f5b020405da93a9cb29f5778f6eb22d433a610208a0b.webp",
-      "displaySha256": "6ff2a67a26ffa80f5bff1afa0e4bfb0872c1bfa043e11647a38d555b909b2df4",
+      "displaySha256": "459cbcd6f592ef6d744ab661f321750563a21ba97764f357bd11dbdb6eb89b7d",
       "productKeys": [
         "family:farabiotic-ramnoflor-drops-5"
       ],
@@ -1240,9 +1296,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "6ff2a67a26ffa80f5bff1afa0e4bfb0872c1bfa043e11647a38d555b909b2df4",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743.webp",
@@ -1330,7 +1393,7 @@
       "sourcePath": "/assets/images/published-products/0a2165d0d0c10ccfb03a23d7c990ee16b1dddbbabefda40fa8d7e0558e64c767.webp",
       "sourceSha256": "0a2165d0d0c10ccfb03a23d7c990ee16b1dddbbabefda40fa8d7e0558e64c767",
       "displayPath": "/assets/images/normalized-display/0a2165d0d0c10ccfb03a23d7c990ee16b1dddbbabefda40fa8d7e0558e64c767.webp",
-      "displaySha256": "0be16b793ae13d0394886d7aba52aef503f110d543f3416d0dbe8338c52d27b4",
+      "displaySha256": "4b061cd4bdeffc4780c4cac6e873746eeabee2ed6971f5c687b162401eb13d25",
       "productKeys": [
         "base:eurhovital-osteo-juice"
       ],
@@ -1338,15 +1401,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "0be16b793ae13d0394886d7aba52aef503f110d543f3416d0dbe8338c52d27b4",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704.webp",
       "sourceSha256": "0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704",
       "displayPath": "/assets/images/normalized-display/0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704.webp",
-      "displaySha256": "e5543135b880ddeaca2ec32a958a1466c6ae3325fdb09a116958a24894886b02",
+      "displaySha256": "9742a7ddc835beb4fd192c060385dd9a12240b12be2f014ec8e16b03b92c7c1f",
       "productKeys": [
         "family:pediabest-arginine"
       ],
@@ -1354,15 +1424,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "e5543135b880ddeaca2ec32a958a1466c6ae3325fdb09a116958a24894886b02",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b.webp",
       "sourceSha256": "0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b",
       "displayPath": "/assets/images/normalized-display/0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b.webp",
-      "displaySha256": "bbdb35214f1bf255e417d44bbd5be4f365ba58bbfcf71dadd4283e9af8c102d4",
+      "displaySha256": "9eb88b17c46fbde88529148003829481612f95dab55b90657e85d615da7f85f0",
       "productKeys": [
         "family:gripe-mixture-nurse-harveyse"
       ],
@@ -1370,15 +1447,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "bbdb35214f1bf255e417d44bbd5be4f365ba58bbfcf71dadd4283e9af8c102d4",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0b099f3028e5917bf2de50aebbd5909acec537959b6ef4c395b2fed8028f60ce.webp",
       "sourceSha256": "0b099f3028e5917bf2de50aebbd5909acec537959b6ef4c395b2fed8028f60ce",
       "displayPath": "/assets/images/normalized-display/0b099f3028e5917bf2de50aebbd5909acec537959b6ef4c395b2fed8028f60ce.webp",
-      "displaySha256": "2e03756f2c9a904ba60f10cb7fd13d0ee5800269d51748e47b0a1cdaa1c8fccf",
+      "displaySha256": "4bf616798d9b044125f9c54f2612f372d56078e118b47afc22219c8857b14e98",
       "productKeys": [
         "family:meyer-kidicare-200"
       ],
@@ -1386,9 +1470,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "2e03756f2c9a904ba60f10cb7fd13d0ee5800269d51748e47b0a1cdaa1c8fccf",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a.webp",
@@ -1440,7 +1531,7 @@
       "sourcePath": "/assets/images/published-products/0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2.webp",
       "sourceSha256": "0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2",
       "displayPath": "/assets/images/normalized-display/0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2.webp",
-      "displaySha256": "6fcf3e1d3b49d9151af7b8235e241de40c3e15926c125d704c1bb26bdc073709",
+      "displaySha256": "44dc6e0470c6acfd20013068a2c4f41faf58bcc549d64655a1cd92fee22f7fca",
       "productKeys": [
         "family:dayonix-irofix-drops-30"
       ],
@@ -1448,15 +1539,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "6fcf3e1d3b49d9151af7b8235e241de40c3e15926c125d704c1bb26bdc073709",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0cb3777ad65aeca718b8a7f0c7d0a08b72741739c237e9f7c59cca07c8250a2e.webp",
       "sourceSha256": "0cb3777ad65aeca718b8a7f0c7d0a08b72741739c237e9f7c59cca07c8250a2e",
       "displayPath": "/assets/images/normalized-display/0cb3777ad65aeca718b8a7f0c7d0a08b72741739c237e9f7c59cca07c8250a2e.webp",
-      "displaySha256": "7b1e60d19dd52d17ddcda47fb3dab9ce14e6d5726bb47f073c29ecc65591c75e",
+      "displaySha256": "de59b371e339715c4ce74ce6bfe4425c016d3f9476032b3e3bea67d51ec57eff",
       "productKeys": [
         "base:gmp-protect-pouya"
       ],
@@ -1464,9 +1562,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "7b1e60d19dd52d17ddcda47fb3dab9ce14e6d5726bb47f073c29ecc65591c75e",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/10ac179fee7ff30b83f2606506e11a5c5865c66dce9f13c8baafeb7ed762ad17.png",
@@ -1488,7 +1593,7 @@
       "sourcePath": "/assets/images/published-products/136d08569f7b9f14f97349ac6712d20cf6081cb2c55b589385338824da8bd638.webp",
       "sourceSha256": "136d08569f7b9f14f97349ac6712d20cf6081cb2c55b589385338824da8bd638",
       "displayPath": "/assets/images/normalized-display/136d08569f7b9f14f97349ac6712d20cf6081cb2c55b589385338824da8bd638.webp",
-      "displaySha256": "437c33355b6c9c6c5bc03915315dc39dfc05410ee1f3dfd6fc9d8488bb235047",
+      "displaySha256": "de2981796ce3cda47a7e13c750cb17c62433d4de84915f9617bad614533910c8",
       "productKeys": [
         "base:biomil-soy"
       ],
@@ -1496,15 +1601,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "437c33355b6c9c6c5bc03915315dc39dfc05410ee1f3dfd6fc9d8488bb235047",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/14d34a82291cec6122572b8a2411cf6c1c381049f18fd20421be4e6a0aa341e1.png",
       "sourceSha256": "14d34a82291cec6122572b8a2411cf6c1c381049f18fd20421be4e6a0aa341e1",
       "displayPath": "/assets/images/normalized-display/14d34a82291cec6122572b8a2411cf6c1c381049f18fd20421be4e6a0aa341e1.webp",
-      "displaySha256": "f4238790f20b4607fd7e060b9c171a66ec60b51b9670abca43a767b82ae9e47f",
+      "displaySha256": "fabf4e6b7db9aa8de62a533856f027b51dee3662e11ee421e8ee6399741000f4",
       "productKeys": [
         "family:vione-bubblegum-60"
       ],
@@ -1512,9 +1624,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "f4238790f20b4607fd7e060b9c171a66ec60b51b9670abca43a767b82ae9e47f",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/14e5ccb35ed333e1038ca5ed85312f27de18a4c0838da1485284adb7eac51023.png",
@@ -1609,7 +1728,7 @@
       "sourcePath": "/assets/images/published-products/18abb4af0bb62b133ef31597bc4cd635eca3ebaed6d05af90ad5a3460dabe2c9.webp",
       "sourceSha256": "18abb4af0bb62b133ef31597bc4cd635eca3ebaed6d05af90ad5a3460dabe2c9",
       "displayPath": "/assets/images/normalized-display/18abb4af0bb62b133ef31597bc4cd635eca3ebaed6d05af90ad5a3460dabe2c9.webp",
-      "displaySha256": "963634a00f00c57da49c982cbe89d68a55609e788bfe77c6e8cbbebc41ded58f",
+      "displaySha256": "705cda717221cfe068f5e0fa6b88480dc95aa56ee314b9683dc6bc64a13147b2",
       "productKeys": [
         "family:pediasure-fsmp-400"
       ],
@@ -1617,15 +1736,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "963634a00f00c57da49c982cbe89d68a55609e788bfe77c6e8cbbebc41ded58f",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec.jpg",
       "sourceSha256": "19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec",
       "displayPath": "/assets/images/normalized-display/19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec.webp",
-      "displaySha256": "67a22a3d6b30d9ccb23a77d5b7686e747d67e3f249650fa3bb82417932d91acd",
+      "displaySha256": "746ed85d3132a51e9352090480a40243e8338015338412cbeed63541988ce54c",
       "productKeys": [
         "family:pediabest-d3-30"
       ],
@@ -1633,15 +1759,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "67a22a3d6b30d9ccb23a77d5b7686e747d67e3f249650fa3bb82417932d91acd",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/197a00d4e910e17a31653e2efc4aca809f5995181383b75b72f1ad35f2f1b7c8.webp",
       "sourceSha256": "197a00d4e910e17a31653e2efc4aca809f5995181383b75b72f1ad35f2f1b7c8",
       "displayPath": "/assets/images/normalized-display/197a00d4e910e17a31653e2efc4aca809f5995181383b75b72f1ad35f2f1b7c8.webp",
-      "displaySha256": "8168dfa9a480e7c684d17db1403967a3e936fdae122d701302e42478c5b97d8d",
+      "displaySha256": "c7017ae2b25c395397bb5095ed3b8f9f4015c4bb3b34bd7b42c08a0a062e0387",
       "productKeys": [
         "family:matilda-atopic-200"
       ],
@@ -1649,15 +1782,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "8168dfa9a480e7c684d17db1403967a3e936fdae122d701302e42478c5b97d8d",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/197ece27d2b4ec1112e3ca4f2815a5efbcfd243e8fa8bc0ad3e99798c26854d7.png",
       "sourceSha256": "197ece27d2b4ec1112e3ca4f2815a5efbcfd243e8fa8bc0ad3e99798c26854d7",
       "displayPath": "/assets/images/normalized-display/197ece27d2b4ec1112e3ca4f2815a5efbcfd243e8fa8bc0ad3e99798c26854d7.webp",
-      "displaySha256": "c297d7084ad098af4ff009c5742c26251087e5f05c02d2f9da38bb105c9d3b63",
+      "displaySha256": "386061a4cca92a8dfba6e3404a1e6196b3f076a42ca56155aee12e46d6163881",
       "productKeys": [
         "family:hydroderm-diaper-75"
       ],
@@ -1665,15 +1805,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "c297d7084ad098af4ff009c5742c26251087e5f05c02d2f9da38bb105c9d3b63",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/1ae04e8ed730addeb84fe879e099e836165e41c9211193fc9b1a3c6b96ecf0c4.webp",
       "sourceSha256": "1ae04e8ed730addeb84fe879e099e836165e41c9211193fc9b1a3c6b96ecf0c4",
       "displayPath": "/assets/images/normalized-display/1ae04e8ed730addeb84fe879e099e836165e41c9211193fc9b1a3c6b96ecf0c4.webp",
-      "displaySha256": "c1a4a2dc0776534ac42ab59be059fece6c3b304b54cb323778c89da7bccfd52b",
+      "displaySha256": "983ae4313595adcb61df0baab80f3201ac56cb4d178f324791b5da91b8823bb0",
       "productKeys": [
         "base:bebelac-2"
       ],
@@ -1681,15 +1828,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "c1a4a2dc0776534ac42ab59be059fece6c3b304b54cb323778c89da7bccfd52b",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/1bb56c60ee38dc198adcfde4b80ab141b0923d4612fa78980447afda8f65e009.jpg",
       "sourceSha256": "1bb56c60ee38dc198adcfde4b80ab141b0923d4612fa78980447afda8f65e009",
       "displayPath": "/assets/images/normalized-display/1bb56c60ee38dc198adcfde4b80ab141b0923d4612fa78980447afda8f65e009.webp",
-      "displaySha256": "51a1914ea4398c2ddc01f1a939aace73b46f4d326dbf82aa349d5c91303b7c67",
+      "displaySha256": "562ff09cab15356d150d520c2346cae73f53366d02dc2d200f8d9583305cdea6",
       "productKeys": [
         "family:kidowit-junior-vitap-500"
       ],
@@ -1697,9 +1851,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "51a1914ea4398c2ddc01f1a939aace73b46f4d326dbf82aa349d5c91303b7c67",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315.webp",
@@ -1739,7 +1900,7 @@
       "sourcePath": "/assets/images/published-products/1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376.webp",
       "sourceSha256": "1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376",
       "displayPath": "/assets/images/normalized-display/1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376.webp",
-      "displaySha256": "d55a69cb773fa9333dbabba2b57b2c390d1fce19fb33e725253c4792f7952430",
+      "displaySha256": "880e4f79d60b0b80960fa9c798b180b3a93c0035c1b44802e667552d47401cc5",
       "productKeys": [
         "base:vivakids-zinc-plus"
       ],
@@ -1747,9 +1908,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "d55a69cb773fa9333dbabba2b57b2c390d1fce19fb33e725253c4792f7952430",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/1d9ef202affbe87bc5d995c8877d78c6b4c218348690761805f8a84deeb32ce3.png",
@@ -1771,7 +1939,7 @@
       "sourcePath": "/assets/images/published-products/1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594.jpg",
       "sourceSha256": "1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594",
       "displayPath": "/assets/images/normalized-display/1f3eb2806f4537f6e8010b4a16254928fb1d03e8f2140effc5aa0fb283345594.webp",
-      "displaySha256": "6c0191d28cbdd99268a4b366eed68760e6f7c048a2e74829c1f0766be513bd16",
+      "displaySha256": "9d2b5f0c84e1169f6fea2bf519e60853b1f2684047479b247965f811918dcc01",
       "productKeys": [
         "base:kharazmi-adsol"
       ],
@@ -1779,15 +1947,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "6c0191d28cbdd99268a4b366eed68760e6f7c048a2e74829c1f0766be513bd16",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d.webp",
       "sourceSha256": "1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d",
       "displayPath": "/assets/images/normalized-display/1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d.webp",
-      "displaySha256": "176573e41c2147f52e05e37a87f248fbd6aeccd0918c36d1e7dde28f1755d195",
+      "displaySha256": "29ce0e45a160bf7e5edcd62e726d29b63e8805449d2943201e4c43141cea72fd",
       "productKeys": [
         "family:biomil-plus-junior-400"
       ],
@@ -1795,15 +1970,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "176573e41c2147f52e05e37a87f248fbd6aeccd0918c36d1e7dde28f1755d195",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e.png",
       "sourceSha256": "1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e",
       "displayPath": "/assets/images/normalized-display/1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e.webp",
-      "displaySha256": "39293c7a5818b8d76041b9927ce52bab256ea31aae5d3ed5f82aa35e668357bf",
+      "displaySha256": "aa80b36e21e5f3fb309048a3a74587516a70c8ab1653c117863b1f40a6c0a7b5",
       "productKeys": [
         "base:aptamil-1"
       ],
@@ -1811,15 +1993,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "39293c7a5818b8d76041b9927ce52bab256ea31aae5d3ed5f82aa35e668357bf",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/20ed93d7be9e9a7bd7597651c2a530241bceb34fd134898a3e8f8bca94df8e71.webp",
       "sourceSha256": "20ed93d7be9e9a7bd7597651c2a530241bceb34fd134898a3e8f8bca94df8e71",
       "displayPath": "/assets/images/normalized-display/20ed93d7be9e9a7bd7597651c2a530241bceb34fd134898a3e8f8bca94df8e71.webp",
-      "displaySha256": "bb92f6a2336e22dc1e26773a7d1604649da14178d67174e25c6df9951b1fe78c",
+      "displaySha256": "46e5169bb82e5a6cb4b5ad8d2a1e8b5a3af8d311e74dc59b6b3ac1222c5e7363",
       "productKeys": [
         "base:zisttakhmir-kidiguard"
       ],
@@ -1827,15 +2016,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "bb92f6a2336e22dc1e26773a7d1604649da14178d67174e25c6df9951b1fe78c",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70.webp",
       "sourceSha256": "2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70",
       "displayPath": "/assets/images/normalized-display/2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70.webp",
-      "displaySha256": "efc9a1b1710345ca5aed78d0a7c817383503736ac0cf94018743ae98d2cb3c4f",
+      "displaySha256": "ecd275a7130f29ac6df303246b8b194ec931005db0465eed73cab00521da62fa",
       "productKeys": [
         "base:dayonix-kidssi-ad"
       ],
@@ -1843,15 +2039,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "efc9a1b1710345ca5aed78d0a7c817383503736ac0cf94018743ae98d2cb3c4f",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212.webp",
       "sourceSha256": "21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212",
       "displayPath": "/assets/images/normalized-display/21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212.webp",
-      "displaySha256": "be085f74c430fac046481fae66a064037b72576e15ba1e089240dddbb9620bcf",
+      "displaySha256": "a70db1b4cbc2c68363a233c70b679235e94c53d619477cd6eeab59ed932ee549",
       "productKeys": [
         "family:vanda-bonizom-plus-150"
       ],
@@ -1859,15 +2062,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "be085f74c430fac046481fae66a064037b72576e15ba1e089240dddbb9620bcf",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/221800c06ee14d17459c4917ee9d32b64019d125b5c7da5fb328fd0dd369f531.webp",
       "sourceSha256": "221800c06ee14d17459c4917ee9d32b64019d125b5c7da5fb328fd0dd369f531",
       "displayPath": "/assets/images/normalized-display/221800c06ee14d17459c4917ee9d32b64019d125b5c7da5fb328fd0dd369f531.webp",
-      "displaySha256": "c4203af3bd791b244577e158387ce9b0947dadabca0dc3350a178beced76ef6b",
+      "displaySha256": "93f82d10c76b528119635dc8275751a4769e0790d1fef3aa9e790e73078cdfe1",
       "productKeys": [
         "family:elvina-kids-sun-spray-150"
       ],
@@ -1875,15 +2085,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "c4203af3bd791b244577e158387ce9b0947dadabca0dc3350a178beced76ef6b",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/233523e1608fa63d9057ee68355c64611e09932b40b3278856ceaa85568511fb.webp",
       "sourceSha256": "233523e1608fa63d9057ee68355c64611e09932b40b3278856ceaa85568511fb",
       "displayPath": "/assets/images/normalized-display/233523e1608fa63d9057ee68355c64611e09932b40b3278856ceaa85568511fb.webp",
-      "displaySha256": "18a89382cdff47323d65ca7edcc2bc9f7a245db41c3d20e820b0b2aff6ffca30",
+      "displaySha256": "523d79c69e84f67d9c5d808e37f98278a5d8fc2a68378ad34bcc5c9770a3b300",
       "productKeys": [
         "family:kimazi-lipiferr-drops-30"
       ],
@@ -1891,15 +2108,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "18a89382cdff47323d65ca7edcc2bc9f7a245db41c3d20e820b0b2aff6ffca30",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250.webp",
       "sourceSha256": "238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250",
       "displayPath": "/assets/images/normalized-display/238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250.webp",
-      "displaySha256": "469feacb2e363f54d5d8f833a9c40bba51e3c1219595bcf1f90fbad535c28ce2",
+      "displaySha256": "f28a3791e78662a09f996a449d88b453839396f421120a7a7506887d2fe17fc1",
       "productKeys": [
         "family:vitabiotics-wellbaby-iron-30"
       ],
@@ -1907,9 +2131,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "469feacb2e363f54d5d8f833a9c40bba51e3c1219595bcf1f90fbad535c28ce2",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec.webp",
@@ -1956,7 +2187,7 @@
       "sourcePath": "/assets/images/published-products/248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6.webp",
       "sourceSha256": "248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6",
       "displayPath": "/assets/images/normalized-display/248947797300713fcc2113bde3d2d6e28ced4820a0502d5da3de23642fa045d6.webp",
-      "displaySha256": "f7aefe67240336349a828c23a2687741e573c4ecc619652cf44911f800898055",
+      "displaySha256": "73d22d0c1d5026b347a0230ff23b8c5c6ebdc0d655e39da2e196d60c13fba949",
       "productKeys": [
         "family:aptakid-pronutra-3plus-400"
       ],
@@ -1964,15 +2195,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "f7aefe67240336349a828c23a2687741e573c4ecc619652cf44911f800898055",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66.webp",
       "sourceSha256": "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66",
       "displayPath": "/assets/images/normalized-display/24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66.webp",
-      "displaySha256": "25f9f5178338626b9b8b8d951f0ee06995d9c40984b487657c2de00060626214",
+      "displaySha256": "48aaaa51e5df14b4c3867a1ca68b6b65920f085eb18d7e729a0ed9d70dc8466a",
       "productKeys": [
         "family:zist-wellgut-eczema-30"
       ],
@@ -1980,9 +2218,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "25f9f5178338626b9b8b8d951f0ee06995d9c40984b487657c2de00060626214",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495.webp",
@@ -2011,7 +2256,7 @@
       "sourcePath": "/assets/images/published-products/2595ac8cb16c7ad743b08c11312f5b4a431601943fb2fe55b5b54067a4992fe9.png",
       "sourceSha256": "2595ac8cb16c7ad743b08c11312f5b4a431601943fb2fe55b5b54067a4992fe9",
       "displayPath": "/assets/images/normalized-display/2595ac8cb16c7ad743b08c11312f5b4a431601943fb2fe55b5b54067a4992fe9.webp",
-      "displaySha256": "3a69de5021a94bd7250700a384b35a1f918ba9cd85eae8327ebdb3f56c50fe72",
+      "displaySha256": "cabaae8df618cfb96560ec5c7098d45e1c13de7145320f884ab4bba1cb88ad37",
       "productKeys": [
         "family:biomil-lf-400"
       ],
@@ -2019,15 +2264,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "3a69de5021a94bd7250700a384b35a1f918ba9cd85eae8327ebdb3f56c50fe72",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/262e0f5778ba6f6437eb08c42db2230423e7f37d37208c3f2aaccc7110e37cbf.png",
       "sourceSha256": "262e0f5778ba6f6437eb08c42db2230423e7f37d37208c3f2aaccc7110e37cbf",
       "displayPath": "/assets/images/normalized-display/262e0f5778ba6f6437eb08c42db2230423e7f37d37208c3f2aaccc7110e37cbf.webp",
-      "displaySha256": "4d4026c68cbd35fa5c6f061bc223eabbb2b69ffb6f71e1ec3a8983fe74dc910a",
+      "displaySha256": "4e69c53d4276ecfcbe9192c5054f9b60a931f61d00b537f84cbb8c5cff59d22e",
       "productKeys": [
         "family:cerelac-wheat-milk"
       ],
@@ -2035,15 +2287,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "4d4026c68cbd35fa5c6f061bc223eabbb2b69ffb6f71e1ec3a8983fe74dc910a",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/268c18fbed776cba8014b76782da120c17727d1c2be1fedfedafbd6e44fc2e8c.webp",
       "sourceSha256": "268c18fbed776cba8014b76782da120c17727d1c2be1fedfedafbd6e44fc2e8c",
       "displayPath": "/assets/images/normalized-display/268c18fbed776cba8014b76782da120c17727d1c2be1fedfedafbd6e44fc2e8c.webp",
-      "displaySha256": "1de18456dd0fd5127383904bb60d98d47c106ed5a32c28bf7bfeb44842f46837",
+      "displaySha256": "cc872a297b5eb98fe6cfe632214279d8037b22800aa2eddc6bde97b943da473a",
       "productKeys": [
         "family:cerelac-multigrain-fruit"
       ],
@@ -2051,9 +2310,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "1de18456dd0fd5127383904bb60d98d47c106ed5a32c28bf7bfeb44842f46837",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/2737f9bb85b6304e44530f8cf871854b499478e2597d0a1af9387472ac1fafec.png",
@@ -2077,7 +2343,7 @@
       "sourcePath": "/assets/images/published-products/274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50.webp",
       "sourceSha256": "274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50",
       "displayPath": "/assets/images/normalized-display/274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50.webp",
-      "displaySha256": "faa7ad1f6a1f6a3c9c943675d2072cbba9208ac1912eb3298d07fec624739503",
+      "displaySha256": "b38d9f7e233c1bb73de2f504920443f7e8ca004e9d2edef7ba3d3560055b31e3",
       "productKeys": [
         "base:irox-baby-body-lotion"
       ],
@@ -2085,9 +2351,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "faa7ad1f6a1f6a3c9c943675d2072cbba9208ac1912eb3298d07fec624739503",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp",
@@ -2127,7 +2400,7 @@
       "sourcePath": "/assets/images/published-products/2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae.webp",
       "sourceSha256": "2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae",
       "displayPath": "/assets/images/normalized-display/2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae.webp",
-      "displaySha256": "deb62e27a1784fc226375ba89fa19d3c96964b135e6caf628e02194d6f15e9ac",
+      "displaySha256": "706ea5ac97e0f02cb5fffe14ec2fb73a3a53d7793b350c366206d7a65424d071",
       "productKeys": [
         "family:hihealth-felip-fort-30"
       ],
@@ -2135,9 +2408,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "deb62e27a1784fc226375ba89fa19d3c96964b135e6caf628e02194d6f15e9ac",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/2c254544b8a513ef3b4fbc37defa63f24bd0e92266e1fb6ed3ac3d486bd76eac.webp",
@@ -2175,7 +2455,7 @@
       "sourcePath": "/assets/images/published-products/2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b.webp",
       "sourceSha256": "2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b",
       "displayPath": "/assets/images/normalized-display/2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b.webp",
-      "displaySha256": "53717169afa7b60834fb2c3d9c38f6b3c711cfcef22587f3dbe4d9c0473a4d41",
+      "displaySha256": "124c37bc0bcf8dc098fd890821a87000163fbd7ebebc0dc53e07b0f7ee992090",
       "productKeys": [
         "family:zingavish-artiman"
       ],
@@ -2183,9 +2463,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "53717169afa7b60834fb2c3d9c38f6b3c711cfcef22587f3dbe4d9c0473a4d41",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b.webp",
@@ -2207,7 +2494,7 @@
       "sourcePath": "/assets/images/published-products/2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2.webp",
       "sourceSha256": "2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2",
       "displayPath": "/assets/images/normalized-display/2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2.webp",
-      "displaySha256": "32d0b824d1d1cfa3012fbaaf1d74945b9438a907fea0b951921640984696ec0b",
+      "displaySha256": "12bb38abfb7d6823aa11c64cfa9ba57f168f5754fbe3684f669675f7d4d04884",
       "productKeys": [
         "family:bsk-adzofer-30"
       ],
@@ -2215,15 +2502,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "32d0b824d1d1cfa3012fbaaf1d74945b9438a907fea0b951921640984696ec0b",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/2e6f23eae482f5c25f8bfd773565a68bf79ed06273f4ead5ca0c6f66f3c0c764.webp",
       "sourceSha256": "2e6f23eae482f5c25f8bfd773565a68bf79ed06273f4ead5ca0c6f66f3c0c764",
       "displayPath": "/assets/images/normalized-display/2e6f23eae482f5c25f8bfd773565a68bf79ed06273f4ead5ca0c6f66f3c0c764.webp",
-      "displaySha256": "d629318adbaeafd787d9c1b5761030e81f6e94835796dcd7adbe473145b7c484",
+      "displaySha256": "5ce39284cc096ec674530dca1e966c78e444f68c428a1686fd1f6fca207a85e4",
       "productKeys": [
         "base:bebelac-comfort"
       ],
@@ -2231,9 +2525,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "d629318adbaeafd787d9c1b5761030e81f6e94835796dcd7adbe473145b7c484",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18.webp",
@@ -2255,7 +2556,7 @@
       "sourcePath": "/assets/images/published-products/2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e.png",
       "sourceSha256": "2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e",
       "displayPath": "/assets/images/normalized-display/2eff22dcbb85e8240611593074273add8c680d874d64cd4c1c0990f40d70496e.webp",
-      "displaySha256": "c68089c6ff10a680d2196cc168989a1a99ef7b1a2a839d2d8daffdeab515bec3",
+      "displaySha256": "642fc282b9d7f2eb872512760ce7b6afa187fd60de53837e9bee2de23486e618",
       "productKeys": [
         "base:biogaia-drops"
       ],
@@ -2263,15 +2564,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "c68089c6ff10a680d2196cc168989a1a99ef7b1a2a839d2d8daffdeab515bec3",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0.webp",
       "sourceSha256": "302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0",
       "displayPath": "/assets/images/normalized-display/302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0.webp",
-      "displaySha256": "6552241b0e354de92e86cc5fad25c38c14cdd476aa496fc7e12f6f53bfd8b596",
+      "displaySha256": "2938b2df66b8db8afaba798e49d00336718d3bc20fa836f8b550ab2695889b1d",
       "productKeys": [
         "family:matilda-gentle-shampoo"
       ],
@@ -2279,15 +2587,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "6552241b0e354de92e86cc5fad25c38c14cdd476aa496fc7e12f6f53bfd8b596",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
       "sourceSha256": "30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf",
       "displayPath": "/assets/images/normalized-display/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
-      "displaySha256": "0f11a05a940a743a784e37750ce13692776016a50a15157feb5176507adc5c77",
+      "displaySha256": "3e1c4893a5a864747e47e41eda308af4dadde28e64edddb60486ba979a64c19d",
       "productKeys": [
         "family:tussiyan-kids-goldaru"
       ],
@@ -2295,9 +2610,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "0f11a05a940a743a784e37750ce13692776016a50a15157feb5176507adc5c77",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa.webp",
@@ -6355,6 +6677,42 @@
         "inspect_low_resolution"
       ],
       "backgroundMethod": "white_canvas_only",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "sourceSha256": "5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0",
+      "displayPath": "/assets/images/normalized-display/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "displaySha256": "60210694fe401eccd7b62ee5da268348e4f704dfd925a7f4f5e31e7adc707e5c",
+      "productKeys": [
+        "family:amorax-dana-125"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+      "sourceSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+      "displayPath": "/assets/images/normalized-display/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+      "displaySha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
+      "productKeys": [
+        "family:cephalexin-dana-250"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "source_pinned_mask",
       "displayAllowed": true,
       "clinicalApprovalGranted": false
     }
