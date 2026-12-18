@@ -231,6 +231,8 @@ export const DedicatedSupplementCategoryHub: React.FC<{
 
   const counseling = selectedVariant ? buildSupplementProductCounseling(selectedVariant) : null;
   const ironDetail = banner?.compareCategoryId === 'cmp_iron';
+  const formulaDetail = guide.id === 'supp_formula';
+  const compactProductDetail = ironDetail || formulaDetail;
 
   if (initialVariantId && !selectedVariant) return <section role="status" className="mano-sheet space-y-3 p-4"><h1 className="font-display-fa font-extrabold">محصول پیدا نشد</h1><p className="text-sm">شناسه محصول با این دسته تطابق ندارد.</p><button type="button" className="mano-btn-secondary min-h-[44px]" onClick={onBackToProducts ?? onBack}>بازگشت به محصولات</button></section>;
 
@@ -259,18 +261,20 @@ export const DedicatedSupplementCategoryHub: React.FC<{
     <section data-testid={`supplement-variant-page-${selectedVariant.id}`} className="mano-sheet space-y-4 p-3 sm:p-5">
       <button ref={backRef} type="button" data-testid="supplement-variant-back" onClick={onBackToProducts ?? onBack} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-bold text-[var(--mano-primary)] focus-visible:outline-2"><ArrowRight aria-hidden="true" className="h-4 w-4" />بازگشت به محصولات</button>
       <h1 className="break-words font-display-fa text-lg font-extrabold text-[var(--mano-ink)]">{selectedVariant.nameFa}</h1>
-      {!ironDetail ? productAudience : null}
+      {!compactProductDetail ? productAudience : null}
       {guide.id === 'supp_food_cereal' && childAgeMonths !== null && (childAgeMonths < 6 || (childAgeMonths < 12 && ['var_food_cerelac_wheat_honey','var_food_gainup_pediatric','var_food_pediasure_complete'].includes(selectedVariant.id)) || (childAgeMonths < 24 && selectedVariant.id === 'var_food_gainup_pediatric')) ? <SeverityAlert severity="danger" title="محدودیت سنی؛ مصرف خودسرانه مجاز نیست" body="سن کودک و برچسب دقیق محصول باید پیش از مصرف بررسی شود." /> : null}
-      {guide.id === 'supp_formula' ? <SeverityAlert severity="caution" title="شناسایی شیرخشک، نه توصیه تغییر" body="مرحله، ترکیب، نسبت آب و پودر و نیاز کودک باید با پزشک یا داروساز تأیید شوند؛ فرآورده‌های تخصصی صرفاً با نظر پزشک." /> : null}
-      <IranianProductVariantsSection key={selectedVariant.id} catalog={catalog} onlyVariantId={selectedVariant.id} childAgeMonths={childAgeMonths} compactDetail={ironDetail} detailSummary={ironDetail ? productAudience : undefined} />
+      {formulaDetail ? <SeverityAlert severity="caution" title="شناسایی شیرخشک، نه توصیه تغییر" body="مرحله، ترکیب، نسبت آب و پودر و نیاز کودک باید با پزشک یا داروساز تأیید شوند؛ فرآورده‌های تخصصی صرفاً با نظر پزشک." /> : null}
+      <IranianProductVariantsSection key={selectedVariant.id} catalog={catalog} onlyVariantId={selectedVariant.id} childAgeMonths={childAgeMonths} compactDetail={compactProductDetail} formulaDetail={formulaDetail} detailSummary={formulaDetail ? (
+        <DisclosureSection titleFa="این بسته برای چه گروهی ثبت شده؟" summaryTestId="formula-product-audience">{productAudience}</DisclosureSection>
+      ) : ironDetail ? productAudience : undefined} />
       <section className="rounded-xl border border-[var(--mano-danger-border)] p-3 text-xs leading-6 text-[var(--mano-ink)]">
         <h2 className="font-extrabold text-[var(--mano-danger)]">نکات ایمنی این گروه</h2>
         {guide.maxDoseFa ? <p>{guide.maxDoseFa}</p> : null}
         {guide.commonInteractionsFa ? <p>{guide.commonInteractionsFa}</p> : null}
         {[...guide.safetyChecksFa, ...guide.avoidOrCautionFa].map((note, i) => <p key={i}>• {note}</p>)}
       </section>
-      {ironDetail && productFaq ? (
-        <DisclosureSection key={`faq-${selectedVariant.id}`} titleFa="سؤال‌های رایج" summaryTestId="iron-product-faq">{productFaq}</DisclosureSection>
+      {compactProductDetail && productFaq ? (
+        <DisclosureSection key={`faq-${selectedVariant.id}`} titleFa="سؤال‌های رایج" summaryTestId={formulaDetail ? 'formula-product-faq' : 'iron-product-faq'}>{productFaq}</DisclosureSection>
       ) : productFaq}
       {banner ? <DisclosureSection titleFa="راهنمای علمی این گروه"><CategoryScienceBanner spec={banner} unifiedGuide={guide} /></DisclosureSection> : null}
       <button type="button" onClick={() => onAskPharmacist('supplement')} className="mano-btn-primary min-h-[48px] w-full">پرسش از داروساز</button>
