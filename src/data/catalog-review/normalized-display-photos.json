@@ -1069,7 +1069,7 @@
       "sourcePath": "/assets/images/products/vitaglobin-tonic-200.webp",
       "sourceSha256": "49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740",
       "displayPath": "/assets/images/normalized-display/49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740.webp",
-      "displaySha256": "be9bde02896b5eeca447d75019ef3f6709c3b928195f11626d2ea2fbf2872a6a",
+      "displaySha256": "0264012d0b7f242e967572f32bb77dfac4e8872387aa823d012ae2776b3f7d86",
       "productKeys": [
         "variant:var_iron_vitaglobin_tonic"
       ],
@@ -1077,15 +1077,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "be9bde02896b5eeca447d75019ef3f6709c3b928195f11626d2ea2fbf2872a6a",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/products/vivakids-multivitamin-drops-30.webp",
       "sourceSha256": "5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070",
       "displayPath": "/assets/images/normalized-display/5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070.webp",
-      "displaySha256": "3b05851d022b870f37c8275f41c3b65659d7e9938db6810f75f1b8e4af27e9b3",
+      "displaySha256": "38201b269ecbd5bfec103099547c085840e34ac4352fa2abf739b930cde23ce6",
       "productKeys": [
         "variant:var_multi_vivakids_drops"
       ],
@@ -1093,15 +1100,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "3b05851d022b870f37c8275f41c3b65659d7e9938db6810f75f1b8e4af27e9b3",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7.jpg",
       "sourceSha256": "006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7",
       "displayPath": "/assets/images/normalized-display/006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7.webp",
-      "displaySha256": "5ad64ad1b84350d3a6453b244b5334e98b59d0abccd0be0ba94cd84b93fc271e",
+      "displaySha256": "3665e2ce3645c1ceff0319c24149e7ca2166842fe4de315c2d8e6e1daff718b9",
       "productKeys": [
         "base:supramil-2"
       ],
@@ -1109,15 +1123,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "5ad64ad1b84350d3a6453b244b5334e98b59d0abccd0be0ba94cd84b93fc271e",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/007f50c62ace87ca7d74a365371830a5a68142bd3501932f09a65711c5e57f1a.webp",
       "sourceSha256": "007f50c62ace87ca7d74a365371830a5a68142bd3501932f09a65711c5e57f1a",
       "displayPath": "/assets/images/normalized-display/007f50c62ace87ca7d74a365371830a5a68142bd3501932f09a65711c5e57f1a.webp",
-      "displaySha256": "c939861a451fa7b37fbae751ae921b932e9c90261796d8cbc0b9bb7eb3d85de8",
+      "displaySha256": "1f3989e7b440d50c6f4244eb288d8e8655717eaabfe5eed904c07918cb6d9d4a",
       "productKeys": [
         "family:seagull-babyfirst-nappy-lotion-125"
       ],
@@ -1125,9 +1146,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "c939861a451fa7b37fbae751ae921b932e9c90261796d8cbc0b9bb7eb3d85de8",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp",
@@ -1151,7 +1179,7 @@
       "sourcePath": "/assets/images/published-products/019271c4460b787ab2d58ee7d8ee8fd2678b13001c1ad02eb436511b44af4af5.webp",
       "sourceSha256": "019271c4460b787ab2d58ee7d8ee8fd2678b13001c1ad02eb436511b44af4af5",
       "displayPath": "/assets/images/normalized-display/019271c4460b787ab2d58ee7d8ee8fd2678b13001c1ad02eb436511b44af4af5.webp",
-      "displaySha256": "a8e12c69c3309fe7533b869100d9bcf1966237732e2090b718fdf27e750a0e3c",
+      "displaySha256": "3404171b88707d3c3268940f8d647881c82acc8dd4260a5a62b694f71c203934",
       "productKeys": [
         "family:my-kids-roll-spf50plus"
       ],
@@ -1159,15 +1187,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "a8e12c69c3309fe7533b869100d9bcf1966237732e2090b718fdf27e750a0e3c",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/065162d32596c9cff1ca23eb4c853ada13874bab8da4d902def7686ffcad3286.png",
       "sourceSha256": "065162d32596c9cff1ca23eb4c853ada13874bab8da4d902def7686ffcad3286",
       "displayPath": "/assets/images/normalized-display/065162d32596c9cff1ca23eb4c853ada13874bab8da4d902def7686ffcad3286.webp",
-      "displaySha256": "a67a8f84ea222dd0d458ccfd521c545ae5cddfcf73de03baefc9b9303767345a",
+      "displaySha256": "83219e33d8f2ee028fe2196722a09548155922b5e14d32995466132296bcd274",
       "productKeys": [
         "family:seagull-babyfirst-urea-6-100"
       ],
@@ -1175,15 +1210,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "a67a8f84ea222dd0d458ccfd521c545ae5cddfcf73de03baefc9b9303767345a",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514.webp",
       "sourceSha256": "06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514",
       "displayPath": "/assets/images/normalized-display/06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514.webp",
-      "displaySha256": "9bf4df94b9607002a8d80b777c75d96f6453369fc3500ce1d207276a600b1af2",
+      "displaySha256": "a6e453662970a31f184d18bc7e6b889b8ff10b570a0f65687874222c34c75448",
       "productKeys": [
         "family:farabiotic-sabular-sachet-10"
       ],
@@ -1191,9 +1233,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "9bf4df94b9607002a8d80b777c75d96f6453369fc3500ce1d207276a600b1af2",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8.webp",
@@ -1216,7 +1265,7 @@
       "sourcePath": "/assets/images/published-products/073408fcc8715199c96ec0e953d2182700ec23aa1bea36ed13aea76c8e2d0df5.webp",
       "sourceSha256": "073408fcc8715199c96ec0e953d2182700ec23aa1bea36ed13aea76c8e2d0df5",
       "displayPath": "/assets/images/normalized-display/073408fcc8715199c96ec0e953d2182700ec23aa1bea36ed13aea76c8e2d0df5.webp",
-      "displaySha256": "c14450606a8a445c740415713fcd142a5301c7e7c9ffcca212f785170cb3bd11",
+      "displaySha256": "09a9e61cb046fc7ada822db0384d1e02722278e69762092306fd00303b4ee82a",
       "productKeys": [
         "family:majan-grains-date"
       ],
@@ -1224,15 +1273,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "c14450606a8a445c740415713fcd142a5301c7e7c9ffcca212f785170cb3bd11",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/075d8351dd1da710e104f5b020405da93a9cb29f5778f6eb22d433a610208a0b.webp",
       "sourceSha256": "075d8351dd1da710e104f5b020405da93a9cb29f5778f6eb22d433a610208a0b",
       "displayPath": "/assets/images/normalized-display/075d8351dd1da710e104f5b020405da93a9cb29f5778f6eb22d433a610208a0b.webp",
-      "displaySha256": "6ff2a67a26ffa80f5bff1afa0e4bfb0872c1bfa043e11647a38d555b909b2df4",
+      "displaySha256": "459cbcd6f592ef6d744ab661f321750563a21ba97764f357bd11dbdb6eb89b7d",
       "productKeys": [
         "family:farabiotic-ramnoflor-drops-5"
       ],
@@ -1240,9 +1296,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "6ff2a67a26ffa80f5bff1afa0e4bfb0872c1bfa043e11647a38d555b909b2df4",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743.webp",
@@ -1330,7 +1393,7 @@
       "sourcePath": "/assets/images/published-products/0a2165d0d0c10ccfb03a23d7c990ee16b1dddbbabefda40fa8d7e0558e64c767.webp",
       "sourceSha256": "0a2165d0d0c10ccfb03a23d7c990ee16b1dddbbabefda40fa8d7e0558e64c767",
       "displayPath": "/assets/images/normalized-display/0a2165d0d0c10ccfb03a23d7c990ee16b1dddbbabefda40fa8d7e0558e64c767.webp",
-      "displaySha256": "0be16b793ae13d0394886d7aba52aef503f110d543f3416d0dbe8338c52d27b4",
+      "displaySha256": "4b061cd4bdeffc4780c4cac6e873746eeabee2ed6971f5c687b162401eb13d25",
       "productKeys": [
         "base:eurhovital-osteo-juice"
       ],
@@ -1338,15 +1401,22 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "0be16b793ae13d0394886d7aba52aef503f110d543f3416d0dbe8338c52d27b4",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704.webp",
       "sourceSha256": "0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704",
       "displayPath": "/assets/images/normalized-display/0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704.webp",
-      "displaySha256": "e5543135b880ddeaca2ec32a958a1466c6ae3325fdb09a116958a24894886b02",
+      "displaySha256": "9742a7ddc835beb4fd192c060385dd9a12240b12be2f014ec8e16b03b92c7c1f",
       "productKeys": [
         "family:pediabest-arginine"
       ],
@@ -1354,9 +1424,16 @@
       "height": 1600,
       "longSide": 1312,
       "sourceFlags": [],
-      "backgroundMethod": "white_canvas_only",
+      "backgroundMethod": "mano_sop_reflow_existing_display",
       "displayAllowed": true,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "displayCorrectionReview": {
+        "reviewedOn": "2026-12-18",
+        "previousDisplaySha256": "e5543135b880ddeaca2ec32a958a1466c6ae3325fdb09a116958a24894886b02",
+        "method": "trim_existing_white_padding_scale_center_on_white",
+        "scope": "display derivative only; registered source file and identity/approval state unchanged",
+        "clinicalApprovalGranted": false
+      }
     },
     {
       "sourcePath": "/assets/images/published-products/0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b.webp",
