@@ -326,6 +326,11 @@
       "classification": "generic_or_ingredient_group; exclude from product SKU count"
     },
     {
+      "nameFa": "واکسن دیفتری، کزاز و فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3454/Diphtheria,-Tetanus,-and-Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
       "nameFa": "واکسن کزاز و فلج اطفال",
       "darooyabUrl": "https://www.darooyab.ir/G-3526/Tetanus-and-Poliomyelitis-Vaccines",
       "classification": "generic_or_ingredient_group; exclude from product SKU count"
@@ -341,13 +346,13 @@
       "classification": "generic_or_ingredient_group; exclude from product SKU count"
     },
     {
-      "nameFa": "واکسن کزاز و فلج اطفال",
-      "darooyabUrl": "https://www.darooyab.ir/G-3526/Tetanus-and-Poliomyelitis-Vaccines",
+      "nameFa": "گروه ژنریک شربت سرماخوردگی اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-4541/Pediatric-Gripe",
       "classification": "generic_or_ingredient_group; exclude from product SKU count"
     },
     {
-      "nameFa": "گروه ژنریک شربت سرماخوردگی اطفال",
-      "darooyabUrl": "https://www.darooyab.ir/G-4541/Pediatric-Gripe",
+      "nameFa": "شیر خشک نوزاد میلک ال ۱۱۰",
+      "darooyabUrl": "https://www.darooyab.ir/G-4820/MILK-AL-110-INFANT-POWDER",
       "classification": "generic_or_ingredient_group; exclude from product SKU count"
     }
   ],
