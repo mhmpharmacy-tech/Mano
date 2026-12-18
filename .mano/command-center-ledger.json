@@ -327,6 +327,26 @@
       "output_sha256": "4cb342bcd555e816a7f9f72fd31f990abd2b85ebfbafe16dc9338acc53c226a4",
       "status": "private_review_only",
       "note": "Archived candidate reads Behsa topical cream 0.1%, 15 g; 1600 px lossless private derivative. Original capture and public reuse unverified; no publication or clinical approval."
+    },
+    {
+      "id": "20261218-daana-official-product-403-source-byte-review",
+      "type": "image-candidate",
+      "observed_main": "742c52a9886642960ef9b0822e9956fa3bf18fb9",
+      "catalog_id": "family:amorax-dana-125",
+      "source": "https://www.daanapharma.com/ProductsDetails.php?id=403",
+      "original_sha256": "e186a2d5f4d3c6f2fd94722e784ec34ead46904b911683c918f0f302e7cac712",
+      "status": "official_source_private_review_hold_reuse_rights",
+      "note": "Original 1080px carton and bottle; Daana Amorax 125 and amoxicillin legible. Matched manufacturer product card and detail photo hashes; colored background, public-use permission not established."
+    },
+    {
+      "id": "20261218-daana-official-product-407-source-byte-review",
+      "type": "image-candidate",
+      "observed_main": "742c52a9886642960ef9b0822e9956fa3bf18fb9",
+      "catalog_id": "family:cephalexin-dana-250",
+      "source": "https://www.daanapharma.com/ProductsDetails.php?id=407",
+      "original_sha256": "52f3e290ab227806007f20df2bcba6e3160a02973e0a2e07055b567f064d1594",
+      "status": "official_source_private_review_hold_reuse_rights",
+      "note": "Original 1080px carton and bottle; Daana Cefal-X 250 and cephalexin legible. Matched manufacturer product card and detail photo hashes; colored background, public-use permission not established."
     }
   ]
 }
