@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseMain": "367bfbfd508ef098b0d63f1f8727a70aabca62d5",
+  "mode": "PROFESSIONAL_REVIEW_ONLY",
+  "policy": "Source-linked professional review only. No local label verification, clinical approval, family publication, dose activation, or automatic equivalence. Numeric pharmacokinetics retain source population and route; not dosing rules.",
+  "sourceRegister": [
+    {
+      "id": "metro",
+      "title": "DailyMed LIKMEZ metronidazole oral suspension",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e20c14eb-5361-4a93-ab46-a7bd9aeb9b98",
+      "sections": "7,8.6–8.7,12.3–12.4",
+      "scope": "US suspension; PK in healthy adults and separate neonatal study",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "meb100",
+      "title": "DailyMed EMVERM mebendazole chewable",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+      "sections": "5.1–5.3,12",
+      "scope": "US 100 mg chewable; interaction and infant convulsions",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "meb500",
+      "title": "DailyMed VERMOX mebendazole chewable",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a720c424-517a-461b-8e13-6c37caf8aa3f",
+      "sections": "12.3",
+      "scope": "US 500 mg chewable; general PK not exact 100 mg pediatric product",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "alb",
+      "title": "DailyMed albendazole tablet",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=852f013f-6759-4438-83c1-8ff48133dc85",
+      "sections": "2.3,5,12.3–12.4",
+      "scope": "US 200 mg tablets; systemic indications, not local chewable identity",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "sth",
+      "title": "CDC Clinical Care of Soil-transmitted Helminths",
+      "url": "https://www.cdc.gov/sth/hcp/clinical-care/index.html",
+      "sections": "Treatment options, care precautions, 2024-06-03",
+      "scope": "US clinical guidance; includes US off-label indications",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "pin",
+      "title": "CDC Clinical Overview of Pinworm Infection",
+      "url": "https://www.cdc.gov/pinworm/hcp/clinical-overview/",
+      "sections": "Prevention, treatment, 2024-02-20",
+      "scope": "US clinical guidance; not routine deworming advice",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "carb980",
+      "title": "GelTears SmPC",
+      "url": "https://www.medicines.org.uk/emc/medicine/13183/spc",
+      "sections": "5.1–5.2",
+      "scope": "UK carbomer 980 gel",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "carb974",
+      "title": "Liquivisc SmPC",
+      "url": "https://www.medicines.org.uk/emc/medicine/24741/spc",
+      "sections": "5.1–5.2,6.1",
+      "scope": "UK carbomer 974P gel",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "pva",
+      "title": "DailyMed Polyvinyl Alcohol Ophthalmic Solution 1.4%",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=f18b61da-4033-341a-e053-2a95a90a8ebf&type=display",
+      "sections": "Drug Facts, warnings",
+      "scope": "US lubricant example, not confirmed Iranian product",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "sal065",
+      "title": "DailyMed Saline Nasal Spray 0.65%",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=ed30a7f9-7132-42da-9bed-63a9b1c80ab2&type=display",
+      "sections": "Drug Facts",
+      "scope": "US nasal spray/drop dispenser example",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "sal09",
+      "title": "DailyMed 0.9% Sodium Chloride Saline Solution",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=546af257-dbd1-11fc-e063-6394a90a8e0a",
+      "sections": "Uses and warnings",
+      "scope": "Reported US label, no inference of FDA approval",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "fda",
+      "title": "FDA Should You Give Kids Medicine for Coughs and Colds?",
+      "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "sections": "Non-drug symptom relief",
+      "scope": "General guidance",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    },
+    {
+      "id": "zno",
+      "title": "DailyMed Rite Aid Zinc Oxide Ointment 20%",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=40bb7537-f393-4424-86cc-c7dda77d2818&type=display",
+      "sections": "Drug Facts, Uses and Warnings",
+      "scope": "US skin protectant example",
+      "accessedOn": "2026-12-18",
+      "verification": "Relevant retrieved label or guideline sections reviewed; local label and independent clinical review pending."
+    }
+  ],
+  "rows": [
+    {
+      "id": "metronidazole-suspension",
+      "active": "مترونیدازول",
+      "forms": [
+        "سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:metronidazole-emad",
+        "family:metronidazole-pakdaru",
+        "family:metromax-tehranchemie",
+        "family:metronidazole-alhavi"
+      ],
+      "halfLife": [
+        {
+          "valueText": "mean 9 h",
+          "population": "healthy adults, LIKMEZ suspension",
+          "route": "oral",
+          "ref": "metro"
+        },
+        {
+          "valueText": "109 to 22.5 h",
+          "population": "newborns in first 3 days of life, gestational ages 28 to 40 weeks; historical label study",
+          "route": "not specified in cited neonatal passage",
+          "ref": "metro"
+        }
+      ],
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "نیتروایمیدازول؛ پس از فعال‌سازی در ارگانیسم حساس، مشتقات واکنش‌پذیر سنتز DNA را مختل می‌کنند.",
+      "pkFa": "سوسپانسیون مرجع جذب خوراکی خوب دارد؛ غذا زمان و اوج جذب را تغییر می‌دهد ولی مواجهه کلی مشابه گزارش شده است. در نوزاد دفع وابسته به سن بارداری و کندتر است؛ در بیماری کبدی شدید مواجهه افزایش و در ESRD متابولیت‌ها ممکن است تجمع یابند.",
+      "safetyFa": "تداخل وارفارین، لیتیوم، بوسولفان و دی‌سولفیرام در مرجع مطرح است؛ محدودیت‌ها و بیماری‌های زمینه‌ای از جمله Cockayne باید بررسی شوند. در برچسب EMVERM موارد SJS/TEN در مصرف هم‌زمان مبندازول و مترونیدازول گزارش شده و پرهیز از هم‌زمانی توصیه شده است؛ این پرچم پژوهشی جایگزین تصمیم داروساز نیست.",
+      "refs": [
+        "metro",
+        "meb100"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "mebendazole-chewable",
+      "active": "مبندازول",
+      "forms": [
+        "قرص جویدنی خوراکی"
+      ],
+      "productKeys": [
+        "family:mebendazole-mehr-100",
+        "family:mebendazole-rouz-100",
+        "family:mebendazole-modava-100",
+        "family:mebendazole-nikan-100"
+      ],
+      "halfLife": [
+        {
+          "valueText": "3–6 h",
+          "population": "most patients, oral reference label",
+          "route": "oral",
+          "ref": "meb500"
+        }
+      ],
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "ضدانگل بنزیمیدازولی؛ اختلال در عملکرد توبولین و متابولیسم انگل.",
+      "pkFa": "متابولیسم کبدی گسترده و دفع عمدتاً مدفوعی. در مطالعه محدود قرص ۵۰۰ میلی‌گرمی، مواجهه کودکان ۱ تا ۳ سال بیشتر از بزرگسالان گزارش شد؛ تعمیم به قرص ۱۰۰ میلی‌گرمی ممنوع.",
+      "safetyFa": "مرجع ۱۰۰ میلی‌گرمی آمریکا از دو سالگی تأیید دارد؛ تشنج در شیرخوار زیر یک سال گزارش شده. اندیکاسیون، سن، رژیم و سلامت کبد باید بررسی شوند. در برچسب EMVERM موارد SJS/TEN در مصرف هم‌زمان مبندازول و مترونیدازول گزارش شده و پرهیز از هم‌زمانی توصیه شده است؛ این پرچم پژوهشی جایگزین تصمیم داروساز نیست.",
+      "refs": [
+        "meb100",
+        "meb500",
+        "sth",
+        "pin"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "albendazole-chewable",
+      "active": "آلبندازول",
+      "forms": [
+        "قرص جویدنی خوراکی"
+      ],
+      "productKeys": [
+        "family:albendazole-cipla-400",
+        "family:alenda-sina-400",
+        "family:kingazole-rayan-400"
+      ],
+      "halfLife": [
+        {
+          "valueText": "8–12 h",
+          "analyte": "albendazole sulfoxide",
+          "population": "healthy subjects and hydatid/neurocysticercosis patients, not pediatric-specific",
+          "route": "oral",
+          "ref": "alb"
+        }
+      ],
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "اتصال به بتاتوبولین انگل و مهار تشکیل میکروتوبول، کاهش برداشت گلوکز و ذخیره انرژی.",
+      "pkFa": "جذب خوراکی محدود و تبدیل سریع به متابولیت فعال سولفوکسید؛ غذای پرچرب مواجهه سیستمیک را زیاد می‌کند. نیمه‌عمر ثبت‌شده مربوط به متابولیت است.",
+      "safetyFa": "مصرف با غذا برای برخی عفونت‌های بافتی در برچسب سیستمیک با توصیه ناشتا برای بعضی کرم‌های روده‌ای در راهنمای CDC متفاوت است؛ دستور واحد ساخته نشود. پایش CBC و آنزیم‌های کبدی در رژیم‌های سیستمیک طولانی و خطر جنینی بر اساس اندیکاسیون بررسی شود. زیر دو سال نیازمند ارزیابی سود و زیان است.",
+      "refs": [
+        "alb",
+        "sth",
+        "pin"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "carbomer-eye",
+      "active": "کربومر",
+      "forms": [
+        "ژل چشمی"
+      ],
+      "productKeys": [
+        "family:carbomer-sina-gel-10"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "پلیمر آب‌دوست با جرم مولکولی بالا؛ تشکیل لایه مرطوب‌کننده و روان‌کننده روی سطح چشم.",
+      "pkFa": "در SmPC ژل مرجع مطالعه PK انسانی گزارش نشده؛ نفوذ به بافت چشم به دلیل اندازه مولکول احتمالاً محدود است. ماندگاری سطحی با نیمه‌عمر حذف یکی نیست.",
+      "safetyFa": "نوع کاربومر، غلظت، نگهدارنده و مدت مصرف پس از باز شدن باید بر اساس ژل ایرانی بررسی شود. درد یا تغییر دید به ارزیابی جداگانه نیاز دارد.",
+      "refs": [
+        "carb980",
+        "carb974",
+        "pva"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "polyvinyl-alcohol-ophthalmic",
+      "active": "پلی وینیل الکل",
+      "forms": [
+        "محلول قطره چشمی"
+      ],
+      "productKeys": [
+        "family:sinatears-sina-10"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "روان‌کننده چشمی برای کاهش موقت ناراحتی ناشی از خشکی.",
+      "pkFa": "مرجع OTC اطلاعات PK عددی ندارد؛ نیمه‌عمر و مدت اثر محصول ایرانی نامشخص است.",
+      "safetyFa": "هویت گزارش‌شده محصول ایرانی باید دوباره با بسته و بروشور تطبیق داده شود؛ مرجع خارجی بر منع آلودگی نوک قطره‌چکان و ارزیابی درد، تغییر دید یا قرمزی پایدار تأکید دارد.",
+      "refs": [
+        "pva"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "saline-nasal",
+      "active": "سدیم کلراید",
+      "forms": [
+        "اسپری بینی",
+        "قطره بینی"
+      ],
+      "productKeys": [
+        "family:saline-ani-spray-065",
+        "family:saline-ramo-drop-065",
+        "family:normonix-jaber",
+        "family:soloride-kharazmi",
+        "family:rhinop-drop-065",
+        "family:saline-ani-spray-09",
+        "family:rhinop-spray-09",
+        "family:db-saline-spray",
+        "family:saline-toliddaru-drop",
+        "family:saline-amin-drop",
+        "family:rinosaltin-sina",
+        "family:rhinop-spray-065"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "مرطوب‌سازی و پاک‌سازی مکانیکی مخاط بینی؛ ضداحتقان آدرنرژیک نیست.",
+      "pkFa": "برای اثر فیزیکی موضعی این گروه، تعریف نیمه‌عمر دارویی سیستمیک در برچسب‌های بررسی‌شده وجود ندارد.",
+      "safetyFa": "۰٫۶۵٪ و ۰٫۹٪، قطره، اسپری و نوع دستگاه، نگهدارنده و استریلیتی باید جدا ثبت شوند؛ دستور دستگاه عمومی به شیرخوار منتقل نشود. اپلیکاتور مشترک خطر انتقال آلودگی دارد.",
+      "refs": [
+        "sal065",
+        "sal09",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "zinc-oxide-skin",
+      "active": "زینک اکساید",
+      "forms": [
+        "پماد موضعی"
+      ],
+      "productKeys": [
+        "family:zinc-irandarou-oint-30",
+        "family:zinc-sobhan-oint-30",
+        "family:behzinc-behvazan-oint-30"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "محافظ فیزیکی پوست در برابر رطوبت و تحریک ناشی از پوشک.",
+      "pkFa": "برچسب محافظ پوستی مرجع PK سیستمیک یا نیمه‌عمر عددی ندارد؛ زینک موضعی با مکمل خوراکی معادل نیست.",
+      "safetyFa": "مقدار زینک اکساید و اجزای پایه هر پماد ایرانی جدا بررسی شوند؛ درد، زخم شدید، عفونت احتمالی یا تداوم علائم به ارزیابی نیاز دارد. به چشم منتقل نشود.",
+      "refs": [
+        "zno"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "coverageAudit": {
+    "scope": "ingredient-clinical-review.json only",
+    "registryProfiles": 138,
+    "priorMonographProfiles": 60,
+    "priorUniqueProductKeys": 206,
+    "newProfiles": 7,
+    "newUniqueProductKeys": 28,
+    "projectedMonographProfiles": 67,
+    "projectedUniqueProductKeys": 234,
+    "remainingRegistryProfileIds": [
+      "guaifenesin-chlorpheniramine-phenylephrine",
+      "tobramycin-dexamethasone-eye",
+      "ivy-dry-extract-syrup",
+      "supplement-iron-1",
+      "supplement-iron-2",
+      "supplement-iron-3",
+      "supplement-iron-4",
+      "supplement-iron-5",
+      "supplement-iron-6",
+      "supplement-d3-1",
+      "supplement-probiotic-1",
+      "supplement-probiotic-2",
+      "supplement-probiotic-3",
+      "supplement-probiotic-4",
+      "supplement-probiotic-5",
+      "supplement-probiotic-6",
+      "supplement-probiotic-7",
+      "supplement-probiotic-8",
+      "supplement-probiotic-9",
+      "supplement-probiotic-10",
+      "supplement-probiotic-11",
+      "supplement-probiotic-12",
+      "supplement-bone-1",
+      "supplement-bone-2",
+      "supplement-bone-3",
+      "supplement-bone-4",
+      "supplement-bone-5",
+      "supplement-bone-6",
+      "supplement-bone-7",
+      "supplement-multi-1",
+      "supplement-multi-2",
+      "supplement-multi-3",
+      "supplement-multi-4",
+      "supplement-multi-5",
+      "supplement-multi-6",
+      "supplement-multi-7",
+      "supplement-omega-1",
+      "supplement-omega-2",
+      "supplement-omega-3",
+      "supplement-amino-growth-1",
+      "supplement-amino-growth-2",
+      "supplement-amino-growth-3",
+      "supplement-amino-growth-4",
+      "supplement-amino-growth-5",
+      "supplement-amino-growth-6",
+      "supplement-immune-nutrients-1",
+      "supplement-immune-nutrients-2",
+      "supplement-immune-nutrients-3",
+      "supplement-immune-nutrients-4",
+      "supplement-omega-extra-1",
+      "phenol-glycerin-otic-review",
+      "ivy-menthol-oral-solution-review",
+      "supplement-dha-ade-drops-review",
+      "supplement-multivitamin-gummy-review",
+      "supplement-d3-gummy-review",
+      "supplement-iron-multivitamin-drops-review",
+      "supplement-reuteri-unidentified-strain-sachet",
+      "pelargonium-honey-syrup-review",
+      "thyme-ivy-marshmallow-syrup-review",
+      "ivy-dry-extract-reported-syrup-review",
+      "supplement-vitamin-ad-drops-review",
+      "supplement-vivakids-multivitamin-mineral-review",
+      "supplement-pediabest-multivitamin-syrup-review",
+      "sanostol-multivitamin-carton-review",
+      "sanostol-iron-carton-review",
+      "sanostol-zinc-carton-review",
+      "eurhovital-zinc-plus-oral-review",
+      "eurhovital-omega3-plus-oral-review",
+      "eurhovital-osteo-juice-oral-review",
+      "biogaia-protectis-dsm17938-review",
+      "zadiron-iron-zinc-ad-review"
+    ],
+    "identityHolds": [
+      "guaifenesin-chlorpheniramine-phenylephrine",
+      "tobramycin-dexamethasone-eye",
+      "phenol-glycerin-otic-review"
+    ],
+    "identityHoldsReason": "Retain as unresolved catalog review leads; no new monograph or product/route endorsement until identity and owner corrections reconciled."
+  }
+}
