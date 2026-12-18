@@ -15,3 +15,15 @@ test('atlas detail prioritizes identity and nonurgent product actions before edu
   assert.match(source, /در صورت علائم خطر منتظر پاسخ نمانید/);
   assert.match(source, /<details[^>]*><summary[^>]*>آموزش عمومی مصرف دارو<\/summary><MedicationUseEducation \/>/);
 });
+
+test('different-shape or different-strength reference images load only after explicit disclosure', () => {
+  const source = readFileSync(new URL('../components/AtlasProductDetail.tsx', import.meta.url), 'utf8');
+  assert.match(source, /residual\?\.kind==='related_form'\|\|residual\?\.kind==='related_strength'/);
+  const warning = source.indexOf('{residual.warning}');
+  const disclosure = source.indexOf('data-testid="atlas-different-package-reference"');
+  const conditional = source.indexOf('{referenceOpen&&', disclosure);
+  const recall = source.indexOf('{residual.noticeUrl', conditional);
+  assert.ok(warning >= 0 && warning < disclosure && disclosure < conditional && conditional < recall);
+  assert.match(source, /aria-expanded=\{referenceOpen\} aria-controls=\{referencePanelId\}/);
+  assert.match(source, /onClick=\{\(\)=>setReferenceOpen\(open=>!open\)\}/);
+});

@@ -4,7 +4,7 @@ import { buildAtlasRespiratoryCounseling } from '../domain/atlasRespiratoryCouns
 import { AtlasNutritionCounseling } from './AtlasNutritionCounseling.tsx';
 import { MedicationUseEducation } from './MedicationUseEducation.tsx';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { useMano } from '../state/ManoStore.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct } from '../domain/publicAtlasProduct.ts';
 import { atlasResidualReference } from '../domain/atlasResidualReference.ts';
@@ -16,6 +16,9 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
   const photo=atlasProductPhotoState(productKey);
   const entry=photo.kind==='available'?photo.entry:undefined;
   const residual=atlasResidualReference(productKey);
+  const differentReference=residual?.kind==='related_form'||residual?.kind==='related_strength';
+  const [referenceOpen,setReferenceOpen]=useState(false);
+  const referencePanelId=useId();
   const babyCare=buildAtlasBabyCareCounseling(productKey);
   const dermatology=buildAtlasDermatologyCounseling(productKey);
   const respiratory=buildAtlasRespiratoryCounseling(productKey);
@@ -25,6 +28,11 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
     headingRef.current?.focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
   },[productKey]);
+  const residualImage=residual && (failed?
+    <p role="status">تصویر مرجع در دسترس نیست</p>:
+    <a href={normalizedPackshotPath(residual.path)} target="_blank" rel="noopener noreferrer" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
+      <img src={normalizedPackshotPath(residual.path)} alt={residual.title} onError={()=>setFailed(true)} className="block h-full w-full object-contain"/>
+    </a>);
   return <section className="space-y-4 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4" dir="rtl" data-testid="atlas-product-detail">
     <button type="button" className="mano-btn-outline min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'product-atlas'})}>بازگشت به اطلس</button>
     {!product?<p role="status">این محصول در کاتالوگ فعال در دسترس نیست. از اطلس دوباره جست‌وجو کنید.</p>:<>
@@ -53,9 +61,19 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       {entry.visual.limitation&&<p className="text-xs leading-6">{entry.visual.limitation}</p>}
       {entry.visual.otherBrandNames?.length?<p className="text-sm">نام‌های مرتبط (فقط برای شناسایی؛ معادل‌بودن تأیید نشده): {entry.visual.otherBrandNames.join('، ')}</p>:null}
       </>:residual?<section className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-residual-reference">
-        <h2 className="font-bold">{residual.title}</h2>
+        <h2 className="font-bold">{differentReference?'عکس دقیق این بسته ثبت نشده است':residual.title}</h2>
         <p className="text-sm font-bold leading-7">{residual.warning}</p>
-        {failed?<p role="status">تصویر مرجع در دسترس نیست</p>:<a href={residual.path} target="_blank" rel="noopener noreferrer" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(residual.path)} alt={residual.title} onError={()=>setFailed(true)} className="block h-full w-full object-contain"/></a>}
+        {differentReference?<div data-testid="atlas-different-package-reference" className="space-y-2 rounded-lg border border-[var(--mano-border)] p-2">
+          <button type="button" aria-expanded={referenceOpen} aria-controls={referencePanelId} className="min-h-[44px] cursor-pointer p-2 text-start text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2" onClick={()=>setReferenceOpen(open=>!open)}>
+            {referenceOpen?'بستن تصویر مرجع متفاوت':'دیدن تصویر متفاوت، فقط برای تشخیص تفاوت بسته‌ها'}
+          </button>
+          <div id={referencePanelId} hidden={!referenceOpen}>
+            {referenceOpen&&<>
+              <p className="text-sm font-bold">{residual.title}</p>
+              {residualImage}
+            </>}
+          </div>
+        </div>:residualImage}
         {residual.noticeUrl&&<a href={residual.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-sm underline">اطلاعیه فراخوان سازنده</a>}
         <p className="text-xs">این مرجع تصویر دقیق محصول و مجوز مصرف یا جایگزینی نیست.</p>
       </section>:<p className="rounded-xl border border-[var(--mano-border)] p-3 text-sm">مرجع تصویری عمومی ثبت نشده است. اطلاعات زیر صرفاً داده‌های متنی کاتالوگ هستند.</p>}
