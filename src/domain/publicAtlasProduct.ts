@@ -4,7 +4,7 @@ import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import { publishedPackageVisualFor } from './publishedPackageVisual.ts';
 import { createPackageSearchMatcher, normalizePackageSearch } from './packagePhotoSearch.ts';
-import type { AtlasIdentity } from './atlasComparison.ts';
+import { compareAtlasField, type AtlasIdentity } from './atlasComparison.ts';
 
 type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
 export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; reportedIdentity?: AtlasIdentity | null };
@@ -89,17 +89,11 @@ export const ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE = 'عکس دقیق این غ�
 // Match only recorded commercial names and manufacturers; unknown values fail closed.
 function sameMedicineBrand(a: AtlasProduct | undefined, b: AtlasProduct | undefined) {
   if (!a || !b) return false;
-  const normalize = (value: string | null | undefined) => normalizePackageSearch(value ?? '').trim();
-  const makerA = normalize(a.reportedIdentity?.manufacturer || a.company);
-  const makerB = normalize(b.reportedIdentity?.manufacturer || b.company);
-  const brandA = normalize(a.name.split(' — ')[0]);
-  const brandB = normalize(b.name.split(' — ')[0]);
-  const identityMatches = (['active', 'form', 'strength'] as const).every(field => {
-    const left = normalize(a.reportedIdentity?.[field]);
-    const right = normalize(b.reportedIdentity?.[field]);
-    return !!left && !!right && left === right;
-  });
-  return !!makerA && !!makerB && !!brandA && !!brandB && makerA === makerB && brandA === brandB && identityMatches;
+  const makerMatches = compareAtlasField(a.reportedIdentity?.manufacturer || a.company, b.reportedIdentity?.manufacturer || b.company) === 'same_text';
+  const brandMatches = compareAtlasField(a.name.split(' — ')[0], b.name.split(' — ')[0]) === 'same_text';
+  const identityMatches = (['active', 'form', 'strength'] as const).every(field =>
+    compareAtlasField(a.reportedIdentity?.[field], b.reportedIdentity?.[field]) === 'same_text');
+  return makerMatches && brandMatches && identityMatches;
 }
 export function atlasProductPhotoState(key: string) {
   const entry = findPublicAtlasProduct(key);
