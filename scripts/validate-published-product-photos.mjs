@@ -564,6 +564,32 @@ for (const p of registry.entries) {
     const display = readFileSync(resolve(root, 'public' + d.displayPath));
     assert.equal(e.displayBytes, display.length);
     assert.equal(createHash('sha256').update(display).digest('hex'), displayHash);
+  } else if (p.productKey === 'family:seagull-babyfirst-moisture-100') {
+    const c = catalog.items.find(c => c.key === p.productKey);
+    const sourceHash = '95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73';
+    const displayHash = '717bcdce57be6145f0d267810e769efe68b4f103eb9aa02bc5affc24f062ba9f';
+    const page = 'https://www.akhavilab.com/fa/product/549.html';
+    assert(c && c.sourceStatus !== 'conflict');
+    assert.equal(p.sourceManifest, '20261218-babyfirst-official-source-rights-hold.json');
+    assert.equal(p.sha256, sourceHash);
+    assert.equal(p.path, '/assets/images/published-products/' + sourceHash + '.jpg');
+    assert.equal(p.sourcePage, page);
+    assert.equal(p.visualKind, 'package_reference');
+    assert.equal(p.name, c.name);
+    assert.equal(p.category, c.group);
+    assert.equal(p.clinicalApprovalGranted, false);
+    const exact = displayRegistry.entries.filter(d => d.sourcePath === p.path);
+    assert.equal(exact.length, 1);
+    const [d] = exact;
+    assert.deepEqual(d.productKeys, [p.productKey]);
+    assert.equal(d.sourceSha256, sourceHash);
+    assert.equal(d.displaySha256, displayHash);
+    assert.equal(d.displayPath, '/assets/images/normalized-display/' + sourceHash + '.webp');
+    assert.deepEqual([d.width, d.height, d.longSide], [1600, 1600, 1312]);
+    assert.equal(d.displayAllowed, true);
+    assert.equal(d.clinicalApprovalGranted, false);
+    const display = readFileSync(resolve(root, 'public' + d.displayPath));
+    assert.equal(createHash('sha256').update(display).digest('hex'), displayHash);
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
