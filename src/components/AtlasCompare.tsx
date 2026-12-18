@@ -43,6 +43,9 @@ export function AtlasCompare() {
   const a = productByKey.get(first);
   const b = productByKey.get(second);
   const rows = a && b ? compareAtlasIdentities(a.reportedIdentity ?? {}, b.reportedIdentity ?? {}) : [];
+  const differences = rows.filter(row => row.status === 'different_text');
+  const unknown = rows.filter(row => row.status === 'unknown');
+  const same = rows.filter(row => row.status === 'same_text');
   return <details className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4" data-testid="atlas-comparison" onToggle={event=>{if(event.currentTarget.open)setHasOpened(true);}}>
     <summary className="min-h-[44px] cursor-pointer font-bold text-[var(--mano-primary)]">مقایسه مشخصات دو محصول</summary>
     {hasOpened && <>
@@ -51,24 +54,43 @@ export function AtlasCompare() {
       <ProductPicker label="محصول اول" value={first} onChange={setFirst} excluded={second}/>
       <ProductPicker label="محصول دوم" value={second} onChange={setSecond} excluded={first}/>
     </div>
-    {a && b && <div className="mt-4 space-y-2" aria-live="polite">
+    {a && b && <section className="mt-4 space-y-3" aria-label="نتیجهٔ مقایسه" data-testid="atlas-difference-first-results">
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-xl bg-[var(--mano-primary-soft)] p-3 text-sm font-bold" aria-label="محصولات مورد مقایسه">
         <p className="min-w-0 break-words"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span>{a.name}</p>
         <p className="min-w-0 break-words"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span>{b.name}</p>
       </div>
-      {rows.map(row => <div key={row.key} className={'rounded-xl border p-3 '+(row.status==='different_text'?'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]':'border-[var(--mano-border)]')}>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-          <span className="font-bold">{row.label}</span>
-          <span className="text-xs font-bold">{row.status === 'different_text' ? 'متفاوت؛ بررسی شود' : row.status === 'same_text' ? 'متن یکسان؛ تأیید نشده' : 'اطلاعات کافی نیست'}</span>
-        </div>
-        <div className="mt-2 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
-          <div className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span><p className="break-words" dir="auto">{row.left || 'نامشخص'}</p></div>
-          <div className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span><p className="break-words" dir="auto">{row.right || 'نامشخص'}</p></div>
-        </div>
-      </div>)}
+      <p className="rounded-xl border border-[var(--mano-border)] p-2.5 text-sm font-bold" role="status">
+        {differences.length.toLocaleString('fa-IR')} تفاوت ثبت‌شده · {unknown.length.toLocaleString('fa-IR')} مورد با اطلاعات ناکافی
+      </p>
+      <section className="space-y-2" aria-label="تفاوت‌های ثبت‌شده" data-testid="atlas-compare-differences">
+        <h3 className="text-sm font-extrabold">تفاوت‌ها</h3>
+        {differences.length ? differences.map(row => <ComparisonRow key={row.key} row={row}/>) :
+          <p className="text-sm leading-6">در اطلاعات ثبت‌شده تفاوتی دیده نشد؛ این به معنی معادل‌بودن نیست.</p>}
+      </section>
+      {unknown.length>0&&<section className="space-y-2" aria-label="اطلاعات ناکافی" data-testid="atlas-compare-unknown">
+        <h3 className="text-sm font-extrabold">اطلاعات ناکافی</h3>
+        {unknown.map(row => <ComparisonRow key={row.key} row={row}/>)}
+      </section>}
+      {same.length>0&&<details key={first+':'+second} className="rounded-xl border border-[var(--mano-border)]" data-testid="atlas-compare-same-text">
+        <summary className="min-h-[44px] cursor-pointer p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">متن یکسان ({same.length.toLocaleString('fa-IR')}) · نه تأیید معادل‌بودن</summary>
+        <div className="space-y-2 p-2">{same.map(row => <ComparisonRow key={row.key} row={row}/>)}</div>
+      </details>}
       <p className="text-xs leading-6">برای مصرف، غلظت و شکل واقعی روی بسته را با دستور داروساز بررسی کنید.</p>
-    </div>}
+    </section>}
     <button type="button" onClick={() => {setFirst(''); setSecond('');}} className="mano-btn-outline mt-3 min-h-[44px]">پاک‌کردن انتخاب‌ها</button>
     </>}
   </details>;
+}
+
+function ComparisonRow({row}:{row:ReturnType<typeof compareAtlasIdentities>[number]}) {
+  return <article className={'min-w-0 rounded-xl border p-3 '+(row.status==='different_text'?'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]':'border-[var(--mano-border)]')} data-field={row.key}>
+    <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+      <h4 className="font-bold">{row.label}</h4>
+      <span className="text-xs font-bold">{row.status === 'different_text' ? 'متفاوت؛ بررسی شود' : row.status === 'same_text' ? 'متن یکسان؛ تأیید نشده' : 'اطلاعات کافی نیست'}</span>
+    </div>
+    <dl className="mt-2 grid grid-cols-2 gap-2 text-sm">
+      <div className="min-w-0"><dt className="text-xs text-[var(--mano-muted)]">محصول اول</dt><dd className="break-words [overflow-wrap:anywhere]" dir="auto">{row.left || 'نامشخص'}</dd></div>
+      <div className="min-w-0"><dt className="text-xs text-[var(--mano-muted)]">محصول دوم</dt><dd className="break-words [overflow-wrap:anywhere]" dir="auto">{row.right || 'نامشخص'}</dd></div>
+    </dl>
+  </article>;
 }
