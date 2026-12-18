@@ -121,7 +121,7 @@
           "note": "These three are source image references with front_match_candidate status, not acquired, normalized, rights-cleared, owner-approved, or production-displayable assets. This is the 97-row base evidence ledger only; family expansion records are not included, so it is not MANO total formula coverage."
         },
         "candidateCrosswalk": {
-          "scope": "13 product-specific formula/growing-up candidates present in this discovery ledger, compared by reported commercial name against the 22 infant_formula rows in main's base evidence ledger",
+          "scope": "13 product-specific formula/growing-up candidates compared by reported commercial identity against both main's 97-row base evidence ledger and 453-row family-care intake (revision 2026-12-17.1).",
           "marketCandidatesReviewed": 13,
           "exactNameMatchesInBaseLedger": 0,
           "noExactNameMatchInBaseLedger": 13,
@@ -141,7 +141,7 @@
             "darooyab-majan-tanilac-organic-1",
             "darooyab-majan-tanilac-organic-2"
           ],
-          "limitation": "No exact name match in the 97-row base ledger does not prove absence from MANO's family expansion or user-facing catalog. Family source files were not yet enumerated in this pass. These 13 candidates remain inactive; exact pack, authorization, duplicate alias, current availability and image acquisition/rights remain unresolved.",
+          "limitation": "Exact-name/key scan found no matches in the checked base and family evidence ledgers. This does not prove absence from every app alias, historical archive or unindexed PR. Candidate status remains inactive; exact pack, authorization, duplicate alias, current availability, image acquisition, rights and SOP review remain unresolved.",
           "comparedAgainst": "main base evidence ledger and main family-care intake, exact product identity / commercial name",
           "exactProductMatchesAcrossBothLedgers": 0,
           "similarBrandButDifferentProduct": [
@@ -152,7 +152,7 @@
             }
           ],
           "marketCandidateImageCoverage": "No exact published-product photo or representative-visual key found for any of the 13 candidate identities.",
-          "note": "Main family intake is explicitly checked in this revision. Zero matches applies to the enumerated base and family evidence ledgers, not every possible application alias or archived PR."
+          "note": "Main's base evidence and family-care intake were both checked. Zero matches applies to those enumerated current ledgers, not every possible application alias, archive, or unindexed pull request."
         },
         "familyRegistryCrosswalk": {
           "source": "src/data/clinical-rules/family-care-intake.json and src/data/catalog-review/{published-product-photos,family-representative-visuals}.json on main",
