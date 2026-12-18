@@ -18,9 +18,9 @@ export function AtlasNutritionCounseling({productKey}:{productKey:string}){
    </div>
   </details>
   <section data-testid="atlas-nutrition-faq" className="space-y-2">
-   <h2 className="font-display-fa font-extrabold">پرسش‌های متداول این فرآورده</h2>
+   <details className="rounded-xl border border-[var(--mano-border)]"><summary className="min-h-[48px] cursor-pointer p-3 font-display-fa font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2">پرسش‌های متداول این فرآورده ({guide.faqs.length.toLocaleString('fa-IR')})</summary><div className="space-y-2 border-t border-[var(--mano-hairline)] p-3">
    {guide.faqs.map(item=><details key={item.question} className="rounded-xl border border-[var(--mano-border)]"><summary className="min-h-[44px] cursor-pointer break-words p-3 text-sm font-bold">{item.question}</summary><p className="break-words border-t border-[var(--mano-hairline)] p-3 text-sm leading-7">{item.answer}</p></details>)}
-  </section>
+  </div></details></section>
   <p className="text-xs leading-6 text-[var(--mano-muted)]">منبع آموزش گروهی: <a className="underline" href={guide.source.url} target="_blank" rel="noopener noreferrer">{guide.source.label}</a>؛ نه مرجع تأیید برچسب این برند.</p>
  </section>;
 }
