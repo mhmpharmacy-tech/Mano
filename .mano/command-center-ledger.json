@@ -422,6 +422,14 @@
       "status": "site_exact_sha_two_display_hashes_and_nine_push_checks_verified",
       "evidence": "https://manokid.com/mano-release.json",
       "note": "Production care-review marker references exact main, 382 normalized assets. Both owner-authorized display asset SHA-256 values match production bytes. All nine exact-head push workflows succeeded."
+    },
+    {
+      "id": "20261218-home-pr721-live",
+      "type": "deployment",
+      "observed_main": "5f30ae6b41188a2a524ac0c06707377f78242c86",
+      "status": "site_exact_main_home_hash_and_usable_atlas_shortcut_verified",
+      "evidence": "https://manokid.com/mano-release.json",
+      "note": "MANO #721 only, authorized and merged; seven exact-main push workflows passed. Production care-review marker checkout matches exact main. Served homepage SHA256 bb14d39453c0373aa6acba379503e8a57b57e428bf46c1ce3b167696a5f71538 matches marker. Public unauthenticated browser showed revised home headline, Atlas shortcut in first viewport, visible family/pharmacist/continue-care/emergency elements; Atlas hop and browser Back verified without submitting patient data."
     }
   ]
 }
