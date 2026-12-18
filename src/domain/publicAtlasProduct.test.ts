@@ -67,9 +67,16 @@ test('a different-strength medicine is discoverable by name but cannot display t
     assert.ok(findPublicAtlasProduct(key)?.representative, key);
     assert.deepEqual(atlasProductPhotoState(key), { kind: 'different-strength' }, key);
   }
-  for (const key of ['family:pulmicort-cobel-neb-05', 'family:cephalexin-jaber-125', 'base:kharazmi-adsol']) {
+  for (const key of ['family:pulmicort-cobel-neb-05', 'base:kharazmi-adsol']) {
     assert.equal(atlasProductPhotoState(key).kind, 'available', key);
   }
+});
+
+test('medicine representatives cannot borrow another manufacturer or an unverified source', () => {
+  for (const key of ['family:cephalexin-jaber-125', 'family:loratadine-tehranchemie-60', 'family:minophen-minoo']) {
+    assert.notEqual(atlasProductPhotoState(key).kind, 'available', key);
+  }
+  assert.equal(atlasProductPhotoState('family:bromhexine-kharazmi-120').kind, 'available');
 });
 
 test('Atlas filters Pulmicort by its written strength without changing photo policy', () => {
