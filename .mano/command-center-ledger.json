@@ -399,6 +399,13 @@
       "status": "squash_merged_exact_head_premerge_16_success",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/717",
       "note": "Only owner-authorized Daana Amorax 125 and Cefal-X 250 photo scope merged. Exact head 17c40b1829ad42121aa5cea08efb849aaa66fde2 had all 16 pull_request checks successful. Post-merge CI and live Liara verification pending."
+    },
+    {
+      "id": "20261218-last-eight-packshot-market-recheck",
+      "type": "blocker",
+      "observed_main": "b298a9ee0f90948649ff85fb6fb2ce35f9b56d71",
+      "status": "no_new_eligible_public_atlas_photo",
+      "note": "Iran-market triamcinolone and Pulmicort retailer listings expose site logos, not verified packshots. Search candidate for the oseltamivir maker shows 12 mg/mL, not the catalog's 30 mg/5 mL; Flixotide candidate shows 60 actuations, not the identified 120-actuation pack. No clinical or public catalog changes."
     }
   ]
 }
