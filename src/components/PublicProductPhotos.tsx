@@ -1,7 +1,7 @@
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { useId, useState, type ReactNode } from 'react';
 import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
-import { findPublicAtlasProduct, findActiveAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
+import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import { ATLAS_CATEGORIES, ATLAS_CATEGORY_SHELVES, countAtlasCategories } from '../domain/atlasBrowseTaxonomy.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
@@ -67,7 +67,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     return p.group === 'medicine' && p.key.startsWith('family:') && fields.every(v => typeof v === 'string' && v.trim()) ? JSON.stringify(fields) : p.key;
   };
   const allCategoryProducts = searchPublicAtlasProducts('', category);
-  const coveredUnits = new Set(allCategoryProducts.filter(p => findPublicAtlasProduct(p.key)).map(unitKey));
+  const coveredUnits = new Set(allCategoryProducts.filter(p => atlasProductPhotoState(p.key).kind==='available').map(unitKey));
   const missingUnits = new Map(activeProducts.filter(p => !coveredUnits.has(unitKey(p))).map(p => [unitKey(p), p]));
   const missingProducts = [...missingUnits.values()];
   const [page, setPage] = useState(0);
@@ -144,11 +144,12 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       <summary className="min-h-[44px] cursor-pointer font-bold leading-7 text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2">فهرست همه محصولات ({catalogMatches.length.toLocaleString('fa-IR')})، شامل موارد بدون تصویر</summary>
       <p className="text-xs leading-6">نتایج متنی و تصویری از کاتالوگ مرور محصولات؛ موجودی، برچسب و کاربرد بالینی تأیید نشده‌اند.</p>
       <ul className="space-y-2">{catalogMatches.slice(activeCatalogPage*20,(activeCatalogPage+1)*20).map(product=>{
-        const entry=findPublicAtlasProduct(product.key);
+        const photo=atlasProductPhotoState(product.key);
+        const entry=photo.kind==='available'?photo.entry:undefined;
         return <li key={product.key} className="rounded-lg border border-[var(--mano-border)] p-2 text-sm">
           <p className="font-bold">{product.name}</p>
           {product.reportedIdentity?.strength&&<p className="text-xs" dir="auto">{product.reportedIdentity.strength}</p>}
-          {entry?<><p className="text-xs">{entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':'مرجع تصویری عمومی'}</p><AtlasDetailLink productKey={product.key}/></>:<><p className="text-xs">مرجع تصویری عمومی ثبت نشده است.</p><AtlasDetailLink productKey={product.key}/></>}
+          {entry?<><p className="text-xs">{entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':'مرجع تصویری عمومی'}</p><AtlasDetailLink productKey={product.key}/></>:<><p className="text-xs">{photo.kind==='different-strength'?ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE:'مرجع تصویری عمومی ثبت نشده است.'}</p><AtlasDetailLink productKey={product.key}/></>}
         </li>;
       })}</ul>
       {catalogMatches.length===0&&<p role="status" className="text-sm">محصول فعالی با این جست‌وجو پیدا نشد.</p>}

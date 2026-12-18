@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { compareAtlasIdentities } from '../domain/atlasComparison.ts';
-import { findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
+import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
 const productByKey = new Map(publicAtlasProducts.map(p => [p.key, p]));
 
 function ProductPicker({ label, value, onChange, excluded }: { label: string; value: string; onChange: (key: string) => void; excluded: string }) {
@@ -24,9 +24,11 @@ function ProductPicker({ label, value, onChange, excluded }: { label: string; va
 }
 
 function SelectedPackage({ product }: { product: Product }) {
-  const entry = findPublicAtlasProduct(product.key);
+  const photo = atlasProductPhotoState(product.key);
   const [failed, setFailed] = useState(false);
-  if (!entry) return <p className="text-xs">مرجع تصویری عمومی ثبت نشده؛ مشخصات متنی قابل بررسی است.</p>;
+  if (photo.kind === 'different-strength') return <p data-testid="atlas-compare-strength-photo-hold" className="text-xs">{ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE}</p>;
+  if (photo.kind !== 'available') return <p className="text-xs">مرجع تصویری عمومی ثبت نشده؛ مشخصات متنی قابل بررسی است.</p>;
+  const { entry } = photo;
   return <div className="rounded-xl border border-[var(--mano-border)] p-2">
     {!failed && <img src={normalizedPackshotPath(entry.visual.path)} decoding="async" onError={() => setFailed(true)} alt={'مرجع ظاهر بسته: ' + entry.visual.name} loading="lazy" className="h-32 w-full rounded-lg bg-white object-contain"/>}
     {failed && <p className="text-xs">تصویر در دسترس نیست</p>}

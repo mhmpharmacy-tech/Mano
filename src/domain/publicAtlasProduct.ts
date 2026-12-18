@@ -3,7 +3,7 @@ import representatives from '../data/catalog-review/family-representative-visual
 import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import { publishedPackageVisualFor } from './publishedPackageVisual.ts';
-import { matchesPackageSearch } from './packagePhotoSearch.ts';
+import { matchesPackageSearch, normalizePackageSearch } from './packagePhotoSearch.ts';
 import type { AtlasIdentity } from './atlasComparison.ts';
 
 type Visual = { productKey: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
@@ -85,6 +85,19 @@ export function findPublicAtlasProduct(key: string) {
   const product = products.get(key);
   if (!visual || !product) return undefined;
   return {...visual, product, key};
+}
+// A known different strength must never appear as the selected product photo.
+export const ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE = 'عکس دقیق این غلظت ثبت نشده است؛ تصویر غلظت دیگری نمایش داده نمی‌شود.';
+export function atlasProductPhotoState(key: string) {
+  const entry = findPublicAtlasProduct(key);
+  if (!entry) return { kind: 'missing' } as const;
+  if (entry.representative && entry.product.group === 'medicine') {
+    const target = normalizePackageSearch(entry.product.reportedIdentity?.strength ?? '').replace(/\s/g, '');
+    const source = normalizePackageSearch(products.get(entry.visual.productKey)?.reportedIdentity?.strength ?? '').replace(/\s/g, '');
+    // This is a conservative presentation check, not a clinical comparison or conversion.
+    if (/\d/.test(target) && /\d/.test(source) && target !== source) return { kind: 'different-strength' } as const;
+  }
+  return { kind: 'available', entry } as const;
 }
 export const publicAtlasProducts = [...products.values()];
 export function findActiveAtlasProduct(key: string) { return products.get(key); }
