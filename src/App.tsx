@@ -33,7 +33,7 @@ const RouteView: React.FC = () => {
     case 'home':
       return <HomeScreen />;
     case 'product-atlas':
-      return <ProductAtlasScreen key={route.productKey || 'index'} productKey={route.productKey} />;
+      return <ProductAtlasScreen productKey={route.productKey} />;
     case 'symptoms':
       return <SymptomNavigatorScreen key={route.initialFlowId || 'default'} initialFlowId={route.initialFlowId} />;
     case 'fever-dose':
