@@ -1,0 +1,1147 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "33f5059d22d20194f9a2fd99152d0542a796000e",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "23 active catalog keys with category-level clinical evidence, not clinical approval or a verified physical label. Sources indexed unless marked direct. No brand-specific clinical claims or dose recommendations enabled. Existing runtime and gates unchanged.",
+  "sourceRegister": {
+    "COL": {
+      "url": "https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic",
+      "access": "direct review summary, 2016",
+      "accessDate": "2026-12-17"
+    },
+    "NHS": {
+      "url": "https://www.nhs.uk/conditions/Colic/",
+      "access": "indexed clinical guidance",
+      "accessDate": "2026-12-17"
+    },
+    "FDA": {
+      "url": "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+      "access": "direct FDA text",
+      "accessDate": "2026-12-17"
+    },
+    "AAP": {
+      "url": "https://www.healthychildren.org/english/healthy-living/oral-health/pages/toothbrushing-tips-for-young-children.aspx",
+      "access": "indexed AAP guidance",
+      "accessDate": "2026-12-17"
+    },
+    "ADA": {
+      "url": "https://www.ada.org/resources/ada-library/oral-health-topics/toothpastes",
+      "access": "indexed ADA guidance",
+      "accessDate": "2026-12-17"
+    },
+    "TEETH": {
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-Pain.aspx",
+      "access": "indexed AAP guidance",
+      "accessDate": "2026-12-17"
+    },
+    "NICE": {
+      "url": "https://www.nice.org.uk/guidance/cg57/chapter/recommendations",
+      "access": "indexed NICE recommendations",
+      "accessDate": "2026-12-17"
+    },
+    "NICEFULL": {
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK571009/",
+      "access": "indexed recommendation 1.5.1.10-11",
+      "accessDate": "2026-12-17"
+    },
+    "COLICEZ": {
+      "url": "https://digionlinepharmacy.com/product/colicez/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "COLICEZ2": {
+      "url": "https://asamdaroo.com/product/vitane-colicez-oral-drops-30-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "GRIPE": {
+      "url": "https://daroozhi.com/product/nurse-harveyse-gripe-mixture-145-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "GRIPE2": {
+      "url": "https://darunet.com/product/شربت-گریپ-میکسچر-نرس-هارویز/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "GRIPE3": {
+      "url": "https://digionlinepharmacy.com/product/nurse-harvey-gripe-mixture/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "BSK": {
+      "url": "https://bsk.ir/en/products/کولیف/",
+      "access": "indexed manufacturer description; direct access failed",
+      "accessDate": "2026-12-17"
+    },
+    "PED": {
+      "url": "https://asamdaroo.com/product/pedia-best-colic-drop/",
+      "access": "indexed retailer ingredient list",
+      "accessDate": "2026-12-17"
+    },
+    "PED2": {
+      "url": "https://www.davacenter.com/product/pedia-best-colic-drops-30-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "DENTI": {
+      "url": "https://www.ramin24.com/products/30090",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "DENTI2": {
+      "url": "https://asamdaroo.com/product/bariessence-dentikid-gingival-gel-5-g/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "ADT": {
+      "url": "https://sabads.com/product/baby-adt-gel/",
+      "access": "direct retailer HTML lines 61, 91-92, 105-141",
+      "accessDate": "2026-12-17"
+    },
+    "VIONE": {
+      "url": "https://darumika.com/product/خمیر-دندان-کودک-وی-وان-با-طعم-آدامس-60-گرم-v/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "VIONE2": {
+      "url": "https://www.davacenter.com/product/vi-one-toothpaste-kids-2-blue-60g/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "KITTY": {
+      "url": "https://ebneyamin.ir/Store/میسویک-خمیر-دندان-کودک-کیتی/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "LABUBU": {
+      "url": "https://daroozhi.com/product/misswake-labubu-kids-toothpaste/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "LABUBU2": {
+      "url": "https://ebneyamin.ir/Store/misswake-labubu-kids-toothpaste-50-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "IROX": {
+      "url": "https://iroxcare.com/product/ژل-دندان-بچه-ایروکس-توت-فرنگی/",
+      "access": "indexed manufacturer; direct access failed",
+      "accessDate": "2026-12-17"
+    },
+    "IROX2": {
+      "url": "https://iranavandfar.com/product/ژل-دندان-بچه-ایروکس-توت-فرنگی/",
+      "access": "indexed manufacturer",
+      "accessDate": "2026-12-17"
+    },
+    "IROXB": {
+      "url": "https://mer30daru.com/product/3027/irox-kids-tooth-gel/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "IROXT": {
+      "url": "https://darumika.com/product/ژل-دندان-بچه-kids-tooth-gel/",
+      "access": "indexed shared two-flavor retailer; not exact SKU label",
+      "accessDate": "2026-12-17"
+    },
+    "MATATOP": {
+      "url": "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/atopic-cream-cleanser/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "MATBRAND": {
+      "url": "https://www.ramin24.com/brands/matilda",
+      "access": "indexed retailer brand listing",
+      "accessDate": "2026-12-17"
+    },
+    "MATS": {
+      "url": "https://www.davacenter.com/product/شامپو-ملایم-کودک-ماتیلدا-200-میلی-لیتر/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "MATS2": {
+      "url": "https://ebneyamin.ir/Store/matilda-baby-gentle-shampoo-200-ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "BL": {
+      "url": "https://sabads.com/brand/baby-line/",
+      "access": "indexed retailer brand listing only",
+      "accessDate": "2026-12-17"
+    },
+    "ALOE": {
+      "url": "https://mer30daru.com/product/110123/firooz-baby-soap/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "BLUE": {
+      "url": "https://bizdanal.org/product/صابون-ویتامینه-کودک-فیروز-مدل-بلوبری-75/",
+      "access": "indexed retailer; identity only",
+      "accessDate": "2026-12-17"
+    },
+    "TROP": {
+      "url": "https://www.highshop.ir/index.aspx?act=view&catid=&fid=1249&subcatid=&tabid=",
+      "access": "indexed retailer; tropical variant",
+      "accessDate": "2026-12-17"
+    },
+    "FIRGEN": {
+      "url": "https://rx1.ir/product/شامپو-بچه-ویتامینه-فیروز-حاوی-ویتامین-e/",
+      "access": "indexed retailer; general vitamin shampoo not proven same SKU",
+      "accessDate": "2026-12-17"
+    },
+    "LOVE": {
+      "url": "https://www.davacenter.com/product/love-sea-kids-hair-body-pink/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "STEM": {
+      "url": "https://www.davacenter.com/product/stem-cell-kids-shampoo-hair-body-250ml/",
+      "access": "indexed retailer identity only",
+      "accessDate": "2026-12-17"
+    },
+    "ELV": {
+      "url": "https://www.davacenter.com/product/elvina-baby-hair-shampoo-250ml/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "ELV2": {
+      "url": "https://darooshafa.com/product/شامپو-سر-و-بدن-کودک-250-میل-الوینا/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "BF": {
+      "url": "https://www.ramin24.com/products/84605",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "BF2": {
+      "url": "https://mer30daru.com/product/452503/baby-first-baby-daily-wash-shampoo/",
+      "access": "indexed separate 300 g variant",
+      "accessDate": "2026-12-17"
+    },
+    "ADRA": {
+      "url": "https://www.davacenter.com/product/adra-baby-gel-250ml/",
+      "access": "indexed retailer identity only",
+      "accessDate": "2026-12-17"
+    },
+    "MEDI": {
+      "url": "https://www.ramin24.com/products/81035",
+      "access": "indexed retailer pH and identity",
+      "accessDate": "2026-12-17"
+    },
+    "MEDI2": {
+      "url": "https://ebneyamin.ir/Store/پن-درماتولوژیک-کودکان-مخصوص-پوست-های-ح/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    }
+  },
+  "claims": [
+    {
+      "id": "COLIC",
+      "sources": [
+        "COL",
+        "NHS"
+      ],
+      "fa": "مرور کاکرین ۲۰۱۶، ۱۸ RCT و ۱۰۱۴ شیرخوار: در دو مطالعه متقاطع، پاسخ سایمتیکون نسبت به دارونما RR 0.95 (95% CI 0.73–1.23)، ۱۱۰ شیرخوار، قطعیت پایین. شواهد گیاهان ناهمگون و برای توصیه روتین کافی نیست؛ نفخ و کولیک تشخیص یکسان نیستند."
+    },
+    {
+      "id": "TEETHING",
+      "sources": [
+        "FDA",
+        "TEETH"
+      ],
+      "fa": "FDA بی‌حس‌کننده موضعی بنزوکائین یا لیدوکائین برای درد دندان‌درآوردن کودک را توصیه نمی‌کند؛ خطر متهموگلوبینمی و سمیت جدی. ماساژ ملایم لثه و دندان‌گیر لاستیکی سفتِ غیرمنجمد با نظارت اولویت دارند. این هشدار به معنی اثبات وجود بی‌حس‌کننده در ژل‌های ایرانی نیست."
+    },
+    {
+      "id": "FLUORIDE",
+      "sources": [
+        "AAP",
+        "ADA"
+      ],
+      "fa": "از رویش اولین دندان دو بار روزانه با مقدار خمیردندان فلورایددار به اندازه دانه برنج تا زیر سه سال، سپس اندازه نخود در ۳ تا ۶ سال با نظارت. مقدار خمیردندان و ppm یون فلوراید جدا هستند؛ سن توصیه عمومی برچسب محصول خاص را تغییر نمی‌دهد."
+    },
+    {
+      "id": "ECZEMA_WASH",
+      "sources": [
+        "NICE",
+        "NICEFULL"
+      ],
+      "fa": "برای اگزمای زیر ۱۲ سال، جایگزین صابون امولیانت یا شوینده مناسب به جای صابون و دترجنت؛ زیر ۱۲ ماه امولیانت یا جایگزین صابون به جای شامپو، در کودکان بزرگ‌تر شامپوی بدون عطر ترجیح دارد. افزودنی حمام امولیانت توصیه نمی‌شود؛ این با امولیانت موضعی متفاوت است."
+    },
+    {
+      "id": "TRIAGE",
+      "sources": [
+        "NHS",
+        "TEETH"
+      ],
+      "fa": "گریه غیرمعمول، بدحالی، تغذیه ضعیف یا رشد ناکافی نباید صرفاً کولیک فرض شوند؛ تب واقعی یا اسهال به دندان‌درآوردن نسبت داده نشود. محصول آرام‌کننده نباید ارزیابی پزشکی را به تأخیر اندازد."
+    }
+  ],
+  "rows": [
+    {
+      "key": "family:colicez-vitane",
+      "name": "قطره کولیکز ۳۰ میلی‌لیتر",
+      "group": "colic_support",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "COLICEZ",
+          "COLICEZ2"
+        ],
+        "status": "source_lead",
+        "fa": "سایمتیکون ۴۰ mg/mL همراه شوید و رازیانه طبق فروشندگان؛ مقدار عصاره‌ها، ابزار اندازه‌گیری و برچسب جاری تأیید نشده. اثر ضدکف با اثبات درمان کولیک یکسان نیست. از کولیف BSK مستقل بماند."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا این قطره درمان قطعی کولیک است؟",
+        "answerFa": "خیر؛ شواهد درمان کولیک محدود است و علل دیگر گریه باید بررسی شوند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "active quantity per measured volume",
+        "calibrated device"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:gripe-mixture-nurse-harveyse",
+      "name": "محلول خوراکی گریپ میکسچر ۱۴۵ میلی‌لیتر",
+      "group": "colic_support",
+      "reportedIdentity": {
+        "active": null,
+        "form": "محلول خوراکی",
+        "strength": null,
+        "pack": "145 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "GRIPE",
+          "GRIPE2",
+          "GRIPE3"
+        ],
+        "status": "priority_composition",
+        "fa": "بی‌کربنات سدیم، روغن شوید و زیره در منابع گزارش شده؛ یکی ۵۰ mg/5 mL بی‌کربنات را ذکر می‌کند. مقدار نمک و روغن‌ها و نگهدارنده‌ها (پارابن‌های گزارش‌شده) و سن و منع مصرف باید تأیید شوند. ادعای درمان رفلاکس یا بی‌عارضه بودن پذیرفته نشود."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا این قطره درمان قطعی کولیک است؟",
+        "answerFa": "خیر؛ شواهد درمان کولیک محدود است و علل دیگر گریه باید بررسی شوند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "active quantity per measured volume",
+        "calibrated device"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:dentikid-barij",
+      "name": "ژل دنتی کید ۵ گرم",
+      "group": "teething",
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل",
+        "strength": null,
+        "pack": "5 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "DENTI",
+          "DENTI2"
+        ],
+        "status": "identity_lead",
+        "fa": "ژل ۵ g با بابونه، مریم‌گلی و پروویتامین B5 طبق فروشنده. نوع عصاره و مواد جانبی، سن و شواهد مستقیم تسکین درد تأیید نشده؛ ادعای کاهش تب قابل انتقال نیست. با دنتی‌سید یا ژل بی‌حسی یکی نیست."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا ژل لثه برای هر شیرخواری مناسب است؟",
+        "answerFa": "خیر؛ ترکیب و سن محصول باید بررسی شود. ماساژ ملایم لثه و دندان‌گیر مناسب اولویت دارند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:adt-baby-vanilla",
+      "name": "ژل دهانی بچه ای دی تی وانیل ۱۵ گرم",
+      "group": "teething",
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل",
+        "strength": null,
+        "pack": "15 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "ADT"
+        ],
+        "status": "P0_age_conflict",
+        "fa": "صفحه فروشنده در خلاصه بالای ۴ سال ولی در مشخصات و شرح بالای ۴ ماه می‌گوید؛ جدول سه عصاره بابونه، سنبل‌الطیب و پروپولیس هر کدام ۵٪ گزارش می‌کند. سن، ترکیب کامل، خطر حساسیت به فرآورده زنبور و مواجهه خوراکی نیازمند بروشور رسمی است. هیچ حد سنی از این منبع انتخاب نشود."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا ژل لثه برای هر شیرخواری مناسب است؟",
+        "answerFa": "خیر؛ ترکیب و سن محصول باید بررسی شود. ماساژ ملایم لثه و دندان‌گیر مناسب اولویت دارند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:vione-bubblegum-60",
+      "name": "خمیردندان کودک وی وان طعم آدامس ۶۰ گرم",
+      "group": "oral_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "60 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "VIONE",
+          "VIONE2"
+        ],
+        "status": "fluoride_basis",
+        "fa": "فهرست فروشنده سدیم فلوراید را ذکر می‌کند؛ مدل 2+ و ۶۰ g گزارش شده، ppm یون فلوراید مشخص نیست. توصیه عمومی مسواک از اولین دندان، تأیید کاربرد این محصول زیر سن برچسب نیست."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا ژل مسواک با ژل رویش دندان یکسان است؟",
+        "answerFa": "خیر؛ نقش، سن و مقدار فلوراید روی برچسب اهمیت دارند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "fluoride compound and ion ppm"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:misswake-kitty-50",
+      "name": "خمیردندان کودک میسویک مدل کیتی ۵۰ میلی‌لیتر",
+      "group": "oral_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "KITTY"
+        ],
+        "status": "fluoride_allergen_lead",
+        "fa": "فروشنده فلوراید، کلسیم و پروتئین شیر و طعم توت‌فرنگی گزارش می‌کند؛ ppm فلوراید و ترکیب کامل و حساسیت به پروتئین شیر باید بررسی شود. از لبوبو مستقل بماند."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا ژل مسواک با ژل رویش دندان یکسان است؟",
+        "answerFa": "خیر؛ نقش، سن و مقدار فلوراید روی برچسب اهمیت دارند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "fluoride compound and ion ppm"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:misswake-labubu-50",
+      "name": "خمیردندان کودک میسویک مدل لبوبو ۵۰ میلی‌لیتر",
+      "group": "oral_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "LABUBU",
+          "LABUBU2"
+        ],
+        "status": "variant_and_allergen_lead",
+        "fa": "فروشنده سدیم مونوفلوئوروفسفات، پروتئین هیدرولیزشده شیر، اتانول و SLS را ذکر می‌کند؛ ppm فلوراید و نسخه دقیق رنگ/طعم و مقدار مواد تأیید نشده. وجود پروتئین هیدرولیزشده به معنی بی‌خطر بودن در حساسیت شیر نیست."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا ژل مسواک با ژل رویش دندان یکسان است؟",
+        "answerFa": "خیر؛ نقش، سن و مقدار فلوراید روی برچسب اهمیت دارند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "fluoride compound and ion ppm"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-atopic-cleanser",
+      "name": "پاک‌کننده کرمی ماتیلدا مدل آتوپیک",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "MATATOP",
+          "MATBRAND"
+        ],
+        "status": "identity_lead",
+        "fa": "فروشنده شوینده کرمی فاقد صابون برای پوست خشک و مستعد اگزما و فهرست برند حجم ۲۰۰ mL را گزارش می‌کند؛ عطر، INCI، روش آبکشی و سن تأیید نشده. از کرم آتوپیک باقی‌مانده روی پوست جدا شود."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-gentle-shampoo",
+      "name": "شامپو ملایم کودک ماتیلدا",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "MATS",
+          "MATS2"
+        ],
+        "status": "ingredient_lead",
+        "fa": "۲۰۰ mL، بابونه و آلوئه‌ورا و ادعای فاقد صابون/پارابن/رنگ گزارش شده؛ INCI و رایحه و سن دقیق نامشخص. بدون اشک به معنی قابل استفاده در چشم نیست."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:babyline-hair-body-shampoo",
+      "name": "شامپو ملایم بیبی لاین سر و بدن کودک",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "BL"
+        ],
+        "status": "identity_only",
+        "fa": "فهرست برند هم شامپو ملایم سر و بدن و هم ژل شستشو را نشان می‌دهد. حجم و ترکیب نسخه دقیق احراز نشده؛ ژل و شامپو یکسان فرض نشوند."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:firooz-soap-aloe",
+      "name": "صابون بچه حاوی عصاره آلوئه ورا",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "صابون",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "ALOE"
+        ],
+        "status": "identity_lead",
+        "fa": "صابون آلوئه‌ورا ۷۵ g گزارش شده؛ pH، عطر و فهرست کامل تأیید نشده. صابون با پن غیرصابونی یکسان نیست."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:firooz-shampoo-tropical",
+      "name": "شامپو ویتامینه کودک با رایحه میوه‌های استوایی",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "TROP",
+          "FIRGEN"
+        ],
+        "status": "variant_boundary",
+        "fa": "نسخه رایحه استوایی و ویتامین B5/E در فروشگاه گزارش شده. منبع شامپوی ویتامینه عمومی ایزوتیازولینون و اسانس ذکر کرده ولی همسانی نسخه استوایی ثابت نشده. ترکیب عمومی به این رکورد منتقل نشود."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:firooz-soap-blueberry",
+      "name": "صابون ویتامینه کودک فیروز با رایحه بلوبری",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "صابون",
+        "strength": null,
+        "pack": "75 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "BLUE"
+        ],
+        "status": "identity_only",
+        "fa": "صابون بلوبری ۷۵ g در عنوان فروشگاه دیده شد؛ فهرست معتبر ترکیبات به دست نیامد. رایحه و رنگ و pH نیازمند بررسی هستند."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:lovesea-kids-hairbody-pink-300",
+      "name": "شامپو سر و بدن کودک لاوسی دخترانه — 300 میلی‌لیتر",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو سر و بدن",
+        "strength": null,
+        "pack": "300 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "LOVE"
+        ],
+        "status": "allergen_lead",
+        "fa": "فروشنده ۳۰۰ mL و دکسپانتنول، نیاسین‌آمید، کالاندولا و پروتئین شیر گزارش می‌کند. ترکیبات کامل و وجود پروتئین شیر و حساسیت پوستی باید بررسی شوند؛ ادعای فاقد همه مواد مضر پذیرفته نشود."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:stemcell-kids-hairbody-250",
+      "name": "شامپو سر و بدن کودک استم سل — 250 میلی‌لیتر",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو سر و بدن",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "STEM"
+        ],
+        "status": "identity_only",
+        "fa": "هویت ۲۵۰ mL سر و بدن در عنوان فروشگاه؛ INCI و سن و رایحه احراز نشده. نام برند اثبات وجود سلول بنیادی یا ترمیم درمانی نیست."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:elvina-baby-hairbody-250",
+      "name": "شامپو سر و بدن کودک الوینا — 250 میلی‌لیتر",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو سر و بدن",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "ELV",
+          "ELV2"
+        ],
+        "status": "identity_lead",
+        "fa": "شامپو سر و بدن ۲۵۰ mL، آبکشی‌شونده و ادعای فاقد صابون گزارش شده؛ فهرست ترکیبات و سن تأیید نشده."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-shampoo-250g",
+      "name": "شامپو بچه بیبی فرست — 250 گرم",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": "اینولین، گلیسیرین و ترکیبات شوینده؛ فهرست کامل نیازمند برچسب",
+        "form": "شامپو",
+        "strength": null,
+        "pack": "250 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "BF",
+          "BF2"
+        ],
+        "status": "pack_unit_variant",
+        "fa": "منبع اول ۲۵۰ mL و محصول دیگر سر و بدن ۳۰۰ g گزارش کرده است؛ رکورد فعلی ۲۵۰ g است. واحد و SKU را تطبیق دهید؛ ادعای پری‌بیوتیک اثبات پیامد درمانی پوست نیست."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:adra-baby-gel-250",
+      "name": "شامپو بدن بچه آدرا — 250 میلی‌لیتر",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شوینده بدن",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "ADRA"
+        ],
+        "status": "identity_only",
+        "fa": "ژل شستشوی بدن ۲۵۰ mL در عنوان فروشگاه؛ ترکیبات کامل، محل کاربرد و سن احراز نشده."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:medipain-baby-syndet-100",
+      "name": "پن پوست حساس کودکان مدیپن — 100 گرم",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "پن غیرصابونی",
+        "strength": null,
+        "pack": "100 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "MEDI",
+          "MEDI2"
+        ],
+        "status": "syndet_lead",
+        "fa": "پن غیرصابونی ۱۰۰ g و pH ۶٫۵ در عنوان فروشنده، زینک اکساید در منبع دوم؛ ترکیبات و pH بسته جاری تأیید نشده. آبکشی‌شونده است و جایگزین سد محافظ پوشک یا درمان اگزما نیست."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا شوینده ملایم برای اگزما کافی است؟",
+        "answerFa": "خیر؛ شوینده جایگزین مرطوب‌کننده و درمان لازم نیست.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "application route and rinse/leave-on"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bsk-colief-30",
+      "name": "کولیف بی‌اس‌کی — قطره خوراکی ۳۰ میلی‌لیتر",
+      "group": "colic_support",
+      "reportedIdentity": {
+        "active": "سایمتیکون + روغن شوید + روغن رازیانه",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "سایمتیکون 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "BSK"
+        ],
+        "status": "manufacturer_indexed",
+        "fa": "سازنده در نتیجه نمایه‌شده سایمتیکون، عصاره شوید/رازیانه، ۳۰ mL و طعم نعنا را گزارش می‌کند؛ صفحه مستقیم باز نشد. ۴۰ mg/mL در رجیستری قبلی صرفاً گزارش است. از فرآورده‌های خارجی هم‌نام لاکتاز و کولیکز ویتان جدا بماند."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا این قطره درمان قطعی کولیک است؟",
+        "answerFa": "خیر؛ شواهد درمان کولیک محدود است و علل دیگر گریه باید بررسی شوند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "active quantity per measured volume",
+        "calibrated device"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:pediabest-colic-mint-30",
+      "name": "قطره کولیک پدیابست با طعم نعنا — ۳۰ میلی‌لیتر",
+      "group": "colic_support",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "PED",
+          "PED2"
+        ],
+        "status": "priority_excipient_lead",
+        "fa": "فروشنده سایمتیکون، بابونه، رازیانه، بادرنجبویه و اسانس نعنا ذکر می‌کند؛ در فهرست مواد جانبی نیز هیدروژن پراکساید گزارش شده است. مقدار، نقش و حتی صحت این گزارش با بروشور رسمی بررسی شود؛ حضور قطعی یا خطر بالینی از متن فروشنده نتیجه نشود. سن و مقدار سایمتیکون تأیید نشده."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا این قطره درمان قطعی کولیک است؟",
+        "answerFa": "خیر؛ شواهد درمان کولیک محدود است و علل دیگر گریه باید بررسی شوند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "active quantity per measured volume",
+        "calibrated device"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:irox-kids-dental-strawberry",
+      "name": "ژل دندان بچه ایروکس — توت‌فرنگی",
+      "group": "oral_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل دندان",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "IROX",
+          "IROX2"
+        ],
+        "status": "P0_age_role",
+        "fa": "دو صفحه نمایه‌شده تولیدکننده نسخه حاوی فلوراید برای ۷ تا ۱۲ سال را گزارش می‌کنند؛ صفحه مستقیم قابل بازخوانی نبود. ژل مسواک است نه ژل تسکین رویش دندان شیرخوار. ppm و حجم و برچسب جاری لازم."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا ژل مسواک با ژل رویش دندان یکسان است؟",
+        "answerFa": "خیر؛ نقش، سن و مقدار فلوراید روی برچسب اهمیت دارند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "fluoride compound and ion ppm"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:irox-kids-dental-banana",
+      "name": "ژل دندان بچه ایروکس — موز",
+      "group": "oral_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل دندان",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "IROXB",
+          "IROXT"
+        ],
+        "status": "age_variant_review",
+        "fa": "فروشنده مدل موزی فلورایددار برای ۶ تا ۱۲ سال ذکر می‌کند. صفحه مشترک دو طعم ۰٫۳۵٪ سدیم مونوفلوئوروفسفات گزارش کرده؛ درصد نمک معادل درصد یون فلوراید نیست. هویت نسخه بدون فلوراید احتمالی و حد سن مستقل بررسی شود."
+      },
+      "familyFaqDraft": {
+        "questionFa": "آیا ژل مسواک با ژل رویش دندان یکسان است؟",
+        "answerFa": "خیر؛ نقش، سن و مقدار فلوراید روی برچسب اهمیت دارند.",
+        "scope": "category_level_unapproved"
+      },
+      "requiredLabelFields": [
+        "exact pack revision",
+        "complete ingredients",
+        "age",
+        "warnings",
+        "fluoride compound and ion ppm"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "proposedTests": [
+    "ADT age discrepancy prevents automatic infant eligibility",
+    "Irox brushing gel not teething pain gel",
+    "fluoride salt percentage not ion percentage",
+    "same name Colief not presumed lactase",
+    "unknown ingredient or amount not zero",
+    "simethicone anti-foam not proof of colic benefit",
+    "abnormal crying not cleared by colic selection",
+    "soap vs syndet vs leave-on kept distinct",
+    "250 g vs mL not assumed equivalent",
+    "allergen leads not treated as verified presence or absence"
+  ],
+  "testsExecuted": [
+    "23 unique active keys",
+    "all source IDs exist",
+    "all approval flags false"
+  ]
+}

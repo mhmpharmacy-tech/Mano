@@ -1,7 +1,9 @@
 import { VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
 import React from 'react';
+import { DisclosureSection } from './DisclosureSection.tsx';
 import {
   ArrowLeftRight,
+  ChevronLeft,
   Clock,
   FlaskConical,
   Pill,
@@ -26,19 +28,57 @@ interface IranianProductVariantsSectionProps {
   catalog: IranianGuideProductCatalog;
   onCompareVariant?: (variant: IranianPharmacyProductVariant) => void;
   childAgeMonths?: number | null;
+  onOpenVariant?: (variant: IranianPharmacyProductVariant) => void;
+  onlyVariantId?: string;
+  compactDetail?: boolean;
+  formulaDetail?: boolean;
+  detailSummary?: React.ReactNode;
 }
 
 export const IranianProductVariantsSection: React.FC<IranianProductVariantsSectionProps> = ({
   catalog,
   onCompareVariant,
   childAgeMonths = null,
+  onOpenVariant,
+  onlyVariantId,
+  compactDetail = false,
+  formulaDetail = false,
+  detailSummary,
 }) => {
-  if (!catalog.variants.length) return null;
+  const variants = onlyVariantId ? catalog.variants.filter(variant => variant.id === onlyVariantId) : catalog.variants;
+  if (!variants.length) return null;
+  const detailSection = (titleFa: string, testId: string, body: React.ReactNode) =>
+    compactDetail
+      ? <DisclosureSection titleFa={titleFa} summaryTestId={testId}>{body}</DisclosureSection>
+      : body;
+
+  if (onOpenVariant && !onlyVariantId) return (
+    <section data-testid="compact-supplement-products" className="space-y-2">
+      <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">محصولات این دسته</h3>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {variants.map(variant => {
+          const age = evaluateVariantAgeSuitability(variant.id, childAgeMonths);
+          return <article key={variant.id} className="flex min-w-0 items-center gap-2 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2">
+            <VerifiedProductPhoto variant={variant} />
+            <button type="button" data-testid={`open-supplement-variant-${variant.id}`} onClick={() => onOpenVariant(variant)} className="flex min-h-[72px] min-w-0 flex-1 items-center gap-2 rounded-xl text-right focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
+              <span className="min-w-0 flex-1 space-y-1">
+                <span className="block break-words text-sm font-extrabold text-[var(--mano-ink)]">{variant.nameFa}</span>
+                <span className="block break-words text-xs text-[var(--mano-muted)]">{variant.dosageFormFa} · {variant.brandMakerFa}</span>
+                {age && (age.status === 'avoid_under_12m' || age.status === 'caution') ? <span className="block text-xs font-bold text-[var(--mano-danger)]">{age.badgeFa}</span> : null}
+              </span>
+              <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)]" />
+            </button>
+          </article>;
+        })}
+      </div>
+      <p className="text-xs leading-5 text-[var(--mano-muted)]">برای ترکیبات، مقدار مصرف آموزشی و نکات ایمنی، محصول موردنظر را باز کنید.</p>
+    </section>
+  );
 
   return (
     <div className="space-y-3" data-testid="iranian-product-variants-section">
-      {/* Optimal Timing Banner */}
-      <div className="rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/80 p-3.5">
+      {/* Category guidance belongs on the hub, not the concise detail. */}
+      {!compactDetail ? <div className="rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/80 p-3.5">
         <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
           <Clock className="h-4 w-4 shrink-0" />
           <span>زمان و روتین بهینه مصرف</span>
@@ -49,11 +89,11 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
         <p className="mt-1 text-xs leading-6 text-[var(--mano-muted)]">
           {catalog.timingDetailsFa}
         </p>
-      </div>
+      </div> : null}
 
       {/* Product Cards with Studio 4:3 Photos & Per-Dose Ingredient Tables */}
       <div className="space-y-3 border-y border-[var(--mano-primary-border)] py-4 dark:border-[var(--mano-border)]">
-        <div className="flex items-center gap-2">
+        {!compactDetail ? <div className="flex items-center gap-2">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
             <Pill className="h-4 w-4" />
           </span>
@@ -65,10 +105,10 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
               عکس بسته‌بندی تأییدشده در صورت وجود، ترکیبات بر اساس واحد درج‌شده و هشدارهای هم‌پوشانی
             </p>
           </div>
-        </div>
+        </div> : null}
 
         <div className="space-y-3">
-          {catalog.variants.map((variant) => {
+          {variants.map((variant) => {
             const canCompare =
               onCompareVariant != null &&
               (findCompareCategoryByVariantId(variant.id)?.variants.length ?? 0) >= 2;
@@ -84,6 +124,13 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                   ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
                   : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]';
 
+            const overlapWarning = variant.overlapWarningFa ? (
+              <div data-testid="variant-overlap-warning" className="flex items-start gap-2 rounded-[10px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-2.5 text-xs font-bold leading-5 text-[var(--mano-danger)]">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{variant.overlapWarningFa}</span>
+              </div>
+            ) : null;
+
             return (
               <article
                 key={variant.id}
@@ -93,9 +140,9 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                 <div className="flex items-start gap-3">
                   <VerifiedProductPhoto variant={variant} />
                   <div className="min-w-0 flex-1 space-y-1">
-                    <h5 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
+                    {!compactDetail ? <h5 className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                       {variant.nameFa}
-                    </h5>
+                    </h5> : null}
                     <div className="text-xs font-medium text-[var(--mano-muted)]">
                       {variant.brandMakerFa} · <span className="font-bold text-[var(--mano-primary)]">{variant.dosageFormFa}</span> · {variant.ageRangeFa}
                     </div>
@@ -135,15 +182,13 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                   </div>
                 </div>
 
-                {ageSuitability ? (
+                {ageSuitability && ageSuitability.status !== 'suitable' ? (
                   <div
                     data-testid={`variant-age-badge-${variant.id}`}
                     className={`flex items-center gap-1.5 rounded-[10px] border px-2.5 py-1.5 text-xs font-bold ${
                       ageSuitability.status === 'avoid_under_12m'
                         ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] text-[var(--mano-danger)]'
-                        : ageSuitability.status === 'caution'
-                          ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
-                          : 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
+                        : 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
                     }`}
                   >
                     <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
@@ -165,8 +210,22 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                   </div>
                 ) : null}
 
+                {detailSummary}
+                {compactDetail ? overlapWarning : null}
+
+                {compactDetail ? <div className="rounded-xl border border-[var(--mano-border)] p-3 leading-6">
+                  <p className="text-xs text-[var(--mano-muted)]">
+                      <strong className="font-bold">نگهداری و احتیاط: </strong>
+                      {variant.storageOrSafetyNoteFa}
+                    </p>
+                  {formulaDetail && <>
+                    <p className="mt-1 text-xs font-bold text-[var(--mano-ink)]">{catalog.timingHeadlineFa}</p>
+                    <p className="text-xs text-[var(--mano-muted)]">{catalog.timingDetailsFa}</p>
+                  </>}
+                </div> : null}
+
                 {/* Per-Dose Supplement Facts / Hygiene Active Ingredients Table */}
-                {variant.ingredients.length > 0 ? (
+                {variant.ingredients.length > 0 ? detailSection('ترکیبات', formulaDetail ? 'formula-product-ingredients' : 'iron-product-ingredients', (
                   <div
                     data-testid={`variant-ingredients-table-${variant.id}`}
                     className="overflow-hidden rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-bg)] dark:bg-[var(--mano-surface-soft)]"
@@ -193,29 +252,26 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                       ))}
                     </div>
                   </div>
-                ) : null}
+                )) : null}
 
-                <div className="space-y-1.5 border-t border-[var(--mano-border)]/80 pt-2 text-xs leading-6">
-                  <p className="text-[var(--mano-ink)]">
-                    <strong className="font-bold">نحوه مصرف: </strong>
-                    {variant.howToUseFa}
-                  </p>
-                  <p className="font-semibold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
-                    <strong className="font-extrabold">زمان مصرف: </strong>
-                    {variant.timingFa}
-                  </p>
-                  <p className="text-xs text-[var(--mano-muted)]">
-                    <strong className="font-bold">نگهداری و احتیاط: </strong>
-                    {variant.storageOrSafetyNoteFa}
-                  </p>
-                </div>
-
-                {variant.overlapWarningFa ? (
-                  <div className="flex items-start gap-2 rounded-[10px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] p-2.5 text-xs font-bold leading-5 text-[var(--mano-danger)]">
-                    <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span>{variant.overlapWarningFa}</span>
+                {detailSection(formulaDetail ? 'آماده‌سازی و زمان‌بندی' : 'نحوه مصرف و زمان‌بندی', formulaDetail ? 'formula-product-use' : 'iron-product-use', (
+                  <div className="space-y-1.5 border-t border-[var(--mano-border)]/80 pt-2 text-xs leading-6">
+                    <p className="text-[var(--mano-ink)]">
+                      <strong className="font-bold">نحوه مصرف: </strong>
+                      {variant.howToUseFa}
+                    </p>
+                    <p className="font-semibold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
+                      <strong className="font-extrabold">زمان مصرف: </strong>
+                      {variant.timingFa}
+                    </p>
+                    {!compactDetail ? <p className="text-xs text-[var(--mano-muted)]">
+                      <strong className="font-bold">نگهداری و احتیاط: </strong>
+                      {variant.storageOrSafetyNoteFa}
+                    </p> : null}
                   </div>
-                ) : null}
+                ))}
+
+                {!compactDetail ? overlapWarning : null}
 
                 {canCompare ? (
                   <button

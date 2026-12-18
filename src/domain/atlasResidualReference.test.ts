@@ -18,3 +18,41 @@ test('five residual groups retain distinct limitations without becoming ordinary
   assert.equal(atlasResidualReference('family:tamavir-60-75'),undefined);
   assert.equal(atlasResidualReference('unknown'),undefined);
 });
+
+test('oseltamivir reference leads with the selected concentration and distinguishes the mismatched package',()=>{
+  const ref=atlasResidualReference('family:oseltamivir-mahhakim-60');
+  assert.ok(ref);
+  assert.equal(ref.kind,'related_strength');
+  assert.ok(ref.title.startsWith('غلظت ثبت‌شده اوسلتامیویر: ۳۰ mg/5 mL'));
+  assert.ok(ref.title.includes('تاماویر ۶۰ mg/5 mL'));
+  assert.ok(ref.warning.includes('حجم نهایی ۶۰ mL'));
+  assert.ok(ref.warning.includes('۷۵ mL'));
+  assert.ok(ref.warning.includes('استفاده نشود'));
+  assert.equal(findPublicAtlasProduct('family:oseltamivir-mahhakim-60'),undefined);
+});
+
+test('each Pulmicort concentration uses only its own clearly labeled regional detail photo', async()=>{
+  const {createHash}=await import('node:crypto');
+  const {readFileSync}=await import('node:fs');
+  const {atlasProductPhotoState}=await import('./publicAtlasProduct.ts');
+  const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/atlas-regional-pack-references.json',import.meta.url),'utf8'));
+  const keys=['family:pulmicort-cobel-neb-025','family:pulmicort-cobel-neb-05'];
+  assert.deepEqual(manifest.entries.map((row:{productKey:string})=>row.productKey),keys);
+  assert.equal(manifest.clinicalApprovalGranted,false);
+  assert.equal(manifest.iranianPackVerified,false);
+  const paths=new Set<string>();
+  for (const [index,key] of keys.entries()){
+    const reference=atlasResidualReference(key);
+    assert.ok(reference);
+    assert.equal(reference.kind,'regional_pack');
+    assert.match(reference.warning,/بسته‌بندی ایران تأیید نشده/);
+    assert.ok(reference.title.includes(index===0?'۰٫۲۵ mg/mL':'۰٫۵ mg/mL'));
+    assert.equal(reference.path,manifest.entries[index].displayPath);
+    const img=readFileSync(new URL('../..'+ '/public'+reference.path,import.meta.url));
+    assert.equal(createHash('sha256').update(img).digest('hex'),manifest.entries[index].displaySha256);
+    assert.equal(img.toString('ascii',12,16),'VP8L');
+    paths.add(reference.path);
+  }
+  assert.equal(paths.size,2);
+  assert.equal(atlasProductPhotoState(keys[0]).kind,'different-strength');
+});

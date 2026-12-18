@@ -298,25 +298,29 @@ export async function addLabRecord(client, actor, body) {
 
 export async function addFollowupRecord(client, actor, body) {
   requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
-  fields(body, ['id', 'childId', 'caseId', 'symptomTrend', 'adherence', 'actionLevel', 'noteText']);
+  fields(body, ['id', 'childId', 'caseId', 'symptomTrend', 'adherence', 'actionLevel', 'noteText', ...(body?.caseId !== null ? ['shareConsent'] : [])]);
   requireValue(SYMPTOM_TRENDS.has(body.symptomTrend) && ADHERENCE_STATES.has(body.adherence) && FOLLOWUP_LEVELS.has(body.actionLevel));
   const childId = idField(body.childId);
   const caseId = body.caseId === null ? null : idField(body.caseId);
+  if (caseId) {
+    requireValue(body.shareConsent === 'followup-share-v1', 400, 'FOLLOWUP_CONSENT_REQUIRED');
+    requireValue(body.symptomTrend !== 'worsening' && !['physician_today','emergency_115'].includes(body.actionLevel), 400, 'FOLLOWUP_URGENT_PRIVATE_ONLY');
+  }
   const values = [idField(body.id), childId, actor.id, caseId, body.symptomTrend, body.adherence,
-    body.actionLevel, textField(body.noteText, 1000)];
+    body.actionLevel, textField(body.noteText, 1000), caseId ? body.shareConsent : null];
   if (caseId) {
     await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,1))', [caseId]);
   }
   const inserted = await client.query(`INSERT INTO mano_care.followup_records
-    (id, child_id, family_id, case_id, symptom_trend, adherence, action_level, note_text)
-    SELECT $1,c.id,c.family_id,$4,$5,$6,$7,$8 FROM mano_care.children c
+    (id, child_id, family_id, case_id, symptom_trend, adherence, action_level, note_text, share_consent_version)
+    SELECT $1,c.id,c.family_id,$4,$5,$6,$7,$8,$9 FROM mano_care.children c
     WHERE c.id=$2 AND c.family_id=$3 AND ($4::uuid IS NULL OR EXISTS (
       SELECT 1 FROM mano_care.cases linked WHERE linked.id=$4 AND linked.child_id=c.id
         AND linked.family_id=c.family_id AND linked.withdrawn_at IS NULL
     )) ON CONFLICT(id) DO NOTHING`, values);
   await matchesRetry(client, inserted, `SELECT 1 FROM mano_care.followup_records
     WHERE id=$1 AND child_id=$2 AND family_id=$3 AND case_id IS NOT DISTINCT FROM $4
-      AND symptom_trend=$5 AND adherence=$6 AND action_level=$7 AND note_text=$8`, values);
+      AND symptom_trend=$5 AND adherence=$6 AND action_level=$7 AND note_text=$8 AND share_consent_version IS NOT DISTINCT FROM $9`, values);
 }
 
 export async function acknowledgeFollowupReview(client,actor,body){
@@ -421,7 +425,7 @@ export async function workspace(client, actor, followupReceiptsEnabled=false) {
     WHERE r.family_id=$1 ORDER BY r.created_at DESC,r.id DESC LIMIT 40`, [actor.id])).rows : [];
   const followups = (await client.query(`SELECT r.id, r.child_id AS "childId", c.alias, r.case_id AS "caseId",
     r.symptom_trend AS "symptomTrend", r.adherence, r.action_level AS "actionLevel", r.note_text AS "noteText",
-    r.created_at AS "createdAt"
+    r.share_consent_version AS "shareConsentVersion", r.created_at AS "createdAt"
     FROM mano_care.followup_records r JOIN mano_care.children c ON (c.id,c.family_id)=(r.child_id,r.family_id)
     LEFT JOIN mano_care.cases linked ON linked.id=r.case_id AND (linked.child_id,linked.family_id)=(r.child_id,r.family_id)
     WHERE ($1::text='family' AND r.family_id=$2::uuid)

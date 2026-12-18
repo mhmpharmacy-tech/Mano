@@ -274,7 +274,7 @@
   h4 {
     font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.42;
-    letter-spacing: -0.01em;
+    letter-spacing: normal;
   }
 
   button,
@@ -310,7 +310,7 @@
 .font-display-fa {
   font-family: "Vazirmatn", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
 }
 
 .tabular-nums {
@@ -665,7 +665,8 @@ details[open] > *:not(summary) {
   gap: 0.5rem;
   border-radius: var(--mano-radius-control);
   padding: 0.5rem 1rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
   font-weight: 700;
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
 }
