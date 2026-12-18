@@ -34,8 +34,35 @@
     "totals": {
       "uniqueProductSpecificCandidates": 15,
       "genericOrIngredientSearchHits": 12,
-      "duplicateSearchRowsObserved": 0
-    }
+      "duplicateSearchRowsObserved": 0,
+      "detailPageFamilyExpansionCandidates": 2,
+      "reviewQueueProductCandidates": 17
+    },
+    "detailPagesInspected": [
+      "https://www.darooyab.ir/B-812778721379256/Lactomil-1-From-Birth-Onwards",
+      "https://www.darooyab.ir/B-835033187811/Lactomil-2-From-6-th-Month-Onwards",
+      "https://www.darooyab.ir/B-6794401664017/Lactomil-Gold-Infant-Formula-1",
+      "https://www.darooyab.ir/B-9760024166707/Lactomil-Growing-up-Baby-Milk-Formula-From-1st-Years-Onwards"
+    ],
+    "detailPageFamilyExpansion": [
+      {
+        "product": "Lactomil Gold 1",
+        "darooyabId": "6794401664017",
+        "scope": "infant formula",
+        "manufacturerReported": "شیر خشک نوزاد پگاه"
+      },
+      {
+        "product": "Lactomil growing-up",
+        "darooyabId": "9760024166707",
+        "scope": "children older than one year",
+        "manufacturerReported": "شیر خشک نوزاد پگاه"
+      },
+      {
+        "product": "Lactomil for pregnant and lactating mothers",
+        "darooyabId": "834569781167",
+        "scope": "excluded from pediatric product count"
+      }
+    ]
   },
   "products": [
     {
@@ -292,6 +319,45 @@
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-lactomil-gold-1",
+      "nameFa": "شیر خشک لاکتومیل گلد ۱",
+      "identityReported": "شیرخشک مرحله ۱؛ قدرت/وزن بسته در صفحهٔ دارویاب مشخص نیست",
+      "manufacturerReported": "شیر خشک نوزاد پگاه",
+      "darooyabUrl": "https://www.darooyab.ir/B-6794401664017/Lactomil-Gold-Infant-Formula-1",
+      "darooyabAvailabilityUrl": "https://www.darooyab.ir/availability/IRC/6794401664017",
+      "darooyabIdentifier": "6794401664017",
+      "query": "detail-page family expansion",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "darooyabPartnerPharmacyAvailability": "no partner pharmacy reported stock at observation",
+      "sourceImageUrl": null,
+      "imageStatus": "product detail page has no packshot",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-lactomil-growing-up",
+      "nameFa": "شیر خشک کودکان بالای یک سال لاکتومیل",
+      "identityReported": "Growing-up formula; صفحه گروه سنی بالای یک سال را ذکر می‌کند؛ قدرت/وزن بسته مشخص نیست",
+      "manufacturerReported": "شیر خشک نوزاد پگاه",
+      "darooyabUrl": "https://www.darooyab.ir/B-9760024166707/Lactomil-Growing-up-Baby-Milk-Formula-From-1st-Years-Onwards",
+      "darooyabAvailabilityUrl": "https://www.darooyab.ir/availability/IRC/9760024166707",
+      "darooyabIdentifier": "9760024166707",
+      "query": "detail-page family expansion",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
     }
   ],
   "genericOrIngredientHits": [
@@ -368,14 +434,20 @@
       "manoKey": "base:nan-al110",
       "status": "formulation-level only; brand/authorization holder/package not confirmed; do not merge"
     },
-    "unlinkedCandidates": 13,
-    "unlinkedStatus": "not_found_in_checked_active-ledger files; this is a review queue, not proof of national availability or absence from every product surface",
-    "exclusions": "Do not add product rows based on generic vaccine/ingredient groups. Do not equate any source page or search result with a verified packshot or market stock."
+    "unlinkedCandidates": 15,
+    "unlinkedStatus": "not_found in checked active-ledger files; this is a review queue, not proof of nationwide availability or absence from every product surface",
+    "exclusions": "Do not add product rows based on generic vaccine/ingredient groups. Do not equate any source page or search result with a verified packshot or market stock.",
+    "detailPageFindings": {
+      "lactomilFamily": "Darooyab detailed pages link stage 1, stage 2, anti-reflux, Gold 1, growing-up for children older than one year, and a maternal product; the maternal product is excluded from pediatric scope.",
+      "marketStatus": "Product pages show a pharmacy-reported pack price, but this batch did not verify stock except Gold 1 where partner pharmacies reported no stock; no nationwide availability inference.",
+      "photoStatus": "The inspected Gold 1 detail page showed no product package photo."
+    }
   },
   "limitations": [
     "Keyword search is not exhaustive; query coverage does not equal total pediatric market inventory.",
     "Darooyab records are discovery evidence only; page-level identity, IRC, current authorization and package details require verification.",
     "No image URL or image binary was acquired or approved in this batch.",
-    "The 537 count is MANO active catalog size, not the Iranian market total."
+    "The 537 count is MANO active catalog size, not the Iranian market total.",
+    "The two Lactomil candidates were discovered through linked brand-family detail pages after the initial keyword query; the mother-and-lactation product was excluded."
   ]
 }
