@@ -4,10 +4,10 @@ import { compareAtlasIdentities } from '../domain/atlasComparison.ts';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
 const productByKey = new Map(publicAtlasProducts.map(p => [p.key, p]));
 
-function ProductPicker({ label, value, onChange, excluded }: { label: string; value: string; onChange: (key: string) => void; excluded: string }) {
+function ProductPicker({ label, value, onChange, excluded, group }: { label: string; value: string; onChange: (key: string) => void; excluded: string; group?: string }) {
   const id = useId();
   const [query, setQuery] = useState('');
-  const results = searchPublicAtlasProducts(query).filter(p => p.key !== excluded);
+  const results = searchPublicAtlasProducts(query, group).filter(p => p.key !== excluded);
   const visible = results.slice(0, 40);
   const selected = productByKey.get(value);
   return <div className="min-w-0 space-y-2">
@@ -40,9 +40,15 @@ export function AtlasCompare() {
   const [hasOpened, setHasOpened] = useState(false);
   const [first, setFirst] = useState('');
   const [second, setSecond] = useState('');
+  const [resetRevision, setResetRevision] = useState(0);
   const a = productByKey.get(first);
   const b = productByKey.get(second);
-  const rows = a && b ? compareAtlasIdentities(a.reportedIdentity ?? {}, b.reportedIdentity ?? {}) : [];
+  const acceptedSelection = (key: string, other: Product | undefined) => {
+    if (!key) return true;
+    const candidate = productByKey.get(key);
+    return !!candidate && (!other || (candidate.key !== other.key && candidate.group === other.group));
+  };
+  const rows = a && b && a.group === b.group ? compareAtlasIdentities(a.reportedIdentity ?? {}, b.reportedIdentity ?? {}) : [];
   const differences = rows.filter(row => row.status === 'different_text');
   const unknown = rows.filter(row => row.status === 'unknown');
   const same = rows.filter(row => row.status === 'same_text');
@@ -50,11 +56,12 @@ export function AtlasCompare() {
     <summary className="min-h-[44px] cursor-pointer font-bold text-[var(--mano-primary)]">مقایسه مشخصات دو محصول</summary>
     {hasOpened && <>
     <p className="mb-3 text-xs leading-6">فقط برای شناخت تفاوت مشخصات ثبت‌شده؛ داده‌ها ممکن است تأیید نشده باشند. یکسان بودن متن، معادل‌بودن یا مجوز جایگزینی نیست.</p>
+    <p className="mb-3 text-sm font-bold" data-testid="atlas-compare-category-hint">دو محصول از یک دسته انتخاب کنید. با انتخاب یکی، فهرست مقابل به همان دسته محدود می‌شود.</p>
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <ProductPicker label="محصول اول" value={first} onChange={setFirst} excluded={second}/>
-      <ProductPicker label="محصول دوم" value={second} onChange={setSecond} excluded={first}/>
+      <ProductPicker key={`first:${resetRevision}`} label="محصول اول" value={first} group={b?.group} onChange={key=>{if(acceptedSelection(key,b))setFirst(key);}} excluded={second}/>
+      <ProductPicker key={`second:${resetRevision}`} label="محصول دوم" value={second} group={a?.group} onChange={key=>{if(acceptedSelection(key,a))setSecond(key);}} excluded={first}/>
     </div>
-    {a && b && <section className="mt-4 space-y-3" aria-label="نتیجهٔ مقایسه" data-testid="atlas-difference-first-results">
+    {a && b && a.group === b.group && <section className="mt-4 space-y-3" aria-label="نتیجهٔ مقایسه" data-testid="atlas-difference-first-results">
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-xl bg-[var(--mano-primary-soft)] p-3 text-sm font-bold" aria-label="محصولات مورد مقایسه">
         <p className="min-w-0 break-words"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span>{a.name}</p>
         <p className="min-w-0 break-words"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span>{b.name}</p>
@@ -77,7 +84,7 @@ export function AtlasCompare() {
       </details>}
       <p className="text-xs leading-6">برای مصرف، غلظت و شکل واقعی روی بسته را با دستور داروساز بررسی کنید.</p>
     </section>}
-    <button type="button" onClick={() => {setFirst(''); setSecond('');}} className="mano-btn-outline mt-3 min-h-[44px]">پاک‌کردن انتخاب‌ها</button>
+    <button type="button" onClick={() => {setFirst(''); setSecond(''); setResetRevision(n=>n+1);}} className="mano-btn-outline mt-3 min-h-[44px]">پاک‌کردن انتخاب‌ها</button>
     </>}
   </details>;
 }
