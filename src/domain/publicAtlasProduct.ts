@@ -4,10 +4,10 @@ import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import { publishedPackageVisualFor } from './publishedPackageVisual.ts';
 import { createPackageSearchMatcher, normalizePackageSearch } from './packagePhotoSearch.ts';
-import type { AtlasIdentity } from './atlasComparison.ts';
+import { compareAtlasField, type AtlasIdentity } from './atlasComparison.ts';
 
-type Visual = { productKey: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
-export type AtlasProduct = { key: string; name: string; group: string; reportedIdentity?: AtlasIdentity | null };
+type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
+export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; reportedIdentity?: AtlasIdentity | null };
 type Entry = { visual: Visual; representative: boolean };
 const excluded = new Set<string>(scope.excludedKeys);
 const products = new Map((catalog.items as AtlasProduct[]).filter(p=>!excluded.has(p.key)).map(p=>[p.key,p]));
@@ -86,14 +86,26 @@ export function findPublicAtlasProduct(key: string) {
 }
 // A known different strength must never appear as the selected product photo.
 export const ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE = 'عکس دقیق این غلظت ثبت نشده است؛ تصویر غلظت دیگری نمایش داده نمی‌شود.';
+// Match only recorded commercial names and manufacturers; unknown values fail closed.
+function sameMedicineBrand(a: AtlasProduct | undefined, b: AtlasProduct | undefined) {
+  if (!a || !b) return false;
+  const makerMatches = compareAtlasField(a.reportedIdentity?.manufacturer || a.company, b.reportedIdentity?.manufacturer || b.company) === 'same_text';
+  const brandMatches = compareAtlasField(a.name.split(' — ')[0], b.name.split(' — ')[0]) === 'same_text';
+  const identityMatches = (['active', 'form', 'strength'] as const).every(field =>
+    compareAtlasField(a.reportedIdentity?.[field], b.reportedIdentity?.[field]) === 'same_text');
+  return makerMatches && brandMatches && identityMatches;
+}
 export function atlasProductPhotoState(key: string) {
   const entry = findPublicAtlasProduct(key);
   if (!entry) return { kind: 'missing' } as const;
   if (entry.representative && entry.product.group === 'medicine') {
     const target = normalizePackageSearch(entry.product.reportedIdentity?.strength ?? '').replace(/\s/g, '');
-    const source = normalizePackageSearch(products.get(entry.visual.productKey)?.reportedIdentity?.strength ?? '').replace(/\s/g, '');
+    const sourceKey = entry.visual.sourceProductKey ?? entry.visual.productKey;
+    const sourceProduct = products.get(sourceKey);
+    const source = normalizePackageSearch(sourceProduct?.reportedIdentity?.strength ?? products.get(entry.visual.productKey)?.reportedIdentity?.strength ?? '').replace(/\s/g, '');
     // This is a conservative presentation check, not a clinical comparison or conversion.
     if (/\d/.test(target) && /\d/.test(source) && target !== source) return { kind: 'different-strength' } as const;
+    if (sourceKey !== key && !sameMedicineBrand(entry.product, sourceProduct)) return { kind: 'missing' } as const;
   }
   return { kind: 'available', entry } as const;
 }
