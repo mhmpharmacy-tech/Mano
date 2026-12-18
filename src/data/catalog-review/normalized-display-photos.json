@@ -6357,6 +6357,42 @@
       "backgroundMethod": "white_canvas_only",
       "displayAllowed": true,
       "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "sourceSha256": "5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0",
+      "displayPath": "/assets/images/normalized-display/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "displaySha256": "60210694fe401eccd7b62ee5da268348e4f704dfd925a7f4f5e31e7adc707e5c",
+      "productKeys": [
+        "family:amorax-dana-125"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+      "sourceSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+      "displayPath": "/assets/images/normalized-display/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+      "displaySha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
+      "productKeys": [
+        "family:cephalexin-dana-250"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1312,
+      "sourceFlags": [
+        "inspect_nonwhite_edge_or_tight_crop"
+      ],
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false
     }
   ]
 }

@@ -14,12 +14,23 @@ test('unknown or arbitrary topic does not prefill a question',()=>{
   assert.equal(atlasQuestionDraft('fever'),'');
 });
 
-test('approved family alias keeps its own product identity and representative warning',()=>{
-  const entry=findPublicAtlasProduct('family:cephalexin-dana-250');
-  assert.ok(entry);
-  assert.equal(entry.product.key,'family:cephalexin-dana-250');
-  assert.equal(entry.visual.productKey,'family:cephalexin-dana-125');
-  assert.equal(entry.representative,true);
+test('owner-authorized Daana photos show only the exact selected package', () => {
+  for (const [key, strength] of [
+    ['family:amorax-dana-125', '125 mg/5 mL'],
+    ['family:cephalexin-dana-250', '250 mg/5 mL'],
+  ] as const) {
+    const state = atlasProductPhotoState(key);
+    assert.ok(state.kind === 'available', key);
+    assert.equal(state.entry.product.key, key);
+    assert.equal(state.entry.product.reportedIdentity?.strength, strength);
+    assert.equal(state.entry.visual.productKey, key);
+    assert.equal(state.entry.visual.visualKind, 'manufacturer_visual');
+    assert.equal(state.entry.representative, false);
+    assert.equal(state.entry.visual.labelTextVerified, false);
+    assert.equal(state.entry.visual.clinicalApprovalGranted, false);
+  }
+  assert.equal(findPublicAtlasProduct('family:cephalexin-jaber-250')?.visual.productKey, 'family:cephalexin-dana-125');
+  assert.equal(atlasProductPhotoState('family:cephalexin-jaber-250').kind, 'different-strength');
 });
 test('excluded products never appear in the unified catalog or consultation draft',()=>{
   assert.equal(findPublicAtlasProduct('family:tamavir-60-75'),undefined);
@@ -45,8 +56,8 @@ test('text-only active products support direct detail and consultation without c
 
 test('a different-strength medicine is discoverable by name but cannot display the alternate pack', () => {
   const targets = [
-    'family:amorax-dana-125', 'family:pulmicort-cobel-neb-025',
-    'family:flixotide-armad-mdi-125', 'family:cephalexin-dana-250',
+    'family:pulmicort-cobel-neb-025',
+    'family:flixotide-armad-mdi-125',
     'family:cephalexin-jaber-250', 'family:cephalexin-loghman-250',
     'family:cephalexin-kowsar-250', 'family:acetaminophen-pharmachemi-rectal-325',
     'family:acetaminophen-daroupakhsh-rectal-325',

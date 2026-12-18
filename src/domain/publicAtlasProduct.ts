@@ -30,7 +30,6 @@ const familyPins: Record<string,string> = {
   "family:salinal-sehat": "family:simethicone-amin",
   "family:acetaminophen-pharmachemi-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
   "family:acetaminophen-daroupakhsh-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
-  "family:cephalexin-dana-250": "family:cephalexin-dana-125",
   "family:cephalexin-jaber-125": "family:cephalexin-dana-125",
   "family:cephalexin-jaber-250": "family:cephalexin-dana-125",
   "family:cephalexin-loghman-125": "family:cephalexin-dana-125",
@@ -51,7 +50,6 @@ const familyPins: Record<string,string> = {
   "family:loratadine-nixada-60": "family:loratadine-tehranchemie-60",
   "family:salbutamol-kharazmi-120": "family:salbutamol-daroupakhsh-120",
   "family:salbutamol-emad-120": "family:salbutamol-daroupakhsh-120",
-  "family:amorax-dana-125": "family:amoxicillin-kowsar",
   "family:flixotide-armad-mdi-125": "family:flutizox-jaber-mdi-50"
 };
 for (const visual of published.entries as Visual[]) {
