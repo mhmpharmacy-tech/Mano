@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "scope": "geometry-only derivatives of existing published visuals; no new images or product mappings",
+  "baseMain": "1da311b1ca25642c2830dc7a696de224df0a99e3",
+  "clinicalApprovalGranted": false,
+  "sourceFilesModified": 0,
+  "count": 12,
+  "entries": [
+    {
+      "previousDisplaySha256": "bbdb35214f1bf255e417d44bbd5be4f365ba58bbfcf71dadd4283e9af8c102d4",
+      "previousBytes": 622012,
+      "displaySha256": "9eb88b17c46fbde88529148003829481612f95dab55b90657e85d615da7f85f0",
+      "displayBytes": 714610,
+      "productKeys": [
+        "family:gripe-mixture-nurse-harveyse"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7863,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b.webp",
+      "displayPath": "/assets/images/normalized-display/0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b.webp",
+      "productKey": "family:gripe-mixture-nurse-harveyse",
+      "name": "محلول خوراکی گریپ میکسچر ۱۴۵ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "2e03756f2c9a904ba60f10cb7fd13d0ee5800269d51748e47b0a1cdaa1c8fccf",
+      "previousBytes": 576552,
+      "displaySha256": "4bf616798d9b044125f9c54f2612f372d56078e118b47afc22219c8857b14e98",
+      "displayBytes": 699160,
+      "productKeys": [
+        "family:meyer-kidicare-200"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7462,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/0b099f3028e5917bf2de50aebbd5909acec537959b6ef4c395b2fed8028f60ce.webp",
+      "displayPath": "/assets/images/normalized-display/0b099f3028e5917bf2de50aebbd5909acec537959b6ef4c395b2fed8028f60ce.webp",
+      "productKey": "family:meyer-kidicare-200",
+      "name": "کیدی کر مایر — 200 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "6fcf3e1d3b49d9151af7b8235e241de40c3e15926c125d704c1bb26bdc073709",
+      "previousBytes": 380396,
+      "displaySha256": "44dc6e0470c6acfd20013068a2c4f41faf58bcc549d64655a1cd92fee22f7fca",
+      "displayBytes": 457888,
+      "productKeys": [
+        "family:dayonix-irofix-drops-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7375,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2.webp",
+      "displayPath": "/assets/images/normalized-display/0c553d12c06b03ce5d0e63121b54bfebd6597e6ad393948843f0b8202ff4bda2.webp",
+      "productKey": "family:dayonix-irofix-drops-30",
+      "name": "قطره آیروفیکس معمولی دایونیکس — ۳۰ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "7b1e60d19dd52d17ddcda47fb3dab9ce14e6d5726bb47f073c29ecc65591c75e",
+      "previousBytes": 564302,
+      "displaySha256": "de59b371e339715c4ce74ce6bfe4425c016d3f9476032b3e3bea67d51ec57eff",
+      "displayBytes": 644208,
+      "productKeys": [
+        "base:gmp-protect-pouya"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7725,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/0cb3777ad65aeca718b8a7f0c7d0a08b72741739c237e9f7c59cca07c8250a2e.webp",
+      "displayPath": "/assets/images/normalized-display/0cb3777ad65aeca718b8a7f0c7d0a08b72741739c237e9f7c59cca07c8250a2e.webp",
+      "productKey": "base:gmp-protect-pouya",
+      "name": "قطره پروبیوتیک پروتکت پویا گسترش میلاد فارمد"
+    },
+    {
+      "previousDisplaySha256": "437c33355b6c9c6c5bc03915315dc39dfc05410ee1f3dfd6fc9d8488bb235047",
+      "previousBytes": 459166,
+      "displaySha256": "de2981796ce3cda47a7e13c750cb17c62433d4de84915f9617bad614533910c8",
+      "displayBytes": 744204,
+      "productKeys": [
+        "base:biomil-soy"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.5894,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/136d08569f7b9f14f97349ac6712d20cf6081cb2c55b589385338824da8bd638.webp",
+      "displayPath": "/assets/images/normalized-display/136d08569f7b9f14f97349ac6712d20cf6081cb2c55b589385338824da8bd638.webp",
+      "productKey": "base:biomil-soy",
+      "name": "شیر خشک بیومیل سوی فاسکا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "f4238790f20b4607fd7e060b9c171a66ec60b51b9670abca43a767b82ae9e47f",
+      "previousBytes": 608942,
+      "displaySha256": "fabf4e6b7db9aa8de62a533856f027b51dee3662e11ee421e8ee6399741000f4",
+      "displayBytes": 718080,
+      "productKeys": [
+        "family:vione-bubblegum-60"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7725,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/14d34a82291cec6122572b8a2411cf6c1c381049f18fd20421be4e6a0aa341e1.png",
+      "displayPath": "/assets/images/normalized-display/14d34a82291cec6122572b8a2411cf6c1c381049f18fd20421be4e6a0aa341e1.webp",
+      "productKey": "family:vione-bubblegum-60",
+      "name": "خمیردندان کودک وی وان طعم آدامس ۶۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "963634a00f00c57da49c982cbe89d68a55609e788bfe77c6e8cbbebc41ded58f",
+      "previousBytes": 864068,
+      "displaySha256": "705cda717221cfe068f5e0fa6b88480dc95aa56ee314b9683dc6bc64a13147b2",
+      "displayBytes": 973818,
+      "productKeys": [
+        "family:pediasure-fsmp-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7731,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/18abb4af0bb62b133ef31597bc4cd635eca3ebaed6d05af90ad5a3460dabe2c9.webp",
+      "displayPath": "/assets/images/normalized-display/18abb4af0bb62b133ef31597bc4cd635eca3ebaed6d05af90ad5a3460dabe2c9.webp",
+      "productKey": "family:pediasure-fsmp-400",
+      "name": "پودر مکمل غذایی پدیاشور اسمارت چویس FSMP ابوت ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "67a22a3d6b30d9ccb23a77d5b7686e747d67e3f249650fa3bb82417932d91acd",
+      "previousBytes": 505550,
+      "displaySha256": "746ed85d3132a51e9352090480a40243e8338015338412cbeed63541988ce54c",
+      "displayBytes": 586966,
+      "productKeys": [
+        "family:pediabest-d3-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7306,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec.jpg",
+      "displayPath": "/assets/images/normalized-display/19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec.webp",
+      "productKey": "family:pediabest-d3-30",
+      "name": "قطره ویتامین D3 پدیابست — ۳۰ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "8168dfa9a480e7c684d17db1403967a3e936fdae122d701302e42478c5b97d8d",
+      "previousBytes": 301662,
+      "displaySha256": "c7017ae2b25c395397bb5095ed3b8f9f4015c4bb3b34bd7b42c08a0a062e0387",
+      "displayBytes": 391754,
+      "productKeys": [
+        "family:matilda-atopic-200"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6956,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/197a00d4e910e17a31653e2efc4aca809f5995181383b75b72f1ad35f2f1b7c8.webp",
+      "displayPath": "/assets/images/normalized-display/197a00d4e910e17a31653e2efc4aca809f5995181383b75b72f1ad35f2f1b7c8.webp",
+      "productKey": "family:matilda-atopic-200",
+      "name": "کرم مرطوب‌کننده آتوپیک کودک ماتیلدا ۲۰۰ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "c297d7084ad098af4ff009c5742c26251087e5f05c02d2f9da38bb105c9d3b63",
+      "previousBytes": 275598,
+      "displaySha256": "386061a4cca92a8dfba6e3404a1e6196b3f076a42ca56155aee12e46d6163881",
+      "displayBytes": 365990,
+      "productKeys": [
+        "family:hydroderm-diaper-75"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6906,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/197ece27d2b4ec1112e3ca4f2815a5efbcfd243e8fa8bc0ad3e99798c26854d7.png",
+      "displayPath": "/assets/images/normalized-display/197ece27d2b4ec1112e3ca4f2815a5efbcfd243e8fa8bc0ad3e99798c26854d7.webp",
+      "productKey": "family:hydroderm-diaper-75",
+      "name": "کرم سوختگی پای کودک هیدرودرم — 75 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "c1a4a2dc0776534ac42ab59be059fece6c3b304b54cb323778c89da7bccfd52b",
+      "previousBytes": 642374,
+      "displaySha256": "983ae4313595adcb61df0baab80f3201ac56cb4d178f324791b5da91b8823bb0",
+      "displayBytes": 717864,
+      "productKeys": [
+        "base:bebelac-2"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7987,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/1ae04e8ed730addeb84fe879e099e836165e41c9211193fc9b1a3c6b96ecf0c4.webp",
+      "displayPath": "/assets/images/normalized-display/1ae04e8ed730addeb84fe879e099e836165e41c9211193fc9b1a3c6b96ecf0c4.webp",
+      "productKey": "base:bebelac-2",
+      "name": "شیر خشک ببلاک ۲ میلوپا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "51a1914ea4398c2ddc01f1a939aace73b46f4d326dbf82aa349d5c91303b7c67",
+      "previousBytes": 597438,
+      "displaySha256": "562ff09cab15356d150d520c2346cae73f53366d02dc2d200f8d9583305cdea6",
+      "displayBytes": 648340,
+      "productKeys": [
+        "family:kidowit-junior-vitap-500"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8013,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/1bb56c60ee38dc198adcfde4b80ab141b0923d4612fa78980447afda8f65e009.jpg",
+      "displayPath": "/assets/images/normalized-display/1bb56c60ee38dc198adcfde4b80ab141b0923d4612fa78980447afda8f65e009.webp",
+      "productKey": "family:kidowit-junior-vitap-500",
+      "name": "پودر جونیور کیدوویت ویتاپی — ۵۰۰ گرم"
+    }
+  ]
+}

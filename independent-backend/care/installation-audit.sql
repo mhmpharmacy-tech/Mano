@@ -43,7 +43,7 @@ WITH base_tables(name) AS (
     ('lab_records','urgency','INSERT'),('lab_records','measured_date','INSERT'),
     ('followup_records','id','INSERT'),('followup_records','child_id','INSERT'),('followup_records','family_id','INSERT'),
     ('followup_records','case_id','INSERT'),('followup_records','symptom_trend','INSERT'),('followup_records','adherence','INSERT'),
-    ('followup_records','action_level','INSERT'),('followup_records','note_text','INSERT'),
+    ('followup_records','action_level','INSERT'),('followup_records','note_text','INSERT'),('followup_records','share_consent_version','INSERT'),
     ('child_profile_revisions','id','INSERT'),('child_profile_revisions','child_id','INSERT'),('child_profile_revisions','family_id','INSERT'),
     ('child_profile_revisions','profile_alias','INSERT'),('child_profile_revisions','birth_date','INSERT'),('child_profile_revisions','exact_age_months','INSERT'),
     ('child_profile_revisions','weight_grams','INSERT'),('child_profile_revisions','weight_date','INSERT'),
@@ -82,6 +82,7 @@ SELECT check_name,passed FROM (
     AND NOT has_table_privilege('mano_care_app','mano_care.cards','DELETE')
     AND NOT has_any_column_privilege('mano_care_app','mano_care.lab_records','UPDATE')
     AND NOT has_any_column_privilege('mano_care_app','mano_care.followup_records','UPDATE')
+    AND NOT has_column_privilege('mano_care_app','mano_care.followup_records','created_at','INSERT')
     AND NOT has_any_column_privilege('mano_care_app','mano_care.child_profile_revisions','UPDATE')
     AND NOT has_any_column_privilege('mano_care_app','mano_care.child_tracking_records','UPDATE')
     AND CASE WHEN to_regclass('mano_care.handover_consent_events') IS NULL THEN true ELSE (

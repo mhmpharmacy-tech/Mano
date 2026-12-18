@@ -3,11 +3,11 @@ import representatives from '../data/catalog-review/family-representative-visual
 import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import { publishedPackageVisualFor } from './publishedPackageVisual.ts';
-import { matchesPackageSearch, normalizePackageSearch } from './packagePhotoSearch.ts';
-import { compareAtlasIdentities, type AtlasIdentity } from './atlasComparison.ts';
+import { createPackageSearchMatcher, normalizePackageSearch } from './packagePhotoSearch.ts';
+import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from './atlasComparison.ts';
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
-type Visual = { productKey: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
+type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
 export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null };
 type Entry = { visual: Visual; representative: boolean };
 const excluded = new Set<string>(scope.excludedKeys);
@@ -31,7 +31,6 @@ const familyPins: Record<string,string> = {
   "family:salinal-sehat": "family:simethicone-amin",
   "family:acetaminophen-pharmachemi-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
   "family:acetaminophen-daroupakhsh-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
-  "family:cephalexin-dana-250": "family:cephalexin-dana-125",
   "family:cephalexin-jaber-125": "family:cephalexin-dana-125",
   "family:cephalexin-jaber-250": "family:cephalexin-dana-125",
   "family:cephalexin-loghman-125": "family:cephalexin-dana-125",
@@ -52,7 +51,6 @@ const familyPins: Record<string,string> = {
   "family:loratadine-nixada-60": "family:loratadine-tehranchemie-60",
   "family:salbutamol-kharazmi-120": "family:salbutamol-daroupakhsh-120",
   "family:salbutamol-emad-120": "family:salbutamol-daroupakhsh-120",
-  "family:amorax-dana-125": "family:amoxicillin-kowsar",
   "family:flixotide-armad-mdi-125": "family:flutizox-jaber-mdi-50"
 };
 for (const visual of published.entries as Visual[]) {
@@ -87,10 +85,45 @@ export function findPublicAtlasProduct(key: string) {
   if (!visual || !product) return undefined;
   return {...visual, product, key};
 }
+// A known different strength must never appear as the selected product photo.
+export const ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE = 'عکس دقیق این غلظت ثبت نشده است؛ تصویر غلظت دیگری نمایش داده نمی‌شود.';
+// Match only recorded commercial names and manufacturers; unknown values fail closed.
+function sameMedicineBrand(a: AtlasProduct | undefined, b: AtlasProduct | undefined) {
+  if (!a || !b) return false;
+  const makerMatches = compareAtlasField(a.reportedIdentity?.manufacturer || a.company, b.reportedIdentity?.manufacturer || b.company) === 'same_text';
+  const brandMatches = compareAtlasField(a.name.split(' — ')[0], b.name.split(' — ')[0]) === 'same_text';
+  const identityMatches = (['active', 'form', 'strength'] as const).every(field =>
+    compareAtlasField(a.reportedIdentity?.[field], b.reportedIdentity?.[field]) === 'same_text');
+  return makerMatches && brandMatches && identityMatches;
+}
+export function atlasProductPhotoState(key: string) {
+  const entry = findPublicAtlasProduct(key);
+  if (!entry) return { kind: 'missing' } as const;
+  if (entry.representative && entry.product.group === 'medicine') {
+    const target = normalizePackageSearch(entry.product.reportedIdentity?.strength ?? '').replace(/\s/g, '');
+    const sourceKey = entry.visual.sourceProductKey ?? entry.visual.productKey;
+    const sourceProduct = products.get(sourceKey);
+    const source = normalizePackageSearch(sourceProduct?.reportedIdentity?.strength ?? products.get(entry.visual.productKey)?.reportedIdentity?.strength ?? '').replace(/\s/g, '');
+    // This is a conservative presentation check, not a clinical comparison or conversion.
+    if (/\d/.test(target) && /\d/.test(source) && target !== source) return { kind: 'different-strength' } as const;
+    if (sourceKey !== key && !sameMedicineBrand(entry.product, sourceProduct)) return { kind: 'missing' } as const;
+  }
+  return { kind: 'available', entry } as const;
+}
 export const publicAtlasProducts = [...products.values()];
 export function findActiveAtlasProduct(key: string) { return products.get(key); }
 export function searchPublicAtlasProducts(query: string, category?: string) {
-  return publicAtlasProducts.filter(p=>(!category || p.group===category) && matchesPackageSearch([p.name,p.key.replace(/[:_0-9-]/g,' '),...Object.values(p.reportedIdentity??{}).filter(Boolean)].join(' '),query));
+  if (!query.trim()) return publicAtlasProducts.filter(product => !category || product.group === category);
+  const matches = createPackageSearchMatcher(query);
+  return publicAtlasProducts.filter(product => {
+    if (category && product.group !== category) return false;
+    const identity = product.reportedIdentity;
+    // Keep typed quantities on this catalog record, never on a family photo alias.
+    const fields = [identity?.strength, identity?.pack].filter((value): value is string => !!value?.trim());
+    const searchText = [product.name, product.key.replace(/[:_0-9-]/g, ' '),
+      ...Object.values(identity ?? {}).filter(Boolean)].join(' ');
+    return matches(searchText, fields.length ? fields : [product.name]);
+  });
 }
 export function atlasQuestionDraft(topic?: string): string {
   if (!topic?.startsWith('atlas:')) return '';
@@ -99,17 +132,19 @@ export function atlasQuestionDraft(topic?: string): string {
   return ('پرسش درباره محصول اطلس: '+product.name+'\nغلظت و شکل روی بسته واقعی: \nپرسش من: ').slice(0,350);
 }
 
-// Text retrieval only. Never use a representative image, alias pin, or strength
-// from another product to infer the identity of an observed package.
+// Search written catalog identity only; do not infer a match from any package image.
 const lensConflicts=readIdentityConflictKeys(catalog.items);
 export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentity={}){
  const query=normalizePackageSearch(nameOrBrand);
  if(query.length<2||query.length>160||!/[\p{L}]/u.test(query))return {total:0,candidates:[]};
- const matched=publicAtlasProducts.filter(p=>matchesPackageSearch([p.name,p.company??''].join(' '),query));
+ const matches=createPackageSearchMatcher(query);
+ const matched=publicAtlasProducts.filter(product=>matches([product.name,product.company??''].join(' ')));
  return {total:matched.length,candidates:matched.slice(0,20).map(product=>{
-   const visual=findPublicAtlasProduct(product.key);
+   const photo=atlasProductPhotoState(product.key);
+   const visual=photo.kind==='available'?photo.entry:undefined;
    const conflict=!lensConflicts||lensConflicts.has(product.key)||product.sourceStatus==='conflict'||visual?.visual.identityConflictReferenceOnly===true;
    const rows=compareAtlasIdentities(product.reportedIdentity??{},observed);
-   return {product,rows,conflict,referenceKind:!visual?'none':conflict?'conflict_reference':visual.representative?'representative':visual.visual.visualKind==='reference_reconstruction'?'reconstruction':'appearance_reference'} as const;
+   const referenceKind=photo.kind==='different-strength'?'different_strength':!visual?'none':conflict?'conflict_reference':visual.representative?'representative':visual.visual.visualKind==='reference_reconstruction'?'reconstruction':'appearance_reference';
+   return {product,rows,conflict,referenceKind} as const;
  })};
 }

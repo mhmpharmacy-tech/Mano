@@ -1,0 +1,1412 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "11d5de5f0d0774a8b322b797848093f0db1200fb",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "33 targeted catalog records, excluding the 12 separately categorized baby cleansers. All product observations are indexed source leads unless specified otherwise; not verified physical label, Iranian regulatory decision, or product-specific clinical efficacy. FAQ drafts are category-level and not approved for publication. No clinical, label, dosing, imagery or runtime changes.",
+  "sourceRegister": {
+    "NICE": {
+      "url": "https://www.nice.org.uk/guidance/cg57/chapter/recommendations",
+      "access": "guideline, indexed recommendations; 2023 amendment",
+      "accessDate": "2026-12-17"
+    },
+    "AAP": {
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Diaper-Rash.aspx",
+      "access": "AAP clinical education indexed excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "AAD": {
+      "url": "https://www.aad.org/public/diseases/skin-cancer/protect-babies-from-sun",
+      "access": "AAD direct text",
+      "accessDate": "2026-12-17"
+    },
+    "SPRAY": {
+      "url": "https://www.aad.org/media/stats-sunscreen",
+      "access": "AAD direct text",
+      "accessDate": "2026-12-17"
+    },
+    "CRADLE": {
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Cradle-Cap.aspx",
+      "access": "AAP direct text",
+      "accessDate": "2026-12-17"
+    },
+    "MI": {
+      "url": "https://www.legislation.gov.uk/eur/2016/1198/data.xht",
+      "access": "European regulation indexed text; not Iranian law",
+      "accessDate": "2026-12-17"
+    },
+    "IROX10": {
+      "url": "https://iroxcare.com/product/کرم-محافظ-پای-بچه-زرد/",
+      "access": "manufacturer indexed ingredient list",
+      "accessDate": "2026-12-17"
+    },
+    "IROX20": {
+      "url": "https://www.davacenter.com/product/کرم-محافظ-پای-بچه-ایروکس-حاوی-10-درصد-زین/",
+      "access": "retailer indexed title 20%; URL slug 10%; not label verification",
+      "accessDate": "2026-12-17"
+    },
+    "IROX10R": {
+      "url": "https://www.davacenter.com/product/irox-baby-nappy-cream-100g/",
+      "access": "retailer indexed identity",
+      "accessDate": "2026-12-17"
+    },
+    "FIROOZCAL": {
+      "url": "https://sabads.com/product/firooz-baby-nappy-cream/",
+      "access": "retailer indexed identity",
+      "accessDate": "2026-12-17"
+    },
+    "FIROOZZN": {
+      "url": "https://sabads.com/product/firooz-zinc-oxide-cream/",
+      "access": "retailer indexed identity",
+      "accessDate": "2026-12-17"
+    },
+    "MUSTELA": {
+      "url": "https://www.mustela.com/en/products/1-2-3-vitamin-barrier-cream-mustela?page=1",
+      "access": "international manufacturer indexed INCI",
+      "accessDate": "2026-12-17"
+    },
+    "SUDO": {
+      "url": "https://www.medicines.org.uk/emc/product/8860/smpc",
+      "access": "UK SmPC indexed and direct text; 2025 revision",
+      "accessDate": "2026-12-17"
+    },
+    "SUDOOLD": {
+      "url": "https://www.ocado.com/products/Sudocrem-Antiseptic-Healing-Cream/277945011",
+      "access": "UK retailer indexed older strength report",
+      "accessDate": "2026-12-17"
+    },
+    "IROXWASH": {
+      "url": "https://iroxcare.com/product/شامپو-سر-و-بدن-بچه-سوییت-اسلیپ-ایروکس/",
+      "access": "manufacturer indexed ingredients",
+      "accessDate": "2026-12-17"
+    },
+    "IROXBODY": {
+      "url": "https://iroxcare.com/product/شامپو-بدن-کرمی-بچه-سوییت-اسلیپ-ایروکس/",
+      "access": "manufacturer indexed separate variant",
+      "accessDate": "2026-12-17"
+    },
+    "IROXBRAND": {
+      "url": "https://www.ramin24.com/brands/irox",
+      "access": "retailer brand listing; identity only",
+      "accessDate": "2026-12-17"
+    },
+    "FLOTION": {
+      "url": "https://drahmadipharmacy.com/product/firooz-lotion-baby/",
+      "access": "retailer indexed identity and narrative",
+      "accessDate": "2026-12-17"
+    },
+    "FCREAM": {
+      "url": "https://mer30daru.com/product/33123/firooz-moisturizing-cream-face-body/",
+      "access": "retailer indexed ingredients",
+      "accessDate": "2026-12-17"
+    },
+    "ARDEN": {
+      "url": "https://darumika.com/product/کرم-محافظ-پای-بچه-nappy-cream/",
+      "access": "retailer indexed ingredients",
+      "accessDate": "2026-12-17"
+    },
+    "CICA": {
+      "url": "https://asamdaroo.com/product/کرم-محافظ-پای-اطفال-سیکاوست/",
+      "access": "retailer indexed narrative",
+      "accessDate": "2026-12-17"
+    },
+    "BFNAPPY": {
+      "url": "https://www.ramin24.com/products/84603",
+      "access": "retailer indexed identity and zinc",
+      "accessDate": "2026-12-17"
+    },
+    "MATNAPPY": {
+      "url": "https://darumika.com/product/کرم-محافظ-پا-3-در-1-3-in-1-nappy-cream/",
+      "access": "retailer indexed ingredient list",
+      "accessDate": "2026-12-17"
+    },
+    "HYDRO": {
+      "url": "https://asamdaroo.com/product/hydroderm-safe-and-pure-baby-cream-75-g/",
+      "access": "retailer indexed ingredients; URL g and title mL",
+      "accessDate": "2026-12-17"
+    },
+    "ECZA": {
+      "url": "https://www.davacenter.com/product/arian-eczacin-cream-kids-50ml/",
+      "access": "retailer indexed identity",
+      "accessDate": "2026-12-17"
+    },
+    "ECZADIAPER": {
+      "url": "https://daroozhi.com/product/holistica-eczacin-kids-diaper-rash-cream/",
+      "access": "retailer indexed distinct named product",
+      "accessDate": "2026-12-17"
+    },
+    "MATATOP": {
+      "url": "https://www.davacenter.com/product/matilda-baby-atopic-emollient-cream-200ml/",
+      "access": "retailer indexed identity and claims",
+      "accessDate": "2026-12-17"
+    },
+    "MATATOP2": {
+      "url": "https://darumika.com/product/کرم-مرطوب-کننده-آتوپیک-کودک-baby-atopic-emollient-cream/",
+      "access": "retailer indexed INCI; pack correspondence pending",
+      "accessDate": "2026-12-17"
+    },
+    "MATCRADLE": {
+      "url": "https://darooshafa.com/product/کرم-رفع-پوسته-و-چربی-کف-سر-کودک-ماتیلدا/",
+      "access": "retailer indexed ingredients",
+      "accessDate": "2026-12-17"
+    },
+    "BFLOTION": {
+      "url": "https://www.ramin24.com/products/84608",
+      "access": "retailer indexed liquid powder alternative",
+      "accessDate": "2026-12-17"
+    },
+    "BFBRAND": {
+      "url": "https://www.ramin24.com/brands/baby-first",
+      "access": "retailer brand listing, identity only",
+      "accessDate": "2026-12-17"
+    },
+    "BFUREA": {
+      "url": "https://www.davacenter.com/product/seagull-baby-eczema-cream-100ml/",
+      "access": "retailer indexed 6% urea",
+      "accessDate": "2026-12-17"
+    },
+    "BFLOTION200": {
+      "url": "https://www.davacenter.com/product/seagull-baby-first-moisturizing-lotion-200ml/",
+      "access": "retailer indexed identity",
+      "accessDate": "2026-12-17"
+    },
+    "SEASPF": {
+      "url": "https://www.davacenter.com/product/seagull-sunscreen-cream-kids-spf30-50ml/",
+      "access": "retailer indexed identity",
+      "accessDate": "2026-12-17"
+    },
+    "SEABFSPF": {
+      "url": "https://www.davacenter.com/product/seagull-baby-first-sunscreen-spf-30-cream/",
+      "access": "retailer indexed INCI; identity of base versus baby first not established",
+      "accessDate": "2026-12-17"
+    },
+    "SUNLIST": {
+      "url": "https://www.davacenter.com/product-category/childcare/baby-skincare/baby-sunscreen/",
+      "access": "retailer category listing; identity only",
+      "accessDate": "2026-12-17"
+    },
+    "SUNLIST2": {
+      "url": "https://sabads.com/product-category/mother-and-child/skin-care-baby/kids-sunscreen/",
+      "access": "retailer category listing; identity only",
+      "accessDate": "2026-12-17"
+    },
+    "MY": {
+      "url": "https://asamdaroo.com/product/my-kids-spf50-sunscreen-roll-on-50-ml/",
+      "access": "retailer indexed SPF50 and ingredients",
+      "accessDate": "2026-12-17"
+    },
+    "MYPLUS": {
+      "url": "https://www.davacenter.com/product/ضد-آفتاب-رولی-کودک-مای-50ml/",
+      "access": "retailer indexed SPF50+",
+      "accessDate": "2026-12-17"
+    },
+    "MATSUN": {
+      "url": "https://asamdaroo.com/product/matilda-baby-sun-lotion-spf50-50-ml/",
+      "access": "retailer indexed SPF50",
+      "accessDate": "2026-12-17"
+    },
+    "MATSUNPLUS": {
+      "url": "https://www.davacenter.com/product/لوسیون-ضد-آفتاب-کودک-spf50-ماتیلدا-50-میلی/",
+      "access": "retailer indexed SPF50+",
+      "accessDate": "2026-12-17"
+    },
+    "HYDROSUN": {
+      "url": "https://shafacenter.com/product/sunscreen-baby-hydroderm-spf-30/",
+      "access": "retailer indexed identity",
+      "accessDate": "2026-12-17"
+    },
+    "HYDROSPRAY": {
+      "url": "https://www.davacenter.com/product/اسپری-ضد-آفتاب-کودک-هیدرودرم-100ml/",
+      "access": "retailer indexed identity",
+      "accessDate": "2026-12-17"
+    },
+    "BABYSKIN": {
+      "url": "https://ebneyamin.ir/Store/baby-skin-kids-mineral-sunscreen-cream-for-face-and-body-spf35-50-ml/",
+      "access": "retailer indexed identity",
+      "accessDate": "2026-12-17"
+    },
+    "ELVINA": {
+      "url": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
+      "access": "retailer indexed SPF50+ and 150 mL",
+      "accessDate": "2026-12-17"
+    }
+  },
+  "claims": [
+    {
+      "id": "DIAPER",
+      "sources": [
+        "AAP"
+      ],
+      "fa": "در درماتیت تحریکی پوشک، تعویض منظم پوشک، پاک‌کردن ملایم و سد محافظ زینک اکساید یا پترولاتوم از اصول مراقبت هستند؛ بدون عطر ترجیح دارد. عفونت قارچی یا باکتریایی نیازمند ارزیابی و درمان متفاوت است؛ درصد بیشتر زینک به تنهایی اثربخشی بیشتر را ثابت نمی‌کند."
+    },
+    {
+      "id": "ECZEMA",
+      "sources": [
+        "NICE"
+      ],
+      "fa": "مرطوب‌کننده بدون عطر برای اگزمای زیر ۱۲ سال اساس مراقبت است، حتی در دوره بدون علائم؛ درمان ضدالتهاب در تشدید برحسب شدت لازم است. افزودنی‌های امولیانت حمام توصیه نمی‌شوند. این به معنی توصیه نکردن امولیانت باقی‌مانده یا جایگزین صابون نیست."
+    },
+    {
+      "id": "SUN",
+      "sources": [
+        "AAD",
+        "SPRAY"
+      ],
+      "fa": "SPF30 یا بالاتر، حفاظت وسیع‌الطیف و مقاومت در آب معیارهای جداگانه‌اند. زیر شش ماه سایه و پوشش اولویت دارد و اگر کافی نیستند، مقدار کم ضدآفتاب مناسب بر نواحی بدون پوشش طبق راهنمای AAD قابل بررسی است. اسپری مستقیم صورت و استنشاق ممنوع؛ هیچ محصولی صرفاً با نام کودک یا SPF مجاز تلقی نشود."
+    },
+    {
+      "id": "CRADLE",
+      "sources": [
+        "CRADLE"
+      ],
+      "fa": "کردل کپ معمولاً خودمحدودشونده است؛ پاک‌سازی ملایم و نرم کردن پوسته‌ها بدون کندن آنها کافی است. ترشح، تورم یا درد نیازمند ارزیابی است. شامپوی دارویی در شیرخوار با نظر پزشک."
+    },
+    {
+      "id": "MI_REG",
+      "sources": [
+        "MI"
+      ],
+      "fa": "مقررات اروپایی ۲۰۱۶/۱۱۹۸ بر پایه خطر حساسیت تماسی، متیل‌ایزوتیازولینون را از محصولات باقی‌مانده روی پوست حذف می‌کند. تفکیک rinse-off و leave-on ضروری است. این مرجع به تنهایی وضعیت قانون ایران یا ترکیب فعلی محصولات ایرانی را تعیین نمی‌کند."
+    }
+  ],
+  "rows": [
+    {
+      "key": "base:irox-nappy-cream-10",
+      "name": "کرم محافظ پای بچه ایروکس ۱۰٪ زینک اکساید (۱۰۰ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "IROX10",
+          "IROX10R",
+          "MI"
+        ],
+        "status": "priority_ingredient_reconciliation",
+        "fa": "سازنده نسخه زرد ۱۰٪ زینک اکساید را همراه وازلین، اوسرین، مشتق پانتنول و متیل‌ایزوتیازولینون گزارش می‌کند. ماده اخیر در مقررات اتحادیه اروپا برای محصولات باقی‌مانده روی پوست محدود شده است. فرمول جاری و نسخه رنگی دقیق بررسی شود؛ این سند اثبات تخلف یا وضعیت مجوز ایران نیست."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:irox-nappy-cream-20",
+      "name": "کرم پیش‌محافظ پای بچه ایروکس ۲۰٪ زینک اکساید (۹۰ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "IROX20"
+        ],
+        "status": "strength_identity_check",
+        "fa": "عنوان فروشنده ۲۰٪ و نامک URL ۱۰٪ است؛ برچسب ۹۰ گرم و غلظت باید مستقل از نسخه ۱۰٪ تطبیق داده شود."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:firooz-nappy-cream-calendula",
+      "name": "کرم محافظ پای کودک حاوی عصاره کالاندولا فیروز",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "FIROOZCAL"
+        ],
+        "status": "identity_lead",
+        "fa": "فروشنده کالاندولا و زینک اکساید، ۶۵ گرم را گزارش می‌کند؛ درصد زینک نامعلوم و نسخه مستقل از فیروز ۱۰٪ ۵۰ گرم است."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:mustela-vitamin-barrier-123",
+      "name": "کرم محافظ پای کودک موستلا ویتامین بریر 1-2-3 (۵۰ میلی‌لیتر)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "MUSTELA"
+        ],
+        "status": "international_formula_lead",
+        "fa": "فهرست بین‌المللی شامل زینک اکساید، گلیسیرین، روغن آووکادو و موم زنبور است. درصد زینک ذکر نشده؛ تطبیق با بسته ۵۰ میلی‌لیتری ایران لازم است."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:sudocrem-125g",
+      "name": "کرم ترمیم‌کننده و سوختگی پای نوزاد سودوکرم (۱۲۵ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "SUDO",
+          "SUDOOLD"
+        ],
+        "status": "market_revision_check",
+        "fa": "SmPC بریتانیا بازنگری ۲۰۲۵، زینک اکساید ۱۵٫۲۹٪ وزنی، بنزیل الکل ۰٫۳۹٪، بنزیل بنزوات ۱٫۰۲٪، بنزیل سینامات ۰٫۱۵٪، لانولین ۴٫۰۲٪ و سدیم بنزوات ۰٫۴۸٪ گزارش می‌کند. فروشنده ۱۵٫۲۵٪ ذکر کرده است؛ تغییر نسخه/بازار بررسی شود. خارجی، نه تأیید بسته ایران؛ از تماس مخاط و چشم و بلع جلوگیری شود."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:irox-sweet-sleep-hair-body",
+      "name": "شامپو سر و بدن بچه سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "emollient",
+      "observation": {
+        "sources": [
+          "IROXWASH",
+          "IROXBODY"
+        ],
+        "status": "rinse_off_variant",
+        "fa": "فهرست رسمی شامپو سر و بدن شامل اسانس و نگهدارنده‌های ایزوتیازولینون است. این محصول آبکشی‌شونده است؛ با شامپو بدن کرمی جدا بماند. نام Sweet Sleep اثبات بهبود اختلال خواب نیست."
+      },
+      "familyFaqDraft": [
+        "آیا مرطوب‌کننده جای داروی اگزما را می‌گیرد؟",
+        "خیر؛ در تشدید بیماری ممکن است درمان ضدالتهاب لازم باشد."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:irox-sweet-sleep-shampoo",
+      "name": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "cleanser",
+      "observation": {
+        "sources": [
+          "IROXWASH",
+          "IROXBODY"
+        ],
+        "status": "exact_variant_unresolved",
+        "fa": "صفحات رسمی سر و بدن و بدن کرمی پیدا شد؛ هویت دقیق شامپوی موی مستقل این رکورد احراز نشد. فهرست ترکیبات هیچ‌کدام منتقل نشود."
+      },
+      "familyFaqDraft": [
+        "آیا نام آرام‌بخش درمان اختلال خواب است؟",
+        "خیر؛ نقش شوینده با درمان خواب متفاوت است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:irox-baby-body-lotion",
+      "name": "لوسیون بدن بچه ایروکس (۱۰۰ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "emollient",
+      "observation": {
+        "sources": [
+          "IROXBRAND"
+        ],
+        "status": "identity_lead",
+        "fa": "فهرست فروشنده ۱۰۰ میل ذکر می‌کند، رکورد ۱۰۰ گرم است؛ وزن و حجم تبدیل نشوند. INCI و نسخه دقیق نیازمند بررسی است."
+      },
+      "familyFaqDraft": [
+        "آیا مرطوب‌کننده جای داروی اگزما را می‌گیرد؟",
+        "خیر؛ در تشدید بیماری ممکن است درمان ضدالتهاب لازم باشد."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:firooz-baby-lotion",
+      "name": "لوسیون بچه فیروز",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "emollient",
+      "observation": {
+        "sources": [
+          "FLOTION"
+        ],
+        "status": "identity_lead",
+        "fa": "لوسیون ۲۰۰ میلی‌لیتر در فروشگاه گزارش شده است؛ رایحه و ترکیب نسخه فعلی و کاربرد باقی‌مانده/پاک‌کننده بررسی شود. ادعای عدم حساسیت مطلق پذیرفته نیست."
+      },
+      "familyFaqDraft": [
+        "آیا مرطوب‌کننده جای داروی اگزما را می‌گیرد؟",
+        "خیر؛ در تشدید بیماری ممکن است درمان ضدالتهاب لازم باشد."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:firooz-baby-moisturizing-cream",
+      "name": "کرم مرطوب‌کننده صورت و بدن کودک فیروز (۷۵ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "emollient",
+      "observation": {
+        "sources": [
+          "FCREAM"
+        ],
+        "status": "ingredient_lead",
+        "fa": "فروشنده ۷۵ گرم، دایمتیکون، شی باتر، کالاندولا، گلیسیرین و E را گزارش می‌کند. عطر و نگهدارنده و ترکیب کامل بررسی شود."
+      },
+      "familyFaqDraft": [
+        "آیا مرطوب‌کننده جای داروی اگزما را می‌گیرد؟",
+        "خیر؛ در تشدید بیماری ممکن است درمان ضدالتهاب لازم باشد."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:seagull-kids-sunscreen-spf30",
+      "name": "کرم ضد آفتاب کودکان SPF30 سی گل",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "sun",
+      "observation": {
+        "sources": [
+          "SEASPF",
+          "SEABFSPF"
+        ],
+        "status": "filter_variant_review",
+        "fa": "نسخه کودکان SPF30 ۵۰ میلی‌لیتر گزارش شده است؛ فهرست نسخه Baby First حاوی فیلترهای آلی و تیتانیوم دی‌اکساید گزارش شده اما همسانی دو مدل احراز نشده. به‌عنوان مینرال خالص یا مناسب همه شیرخواران معرفی نشود."
+      },
+      "familyFaqDraft": [
+        "آیا SPF بالاتر به تنهایی کافی است؟",
+        "خیر؛ حفاظت UVA، مقاومت آب، پوشش کافی و تمدید نیز مهم هستند."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage",
+        "UV filters",
+        "UVA protection",
+        "water resistance",
+        "spray type"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:seagull-kids-sunscreen-spray-spf50",
+      "name": "اسپری ضد آفتاب صورت و بدن کودکان SPF50 سی گل",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "reviewClass": "sun",
+      "observation": {
+        "sources": [
+          "SUNLIST"
+        ],
+        "status": "identity_lead",
+        "fa": "فهرست فروشنده اسپری SPF50 بیبی فرست ۱۵۰ میلی‌لیتر را گزارش می‌کند؛ هویت دقیق، UVA، فیلترها، نوع اسپری و برچسب جاری نیازمند تطبیق."
+      },
+      "familyFaqDraft": [
+        "آیا SPF بالاتر به تنهایی کافی است؟",
+        "خیر؛ حفاظت UVA، مقاومت آب، پوشش کافی و تمدید نیز مهم هستند."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage",
+        "UV filters",
+        "UVA protection",
+        "water resistance",
+        "spray type"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:firooz-zinc-10-50",
+      "name": "کرم زینک اکساید ۱۰٪ فیروز ۵۰ گرم",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "50 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "FIROOZZN"
+        ],
+        "status": "identity_lead",
+        "fa": "۱۰٪ و ۵۰ گرم در عنوان فروشگاهی؛ درصد وزنی و ترکیبات جانبی بررسی شوند. از نسخه کالاندولا جدا بماند."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ardene-nappy",
+      "name": "کرم محافظ پای کودک آردن؛ حجم نیازمند تطبیق",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "ARDEN"
+        ],
+        "status": "ingredient_lead",
+        "fa": "فروشنده زینک اکساید، وازلین، پارافین، لانولین و اسانس گزارش می‌کند. غلظت زینک، حجم، و رایحه تأیید نشده؛ ادعای بدون عطر صادر نشود."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:proderma-cicavest",
+      "name": "کرم محافظ پای اطفال سیکاوست",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "CICA"
+        ],
+        "status": "ingredient_lead",
+        "fa": "فروشنده ترکیبات روی اکساید و نمک‌های سولفات روی/منیزیم را گزارش کرده؛ مقادیر و فرمول کامل نیازمند تأیید هستند."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-nappy",
+      "name": "کرم سوختگی پای کودک بیبی فرست سی‌گل",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "BFNAPPY"
+        ],
+        "status": "ingredient_lead",
+        "fa": "۷۵ میلی‌لیتر و وجود زینک اکساید در منبع فروشگاهی؛ درصد و فرمولاسیون تأیید نشده. از لوسیون ۱۲۵ جداست."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-nappy-3in1",
+      "name": "کرم محافظ پای کودک ماتیلدا ۳ در ۱",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "MATNAPPY"
+        ],
+        "status": "ingredient_lead",
+        "fa": "فروشنده زینک اکساید، پانتولاکتون، روغن بادام، شی باتر و نگهدارنده‌ها را گزارش می‌کند. درصد زینک و تطبیق INCI بسته لازم است."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:eczacin-atopy-control-50",
+      "name": "کرم اگزاسین آتوپی کنترل کودک ۵۰ میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "emollient",
+      "observation": {
+        "sources": [
+          "ECZA",
+          "ECZADIAPER"
+        ],
+        "status": "variant_boundary",
+        "fa": "محصول آتوپی کنترل ۵۰ میلی‌لیتر و کرم محافظ پای هم‌نام در منابع جداگانه دیده شدند؛ ترکیب یا کاربرد بین آنها منتقل نشود. فهرست کامل INCI این نسخه به دست نیامد."
+      },
+      "familyFaqDraft": [
+        "آیا مرطوب‌کننده جای داروی اگزما را می‌گیرد؟",
+        "خیر؛ در تشدید بیماری ممکن است درمان ضدالتهاب لازم باشد."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-atopic-200",
+      "name": "کرم مرطوب‌کننده آتوپیک کودک ماتیلدا ۲۰۰ میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "emollient",
+      "observation": {
+        "sources": [
+          "MATATOP",
+          "MATATOP2"
+        ],
+        "status": "ingredient_lead",
+        "fa": "روغن آووکادو، شی باتر، گلیسیرین، آلانتوئین و دایمتیکون در گزارش فروشگاهی آمده‌اند. تطبیق نسخه ۲۰۰ میلی‌لیتر و فهرست کامل، ادعای بدون اسانس و مواد نگهدارنده نیازمند بررسی است."
+      },
+      "familyFaqDraft": [
+        "آیا مرطوب‌کننده جای داروی اگزما را می‌گیرد؟",
+        "خیر؛ در تشدید بیماری ممکن است درمان ضدالتهاب لازم باشد."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-cradle-cap-50",
+      "name": "کرم رفع پوسته و چربی کف سر کودک ماتیلدا ۵۰ میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "cradle",
+      "observation": {
+        "sources": [
+          "MATCRADLE",
+          "CRADLE"
+        ],
+        "status": "ingredient_lead",
+        "fa": "فروشنده شی باتر، نارگیل و بادام را گزارش کرده؛ ماده ضدقارچ اختصاصی احراز نشده و نام محصول اثبات درمان عفونت نیست. بیشتر موارد کردل کپ خودمحدودشونده هستند."
+      },
+      "familyFaqDraft": [
+        "آیا باید پوسته‌ها را جدا کنم؟",
+        "پوسته‌ها را به زور جدا نکنید."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:my-kids-roll-spf50plus",
+      "name": "رول ضد آفتاب کودک مای SPF50+",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "sun",
+      "observation": {
+        "sources": [
+          "MY",
+          "MYPLUS"
+        ],
+        "status": "spf_variant_conflict",
+        "fa": "عنوان یک فروشنده SPF50 و دیگری SPF50+، هر دو ۵۰ میلی‌لیتر؛ منبع اول اتیل هگزیل متوکسی‌سینامات و اسانس گزارش کرده است. برچسب کامل UVA و فیلترها بررسی شود."
+      },
+      "familyFaqDraft": [
+        "آیا SPF بالاتر به تنهایی کافی است؟",
+        "خیر؛ حفاظت UVA، مقاومت آب، پوشش کافی و تمدید نیز مهم هستند."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage",
+        "UV filters",
+        "UVA protection",
+        "water resistance",
+        "spray type"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-kids-roll-spf50plus",
+      "name": "لوسیون رولی ضد آفتاب کودک ماتیلدا SPF50+",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "لوسیون",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "sun",
+      "observation": {
+        "sources": [
+          "MATSUN",
+          "MATSUNPLUS"
+        ],
+        "status": "spf_variant_conflict",
+        "fa": "دو گزارش SPF50 و SPF50+ برای رول ۵۰ میلی‌لیتر؛ نوع فیلتر، حفاظت UVA و مقاومت در آب نیازمند تأیید."
+      },
+      "familyFaqDraft": [
+        "آیا SPF بالاتر به تنهایی کافی است؟",
+        "خیر؛ حفاظت UVA، مقاومت آب، پوشش کافی و تمدید نیز مهم هستند."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage",
+        "UV filters",
+        "UVA protection",
+        "water resistance",
+        "spray type"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:hydroderm-kids-spf30",
+      "name": "کرم ضد آفتاب کودک هیدرودرم SPF30",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "sun",
+      "observation": {
+        "sources": [
+          "HYDROSUN"
+        ],
+        "status": "identity_lead",
+        "fa": "کرم SPF30 با ادعای UVA/UVB و بدون اسانس، بالای شش ماه در فروشگاه گزارش شده؛ برچسب و فیلترها تأیید نشده. از اسپری جدا."
+      },
+      "familyFaqDraft": [
+        "آیا SPF بالاتر به تنهایی کافی است؟",
+        "خیر؛ حفاظت UVA، مقاومت آب، پوشش کافی و تمدید نیز مهم هستند."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage",
+        "UV filters",
+        "UVA protection",
+        "water resistance",
+        "spray type"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:sunsafe-kids-spf30",
+      "name": "کرم ضد آفتاب سان سیف کیدز SPF30",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "sun",
+      "observation": {
+        "sources": [
+          "SUNLIST2"
+        ],
+        "status": "identity_lead",
+        "fa": "فهرست فروشگاه کرم Kids SPF30 را نشان می‌دهد؛ فرمول دقیق، سن، UVA و مقاومت آب هنوز بررسی نشده‌اند."
+      },
+      "familyFaqDraft": [
+        "آیا SPF بالاتر به تنهایی کافی است؟",
+        "خیر؛ حفاظت UVA، مقاومت آب، پوشش کافی و تمدید نیز مهم هستند."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage",
+        "UV filters",
+        "UVA protection",
+        "water resistance",
+        "spray type"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:hydroderm-diaper-75",
+      "name": "کرم سوختگی پای کودک هیدرودرم — 75 میلی‌لیتر",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": "ترکیب دقیق نیازمند برچسب",
+        "form": "کرم موضعی",
+        "strength": null,
+        "pack": "75 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "HYDRO"
+        ],
+        "status": "pack_unit_conflict",
+        "fa": "فروشنده ۱۰٪ زینک اکساید، سرامید، پانتنول و کالاندولا ذکر می‌کند؛ عنوان ۷۵ میلی‌لیتر و نامک ۷۵ گرم است. واحد بسته و ترکیب دقیق بررسی شود."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-nappy-lotion-125",
+      "name": "لوسیون محافظ پای کودک بیبی فرست — 125 میلی‌لیتر",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": "بیولین، روغن آفتابگردان، بادام شیرین، زیتون، بابونه",
+        "form": "لوسیون موضعی",
+        "strength": null,
+        "pack": "125 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "diaper",
+      "observation": {
+        "sources": [
+          "BFLOTION"
+        ],
+        "status": "role_boundary",
+        "fa": "فروشنده لوسیون ۱۲۵ میلی‌لیتر جایگزین پودر و حاوی تاپیوکا را گزارش می‌کند. این نقش با کرم سد محافظ غلیظ یکسان نیست؛ عدم وجود تالک یا فیلتر تنفسی فقط پس از برچسب تأیید شود."
+      },
+      "familyFaqDraft": [
+        "آیا کرم محافظ همه انواع سوختگی پوشک را درمان می‌کند؟",
+        "خیر؛ در موارد عفونی یا شدید ارزیابی لازم است."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-moisture-100",
+      "name": "کرم مرطوب کننده کودک بیبی فرست — 100 میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": "روغن بادام شیرین و نارگیل؛ ترکیب کامل نامشخص",
+        "form": "کرم موضعی",
+        "strength": null,
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "emollient",
+      "observation": {
+        "sources": [
+          "BFBRAND"
+        ],
+        "status": "identity_lead",
+        "fa": "هویت ۱۰۰ میلی‌لیتری در فهرست فروشگاه؛ ترکیب روغن‌ها و عطر مستقل تأیید نشده؛ با اوره ۶٪ یکی نیست."
+      },
+      "familyFaqDraft": [
+        "آیا مرطوب‌کننده جای داروی اگزما را می‌گیرد؟",
+        "خیر؛ در تشدید بیماری ممکن است درمان ضدالتهاب لازم باشد."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-urea-6-100",
+      "name": "کرم نرم کننده کودک بیبی فرست اوره و اوسرین — 100 میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": "اوره، سرامید، گلیسیرین؛ ترکیب کامل نیازمند برچسب",
+        "form": "کرم موضعی",
+        "strength": "اوره 6% گزارش‌شده",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "emollient",
+      "observation": {
+        "sources": [
+          "BFUREA"
+        ],
+        "status": "strength_lead",
+        "fa": "۶٪ اوره در ۱۰۰ میلی‌لیتر گزارش شده؛ ترکیبات کامل، سن و تحمل روی پوست آسیب‌دیده بررسی شوند. ادعای درمان قطعی اگزما پذیرفته نیست."
+      },
+      "familyFaqDraft": [
+        "آیا مرطوب‌کننده جای داروی اگزما را می‌گیرد؟",
+        "خیر؛ در تشدید بیماری ممکن است درمان ضدالتهاب لازم باشد."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-moisture-lotion-200",
+      "name": "لوسیون مرطوب کننده گیاهی کودک بیبی فرست — 200 میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": "روغن جوجوبا، کالاندولا، گلیسیرین و سایر ترکیبات؛ تطبیق برچسب لازم",
+        "form": "لوسیون موضعی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "emollient",
+      "observation": {
+        "sources": [
+          "BFLOTION200"
+        ],
+        "status": "identity_lead",
+        "fa": "لوسیون گیاهی ۲۰۰ میلی‌لیتر گزارش شده؛ ترکیب کامل و رایحه تأیید نشده. نقش مرطوب‌کننده از درمان ضدالتهاب مستقل است."
+      },
+      "familyFaqDraft": [
+        "آیا مرطوب‌کننده جای داروی اگزما را می‌گیرد؟",
+        "خیر؛ در تشدید بیماری ممکن است درمان ضدالتهاب لازم باشد."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ardene-solaris-newgen-kids-100",
+      "name": "ضدآفتاب میلک نیوژن کودک آردن سولاریس — 100 میلی‌لیتر",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": "فیلترها نیازمند تطبیق برچسب",
+        "form": "لوسیون ضدآفتاب",
+        "strength": "SPF50+",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "sun",
+      "observation": {
+        "sources": [
+          "SUNLIST"
+        ],
+        "status": "identity_lead",
+        "fa": "فهرست فروشگاه میلک نیوژن کودک ۱۰۰ میلی‌لیتر SPF50+؛ فیلترها و مشخصات UVA و آب بررسی شوند."
+      },
+      "familyFaqDraft": [
+        "آیا SPF بالاتر به تنهایی کافی است؟",
+        "خیر؛ حفاظت UVA، مقاومت آب، پوشش کافی و تمدید نیز مهم هستند."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage",
+        "UV filters",
+        "UVA protection",
+        "water resistance",
+        "spray type"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:hydroderm-baby-sun-spray-100",
+      "name": "اسپری ضدآفتاب کودک هیدرودرم — 100 میلی‌لیتر",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": "فیلترها نیازمند تطبیق برچسب",
+        "form": "اسپری ضدآفتاب",
+        "strength": "SPF30",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "sun",
+      "observation": {
+        "sources": [
+          "HYDROSPRAY"
+        ],
+        "status": "identity_lead",
+        "fa": "اسپری SPF30 ۱۰۰ میلی‌لیتر در فروشگاه گزارش شده؛ با کرم برابر نیست، از اسپری مستقیم روی صورت و استنشاق پرهیز شود."
+      },
+      "familyFaqDraft": [
+        "آیا SPF بالاتر به تنهایی کافی است؟",
+        "خیر؛ حفاظت UVA، مقاومت آب، پوشش کافی و تمدید نیز مهم هستند."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage",
+        "UV filters",
+        "UVA protection",
+        "water resistance",
+        "spray type"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:babyskin-kids-sun-35-50",
+      "name": "کرم ضدآفتاب کودک بیبی اسکین — 50 میلی‌لیتر",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": "فیلترها نیازمند تطبیق برچسب",
+        "form": "کرم ضدآفتاب",
+        "strength": "SPF35",
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "sun",
+      "observation": {
+        "sources": [
+          "BABYSKIN"
+        ],
+        "status": "identity_lead",
+        "fa": "کرم مینرال SPF35 ۵۰ میلی‌لیتر در عنوان فروشنده؛ مواد فعال و حفاظت UVA و سن از برچسب تأیید شوند."
+      },
+      "familyFaqDraft": [
+        "آیا SPF بالاتر به تنهایی کافی است؟",
+        "خیر؛ حفاظت UVA، مقاومت آب، پوشش کافی و تمدید نیز مهم هستند."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage",
+        "UV filters",
+        "UVA protection",
+        "water resistance",
+        "spray type"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:elvina-kids-sun-spray-150",
+      "name": "اسپری ضدآفتاب کودک الوینا — 150 میلی‌لیتر",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": "فیلترها نیازمند تطبیق برچسب",
+        "form": "اسپری ضدآفتاب",
+        "strength": "SPF50+",
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reviewClass": "sun",
+      "observation": {
+        "sources": [
+          "ELVINA"
+        ],
+        "status": "identity_lead",
+        "fa": "اسپری SPF50+ ۱۵۰ میلی‌لیتر با ادعای UVA/UVB گزارش شده؛ فیلترها و مشخصات مقاومت آب نامعلوم، اجتناب از استنشاق و اسپری مستقیم صورت."
+      },
+      "familyFaqDraft": [
+        "آیا SPF بالاتر به تنهایی کافی است؟",
+        "خیر؛ حفاظت UVA، مقاومت آب، پوشش کافی و تمدید نیز مهم هستند."
+      ],
+      "requiredLabelFields": [
+        "exact pack and revision",
+        "full INCI",
+        "age and application site",
+        "warnings and storage",
+        "UV filters",
+        "UVA protection",
+        "water resistance",
+        "spray type"
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "proposedTests": [
+    "MI in leave-on lead flags review without declaring illegal in Iran",
+    "10% vs 20% zinc identity kept distinct",
+    "g and mL not converted without density",
+    "SPF does not establish UVA or resistance",
+    "spray and cream not interchangeable",
+    "eczema emollient never substitutes needed anti-inflammatory treatment",
+    "suspected candidal rash not cleared by barrier cream",
+    "cradle cap not assumed fungal infection",
+    "international label not imported into Iranian product"
+  ],
+  "testsExecuted": [
+    "33 unique active catalog keys",
+    "all source links resolve to registered IDs",
+    "all approval flags false"
+  ]
+}

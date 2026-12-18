@@ -3,7 +3,7 @@ import {ATLAS_IDENTITY_FIELDS,type AtlasIdentity} from '../domain/atlasCompariso
 import {findLensLabelCandidates} from '../domain/publicAtlasProduct.ts';
 import {useMano} from '../state/ManoStore.tsx';
 
-const referenceLabels={none:'بدون تصویر عمومی',conflict_reference:'مرجع دارای تعارض یا اطلاعات نامطمئن',representative:'تصویر نماینده، نه همین بسته',reconstruction:'بازسازی؛ متن برچسب قابل استناد نیست',appearance_reference:'مرجع ظاهر؛ برچسب تأیید نشده'} as const;
+const referenceLabels={none:'بدون تصویر عمومی',different_strength:'تصویر غلظت دیگر نمایش داده نمی‌شود',conflict_reference:'مرجع دارای تعارض یا اطلاعات نامطمئن',representative:'تصویر نماینده، نه همین بسته',reconstruction:'بازسازی؛ متن برچسب قابل استناد نیست',appearance_reference:'مرجع ظاهر؛ برچسب تأیید نشده'} as const;
 export function LensLabelLookup(){
  const {navigate}=useMano();
  const id=useId();
