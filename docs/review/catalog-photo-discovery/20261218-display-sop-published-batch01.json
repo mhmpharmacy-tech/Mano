@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "scope": "geometry-only derivatives of existing published visuals; no new images or product mappings",
+  "baseMain": "6b7bfc2b9bb7c4556a12069b86a68da4bfb2be9d",
+  "clinicalApprovalGranted": false,
+  "sourceFilesModified": 0,
+  "count": 11,
+  "entries": [
+    {
+      "previousDisplaySha256": "be9bde02896b5eeca447d75019ef3f6709c3b928195f11626d2ea2fbf2872a6a",
+      "previousBytes": 810424,
+      "displaySha256": "0264012d0b7f242e967572f32bb77dfac4e8872387aa823d012ae2776b3f7d86",
+      "displayBytes": 927874,
+      "productKeys": [
+        "variant:var_iron_vitaglobin_tonic"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7925,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/products/vitaglobin-tonic-200.webp",
+      "displayPath": "/assets/images/normalized-display/49d7e0999c9844ca11196e2594db785fdae627063e04eebb8f184cd56178f740.webp",
+      "productKey": "variant:var_iron_vitaglobin_tonic",
+      "name": "تونیک مایع ویتاگلوبین ویتان (Vitaglobin Liquid Tonic — ۲۰۰ میلی‌لیتر)"
+    },
+    {
+      "previousDisplaySha256": "3b05851d022b870f37c8275f41c3b65659d7e9938db6810f75f1b8e4af27e9b3",
+      "previousBytes": 280548,
+      "displaySha256": "38201b269ecbd5bfec103099547c085840e34ac4352fa2abf739b930cde23ce6",
+      "displayBytes": 307286,
+      "productKeys": [
+        "variant:var_multi_vivakids_drops"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8081,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/products/vivakids-multivitamin-drops-30.webp",
+      "displayPath": "/assets/images/normalized-display/5dc41541e508ce6a2947080f27ec7673e67e3cf39d1102326489ada001ca6070.webp",
+      "productKey": "variant:var_multi_vivakids_drops",
+      "name": "قطره مولتی‌ویتامین ویواکیدز (VivaKids Multivitamin Drops — ۳۰ میلی‌لیتر)"
+    },
+    {
+      "previousDisplaySha256": "5ad64ad1b84350d3a6453b244b5334e98b59d0abccd0be0ba94cd84b93fc271e",
+      "previousBytes": 621628,
+      "displaySha256": "3665e2ce3645c1ceff0319c24149e7ca2166842fe4de315c2d8e6e1daff718b9",
+      "displayBytes": 707554,
+      "productKeys": [
+        "base:supramil-2"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.79,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7.jpg",
+      "displayPath": "/assets/images/normalized-display/006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7.webp",
+      "productKey": "base:supramil-2",
+      "name": "شیر خشک سوپرامیل ۲ فاسکا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "c939861a451fa7b37fbae751ae921b932e9c90261796d8cbc0b9bb7eb3d85de8",
+      "previousBytes": 685128,
+      "displaySha256": "1f3989e7b440d50c6f4244eb288d8e8655717eaabfe5eed904c07918cb6d9d4a",
+      "displayBytes": 725940,
+      "productKeys": [
+        "family:seagull-babyfirst-nappy-lotion-125"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8081,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/007f50c62ace87ca7d74a365371830a5a68142bd3501932f09a65711c5e57f1a.webp",
+      "displayPath": "/assets/images/normalized-display/007f50c62ace87ca7d74a365371830a5a68142bd3501932f09a65711c5e57f1a.webp",
+      "productKey": "family:seagull-babyfirst-nappy-lotion-125",
+      "name": "لوسیون محافظ پای کودک بیبی فرست — 125 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "a8e12c69c3309fe7533b869100d9bcf1966237732e2090b718fdf27e750a0e3c",
+      "previousBytes": 560458,
+      "displaySha256": "3404171b88707d3c3268940f8d647881c82acc8dd4260a5a62b694f71c203934",
+      "displayBytes": 628498,
+      "productKeys": [
+        "family:my-kids-roll-spf50plus"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.795,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/019271c4460b787ab2d58ee7d8ee8fd2678b13001c1ad02eb436511b44af4af5.webp",
+      "displayPath": "/assets/images/normalized-display/019271c4460b787ab2d58ee7d8ee8fd2678b13001c1ad02eb436511b44af4af5.webp",
+      "productKey": "family:my-kids-roll-spf50plus",
+      "name": "رول ضد آفتاب کودک مای SPF50+"
+    },
+    {
+      "previousDisplaySha256": "a67a8f84ea222dd0d458ccfd521c545ae5cddfcf73de03baefc9b9303767345a",
+      "previousBytes": 155694,
+      "displaySha256": "83219e33d8f2ee028fe2196722a09548155922b5e14d32995466132296bcd274",
+      "displayBytes": 191324,
+      "productKeys": [
+        "family:seagull-babyfirst-urea-6-100"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7288,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/065162d32596c9cff1ca23eb4c853ada13874bab8da4d902def7686ffcad3286.png",
+      "displayPath": "/assets/images/normalized-display/065162d32596c9cff1ca23eb4c853ada13874bab8da4d902def7686ffcad3286.webp",
+      "productKey": "family:seagull-babyfirst-urea-6-100",
+      "name": "کرم نرم کننده کودک بیبی فرست اوره و اوسرین — 100 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "9bf4df94b9607002a8d80b777c75d96f6453369fc3500ce1d207276a600b1af2",
+      "previousBytes": 125814,
+      "displaySha256": "a6e453662970a31f184d18bc7e6b889b8ff10b570a0f65687874222c34c75448",
+      "displayBytes": 138958,
+      "productKeys": [
+        "family:farabiotic-sabular-sachet-10"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8025,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514.webp",
+      "displayPath": "/assets/images/normalized-display/06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514.webp",
+      "productKey": "family:farabiotic-sabular-sachet-10",
+      "name": "ساشه سابولار فرابیوتیک — 10 ساشه"
+    },
+    {
+      "previousDisplaySha256": "c14450606a8a445c740415713fcd142a5301c7e7c9ffcca212f785170cb3bd11",
+      "previousBytes": 608008,
+      "displaySha256": "09a9e61cb046fc7ada822db0384d1e02722278e69762092306fd00303b4ee82a",
+      "displayBytes": 699828,
+      "productKeys": [
+        "family:majan-grains-date"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7913,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/073408fcc8715199c96ec0e953d2182700ec23aa1bea36ed13aea76c8e2d0df5.webp",
+      "displayPath": "/assets/images/normalized-display/073408fcc8715199c96ec0e953d2182700ec23aa1bea36ed13aea76c8e2d0df5.webp",
+      "productKey": "family:majan-grains-date",
+      "name": "پوره چندغله با خرما ماجان"
+    },
+    {
+      "previousDisplaySha256": "6ff2a67a26ffa80f5bff1afa0e4bfb0872c1bfa043e11647a38d555b909b2df4",
+      "previousBytes": 332750,
+      "displaySha256": "459cbcd6f592ef6d744ab661f321750563a21ba97764f357bd11dbdb6eb89b7d",
+      "displayBytes": 383392,
+      "productKeys": [
+        "family:farabiotic-ramnoflor-drops-5"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7769,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/075d8351dd1da710e104f5b020405da93a9cb29f5778f6eb22d433a610208a0b.webp",
+      "displayPath": "/assets/images/normalized-display/075d8351dd1da710e104f5b020405da93a9cb29f5778f6eb22d433a610208a0b.webp",
+      "productKey": "family:farabiotic-ramnoflor-drops-5",
+      "name": "قطره رامنوفلور فرابیوتیک — 5 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "0be16b793ae13d0394886d7aba52aef503f110d543f3416d0dbe8338c52d27b4",
+      "previousBytes": 593236,
+      "displaySha256": "4b061cd4bdeffc4780c4cac6e873746eeabee2ed6971f5c687b162401eb13d25",
+      "displayBytes": 645826,
+      "productKeys": [
+        "base:eurhovital-osteo-juice"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7881,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/0a2165d0d0c10ccfb03a23d7c990ee16b1dddbbabefda40fa8d7e0558e64c767.webp",
+      "displayPath": "/assets/images/normalized-display/0a2165d0d0c10ccfb03a23d7c990ee16b1dddbbabefda40fa8d7e0558e64c767.webp",
+      "productKey": "base:eurhovital-osteo-juice",
+      "name": "شربت استئو جویس یوروویتال"
+    },
+    {
+      "previousDisplaySha256": "e5543135b880ddeaca2ec32a958a1466c6ae3325fdb09a116958a24894886b02",
+      "previousBytes": 365156,
+      "displaySha256": "9742a7ddc835beb4fd192c060385dd9a12240b12be2f014ec8e16b03b92c7c1f",
+      "displayBytes": 402298,
+      "productKeys": [
+        "family:pediabest-arginine"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8006,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704.webp",
+      "displayPath": "/assets/images/normalized-display/0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704.webp",
+      "productKey": "family:pediabest-arginine",
+      "name": "شربت ال آرژینین پدیابست؛ حجم بسته نیازمند تطبیق"
+    }
+  ],
+  "heldDuringVisualReview": [
+    {
+      "productKey": "variant:var_iron_sideral",
+      "reason": "Visible loose dosing accessory requires separate SOP assessment; unchanged."
+    }
+  ]
+}
