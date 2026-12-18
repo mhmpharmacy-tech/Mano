@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findActiveAtlasProduct, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
+import { findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 
 test('known public visual has a product detail and editable question draft',()=>{
   const key='base:kharazmi-adsol';
@@ -41,4 +41,22 @@ test('text-only active products support direct detail and consultation without c
   assert.equal(findPublicAtlasProduct(product.key),undefined);
   assert.ok(atlasQuestionDraft('atlas:'+product.key).includes(product.name.slice(0,100)));
   assert.equal(findActiveAtlasProduct('family:tamavir-60-75'),undefined);
+});
+
+test('a different-strength medicine is discoverable by name but cannot display the alternate pack', () => {
+  const targets = [
+    'family:amorax-dana-125', 'family:pulmicort-cobel-neb-025',
+    'family:flixotide-armad-mdi-125', 'family:cephalexin-dana-250',
+    'family:cephalexin-jaber-250', 'family:cephalexin-loghman-250',
+    'family:cephalexin-kowsar-250', 'family:acetaminophen-pharmachemi-rectal-325',
+    'family:acetaminophen-daroupakhsh-rectal-325',
+  ];
+  for (const key of targets) {
+    assert.ok(findActiveAtlasProduct(key), key);
+    assert.ok(findPublicAtlasProduct(key)?.representative, key);
+    assert.deepEqual(atlasProductPhotoState(key), { kind: 'different-strength' }, key);
+  }
+  for (const key of ['family:pulmicort-cobel-neb-05', 'family:cephalexin-jaber-125', 'base:kharazmi-adsol']) {
+    assert.equal(atlasProductPhotoState(key).kind, 'available', key);
+  }
 });
