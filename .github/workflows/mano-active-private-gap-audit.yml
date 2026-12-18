@@ -43,7 +43,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
   discover:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'fix/owner-scope-image-acquisition-20261212'
+    if: github.event_name == 'workflow_dispatch'
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 20
