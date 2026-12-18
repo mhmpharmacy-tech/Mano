@@ -311,8 +311,8 @@
         "date": "2026-12-18",
         "sourceScope": "direct package image source leads from online pharmacies, retailer galleries, and manufacturer sites; no Pillix sources",
         "candidatesWithImageSourceUrl": 7,
-        "binariesAcquired": 0,
-        "sopCompliantImagesProduced": 0,
+        "binariesAcquired": 3,
+        "sopCompliantImagesProduced": 2,
         "notableFindings": [
           {
             "id": "darooyab-lactomil-1",
@@ -345,9 +345,19 @@
           {
             "id": "image-url-field-cleanup",
             "finding": "Product-page URLs are stored separately as imageSourcePage; the sourceImageUrl field now contains only direct image endpoints. Bebevit 2 and 3 guessed/non-image URLs were removed. Direct image leads remain unacquired and unverified."
+          },
+          {
+            "id": "darooyab-culic-pediatric-syrup-120",
+            "finding": "Downloaded 800x800 direct Darumika package image; created and visually checked a 1600x1600 lossless WebP candidate on pure white with measured 82.1% occupancy. Kept in docs/review only; not active or production-approved."
+          },
+          {
+            "id": "darooyab-bebevit-1",
+            "finding": "Downloaded 1512x1512 Iyi Kapsul front packshot. Its product page shows barcode 8683125160235. Created and visually checked a 1600x1600 lossless WebP candidate with measured 82% occupancy. Exact Iranian import-label version remains unconfirmed. A secondary 190x266 DermoEvim image was also acquired."
           }
         ],
-        "sourcePageLeadCount": 8
+        "sourcePageLeadCount": 8,
+        "normalizedReviewCandidates": 2,
+        "productionApprovedImages": 0
       }
     },
     "marketCountCaution": "The 103 child/pediatric-nutrition rows are a raw Darooyab table count, not a deduplicated market SKU census; blank pharmacy-availability fields and incomplete package data require independent verification."
@@ -529,11 +539,14 @@
       "sourceType": "Darooyab database record",
       "marketAvailability": "unknown",
       "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/01/11-99.webp",
-      "imageStatus": "retailer_image_lead_identity_match_120ml_not_acquired_or_sop_checked",
-      "photoAcquired": false,
+      "imageStatus": "acquired_normalized_candidate_technical_sop_passed",
+      "photoAcquired": true,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
-      "photoEvidence": "Darumika listing shows Culic Pediatric and 120 mL; image URL is a retailer source lead. Binary not acquired; no 1600x1600, occupancy, background, or watermark check yet."
+      "photoEvidence": "Darumika listing shows Culic Pediatric and 120 mL; image URL is a retailer source lead. Binary not acquired; no 1600x1600, occupancy, background, or watermark check yet.",
+      "sourceImagePath": "docs/review/assets/culic-pediatric-120ml/source.webp",
+      "normalizedImagePath": "docs/review/assets/culic-pediatric-120ml/normalized-candidate.webp",
+      "imageQuality": "800x800 source; package retained; 1600x1600 lossless WebP, white canvas, measured 82.1% product occupancy"
     },
     {
       "id": "darooyab-bilthoven-ipv",
@@ -779,9 +792,9 @@
       "matchStatus": "not_found_in_checked_main_ledgers",
       "sourceType": "Darooyab commercial name table",
       "marketAvailability": "unknown",
-      "sourceImageUrl": "https://cdn-s3.pttavm.com/pimages/592/101/953/31cfc752-2d64-4686-9bae-57897ea5ce04.webp",
-      "imageStatus": "retailer_image_lead_400g_stage1_binary_not_acquired_or_sop_checked",
-      "photoAcquired": false,
+      "sourceImageUrl": "https://www.iyikapsul.com.tr/idea/on/85/myassets/products/221/bebevit-1.jpg?revision=1763372278",
+      "imageStatus": "acquired_normalized_candidate_barcode_matched_iran_import_label_unconfirmed",
+      "photoAcquired": true,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
       "authorizationStatus": "not_verified",
@@ -790,10 +803,15 @@
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
       "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
-      "photoEvidence": "PTTAVM listing identifies Bebevit 1 400 g and exposes two product image URLs. Stage 1 image URL recorded; image bytes, package label match against the Iranian-distributed variant, watermark, resolution, and MANO SOP are not yet checked.",
+      "photoEvidence": "Iyi Kapsul product page shows Bebevit 1 400 g and barcode 8683125160235, matching the package identity; an alternate 190x266 image from DermoEvim was also acquired. Exact Iranian import-label version has not been independently checked.",
       "alternateImageUrls": [
-        "https://cdn-s3.pttavm.com/pimages/592/101/953/ff688c2a-e2cf-4ef8-8088-10b3b0aea4de.webp"
-      ]
+        "https://cdn-s3.pttavm.com/pimages/592/101/953/ff688c2a-e2cf-4ef8-8088-10b3b0aea4de.webp",
+        "https://cdn.myikas.com/images/20e5b491-2eb1-4cb0-bf6a-4be385b5e3fe/dd610500-70f8-4250-bae5-288a5000378f/image_900.webp"
+      ],
+      "imageSourcePage": "https://www.iyikapsul.com.tr/urun/bebevit-bebek-devam-sutu-0-6-ay-no-1",
+      "sourceImagePath": "docs/review/assets/bebevit-1-400g/source-highres.jpg",
+      "normalizedImagePath": "docs/review/assets/bebevit-1-400g/normalized-candidate.webp",
+      "imageQuality": "1512x1512 source; 1600x1600 lossless WebP, white canvas, measured 82% product occupancy"
     },
     {
       "id": "darooyab-bebevit-2",
@@ -995,7 +1013,7 @@
   "limitations": [
     "Keyword search is not exhaustive; query coverage does not equal total pediatric market inventory.",
     "Darooyab records are discovery evidence only; page-level identity, IRC, current authorization and package details require verification.",
-    "No image URL or image binary was acquired or approved in this batch.",
+    "Direct image files for Culic and Bebevit 1 were acquired and technically normalized as review candidates; none is production-approved.",
     "The 537 count is MANO active catalog size, not the Iranian market total.",
     "The two Lactomil candidates were discovered through linked brand-family detail pages after the initial keyword query; the mother-and-lactation product was excluded.",
     "Galactomide was removed from pediatric candidates after cross-source verification as a maternal lactation supplement.",
