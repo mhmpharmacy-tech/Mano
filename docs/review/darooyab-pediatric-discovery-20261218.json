@@ -105,7 +105,7 @@
         "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids source and normalized display binaries both exist in main; the display derivative is 1600×1600 lossless WebP at 82% occupancy, but V16 and central runtime gates conflict, so production display is not confirmed. Novafen has a family representative group mapping to Tylophen, but the currently registered Tylophen image source is Pillix and is excluded from image evidence under owner instruction; no exact Novafen packshot is verified. A direct check of main's 97-row base evidence ledger found 22 infant_formula records: 3 have source image references marked front_match_candidate and 19 are not_matched; none of those 3 is an approved/displayable local image. Family expansion records are outside this base-ledger count, so a total MANO formula-image coverage percentage remains uncomputed. Among the 13 product-specific formula/growing-up candidates in this ledger, none has an exact commercial-name match in the 22 infant_formula rows of main's base evidence ledger. This is not a finding of absence from MANO's family expansion; that separate set still needs enumeration and crosswalk. A current family-intake crosswalk (revision 2026-12-17.1, 453 records) covers 55 formula, special-formula, special-nutrition and child-food rows: 48 exact product photo registry entries, 6 family representative visuals, and one item (Alfamino) with neither. Registry coverage is not equivalent to independent image SOP, label, rights or clinical verification. The 13 market candidates have no exact identity match or image entry across the checked base and family ledgers. The two Tanilac Organic stages are not represented by Majan Kid 350 g, which is a different growing-up milk product.",
         "baseRegistryCrosswalk": {
           "source": "src/data/clinical-rules/iran-product-evidence.json on main",
-          "mainObservedHead": "56f3af4f6abdfe4ef1450e913f443acd56ec0e41",
+          "mainObservedHead": "e737d455fdf675b512ae3de3f1aca1bd54eab5b8",
           "categoryId": "infant_formula",
           "evidenceRecords": 22,
           "photoStatusCounts": {
@@ -118,7 +118,8 @@
             "supramil-2"
           ],
           "matchedDisplayableImageCount": 0,
-          "note": "These three are source image references with front_match_candidate status, not acquired, normalized, rights-cleared, owner-approved, or production-displayable assets. This is the 97-row base evidence ledger only; family expansion records are not included, so it is not MANO total formula coverage."
+          "note": "These three are source image references with front_match_candidate status, not acquired, normalized, rights-cleared, owner-approved, or production-displayable assets. This is the 97-row base evidence ledger only; family expansion records are not included, so it is not MANO total formula coverage.",
+          "sourceObservedHead": "e737d455fdf675b512ae3de3f1aca1bd54eab5b8"
         },
         "candidateCrosswalk": {
           "scope": "13 product-specific formula/growing-up candidates compared by reported commercial identity against both main's 97-row base evidence ledger and 453-row family-care intake (revision 2026-12-17.1).",
