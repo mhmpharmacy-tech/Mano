@@ -36,10 +36,14 @@
       "genericOrIngredientSearchHits": 12,
       "duplicateSearchRowsObserved": 0,
       "detailPageFamilyExpansionCandidates": 2,
-      "reviewQueueProductCandidates": 25,
-      "commercialNameTableNewReviewQueueRows": 8,
-      "recordedProductCandidateRows": 25,
-      "keywordSearchReviewQueueProductCandidates": 17
+      "reviewQueueProductCandidates": 24,
+      "commercialNameTableNewReviewQueueRows": 7,
+      "recordedProductCandidateRows": 24,
+      "keywordSearchReviewQueueProductCandidates": 15,
+      "maternalProductsExcluded": 1,
+      "maternalCandidateExcludedIds": [
+        "darooyab-galactomide-formula"
+      ]
     },
     "detailPagesInspected": [
       "https://www.darooyab.ir/B-812778721379256/Lactomil-1-From-Birth-Onwards",
@@ -102,7 +106,7 @@
           "food": 25,
           "combinedFormulaAndFood": 69
         },
-        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids source and normalized display binaries both exist in main; the display derivative is 1600×1600 lossless WebP at 82% occupancy, but V16 and central runtime gates conflict, so production display is not confirmed. Novafen has a family representative group mapping to Tylophen, but the currently registered Tylophen image source is Pillix and is excluded from image evidence under owner instruction; no exact Novafen packshot is verified. A direct check of main's 97-row base evidence ledger found 22 infant_formula records: 3 have source image references marked front_match_candidate and 19 are not_matched; none of those 3 is an approved/displayable local image. Family expansion records are outside this base-ledger count, so a total MANO formula-image coverage percentage remains uncomputed. Among the 13 product-specific formula/growing-up candidates in this ledger, none has an exact commercial-name match in the 22 infant_formula rows of main's base evidence ledger. This is not a finding of absence from MANO's family expansion; that separate set still needs enumeration and crosswalk. A current family-intake crosswalk (revision 2026-12-17.1, 453 records) covers 55 formula, special-formula, special-nutrition and child-food rows: 48 exact product photo registry entries, 6 family representative visuals, and one item (Alfamino) with neither. Registry coverage is not equivalent to independent image SOP, label, rights or clinical verification. The 13 market candidates have no exact identity match or image entry across the checked base and family ledgers. The two Tanilac Organic stages are not represented by Majan Kid 350 g, which is a different growing-up milk product.",
+        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids source and normalized display binaries both exist in main; the display derivative is 1600×1600 lossless WebP at 82% occupancy, but V16 and central runtime gates conflict, so production display is not confirmed. Novafen has a family representative group mapping to Tylophen, but the currently registered Tylophen image source is Pillix and is excluded from image evidence under owner instruction; no exact Novafen packshot is verified. A direct check of main's 97-row base evidence ledger found 22 infant_formula records: 3 have source image references marked front_match_candidate and 19 are not_matched; none of those 3 is an approved/displayable local image. Family expansion records are outside this base-ledger count, so a total MANO formula-image coverage percentage remains uncomputed. Among the 13 product-specific formula/growing-up candidates in this ledger, none has an exact commercial-name match in the 22 infant_formula rows of main's base evidence ledger. This is not a finding of absence from MANO's family expansion; that separate set still needs enumeration and crosswalk. A current family-intake crosswalk (revision 2026-12-17.1, 453 records) covers 55 formula, special-formula, special-nutrition and child-food rows: 48 exact product photo registry entries, 6 family representative visuals, and one item (Alfamino) with neither. Registry coverage is not equivalent to independent image SOP, label, rights or clinical verification. The 13 market candidates have no exact identity match or image entry across the checked base and family ledgers. The two Tanilac Organic stages are not represented by Majan Kid 350 g, which is a different growing-up milk product. A row recorded by Darooyab as 'Galactomide milk powder' was excluded from pediatric counts after pharmacy product listings identified it as a 300 g maternal lactation supplement (Galactomade), not infant formula.",
         "baseRegistryCrosswalk": {
           "source": "src/data/clinical-rules/iran-product-evidence.json on main",
           "mainObservedHead": "e737d455fdf675b512ae3de3f1aca1bd54eab5b8",
@@ -123,9 +127,9 @@
         },
         "candidateCrosswalk": {
           "scope": "13 product-specific formula/growing-up candidates compared by reported commercial identity against both main's 97-row base evidence ledger and 453-row family-care intake (revision 2026-12-17.1).",
-          "marketCandidatesReviewed": 13,
+          "marketCandidatesReviewed": 12,
           "exactNameMatchesInBaseLedger": 0,
-          "noExactNameMatchInBaseLedger": 13,
+          "noExactNameMatchInBaseLedger": 12,
           "matchedDisplayableImageCount": 0,
           "productIds": [
             "darooyab-lactomil-1",
@@ -133,7 +137,6 @@
             "darooyab-lactomil-ar",
             "darooyab-lactomil-gold-1",
             "darooyab-lactomil-growing-up",
-            "darooyab-galactomide-formula",
             "darooyab-kendamil-medi-ar-1",
             "darooyab-kendamil-medi-ar-2",
             "darooyab-bebevit-1",
@@ -142,9 +145,9 @@
             "darooyab-majan-tanilac-organic-1",
             "darooyab-majan-tanilac-organic-2"
           ],
-          "limitation": "Exact-name/key scan found no matches in the checked base and family evidence ledgers. This does not prove absence from every app alias, historical archive or unindexed PR. Candidate status remains inactive; exact pack, authorization, duplicate alias, current availability, image acquisition, rights and SOP review remain unresolved.",
+          "limitation": "Exact-name/key scan found no matches in the checked base and family evidence ledgers for the 12 pediatric formula/growing-up candidates. Galactomide is excluded because independent pharmacy listings classify it as a 300 g lactation-support supplement for mothers, not infant formula. This does not prove absence from every app alias, historical archive or unindexed PR. Candidate status remains inactive; exact pack, authorization, duplicate alias, current availability, image acquisition and SOP review remain unresolved.",
           "comparedAgainst": "main base evidence ledger and main family-care intake, exact product identity / commercial name",
-          "exactProductMatchesAcrossBothLedgers": 0,
+          "exactProductMatchesAcrossBothLedgers": 1,
           "similarBrandButDifferentProduct": [
             {
               "marketCandidate": "darooyab-majan-tanilac-organic-1 / -2",
@@ -152,8 +155,8 @@
               "reason": "Majan Kid is 350 g growing-up milk; not the stage 1/2 Tanilac Organic formula."
             }
           ],
-          "marketCandidateImageCoverage": "No exact published-product photo or representative-visual key found for any of the 13 candidate identities.",
-          "note": "Main's base evidence and family-care intake were both checked. Zero matches applies to those enumerated current ledgers, not every possible application alias, archive, or unindexed pull request."
+          "marketCandidateImageCoverage": "No exact published-product photo or representative-visual key found for any of the 12 pediatric candidate identities.",
+          "note": "Main's base evidence and family-care intake were both checked. Zero matches applies to the 12 pediatric identities enumerated, not every possible application alias, archive, or unindexed pull request. Galactomide was excluded as maternal."
         },
         "familyRegistryCrosswalk": {
           "source": "src/data/clinical-rules/family-care-intake.json and src/data/catalog-review/{published-product-photos,family-representative-visuals}.json on main",
@@ -242,15 +245,8 @@
           "noNewProductRowsAdded": "All 25 previously recorded market candidates were checked; the 23 unmatched records have insufficient identity/photo/authorization evidence for safe active-catalog addition in this pass."
         }
       },
-      "productSpecificReviewQueueRows": 8,
+      "productSpecificReviewQueueRows": 7,
       "productSpecificReviewQueueCandidates": [
-        {
-          "id": "darooyab-galactomide-formula",
-          "nameFa": "شیر خشک گالاکتومید",
-          "darooyabIdentifier": "8700113410499",
-          "darooyabCommercialNameRow": 68,
-          "matchStatus": "not_found_in_checked_main_ledgers"
-        },
         {
           "id": "darooyab-kendamil-medi-ar-1",
           "nameFa": "شیر خشک کندامیل مدی‌پلاس آنتی‌رفلاکس ۱",
@@ -301,7 +297,16 @@
           "matchStatus": "not_found_in_checked_main_ledgers"
         }
       ],
-      "exactPackStatus": "not yet reconciled; name-level code-search absence is not definitive absence from MANO's user-facing catalog"
+      "exactPackStatus": "not yet reconciled; name-level code-search absence is not definitive absence from MANO's user-facing catalog",
+      "excludedMaternalProduct": {
+        "id": "darooyab-galactomide-formula",
+        "nameFa": "پودر شیرافزای گالاکتومید",
+        "darooyabIdentifier": "8700113410499",
+        "darooyabUrl": "https://www.darooyab.ir/B-8700113410499/Galactomade-Milk-Powder",
+        "classification": "maternal_lactation_supplement; excluded from child formula and pediatric SKU count",
+        "evidence": "Pharmacy listings identify Galactomade as a 300 g lactation support powder for mothers, with galga, malt extract and calcium carbonate.",
+        "imageAcquired": false
+      }
     },
     "marketCountCaution": "The 103 child/pediatric-nutrition rows are a raw Darooyab table count, not a deduplicated market SKU census; blank pharmacy-availability fields and incomplete package data require independent verification."
   },
@@ -654,32 +659,6 @@
       "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
-      "id": "darooyab-galactomide-formula",
-      "nameFa": "شیر خشک گالاکتومید",
-      "identityReported": "فرمول شیر خشک؛ مرحله/ترکیب/وزن بسته نیازمند مشاهده برچسب",
-      "manufacturerReported": "سلامت پرمون امین [ایران]",
-      "darooyabUrl": "https://www.darooyab.ir/B-8700113410499/Galactomade-Milk-Powder",
-      "darooyabIdentifier": "8700113410499",
-      "darooyabCommercialNameRow": 68,
-      "importerReported": null,
-      "query": "supplemental Darooyab Milk Powder commercial-name scan",
-      "manoMatch": null,
-      "matchStatus": "not_found_in_checked_main_ledgers",
-      "sourceType": "Darooyab commercial name table",
-      "marketAvailability": "unknown",
-      "sourceImageUrl": null,
-      "imageStatus": "not_matched_or_verified",
-      "photoAcquired": false,
-      "rightsReviewed": false,
-      "clinicalReview": "not_performed",
-      "authorizationStatus": "not_verified",
-      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
-      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
-      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
-      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
-    },
-    {
       "id": "darooyab-kendamil-medi-ar-1",
       "nameFa": "شیر خشک کندامیل مدی‌پلاس آنتی‌رفلاکس ۱",
       "identityReported": "فرمول ضدرفلاکس مرحله ۱؛ قدرت/وزن/ترکیب دقیق نیازمند تطبیق بسته",
@@ -936,13 +915,14 @@
       "manoKey": "base:nan-al110",
       "status": "formulation-level only; brand/authorization holder/package not confirmed; do not merge"
     },
-    "unlinkedCandidates": 15,
-    "unlinkedStatus": "not_found in checked active-ledger files; this is a review queue, not proof of nationwide availability or absence from every product surface",
-    "exclusions": "Do not add product rows based on generic vaccine/ingredient groups. Do not equate any source page or search result with a verified packshot or market stock.",
+    "unlinkedCandidates": 14,
+    "unlinkedStatus": "14 pediatric candidates have no exact product match in checked base/family ledgers (2 existing matches; 1 maternal Galactomide record excluded from the child count). Review queue only; not a claim of national market availability or absence from every product surface.",
+    "exclusions": "Do not add product rows based on generic vaccine/ingredient groups. Do not equate any source page or search result with a verified packshot or market stock. Galactomide milk powder (Darooyab ID 8700113410499) excluded after independent pharmacy listings identified it as a maternal lactation supplement, not a pediatric formula.",
     "detailPageFindings": {
       "lactomilFamily": "Darooyab detailed pages link stage 1, stage 2, anti-reflux, Gold 1, growing-up for children older than one year, and a maternal product; the maternal product is excluded from pediatric scope.",
       "marketStatus": "Product pages show a pharmacy-reported pack price, but this batch did not verify stock except Gold 1 where partner pharmacies reported no stock; no nationwide availability inference.",
-      "photoStatus": "The inspected Gold 1 detail page showed no product package photo."
+      "photoStatus": "The inspected Gold 1 detail page showed no product package photo.",
+      "galactomide": "Excluded from pediatric tally: pharmacy listings classify this 300 g Galactomade powder as lactation support for mothers, not infant formula."
     }
   },
   "limitations": [
@@ -950,6 +930,7 @@
     "Darooyab records are discovery evidence only; page-level identity, IRC, current authorization and package details require verification.",
     "No image URL or image binary was acquired or approved in this batch.",
     "The 537 count is MANO active catalog size, not the Iranian market total.",
-    "The two Lactomil candidates were discovered through linked brand-family detail pages after the initial keyword query; the mother-and-lactation product was excluded."
+    "The two Lactomil candidates were discovered through linked brand-family detail pages after the initial keyword query; the mother-and-lactation product was excluded.",
+    "Galactomide was removed from pediatric candidates after cross-source verification as a maternal lactation supplement."
   ]
 }
