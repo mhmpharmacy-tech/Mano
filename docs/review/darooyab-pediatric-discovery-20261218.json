@@ -62,7 +62,45 @@
         "darooyabId": "834569781167",
         "scope": "excluded from pediatric product count"
       }
-    ]
+    ],
+    "supplementalCommercialNameScan": {
+      "source": "Darooyab commercial names table under Milk Powder",
+      "url": "https://www.darooyab.ir/G-4810/Milk-Powder",
+      "observedDate": "2026-12-18",
+      "expansionAction": "Expanded the commercial-name table using its visible show-more control.",
+      "tableRows": 105,
+      "maternalRowsExcluded": 2,
+      "childOrPediatricNutritionRows": 103,
+      "manufacturerCountryLabelCounts": {
+        "iranLabelRows": 38,
+        "nonIranOrUnclassifiedLabelRows": 67,
+        "note": "Counts use the manufacturer's displayed country label only; origin and current authorization were not independently verified. The two maternal rows are both included in these raw table-label counts."
+      },
+      "pharmacyAvailabilityField": {
+        "rowsWithNonemptyValue": 0,
+        "rowsObserved": 105,
+        "note": "The availability cells were blank on this page snapshot; this is not evidence that the products are nationally unavailable."
+      },
+      "packAndIdentityLimit": "The table provides product names, manufacturer/importer labels and product links, but does not provide complete package sizes, concentrations, current authorization state or reliable stock evidence for every row. Rows may include duplicate aliases or stale/historical listings and must be reconciled before they are counted as distinct current Iranian SKUs.",
+      "comparisonWithMano": {
+        "activeApplicationBehaviorChanged": false,
+        "formulaEvidenceBatchRows": 52,
+        "formulaEvidenceBreakdown": {
+          "formula": 29,
+          "special_formula": 21,
+          "special_nutrition": 2
+        },
+        "reviewPhotoRegistryRows": {
+          "formula": 28,
+          "special_formula": 15,
+          "special_nutrition": 1,
+          "food": 25,
+          "combinedFormulaAndFood": 69
+        },
+        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending."
+      }
+    },
+    "marketCountCaution": "The 103 child/pediatric-nutrition rows are a raw Darooyab table count, not a deduplicated market SKU census; blank pharmacy-availability fields and incomplete package data require independent verification."
   },
   "products": [
     {
