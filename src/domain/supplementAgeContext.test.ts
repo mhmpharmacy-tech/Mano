@@ -26,7 +26,7 @@ test('flags Feroglobin honey warning and Sanostol under 12 months', () => {
   assert.equal(sanostol9m?.status, 'avoid_under_12m');
 
   const sideral8m = evaluateVariantAgeSuitability('var_iron_sideral', 8);
-  assert.equal(sideral8m?.status, 'suitable');
+  assert.equal(sideral8m, null, 'No warning is not evidence of age suitability');
 
   const iron4m = evaluateVariantAgeSuitability('var_iron_sideral', 4);
   assert.equal(iron4m?.status, 'caution');
@@ -75,4 +75,17 @@ test('attaches opened-bottle shelf-life pills to refrigerated and sensitive drop
   assert.ok(pedilact?.openedShelfLifeFa?.includes('۲ ماه'));
   assert.ok(prokid?.openedShelfLifeFa?.includes('۲۵°C'));
   assert.ok(omega3?.openedShelfLifeFa?.includes('یخچال'));
+});
+
+test('does not imply approval for unverified or unknown product identities',()=>{
+  assert.equal(evaluateVariantAgeSuitability('unknown-product',24),null);
+  assert.equal(evaluateVariantAgeSuitability('var_multi_dearbear_gummies',3),null);
+  assert.equal(evaluateVariantAgeSuitability('var_food_cerelac_wheat_honey',11)?.status,'avoid_under_12m');
+  assert.equal(evaluateVariantAgeSuitability('var_food_cerelac_rice',4)?.status,'caution');
+  assert.equal(evaluateVariantAgeSuitability('var_food_gainup_pediatric',18)?.status,'caution');
+  assert.equal(evaluateVariantAgeSuitability('var_food_pediasure_complete',8)?.status,'avoid_under_12m');
+  assert.equal(evaluateVariantAgeSuitability('var_form_nan_ha_1',4)?.status,'caution');
+  assert.equal(evaluateVariantAgeSuitability('var_form_aptamil_2',4)?.status,'caution');
+  assert.equal(evaluateVariantAgeSuitability('var_form_aptamil_1',8)?.status,'caution');
+  assert.equal(evaluateVariantAgeSuitability('var_form_aptamil_1',4),null);
 });

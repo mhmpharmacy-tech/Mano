@@ -120,6 +120,52 @@ async function assertShortScreenModal(page, dialog, { requireScroll = true } = {
   assert.equal(await dialog.evaluate(panel => document.activeElement === [...panel.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(element => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length).at(-1)), true);
 }
 
+async function verifyIronProductDesign(browser) {
+  const context = await browser.newContext({ viewport: { width: 320, height: 820 }, locale: 'fa-IR' });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${origin}/?autostart=1`, { waitUntil: 'networkidle' });
+    await page.getByTestId('home-screen').waitFor();
+    // Iron pilot: test real deep links, mobile disclosures, and deliberate selection.
+    await openRoute(page, 'supplements-hygiene?guide=supp_iron&variant=var_iron_ferrofort', 'supplement-variant-page-var_iron_ferrofort');
+    const ironPage = page.getByTestId('supplement-variant-page-var_iron_ferrofort');
+    const ingredients = ironPage.getByTestId('iron-product-ingredients');
+    assert.equal(await ingredients.getAttribute('aria-expanded'), 'false');
+    assert.equal(await ironPage.getByTestId('iron-product-use').getAttribute('aria-expanded'), 'false');
+    assert.equal(await ironPage.getByTestId('iron-product-faq').getAttribute('aria-expanded'), 'false');
+    assert.ok(await ironPage.getByTestId('variant-overlap-warning').isVisible());
+    await ingredients.press('Enter');
+    assert.equal(await ingredients.getAttribute('aria-expanded'), 'true');
+    await assertNoPageOverflow(page, '320px iron detail');
+    await ironPage.getByTestId('supplement-variant-back').click();
+    const ironHub = page.getByTestId('dedicated-category-hub-supp_iron');
+    await ironHub.getByRole('button', { name: 'مقایسه برندهای این دسته', exact: true }).click();
+    const names = ironHub.getByTestId('iron-name-picker');
+    await names.waitFor();
+    const result = ironHub.getByTestId('iron-comparison-results');
+    assert.equal(await result.count(), 0, 'No default pair is compared');
+    const search = names.getByTestId('iron-compare-search');
+    await search.fill('zzzznonexistent');
+    assert.equal(await names.getByRole('status').isVisible(), true);
+    await search.fill('');
+    const firstName = names.getByTestId('iron-compare-left');
+    const secondName = names.getByTestId('iron-compare-right');
+    await firstName.selectOption('var_iron_ferrofort');
+    assert.equal(await result.count(), 0, 'One selected product does not start a comparison');
+    await page.waitForFunction(() => document.querySelector('[data-testid=iron-compare-right] option[value=var_iron_ferrofort]')?.disabled === true);
+    await secondName.selectOption('var_iron_sideral');
+    await result.waitFor();
+    assert.match(await result.innerText(), /مقدار ترکیبات فقط در صفحه/);
+    await assertNoPageOverflow(page, '320px iron comparison');
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await assertNoPageOverflow(page, '1024px iron comparison');
+    assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+    console.log('Iron product details and name-first comparison passed at mobile and desktop widths.');
+  } finally {
+    await context.close();
+  }
+}
+
 async function verifyRemainingFormDialogs(browser, errors) {
   const context = await browser.newContext({ viewport: { width: 320, height: 480 }, locale: "fa-IR", reducedMotion: "reduce" });
   context.setDefaultTimeout(12_000);
@@ -211,6 +257,8 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await productPage.locator('[data-testid^="iranian-variant-"]').count(), 1);
   assert.ok(await productPage.getByTestId('supplement-audience').isVisible());
   const productFaq = productPage.getByTestId('supplement-product-faq');
+  const ironFaq = productPage.getByTestId('iron-product-faq');
+  if (await ironFaq.count()) await ironFaq.click();
   assert.ok(await productFaq.locator('details').count() >= 5);
   const question = productFaq.locator('details').first();
   assert.equal(await question.getAttribute('open'), null);
@@ -855,6 +903,24 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(new URL(page.url()).hash, "#/pharmacist-portal");
   await openRoute(page, "home", "home-screen");
   assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
+  const homeOrder = await page.getByTestId("home-screen").evaluate(root => {
+    const role = root.querySelector('[data-testid="home-role-entry"]');
+    const hero = root.querySelector('[data-testid="home-hero-banner"]');
+    const atlas = root.querySelector('[data-testid="home-product-atlas"]');
+    const toolbox = root.querySelector('[data-testid="home-apothecary-toolbox"]');
+    return Boolean(role && hero && atlas && toolbox &&
+      (role.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      (hero.compareDocumentPosition(atlas) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
+  });
+  assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
+  const connectionStatus = page.getByTestId("hero-emergency-status");
+  assert.match(await connectionStatus.textContent(), /دسترسی به خدمات آنلاین تأیید نشده است/);
+  assert.doesNotMatch(await connectionStatus.textContent(), /۱۱۵/, "Network status must not imply emergency service readiness");
+  assert.equal(await page.getByTestId("hero-quick-call-115-btn").getAttribute("href"), "tel:115");
+  assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
+  assert.doesNotMatch(await page.getByTestId("orbit-hero-trust-strip").textContent(), /پاسخ سریع/);
+  assert.match(await page.getByTestId("home-pharmacist-spotlight").textContent(), /برای علائم خطر منتظر پاسخ نمانید/);
   const coreToggle = page.getByTestId("home-drawer-core-toggle");
   assert.equal(await coreToggle.getAttribute("aria-expanded"), "false");
   await coreToggle.click();
@@ -1089,6 +1155,13 @@ async function verifyHistoricalCareCardPrintIdentity(browser, errors) {
     await page.waitForFunction(() => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.careCards?.some(card => card.titleFa === "qa-historical-card"));
     const card = (await savedSnapshot(page)).careCards.find(entry => entry.titleFa === "qa-historical-card");
     assert.ok(card.summaryLinesFa.some(line => line.includes(originalAlias)));
+    await page.getByTestId("followup-trend-IMPROVING").click();
+    await page.getByTestId("followup-adherence-TAKEN_AS_DIRECTED").click();
+    await page.locator("#care-followup-note").fill("qa-historical-followup");
+    await page.getByTestId("care-followup-save-btn").click();
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.savedCareFollowUps?.some(entry => entry.parentNoteFa === "qa-historical-followup"));
+    const followup = (await savedSnapshot(page)).savedCareFollowUps.find(entry => entry.parentNoteFa === "qa-historical-followup");
+    assert.ok(followup.handoffSummaryFa.includes(originalAlias));
     await openRoute(page, "my-child", "my-child-screen");
     await saveProfile(otherAlias, 48);
     await openRoute(page, "care-cards", "care-cards-screen");
@@ -1107,10 +1180,20 @@ async function verifyHistoricalCareCardPrintIdentity(browser, errors) {
     assert.ok(printed.includes(originalAlias), "Historical card must retain the original child identity");
     assert.ok(!printed.includes(otherAlias), "Historical print must not contain the current profile identity");
     assert.deepEqual((await savedSnapshot(page)).careCards.find(entry => entry.id === card.id), card);
+    const history = page.getByTestId("care-followup-history");
+    if (await history.getAttribute("data-open") !== "true") await history.getByRole("button", {name:/تاریخچه پیگیری‌های منزل/}).click();
+    await page.evaluate(() => { delete window.__manoTestPrintedCareCard; });
+    await page.getByTestId(`saved-followup-item-${followup.id}`).getByRole("button",{name:"چاپ / PDF",exact:true}).click();
+    const printedFollowup = await page.evaluate(() => window.__manoTestPrintedCareCard);
+    assert.equal(typeof printedFollowup,"string","Follow-up print handler must create a document");
+    assert.ok(printedFollowup.includes("qa-historical-followup"),"Must print the saved follow-up, not the previous card");
+    assert.ok(printedFollowup.includes(originalAlias),"Historical follow-up must retain the original child identity");
+    assert.ok(!printedFollowup.includes(otherAlias),"Historical follow-up must not insert the current child's identity");
+    assert.deepEqual((await savedSnapshot(page)).savedCareFollowUps.find(entry=>entry.id===followup.id),followup);
   } finally {
     await context.close();
   }
-  console.log("Historical care-card print identity regression passed.");
+  console.log("Historical care-card and follow-up print identity regressions passed.");
 }
 
 async function verifyClinicalPrivacyAndDeletion(browser, errors) {
@@ -1501,6 +1584,7 @@ try {
   await page.screenshot({ path: "web-artifacts/react-infant-fever-triage.png", fullPage: true });
 
   await verifyHistoricalCareCardPrintIdentity(browser, errors);
+  await verifyIronProductDesign(browser);
   await verifyClinicalPrivacyAndDeletion(browser, errors);
   await verifyCarePlanTrust(browser, errors);
   await verifyKeyboardAndTaskNavigation(browser, errors);

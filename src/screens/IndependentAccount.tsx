@@ -927,7 +927,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p className="text-xs font-bold text-[var(--mano-primary)]">MANO CARE • ادامه مراقبت در منزل</p>
               <h3 className="font-display-fa text-xl font-extrabold">برنامه‌های مراقبت کودک</h3>
               <p className="text-sm leading-7">دستور داروساز، تطبیق دارو و ثبت وضعیت کودک در یک مسیر.</p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div className="rounded-xl bg-[var(--mano-surface)] p-3"><strong className="block text-2xl tabular-nums">{availableCards.length.toLocaleString('fa-IR')}</strong><span className="text-xs">کارت صادرشده و بدون ابطال ثبت‌شده</span></div>
                 <div className="rounded-xl bg-[var(--mano-surface)] p-3"><strong className="block text-2xl tabular-nums">{safetyCards.length.toLocaleString('fa-IR')}</strong><span className="text-xs">سوابق نیازمند بررسی اعتبار</span></div>
               </div>
@@ -1034,6 +1034,13 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   }
                 }}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
             {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id} events={(data.handoverConsentEvents??[]).filter(event=>event.caseId===c.id)} available={data.handoverAuditAvailable===true} record={()=>recordHandoverConsent(c,'granted')}/>}
+            {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
+              onReport={family&&surface==='cards'?()=>openCardFollowup(c):undefined}/>}
+            {familyCards && c.card && !c.recall && !c.withdrawn && <div className="no-print space-y-2 rounded-2xl border border-[var(--mano-primary-border)] p-3" data-testid="family-card-quick-followup">
+              <h5 className="font-display-fa text-base font-extrabold">وضعیت کودک چگونه است؟</h5>
+              <p className="text-xs leading-6">گزارش وضعیت و مصرف به همین پرونده متصل می‌شود. در وضعیت فوری منتظر پاسخ داروخانه نمانید.</p>
+              <button type="button" className="mano-btn-primary min-h-[48px] w-full whitespace-normal" onClick={()=>openCardFollowup(c)}>ثبت پیگیری این کارت</button>
+            </div>}
             {familyCards && <section className="no-print rounded-xl border p-3 space-y-2" data-testid="family-handover-consent">
               <h5 className="font-bold">رضایت دریافت لینک ورود</h5>
               <p className="text-xs leading-6">این انتخاب فقط درباره تحویل لینک یا QR عمومی ورود به حساب است. دسترسی به پرونده، ارسال ایمیل و اعتبار دستور دارو را تغییر نمی‌دهد.</p>
@@ -1043,13 +1050,6 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <button type="button" className={button} onClick={()=>recordHandoverConsent(c,'revoked')}>پس گرفتن رضایت دریافت لینک</button>
               </div>}
             </section>}
-            {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
-              onReport={family&&surface==='cards'?()=>openCardFollowup(c):undefined}/>}
-            {familyCards && c.card && !c.recall && !c.withdrawn && <div className="no-print space-y-2 rounded-2xl border border-[var(--mano-primary-border)] p-3" data-testid="family-card-quick-followup">
-              <h5 className="font-bold">وضعیت کودک چگونه است؟</h5>
-              <p className="text-xs leading-6">گزارش وضعیت و مصرف به همین پرونده متصل می‌شود. در وضعیت فوری منتظر پاسخ داروخانه نمانید.</p>
-              <button type="button" className="mano-btn-primary min-h-11 w-full" onClick={()=>openCardFollowup(c)}>ثبت پیگیری این کارت</button>
-            </div>}
             {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
               <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
               <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/recall')}>

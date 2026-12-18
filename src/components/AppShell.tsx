@@ -281,7 +281,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 className={pharmacistNavClass(isNavActive('ask-pharmacist'))}
               >
                 <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
-                <span>مشاوره با دکتر داروساز</span>
+                <span>مشاوره با داروساز</span>
               </button>
             </nav>
           )}
@@ -353,15 +353,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           role="note"
         >
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
-            <p className="flex-1 truncate text-center text-[11px] font-medium leading-5 sm:whitespace-normal">
-              مانو کید همراه آموزشی مراقبت کودک است و جایگزین معاینه پزشک یا نسخه رسمی نیست.
+            <p className="min-w-0 flex-1 whitespace-normal break-words text-center text-xs font-medium leading-5">
+              مانو کید راهنمای آموزشی است؛ جایگزین معاینه پزشک یا نسخه رسمی نیست.
             </p>
             <button
               type="button"
               onClick={() => setPreviewNoticeDismissed(true)}
               data-testid="dismiss-preview-banner-btn"
               aria-label="بستن پیام آموزشی"
-              className="flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-full text-[var(--mano-banner-ink)] transition-colors hover:bg-[var(--mano-banner-border)]/50"
+              className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-[var(--mano-banner-ink)] transition-colors hover:bg-[var(--mano-banner-border)]/50"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -418,7 +418,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-plum)] bg-[var(--mano-plum)] px-4 text-xs font-extrabold text-[var(--mano-on-plum)] shadow-[var(--mano-shadow-card)] transition-opacity hover:opacity-95"
               >
                 <ManoFeatureGlyph iconKey="NotebookPen" className="h-[18px] w-[18px] shrink-0" />
-                <span>ارتباط با دکتر داروساز</span>
+                <span>ارتباط با داروساز</span>
               </button>
               <button
                 type="button"
