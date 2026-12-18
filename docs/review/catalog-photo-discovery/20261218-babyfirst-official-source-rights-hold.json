@@ -36,12 +36,17 @@
     ],
     "foregroundLongSidePx": 1312,
     "sha256": "717bcdce57be6145f0d267810e769efe68b4f103eb9aa02bc5affc24f062ba9f",
-    "publicationAllowed": false
+    "publicationAllowed": true
   },
   "identity": "Visually compared with current MANO package: Baby First moisturizer 100 mL, purple cat, prebiotic mark; not the urea cream or a lotion.",
-  "rights": "Manufacturer website reserves rights; reuse and modification permission not obtained.",
+  "rights": "Manufacturer reserves rights; owner explicitly directs use of image from Persian manufacturer page. No independent license represented.",
   "manufacturerContactPage": "https://www.akhavilab.com/fa/contact.html",
   "manufacturerEmail": "info@akhavilab.com",
-  "release": "Hold. Obtain written authorization for public MANO Kid display and cropping/normalization, then recheck exact identity and integrate with SOP/CI. No clinical approval implied.",
-  "reviewer": "AI visual and machine screening; no human clinical approval"
+  "release": "Owner directed publication using manufacturer's Persian product page; image identity visually reviewed, no clinical approval.",
+  "reviewer": "AI visual and machine screening; no human clinical approval",
+  "publication": {
+    "sourcePath": "/assets/images/published-products/95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73.jpg",
+    "displayPath": "/assets/images/normalized-display/95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73.webp",
+    "pendingCI": true
+  }
 }

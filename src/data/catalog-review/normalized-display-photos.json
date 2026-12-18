@@ -5351,19 +5351,17 @@
       }
     },
     {
-      "sourcePath": "/assets/images/published-products/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
-      "sourceSha256": "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194",
-      "displayPath": "/assets/images/normalized-display/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
-      "displaySha256": "32e80ccbaf2a3d5c39be043510251af97f6fe790cca4edfaa65a6d554fb99d2a",
+      "sourcePath": "/assets/images/published-products/95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73.jpg",
+      "sourceSha256": "95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73",
+      "displayPath": "/assets/images/normalized-display/95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73.webp",
+      "displaySha256": "717bcdce57be6145f0d267810e769efe68b4f103eb9aa02bc5affc24f062ba9f",
       "productKeys": [
         "family:seagull-babyfirst-moisture-100"
       ],
       "width": 1600,
       "height": 1600,
       "longSide": 1312,
-      "sourceFlags": [
-        "inspect_low_resolution"
-      ],
+      "sourceFlags": [],
       "backgroundMethod": "white_canvas_only",
       "displayAllowed": true,
       "clinicalApprovalGranted": false
