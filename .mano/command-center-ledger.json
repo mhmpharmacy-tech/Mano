@@ -383,6 +383,14 @@
       "original_sha256": "78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2",
       "status": "manufacturer_pack_private_adult_label",
       "note": "Official image confirms Darou Pakhsh 325 mg carton reads 5 Adult Suppositories. Keep as private recognition evidence; no public change or pediatric recommendation."
+    },
+    {
+      "id": "20261218-atlas-differing-package-disclosure-pr718",
+      "type": "test",
+      "observed_main": "742c52a9886642960ef9b0822e9956fa3bf18fb9",
+      "status": "draft_local_build_and_browser_verified",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/718",
+      "note": "Different-form/strength reference image stays unloaded until disclosure; safety warning and recall identification remain visible. Both triamcinolone variants/oseltamivir browser-tested at three widths. No new public photos; latest six additional Iranian registry package requests failed HTTP 503."
     }
   ]
 }
