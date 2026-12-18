@@ -3,7 +3,7 @@ import representatives from '../data/catalog-review/family-representative-visual
 import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import { publishedPackageVisualFor } from './publishedPackageVisual.ts';
-import { matchesPackageSearch, normalizePackageSearch } from './packagePhotoSearch.ts';
+import { createPackageSearchMatcher, normalizePackageSearch } from './packagePhotoSearch.ts';
 import type { AtlasIdentity } from './atlasComparison.ts';
 
 type Visual = { productKey: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
@@ -30,7 +30,6 @@ const familyPins: Record<string,string> = {
   "family:salinal-sehat": "family:simethicone-amin",
   "family:acetaminophen-pharmachemi-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
   "family:acetaminophen-daroupakhsh-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
-  "family:cephalexin-dana-250": "family:cephalexin-dana-125",
   "family:cephalexin-jaber-125": "family:cephalexin-dana-125",
   "family:cephalexin-jaber-250": "family:cephalexin-dana-125",
   "family:cephalexin-loghman-125": "family:cephalexin-dana-125",
@@ -51,7 +50,6 @@ const familyPins: Record<string,string> = {
   "family:loratadine-nixada-60": "family:loratadine-tehranchemie-60",
   "family:salbutamol-kharazmi-120": "family:salbutamol-daroupakhsh-120",
   "family:salbutamol-emad-120": "family:salbutamol-daroupakhsh-120",
-  "family:amorax-dana-125": "family:amoxicillin-kowsar",
   "family:flixotide-armad-mdi-125": "family:flutizox-jaber-mdi-50"
 };
 for (const visual of published.entries as Visual[]) {
@@ -102,7 +100,17 @@ export function atlasProductPhotoState(key: string) {
 export const publicAtlasProducts = [...products.values()];
 export function findActiveAtlasProduct(key: string) { return products.get(key); }
 export function searchPublicAtlasProducts(query: string, category?: string) {
-  return publicAtlasProducts.filter(p=>(!category || p.group===category) && matchesPackageSearch([p.name,p.key.replace(/[:_0-9-]/g,' '),...Object.values(p.reportedIdentity??{}).filter(Boolean)].join(' '),query));
+  if (!query.trim()) return publicAtlasProducts.filter(product => !category || product.group === category);
+  const matches = createPackageSearchMatcher(query);
+  return publicAtlasProducts.filter(product => {
+    if (category && product.group !== category) return false;
+    const identity = product.reportedIdentity;
+    // Keep typed quantities on this catalog record, never on a family photo alias.
+    const fields = [identity?.strength, identity?.pack].filter((value): value is string => !!value?.trim());
+    const searchText = [product.name, product.key.replace(/[:_0-9-]/g, ' '),
+      ...Object.values(identity ?? {}).filter(Boolean)].join(' ');
+    return matches(searchText, fields.length ? fields : [product.name]);
+  });
 }
 export function atlasQuestionDraft(topic?: string): string {
   if (!topic?.startsWith('atlas:')) return '';
