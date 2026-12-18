@@ -14,8 +14,9 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
   const product=findActiveAtlasProduct(productKey);
   const photo=atlasProductPhotoState(productKey);
-  const entry=photo.kind==='available'?photo.entry:undefined;
   const residual=atlasResidualReference(productKey);
+  const regionalPack=residual?.kind==='regional_pack';
+  const entry=!regionalPack&&photo.kind==='available'?photo.entry:undefined;
   const babyCare=buildAtlasBabyCareCounseling(productKey);
   const dermatology=buildAtlasDermatologyCounseling(productKey);
   const respiratory=buildAtlasRespiratoryCounseling(productKey);
@@ -45,7 +46,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       </header>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" data-testid="atlas-detail-identity-layout">
       <div className="min-w-0 space-y-3">
-      {photo.kind==='different-strength'?<p data-testid="atlas-detail-strength-photo-hold" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm font-semibold leading-7">{ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE}</p>:entry?<>
+      {!regionalPack&&photo.kind==='different-strength'?<p data-testid="atlas-detail-strength-photo-hold" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm font-semibold leading-7">{ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE}</p>:entry?<>
       <p data-testid="atlas-detail-photo-status" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm font-semibold leading-7">{entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'مرجع ظاهری بسته؛ اصالت و متن برچسب را مستقل بررسی کنید.'}</p>
       {entry.visual.visualKind==='reference_reconstruction'&&<p className="text-sm font-bold">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
       {failed?<p role="status">تصویر در دسترس نیست</p>:<a href={entry.visual.path} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(entry.visual.path)} alt={'مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name)} className="block h-full w-full object-contain" onError={()=>setFailed(true)}/></a>}
