@@ -344,7 +344,7 @@
           },
           {
             "id": "image-url-field-cleanup",
-            "finding": "Product-page URLs are stored separately as imageSourcePage; the sourceImageUrl field now contains only direct image endpoints. Bebevit 2 and 3 guessed/non-image URLs were removed. Direct image leads remain unacquired and unverified."
+            "finding": "Product-page URLs are stored separately as imageSourcePage; the sourceImageUrl field contains direct image endpoints. The guessed/non-image Bebevit 2 and 3 URLs were removed. Seven direct image leads remain in the ledger; three original image binaries were acquired this pass."
           },
           {
             "id": "darooyab-culic-pediatric-syrup-120",
@@ -543,7 +543,7 @@
       "photoAcquired": true,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
-      "photoEvidence": "Darumika listing shows Culic Pediatric and 120 mL; image URL is a retailer source lead. Binary not acquired; no 1600x1600, occupancy, background, or watermark check yet.",
+      "photoEvidence": "Downloaded from the Darumika listing's direct 800x800 product image. Packaging visibly identifies Culic Pediatric; source product page identifies the 120 mL pediatric syrup. The 1600x1600 lossless WebP review candidate is stored at normalizedImagePath.",
       "sourceImagePath": "docs/review/assets/culic-pediatric-120ml/source.webp",
       "normalizedImagePath": "docs/review/assets/culic-pediatric-120ml/normalized-candidate.webp",
       "imageQuality": "800x800 source; package retained; 1600x1600 lossless WebP, white canvas, measured 82.1% product occupancy"
