@@ -391,6 +391,14 @@
       "status": "draft_local_build_and_browser_verified",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/718",
       "note": "Different-form/strength reference image stays unloaded until disclosure; safety warning and recall identification remain visible. Both triamcinolone variants/oseltamivir browser-tested at three widths. No new public photos; latest six additional Iranian registry package requests failed HTTP 503."
+    },
+    {
+      "id": "20261218-daana-two-pr717-merged",
+      "type": "merge",
+      "observed_main": "b298a9ee0f90948649ff85fb6fb2ce35f9b56d71",
+      "status": "squash_merged_exact_head_premerge_16_success",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/717",
+      "note": "Only owner-authorized Daana Amorax 125 and Cefal-X 250 photo scope merged. Exact head 17c40b1829ad42121aa5cea08efb849aaa66fde2 had all 16 pull_request checks successful. Post-merge CI and live Liara verification pending."
     }
   ]
 }
