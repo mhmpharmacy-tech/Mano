@@ -363,6 +363,26 @@
       "status": "pr_open_integration_pending",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/717",
       "note": "Exact PR 17c40b1829ad42121aa5cea08efb849aaa66fde2; structural guard, 321 sources, 382 derivatives, local browser at three widths and no cross-brand fallback verified. Not merged or live at this check."
+    },
+    {
+      "id": "20261218-folimax-30-iran-carton-maternity-label",
+      "type": "image-review",
+      "observed_main": "742c52a9886642960ef9b0822e9956fa3bf18fb9",
+      "catalog_id": "family:alltone-folimax-30",
+      "source": "https://darunet.com/product/alltone-folimax/",
+      "original_sha256": "9593dddb8afc3305e05d3973cc777a3bec0c07a2e8da25aac8483cebaa740bb0",
+      "status": "iran_carton_private_maternity_label_hold",
+      "note": "Retail original and side panel 839f690bf309edf4356c08399e0577fef81db2cf57de75bd5a8fd6a7c41c1ed9 show Alltone FOLIMAX 30 mL and Pars Gita Darou; front is labeled for preconception, pregnancy and breastfeeding. Keep existing general reference only. Public rights and pediatric suitability not inferred."
+    },
+    {
+      "id": "20261218-dpp-325-official-five-adult-pack",
+      "type": "image-review",
+      "observed_main": "742c52a9886642960ef9b0822e9956fa3bf18fb9",
+      "catalog_id": "family:acetaminophen-daroupakhsh-rectal-325",
+      "source": "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+      "original_sha256": "78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2",
+      "status": "manufacturer_pack_private_adult_label",
+      "note": "Official image confirms Darou Pakhsh 325 mg carton reads 5 Adult Suppositories. Keep as private recognition evidence; no public change or pediatric recommendation."
     }
   ]
 }
