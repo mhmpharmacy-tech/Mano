@@ -308,6 +308,25 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50004995424"
       ],
       "note": "PR620 already merged on main by another workflow; six of seven push checks succeeded, Android in progress. Repeated live check at 07:56 UTC matched all 380 assets, review build/null checkout remains nonpublic. Found same historical identity defect as PR607 in saved follow-up printing; removed current child header and extended two-synthetic-child browser regression, no clinical change, no real patient activation or deployment. PR621 readback verified."
+    },
+    {
+      "id": "20261218-742c52a-atlas-runtime-photo-coverage",
+      "type": "test",
+      "observed_main": "742c52a9886642960ef9b0822e9956fa3bf18fb9",
+      "status": "verified_runtime_mapping",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/commit/742c52a9886642960ef9b0822e9956fa3bf18fb9",
+      "note": "537 active product records: 313 direct mappings, 95 representative mappings, 6 restricted references, 9 blocked different-strength images, 114 unmapped. Of 388 image units, 378 have at least one usable selected-product image after strength suppression. No public catalog changes."
+    },
+    {
+      "id": "20261218-behsa-cream-archived-photo-private-candidate",
+      "type": "image-review",
+      "observed_main": "742c52a9886642960ef9b0822e9956fa3bf18fb9",
+      "catalog_id": "family:betamethasone-behsa-cream-15",
+      "source": "https://pillix.ir/medicine/med-f760",
+      "original_sha256": "84ad90747e4987a9c6b8cb34f0262887d1792deb87fc1b22d011c84070dbf1b7",
+      "output_sha256": "4cb342bcd555e816a7f9f72fd31f990abd2b85ebfbafe16dc9338acc53c226a4",
+      "status": "private_review_only",
+      "note": "Archived candidate reads Behsa topical cream 0.1%, 15 g; 1600 px lossless private derivative. Original capture and public reuse unverified; no publication or clinical approval."
     }
   ]
 }
