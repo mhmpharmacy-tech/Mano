@@ -14,3 +14,16 @@ test('shared Persian headers and controls preserve readable typography and narro
   assert.match(header, /mano-orbit-transparent\.png/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
+
+test('Atlas and child catalog opt into the same compact hero without changing default headers', () => {
+  const component = readFileSync(new URL('../components/ManoPageHeader.tsx', import.meta.url), 'utf8');
+  const atlas = readFileSync(new URL('../screens/ProductAtlasScreen.tsx', import.meta.url), 'utf8');
+  const catalog = readFileSync(new URL('../screens/SupplementsHygieneScreen.tsx', import.meta.url), 'utf8');
+  assert.match(component, /density = 'regular'/);
+  for (const screen of [atlas, catalog]) {
+    assert.match(screen, /<ManoPageHeader[\s\S]*density="compact"/);
+    assert.match(screen, /accentTone="emerald"/);
+  }
+  assert.match(atlas, /انتخاب دارو، جایگزینی و تعیین دوز نیازمند بررسی با داروساز است/);
+  assert.match(catalog, /CATALOG_HERO\[activeTab\]\.title/);
+});
