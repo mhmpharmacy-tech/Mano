@@ -31,6 +31,7 @@ interface IranianProductVariantsSectionProps {
   onOpenVariant?: (variant: IranianPharmacyProductVariant) => void;
   onlyVariantId?: string;
   compactDetail?: boolean;
+  formulaDetail?: boolean;
   detailSummary?: React.ReactNode;
 }
 
@@ -41,6 +42,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
   onOpenVariant,
   onlyVariantId,
   compactDetail = false,
+  formulaDetail = false,
   detailSummary,
 }) => {
   const variants = onlyVariantId ? catalog.variants.filter(variant => variant.id === onlyVariantId) : catalog.variants;
@@ -211,8 +213,19 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                 {detailSummary}
                 {compactDetail ? overlapWarning : null}
 
+                {compactDetail ? <div className="rounded-xl border border-[var(--mano-border)] p-3 leading-6">
+                  <p className="text-xs text-[var(--mano-muted)]">
+                      <strong className="font-bold">نگهداری و احتیاط: </strong>
+                      {variant.storageOrSafetyNoteFa}
+                    </p>
+                  {formulaDetail && <>
+                    <p className="mt-1 text-xs font-bold text-[var(--mano-ink)]">{catalog.timingHeadlineFa}</p>
+                    <p className="text-xs text-[var(--mano-muted)]">{catalog.timingDetailsFa}</p>
+                  </>}
+                </div> : null}
+
                 {/* Per-Dose Supplement Facts / Hygiene Active Ingredients Table */}
-                {variant.ingredients.length > 0 ? detailSection('ترکیبات', 'iron-product-ingredients', (
+                {variant.ingredients.length > 0 ? detailSection('ترکیبات', formulaDetail ? 'formula-product-ingredients' : 'iron-product-ingredients', (
                   <div
                     data-testid={`variant-ingredients-table-${variant.id}`}
                     className="overflow-hidden rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-bg)] dark:bg-[var(--mano-surface-soft)]"
@@ -241,13 +254,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                   </div>
                 )) : null}
 
-                {compactDetail ? <div className="rounded-xl border border-[var(--mano-border)] p-3 leading-6">
-                  <p className="text-xs text-[var(--mano-muted)]">
-                      <strong className="font-bold">نگهداری و احتیاط: </strong>
-                      {variant.storageOrSafetyNoteFa}
-                    </p>
-                </div> : null}
-                {detailSection('نحوه مصرف و زمان‌بندی', 'iron-product-use', (
+                {detailSection(formulaDetail ? 'آماده‌سازی و زمان‌بندی' : 'نحوه مصرف و زمان‌بندی', formulaDetail ? 'formula-product-use' : 'iron-product-use', (
                   <div className="space-y-1.5 border-t border-[var(--mano-border)]/80 pt-2 text-xs leading-6">
                     <p className="text-[var(--mano-ink)]">
                       <strong className="font-bold">نحوه مصرف: </strong>
