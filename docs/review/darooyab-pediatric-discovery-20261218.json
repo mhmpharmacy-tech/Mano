@@ -102,7 +102,24 @@
           "food": 25,
           "combinedFormulaAndFood": 69
         },
-        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids has a historical visual-match record but the image binary is absent from main and is not usable/displayable."
+        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids has a historical visual-match record but the image binary is absent from main and is not usable/displayable. A direct check of main's 97-row base evidence ledger found 22 infant_formula records: 3 have source image references marked front_match_candidate and 19 are not_matched; none of those 3 is an approved/displayable local image. Family expansion records are outside this base-ledger count, so a total MANO formula-image coverage percentage remains uncomputed.",
+        "baseRegistryCrosswalk": {
+          "source": "src/data/clinical-rules/iran-product-evidence.json on main",
+          "mainObservedHead": "56f3af4f6abdfe4ef1450e913f443acd56ec0e41",
+          "categoryId": "infant_formula",
+          "evidenceRecords": 22,
+          "photoStatusCounts": {
+            "front_match_candidate": 3,
+            "not_matched": 19
+          },
+          "productsWithPhotoReference": [
+            "aptamil-pepti-1",
+            "bebelac-3",
+            "supramil-2"
+          ],
+          "matchedDisplayableImageCount": 0,
+          "note": "These three are source image references with front_match_candidate status, not acquired, normalized, rights-cleared, owner-approved, or production-displayable assets. This is the 97-row base evidence ledger only; family expansion records are not included, so it is not MANO total formula coverage."
+        }
       },
       "productSpecificReviewQueueRows": 8,
       "productSpecificReviewQueueCandidates": [
