@@ -800,8 +800,8 @@
       "matchStatus": "not_found_in_checked_main_ledgers",
       "sourceType": "Darooyab commercial name table",
       "marketAvailability": "unknown",
-      "sourceImageUrl": "https://www.eczanemarkt.com/wp-content/uploads/bebevit-2-product.jpg",
-      "imageStatus": "candidate_search_result_image_unverified_url_not_acquired",
+      "sourceImageUrl": null,
+      "imageStatus": "retailer_product_page_lead_only_exact_image_url_not_extracted",
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
@@ -811,7 +811,8 @@
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
       "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
-      "photoEvidence": "Retailer search result identifies Bebevit 2 400 g and barcode 8683125160242, but exact image URL not extracted and package bytes not visually checked."
+      "photoEvidence": "Retailer listing identifies Bebevit 2 400 g and barcode 8683125160242; the earlier guessed image-file URL was removed. Exact image URL and package bytes have not been verified.",
+      "imageSourcePage": "https://eczanemarkt.com/ [retailer listing; exact URL not verified]"
     },
     {
       "id": "darooyab-bebevit-3",
@@ -827,8 +828,8 @@
       "matchStatus": "not_found_in_checked_main_ledgers",
       "sourceType": "Darooyab commercial name table",
       "marketAvailability": "unknown",
-      "sourceImageUrl": "https://www.iyikapsul.com.tr/",
-      "imageStatus": "retailer_page_has_product_image_candidate_url_not_extracted",
+      "sourceImageUrl": null,
+      "imageStatus": "retailer_product_page_lead_only_exact_image_url_not_extracted",
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
@@ -838,7 +839,8 @@
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
       "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
-      "photoEvidence": "Turkish retailer listing identifies Bebevit 3 400 g, stage 12–18 months; exact product image URL not extracted and package bytes not checked."
+      "photoEvidence": "Turkish retailer listing identifies Bebevit 3 400 g, stage 12–18 months; homepage URL was removed from the image URL field. Exact product page and image bytes remain unverified.",
+      "imageSourcePage": "https://www.iyikapsul.com.tr/ [Bebevit 3 listing; exact product page URL not captured]"
     },
     {
       "id": "darooyab-majan-tanilac-organic-1",
