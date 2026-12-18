@@ -15,3 +15,11 @@ test('home has a distinct atlas link, without replacing family, pharmacist or co
   }
   assert.ok(position('home-product-atlas') > position('home-atlas-shortcut'));
 });
+
+test('both homepage roles share the same visual card while retaining different route targets', () => {
+  const page = readFileSync(new URL('../screens/HomeScreen.tsx', import.meta.url), 'utf8');
+  assert.match(page, /data-testid="home-family-entry"[\s\S]*?name: 'my-child'[\s\S]*?className=\{HOME_ROLE_CARD/);
+  assert.match(page, /data-testid="home-pharmacist-entry"[\s\S]*?name: 'pharmacist-portal'[\s\S]*?className=\{HOME_ROLE_CARD/);
+  assert.match(page, /راهنمای خانواده و داروساز/);
+  assert.match(page, /مانو کید، همراه مراقبت دارویی کودک/);
+});
