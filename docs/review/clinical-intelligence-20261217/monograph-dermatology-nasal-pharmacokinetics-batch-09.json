@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseMain": "41e81b667b8a980467ede269b665b225bb2f9ed6",
+  "mode": "PROFESSIONAL_REVIEW_ONLY",
+  "policy": "International reference only; local label, clinical signoff and dose eligibility remain false. Age limits are jurisdiction-specific; route and vehicle cannot be interchanged. Null denotes unverified, not zero.",
+  "sourceRegister": [
+    {
+      "id": "beta",
+      "title": "Betnovate Ointment SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/931/smpc",
+      "sections": "4.1–4.4,5.1–5.2",
+      "scope": "UK ointment; not all cream formulations",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "mome",
+      "title": "DailyMed Mometasone furoate cream 0.1%",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f69603aa-a5a6-b8f3-c9ed-2d0abc9f4d92",
+      "sections": "1,5.1,8.4,12.2–12.3",
+      "scope": "US cream",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "des",
+      "title": "DailyMed Desonide ointment 0.05%",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3d4d19d4-e47b-407e-9df4-fed5f3db91b9",
+      "sections": "Clinical pharmacology, Pediatric Use",
+      "scope": "US ointment",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "tria",
+      "title": "DailyMed Triamcinolone acetonide ointment",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33793dfe-1214-4e0f-904c-771711ecb125",
+      "sections": "Pharmacokinetics, Pediatric Use",
+      "scope": "US ointment",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "pimUS",
+      "title": "DailyMed Elidel 1% cream",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f94f6e7-3218-4271-86b5-2265b68d920d",
+      "sections": "Clinical pharmacology, boxed warning, Pediatric Use",
+      "scope": "US label",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "pimUK",
+      "title": "Elidel 10 mg/g cream SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/4966/smpc",
+      "sections": "4.1,5.1,5.2",
+      "scope": "UK label, age boundary differs from US",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "tacUS",
+      "title": "DailyMed Protopic ointment",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b7f0fed-9046-4094-a131-29d560733e47",
+      "sections": "Clinical pharmacology, indications, warnings, Pediatric Use",
+      "scope": "US label; strengths distinct",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "tacUK",
+      "title": "Protopic 0.03% ointment SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/1612/smpc",
+      "sections": "5.2",
+      "scope": "UK ointment; systemic exposure varies with area",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "meta",
+      "title": "Devasenapathy et al 2023 Lancet Child Adolesc Health",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2352464222002838",
+      "sections": "Summary, findings, discussion; DOI 10.1016/S2352-4642(22)00283-8",
+      "scope": "Systematic review and meta-analysis; atopic dermatitis population, mean follow-up 11 months",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "fus",
+      "title": "Fucidin 20 mg/g Cream SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/5510/smpc",
+      "sections": "4.4,5.1–5.2",
+      "scope": "UK skin cream",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "ketCream",
+      "title": "Nizoral 2% Cream SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/15620/smpc",
+      "sections": "4.4,4.6,5.2",
+      "scope": "UK cream",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "ketShampoo",
+      "title": "Nizoral 2% Shampoo SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/1510/smpc",
+      "sections": "4.2,5.1–5.2",
+      "scope": "UK shampoo",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "ketInfant",
+      "title": "Daktarin Gold 2% Cream SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/439/smpc",
+      "sections": "5.2",
+      "scope": "UK ketoconazole cream; small infant PK study, not dosing advice",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    },
+    {
+      "id": "nasal",
+      "title": "DailyMed Mometasone furoate nasal spray",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e30ca373-d9c0-4cad-b5c3-3be9c299dddc",
+      "sections": "5.6,8.4,12.3",
+      "scope": "US nasal suspension; IV half-life reference only",
+      "accessedOn": "2026-12-18",
+      "verification": "Direct label/summary section or retrieved indexed extract; independent review pending."
+    }
+  ],
+  "rows": [
+    {
+      "id": "betamethasone-valerate-skin",
+      "active": "بتامتازون والرات",
+      "forms": [
+        "کرم موضعی",
+        "پماد موضعی"
+      ],
+      "productKeys": [
+        "family:betamethasone-aburaihan-cream-15",
+        "family:betazone-caspian-oint-15",
+        "family:betamethasone-behsa-oint-15",
+        "family:betamethasone-behsa-cream-15"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "کورتیکواستروئید موضعی؛ کاهش التهاب و خارش.",
+      "pkFa": "حامل، سد پوستی، التهاب و انسداد بر جذب اثر دارند؛ برچسب پماد بریتانیا آن را استروئید قوی طبقه‌بندی می‌کند.",
+      "safetyFa": "در مرجع بریتانیا زیر یک سال منع مصرف دارد؛ مدت کوتاه و پرهیز از انسداد در کودک مهم است. قدرت و محدودیت کرم و پماد ایران مستقل بررسی شوند.",
+      "refs": [
+        "beta"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "mometasone-skin",
+      "active": "مومتازون فوروآت",
+      "forms": [
+        "کرم موضعی"
+      ],
+      "productKeys": [
+        "family:mometasone-irandarou-cream-15"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "کورتیکواستروئید موضعی؛ کاهش التهاب و خارش.",
+      "pkFa": "در مطالعه کرم ۰٫۱٪ مرجع روی پوست سالم بدون انسداد، جذب سیستمیک کم بود؛ در مطالعه ایمنی شیرخواران با سطح پوست وسیع، سرکوب HPA مشاهده شد.",
+      "safetyFa": "برچسب آمریکایی کرم برای دو سال به بالا است؛ شواهد مطالعه شیرخوار مجوز مصرف زیر دو سال نیست. پوشک می‌تواند پوشش بسته ایجاد کند؛ با اسپری بینی یکی نیست.",
+      "refs": [
+        "mome"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "desonide-skin",
+      "active": "دزوناید",
+      "forms": [
+        "پماد موضعی"
+      ],
+      "productKeys": [
+        "family:janonide-desonide-oint-15"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "کورتیکواستروئید موضعی؛ کاهش التهاب و خارش.",
+      "pkFa": "جذب از پوست سالم نیز ممکن است و به پایه، التهاب و سد پوستی وابسته است. پماد مرجع در دسته کم‌قدرت قرار دارد.",
+      "safetyFa": "در برچسب پماد آمریکایی ایمنی و اثربخشی کودکان اثبات نشده؛ سایر شکل‌ها ممکن است برچسب دیگری داشته باشند. خطر HPA و آتروفی در استفاده نامناسب کودک مطرح است.",
+      "refs": [
+        "des"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "triamcinolone-skin",
+      "active": "تریامسینولون استوناید",
+      "forms": [
+        "پماد موضعی"
+      ],
+      "productKeys": [
+        "family:triamcinolone-irandarou-oint-15",
+        "family:trimizan-behvazan-oint-15"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "کورتیکواستروئید موضعی؛ کاهش التهاب و خارش.",
+      "pkFa": "التهاب و پوشش بسته جذب پوستی را افزایش می‌دهند؛ عدد نیمه‌عمر تزریقی را به پماد منتقل نکنید.",
+      "safetyFa": "احتمال سرکوب HPA و اثر بر رشد با مواجهه طولانی در کودک بیشتر است. پماد، کرم و فرآورده تزریقی قابل جایگزینی خودکار نیستند.",
+      "refs": [
+        "tria"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "pimecrolimus-skin",
+      "active": "پیمکرولیموس",
+      "forms": [
+        "کرم موضعی"
+      ],
+      "productKeys": [
+        "family:exidel-aburaihan-cream-30",
+        "family:pimoderm-tehranchemie-cream-15",
+        "family:pimoderm-tehranchemie-cream-30"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "مهارکننده موضعی کلسینورین؛ تعدیل فعال‌سازی مسیرهای ایمنی مرتبط با التهاب.",
+      "pkFa": "در مطالعات موضعی افراد مبتلا به اگزما، مواجهه سیستمیک معمولاً پایین اما قابل اندازه‌گیری بود.",
+      "safetyFa": "مرجع آمریکا زیر دو سال را تأیید نمی‌کند؛ مرجع بریتانیا برای شرایط مشخص درماتیت آتوپیک از سه ماهگی اندیکاسیون دارد. اختلاف مقررات به برند ایرانی منتقل نشود.",
+      "evidenceConflictFa": "هشدار جعبه‌ای آمریکا درباره نامشخص بودن ایمنی درازمدت و گزارش نادر بدخیمی حفظ شود؛ رابطه علّی اثبات نشده است. مرور نظام‌مند ۲۰۲۳ با ۱۱۰ مطالعه و ۳٫۴ میلیون بیمار مبتلا به درماتیت آتوپیک، شواهد با قطعیت متوسط علیه افزایش خطر قابل‌تشخیص سرطان گزارش کرد (OR 1.03؛ بازه باورپذیری 95%: 0.94–1.11؛ میانگین پیگیری ۱۱ ماه). این نتیجه به معنای تضمین صفر بودن خطر یا حذف محدودیت برچسب نیست.",
+      "refs": [
+        "pimUS",
+        "pimUK",
+        "meta"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "tacrolimus-skin",
+      "active": "تاکرولیموس",
+      "forms": [
+        "پماد موضعی"
+      ],
+      "productKeys": [
+        "family:tacril-tehranchemie-003-30",
+        "family:tacril-tehranchemie-01-30"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "مهارکننده موضعی کلسینورین؛ تعدیل فعال‌سازی مسیرهای ایمنی مرتبط با التهاب.",
+      "pkFa": "مواجهه سیستمیک موضعی معمولاً کم است، با سطح درمان افزایش و با بهبود سد پوست کاهش می‌یابد؛ داده سیستمیک پیوند برای پماد قابل انتقال نیست.",
+      "safetyFa": "برچسب آمریکا برای ۲ تا ۱۵ سال تنها غلظت ۰٫۰۳٪ را در اندیکاسیون خط دوم مشخص می‌کند. ۰٫۱٪ معادل آن نیست؛ مطالعه مواجهه کودکان به تنهایی مجوز مصرف ایجاد نمی‌کند.",
+      "evidenceConflictFa": "هشدار جعبه‌ای آمریکا درباره نامشخص بودن ایمنی درازمدت و گزارش نادر بدخیمی حفظ شود؛ رابطه علّی اثبات نشده است. مرور نظام‌مند ۲۰۲۳ با ۱۱۰ مطالعه و ۳٫۴ میلیون بیمار مبتلا به درماتیت آتوپیک، شواهد با قطعیت متوسط علیه افزایش خطر قابل‌تشخیص سرطان گزارش کرد (OR 1.03؛ بازه باورپذیری 95%: 0.94–1.11؛ میانگین پیگیری ۱۱ ماه). این نتیجه به معنای تضمین صفر بودن خطر یا حذف محدودیت برچسب نیست.",
+      "refs": [
+        "tacUS",
+        "tacUK",
+        "meta"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "fusidic-acid-skin",
+      "active": "فوزیدیک اسید",
+      "forms": [
+        "کرم موضعی"
+      ],
+      "productKeys": [
+        "family:fusidin-behestan-cream-15",
+        "family:fusicid-tehranchemie-cream-15",
+        "family:fusirem-irandarou-cream-15"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "آنتی‌بیوتیک موضعی برای باکتری‌های حساس.",
+      "pkFa": "نفوذ از پوست سالم در مطالعه آزمایشگاهی مشاهده شده و به مدت تماس و وضعیت پوست وابسته است؛ دفع سیستمیک عمدتاً صفراوی است.",
+      "safetyFa": "استفاده طولانی یا تکراری ممکن است مقاومت و حساسیت تماسی را افزایش دهد. کرم پوست با فرم چشمی یا درمان سیستمیک معادل نیست.",
+      "refs": [
+        "fus"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "ketoconazole-skin",
+      "active": "کتوکونازول",
+      "forms": [
+        "کرم موضعی",
+        "شامپو موضعی",
+        "لوسیون موضعی"
+      ],
+      "productKeys": [
+        "family:ketoconazole-daroupakhsh-cream-30",
+        "family:ketoconazole-behvazan-shampoo-100",
+        "family:ketoconazole-daroupakhsh-lotion-20"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "ضدقارچ گروه ایمیدازول با فعالیت علیه مخمرها و درماتوفیت‌ها.",
+      "pkFa": "در مرجع شامپو مواجهه پلاسمایی پس از مصرف پوست سر قابل تشخیص نبود اما پس از مصرف تمام بدن مشاهده شد. در مرجع کرم بزرگسال معمولاً قابل تشخیص نبود؛ مطالعه کوچک شیرخوار با سطح وسیع مواجهه نشان داد.",
+      "safetyFa": "کرم، شامپو و لوسیون جدا بررسی شوند؛ برای لوسیون ایرانی داده مستقل در این مرور موجود نیست. داده شیرخوار با سطح وسیع مجوز یا توصیه دوز نیست.",
+      "refs": [
+        "ketCream",
+        "ketShampoo",
+        "ketInfant"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "mometasone-nasal",
+      "active": "مومتازون فوروآت",
+      "forms": [
+        "اسپری سوسپانسیون بینی"
+      ],
+      "productKeys": [
+        "family:momenix-jaber-nasal-15",
+        "family:mometomax-nasal-20",
+        "family:megacort-nasal-15",
+        "family:ravizone-raha-nasal-20",
+        "family:restanex-sina-nasal-20"
+      ],
+      "halfLife": null,
+      "halfLifeReason": "No verified local pediatric route-specific half-life.",
+      "mechanismFa": "کورتیکواستروئید بینی با اثر ضدالتهاب موضعی.",
+      "pkFa": "فراهمی زیستی سیستمیک گزارش‌شده اسپری مرجع کمتر از یک درصد است؛ بخش بلعیده‌شده تحت متابولیسم گسترده قرار می‌گیرد. فارماکوکینتیک اختصاصی کودکان در برچسب مرجع بررسی نشده.",
+      "referenceOnlySystemicHalfLife": [
+        {
+          "valueText": "5.8 h",
+          "route": "IV",
+          "population": "reference label, not intranasal pediatric",
+          "ref": "nasal"
+        }
+      ],
+      "safetyFa": "پایش رشد کودک در مصرف طولانی و بررسی سایر استروئیدها ضرورت بازبینی دارد. مطالعه یک‌ساله ۳ تا ۹ سال در برچسب اختلاف معنی‌دار سرعت رشد نشان نداد ولی خطر در افراد حساس رد نشده است.",
+      "refs": [
+        "nasal"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "coverageAudit": {
+    "scope": "ingredient-clinical-review.json only; not full unified catalog or clinical approval",
+    "registryProfiles": 138,
+    "priorMonographProfiles": 51,
+    "priorUniqueProductKeys": 182,
+    "newProfiles": 9,
+    "newUniqueProductKeys": 24,
+    "projectedMonographProfiles": 60,
+    "projectedUniqueProductKeys": 206,
+    "remainingRegistryProfileIds": [
+      "guaifenesin-chlorpheniramine-phenylephrine",
+      "metronidazole-suspension",
+      "saline-nasal",
+      "mebendazole-chewable",
+      "albendazole-chewable",
+      "carbomer-eye",
+      "zinc-oxide-skin",
+      "tobramycin-dexamethasone-eye",
+      "ivy-dry-extract-syrup",
+      "supplement-iron-1",
+      "supplement-iron-2",
+      "supplement-iron-3",
+      "supplement-iron-4",
+      "supplement-iron-5",
+      "supplement-iron-6",
+      "supplement-d3-1",
+      "supplement-probiotic-1",
+      "supplement-probiotic-2",
+      "supplement-probiotic-3",
+      "supplement-probiotic-4",
+      "supplement-probiotic-5",
+      "supplement-probiotic-6",
+      "supplement-probiotic-7",
+      "supplement-probiotic-8",
+      "supplement-probiotic-9",
+      "supplement-probiotic-10",
+      "supplement-probiotic-11",
+      "supplement-probiotic-12",
+      "supplement-bone-1",
+      "supplement-bone-2",
+      "supplement-bone-3",
+      "supplement-bone-4",
+      "supplement-bone-5",
+      "supplement-bone-6",
+      "supplement-bone-7",
+      "supplement-multi-1",
+      "supplement-multi-2",
+      "supplement-multi-3",
+      "supplement-multi-4",
+      "supplement-multi-5",
+      "supplement-multi-6",
+      "supplement-multi-7",
+      "supplement-omega-1",
+      "supplement-omega-2",
+      "supplement-omega-3",
+      "supplement-amino-growth-1",
+      "supplement-amino-growth-2",
+      "supplement-amino-growth-3",
+      "supplement-amino-growth-4",
+      "supplement-amino-growth-5",
+      "supplement-amino-growth-6",
+      "supplement-immune-nutrients-1",
+      "supplement-immune-nutrients-2",
+      "supplement-immune-nutrients-3",
+      "supplement-immune-nutrients-4",
+      "supplement-omega-extra-1",
+      "polyvinyl-alcohol-ophthalmic",
+      "phenol-glycerin-otic-review",
+      "ivy-menthol-oral-solution-review",
+      "supplement-dha-ade-drops-review",
+      "supplement-multivitamin-gummy-review",
+      "supplement-d3-gummy-review",
+      "supplement-iron-multivitamin-drops-review",
+      "supplement-reuteri-unidentified-strain-sachet",
+      "pelargonium-honey-syrup-review",
+      "thyme-ivy-marshmallow-syrup-review",
+      "ivy-dry-extract-reported-syrup-review",
+      "supplement-vitamin-ad-drops-review",
+      "supplement-vivakids-multivitamin-mineral-review",
+      "supplement-pediabest-multivitamin-syrup-review",
+      "sanostol-multivitamin-carton-review",
+      "sanostol-iron-carton-review",
+      "sanostol-zinc-carton-review",
+      "eurhovital-zinc-plus-oral-review",
+      "eurhovital-omega3-plus-oral-review",
+      "eurhovital-osteo-juice-oral-review",
+      "biogaia-protectis-dsm17938-review",
+      "zadiron-iron-zinc-ad-review"
+    ]
+  }
+}
