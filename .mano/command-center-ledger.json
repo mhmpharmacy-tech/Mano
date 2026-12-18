@@ -414,6 +414,14 @@
       "status": "two_standalone_atlas_regional_references_draft",
       "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/719",
       "note": "Each source pack matches the displayed concentration, but neither Iranian packaging nor label/clinical approval is verified. Owner attests reuse rights for these exact source files. Draft exact head af967c329fe087bdccafeb05b8a7b6e6d559988d; verified distinct built photo hashes, visible warnings and no overflow in Chromium at 320, 390, 1024 px. Not merged or deployed."
+    },
+    {
+      "id": "20261218-daana-pr717-live",
+      "type": "deployment",
+      "observed_main": "b298a9ee0f90948649ff85fb6fb2ce35f9b56d71",
+      "status": "site_exact_sha_two_display_hashes_and_nine_push_checks_verified",
+      "evidence": "https://manokid.com/mano-release.json",
+      "note": "Production care-review marker references exact main, 382 normalized assets. Both owner-authorized display asset SHA-256 values match production bytes. All nine exact-head push workflows succeeded."
     }
   ]
 }
