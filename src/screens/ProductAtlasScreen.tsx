@@ -12,7 +12,7 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
         <h1 className="font-display-fa text-lg font-extrabold sm:text-xl">اطلس بسته‌بندی مانو</h1>
         <button type="button" onClick={() => navigate({ name: 'home' })} className="mano-btn-outline min-h-[44px]">خانه</button>
       </div>
-      <p className="text-xs leading-6 text-[var(--mano-muted)]">برای شناخت ظاهر بسته؛ نه تعیین دوز یا جایگزینی دارو.</p>
+      <p className="text-xs leading-6 text-[var(--mano-muted)]">برای شناخت ظاهر بسته. انتخاب دارو، جایگزینی و تعیین دوز نیازمند بررسی با داروساز است.</p>
     </header>
     <PublicProductPhotos atlasMode afterSearch={<AtlasCompare />} />
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">

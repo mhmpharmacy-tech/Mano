@@ -121,7 +121,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
           </div>
         </li>;
       })}</ul>
-      {catalogMatches.length===0&&<p role="status" className="text-sm">مطابقی پیدا نشد. املای نام یا عدد و واحد روی بسته را بررسی کنید؛ محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهیم.</p>}
+      {catalogMatches.length===0&&<div role="status" className="space-y-1 text-sm"><p>محصول فعالی با این جست‌وجو پیدا نشد.</p><p className="text-xs leading-6">املای نام یا عدد و واحد روی بسته را بررسی کنید. محصول دیگری به‌عنوان جایگزین نشان داده نمی‌شود.</p></div>}
       {catalogPageCount>1&&<nav aria-label="صفحات کاتالوگ محصولات" className="flex flex-wrap items-center gap-3 text-sm">
         <button type="button" disabled={activeCatalogPage===0} onClick={()=>setCatalogPage(activeCatalogPage-1)} className="mano-btn-outline min-h-[44px] disabled:opacity-40">قبلی</button>
         <span>صفحه {(activeCatalogPage+1).toLocaleString('fa-IR')} از {catalogPageCount.toLocaleString('fa-IR')}</span>
@@ -133,14 +133,14 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     {!atlasMode && <p className="text-xs leading-6 text-[var(--mano-muted)]">تصویر برای شناخت ظاهر بسته است؛ پیش از مصرف، نام، غلظت و دستور داروساز را روی بسته خود بررسی کنید.</p>}
     <div className={atlasMode ? 'space-y-2 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 sm:p-4' : 'space-y-2'}>
       <div className="flex min-h-[44px] flex-wrap items-center justify-between gap-x-2">
-        <label htmlFor={searchId} className="block text-sm font-bold">{atlasMode?'نام یا غلظت روی بسته':'جست‌وجوی تصویر محصول'}</label>
+        <label htmlFor={searchId} className="block text-sm font-bold">{atlasMode?'جست‌وجوی محصول':'جست‌وجوی تصویر محصول'}</label>
         {isIdentificationSearch && <button type="button" className="min-h-[44px] px-2 text-xs font-bold text-[var(--mano-primary)] underline focus-visible:outline-2 focus-visible:outline-offset-2" onClick={() => { updateQuery(''); document.getElementById(searchId)?.focus(); }}>پاک‌کردن عبارت</button>}
       </div>
       <input id={searchId} type="search" dir="auto" value={query} onChange={e => updateQuery(e.target.value)}
         aria-describedby={atlasMode ? searchId+'-hint' : undefined}
         placeholder={atlasMode?'مثلاً پالمیکورت ۰٫۲۵':'نام فارسی، انگلیسی، برند یا غلظت'}
         className="min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
-      {atlasMode && <p id={searchId+'-hint'} className="text-xs leading-6 text-[var(--mano-ink)]">عدد و واحد روی بسته را هم وارد کنید.</p>}
+      {atlasMode && <p id={searchId+'-hint'} className="text-xs leading-6 text-[var(--mano-ink)]">نام یا غلظت روی بسته را بنویسید؛ عدد و واحد را با هم وارد کنید.</p>}
     </div>
     {isIdentificationSearch && <>
       <p className="text-xs leading-6" role="status">{catalogMatches.length.toLocaleString('fa-IR')} نتیجه در {category ? ATLAS_CATEGORIES[category] : 'همهٔ دسته‌ها'}</p>
