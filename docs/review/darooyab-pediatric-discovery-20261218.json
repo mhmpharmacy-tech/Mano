@@ -102,7 +102,7 @@
           "food": 25,
           "combinedFormulaAndFood": 69
         },
-        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending."
+        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids has a historical visual-match record but the image binary is absent from main and is not usable/displayable."
       },
       "productSpecificReviewQueueRows": 8,
       "productSpecificReviewQueueCandidates": [
@@ -180,10 +180,17 @@
       "sourceType": "Darooyab database record",
       "marketAvailability": "unknown",
       "sourceImageUrl": null,
-      "imageStatus": "not_matched_or_verified",
+      "imageStatus": "family_representative_exists_exact_pack_not_verified",
       "photoAcquired": false,
       "rightsReviewed": false,
-      "clinicalReview": "not_performed"
+      "clinicalReview": "not_performed",
+      "imageCoverage": {
+        "displayFamilyRepresentative": "family:tylofen-exir",
+        "representativePackage": "Tylophen 120 mg/5 mL, 120 mL",
+        "representativeImageEvidence": "published product photo is registered for Tylophen/Minophen",
+        "exactNovafenPackshot": false,
+        "note": "Family-level image coverage only; this does not verify the Novafen package or authorize substituting its image as an exact Novafen packshot."
+      }
     },
     {
       "id": "darooyab-children-cold-shahrdarou-tablet",
@@ -248,10 +255,20 @@
       "sourceType": "Darooyab database record",
       "marketAvailability": "unknown",
       "sourceImageUrl": null,
-      "imageStatus": "not_matched_or_verified",
+      "imageStatus": "historical_visual_match_but_binary_missing_from_main",
       "photoAcquired": false,
       "rightsReviewed": false,
-      "clinicalReview": "not_performed"
+      "clinicalReview": "not_performed",
+      "imageCoverage": {
+        "productFamily": "family:tussiyan-kids-goldaru",
+        "reportedPack": "60 mL",
+        "historicalEvidenceCommit": "1d7830281101ea9cb0655da4b4c6003d82658e29",
+        "historicalArchive": "MANO-V96-corrected-overlay.zip",
+        "archiveSha256": "6ec1fc5d1ab1fe7e3bda7846a1f9734995c09e410f9f6f275232e52c98f994d1",
+        "binaryInMain": false,
+        "productionDisplayAllowed": false,
+        "note": "Historical review reported a visual match, but the archive bytes were not transferred to the repository and current main runtime reconciliation quarantines the missing binary. Do not count as a usable photo."
+      }
     },
     {
       "id": "darooyab-griphene-child-tablet",
