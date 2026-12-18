@@ -108,7 +108,7 @@ export function atlasProductPhotoState(key: string) {
     const target = normalizePackageSearch(entry.product.reportedIdentity?.strength ?? '').replace(/\s/g, '');
     const sourceKey = entry.visual.sourceProductKey ?? entry.visual.productKey;
     const sourceProduct = products.get(sourceKey);
-    const source = normalizePackageSearch(sourceProduct?.reportedIdentity?.strength ?? '').replace(/\s/g, '');
+    const source = normalizePackageSearch(sourceProduct?.reportedIdentity?.strength ?? products.get(entry.visual.productKey)?.reportedIdentity?.strength ?? '').replace(/\s/g, '');
     // This is a conservative presentation check, not a clinical comparison or conversion.
     if (/\d/.test(target) && /\d/.test(source) && target !== source) return { kind: 'different-strength' } as const;
     if (sourceKey !== key && !sameMedicineBrand(entry.product, sourceProduct)) return { kind: 'missing' } as const;

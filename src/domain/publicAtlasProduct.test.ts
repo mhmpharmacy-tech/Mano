@@ -30,7 +30,7 @@ test('owner-authorized Daana photos show only the exact selected package', () =>
     assert.equal(state.entry.visual.clinicalApprovalGranted, false);
   }
   assert.equal(findPublicAtlasProduct('family:cephalexin-jaber-250')?.visual.productKey, 'family:cephalexin-dana-125');
-  assert.notEqual(atlasProductPhotoState('family:cephalexin-jaber-250').kind, 'available');
+  assert.equal(atlasProductPhotoState('family:cephalexin-jaber-250').kind, 'different-strength');
 });
 test('excluded products never appear in the unified catalog or consultation draft',()=>{
   assert.equal(findPublicAtlasProduct('family:tamavir-60-75'),undefined);
@@ -65,7 +65,7 @@ test('a different-strength medicine is discoverable by name but cannot display t
   for (const key of targets) {
     assert.ok(findActiveAtlasProduct(key), key);
     assert.ok(findPublicAtlasProduct(key)?.representative, key);
-    assert.notEqual(atlasProductPhotoState(key).kind, 'available', key);
+    assert.deepEqual(atlasProductPhotoState(key), { kind: 'different-strength' }, key);
   }
   for (const key of ['family:pulmicort-cobel-neb-05', 'base:kharazmi-adsol']) {
     assert.equal(atlasProductPhotoState(key).kind, 'available', key);
