@@ -120,6 +120,52 @@ async function assertShortScreenModal(page, dialog, { requireScroll = true } = {
   assert.equal(await dialog.evaluate(panel => document.activeElement === [...panel.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(element => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length).at(-1)), true);
 }
 
+async function verifyIronProductDesign(browser) {
+  const context = await browser.newContext({ viewport: { width: 320, height: 820 }, locale: 'fa-IR' });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${origin}/?autostart=1`, { waitUntil: 'networkidle' });
+    await page.getByTestId('home-screen').waitFor();
+    // Iron pilot: test real deep links, mobile disclosures, and deliberate selection.
+    await openRoute(page, 'supplements-hygiene?guide=supp_iron&variant=var_iron_ferrofort', 'supplement-variant-page-var_iron_ferrofort');
+    const ironPage = page.getByTestId('supplement-variant-page-var_iron_ferrofort');
+    const ingredients = ironPage.getByTestId('iron-product-ingredients');
+    assert.equal(await ingredients.getAttribute('aria-expanded'), 'false');
+    assert.equal(await ironPage.getByTestId('iron-product-use').getAttribute('aria-expanded'), 'false');
+    assert.equal(await ironPage.getByTestId('iron-product-faq').getAttribute('aria-expanded'), 'false');
+    assert.ok(await ironPage.getByTestId('variant-overlap-warning').isVisible());
+    await ingredients.press('Enter');
+    assert.equal(await ingredients.getAttribute('aria-expanded'), 'true');
+    await assertNoPageOverflow(page, '320px iron detail');
+    await ironPage.getByTestId('supplement-variant-back').click();
+    const ironHub = page.getByTestId('dedicated-category-hub-supp_iron');
+    await ironHub.getByRole('button', { name: 'مقایسه برندهای این دسته', exact: true }).click();
+    const names = ironHub.getByTestId('iron-name-picker');
+    await names.waitFor();
+    const result = ironHub.getByTestId('iron-comparison-results');
+    assert.equal(await result.count(), 0, 'No default pair is compared');
+    const search = names.getByTestId('iron-compare-search');
+    await search.fill('zzzznonexistent');
+    assert.equal(await names.getByRole('status').isVisible(), true);
+    await search.fill('');
+    const firstName = names.getByTestId('iron-compare-left');
+    const secondName = names.getByTestId('iron-compare-right');
+    await firstName.selectOption('var_iron_ferrofort');
+    assert.equal(await result.count(), 0, 'One selected product does not start a comparison');
+    await page.waitForFunction(() => document.querySelector('[data-testid=iron-compare-right] option[value=var_iron_ferrofort]')?.disabled === true);
+    await secondName.selectOption('var_iron_sideral');
+    await result.waitFor();
+    assert.match(await result.innerText(), /مقدار ترکیبات فقط در صفحه/);
+    await assertNoPageOverflow(page, '320px iron comparison');
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await assertNoPageOverflow(page, '1024px iron comparison');
+    assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+    console.log('Iron product details and name-first comparison passed at mobile and desktop widths.');
+  } finally {
+    await context.close();
+  }
+}
+
 async function verifyRemainingFormDialogs(browser, errors) {
   const context = await browser.newContext({ viewport: { width: 320, height: 480 }, locale: "fa-IR", reducedMotion: "reduce" });
   context.setDefaultTimeout(12_000);
@@ -211,6 +257,8 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await productPage.locator('[data-testid^="iranian-variant-"]').count(), 1);
   assert.ok(await productPage.getByTestId('supplement-audience').isVisible());
   const productFaq = productPage.getByTestId('supplement-product-faq');
+  const ironFaq = productPage.getByTestId('iron-product-faq');
+  if (await ironFaq.count()) await ironFaq.click();
   assert.ok(await productFaq.locator('details').count() >= 5);
   const question = productFaq.locator('details').first();
   assert.equal(await question.getAttribute('open'), null);
@@ -1536,6 +1584,7 @@ try {
   await page.screenshot({ path: "web-artifacts/react-infant-fever-triage.png", fullPage: true });
 
   await verifyHistoricalCareCardPrintIdentity(browser, errors);
+  await verifyIronProductDesign(browser);
   await verifyClinicalPrivacyAndDeletion(browser, errors);
   await verifyCarePlanTrust(browser, errors);
   await verifyKeyboardAndTaskNavigation(browser, errors);
