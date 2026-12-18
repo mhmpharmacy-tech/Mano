@@ -1,5 +1,6 @@
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
-import { useId, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useId, useState, type ReactNode } from 'react';
+import { AtlasBrowseSession } from './atlasBrowseSession.ts';
 import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import { ATLAS_CATEGORIES, ATLAS_CATEGORY_SHELVES, countAtlasCategories } from '../domain/atlasBrowseTaxonomy.ts';
@@ -51,11 +52,14 @@ function atlasSearchText(photo: GalleryPhoto, extras: string[] = []): string {
   return [photo.name, galleryTitle(photo), photo.productKey.replace(/[:_0-9-]/g, ' '), ...extras].join(' ');
 }
 export function PublicProductPhotos({ category: fixedCategory, atlasMode = false, afterSearch }: { category?: string; atlasMode?: boolean; afterSearch?: ReactNode }) {
-  const [filter, setFilter] = useState('');
+  const session = useContext(AtlasBrowseSession);
+  const saved = session?.snapshot;
+  const remember = session?.remember;
+  const [filter, setFilter] = useState(saved?.filter ?? '');
   const category = fixedCategory || filter || undefined;
-  const [query, setQuery] = useState('');
-  const [subCategory, setSubCategory] = useState('');
-  const [showMissing, setShowMissing] = useState(false);
+  const [query, setQuery] = useState(saved?.query ?? '');
+  const [subCategory, setSubCategory] = useState(saved?.subCategory ?? '');
+  const [showMissing, setShowMissing] = useState(saved?.showMissing ?? false);
   const subcategories = category ? SUBCATEGORIES[category] : undefined;
   const matchesSubcategory = (key: string) => !subcategories || !subCategory || subcategoryFor(key, category) === subCategory;
   const activeProducts = searchPublicAtlasProducts(query, category).filter(p => matchesSubcategory(p.key));
@@ -70,12 +74,15 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const coveredUnits = new Set(allCategoryProducts.filter(p => atlasProductPhotoState(p.key).kind==='available').map(unitKey));
   const missingUnits = new Map(activeProducts.filter(p => !coveredUnits.has(unitKey(p))).map(p => [unitKey(p), p]));
   const missingProducts = [...missingUnits.values()];
-  const [page, setPage] = useState(0);
-  const [layout, setLayout] = useState<'compact'|'grid'>('compact');
+  const [page, setPage] = useState(saved?.page ?? 0);
+  const [layout, setLayout] = useState<'compact'|'grid'>(saved?.layout ?? 'compact');
   const compact = atlasMode && layout === 'compact';
   const galleryGrid = compact ? 'grid grid-cols-1 gap-3 lg:grid-cols-2' : 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3';
-  const [catalogPage,setCatalogPage] = useState(0);
-  const [familyLimit,setFamilyLimit] = useState(12);
+  const [catalogPage,setCatalogPage] = useState(saved?.catalogPage ?? 0);
+  const [familyLimit,setFamilyLimit] = useState(saved?.familyLimit ?? 12);
+  useEffect(() => {
+    remember?.({ query, filter, subCategory, showMissing, page, layout, catalogPage, familyLimit });
+  }, [remember, query, filter, subCategory, showMissing, page, layout, catalogPage, familyLimit]);
   const selectCategory = (value: string) => {
     setFilter(value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0); setFamilyLimit(12);
   };
@@ -289,5 +296,5 @@ function AtlasResultThumbnail({path}:{path:string}) {
 
 function AtlasDetailLink({productKey}:{productKey:string}){
   if(!findActiveAtlasProduct(productKey))return null;
-  return <a className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--mano-primary)] underline" href={'#/product-atlas/'+encodeURIComponent(productKey)}>مشخصات و پرسش از داروساز</a>;
+  return <a data-atlas-product-link={productKey} className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--mano-primary)] underline" href={'#/product-atlas/'+encodeURIComponent(productKey)}>مشخصات و پرسش از داروساز</a>;
 }
