@@ -60,3 +60,23 @@ test('a different-strength medicine is discoverable by name but cannot display t
     assert.equal(atlasProductPhotoState(key).kind, 'available', key);
   }
 });
+
+test('Atlas filters Pulmicort by its written strength without changing photo policy', () => {
+  const lower = 'family:pulmicort-cobel-neb-025';
+  const higher = 'family:pulmicort-cobel-neb-05';
+  for (const q of ['پالمیکورت ۰٫۲۵', 'PULMICORT .25 mg/mL', 'پالمیکورت ٠٫٢٥ میلی‌گرم/میلی‌لیتر']) {
+    assert.deepEqual(searchPublicAtlasProducts(q).map(product => product.key), [lower], q);
+  }
+  assert.deepEqual(searchPublicAtlasProducts('pulmicort 0.5 mg/mL').map(p => p.key), [higher]);
+  assert.deepEqual(searchPublicAtlasProducts('pulmicort 25'), []);
+  assert.deepEqual(searchPublicAtlasProducts('pulmicort 0.25 mg/2 mL'), []);
+  assert.deepEqual(searchPublicAtlasProducts('pulmicort 0.25', 'supplement'), []);
+  assert.deepEqual(atlasProductPhotoState(lower), { kind: 'different-strength' });
+});
+
+test('a written 250 mg/5 mL query does not inherit strength from a different pack', () => {
+  const results = searchPublicAtlasProducts('cephalexin 250 mg/5 mL');
+  assert.ok(results.some(product => product.key === 'family:cephalexin-dana-250'));
+  assert.ok(!results.some(product => product.key === 'family:cephalexin-dana-125'));
+  assert.deepEqual(searchPublicAtlasProducts('cephalexin 250 mg/1 mL'), []);
+});

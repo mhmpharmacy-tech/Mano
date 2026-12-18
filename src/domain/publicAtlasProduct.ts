@@ -3,7 +3,7 @@ import representatives from '../data/catalog-review/family-representative-visual
 import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import { publishedPackageVisualFor } from './publishedPackageVisual.ts';
-import { matchesPackageSearch, normalizePackageSearch } from './packagePhotoSearch.ts';
+import { createPackageSearchMatcher, normalizePackageSearch } from './packagePhotoSearch.ts';
 import type { AtlasIdentity } from './atlasComparison.ts';
 
 type Visual = { productKey: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
@@ -102,7 +102,17 @@ export function atlasProductPhotoState(key: string) {
 export const publicAtlasProducts = [...products.values()];
 export function findActiveAtlasProduct(key: string) { return products.get(key); }
 export function searchPublicAtlasProducts(query: string, category?: string) {
-  return publicAtlasProducts.filter(p=>(!category || p.group===category) && matchesPackageSearch([p.name,p.key.replace(/[:_0-9-]/g,' '),...Object.values(p.reportedIdentity??{}).filter(Boolean)].join(' '),query));
+  if (!query.trim()) return publicAtlasProducts.filter(product => !category || product.group === category);
+  const matches = createPackageSearchMatcher(query);
+  return publicAtlasProducts.filter(product => {
+    if (category && product.group !== category) return false;
+    const identity = product.reportedIdentity;
+    // Keep typed quantities on this catalog record, never on a family photo alias.
+    const fields = [identity?.strength, identity?.pack].filter((value): value is string => !!value?.trim());
+    const searchText = [product.name, product.key.replace(/[:_0-9-]/g, ' '),
+      ...Object.values(identity ?? {}).filter(Boolean)].join(' ');
+    return matches(searchText, fields.length ? fields : [product.name]);
+  });
 }
 export function atlasQuestionDraft(topic?: string): string {
   if (!topic?.startsWith('atlas:')) return '';
