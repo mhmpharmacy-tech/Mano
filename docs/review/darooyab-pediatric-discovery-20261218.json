@@ -102,7 +102,7 @@
           "food": 25,
           "combinedFormulaAndFood": 69
         },
-        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids has a historical visual-match record but the image binary is absent from main and is not usable/displayable. A direct check of main's 97-row base evidence ledger found 22 infant_formula records: 3 have source image references marked front_match_candidate and 19 are not_matched; none of those 3 is an approved/displayable local image. Family expansion records are outside this base-ledger count, so a total MANO formula-image coverage percentage remains uncomputed. Among the 13 product-specific formula/growing-up candidates in this ledger, none has an exact commercial-name match in the 22 infant_formula rows of main's base evidence ledger. This is not a finding of absence from MANO's family expansion; that separate set still needs enumeration and crosswalk. A current family-intake crosswalk (revision 2026-12-17.1, 453 records) covers 55 formula, special-formula, special-nutrition and child-food rows: 48 exact product photo registry entries, 6 family representative visuals, and one item (Alfamino) with neither. Registry coverage is not equivalent to independent image SOP, label, rights or clinical verification. The 13 market candidates have no exact identity match or image entry across the checked base and family ledgers. The two Tanilac Organic stages are not represented by Majan Kid 350 g, which is a different growing-up milk product.",
+        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids source and normalized display binaries both exist in main; the display derivative is 1600×1600 lossless WebP at 82% occupancy, but V16 and central runtime gates conflict, so production display is not confirmed. Novafen has a family representative group mapping to Tylophen, but the currently registered Tylophen image source is Pillix and is excluded from image evidence under owner instruction; no exact Novafen packshot is verified. A direct check of main's 97-row base evidence ledger found 22 infant_formula records: 3 have source image references marked front_match_candidate and 19 are not_matched; none of those 3 is an approved/displayable local image. Family expansion records are outside this base-ledger count, so a total MANO formula-image coverage percentage remains uncomputed. Among the 13 product-specific formula/growing-up candidates in this ledger, none has an exact commercial-name match in the 22 infant_formula rows of main's base evidence ledger. This is not a finding of absence from MANO's family expansion; that separate set still needs enumeration and crosswalk. A current family-intake crosswalk (revision 2026-12-17.1, 453 records) covers 55 formula, special-formula, special-nutrition and child-food rows: 48 exact product photo registry entries, 6 family representative visuals, and one item (Alfamino) with neither. Registry coverage is not equivalent to independent image SOP, label, rights or clinical verification. The 13 market candidates have no exact identity match or image entry across the checked base and family ledgers. The two Tanilac Organic stages are not represented by Majan Kid 350 g, which is a different growing-up milk product.",
         "baseRegistryCrosswalk": {
           "source": "src/data/clinical-rules/iran-product-evidence.json on main",
           "mainObservedHead": "56f3af4f6abdfe4ef1450e913f443acd56ec0e41",
@@ -198,6 +198,47 @@
             "family:alfamino-400-recall-review"
           ],
           "governanceNote": "A published-product-photos registry entry or a family-representative visual is package-visual coverage only; it does not grant clinical approval. It also does not by itself prove conformance with the requested MANO image SOP unless bytes were independently checked."
+        },
+        "allCandidateReconciliation": {
+          "candidatesReviewed": 25,
+          "linkedToExistingManoProductRecords": 2,
+          "exactProductIdentityMatchesInCurrentBaseOrFamilyRegistry": 2,
+          "noExactProductIdentityMatchInCurrentBaseOrFamilyRegistry": 23,
+          "linkedCandidateIds": [
+            "darooyab-novafen-children-alhavi",
+            "darooyab-tussian-children-goldaru"
+          ],
+          "existingMatches": {
+            "darooyab-novafen-children-alhavi": {
+              "productKey": "family:novafen-children-alhavi",
+              "currentFamilyRegistryIdentity": "استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+              "imageGroupRepresentative": "family:tylofen-exir",
+              "imageSourceDisposition": "Do not use as image evidence: published photo registry identifies Pillix as sourcePage, and owner instruction excludes Pillix as an image source.",
+              "exactNovafenPackshotFound": false,
+              "usableApprovedImageForThisTask": false
+            },
+            "darooyab-tussian-children-goldaru": {
+              "productKey": "family:tussiyan-kids-goldaru",
+              "currentFamilyRegistryIdentity": "شربت توسیان اطفال ۶۰ میلی‌لیتر",
+              "exactSourceBinaryPath": "public/assets/images/published-products/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
+              "exactDisplayBinaryPath": "public/assets/images/normalized-display/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
+              "binaryFilesFoundInMain": true,
+              "sourceBinaryBytes": 20962,
+              "sourceWebpChunk": "VP8 (lossy)",
+              "displayBinaryBytes": 514582,
+              "displayWebpChunk": "VP8L (lossless)",
+              "displayDimensions": "1600x1600",
+              "displayProductOccupancy": 0.82,
+              "displayRegistryAllowed": true,
+              "publishedV16RuntimeImported": false,
+              "publishedV16ProductionDisplayAllowed": false,
+              "publishedV16PhotoApproved": false,
+              "publishedV16LabelVerified": false,
+              "centralRuntimeRegistryState": "older canonical product path has null path/hash and runtime_binary_missing_from_main_2026-12-11 quarantine",
+              "currentState": "A standardized display derivative exists in main; active production eligibility remains unresolved because governance/runtime registries conflict."
+            }
+          },
+          "noNewProductRowsAdded": "All 25 previously recorded market candidates were checked; the 23 unmatched records have insufficient identity/photo/authorization evidence for safe active-catalog addition in this pass."
         }
       },
       "productSpecificReviewQueueRows": 8,
@@ -276,16 +317,18 @@
       "sourceType": "Darooyab database record",
       "marketAvailability": "unknown",
       "sourceImageUrl": null,
-      "imageStatus": "family_representative_exists_exact_pack_not_verified",
+      "imageStatus": "representative_group_mapping_exists_but_current_image_source_excluded",
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
       "imageCoverage": {
         "displayFamilyRepresentative": "family:tylofen-exir",
-        "representativePackage": "Tylophen 120 mg/5 mL, 120 mL",
-        "representativeImageEvidence": "published product photo is registered for Tylophen/Minophen",
+        "groupEvidence": "medicine-text-guide-scope maps Novafen to the Tylophen representative group by active/form/strength",
+        "registeredRepresentativeAsset": "family:tylofen-exir",
+        "registeredAssetSource": "Pillix (excluded as an image source by owner instruction)",
         "exactNovafenPackshot": false,
-        "note": "Family-level image coverage only; this does not verify the Novafen package or authorize substituting its image as an exact Novafen packshot."
+        "acceptableImageForThisTask": false,
+        "note": "The representative mapping exists, but do not count or use the currently registered image as acceptable until an independent non-Pillix image source is acquired and reviewed."
       }
     },
     {
@@ -342,7 +385,7 @@
     {
       "id": "darooyab-tussian-children-goldaru",
       "nameFa": "شربت توسیان اطفال",
-      "identityReported": "شربت؛ قدرت/حجم در نتیجهٔ جست‌وجو مشخص نیست",
+      "identityReported": "شربت؛ ۶۰ میلی‌لیتر (از رکورد خانوادهٔ MANO؛ غلظت/ترکیب دقیق در این تطبیق نامشخص)",
       "manufacturerReported": "داروسازی گل دارو",
       "darooyabUrl": "https://www.darooyab.ir/B-1228142598/Children-tussian-Syrup",
       "query": "اطفال",
@@ -350,20 +393,29 @@
       "matchStatus": "matched_existing",
       "sourceType": "Darooyab database record",
       "marketAvailability": "unknown",
-      "sourceImageUrl": null,
-      "imageStatus": "historical_visual_match_but_binary_missing_from_main",
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01M7831W8K0DANP1FP5NJBWVGK/variants/product_main/bb9d9ce95b2277095021adc532a77b90",
+      "imageStatus": "normalized_binary_exists_but_production_gate_conflict",
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
       "imageCoverage": {
         "productFamily": "family:tussiyan-kids-goldaru",
-        "reportedPack": "60 mL",
-        "historicalEvidenceCommit": "1d7830281101ea9cb0655da4b4c6003d82658e29",
-        "historicalArchive": "MANO-V96-corrected-overlay.zip",
-        "archiveSha256": "6ec1fc5d1ab1fe7e3bda7846a1f9734995c09e410f9f6f275232e52c98f994d1",
-        "binaryInMain": false,
-        "productionDisplayAllowed": false,
-        "note": "Historical review reported a visual match, but the archive bytes were not transferred to the repository and current main runtime reconciliation quarantines the missing binary. Do not count as a usable photo."
+        "exactPack": "60 mL",
+        "sourceBinaryPath": "public/assets/images/published-products/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
+        "displayBinaryPath": "public/assets/images/normalized-display/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
+        "binaryVerifiedByRepositoryFileRead": true,
+        "displayDimensions": "1600x1600",
+        "displayEncoding": "lossless WebP (VP8L)",
+        "displayOccupancy": 0.82,
+        "displayRegistryAllows": true,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "v16RuntimeImported": false,
+        "v16ProductionDisplayAllowed": false,
+        "centralRegistryQuarantine": "canonical product paths remain null with runtime_binary_missing_from_main_2026-12-11",
+        "productionDisplayConfirmed": false,
+        "note": "The binary is present under the published-products and normalized-display asset trees, correcting the earlier claim that no image binary exists. Conflicting release/runtime gates prevent declaring it active for production."
       }
     },
     {
@@ -488,7 +540,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-lactomil-ar",
@@ -510,7 +562,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-lactomil-1",
@@ -532,7 +584,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-bioformula-ad-drop",
@@ -574,7 +626,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-lactomil-growing-up",
@@ -598,7 +650,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-galactomide-formula",
@@ -624,7 +676,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-kendamil-medi-ar-1",
@@ -650,7 +702,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-kendamil-medi-ar-2",
@@ -676,7 +728,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-bebevit-1",
@@ -702,7 +754,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-bebevit-2",
@@ -728,7 +780,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-bebevit-3",
@@ -754,7 +806,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-majan-tanilac-organic-1",
@@ -780,7 +832,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     },
     {
       "id": "darooyab-majan-tanilac-organic-2",
@@ -806,7 +858,7 @@
       "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
-      "fullLedgerNote": "This is a name/key crosswalk of the current base and family evidence ledgers; it is not proof of current market availability or an exhaustive scan of every archive and application alias."
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review."
     }
   ],
   "genericOrIngredientHits": [
