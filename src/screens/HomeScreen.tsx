@@ -213,11 +213,19 @@ export const HomeScreen: React.FC = () => {
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-4 md:grid-cols-12 md:gap-7">
           <div className="min-w-0 space-y-3 md:col-span-7 md:space-y-3.5">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0 sm:gap-y-2">
               <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-white/80 px-3 py-1 text-xs font-bold text-[var(--mano-primary)] backdrop-blur-md dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-muted)]">
                 <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
                 <span>دستیار سلامت کودک و خانواده مانو</span>
               </span>
+              <a
+                href="#/product-atlas"
+                data-testid="home-atlas-shortcut"
+                className="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] px-3 text-xs font-extrabold text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"
+              >
+                <span aria-hidden="true"><ManoFeatureGlyph iconKey="Pill" className="h-4 w-4 shrink-0" /></span>
+                <span>اطلس محصولات</span>
+              </a>
             </div>
 
             <div className="flex min-w-0 items-center gap-3">
