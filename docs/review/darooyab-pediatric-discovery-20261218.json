@@ -102,7 +102,7 @@
           "food": 25,
           "combinedFormulaAndFood": 69
         },
-        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids has a historical visual-match record but the image binary is absent from main and is not usable/displayable. A direct check of main's 97-row base evidence ledger found 22 infant_formula records: 3 have source image references marked front_match_candidate and 19 are not_matched; none of those 3 is an approved/displayable local image. Family expansion records are outside this base-ledger count, so a total MANO formula-image coverage percentage remains uncomputed.",
+        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids has a historical visual-match record but the image binary is absent from main and is not usable/displayable. A direct check of main's 97-row base evidence ledger found 22 infant_formula records: 3 have source image references marked front_match_candidate and 19 are not_matched; none of those 3 is an approved/displayable local image. Family expansion records are outside this base-ledger count, so a total MANO formula-image coverage percentage remains uncomputed. Among the 13 product-specific formula/growing-up candidates in this ledger, none has an exact commercial-name match in the 22 infant_formula rows of main's base evidence ledger. This is not a finding of absence from MANO's family expansion; that separate set still needs enumeration and crosswalk.",
         "baseRegistryCrosswalk": {
           "source": "src/data/clinical-rules/iran-product-evidence.json on main",
           "mainObservedHead": "56f3af4f6abdfe4ef1450e913f443acd56ec0e41",
@@ -119,6 +119,29 @@
           ],
           "matchedDisplayableImageCount": 0,
           "note": "These three are source image references with front_match_candidate status, not acquired, normalized, rights-cleared, owner-approved, or production-displayable assets. This is the 97-row base evidence ledger only; family expansion records are not included, so it is not MANO total formula coverage."
+        },
+        "candidateCrosswalk": {
+          "scope": "13 product-specific formula/growing-up candidates present in this discovery ledger, compared by reported commercial name against the 22 infant_formula rows in main's base evidence ledger",
+          "marketCandidatesReviewed": 13,
+          "exactNameMatchesInBaseLedger": 0,
+          "noExactNameMatchInBaseLedger": 13,
+          "matchedDisplayableImageCount": 0,
+          "productIds": [
+            "darooyab-lactomil-1",
+            "darooyab-lactomil-2",
+            "darooyab-lactomil-ar",
+            "darooyab-lactomil-gold-1",
+            "darooyab-lactomil-growing-up",
+            "darooyab-galactomide-formula",
+            "darooyab-kendamil-medi-ar-1",
+            "darooyab-kendamil-medi-ar-2",
+            "darooyab-bebevit-1",
+            "darooyab-bebevit-2",
+            "darooyab-bebevit-3",
+            "darooyab-majan-tanilac-organic-1",
+            "darooyab-majan-tanilac-organic-2"
+          ],
+          "limitation": "No exact name match in the 97-row base ledger does not prove absence from MANO's family expansion or user-facing catalog. Family source files were not yet enumerated in this pass. These 13 candidates remain inactive; exact pack, authorization, duplicate alias, current availability and image acquisition/rights remain unresolved."
         }
       },
       "productSpecificReviewQueueRows": 8,
@@ -404,7 +427,9 @@
       "imageStatus": "not_matched_or_verified",
       "photoAcquired": false,
       "rightsReviewed": false,
-      "clinicalReview": "not_performed"
+      "clinicalReview": "not_performed",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-lactomil-ar",
@@ -421,7 +446,9 @@
       "imageStatus": "not_matched_or_verified",
       "photoAcquired": false,
       "rightsReviewed": false,
-      "clinicalReview": "not_performed"
+      "clinicalReview": "not_performed",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-lactomil-1",
@@ -438,7 +465,9 @@
       "imageStatus": "not_matched_or_verified",
       "photoAcquired": false,
       "rightsReviewed": false,
-      "clinicalReview": "not_performed"
+      "clinicalReview": "not_performed",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-bioformula-ad-drop",
@@ -475,7 +504,9 @@
       "imageStatus": "product detail page has no packshot",
       "photoAcquired": false,
       "rightsReviewed": false,
-      "clinicalReview": "not_performed"
+      "clinicalReview": "not_performed",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-lactomil-growing-up",
@@ -494,7 +525,9 @@
       "imageStatus": "not_matched_or_verified",
       "photoAcquired": false,
       "rightsReviewed": false,
-      "clinicalReview": "not_performed"
+      "clinicalReview": "not_performed",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-galactomide-formula",
@@ -515,7 +548,9 @@
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
-      "authorizationStatus": "not_verified"
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-kendamil-medi-ar-1",
@@ -536,7 +571,9 @@
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
-      "authorizationStatus": "not_verified"
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-kendamil-medi-ar-2",
@@ -557,7 +594,9 @@
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
-      "authorizationStatus": "not_verified"
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-bebevit-1",
@@ -578,7 +617,9 @@
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
-      "authorizationStatus": "not_verified"
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-bebevit-2",
@@ -599,7 +640,9 @@
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
-      "authorizationStatus": "not_verified"
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-bebevit-3",
@@ -620,7 +663,9 @@
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
-      "authorizationStatus": "not_verified"
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-majan-tanilac-organic-1",
@@ -641,7 +686,9 @@
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
-      "authorizationStatus": "not_verified"
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     },
     {
       "id": "darooyab-majan-tanilac-organic-2",
@@ -662,7 +709,9 @@
       "photoAcquired": false,
       "rightsReviewed": false,
       "clinicalReview": "not_performed",
-      "authorizationStatus": "not_verified"
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data."
     }
   ],
   "genericOrIngredientHits": [
