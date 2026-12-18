@@ -406,6 +406,14 @@
       "observed_main": "b298a9ee0f90948649ff85fb6fb2ce35f9b56d71",
       "status": "no_new_eligible_public_atlas_photo",
       "note": "Iran-market triamcinolone and Pulmicort retailer listings expose site logos, not verified packshots. Search candidate for the oseltamivir maker shows 12 mg/mL, not the catalog's 30 mg/5 mL; Flixotide candidate shows 60 actuations, not the identified 120-actuation pack. No clinical or public catalog changes."
+    },
+    {
+      "id": "20261218-pulmicort-two-regional-references-draft719",
+      "type": "image-review",
+      "observed_main": "b298a9ee0f90948649ff85fb6fb2ce35f9b56d71",
+      "status": "two_standalone_atlas_regional_references_draft",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/719",
+      "note": "Each source pack matches the displayed concentration, but neither Iranian packaging nor label/clinical approval is verified. Owner attests reuse rights for these exact source files. Draft exact head af967c329fe087bdccafeb05b8a7b6e6d559988d; verified distinct built photo hashes, visible warnings and no overflow in Chromium at 320, 390, 1024 px. Not merged or deployed."
     }
   ]
 }
