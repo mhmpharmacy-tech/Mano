@@ -36,9 +36,10 @@
       "genericOrIngredientSearchHits": 12,
       "duplicateSearchRowsObserved": 0,
       "detailPageFamilyExpansionCandidates": 2,
-      "reviewQueueProductCandidates": 17,
+      "reviewQueueProductCandidates": 25,
       "commercialNameTableNewReviewQueueRows": 8,
-      "recordedProductCandidateRows": 25
+      "recordedProductCandidateRows": 25,
+      "keywordSearchReviewQueueProductCandidates": 17
     },
     "detailPagesInspected": [
       "https://www.darooyab.ir/B-812778721379256/Lactomil-1-From-Birth-Onwards",
@@ -76,7 +77,9 @@
       "manufacturerCountryLabelCounts": {
         "iranLabelRows": 38,
         "nonIranOrUnclassifiedLabelRows": 67,
-        "note": "Counts use the manufacturer's displayed country label only; origin and current authorization were not independently verified. The two maternal rows are both included in these raw table-label counts."
+        "note": "Counts use the manufacturer's displayed country label only; origin and current authorization were not independently verified. The two maternal rows are both included in these raw table-label counts.",
+        "childRowsIranLabel": 36,
+        "childRowsNonIranOrUnclassified": 67
       },
       "pharmacyAvailabilityField": {
         "rowsWithNonemptyValue": 0,
