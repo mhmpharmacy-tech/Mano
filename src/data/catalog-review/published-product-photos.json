@@ -3848,6 +3848,32 @@
       "publicationAuthorizedOn": "2026-12-15",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:amorax-dana-125",
+      "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "sha256": "5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0",
+      "visualKind": "manufacturer_visual",
+      "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=403",
+      "sourceManifest": "20261218-owner-authorized-daana-two-photos.json",
+      "publicationAuthorizedOn": "2026-12-18",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:cephalexin-dana-250",
+      "name": "سفال-ایکس دانا — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+      "sha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+      "visualKind": "manufacturer_visual",
+      "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
+      "sourceManifest": "20261218-owner-authorized-daana-two-photos.json",
+      "publicationAuthorizedOn": "2026-12-18",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
