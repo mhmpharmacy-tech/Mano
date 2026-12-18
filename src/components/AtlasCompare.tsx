@@ -88,9 +88,9 @@ function ComparisonRow({row}:{row:ReturnType<typeof compareAtlasIdentities>[numb
       <h4 className="font-bold">{row.label}</h4>
       <span className="text-xs font-bold">{row.status === 'different_text' ? 'متفاوت؛ بررسی شود' : row.status === 'same_text' ? 'متن یکسان؛ تأیید نشده' : 'اطلاعات کافی نیست'}</span>
     </div>
-    <dl className="mt-2 grid grid-cols-2 gap-2 text-sm">
-      <div className="min-w-0"><dt className="text-xs text-[var(--mano-muted)]">محصول اول</dt><dd className="break-words [overflow-wrap:anywhere]" dir="auto">{row.left || 'نامشخص'}</dd></div>
-      <div className="min-w-0"><dt className="text-xs text-[var(--mano-muted)]">محصول دوم</dt><dd className="break-words [overflow-wrap:anywhere]" dir="auto">{row.right || 'نامشخص'}</dd></div>
-    </dl>
+    <div className="mt-2 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+      <div className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span><p className="break-words [overflow-wrap:anywhere]" dir="auto">{row.left || 'نامشخص'}</p></div>
+      <div className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span><p className="break-words [overflow-wrap:anywhere]" dir="auto">{row.right || 'نامشخص'}</p></div>
+    </div>
   </article>;
 }
