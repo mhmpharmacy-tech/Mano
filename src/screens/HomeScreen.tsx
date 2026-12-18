@@ -60,6 +60,9 @@ const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
   rec_omega3: 'supp_omega3',
 };
 
+const HOME_ROLE_CARD = 'flex min-h-[72px] w-full min-w-0 items-center gap-3 rounded-2xl border px-4 py-3 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]';
+const HOME_ROLE_ICON = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl';
+
 type ToolboxSheetKey = 'core' | 'supplements' | 'more';
 
 export const HomeScreen: React.FC = () => {
@@ -159,21 +162,27 @@ export const HomeScreen: React.FC = () => {
             type="button"
             data-testid="home-family-entry"
             onClick={() => navigate(privateCareEnabled ? { name: 'my-child', loginEntry: 'family' } : { name: 'my-child' })}
-            className="mano-btn-primary min-h-[64px] min-w-0 flex-col rounded-2xl px-3 py-3 text-center"
+            className={HOME_ROLE_CARD + ' border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]'}
           >
-            <ManoFeatureGlyph iconKey="Baby" className="h-6 w-6 shrink-0" />
-            <span className="text-sm font-extrabold">{privateCareEnabled ? 'ورود خانواده' : 'فضای خانواده'}</span>
-            <span className="text-[11px] font-medium leading-5">پرونده کودک و مراقبت</span>
+            <span aria-hidden="true" className={HOME_ROLE_ICON + ' bg-white/15'}><ManoFeatureGlyph iconKey="Baby" className="h-5 w-5" /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-extrabold leading-6">{privateCareEnabled ? 'ورود خانواده' : 'فضای خانواده'}</span>
+              <span className="block text-xs leading-6">پرونده کودک و مراقبت</span>
+            </span>
+            <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
           </button>
           <button
             type="button"
             data-testid="home-pharmacist-entry"
             onClick={() => navigate(privateCareEnabled ? { name: 'ask-pharmacist', loginEntry: 'professional' } : { name: 'pharmacist-portal' })}
-            className="flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-3 py-3 text-center text-[var(--mano-plum-ink)] focus-visible:outline-2 focus-visible:outline-offset-2"
+            className={HOME_ROLE_CARD + ' border-[var(--mano-plum-border)] bg-[var(--mano-surface)] text-[var(--mano-plum-ink)] hover:bg-[var(--mano-plum-soft)]'}
           >
-            <ManoFeatureGlyph iconKey="NotebookPen" className="h-6 w-6 shrink-0" />
-            <span className="text-sm font-extrabold">{privateCareEnabled ? 'ورود داروساز' : 'پرتال داروسازان'}</span>
-            <span className="text-[11px] font-medium leading-5">میز کار مستقل داروخانه</span>
+            <span aria-hidden="true" className={HOME_ROLE_ICON + ' bg-[var(--mano-plum-soft)]'}><ManoFeatureGlyph iconKey="NotebookPen" className="h-5 w-5" /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-extrabold leading-6">{privateCareEnabled ? 'ورود داروساز' : 'پرتال داروسازان'}</span>
+              <span className="block text-xs leading-6 text-[var(--mano-muted)]">میز کار مستقل داروخانه</span>
+            </span>
+            <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
           </button>
         </div>
         {!privateCareEnabled && (
@@ -213,11 +222,19 @@ export const HomeScreen: React.FC = () => {
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-4 md:grid-cols-12 md:gap-7">
           <div className="min-w-0 space-y-3 md:col-span-7 md:space-y-3.5">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0 sm:gap-y-2">
               <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--mano-primary-border)] bg-white/80 px-3 py-1 text-xs font-bold text-[var(--mano-primary)] backdrop-blur-md dark:border-white/20 dark:bg-white/10 dark:text-[var(--mano-family-hero-muted)]">
                 <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
-                <span>دستیار سلامت کودک و خانواده مانو</span>
+                <span>راهنمای خانواده و داروساز</span>
               </span>
+              <a
+                href="#/product-atlas"
+                data-testid="home-atlas-shortcut"
+                className="inline-flex min-h-[44px] max-w-full items-center gap-1.5 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] px-3 text-xs font-extrabold text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"
+              >
+                <span aria-hidden="true"><ManoFeatureGlyph iconKey="Pill" className="h-4 w-4 shrink-0" /></span>
+                <span>اطلس محصولات</span>
+              </a>
             </div>
 
             <div className="flex min-w-0 items-center gap-3">
@@ -225,7 +242,7 @@ export const HomeScreen: React.FC = () => {
                 id="home-heading"
                 className="font-display-fa min-w-0 flex-1 text-balance text-xl font-extrabold leading-[1.48] tracking-normal text-[var(--mano-family-hero-ink)] sm:text-3xl sm:leading-[1.42] lg:text-[1.95rem] lg:leading-[1.38]"
               >
-                همراه دارویی و مراقبت ایمن کودک مانو
+                مانو کید، همراه مراقبت دارویی کودک
               </h1>
               <div className="relative flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full p-1 md:hidden">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-[var(--mano-hero-glow)]/35 blur-xl" />
