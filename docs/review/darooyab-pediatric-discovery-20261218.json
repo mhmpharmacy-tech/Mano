@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "title": "Darooyab pediatric product discovery — preliminary, inactive",
+  "observedDate": "2026-12-18",
+  "purpose": "Record a query-based discovery slice for later identity and package reconciliation against the active MANO catalog. This is not a national market census, active catalog, clinical approval, image approval, or stock confirmation.",
+  "method": {
+    "source": "Darooyab public drug database search",
+    "queries": [
+      {
+        "query": "اطفال",
+        "url": "https://www.darooyab.ir/Search?SearchText=%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+        "rowsObserved": 22,
+        "productSpecificRows": 11,
+        "genericOrIngredientRows": 11
+      },
+      {
+        "query": "نوزاد",
+        "url": "https://www.darooyab.ir/Search?SearchText=%D9%86%D9%88%D8%B2%D8%A7%D8%AF",
+        "rowsObserved": 5,
+        "productSpecificRows": 4,
+        "genericOrIngredientRows": 1
+      },
+      {
+        "query": "کودک",
+        "url": "https://www.darooyab.ir/Search?SearchText=%DA%A9%D9%88%D8%AF%DA%A9",
+        "rowsObserved": 0
+      },
+      {
+        "query": "شربت اطفال",
+        "url": "https://www.darooyab.ir/Search?SearchText=%D8%B4%D8%B1%D8%A8%D8%AA%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+        "rowsObserved": 0
+      }
+    ],
+    "totals": {
+      "uniqueProductSpecificCandidates": 15,
+      "genericOrIngredientSearchHits": 12,
+      "duplicateSearchRowsObserved": 0
+    }
+  },
+  "products": [
+    {
+      "id": "darooyab-novafen-children-alhavi",
+      "nameFa": "سوسپانسیون نوافن اطفال",
+      "identityReported": "استامینوفن 120 mg/5 mL؛ 120 mL",
+      "manufacturerReported": "داروسازی الحاوی",
+      "darooyabUrl": "https://www.darooyab.ir/B-1228068911/CHILDRENS-NOVAFEN-120MG-5ML-SUSP",
+      "query": "اطفال",
+      "manoMatch": "family:novafen-children-alhavi",
+      "matchStatus": "matched_existing",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-children-cold-shahrdarou-tablet",
+      "nameFa": "قرص سرماخوردگی اطفال شهردارو",
+      "identityReported": "قرص؛ ترکیب/قدرت در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "داروسازی شهر دارو",
+      "darooyabUrl": "https://www.darooyab.ir/B-1228065736/CHILDREN-COLD-SHAHRDAROU-TAB",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-acetaminophen-pharmachemi-supp-125",
+      "nameFa": "شیاف استامینوفن فارماشیمی اطفال",
+      "identityReported": "استامینوفن 125 mg؛ شیاف",
+      "manufacturerReported": "داروسازی فارماشیمی",
+      "darooyabUrl": "https://www.darooyab.ir/B-1228174469/ACETAMINOPHEN-PHARMACHEMI-125MG-PED-SUPP",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-alaway-children-eye-drop",
+      "nameFa": "قطره چشمی آلاوی اطفال",
+      "identityReported": "کتوتیفن 0.25 mg/mL؛ 5 mL",
+      "manufacturerReported": "بهستان دارو (واردکننده)",
+      "darooyabUrl": "https://www.darooyab.ir/B-1228216954/ALAWAY-for-Children-Drop-0-25-mg-ml,Ophthalmic,-5-ml",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-tussian-children-goldaru",
+      "nameFa": "شربت توسیان اطفال",
+      "identityReported": "شربت؛ قدرت/حجم در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "داروسازی گل دارو",
+      "darooyabUrl": "https://www.darooyab.ir/B-1228142598/Children-tussian-Syrup",
+      "query": "اطفال",
+      "manoMatch": "family:tussian-kids-goldaru",
+      "matchStatus": "matched_existing",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-griphene-child-tablet",
+      "nameFa": "قرص گریفن اطفال",
+      "identityReported": "قرص؛ ترکیب/قدرت در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "داروسازی تهران دارو",
+      "darooyabUrl": "https://www.darooyab.ir/B-6777961475408677/GRIPHEN-CHLID-TAB",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-omegavyte-d3-kids-softgel",
+      "nameFa": "سافت‌ژل امگاویت D3 اطفال",
+      "identityReported": "امگا-۳/ویتامین D3؛ قدرت/تعداد در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "دارو درمان سپهر (واردکننده)",
+      "darooyabUrl": "https://www.darooyab.ir/B-9502705116799030/Omegavyte-D3-For-Kids-Softgel",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-children-cold-dp-chewable",
+      "nameFa": "قرص جویدنی سرماخوردگی اطفال DP",
+      "identityReported": "قرص جویدنی؛ ترکیب/قدرت در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "داروپخش - کارخانه",
+      "darooyabUrl": "https://www.darooyab.ir/B-8839769499008200/Children-Cold-DP-CHEW-TAB",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-culic-pediatric-syrup-120",
+      "nameFa": "شربت کالیک اطفال",
+      "identityReported": "120 mL؛ ترکیبات/قدرت نیازمند مشاهدهٔ صفحهٔ محصول",
+      "manufacturerReported": "داروسازی نوتک فار",
+      "darooyabUrl": "https://www.darooyab.ir/B-9965571331951872/Culic-Pediatric-120ml-Syrup",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-bilthoven-ipv",
+      "nameFa": "واکسن غیرفعال فلج اطفال بیلتوون",
+      "identityReported": "واکسن IPV؛ بسته/قدرت در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "روژین دارو (واردکننده)",
+      "darooyabUrl": "https://www.darooyab.ir/B-2034178273945558/INACTIVATED-POLIOMYELITIS-VACCINE-Bilthoven",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-infatrini-125",
+      "nameFa": "سوسپانسیون اینفاترینی نوتریشیا برای اطفال",
+      "identityReported": "125 mL؛ نوع محصول/ترکیب باید از صفحه و برچسب تأیید شود",
+      "manufacturerReported": "پودر شیر مشهد (واردکننده، طبق دارویاب)",
+      "darooyabUrl": "https://www.darooyab.ir/B-3949090817787656/Nutricia-Infatrini-For-Infants-125-ml-Suspention",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-lactomil-2",
+      "nameFa": "شیرخشک لاکتومیل ۲",
+      "identityReported": "مرحلهٔ ۲؛ از ۶ ماهگی به بعد",
+      "manufacturerReported": "شیر خشک نوزاد پگاه",
+      "darooyabUrl": "https://www.darooyab.ir/B-835033187811/Lactomil-2-From-6-th-Month-Onwards",
+      "query": "نوزاد",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-lactomil-ar",
+      "nameFa": "شیرخشک لاکتومیل آنتی‌رفلاکس",
+      "identityReported": "فرمول ضدرفلاکس؛ مرحله/وزن بسته در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "شیر خشک نوزاد پگاه",
+      "darooyabUrl": "https://www.darooyab.ir/B-6068701113140/Lactomil-Anti-Reguration-Infant-Formula",
+      "query": "نوزاد",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-lactomil-1",
+      "nameFa": "شیرخشک لاکتومیل ۱",
+      "identityReported": "از بدو تولد؛ مرحلهٔ ۱",
+      "manufacturerReported": "شیر خشک نوزاد پگاه",
+      "darooyabUrl": "https://www.darooyab.ir/B-812778721379256/Lactomil-1-From-Birth-Onwards",
+      "query": "نوزاد",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-bioformula-ad-drop",
+      "nameFa": "قطره ویتامین A و D3 بایوفورمولا برای نوزادان",
+      "identityReported": "قطره خوراکی؛ قدرت/حجم در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "افق تدبیر سلامت",
+      "darooyabUrl": "https://www.darooyab.ir/B-3738139616287914/Vitamin-A-and-D3-For-Babies-And-Infants-Bio-Formula-Drop",
+      "query": "نوزاد",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    }
+  ],
+  "genericOrIngredientHits": [
+    {
+      "nameFa": "واکسن خوراکی فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-4595/Poliovirus-Oral-Vaccine-OPV",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "ترکیب گیاهی برای التهاب لثه اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-1995/Herbal-Comination-For-child-Gingival-Inflammation",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن دیفتری، کزاز، سیاه‌سرفه، هپاتیت B، فلج اطفال و Hib",
+      "darooyabUrl": "https://www.darooyab.ir/G-3450/Diphtheria,-Tetanus,-Pertussis,-Hepatitis-B,-Poliomyelitis,-and-Haemophilus-lnfluenzae",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن DTP و فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3451/Diphtheria,-Tetanus,-Pertussis,-and-Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن DTP، فلج اطفال و Hib",
+      "darooyabUrl": "https://www.darooyab.ir/G-3452/Diphtheria,-Tetanus,-Pertussis,-Poliomyelitis,-and-Haemophilus-lnfluenzae-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن DTP، فلج اطفال و هپاتیت B",
+      "darooyabUrl": "https://www.darooyab.ir/G-3453/Diphtheria,-Tetanus,-Pertussis,-Poliomyelitis,-and-Hepatitis-B-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن کزاز و فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3526/Tetanus-and-Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن Hib و فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3463/Haemophilus-Influenzae-and-Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3499/Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن کزاز و فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3526/Tetanus-and-Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "گروه ژنریک شربت سرماخوردگی اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-4541/Pediatric-Gripe",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    }
+  ],
+  "reconciliation": {
+    "currentManoCatalogBaseline": 537,
+    "existingMatches": 2,
+    "matchedIds": [
+      "family:novafen-children-alhavi",
+      "family:tussian-kids-goldaru"
+    ],
+    "possibleFamilyOverlap": {
+      "queryHit": "شیر خشک نوزاد میلک ال ۱۱۰",
+      "manoKey": "base:nan-al110",
+      "status": "formulation-level only; brand/authorization holder/package not confirmed; do not merge"
+    },
+    "unlinkedCandidates": 13,
+    "unlinkedStatus": "not_found_in_checked_active-ledger files; this is a review queue, not proof of national availability or absence from every product surface",
+    "exclusions": "Do not add product rows based on generic vaccine/ingredient groups. Do not equate any source page or search result with a verified packshot or market stock."
+  },
+  "limitations": [
+    "Keyword search is not exhaustive; query coverage does not equal total pediatric market inventory.",
+    "Darooyab records are discovery evidence only; page-level identity, IRC, current authorization and package details require verification.",
+    "No image URL or image binary was acquired or approved in this batch.",
+    "The 537 count is MANO active catalog size, not the Iranian market total."
+  ]
+}
