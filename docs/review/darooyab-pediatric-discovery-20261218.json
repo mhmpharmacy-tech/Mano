@@ -310,7 +310,7 @@
       "imageLeadPass": {
         "date": "2026-12-18",
         "sourceScope": "direct package image source leads from online pharmacies, retailer galleries, and manufacturer sites; no Pillix sources",
-        "candidatesWithImageSourceUrl": 15,
+        "candidatesWithImageSourceUrl": 7,
         "binariesAcquired": 0,
         "sopCompliantImagesProduced": 0,
         "notableFindings": [
@@ -341,8 +341,13 @@
           {
             "id": "darooyab-children-cold-dp-chewable",
             "finding": "Daroosazi brand entry has no product image; no exact packaging image found."
+          },
+          {
+            "id": "image-url-field-cleanup",
+            "finding": "Product-page URLs are stored separately as imageSourcePage; the sourceImageUrl field now contains only direct image endpoints. Bebevit 2 and 3 guessed/non-image URLs were removed. Direct image leads remain unacquired and unverified."
           }
-        ]
+        ],
+        "sourcePageLeadCount": 8
       }
     },
     "marketCountCaution": "The 103 child/pediatric-nutrition rows are a raw Darooyab table count, not a deduplicated market SKU census; blank pharmacy-availability fields and incomplete package data require independent verification."
@@ -599,7 +604,7 @@
       "matchStatus": "not_found_in_checked_ledgers",
       "sourceType": "Darooyab database record",
       "marketAvailability": "unknown",
-      "sourceImageUrl": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D9%88%D8%B2%D8%A7%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%85%DB%8C%D9%84-%D8%A2%D9%86%D8%AA%DB%8C-%D8%B1%D9%81%D9%84%D8%A7%DA%A9%D8%B3-400-%DA%AF%D8%B1/",
+      "sourceImageUrl": null,
       "imageStatus": "retailer_product_page_blocked_from_direct_image_inspection",
       "photoAcquired": false,
       "rightsReviewed": false,
@@ -609,7 +614,8 @@
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
       "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
-      "photoEvidence": "Search indexing reports exact Iranian Pegah anti-reflux Lactomil 400 g package and the page has an image enlargement feature. Live browser inspection returned 403; image bytes not examined."
+      "photoEvidence": "Search indexing reports exact Iranian Pegah anti-reflux Lactomil 400 g package and the page has an image enlargement feature. Live browser inspection returned 403; image bytes not examined.",
+      "imageSourcePage": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D9%88%D8%B2%D8%A7%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%85%DB%8C%D9%84-%D8%A2%D9%86%D8%AA%DB%8C-%D8%B1%D9%81%D9%84%D8%A7%DA%A9%D8%B3-400-%DA%AF%D8%B1/"
     },
     {
       "id": "darooyab-lactomil-1",
@@ -665,7 +671,7 @@
       "sourceType": "Darooyab database record",
       "marketAvailability": "unknown",
       "darooyabPartnerPharmacyAvailability": "no partner pharmacy reported stock at observation",
-      "sourceImageUrl": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%85%DB%8C%D9%84-%DA%AF%D9%84%D8%AF-1-400-%DA%AF%D8%B1%D9%85%DB%8C/",
+      "sourceImageUrl": null,
       "imageStatus": "retailer_product_page_blocked_from_direct_image_inspection",
       "photoAcquired": false,
       "rightsReviewed": false,
@@ -675,7 +681,8 @@
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
       "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
-      "photoEvidence": "Search indexing reports exact Iranian Pegah Lactomil Gold 1 400 g. Direct browser returned 403; image bytes not examined."
+      "photoEvidence": "Search indexing reports exact Iranian Pegah Lactomil Gold 1 400 g. Direct browser returned 403; image bytes not examined.",
+      "imageSourcePage": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%85%DB%8C%D9%84-%DA%AF%D9%84%D8%AF-1-400-%DA%AF%D8%B1%D9%85%DB%8C/"
     },
     {
       "id": "darooyab-lactomil-growing-up",
@@ -716,7 +723,7 @@
       "matchStatus": "not_found_in_checked_main_ledgers",
       "sourceType": "Darooyab commercial name table",
       "marketAvailability": "unknown",
-      "sourceImageUrl": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%A9%D9%86%D8%AF%D8%A7%D9%85%DB%8C%D9%84-%D9%85%D8%AF%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A2%D9%86%D8%AA%DB%8C-%D8%B1%D9%81%D9%84%D8%A7%DA%A9%D8%B3-1-kendamil/",
+      "sourceImageUrl": null,
       "imageStatus": "retailer_page_search_hit_image_not_extracted",
       "photoAcquired": false,
       "rightsReviewed": false,
@@ -727,7 +734,8 @@
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
       "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
-      "photoEvidence": "Darumaro search listing identifies Kendamil Medi+ Anti-Reflux 1 but image asset not extracted or checked."
+      "photoEvidence": "Darumaro search listing identifies Kendamil Medi+ Anti-Reflux 1 but image asset not extracted or checked.",
+      "imageSourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%A9%D9%86%D8%AF%D8%A7%D9%85%DB%8C%D9%84-%D9%85%D8%AF%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A2%D9%86%D8%AA%DB%8C-%D8%B1%D9%81%D9%84%D8%A7%DA%A9%D8%B3-1-kendamil/"
     },
     {
       "id": "darooyab-kendamil-medi-ar-2",
@@ -743,7 +751,7 @@
       "matchStatus": "not_found_in_checked_main_ledgers",
       "sourceType": "Darooyab commercial name table",
       "marketAvailability": "unknown",
-      "sourceImageUrl": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%A9%D9%86%D8%AF%D8%A7%D9%85%DB%8C%D9%84-%D9%85%D8%AF%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A2%D9%86%D8%AA%DB%8C-%D8%B1%D9%81%D9%84%D8%A7%DA%A9%D8%B3-2-kendamil/",
+      "sourceImageUrl": null,
       "imageStatus": "retailer_page_search_hit_image_not_extracted",
       "photoAcquired": false,
       "rightsReviewed": false,
@@ -754,7 +762,8 @@
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
       "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
-      "photoEvidence": "Darumaro search listing identifies Kendamil Medi+ Anti-Reflux 2 but image asset not extracted or checked."
+      "photoEvidence": "Darumaro search listing identifies Kendamil Medi+ Anti-Reflux 2 but image asset not extracted or checked.",
+      "imageSourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%A9%D9%86%D8%AF%D8%A7%D9%85%DB%8C%D9%84-%D9%85%D8%AF%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A2%D9%86%D8%AA%DB%8C-%D8%B1%D9%81%D9%84%D8%A7%DA%A9%D8%B3-2-kendamil/"
     },
     {
       "id": "darooyab-bebevit-1",
@@ -856,7 +865,7 @@
       "matchStatus": "not_found_in_checked_main_ledgers",
       "sourceType": "Darooyab commercial name table",
       "marketAvailability": "unknown",
-      "sourceImageUrl": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%D8%AA%D8%A7%D9%86%DB%8C%D9%84%D8%A7%DA%A9-%D8%A7%D8%B1%DA%AF%D8%A7%D9%86%DB%8C%DA%A9-1-majan-tanilac-organic-1-milk-powder/",
+      "sourceImageUrl": null,
       "imageStatus": "retailer_page_search_hit_image_not_extracted",
       "photoAcquired": false,
       "rightsReviewed": false,
@@ -867,7 +876,8 @@
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
       "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
-      "photoEvidence": "Darumaro search listing identifies Iranian Solico Majan TaniLac Organic 1 but product image not extracted."
+      "photoEvidence": "Darumaro search listing identifies Iranian Solico Majan TaniLac Organic 1 but product image not extracted.",
+      "imageSourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%D8%AA%D8%A7%D9%86%DB%8C%D9%84%D8%A7%DA%A9-%D8%A7%D8%B1%DA%AF%D8%A7%D9%86%DB%8C%DA%A9-1-majan-tanilac-organic-1-milk-powder/"
     },
     {
       "id": "darooyab-majan-tanilac-organic-2",
@@ -883,7 +893,7 @@
       "matchStatus": "not_found_in_checked_main_ledgers",
       "sourceType": "Darooyab commercial name table",
       "marketAvailability": "unknown",
-      "sourceImageUrl": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%D8%AA%D8%A7%D9%86%DB%8C%D9%84%D8%A7%DA%A9-%D8%A7%D8%B1%DA%AF%D8%A7%D9%86%DB%8C%DA%A9-2-majan-tanilac-organic-2-milk-powder/",
+      "sourceImageUrl": null,
       "imageStatus": "retailer_page_search_hit_image_not_extracted",
       "photoAcquired": false,
       "rightsReviewed": false,
@@ -894,7 +904,8 @@
       "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
       "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
       "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
-      "photoEvidence": "Darumaro search listing identifies Iranian Solico Majan TaniLac Organic 2 but product image not extracted."
+      "photoEvidence": "Darumaro search listing identifies Iranian Solico Majan TaniLac Organic 2 but product image not extracted.",
+      "imageSourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%D8%AA%D8%A7%D9%86%DB%8C%D9%84%D8%A7%DA%A9-%D8%A7%D8%B1%DA%AF%D8%A7%D9%86%DB%8C%DA%A9-2-majan-tanilac-organic-2-milk-powder/"
     }
   ],
   "genericOrIngredientHits": [
