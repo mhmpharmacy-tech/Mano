@@ -194,7 +194,11 @@ try{
   const selectedProduct = catalogResults.locator('[data-atlas-product-link="'+lowStrength+'"]');
   await selectedProduct.waitFor();
   await selectedProduct.press('Enter');
-  await atlasPage.getByTestId('atlas-detail-strength-photo-hold').waitFor();
+  await atlasPage.getByTestId('atlas-detail-identity-layout').waitFor();
+  const regionalPhoto = atlasPage.getByTestId('atlas-residual-reference');
+  await regionalPhoto.getByRole('heading', {name:'پالمیکورت ۰٫۲۵ mg/mL · تصویر مرجع',exact:true}).waitFor();
+  await regionalPhoto.getByText('تصویر مرجع؛ بسته‌بندی ایران تأیید نشده. غلظت را از روی بستهٔ خودتان بررسی کنید.',{exact:true}).waitFor();
+  assert.equal(await atlasPage.getByTestId('atlas-detail-photo-status').count(),0,'A regional reference is not promoted to the label identity photo');
   await atlasPage.getByRole('button',{name:'بازگشت به اطلس',exact:true}).click();
   await selectedProduct.waitFor();
   assert.equal(await search.inputValue(),returnQuery,'Returning to the Atlas restores the query for this visit');
