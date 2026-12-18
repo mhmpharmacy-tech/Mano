@@ -347,6 +347,22 @@
       "original_sha256": "52f3e290ab227806007f20df2bcba6e3160a02973e0a2e07055b567f064d1594",
       "status": "official_source_private_review_hold_reuse_rights",
       "note": "Original 1080px carton and bottle; Daana Cefal-X 250 and cephalexin legible. Matched manufacturer product card and detail photo hashes; colored background, public-use permission not established."
+    },
+    {
+      "id": "20261218-daana-two-owner-rights-acknowledged",
+      "type": "image-review",
+      "observed_main": "742c52a9886642960ef9b0822e9956fa3bf18fb9",
+      "status": "owner_attestation_scope_two_exact_images",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/717",
+      "note": "Owner attested public reuse permission for the two exact Daana source images only; independent third-party grant was not verified. Clinical/label approvals unchanged."
+    },
+    {
+      "id": "20261218-daana-two-pr717-verified",
+      "type": "test",
+      "observed_main": "742c52a9886642960ef9b0822e9956fa3bf18fb9",
+      "status": "pr_open_integration_pending",
+      "evidence": "https://github.com/mhmpharmacy-tech/Mano/pull/717",
+      "note": "Exact PR 17c40b1829ad42121aa5cea08efb849aaa66fde2; structural guard, 321 sources, 382 derivatives, local browser at three widths and no cross-brand fallback verified. Not merged or live at this check."
     }
   ]
 }
