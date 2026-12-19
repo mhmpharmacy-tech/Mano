@@ -115,6 +115,16 @@ const LegacyCareCardsScreen: React.FC = () => {
   };
 
   const handlePrintCard = (card: CareCardEntry) => {
+    const tableRows = card.summaryLinesFa
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const colonIdx = line.indexOf(':');
+        if (colonIdx > 0 && colonIdx < 36) {
+          return [line.slice(0, colonIdx).trim(), line.slice(colonIdx + 1).trim()];
+        }
+        return ['جزئیات ثبت‌شده', line];
+      });
     const ok = openSafePrintableClinicalSheet({
       titleFa: card.titleFa,
       subtitleFa: card.subtitleFa,
@@ -122,12 +132,26 @@ const LegacyCareCardsScreen: React.FC = () => {
       // The saved summary already contains the child's identity at card creation.
       // Never add the currently selected child's identity to a historical card.
       generatedAtFa: card.createdAtLabelFa,
-      sections: [
-        {
-          headingFa: 'اقلام و خلاصه کارت مراقبت',
-          linesFa: card.summaryLinesFa,
-        },
+      metaPairs: [
+        { labelFa: 'نوع کارت', valueFa: card.badgeFa },
+        { labelFa: 'تاریخ تنظیم', valueFa: card.createdAtLabelFa },
       ],
+      tables:
+        tableRows.length > 0
+          ? [
+              {
+                headingFa: 'اقلام و خلاصه کارت مراقبت کودک',
+                captionFa: 'چاپ استاندارد راست‌چین A4 جهت ارائه به پزشک، داروساز یا مراقب دوم',
+                columnsFa: ['عنوان', 'مقدار / توضیح ثبت‌شده'],
+                rowsFa: tableRows,
+                boldColumns: [0],
+              },
+            ]
+          : [],
+      sections:
+        tableRows.length === 0
+          ? [{ headingFa: 'اقلام و خلاصه کارت مراقبت', linesFa: card.summaryLinesFa }]
+          : [],
       disclaimerFa: card.footerNoteFa,
     });
     if (!ok) {
@@ -341,7 +365,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                           className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-info)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)] hover:bg-[var(--mano-info-soft-hover)]"
                         >
                           <Printer className="h-4 w-4 shrink-0" />
-                          <span>چاپ / PDF</span>
+                          <span>خروجی PDF استاندارد</span>
                         </button>
                         <button
                           type="button"
