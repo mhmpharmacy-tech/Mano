@@ -1124,6 +1124,29 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/763"
       ],
       "note": "Official Alhavi catalogue JPEG 498×311, directly retrieved and inspected. Front reads Dex DiBet, Dextromethorphan 15 mg per 5 mL, 120 mL, Alhavi. Different from 60 mL, P/compound, and Diphen DiBet C. Official pack presentation is separate provenance from review candidate #763; downloaded bytes do not establish reuse rights, current stock, or clinical approval; no runtime/image change."
+    },
+    {
+      "id": "governance-794-merged-3bbadb0",
+      "type": "merge",
+      "observed_main": "3bbadb07856228a8deffc168b1fe5d3ee0b2e0e8",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/794",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/3bbadb07856228a8deffc168b1fe5d3ee0b2e0e8"
+      ],
+      "note": "Combined PR verified merged. Review-only clinical evidence remains separate from clinical approval."
+    },
+    {
+      "id": "governance-794-superseded-prs-3bbadb0",
+      "type": "system-check",
+      "observed_main": "3bbadb07856228a8deffc168b1fe5d3ee0b2e0e8",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/724",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/792",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/793"
+      ],
+      "note": "Closed superseded PRs after checking their changes on main; branch refs retained."
     }
   ]
 }
