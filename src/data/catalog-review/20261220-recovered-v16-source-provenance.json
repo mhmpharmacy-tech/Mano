@@ -11,6 +11,10 @@
     {
       "name": "MANO-V111-recovered-packshots.zip",
       "sha256": "c57d11e380ec7734a75d7861ce9202509f654168540a0289d2b786f69053737a"
+    },
+    {
+      "name": "MANO-V16-complete-review-library.zip",
+      "sha256": "c964379a7091ddce5c4383b4d42ef0570dc253e321bc70a89673b65002100537"
     }
   ],
   "independentThirdPartyRightsVerified": false,
@@ -1756,6 +1760,171 @@
       "file": "docs/review/packshots/20261206-v97private/family--zist-bbcare-15.webp",
       "origin": "archived_source_candidate",
       "publishedPath": "/assets/images/published-products/69aa2fe3474d68022d4e9cf1cac361796322c3e212308181ef6f1b2470104aca.webp"
+    },
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "sha256": "4b3c8fa30fe6064c5e99b043a9876d9ec3597998df1514f6b3d669fd6157a963",
+      "sourcePage": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/4b3c8fa30fe6064c5e99b043a9876d9ec3597998df1514f6b3d669fd6157a963.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/4b3c8fa30fe6064c5e99b043a9876d9ec3597998df1514f6b3d669fd6157a963.webp"
+    },
+    {
+      "productKey": "family:adt-baby-vanilla",
+      "sha256": "afa6b8394e8ff4a1043199b1d2fe4713e85232764a9984e1b54d9d96610a1cf0",
+      "sourcePage": "https://sabads.com/product/baby-adt-gel/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/afa6b8394e8ff4a1043199b1d2fe4713e85232764a9984e1b54d9d96610a1cf0.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/afa6b8394e8ff4a1043199b1d2fe4713e85232764a9984e1b54d9d96610a1cf0.webp"
+    },
+    {
+      "productKey": "family:bebelac-premature-400",
+      "sha256": "f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610",
+      "sourcePage": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-premature-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610.webp"
+    },
+    {
+      "productKey": "family:biomil-plus-junior-400",
+      "sha256": "1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d.webp"
+    },
+    {
+      "productKey": "family:majan-almond-135",
+      "sha256": "502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71",
+      "sourcePage": "https://www.davacenter.com/product/majan-almond-puree-with-milk-over-6-months-135g/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71.webp"
+    },
+    {
+      "productKey": "family:majan-wheat-135",
+      "sha256": "e72914a0674b67c2c657add0eeaa11e6da8f03f776eea5c806515ec32d30fe9e",
+      "sourcePage": "https://www.davacenter.com/product/گندم-ماجان-کاله-مناسب-کودکان-بعد-از-6-ما/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/e72914a0674b67c2c657add0eeaa11e6da8f03f776eea5c806515ec32d30fe9e.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/e72914a0674b67c2c657add0eeaa11e6da8f03f776eea5c806515ec32d30fe9e.webp"
+    },
+    {
+      "productKey": "family:rhinop-spray-09",
+      "sha256": "0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28",
+      "sourcePage": "https://iranavandfarpharma.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%A8%DB%8C%D9%86%DB%8C-%D8%B1%D8%A7%DB%8C%D9%86%D9%88%D9%BE-0-9-%D8%AF%D8%B1%D8%B5%D8%AF/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp"
+    },
+    {
+      "productKey": "family:tacril-tehranchemie-01-30",
+      "sha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+      "sourcePage": "https://ebneyamin.ir/Store/tacril-tacrolimus-01-30g/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3.webp"
+    },
+    {
+      "productKey": "family:vanda-bonizom-plus-150",
+      "sha256": "21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%D9%86%DB%8C%DB%8C%D8%B2%D9%88%D9%85-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AD%D8%A7%D9%88%DB%8C-%DA%A9%D9%84%D8%B3%DB%8C%D9%88%D9%85%D8%8C%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212.webp"
+    },
+    {
+      "productKey": "family:vitabiotics-wellbaby-iron-30",
+      "sha256": "238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250",
+      "sourcePage": "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%D9%84-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-%DB%B3%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250.webp"
+    },
+    {
+      "productKey": "family:zist-wellgut-eczema-30",
+      "sha256": "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66",
+      "sourcePage": "https://ebneyamin.ir/Store/prozist-wellgut-eczema-30-sachet/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66.webp"
+    },
+    {
+      "productKey": "family:zist-wellgut-gum-gut-30",
+      "sha256": "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d",
+      "sourcePage": "https://ebneyamin.ir/Store/zist-takhmir-prozist-well-gut-gum-and-gut-30-tabs/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d.webp"
+    },
+    {
+      "productKey": "family:zist-wellgut-one-15",
+      "sha256": "918a6918f2db2caac5b9ab5fe871d9007127c43ea62bac263fd147ccba4d0f13",
+      "sourcePage": "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/918a6918f2db2caac5b9ab5fe871d9007127c43ea62bac263fd147ccba4d0f13.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/918a6918f2db2caac5b9ab5fe871d9007127c43ea62bac263fd147ccba4d0f13.webp"
+    },
+    {
+      "productKey": "family:bsk-klevikids-30",
+      "sha256": "0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a",
+      "sourcePage": "https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a.webp"
+    },
+    {
+      "productKey": "family:farabiotic-sabular-sachet-10",
+      "sha256": "06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514",
+      "sourcePage": "https://sabads.com/product/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B3%D8%A7%D8%A8%D9%88%D9%84%D8%A7%D8%B1-%D9%81%D8%B1%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-10-%D8%B9%D8%AF%D8%AF%DB%8C/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514.webp"
+    },
+    {
+      "productKey": "family:gripe-mixture-nurse-harveyse",
+      "sha256": "0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b",
+      "sourcePage": "https://sabads.com/product/nurse-harveyse-gripe-mixture/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b.webp"
     }
-  ]
+  ],
+  "additionalRecovery": {
+    "baseMain": "2aff429fa4b31050486fe9cc5fe2962a4cb85d05",
+    "addedEntries": 16,
+    "method": "Verified archive asset bytes against exact recorded productKey, SHA-256 and source URL; no image or approval changes."
+  }
 }
