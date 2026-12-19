@@ -94,7 +94,7 @@ export function auditReviewImages(root, { strictMissing = false } = {}) {
       if (!p || typeof p !== 'object' || Array.isArray(p)) throw Error('object required');
     } catch { rows.push({ pack, role:'manifest', status:'invalid_manifest' }); continue; }
     rows.push({ pack, ...checkFile(directory, 'source', p.sourceFile ?? p.originalFile, p.sourceSha256 ?? p.originalSha256) });
-    rows.push({ pack, ...checkFile(directory, 'derivative', p.normalizedFile, p.normalizedSha256) });
+    rows.push({ pack, ...checkFile(directory, 'derivative', p.normalizedFile ?? p.derivative, p.normalizedSha256) });
   }
   const ok = rows.length > 0 && rows.every(r => r.status === 'ok' ||
     (!strictMissing && r.role === 'derivative' && r.status === 'missing'));
