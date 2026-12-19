@@ -98,3 +98,15 @@ test('a written 250 mg/5 mL query does not inherit strength from a different pac
   assert.ok(!results.some(product => product.key === 'family:cephalexin-dana-125'));
   assert.deepEqual(searchPublicAtlasProducts('cephalexin 250 mg/1 mL'), []);
 });
+
+ test('retired NAN AL110 is not an active product; NAN LF retains its own photo', () => {
+  const old = 'base:nan-al110';
+  const current = 'family:nan-expertpro-lf';
+  assert.equal(findActiveAtlasProduct(old), undefined);
+  assert.equal(findPublicAtlasProduct(old), undefined);
+  assert.equal(atlasQuestionDraft('atlas:'+old), '');
+  assert.ok(!publicAtlasProducts.some(p => p.key === old));
+  const state = atlasProductPhotoState(current);
+  assert.equal(state.kind, 'available');
+  if (state.kind === 'available') assert.equal(state.entry.visual.productKey, current);
+});
