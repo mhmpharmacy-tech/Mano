@@ -60,7 +60,6 @@ test('a different-strength medicine is discoverable by name but cannot display t
     'family:flixotide-armad-mdi-125',
     'family:cephalexin-jaber-250', 'family:cephalexin-loghman-250',
     'family:cephalexin-kowsar-250', 'family:acetaminophen-pharmachemi-rectal-325',
-    'family:acetaminophen-daroupakhsh-rectal-325',
   ];
   for (const key of targets) {
     assert.ok(findActiveAtlasProduct(key), key);
@@ -148,4 +147,19 @@ test('retired NAN AL110 searches do not list NAN LF as a replacement', () => {
   assert.equal(isRetiredAtlasPackageSearch('NAN AL 1100'), false);
   assert.equal(isRetiredAtlasPackageSearch('پالمیکورت ۰٫۲۵'), false);
   assert.ok(!searchPublicAtlasProducts('NAN AL 110 400 g').some(p => p.key === 'family:nan-expertpro-lf'));
+});
+
+test('Darou Pakhsh 325 adult pack maps only to its exact catalog record for identification', () => {
+  const state = atlasProductPhotoState('family:acetaminophen-daroupakhsh-rectal-325');
+  assert.equal(state.kind, 'available');
+  if (state.kind !== 'available') return;
+  assert.equal(state.entry.representative, false);
+  assert.equal(state.entry.visual.path, '/assets/images/published-products/78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2.png');
+  assert.equal(state.entry.visual.clinicalApprovalGranted, false);
+  assert.equal(state.entry.visual.labelTextVerified, false);
+  assert.match(state.entry.visual.limitation ?? '', /بزرگسالان.*نه توصیه/);
+  assert.equal(atlasProductPhotoState('family:acetaminophen-pharmachemi-rectal-325').kind, 'different-strength');
+  const smaller = atlasProductPhotoState('family:acetaminophen-pharmachemi-rectal-125');
+  assert.equal(smaller.kind, 'available');
+  if (smaller.kind === 'available') assert.notEqual(smaller.entry.visual.path, state.entry.visual.path);
 });

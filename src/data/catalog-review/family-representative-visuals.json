@@ -893,12 +893,10 @@
       "ownerVisualApproved": true,
       "visualApprovalBasis": "owner_approved_source_resized",
       "representedProductKeys": [
-        "family:acetaminophen-pharmachemi-rectal-325",
-        "family:acetaminophen-daroupakhsh-rectal-325"
+        "family:acetaminophen-pharmachemi-rectal-325"
       ],
       "otherBrandNames": [
-        "استامینوفن فارماشیمی ۳۲۵",
-        "استامینوفن داروپخش ۳۲۵"
+        "استامینوفن فارماشیمی ۳۲۵"
       ],
       "limitation": "تصویر مرجع شیاف ۱۲۵ میلی‌گرم است؛ ۳۲۵ میلی‌گرم فقط به‌عنوان غلظت دیگر در متن نمایش می‌یابد. انتخاب مقدار مصرف یا تشخیص غلظت از تصویر مجاز نیست."
     },
