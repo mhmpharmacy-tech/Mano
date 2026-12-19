@@ -8,8 +8,11 @@ import photos from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 
-const ownerVisualKeys = new Set(ownerVisual.entries.map(row => row.productKey));
-const displayedRepresentatives = [...representatives.entries.filter(row => !ownerVisualKeys.has(row.productKey)), ...ownerVisual.entries];
+const historicalKeys = new Set(representatives.entries.map(row => row.productKey));
+const displayedRepresentatives = [
+  ...representatives.entries.map(row => ownerVisual.entries.find(approved => approved.productKey === row.productKey) ?? row),
+  ...ownerVisual.entries.filter(row => !historicalKeys.has(row.productKey)),
+];
 type FamilyRepresentative = (typeof displayedRepresentatives)[number];
 import { matchesPackageSearch } from '../domain/packagePhotoSearch.ts';
 import catalog from '../data/clinical-rules/unified-product-review.json';
