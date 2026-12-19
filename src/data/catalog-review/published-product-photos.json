@@ -3887,6 +3887,19 @@
       "publicationAuthorizedOn": "2026-12-19",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:dex-debet-alhavi-120",
+      "name": "دکس دیبت — دکسترومتورفان هیدروبروماید شربت خوراکی 15 mg/5 mL، 120 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67.jpg",
+      "sha256": "98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67",
+      "visualKind": "manufacturer_visual",
+      "sourcePage": "https://www.alhavipharma.com/en/respiratory/",
+      "sourceManifest": "20261219-owner-authorized-alhavi-dex-dibet-120-photo.json",
+      "publicationAuthorizedOn": "2026-12-19",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
