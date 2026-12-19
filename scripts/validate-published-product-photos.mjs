@@ -157,6 +157,26 @@ assert.equal(daana.thirdPartyPhotographImported, true);
 assert.equal(daana.independentThirdPartyRightsVerified, false);
 assert.equal(daana.clinicalApprovalGranted, false);
 assert.deepEqual(daana.entries.map(e => e.productKey).sort(), Object.keys(daanaPins).sort());
+const recoveredV16Sources = read('src/data/catalog-review/20261220-recovered-v16-source-provenance.json');
+assert.equal(recoveredV16Sources.schemaVersion, 1);
+assert.equal(recoveredV16Sources.scope, 'existing_v16_published_package_reference_provenance_only');
+for (const field of ['independentThirdPartyRightsVerified','labelTextVerified','clinicalApprovalGranted']) assert.equal(recoveredV16Sources[field], false);
+assert.equal(recoveredV16Sources.entries.length, 174);
+const recoveredV16ByKey = new Map(recoveredV16Sources.entries.map(e => [e.productKey, e]));
+assert.equal(recoveredV16ByKey.size, recoveredV16Sources.entries.length);
+for (const e of recoveredV16ByKey.values()) {
+  const historical = bulk.entries.find(p => p.productKey === e.productKey);
+  const published = registry.entries.find(p => p.productKey === e.productKey);
+  assert(historical && published && published.sourceManifest === 'published-v16-source.json');
+  assert.equal(published.visualKind, 'package_reference');
+  assert.equal(historical.sha256, e.sha256);
+  assert.equal(published.sha256, e.sha256);
+  assert.equal(published.path, e.publishedPath);
+  assert.equal(published.sourcePage, e.sourcePage);
+  assert.equal(new URL(e.sourcePage).protocol, 'https:');
+  assert(recoveredV16Sources.archives.some(a => e.archive === a.name || e.archive.startsWith(a.name + '/')));
+  assert(e.manifest && e.file && ['archived_source_candidate','processed_source_candidate'].includes(e.origin));
+}
 const keys = new Set(), hashes = new Set();
 for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
@@ -668,7 +688,7 @@ for (const p of registry.entries) {
     assert.equal(p.path, '/assets/images/published-products/' + e.file);
     assert.equal(e.sha256, p.sha256);
     assert.equal(p.visualKind, e.origin === 'v16_owner_approved_illustration' ? 'reference_reconstruction' : 'package_reference');
-    assert.equal(p.sourcePage, null);
+    assert.equal(p.sourcePage, recoveredV16ByKey.get(p.productKey)?.sourcePage ?? null);
     assert.equal(p.name, c.name); assert.equal(p.category, c.group);
   } else {
     const e = decisions.entries.find(e => e.productKey === p.productKey);
