@@ -741,6 +741,11 @@ for(const e of residualReplacement.entries){
   const image=readFileSync(resolve(root,'docs/review/packshots/20261220-owner-authorized-residual-photos/'+e.file));
   assert.equal(createHash('sha256').update(image).digest('hex'),e.sha256);
   assert.equal(createHash('sha256').update(readFileSync(resolve(root,'public'+e.displayPath))).digest('hex'),e.sha256);
+  const derivativePins=new Map([["family:alltone-folimax-30","4f12b8ffb679320bfa2a129c59a9375d0ea988df4e57b3511bb6d6fd3a989133"],["family:vitabiotics-feroglobin-plus-liquid-200","821bb6b59d8df6bf503412b68e48c22b24cc0b4323cb7b449a872481a36aab60"],["family:triamcinolone-irandarou-oint-15","007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86"]]);
+  assert.equal(e.normalizedDisplaySha256,derivativePins.get(e.productKey));
+  assert.equal(e.normalizedDisplayPath,'/assets/images/normalized-display/'+e.sha256+'.webp');
+  assert.equal(createHash('sha256').update(readFileSync(resolve(root,'public'+e.normalizedDisplayPath))).digest('hex'),e.normalizedDisplaySha256);
+  assert(displayRegistry.entries.some(d=>d.sourcePath===e.displayPath&&d.sourceSha256===e.sha256&&d.displayPath===e.normalizedDisplayPath&&d.displaySha256===e.normalizedDisplaySha256));
   assert.equal(image.toString('ascii',12,16),'VP8L'); assert.equal(image[20],0x2f);
   const bits=image.readUInt32LE(21); assert.equal(1+(bits&0x3fff),1600); assert.equal(1+((bits>>>14)&0x3fff),1600);
   assert(!registry.entries.some(p=>p.productKey===e.productKey),'Scoped visual must not become exact registry photo');

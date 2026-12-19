@@ -93,13 +93,12 @@ def verify(mode, require_fixtures=False):
         raise ValueError('Trilotop reference changed bytes')
     gallery_paths.setdefault(digest, set()).add('dist' + path)
 
-    # These three source files are already normalized lossless 1600px images.
-    # Their derivative copies have the same digest, and only the pinned paths
-    # are permitted, not arbitrary copies or embedded data URLs.
+    # The scoped lossless display derivatives are separately hash-pinned.
+    # Permit only these exact paths, not arbitrary copies or embedded data URLs.
     for e in replacement['entries']:
         digest = e['sha256']
         derivative_path = f'/assets/images/normalized-display/{digest}.webp'
-        if hashlib.sha256(Path('public' + derivative_path).read_bytes()).hexdigest() != digest:
+        if hashlib.sha256(Path('public' + derivative_path).read_bytes()).hexdigest() != e['normalizedDisplaySha256']:
             raise ValueError('Scoped normalized display copy changed bytes')
         gallery_paths.setdefault(digest, set()).add('dist' + derivative_path)
 
