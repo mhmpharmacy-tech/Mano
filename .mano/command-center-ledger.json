@@ -678,6 +678,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50491840177"
       ],
       "note": "Nine applicable exact PR checks passed; plan-only retained 78 of 80 historical targets, two owner exclusions and zero photo approvals. No runtime or public images changed."
+    },
+    {
+      "id": "20261219-aaee744-reference-badge-merge",
+      "type": "merge",
+      "observed_main": "aaee744ea6fd465ca932a80d3572243d35d7152c",
+      "status": "merged-live-not-yet-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/772",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50492641829",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Eleven applicable checks passed on the exact PR head. Removes contradictory legacy badge beside pinned reference while retaining reference limitations. Site marker at subsequent check remained care-review f88d10c, without #772."
     }
   ]
 }
