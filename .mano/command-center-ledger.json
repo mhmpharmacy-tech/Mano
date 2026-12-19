@@ -740,6 +740,89 @@
         "https://pillix.ir/medicine/med-s020"
       ],
       "note": "Retailer search result identifies 120 mg/5mL 120 mL Velotyl Lito; page open failed, no image bytes or rights verified. 60 mL record is distinct. Shafa, Minophen, Velotyl 60 mL identity matches secondary registry; no new publication."
+    },
+    {
+      "id": "20261219-packshot-f1730e30182e8fb9",
+      "type": "image-candidate",
+      "observed_main": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+      "catalog_id": "family:alltone-folimax-30",
+      "source": "https://darunex.com/wp-content/uploads/2024/11/20240424_142437.jpg",
+      "original_sha256": "f1730e30182e8fb90afe8483a715c3fd5caa7627cb4808e391564e69037e5f6e",
+      "output_sha256": "afb399c407735b6bc5016305953691a0276c7dc4d93bdaacb39c67ef702748fc",
+      "status": "private_review_sop_pass_rights_unverified",
+      "evidence": [
+        "https://darunex.com/product/folimax-alton-folic-acid-drops/"
+      ],
+      "note": "front carton with 30 mL and Alltone; distinct from existing Sabads front; actual bytes saved privately, not integrated, no clinical approval."
+    },
+    {
+      "id": "20261219-packshot-f5576b117c35e71c",
+      "type": "image-candidate",
+      "observed_main": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+      "catalog_id": "family:alltone-folimax-30",
+      "source": "https://darunex.com/wp-content/uploads/2024/11/20240424_142442.jpg",
+      "original_sha256": "f5576b117c35e71c61bc6cdc057991f7e644bca99fb5076f842b80270f3bdab4",
+      "output_sha256": "edc6a3892b4407f80c53979b4be37905b78987fea2e603984fc6899d6d34b46d",
+      "status": "private_review_sop_pass_rights_unverified",
+      "evidence": [
+        "https://darunex.com/product/folimax-alton-folic-acid-drops/"
+      ],
+      "note": "Persian panel names Pars Gita Darou and 400 micrograms per mL; recognition/identity evidence only; actual bytes saved privately, not integrated, no clinical approval."
+    },
+    {
+      "id": "20261219-packshot-6f055a73e8017634",
+      "type": "image-candidate",
+      "observed_main": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+      "catalog_id": "family:alltone-folimax-30",
+      "source": "https://darunex.com/wp-content/uploads/2024/11/20240424_142448.jpg",
+      "original_sha256": "6f055a73e80176348072351f31dd83189339cf532b0c4fee8c3e8fe025c5b33d",
+      "output_sha256": "3d767c7e4b634b4c9eb93e633322ef2d83e3953d0eaaaf675c4046a6bb98ab9c",
+      "status": "private_review_sop_pass_rights_unverified",
+      "evidence": [
+        "https://darunex.com/product/folimax-alton-folic-acid-drops/"
+      ],
+      "note": "English label shows vitamin B9 400 micrograms per 1 mL and 30 mL; actual bytes saved privately, not integrated, no clinical approval."
+    },
+    {
+      "id": "20261219-packshot-f2b18183fa07e36f",
+      "type": "image-candidate",
+      "observed_main": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+      "catalog_id": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "source": "https://genesabz.com/storage/uploads/all/2022/08/Vitabiotics-Feroglobin-Plus-Liqui.webp",
+      "original_sha256": "f2b18183fa07e36fb2457bfef79352efbb98bca057fde749114b873d7c4bb79e",
+      "output_sha256": "51cfc87aa08415b74c6c82e6faef035b7d75f9ae07e4b8c0cd54ea8c975ea8ba",
+      "status": "private_review_sop_pass_rights_unverified",
+      "evidence": [
+        "https://genesabz.com/product/956/vitabiotics-ferroglobin-plus"
+      ],
+      "note": "clear 200 mL PLUS package and bottle; local licensee not legible; recognition only; actual bytes saved privately, not integrated, no clinical approval."
+    },
+    {
+      "id": "20261219-packshot-92bfd2405e7db275",
+      "type": "image-candidate",
+      "observed_main": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+      "catalog_id": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "source": "https://api.sabads.com/api/v1/media/01M77Y697K6YBRSCNFZ1GDDVSA/variants/product_main/92bfd2405e7db275c05d6f6fbf411cae",
+      "original_sha256": "92bfd2405e7db275c05d6f6fbf411cae7de5ba4bcec4fb2d34ad9ef364a146a6",
+      "output_sha256": "b148b6625dea5a20ae1427041622ae7e09ed2075db94cefc68a2e58e78f0e280",
+      "status": "private_review_sop_pass_rights_unverified",
+      "evidence": [
+        "https://sabads.com/product/vitabiotics-feroglobin-plus/"
+      ],
+      "note": "alternate 200 mL PLUS bottle and carton; Persian bottle panel not sufficiently legible; actual bytes saved privately, not integrated, no clinical approval."
+    },
+    {
+      "id": "20261219-packshot-1b618e0b34c649e7",
+      "type": "image-candidate",
+      "observed_main": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+      "catalog_id": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "source": "https://darunex.com/wp-content/uploads/2025/01/e863dc.webp",
+      "original_sha256": "1b618e0b34c649e7b9f9878941d8eac492979135d9e286a5d77a896bc7297cf0",
+      "status": "private_original_only_rights_unverified",
+      "evidence": [
+        "https://darunex.com/product/ferroglobin-plus-vitabiotics-syrup/"
+      ],
+      "note": "English nutrition panel. Gray background; original only. Printed directions must not be used to approve pediatric use; clinical and identity hold unchanged.; actual bytes saved privately, not integrated, no clinical approval."
     }
   ]
 }
