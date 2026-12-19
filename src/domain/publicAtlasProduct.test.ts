@@ -118,3 +118,15 @@ test('local Lens leaves unentered identity unknown and does not infer a photo fr
   assert.equal(c.referenceKind,'different_strength');
   assert.ok(c.rows.every(x=>x.status==='unknown'));
 });
+
+ test('retired NAN AL110 is not an active product; NAN LF retains its own photo', () => {
+  const old = 'base:nan-al110';
+  const current = 'family:nan-expertpro-lf';
+  assert.equal(findActiveAtlasProduct(old), undefined);
+  assert.equal(findPublicAtlasProduct(old), undefined);
+  assert.equal(atlasQuestionDraft('atlas:'+old), '');
+  assert.ok(!publicAtlasProducts.some(p => p.key === old));
+  const state = atlasProductPhotoState(current);
+  assert.equal(state.kind, 'available');
+  if (state.kind === 'available') assert.equal(state.entry.visual.productKey, current);
+});
