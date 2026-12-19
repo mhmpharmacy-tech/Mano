@@ -465,6 +465,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/b4be932b811af32a2a97ea338ca75d99fad85407"
       ],
       "note": "NAN-LF mismatch fixed; 19 focused domain tests pass. Added mobile production browser scenario; old head passed all six checks. Current exact-head browser CI pending."
+    },
+    {
+      "id": "20261219-pr750-1e818e0-compare-picker",
+      "type": "test",
+      "observed_main": "9553703446391fd708add0310878cd8781ea93b7",
+      "status": "draft_local_tests_passed_browser_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/750"
+      ],
+      "note": "21 focused tests passed. Comparison picker preserves selected products separately from matching results and progressively reveals more options. 360px browser regression pending."
     }
   ]
 }
