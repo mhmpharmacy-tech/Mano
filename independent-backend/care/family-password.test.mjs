@@ -13,7 +13,7 @@ import { operate } from './operator.mjs';
 import { careApp } from './host.mjs';
 import { createOwnerPanel,openOwnerDatabase,ownerServices } from './owner-panel.mjs';
 import {createOwnerGateway,privateOwnerBind} from './owner-remote.mjs';
-import {ownerOverview,ownerAudit,ownerCreatePharmacy} from './owner-dashboard.mjs';
+import {ownerOverview,ownerAudit,ownerCreatePharmacy,ownerPharmacyAccess} from './owner-dashboard.mjs';
 import {passwordHash} from './family-crypto.mjs';
 import {listOwnerFamilies,disableOwnerFamily} from './owner-accounts.mjs';
 import {listOwnerStaff,listOwnerPharmacies,createPendingOwnerStaff,setOwnerStaffAccess,setupOwnerStaffEmail} from './owner-staff.mjs';
@@ -125,7 +125,9 @@ try{
     const eligible=async()=>Boolean((await admin.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[pendingStaff.accountId])).rowCount);
     assert.equal(await eligible(),false);
     assert.ok((await listOwnerPharmacies(admin,{after:null})).pharmacies.some(p=>p.id===staff.id));
-    assert.ok((await listOwnerStaff(admin,{after:null})).accounts.some(a=>a.accountId===pendingStaff.accountId&&a.pending&&!a.active));
+    const beforeStaffEmail=await listOwnerStaff(admin,{after:null});
+    assert.equal(beforeStaffEmail.emailSchemaAvailable,false);
+    assert.ok(beforeStaffEmail.accounts.some(a=>a.accountId===pendingStaff.accountId&&a.pending&&!a.active&&!a.hasPassword));
     const approval={accountId:pendingStaff.accountId,action:'approve',confirmed:true,verificationRef:'fixture-reviewed-reference'};
     await assert.rejects(setOwnerStaffAccess(admin,{...approval,confirmed:false}));
     await assert.rejects(setOwnerStaffAccess(admin,{...approval,verificationRef:'SYNTHETIC-TEST'}));
@@ -347,9 +349,15 @@ try{
   await setOwnerStaffAccess(admin,{accountId:staffAccount.accountId,action:'approve',verificationRef:'fixture-verified-reference',confirmed:true});
   await assert.rejects(setupOwnerStaffEmail(pool,staffSetup,authEnv));
   await assert.rejects(setupOwnerStaffEmail(admin,{...staffSetup,confirmed:false},authEnv));
+  const listedStaff=async()=>{const result=await listOwnerStaff(admin,{after:null});assert.equal(result.emailSchemaAvailable,true);return result.accounts.find(a=>a.accountId===staffAccount.accountId);};
+  assert.equal((await listedStaff()).hasPassword,false);
   const setup=await setupOwnerStaffEmail(admin,staffSetup,authEnv);
+  assert.equal((await listedStaff()).hasPassword,false);
   await assert.rejects(staffAuth.enroll('a'.repeat(43),password),{code:'AUTH_FAILED'});
   await staffAuth.enroll(setup.code,password);
+  assert.equal((await listedStaff()).hasPassword,true);
+  assert.equal((await listedStaff()).hasKey,false);
+  await assert.rejects(setupOwnerStaffEmail(admin,staffSetup,authEnv));
   await assert.rejects(staffAuth.enroll(setup.code,password),{code:'AUTH_FAILED'});
   await assert.rejects(staffAuth.begin(staffSetup.email,'Wrong synthetic password value'),{code:'AUTH_FAILED'});
   await assert.rejects(staffAuth.begin('family@example.com',password),{code:'AUTH_FAILED'});
@@ -376,6 +384,59 @@ try{
   const auditStaff=await createPendingOwnerStaff(admin,{label:'Dashboard staff fixture',pharmacyId:fixture.pharmacyId,confirmed:true});
   await setOwnerStaffAccess(admin,{accountId:auditStaff.accountId,action:'approve',confirmed:true,verificationRef:'fixture-owner-reviewed'});
   await setOwnerStaffAccess(admin,{accountId:auditStaff.accountId,action:'suspend',confirmed:true,verificationRef:null});
+  // Inactive pharmacies remain discoverable to the owner, but not assignable.
+  const inactiveFixture=await ownerCreatePharmacy(admin,{name:'Inactive pharmacy inventory fixture',confirmed:true});
+  await admin.query('UPDATE mano_care.pharmacies SET active=false WHERE id=$1',[inactiveFixture.pharmacyId]);
+  assert.ok(!(await listOwnerPharmacies(admin,{after:null})).pharmacies.some(p=>p.id===inactiveFixture.pharmacyId));
+  assert.ok((await listOwnerPharmacies(admin,{after:null,includeInactive:true})).pharmacies.some(p=>p.id===inactiveFixture.pharmacyId&&p.active===false));
+  await assert.rejects(listOwnerPharmacies(admin,{after:null,includeInactive:'true'}));
+  await assert.rejects(createPendingOwnerStaff(admin,{label:'Blocked inactive assignment fixture',pharmacyId:inactiveFixture.pharmacyId,confirmed:true}));
+  const lifecycle=await ownerCreatePharmacy(admin,{name:'Pharmacy lifecycle fixture',confirmed:true});
+  const staffLifecycle=await createPendingOwnerStaff(admin,{label:'Lifecycle pharmacist fixture',pharmacyId:lifecycle.pharmacyId,confirmed:true});
+  await setOwnerStaffAccess(admin,{accountId:staffLifecycle.accountId,action:'approve',confirmed:true,verificationRef:'fixture-lifecycle-reviewed'});
+  const requestAccess={pharmacyId:lifecycle.pharmacyId,action:'suspend',confirmed:true};
+  await assert.rejects(ownerPharmacyAccess(admin,{...requestAccess,confirmed:false}));
+  await assert.rejects(ownerPharmacyAccess(pool,requestAccess));
+  await admin.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES($1,$2)',['lifecycle-session-fixture',staffLifecycle.accountId]);
+  // A concurrent account operation holds the same transaction lock used by
+  // care requests and session issuance. The owner must wait, then revoke
+  // even a session committed immediately before the suspension.
+  const held=await admin.connect();
+  let suspension;
+  try{
+    await held.query('BEGIN');
+    const {rows:[pid]}=await held.query('SELECT pg_backend_pid() AS id');
+    await held.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[staffLifecycle.accountId]);
+    suspension=ownerPharmacyAccess(admin,requestAccess);
+    // Attach the rejection handler immediately; assert the outcome after releasing.
+    suspension.catch(()=>{});
+    let blocked=false;
+    for(let i=0;i<100&&!blocked;i++){
+      const {rows:[state]}=await admin.query("SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE $1::integer=ANY(pg_blocking_pids(pid)) AND wait_event_type='Lock') AS blocked",[pid.id]);
+      blocked=state.blocked;
+      if(!blocked)await new Promise(resolve=>setTimeout(resolve,25));
+    }
+    assert.equal(blocked,true,'Pharmacy suspension must wait for the account transaction');
+    assert.equal((await held.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[staffLifecycle.accountId])).rowCount,1);
+    await held.query('INSERT INTO mano_care.sessions(digest,account_id) VALUES($1,$2)',['lifecycle-concurrent-session-fixture',staffLifecycle.accountId]);
+    await held.query('COMMIT');
+  }finally{
+    await held.query('ROLLBACK');
+    held.release();
+    if(suspension)await suspension.catch(()=>{});
+  }
+  assert.equal((await suspension).status,'suspended');
+  assert.equal((await admin.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[staffLifecycle.accountId])).rowCount,0);
+  assert.equal((await admin.query('SELECT 1 FROM mano_care.sessions WHERE account_id=$1',[staffLifecycle.accountId])).rowCount,0);
+  await assert.rejects(operate(admin,'pharmacist',{label:'demo-blocked-lifecycle',pharmacyId:lifecycle.pharmacyId,verificationRef:'SYNTHETIC-TEST'}));
+  await assert.rejects(setOwnerStaffAccess(admin,{accountId:staffLifecycle.accountId,action:'approve',confirmed:true,verificationRef:'fixture-lifecycle-reviewed'}));
+  assert.equal((await ownerPharmacyAccess(admin,{...requestAccess,action:'reopen'})).status,'reopened');
+  assert.equal((await admin.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[staffLifecycle.accountId])).rowCount,0);
+  assert.equal((await admin.query('SELECT 1 FROM mano_care.sessions WHERE account_id=$1',[staffLifecycle.accountId])).rowCount,0);
+  assert.deepEqual((await admin.query('SELECT kind FROM mano_care.owner_audit WHERE subject_id=$1 ORDER BY id',[lifecycle.pharmacyId])).rows.map(r=>r.kind),['pharmacy_created','pharmacy_disabled','pharmacy_enabled']);
+  await setOwnerStaffAccess(admin,{accountId:staffLifecycle.accountId,action:'approve',confirmed:true,verificationRef:'fixture-lifecycle-rechecked'});
+  assert.equal((await admin.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[staffLifecycle.accountId])).rowCount,1);
+  assert.equal((await admin.query('SELECT 1 FROM mano_care.sessions WHERE account_id=$1',[staffLifecycle.accountId])).rowCount,0);
   const overview=await ownerOverview(admin,{});
   assert.ok(overview.pharmacies>0&&overview.suspended>0&&overview.audit&&overview.staffEmailSchema);
   const history=await ownerAudit(admin,{before:null});
@@ -425,6 +486,47 @@ try{
       await mobile.getByRole('heading',{name:'مدیریت مانوکید',exact:true}).waitFor();
       await mobile.getByRole('button',{name:'به‌روزرسانی وضعیت',exact:true}).click();
       await mobile.locator('#metrics .metric').first().waitFor();
+      // Verify the actual owner browser flow, not just the privileged service functions.
+      const pharmacyName='Owner browser onboarding fixture',staffLabel='Owner browser pharmacist fixture';
+      const confirmNext=()=>mobile.once('dialog',dialog=>dialog.accept());
+      await mobile.locator('#pharmacyName').fill(pharmacyName);
+      confirmNext();
+      await mobile.locator('#pharmacyCreate').click();
+      await mobile.locator('#status').getByText('داروخانه ثبت شد.',{exact:true}).waitFor();
+      const {rows:[createdPharmacy]}=await admin.query('SELECT id FROM mano_care.pharmacies WHERE name=$1',[pharmacyName]);
+      assert.ok(createdPharmacy);
+      await mobile.locator('#pharmacyListLoad').click();
+      await mobile.locator('#pharmacyList li').filter({hasText:'Inactive pharmacy inventory fixture — غیرفعال'}).waitFor();
+      await mobile.locator('#pharmacyLoad').click();
+      await mobile.locator('#staffPharmacy option').filter({hasText:pharmacyName}).waitFor({state:'attached'});
+      assert.equal(await mobile.locator('#staffPharmacy option').filter({hasText:'Inactive pharmacy inventory fixture'}).count(),0);
+      await mobile.locator('#staffPharmacy').selectOption(createdPharmacy.id);
+      await mobile.locator('#staffLabel').fill(staffLabel);
+      confirmNext();
+      await mobile.locator('#staffCreate').click();
+      const staffRow=mobile.locator('#staffList li').filter({hasText:staffLabel});
+      await staffRow.getByText(/در انتظار تأیید/).waitFor();
+      const {rows:[createdStaff]}=await admin.query('SELECT id,active FROM mano_care.accounts WHERE label=$1 AND pharmacy_id=$2',[staffLabel,createdPharmacy.id]);
+      assert.equal(createdStaff.active,false);
+      const approveDialog=async dialog=>{
+        if(dialog.type()==='prompt')await dialog.accept('fixture-browser-reviewed');
+        else if(dialog.type()==='confirm')await dialog.accept();
+        else await dialog.dismiss();
+      };
+      mobile.on('dialog',approveDialog);
+      try{
+        await staffRow.getByRole('button',{name:'تأیید دسترسی',exact:true}).click();
+        await staffRow.getByRole('button',{name:'تعلیق دسترسی',exact:true}).waitFor();
+      }finally{mobile.off('dialog',approveDialog);}
+      assert.equal((await admin.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[createdStaff.id])).rowCount,1);
+      assert.equal((await admin.query('SELECT 1 FROM mano_care.credentials WHERE account_id=$1',[createdStaff.id])).rowCount,0);
+      assert.equal((await admin.query('SELECT 1 FROM mano_care.staff_passwords WHERE account_id=$1',[createdStaff.id])).rowCount,0);
+      confirmNext();
+      await staffRow.getByRole('button',{name:'تعلیق دسترسی',exact:true}).click();
+      await staffRow.getByText(/ — تعلیق/).waitFor();
+      assert.equal((await admin.query('SELECT 1 FROM mano_care.eligible_accounts WHERE id=$1',[createdStaff.id])).rowCount,0);
+      assert.deepEqual((await admin.query('SELECT kind FROM mano_care.owner_audit WHERE subject_id=$1 ORDER BY id',[createdStaff.id])).rows.map(r=>r.kind),['staff_created','staff_approved','staff_suspended']);
+      console.log('PASS: mobile owner browser registers pharmacy, creates locked staff, explicitly approves and suspends access with an audit trail and no implicit credentials.');
       await mobile.getByRole('button',{name:'نمایش گزارش',exact:true}).click();
       await mobile.locator('#auditList li').first().waitFor();
       assert.equal(await mobile.evaluate(()=>localStorage.length+sessionStorage.length),0);

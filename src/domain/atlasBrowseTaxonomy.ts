@@ -1,0 +1,22 @@
+/** Browse shelves only. Product group, clinical meaning and image identity
+ * continue to come from the canonical catalog and image registries. */
+export const ATLAS_CATEGORIES: Record<string, string> = {
+  medicine: 'داروها', supplement: 'مکمل‌ها', formula: 'شیر خشک معمولی',
+  special_formula: 'شیر خشک تخصصی', food: 'غذای کمکی', cough: 'محصولات سرفه',
+  skin_care: 'پوست', appetite_growth: 'رشد و اشتها', baby_cleanser: 'شوینده کودک',
+  teething: 'دندان درآوردن', diaper_care: 'مراقبت پوشک', sun_care: 'ضد آفتاب',
+  oral_care: 'دهان و دندان', colic_support: 'کولیک', special_nutrition: 'تغذیه تخصصی',
+};
+
+export const ATLAS_CATEGORY_SHELVES = [
+  { id: 'medicine-supplements', label: 'دارو و مکمل', categories: ['medicine', 'supplement'] },
+  { id: 'feeding-growth', label: 'تغذیه و رشد', categories: ['formula', 'special_formula', 'food', 'special_nutrition', 'appetite_growth'] },
+  { id: 'skin-hygiene', label: 'پوست و بهداشت', categories: ['skin_care', 'baby_cleanser', 'diaper_care', 'sun_care', 'oral_care', 'teething'] },
+  { id: 'cough-colic', label: 'فرآورده‌های سرفه و کولیک', categories: ['cough', 'colic_support'] },
+] satisfies ReadonlyArray<{ id: string; label: string; categories: readonly string[] }>;
+
+export function countAtlasCategories(products: readonly { group: string }[]) {
+  const counts = new Map<string, number>();
+  for (const { group } of products) counts.set(group, (counts.get(group) ?? 0) + 1);
+  return counts;
+}

@@ -1,0 +1,758 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "0731c7768e8afe7164adb6b64e1a27d4daf1c24f",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Existing clinical registry remains authoritative. Source observations are not new approvals, dose guidance, formulation overrides, or efficacy endorsements. No unverified number exported to runtime. 24 rows inventoried, only 12 with new source observations; remaining 12 not newly source-verified. No patient activation.",
+  "sourceRegister": {
+    "R_DROP": {
+      "url": "https://farabiotic.com/fa_ir/ramnoflor/",
+      "type": "manufacturer",
+      "access": "direct HTML",
+      "section": "composition, storage, pack"
+    },
+    "R_PDF": {
+      "url": "https://farabiotic.com/wp-content/uploads/2022/08/Ramnoflor-Drop-Leaflet-1400-12.pdf",
+      "type": "manufacturer leaflet",
+      "access": "page 1 screenshot reviewed; extracted text unreliable",
+      "section": "composition, age, after-opening storage"
+    },
+    "R_SACH": {
+      "url": "https://farabiotic.com/fa_ir/ساشه-رامنوفلور/",
+      "type": "manufacturer",
+      "access": "direct HTML",
+      "section": "composition and intended age"
+    },
+    "ATO": {
+      "url": "https://farabiotic.com/fa_ir/قطره-پروبیوتیک/atoflor-drops/",
+      "type": "manufacturer",
+      "access": "direct HTML",
+      "section": "composition, storage, after opening"
+    },
+    "SAB": {
+      "url": "https://farabiotic.com/fa_ir/ساشه-سابولار/",
+      "type": "manufacturer",
+      "access": "direct HTML and indexed composition",
+      "section": "composition, antifungals, storage"
+    },
+    "REU": {
+      "url": "https://farabiotic.com/fa_ir/ساشه-روتفلور/",
+      "type": "manufacturer",
+      "access": "direct HTML",
+      "section": "composition, age and advertised indications, storage"
+    },
+    "BG": {
+      "url": "https://www.biogaia.com/products/protectis-baby-drops",
+      "type": "international manufacturer",
+      "access": "direct HTML",
+      "section": "Supplement Facts; US version only"
+    },
+    "BGD": {
+      "url": "https://www.biogaia.com/products/protectis-baby-drops-vitamin-d",
+      "type": "international manufacturer",
+      "access": "direct HTML",
+      "section": "Supplement Facts; distinct US vitamin D variant"
+    },
+    "PED": {
+      "url": "https://asamdaroo.com/product/zist-takhmir-pedilact-15-ml-oral-drops/",
+      "type": "retailer",
+      "access": "indexed excerpt only",
+      "section": "reported species"
+    },
+    "KIDI": {
+      "url": "https://asamdaroo.com/product/zist-takhmir-kidi-lact-15-sachets/",
+      "type": "retailer",
+      "access": "indexed excerpt only",
+      "section": "reported count and species"
+    },
+    "KIDI2": {
+      "url": "https://sabads.com/product/zist-takhmir-kidi-lact-15sachets/",
+      "type": "retailer",
+      "access": "indexed excerpt only",
+      "section": "reported count"
+    },
+    "KIDIZ": {
+      "url": "https://asamdaroo.com/product/zist-takhmir-kidi-lact-zinc-15-sachets/",
+      "type": "retailer",
+      "access": "indexed excerpt only",
+      "section": "reported count and species"
+    },
+    "PROT": {
+      "url": "https://asamdaroo.com/product/protect-gostaresh-milad-farmed-15-ml/",
+      "type": "retailer",
+      "access": "indexed excerpt only",
+      "section": "reported species"
+    },
+    "WELL": {
+      "url": "https://ebneyamin.ir/Store/prozist-wellgut-eczema-30-sachet/",
+      "type": "retailer",
+      "access": "indexed excerpt only",
+      "section": "reported composition"
+    },
+    "AD3": {
+      "url": "https://ebneyamin.ir/Store/wellgut-ad3-15ml/",
+      "type": "retailer",
+      "access": "indexed excerpt only",
+      "section": "different named AD3 variant; no identity transfer"
+    },
+    "IBS": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12314588/",
+      "type": "guideline",
+      "year": 2025,
+      "access": "direct full HTML, recommendation and Table 7 reviewed",
+      "section": "pro-/synbiotics; IBS; age 4–18"
+    },
+    "ECZ": {
+      "url": "https://www.cochrane.org/evidence/CD006135_probiotics-treating-eczema",
+      "type": "systematic review",
+      "year": 2018,
+      "access": "direct summary and abstract",
+      "section": "key results and GRADE"
+    },
+    "AGA": {
+      "url": "https://gastro.org/clinical-guidance/role-of-probiotics-in-the-management-of-gastrointestinal-disorders/",
+      "type": "guideline",
+      "year": 2020,
+      "access": "indexed recommendation; direct access failed",
+      "section": "acute infectious gastroenteritis"
+    },
+    "REV": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+      "type": "review",
+      "year": 2026,
+      "access": "indexed abstract",
+      "section": "colic, constipation, update to ESPGHAN"
+    },
+    "NEW": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42477222/",
+      "type": "systematic review",
+      "year": 2026,
+      "access": "indexed abstract; direct browser check",
+      "section": "functional abdominal pain; full text pending"
+    }
+  },
+  "claims": [
+    {
+      "id": "IBS-LGG-2025",
+      "sources": [
+        "IBS"
+      ],
+      "population": "4–18 years, diagnosed IBS",
+      "certainty": "moderate, conditional, small effect",
+      "fa": "LGG برای IBS تشخیص‌داده‌شده در سن ۴ تا ۱۸ سال پیشنهاد مشروط است؛ انتقال به تمام دردهای شکمی، همه سویه‌ها و سن پایین‌تر مجاز نیست."
+    },
+    {
+      "id": "IBS-MULTI-2025",
+      "sources": [
+        "IBS"
+      ],
+      "population": "4–18 years AP-DGBI",
+      "certainty": "low, conditional, small overall effect",
+      "fa": "برخی ترکیب‌های چندسویه و سین‌بیوتیک‌ها ممکن است سود محدود داشته باشند؛ تعداد سویه بیشتر معیار اثربخشی نیست."
+    },
+    {
+      "id": "ECZ-2018",
+      "sources": [
+        "ECZ"
+      ],
+      "population": "diagnosed eczema, mixed ages mostly pediatric",
+      "certainty": "moderate for participant-rated symptoms",
+      "fa": "مرور قدیمی کاکرین کاهش ناچیز یا بدون تفاوت در علائم گزارش کرده؛ این به معنی اثبات عدم اثر همه فرمول‌های جدید نیست."
+    },
+    {
+      "id": "AGE-AGA-2020",
+      "sources": [
+        "AGA"
+      ],
+      "population": "children with acute infectious gastroenteritis",
+      "certainty": "indexed conditional recommendation, full guideline not read",
+      "fa": "AGA مصرف پروبیوتیک را در گاستروانتریت عفونی حاد کودکان پیشنهاد نمی‌کند؛ اختلاف با ESPGHAN حفظ شود و ORS اولویت دارد."
+    },
+    {
+      "id": "CONST-2026",
+      "sources": [
+        "REV"
+      ],
+      "population": "pediatric review",
+      "certainty": "abstract only",
+      "fa": "مرور ۲۰۲۶ شواهد کافی برای تغییر توصیه‌های ESPGHAN گزارش نکرد و برای یبوست توصیه پروبیوتیک ندارد."
+    },
+    {
+      "id": "FAP-2026",
+      "sources": [
+        "NEW"
+      ],
+      "population": "pediatric functional abdominal pain disorders",
+      "certainty": "abstract only; no independent grading",
+      "fa": "مرور ۲۰۲۶ کاهش محدود درد را گزارش کرده؛ تعیین سویه و مقدار نیازمند مطالعات استاندارد و بررسی متن کامل است."
+    }
+  ],
+  "rows": [
+    {
+      "key": "base:zisttakhmir-pedilact",
+      "name": "قطره پروبیوتیک پدی لاکت زیست تخمیر (۱۵ میلی‌لیتر)",
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "reportedIdentity": null,
+      "observation": {
+        "sources": [
+          "PED"
+        ],
+        "findingFa": "فروشنده سه گونه روتری، رامنوسوس و اینفنتیس همراه FOS را گزارش کرده؛ کد سویه و مقدار تأیید نشده.",
+        "nextFa": "تطبیق با بروشور تولیدکننده؛ نسخه 3 Plus جدا بررسی شود.",
+        "priority": "P1"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:zisttakhmir-kidilact",
+      "name": "ساشه پروبیوتیک کیدی لاکت زیست تخمیر (۱۵ عددی)",
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "reportedIdentity": null,
+      "observation": {
+        "sources": [
+          "KIDI",
+          "KIDI2"
+        ],
+        "findingFa": "یک فروشنده هفت سویه می‌گوید اما فهرست طولانی‌تری درج کرده؛ فروشنده دیگر ده سویه گزارش کرده است. تعداد قطعی و فرمولاسیون قابل استنتاج نیست.",
+        "nextFa": "جدول ترکیبات بسته ۱۵ ساشه و هر شناسه سویه/CFU بررسی شود.",
+        "priority": "P0"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:zisttakhmir-kidilact-zinc",
+      "name": "ساشه کیدی لاکت زینک زیست تخمیر (۱۵ عددی)",
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "reportedIdentity": null,
+      "observation": {
+        "sources": [
+          "KIDIZ"
+        ],
+        "findingFa": "فهرست گونه‌ها و عدد هفت سویه در گزارش فروشنده سازگار نیستند؛ مقدار المنتال زینک تأیید نشده.",
+        "nextFa": "تطبیق تعداد سویه و مقدار زینک؛ محاسبه هم‌پوشانی تا تعیین مقدار مسدود.",
+        "priority": "P0"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:zisttakhmir-kidiguard",
+      "name": "ساشه پروبیوتیک کیدی گارد زیست تخمیر",
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "reportedIdentity": null,
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:biogaia-drops",
+      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
+      "existingProfileIds": [
+        "biogaia-protectis-dsm17938-review"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "Limosilactobacillus reuteri DSM 17938",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "5 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "BG",
+          "BGD"
+        ],
+        "findingFa": "نسخه معمولی آمریکا DSM 17938 و ۱۰۰ میلیون CFU در پنج قطره گزارش می‌کند؛ نسخه D همین سویه و ۴۰۰ IU ویتامین D در پنج قطره دارد. این دو نسخه مستقل‌اند؛ ترکیب ایران از نسخه آمریکا نتیجه‌گیری نشود.",
+        "nextFa": "تطبیق بسته ۵ میلی‌لیتری ایران، وجود یا عدم وجود D و مقدار واقعی.",
+        "priority": "P0"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:takgene-biolact",
+      "name": "قطره پروبیوتیک بایو لاکت تک ژن فارما (۱۵ میلی‌لیتر)",
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "reportedIdentity": null,
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:takgene-biokid",
+      "name": "پودر پروبیوتیک بایوکید تک ژن فارما",
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "reportedIdentity": null,
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:gmp-prokid-drops",
+      "name": "قطره پروبیوتیک پروکید پویا گسترش میلاد فارمد (۱۵ میلی‌لیتر)",
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "reportedIdentity": null,
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:gmp-prokid-sachet",
+      "name": "ساشه پروبیوتیک پروکید گسترش میلاد فارمد",
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "reportedIdentity": null,
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:gmp-protect-pouya",
+      "name": "قطره پروبیوتیک پروتکت پویا گسترش میلاد فارمد",
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "reportedIdentity": null,
+      "observation": {
+        "sources": [
+          "PROT"
+        ],
+        "findingFa": "فروشنده گونه رامنوسوس را گزارش کرده، کد سویه نامعلوم است.",
+        "nextFa": "بروشور سازنده و کد سویه؛ عدم انتساب LGG از نام گونه.",
+        "priority": "P1"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:parsilact-kidiflora",
+      "name": "ساشه پروبیوتیک کیدی فلورا پارسی لاکت",
+      "existingProfileIds": [
+        "supplement-reuteri-unidentified-strain-sachet"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "Limosilactobacillus reuteri (شناسه سویه نامشخص)",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:yomogi-capsule",
+      "name": "کپسول پروبیوتیک یوموگی آیریانیک",
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "reportedIdentity": null,
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "name": "قطره رامنوفلور فرابیوتیک — 5 میلی‌لیتر",
+      "existingProfileIds": [
+        "supplement-probiotic-1"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "Lactobacillus rhamnosus؛ شناسه سویه نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": "50 میلیارد سلول فعال / 10 قطره",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "R_DROP",
+          "R_PDF"
+        ],
+        "findingFa": "صفحه سازنده ۵۰ میلیارد سلول در ۱۰ قطره، گونه رامنوسوس و بسته ۵ میلی‌لیتر را گزارش می‌کند. تصویر بروشور همان مبنای ۱۰ قطره را نشان می‌دهد؛ متن ماشینی PDF مبنای دیگری ایجاد کرده و معتبر نیست. شناسه سویه نامشخص؛ عدد فعلاً صرفاً گزارش منبع است. تصویر بروشور حداکثر یک ماه پس از بازکردن را گزارش می‌کند.",
+        "nextFa": "بسته جاری، کد سویه، CFU در پایان عمر قفسه و زمان پس از بازشدن تأیید شود.",
+        "priority": "P0"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-sachet-10",
+      "name": "ساشه رامنوفلور فرابیوتیک — 10 ساشه",
+      "existingProfileIds": [
+        "supplement-probiotic-2"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "Lacticaseibacillus rhamnosus (LGG گزارش‌شده)؛ مقدار CFU نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "10 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "R_SACH",
+          "IBS"
+        ],
+        "findingFa": "سازنده LGG و کاربرد بالای دو سال را گزارش کرده؛ نمایش توان و واحد CFU مبهم است. راهنمای IBS 2025 جمعیت ۴ تا ۱۸ سال را پوشش می‌دهد، نه همه کودکان بالای دو سال.",
+        "nextFa": "تطبیق کد سویه و CFU روی بسته؛ منع انتقال اندیکاسیون به قطره یا سن پایین‌تر.",
+        "priority": "P0"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-atoflor-drops-5",
+      "name": "قطره آتوفلور فرابیوتیک — 5 میلی‌لیتر",
+      "existingProfileIds": [
+        "supplement-probiotic-3"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "Lactobacillus rhamnosus + Bifidobacterium lactis؛ شناسه سویه نامشخص",
+        "form": "قطره خوراکی",
+        "strength": "1 میلیارد سلول فعال مجموع / 5 قطره",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "ATO",
+          "ECZ"
+        ],
+        "findingFa": "سازنده مجموع یک میلیارد سلول از دو گونه در پنج قطره، نگهداری ۲ تا ۸ درجه و یک ماه پس از باز شدن را گزارش می‌کند. سهم و کد هر سویه مشخص نیست. ادعای آلرژی/اگزما مستقل از هویت محصول نیازمند اثبات است.",
+        "nextFa": "کد هر سویه، سهم CFU و برچسب جاری؛ عدم انتشار ادعای درمان اگزما.",
+        "priority": "P1"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-sabular-sachet-10",
+      "name": "ساشه سابولار فرابیوتیک — 10 ساشه",
+      "existingProfileIds": [
+        "supplement-probiotic-4"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "Saccharomyces boulardii؛ شناسه سویه نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": "250 mg/sachet؛ CFU نیازمند تطبیق",
+        "pack": "10 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "SAB"
+        ],
+        "findingFa": "سازنده پنج میلیارد سلول مخمر در ساشه یک گرمی و کاهش اثر همراه ضدقارچ خوراکی را گزارش می‌کند. جرم کل ساشه با جرم ماده فعال یکسان نیست؛ ۲۵۰ میلی‌گرم موجود در کاتالوگ بدون تطبیق بروشور ساشه پذیرفته نشود.",
+        "nextFa": "کد سویه، جرم ماده فعال و CFU، نگهداری و نسخه جاری؛ هشدار کاتتر و نقص ایمنی حفظ شود.",
+        "priority": "P0"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-reuteflor-sachet-10",
+      "name": "ساشه روتفلور فرابیوتیک — 10 ساشه",
+      "existingProfileIds": [
+        "supplement-probiotic-5"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "Lactobacillus reuteri؛ تفاوت فرمول‌های گزارش‌شده نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "10 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "REU",
+          "IBS",
+          "REV"
+        ],
+        "findingFa": "سازنده ۸۰۰ میلیون CFU در هر ساشه، گونه روتری و سن بالای دو سال را گزارش می‌کند؛ کد سویه مشخص نیست. ادعای یبوست مزمن با مرور ۲۰۲۶ که توصیه روتین پروبیوتیک برای یبوست ندارد قابل تعمیم نیست. ساشه را با قطره کولیک یکی ندانید.",
+        "nextFa": "کد سویه و نسخه دقیق؛ بررسی مستقل شواهد درد عملکردی و یبوست.",
+        "priority": "P0"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "name": "آرتا بیوتیک بی بی سین‌بیوتیک — 30 ساشه",
+      "existingProfileIds": [
+        "supplement-probiotic-6"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "Bifidobacterium lactis BB-12 + FOS",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-bbcare-15",
+      "name": "بی بی کر زیست تخمیر — 15 میلی‌لیتر",
+      "existingProfileIds": [
+        "supplement-probiotic-7"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "پروبیوتیک + پری‌بیوتیک؛ سویه‌ها و مقادیر نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-wellgut-d3-15",
+      "name": "ول گات D3 زیست تخمیر — 15 میلی‌لیتر",
+      "existingProfileIds": [
+        "supplement-probiotic-8"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "Lactobacillus reuteri + vitamin D3؛ مقدار و شناسه سویه نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "AD3"
+        ],
+        "findingFa": "منبع فروشنده نسخه AD3 با نام متفاوت و ترکیب گزارش‌شده متفاوت را معرفی می‌کند؛ نه تأیید نسخه D3 و نه دلیل تغییر هویت آن است.",
+        "nextFa": "تطبیق نام کامل، بارکد اختیاری، برچسب و مقدار D/A؛ عدم ادغام AD3 و D3.",
+        "priority": "P0"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-wellgut-one-15",
+      "name": "ول گات وان زیست تخمیر — 15 میلی‌لیتر",
+      "existingProfileIds": [
+        "supplement-probiotic-9"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "پروبیوتیک؛ گونه، سویه، CFU و وجود پری‌بیوتیک تأیید نشده",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-wellgut-eczema-30",
+      "name": "ول گات اگزما پروزیست — 30 ساشه",
+      "existingProfileIds": [
+        "supplement-probiotic-10"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "سه نوع پروبیوتیک + اینولین؛ شناسه سویه‌ها نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "WELL",
+          "ECZ"
+        ],
+        "findingFa": "فروشنده سه نوع پروبیوتیک و اینولین گزارش کرده؛ مرور Cochrane 2018 برای علائم اگزما تفاوت کم یا صفر با قطعیت متوسط گزارش می‌کند. این مرور مختص همین برند نیست و جستجوی شواهد جدیدتر لازم است.",
+        "nextFa": "فرمول دقیق، مطالعه همان سویه/ترکیب و شواهد جدیدتر.",
+        "priority": "P1"
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-wellgut-gum-gut-30",
+      "name": "ول گات گام و گات پروزیست — 30 قرص",
+      "existingProfileIds": [
+        "supplement-probiotic-11"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "پروبیوتیک؛ ترکیب کامل نیازمند تطبیق",
+        "form": "قرص جویدنی",
+        "strength": null,
+        "pack": "30 قرص",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-wellgut-multi-kids-30",
+      "name": "ول گات مولتی کیدز — 30 قرص",
+      "existingProfileIds": [
+        "supplement-probiotic-12"
+      ],
+      "existingDossierIds": [],
+      "reportedIdentity": {
+        "active": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق",
+        "form": "قرص جویدنی",
+        "strength": null,
+        "pack": "30 قرص",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": null,
+      "reviewStatus": "inventory_only_no_new_product_source",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "proposedTests": [
+    "same species but missing strain never matches LGG",
+    "Iranian pack cannot inherit US BioGaia vitamin D",
+    "unknown CFU per strain never inferred from total",
+    "manufacturer and retailer conflict never resolved by averaging",
+    "PDF screenshot preferred over erroneous extraction but exact pack revision still required",
+    "IBS age 2 not covered by age 4–18 guideline",
+    "antifungal interaction applies to reported yeast product pending label confirmation",
+    "preterm/central line/severe immunocompromise blocks automatic suggestion",
+    "eczema brand name never implies validated efficacy"
+  ],
+  "testsExecuted": [
+    "24 exact unique active keys",
+    "all observation and claim source IDs resolve",
+    "all label, clinical, dose and publication flags false"
+  ]
+}

@@ -1,43 +1,111 @@
+import { buildAtlasBabyCareCounseling } from '../domain/atlasBabyCareCounseling.ts';
+import { buildAtlasDermatologyCounseling } from '../domain/atlasDermatologyCounseling.ts';
+import { buildAtlasRespiratoryCounseling } from '../domain/atlasRespiratoryCounseling.ts';
+import { AtlasNutritionCounseling } from './AtlasNutritionCounseling.tsx';
 import { MedicationUseEducation } from './MedicationUseEducation.tsx';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
-import { useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useMano } from '../state/ManoStore.tsx';
-import { findPublicAtlasProduct, findActiveAtlasProduct } from '../domain/publicAtlasProduct.ts';
+import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct } from '../domain/publicAtlasProduct.ts';
 import { atlasResidualReference } from '../domain/atlasResidualReference.ts';
 import { ATLAS_IDENTITY_FIELDS } from '../domain/atlasComparison.ts';
+
+function DifferentPackageDisclosure({children}:{children:ReactNode}) {
+  const [open,setOpen]=useState(false);
+  const panelId=useId();
+  return <div data-testid="atlas-different-package-reference" className="space-y-2">
+    <p className="text-sm font-bold">عکس دقیق این فرآورده ثبت نشده است.</p>
+    <button type="button" className="mano-btn-outline min-h-[44px]" aria-expanded={open} aria-controls={panelId} onClick={()=>setOpen(!open)}>{open?'پنهان‌کردن تصویر مرجع متفاوت':'نمایش تصویر مرجع متفاوت'}</button>
+    <div id={panelId} hidden={!open}>{open?children:null}</div>
+  </div>;
+}
 
 export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
   const product=findActiveAtlasProduct(productKey);
-  const entry=findPublicAtlasProduct(productKey);
+  const photo=atlasProductPhotoState(productKey);
   const residual=atlasResidualReference(productKey);
+  const regionalPack=residual?.kind==='regional_pack';
+  const entry=!regionalPack&&photo.kind==='available'?photo.entry:undefined;
+  const babyCare=buildAtlasBabyCareCounseling(productKey);
+  const dermatology=buildAtlasDermatologyCounseling(productKey);
+  const respiratory=buildAtlasRespiratoryCounseling(productKey);
   const [failed,setFailed]=useState(false);
+  const headingRef=useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(()=>{
+    headingRef.current?.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'instant'});
+  },[productKey]);
+  const residualImage=residual && (failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر مرجع در دسترس نیست</p>:<a href={residual.path} target="_blank" rel="noopener noreferrer" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(residual.path)} decoding="async" loading="lazy" alt={residual.title} onError={()=>setFailed(true)} className="block h-full w-full object-contain"/></a>);
   return <section className="space-y-4 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4" dir="rtl" data-testid="atlas-product-detail">
-    <button type="button" className="mano-btn-outline min-h-[44px]" onClick={()=>navigate({name:'product-atlas'})}>بازگشت به اطلس</button>
+    <button type="button" className="mano-btn-outline min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'product-atlas'})}>بازگشت به اطلس</button>
     {!product?<p role="status">این محصول در کاتالوگ فعال در دسترس نیست. از اطلس دوباره جست‌وجو کنید.</p>:<>
-      <h1 className="font-display-fa text-xl font-extrabold break-words">{product.name}</h1>
-      {entry?<>
-      <p className="text-sm leading-7">{entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'مرجع ظاهری بسته؛ اصالت و متن برچسب را مستقل بررسی کنید.'}</p>
-      {entry.visual.visualKind==='reference_reconstruction'&&<p className="text-sm font-bold">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
-      {failed?<p role="status">تصویر در دسترس نیست</p>:<a href={entry.visual.path} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="block rounded-xl bg-white p-3"><img src={normalizedPackshotPath(entry.visual.path)} alt={'مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name)} className="mx-auto h-64 w-full object-contain" onError={()=>setFailed(true)}/></a>}
+      <header className="min-w-0 space-y-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3 sm:p-4" data-testid="atlas-detail-product-header">
+        <p className="text-xs font-bold text-[var(--mano-primary)]">اطلس محصولات مانو · شناسایی فرآورده</p>
+        <h1 ref={headingRef} tabIndex={-1} aria-label={product.name} className="rounded-md font-display-fa break-words text-xl font-extrabold leading-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] sm:text-2xl">{product.name.split(' — ', 1)[0]}</h1>
+        <dl className="grid min-w-0 grid-cols-1 gap-2 min-[360px]:grid-cols-2" aria-label="مشخصات برای تطبیق با بسته">
+          <div className="min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5">
+            <dt className="text-xs text-[var(--mano-muted)]">غلظت ثبت‌شده</dt>
+            <dd data-testid="atlas-detail-key-strength" dir="auto" className="break-words font-extrabold leading-7 tabular-nums text-[var(--mano-primary)]">{product.reportedIdentity?.strength || 'ثبت نشده'}</dd>
+          </div>
+          <div className="min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-2.5">
+            <dt className="text-xs text-[var(--mano-muted)]">شکل فرآورده</dt>
+            <dd dir="auto" className="break-words font-bold leading-7">{product.reportedIdentity?.form || 'ثبت نشده'}</dd>
+          </div>
+        </dl>
+        <p className="text-xs leading-6 text-[var(--mano-ink)]">از روی بستهٔ خودتان تطبیق دهید؛ این اطلاعات تأیید برچسب یا توصیهٔ مصرف نیست.</p>
+      </header>
+      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" data-testid="atlas-detail-identity-layout">
+      <div className="min-w-0 space-y-3">
+      {!regionalPack&&photo.kind==='different-strength'?<p data-testid="atlas-detail-strength-photo-hold" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm font-semibold leading-7">{ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE}</p>:entry?<>
+      <p data-testid="atlas-detail-photo-status" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm font-semibold leading-7">{entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'مرجع ظاهری بسته؛ اصالت و متن برچسب را مستقل بررسی کنید.'}</p>
+      {(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork')&&<p className="text-sm font-bold">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
+      {failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر در دسترس نیست</p>:<a href={entry.visual.path} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(entry.visual.path)} decoding="async" alt={'مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name)} className="block h-full w-full object-contain" onError={()=>setFailed(true)}/></a>}
       {(entry.representative||entry.visual.sourceName)&&<p className="text-xs">بسته مرجع: {entry.visual.sourceName??entry.visual.name}</p>}
       {entry.visual.limitation&&<p className="text-xs leading-6">{entry.visual.limitation}</p>}
       {entry.visual.otherBrandNames?.length?<p className="text-sm">نام‌های مرتبط (فقط برای شناسایی؛ معادل‌بودن تأیید نشده): {entry.visual.otherBrandNames.join('، ')}</p>:null}
       </>:residual?<section className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-residual-reference">
         <h2 className="font-bold">{residual.title}</h2>
         <p className="text-sm font-bold leading-7">{residual.warning}</p>
-        {failed?<p role="status">تصویر مرجع در دسترس نیست</p>:<a href={residual.path} target="_blank" rel="noopener noreferrer" className="block rounded-xl bg-white p-3"><img src={normalizedPackshotPath(residual.path)} alt={residual.title} onError={()=>setFailed(true)} className="mx-auto h-56 w-full object-contain"/></a>}
+        {residual.kind==='related_form'||residual.kind==='related_strength'?<DifferentPackageDisclosure key={productKey}>{residualImage}</DifferentPackageDisclosure>:residualImage}
         {residual.noticeUrl&&<a href={residual.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-sm underline">اطلاعیه فراخوان سازنده</a>}
         <p className="text-xs">این مرجع تصویر دقیق محصول و مجوز مصرف یا جایگزینی نیست.</p>
       </section>:<p className="rounded-xl border border-[var(--mano-border)] p-3 text-sm">مرجع تصویری عمومی ثبت نشده است. اطلاعات زیر صرفاً داده‌های متنی کاتالوگ هستند.</p>}
-      <h2 className="font-bold">مشخصات ثبت‌شده در کاتالوگ (تأیید برچسب نیست)</h2>
-      <dl className="space-y-2">{ATLAS_IDENTITY_FIELDS.map(({key,label})=><div key={key} className="rounded-xl border border-[var(--mano-border)] p-3"><dt className="text-xs text-[var(--mano-muted)]">{label}</dt><dd className={key==='strength'?'text-lg font-extrabold break-words':'text-sm font-medium break-words'} dir="auto">{product.reportedIdentity?.[key]||'اطلاعات کافی نیست'}</dd></div>)}</dl>
-      <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
-      <MedicationUseEducation />
-      <div className="flex flex-wrap gap-2">
-        <button type="button" className="mano-btn-primary min-h-[44px]" onClick={()=>navigate({name:'ask-pharmacist',initialTopic:'atlas:'+product.key})}>پرسش از داروساز درباره این محصول</button>
-        <button type="button" className="mano-btn-outline min-h-[44px]" onClick={()=>navigate({name:'care-cards'})}>کارت مراقبت و بررسی بسته</button>
       </div>
+      <section className="min-w-0 space-y-3" aria-labelledby="atlas-detail-identity-heading">
+      <h2 id="atlas-detail-identity-heading" className="font-bold leading-7">مشخصات ثبت‌شده در کاتالوگ (تأیید برچسب نیست)</h2>
+      <dl className="grid min-w-0 gap-2 sm:grid-cols-2">{ATLAS_IDENTITY_FIELDS.filter(({key})=>key!=='strength'&&key!=='form').map(({key,label})=><div key={key} className="min-w-0 rounded-xl border border-[var(--mano-border)] p-3"><dt className="text-xs text-[var(--mano-muted)]">{label}</dt><dd className="text-sm font-medium break-words" dir="auto">{product.reportedIdentity?.[key]||'اطلاعات کافی نیست'}</dd></div>)}</dl>
+      <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
+      </section>
+      </div>
+      <section aria-label="اقدام‌های بعدی برای این فرآورده" data-testid="atlas-detail-actions" className="space-y-2 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3">
+        <h2 className="font-bold text-sm">نیاز به بررسی همین فرآورده دارید؟</h2>
+        <div className="grid gap-2 sm:grid-cols-2">
+        <button type="button" className="mano-btn-primary min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'ask-pharmacist',initialTopic:'atlas:'+product.key})}>پرسش از داروساز درباره این محصول</button>
+        <button type="button" className="mano-btn-outline min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'care-cards'})}>کارت مراقبت و بررسی بسته</button>
+        </div>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">پرسش دارویی غیرفوری است؛ در صورت علائم خطر منتظر پاسخ نمانید.</p>
+      </section>
+      <AtlasNutritionCounseling productKey={product.key} />
+      {babyCare&&<section data-testid="atlas-baby-care-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
+        <h2 className="font-bold">پرسش متداول این فرآورده مراقبتی</h2>
+        <p className="text-sm font-semibold leading-7">{babyCare.warning}</p>
+        <details><summary className="min-h-[44px] cursor-pointer break-words py-2 text-sm font-bold">{babyCare.question}</summary><p className="break-words text-sm leading-7">{babyCare.answer}</p></details>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">{babyCare.limitation}</p>
+      </section>}
+      {dermatology&&<section data-testid="atlas-dermatology-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
+        <h2 className="font-bold">پرسش متداول این فرآورده پوستی</h2>
+        <p className="text-sm font-semibold leading-7">{dermatology.warning}</p>
+        <details><summary className="min-h-[44px] cursor-pointer break-words py-2 text-sm font-bold">{dermatology.question}</summary><p className="break-words text-sm leading-7">{dermatology.answer}</p></details>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">{dermatology.limitation}</p>
+      </section>}
+      {respiratory&&<section data-testid="atlas-respiratory-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
+        <h2 className="font-bold">پرسش متداول این فرآورده تنفسی</h2>
+        <p className="text-sm font-semibold leading-7">{respiratory.warning}</p>
+        <details><summary className="min-h-[44px] cursor-pointer break-words py-2 text-sm font-bold">{respiratory.question}</summary><p className="break-words text-sm leading-7">{respiratory.answer}</p></details>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">{respiratory.limitation}</p>
+      </section>}
+      <details className="rounded-xl border border-[var(--mano-border)]"><summary className="min-h-[48px] cursor-pointer p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">آموزش عمومی مصرف دارو</summary><MedicationUseEducation /></details>
     </>}
   </section>;
 }

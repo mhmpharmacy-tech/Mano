@@ -140,8 +140,8 @@ try {
       const otherGuide = textGuideDesk.getByTestId('nonmedicine-text-guide-toggle');
       await otherGuide.click();
       assert.equal(await otherGuide.getAttribute('aria-pressed'), 'true');
-      assert.match(await textGuideDesk.getByTestId('text-guide-scope-note').textContent(), /۴۹ رکورد/);
-      assert.match(await textGuideDesk.getByRole('status').last().textContent(), /۴۹ نتیجه/);
+      assert.match(await textGuideDesk.getByTestId('text-guide-scope-note').textContent(), /۴۸ رکورد/);
+      assert.match(await textGuideDesk.getByRole('status').last().textContent(), /۴۸ نتیجه/);
       assert.equal(await textGuideDesk.getByRole('button', { name: 'نمای فشرده همه دسته‌ها', exact: true }).isDisabled(), true);
       const guideSearch = textGuideDesk.getByPlaceholder('نام، ترکیب، غلظت، شرکت');
       await guideSearch.fill('biogaia-drops');

@@ -20,11 +20,11 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
   return (
     <div className="mano-sheet" data-testid={testIds[surface]}>
       <div className="mano-sheet-section mano-sheet-band-sage flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-start gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]">
             <ShieldCheck className="h-5 w-5" />
           </span>
-          <div>
+          <div className="min-w-0 break-words">
             <h1 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)]">
               {titles[surface]}
             </h1>
@@ -35,7 +35,7 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
         </div>
         <button
           type="button"
-          className="mano-btn-outline rounded-full text-xs"
+          className="mano-btn-outline min-h-[48px] rounded-full text-xs whitespace-normal"
           onClick={() => navigate({ name: 'home' })}
         >
           <ArrowRight className="h-4 w-4" />
@@ -53,8 +53,6 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
         </div>
       ) : null}
 
-      {surface === 'cards' && <div className="mano-sheet-section no-print"><MedicationUseEducation newTab /></div>}
-
       <React.Suspense
         fallback={
           <p
@@ -67,6 +65,12 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
       >
         <PrivateCarePanel surface={surface} />
       </React.Suspense>
+      {surface === 'cards' && <div className="mano-sheet-section no-print">
+        <details className="rounded-xl border border-[var(--mano-border)]" data-testid="care-general-education">
+          <summary className="min-h-[48px] cursor-pointer p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">راهنمای عمومی مصرف دارو</summary>
+          <MedicationUseEducation newTab />
+        </details>
+      </div>}
     </div>
   );
 }

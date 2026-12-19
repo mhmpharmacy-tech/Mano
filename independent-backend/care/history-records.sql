@@ -52,6 +52,14 @@ CREATE TABLE IF NOT EXISTS followup_records (
   created_at timestamptz NOT NULL DEFAULT now(),
   FOREIGN KEY(child_id,family_id) REFERENCES children(id,family_id)
 );
+-- Existing shared reports retain NULL: no historical consent is inferred.
+-- created_at is the database-generated timestamp for the immutable report and its consent.
+ALTER TABLE followup_records ADD COLUMN IF NOT EXISTS share_consent_version text;
+ALTER TABLE followup_records DROP CONSTRAINT IF EXISTS followup_share_consent_version_valid;
+ALTER TABLE followup_records ADD CONSTRAINT followup_share_consent_version_valid CHECK (
+  share_consent_version IS NULL OR (case_id IS NOT NULL AND share_consent_version='followup-share-v1'
+    AND symptom_trend<>'worsening' AND action_level NOT IN ('physician_today','emergency_115'))
+);
 CREATE INDEX IF NOT EXISTS followup_records_family_id_created_at_idx ON followup_records(family_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS followup_records_child_id_created_at_idx ON followup_records(child_id,created_at DESC);
 ALTER TABLE followup_records ENABLE ROW LEVEL SECURITY;
@@ -66,12 +74,15 @@ CREATE POLICY followup_read ON followup_records FOR SELECT USING (
 DROP POLICY IF EXISTS followup_create ON followup_records;
 CREATE POLICY followup_create ON followup_records FOR INSERT WITH CHECK (
   family_id IN (SELECT id FROM actor() WHERE role='family') AND
-  (case_id IS NULL OR EXISTS(SELECT 1 FROM cases c WHERE c.id=followup_records.case_id
-    AND c.child_id=followup_records.child_id AND c.family_id=followup_records.family_id AND c.withdrawn_at IS NULL))
+  ((case_id IS NULL AND share_consent_version IS NULL) OR
+    (case_id IS NOT NULL AND share_consent_version IS NOT NULL AND share_consent_version='followup-share-v1'
+      AND symptom_trend<>'worsening' AND action_level NOT IN ('physician_today','emergency_115')
+      AND EXISTS(SELECT 1 FROM cases c WHERE c.id=followup_records.case_id
+        AND c.child_id=followup_records.child_id AND c.family_id=followup_records.family_id AND c.withdrawn_at IS NULL)))
 );
 REVOKE ALL ON followup_records FROM PUBLIC;
 GRANT SELECT ON followup_records TO mano_care_app;
-GRANT INSERT(id,child_id,family_id,case_id,symptom_trend,adherence,action_level,note_text) ON followup_records TO mano_care_app;
+GRANT INSERT(id,child_id,family_id,case_id,symptom_trend,adherence,action_level,note_text,share_consent_version) ON followup_records TO mano_care_app;
 
 -- Family-only, append-only synthetic profile revisions. Original child and care card
 -- identity/age are not overwritten and nothing is shared with the pharmacy.
@@ -209,5 +220,50 @@ CREATE POLICY handover_consent_create ON handover_consent_events FOR INSERT WITH
 REVOKE ALL ON handover_consent_events FROM PUBLIC, mano_care_app;
 GRANT SELECT ON handover_consent_events TO mano_care_app;
 GRANT INSERT(id,case_id,actor_id,source,decision,version) ON handover_consent_events TO mano_care_app;
+
+-- A receipt confirms a pharmacist explicitly acknowledged one shared report.
+-- It is NOT a clinical assessment, treatment approval, or reply.
+CREATE TABLE IF NOT EXISTS followup_review_receipts (
+  followup_id uuid PRIMARY KEY REFERENCES followup_records(id),
+  reviewer_id uuid NOT NULL REFERENCES accounts(id),
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+ALTER TABLE followup_review_receipts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE followup_review_receipts FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS followup_receipt_read ON followup_review_receipts;
+CREATE POLICY followup_receipt_read ON followup_review_receipts FOR SELECT USING (
+  EXISTS(SELECT 1 FROM followup_records f JOIN cases c ON c.id=f.case_id
+    AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    CROSS JOIN actor() a WHERE f.id=followup_review_receipts.followup_id
+    AND c.withdrawn_at IS NULL AND ((a.role='family' AND a.id=f.family_id)
+      OR (a.role='pharmacist' AND a.pharmacy_id=c.pharmacy_id)))
+);
+DROP POLICY IF EXISTS followup_receipt_create ON followup_review_receipts;
+CREATE POLICY followup_receipt_create ON followup_review_receipts FOR INSERT WITH CHECK (
+  EXISTS(SELECT 1 FROM followup_records f JOIN cases c ON c.id=f.case_id
+    AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    CROSS JOIN actor() a WHERE f.id=followup_review_receipts.followup_id
+    AND c.withdrawn_at IS NULL AND a.role='pharmacist'
+    AND a.id=followup_review_receipts.reviewer_id AND a.pharmacy_id=c.pharmacy_id)
+);
+REVOKE ALL ON followup_review_receipts FROM PUBLIC, mano_care_app;
+GRANT SELECT ON followup_review_receipts TO mano_care_app;
+GRANT INSERT(followup_id,reviewer_id) ON followup_review_receipts TO mano_care_app;
+
+-- An optional immutable first reply uses the existing message and notice path.
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS followup_id uuid REFERENCES followup_records(id);
+CREATE UNIQUE INDEX IF NOT EXISTS messages_first_followup_reply_idx ON messages(followup_id) WHERE followup_id IS NOT NULL;
+DROP POLICY IF EXISTS message_followup_scope ON messages;
+CREATE POLICY message_followup_scope ON messages AS RESTRICTIVE FOR INSERT WITH CHECK (
+  followup_id IS NULL OR (author_role='pharmacist' AND EXISTS(
+    SELECT 1 FROM followup_records f JOIN cases c ON c.id=f.case_id
+      AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    CROSS JOIN actor() a WHERE f.id=messages.followup_id AND c.id=messages.case_id
+      AND a.role='pharmacist' AND a.id=messages.author_id AND a.pharmacy_id=c.pharmacy_id
+      AND c.withdrawn_at IS NULL AND NOT EXISTS(SELECT 1 FROM card_recalls r WHERE r.case_id=c.id)
+      AND EXISTS(SELECT 1 FROM followup_review_receipts receipt WHERE receipt.followup_id=f.id)
+  ))
+);
+GRANT INSERT(followup_id) ON messages TO mano_care_app;
 
 COMMIT;

@@ -136,7 +136,7 @@ try{
     assert.equal(opts.body.get('token'),family.invitation);return Response.json({return:{status:200},entries:[{messageid:1}]});});
   const site=new URL('https://localhost:18348');
   const cert=readFileSync(env.MANO_CARE_TLS_CERT_FILE);
-  server=https.createServer({cert,key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)},careApp(pool,site,new URL('../../dist',import.meta.url).pathname));
+  server=https.createServer({cert,key:readFileSync(env.MANO_CARE_TLS_KEY_FILE)},careApp(pool,site,new URL('../../dist',import.meta.url).pathname,null,null,null,{followupReceiptsEnabled:true}));
   server.listen(18348,'127.0.0.1');await once(server,'listening');
   const preflightEnv={...env,MANO_CARE_ORIGIN:site.origin,MANO_CARE_PREFLIGHT_READONLY:'true',MANO_CARE_WEB_CA_FILE:env.MANO_CARE_DB_CA_FILE};
   const readiness=await connectionPreflight(preflightEnv);
@@ -157,6 +157,26 @@ try{
   const atlasLayout=atlas.getByTestId('atlas-layout-controls');
   const results=atlas.getByTestId('atlas-public-results');
   assert.equal(await results.getAttribute('data-layout'),'compact');
+  const catalogResults=atlas.getByTestId('atlas-catalog-results');
+  assert.equal(await catalogResults.evaluate(el=>el.open),false,'Visual results are prioritized over the full textual list');
+  await catalogResults.locator('summary').click();
+  assert.equal(await catalogResults.evaluate(el=>el.open),true,'All product records remain reachable');
+  await catalogResults.locator('summary').click();
+  const familyGallery=atlas.getByTestId('family-representative-gallery');
+  const familyCards=familyGallery.locator('[data-representative-key]');
+  const historicalFamilyRows=JSON.parse(readFileSync(new URL('../../src/data/catalog-review/family-representative-visuals.json',import.meta.url),'utf8')).entries;
+  const approvedFamilyRows=JSON.parse(readFileSync(new URL('../../src/data/catalog-review/owner-visual-reference-three.json',import.meta.url),'utf8')).entries;
+  const historicalFamilyKeys=new Set(historicalFamilyRows.map(row=>row.productKey));
+  const expectedFamilyKeys=[...historicalFamilyRows,...approvedFamilyRows.filter(row=>!historicalFamilyKeys.has(row.productKey))]
+    .filter(row=>row.displayScope!=='general_reference').map(row=>row.productKey);
+  assert.equal(await familyCards.count(),Math.min(12,expectedFamilyKeys.length),'Initial atlas family cards are bounded');
+  const moreFamily=familyGallery.getByTestId('atlas-more-family-references');
+  for(let i=12;i<expectedFamilyKeys.length;i+=12){
+    await moreFamily.click();
+    await familyCards.nth(Math.min(i+12,expectedFamilyKeys.length)-1).waitFor();
+  }
+  assert.deepEqual(await familyCards.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-representative-key'))),expectedFamilyKeys,'Every representative is progressively reachable in original order');
+  assert.equal(await moreFamily.count(),0);
   const firstKey=await results.locator('[data-product-key]').first().getAttribute('data-product-key');
   assert.ok(firstKey);
   await atlasLayout.getByRole('button',{name:'شبکه تصویری'}).click();
@@ -165,6 +185,29 @@ try{
   await atlasLayout.getByRole('button',{name:'فهرست فشرده'}).click();
   assert.equal(await results.getAttribute('data-layout'),'compact');
   assert.equal(await atlasLayout.getByRole('button',{name:'فهرست فشرده'}).getAttribute('aria-pressed'),'true');
+  const search=atlas.getByLabel('جست‌وجوی محصول',{exact:true});
+  await search.fill('zzzz-mano-no-match-987654321');
+  await atlas.getByText('محصول فعالی با این جست‌وجو پیدا نشد.',{exact:true}).waitFor();
+  assert.equal(await catalogResults.evaluate(el=>el.open),true,'Textual results open when no package matches');
+  await search.fill('');
+  assert.equal(await catalogResults.evaluate(el=>el.open),false,'Returning to visual discovery restores compact presentation');
+  assert.equal(await familyCards.count(),Math.min(12,expectedFamilyKeys.length),'Search reset restores bounded family rendering');
+  const returnQuery = 'پالمیکورت ۰٫۲۵';
+  const lowStrength = 'family:pulmicort-cobel-neb-025';
+  await search.fill(returnQuery);
+  const selectedProduct = catalogResults.locator('[data-atlas-product-link="'+lowStrength+'"]');
+  await selectedProduct.waitFor();
+  await selectedProduct.press('Enter');
+  await atlasPage.getByTestId('atlas-detail-identity-layout').waitFor();
+  const regionalPhoto = atlasPage.getByTestId('atlas-residual-reference');
+  await regionalPhoto.getByRole('heading', {name:'پالمیکورت ۰٫۲۵ mg/mL · تصویر مرجع',exact:true}).waitFor();
+  await regionalPhoto.getByText('تصویر مرجع؛ بسته‌بندی ایران تأیید نشده. غلظت را از روی بستهٔ خودتان بررسی کنید.',{exact:true}).waitFor();
+  assert.equal(await atlasPage.getByTestId('atlas-detail-photo-status').count(),0,'A regional reference is not promoted to the label identity photo');
+  await atlasPage.getByRole('button',{name:'بازگشت به اطلس',exact:true}).click();
+  await selectedProduct.waitFor();
+  assert.equal(await search.inputValue(),returnQuery,'Returning to the Atlas restores the query for this visit');
+  assert.equal(await selectedProduct.evaluate(node=>document.activeElement===node),true,'Returning restores keyboard focus');
+  assert.equal(await atlasPage.evaluate(query=>[...Object.values(localStorage),...Object.values(sessionStorage)].some(value=>value.includes(query)),returnQuery),false,'The Atlas query is kept out of browser storage');
   await atlasPage.close();
   async function account(invitation,mobile,role=mobile?'family':'pharmacist'){
     const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});
@@ -421,6 +464,7 @@ try{
   await queue.waitFor({state:'visible'});
   assert.equal(await queue.getByTestId('pharmacist-queue-awaiting-card').isEnabled(),true);
   assert.equal(await queue.getByTestId('pharmacist-queue-recall-unacknowledged').isDisabled(),true);
+  assert.equal(await queue.getByTestId('pharmacist-queue-followup-due').isDisabled(),true);
   const attest=async form=>{for(const name of ['patientReviewed','productReviewed','regimenReviewed','riskReviewed','attested']) await form.locator('[name='+name+']').check();};
   for(const name of ['medicine','strength','instructions','followUp'])await issueForm.locator('[name='+name+']').fill('نمونه '+name);
   await issueForm.locator('[name=reviewMode]').selectOption('liquid');
@@ -431,6 +475,23 @@ try{
   await desk.getByText(/صدور کارت متوقف شد/).waitFor();
   assert.equal((await admin.query('SELECT count(*)::int AS n FROM mano_care.cards')).rows[0].n,0);
   await issueForm.locator('[name=review_enteredMl]').fill('۲٫۵');
+  await issueForm.locator('[name=care_syringeEnabled]').check();
+  await issueForm.locator('[name=care_syringeCapacity]').fill('5');
+  await issueForm.locator('[name=care_syringeStep]').fill('0.5');
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
+  await issueForm.locator('[name=care_syringeStep]').fill('0.25');
+  assert.equal(await issueForm.locator('[name=care_syringeConfirmed]').isChecked(),false);
+  await issueForm.locator('[name=care_syringeStep]').fill('0.5');
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
+  const originalStrength=await issueForm.locator('[name=strength]').inputValue();
+  await issueForm.locator('[name=strength]').fill('synthetic changed strength');
+  assert.equal(await issueForm.locator('[name=care_syringeConfirmed]').isChecked(),false);
+  await issueForm.locator('[name=strength]').fill(originalStrength);
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
+  await issueForm.locator('[name=review_enteredMg]').fill('7');
+  assert.equal(await issueForm.locator('[name=care_syringeConfirmed]').isChecked(),false);
+  await issueForm.locator('[name=review_enteredMg]').fill('6');
+  await issueForm.locator('[name=care_syringeConfirmed]').check();
   await issueForm.locator('[name=care_snapshotEnabled]').check();
   await issueForm.locator('[name=care_ageMonths]').fill('18');
   await issueForm.locator('[name=care_ageDate]').fill('2025-01-02');
@@ -502,6 +563,32 @@ try{
     return response.status;
   },activeCaseId);
   assert.equal(deniedConsent,409);
+  // An identical retry of the original staff grant must never supersede a
+  // later family revocation, even if the original HTTP response was lost.
+  const originalGrant=(await admin.query("SELECT id FROM mano_care.handover_consent_events WHERE case_id=$1 AND source='pharmacist' AND decision='granted'",[activeCaseId])).rows[0].id;
+  async function submitConsentAs(page,eventId,decision){
+    return page.evaluate(async ({caseId,eventId,decision})=>{
+      const headers={'x-mano-care':'1'};
+      const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+      const response=await fetch('/api/care/cases/'+caseId+'/handover-consent',{method:'POST',
+        headers:{...headers,'x-mano-context':context,'content-type':'application/json'},
+        body:JSON.stringify({id:eventId,decision,version:'handover-v1'})});
+      return response.status;
+    },{caseId:activeCaseId,eventId,decision});
+  }
+  assert.equal(await submitConsentAs(s,originalGrant,'granted'),200);
+  assert.equal(await submitConsentAs(otherStaffPage,originalGrant,'granted'),404);
+  const stillRevoked=(await admin.query('SELECT source,decision FROM mano_care.handover_consent_events WHERE case_id=$1 ORDER BY created_at,id',[activeCaseId])).rows;
+  assert.deepEqual(stillRevoked,[{source:'pharmacist',decision:'granted'},{source:'family',decision:'revoked'}]);
+  const foreignAudit=await otherStaffPage.evaluate(async()=>{
+    const headers={'x-mano-care':'1'};
+    const {context}=await fetch('/api/care/session',{headers}).then(r=>r.json());
+    const ws=await fetch('/api/care/workspace',{headers:{...headers,'x-mano-context':context}}).then(r=>r.json());
+    return ws.handoverConsentEvents;
+  });
+  assert.deepEqual(foreignAudit,[]);
+  await refresh(desk);
+  assert.equal(await handover.getByRole('textbox').count(),0);
   await consentAudit.getByRole('button',{name:'ثبت رضایت توسط خانواده'}).click();
   await consentAudit.getByText('رضایت ثبت شده · توسط خانواده',{exact:true}).waitFor();
   const auditRows=(await admin.query('SELECT source,decision FROM mano_care.handover_consent_events WHERE case_id=$1 ORDER BY created_at,id',[activeCaseId])).rows;
@@ -512,6 +599,23 @@ try{
   }),true,'Confirmed instructions precede optional package matching');
   const patientSnapshot=cards.getByTestId('care-patient-snapshot');
   await patientSnapshot.waitFor();
+  const syringeGuide=cards.getByTestId('oral-syringe-guide');
+  await syringeGuide.waitFor();
+  assert.equal(await syringeGuide.getByRole('img').count(),1);
+  const scaleTicks=await syringeGuide.locator('line[data-volume-ul]').evaluateAll(lines=>lines.map(line=>({ul:Number(line.getAttribute('data-volume-ul')),x:Number(line.getAttribute('x1')),selected:line.getAttribute('data-selected')==='true'})));
+  assert.equal(scaleTicks.length,11);
+  assert.deepEqual(scaleTicks[0],{ul:0,x:36,selected:false});
+  assert.deepEqual(scaleTicks.at(-1),{ul:5000,x:284,selected:false});
+  assert.deepEqual(scaleTicks.filter(tick=>tick.selected),[{ul:2500,x:160,selected:true}]);
+  assert.ok(scaleTicks.every((tick,i)=>i===0||tick.x>scaleTicks[i-1].x));
+  assert.equal(await syringeGuide.locator('svg').getAttribute('direction'),'ltr');
+  assert.ok((await syringeGuide.textContent()).includes('۰٫۵ mL'));
+  const unitsGuide=cards.getByTestId('oral-volume-units-guide');
+  await unitsGuide.locator('summary').click();
+  assert.equal(await unitsGuide.getByTestId('volume-unit-example').count(),3);
+  assert.ok((await unitsGuide.textContent()).includes('۷٫۵ mL'));
+  assert.ok((await unitsGuide.textContent()).includes('قاشق خانگی چای‌خوری، مرباخوری و غذاخوری حجم ثابتی ندارد'));
+  assert.ok((await unitsGuide.getByTestId('product-specific-drop-note').textContent()).includes('مانو تبدیل خودکار انجام نمی‌دهد'));
   assert.ok((await patientSnapshot.textContent()).includes('2025-01-01'));
   assert.ok((await patientSnapshot.textContent()).includes('۱۰ کیلوگرم'));
   const recordedSnapshot=await f.evaluate(async()=>{
@@ -587,7 +691,7 @@ try{
     return (await fetch('/api/care/followups', {
       method: 'POST', headers: { ...headers, 'x-mano-context': context, 'content-type': 'application/json' },
       body: JSON.stringify({ id: crypto.randomUUID(), caseId, childId, symptomTrend: 'unchanged',
-        adherence: 'as_directed', actionLevel: 'pharmacist_review', noteText: 'پیگیری ساختگی ناسازگار' }),
+        adherence: 'as_directed', actionLevel: 'pharmacist_review', noteText: 'پیگیری ساختگی ناسازگار', shareConsent:'followup-share-v1' }),
     })).status;
   }, { caseId: activeCaseId, childId: secondChildId });
   assert.equal(rejectedSibling, 409);
@@ -612,6 +716,19 @@ try{
   await quickFollowup.getByRole('button',{name:'ثبت پیگیری این کارت'}).click();
   assert.equal(await followupForm.locator('[name=childId]').inputValue(),lostId);
   assert.equal(await followupForm.locator('[name=caseId]').inputValue(),activeCaseId);
+  const shareBox = followupForm.locator('[name=shareConsent]');
+  assert.equal(await shareBox.isChecked(),false);
+  const followupSubmit = followupForm.getByRole('button',{name:'ثبت پیگیری منزل'});
+  assert.equal(await followupSubmit.isDisabled(),true);
+  await shareBox.check();
+  await followupForm.locator('[name=noteText]').fill('ویرایش ساختگی');
+  assert.equal(await shareBox.isChecked(),false);
+  await followupForm.locator('[name=symptomTrend]').selectOption('worsening');
+  assert.ok(await followupForm.getByTestId('private-followup-urgent').isVisible());
+  assert.equal(await followupSubmit.isDisabled(),true);
+  assert.equal(await shareBox.count(),0);
+  await followupForm.locator('[name=caseId]').selectOption('');
+  assert.equal(await followupSubmit.isDisabled(),false);
   await followupToggle.click();
 
   for (const [caseId, note] of [[activeCaseId, 'پیگیری ساختگی مشترک'], ['', 'پیگیری ساختگی خصوصی']]) {
@@ -622,6 +739,7 @@ try{
     await followupForm.locator('[name=adherence]').selectOption('as_directed');
     await followupForm.locator('[name=actionLevel]').selectOption('pharmacist_review');
     await followupForm.locator('[name=noteText]').fill(note);
+    if(caseId) await followupForm.locator('[name=shareConsent]').check();
     await followupForm.getByRole('button', { name: 'ثبت پیگیری منزل' }).click();
     await history.getByText(note, { exact: true }).waitFor();
   }
@@ -657,6 +775,31 @@ try{
   }
   assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-open-case').count(),0);
   assert.equal(await desk.getByText('پیگیری ساختگی خصوصی',{exact:true}).count(),0);
+  const staffReport=desk.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی مشترک'});
+  const familyReport=cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی مشترک'});
+  const receiptStatus=staffReport.getByTestId('followup-receipt-status');
+  await receiptStatus.getByText('هنوز تأیید مشاهده ثبت نشده است.',{exact:true}).waitFor();
+  assert.equal(await familyReport.getByRole('button',{name:'ثبت مشاهده گزارش'}).count(),0);
+  s.once('dialog',dialog=>dialog.dismiss());
+  await receiptStatus.getByRole('button',{name:'ثبت مشاهده گزارش'}).click();
+  await receiptStatus.getByText('هنوز تأیید مشاهده ثبت نشده است.',{exact:true}).waitFor();
+  s.once('dialog',dialog=>dialog.accept());
+  await receiptStatus.getByRole('button',{name:'ثبت مشاهده گزارش'}).click();
+  await receiptStatus.getByText(/مشاهده توسط داروساز ثبت شد/).waitFor();
+  await f.reload();
+  await familyReport.getByTestId('followup-receipt-status').getByText(/مشاهده توسط داروساز ثبت شد/).waitFor();
+  const linkedReply=staffReport.getByTestId('followup-linked-reply');
+  const replyForm=linkedReply.locator('form');
+  await replyForm.locator('[name=replyText]').fill('پاسخ اختصاصی ساختگی');
+  await replyForm.locator('[name=confirmed]').check();
+  await replyForm.getByRole('button',{name:'ثبت پاسخ اختصاصی'}).click();
+  await linkedReply.getByText('پاسخ اختصاصی ساختگی',{exact:true}).waitFor();
+  assert.equal(await linkedReply.locator('form').count(),0);
+  await f.reload();
+  await familyReport.getByTestId('followup-linked-reply').getByText('پاسخ اختصاصی ساختگی',{exact:true}).waitFor();
+  assert.equal(await familyReport.getByTestId('followup-linked-reply').locator('form').count(),0);
+  assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-linked-reply').count(),0);
+  assert.equal(await cards.locator('article[id^="followup-record-"]').filter({hasText:'پیگیری ساختگی خصوصی'}).getByTestId('followup-receipt-status').count(),0);
   await otherStaffPage.close();
   console.log('PASS: history forms persist lab and follow-up records; migration retry preserves rows, access follows the linked pharmacy case');
   await cards.locator('[name=text]').fill('پیگیری آزمایشی');await cards.getByRole('button',{name:'ارسال پیام پیگیری'}).click();

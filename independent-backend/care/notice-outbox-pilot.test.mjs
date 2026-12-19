@@ -90,6 +90,37 @@ export async function testNoticeOutbox(admin,pool) {
     const unverified=randomUUID();await makeCase(unverified);await issue(unverified);
     assert.deepEqual(await states(unverified),[]);
     await client.query('INSERT INTO mano_care.notice_verified_binding(account_id,binding_lookup) VALUES($1,$2)',[family,lookup]);
+    // The actual reviewed multi-card payload from the preceding synthetic
+    // HTTP pilot must also create exactly one generic card notice, not one
+    // per medicine, without exposing its contents in the email.
+    const {rows:[multi]}=await client.query("SELECT k.author_id,k.medicine,k.strength,k.instructions,k.follow_up,k.review,c.pharmacy_id FROM mano_care.cards k JOIN mano_care.cases c ON c.id=k.case_id WHERE k.review->'multiMedicine'->>'version'='multi-medicine-v1' LIMIT 1");
+    assert.ok(multi,'Synthetic multi-card issuance fixture required');
+    const multiCase=randomUUID();
+    await client.query("INSERT INTO mano_care.cases(id,child_id,family_id,pharmacy_id,question,consent_version) VALUES($1,$2,$3,$4,'Synthetic multi notice question','care-v1')",[multiCase,child,family,multi.pharmacy_id]);
+    const issueMulti=()=>client.query("INSERT INTO mano_care.cards(case_id,author_id,medicine,strength,instructions,follow_up,review,attested) VALUES($1,$2,$3,$4,$5,$6,$7,true) ON CONFLICT(case_id) DO NOTHING",[multiCase,multi.author_id,multi.medicine,multi.strength,multi.instructions,multi.follow_up,multi.review]);
+    await issueMulti();await issueMulti();
+    assert.deepEqual(await states(multiCase),[{kind:'card',state:'pending'}]);
+    const {buildCareNotice}=await import('./care-notice-template.mjs');
+    assert.ok(!JSON.stringify(buildCareNotice('card')).includes(multi.review.multiMedicine.combinedNote));
+    assert.ok(!JSON.stringify(buildCareNotice('card')).includes(multi.instructions));
+    // Linked reply must use the existing generic, consent-scoped notice.
+    // The receipt itself must not generate a notification.
+    const linkedCase=randomUUID(),reportId=randomUUID(),replyId=randomUUID();
+    await makeCase(linkedCase);await issue(linkedCase);
+    await client.query("INSERT INTO mano_care.followup_records(id,child_id,family_id,case_id,symptom_trend,adherence,action_level,note_text) VALUES($1,$2,$3,$4,'unchanged','as_directed','pharmacist_review','Synthetic private report body')",[reportId,child,family,linkedCase]);
+    await client.query('INSERT INTO mano_care.followup_review_receipts(followup_id,reviewer_id) VALUES($1,$2)',[reportId,fixture.author_id]);
+    assert.deepEqual(await states(linkedCase),[{kind:'card',state:'pending'}]);
+    const linkedText='Synthetic confidential linked reply';
+    const insertLinked=()=>client.query("INSERT INTO mano_care.messages(id,case_id,author_id,author_role,body,followup_id) VALUES($1,$2,$3,'pharmacist',$4,$5) ON CONFLICT DO NOTHING",[replyId,linkedCase,fixture.author_id,linkedText,reportId]);
+    assert.equal((await insertLinked()).rowCount,1);
+    assert.equal((await insertLinked()).rowCount,0);
+    assert.deepEqual(await states(linkedCase),[{kind:'card',state:'pending'},{kind:'message',state:'pending'}]);
+    const {rows:[linkedNotice]}=await client.query("SELECT event_id FROM mano_care.notice_outbox WHERE case_id=$1 AND kind='message'",[linkedCase]);
+    assert.equal(linkedNotice.event_id,replyId);
+    assert.ok(!JSON.stringify(buildCareNotice('message')).includes(linkedText));
+    assert.ok(!JSON.stringify(buildCareNotice('message')).includes(reportId));
+    await client.query('UPDATE mano_care.cases SET withdrawn_at=now() WHERE id=$1',[linkedCase]);
+    assert.deepEqual(await states(linkedCase),[{kind:'card',state:'cancelled'},{kind:'message',state:'cancelled'}]);
     await makeCase(case2);await issue(case2);await issue(case2);
     assert.deepEqual(await states(case2),[{kind:'card',state:'pending'}]);
     await client.query("INSERT INTO mano_care.messages(id,case_id,author_id,author_role,body) VALUES($1,$2,$3,'family','Synthetic family message')",[randomUUID(),case2,family]);

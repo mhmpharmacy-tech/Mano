@@ -28,11 +28,11 @@ import { useSafetyClock } from '../hooks/useSafetyClock.ts';
 export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const [bottles, setBottles] = useState<TrackedSuspensionBottle[]>(() => loadTrackedSuspensions());
   const [showForm, setShowForm] = useState<boolean>(() => loadTrackedSuspensions().length === 0);
-  const [selectedDrug, setSelectedDrug] = useState<string>(COMMON_SUSPENSION_PRESETS_FA[0]);
+  const [selectedDrug, setSelectedDrug] = useState<string>('');
   const [customDrugName, setCustomDrugName] = useState<string>('');
-  const [daysAgo, setDaysAgo] = useState<number>(0);
-  const [shelfLifeDays, setShelfLifeDays] = useState<number>(7);
-  const [storageMode, setStorageMode] = useState<SuspensionStorageMode>('fridge');
+  const [daysAgo, setDaysAgo] = useState<number>(-1);
+  const [shelfLifeDays, setShelfLifeDays] = useState<number>(0);
+  const [storageMode, setStorageMode] = useState<SuspensionStorageMode | ''>('');
   const [leafletConfirmed, setLeafletConfirmed] = useState<boolean>(false);
   const [checklist, setChecklist] = useState<boolean[]>([false, false, false]);
 
@@ -42,7 +42,7 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
 
   const effectiveDrugName = customDrugName.trim() || selectedDrug;
   const checklistAllDone = checklist.every(Boolean);
-  const canSave = effectiveDrugName.length > 0 && leafletConfirmed;
+  const canSave = effectiveDrugName.length > 0 && daysAgo >= 0 && shelfLifeDays > 0 && storageMode !== '' && leafletConfirmed;
 
   const now = useSafetyClock();
   const evaluations = useMemo(() => {
@@ -50,6 +50,7 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
   }, [bottles, now]);
 
   const handleSave = () => {
+    if (!canSave) return;
     const created = createTrackedSuspensionBottle({
       drugNameFa: effectiveDrugName,
       mixedAtEpochMs: epochFromDaysAgo(daysAgo),
@@ -61,6 +62,10 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
     if (!created) return;
     setBottles((prev) => [created, ...prev]);
     setCustomDrugName('');
+    setSelectedDrug('');
+    setDaysAgo(-1);
+    setShelfLifeDays(0);
+    setStorageMode('');
     setLeafletConfirmed(false);
     setChecklist([false, false, false]);
     setShowForm(false);
@@ -225,6 +230,7 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
                     onClick={() => {
                       setSelectedDrug(preset);
                       setCustomDrugName('');
+                      setLeafletConfirmed(false);
                     }}
                     className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                       active
@@ -240,7 +246,7 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
             <input
               type="text"
               value={customDrugName}
-              onChange={(e) => setCustomDrugName(e.target.value)}
+              onChange={(e) => { setCustomDrugName(e.target.value); setLeafletConfirmed(false); }}
               data-testid="suspension-custom-name-input"
               placeholder="نام دلخواه دارو (اختیاری) — مثلاً: کوآموکسی‌کلاو ۳۱۲ فارابی"
               className="mano-input text-xs"
@@ -257,7 +263,7 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
                   <button
                     key={opt.daysAgo}
                     type="button"
-                    onClick={() => setDaysAgo(opt.daysAgo)}
+                    onClick={() => { setDaysAgo(opt.daysAgo); setLeafletConfirmed(false); }}
                     data-testid={`suspension-days-ago-${opt.daysAgo}`}
                     className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                       daysAgo === opt.daysAgo
@@ -280,7 +286,7 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
                   <button
                     key={days}
                     type="button"
-                    onClick={() => setShelfLifeDays(days)}
+                    onClick={() => { setShelfLifeDays(days); setLeafletConfirmed(false); }}
                     data-testid={`suspension-shelf-days-${days}`}
                     className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                       shelfLifeDays === days
@@ -302,7 +308,7 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
             <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
-                onClick={() => setStorageMode('fridge')}
+                onClick={() => { setStorageMode('fridge'); setLeafletConfirmed(false); }}
                 data-testid="suspension-storage-fridge"
                 className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                   storageMode === 'fridge'
@@ -310,11 +316,11 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
                     : 'border-[var(--mano-border)] bg-[var(--mano-bg)] text-[var(--mano-ink)]'
                 }`}
               >
-                یخچال (۲ تا ۸ درجه)
+                یخچال (طبق بروشور)
               </button>
               <button
                 type="button"
-                onClick={() => setStorageMode('room')}
+                onClick={() => { setStorageMode('room'); setLeafletConfirmed(false); }}
                 data-testid="suspension-storage-room"
                 className={`min-h-[44px] rounded-[14px] border px-3 py-1.5 text-xs font-bold transition ${
                   storageMode === 'room'
@@ -361,7 +367,7 @@ export const SuspensionDiscardTrackerCard: React.FC<{ embedded?: boolean }> = ({
               <Circle className="h-5 w-5 shrink-0 text-[var(--mano-gold-ink)]" />
             )}
             <span>
-              تأیید می‌کنم مدت نگهداری انتخاب‌شده ({toPersianDigits(shelfLifeDays)} روز) را دقیقاً از روی جعبه یا بروشور همین بسته ایرانی خوانده‌ام.
+              تأیید می‌کنم نام دقیق، تاریخ آماده‌سازی، مدت و شرایط نگهداری را برای همین بسته با دستور داروساز یا بروشور تطبیق داده‌ام.
             </span>
           </button>
 

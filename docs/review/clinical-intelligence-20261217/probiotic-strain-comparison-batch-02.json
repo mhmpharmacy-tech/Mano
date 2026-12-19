@@ -1,0 +1,1360 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "4245dab504c09cd27a89538f28896f48d9ad6800",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "No automatic clinical matching, CFU normalization, efficacy ranking or local label approval; preserve previous quantitative records and separate fresh observations. Clinical matrix is indication evidence, not product recommendation.",
+  "sourceRegister": {
+    "espghan": {
+      "url": "https://onlinelibrary.wiley.com/doi/10.1097/MPG.0000000000003633",
+      "access": "direct publisher HTML, summary recommendations and colic section",
+      "year": 2023
+    },
+    "update": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41334956/",
+      "access": "indexed abstract",
+      "year": 2026
+    },
+    "aga": {
+      "url": "https://gastro.org/clinical-guidance/role-of-probiotics-in-the-management-of-gastrointestinal-disorders/",
+      "access": "indexed guideline recommendation",
+      "year": 2020
+    },
+    "fda": {
+      "url": "https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast",
+      "access": "direct safety communication"
+    },
+    "ods": {
+      "url": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+      "access": "indexed professional reference"
+    }
+  },
+  "clinicalMatrix": [
+    {
+      "id": "aad",
+      "indicationFa": "پیشگیری از اسهال ناشی از آنتی‌بیوتیک در کودکان دارای عوامل خطر",
+      "organisms": [
+        "LGG",
+        "S. boulardii"
+      ],
+      "certainty": "moderate",
+      "recommendation": "strong in conditional population",
+      "sourceIds": [
+        "espghan",
+        "update"
+      ],
+      "limitFa": "پیشگیری با درمان اسهال ایجادشده متفاوت است؛ تطبیق سویه و مقدار لازم است."
+    },
+    {
+      "id": "age",
+      "indicationFa": "گاستروانتریت حاد",
+      "organisms": [
+        "LGG",
+        "S. boulardii",
+        "DSM 17938",
+        "L. rhamnosus 19070-2 + L. reuteri DSM 12246"
+      ],
+      "certainty": "low to very low, strain dependent",
+      "recommendation": "ESPGHAN weak; AGA suggests against routine use in children",
+      "sourceIds": [
+        "espghan",
+        "aga",
+        "update"
+      ],
+      "limitFa": "جایگزین ORS نیست؛ اختلاف راهنماها شفاف نمایش داده شود."
+    },
+    {
+      "id": "colic",
+      "indicationFa": "کولیک شیرخوار شیرمادرخوار",
+      "organisms": [
+        "DSM 17938",
+        "BB-12"
+      ],
+      "certainty": "moderate",
+      "recommendation": "weak",
+      "sourceIds": [
+        "espghan",
+        "update"
+      ],
+      "limitFa": "برای شیرخشک‌خواران و پیشگیری از کولیک شواهد کافی نیست؛ ترکیبات دیگر خودکار معادل نیستند."
+    },
+    {
+      "id": "constipation",
+      "indicationFa": "یبوست عملکردی",
+      "organisms": [],
+      "certainty": "moderate",
+      "recommendation": "weak against use",
+      "sourceIds": [
+        "espghan",
+        "update"
+      ],
+      "limitFa": "برای درمان یبوست عملکردی به‌طور روتین توصیه نشود."
+    },
+    {
+      "id": "nosocomial",
+      "indicationFa": "پیشگیری اسهال بیمارستانی",
+      "organisms": [
+        "LGG"
+      ],
+      "certainty": "moderate",
+      "recommendation": "weak; DSM 17938 strong against, high certainty",
+      "sourceIds": [
+        "espghan"
+      ],
+      "limitFa": "صرفاً در چارچوب مراقبت تخصصی."
+    },
+    {
+      "id": "preterm",
+      "indicationFa": "نوزاد نارس",
+      "organisms": [],
+      "certainty": "safety warning",
+      "recommendation": "no automated recommendation",
+      "sourceIds": [
+        "fda",
+        "espghan"
+      ],
+      "limitFa": "خطر عفونت مهاجم؛ تصمیم تخصصی و کیفیت فرآورده الزامی."
+    }
+  ],
+  "rows": [
+    {
+      "key": "base:zisttakhmir-pedilact",
+      "name": "قطره پروبیوتیک پدی لاکت زیست تخمیر (۱۵ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "existingSourceUrls": [
+        "https://digionlinepharmacy.com/product/pedilact/",
+        "https://www.daroosazi.com/drug-brands/pedilact-15ml-oral-drops/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [
+        {
+          "url": "https://digionlinepharmacy.com/product/pedilact/",
+          "access": "retailer indexed excerpt",
+          "organisms": [
+            "L. reuteri",
+            "L. rhamnosus",
+            "B. infantis",
+            "FOS"
+          ],
+          "quantity": [
+            {
+              "value": "10^9 CFU",
+              "basis": "ambiguous"
+            }
+          ],
+          "storage": "2–8 C preferred; retailer reports 2 weeks at 25 C",
+          "notes": "strain codes not reported; verify local leaflet"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:zisttakhmir-kidilact",
+      "name": "ساشه پروبیوتیک کیدی لاکت زیست تخمیر (۱۵ عددی)",
+      "reportedIdentity": null,
+      "existingSourceUrls": [
+        "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/",
+        "https://sabads.com/product/zist-takhmir-kidi-lact-15sachets/"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://link.springer.com/article/10.1186/s13063-024-08514-x",
+          "scope": "historical_study_not_current_label",
+          "entries": [
+            {
+              "component": "organism count",
+              "valueText": "1000000000 CFU",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (CFU)"
+            }
+          ],
+          "notes": [
+            "Seven versus ten organism names in historical papers; may reflect formulation differences or reporting differences. The protocol is not proof of efficacy or current composition. Do not copy trial dosing or storage into local label."
+          ]
+        },
+        {
+          "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13171894/",
+          "scope": "historical_study_not_current_label",
+          "entries": [
+            {
+              "component": "organism count",
+              "valueText": "1000000000 CFU",
+              "basisText": "1 sachet",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (CFU)"
+            }
+          ],
+          "notes": [
+            "Seven versus ten organism names in historical papers; may reflect formulation differences or reporting differences. The protocol is not proof of efficacy or current composition. Do not copy trial dosing or storage into local label."
+          ]
+        },
+        {
+          "sourceUrl": "https://link.springer.com/article/10.1007/s44337-025-00375-w",
+          "scope": "historical_study_not_current_label",
+          "entries": [
+            {
+              "component": "organism count",
+              "valueText": "5000000000 CFU",
+              "basisText": "1 sachet",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (CFU)"
+            }
+          ],
+          "notes": [
+            "Historical study product reported 5 billion CFU per sachet, versus 1 billion CFU in another study protocol (different or unspecified denominator). Cannot establish current product concentration or prove formulation change. Separate zinc and probiotic arms; not combination-product evidence. No statistically significant group difference."
+          ]
+        }
+      ],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "مطالعات موجود مقادیر ۱ و ۵ میلیارد CFU در ساشه را گزارش کرده‌اند؛ فرمول‌های پژوهشی را به برچسب فعلی منتقل نکنید.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:zisttakhmir-kidilact-zinc",
+      "name": "ساشه کیدی لاکت زینک زیست تخمیر (۱۵ عددی)",
+      "reportedIdentity": null,
+      "existingSourceUrls": [
+        "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
+        "https://sabads.com/product/zist-takhmir-kidi-lact-zinc-15sachets/",
+        "https://daroohome.com/p/ساشه-کیدی-لاکت-زینک-زیست-تخمیر/"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "elemental zinc",
+              "valueText": "مقدار نامشخص",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "روی عنصری"
+            }
+          ],
+          "notes": [
+            "Do not infer elemental zinc amount, strain count, or therapeutic equivalence to zinc-only regimens. Separate study arms are not evidence for the combination."
+          ]
+        }
+      ],
+      "newObservations": [
+        {
+          "url": "https://asamdaroo.com/product/zist-takhmir-kidi-lact-zinc-15-sachets/",
+          "access": "retailer indexed excerpt",
+          "organisms": [],
+          "quantity": [],
+          "storage": "refrigeration reported",
+          "notes": "retailer states seven strains but longer species list; do not infer composition; zinc quantity unknown"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:zisttakhmir-kidiguard",
+      "name": "ساشه پروبیوتیک کیدی گارد زیست تخمیر",
+      "reportedIdentity": null,
+      "existingSourceUrls": [
+        "https://daroubank.com/product/کیدی-گارد-زیست-تخمیر/",
+        "https://darunet.com/product/ساشه-کیدی-گارد-زیست-تخمیر/"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://digionlinepharmacy.com/product/kidi-guard/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "preparation mass",
+              "valueText": "250 mg",
+              "basisText": "1 sachet",
+              "detail": null,
+              "componentFa": "جرم فرآورده"
+            },
+            {
+              "component": "organism count",
+              "valueText": "1000000000 CFU",
+              "basisText": "1 sachet",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (CFU)"
+            }
+          ],
+          "notes": [
+            "Concordant retailer tables strengthen reported K12 identity but do not verify local lot, viable CFU at expiry, or manufacturer label. Do not equate 250 mg preparation mass with independently measured CFU. Do not endorse routine AOM prevention."
+          ]
+        },
+        {
+          "sourceUrl": "https://darunet.com/product/ساشه-کیدی-گارد-زیست-تخمیر/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "preparation mass",
+              "valueText": "250 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "جرم فرآورده"
+            }
+          ],
+          "notes": [
+            "Concordant retailer tables strengthen reported K12 identity but do not verify local lot, viable CFU at expiry, or manufacturer label. Do not equate 250 mg preparation mass with independently measured CFU. Do not endorse routine AOM prevention."
+          ]
+        }
+      ],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "جرم ۲۵۰ میلی‌گرم و CFU دو کمیت مستقل هستند؛ سویه و مقدار واقعی بررسی شود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:biogaia-drops",
+      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
+      "reportedIdentity": {
+        "active": "Limosilactobacillus reuteri DSM 17938",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "5 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://www.biogaia.com/products/protectis-baby-drops",
+        "https://nidomarket.com/product/biogaia-protectis-drops/",
+        "https://uk.biogaia.com/pages/compare-our-products",
+        "https://ca.biogaia.com/products/protectis-baby-drops"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [
+        {
+          "url": "https://www.biogaia.com/products/protectis-baby-drops",
+          "access": "direct HTML; US version",
+          "organisms": [
+            "L. reuteri DSM 17938"
+          ],
+          "quantity": [
+            {
+              "value": "100 million CFU",
+              "basis": "5 drops"
+            }
+          ],
+          "storage": "dry room temperature; no hot food",
+          "notes": "US presentation; local pack not verified; separate D version"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:takgene-biolact",
+      "name": "قطره پروبیوتیک بایو لاکت تک ژن فارما (۱۵ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "existingSourceUrls": [
+        "https://sabads.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88-%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7/"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://daroozhi.com/product/قطره-بایولاکت-تک-ژن-فارما-۱۵-میلی‌لیتر/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "organism count",
+              "valueText": "1000000000 CFU",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (CFU)"
+            }
+          ],
+          "notes": [
+            "Retail CFU statement lacks a defined denominator; do not map to DSM 17938, import retailer dosing, or adopt after-opening storage as verified."
+          ]
+        }
+      ],
+      "newObservations": [
+        {
+          "url": "https://daroozhi.com/product/قطره-بایولاکت-تک-ژن-فارما-۱۵-میلی‌لیتر/",
+          "access": "retailer indexed excerpt",
+          "organisms": [],
+          "quantity": [
+            {
+              "value": "10^9 CFU",
+              "basis": "unspecified"
+            }
+          ],
+          "storage": null,
+          "notes": null
+        },
+        {
+          "url": "https://mooyekamand.co/product/قطره-بایولاکت-تکژن-فارما-biolact/",
+          "access": "retailer indexed excerpt",
+          "organisms": [],
+          "quantity": [
+            {
+              "value": "10^9 CFU",
+              "basis": "1 mL"
+            }
+          ],
+          "storage": null,
+          "notes": "retailer only; verify denominator"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:takgene-biokid",
+      "name": "پودر پروبیوتیک بایوکید تک ژن فارما",
+      "reportedIdentity": null,
+      "existingSourceUrls": [
+        "https://www.davacenter.com/product/takgene-bio-kid-no-15/",
+        "https://digitandorost.com/product/%D8%B3%D8%A7%D8%B4%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%DA%A9%DB%8C%D8%AF-%D8%AA%DA%A9-%DA%98%D9%86/"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://digitandorost.com/product/ساشه-بایوکید-تک-ژن/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "organism count",
+              "valueText": "مقدار نامشخص",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (CFU)"
+            }
+          ],
+          "notes": [
+            "Retail composition table explicitly leaves quantity unspecified; no BB-12 identity or NEC efficacy may be inferred. No age or dose adopted."
+          ]
+        }
+      ],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:gmp-prokid-drops",
+      "name": "قطره پروبیوتیک پروکید پویا گسترش میلاد فارمد (۱۵ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "existingSourceUrls": [
+        "https://sabads.com/product/gostaresh-milad-pharmed-prokid-oral-drops-15ml/",
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://digionlinepharmacy.com/product/prokid-pouya-15-ml/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "organism count",
+              "valueText": "> 1000000000 CFU",
+              "basisText": "5 drops",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (CFU)"
+            }
+          ],
+          "notes": [
+            "Concordant retailer composition basis; not a dose recommendation. No verified DSM 17938 identity, CFU at expiry, drop volume, or local storage instruction. Manufacturer domain gmp-co.ir could not be opened. Existing historical lot 14035 recall warning retained without asserting current status or applicability to other lots."
+          ]
+        },
+        {
+          "sourceUrl": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "organism count",
+              "valueText": "> 1000000000 CFU",
+              "basisText": "5 drops",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (CFU)"
+            }
+          ],
+          "notes": [
+            "Concordant retailer composition basis; not a dose recommendation. No verified DSM 17938 identity, CFU at expiry, drop volume, or local storage instruction. Manufacturer domain gmp-co.ir could not be opened. Existing historical lot 14035 recall warning retained without asserting current status or applicability to other lots."
+          ]
+        }
+      ],
+      "newObservations": [
+        {
+          "url": "https://digionlinepharmacy.com/product/prokid-pouya-15-ml/",
+          "access": "retailer indexed excerpt",
+          "organisms": [
+            "L. reuteri"
+          ],
+          "quantity": [
+            {
+              "value": ">1 billion CFU",
+              "basis": "5 drops per existing quantitative registry"
+            }
+          ],
+          "storage": null,
+          "notes": "strain identifier absent"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:gmp-prokid-sachet",
+      "name": "ساشه پروبیوتیک پروکید گسترش میلاد فارمد",
+      "reportedIdentity": null,
+      "existingSourceUrls": [
+        "https://daroozhi.com/brand/gostaresh-milad-pharmed/"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://daroozhi.com/product/prokid-sachet-milad-pharmed-probiotic-10/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "organism count",
+              "valueText": "مقدار نامشخص",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (CFU)"
+            }
+          ],
+          "notes": [
+            "Four reported organism names, not four authenticated strains. Distinct from capsule and drop; no CFU or clinical efficacy imported from either. Sachet mass is not viable count."
+          ]
+        }
+      ],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:gmp-protect-pouya",
+      "name": "قطره پروبیوتیک پروتکت پویا گسترش میلاد فارمد",
+      "reportedIdentity": null,
+      "existingSourceUrls": [
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%AA%DA%A9%D8%AA-%D9%BE%D9%88%DB%8C%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-protect-pouya-15-ml-drop/"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://asamdaroo.com/product/protect-gostaresh-milad-farmed-15-ml/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "organism count, ambiguous original text",
+              "valueText": "1*1Billion CFU< (متن مبهم منبع)",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (متن مبهم منبع)"
+            }
+          ],
+          "notes": [
+            "Species-level concordance only. Ambiguous CFU inequality and conflicting volume/drops basis remain unresolved; do not convert or infer LGG. Do not copy respiratory infection prevention, universal safety, or storage claims."
+          ]
+        }
+      ],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "علامت نامساوی در گزارش شمار موجود مبهم است؛ تفسیر عدد ممنوع.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:parsilact-kidiflora",
+      "name": "ساشه پروبیوتیک کیدی فلورا پارسی لاکت",
+      "reportedIdentity": {
+        "active": "Limosilactobacillus reuteri (شناسه سویه نامشخص)",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://www.parsilact.com/product/life5/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "گونه reuteri به معنی DSM 17938 نیست.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:yomogi-capsule",
+      "name": "کپسول پروبیوتیک یوموگی آیریانیک",
+      "reportedIdentity": null,
+      "existingSourceUrls": [
+        "https://darunex.com/product/yomogi-irianic-capsule/",
+        "https://asamdaroo.com/product/irenic-yomogi-20-caps/"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "sourceUrl": "https://asamdaroo.com/product/irenic-yomogi-20-caps/",
+          "scope": "source_reported_not_verified",
+          "entries": [
+            {
+              "component": "organism count",
+              "valueText": "مقدار نامشخص",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم (CFU)"
+            },
+            {
+              "component": "preparation mass",
+              "valueText": "250 mg",
+              "basisText": "1 capsule",
+              "detail": null,
+              "componentFa": "جرم فرآورده"
+            }
+          ],
+          "notes": [
+            "Correction to earlier caution: the Australian brand explicitly identifies CBS 5926 and CNCM I-745 as aliases for its organism, not distinct strains. This does not establish Iranian strain equivalence. Retail local manufacturer/license differs from Ardeypharm; current label and viable count unknown. Do not transfer foreign age limits, storage, dose, lactose content or CFU."
+          ]
+        },
+        {
+          "sourceUrl": "https://www.yomogi.com.au/",
+          "scope": "foreign_market_not_local_label",
+          "entries": [
+            {
+              "component": "preparation mass",
+              "valueText": "250 mg",
+              "basisText": "1 capsule",
+              "detail": null,
+              "componentFa": "جرم فرآورده"
+            },
+            {
+              "component": "organism count at batch release",
+              "valueText": ">= 2500000000 CFU",
+              "basisText": "1 capsule",
+              "detail": null,
+              "componentFa": "شمار میکروارگانیسم هنگام آزادسازی بچ"
+            }
+          ],
+          "notes": [
+            "Correction to earlier caution: the Australian brand explicitly identifies CBS 5926 and CNCM I-745 as aliases for its organism, not distinct strains. This does not establish Iranian strain equivalence. Retail local manufacturer/license differs from Ardeypharm; current label and viable count unknown. Do not transfer foreign age limits, storage, dose, lactose content or CFU."
+          ]
+        }
+      ],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "فرمول خارجی و CFU هنگام آزادسازی بچ به بسته ایران منتقل نشود؛ سویه و شکل کپسول نیازمند تطبیق؛ خطر قارچ‌خونی در پرخطرها.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "name": "قطره رامنوفلور فرابیوتیک — 5 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "Lactobacillus rhamnosus؛ شناسه سویه نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": "50 میلیارد سلول فعال / 10 قطره",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://farabiotic.com/fa_ir/ramnoflor/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [
+        {
+          "url": "https://farabiotic.com/fa_ir/ramnoflor/",
+          "access": "direct manufacturer HTML",
+          "organisms": [
+            "L. rhamnosus"
+          ],
+          "quantity": [
+            {
+              "value": "50 billion active cells",
+              "basis": "10 drops"
+            }
+          ],
+          "storage": "2–8 C; up to 1 week below 25 C",
+          "notes": null
+        },
+        {
+          "url": "https://farabiotic.com/wp-content/uploads/2022/08/Ramnoflor-Drop-Leaflet-1400-12.pdf",
+          "access": "both PDF pages visually inspected; extracted text disagrees with images",
+          "organisms": [
+            "L. rhamnosus"
+          ],
+          "quantity": [
+            {
+              "value": "5×10^10 CFU",
+              "basis": "10 drops"
+            }
+          ],
+          "storage": "2–8 C; up to 1 week below 25 C; opened bottle one month",
+          "notes": "use visual leaflet rather than faulty extracted text; current physical label pending"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-sachet-10",
+      "name": "ساشه رامنوفلور فرابیوتیک — 10 ساشه",
+      "reportedIdentity": {
+        "active": "Lacticaseibacillus rhamnosus (LGG گزارش‌شده)؛ مقدار CFU نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "10 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D8%A7%D9%85%D9%86%D9%88%D9%81%D9%84%D9%88%D8%B1/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [
+        {
+          "url": "https://farabiotic.com/fa_ir/ساشه-رامنوفلور/",
+          "access": "direct manufacturer HTML",
+          "organisms": [
+            "LGG reported"
+          ],
+          "quantity": [
+            {
+              "value": "CFU malformed in HTML",
+              "basis": "1 sachet"
+            }
+          ],
+          "storage": null,
+          "notes": "manufacturer reports above 2 years; no CFU inferred from malformed typography"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-atoflor-drops-5",
+      "name": "قطره آتوفلور فرابیوتیک — 5 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "Lactobacillus rhamnosus + Bifidobacterium lactis؛ شناسه سویه نامشخص",
+        "form": "قطره خوراکی",
+        "strength": "1 میلیارد سلول فعال مجموع / 5 قطره",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://farabiotic.com/fa_ir/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9/atoflor-drops/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "مقدار مجموع سلول‌ها گزارش شده؛ سهم هر گونه و شناسه سویه نامعلوم؛ ادعای درمان اگزما تأیید نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-sabular-sachet-10",
+      "name": "ساشه سابولار فرابیوتیک — 10 ساشه",
+      "reportedIdentity": {
+        "active": "Saccharomyces boulardii؛ شناسه سویه نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": "250 mg/sachet؛ CFU نیازمند تطبیق",
+        "pack": "10 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://ebneyamin.ir/Store/farabiotic-sabular-250-mg-10-sachets/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [
+        {
+          "url": "https://farabiotic.com/fa_ir/ساشه-سابولار/",
+          "access": "indexed manufacturer excerpt",
+          "organisms": [
+            "S. boulardii"
+          ],
+          "quantity": [
+            {
+              "value": "5 billion CFU",
+              "basis": "1 sachet (1 g preparation)"
+            }
+          ],
+          "storage": null,
+          "notes": "strain ID not reported; antifungal interaction; no conversion from preparation mass"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:farabiotic-reuteflor-sachet-10",
+      "name": "ساشه روتفلور فرابیوتیک — 10 ساشه",
+      "reportedIdentity": {
+        "active": "Lactobacillus reuteri؛ تفاوت فرمول‌های گزارش‌شده نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "10 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://ebneyamin.ir/Store/farabiotic-reuteflor-300-mg-sachets-10-pack/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [
+        {
+          "url": "https://farabiotic.com/fa_ir/ساشه-روتفلور/",
+          "access": "indexed manufacturer excerpt",
+          "organisms": [
+            "L. reuteri"
+          ],
+          "quantity": [
+            {
+              "value": "800 million CFU",
+              "basis": "1 sachet"
+            }
+          ],
+          "storage": null,
+          "notes": "DSM 17938 not established; retailer reports preparation mass, not comparable to CFU"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "name": "آرتا بیوتیک بی بی سین‌بیوتیک — 30 ساشه",
+      "reportedIdentity": {
+        "active": "Bifidobacterium lactis BB-12 + FOS",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [
+        {
+          "url": "https://ebneyamin.ir/Store/ساشه-پروبیوتیک-آرتا-بیوتیک-بی-بی-سین/",
+          "access": "retailer indexed excerpt",
+          "organisms": [
+            "B. lactis BB-12",
+            "FOS"
+          ],
+          "quantity": [
+            {
+              "value": "1.5 billion CFU",
+              "basis": "1 sachet"
+            },
+            {
+              "value": "500 mg FOS",
+              "basis": "1 sachet"
+            }
+          ],
+          "storage": null,
+          "notes": "combination not proven equivalent to trial monotherapy"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-bbcare-15",
+      "name": "بی بی کر زیست تخمیر — 15 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "پروبیوتیک + پری‌بیوتیک؛ سویه‌ها و مقادیر نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://www.davacenter.com/product/zist-takhmir-bbcare-drop-15ml/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-wellgut-d3-15",
+      "name": "ول گات D3 زیست تخمیر — 15 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "Lactobacillus reuteri + vitamin D3؛ مقدار و شناسه سویه نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://ebneyamin.ir/Store/zist-takhmir-wellgut-d3-drop-15ml/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "D3 و شناسه سویه نامشخص؛ ول گات AD3 را به این نسخه منتقل نکنید؛ هم‌پوشانی ویتامین D.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-wellgut-one-15",
+      "name": "ول گات وان زیست تخمیر — 15 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "پروبیوتیک؛ گونه، سویه، CFU و وجود پری‌بیوتیک تأیید نشده",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-wellgut-eczema-30",
+      "name": "ول گات اگزما پروزیست — 30 ساشه",
+      "reportedIdentity": {
+        "active": "سه نوع پروبیوتیک + اینولین؛ شناسه سویه‌ها نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://ebneyamin.ir/Store/prozist-wellgut-eczema-30-sachet/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "ادعای اگزما نیازمند شواهد اختصاصی مستقل است؛ نام محصول کافی نیست.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-wellgut-gum-gut-30",
+      "name": "ول گات گام و گات پروزیست — 30 قرص",
+      "reportedIdentity": {
+        "active": "پروبیوتیک؛ ترکیب کامل نیازمند تطبیق",
+        "form": "قرص جویدنی",
+        "strength": null,
+        "pack": "30 قرص",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://ebneyamin.ir/Store/zist-takhmir-prozist-well-gut-gum-and-gut-30-tabs/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [],
+      "identityEvidenceStatus": "existing_catalog_evidence_only",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "سن و توانایی جویدن، شواهد دهان و گوارش مستقل.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zist-wellgut-multi-kids-30",
+      "name": "ول گات مولتی کیدز — 30 قرص",
+      "reportedIdentity": {
+        "active": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق",
+        "form": "قرص جویدنی",
+        "strength": null,
+        "pack": "30 قرص",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingSourceUrls": [
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-multi-kids-30-tabs/"
+      ],
+      "existingQuantitativeObservations": [],
+      "newObservations": [
+        {
+          "url": "https://asamdaroo.com/product/zist-takhmir-well-gut-multi-kids-30-tabs/",
+          "access": "retailer indexed excerpt",
+          "organisms": [
+            "L. rhamnosus"
+          ],
+          "quantity": [
+            {
+              "value": "10^9 CFU",
+              "basis": "unspecified in excerpt"
+            }
+          ],
+          "storage": null,
+          "notes": "strain and nutrient quantities unknown; age/chewing and overlap check"
+        }
+      ],
+      "identityEvidenceStatus": "new_source_observation_local_label_pending",
+      "strainCodeConfirmedOnLocalLabel": false,
+      "cfuAtExpiryConfirmed": false,
+      "storageConfirmedOnLocalLabel": false,
+      "clinicalIndicationAssigned": false,
+      "clinicalMatrixForReview": [
+        "aad",
+        "age",
+        "colic",
+        "constipation",
+        "nosocomial",
+        "preterm"
+      ],
+      "productSpecificHoldFa": "شناسه سویه، مقدار زنده در پایان ماندگاری، مخرج، نگهداری و برچسب دقیق را بررسی کنید؛ هیچ اندیکاسیون از نام تجاری استنباط نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

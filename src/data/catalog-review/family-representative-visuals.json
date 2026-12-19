@@ -342,13 +342,11 @@
       "ownerVisualApproved": true,
       "otherBrandNames": [
         "سالبوتامول داروپخش",
-        "سالبوتامول خوارزمی",
-        "سالبوتامول عماد"
+        "سالبوتامول خوارزمی"
       ],
       "limitation": "عکس مرجع متعلق به البرز دارو است؛ برندهای درج‌شده در زیر تصویر، بسته‌بندی یکسان یا قابل‌جایگزینی بالینی ندارند. تصویر صرفاً برای تشخیص خانواده شربت است.",
       "representedProductKeys": [
-        "family:salbutamol-kharazmi-120",
-        "family:salbutamol-emad-120"
+        "family:salbutamol-kharazmi-120"
       ]
     },
     {
@@ -454,13 +452,9 @@
       "labelTextVerified": false,
       "ownerVisualApproved": true,
       "otherBrandNames": [
-        "آموکسی‌سیلین کوثر 250 mg/5 mL",
-        "آموراکس دانا 125 mg/5 mL"
+        "آموکسی‌سیلین کوثر 250 mg/5 mL"
       ],
-      "limitation": "تنها نماینده دیداری شکل پودر سوسپانسیون است. تصویر متعلق به فاراموکس بی‌دی 200 mg/5 mL است؛ بسته‌ها و غلظت برندهای کوثر و دانا متفاوت‌اند. از این تصویر برای انتخاب قدرت، دوز یا جایگزینی استفاده نشود.",
-      "representedProductKeys": [
-        "family:amorax-dana-125"
-      ]
+      "limitation": "تنها نماینده دیداری شکل پودر سوسپانسیون است. تصویر متعلق به فاراموکس بی‌دی 200 mg/5 mL است؛ بسته و غلظت برند کوثر متفاوت است. از این تصویر برای انتخاب قدرت، دوز یا جایگزینی استفاده نشود."
     },
     {
       "productKey": "family:coamoxiclav-tehranchemie-125",
@@ -869,7 +863,6 @@
       "ownerVisualApproved": true,
       "visualApprovalBasis": "owner_approved_reference_based_reconstruction",
       "representedProductKeys": [
-        "family:cephalexin-dana-250",
         "family:cephalexin-jaber-125",
         "family:cephalexin-jaber-250",
         "family:cephalexin-loghman-125",
@@ -878,7 +871,7 @@
         "family:cephalexin-kowsar-250"
       ],
       "otherBrandNames": [
-        "سفال-ایکس دانا ۱۲۵ و ۲۵۰",
+        "سفال-ایکس دانا ۱۲۵",
         "کفالکس جابر ۱۲۵ و ۲۵۰",
         "سفالکسین لقمان ۱۲۵ و ۲۵۰",
         "سفالکسین کوثر ۱۲۵ و ۲۵۰"

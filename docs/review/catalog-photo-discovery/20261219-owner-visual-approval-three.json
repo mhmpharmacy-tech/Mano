@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "ownerDecisionDate": "2026-12-19",
+  "scope": "visual_reference_only",
+  "clinicalApprovalGranted": false,
+  "rows": [
+    {
+      "productKey": "family:clobiotic-sina-5",
+      "sha256": "3fcd610a6ebaa0d386a7f5f81e6104e07c7dffbdda856714c18197482a49f54f",
+      "originalSha256": "c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f",
+      "sourcePage": "https://setare.com/files/fa/news/1397/1/14/139465_621.jpg",
+      "imageOrigin": "real_photograph",
+      "ownerVisualApproved": true,
+      "approvalScope": "visual_reference_only",
+      "rightsStatus": "unverified",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "productKey": "family:mahbaflu-30",
+      "sha256": "6debefb3ed0679d76c67ffc774371c6b76eefb2a307ff2d97af3e77f6930dadf",
+      "originalSha256": "f37a7858377d91b554c9169a1b0840bd41f556658d16a5c080d634bc6609fd40",
+      "sourcePage": "https://media.licdn.com/dms/image/v2/D4D22AQFP939EgD_tBg/feedshare-shrink_1280/B4DZPTXQitGUAk-/0/1734417911205?e=2147483647&t=9oroUXdq8rsiKegMVY3GZ8FQjbV2v6UNlmSaJcoMYA8&v=beta",
+      "imageOrigin": "reference_artwork",
+      "ownerVisualApproved": true,
+      "approvalScope": "visual_reference_only",
+      "rightsStatus": "unverified",
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "productKey": "family:dex-debet-alhavi-120",
+      "sha256": "88f1b9a95490e266f10e3e87ff8d0973ac430273392a434e97e43bd2bbf76040",
+      "originalSha256": "a53c6961af953e329ab2f6326d71ecbbc94b18263e87b817fed7f366297c8583",
+      "sourcePage": "https://www.behance.net/gallery/83757181/Medicine-Packaging-Design-Deeezco",
+      "imageOrigin": "reference_artwork",
+      "ownerVisualApproved": true,
+      "approvalScope": "visual_reference_only",
+      "rightsStatus": "unverified",
+      "labelVerified": false,
+      "clinicalApproved": false
+    }
+  ]
+}

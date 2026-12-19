@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "0731c7768e8afe7164adb6b64e1a27d4daf1c24f",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "All quantities are reported source observations, not verified Iranian label data, prescriptions or runtime overrides. Existing holds remain in force. No local clinical approvals or patient activation. Indexed excerpts are not full-text review. Cross-check national Iranian preventive policy before publishing.",
+  "sourceRegister": {
+    "BSK": {
+      "url": "https://bsk.ir/products/کید3/",
+      "access": "direct manufacturer HTML, composition table"
+    },
+    "FORTFA": {
+      "url": "https://bsk.ir/products/کید3-فورت/",
+      "access": "direct manufacturer HTML, composition table"
+    },
+    "FORTEN": {
+      "url": "https://en.bsk.ir/products/کید3-فورت/",
+      "access": "direct manufacturer HTML, composition table"
+    },
+    "FORTR": {
+      "url": "https://multikade.ir/product/کید3-فورت-bsk/",
+      "access": "indexed retailer report"
+    },
+    "FORTR2": {
+      "url": "https://darumika.com/product/کید3-فورت-بی-اس-کی-bsk/",
+      "access": "indexed retailer report"
+    },
+    "KIDSSI": {
+      "url": "https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/",
+      "access": "direct manufacturer HTML nutrition table"
+    },
+    "EU": {
+      "url": "https://hakimanteb.com/en/products/ad-drops/",
+      "access": "direct manufacturer HTML nutrition table"
+    },
+    "EUR": {
+      "url": "https://asamdaroo.com/product/eurho-vital-a-d-drops-30-ml/",
+      "access": "indexed retailer narrative, not a concentration table"
+    },
+    "DTROL": {
+      "url": "https://www.vitanepharma.com/products/d-trol-oral-drops/",
+      "access": "direct international manufacturer HTML composition; local pack unverified"
+    },
+    "GUMMY": {
+      "url": "https://bsk.ir/products/پاستیل-خرسی-ویتامین-d3/",
+      "access": "direct manufacturer HTML; inconsistent serving header"
+    },
+    "PEDD": {
+      "url": "https://www.davacenter.com/product/pedia-best-vitamin-d3-drop-30-ml/",
+      "access": "indexed retailer"
+    },
+    "PEDAD": {
+      "url": "https://darunet.com/product/قطره-آ-د-پدیابست/",
+      "access": "indexed retailer"
+    },
+    "VIVA": {
+      "url": "https://darunet.com/product/قطره-ویتامین-آ-د-ویواکیدز/",
+      "access": "indexed retailer"
+    },
+    "ADOK15": {
+      "url": "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/",
+      "access": "indexed retailer"
+    },
+    "ADOK30": {
+      "url": "https://darunex.com/product/drops-of-adokide-vitamin-a-d/",
+      "access": "indexed retailer"
+    },
+    "ADOKSTORE": {
+      "url": "https://asamdaroo.com/product/alhavi-adokid-oral-drop/",
+      "access": "indexed retailer"
+    },
+    "CAM1": {
+      "url": "https://daroubank.com/product/قطره-کامویت-های-هلث/",
+      "access": "indexed retailer composition"
+    },
+    "CAM2": {
+      "url": "https://asamdaroo.com/product/hi-health-camvit-drop-30-ml/",
+      "access": "indexed retailer; conflicting denominator"
+    },
+    "CAMPLUS": {
+      "url": "https://ebneyamin.ir/Store/hi-health-camvit-plus-drops-30-ml/",
+      "access": "indexed retailer; different product"
+    },
+    "HEG": {
+      "url": "https://nariix.com/خرید/مکمل-دارویی/pid_24042525/قطره-ویتامین-آ+د-هگمتان-داروی-غرب-حجم-30-میلی-لیتر/",
+      "access": "indexed retail aggregator; narrative only"
+    },
+    "ADS15": {
+      "url": "https://darunet.com/product/قطره-آدسول-خوارزمی-حجم-۱۵-میلی-لیتری-2/",
+      "access": "indexed retailer; different pack"
+    },
+    "ADS30": {
+      "url": "https://daroohome.com/p/قطره-ویتامین-آ-د-آدسول-خوارزمی/",
+      "access": "indexed retailer"
+    },
+    "ULTRA": {
+      "url": "https://rx1.ir/product/قطره-اولترا-ویتامین-دی-30-میلی-لیتری/",
+      "access": "indexed retailer"
+    },
+    "ULTRA2": {
+      "url": "https://asamdaroo.com/product/vitabiotics-ultra-vitamin-d3-drops-30-ml/",
+      "access": "indexed retailer; volume conflict"
+    },
+    "ODS_D": {
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "access": "reference table and toxicity excerpts"
+    },
+    "ODS_A": {
+      "url": "https://ods.od.nih.gov/factsheets/vitamina-HealthProfessional/",
+      "access": "indexed professional reference excerpts"
+    },
+    "ENDO": {
+      "url": "https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease",
+      "year": 2024,
+      "access": "direct recommendation excerpt, grade 2 low certainty"
+    },
+    "CDC": {
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html",
+      "access": "indexed official guideline"
+    },
+    "WHO1": {
+      "url": "https://www.who.int/tools/elena/interventions/vitamina-infants",
+      "access": "indexed WHO recommendation"
+    },
+    "WHO2": {
+      "url": "https://www.who.int/tools/elena/interventions/vitamina-children",
+      "access": "indexed WHO recommendation"
+    },
+    "FDA": {
+      "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/nordic-naturals-issues-voluntary-recall-babys-vitamin-d3-liquid-due-elevated-levels-vitamin-d3",
+      "year": 2024,
+      "access": "indexed historical alert; no local product recall implied"
+    }
+  },
+  "claims": [
+    {
+      "id": "D_PREVENTION_ENDO24",
+      "sources": [
+        "ENDO"
+      ],
+      "fa": "راهنمای ۲۰۲۴ در سن ۱ تا ۱۸ سال مکمل‌یاری تجربی برای پیشگیری راشیتیسم و احتمال کاهش عفونت تنفسی پیشنهاد مشروط با قطعیت پایین می‌کند. میانگین وزنی دوز مطالعات نسخه مصرف نیست. راهنما درمان کمبود اثبات‌شده را تعیین نمی‌کند."
+    },
+    {
+      "id": "D_INFANT_CDC",
+      "sources": [
+        "CDC"
+      ],
+      "fa": "راهنمای آمریکا ۴۰۰ IU روزانه برای شیرمادرخوار و شیرمادرخوار ترکیبی در روزهای نخست، و استثنای مصرف کافی شیرخشک غنی‌شده را بیان می‌کند. حجم مرجع آمریکا برای فرمول ایران بدون جدول ترکیب قابل انتقال نیست."
+    },
+    {
+      "id": "D_UNITS",
+      "sources": [
+        "ODS_D"
+      ],
+      "fa": "۱ µg ویتامین D برابر ۴۰ IU است؛ این تبدیل واحد ماده است نه نسبت قطره/میلی‌لیتر. UL با مقدار نیاز، دوز درمانی و مقدار هر وعده یکی نیست."
+    },
+    {
+      "id": "A_FORMS",
+      "sources": [
+        "ODS_A"
+      ],
+      "fa": "تبدیل ویتامین A به RAE وابسته به شکل شیمیایی است؛ UL ویتامین A پیش‌ساخته را به بتاکاروتن تعمیم ندهید. مقدار نامعلوم را صفر نگیرید."
+    },
+    {
+      "id": "A_POLICY",
+      "sources": [
+        "WHO1",
+        "WHO2"
+      ],
+      "fa": "WHO مکمل‌یاری عمومی A در ۱ تا ۵ ماه برای کاهش مرگ‌ومیر/بیماری توصیه نمی‌کند؛ در ۶ تا ۵۹ ماه در مناطق دارای مشکل کمبود A سیاست متفاوت است. این سیاست جایگزین دستورالعمل جاری ایران یا درمان کمبود نیست. سند مستقیم برنامه ایران در این جستجو به دست نیامد."
+    },
+    {
+      "id": "D_SAFETY",
+      "sources": [
+        "ODS_D",
+        "FDA"
+      ],
+      "fa": "مصرف بیش از حد D می‌تواند هیپرکلسمی و آسیب کلیوی بدهد. فراخوان تاریخی محصول خارجی نمونه خطر اختلاف قدرت فرآورده است، نه هشدار درباره محصولات ایرانی یا فراخوان جاری آنها."
+    }
+  ],
+  "rows": [
+    {
+      "key": "base:alhavi-adokid",
+      "name": "قطره ویتامین آ د آدوکید الحاوی",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "observation": {
+        "sources": [
+          "ADOK15",
+          "ADOK30",
+          "ADOKSTORE"
+        ],
+        "status": "PACK_VARIANTS",
+        "fa": "منابع ۱۵ و ۳۰ mL را گزارش می‌کنند؛ اختلاف حجم لزوماً اختلاف فرمول نیست. یک ماه پس از بازکردن در منبع فروشنده آمده، به همه بسته‌ها تعمیم نشود."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eurhovital-ad-drops",
+      "name": "قطره خوراکی ویتامین آ د یوروویتال (۳۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "observation": {
+        "sources": [
+          "EU",
+          "EUR"
+        ],
+        "status": "RECONCILE_NARRATIVE",
+        "fa": "جدول رسمی A 1500 IU (450 µg) و D 400 IU (10 µg) در ۱ mL؛ فروشنده در شرح روزانه D 600 IU نوشته است. مقدار روزانه و غلظت یکی نیستند؛ جدول رسمی برچسب فیزیکی نیست. ادعای پیشگیری عفونت عمومی تأیید نشود."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:vivakids-ad-drops",
+      "name": "قطره ویتامین آ د ویوا کیدز (۳۰ میلی‌لیتر)",
+      "reportedIdentity": {
+        "active": "ویتامین A + ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-vitamin-ad-drops-review"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "VIVA"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "فروشنده A 1500 و D3 400 IU گزارش کرده؛ مخرج، شکل شیمیایی A، سوکرالوز و سایر مواد جانبی نیازمند تطبیق. با مولتی ویوا یکی نیست."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:pediabest-ad-drops",
+      "name": "قطره ویتامین آ د پدیابست",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "observation": {
+        "sources": [
+          "PEDAD"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "فروشنده A 1500 و D3 400 IU را گزارش کرده؛ مخرج، شکل شیمیایی و نسخه بسته تأیید نشده. جدا از D3 و مولتی."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:hihealth-camvit-ad",
+      "name": "قطره ویتامین آ د کامویت های هلث",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "observation": {
+        "sources": [
+          "CAM1",
+          "CAM2",
+          "CAMPLUS"
+        ],
+        "status": "P0_DENOMINATOR_CONFLICT",
+        "fa": "یک فروشنده A 1500 IU و D 400 IU در ۱ mL و دیگری همین اعداد در جدول با عنوان ۳۰ mL ذکر کرده است. تا تطبیق برچسب تبدیل ممنوع. کامویت پلاس آهن و زینک مستقل است."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:hegmatan-ad-drops",
+      "name": "قطره ویتامین آ د هگمتان داروی غرب (۳۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "observation": {
+        "sources": [
+          "HEG"
+        ],
+        "status": "WEAK_LEAD",
+        "fa": "شرح فروشگاهی حجم ۳۰ mL و مقدار روزانه A/D را ذکر کرده، نه جدول غلظت معتبر. جدول فرآورده ایران و هویت دقیق مستقل از یوروویتال لازم است."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:kharazmi-adsol",
+      "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "observation": {
+        "sources": [
+          "ADS15",
+          "ADS30"
+        ],
+        "status": "PACK_VARIANTS",
+        "fa": "منبع ۱۵ mL مقدار A 1500 و D3 400 IU در ۱ mL با ۲۵ قطره گزارش می‌کند؛ منبع ۳۰ mL همان مقادیر بدون مخرج روشن. نسبت قطره نسخه ۱۵ به ۳۰ منتقل نشود."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:dayonix-kidssi-ad",
+      "name": "قطره ویتامین آ د کیدزی دایونیکس فارما",
+      "reportedIdentity": {
+        "active": "ویتامین A + ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-vitamin-ad-drops-review"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "KIDSSI"
+        ],
+        "status": "MANUFACTURER_LEAD",
+        "fa": "جدول رسمی A 1500 IU و D3 400 IU در ۱ mL؛ محدوده سنی تجاری درج‌شده با برنامه ملی ایران یکسان فرض نشود. شکل شیمیایی A و بسته ایران تأیید نشده."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-d3-30",
+      "name": "قطره ویتامین D3 پدیابست — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "1000 IU/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "کیان سلامت پایدار",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-1"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "PEDD"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "فروشنده ۱۰۰۰ IU/mL و ۳۰ mL گزارش کرده؛ مقدار مصرف یا درمان کمبود از این مقدار نتیجه نشود."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-ultra-d3-30",
+      "name": "قطره اولترا ویتامین D3 ویتابیوتیکس — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-1"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "ULTRA",
+          "ULTRA2"
+        ],
+        "status": "PACK_CONFLICT",
+        "fa": "فروشندگان ۱۰۰۰ IU/mL گزارش کرده‌اند؛ یکی در شرح ۱۵ mL و در مشخصات ۳۰ mL درج کرده است. بسته دقیق بررسی شود؛ سقف دریافت با دوز توصیه‌شده یکسان نیست."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-kid3-15",
+      "name": "قطره کید۳ BSK — ۱۵ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-1"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "BSK"
+        ],
+        "status": "MANUFACTURER_LEAD",
+        "fa": "جدول سازنده ۴۰۰ IU/mL و بسته ۱۵ میلی‌لیتر گزارش می‌کند؛ از فورت و D3 1000 مستقل است."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت بر حسب میلی‌لیتر نیازمند رفع تعارض",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/drop",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-1"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "FORTFA",
+          "FORTEN",
+          "FORTR",
+          "FORTR2"
+        ],
+        "status": "P0_EXISTING_CONFLICT_RECONFIRMED",
+        "fa": "دو صفحه رسمی ۱۲۰۰ IU/mL و ۴۰۰ IU/drop نوشته‌اند؛ دو داروخانه ۱۲۰۰۰ IU/mL و ۳۰ قطره/mL گزارش می‌کنند. اختلاف ده برابر؛ هیچ‌یک به عنوان غلظت فعال یا نسبت تبدیل انتخاب نشود. گزارش ۴۰۰ IU/drop نیز تأیید بسته نیست.",
+        "next": "تصویر جدول و بروشور نسخه جاری و پاسخ کتبی سازنده درباره مقدار و وسیله مدرج لازم است."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-d-trol-30",
+      "name": "قطره دی ترول ویتان — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-1"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "DTROL",
+          "ODS_D"
+        ],
+        "status": "INTERNATIONAL_LEAD",
+        "fa": "سازنده خارجی ۱۵ µg در ۱٫۵ mL (۱۰ µg/mL، معادل ۴۰۰ IU/mL) را گزارش می‌کند؛ بسته و مجوز ایران تأیید نشده. با کپسول و سافت‌دراپ یکی نیست."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-dear-bear-d3-60",
+      "name": "پاستیل خرسی ویتامین D3 دیر بیر — ۶۰ عدد",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "پاستیل",
+        "strength": null,
+        "pack": "60 عدد",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-gummy-review"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "GUMMY"
+        ],
+        "status": "P0_DENOMINATOR_REVIEW",
+        "fa": "سازنده قوطی ۶۰ پاستیل و ۶۰۰ IU در جدول را ذکر می‌کند اما عنوان جدول «هر یک ساشه» است؛ مقدار هر پاستیل و سن واقعی تأیید نشده. خطر خفگی و مصرف اتفاقی؛ ادعای مناسب همه سنین به خانواده منتقل نشود."
+      },
+      "reviewStatus": "source_observation_pending_reconciliation",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    }
+  ],
+  "proposedTests": [
+    "Fort conflict blocks all drop-to-mL conversion",
+    "IU per drop never substituted for IU per mL",
+    "unknown A form blocks RAE normalization",
+    "UL not treated as target or therapeutic dose",
+    "formula plus multivitamin plus AD overlap with unknown quantity blocks quantitative clearance",
+    "Camvit Plus separate from Camvit",
+    "gummy sachet denominator unresolved",
+    "foreign FDA historical recall not associated with Iranian products",
+    "US/WHO public health policy not substituted for Iran"
+  ],
+  "testsExecuted": [
+    "14 unique active product keys",
+    "all source IDs resolve",
+    "all approval/dose/publication flags false"
+  ]
+}

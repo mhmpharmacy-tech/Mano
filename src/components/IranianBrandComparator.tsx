@@ -28,6 +28,12 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
   embedded = false,
 }) => {
   const effectivePreferredCategoryId = lockedCategoryId ?? preferredCategoryId;
+  // The new interaction is limited to the dedicated iron hub.
+  const explicitIronSelection = lockedCategoryId === 'cmp_iron';
+  const [ironSearch, setIronSearch] = useState('');
+  const [ironLeft, setIronLeft] = useState(preferredLeftVariantId ?? '');
+  const [ironRight, setIronRight] = useState('');
+
   const preferredCategory = IRANIAN_COMPARE_CATEGORIES.find(
     (category) => category.id === effectivePreferredCategoryId && category.variants.length >= 2,
   );
@@ -49,6 +55,11 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
   // Unchanged or absent preferences must not override manual brand selections.
   if (preferenceKey !== previousPreferenceKey) {
     setPreviousPreferenceKey(preferenceKey);
+    if (explicitIronSelection) {
+      setIronLeft(preferredLeftVariantId ?? '');
+      setIronRight('');
+      setIronSearch('');
+    }
     if (preferredCategory && preferredLeft && preferredRight) {
       setActiveCategoryId(preferredCategory.id);
       setLeftId(preferredLeft.id);
@@ -61,12 +72,23 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
     IRANIAN_COMPARE_CATEGORIES.find((c) => c.id === resolvedCategoryId) ?? IRANIAN_COMPARE_CATEGORIES[0];
 
   const leftVariant: IranianPharmacyProductVariant =
-    activeCategory.variants.find((v) => v.id === leftId) ?? activeCategory.variants[0];
+    activeCategory.variants.find((v) => v.id === (explicitIronSelection ? ironLeft : leftId)) ?? activeCategory.variants[0];
   const rightVariant: IranianPharmacyProductVariant =
-    activeCategory.variants.find((v) => v.id === rightId && v.id !== leftVariant.id) ??
+    activeCategory.variants.find((v) => v.id === (explicitIronSelection ? ironRight : rightId) && v.id !== leftVariant.id) ??
     activeCategory.variants.find((v) => v.id !== leftVariant.id) ??
     leftVariant;
   const concentrationMismatchFa = detectConcentrationMismatchFa(leftVariant, rightVariant);
+  const showResults = !explicitIronSelection ||
+    Boolean(ironLeft && ironRight && ironLeft !== ironRight &&
+      leftVariant.id === ironLeft && rightVariant.id === ironRight);
+  const normalizeName = (value: string) => value.normalize('NFKC').toLowerCase()
+    .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\s\u200c-]+/g, '');
+  const searchTerm = normalizeName(ironSearch);
+  const ironOptions = explicitIronSelection
+    ? activeCategory.variants.filter(variant =>
+      normalizeName(`${variant.nameFa} ${variant.brandMakerFa} ${variant.dosageFormFa} ${variant.searchAliases}`).includes(searchTerm))
+    : [];
+
 
   const handleCategoryChange = (catId: string) => {
     setActiveCategoryId(catId);
@@ -133,6 +155,34 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
       ) : null}
 
       {/* Brand Selectors */}
+      {explicitIronSelection ? (
+        <fieldset className="min-w-0 space-y-3 rounded-2xl border border-[var(--mano-border)] p-3" data-testid="iron-name-picker">
+          <legend className="px-2 text-sm font-bold text-[var(--mano-ink)]">دو محصول را با نام انتخاب کنید</legend>
+          <label className="block space-y-1">
+            <span className="block text-xs font-bold">جست‌وجوی نام یا شکل محصول</span>
+            <input type="search" value={ironSearch} onChange={event => setIronSearch(event.currentTarget.value)}
+              data-testid="iron-compare-search" className="mano-input min-h-[44px] w-full min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]" />
+          </label>
+          {ironOptions.length === 0 ? <p role="status" className="text-sm">محصولی با این نام پیدا نشد.</p> : null}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {([
+              { label: 'محصول اول', id: 'left', selected: ironLeft, other: ironRight, setSelected: setIronLeft },
+              { label: 'محصول دوم', id: 'right', selected: ironRight, other: ironLeft, setSelected: setIronRight },
+            ]).map(({ label, id, selected, other, setSelected }) => (
+              <label key={id} className="block min-w-0 space-y-1">
+                <span className="block text-xs font-bold">{label}</span>
+                <select value={selected} onChange={event => setSelected(event.currentTarget.value)}
+                  data-testid={`iron-compare-${id}`} className="mano-input block min-h-[44px] w-full min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
+                  <option value="">انتخاب محصول</option>
+                  {activeCategory.variants.filter(variant => variant.id === selected || ironOptions.includes(variant)).map(variant =>
+                    <option key={variant.id} value={variant.id} disabled={variant.id === other}>{variant.nameFa}</option>)}
+                </select>
+              </label>
+            ))}
+          </div>
+          {!showResults ? <p className="text-sm text-[var(--mano-muted)]">نتیجه پس از انتخاب دو محصول متفاوت نمایش داده می‌شود.</p> : null}
+        </fieldset>
+      ) : (
       <div className={embedded ? 'mano-split-grid border-y border-[var(--mano-hairline)]' : 'grid grid-cols-1 gap-3 md:grid-cols-2'}>
         <div className={embedded ? 'space-y-1.5 py-3 lg:pl-4' : 'space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]'}>
           <div className="text-xs font-extrabold text-[var(--mano-primary)]">
@@ -201,6 +251,9 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
         </div>
       </div>
 
+      )}
+
+      {showResults ? <>
       <p className="border-s-2 border-[var(--mano-primary-border)] ps-3 text-xs leading-6 text-[var(--mano-muted)]" data-testid="compare-serving-basis-note">
         مقادیر هر محصول بر اساس واحد درج‌شده در جدول همان محصول است. یک میلی‌لیتر، یک قطره یا یک پیمانه لزوماً معادل هم نیستند؛ از روی این جدول دوز را تبدیل یا جایگزین نکنید.
       </p>
@@ -209,6 +262,14 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{concentrationMismatchFa}</span>
         </div>
+      ) : null}
+      {explicitIronSelection ? (
+        <section data-testid="iron-comparison-results" className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">
+          <h3 className="font-bold">تفاوت‌ها در یک نگاه</h3>
+          <p>شکل فرآورده: <bdi>{leftVariant.dosageFormFa}</bdi> / <bdi>{rightVariant.dosageFormFa}</bdi></p>
+          <p>واحد درج‌شده: <bdi>{leftVariant.servingUnitFa}</bdi> / <bdi>{rightVariant.servingUnitFa}</bdi></p>
+          <p className="text-[var(--mano-muted)]">مقدار ترکیبات فقط در صفحهٔ خود محصول آمده است. از این مقایسه برای تبدیل مقدار مصرف یا جایگزینی استفاده نکنید.</p>
+        </section>
       ) : null}
       {/* Side-by-Side Comparison Panels */}
       <div className={embedded ? 'mano-split-grid border-t border-[var(--mano-hairline)]' : 'grid grid-cols-1 gap-3 md:grid-cols-2'}>
@@ -237,8 +298,8 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
               </div>
             </div>
 
-            {/* Per-Dose Ingredient Table */}
-            <div className="overflow-hidden rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)]">
+            {/* Keep unverified quantitative comparisons out of the iron pilot. */}
+            {!explicitIronSelection ? <div className="overflow-hidden rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)]">
               <div className="flex items-center gap-1.5 border-b border-[var(--mano-border)] bg-[var(--mano-info-soft)]/80 px-3 py-1.5 text-xs font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
                 <FlaskConical className="h-3.5 w-3.5 shrink-0" />
                 <span>{variant.servingUnitFa}</span>
@@ -253,7 +314,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
                   </div>
                 ))}
               </div>
-            </div>
+            </div> : null}
 
             {/* Timing & Storage */}
             <div className="space-y-1.5 rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3 text-xs leading-5">
@@ -280,6 +341,7 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
       <p className="text-xs leading-5 text-[var(--mano-muted)]">
         این مقایسه صرفاً جهت شناخت دقیق‌تر ترکیبات و جلوگیری از هم‌پوشانی دوز است؛ برچسب سری ساخت روی جعبه و نظر داروساز یا پزشک کودک ملاک نهایی مصرف است.
       </p>
+      </> : null}
     </section>
   );
 };
