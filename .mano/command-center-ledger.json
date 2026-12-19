@@ -1082,6 +1082,33 @@
         "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a6ea6369-fb34-46b8-8daf-6e262e3919cd"
       ],
       "note": "Plain triamcinolone acetonide topical ointment 0.1%, 15 g: Behvazan Trimizan and Iran Darou are separate catalogue identities. Exact listings expose regulatory attachment leads; the public reader did not obtain image payloads. Behvazan NN has other active ingredients; identical 15 g quantity does not make it the same product. No image, leaflet, reuse, or clinical approval established."
+    },
+    {
+      "id": "20261219-daroupakhsh-325-official-adult-pack-source",
+      "type": "image-candidate",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "manufacturer_original_bytes_label_match_adult_marking_review_only",
+      "evidence": [
+        "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+        "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%A8%2FAcetaminophen%20Supp%20325%20copy.png",
+        "https://dppharma.com/content/uploads/files/leaflet%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%A7%D9%84%D8%AA%D9%87%D8%A7%D8%A8%2Facetaminophen%20supp%20leaflet.pdf",
+        "https://pillix.ir/medicine/med-bsuk"
+      ],
+      "original_sha256": "78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2",
+      "note": "Manufacturer page serves the distinct 325 mg image and leaflet. Visually read adult suppositories, rectal use, 325 mg, 5 units, Darou Pakhsh. 507×436 PNG, 204171 bytes. Not interchangeable with 125 mg, other manufacturers, or pediatric suitability. Exact file reuse not established; no runtime or clinical changes."
+    },
+    {
+      "id": "20261219-flubaan-30-tehran-darou-official-listing-photo-hold",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "official_strength_verified_wrong_photo_sources_excluded",
+      "evidence": [
+        "https://www.tehrandarou.com/en/products/266",
+        "https://pillix.ir/medicine/med-jcdp",
+        "https://old.tehrandarou.com/uploads/banner/banner/125.jpg",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/778"
+      ],
+      "note": "Manufacturer describes the 30 mg 10-capsule presentation separately. Current family page image link points to a Flu-Baan 75 folder, prior review verified old 30-tile image was a generic antimicrobial banner. Neither is exact 30 mg visual evidence. No pack image cleared."
     }
   ]
 }
