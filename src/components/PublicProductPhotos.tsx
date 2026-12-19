@@ -6,12 +6,14 @@ import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, atlasSea
 import { ATLAS_CATEGORIES, ATLAS_CATEGORY_SHELVES, countAtlasCategories } from '../domain/atlasBrowseTaxonomy.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
+import formulaGallery from '../data/catalog-review/owner-formula-gallery.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 
 const historicalKeys = new Set(representatives.entries.map(row => row.productKey));
 const displayedRepresentatives = [
   ...representatives.entries.map(row => ownerVisual.entries.find(approved => approved.productKey === row.productKey) ?? row),
   ...ownerVisual.entries.filter(row => !historicalKeys.has(row.productKey)),
+  ...formulaGallery.entries,
 ];
 type FamilyRepresentative = (typeof displayedRepresentatives)[number];
 import { matchesPackageSearch } from '../domain/packagePhotoSearch.ts';
@@ -279,6 +281,7 @@ function FamilyRepresentativePhoto({photo,atlasMode,compact=false}: {photo: Fami
     <figcaption className={"min-w-0 space-y-1 text-sm leading-6 "+(compact?"col-start-2 row-start-1":"")}>
       <p className="font-bold break-words">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
       <p className="text-xs">{photo.displayScope === "general_reference" ? "مرجع تصویری عمومی؛ توصیه مصرف کودک نیست." : "تصویر نماینده خانواده؛ عکس دقیق فرآورده نیست."}</p>
+      {'imageOrigin' in photo && photo.imageOrigin === 'manufacturer_pack_render' && <p className="text-xs font-bold">طرح بسته‌بندی تولیدکننده؛ متن برچسب تأیید نشده است.</p>}
       {'imageOrigin' in photo && photo.imageOrigin === 'reference_artwork' && <p className="text-xs font-bold">طرح مرجع بسته؛ متن برچسب قابل استناد نیست.</p>}
       <p className="text-xs">{photo.limitation}</p>
       {photo.category === 'medicine' && <p className="text-xs">تصویر فقط برای شناخت ظاهر بسته است؛ متن برچسب و دوز را از تصویر تعیین نکنید.</p>}
