@@ -5,9 +5,9 @@ import { findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
 test('five residual groups retain distinct limitations without becoming ordinary product images',()=>{
   for(const [key,kind] of [
-    ['family:triamcinolone-irandarou-oint-15','related_form'],
-    ['family:trimizan-behvazan-oint-15','related_form'],
-    ['family:oseltamivir-mahhakim-60','related_strength'],
+    ['family:triamcinolone-irandarou-oint-15','same_form_strength_other_brand'],
+    ['family:trimizan-behvazan-oint-15','same_form_strength_other_brand'],
+    ['family:oseltamivir-mahhakim-60','unavailable'],
     ['family:alfamino-400-recall-review','recall_only'],
     ['family:alltone-folimax-30','general_only'],
     ['family:vitabiotics-feroglobin-plus-liquid-200','general_only'],
@@ -22,13 +22,20 @@ test('five residual groups retain distinct limitations without becoming ordinary
 test('oseltamivir reference leads with the selected concentration and distinguishes the mismatched package',()=>{
   const ref=atlasResidualReference('family:oseltamivir-mahhakim-60');
   assert.ok(ref);
-  assert.equal(ref.kind,'related_strength');
+  assert.equal(ref.kind,'unavailable');
+  assert.equal(ref.path,'');
   assert.ok(ref.title.startsWith('غلظت ثبت‌شده اوسلتامیویر: ۳۰ mg/5 mL'));
-  assert.ok(ref.title.includes('تاماویر ۶۰ mg/5 mL'));
+  assert.ok(ref.title.includes('عکس دقیق در دسترس نیست'));
+  assert.ok(ref.warning.includes('تاماویر ۶۰ mg/5 mL'));
   assert.ok(ref.warning.includes('حجم نهایی ۶۰ mL'));
   assert.ok(ref.warning.includes('۷۵ mL'));
   assert.ok(ref.warning.includes('استفاده نشود'));
   assert.equal(findPublicAtlasProduct('family:oseltamivir-mahhakim-60'),undefined);
+});
+
+test('ointment group uses only a clearly labeled same-form same-strength different-brand reference',()=>{
+  const keys=['family:triamcinolone-irandarou-oint-15','family:trimizan-behvazan-oint-15'];
+  for(const key of keys){const r=atlasResidualReference(key);assert.equal(r?.path,'/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp');assert.ok(r?.warning.includes('تصویر دقیق ایران دارو یا تریمیزان بهوزان نیست'));assert.equal(findPublicAtlasProduct(key),undefined);}
 });
 
 test('each Pulmicort concentration uses only its own clearly labeled regional detail photo', async()=>{

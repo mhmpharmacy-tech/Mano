@@ -117,7 +117,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const visibleFamilyRows = atlasMode ? familyRows.slice(0,familyLimit) : familyRows;
   const showAlfaminoRecall = (!category || category === 'special_formula' || category === 'formula') && (matchesPackageSearch('آلفامینو ۴۰۰ گرم', query) || matchesPackageSearch('Alfamino Nestlé 400g', query));
-  const showTriamcinoloneRelatedForm = (!category || category === 'medicine') && (!subCategory || subCategory === 'dermatologic') && (matchesPackageSearch('تریامسینولون استوناید پماد کرم عماد تریمیزان ایران دارو', query) || matchesPackageSearch('triamcinolone acetonide cream ointment', query));
+  const showTriamcinoloneRelatedForm = (!category || category === 'medicine') && (!subCategory || subCategory === 'dermatologic') && (matchesPackageSearch('تریامسینولون استوناید پماد تریلوتاپ سبحان دارو تریمیزان ایران دارو', query) || matchesPackageSearch('triamcinolone acetonide ointment Trilotop', query));
   const showOseltamivirRelatedStrength = (!category || category === 'medicine') && (!subCategory || subCategory === 'antiviral') && (matchesPackageSearch('اسلتامیویر اوسلتامیویر تاماویر تامیفلو ماه داروی حکیم پودر خوراکی سوسپانسیون ۳۰ ۶۰ ۷۵', query) || matchesPackageSearch('oseltamivir Tamavir Tamiflu 30 60 75 suspension', query));
   const pageCount = Math.max(1, Math.ceil(rows.length / 24));
   const currentPage = Math.min(page, pageCount - 1);
@@ -249,19 +249,18 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       <p className="text-xs leading-6">این بخش صرفاً برای شناخت بسته‌بندی است و توصیه مصرف کودک یا تأیید بالینی نیست.</p>
       <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3">{generalRows.map(photo => <FamilyRepresentativePhoto key={photo.productKey} photo={photo}/>)}</div>
     </section>}
-    {showTriamcinoloneRelatedForm && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="مرجع تصویری شکل دارویی دیگر" data-testid="triamcinolone-related-form-reference">
-      <h3 className="font-bold text-sm">تریامسینولون استوناید — کرم و پماد موضعی</h3>
-      <p className="text-sm font-medium">تصویر مشترک خانواده: کرم عماد · پماد ثبت‌شده: ۰٫۱٪</p>
-      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp')} alt="بسته کرم تریامسینولون عماد، نه پماد" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
-      <p className="text-xs leading-6">کرم و پماد در یک گروه تصویری نمایش داده می‌شوند؛ عکس متعلق به کرم عماد است و عکس دقیق پماد نیست. کرم معمولاً سبک‌تر و پماد چرب‌تر است؛ شکل دارویی و غلظت نسخه را جداگانه بررسی کنید. این تصویر مجوز جایگزینی کرم و پماد یا تعیین دوز نیست.</p>
+    {showTriamcinoloneRelatedForm && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="مرجع هم‌شکل و هم‌غلظت برند دیگر" data-testid="triamcinolone-related-form-reference">
+      <h3 className="font-bold text-sm">تریامسینولون استوناید — پماد موضعی ۰٫۱٪</h3>
+      <p className="text-sm font-medium">تصویر نماینده: پماد تریلوتاپ سبحان دارو ۰٫۱٪، ۱۵ گرم</p>
+      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp')} alt="بسته پماد تریلوتاپ سبحان دارو ۰٫۱٪، ۱۵ گرم" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
+      <p className="text-xs leading-6">عکس واقعی پماد هم‌شکل و هم‌غلظت برند دیگر است؛ عکس دقیق ایران دارو یا تریمیزان بهوزان نیست و مجوز جایگزینی یا تعیین مصرف نیست.</p>
       <p className="text-xs leading-6">برندهای پماد (فقط نام): تریامسینولون ایران دارو، تریمیزان بهوزان.</p>
     </section>}
-    {showOseltamivirRelatedStrength && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="مرجع تصویری غلظت دیگر اسلتامیویر" data-testid="oseltamivir-related-strength-reference">
+    {showOseltamivirRelatedStrength && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="نبود تصویر دقیق اسلتامیویر" data-testid="oseltamivir-related-strength-reference">
       <h3 className="font-bold text-sm">اسلتامیویر — شکل خوراکی مایع و کپسول</h3>
-      <p className="text-sm font-medium">تصویر: تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۷۵ میلی‌لیتر</p>
-      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp')} alt="بسته تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، متفاوت با فرآورده ثبت‌شده" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
+      <p className="text-sm font-medium" role="status">عکس دقیق اسلتامیویر ماه داروی حکیم ۳۰ میلی‌گرم در ۵ میلی‌لیتر، ۶۰ میلی‌لیتر در دسترس نیست.</p>
       <p className="text-sm font-medium">فرآورده مایع فعال کاتالوگ: اسلتامیویر ماه داروی حکیم، ۳۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۶۰ میلی‌لیتر. کپسول‌های ۳۰ و ۷۵ میلی‌گرم در کارت‌های جداگانه همین گالری با تصویر نماینده مهبافلو نمایش داده می‌شوند.</p>
-      <p className="text-xs leading-6">غلظت تصویر دو برابر فرآورده ثبت‌شده است. این تصویر فقط برای شناخت خانواده محصول است؛ برای انتخاب فرآورده، جایگزینی، محاسبه حجم مصرف یا تعیین مقدار آب آماده‌سازی از آن استفاده نکنید. غلظت واقعی را روی بسته و با داروساز بررسی کنید. تاماویر همچنان خارج از فهرست فعال کاتالوگ است.</p>
+      <p className="text-xs leading-6">تصویر تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر به دلیل اختلاف غلظت نمایش داده نمی‌شود. غلظت واقعی را روی بسته و با داروساز بررسی کنید. تاماویر همچنان خارج از فهرست فعال کاتالوگ است.</p>
     </section>}
     {showAlfaminoRecall && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="شناسایی بسته مشمول بررسی فراخوان" data-testid="alfamino-recall-identification">
       <h3 className="font-bold text-sm">آلفامینو ۴۰۰ گرم — شناسایی بسته برای بررسی فراخوان</h3>
@@ -269,6 +268,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png')} alt="نمای منطقه‌ای قوطی آلفامینو برای شناسایی بسته" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-xs leading-6">تصویر رسمی منطقه‌ای سازنده؛ تطابق دقیق بسته بازار ایران و سری ساخت تأیید نشده است.</p>
       <a className="text-sm underline" href="https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches" target="_blank" rel="noopener noreferrer">اطلاعیه فراخوان نستله و فهرست سری‌های ساخت</a>
+      <a className="block text-sm underline" href="https://www.nestle.ir/fa/media/pressreleases/allpressreleases/%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%B1%DA%A9%D8%AA-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-0" target="_blank" rel="noopener noreferrer">بیانیه فارسی نستله ایران</a>
     </section>}
     </>}
   </section>;
