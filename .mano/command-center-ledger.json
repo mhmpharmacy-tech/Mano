@@ -593,6 +593,19 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/751"
       ],
       "note": "Exact CI queue lists 536 active products, 387 active groups, 382 combined-gallery groups, 14 active needs-source flags and 5 limited-only groups. Picodrop 30 mL is an owner-attested representative; exact 15 mL still absent. Emad source and derivative bytes rechecked; current catalog identity/publication gates remain. No release write or live photo claim."
+    },
+    {
+      "id": "20261219-pr765-4716c88-emad-alias-ci-repair",
+      "type": "test",
+      "observed_main": "de1994b0f99ea4cd1ba5e4ecb859fd8d6172b054",
+      "catalog_id": "family:salbutamol-emad-120",
+      "status": "draft_validator_repaired_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/765",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50469718629",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/4716c88362625515c30ad0e35a38fab9f796ab7d"
+      ],
+      "note": "Draft-only one-file validation repair removes the old Emad representative alias from expected values while requiring the separate manufacturer photo. Clinical data, policy, rights, and public deployment untouched; no merge."
     }
   ]
 }
