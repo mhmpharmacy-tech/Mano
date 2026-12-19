@@ -67,35 +67,39 @@ def verify(mode, require_fixtures=False):
             raise ValueError('Gallery reference scope changed')
         gallery_paths.setdefault(digest, set()).add('dist' + path)
 
-    # Three independently authorized identification/related-form visuals, not
-    # approved catalog products. Pin the actual archive and public bytes.
-    special = (
-        ('20261215-alfamino-recall-identification', 'alfamino-regional-original.png',
-         '98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae',
-         'recall-identification', 'family:alfamino-400-recall-review'),
-        ('20261215-owner-emad-tamavir', 'tamavir-60-75.webp',
-         '77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7',
-         'related-form-references', 'family:tamavir-60-75'),
-        ('20261215-owner-emad-tamavir', 'triamcinolone-emad-cream.webp',
-         '0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8',
-         'related-form-references', None),
-    )
-    for folder, filename, digest, directory, key in special:
-        archive = Path('docs/review/packshots') / folder
-        entries = json.loads((archive / 'manifest.json').read_text())['entries']
-        matches = [e for e in entries if e.get('productKey') == key and e.get('file') == filename and e.get('sha256') == digest]
-        if len(matches) != 1 or any(matches[0].get(flag) is not False for flag in ('photoApproved', 'clinicalApproved', 'labelVerified', 'runtimeImported', 'productionDisplayAllowed')):
-            raise ValueError('Special gallery reference changed scope')
-        if directory == 'recall-identification':
-            if matches[0].get('recallHold') is not True:
-                raise ValueError('Recall identification lost its hold')
-        elif matches[0].get('ownerVisualApproved') is not True:
-            raise ValueError('Related form lacks owner authorization')
-        path = f'/assets/images/{directory}/{digest}{Path(filename).suffix}'
-        for file in (archive / filename, Path('public' + path)):
-            if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
-                raise ValueError('Special gallery reference changed bytes')
-        gallery_paths.setdefault(digest, set()).add('dist' + path)
+    # Recall-only reference with the original scope and byte checks intact.
+    archive = Path('docs/review/packshots/20261215-alfamino-recall-identification')
+    entries = json.loads((archive / 'manifest.json').read_text())['entries']
+    digest = '98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae'
+    filename = 'alfamino-regional-original.png'
+    matches = [e for e in entries if e.get('productKey') == 'family:alfamino-400-recall-review' and e.get('file') == filename and e.get('sha256') == digest]
+    if len(matches) != 1 or any(matches[0].get(flag) is not False for flag in ('photoApproved', 'clinicalApproved', 'labelVerified', 'runtimeImported', 'productionDisplayAllowed')) or matches[0].get('recallHold') is not True:
+        raise ValueError('Recall identification lost its hold')
+    path = f'/assets/images/recall-identification/{digest}.png'
+    for file in (archive / filename, Path('public' + path)):
+        if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
+            raise ValueError('Recall reference changed bytes')
+    gallery_paths.setdefault(digest, set()).add('dist' + path)
+
+    # Narrowly allow the specific owner-authorized same-form/strength OTHER
+    # brand photograph, independently hash-checked by the JS validator above.
+    digest = '007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86'
+    path = f'/assets/images/related-form-references/{digest}.webp'
+    replacement = json.loads(Path('docs/review/packshots/20261220-owner-authorized-residual-photos/manifest.json').read_text())
+    matches = [e for e in replacement['entries'] if e.get('productKey') == 'family:triamcinolone-irandarou-oint-15' and e.get('sha256') == digest and e.get('displayPath') == path]
+    if len(matches) != 1 or matches[0].get('scope') != 'same_form_strength_other_brand_reference' or matches[0].get('ownerReuseAttested') is not True or matches[0].get('aiVisualReviewed') is not True or any(matches[0].get(flag) is not False for flag in ('photoApproved','clinicalApproved','labelVerified','runtimeImported','recognitionGroundTruth','exactPhotoApproved')):
+        raise ValueError('Trilotop gallery reference changed its limited scope')
+    if hashlib.sha256(Path('public' + path).read_bytes()).hexdigest() != digest:
+        raise ValueError('Trilotop reference changed bytes')
+    gallery_paths.setdefault(digest, set()).add('dist' + path)
+
+    # The four retired files and their display derivatives must not be in
+    # the public bundle; historical copies are retained outside public/.
+    if mode == 'production':
+        for e in replacement['retiredPublicAssets']:
+            for key in ('sourceSha256','displaySha256'):
+                if e[key] in bundled:
+                    raise ValueError('Retired image still appears in production: ' + e[key])
 
     if mode == 'production':
         leaked = {digest for digest in present - production_allowed

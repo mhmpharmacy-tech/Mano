@@ -101,5 +101,43 @@
       "iranNotice": "https://www.nestle.ir/fa/media/pressreleases/allpressreleases/%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%B1%DA%A9%D8%AA-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-0",
       "action": "Retain existing recall-only regional identification and lot controls; no clearance."
     }
+  ],
+  "retiredPublicAssets": [
+    {
+      "sourcePath": "/assets/images/family-representatives/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "sourceSha256": "3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95",
+      "displayPath": "/assets/images/normalized-display/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "displaySha256": "57878c53949ed745815d8ecbac9eb620ecb374a780d2e4b1d6e634f51087f517",
+      "archiveSource": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/family-representatives/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "archiveDisplay": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/normalized-display/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "reason": "Superseded or wrong form/strength; historical bytes retained outside public bundle"
+    },
+    {
+      "sourcePath": "/assets/images/family-representatives/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "sourceSha256": "e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f",
+      "displayPath": "/assets/images/normalized-display/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "displaySha256": "2e8a50e49ca8e37a022883b14d07a6a787c720df22e6cb644a9f5bc2381f39c9",
+      "archiveSource": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/family-representatives/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "archiveDisplay": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/normalized-display/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "reason": "Superseded or wrong form/strength; historical bytes retained outside public bundle"
+    },
+    {
+      "sourcePath": "/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
+      "sourceSha256": "0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8",
+      "displayPath": "/assets/images/normalized-display/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
+      "displaySha256": "7488d8cef006a2c15f9e358eb6429ee5d9c3fea73fbc98c60bf8a5a981b58b27",
+      "archiveSource": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
+      "archiveDisplay": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/normalized-display/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
+      "reason": "Superseded or wrong form/strength; historical bytes retained outside public bundle"
+    },
+    {
+      "sourcePath": "/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+      "sourceSha256": "77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7",
+      "displayPath": "/assets/images/normalized-display/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+      "displaySha256": "a8c802bff6eba3c1a8fce90da0fd7c295177566031d83783387b5bbc655d00f2",
+      "archiveSource": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+      "archiveDisplay": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/normalized-display/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+      "reason": "Superseded or wrong form/strength; historical bytes retained outside public bundle"
+    }
   ]
 }
