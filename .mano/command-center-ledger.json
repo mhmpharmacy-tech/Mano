@@ -982,6 +982,27 @@
         "https://github.com/mhmpharmacy-tech/Mano/blob/9506b02d7032a8ac20a7ef0cf884fb292673b116/src/data/catalog-review/atlas-regional-pack-references.json"
       ],
       "note": "Cobel listings distinguish 0.25 mg/mL and 0.5 mg/mL, each 2 mL. Current main has separate regional images, with Iranian pack, label text, and clinical approval flags false. The 2 mL volume is not the concentration. No asset changed or declared a verified Iranian pack."
+    },
+    {
+      "id": "20261219-shafa-oral-60-exact-record-photo-hold",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "exact_catalog_record_no_verified_packshot",
+      "evidence": [
+        "https://pillix.ir/medicine/med-bawh",
+        "https://pillix.ir/medicine/med-j0us"
+      ],
+      "note": "med-bawh identifies branded Shafa oral solution 120 mg/5 mL, 60 mL, lists Shafa as license holder; manufacturer and license-validity fields blank and no gallery pack links. med-j0us is a different 120 mL suspension and has an internally mismatched 80 mg tablet brand string; exclude it as an image, label, and identity source for 60 mL. Current Iran pack and clinical label not verified."
+    },
+    {
+      "id": "20261219-famokid-50-exact-listing-photo-hold",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "iranian_catalog_listing_no_verified_packshot",
+      "evidence": [
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D9%81%D8%A7%D9%85%D9%88%DA%A9%DB%8C%D8%AF-40%D9%85%DB%8C%D9%84/"
+      ],
+      "note": "Iranian product listing identifies Shaygan Famokid powder for oral suspension 40 mg/5 mL, 50 mL. Unverified pack photographs were not imported, including same-volume foreign Famomax. Current Iranian leaflet, manufacturer role and photo reuse not established."
     }
   ]
 }
