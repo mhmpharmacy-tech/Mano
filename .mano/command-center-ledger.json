@@ -582,6 +582,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/8bee94ddd2658df914378c0a1cf3c5721a6addea"
       ],
       "note": "External merge readback verified. All three docs-only changed blobs match expected sizes and hashes. Original emulator blocked before APK install by Pixel Launcher ANR; Android unit and APK build had passed. No duplicate merge or revert attempted; user informed."
+    },
+    {
+      "id": "20261219-de1994b-photo-closeout-queue",
+      "type": "system-check",
+      "observed_main": "de1994b0f99ea4cd1ba5e4ecb859fd8d6172b054",
+      "status": "exact_main_ci_inventory_verified_reference_and_exact_separate",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50467653611",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/751"
+      ],
+      "note": "Exact CI queue lists 536 active products, 387 active groups, 382 combined-gallery groups, 14 active needs-source flags and 5 limited-only groups. Picodrop 30 mL is an owner-attested representative; exact 15 mL still absent. Emad source and derivative bytes rechecked; current catalog identity/publication gates remain. No release write or live photo claim."
     }
   ]
 }
