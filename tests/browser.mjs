@@ -705,6 +705,39 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   console.log("Short-screen care dialog browser checks passed: heading focus, both keyboard traps, inert background, scrolling, explicit emergency acknowledgement and preserved measurements.");
 }
 
+async function verifyAtlasComparePicker(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+    const panel = page.getByTestId("atlas-comparison");
+    await panel.locator("summary").first().click();
+    const searchFirst = panel.getByRole("searchbox", { name: "محصول اول", exact: true });
+    const searchSecond = panel.getByRole("searchbox", { name: "محصول دوم", exact: true });
+    const first = panel.getByRole("combobox", { name: "محصول اول — انتخاب محصول", exact: true });
+    const second = panel.getByRole("combobox", { name: "محصول دوم — انتخاب محصول", exact: true });
+    await first.waitFor();
+    assert.equal(await first.locator("option").count(), 41);
+    await panel.getByRole("button", { name: "نمایش گزینه‌های بیشتر", exact: true }).first().click();
+    assert.equal(await first.locator("option").count(), 81);
+    await searchFirst.fill("Pulmicort 0.25 mg/mL");
+    await first.selectOption("family:pulmicort-cobel-neb-025");
+    await searchSecond.fill("Pulmicort 0.5 mg/mL");
+    await second.selectOption("family:pulmicort-cobel-neb-05");
+    await panel.getByTestId("atlas-compare-differences").waitFor();
+    await searchFirst.fill("zzzz-unknown-pack");
+    await panel.getByText("انتخاب فعلی حفظ شده و جزو نتایج این جست‌وجو نیست.", { exact: true }).waitFor();
+    assert.equal(await first.getAttribute("aria-label"), "محصول اول — انتخاب محصول");
+    assert.equal(await first.evaluate(el => el.value), "family:pulmicort-cobel-neb-025");
+    assert.equal(await first.locator("option").count(), 2, "The retained selection is not a new match");
+    assert.match(await panel.getByTestId("atlas-compare-differences").textContent(), /0\.25|۰٫۲۵/);
+    await assertNoPageOverflow(page, "360px Atlas comparison");
+  } finally {
+    await context.close();
+  }
+}
+
 async function verifyKeyboardAndTaskNavigation(browser, errors) {
   const context = await browser.newContext({ viewport: { width: 360, height: 820 }, locale: "fa-IR", reducedMotion: "reduce" });
   context.setDefaultTimeout(12_000);
@@ -1009,6 +1042,38 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await onboardingPage.screenshot({ path: "web-artifacts/react-home-short-screen.png", fullPage: true });
   await onboardingContext.close();
   console.log("UX browser checks passed: first-viewport tasks, 17 grouped routes, modal keyboard/inert/focus contracts, reduced motion, 200% text reflow and optional short-screen onboarding.");
+}
+
+async function verifyRetiredAtlasSearch(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+    const section = page.getByTestId("published-product-photos");
+    const search = section.getByRole("searchbox", { name: "جست‌وجوی محصول", exact: true });
+    const notice = section.getByTestId("atlas-retired-search");
+    const catalog = section.getByTestId("atlas-catalog-results");
+    for (const q of ["NAN AL 110", "نان ال ۱۱۰"]) {
+      await search.fill(q);
+      await notice.waitFor();
+      assert.equal(await notice.getAttribute("role"), "status");
+      assert.match(await notice.textContent(), /در فهرست فعال اطلس نیست/);
+      assert.equal(await catalog.count(), 0, "A retired query must not display a substitute card");
+      assert.equal(await section.getByTestId("atlas-public-results").locator("img").count(), 0);
+      assert.equal(await section.getByTestId("family-representative-gallery").count(), 0);
+      assert.equal(await section.getByTestId("general-reference-gallery").count(), 0);
+    }
+    for (const q of ["NAN-LF", "نان ال‌اف"]) {
+      await search.fill(q);
+      await notice.waitFor({ state: "detached" });
+      await catalog.getByText(/NAN Expertpro LF/).waitFor();
+      assert.equal(await catalog.locator("ul > li").count(), 1, "Only the active LF record should match an exact LF query");
+    }
+    await assertNoPageOverflow(page, "360px Atlas retired/active search");
+  } finally {
+    await context.close();
+  }
 }
 
 async function verifyCarePlanTrust(browser, errors) {
@@ -1587,7 +1652,9 @@ try {
   await verifyIronProductDesign(browser);
   await verifyClinicalPrivacyAndDeletion(browser, errors);
   await verifyCarePlanTrust(browser, errors);
+  await verifyRetiredAtlasSearch(browser, errors);
   await verifyKeyboardAndTaskNavigation(browser, errors);
+  await verifyAtlasComparePicker(browser, errors);
   await verifyShortScreenCareDialogs(browser, errors);
   await verifyRemainingFormDialogs(browser, errors);
   await verifyDailyChecklistRollover(browser, errors);

@@ -1,4 +1,5 @@
 import published from '../data/catalog-review/published-product-photos.json';
+import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
@@ -7,7 +8,7 @@ import { createPackageSearchMatcher, normalizePackageSearch } from './packagePho
 import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from './atlasComparison.ts';
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
-type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
+type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean };
 export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null };
 type Entry = { visual: Visual; representative: boolean };
 const excluded = new Set<string>(scope.excludedKeys);
@@ -55,6 +56,12 @@ const familyPins: Record<string,string> = {
 };
 for (const visual of published.entries as Visual[]) {
   if (products.has(visual.productKey) && visual.clinicalApprovalGranted === false) photos.set(visual.productKey,{visual,representative:false});
+}
+// Owner-attested references remain separate from the exact-package registry.
+for (const visual of ownerVisual.entries as Visual[]) {
+  if (products.has(visual.productKey) && !photos.has(visual.productKey) &&
+      visual.visualKind === 'family_representative' && visual.ownerVisualApproved === true && visual.clinicalApprovalGranted === false &&
+      visual.labelTextVerified === false) photos.set(visual.productKey, {visual, representative: true});
 }
 for (const visual of representatives.entries as Visual[]) {
   if (visual.displayScope === 'general_reference' || visual.clinicalApprovalGranted !== false || visual.labelTextVerified !== false) continue;
@@ -112,15 +119,36 @@ export function atlasProductPhotoState(key: string) {
 }
 export const publicAtlasProducts = [...products.values()];
 export function findActiveAtlasProduct(key: string) { return products.get(key); }
+const LEGACY_NAN_KEY = 'base:nan-al110';
+const NAN_LF_KEY = 'family:nan-expertpro-lf';
+const NAN_LF_SEARCH_ALIASES = 'نان ال اف NAN LF';
+export function isExactNanLfSearch(query: string): boolean {
+  const compact = normalizePackageSearch(query).replace(/[\s\-‐‑–]/g, '');
+  return /^(?:nan(?:expertpro)?lf|نان(?:اکسپرتپرو)?(?:lf|الاف))$/.test(compact);
+}
+export function isRetiredAtlasPackageSearch(query: string): boolean {
+  const compact = normalizePackageSearch(query).replace(/[\s\-‐‑–]/g, '');
+  return excluded.has(LEGACY_NAN_KEY) &&
+    /^(?:(?:شیرخشک)?(?:نان|nan))?(?:al|ال)110(?:نستله|nestle)?$/.test(compact);
+}
+
+// Preserve the distinction on the displayed card, but do not index it as an alias.
+export function atlasSearchableName(key: string, name: string): string {
+  if (key !== NAN_LF_KEY) return name;
+  return [name.replace(/\s*—\s*مستقل از AL\s*110\s*$/i, ''), NAN_LF_SEARCH_ALIASES].join(' ');
+}
 export function searchPublicAtlasProducts(query: string, category?: string) {
+  if (isRetiredAtlasPackageSearch(query)) return [];
   if (!query.trim()) return publicAtlasProducts.filter(product => !category || product.group === category);
   const matches = createPackageSearchMatcher(query);
+  const exactNanLf = isExactNanLfSearch(query);
   return publicAtlasProducts.filter(product => {
     if (category && product.group !== category) return false;
+    if (exactNanLf) return product.key === NAN_LF_KEY;
     const identity = product.reportedIdentity;
     // Keep typed quantities on this catalog record, never on a family photo alias.
     const fields = [identity?.strength, identity?.pack].filter((value): value is string => !!value?.trim());
-    const searchText = [product.name, product.key.replace(/[:_0-9-]/g, ' '),
+    const searchText = [atlasSearchableName(product.key, product.name), product.key.replace(/[:_0-9-]/g, ' '),
       ...Object.values(identity ?? {}).filter(Boolean)].join(' ');
     return matches(searchText, fields.length ? fields : [product.name]);
   });
@@ -135,10 +163,14 @@ export function atlasQuestionDraft(topic?: string): string {
 // Search written catalog identity only; do not infer a match from any package image.
 const lensConflicts=readIdentityConflictKeys(catalog.items);
 export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentity={}){
+ if(isRetiredAtlasPackageSearch(nameOrBrand))return {total:0,candidates:[]};
  const query=normalizePackageSearch(nameOrBrand);
  if(query.length<2||query.length>160||!/[\p{L}]/u.test(query))return {total:0,candidates:[]};
  const matches=createPackageSearchMatcher(query);
- const matched=publicAtlasProducts.filter(product=>matches([product.name,product.company??''].join(' ')));
+ const exactNanLf=isExactNanLfSearch(query);
+ const matched=publicAtlasProducts.filter(product=>exactNanLf
+   ? product.key===NAN_LF_KEY
+   : matches([atlasSearchableName(product.key, product.name),product.company??''].join(' ')));
  return {total:matched.length,candidates:matched.slice(0,20).map(product=>{
    const photo=atlasProductPhotoState(product.key);
    const visual=photo.kind==='available'?photo.entry:undefined;

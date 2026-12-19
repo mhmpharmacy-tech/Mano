@@ -1,0 +1,25 @@
+{
+  "product": "Majan cobiotic-2",
+  "proposedIdentity": "majan-cobiotic-2",
+  "sourcePage": "https://solico-group.com/brand/ماجان/",
+  "sourceImage": "https://solico-group.com/media/cbda44bcad7e5685d6a2706c3e50fcd7a7910868afde8c42d6a3afd68aa9c717.png",
+  "retrievedDate": "2026-12-19",
+  "sourceDimensions": [
+    600,
+    600
+  ],
+  "sourceFile": "source.png",
+  "derivative": "normalized-candidate.webp",
+  "sourceSha256": "cbda44bcad7e5685d6a2706c3e50fcd7a7910868afde8c42d6a3afd68aa9c717",
+  "normalizedSha256": "89f91e5b6293c72d52e789c9bd3bf7e27522c877be7eba0c926da4fc3a55b8bc",
+  "imageOrigin": "manufacturer_pack_render",
+  "reconstruction": false,
+  "status": "published_gallery_reference",
+  "ownerVisualDecision": "approved_for_gallery_only",
+  "rightsStatus": "not_reviewed",
+  "note": "Identity based on visible manufacturer package artwork. Exact weight, current market authorization and canonical catalog mapping are unverified.",
+  "ownerDecisionDate": "2026-12-19",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "publicationScope": "standalone_visual_reference"
+}
