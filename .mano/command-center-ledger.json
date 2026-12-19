@@ -725,6 +725,21 @@
         "https://manokid.com/mano-release.json"
       ],
       "note": "Direct live marker returned the exact #772 merge aaee744 as care-review. No public activation inferred."
+    },
+    {
+      "id": "20261219-velotyl-120ml-retailer-lead-hold",
+      "type": "image-candidate",
+      "observed_main": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+      "catalog_id": "family:volotil-kharazmi",
+      "source": "https://daroomaroo.com/product/شربت-ولوتیل-لیتو-120-میلی-گرم-5-میلی-لیتر-120-م/",
+      "status": "indexed_retailer_lead_not_downloaded",
+      "evidence": [
+        "https://pillix.ir/medicine/med-l3df",
+        "https://pillix.ir/medicine/med-ubx6",
+        "https://pillix.ir/medicine/med-bawh",
+        "https://pillix.ir/medicine/med-s020"
+      ],
+      "note": "Retailer search result identifies 120 mg/5mL 120 mL Velotyl Lito; page open failed, no image bytes or rights verified. 60 mL record is distinct. Shafa, Minophen, Velotyl 60 mL identity matches secondary registry; no new publication."
     }
   ]
 }
