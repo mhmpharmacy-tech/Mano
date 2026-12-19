@@ -947,10 +947,8 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
       (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
   });
   assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
-  const connectionStatus = page.getByTestId("hero-emergency-status");
-  assert.match(await connectionStatus.textContent(), /دسترسی به خدمات آنلاین تأیید نشده است/);
-  assert.doesNotMatch(await connectionStatus.textContent(), /۱۱۵/, "Network status must not imply emergency service readiness");
-  assert.equal(await page.getByTestId("hero-quick-call-115-btn").getAttribute("href"), "tel:115");
+  assert.equal(await page.getByTestId("hero-emergency-status").count(), 0);
+  assert.equal(await page.getByTestId("hero-quick-call-115-btn").count(), 0);
   assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
   assert.doesNotMatch(await page.getByTestId("orbit-hero-trust-strip").textContent(), /پاسخ سریع/);
   assert.match(await page.getByTestId("home-pharmacist-spotlight").textContent(), /برای علائم خطر منتظر پاسخ نمانید/);
@@ -1070,7 +1068,57 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       await catalog.getByText(/NAN Expertpro LF/).waitFor();
       assert.equal(await catalog.locator("ul > li").count(), 1, "Only the active LF record should match an exact LF query");
     }
-    await assertNoPageOverflow(page, "360px Atlas retired/active search");
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const status = section.getByTestId("atlas-search-status");
+    const category = section.getByLabel("دسته‌بندی", { exact: true });
+    const subcategory = section.getByTestId("atlas-subcategory-filters").getByRole("combobox");
+    const shelves = section.getByTestId("atlas-quick-categories");
+    await shelves.locator("summary").filter({ hasText: "دارو و مکمل" }).click();
+    const medicine = shelves.getByRole("button", { name: /^داروها/ });
+    await medicine.click();
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
+    assert.equal(await category.inputValue(), "medicine");
+    await subcategory.selectOption("antiviral");
+    const pulmicort = "پالمیکورت ۰٫۲۵ mg/mL";
+    await search.fill(pulmicort);
+    assert.equal(await status.getAttribute("role"), "status");
+    assert.match(await status.textContent(), /۰ نتیجه در داروها، ضد ویروس/);
+    assert.equal(await catalog.locator("ul > li").count(), 0, "The unrelated subcategory must not show substitute cards");
+    assert.equal(await catalog.getByRole("status").count(), 0, "The search count must own the results announcement");
+    const broaden = section.getByRole("button", { name: "جست‌وجو در همهٔ زیرگروه‌های همین دسته", exact: true });
+    await broaden.focus();
+    await page.keyboard.press("Enter");
+    await catalog.locator('[data-atlas-product-link="family:pulmicort-cobel-neb-025"]').waitFor();
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    assert.equal(await search.inputValue(), pulmicort, "Widening the subcategory must keep the original query");
+    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await subcategory.inputValue(), "");
+    assert.equal(await search.evaluate(element => element === document.activeElement), true);
+    assert.doesNotMatch(await status.textContent(), /ضد ویروس/);
+    await assertNoPageOverflow(page, "320px Atlas query widening at 200% text size");
+
+    // A detail round-trip belongs to the same mounted browse session.
+    await subcategory.selectOption("respiratory");
+    const result = catalog.locator('[data-atlas-product-link="family:pulmicort-cobel-neb-025"]');
+    await result.click();
+    const detail = page.getByTestId("atlas-product-detail");
+    await detail.getByRole("button", { name: "بازگشت به اطلس", exact: true }).click();
+    await result.waitFor();
+    assert.equal(await search.inputValue(), pulmicort);
+    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await subcategory.inputValue(), "respiratory");
+    assert.equal(await result.evaluate(element => element === document.activeElement), true, "Returning should focus the opened product");
+
+    const clearFilters = section.getByRole("button", { name: "پاک‌کردن فیلتر", exact: true });
+    await clearFilters.click();
+    assert.equal(await category.inputValue(), "");
+    assert.equal(await subcategory.count(), 0);
+    assert.ok(await clearFilters.isDisabled());
+    assert.equal(await search.inputValue(), pulmicort, "Clearing filters must not erase the exact package query");
+    assert.equal(await search.evaluate(element => element === document.activeElement), true);
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    assert.match(await status.textContent(), /۱ نتیجه در همهٔ دسته‌ها/);
   } finally {
     await context.close();
   }

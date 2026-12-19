@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.PictureAsPdf
+import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.VerifiedUser
@@ -111,6 +112,7 @@ import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoSemanticAccent
 import com.example.ui.theme.manoTintedSurface
 import com.example.ui.util.ClinicalReportPdfHelper
+import com.example.ui.util.ManoDoctorPdfExporter
 import com.example.ui.util.ManoLinkShareHelper
 import com.example.ui.util.PharmacyQrCard
 import com.google.firebase.auth.FirebaseAuth
@@ -847,45 +849,35 @@ private fun CareCardPresentation(
             modifier = Modifier.weight(1f),
           )
         }
-        ManoButton(
-          text = "خروجی PDF آماده چاپ کارت مراقبت",
-          onClick = {
-            val body =
-              buildString {
-                appendLine("کودک: ${card.child}")
-                appendLine("فرآورده: ${card.medicine} (${card.strength})")
-                if (card.dosageForm.isNotBlank()) appendLine("شکل دارویی: ${card.dosageForm}")
-                if (card.route.isNotBlank()) appendLine("روش مصرف: ${card.route}")
-                if (card.doseAmount.isNotBlank()) appendLine("مقدار هر نوبت: ${card.doseAmount}")
-                if (card.frequency.isNotBlank()) appendLine("فاصله تکرار: ${card.frequency}")
-                if (card.duration.isNotBlank()) appendLine("مدت دوره: ${card.duration}")
-                appendLine()
-                appendLine("دستور مصرف و مراقبت روزانه:")
-                appendLine(card.instructions)
-                appendLine()
-                appendLine("موعد پیگیری: ${card.followUp}")
-                if (card.precautions.isNotBlank()) {
-                  appendLine()
-                  appendLine("هشدارهای ایمنی:")
-                  appendLine(card.precautions)
-                }
-              }
-            val res =
-              ClinicalReportPdfHelper.generateAndSharePdf(
-                context = context,
-                filePrefix = "mano_care_card",
-                titleFa = if (card.isEducationalSample) "نمونه آموزشی کارت مراقبت مانو" else "کارت مراقبت مانو کید — ${card.medicine}",
-                subtitleFa = "نسخه ${card.version}${card.pharmacyNameFa.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()}",
-                badgeFa = if (card.isEducationalSample) "نمونه آموزشی" else "تأییدشده توسط داروساز",
-                bodyTextFa = body,
-              )
-            if (res.isFailure) onShowFeedback("امکان ساخت یا اشتراک‌گذاری PDF در این دستگاه فراهم نشد.")
-          },
-          variant = ManoButtonVariant.Secondary,
-          leadingIcon = Icons.Rounded.PictureAsPdf,
-          fullWidth = true,
-          testTag = "care_card_pdf_btn",
-        )
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          ManoButton(
+            text = "خروجی PDF استاندارد",
+            onClick = {
+              val res = ManoDoctorPdfExporter.exportAndShareCareCardPdf(context, card)
+              if (res.isFailure) onShowFeedback("امکان ساخت یا اشتراک‌گذاری PDF در این دستگاه فراهم نشد.")
+            },
+            variant = ManoButtonVariant.Primary,
+            leadingIcon = Icons.Rounded.PictureAsPdf,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1.15f),
+            testTag = "care_card_pdf_btn",
+          )
+          ManoButton(
+            text = "چاپ A4",
+            onClick = {
+              val ok = ManoDoctorPdfExporter.printCareCardPdf(context, card)
+              if (!ok) onShowFeedback("سرویس چاپ یا ذخیره PDF در این دستگاه در دسترس نیست.")
+            },
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.Print,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(0.85f),
+            testTag = "care_card_print_btn",
+          )
+        }
         if (showQrSharePreview) {
           val qrUrl = "${ManoDomainLinks.homeUrl()}/care-card/${card.shareToken}"
           val qrBitmap = remember(qrUrl) { PharmacyQrCard.createQrBitmap(qrUrl) }
