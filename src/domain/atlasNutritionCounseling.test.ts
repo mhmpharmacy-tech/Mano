@@ -5,8 +5,10 @@ import {buildAtlasNutritionCounseling} from './atlasNutritionCounseling.ts';
 const eligible=new Set(['supplement','appetite_growth','formula','special_formula','food','special_nutrition']);
 test('every active nutrition record has identity-bound educational FAQ without implying clinical approval',()=>{
  const rows=publicAtlasProducts.filter(p=>eligible.has(p.group));
- // Racip is a medicine, not an eligible nutrition product. Preserve the adjusted coverage floor.
- assert.ok(rows.length>=221);
+ // Racip is a medicine; retired AL110 is historical. All other nutrition records remain covered.
+ assert.ok(rows.length>=220);
+ assert.equal(buildAtlasNutritionCounseling('base:nan-al110'),null);
+ assert.ok(buildAtlasNutritionCounseling('family:nan-expertpro-lf'));
  const racip=publicAtlasProducts.find(p=>p.key==='family:rasip-raha');
  assert.equal(racip?.group,'medicine');
  assert.equal(buildAtlasNutritionCounseling('family:rasip-raha'),null);
