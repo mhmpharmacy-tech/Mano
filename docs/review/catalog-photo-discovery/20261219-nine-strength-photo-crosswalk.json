@@ -208,7 +208,9 @@
       "originalSha256": null,
       "normalizedSha256": null,
       "origin": null,
-      "status": "exact_package_image_required; current different-strength reference remains blocked"
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "reconstructionCandidate": "docs/review/assets/acetaminophen-pharmachemi-rectal-325-reconstruction/normalized-candidate.webp",
+      "reconstructionStatus": "review_only; exact 325 mg package artwork not verified"
     },
     {
       "targetKey": "family:acetaminophen-daroupakhsh-rectal-325",
