@@ -46,7 +46,7 @@ function ProductPicker({ label, value, onChange, excluded, group, searchRef, res
     {selected && <>
       <div className="min-w-0 rounded-xl bg-[var(--mano-surface-soft)] p-2.5 text-sm leading-6" data-testid="atlas-compare-selected-identity">
         <p className="text-xs font-bold text-[var(--mano-muted)]">انتخاب فعلی</p>
-        <ProductName name={selected.name}/>
+        <ProductName product={selected}/>
         {selected.reportedIdentity?.strength && <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 text-xs">
           <span className="text-[var(--mano-muted)]">غلظت ثبت‌شده:</span>
           <bdi dir="auto" className="min-w-0 max-w-full font-bold [overflow-wrap:anywhere]">{selected.reportedIdentity.strength}</bdi>
@@ -57,8 +57,13 @@ function ProductPicker({ label, value, onChange, excluded, group, searchRef, res
   </div>;
 }
 
-function ProductName({ name }: { name: string }) {
-  return <bdi dir="auto" className="block min-w-0 [overflow-wrap:anywhere]">{name}</bdi>;
+function ProductName({ product }: { product: Product }) {
+  const { name, reportedIdentity } = product;
+  const strength = reportedIdentity?.strength;
+  const at = strength ? name.indexOf(strength) : -1;
+  return <bdi dir="auto" className="block min-w-0 [overflow-wrap:anywhere]">{strength && at >= 0 ? <>
+    {name.slice(0, at)}<bdi dir="auto" className="inline-block max-w-full [overflow-wrap:anywhere]">{strength}</bdi>{name.slice(at + strength.length)}
+  </> : name}</bdi>;
 }
 
 function SelectedPackage({ product }: { product: Product }) {
@@ -107,8 +112,8 @@ export function AtlasCompare() {
     {a && b && a.group === b.group && <section id={resultId} className="mt-4 space-y-3" aria-labelledby={resultId + '-heading'} data-testid="atlas-difference-first-results">
       <h2 id={resultId + '-heading'} ref={resultHeadingRef} tabIndex={-1} className="rounded-sm text-base font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2">نتیجهٔ مقایسه</h2>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-xl bg-[var(--mano-primary-soft)] p-3 text-sm font-bold" aria-label="محصولات مورد مقایسه">
-        <p className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span><ProductName name={a.name}/></p>
-        <p className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span><ProductName name={b.name}/></p>
+        <p className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span><ProductName product={a}/></p>
+        <p className="min-w-0"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span><ProductName product={b}/></p>
       </div>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={() => focusComparisonTarget(firstSearchRef.current)} className="mano-btn-outline min-h-[44px] text-sm">تغییر محصول اول</button>

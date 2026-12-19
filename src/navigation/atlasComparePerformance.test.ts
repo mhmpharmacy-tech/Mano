@@ -47,9 +47,11 @@ test('valid pairs provide a keyboard jump to results and a return to either exis
 
 test('a long selected name and literal reported strength stay readable outside the native control',()=>{
   const source=readFileSync(new URL('../components/AtlasCompare.tsx',import.meta.url),'utf8');
-  assert.match(source,/<\/select>[\s\S]*?data-testid="atlas-compare-selected-identity"[\s\S]*?<ProductName name=\{selected\.name\}/);
-  assert.match(source,/<bdi dir="auto"[^>]*\[overflow-wrap:anywhere\][^>]*>\{name\}<\/bdi>/);
+  assert.match(source,/<\/select>[\s\S]*?data-testid="atlas-compare-selected-identity"[\s\S]*?<ProductName product=\{selected\}/);
+  assert.match(source,/const at = strength \? name\.indexOf\(strength\) : -1/);
+  assert.match(source,/<bdi dir="auto"[^>]*inline-block[^>]*\[overflow-wrap:anywhere\][^>]*>\{strength\}<\/bdi>/);
+  assert.match(source,/name\.slice\(at \+ strength\.length\)[\s\S]*?: name/);
   assert.match(source,/selected\.reportedIdentity\?\.strength && <p[\s\S]*?<bdi dir="auto"[^>]*>\{selected\.reportedIdentity\.strength\}<\/bdi>/);
-  assert.match(source,/<ProductName name=\{a\.name\}/);
-  assert.match(source,/<ProductName name=\{b\.name\}/);
+  assert.match(source,/<ProductName product=\{a\}/);
+  assert.match(source,/<ProductName product=\{b\}/);
 });
