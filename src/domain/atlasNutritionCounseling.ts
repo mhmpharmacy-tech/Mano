@@ -11,6 +11,7 @@ const who={label:'WHO — تغذیه تکمیلی',url:'https://www.who.int/publ
 const cdc={label:'CDC — آماده‌سازی و نگهداری شیرخشک',url:'https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html'};
 const allergy={label:'ESPGHAN — آلرژی پروتئین شیر گاو',url:'https://pubmed.ncbi.nlm.nih.gov/38374567/'};
 const ods=(name:string,label:string):Source=>({label:'NIH ODS — '+label,url:'https://ods.od.nih.gov/factsheets/'+name+'-Consumer/'});
+const feroglobinPlus:Guide={audience:'نسخهٔ فعلی Feroglobin Liquid Plus در صفحهٔ سازنده صریحاً برای کودکان نامناسب اعلام شده است. تصویر یا دستور مصرف نسخه‌های دیگر و بسته‌های متفاوت بازار ایران به این مدل قابل تعمیم نیست؛ تا تطبیق ترکیب و برچسب همان بسته، آن را به عنوان مکمل کودک پیشنهاد نکنید.',faq:q('آیا فروگلوبین پلاس ۲۰۰ میلی‌لیتر برای کودک مناسب است؟','سازنده درباره نسخهٔ فعلی Liquid Plus می‌گوید برای کودکان مناسب نیست. اگر بستهٔ بازار ایران برچسب متفاوتی دارد، هویت و ترکیب دقیق آن باید مستقل بررسی شود.'),source:{label:'Vitabiotics — Feroglobin Liquid Plus، هشدار مصرف کودک',url:'https://www.vitabiotics.com/products/feroglobin-liquid-plus'}};
 const generic:Guide={audience:'کاربرد اختصاصی این فرآورده هنوز احراز نشده است. نیاز تغذیه‌ای، سن و ترکیب دقیق محصول باید بررسی شود.',faq:q('آیا برای کودک من لازم است؟','نام تجاری یا تصویر بسته به تنهایی برای تصمیم‌گیری کافی نیست. با بررسی رژیم غذایی و برچسب از داروساز سؤال کنید.'),source:aap};
 const guides:Record<string,Guide>={
  multivitamin:{audience:'اگر دریافت ریزمغذی‌ها به علت رژیم محدود ناکافی باشد یا کمبود مشخصی وجود داشته باشد، پس از بررسی ترکیب محصول ممکن است مکمل مناسب باشد.',faq:q('آیا برای افزایش اشتها یا ایمنی همه کودکان لازم است؟','خیر؛ در کودک سالم با دریافت کافی، مولتی‌ویتامین اضافی ضرورت عمومی ندارد. بدغذایی و اختلال رشد نیازمند بررسی علت است.'),source:aap},
@@ -85,7 +86,7 @@ const exactFaq:Record<string,FAQ>={
  'family:bsk-kid3-fort-15':q('کید۳ فورت با کید۳ معمولی حجم یکسان دارد؟','منابع درباره غلظت بر حسب میلی‌لیتر اختلاف ده‌برابری دارند. تا تطبیق برچسب و وسیله اندازه‌گیری، نسبت قطره به میلی‌لیتر یا حجم مدل معمولی را به فورت منتقل نکنید.'),
  'base:razak-zinc-sulfate-10':q('حجم مدل ۱۰ و ۵ میلی‌گرمی را یکسان بگیرم؟','خیر؛ مقدار روی عنصری در هر واحد حجم را با برچسب تأیید کنید.'),
  'base:eurhovital-ferrokids':q('غلظت این محصول مشخص است؟','منابع ثبت‌شده درباره غلظت متعارض هستند؛ تا تطبیق برچسب واقعی، عددی برای مصرف یا تبدیل حجم ارائه نمی‌شود.'),
- 'family:vitabiotics-feroglobin-plus-liquid-200':q('این مدل برای کودک مناسب است؟','مرجع عمومی ثبت‌شده برای این مدل مناسب‌بودن برای کودک را تأیید نمی‌کند. با فروگلوبین‌های دیگر یکی نگیرید؛ مصرف خودسرانه نشود.'),
+ 'family:vitabiotics-feroglobin-plus-liquid-200':q('این مدل برای کودک مناسب است؟','سازنده، نسخهٔ فعلی Liquid Plus را برای کودکان نامناسب می‌داند. برچسب بستهٔ بازار ایران و نسخه‌های دیگر را جداگانه بررسی کنید.'),
  'family:nan-althera':q('آلته‌را همان فرمول آمینواسیدی است؟','خیر؛ آلته‌را در گروه فرمول‌های پروتئین وی با هیدرولیز گسترده شناخته می‌شود، نه فرمول آمینواسیدی. نسخه دقیق بسته و ضرورت مصرف باید تأیید شوند.'),
  'family:alfamino-400-recall-review':q('آیا تصویر یا نام آلفامینو مصرف را مجاز می‌کند؟','خیر؛ شماره سری ساخت، اطلاعیه جاری فراخوان و نسخه دقیق باید بررسی شوند. سری فراخوان‌شده نباید مصرف شود. این رکورد فقط برای شناسایی است.'),
  'family:aptamil-pepti-junior-400':q('آیا با HA یا فرمول آمینواسیدی یکی است؟','خیر؛ نوع پروتئین و درجه هیدرولیز متفاوت‌اند. انتخاب فرمول تخصصی فقط طبق برنامه پزشک.'),
@@ -176,7 +177,7 @@ const exactFaq:Record<string,FAQ>={
 const rows=new Map((catalog.items as Row[]).map(r=>[r.key,r]));
 const eligible=new Set(['supplement','appetite_growth','formula','special_formula','food','special_nutrition']);
 function pickGuide(r:Row):Guide{
- if(r.key==='family:vitabiotics-feroglobin-plus-liquid-200')return generic;
+ if(r.key==='family:vitabiotics-feroglobin-plus-liquid-200')return feroglobinPlus;
  const fixed=Object.keys(exactGroups).find(k=>exactGroups[k].includes(r.key));
  if(fixed)return guides[fixed];
  if(r.group!=='supplement')return guides[r.group]??generic;
