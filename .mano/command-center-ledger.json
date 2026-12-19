@@ -667,6 +667,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/747/commits/1ba5aee18bf3abb83e7ccd5581fd636a6a7db26c"
       ],
       "note": "Five scoped UI repair drafts (#768–772) and internal plan #747 synchronized by guarded refs. No merge or CI success inferred."
+    },
+    {
+      "id": "20261219-f88d10c-private-gap-plan-merge",
+      "type": "merge",
+      "observed_main": "f88d10c988c436d232393f314c2c3b697a1678f0",
+      "status": "merged-post-main-not-yet-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/747",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50491840177"
+      ],
+      "note": "Nine applicable exact PR checks passed; plan-only retained 78 of 80 historical targets, two owner exclusions and zero photo approvals. No runtime or public images changed."
     }
   ]
 }
