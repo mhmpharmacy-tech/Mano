@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findLensLabelCandidates, findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
+import { isRetiredAtlasPackageSearch, findLensLabelCandidates, findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 
 test('known public visual has a product detail and editable question draft',()=>{
   const key='base:kharazmi-adsol';
@@ -129,4 +129,23 @@ test('local Lens leaves unentered identity unknown and does not infer a photo fr
   const state = atlasProductPhotoState(current);
   assert.equal(state.kind, 'available');
   if (state.kind === 'available') assert.equal(state.entry.visual.productKey, current);
+});
+
+test('retired NAN AL110 searches do not list NAN LF as a replacement', () => {
+  for (const q of ['NAN AL 110', 'nan al110', 'NAN-AL-110', 'NAN AL ۱۱۰', 'نان ال ۱۱۰', 'شیر خشک نان ال ۱۱۰ نستله', 'AL110', 'ال ١١٠']) {
+    assert.equal(isRetiredAtlasPackageSearch(q), true, q);
+    assert.deepEqual(searchPublicAtlasProducts(q), [], q);
+    assert.deepEqual(searchPublicAtlasProducts(q, 'special_formula'), [], q);
+    assert.deepEqual(findLensLabelCandidates(q), {total:0,candidates:[]}, q);
+  }
+  for (const q of ['NAN Expertpro LF', 'NAN LF', 'NAN-LF', 'نان ال اف', 'نان ال‌اف']) {
+    assert.equal(isRetiredAtlasPackageSearch(q), false, q);
+    assert.deepEqual(searchPublicAtlasProducts(q).map(product => product.key), ['family:nan-expertpro-lf'], q);
+    assert.equal(findLensLabelCandidates(q).candidates[0]?.product.key, 'family:nan-expertpro-lf', q);
+  }
+  assert.deepEqual(searchPublicAtlasProducts('NAN-LF', 'medicine'), []);
+  assert.equal(isRetiredAtlasPackageSearch('110'), false);
+  assert.equal(isRetiredAtlasPackageSearch('NAN AL 1100'), false);
+  assert.equal(isRetiredAtlasPackageSearch('پالمیکورت ۰٫۲۵'), false);
+  assert.ok(!searchPublicAtlasProducts('NAN AL 110 400 g').some(p => p.key === 'family:nan-expertpro-lf'));
 });
