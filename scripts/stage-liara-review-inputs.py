@@ -67,6 +67,8 @@ def read_tree(root, commit):
 
 
 def load_verifier():
+    # A default dry run must not write __pycache__ into the checkout.
+    sys.dont_write_bytecode = True
     name = Path(__file__).with_name("verify-liara-review-inputs.py")
     spec = spec_from_file_location("review_inputs", name)
     module = module_from_spec(spec)
