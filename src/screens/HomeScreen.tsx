@@ -706,11 +706,11 @@ export const HomeScreen: React.FC = () => {
               onClick={() => setEmergencyOpen(true)}
               data-testid="open-offline-emergency-btn"
               aria-haspopup="dialog"
-              className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-full bg-[var(--mano-danger-solid)] px-5 py-3 text-right text-xs font-bold text-[var(--mano-on-danger)] transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
+              className="flex min-h-[52px] min-w-0 w-full items-center justify-between gap-2 rounded-full bg-[var(--mano-danger-solid)] px-5 py-3 text-right text-xs font-bold text-[var(--mano-on-danger)] transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
             >
-              <span className="flex items-center gap-2.5">
+              <span className="flex min-w-0 items-center gap-2">
                 <AlertOctagon aria-hidden="true" className="h-5 w-5 shrink-0" />
-                <span>دیدن علائم هشدار و راهنمای مراجعهٔ فوری</span>
+                <span className="min-w-0 whitespace-normal leading-snug">راهنمای علائم هشدار</span>
               </span>
               <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
             </button>
