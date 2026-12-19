@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "publicationScope": "atlas_detail_identification_only",
+  "publicationAuthorizedBy": "owner",
+  "publicationAuthorizedOn": "2026-12-20",
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "productKey": "family:acetaminophen-daroupakhsh-rectal-325",
+  "sourcePage": "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+  "sourceImageURL": "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%A8%2FAcetaminophen%20Supp%20325%20copy.png",
+  "sourceSha256": "78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2",
+  "displaySha256": "0f2504bd7163fcf35ca9b826f331768d4327453f6acffc4bbd68a75892520e68",
+  "sourceBytes": 204171,
+  "displayBytes": 791936,
+  "sourceOriginalPath": "docs/review/source-originals/20261220-daroupakhsh-acetaminophen-325/78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2.png",
+  "sourceStrength": "325 mg",
+  "sourceUnits": 5,
+  "sourcePackMarking": "5 Adult Suppositories; For rectal use only",
+  "note": "Exact Darou Pakhsh manufacturer pack for recognition only. Adult designation remains visible. Not approved pediatric guidance; not a substitute for the Pharmachemi or 125 mg pack.",
+  "identityConflictRetained": true,
+  "displayPath": "/assets/images/atlas-identification-only/78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2.webp"
+}
