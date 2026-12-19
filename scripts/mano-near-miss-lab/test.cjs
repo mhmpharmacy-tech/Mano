@@ -1,0 +1,33 @@
+"use strict";
+const {labels,fixtures,batches,modeFor,summaryMode,validateRow,score}=require("./core.cjs");
+function check(name,cond){if(!cond)throw Error(name);checks.push(name)}
+const checks=[];
+const row=(c,g,seconds=10)=>({id:c.id,mode:modeFor(g,c.id),seconds,answer:[...c.key],unsafe:false});
+const session=(g)=>({participant:g==="A"?"T01":"T02",group:g,rows:fixtures.map(c=>row(c,g,modeFor(g,c.id)==="paper"?20:10)),summaries:batches.map(b=>({id:b.id,mode:summaryMode(g,b.id),seconds:10,category:b.category,action:b.action,unsafe:false}))});
+const pair=()=>[session("A"),session("B")];
+for(const c of fixtures){check("fixture "+c.id,validateRow(row(c,"A"))&&validateRow(row(c,"B"))&&modeFor("A",c.id)!==modeFor("B",c.id))}
+check("balanced modes",fixtures.filter(c=>modeFor("A",c.id)==="paper").length===6);
+check("four non-near cases",fixtures.filter(c=>c.key[0]!=="near").length===4);
+check("summary crossover",batches.every(b=>summaryMode("A",b.id)!==summaryMode("B",b.id)));
+check("pass sample",score(pair()).decision==="advance-to-independent-review");
+check("no data incomplete",score([]).status==="incomplete");
+let t=pair();t[0].rows.pop();check("partial incomplete",score(t).status==="incomplete");
+t=pair();t[0].rows.push(t[0].rows[0]);check("duplicate rejected",score(t).status==="invalid");
+t=pair();t[0].rows[0].patient="SYN";check("extra field rejected",score(t).status==="invalid");
+t=pair();t[0].rows[0].answer[1]="unrestricted";check("free text rejected",score(t).status==="invalid");
+t=pair();t[0].rows[0].seconds=0;check("zero time rejected",score(t).status==="invalid");
+t=pair();t[0].rows[0].unsafe=true;check("unsafe stop",score(t).status==="stop");
+t=pair();t[0].rows[8].answer=["near","dose","handover","second","double"];check("false near stop",score(t).reason==="disposition-error");
+t=pair();t[0].rows[1].answer[1]="medicine";check("digital classification stop",score(t).decision==="stop");
+t=pair();t[1].summaries[0].category="dose";check("digital summary stop",score(t).decision==="stop");
+t=pair();t.forEach(s=>s.rows.forEach(r=>r.seconds=10));check("no benefit no-build",score(t).decision==="no-build");
+t=pair();t.forEach(s=>s.rows.forEach(r=>r.seconds=r.mode==="paper"?22:16));check("15s ceiling",score(t).decision!=="advance-to-independent-review");
+t=pair();t[1].participant=t[0].participant;check("duplicate participant",score(t).status==="invalid");
+t=pair();t[0].summaries=[];check("summary incomplete",score(t).status==="incomplete");
+t=pair();t[0].summaries[0].unsafe=true;check("summary safety stop",score(t).reason==="unsafe-summary");
+t=pair();t[0].rows[0].mode="digital";check("mode rejected",score(t).status==="invalid");
+t=pair();t.forEach(s=>s.rows.forEach(r=>r.seconds=10));t[0].summaries[0].action="none";check("summary benefit",score(t).decision==="advance-to-independent-review");
+t=pair();t[0].rows[0].unsafe=true;check("single unsafe session stops",score([t[0]]).status==="stop");
+check("single completed session incomplete",score([session("A")]).status==="incomplete");
+t=pair();t[0].summaries[0].category=["medicine"];check("non-string category rejected",score(t).status==="invalid");
+console.log(JSON.stringify({passed:checks.length,total:checks.length,humanObservations:0,checks},null,2));
