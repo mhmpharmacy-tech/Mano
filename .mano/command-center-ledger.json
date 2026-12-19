@@ -1109,6 +1109,21 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/778"
       ],
       "note": "Manufacturer describes the 30 mg 10-capsule presentation separately. Current family page image link points to a Flu-Baan 75 folder, prior review verified old 30-tile image was a generic antimicrobial banner. Neither is exact 30 mg visual evidence. No pack image cleared."
+    },
+    {
+      "id": "20261219-alhavi-dex-dibet-120-official-pack-readable",
+      "type": "image-candidate",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "manufacturer_original_bytes_label_match_reuse_not_verified",
+      "original_sha256": "98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67",
+      "evidence": [
+        "https://www.alhavipharma.com/en/respiratory/",
+        "https://www.alhavipharma.com/wp-content/uploads/2017/09/Dex-DiBet-En.jpg",
+        "https://pillix.ir/medicine/med-mytw",
+        "https://pillix.ir/medicine/med-9oh1",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/763"
+      ],
+      "note": "Official Alhavi catalogue JPEG 498×311, directly retrieved and inspected. Front reads Dex DiBet, Dextromethorphan 15 mg per 5 mL, 120 mL, Alhavi. Different from 60 mL, P/compound, and Diphen DiBet C. Official pack presentation is separate provenance from review candidate #763; downloaded bytes do not establish reuse rights, current stock, or clinical approval; no runtime/image change."
     }
   ]
 }
