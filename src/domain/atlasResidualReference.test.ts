@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { atlasResidualReference } from './atlasResidualReference.ts';
+import { atlasResidualReference, atlasResidualSearchNotice } from './atlasResidualReference.ts';
 import { findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
 test('five residual groups retain distinct limitations without becoming ordinary product images',()=>{
@@ -81,4 +81,20 @@ test('Darou Pakhsh 325 adult pack is detail identification only, preserving ordi
   assert.equal(img.length,791936);
   assert.equal(createHash('sha256').update(img).digest('hex'),'0f2504bd7163fcf35ca9b826f331768d4327453f6acffc4bbd68a75892520e68');
   assert.equal(img.toString('ascii',12,16),'VP8L');
+});
+
+test('detail-only photo references have explicit search notices without exact-photo promotion',()=>{
+  const cases=[
+    ['family:alltone-folimax-30',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
+    ['family:vitabiotics-feroglobin-plus-liquid-200',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
+    ['family:trimizan-behvazan-oint-15',/برند دیگر.*عکس دقیق/],
+    ['family:oseltamivir-mahhakim-60',/عکس دقیق.*در دسترس نیست/],
+    ['family:alfamino-400-recall-review',/فراخوان.*تأیید ایمنی/],
+    ['family:pulmicort-cobel-neb-025',/منطقه‌ای.*ایران تأیید نشده/],
+    ['family:pulmicort-cobel-neb-05',/منطقه‌ای.*ایران تأیید نشده/],
+    ['family:acetaminophen-daroupakhsh-rectal-325',/بزرگسالان.*راهنمای مصرف کودک نیست/],
+  ] as const;
+  for(const [key,pattern] of cases)assert.match(atlasResidualSearchNotice(key)??'',pattern,key);
+  assert.equal(atlasResidualSearchNotice('base:kharazmi-adsol'),undefined);
+  assert.equal(atlasResidualSearchNotice('unknown'),undefined);
 });
