@@ -497,6 +497,18 @@
         "https://manokid.com/mano-release.json"
       ],
       "note": "Nine verifier tests passed. Direct CLI marker request timed out; observed public marker, independently fetched homepage bytes, and exact main photo registry were replayed through the unmodified verifier. Main and homepage matched, 382 registry assets, existing NAN LF display sample matched, and public readiness correctly failed as not-public-build. No deploy performed."
+    },
+    {
+      "id": "20261219-pr753-c9d81c1-merge",
+      "type": "merge",
+      "observed_main": "c9d81c1dcaff6ce26b2757989e3d51774bc2cbb3",
+      "status": "merged_post_merge_verification_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/753",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50459135878",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50459135946"
+      ],
+      "note": "Only #753 merged after all six exact candidate workflows passed. Browser and Android smoke passed on candidate, not claimed on resulting main or live yet. Source proposals untouched."
     }
   ]
 }
