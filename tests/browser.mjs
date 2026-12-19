@@ -705,6 +705,39 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   console.log("Short-screen care dialog browser checks passed: heading focus, both keyboard traps, inert background, scrolling, explicit emergency acknowledgement and preserved measurements.");
 }
 
+async function verifyAtlasComparePicker(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+    const panel = page.getByTestId("atlas-comparison");
+    await panel.locator("summary").first().click();
+    const searchFirst = panel.getByRole("searchbox", { name: "محصول اول", exact: true });
+    const searchSecond = panel.getByRole("searchbox", { name: "محصول دوم", exact: true });
+    const first = panel.getByRole("combobox", { name: "محصول اول — انتخاب محصول", exact: true });
+    const second = panel.getByRole("combobox", { name: "محصول دوم — انتخاب محصول", exact: true });
+    await first.waitFor();
+    assert.equal(await first.locator("option").count(), 41);
+    await panel.getByRole("button", { name: "نمایش گزینه‌های بیشتر", exact: true }).first().click();
+    assert.equal(await first.locator("option").count(), 81);
+    await searchFirst.fill("Pulmicort 0.25 mg/mL");
+    await first.selectOption("family:pulmicort-cobel-neb-025");
+    await searchSecond.fill("Pulmicort 0.5 mg/mL");
+    await second.selectOption("family:pulmicort-cobel-neb-05");
+    await panel.getByTestId("atlas-compare-differences").waitFor();
+    await searchFirst.fill("zzzz-unknown-pack");
+    await panel.getByText("انتخاب فعلی حفظ شده و جزو نتایج این جست‌وجو نیست.", { exact: true }).waitFor();
+    assert.equal(await first.getAttribute("aria-label"), "محصول اول — انتخاب محصول");
+    assert.equal(await first.evaluate(el => el.value), "family:pulmicort-cobel-neb-025");
+    assert.equal(await first.locator("option").count(), 2, "The retained selection is not a new match");
+    assert.match(await panel.getByTestId("atlas-compare-differences").textContent(), /0\.25|۰٫۲۵/);
+    await assertNoPageOverflow(page, "360px Atlas comparison");
+  } finally {
+    await context.close();
+  }
+}
+
 async function verifyKeyboardAndTaskNavigation(browser, errors) {
   const context = await browser.newContext({ viewport: { width: 360, height: 820 }, locale: "fa-IR", reducedMotion: "reduce" });
   context.setDefaultTimeout(12_000);
@@ -1588,6 +1621,7 @@ try {
   await verifyClinicalPrivacyAndDeletion(browser, errors);
   await verifyCarePlanTrust(browser, errors);
   await verifyKeyboardAndTaskNavigation(browser, errors);
+  await verifyAtlasComparePicker(browser, errors);
   await verifyShortScreenCareDialogs(browser, errors);
   await verifyRemainingFormDialogs(browser, errors);
   await verifyDailyChecklistRollover(browser, errors);

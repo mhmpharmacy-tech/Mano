@@ -1,24 +1,34 @@
-import { useId, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { compareAtlasIdentities } from '../domain/atlasComparison.ts';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
 const productByKey = new Map(publicAtlasProducts.map(p => [p.key, p]));
+const PICKER_PAGE_SIZE = 40;
 
 function ProductPicker({ label, value, onChange, excluded, group }: { label: string; value: string; onChange: (key: string) => void; excluded: string; group?: string }) {
   const id = useId();
   const [query, setQuery] = useState('');
-  const results = searchPublicAtlasProducts(query, group).filter(p => p.key !== excluded);
-  const visible = results.slice(0, 40);
+  const [expansion, setExpansion] = useState<{ group?: string; limit: number }>({ limit: PICKER_PAGE_SIZE });
+  const results = useMemo(() => searchPublicAtlasProducts(query, group).filter(p => p.key !== excluded), [query, group, excluded]);
+  const limit = expansion.group === group ? expansion.limit : PICKER_PAGE_SIZE;
+  const visible = results.slice(0, limit);
   const selected = productByKey.get(value);
+  const retainedOutsideSearch = selected && !results.some(p => p.key === selected.key);
   return <div className="min-w-0 space-y-2">
     <label htmlFor={id} className="block font-bold text-sm">{label}</label>
-    <input id={id} type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="نام، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3" />
+    <input id={id} type="search" dir="auto" value={query} onChange={e => { setQuery(e.target.value); setExpansion({ group, limit: PICKER_PAGE_SIZE }); }} placeholder="نام، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3" />
     <select aria-label={label + ' — انتخاب محصول'} value={value} onChange={e => onChange(e.target.value)} className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-2 text-sm">
       <option value="">انتخاب کنید</option>
       {selected && !visible.some(p => p.key === selected.key) && <option value={selected.key}>{selected.name}</option>}
       {visible.map(p => <option key={p.key} value={p.key}>{p.name}</option>)}
     </select>
-    <p className="text-xs text-[var(--mano-muted)]">{results.length.toLocaleString('fa-IR')} نتیجه{results.length > 40 ? '؛ برای نتایج بیشتر عبارت دقیق‌تری وارد کنید.' : ''}</p>
+    <p role="status" className="text-xs leading-6 text-[var(--mano-muted)]">
+      {results.length === 0 ? 'محصولی با این جست‌وجو پیدا نشد.' :
+        results.length > visible.length ? `${visible.length.toLocaleString('fa-IR')} از ${results.length.toLocaleString('fa-IR')} نتیجه` :
+          `${results.length.toLocaleString('fa-IR')} نتیجه`}
+    </p>
+    {results.length > visible.length && <button type="button" onClick={() => setExpansion({ group, limit: limit + PICKER_PAGE_SIZE })} className="mano-btn-outline min-h-[44px]">نمایش گزینه‌های بیشتر</button>}
+    {retainedOutsideSearch && <p className="text-xs leading-6">انتخاب فعلی حفظ شده و جزو نتایج این جست‌وجو نیست.</p>}
     {selected && <SelectedPackage key={selected.key} product={selected}/>}
   </div>;
 }
