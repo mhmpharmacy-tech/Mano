@@ -823,6 +823,20 @@
         "https://darunex.com/product/ferroglobin-plus-vitabiotics-syrup/"
       ],
       "note": "English nutrition panel. Gray background; original only. Printed directions must not be used to approve pediatric use; clinical and identity hold unchanged.; actual bytes saved privately, not integrated, no clinical approval."
+    },
+    {
+      "id": "20261219-94aab8e-catalog-queue-amoxicillin-cosar-irc",
+      "type": "image-candidate",
+      "observed_main": "94aab8e5fa900e0b28912e23b12e2578ccdbb830",
+      "catalog_id": "family:amoxicillin-kowsar",
+      "source": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=64fda675-9bd1-44d2-9e30-46669f81f501",
+      "status": "direct_registry_link_not_retrieved",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50498079587",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50498079587/artifacts/17312904252",
+        "https://pillix.ir/medicine/med-oo0p"
+      ],
+      "note": "Exact HEAD inventory artifact downloaded and parsed: 536 active products, 387 groups, 382 combined gallery groups, 13 source-needed, 5 residual limited groups. Amoxicillin 250 mg/5mL 100 mL group contains six brands, no exact published keys; Kowsar FDA attachment unscreened, web open failed. Current representative Faramox BD 200 mg/5mL is not exact. Acetaminophen solution group lacks image link or archive; existing Minophen visual is Tylofen suspension. No clinical or visual approval change."
     }
   ]
 }
