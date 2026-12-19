@@ -134,6 +134,8 @@ export function isRetiredAtlasPackageSearch(query: string): boolean {
 
 // Preserve the distinction on the displayed card, but do not index it as an alias.
 export function atlasSearchableName(key: string, name: string): string {
+  // A transliteration of this exact written brand variant, not a supplement equivalence.
+  if (key === 'family:vitabiotics-feroglobin-plus-liquid-200') return name+' Feroglobin Plus فروگلوبین پلاس فروگلوبین لیکوئید پلاس فروگلوبین لیکویید پلاس';
   if (key !== NAN_LF_KEY) return name;
   return [name.replace(/\s*—\s*مستقل از AL\s*110\s*$/i, ''), NAN_LF_SEARCH_ALIASES].join(' ');
 }

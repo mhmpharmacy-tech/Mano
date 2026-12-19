@@ -56,3 +56,19 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
   if(!row)return undefined;
   return {kind:'general_only',path:row.path,title:row.sourceName,warning:row.limitation};
 }
+
+/** A detail-only reference must never be reported as a missing public reference. */
+export function atlasResidualSearchNotice(key:string):string|undefined {
+  const reference=atlasResidualReference(key);
+  switch(reference?.kind){
+    case 'general_only':return 'مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست.';
+    case 'same_form_strength_other_brand':return 'تصویر نماینده هم‌شکل و هم‌غلظت از برند دیگر؛ عکس دقیق این فرآورده نیست.';
+    case 'unavailable':return 'عکس دقیق این فرآورده در دسترس نیست.';
+    case 'recall_only':return 'تصویر شناسایی برای بررسی فراخوان؛ تأیید ایمنی یا مصرف نیست.';
+    case 'regional_pack':return 'تصویر مرجع منطقه‌ای در صفحه اختصاصی؛ بسته‌بندی ایران تأیید نشده.';
+    case 'adult_pack':return 'تصویر بسته بزرگسالان فقط برای شناسایی؛ راهنمای مصرف کودک نیست.';
+    case 'related_form':return 'تصویر مرجع شکل دارویی متفاوت؛ عکس دقیق این فرآورده نیست.';
+    case 'related_strength':return 'تصویر مرجع غلظت متفاوت؛ عکس دقیق این فرآورده نیست.';
+    default:return undefined;
+  }
+}

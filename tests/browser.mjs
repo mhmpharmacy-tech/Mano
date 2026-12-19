@@ -1068,6 +1068,17 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       await catalog.getByText(/NAN Expertpro LF/).waitFor();
       assert.equal(await catalog.locator("ul > li").count(), 1, "Only the active LF record should match an exact LF query");
     }
+    for (const [q, key] of [
+      ["فولیمکس", "family:alltone-folimax-30"],
+      ["فروگلوبین پلاس", "family:vitabiotics-feroglobin-plus-liquid-200"],
+    ]) {
+      await search.fill(q);
+      await catalog.locator('[data-atlas-product-link="'+key+'"]').waitFor();
+      const result = catalog.locator("ul > li");
+      assert.equal(await result.count(), 1);
+      assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست/);
+      assert.equal(await result.locator("img").count(), 0, "Restricted reference must remain detail-only");
+    }
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     const status = section.getByTestId("atlas-search-status");

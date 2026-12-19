@@ -149,3 +149,13 @@ test('retired NAN AL110 searches do not list NAN LF as a replacement', () => {
   assert.equal(isRetiredAtlasPackageSearch('پالمیکورت ۰٫۲۵'), false);
   assert.ok(!searchPublicAtlasProducts('NAN AL 110 400 g').some(p => p.key === 'family:nan-expertpro-lf'));
 });
+
+test('Persian Feroglobin Plus brand spelling finds only that catalog record',()=>{
+  const key='family:vitabiotics-feroglobin-plus-liquid-200';
+  for(const q of ['فروگلوبین پلاس','فروگلوبین لیکوئید پلاس','فروگلوبین لیکویید پلاس','Feroglobin Plus']){
+    assert.deepEqual(searchPublicAtlasProducts(q).map(product=>product.key),[key],q);
+    assert.deepEqual(findLensLabelCandidates(q).candidates.map(candidate=>candidate.product.key),[key],q);
+  }
+  assert.equal(findPublicAtlasProduct(key),undefined);
+  assert.equal(atlasProductPhotoState(key).kind,'missing');
+});
