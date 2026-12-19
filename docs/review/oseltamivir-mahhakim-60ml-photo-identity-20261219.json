@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-19",
+  "productKey": "family:oseltamivir-mahhakim-60",
+  "catalogIdentity": {
+    "active": "oseltamivir (as phosphate)",
+    "form": "powder for oral solution",
+    "strength": "30 mg/5 mL",
+    "pack": "60 mL",
+    "authorizationHolder": "ماه داروی حکیم",
+    "manufacturer": "Mcneil & Argus Pharmaceuticals Ltd."
+  },
+  "evidence": [
+    {
+      "url": "https://pillix.ir/medicine/med-yo77",
+      "finding": "Iran registration listing reports 30 mg/5 mL oral-solution powder, 60 mL pack, Mah Darouye Hakim holder, Mcneil & Argus manufacturer. Registry metadata only; Pillix image is not accepted as a packshot."
+    },
+    {
+      "url": "https://www.darooha.com/brands/oseltamivir-30-mg-5ml-powder-for-solution-oral-1-bottle-oseltamivir-as-phosphate",
+      "finding": "Independent market listing corroborates imported 30 mg/5 mL oral-solution powder and company roles; no verified package photograph."
+    },
+    {
+      "url": "https://www.apollopharmacy.in/medicine/mcosvir-suspension-60-ml",
+      "finding": "Mcosvir by Mcneil & Argus is reported as 12 mg/mL suspension; 60 mL pack. This equals 60 mg/5 mL and is a different strength and presentation, so its photograph must not be assigned to the Iranian 30 mg/5 mL product."
+    }
+  ],
+  "status": "EXACT_PACKSHOT_NOT_FOUND_DIFFERENT_STRENGTH_REJECTED",
+  "photoApproved": false,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "runtimeImported": false,
+  "restriction": "60 in the MANO key denotes 60 mL pack volume, not 60 mg strength. Do not copy Mcosvir or any 12 mg/mL/60 mg per 5 mL image, reconstitution, storage or dosing claims. Require an exact physical 30 mg/5 mL, 60 mL Iranian-market pack or approved verified reconstruction."
+}
