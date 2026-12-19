@@ -113,9 +113,7 @@ def family_gallery_aliases(representatives, canonical_by_key, published):
 # Existing special gallery cards are not exact-product coverage.
 SPECIAL_GALLERY_REFERENCES = {
     frozenset({"family:triamcinolone-irandarou-oint-15", "family:trimizan-behvazan-oint-15"}):
-        ("related_form_reference", "related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp"),
-    frozenset({"family:oseltamivir-mahhakim-60"}):
-        ("related_strength_reference", "related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp"),
+        ("same_form_strength_other_brand_reference", "related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp"),
     frozenset({"family:alfamino-400-recall-review"}):
         ("recall_identification_only", "recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png"),
 }
@@ -345,7 +343,9 @@ def build(root=ROOT):
         general_reviewed=(key=="family:vitabiotics-feroglobin-plus-liquid-200" and v["sha256"]=="e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f" and v.get("visualApprovalBasis")=="owner_general_gallery_reviewed_reference" and v["ownerVisualApproved"] is False)
         recovered_pins={"family:arta-baby-synbiotic-30":"07332d4fef84baf468aef3ecf57c3f02a98bb5ec12272e27ba11ea248afe24a4","family:asmavit-vitabiotics":"f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416","family:thymex-plus-irandarouk-140":"1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758","family:fluticomax-nasal-200":"0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3","family:clobiotic-sina-10":"c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f","family:stadin-d-raha-200":"0e1adb64fa1bba858b46ef3ef6922921d709233ecf5e24551ad03cbb981ca988","family:pulmicort-cobel-neb-05":"12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31","family:mometasone-irandarou-cream-15":"16e7a5a0984bd43a23cdb2bbfe5a9394ac9e245c6318d66ff55e962109c91a55","family:phenolglycerin-hannan-10":"c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b","family:bb-cold-goldaru":"ae6fc68a7cc0fc0b6a2351dea99408f63ca16ce2fa1ff3604c595462dc227826","family:clotrimazole-hydrocortisone-tolid-15":"77f2469a211009d4967d05ca9d93263d5a3813ec96ec654f5c5594d491d326ef"}
         recovered_reviewed=(recovered_pins.get(key)==v["sha256"] and v.get("visualApprovalBasis")=="owner_matrix_recovered_reference" and v["ownerVisualApproved"] is False)
-        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and (v["ownerVisualApproved"] is True or reviewed_alternate or general_reviewed or recovered_reviewed),"invalid gallery approval")
+        replacement_pins={"family:alltone-folimax-30":"afb399c407735b6bc5016305953691a0276c7dc4d93bdaacb39c67ef702748fc","family:vitabiotics-feroglobin-plus-liquid-200":"51cfc87aa08415b74c6c82e6faef035b7d75f9ae07e4b8c0cd54ea8c975ea8ba"}
+        replacement_reviewed=(general_only and replacement_pins.get(key)==v["sha256"] and v.get("visualApprovalBasis")=="owner_reuse_attested_ai_visual_review" and v["ownerVisualApproved"] is False)
+        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and (v["ownerVisualApproved"] is True or reviewed_alternate or general_reviewed or recovered_reviewed or replacement_reviewed),"invalid gallery approval")
         path=v["path"]
         require(path.startswith("/assets/images/") and ".." not in path.split("/"),"invalid gallery path")
         asset=root/"public"/path.lstrip("/")
