@@ -453,6 +453,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/749"
       ],
       "note": "Android-only search guard and Robolectric regression added; no local Android build or device test, no catalog or deployment change."
+    },
+    {
+      "id": "20261219-pr748-b4be932-retired-atlas-browser",
+      "type": "test",
+      "observed_main": "9553703446391fd708add0310878cd8781ea93b7",
+      "catalog_id": "base:nan-al110",
+      "status": "draft_local_tests_passed_browser_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/748",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/b4be932b811af32a2a97ea338ca75d99fad85407"
+      ],
+      "note": "NAN-LF mismatch fixed; 19 focused domain tests pass. Added mobile production browser scenario; old head passed all six checks. Current exact-head browser CI pending."
     }
   ]
 }
