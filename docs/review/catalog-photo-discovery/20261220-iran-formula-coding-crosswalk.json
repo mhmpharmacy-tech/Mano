@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-20",
+  "scope": "Historical Iran-specific recognition identity crosswalk only; no new images, no clinical or runtime approval",
+  "source": {
+    "url": "https://ghazvinmc.ir/admin/News/file/871.pdf",
+    "title": "ابلاغ کدینگ به روز شده نسخه نویسی و نسخه پیچی فرآورده های شیرخشک و غذای ویژه",
+    "ministryLetter": "400/1774",
+    "ministryDatePersian": "1404/07/06",
+    "coverDatePersian": "1404/07/07",
+    "tableColumns": [
+      "IRC",
+      "FullEnBrandName",
+      "LicenseOwnerName",
+      "LicenseOwnerNationalCode",
+      "RxCode",
+      "PackageCount",
+      "GTIN",
+      "Action"
+    ],
+    "limit": "Historical coding list, not a current authorization, stock, dispensing, safety, package label or republication-rights determination. Retain leading zero in GTIN-14. Distinct listed codes are recognition leads rather than proof of visually distinct current packs."
+  },
+  "candidatePRs": [
+    746,
+    728
+  ],
+  "counts": {
+    "productStageIdentities": 6,
+    "historicalCodingVariants": 11,
+    "newImageFiles": 0,
+    "exactPhotoApprovals": 0,
+    "runtimeMappings": 0
+  },
+  "rows": [
+    {
+      "key": "darooyab-bebevit-1",
+      "name": "BEBEVIT 1",
+      "rxCode": "88499",
+      "candidate": "PR #728: docs/review/assets/bebevit-1-400g/",
+      "identityNote": "Historical regulatory table corroborates the previously reported Turkish EAN-13 8683125160235 (GTIN-14 zero-padded) for one variant; the second Iranian GTIN must be tracked separately. The source photograph's physical barcode/import label still requires inspection.",
+      "form": "oral powder",
+      "packGrams": 400,
+      "variants": [
+        {
+          "irc": "1144103083940270",
+          "gtin14": "08683125160235",
+          "licenseOwnerNationalCode": "14004735065",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        },
+        {
+          "irc": "2104030053532554",
+          "gtin14": "06260515601091",
+          "licenseOwnerNationalCode": "10102209863",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        }
+      ],
+      "exactPackPhotoVerified": false,
+      "published": false
+    },
+    {
+      "key": "darooyab-bebevit-2",
+      "name": "BEBEVIT 2",
+      "rxCode": "88500",
+      "candidate": "docs/review/assets/bebevit-2-400g/",
+      "secondaryMarketSource": "https://dermoevim.com/bebevit-2-bebek-sutu-400-gr",
+      "secondaryMarketGTIN": "8683125160242",
+      "identityNote": "Turkish retailer product-code listing corroborates one historical Iranian coding entry; the candidate pack photograph itself has no independently read barcode or Iranian import label.",
+      "form": "oral powder",
+      "packGrams": 400,
+      "variants": [
+        {
+          "irc": "3578836962239181",
+          "gtin14": "08683125160242",
+          "licenseOwnerNationalCode": "14004735065",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        },
+        {
+          "irc": "5046201565009738",
+          "gtin14": "06260515601084",
+          "licenseOwnerNationalCode": "10102209863",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        }
+      ],
+      "exactPackPhotoVerified": false,
+      "published": false
+    },
+    {
+      "key": "darooyab-bebevit-3",
+      "name": "BEBEVIT 3",
+      "rxCode": "88501",
+      "candidate": "docs/review/assets/bebevit-3-400g/",
+      "secondaryMarketSource": "https://dermoevim.com/bebevit-3-devam-sutu-400-gr",
+      "secondaryMarketGTIN": "8683125160259",
+      "identityNote": "Turkish retailer product-code listing corroborates one historical Iranian coding entry; the candidate pack photograph itself has no independently read barcode or Iranian import label.",
+      "form": "oral powder",
+      "packGrams": 400,
+      "variants": [
+        {
+          "irc": "9133416461367872",
+          "gtin14": "08683125160259",
+          "licenseOwnerNationalCode": "14004735065",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        },
+        {
+          "irc": "2757460532566840",
+          "gtin14": "06260515601077",
+          "licenseOwnerNationalCode": "10102209863",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        }
+      ],
+      "exactPackPhotoVerified": false,
+      "published": false
+    },
+    {
+      "key": "darooyab-lactomil-1",
+      "name": "LACTOMIL 1",
+      "rxCode": "88517",
+      "candidate": "docs/review/assets/lactomil-1-400g/",
+      "identityNote": "Stage and weight confirmed in historical coding table. Retailer-reported hygiene license 7412679264942623 in existing provenance does not equal either historical IRC; do not infer a match without the physical label.",
+      "form": "oral powder",
+      "packGrams": 400,
+      "variants": [
+        {
+          "irc": "4725537018032639",
+          "gtin14": "06261808600265",
+          "licenseOwnerNationalCode": "10680045035",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        },
+        {
+          "irc": "9183427915513405",
+          "gtin14": "06261808600227",
+          "licenseOwnerNationalCode": "10680045035",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        }
+      ],
+      "exactPackPhotoVerified": false,
+      "published": false
+    },
+    {
+      "key": "darooyab-lactomil-2",
+      "name": "LACTOMIL 2",
+      "rxCode": "88520",
+      "candidate": "docs/review/assets/lactomil-2-400g/",
+      "identityNote": "Stage and weight confirmed in historical coding table; either GTIN remains a separate recognition variant. Candidate photograph not barcode-matched.",
+      "form": "oral powder",
+      "packGrams": 400,
+      "variants": [
+        {
+          "irc": "4710530225731682",
+          "gtin14": "06261808600302",
+          "licenseOwnerNationalCode": "10680045035",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        },
+        {
+          "irc": "4400581883049448",
+          "gtin14": "06261808600494",
+          "licenseOwnerNationalCode": "10680045035",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        }
+      ],
+      "exactPackPhotoVerified": false,
+      "published": false
+    },
+    {
+      "key": "darooyab-lactomil-growing-up",
+      "name": "LACTOMIL 3",
+      "rxCode": "88521",
+      "candidate": "docs/review/assets/lactomil-growing-up-400g/",
+      "identityNote": "Stage 3 and weight confirmed in historical coding table. Growing Up is a candidate crosswalk only; verify stage and physical GTIN before exact assignment.",
+      "form": "oral powder",
+      "packGrams": 400,
+      "variants": [
+        {
+          "irc": "4310786987646108",
+          "gtin14": "06261808601576",
+          "licenseOwnerNationalCode": "10680045035",
+          "packageCount": 1,
+          "sourceAction": "Old"
+        }
+      ],
+      "exactPackPhotoVerified": false,
+      "published": false
+    }
+  ],
+  "additionalHold": {
+    "name": "Majan",
+    "note": "The table contains MAJANKID 300 g (RxCode 88637), not exact TaniLac Organic or Cobiotic candidate stages. Do not equate 300 g with 400 g artwork or treat absence from this historical list as proof of non-authorization."
+  },
+  "rightsStatus": "unverified",
+  "clinicalApproval": false,
+  "productionDisplayAllowed": false
+}
