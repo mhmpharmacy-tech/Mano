@@ -618,6 +618,28 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50471564511"
       ],
       "note": "Only #765 merged with owner authorization after 16 exact-head workflows passed; one manufacturer visual added, unchanged clinical data, main readback verified. Live deployment not verified."
+    },
+    {
+      "id": "20261219-external-main-e4dcdea-record",
+      "type": "system-check",
+      "observed_main": "13d521deb6db2ddb4c1a65c0fbb819e6b35cdb5d",
+      "status": "already_on_main_origin_not_independently_attributed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/e4dcdea21d5fafb6839bca50dd82fc47421179a8",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50474778797"
+      ],
+      "note": "External commit changed both npm lockfiles and added one unregistered image under published-products. Main npm ci detects lockfile mismatch. Lock-only draft #766 restores npm install; native public image validator still rejects the unregistered image. No bypass or media publication."
+    },
+    {
+      "id": "20261219-external-main-13d521d-emergency-ui-record",
+      "type": "system-check",
+      "observed_main": "13d521deb6db2ddb4c1a65c0fbb819e6b35cdb5d",
+      "status": "already_on_main_origin_not_independently_attributed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/13d521deb6db2ddb4c1a65c0fbb819e6b35cdb5d",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50475646691"
+      ],
+      "note": "External main commit changed emergency UI wording, removed direct dial and connection-status UI in affected Web/Android surfaces, and updated tests. Emergency guide entry remains; no exact build/clinical release sign-off here. GitHub account is known; editor origin not independently shown. No second commit to main."
     }
   ]
 }
