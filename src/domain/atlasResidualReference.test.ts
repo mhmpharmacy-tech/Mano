@@ -63,3 +63,22 @@ test('each Pulmicort concentration uses only its own clearly labeled regional de
   assert.equal(paths.size,2);
   assert.equal(atlasProductPhotoState(keys[0]).kind,'different-strength');
 });
+
+test('Darou Pakhsh 325 adult pack is detail identification only, preserving ordinary safety holds', async()=>{
+  const key='family:acetaminophen-daroupakhsh-rectal-325';
+  const ref=atlasResidualReference(key);
+  assert.equal(ref?.kind,'adult_pack');
+  assert.match(ref?.warning??'',/بزرگسالان.*راهنمای مصرف کودک نیست/);
+  const {atlasProductPhotoState,findLensLabelCandidates}=await import('./publicAtlasProduct.ts');
+  assert.equal(atlasProductPhotoState(key).kind,'different-strength');
+  const match=findLensLabelCandidates('استامینوفن داروپخش').candidates.find(x=>x.product.key===key);
+  assert.equal(match?.conflict,true);
+  assert.equal(match?.referenceKind,'different_strength');
+  assert.equal(atlasResidualReference('family:acetaminophen-pharmachemi-rectal-325'),undefined);
+  const {createHash}=await import('node:crypto');
+  const {readFileSync}=await import('node:fs');
+  const img=readFileSync(new URL('../..'+ '/public'+ref!.path,import.meta.url));
+  assert.equal(img.length,791936);
+  assert.equal(createHash('sha256').update(img).digest('hex'),'0f2504bd7163fcf35ca9b826f331768d4327453f6acffc4bbd68a75892520e68');
+  assert.equal(img.toString('ascii',12,16),'VP8L');
+});

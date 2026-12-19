@@ -10,12 +10,12 @@ import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActi
 import { atlasResidualReference } from '../domain/atlasResidualReference.ts';
 import { ATLAS_IDENTITY_FIELDS } from '../domain/atlasComparison.ts';
 
-function DifferentPackageDisclosure({children}:{children:ReactNode}) {
+function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNode;adultPack?:boolean}) {
   const [open,setOpen]=useState(false);
   const panelId=useId();
   return <div data-testid="atlas-different-package-reference" className="space-y-2">
-    <p className="text-sm font-bold">عکس دقیق این فرآورده ثبت نشده است.</p>
-    <button type="button" className="mano-btn-outline min-h-[44px]" aria-expanded={open} aria-controls={panelId} onClick={()=>setOpen(!open)}>{open?'پنهان‌کردن تصویر مرجع متفاوت':'نمایش تصویر مرجع متفاوت'}</button>
+    {!adultPack&&<p className="text-sm font-bold">عکس دقیق این فرآورده ثبت نشده است.</p>}
+    <button type="button" className="mano-btn-outline min-h-[44px]" aria-expanded={open} aria-controls={panelId} onClick={()=>setOpen(!open)}>{adultPack?(open?'پنهان‌کردن عکس بستهٔ بزرگسالان':'نمایش عکس بستهٔ بزرگسالان'):(open?'پنهان‌کردن تصویر مرجع متفاوت':'نمایش تصویر مرجع متفاوت')}</button>
     <div id={panelId} hidden={!open}>{open?children:null}</div>
   </div>;
 }
@@ -26,7 +26,8 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
   const photo=atlasProductPhotoState(productKey);
   const residual=atlasResidualReference(productKey);
   const regionalPack=residual?.kind==='regional_pack';
-  const entry=!regionalPack&&photo.kind==='available'?photo.entry:undefined;
+  const adultPack=residual?.kind==='adult_pack';
+  const entry=!regionalPack&&!adultPack&&photo.kind==='available'?photo.entry:undefined;
   const babyCare=buildAtlasBabyCareCounseling(productKey);
   const dermatology=buildAtlasDermatologyCounseling(productKey);
   const respiratory=buildAtlasRespiratoryCounseling(productKey);
@@ -57,7 +58,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       </header>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" data-testid="atlas-detail-identity-layout">
       <div className="min-w-0 space-y-3">
-      {!regionalPack&&photo.kind==='different-strength'?<p data-testid="atlas-detail-strength-photo-hold" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm font-semibold leading-7">{ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE}</p>:entry?<>
+      {!regionalPack&&!adultPack&&photo.kind==='different-strength'?<p data-testid="atlas-detail-strength-photo-hold" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm font-semibold leading-7">{ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE}</p>:entry?<>
       <p data-testid="atlas-detail-photo-status" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm font-semibold leading-7">{entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'مرجع ظاهری بسته؛ اصالت و متن برچسب را مستقل بررسی کنید.'}</p>
       {(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork')&&<p className="text-sm font-bold">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
       {failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر در دسترس نیست</p>:<a href={entry.visual.path} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(entry.visual.path)} decoding="async" alt={'مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name)} className="block h-full w-full object-contain" onError={()=>setFailed(true)}/></a>}
@@ -67,10 +68,10 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       </>:residual?<section className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-residual-reference">
         <h2 className="font-bold">{residual.title}</h2>
         <p className="text-sm font-bold leading-7">{residual.warning}</p>
-        {residual.kind==='related_form'||residual.kind==='related_strength'?<DifferentPackageDisclosure key={productKey}>{residualImage}</DifferentPackageDisclosure>:residualImage}
+        {residual.kind==='related_form'||residual.kind==='related_strength'||adultPack?<DifferentPackageDisclosure key={productKey} adultPack={adultPack}>{residualImage}</DifferentPackageDisclosure>:residualImage}
         {residual.noticeUrl&&<a href={residual.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-sm underline">اطلاعیه فراخوان سازنده</a>}
         {residual.iranNoticeUrl&&<a href={residual.iranNoticeUrl} target="_blank" rel="noopener noreferrer" className="block text-sm underline">بیانیه فارسی نستله ایران</a>}
-        <p className="text-xs">این مرجع تصویر دقیق محصول و مجوز مصرف یا جایگزینی نیست.</p>
+        {!adultPack&&<p className="text-xs">این مرجع تصویر دقیق محصول و مجوز مصرف یا جایگزینی نیست.</p>}
       </section>:<p className="rounded-xl border border-[var(--mano-border)] p-3 text-sm">مرجع تصویری عمومی ثبت نشده است. اطلاعات زیر صرفاً داده‌های متنی کاتالوگ هستند.</p>}
       </div>
       <section className="min-w-0 space-y-3" aria-labelledby="atlas-detail-identity-heading">

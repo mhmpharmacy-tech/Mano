@@ -1,8 +1,9 @@
+import adultPack from '../data/catalog-review/20261220-owner-authorized-daroupakhsh-acetaminophen-325-photo.json';
 import regional from '../data/catalog-review/atlas-regional-pack-references.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import { findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
-type ResidualReference = {kind:'related_form'|'related_strength'|'same_form_strength_other_brand'|'unavailable'|'recall_only'|'general_only'|'regional_pack';path:string;title:string;warning:string;noticeUrl?:string;iranNoticeUrl?:string};
+type ResidualReference = {kind:'related_form'|'related_strength'|'same_form_strength_other_brand'|'unavailable'|'recall_only'|'general_only'|'regional_pack'|'adult_pack';path:string;title:string;warning:string;noticeUrl?:string;iranNoticeUrl?:string};
 const triamcinolone: ResidualReference = {
   kind:'same_form_strength_other_brand',
   path:'/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp',
@@ -32,6 +33,13 @@ const generalKeys=new Set(['family:alltone-folimax-30','family:vitabiotics-ferog
 export function atlasResidualReference(key:string):ResidualReference|undefined {
   const product=findActiveAtlasProduct(key);
   if(!product)return undefined;
+  if(key===adultPack.productKey&&adultPack.publicationScope==='atlas_detail_identification_only'&&
+    adultPack.identityConflictRetained===true&&adultPack.clinicalApprovalGranted===false&&adultPack.labelTextVerified===false&&
+    product.reportedIdentity?.strength===adultPack.sourceStrength&&product.reportedIdentity?.form==='شیاف مقعدی'&&
+    product.reportedIdentity?.pack==='5 عدد'&&product.reportedIdentity?.manufacturer==='کارخانجات دارو پخش'){
+    return {kind:'adult_pack',path:adultPack.displayPath,title:'عکس بستهٔ بزرگسالان داروپخش، فقط برای شناسایی',
+      warning:'روی این بسته «بزرگسالان» درج شده است. این عکس راهنمای مصرف کودک نیست و برای تعیین دوز یا جایگزینی استفاده نمی‌شود.'};
+  }
   const regionalPack=regional.entries.find(row=>row.productKey===key&&row.strength===product.reportedIdentity?.strength);
   if(regionalPack&&regional.displayScope==='atlas_detail_regional_reference_only'&&!regional.iranianPackVerified&&!regional.clinicalApprovalGranted){
     return {
