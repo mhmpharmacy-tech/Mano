@@ -2,7 +2,7 @@ import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import { AtlasBrowseSession } from './atlasBrowseSession.ts';
 import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
-import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
+import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, atlasSearchableName, findActiveAtlasProduct, isExactNanLfSearch, isRetiredAtlasPackageSearch, publicAtlasProducts, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import { ATLAS_CATEGORIES, ATLAS_CATEGORY_SHELVES, countAtlasCategories } from '../domain/atlasBrowseTaxonomy.ts';
 import photos from '../data/catalog-review/published-product-photos.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
@@ -49,7 +49,7 @@ function galleryTitle(photo: GalleryPhoto): string {
 
 const atlasCategoryCounts = countAtlasCategories(publicAtlasProducts);
 function atlasSearchText(photo: GalleryPhoto, extras: string[] = []): string {
-  return [photo.name, galleryTitle(photo), photo.productKey.replace(/[:_0-9-]/g, ' '), ...extras].join(' ');
+  return [atlasSearchableName(photo.productKey, photo.name), atlasSearchableName(photo.productKey, galleryTitle(photo)), photo.productKey.replace(/[:_0-9-]/g, ' '), ...extras].join(' ');
 }
 export function PublicProductPhotos({ category: fixedCategory, atlasMode = false, afterSearch }: { category?: string; atlasMode?: boolean; afterSearch?: ReactNode }) {
   const session = useContext(AtlasBrowseSession);
@@ -90,9 +90,12 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const catalogMatches = atlasMode ? activeProducts : [];
   const catalogPageCount=Math.max(1,Math.ceil(catalogMatches.length/20));
   const activeCatalogPage=Math.min(catalogPage,catalogPageCount-1);
-  const rows = photos.entries.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) &&
-    (matchesPackageSearch(atlasSearchText(p), query) || (p.productKey === 'family:nan-expertpro-lf' && matchesPackageSearch('نان AL110 ال ۱۱۰ نان ال اف NAN LF', query))));
-  const matchingReferences = representatives.entries.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) && matchesPackageSearch(atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])]), query));
+  const retiredQuery = isRetiredAtlasPackageSearch(query);
+  const exactNanLf = isExactNanLfSearch(query);
+  const matchesRequestedProduct = (key: string) => !exactNanLf || key === 'family:nan-expertpro-lf';
+  const rows = retiredQuery ? [] : photos.entries.filter(p => matchesRequestedProduct(p.productKey) && (!category || p.category === category) && matchesSubcategory(p.productKey) &&
+    matchesPackageSearch(atlasSearchText(p), query));
+  const matchingReferences = retiredQuery ? [] : representatives.entries.filter(p => matchesRequestedProduct(p.productKey) && (!category || p.category === category) && matchesSubcategory(p.productKey) && matchesPackageSearch(atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])]), query));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const visibleFamilyRows = atlasMode ? familyRows.slice(0,familyLimit) : familyRows;
@@ -149,7 +152,8 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         className="min-h-[48px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]" />
       {atlasMode && <p id={searchId+'-hint'} className="text-xs leading-6 text-[var(--mano-ink)]">نام یا غلظت روی بسته را بنویسید؛ عدد و واحد را با هم وارد کنید.</p>}
     </div>
-    {isIdentificationSearch && <>
+    {retiredQuery && <p role="status" data-testid="atlas-retired-search" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-6">نان AL 110 در فهرست فعال اطلس نیست. اطلس محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهد.</p>}
+    {isIdentificationSearch && !retiredQuery && <>
       <p className="text-xs leading-6" role="status">{catalogMatches.length.toLocaleString('fa-IR')} نتیجه در {category ? ATLAS_CATEGORIES[category] : 'همهٔ دسته‌ها'}</p>
       {category && !fixedCategory && <button type="button" className="mano-btn-outline min-h-[44px]" onClick={() => selectCategory('')}>جست‌وجو در همهٔ دسته‌ها</button>}
       {catalogResultPanel}
@@ -200,7 +204,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       <button type="button" aria-pressed={layout==='grid'} onClick={()=>setLayout('grid')} className={'mano-btn-outline min-h-[44px] '+(!compact?'ring-2 ring-[var(--mano-primary)]':'')}>شبکه تصویری</button>
     </div>}
     <p role="status" className="text-xs">{visualCount.toLocaleString('fa-IR')} رکورد تصویری</p>
-    {noVisualResults && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
+    {noVisualResults && !retiredQuery && <p className="rounded-xl border border-[var(--mano-border)] p-4 text-sm leading-6">تصویری با این عبارت پیدا نشد. نام یا برند دیگری را جست‌وجو کنید؛ نبود تصویر به معنی نبود محصول نیست.</p>}
     <div className={galleryGrid} data-testid="atlas-public-results" data-layout={compact?"compact":"grid"}>
       {rows.slice(currentPage * 24, (currentPage + 1) * 24).map(p => <PublicPackagePhoto key={p.productKey} photo={p} atlasMode={atlasMode} compact={compact} />)}
     </div>
