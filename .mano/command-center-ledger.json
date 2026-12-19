@@ -690,6 +690,19 @@
         "https://manokid.com/mano-release.json"
       ],
       "note": "Eleven applicable checks passed on the exact PR head. Removes contradictory legacy badge beside pinned reference while retaining reference limitations. Site marker at subsequent check remained care-review f88d10c, without #772."
+    },
+    {
+      "id": "20261219-de1994b-picodrop-public-image-confirmed",
+      "type": "deployment",
+      "observed_main": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+      "catalog_id": "family:picodrop-nona-15",
+      "status": "public-product-page-image-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/751",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/de1994b0f99ea4cd1ba5e4ecb859fd8d6172b054",
+        "https://manokid.com/#/product-atlas/family%3Apicodrop-nona-15"
+      ],
+      "note": "Exact merge SHA had 8 successful push workflows. Live page displays loaded 1600x1600 30 mL representative with explicit 15 mL record disclosure; no independent image-rights confirmation; no clinical change inferred."
     }
   ]
 }
