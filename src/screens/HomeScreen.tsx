@@ -1,11 +1,10 @@
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   AlertOctagon,
   ArrowLeft,
   ChevronLeft,
   Layers,
-  PhoneCall,
   Search,
   Shield,
   ShieldAlert,
@@ -75,20 +74,6 @@ export const HomeScreen: React.FC = () => {
   const [comfortSheetOpen, setComfortSheetOpen] = useState(false);
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [activeSheet, setActiveSheet] = useState<ToolboxSheetKey | null>(null);
-  const [isOnline, setIsOnline] = useState<boolean>(() =>
-    typeof navigator === 'undefined' ? true : navigator.onLine,
-  );
-
-  useEffect(() => {
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
-    return () => {
-      window.removeEventListener('online', handleOnline);
-      window.removeEventListener('offline', handleOffline);
-    };
-  }, []);
 
   const remainingToolCount = useMemo(
     () => GUIDE_GROUPS.reduce((total, group) => total + group.featureIds.length, 0),
@@ -302,29 +287,6 @@ export const HomeScreen: React.FC = () => {
               <p className="max-w-xl pe-1 text-[14px] font-medium leading-[1.92] tracking-normal text-[var(--mano-family-hero-ink)]/95 sm:text-[15.5px] sm:leading-[1.9]">
                 مراقبت آرام‌تر کودک با اطلاعات روشن و ثبت‌های منظم؛ پایش درمان، نمایش آموزشی حجم دارو و بررسی علائم هشدار در کنار پزشک و داروساز.
               </p>
-              <div
-                data-testid="hero-emergency-status"
-                role="status"
-                aria-live="polite"
-                className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[var(--mano-glass-border)] bg-white/70 px-3.5 py-2 text-[12.5px] font-semibold leading-[1.6] tracking-normal text-[var(--mano-family-hero-ink)] shadow-[var(--mano-glass-rim)] backdrop-blur-md dark:border-white/15 dark:bg-white/[0.08]"
-              >
-                <span className="inline-flex min-w-0 items-center gap-2">
-                  <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                    {isOnline ? (
-                      <>
-                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--mano-primary)]" />
-                      </>
-                    ) : (
-                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--mano-warn)]" />
-                    )}
-                  </span>
-                  <span className="min-w-0 break-words">
-                    {isOnline
-                      ? 'دستگاه به شبکه متصل است؛ دسترسی به خدمات آنلاین تأیید نشده است'
-                      : 'دستگاه آفلاین است؛ راهنمای اورژانس همچنان در دسترس است'}
-                  </span>
-                </span>
-              </div>
               <div className="grid grid-cols-1 gap-2.5 pt-1 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
                 <button
                   type="button"
@@ -337,21 +299,11 @@ export const HomeScreen: React.FC = () => {
                   <span className="min-w-0 break-words text-center">راهنمای اورژانس</span>
                 </button>
 
-                <a
-                  href="tel:115"
-                  data-testid="hero-quick-call-115-btn"
-                  aria-label="تماس فوری با اورژانس ۱۱۵"
-                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-danger-solid)] bg-[var(--mano-danger-solid)] px-3.5 py-2.5 text-[13.5px] font-extrabold leading-5 tracking-normal tabular-nums text-[var(--mano-on-danger)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-danger-solid-hover)] active:scale-[0.98] sm:px-4 sm:text-[14px]"
-                >
-                  <PhoneCall aria-hidden="true" className="h-4 w-4 shrink-0" />
-                  <span className="min-w-0 break-words text-center">تماس فوری ۱۱۵</span>
-                </a>
-
                 <button
                   type="button"
                   onClick={() => navigate(FEATURES['ask-pharmacist'].route)}
                   data-testid="hero-quick-pharmacist-btn"
-                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-4 py-2.5 text-[13px] font-semibold leading-5 tracking-normal text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-plum)] hover:text-[var(--mano-on-plum)] active:scale-[0.98] min-[360px]:col-span-2 sm:col-span-1 sm:w-auto sm:text-[13.5px]"
+                  className="group inline-flex min-h-[44px] min-w-0 items-center justify-center gap-2 rounded-full border border-[var(--mano-plum-border)] bg-[var(--mano-plum-soft)] px-4 py-2.5 text-[13px] font-semibold leading-5 tracking-normal text-[var(--mano-plum-ink)] shadow-[var(--mano-shadow-card)] transition-all duration-300 ease-[var(--mano-ease-spring)] hover:-translate-y-0.5 hover:bg-[var(--mano-plum)] hover:text-[var(--mano-on-plum)] active:scale-[0.98] sm:w-auto sm:text-[13.5px]"
                 >
                   <ManoFeatureGlyph iconKey="NotebookPen" className="h-4 w-4 shrink-0" />
                   <span className="min-w-0 break-words text-center">تنظیم پرسش دارویی</span>
