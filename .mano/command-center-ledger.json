@@ -837,6 +837,71 @@
         "https://pillix.ir/medicine/med-oo0p"
       ],
       "note": "Exact HEAD inventory artifact downloaded and parsed: 536 active products, 387 groups, 382 combined gallery groups, 13 source-needed, 5 residual limited groups. Amoxicillin 250 mg/5mL 100 mL group contains six brands, no exact published keys; Kowsar FDA attachment unscreened, web open failed. Current representative Faramox BD 200 mg/5mL is not exact. Acetaminophen solution group lacks image link or archive; existing Minophen visual is Tylofen suspension. No clinical or visual approval change."
+    },
+    {
+      "id": "20261219-packshot-8cb8cf610987565e",
+      "type": "image-candidate",
+      "observed_main": "94aab8e5fa900e0b28912e23b12e2578ccdbb830",
+      "catalog_id": "group:triamcinolone-acetonide-topical-ointment-0.1-percent",
+      "source": "https://daroosanj.com/uploads/drugs/0584161007951718/1-071ddaff-e1a0-4c37-b40f-7929ff37b462.webp",
+      "original_sha256": "8cb8cf610987565e0cabc8c0895c0c6a8f9a1898963372b088ff90e9c6e6b2ea",
+      "status": "private_original_only_rights_unverified",
+      "evidence": [
+        "https://daroosanj.com/drug/triamcinolone/triamcicort"
+      ],
+      "note": "outer shipping carton artwork; Printed acetonide 0.1%, topical ointment, 120 tubes; not consumer photo.; actual bytes saved privately; PR #778 metadata updated; no mapping, SOP, clinical approval, or runtime import."
+    },
+    {
+      "id": "20261219-packshot-0b2b75bd0fa95567",
+      "type": "image-candidate",
+      "observed_main": "94aab8e5fa900e0b28912e23b12e2578ccdbb830",
+      "catalog_id": "group:triamcinolone-acetonide-topical-ointment-0.1-percent",
+      "source": "https://daroosanj.com/uploads/drugs/0584161007951718/2-64818b7d-6091-4c74-ae6e-cd2e703cda2a.webp",
+      "original_sha256": "0b2b75bd0fa95567fd80dab8a24c9166279d7cdd7643a40e66d2f8ba3f5dfdc1",
+      "status": "private_original_only_rights_unverified",
+      "evidence": [
+        "https://daroosanj.com/drug/triamcinolone/triamcicort"
+      ],
+      "note": "tube artwork; Printed triamcinolone acetonide 0.1%, topical ointment, 15g; not a photograph.; actual bytes saved privately; PR #778 metadata updated; no mapping, SOP, clinical approval, or runtime import."
+    },
+    {
+      "id": "20261219-packshot-84c92e30af9d11b9",
+      "type": "image-candidate",
+      "observed_main": "94aab8e5fa900e0b28912e23b12e2578ccdbb830",
+      "catalog_id": "group:triamcinolone-acetonide-topical-ointment-0.1-percent",
+      "source": "https://daroosanj.com/uploads/drugs/0584161007951718/3-4511a788-4181-48a4-8366-edd20f999773.webp",
+      "original_sha256": "84c92e30af9d11b91e08617d4b892b84a756a61775378d000daa8f24257fa43a",
+      "status": "private_original_only_rights_unverified",
+      "evidence": [
+        "https://daroosanj.com/drug/triamcinolone/triamcicort"
+      ],
+      "note": "carton dieline; Printed triamcinolone acetonide 0.1% and 15g; not folded physical carton.; actual bytes saved privately; PR #778 metadata updated; no mapping, SOP, clinical approval, or runtime import."
+    },
+    {
+      "id": "20261219-packshot-365139a91bb46377",
+      "type": "image-candidate",
+      "observed_main": "94aab8e5fa900e0b28912e23b12e2578ccdbb830",
+      "catalog_id": "group:triamcinolone-acetonide-topical-ointment-0.1-percent",
+      "source": "https://daroosanj.com/uploads/drugs/8409649416236881/1-4a5fa305-6cee-450a-9521-8da8375e80c0.webp",
+      "original_sha256": "365139a91bb4637767fe1b22cae778eccdaf11fb8e39bfcfb34bd9f8d703dbc2",
+      "status": "private_original_only_rights_unverified",
+      "evidence": [
+        "https://daroosanj.com/drug/triamcinolone/trilotop"
+      ],
+      "note": "carton dieline; 0.1%, topical ointment, 15g artwork; not a photograph.; actual bytes saved privately; PR #778 metadata updated; no mapping, SOP, clinical approval, or runtime import."
+    },
+    {
+      "id": "20261219-packshot-245c49eef73e08fc",
+      "type": "image-candidate",
+      "observed_main": "94aab8e5fa900e0b28912e23b12e2578ccdbb830",
+      "catalog_id": "group:triamcinolone-acetonide-topical-ointment-0.1-percent",
+      "source": "https://daroosanj.com/uploads/drugs/8409649416236881/2-38c44af5-9e3e-4b64-abdc-536b6e4d2679.webp",
+      "original_sha256": "245c49eef73e08fc8be42756196994db48ae840311d41e6a280ec10970c7c64a",
+      "status": "private_original_only_rights_unverified",
+      "evidence": [
+        "https://daroosanj.com/drug/triamcinolone/trilotop"
+      ],
+      "note": "physical carton and tube photograph; Trilotop 0.1%, 15g topical ointment printed on tube and carton; Persian panel identifies Sobhan Darou. Red surface, color cast; no SOP pass. Pillix https://pillix.ir/medicine/med-detp corroborates acetonide. Gallery IRC 8409649416236881 conflicts with textual IRC 2256597325727103; do not map as exact SKU.; actual bytes saved privately; PR #778 metadata updated; no mapping, SOP, clinical approval, or runtime import."
     }
   ]
 }
