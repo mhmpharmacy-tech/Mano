@@ -7,7 +7,9 @@
   "counts": {
     "targets": 9,
     "exactPackageImagesAcquired": 0,
-    "publicationChanges": 0
+    "publicationChanges": 0,
+    "rowsWithExistingSameStrengthReference": 4,
+    "rowsWithHistoricalExactPhotoCandidate": 1
   },
   "rows": [
     {
@@ -59,7 +61,15 @@
       "originalSha256": null,
       "normalizedSha256": null,
       "origin": null,
-      "status": "exact_package_image_required; current different-strength reference remains blocked"
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "sameStrengthReference": {
+        "sourcePage": "https://darooway.com/drug/8699786520011",
+        "sourceImage": "https://darooway.com/img/source/8699786520011.png",
+        "evidenceFile": "src/data/catalog-review/atlas-regional-pack-references.json",
+        "originalSha256": "95900d889c58e9abcef0bd644d7586744afa35317b93bcf56aba6c6a6665e16f",
+        "normalizedSha256": "618fd28cb603b403cea4c82f1fe97080120c8b20b2b2e0f5e4a5648e1bb6adab",
+        "restriction": "Regional pack already recorded in main; Iran-market importer not confirmed."
+      }
     },
     {
       "targetKey": "family:flixotide-armad-mdi-125",
@@ -93,7 +103,15 @@
       "originalSha256": null,
       "normalizedSha256": null,
       "origin": null,
-      "status": "exact_package_image_required; current different-strength reference remains blocked"
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "sameStrengthReference": {
+        "sourceKey": "family:cephalexin-dana-250",
+        "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
+        "evidenceFile": "src/data/catalog-review/20261218-owner-authorized-daana-two-photos.json",
+        "originalSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "normalizedSha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
+        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity."
+      }
     },
     {
       "targetKey": "family:cephalexin-loghman-250",
@@ -104,13 +122,21 @@
         "sourceName": "سفالکسین ۱۲۵ تهران‌شیمی — بازسازی تصویری تأییدشده",
         "path": "/assets/images/family-representatives/ec65c1320d3a88bc20e880275e00fa212a29008ee733400b3f4edff05680d011.webp"
       },
-      "identitySource": null,
-      "identityEvidence": null,
+      "identitySource": "https://pillix.ir/medicine/med-c74e",
+      "identityEvidence": "Loghman 250 mg/5 mL suspension, 100 mL; identity only, no acquired photo.",
       "photoSource": null,
       "originalSha256": null,
       "normalizedSha256": null,
       "origin": null,
-      "status": "exact_package_image_required; current different-strength reference remains blocked"
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "sameStrengthReference": {
+        "sourceKey": "family:cephalexin-dana-250",
+        "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
+        "evidenceFile": "src/data/catalog-review/20261218-owner-authorized-daana-two-photos.json",
+        "originalSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "normalizedSha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
+        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity."
+      }
     },
     {
       "targetKey": "family:cephalexin-kowsar-250",
@@ -127,7 +153,15 @@
       "originalSha256": null,
       "normalizedSha256": null,
       "origin": null,
-      "status": "exact_package_image_required; current different-strength reference remains blocked"
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "sameStrengthReference": {
+        "sourceKey": "family:cephalexin-dana-250",
+        "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
+        "evidenceFile": "src/data/catalog-review/20261218-owner-authorized-daana-two-photos.json",
+        "originalSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "normalizedSha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
+        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity."
+      }
     },
     {
       "targetKey": "family:acetaminophen-pharmachemi-rectal-325",
@@ -138,8 +172,8 @@
         "sourceName": "استامینوفن فارماشیمی شیاف ۱۲۵ میلی‌گرم",
         "path": "/assets/images/family-representatives/e444bfc17f6c6ec5f87aedf12f79bed62ddb07fa7360ec97e7485fd44b7b6ae2.webp"
       },
-      "identitySource": null,
-      "identityEvidence": null,
+      "identitySource": "https://pillix.ir/medicine/med-eopu",
+      "identityEvidence": "325 mg suppository identity only; no verified package image acquired.",
       "photoSource": null,
       "originalSha256": null,
       "normalizedSha256": null,
@@ -155,13 +189,21 @@
         "sourceName": "استامینوفن فارماشیمی شیاف ۱۲۵ میلی‌گرم",
         "path": "/assets/images/family-representatives/e444bfc17f6c6ec5f87aedf12f79bed62ddb07fa7360ec97e7485fd44b7b6ae2.webp"
       },
-      "identitySource": null,
-      "identityEvidence": null,
+      "identitySource": "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+      "identityEvidence": "Official page lists 125 and 325 mg, 5 suppositories each; separate 325 image link.",
       "photoSource": null,
       "originalSha256": null,
       "normalizedSha256": null,
       "origin": null,
-      "status": "exact_package_image_required; current different-strength reference remains blocked"
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "photoCandidate": {
+        "sourceImage": "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%A8%2FAcetaminophen%20Supp%20325%20copy.png",
+        "historicalEvidenceFile": "docs/review/catalog-photo-discovery/20261207-v24-analgesic-packshots.json",
+        "historicalOriginalSha256": "78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2",
+        "restriction": "Previously reviewed adult-marked carton; preserve adult marking; current download returned 503, bytes not reacquired; rights and runtime approval not established."
+      }
     }
-  ]
+  ],
+  "reconciledAgainstMain": "c00b1d83dddbf5b37d4dd960dba1ebdf9a81fc57",
+  "reconciliationNote": "Do not count archived references as newly acquired or published. Different-strength image blocks stay intact."
 }
