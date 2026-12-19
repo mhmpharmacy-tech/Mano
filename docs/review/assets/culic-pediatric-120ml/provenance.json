@@ -1,0 +1,15 @@
+{
+  "product": "کالیک اطفال (Culic Pediatric), 120 mL syrup",
+  "marketIdentity": "Iranian product candidate; retailer page identifies the pediatric formulation and 120 mL pack. The packaging image itself shows Culic Pediatric.",
+  "sourcePage": "https://darumika.com/product/کالیک-اطفال-culic-pediatric/",
+  "sourceImage": "https://darumika.com/wp-content/uploads/2024/01/11-99.webp",
+  "sourceDimensions": "800x800 pixels",
+  "sourceFile": "source.webp",
+  "derivative": "normalized-candidate.webp",
+  "transform": "Preserved the full package image; cropped to its detected product bounds with a 4-pixel safety margin; centered on pure #FFFFFF 1600x1600 canvas; product detected at approximately 82% of the long side; exported lossless WebP.",
+  "reconstruction": false,
+  "status": "review_candidate; technical image SOP checks passed; exact label/manufacturer matching and clinical approval remain separate review steps",
+  "rightsStatus": "not_reviewed",
+  "sourceSha256": "cc8af1b64f1d462e32edbb4200a6972f615fed6c09f5a1bd0cf90be04b6601cc",
+  "normalizedSha256": "2a1a8f82401e181447196f8132419f66e12a1ff8ef03eb6a71b5c2467b0ebcdb"
+}
