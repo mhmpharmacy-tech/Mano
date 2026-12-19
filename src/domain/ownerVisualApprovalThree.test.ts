@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { atlasProductPhotoState } from './publicAtlasProduct.ts';
+import registry from '../data/catalog-review/owner-visual-reference-three.json';
+
+test('owner-approved references remain representative and preserve independent safety gates', () => {
+  const cases = [
+    ['family:clobiotic-sina-5', 'real_photograph'],
+    ['family:mahbaflu-30', 'reference_artwork'],
+    ['family:dex-debet-alhavi-120', 'reference_artwork'],
+  ];
+  for (const [key, origin] of cases) {
+    const rows = registry.entries.filter(row => row.productKey === key);
+    assert.equal(rows.length, 1);
+    const row = rows[0];
+    assert.equal(row.ownerVisualApproved, true);
+    assert.equal(row.clinicalApprovalGranted, false);
+    assert.equal(row.labelTextVerified, false);
+    assert.equal('imageOrigin' in row ? row.imageOrigin : undefined, origin);
+    const bytes = readFileSync(new URL('../../public' + row.path, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.sha256);
+    assert.equal(bytes.toString('ascii', 12, 16), 'VP8L');
+    assert.match(row.path, /family-representatives\/[a-f0-9]{64}\.webp$/);
+    const state = atlasProductPhotoState(key);
+    assert.equal(state.kind, 'available');
+    if (state.kind === 'available') assert.equal(state.entry.representative, true);
+  }
+  assert.equal(atlasProductPhotoState('family:pulmicort-cobel-neb-025').kind, 'different-strength');
+});

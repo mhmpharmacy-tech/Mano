@@ -1,4 +1,5 @@
 import published from '../data/catalog-review/published-product-photos.json';
+import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
@@ -7,7 +8,7 @@ import { createPackageSearchMatcher, normalizePackageSearch } from './packagePho
 import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from './atlasComparison.ts';
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
-type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
+type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean };
 export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null };
 type Entry = { visual: Visual; representative: boolean };
 const excluded = new Set<string>(scope.excludedKeys);
@@ -55,6 +56,12 @@ const familyPins: Record<string,string> = {
 };
 for (const visual of published.entries as Visual[]) {
   if (products.has(visual.productKey) && visual.clinicalApprovalGranted === false) photos.set(visual.productKey,{visual,representative:false});
+}
+// Owner-attested references remain separate from the exact-package registry.
+for (const visual of ownerVisual.entries as Visual[]) {
+  if (products.has(visual.productKey) && !photos.has(visual.productKey) &&
+      visual.visualKind === 'family_representative' && visual.ownerVisualApproved === true && visual.clinicalApprovalGranted === false &&
+      visual.labelTextVerified === false) photos.set(visual.productKey, {visual, representative: true});
 }
 for (const visual of representatives.entries as Visual[]) {
   if (visual.displayScope === 'general_reference' || visual.clinicalApprovalGranted !== false || visual.labelTextVerified !== false) continue;
