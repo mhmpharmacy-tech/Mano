@@ -10,13 +10,13 @@
     1000
   ],
   "normalizedFile": "normalized-candidate.webp",
-  "normalizedSha256": "04a62bfcb168772f171332908626d74c46e288c39deeedfc200bcfc109573ea8",
+  "normalizedSha256": "d98ffb1fa9f384c4a4937175e18b8cda4bc5b97e0621041d5680f87146c531ad",
   "normalizedDimensions": [
     1600,
     1600
   ],
   "productBounds": [
-    1103,
+    1113,
     1312
   ],
   "imageOrigin": "Iranian retailer photograph",
@@ -26,5 +26,15 @@
   "rightsStatus": "not_reviewed",
   "identityNote": "English front says FOLIMAX and 30 ml; Persian side says فولیمکس and identifies folic acid. Manufacturer image also shows FOLIMAX 30ml but lacks the Iran-market Persian side. No pediatric use or dose inferred from package image.",
   "publishedAsProductPhoto": false,
-  "backgroundTreatment": "Near-white photograph backdrop standardized to pure white; package colors and printed text otherwise preserved."
+  "backgroundTreatment": "Exterior-connected near-white background standardized to pure white; retained source photograph, text, and proportions. No synthesized label or packaging details.",
+  "integrityRepair": {
+    "verifiedAt": "2026-12-19",
+    "retainedSourceBlob": "b29f89f14126cc99e59d3dacc7134d848c0562d6",
+    "previousTruncatedBlob": "f37c182b831b38875159974f3ef15a52703c1467",
+    "previousStoredBytes": 786445,
+    "previousDeclaredBytes": 1117446,
+    "replacementBlob": "6c92d13186f35a58e88b451eebcc3de99359ef35",
+    "replacementBytes": 1133276,
+    "reviewOnly": true
+  }
 }
