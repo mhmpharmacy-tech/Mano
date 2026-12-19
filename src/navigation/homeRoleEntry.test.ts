@@ -16,3 +16,11 @@ test('home names the family and pharmacist entry paths independently', () => {
   assert.ok(source.includes("loginEntry: 'family'"));
   assert.ok(source.includes("loginEntry: 'professional'"));
 });
+
+test('general home copy leads to the warning-sign guide without changing urgent escalation', () => {
+  assert.ok(source.includes('علائم هشدار و نیاز به مراجعهٔ فوری به پزشک'));
+  assert.ok(source.includes('دیدن علائم هشدار و راهنمای مراجعهٔ فوری'));
+  assert.doesNotMatch(source, /علائم خطر و اورژانس ۱۱۵|راهنمای علائم خطر و تماس ۱۱۵/);
+  assert.match(source, /onClick=\{\(\) => setEmergencyOpen\(true\)\}\s+data-testid="open-offline-emergency-btn"/);
+  assert.match(source, /تشنج\): مراجعه فوری به اورژانس\./);
+});

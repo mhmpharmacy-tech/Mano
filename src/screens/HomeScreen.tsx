@@ -680,7 +680,7 @@ export const HomeScreen: React.FC = () => {
           </section>
         </div>
 
-        {/* 4. General Non-Personal Emergency Reference Strip (115) */}
+        {/* 4. General warning-sign and urgent-care guide */}
         <section
           aria-labelledby="home-records-heading"
           className="mano-sheet-section mano-sheet-band-coral min-w-0 space-y-4"
@@ -688,7 +688,7 @@ export const HomeScreen: React.FC = () => {
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <div>
               <h2 id="home-records-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
-                علائم خطر و اورژانس ۱۱۵
+                علائم هشدار و نیاز به مراجعهٔ فوری به پزشک
               </h2>
               <p className="mt-1 text-xs leading-6 text-[var(--mano-danger-ink)]">
                 تب ۳۸ درجه در نوزاد زیر ۳ ماه یا علائم شدید (تنگی نفس، بی‌حالی شدید، تشنج): مراجعه فوری به اورژانس.
@@ -710,7 +710,7 @@ export const HomeScreen: React.FC = () => {
             >
               <span className="flex items-center gap-2.5">
                 <AlertOctagon aria-hidden="true" className="h-5 w-5 shrink-0" />
-                <span>راهنمای علائم خطر و تماس ۱۱۵</span>
+                <span>دیدن علائم هشدار و راهنمای مراجعهٔ فوری</span>
               </span>
               <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
             </button>
