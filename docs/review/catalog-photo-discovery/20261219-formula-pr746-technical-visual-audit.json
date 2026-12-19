@@ -1,0 +1,259 @@
+{
+  "scope": "Technical and preliminary visual review of the ten existing PR 746 candidates only",
+  "reviewDate": "2026-12-19",
+  "basePRHead": "13107b19773a06ef18595c79bc0400f93dd93269",
+  "runtimeChanges": false,
+  "clinicalApproval": false,
+  "items": [
+    {
+      "assetDirectory": "bebevit-2-400g",
+      "sourceSha256": "34e99ccf0b235f7b6a7f8ecd099687643b967eaf252ca7b6a7476af52b990707",
+      "normalizedSha256": "c19e1de1f728f0fd7104f3ef6464bbbb0b80d7e295df8ca7cbb40ff9e4f77d73",
+      "hashesMatch": true,
+      "format": "WEBP",
+      "size": [
+        1600,
+        1600
+      ],
+      "cornerRGB": [
+        255,
+        255,
+        255
+      ],
+      "nonWhiteBounds": [
+        374,
+        147,
+        1226,
+        1456
+      ],
+      "origin": "retailer_packshot",
+      "visualReview": "front packaging visible; exact Iranian label and current authorization not independently established",
+      "ownerVisualApproval": false
+    },
+    {
+      "assetDirectory": "bebevit-3-400g",
+      "sourceSha256": "495ca9cdec3049a0ffc82725be4d0aa42632efb9fa0a0f8f45903e9259d9be26",
+      "normalizedSha256": "5e3edb9b65377702eb63f10f20a2a68459c764c27df865cee7f1d8b0032ef2d6",
+      "hashesMatch": true,
+      "format": "WEBP",
+      "size": [
+        1600,
+        1600
+      ],
+      "cornerRGB": [
+        255,
+        255,
+        255
+      ],
+      "nonWhiteBounds": [
+        376,
+        147,
+        1224,
+        1456
+      ],
+      "origin": "retailer_packshot",
+      "visualReview": "front packaging visible; exact Iranian label and current authorization not independently established",
+      "ownerVisualApproval": false
+    },
+    {
+      "assetDirectory": "lactomil-1-400g",
+      "sourceSha256": "5daf24b1fb7052ae99784459cd8b82b0274be6b3552650fa4f0c866a56611265",
+      "normalizedSha256": "941f239691bf24e2330f7bf9d03b9802d755d9117ce1985f520151cc3ee2b874",
+      "hashesMatch": true,
+      "format": "WEBP",
+      "size": [
+        1600,
+        1600
+      ],
+      "cornerRGB": [
+        255,
+        255,
+        255
+      ],
+      "nonWhiteBounds": [
+        278,
+        144,
+        1321,
+        1456
+      ],
+      "origin": "retailer_photograph",
+      "visualReview": "front packaging visible; exact Iranian label and current authorization not independently established",
+      "ownerVisualApproval": false
+    },
+    {
+      "assetDirectory": "lactomil-2-400g",
+      "sourceSha256": "befea75cca206f7a2808708df6ff8d3bc6fdaddf9ad35e3a93ddb57536ecc920",
+      "normalizedSha256": "32f9e9c2be9a3e20e00879bb871567362dc8e42f4e0aac526a96894e4bfc97b6",
+      "hashesMatch": true,
+      "format": "WEBP",
+      "size": [
+        1600,
+        1600
+      ],
+      "cornerRGB": [
+        255,
+        255,
+        255
+      ],
+      "nonWhiteBounds": [
+        284,
+        144,
+        1316,
+        1456
+      ],
+      "origin": "retailer_photograph",
+      "visualReview": "front packaging visible; exact Iranian label and current authorization not independently established",
+      "ownerVisualApproval": false
+    },
+    {
+      "assetDirectory": "lactomil-growing-up-400g",
+      "sourceSha256": "9f41a6c8f004344d1966ac1dc54fdd2ef7db4978c8c7ae1a04d6526d0dfaba27",
+      "normalizedSha256": "15377e01b500bb65570642f6b8bce136d5add8174a60714f5ac1eeec43799374",
+      "hashesMatch": true,
+      "format": "WEBP",
+      "size": [
+        1600,
+        1600
+      ],
+      "cornerRGB": [
+        255,
+        255,
+        255
+      ],
+      "nonWhiteBounds": [
+        297,
+        144,
+        1302,
+        1456
+      ],
+      "origin": "retailer_photograph",
+      "visualReview": "front packaging visible; exact Iranian label and current authorization not independently established",
+      "ownerVisualApproval": false
+    },
+    {
+      "assetDirectory": "majan-cobiotic-1",
+      "sourceSha256": "a6f737b5a9cb38a7157f97c38c7541482d01f788fff055e4789714003097e9eb",
+      "normalizedSha256": "8a51074abdd87f52a43269888bfe8a7e29bc195e8cecd5cdcb4392b2959858c5",
+      "hashesMatch": true,
+      "format": "WEBP",
+      "size": [
+        1600,
+        1600
+      ],
+      "cornerRGB": [
+        255,
+        255,
+        255
+      ],
+      "nonWhiteBounds": [
+        341,
+        144,
+        1259,
+        1456
+      ],
+      "origin": "manufacturer_pack_render",
+      "visualReview": "manufacturer render; package weight and current authorization unverified",
+      "ownerVisualApproval": false
+    },
+    {
+      "assetDirectory": "majan-cobiotic-2",
+      "sourceSha256": "cbda44bcad7e5685d6a2706c3e50fcd7a7910868afde8c42d6a3afd68aa9c717",
+      "normalizedSha256": "89f91e5b6293c72d52e789c9bd3bf7e27522c877be7eba0c926da4fc3a55b8bc",
+      "hashesMatch": true,
+      "format": "WEBP",
+      "size": [
+        1600,
+        1600
+      ],
+      "cornerRGB": [
+        255,
+        255,
+        255
+      ],
+      "nonWhiteBounds": [
+        336,
+        144,
+        1263,
+        1456
+      ],
+      "origin": "manufacturer_pack_render",
+      "visualReview": "manufacturer render; package weight and current authorization unverified",
+      "ownerVisualApproval": false
+    },
+    {
+      "assetDirectory": "majan-tanilac-organic-1",
+      "sourceSha256": "c58c4a7c5b22cea9be500e4997b6f65b4c1f7bda2cefc02c5a5d875d82e2cf35",
+      "normalizedSha256": "2a4ae5c04f2315b56222cb83da9579cd3e19e69683d654d34135e01c835fd065",
+      "hashesMatch": true,
+      "format": "WEBP",
+      "size": [
+        1600,
+        1600
+      ],
+      "cornerRGB": [
+        255,
+        255,
+        255
+      ],
+      "nonWhiteBounds": [
+        343,
+        148,
+        1256,
+        1456
+      ],
+      "origin": "manufacturer_pack_render",
+      "visualReview": "manufacturer render; package weight and current authorization unverified",
+      "ownerVisualApproval": false
+    },
+    {
+      "assetDirectory": "majan-tanilac-organic-2",
+      "sourceSha256": "0022fa1923c7f7f680401e82efab831057e20bbab4323978ed57fcdae41d90b2",
+      "normalizedSha256": "8ab90f6a77f385472f6d1ae9a98e005ff91db9a60a0325f670a3f37c13022c95",
+      "hashesMatch": true,
+      "format": "WEBP",
+      "size": [
+        1600,
+        1600
+      ],
+      "cornerRGB": [
+        255,
+        255,
+        255
+      ],
+      "nonWhiteBounds": [
+        342,
+        148,
+        1257,
+        1456
+      ],
+      "origin": "manufacturer_pack_render",
+      "visualReview": "manufacturer render; package weight and current authorization unverified",
+      "ownerVisualApproval": false
+    },
+    {
+      "assetDirectory": "majan-tanilac-organic-kid",
+      "sourceSha256": "4d6a539287a8d6c4cb52806273b0b77b58dcc61aee89413404a28c9a1932d12e",
+      "normalizedSha256": "793d8249eb0b9001dbfd39085b1a67f06424cf2ef7be59090b33d26281e23f14",
+      "hashesMatch": true,
+      "format": "WEBP",
+      "size": [
+        1600,
+        1600
+      ],
+      "cornerRGB": [
+        255,
+        255,
+        255
+      ],
+      "nonWhiteBounds": [
+        345,
+        145,
+        1255,
+        1456
+      ],
+      "origin": "manufacturer_pack_render",
+      "visualReview": "manufacturer render; package weight and current authorization unverified",
+      "ownerVisualApproval": false
+    }
+  ]
+}
