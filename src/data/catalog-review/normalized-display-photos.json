@@ -7389,22 +7389,6 @@
       "backgroundMethod": "source_pinned_mask",
       "displayAllowed": true,
       "clinicalApprovalGranted": false
-    },
-    {
-      "sourcePath": "/assets/images/published-products/78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2.png",
-      "sourceSha256": "78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2",
-      "displayPath": "/assets/images/normalized-display/78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2.webp",
-      "displaySha256": "0f2504bd7163fcf35ca9b826f331768d4327453f6acffc4bbd68a75892520e68",
-      "productKeys": [
-        "family:acetaminophen-daroupakhsh-rectal-325"
-      ],
-      "width": 1600,
-      "height": 1600,
-      "longSide": 1312,
-      "sourceFlags": [],
-      "backgroundMethod": "source_pinned_mask",
-      "displayAllowed": true,
-      "clinicalApprovalGranted": false
     }
   ]
 }

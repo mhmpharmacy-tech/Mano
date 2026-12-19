@@ -3900,20 +3900,6 @@
       "publicationAuthorizedOn": "2026-12-19",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
-    },
-    {
-      "productKey": "family:acetaminophen-daroupakhsh-rectal-325",
-      "name": "استامینوفن داروپخش — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
-      "category": "medicine",
-      "path": "/assets/images/published-products/78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2.png",
-      "sha256": "78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2",
-      "visualKind": "manufacturer_visual",
-      "sourcePage": "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
-      "sourceManifest": "20261220-owner-authorized-daroupakhsh-acetaminophen-325-photo.json",
-      "publicationAuthorizedOn": "2026-12-20",
-      "labelTextVerified": false,
-      "clinicalApprovalGranted": false,
-      "limitation": "روی این بسته «بزرگسالان» درج شده است. تصویر فقط برای شناسایی همین بسته است، نه توصیهٔ مصرف برای کودک."
     }
   ]
 }
