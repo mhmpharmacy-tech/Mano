@@ -188,6 +188,22 @@ try{
   await search.fill('');
   assert.equal(await catalogResults.evaluate(el=>el.open),false,'Returning to visual discovery restores compact presentation');
   assert.equal(await familyCards.count(),Math.min(12,expectedFamilyKeys.length),'Search reset restores bounded family rendering');
+  const returnQuery = 'پالمیکورت ۰٫۲۵';
+  const lowStrength = 'family:pulmicort-cobel-neb-025';
+  await search.fill(returnQuery);
+  const selectedProduct = catalogResults.locator('[data-atlas-product-link="'+lowStrength+'"]');
+  await selectedProduct.waitFor();
+  await selectedProduct.press('Enter');
+  await atlasPage.getByTestId('atlas-detail-identity-layout').waitFor();
+  const regionalPhoto = atlasPage.getByTestId('atlas-residual-reference');
+  await regionalPhoto.getByRole('heading', {name:'پالمیکورت ۰٫۲۵ mg/mL · تصویر مرجع',exact:true}).waitFor();
+  await regionalPhoto.getByText('تصویر مرجع؛ بسته‌بندی ایران تأیید نشده. غلظت را از روی بستهٔ خودتان بررسی کنید.',{exact:true}).waitFor();
+  assert.equal(await atlasPage.getByTestId('atlas-detail-photo-status').count(),0,'A regional reference is not promoted to the label identity photo');
+  await atlasPage.getByRole('button',{name:'بازگشت به اطلس',exact:true}).click();
+  await selectedProduct.waitFor();
+  assert.equal(await search.inputValue(),returnQuery,'Returning to the Atlas restores the query for this visit');
+  assert.equal(await selectedProduct.evaluate(node=>document.activeElement===node),true,'Returning restores keyboard focus');
+  assert.equal(await atlasPage.evaluate(query=>[...Object.values(localStorage),...Object.values(sessionStorage)].some(value=>value.includes(query)),returnQuery),false,'The Atlas query is kept out of browser storage');
   await atlasPage.close();
   async function account(invitation,mobile,role=mobile?'family':'pharmacist'){
     const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1100,height:800}});

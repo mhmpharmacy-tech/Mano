@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
+import { findLensLabelCandidates, findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 
 test('known public visual has a product detail and editable question draft',()=>{
   const key='base:kharazmi-adsol';
@@ -14,12 +14,23 @@ test('unknown or arbitrary topic does not prefill a question',()=>{
   assert.equal(atlasQuestionDraft('fever'),'');
 });
 
-test('approved family alias keeps its own product identity and representative warning',()=>{
-  const entry=findPublicAtlasProduct('family:cephalexin-dana-250');
-  assert.ok(entry);
-  assert.equal(entry.product.key,'family:cephalexin-dana-250');
-  assert.equal(entry.visual.productKey,'family:cephalexin-dana-125');
-  assert.equal(entry.representative,true);
+test('owner-authorized Daana photos show only the exact selected package', () => {
+  for (const [key, strength] of [
+    ['family:amorax-dana-125', '125 mg/5 mL'],
+    ['family:cephalexin-dana-250', '250 mg/5 mL'],
+  ] as const) {
+    const state = atlasProductPhotoState(key);
+    assert.ok(state.kind === 'available', key);
+    assert.equal(state.entry.product.key, key);
+    assert.equal(state.entry.product.reportedIdentity?.strength, strength);
+    assert.equal(state.entry.visual.productKey, key);
+    assert.equal(state.entry.visual.visualKind, 'manufacturer_visual');
+    assert.equal(state.entry.representative, false);
+    assert.equal(state.entry.visual.labelTextVerified, false);
+    assert.equal(state.entry.visual.clinicalApprovalGranted, false);
+  }
+  assert.equal(findPublicAtlasProduct('family:cephalexin-jaber-250')?.visual.productKey, 'family:cephalexin-dana-125');
+  assert.equal(atlasProductPhotoState('family:cephalexin-jaber-250').kind, 'different-strength');
 });
 test('excluded products never appear in the unified catalog or consultation draft',()=>{
   assert.equal(findPublicAtlasProduct('family:tamavir-60-75'),undefined);
@@ -45,8 +56,8 @@ test('text-only active products support direct detail and consultation without c
 
 test('a different-strength medicine is discoverable by name but cannot display the alternate pack', () => {
   const targets = [
-    'family:amorax-dana-125', 'family:pulmicort-cobel-neb-025',
-    'family:flixotide-armad-mdi-125', 'family:cephalexin-dana-250',
+    'family:pulmicort-cobel-neb-025',
+    'family:flixotide-armad-mdi-125',
     'family:cephalexin-jaber-250', 'family:cephalexin-loghman-250',
     'family:cephalexin-kowsar-250', 'family:acetaminophen-pharmachemi-rectal-325',
     'family:acetaminophen-daroupakhsh-rectal-325',
@@ -56,9 +67,16 @@ test('a different-strength medicine is discoverable by name but cannot display t
     assert.ok(findPublicAtlasProduct(key)?.representative, key);
     assert.deepEqual(atlasProductPhotoState(key), { kind: 'different-strength' }, key);
   }
-  for (const key of ['family:pulmicort-cobel-neb-05', 'family:cephalexin-jaber-125', 'base:kharazmi-adsol']) {
+  for (const key of ['family:pulmicort-cobel-neb-05', 'base:kharazmi-adsol']) {
     assert.equal(atlasProductPhotoState(key).kind, 'available', key);
   }
+});
+
+test('medicine representatives cannot borrow another manufacturer or an unverified source', () => {
+  for (const key of ['family:cephalexin-jaber-125', 'family:loratadine-tehranchemie-60', 'family:minophen-minoo']) {
+    assert.notEqual(atlasProductPhotoState(key).kind, 'available', key);
+  }
+  assert.equal(atlasProductPhotoState('family:bromhexine-kharazmi-120').kind, 'available');
 });
 
 test('Atlas filters Pulmicort by its written strength without changing photo policy', () => {
@@ -79,4 +97,24 @@ test('a written 250 mg/5 mL query does not inherit strength from a different pac
   assert.ok(results.some(product => product.key === 'family:cephalexin-dana-250'));
   assert.ok(!results.some(product => product.key === 'family:cephalexin-dana-125'));
   assert.deepEqual(searchPublicAtlasProducts('cephalexin 250 mg/1 mL'), []);
+});
+
+test('local Lens preserves direct catalog reference and compares literal identity text only',()=>{
+  const key='family:cephalexin-dana-250';
+  const photo=atlasProductPhotoState(key);
+  assert.equal(photo.kind,'available');
+  if(photo.kind!=='available')throw new Error('Expected preserved exact product visual');
+  assert.equal(photo.entry.visual.productKey,key);
+  assert.equal(photo.entry.representative,false);
+  const c=findLensLabelCandidates('سفال ایکس',{strength:'125 mg/5 mL'}).candidates.find(x=>x.product.key===key);
+  assert.ok(c);
+  assert.equal(c.referenceKind,'appearance_reference');
+  assert.equal(c.rows.find(x=>x.key==='strength')?.status,'different_text');
+  for(const query of ['', '250','تاماویر'])assert.equal(findLensLabelCandidates(query).total,0);
+});
+test('local Lens leaves unentered identity unknown and does not infer a photo from another strength',()=>{
+  const c=findLensLabelCandidates('پالمیکورت').candidates.find(x=>x.product.key==='family:pulmicort-cobel-neb-025');
+  assert.ok(c);
+  assert.equal(c.referenceKind,'different_strength');
+  assert.ok(c.rows.every(x=>x.status==='unknown'));
 });

@@ -1,5 +1,6 @@
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
-import { useId, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useId, useState, type ReactNode } from 'react';
+import { AtlasBrowseSession } from './atlasBrowseSession.ts';
 import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from '../domain/publicAtlasProduct.ts';
 import { ATLAS_CATEGORIES, ATLAS_CATEGORY_SHELVES, countAtlasCategories } from '../domain/atlasBrowseTaxonomy.ts';
@@ -51,11 +52,14 @@ function atlasSearchText(photo: GalleryPhoto, extras: string[] = []): string {
   return [photo.name, galleryTitle(photo), photo.productKey.replace(/[:_0-9-]/g, ' '), ...extras].join(' ');
 }
 export function PublicProductPhotos({ category: fixedCategory, atlasMode = false, afterSearch }: { category?: string; atlasMode?: boolean; afterSearch?: ReactNode }) {
-  const [filter, setFilter] = useState('');
+  const session = useContext(AtlasBrowseSession);
+  const saved = session?.snapshot;
+  const remember = session?.remember;
+  const [filter, setFilter] = useState(saved?.filter ?? '');
   const category = fixedCategory || filter || undefined;
-  const [query, setQuery] = useState('');
-  const [subCategory, setSubCategory] = useState('');
-  const [showMissing, setShowMissing] = useState(false);
+  const [query, setQuery] = useState(saved?.query ?? '');
+  const [subCategory, setSubCategory] = useState(saved?.subCategory ?? '');
+  const [showMissing, setShowMissing] = useState(saved?.showMissing ?? false);
   const subcategories = category ? SUBCATEGORIES[category] : undefined;
   const matchesSubcategory = (key: string) => !subcategories || !subCategory || subcategoryFor(key, category) === subCategory;
   const activeProducts = searchPublicAtlasProducts(query, category).filter(p => matchesSubcategory(p.key));
@@ -70,12 +74,15 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const coveredUnits = new Set(allCategoryProducts.filter(p => atlasProductPhotoState(p.key).kind==='available').map(unitKey));
   const missingUnits = new Map(activeProducts.filter(p => !coveredUnits.has(unitKey(p))).map(p => [unitKey(p), p]));
   const missingProducts = [...missingUnits.values()];
-  const [page, setPage] = useState(0);
-  const [layout, setLayout] = useState<'compact'|'grid'>('compact');
+  const [page, setPage] = useState(saved?.page ?? 0);
+  const [layout, setLayout] = useState<'compact'|'grid'>(saved?.layout ?? 'compact');
   const compact = atlasMode && layout === 'compact';
   const galleryGrid = compact ? 'grid grid-cols-1 gap-3 lg:grid-cols-2' : 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3';
-  const [catalogPage,setCatalogPage] = useState(0);
-  const [familyLimit,setFamilyLimit] = useState(12);
+  const [catalogPage,setCatalogPage] = useState(saved?.catalogPage ?? 0);
+  const [familyLimit,setFamilyLimit] = useState(saved?.familyLimit ?? 12);
+  useEffect(() => {
+    remember?.({ query, filter, subCategory, showMissing, page, layout, catalogPage, familyLimit });
+  }, [remember, query, filter, subCategory, showMissing, page, layout, catalogPage, familyLimit]);
   const selectCategory = (value: string) => {
     setFilter(value); setSubCategory(''); setShowMissing(false); setPage(0); setCatalogPage(0); setFamilyLimit(12);
   };
@@ -219,21 +226,21 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
     {showTriamcinoloneRelatedForm && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="مرجع تصویری شکل دارویی دیگر" data-testid="triamcinolone-related-form-reference">
       <h3 className="font-bold text-sm">تریامسینولون استوناید — کرم و پماد موضعی</h3>
       <p className="text-sm font-medium">تصویر مشترک خانواده: کرم عماد · پماد ثبت‌شده: ۰٫۱٪</p>
-      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp')} alt="بسته کرم تریامسینولون عماد، نه پماد" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp')} alt="بسته کرم تریامسینولون عماد، نه پماد" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-xs leading-6">کرم و پماد در یک گروه تصویری نمایش داده می‌شوند؛ عکس متعلق به کرم عماد است و عکس دقیق پماد نیست. کرم معمولاً سبک‌تر و پماد چرب‌تر است؛ شکل دارویی و غلظت نسخه را جداگانه بررسی کنید. این تصویر مجوز جایگزینی کرم و پماد یا تعیین دوز نیست.</p>
       <p className="text-xs leading-6">برندهای پماد (فقط نام): تریامسینولون ایران دارو، تریمیزان بهوزان.</p>
     </section>}
     {showOseltamivirRelatedStrength && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="مرجع تصویری غلظت دیگر اسلتامیویر" data-testid="oseltamivir-related-strength-reference">
       <h3 className="font-bold text-sm">اسلتامیویر — شکل خوراکی مایع و کپسول</h3>
       <p className="text-sm font-medium">تصویر: تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۷۵ میلی‌لیتر</p>
-      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp')} alt="بسته تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، متفاوت با فرآورده ثبت‌شده" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp')} alt="بسته تاماویر ۶۰ میلی‌گرم در ۵ میلی‌لیتر، متفاوت با فرآورده ثبت‌شده" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-sm font-medium">فرآورده مایع فعال کاتالوگ: اسلتامیویر ماه داروی حکیم، ۳۰ میلی‌گرم در ۵ میلی‌لیتر، حجم ۶۰ میلی‌لیتر. کپسول‌های ۳۰ و ۷۵ میلی‌گرم در کارت‌های جداگانه همین گالری با تصویر نماینده مهبافلو نمایش داده می‌شوند.</p>
       <p className="text-xs leading-6">غلظت تصویر دو برابر فرآورده ثبت‌شده است. این تصویر فقط برای شناخت خانواده محصول است؛ برای انتخاب فرآورده، جایگزینی، محاسبه حجم مصرف یا تعیین مقدار آب آماده‌سازی از آن استفاده نکنید. غلظت واقعی را روی بسته و با داروساز بررسی کنید. تاماویر همچنان خارج از فهرست فعال کاتالوگ است.</p>
     </section>}
     {showAlfaminoRecall && <section className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" aria-label="شناسایی بسته مشمول بررسی فراخوان" data-testid="alfamino-recall-identification">
       <h3 className="font-bold text-sm">آلفامینو ۴۰۰ گرم — شناسایی بسته برای بررسی فراخوان</h3>
       <p className="text-xs leading-6 font-medium">برخی سری‌های ساخت مشمول فراخوان هستند. پیش از عرضه یا مصرف، شماره سری ساخت و اطلاعیه جاری را بررسی کنید؛ سری‌های فراخوان‌شده را مصرف یا عرضه نکنید. تصویر به معنی تأیید ایمنی یا موجودی نیست.</p>
-      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png')} alt="نمای منطقه‌ای قوطی آلفامینو برای شناسایی بسته" loading="lazy" className="h-36 w-full object-contain sm:h-44"/></div>
+      <div className="rounded-lg bg-white p-2"><img src={normalizedPackshotPath('/assets/images/recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png')} alt="نمای منطقه‌ای قوطی آلفامینو برای شناسایی بسته" loading="lazy" decoding="async" className="h-36 w-full object-contain sm:h-44"/></div>
       <p className="text-xs leading-6">تصویر رسمی منطقه‌ای سازنده؛ تطابق دقیق بسته بازار ایران و سری ساخت تأیید نشده است.</p>
       <a className="text-sm underline" href="https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches" target="_blank" rel="noopener noreferrer">اطلاعیه فراخوان نستله و فهرست سری‌های ساخت</a>
     </section>}
@@ -289,5 +296,5 @@ function AtlasResultThumbnail({path}:{path:string}) {
 
 function AtlasDetailLink({productKey}:{productKey:string}){
   if(!findActiveAtlasProduct(productKey))return null;
-  return <a className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--mano-primary)] underline" href={'#/product-atlas/'+encodeURIComponent(productKey)}>مشخصات و پرسش از داروساز</a>;
+  return <a data-atlas-product-link={productKey} className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--mano-primary)] underline" href={'#/product-atlas/'+encodeURIComponent(productKey)}>مشخصات و پرسش از داروساز</a>;
 }

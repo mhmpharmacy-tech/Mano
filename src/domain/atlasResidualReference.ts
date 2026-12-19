@@ -1,7 +1,8 @@
+import regional from '../data/catalog-review/atlas-regional-pack-references.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import { findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
-type ResidualReference = {kind:'related_form'|'related_strength'|'recall_only'|'general_only';path:string;title:string;warning:string;noticeUrl?:string};
+type ResidualReference = {kind:'related_form'|'related_strength'|'recall_only'|'general_only'|'regional_pack';path:string;title:string;warning:string;noticeUrl?:string};
 const triamcinolone: ResidualReference = {
   kind:'related_form',
   path:'/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp',
@@ -28,7 +29,18 @@ const special:Record<string,ResidualReference>={
 const generalKeys=new Set(['family:alltone-folimax-30','family:vitabiotics-feroglobin-plus-liquid-200']);
 // Separate gallery-only references never enter the exact-public resolver or care-card matching.
 export function atlasResidualReference(key:string):ResidualReference|undefined {
-  if(!findActiveAtlasProduct(key)||findPublicAtlasProduct(key))return undefined;
+  const product=findActiveAtlasProduct(key);
+  if(!product)return undefined;
+  const regionalPack=regional.entries.find(row=>row.productKey===key&&row.strength===product.reportedIdentity?.strength);
+  if(regionalPack&&regional.displayScope==='atlas_detail_regional_reference_only'&&!regional.iranianPackVerified&&!regional.clinicalApprovalGranted){
+    return {
+      kind:'regional_pack',
+      path:regionalPack.displayPath,
+      title:'پالمیکورت '+regionalPack.strengthFa+' · تصویر مرجع',
+      warning:'تصویر مرجع؛ بسته‌بندی ایران تأیید نشده. غلظت را از روی بستهٔ خودتان بررسی کنید.',
+    };
+  }
+  if(findPublicAtlasProduct(key))return undefined;
   if(Object.hasOwn(special,key))return special[key];
   if(!generalKeys.has(key))return undefined;
   const row=representatives.entries.find(v=>v.productKey===key&&v.displayScope==='general_reference'&&v.clinicalApprovalGranted===false&&v.labelTextVerified===false&&v.ownerGeneralGalleryAuthorized===true);

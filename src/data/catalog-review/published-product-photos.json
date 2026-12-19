@@ -2034,11 +2034,11 @@
       "productKey": "family:seagull-babyfirst-moisture-100",
       "name": "کرم مرطوب کننده کودک بیبی فرست — 100 میلی‌لیتر",
       "category": "skin_care",
-      "path": "/assets/images/published-products/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
-      "sha256": "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194",
+      "path": "/assets/images/published-products/95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73.jpg",
+      "sha256": "95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73",
       "visualKind": "package_reference",
-      "sourcePage": null,
-      "sourceManifest": "published-v16-source.json",
+      "sourcePage": "https://www.akhavilab.com/fa/product/549.html",
+      "sourceManifest": "20261218-babyfirst-official-source-rights-hold.json",
       "publicationAuthorizedOn": "2026-12-13",
       "clinicalApprovalGranted": false
     },
@@ -3846,6 +3846,32 @@
       "sourcePage": null,
       "sourceManifest": "20261215-owner-cetadin-eight-references.json",
       "publicationAuthorizedOn": "2026-12-15",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:amorax-dana-125",
+      "name": "آموراکس — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 125 mg/5 mL، 100 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "sha256": "5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0",
+      "visualKind": "manufacturer_visual",
+      "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=403",
+      "sourceManifest": "20261218-owner-authorized-daana-two-photos.json",
+      "publicationAuthorizedOn": "2026-12-18",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:cephalexin-dana-250",
+      "name": "سفال-ایکس دانا — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+      "sha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+      "visualKind": "manufacturer_visual",
+      "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
+      "sourceManifest": "20261218-owner-authorized-daana-two-photos.json",
+      "publicationAuthorizedOn": "2026-12-18",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
     }
