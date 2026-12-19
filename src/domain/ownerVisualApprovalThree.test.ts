@@ -8,6 +8,7 @@ import registry from '../data/catalog-review/owner-visual-reference-three.json';
 test('owner-approved references remain representative and preserve independent safety gates', () => {
   const cases = [
     ['family:clobiotic-sina-5', 'real_photograph'],
+    ['family:picodrop-nona-15', 'real_photograph'],
     ['family:mahbaflu-30', 'reference_artwork'],
     ['family:dex-debet-alhavi-120', 'reference_artwork'],
   ];
@@ -27,5 +28,8 @@ test('owner-approved references remain representative and preserve independent s
     assert.equal(state.kind, 'available');
     if (state.kind === 'available') assert.equal(state.entry.representative, true);
   }
+  const pico = registry.entries.find(row => row.productKey === 'family:picodrop-nona-15');
+  assert.ok(pico);
+  assert.match(pico.limitation, /۳۰ میلی‌لیتری.*۱۵ میلی‌لیتر/);
   assert.equal(atlasProductPhotoState('family:pulmicort-cobel-neb-025').kind, 'different-strength');
 });
