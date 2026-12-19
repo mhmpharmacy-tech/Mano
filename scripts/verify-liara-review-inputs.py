@@ -31,7 +31,7 @@ def inventory(root):
         "app/src/main/res/drawable/img_mano_orbit_hero.png",
         "public/assets/images/img_mano_orbit_hero.png",
         "public/assets/images/img_mano_orbital_mascot.png",
-        "docs/product-photo-review.json",
+        "docs/product-photo-review.json", "public/.well-known/assetlinks.json",
     }
     registry = "src/data/catalog-review/published-product-photos.json"
     paths.add(registry)

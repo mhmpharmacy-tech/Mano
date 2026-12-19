@@ -32,6 +32,8 @@ def git(root, *args):
 
 
 def protected(path):
+    if path == "public/.well-known/assetlinks.json":
+        return False  # Exact public Android association file, not a dot-directory exception.
     parts = PurePosixPath(path).parts
     return (not parts or path.startswith("/") or ".." in parts or "\\" in path
             or any(part.startswith(".") or part.casefold() in DENIED_DIRS for part in parts)

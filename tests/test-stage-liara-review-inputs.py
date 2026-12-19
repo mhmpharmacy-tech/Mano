@@ -14,12 +14,13 @@ class StageAllowlist(unittest.TestCase):
         names = gate.REQUIRED_ROOTS | self.exact | {
             "src/main.ts", "docs/private.yml", "src/.env", "server/service-account.json",
             "app/unrelated.png", "tests/unit.py", "public/test/sample.png", "preview/file.html",
+            "public/.well-known/assetlinks.json", "public/.well-known/unrelated.json",
         }
         return {name: ("100644", "blob", "0" * 40) for name in names}
 
     def test_exact_exceptions_and_default_exclusions(self):
         selected = gate.select(self.fixtures(), self.exact)
-        self.assertEqual(set(selected), gate.REQUIRED_ROOTS | self.exact | {"src/main.ts"})
+        self.assertEqual(set(selected), gate.REQUIRED_ROOTS | self.exact | {"src/main.ts", "public/.well-known/assetlinks.json"})
 
     def test_reject_protected_required_input(self):
         with self.assertRaisesRegex(ValueError, "violates exclusions"):
