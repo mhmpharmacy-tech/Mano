@@ -36,5 +36,19 @@
     "replacementBlob": "6c92d13186f35a58e88b451eebcc3de99359ef35",
     "replacementBytes": 1133276,
     "reviewOnly": true
+  },
+  "manufacturerDesignReference": {
+    "sourcePage": "https://alltone.info/folimax/",
+    "sourceImage": "https://alltone.info/wp-content/uploads/2026/12/Alltone-Folimax-1024x1024.jpg",
+    "file": "manufacturer-design-reference.jpg",
+    "sha256": "307a4a2a98015ed400f763471291b212a558038ba273817653997eee50c6a092",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "relationship": "brand design corroboration only; English-front package, not the Iran-market Persian-side pack",
+    "reviewOnly": true,
+    "publicationAuthorized": false,
+    "clinicalApprovalGranted": false
   }
 }

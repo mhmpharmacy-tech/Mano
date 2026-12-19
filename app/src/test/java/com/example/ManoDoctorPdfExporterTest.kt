@@ -23,7 +23,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [33])
+// Match the Android 14 runtime pinned by the offline CI prefetch.
+@Config(sdk = [34])
 class ManoDoctorPdfExporterTest {
 
   private class FakePdfRenderTarget : VisitDraftPdfHelper.PdfRenderTarget {
