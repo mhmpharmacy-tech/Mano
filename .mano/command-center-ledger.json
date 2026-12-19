@@ -1052,6 +1052,36 @@
         "https://pharmaciebriel.mesoigner.fr/medicament-produit-parapharmacie/80068-flixotide-125-microgrammes-dose-suspension-pour-inhalation-en-flacon-pressurise"
       ],
       "note": "Armad catalogue record identifies Flixotide 125 micrograms per actuation, 120 actuations, and historical license date. UK leaflet confirms count variations; French pack lead is not Armad evidence and no gallery links are shown in exact Iranian catalogue record. No current licence, leaflet, or pack confirmation."
+    },
+    {
+      "id": "20261219-sina-tearlose-gel-launch-not-older-drops",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "manufacturer_product_launch_known_label_composition_weight_unverified",
+      "evidence": [
+        "https://t.me/s/bsi_ir?before=3180",
+        "https://alefbakhabar.com/wp-content/uploads/2025/08/kafshgari-1-750x389-1-650x337.jpg",
+        "https://mosbatesabz.com/product/sina-darou-sterile-drops-tearlose-10-ml/"
+      ],
+      "note": "Launch announcement establishes name and gel form only. Event news image is a provenance lead, not a readable packshot identifying carbomer, 0.2%, or 10 g. Older Tearlose sterile drops 10 mL must not substitute."
+    },
+    {
+      "id": "20261219-trimizan-and-irandarou-15-regulatory-gallery-hold",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "exact_form_records_two_manufacturers_regulator_pack_attachments_not_accessible",
+      "evidence": [
+        "https://pillix.ir/medicine/med-3ilw",
+        "https://pillix.ir/medicine/med-wu4m",
+        "https://pillix.ir/medicine/med-myue",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a97992d7-d172-4823-bdf4-040e0415e170",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8082b6e0-d9b7-48d1-82c3-113cc9fd4974",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=16d3fcaa-803c-4366-b59f-cc4b231e8238",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e6bacd96-35ad-4947-a6c5-f0f734aab1b2",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8aedc304-5ab9-46a7-a284-13f43ee6af44",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a6ea6369-fb34-46b8-8daf-6e262e3919cd"
+      ],
+      "note": "Plain triamcinolone acetonide topical ointment 0.1%, 15 g: Behvazan Trimizan and Iran Darou are separate catalogue identities. Exact listings expose regulatory attachment leads; the public reader did not obtain image payloads. Behvazan NN has other active ingredients; identical 15 g quantity does not make it the same product. No image, leaflet, reuse, or clinical approval established."
     }
   ]
 }
