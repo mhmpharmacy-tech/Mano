@@ -14,7 +14,11 @@
     "directImageLinks": 8,
     "newImages": 0,
     "newPackVariantLeads": 2,
-    "existingVisualProvenanceLeads": 1
+    "existingVisualProvenanceLeads": 1,
+    "downloadedPrivateOriginals": 5,
+    "physicalPackPhotos": 1,
+    "packagingArtworkFiles": 4,
+    "sopPassedDerivatives": 0
   },
   "inventoryScope": "Historical 80 target keys, excluding owner-excluded keys; not total family group coverage or proof of display or SOP. Direct entries include exact and representative registry entries; other members are review links, not automatic substitutions.",
   "unresolvedDirectRegistryTargets": [
@@ -218,16 +222,49 @@
         "https://daroosanj.com/uploads/drugs/0584161007951718/2-64818b7d-6091-4c74-ae6e-cd2e703cda2a.webp",
         "https://daroosanj.com/uploads/drugs/0584161007951718/3-4511a788-4181-48a4-8366-edd20f999773.webp"
       ],
-      "originType": "source_gallery_claimed_photograph_unverified",
-      "identityStatus": "secondary_page_only",
-      "limitation": "Different brand; exact active moiety and pack mass not confirmed from front. Candidate representative only, no mapping.",
+      "originType": "mixed_gallery_inspected",
+      "identityStatus": "printed_brand_acetonide_0.1_percent_15g_artwork_only",
+      "limitation": "Three artwork files: 120-tube outer carton, 15g tube artwork, 15g retail carton dieline. No physical pack photo; different brand from target. Rights unverified; no mapping.",
       "originalHash": null,
       "outputHash": null,
-      "bytesAcquired": false,
+      "bytesAcquired": true,
       "visualApproved": false,
       "sopPassed": false,
       "productionDisplayAllowed": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "originalFiles": [
+        {
+          "url": "https://daroosanj.com/uploads/drugs/0584161007951718/1-071ddaff-e1a0-4c37-b40f-7929ff37b462.webp",
+          "sha256": "8cb8cf610987565e0cabc8c0895c0c6a8f9a1898963372b088ff90e9c6e6b2ea",
+          "dimensions": [
+            800,
+            752
+          ],
+          "originType": "outer shipping carton artwork",
+          "visualIdentityNote": "Printed acetonide 0.1%, topical ointment, 120 tubes; not consumer photo."
+        },
+        {
+          "url": "https://daroosanj.com/uploads/drugs/0584161007951718/2-64818b7d-6091-4c74-ae6e-cd2e703cda2a.webp",
+          "sha256": "0b2b75bd0fa95567fd80dab8a24c9166279d7cdd7643a40e66d2f8ba3f5dfdc1",
+          "dimensions": [
+            800,
+            464
+          ],
+          "originType": "tube artwork",
+          "visualIdentityNote": "Printed triamcinolone acetonide 0.1%, topical ointment, 15g; not a photograph."
+        },
+        {
+          "url": "https://daroosanj.com/uploads/drugs/0584161007951718/3-4511a788-4181-48a4-8366-edd20f999773.webp",
+          "sha256": "84c92e30af9d11b91e08617d4b892b84a756a61775378d000daa8f24257fa43a",
+          "dimensions": [
+            596,
+            800
+          ],
+          "originType": "carton dieline",
+          "visualIdentityNote": "Printed triamcinolone acetonide 0.1% and 15g; not folded physical carton."
+        }
+      ],
+      "rightsStatus": "unverified"
     },
     {
       "targetKey": "family:triamcinolone-irandarou-oint-15",
@@ -241,21 +278,60 @@
         "https://daroosanj.com/uploads/drugs/8409649416236881/1-4a5fa305-6cee-450a-9521-8da8375e80c0.webp",
         "https://daroosanj.com/uploads/drugs/8409649416236881/2-38c44af5-9e3e-4b64-abdc-536b6e4d2679.webp"
       ],
-      "originType": "source_gallery_claimed_photograph_unverified",
-      "identityStatus": "secondary_page_only",
-      "limitation": "Gallery IRC differs from a separate textual IRC 2256597325727103; variant conflict. Exact active moiety and pack mass unverified; no mapping.",
+      "originType": "mixed_gallery_inspected",
+      "identityStatus": "visible_brand_0.1_percent_15g_ointment_not_exact_target_sku",
+      "limitation": "One real photograph with red background; separate dieline. Confirmed brand and printed strength/mass; not Iran Darou/Behvazan. Pillix https://pillix.ir/medicine/med-detp corroborates acetonide; gallery IRC differs from textual IRC. Rights unverified; no SOP pass, no mapping or runtime publish.",
       "originalHash": null,
       "outputHash": null,
-      "bytesAcquired": false,
+      "bytesAcquired": true,
       "visualApproved": false,
       "sopPassed": false,
       "productionDisplayAllowed": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "originalFiles": [
+        {
+          "url": "https://daroosanj.com/uploads/drugs/8409649416236881/1-4a5fa305-6cee-450a-9521-8da8375e80c0.webp",
+          "sha256": "365139a91bb4637767fe1b22cae778eccdaf11fb8e39bfcfb34bd9f8d703dbc2",
+          "dimensions": [
+            800,
+            565
+          ],
+          "originType": "carton dieline",
+          "visualIdentityNote": "0.1%, topical ointment, 15g artwork; not a photograph."
+        },
+        {
+          "url": "https://daroosanj.com/uploads/drugs/8409649416236881/2-38c44af5-9e3e-4b64-abdc-536b6e4d2679.webp",
+          "sha256": "245c49eef73e08fc8be42756196994db48ae840311d41e6a280ec10970c7c64a",
+          "dimensions": [
+            800,
+            486
+          ],
+          "originType": "physical carton and tube photograph",
+          "visualIdentityNote": "Trilotop 0.1%, 15g topical ointment printed on tube and carton; Persian panel identifies Sobhan Darou. Red surface, color cast; no SOP pass. Pillix https://pillix.ir/medicine/med-detp corroborates acetonide. Gallery IRC 8409649416236881 conflicts with textual IRC 2256597325727103; do not map as exact SKU."
+        }
+      ],
+      "rightsStatus": "unverified"
     }
   ],
   "identitySupplement": [
     "https://pillix.ir/medicine/med-owmc",
     "https://daroomaroo.com/product/قرص-جویدنی-اکتولوکاست-5-میلی-گرم-actolukast-5mg/"
   ],
-  "notes": "Source image hrefs obtained by opening gallery links. No photo content independently inspected in this turn. No Pillix image used. No clinical or runtime change. Retain all separate strengths, formulations and recall holds. Actolukast existing direct registry entry confirmed by exact catalog key; not new group coverage."
+  "notes": "Source image hrefs obtained by opening gallery links. No photo content independently inspected in this turn. No Pillix image used. No clinical or runtime change. Retain all separate strengths, formulations and recall holds. Actolukast existing direct registry entry confirmed by exact catalog key; not new group coverage. Subsequent actual review acquired 5 private originals and visually distinguished 4 artworks from 1 real photo. No assets, clinical facts, or display mapping changed.",
+  "latestSourceReview": {
+    "observedMain": "94aab8e5fa900e0b28912e23b12e2578ccdbb830",
+    "inventoryArtifactId": 17312904252,
+    "archiveSha256": "a726428f20382fdaf7730b917c50e41c479e963e2515976439579dc756a45e0a",
+    "rejectedSource": {
+      "targetKey": "family:flubaan-tehrandaru-30",
+      "sourceImageUrl": "https://old.tehrandarou.com/uploads/banner/banner/125.jpg",
+      "sha256": "f614c46c22f50e2cab96e216831b36f471d213c0d93ef54d0a14a2ab700661bd",
+      "dimensions": [
+        1500,
+        416
+      ],
+      "reason": "generic antimicrobial category banner; no Flubaan 30 pack; excluded from photo archive"
+    },
+    "scope": "Private evidence saved, no image files committed. No change to original historical scope, counts or runtime."
+  }
 }
