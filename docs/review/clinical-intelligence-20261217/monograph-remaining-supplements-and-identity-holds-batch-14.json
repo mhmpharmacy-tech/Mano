@@ -33,14 +33,34 @@
       "id": "iron",
       "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
       "scope": "Ingredient-level reference"
+    },
+    {
+      "id": "tob_ir",
+      "url": "https://pillix.ir/medicine/med-1j71",
+      "scope": "Historical Iranian listing, secondary reproduction",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "ph_k",
+      "url": "https://pillix.ir/medicine/med-ih96",
+      "scope": "Local registration data reproduction, Kimiagar Toos",
+      "accessedOn": "2026-12-19"
+    },
+    {
+      "id": "ph_h",
+      "url": "https://rasanika.com/posts/learn/49i/1yat/%DA%AF%D9%84%DB%8C%D8%B3%DB%8C%D8%B1%DB%8C%D9%86-%D9%81%D9%86%DB%8C%DA%A9%D9%87",
+      "scope": "Local listing, Hannan Borujen",
+      "accessedOn": "2026-12-19"
     }
   ],
   "coverageAudit": {
     "registryProfiles": 138,
     "previousProfiles": 103,
     "newEvidenceReviews": 32,
-    "identityHolds": 3,
-    "totalDispositioned": 138
+    "totalDispositioned": 138,
+    "ownerExcludedProfiles": 1,
+    "historicalIdentityProfiles": 1,
+    "localListingIdentityProfiles": 1
   },
   "rows": [
     {
@@ -52,12 +72,12 @@
       "productKeys": [
         "family:cofex-toliddaru-60"
       ],
-      "reviewStatus": "identity_hold",
+      "reviewStatus": "owner_excluded",
       "priorEvidenceRows": [],
       "refs": [],
       "mechanismFa": null,
       "pkFa": null,
-      "identityReviewFa": "نام و نسبت هر سه ماده، غلظت در واحد حجم، بروشور و تطابق با اصلاحات قبلی احراز شود.",
+      "identityReviewFa": "کوفکس طبق دستور قبلی مالک از دامنه خارج است. کلید فقط برای ردیابی نگهداری شده است.",
       "halfLife": null,
       "adultDose": null,
       "pediatricDose": null,
@@ -66,7 +86,10 @@
       "labelVerified": false,
       "clinicalApproved": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "excludedProductKeys": [
+        "family:cofex-toliddaru-60"
+      ]
     },
     {
       "id": "tobramycin-dexamethasone-eye",
@@ -78,12 +101,14 @@
         "family:combistil-sinapishgam-5",
         "family:tobradex-reza-5"
       ],
-      "reviewStatus": "identity_hold",
+      "reviewStatus": "historical_identity_documented",
       "priorEvidenceRows": [],
-      "refs": [],
+      "refs": [
+        "tob_ir"
+      ],
       "mechanismFa": null,
       "pkFa": null,
-      "identityReviewFa": "ترکیب و غلظت هر دو ماده، شکل و راه مصرف چشمی از بسته و بروشور احراز شود.",
+      "identityReviewFa": "کامبیستیل طبق دستور قبلی مالک خارج است. توبرادکس: سوسپانسیون قطره چشمی توبرامایسین ۰٫۳٪ + دگزامتازون ۰٫۱٪، ۵ میلی‌لیتر. رضا دارو پارس صاحب پروانه در رکورد تاریخی و Alcon-Couvreur سازندهٔ بلژیکی است. اعتبار فعلی و بستهٔ بازار همچنان نیازمند بررسی است.",
       "halfLife": null,
       "adultDose": null,
       "pediatricDose": null,
@@ -92,7 +117,10 @@
       "labelVerified": false,
       "clinicalApproved": false,
       "publishAllowed": false,
-      "doseCalculationEligible": false
+      "doseCalculationEligible": false,
+      "excludedProductKeys": [
+        "family:combistil-sinapishgam-5"
+      ]
     },
     {
       "id": "supplement-bone-1",
@@ -859,12 +887,15 @@
         "family:phenolglycerin-kimiagar-10",
         "family:phenolglycerin-hannan-10"
       ],
-      "reviewStatus": "identity_hold",
+      "reviewStatus": "local_listing_identity_documented",
       "priorEvidenceRows": [],
-      "refs": [],
+      "refs": [
+        "ph_k",
+        "ph_h"
+      ],
       "mechanismFa": null,
       "pkFa": null,
-      "identityReviewFa": "وجود فنل، غلظت و راه مصرف گوشی از بسته و بروشور احراز شود.",
+      "identityReviewFa": "برای کیمیاگر طوس و حنان بروجن، محلول قطره گوشی ۱۰ میلی‌لیتر با نسبت جرمی فنل ۶٫۴ گرم به گلیسرین ۹۳٫۶ گرم گزارش شده است. حجم بطری مبنای تبدیل نسبت جرمی به غلظت حجمی نیست. احراز بروشور و بستهٔ فعلی باقی است.",
       "halfLife": null,
       "adultDose": null,
       "pediatricDose": null,
