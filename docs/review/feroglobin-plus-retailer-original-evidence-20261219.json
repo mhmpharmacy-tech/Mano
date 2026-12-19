@@ -18,10 +18,23 @@
     "origin": "retailer_photograph",
     "reconstruction": false
   },
-  "identityFinding": "The supplied bottle appears to say Biotin & Choline; current manufacturer Liquid Plus formula differs. Iranian-market label and clinical formulation have not been reconciled.",
+  "identityFinding": "The supplied 200 mL bottle reads Biotin & Choline. The Iranian-market listing for Feroglobin Plus 200 mL independently describes biotin 10 µg and choline bitartrate 20 mg per 10 mL, so that wording is consistent with the Iranian listing. The UK Liquid Plus formulation differs and must not overwrite Iranian-market information.",
   "rightsStatus": "unverified",
   "exactPhotoApproved": false,
   "productionDisplayAllowed": false,
   "clinicalApproved": false,
-  "requires": "Independent Iranian label/package verification, rights and visual review before any product mapping. The attached derivative is an evidence candidate, not an approved runtime asset."
+  "requires": "Physical Iranian bottle label and complete formulation, rights and visual review before exact-photo or clinical approval; separately review whether existing general reference should be replaced. Do not infer pediatric dosing from a photo.",
+  "iranianMarketInformation": {
+    "source": "https://www.medicib.com/product/2710/%D9%81%D8%B1%D9%88%DA%AF%D9%84%D9%88%D8%A8%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3",
+    "sourceType": "Iranian product listing (states company source); not physical label verification",
+    "presentation": "syrup 200 mL",
+    "per10mL": {
+      "ironMg": 24,
+      "ironForm": "ferrous bisglycinate",
+      "biotinMicrogram": 10,
+      "cholineBitartrateMg": 20
+    },
+    "storageReported": "Below 25 °C; after opening outside refrigerator; use within 3 months",
+    "caution": "Do not substitute UK formulation, dosage or storage for this market record; independently verify the physical Iranian label before clinical release."
+  }
 }
