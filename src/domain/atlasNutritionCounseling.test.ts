@@ -33,7 +33,10 @@ test('conflicting strength is not shown as a quantitative table and specialty pr
  assert.ok(get('family:alfamino-400-recall-review').faqs.some(q=>q.answer.includes('فراخوان')));
  assert.ok(get('family:majan-wheat-honey-135').faqs.some(q=>q.answer.includes('زیر ۱۲ ماه')));
  assert.ok(get('family:majan-kid-350').audience.includes('در حال رشد'));
- assert.ok(get('family:vitabiotics-feroglobin-plus-liquid-200').audience.includes('احراز نشده'));
+ const plus=get('family:vitabiotics-feroglobin-plus-liquid-200');
+ assert.ok(plus.audience.includes('برای کودکان نامناسب'));
+ assert.equal(plus.source.url,'https://www.vitabiotics.com/products/feroglobin-liquid-plus');
+ assert.ok(plus.faqs[0].answer.includes('برچسب بستهٔ بازار ایران'));
 });
 
 test('all 28 reviewed iron records have distinct identity-bound FAQ and preserve safety holds',()=>{
