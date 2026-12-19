@@ -202,7 +202,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
       </details>)}
     </div>}
     {atlasMode && !fixedCategory && <div className="flex flex-wrap items-end gap-2">
-      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select value={filter} onChange={e => selectCategory(e.target.value)} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
+      <label className="min-w-0 flex-1 text-sm">دسته‌بندی<select aria-label="دسته‌بندی" value={filter} onChange={e => selectCategory(e.target.value)} className="mt-1 block min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3">
         <option value="">همه محصولات</option>{ATLAS_CATEGORY_SHELVES.map(shelf => <optgroup key={shelf.id} label={shelf.label}>{shelf.categories.map(id => <option key={id} value={id}>{ATLAS_CATEGORIES[id]}</option>)}</optgroup>)}
       </select></label>
       <button type="button" disabled={!filter && !subCategory} onClick={() => { selectCategory(''); focusSearch(); }} className="mano-btn-outline min-h-[44px] disabled:opacity-40">پاک‌کردن فیلتر</button>
