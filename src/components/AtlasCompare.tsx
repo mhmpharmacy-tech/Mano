@@ -1,11 +1,24 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState, type Ref } from 'react';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { compareAtlasIdentities } from '../domain/atlasComparison.ts';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
 const productByKey = new Map(publicAtlasProducts.map(p => [p.key, p]));
 const PICKER_PAGE_SIZE = 40;
 
-function ProductPicker({ label, value, onChange, excluded, group }: { label: string; value: string; onChange: (key: string) => void; excluded: string; group?: string }) {
+function focusComparisonTarget(target: HTMLElement | null) {
+  target?.focus({ preventScroll: true });
+  target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+}
+
+function ProductPicker({ label, value, onChange, excluded, group, searchRef, resultsJump }: {
+  label: string;
+  value: string;
+  onChange: (key: string) => void;
+  excluded: string;
+  group?: string;
+  searchRef: Ref<HTMLInputElement>;
+  resultsJump?: { controls: string; show: () => void };
+}) {
   const id = useId();
   const [query, setQuery] = useState('');
   const [expansion, setExpansion] = useState<{ group?: string; limit: number }>({ limit: PICKER_PAGE_SIZE });
@@ -16,12 +29,13 @@ function ProductPicker({ label, value, onChange, excluded, group }: { label: str
   const retainedOutsideSearch = selected && !results.some(p => p.key === selected.key);
   return <div className="min-w-0 space-y-2">
     <label htmlFor={id} className="block font-bold text-sm">{label}</label>
-    <input id={id} type="search" dir="auto" value={query} onChange={e => { setQuery(e.target.value); setExpansion({ group, limit: PICKER_PAGE_SIZE }); }} placeholder="نام، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3" />
+    <input id={id} ref={searchRef} type="search" dir="auto" value={query} onChange={e => { setQuery(e.target.value); setExpansion({ group, limit: PICKER_PAGE_SIZE }); }} placeholder="نام، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3" />
     <select aria-label={label + ' — انتخاب محصول'} value={value} onChange={e => onChange(e.target.value)} className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-2 text-sm">
       <option value="">انتخاب کنید</option>
       {selected && !visible.some(p => p.key === selected.key) && <option value={selected.key}>{selected.name}</option>}
       {visible.map(p => <option key={p.key} value={p.key}>{p.name}</option>)}
     </select>
+    {resultsJump && <button type="button" aria-controls={resultsJump.controls} onClick={resultsJump.show} className="mano-btn-primary min-h-[44px] w-full text-sm">مشاهده نتیجهٔ مقایسه</button>}
     <p role="status" className="text-xs leading-6 text-[var(--mano-muted)]">
       {results.length === 0 ? 'محصولی با این جست‌وجو پیدا نشد.' :
         results.length > visible.length ? `${visible.length.toLocaleString('fa-IR')} از ${results.length.toLocaleString('fa-IR')} نتیجه` :
@@ -51,6 +65,10 @@ export function AtlasCompare() {
   const [first, setFirst] = useState('');
   const [second, setSecond] = useState('');
   const [resetRevision, setResetRevision] = useState(0);
+  const firstSearchRef = useRef<HTMLInputElement>(null);
+  const secondSearchRef = useRef<HTMLInputElement>(null);
+  const resultHeadingRef = useRef<HTMLHeadingElement>(null);
+  const resultId = useId();
   const a = productByKey.get(first);
   const b = productByKey.get(second);
   const acceptedSelection = (key: string, other: Product | undefined) => {
@@ -58,6 +76,7 @@ export function AtlasCompare() {
     const candidate = productByKey.get(key);
     return !!candidate && (!other || (candidate.key !== other.key && candidate.group === other.group));
   };
+  const resultsJump = a && b && a.group === b.group ? { controls: resultId, show: () => focusComparisonTarget(resultHeadingRef.current) } : undefined;
   const rows = a && b && a.group === b.group ? compareAtlasIdentities(a.reportedIdentity ?? {}, b.reportedIdentity ?? {}) : [];
   const differences = rows.filter(row => row.status === 'different_text');
   const unknown = rows.filter(row => row.status === 'unknown');
@@ -68,13 +87,18 @@ export function AtlasCompare() {
     <p className="mb-3 text-xs leading-6">فقط برای شناخت تفاوت مشخصات ثبت‌شده؛ داده‌ها ممکن است تأیید نشده باشند. یکسان بودن متن، معادل‌بودن یا مجوز جایگزینی نیست.</p>
     <p className="mb-3 text-sm font-bold" data-testid="atlas-compare-category-hint">دو محصول از یک دسته انتخاب کنید. با انتخاب یکی، فهرست مقابل به همان دسته محدود می‌شود.</p>
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <ProductPicker key={`first:${resetRevision}`} label="محصول اول" value={first} group={b?.group} onChange={key=>{if(acceptedSelection(key,b))setFirst(key);}} excluded={second}/>
-      <ProductPicker key={`second:${resetRevision}`} label="محصول دوم" value={second} group={a?.group} onChange={key=>{if(acceptedSelection(key,a))setSecond(key);}} excluded={first}/>
+      <ProductPicker key={`first:${resetRevision}`} label="محصول اول" searchRef={firstSearchRef} resultsJump={resultsJump} value={first} group={b?.group} onChange={key=>{if(acceptedSelection(key,b))setFirst(key);}} excluded={second}/>
+      <ProductPicker key={`second:${resetRevision}`} label="محصول دوم" searchRef={secondSearchRef} resultsJump={resultsJump} value={second} group={a?.group} onChange={key=>{if(acceptedSelection(key,a))setSecond(key);}} excluded={first}/>
     </div>
-    {a && b && a.group === b.group && <section className="mt-4 space-y-3" aria-label="نتیجهٔ مقایسه" data-testid="atlas-difference-first-results">
+    {a && b && a.group === b.group && <section id={resultId} className="mt-4 space-y-3" aria-labelledby={resultId + '-heading'} data-testid="atlas-difference-first-results">
+      <h2 id={resultId + '-heading'} ref={resultHeadingRef} tabIndex={-1} className="rounded-sm text-base font-extrabold focus-visible:outline-2 focus-visible:outline-offset-2">نتیجهٔ مقایسه</h2>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-xl bg-[var(--mano-primary-soft)] p-3 text-sm font-bold" aria-label="محصولات مورد مقایسه">
         <p className="min-w-0 break-words"><span className="block text-xs text-[var(--mano-muted)]">محصول اول</span>{a.name}</p>
         <p className="min-w-0 break-words"><span className="block text-xs text-[var(--mano-muted)]">محصول دوم</span>{b.name}</p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => focusComparisonTarget(firstSearchRef.current)} className="mano-btn-outline min-h-[44px] text-sm">تغییر محصول اول</button>
+        <button type="button" onClick={() => focusComparisonTarget(secondSearchRef.current)} className="mano-btn-outline min-h-[44px] text-sm">تغییر محصول دوم</button>
       </div>
       <p className="rounded-xl border border-[var(--mano-border)] p-2.5 text-sm font-bold" role="status">
         {differences.length.toLocaleString('fa-IR')} تفاوت ثبت‌شده · {unknown.length.toLocaleString('fa-IR')} مورد با اطلاعات ناکافی
