@@ -924,6 +924,38 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50498121638"
       ],
       "note": "Eight exact PR checks passed, including both browsers and enlarged-text keyboard focus. General home wording and entry labels changed; severe-symptom escalation and actual emergency controls retained."
+    },
+    {
+      "id": "20261219-9ef82da-open-draft-disposition-23",
+      "type": "system-check",
+      "observed_main": "9ef82da98a54936d24baa7d5b1e85806884c9cb8",
+      "status": "individual-dispositions-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/778",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/771",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/767",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/746",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/728",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/724",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/665",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/639",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/636",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/631",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/630",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/627",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/623",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/617",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/587",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/582",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/387",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/345",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/9",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/8",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/4",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/3",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/2"
+      ],
+      "note": "23 open drafts compared at file-blob level. Exact CI: #771, #767; review only #778 and #639 synced. #746 recover absent evidence without replacing newer provenance; #728 separate metadata from pack rights; #630 archival metadata, not acquisition workflow; #345 requires an exact legible original. #724 recover only current workflow-specific dependency fixes after #747; #636 offline archive round trip; #665 gated on that and independently verified deployment environment; #387 selective recovery only, 47/114 paths already exact. #631 #627 #623 #617 #587 isolated synthetic experiments, not runtime; #582 pharmacist evidence review; #9 historical safety and preserve; #8 #4 #3 #2 preserve legacy, no wholesale merge. No deletion or deployment."
     }
   ]
 }
