@@ -1147,6 +1147,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/793"
       ],
       "note": "Closed superseded PRs after checking their changes on main; branch refs retained."
+    },
+    {
+      "id": "governance-345-774-archived-3bbadb0",
+      "type": "system-check",
+      "observed_main": "3bbadb07856228a8deffc168b1fe5d3ee0b2e0e8",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/345",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/774"
+      ],
+      "note": "Closed superseded proposals; retained branch refs and unmerged review evidence. No branch deletion."
     }
   ]
 }
