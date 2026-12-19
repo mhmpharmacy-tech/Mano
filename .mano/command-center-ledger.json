@@ -486,6 +486,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/98a5a6b109065065d253bc1febeef8aae6e2dae7"
       ],
       "note": "Union of #748, #749, and #750 preserves all six non-overlapping blobs and both browser cases. 22 focused local tests passed. No catalog, images, clinical, deployment, or main change."
+    },
+    {
+      "id": "20261219-0723-574-9553703-read-only",
+      "type": "deployment",
+      "observed_main": "9553703446391fd708add0310878cd8781ea93b7",
+      "status": "review_build_parity_verified_public_gate_closed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/574",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Nine verifier tests passed. Direct CLI marker request timed out; observed public marker, independently fetched homepage bytes, and exact main photo registry were replayed through the unmodified verifier. Main and homepage matched, 382 registry assets, existing NAN LF display sample matched, and public readiness correctly failed as not-public-build. No deploy performed."
     }
   ]
 }
