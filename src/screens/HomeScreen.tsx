@@ -146,26 +146,30 @@ export const HomeScreen: React.FC = () => {
           <button
             type="button"
             data-testid="home-family-entry"
+            aria-labelledby="home-family-title"
+            aria-describedby="home-family-description"
             onClick={() => navigate(privateCareEnabled ? { name: 'my-child', loginEntry: 'family' } : { name: 'my-child' })}
             className={HOME_ROLE_CARD + ' border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]'}
           >
             <span aria-hidden="true" className={HOME_ROLE_ICON + ' bg-white/15'}><ManoFeatureGlyph iconKey="Baby" className="h-5 w-5" /></span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-extrabold leading-6">{privateCareEnabled ? 'ورود خانواده' : 'فضای خانواده'}</span>
-              <span className="block text-xs leading-6">پرونده کودک و مراقبت</span>
+              <span id="home-family-title" className="block text-sm font-extrabold leading-6">{privateCareEnabled ? 'ورود خانواده' : 'فضای خانواده'}</span>
+              <span id="home-family-description" className="block text-xs leading-6">{privateCareEnabled ? 'ورود به حساب مراقبت و پروندهٔ کودک' : 'پروندهٔ محلی کودک روی همین دستگاه'}</span>
             </span>
             <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
           </button>
           <button
             type="button"
             data-testid="home-pharmacist-entry"
+            aria-labelledby="home-pharmacist-title"
+            aria-describedby="home-pharmacist-description"
             onClick={() => navigate(privateCareEnabled ? { name: 'ask-pharmacist', loginEntry: 'professional' } : { name: 'pharmacist-portal' })}
             className={HOME_ROLE_CARD + ' border-[var(--mano-plum-border)] bg-[var(--mano-surface)] text-[var(--mano-plum-ink)] hover:bg-[var(--mano-plum-soft)]'}
           >
             <span aria-hidden="true" className={HOME_ROLE_ICON + ' bg-[var(--mano-plum-soft)]'}><ManoFeatureGlyph iconKey="NotebookPen" className="h-5 w-5" /></span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-extrabold leading-6">{privateCareEnabled ? 'ورود داروساز' : 'پرتال داروسازان'}</span>
-              <span className="block text-xs leading-6 text-[var(--mano-muted)]">میز کار مستقل داروخانه</span>
+              <span id="home-pharmacist-title" className="block text-sm font-extrabold leading-6">{privateCareEnabled ? 'ورود داروساز' : 'راهنمای پرتال داروسازان'}</span>
+              <span id="home-pharmacist-description" className="block text-xs leading-6 text-[var(--mano-muted)]">{privateCareEnabled ? 'ورود به میز کار مستقل داروخانه' : 'مسیر آشنایی با ابزارهای داروساز'}</span>
             </span>
             <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
           </button>
@@ -676,7 +680,7 @@ export const HomeScreen: React.FC = () => {
           </section>
         </div>
 
-        {/* 4. General Non-Personal Emergency Reference Strip (115) */}
+        {/* 4. General warning-sign and urgent-care guide */}
         <section
           aria-labelledby="home-records-heading"
           className="mano-sheet-section mano-sheet-band-coral min-w-0 space-y-4"
@@ -684,7 +688,7 @@ export const HomeScreen: React.FC = () => {
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <div>
               <h2 id="home-records-heading" className="font-display-fa text-base font-bold text-[var(--mano-ink)]">
-                علائم خطر و اورژانس ۱۱۵
+                علائم هشدار و نیاز به مراجعهٔ فوری به پزشک
               </h2>
               <p className="mt-1 text-xs leading-6 text-[var(--mano-danger-ink)]">
                 تب ۳۸ درجه در نوزاد زیر ۳ ماه یا علائم شدید (تنگی نفس، بی‌حالی شدید، تشنج): مراجعه فوری به اورژانس.
@@ -702,11 +706,11 @@ export const HomeScreen: React.FC = () => {
               onClick={() => setEmergencyOpen(true)}
               data-testid="open-offline-emergency-btn"
               aria-haspopup="dialog"
-              className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-full bg-[var(--mano-danger-solid)] px-5 py-3 text-right text-xs font-bold text-[var(--mano-on-danger)] transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
+              className="flex min-h-[52px] min-w-0 w-full items-center justify-between gap-2 rounded-full bg-[var(--mano-danger-solid)] px-5 py-3 text-right text-xs font-bold text-[var(--mano-on-danger)] transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
             >
-              <span className="flex items-center gap-2.5">
+              <span className="flex min-w-0 items-center gap-2">
                 <AlertOctagon aria-hidden="true" className="h-5 w-5 shrink-0" />
-                <span>راهنمای علائم خطر و تماس ۱۱۵</span>
+                <span className="min-w-0 whitespace-normal leading-snug">راهنمای علائم هشدار</span>
               </span>
               <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
             </button>
