@@ -569,7 +569,7 @@ for (const p of registry.entries) {
   } else if (p.sourceManifest === emadManifest) {
     const key = 'family:salbutamol-emad-120';
     const sourceHash = 'eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a';
-    const displayHash = '904f44d3ab9796c3aca9608a2999bd22a94e54f815cef41abfacde793df141fc';
+    const displayHash = 'c1811985692ad4b7f6a610a9eae9863e75366da500419323afc453af1bf90a7d';
     const c = catalog.items.find(c => c.key === key);
     assert.equal(p.productKey, key);
     assert.equal(p.sha256, sourceHash);
@@ -590,7 +590,7 @@ for (const p of registry.entries) {
     const [d] = exact;
     assert.deepEqual(d.productKeys, [key]);
     assert.equal(d.displaySha256, displayHash);
-    assert.deepEqual([d.width, d.height, d.longSide], [1600, 1600, 1311]);
+    assert.deepEqual([d.width, d.height, d.longSide], [1600, 1600, 1312]);
     assert.equal(d.displayAllowed, true);
     assert.equal(d.clinicalApprovalGranted, false);
     const display = readFileSync(resolve(root, 'public' + d.displayPath));
