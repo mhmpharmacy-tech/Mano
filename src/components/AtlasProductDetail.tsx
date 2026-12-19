@@ -4,11 +4,21 @@ import { buildAtlasRespiratoryCounseling } from '../domain/atlasRespiratoryCouns
 import { AtlasNutritionCounseling } from './AtlasNutritionCounseling.tsx';
 import { MedicationUseEducation } from './MedicationUseEducation.tsx';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useMano } from '../state/ManoStore.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct } from '../domain/publicAtlasProduct.ts';
 import { atlasResidualReference } from '../domain/atlasResidualReference.ts';
 import { ATLAS_IDENTITY_FIELDS } from '../domain/atlasComparison.ts';
+
+function DifferentPackageDisclosure({children}:{children:ReactNode}) {
+  const [open,setOpen]=useState(false);
+  const panelId=useId();
+  return <div data-testid="atlas-different-package-reference" className="space-y-2">
+    <p className="text-sm font-bold">عکس دقیق این فرآورده ثبت نشده است.</p>
+    <button type="button" className="mano-btn-outline min-h-[44px]" aria-expanded={open} aria-controls={panelId} onClick={()=>setOpen(!open)}>{open?'پنهان‌کردن تصویر مرجع متفاوت':'نمایش تصویر مرجع متفاوت'}</button>
+    <div id={panelId} hidden={!open}>{open?children:null}</div>
+  </div>;
+}
 
 export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
@@ -26,6 +36,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
     headingRef.current?.focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
   },[productKey]);
+  const residualImage=residual && (failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر مرجع در دسترس نیست</p>:<a href={residual.path} target="_blank" rel="noopener noreferrer" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(residual.path)} decoding="async" loading="lazy" alt={residual.title} onError={()=>setFailed(true)} className="block h-full w-full object-contain"/></a>);
   return <section className="space-y-4 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4" dir="rtl" data-testid="atlas-product-detail">
     <button type="button" className="mano-btn-outline min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'product-atlas'})}>بازگشت به اطلس</button>
     {!product?<p role="status">این محصول در کاتالوگ فعال در دسترس نیست. از اطلس دوباره جست‌وجو کنید.</p>:<>
@@ -56,7 +67,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       </>:residual?<section className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-residual-reference">
         <h2 className="font-bold">{residual.title}</h2>
         <p className="text-sm font-bold leading-7">{residual.warning}</p>
-        {failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر مرجع در دسترس نیست</p>:<a href={residual.path} target="_blank" rel="noopener noreferrer" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(residual.path)} decoding="async" loading="lazy" alt={residual.title} onError={()=>setFailed(true)} className="block h-full w-full object-contain"/></a>}
+        {residual.kind==='related_form'||residual.kind==='related_strength'?<DifferentPackageDisclosure key={productKey}>{residualImage}</DifferentPackageDisclosure>:residualImage}
         {residual.noticeUrl&&<a href={residual.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-sm underline">اطلاعیه فراخوان سازنده</a>}
         <p className="text-xs">این مرجع تصویر دقیق محصول و مجوز مصرف یا جایگزینی نیست.</p>
       </section>:<p className="rounded-xl border border-[var(--mano-border)] p-3 text-sm">مرجع تصویری عمومی ثبت نشده است. اطلاعات زیر صرفاً داده‌های متنی کاتالوگ هستند.</p>}
