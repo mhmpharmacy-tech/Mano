@@ -570,6 +570,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/764"
       ],
       "note": "Seven local tests passed; the actual former Folimax truncated bytes were rejected. Missing derivatives remain distinct from invalid present files. The check is review integrity only; no catalog, image, publication or deployment changes."
+    },
+    {
+      "id": "20261219-pr763-external-merge-readback",
+      "type": "merge",
+      "observed_main": "2dcdc63d14973b89f1b01869d0b2c85d71aa4c17",
+      "status": "external_merge_before_requested_ci_gate",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/763",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50464411723",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/8bee94ddd2658df914378c0a1cf3c5721a6addea"
+      ],
+      "note": "External merge readback verified. All three docs-only changed blobs match expected sizes and hashes. Original emulator blocked before APK install by Pixel Launcher ANR; Android unit and APK build had passed. No duplicate merge or revert attempted; user informed."
     }
   ]
 }
