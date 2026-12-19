@@ -560,6 +560,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50463080898"
       ],
       "note": "Only #761 merged after exact-head Android run succeeded. Exact review blob 6c92d13186f35a58e88b451eebcc3de99359ef35 and size 1133276 verified in main. Only two docs/review paths changed; public photo, clinical data and rights approvals unchanged."
+    },
+    {
+      "id": "20261219-pr764-review-image-guard",
+      "type": "test",
+      "observed_main": "5e197307469de18447b15a325432e4e2b0a16bc4",
+      "status": "review_image_integrity_guard_draft_local_tests_passed",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/764"
+      ],
+      "note": "Seven local tests passed; the actual former Folimax truncated bytes were rejected. Missing derivatives remain distinct from invalid present files. The check is review integrity only; no catalog, image, publication or deployment changes."
     }
   ]
 }
