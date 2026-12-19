@@ -7357,6 +7357,22 @@
       "backgroundMethod": "source_pinned_mask",
       "displayAllowed": true,
       "clinicalApprovalGranted": false
+    },
+    {
+      "sourcePath": "/assets/images/published-products/eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a.jpg",
+      "sourceSha256": "eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a",
+      "displayPath": "/assets/images/normalized-display/eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a.webp",
+      "displaySha256": "904f44d3ab9796c3aca9608a2999bd22a94e54f815cef41abfacde793df141fc",
+      "productKeys": [
+        "family:salbutamol-emad-120"
+      ],
+      "width": 1600,
+      "height": 1600,
+      "longSide": 1311,
+      "sourceFlags": [],
+      "backgroundMethod": "source_pinned_mask",
+      "displayAllowed": true,
+      "clinicalApprovalGranted": false
     }
   ]
 }

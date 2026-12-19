@@ -129,6 +129,8 @@ const conflictKeys = new Set(conflicts.identityConflicts.map(c => c.key));
 const marketReferencePins = new Map([["base:osteo-quinone-syrup","95d46fc004f948c75e0fb0aec7258dcd567c56d35174322dc9c2ed40c29c0660"],["base:sanostol-omega3","da63a21e4722038e360116088de6d4d5461a1d1fded0550286a212c7ae665812"],["base:eurhovital-omega3-zinc-kids","53484a787a598c365d0f377bf6f26729bd875226e740e4395566dda37f1d65ac"]]);
 assert.equal(registry.schemaVersion, 1);
 assert.equal(registry.publicationScope, 'package_visual_only');
+const emadManifest = '20261219-owner-authorized-emad-120-photo.json';
+const emad = read('src/data/catalog-review/' + emadManifest);
 const daanaManifest = '20261218-owner-authorized-daana-two-photos.json';
 const daana = read('src/data/catalog-review/' + daanaManifest);
 const daanaPins = {
@@ -158,7 +160,7 @@ for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, p.sourceManifest === daanaManifest ? '2026-12-18' : ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-nine-original-references.json','20261215-owner-cetadin-eight-references.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, p.sourceManifest === emadManifest ? '2026-12-19' : p.sourceManifest === daanaManifest ? '2026-12-18' : ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-nine-original-references.json','20261215-owner-cetadin-eight-references.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   if (p.sourceManifest === '20261215-owner-approved-two-market-reference-photos.json') {
     assert(conflictKeys.has(p.productKey), 'Keep underlying identity conflict active');
@@ -564,6 +566,36 @@ for (const p of registry.entries) {
     const display = readFileSync(resolve(root, 'public' + d.displayPath));
     assert.equal(e.displayBytes, display.length);
     assert.equal(createHash('sha256').update(display).digest('hex'), displayHash);
+  } else if (p.sourceManifest === emadManifest) {
+    const key = 'family:salbutamol-emad-120';
+    const sourceHash = 'eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a';
+    const displayHash = '904f44d3ab9796c3aca9608a2999bd22a94e54f815cef41abfacde793df141fc';
+    const c = catalog.items.find(c => c.key === key);
+    assert.equal(p.productKey, key);
+    assert.equal(p.sha256, sourceHash);
+    assert.equal(p.path, '/assets/images/published-products/' + sourceHash + '.jpg');
+    assert.equal(p.sourcePage, emad.sourcePage);
+    assert.equal(p.name, c.name);
+    assert.equal(p.category, c.group);
+    assert.equal(p.visualKind, 'manufacturer_visual');
+    assert.equal(p.labelTextVerified, false);
+    assert.equal(emad.printedIrc, '1228152306');
+    assert.equal(emad.sourceSha256, sourceHash);
+    assert.equal(emad.displaySha256, displayHash);
+    const original = readFileSync(resolve(root, emad.sourceOriginalPath));
+    assert.equal(createHash('sha256').update(original).digest('hex'), sourceHash);
+    assert.equal(original.length, emad.sourceBytes);
+    const exact = displayRegistry.entries.filter(d => d.sourcePath === p.path);
+    assert.equal(exact.length, 1);
+    const [d] = exact;
+    assert.deepEqual(d.productKeys, [key]);
+    assert.equal(d.displaySha256, displayHash);
+    assert.deepEqual([d.width, d.height, d.longSide], [1600, 1600, 1311]);
+    assert.equal(d.displayAllowed, true);
+    assert.equal(d.clinicalApprovalGranted, false);
+    const display = readFileSync(resolve(root, 'public' + d.displayPath));
+    assert.equal(createHash('sha256').update(display).digest('hex'), displayHash);
+    assert.equal(display.length, emad.displayBytes);
   } else if (p.productKey === 'family:seagull-babyfirst-moisture-100') {
     const c = catalog.items.find(c => c.key === p.productKey);
     const sourceHash = '95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73';
