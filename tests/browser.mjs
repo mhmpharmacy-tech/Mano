@@ -1068,7 +1068,30 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       await catalog.getByText(/NAN Expertpro LF/).waitFor();
       assert.equal(await catalog.locator("ul > li").count(), 1, "Only the active LF record should match an exact LF query");
     }
-    await assertNoPageOverflow(page, "360px Atlas retired/active search");
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const status = section.getByTestId("atlas-search-status");
+    const category = section.getByLabel("دسته‌بندی", { exact: true });
+    const subcategory = section.getByTestId("atlas-subcategory-filters").getByRole("combobox");
+    await category.selectOption("medicine");
+    await subcategory.selectOption("antiviral");
+    const pulmicort = "پالمیکورت ۰٫۲۵ mg/mL";
+    await search.fill(pulmicort);
+    assert.equal(await status.getAttribute("role"), "status");
+    assert.match(await status.textContent(), /۰ نتیجه در داروها، ضد ویروس/);
+    assert.equal(await catalog.locator("ul > li").count(), 0, "The unrelated subcategory must not show substitute cards");
+    assert.equal(await catalog.getByRole("status").count(), 0, "The search count must own the results announcement");
+    const broaden = section.getByRole("button", { name: "جست‌وجو در همهٔ زیرگروه‌های همین دسته", exact: true });
+    await broaden.focus();
+    await page.keyboard.press("Enter");
+    await catalog.locator('[data-atlas-product-link="family:pulmicort-cobel-neb-025"]').waitFor();
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    assert.equal(await search.inputValue(), pulmicort, "Widening the subcategory must keep the original query");
+    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await subcategory.inputValue(), "");
+    assert.equal(await search.evaluate(element => element === document.activeElement), true);
+    assert.doesNotMatch(await status.textContent(), /ضد ویروس/);
+    await assertNoPageOverflow(page, "320px Atlas query widening at 200% text size");
   } finally {
     await context.close();
   }
