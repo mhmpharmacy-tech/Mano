@@ -131,6 +131,8 @@ assert.equal(registry.schemaVersion, 1);
 assert.equal(registry.publicationScope, 'package_visual_only');
 const emadManifest = '20261219-owner-authorized-emad-120-photo.json';
 const emad = read('src/data/catalog-review/' + emadManifest);
+const dexManifest = '20261219-owner-authorized-alhavi-dex-dibet-120-photo.json';
+const dex = read('src/data/catalog-review/' + dexManifest);
 const daanaManifest = '20261218-owner-authorized-daana-two-photos.json';
 const daana = read('src/data/catalog-review/' + daanaManifest);
 const daanaPins = {
@@ -155,12 +157,32 @@ assert.equal(daana.thirdPartyPhotographImported, true);
 assert.equal(daana.independentThirdPartyRightsVerified, false);
 assert.equal(daana.clinicalApprovalGranted, false);
 assert.deepEqual(daana.entries.map(e => e.productKey).sort(), Object.keys(daanaPins).sort());
+const recoveredV16Sources = read('src/data/catalog-review/20261220-recovered-v16-source-provenance.json');
+assert.equal(recoveredV16Sources.schemaVersion, 1);
+assert.equal(recoveredV16Sources.scope, 'existing_v16_published_package_reference_provenance_only');
+for (const field of ['independentThirdPartyRightsVerified','labelTextVerified','clinicalApprovalGranted']) assert.equal(recoveredV16Sources[field], false);
+assert.equal(recoveredV16Sources.entries.length, 190);
+const recoveredV16ByKey = new Map(recoveredV16Sources.entries.map(e => [e.productKey, e]));
+assert.equal(recoveredV16ByKey.size, recoveredV16Sources.entries.length);
+for (const e of recoveredV16ByKey.values()) {
+  const historical = bulk.entries.find(p => p.productKey === e.productKey);
+  const published = registry.entries.find(p => p.productKey === e.productKey);
+  assert(historical && published && published.sourceManifest === 'published-v16-source.json');
+  assert.equal(published.visualKind, 'package_reference');
+  assert.equal(historical.sha256, e.sha256);
+  assert.equal(published.sha256, e.sha256);
+  assert.equal(published.path, e.publishedPath);
+  assert.equal(published.sourcePage, e.sourcePage);
+  assert.equal(new URL(e.sourcePage).protocol, 'https:');
+  assert(recoveredV16Sources.archives.some(a => e.archive === a.name || e.archive.startsWith(a.name + '/')));
+  assert(e.manifest && e.file && ['archived_source_candidate','processed_source_candidate'].includes(e.origin));
+}
 const keys = new Set(), hashes = new Set();
 for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, p.sourceManifest === emadManifest ? '2026-12-19' : p.sourceManifest === daanaManifest ? '2026-12-18' : ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-nine-original-references.json','20261215-owner-cetadin-eight-references.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, (p.sourceManifest === emadManifest || p.sourceManifest === dexManifest) ? '2026-12-19' : p.sourceManifest === daanaManifest ? '2026-12-18' : ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-nine-original-references.json','20261215-owner-cetadin-eight-references.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   if (p.sourceManifest === '20261215-owner-approved-two-market-reference-photos.json') {
     assert(conflictKeys.has(p.productKey), 'Keep underlying identity conflict active');
@@ -566,6 +588,41 @@ for (const p of registry.entries) {
     const display = readFileSync(resolve(root, 'public' + d.displayPath));
     assert.equal(e.displayBytes, display.length);
     assert.equal(createHash('sha256').update(display).digest('hex'), displayHash);
+  } else if (p.sourceManifest === dexManifest) {
+    const key = 'family:dex-debet-alhavi-120';
+    const sourceHash = '98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67';
+    const displayHash = '9400e2c95b284e75f03f9f2e11f7fa73a27734de7e8f18d3f180cf653bf0b3a7';
+    const c = catalog.items.find(c => c.key === key);
+    assert.equal(p.productKey, key);
+    assert.equal(p.sha256, sourceHash);
+    assert.equal(p.path, '/assets/images/published-products/' + sourceHash + '.jpg');
+    assert.equal(p.sourcePage, dex.sourcePage);
+    assert.equal(p.name, c.name);
+    assert.equal(p.category, c.group);
+    assert.equal(p.visualKind, 'manufacturer_visual');
+    assert.equal(p.labelTextVerified, false);
+    assert.equal(dex.sourcePackMl, 120);
+    assert.equal(dex.sourceStrength, '15 mg/5 mL');
+    assert.equal(c.reportedIdentity.pack, '120 میلی‌لیتر');
+    assert.equal(c.reportedIdentity.strength, dex.sourceStrength);
+    assert.equal(dex.clinicalApprovalGranted, false);
+    assert.equal(dex.labelTextVerified, false);
+    assert.equal(dex.sourceSha256, sourceHash);
+    assert.equal(dex.displaySha256, displayHash);
+    const original = readFileSync(resolve(root, dex.sourceOriginalPath));
+    assert.equal(createHash('sha256').update(original).digest('hex'), sourceHash);
+    assert.equal(original.length, dex.sourceBytes);
+    const exact = displayRegistry.entries.filter(d => d.sourcePath === p.path);
+    assert.equal(exact.length, 1);
+    const [d] = exact;
+    assert.deepEqual(d.productKeys, [key]);
+    assert.equal(d.displaySha256, displayHash);
+    assert.deepEqual([d.width, d.height, d.longSide], [1600, 1600, 1312]);
+    assert.equal(d.displayAllowed, true);
+    assert.equal(d.clinicalApprovalGranted, false);
+    const display = readFileSync(resolve(root, 'public' + d.displayPath));
+    assert.equal(createHash('sha256').update(display).digest('hex'), displayHash);
+    assert.equal(display.length, dex.displayBytes);
   } else if (p.sourceManifest === emadManifest) {
     const key = 'family:salbutamol-emad-120';
     const sourceHash = 'eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a';
@@ -631,7 +688,7 @@ for (const p of registry.entries) {
     assert.equal(p.path, '/assets/images/published-products/' + e.file);
     assert.equal(e.sha256, p.sha256);
     assert.equal(p.visualKind, e.origin === 'v16_owner_approved_illustration' ? 'reference_reconstruction' : 'package_reference');
-    assert.equal(p.sourcePage, null);
+    assert.equal(p.sourcePage, recoveredV16ByKey.get(p.productKey)?.sourcePage ?? null);
     assert.equal(p.name, c.name); assert.equal(p.category, c.group);
   } else {
     const e = decisions.entries.find(e => e.productKey === p.productKey);
@@ -660,6 +717,7 @@ assert(registry.entries.some(p=>p.productKey==='family:salbutamol-jaber-mdi-200'
 for(const [k,h] of Object.entries({"family:sinatears-sina-10":"2486e14743afafb419e64fc020ef1ceab9ffe79eac06f9dfd1050bf531e2c93e","family:ciprosonate-sina-otic":"2b22f5d05d26661e41a65ac30624497c893c6feeb01f43fe4b6885607547e9a5","base:bebelac-comfort":"2e6f23eae482f5c25f8bfd773565a68bf79ed06273f4ead5ca0c6f66f3c0c764","family:tylofen-exir":"d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd","family:faramox-bd-200":"4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9"})) assert(registry.entries.some(p=>p.productKey===k&&p.sha256===h&&p.sourceManifest==='20261215-owner-nine-original-references.json'),'Missing owner-supplied visual');
 for (const [k,h] of Object.entries({"family:plamid-gut-kharazmi-15":"a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa","family:bromhexine-kharazmi-60":"071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8","family:ketoftalmic-sina-5":"7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac","family:guaiaphax-kharazmi-60":"171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a","family:stadin-g-raha-200":"3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd"})) assert(registry.entries.some(p=>p.productKey===k && p.sha256===h && p.sourceManifest==='20261215-owner-cetadin-eight-references.json'), 'Missing owner-approved source visual');
 for (const [key,[hash]] of Object.entries(daanaPins)) assert(registry.entries.some(p => p.productKey === key && p.sha256 === hash && p.sourceManifest === daanaManifest), 'Missing authorized Daana photo: ' + key);
+assert(registry.entries.some(p => p.productKey === 'family:dex-debet-alhavi-120' && p.sourceManifest === dexManifest), 'Missing exact Dex DiBet 120 mL visual');
 assert(registry.entries.some(p => p.productKey === 'family:salbutamol-emad-120' && p.sourceManifest === emadManifest && p.visualKind === 'manufacturer_visual'), 'Missing manufacturer image for the Emad package');
 const publishedPaths = new Set(registry.entries.map(p => p.path));
 for (const name of readdirSync(resolve(root, 'public/assets/images/published-products'))) {
