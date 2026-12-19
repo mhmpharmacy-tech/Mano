@@ -521,6 +521,21 @@
         "https://manokid.com/#/product-atlas"
       ],
       "note": "Live marker and homepage bytes match care-review 13b2c2415633c94c6bf7ad7cfcb263f67bc646e4, a verified descendant retaining all seven Atlas files. Retired queries showed no cards/images, hyphenated LF returned one, and comparison expanded 40 to 80 and clearly retained an older selection. GitHub showed a newer descendant deployment success, so no exact latest-main live parity or independent deployment ID-to-served-SHA claim. Eight exact #753 push workflows passed."
+    },
+    {
+      "id": "20261219-folimax-761-review-repair",
+      "type": "image-review",
+      "observed_main": "f839b9cf28ca65b097148f50954a643f1824a26d",
+      "catalog_id": "family:alltone-folimax-30",
+      "status": "review_derivative_repaired_in_draft_only",
+      "source": "https://darunet.com/product/alltone-folimax/",
+      "original_sha256": "9593dddb8afc3305e05d3973cc777a3bec0c07a2e8da25aac8483cebaa740bb0",
+      "output_sha256": "d98ffb1fa9f384c4a4937175e18b8cda4bc5b97e0621041d5680f87146c531ad",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/761",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/756"
+      ],
+      "note": "Full local decode and reviewed 1600px lossless WebP, complete Git blob SHA and size verified in draft. Original retailer/source blob unchanged. Reuse/visual decision remains pending; no public mapping or main changes. The six exact 5 mL Chlobiotic regulator attachments returned 503; separate 10 mL candidate stayed representative only (#752)."
     }
   ]
 }
