@@ -509,6 +509,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50459135946"
       ],
       "note": "Only #753 merged after all six exact candidate workflows passed. Browser and Android smoke passed on candidate, not claimed on resulting main or live yet. Source proposals untouched."
+    },
+    {
+      "id": "20261219-pr753-live-13b2c24-smoke",
+      "type": "deployment",
+      "observed_main": "70260235b5eafcbb5affc7905b5c837cb4185a59",
+      "status": "pr753_verified_on_live_review_descendant",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/753",
+        "https://manokid.com/mano-release.json",
+        "https://manokid.com/#/product-atlas"
+      ],
+      "note": "Live marker and homepage bytes match care-review 13b2c2415633c94c6bf7ad7cfcb263f67bc646e4, a verified descendant retaining all seven Atlas files. Retired queries showed no cards/images, hyphenated LF returned one, and comparison expanded 40 to 80 and clearly retained an older selection. GitHub showed a newer descendant deployment success, so no exact latest-main live parity or independent deployment ID-to-served-SHA claim. Eight exact #753 push workflows passed."
     }
   ]
 }
