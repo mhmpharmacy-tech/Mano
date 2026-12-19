@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { AtlasBrowseSession, type AtlasBrowseState } from '../components/atlasBrowseSession.ts';
 import { AtlasProductDetail } from '../components/AtlasProductDetail.tsx';
 import { AtlasCompare } from '../components/AtlasCompare.tsx';
+import { LensLabelLookup } from '../components/LensLabelLookup.tsx';
 import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
 import { useMano } from '../state/ManoStore.tsx';
 
@@ -38,7 +39,7 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
       onBackHome={() => navigate({ name: 'home' })}
     />
     <AtlasBrowseSession.Provider value={{snapshot, remember}}>
-      <PublicProductPhotos atlasMode afterSearch={<AtlasCompare />} />
+      <PublicProductPhotos atlasMode afterSearch={<><LensLabelLookup /><AtlasCompare /></>} />
     </AtlasBrowseSession.Provider>
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">
       <h2 className="font-bold">برای تطبیق با دستور مصرف نیاز به کمک دارید؟</h2>

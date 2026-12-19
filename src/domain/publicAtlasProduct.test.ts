@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
+import { findLensLabelCandidates, findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 
 test('known public visual has a product detail and editable question draft',()=>{
   const key='base:kharazmi-adsol';
@@ -97,4 +97,24 @@ test('a written 250 mg/5 mL query does not inherit strength from a different pac
   assert.ok(results.some(product => product.key === 'family:cephalexin-dana-250'));
   assert.ok(!results.some(product => product.key === 'family:cephalexin-dana-125'));
   assert.deepEqual(searchPublicAtlasProducts('cephalexin 250 mg/1 mL'), []);
+});
+
+test('local Lens preserves direct catalog reference and compares literal identity text only',()=>{
+  const key='family:cephalexin-dana-250';
+  const photo=atlasProductPhotoState(key);
+  assert.equal(photo.kind,'available');
+  if(photo.kind!=='available')throw new Error('Expected preserved exact product visual');
+  assert.equal(photo.entry.visual.productKey,key);
+  assert.equal(photo.entry.representative,false);
+  const c=findLensLabelCandidates('سفال ایکس',{strength:'125 mg/5 mL'}).candidates.find(x=>x.product.key===key);
+  assert.ok(c);
+  assert.equal(c.referenceKind,'appearance_reference');
+  assert.equal(c.rows.find(x=>x.key==='strength')?.status,'different_text');
+  for(const query of ['', '250','تاماویر'])assert.equal(findLensLabelCandidates(query).total,0);
+});
+test('local Lens leaves unentered identity unknown and does not infer a photo from another strength',()=>{
+  const c=findLensLabelCandidates('پالمیکورت').candidates.find(x=>x.product.key==='family:pulmicort-cobel-neb-025');
+  assert.ok(c);
+  assert.equal(c.referenceKind,'different_strength');
+  assert.ok(c.rows.every(x=>x.status==='unknown'));
 });

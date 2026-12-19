@@ -4,10 +4,11 @@ import catalog from '../data/clinical-rules/unified-product-review.json';
 import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import { publishedPackageVisualFor } from './publishedPackageVisual.ts';
 import { createPackageSearchMatcher, normalizePackageSearch } from './packagePhotoSearch.ts';
-import { compareAtlasField, type AtlasIdentity } from './atlasComparison.ts';
+import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from './atlasComparison.ts';
+import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
 type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean };
-export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; reportedIdentity?: AtlasIdentity | null };
+export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null };
 type Entry = { visual: Visual; representative: boolean };
 const excluded = new Set<string>(scope.excludedKeys);
 const products = new Map((catalog.items as AtlasProduct[]).filter(p=>!excluded.has(p.key)).map(p=>[p.key,p]));
@@ -129,4 +130,21 @@ export function atlasQuestionDraft(topic?: string): string {
   const product = products.get(topic.slice(6));
   if (!product) return '';
   return ('پرسش درباره محصول اطلس: '+product.name+'\nغلظت و شکل روی بسته واقعی: \nپرسش من: ').slice(0,350);
+}
+
+// Search written catalog identity only; do not infer a match from any package image.
+const lensConflicts=readIdentityConflictKeys(catalog.items);
+export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentity={}){
+ const query=normalizePackageSearch(nameOrBrand);
+ if(query.length<2||query.length>160||!/[\p{L}]/u.test(query))return {total:0,candidates:[]};
+ const matches=createPackageSearchMatcher(query);
+ const matched=publicAtlasProducts.filter(product=>matches([product.name,product.company??''].join(' ')));
+ return {total:matched.length,candidates:matched.slice(0,20).map(product=>{
+   const photo=atlasProductPhotoState(product.key);
+   const visual=photo.kind==='available'?photo.entry:undefined;
+   const conflict=!lensConflicts||lensConflicts.has(product.key)||product.sourceStatus==='conflict'||visual?.visual.identityConflictReferenceOnly===true;
+   const rows=compareAtlasIdentities(product.reportedIdentity??{},observed);
+   const referenceKind=photo.kind==='different-strength'?'different_strength':!visual?'none':conflict?'conflict_reference':visual.representative?'representative':visual.visual.visualKind==='reference_reconstruction'?'reconstruction':'appearance_reference';
+   return {product,rows,conflict,referenceKind} as const;
+ })};
 }
