@@ -442,7 +442,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
           >
             <span className="flex items-center gap-2">
               <AlertOctagon aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
-              <span>علائم خطر و تماس فوری ۱۱۵</span>
+              <span>علائم خطر و راهنمای اورژانس</span>
             </span>
             <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
           </button>
