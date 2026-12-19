@@ -1003,6 +1003,31 @@
         "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%D9%81%D8%A7%D9%85%D9%88%DA%A9%DB%8C%D8%AF-40%D9%85%DB%8C%D9%84/"
       ],
       "note": "Iranian product listing identifies Shaygan Famokid powder for oral suspension 40 mg/5 mL, 50 mL. Unverified pack photographs were not imported, including same-volume foreign Famomax. Current Iranian leaflet, manufacturer role and photo reuse not established."
+    },
+    {
+      "id": "20261219-nixada-loratadine-60-irc-attachments",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "exact_iran_catalog_record_regulator_attachments_503_no_image",
+      "evidence": [
+        "https://pillix.ir/medicine/med-36h8",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=e64ec2ef-39fb-4208-908e-bbd65a54af55",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=27677cb4-8fbd-4525-8694-233b1e446ccd"
+      ],
+      "note": "Nixada loratadine 5 mg/5 mL, 60 mL, Nik Saman Darou. Gallery has one package and one appearance attachment. Listed validity date is historical; not current authorization. Do not substitute desloratadine or different brand. Direct retrieval returned HTTP 503 text/plain rather than image bytes. No exact pack, leaflet, reuse, or clinical approval established."
+    },
+    {
+      "id": "20261219-flutizox-jaber-50-irc-attachments",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "exact_iran_catalog_record_regulator_attachments_503_no_image",
+      "evidence": [
+        "https://pillix.ir/medicine/med-bv3b",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=c97d3c35-8f9f-47b2-bb79-9befc7ad3d46",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a97a57ee-85ce-4586-849a-d06508f52742",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=157d8ad5-0bf4-4259-9e22-f94c74bad93c"
+      ],
+      "note": "Jaber Flutizox 50 microgram per actuation, 120 actuations. Gallery has three package attachments. Do not substitute 250 microgram or Flixotide. Listed validity date is historical; not current authorization. Direct retrieval returned HTTP 503 text/plain rather than image bytes. No exact pack, leaflet, reuse, or clinical approval established."
     }
   ]
 }
