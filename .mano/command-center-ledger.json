@@ -956,6 +956,32 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/2"
       ],
       "note": "23 open drafts compared at file-blob level. Exact CI: #771, #767; review only #778 and #639 synced. #746 recover absent evidence without replacing newer provenance; #728 separate metadata from pack rights; #630 archival metadata, not acquisition workflow; #345 requires an exact legible original. #724 recover only current workflow-specific dependency fixes after #747; #636 offline archive round trip; #665 gated on that and independently verified deployment environment; #387 selective recovery only, 47/114 paths already exact. #631 #627 #623 #617 #587 isolated synthetic experiments, not runtime; #582 pharmacist evidence review; #9 historical safety and preserve; #8 #4 #3 #2 preserve legacy, no wholesale merge. No deletion or deployment."
+    },
+    {
+      "id": "20261219-9506b02-picodrop-15-irc-photo-hold",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "catalog_id": "family:picodrop-nona-15",
+      "status": "exact_listing_found_regulator_image_not_verified",
+      "evidence": [
+        "https://pillix.ir/medicine/med-50al",
+        "https://shafacenter.com/product/drops-pyk-and-drap-nan-and-dar-and-pars-30-ml/",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/751"
+      ],
+      "note": "Two Iranian listings identify the 15 mL 7.5 mg/mL variant. Pillix links five IRC-hosted gallery attachments (four package attachments and one appearance attachment); retrieval did not produce image bytes. 30 mL retailer imagery is not exact for 15 mL; existing representative disclosure preserved. Historical license date is not verification of current status. No clinical or reuse clearance."
+    },
+    {
+      "id": "20261219-9506b02-pulmicort-two-distinct-cobel-listings",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "separate_iranian_catalog_listings_regional_images_only",
+      "evidence": [
+        "https://pillix.ir/medicine/med-9ugn",
+        "https://pillix.ir/medicine/med-3fk8",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/719",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/9506b02d7032a8ac20a7ef0cf884fb292673b116/src/data/catalog-review/atlas-regional-pack-references.json"
+      ],
+      "note": "Cobel listings distinguish 0.25 mg/mL and 0.5 mg/mL, each 2 mL. Current main has separate regional images, with Iranian pack, label text, and clinical approval flags false. The 2 mL volume is not the concentration. No asset changed or declared a verified Iranian pack."
     }
   ]
 }
