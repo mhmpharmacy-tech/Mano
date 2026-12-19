@@ -703,6 +703,28 @@
         "https://manokid.com/#/product-atlas/family%3Apicodrop-nona-15"
       ],
       "note": "Exact merge SHA had 8 successful push workflows. Live page displays loaded 1600x1600 30 mL representative with explicit 15 mL record disclosure; no independent image-rights confirmation; no clinical change inferred."
+    },
+    {
+      "id": "20261219-00b7bcd-atlas-category-merge",
+      "type": "merge",
+      "observed_main": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+      "status": "merged-live-not-yet-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/770",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Eleven PR checks passed; exact two-file category/search patch merged, preserves typed query. Direct site marker at subsequent check remained care-review aaee744."
+    },
+    {
+      "id": "20261219-aaee744-reference-badge-live",
+      "type": "deployment",
+      "observed_main": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+      "status": "care-review-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/772",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Direct live marker returned the exact #772 merge aaee744 as care-review. No public activation inferred."
     }
   ]
 }
