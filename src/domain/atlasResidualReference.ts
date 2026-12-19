@@ -3,21 +3,21 @@ import regional from '../data/catalog-review/atlas-regional-pack-references.json
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import { findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
-type ResidualReference = {kind:'related_form'|'related_strength'|'recall_only'|'general_only'|'regional_pack'|'adult_pack';path:string;title:string;warning:string;noticeUrl?:string};
+type ResidualReference = {kind:'related_form'|'related_strength'|'same_form_strength_other_brand'|'unavailable'|'recall_only'|'general_only'|'regional_pack'|'adult_pack';path:string;title:string;warning:string;noticeUrl?:string;iranNoticeUrl?:string};
 const triamcinolone: ResidualReference = {
-  kind:'related_form',
-  path:'/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp',
-  title:'مرجع مرتبط: کرم تریامسینولون عماد، نه پماد',
-  warning:'تصویر متعلق به کرم است. فرآورده ثبت‌شده پماد ۰٫۱٪ است؛ شکل دارویی را مستقل بررسی کنید. تصویر مجوز جایگزینی نیست.',
+  kind:'same_form_strength_other_brand',
+  path:'/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp',
+  title:'تصویر نماینده: پماد تریلوتاپ سبحان دارو ۰٫۱٪، ۱۵ گرم',
+  warning:'بسته تریلوتاپ سبحان دارو، پماد تریامسینولون استوناید ۰٫۱٪ است؛ تصویر دقیق ایران دارو یا تریمیزان بهوزان نیست. برای جایگزینی یا تعیین مصرف استفاده نشود.',
 };
 const special:Record<string,ResidualReference>={
   'family:triamcinolone-irandarou-oint-15':triamcinolone,
   'family:trimizan-behvazan-oint-15':triamcinolone,
   'family:oseltamivir-mahhakim-60':{
-    kind:'related_strength',
-    path:'/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp',
-    title:'غلظت ثبت‌شده اوسلتامیویر: ۳۰ mg/5 mL؛ تصویر مرجع متفاوت (تاماویر ۶۰ mg/5 mL)',
-    warning:'محصول ثبت‌شده ماه داروی حکیم: ۳۰ mg/5 mL، حجم نهایی ۶۰ mL. عکس مربوط به تاماویر ۶۰ mg/5 mL، ۷۵ mL است؛ دو برابر غلظت ثبت‌شده و خارج از فهرست فعال. برای تعیین دوز، حجم مصرف، مقدار آب آماده‌سازی یا جایگزینی از این عکس استفاده نشود. بسته واقعی را با داروساز بررسی کنید.',
+    kind:'unavailable',
+    path:'',
+    title:'غلظت ثبت‌شده اوسلتامیویر: ۳۰ mg/5 mL؛ عکس دقیق در دسترس نیست',
+    warning:'محصول ثبت‌شده ماه داروی حکیم: ۳۰ mg/5 mL، حجم نهایی ۶۰ mL. تصویر تاماویر ۶۰ mg/5 mL و ۷۵ mL به علت غلظت متفاوت نمایش داده نمی‌شود؛ برای تعیین دوز یا جایگزینی استفاده نشود. بسته واقعی را با داروساز بررسی کنید.',
   },
   'family:alfamino-400-recall-review':{
     kind:'recall_only',
@@ -25,6 +25,7 @@ const special:Record<string,ResidualReference>={
     title:'تصویر شناسایی بسته برای بررسی فراخوان',
     warning:'تطابق بسته بازار ایران و سری ساخت تأیید نشده است. شماره سری ساخت و اطلاعیه جاری را بررسی کنید؛ سری‌های فراخوان‌شده را عرضه یا مصرف نکنید. این تصویر مجوز مصرف نیست.',
     noticeUrl:'https://www.nestle-mena.com/en/media/pressreleases/allpressreleases/voluntary-recall-notice-limited-infant-formula-batches',
+    iranNoticeUrl:'https://www.nestle.ir/fa/media/pressreleases/allpressreleases/%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%B1%DA%A9%D8%AA-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-0',
   },
 };
 const generalKeys=new Set(['family:alltone-folimax-30','family:vitabiotics-feroglobin-plus-liquid-200']);

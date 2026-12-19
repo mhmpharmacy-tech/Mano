@@ -59,11 +59,13 @@ class VisualAliasesTest(unittest.TestCase):
         keys=frozenset({"family:oseltamivir-mahhakim-60"})
         row={"activeReviewKeys":list(keys)}
         self.assertEqual(queue.residual_gallery_status(row,set()),"unresolved")
-        self.assertEqual(queue.residual_gallery_status(row,{keys}),"related_strength_reference")
+        self.assertEqual(queue.residual_gallery_status(row,{keys}),"unresolved")
         self.assertEqual(queue.residual_gallery_status({**row,"activePublishedVisualKeys":list(keys)},{keys}),None)
         self.assertEqual(queue.residual_gallery_status({**row,"activeReviewKeys":[]},{keys}),None)
         self.assertEqual(queue.residual_gallery_status({**row,"activeGeneralReferenceKeys":list(keys)},set()),"general_reference_only")
         self.assertEqual(queue.residual_gallery_status({**row,"activeReviewKeys":[*keys,"other"]},{keys}),"unresolved")
+        ointment=frozenset({"family:triamcinolone-irandarou-oint-15","family:trimizan-behvazan-oint-15"})
+        self.assertEqual(queue.residual_gallery_status({"activeReviewKeys":list(ointment)},{ointment}),"same_form_strength_other_brand_reference")
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-20",
+  "baseMain": "7db8e217c60a42c2edabc4a9a26a3c88bab61aeb",
+  "mode": "PROFESSIONAL_REVIEW_ONLY",
+  "extends": "monograph-remaining-supplements-and-identity-holds-batch-14.json",
+  "scope": "Supplemental source reconciliation; no runtime, catalog, image, dose or eligibility changes. All reported local registration dates are secondary listings, not current regulator verification.",
+  "sourceRegister": [
+    {
+      "id": "us_label",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=330ac1f7-d583-454d-96bf-37c5af31a369",
+      "type": "foreign product labeling",
+      "accessedOn": "2026-12-20",
+      "scope": "Tobradex ophthalmic suspension 3 mg/mL + 1 mg/mL, not ST or ointment"
+    },
+    {
+      "id": "sg_ndf",
+      "url": "https://www.ndf.gov.sg/about-drugs/product-information/sin04438p/",
+      "type": "national formulary",
+      "accessedOn": "2026-12-20",
+      "scope": "Read suspension-specific portions; distinct ointment sections not transferred"
+    },
+    {
+      "id": "tob_ir2",
+      "url": "https://pillix.ir/medicine/med-2yck",
+      "type": "secondary historical Iranian listing",
+      "accessedOn": "2026-12-20",
+      "scope": "Reza Darou Pars; Alcon-Couvreur; 5 mL; license date reported as 1395/06/03"
+    },
+    {
+      "id": "ph_k",
+      "url": "https://pillix.ir/medicine/med-ih96",
+      "type": "secondary Iranian listing",
+      "accessedOn": "2026-12-20",
+      "scope": "Kimiagar Toos 10 mL; reported date 1405/11/23"
+    },
+    {
+      "id": "ph_h",
+      "url": "https://pillix.ir/medicine/med-j12w",
+      "type": "secondary Iranian listing",
+      "accessedOn": "2026-12-20",
+      "scope": "Hannan Borujen 10 mL; reported date 1404/10/22"
+    },
+    {
+      "id": "ph_sep",
+      "url": "https://pillix.ir/medicine/med-21vi",
+      "type": "secondary Iranian listing",
+      "accessedOn": "2026-12-20",
+      "scope": "Sepidaj 10 mL; reported date 1407/07/04; new brand lead, not catalog import"
+    },
+    {
+      "id": "ph_store",
+      "url": "https://ebneyamin.ir/Store/kimiyagar-toos-glycerin-phenique-ear-drops-10-ml/",
+      "type": "retailer identity corroboration only",
+      "accessedOn": "2026-12-20",
+      "scope": "Kimiagar Toos 10 mL page reports unavailable; not a current stock assertion or official clinical label"
+    },
+    {
+      "id": "aaohns",
+      "url": "https://aao-hnsfjournals.onlinelibrary.wiley.com/doi/full/10.1177/0194599816671491",
+      "type": "clinical practice guideline 2017",
+      "accessedOn": "2026-12-20",
+      "scope": "Cerumen impaction, KAS 6 and table 8; class-level safety, not approval of phenol-glycerin"
+    }
+  ],
+  "rows": [
+    {
+      "id": "tobramycin-dexamethasone-eye",
+      "productKeys": [
+        "family:tobradex-reza-5"
+      ],
+      "excludedProductKeys": [
+        "family:combistil-sinapishgam-5"
+      ],
+      "reviewStatus": "historical_identity_documented_with_foreign_label_reconciliation",
+      "refs": [
+        "us_label",
+        "sg_ndf",
+        "tob_ir2"
+      ],
+      "identityReviewFa": "رکورد ثانویهٔ ایران مربوط به سوسپانسیون چشمی ۵ میلی‌لیتر، توبرامایسین ۳ و دگزامتازون ۱ میلی‌گرم بر میلی‌لیتر است. تاریخ اعتبار گزارش‌شده ۱۳۹۵/۰۶/۰۳ تاریخی است؛ تجدید پروانه، وضعیت عرضه، بروشور و بستهٔ فعلی ایران احراز نشده‌اند. با TOBRADEX ST یا پماد جایگزین نشود.",
+      "mechanismFa": "توبرامایسین آنتی‌بیوتیک آمینوگلیکوزیدی است؛ دگزامتازون پاسخ التهابی را کاهش می‌دهد و ممکن است دفاع موضعی میزبان را تضعیف کند.",
+      "pkFa": "برچسب آمریکا مقدار جذب سیستمیک این سوسپانسیون را مشخص نکرده است؛ جذب سیستمیک پس از مصرف چشمی ممکن است. داده‌های تزریقی نباید برای نیمه‌عمر این فرآورده استفاده شود.",
+      "pediatricEvidenceFa": "برچسب آمریکا ایمنی و اثربخشی زیر دو سال را احرازنشده می‌داند؛ برگهٔ فرمولاری سنگاپور برای سوسپانسیون، ایمنی و اثربخشی کودکان را احرازنشده ذکر می‌کند. هیچ‌یک به معنی مجوز مصرف مستقل برای کودک ایرانی نیست.",
+      "contraindicationsFa": "برچسب خارجی کراتیت هرپسی اپی‌تلیال، بیماری‌های ویروسی مشخص قرنیه و ملتحمه، عفونت مایکوباکتریایی یا قارچی چشم و حساسیت به اجزا را منع مصرف ذکر می‌کند.",
+      "monitoringFa": "در مصرف طولانی، خطر افزایش فشار داخل چشم، گلوکوم، کاتاراکت، تأخیر ترمیم زخم و عفونت ثانویه مطرح است؛ استروئید می‌تواند عفونت را پنهان یا تشدید کند. نیاز به ارزیابی چشم‌پزشکی و پایش فشار داخل چشم؛ نه توصیهٔ OTC.",
+      "administrationEvidenceFa": "در برگهٔ سنگاپور، تکان دادن سوسپانسیون پیش از مصرف، جلوگیری از تماس نوک قطره‌چکان و فاصله ۵ دقیقه‌ای مصرف فرآورده‌های چشمی ذکر شده است؛ این شواهد صرفاً برای بررسی حرفه‌ای نگهداری می‌شوند.",
+      "renalHepaticFa": "ایمنی و اثربخشی در اختلال کلیوی یا کبدی در برگهٔ سنگاپور احراز نشده است.",
+      "pregnancyLactationFa": "برچسب آمریکا دادهٔ کافی کنترل‌شده بارداری ندارد و تصمیم بر اساس منفعت و خطر است؛ در شیردهی احتیاط و ارزیابی تخصصی لازم است.",
+      "blockingReason": "Exact current Iranian product label and availability unverified; pediatric scope differs across foreign labels.",
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "phenol-glycerin-otic-review",
+      "productKeys": [
+        "family:phenolglycerin-kimiagar-10",
+        "family:phenolglycerin-hannan-10"
+      ],
+      "reviewStatus": "local_listing_identity_documented_with_guideline_safety",
+      "refs": [
+        "ph_k",
+        "ph_h",
+        "ph_sep",
+        "ph_store",
+        "aaohns"
+      ],
+      "identityReviewFa": "سه رکورد ثانویهٔ ایرانی با محلول گوشی ۱۰ میلی‌لیتر و نسبت ثبت‌شده فنل ۶٫۴ گرم به گلیسرین ۹۳٫۶ گرم یافت شد: کیمیاگر طوس، حنان بروجن و سپیداج. تاریخ‌های اعتبار گزارش‌شده به ترتیب ۱۴۰۵/۱۱/۲۳، ۱۴۰۴/۱۰/۲۲ و ۱۴۰۷/۰۷/۰۴ هستند؛ این تاریخ‌ها بدون تأیید مستقیم سازمان غذا و دارو یا مشاهده بسته، دلیل عرضه یا اعتبار فعلی نیستند. سپیداج فقط سرنخ نام تجاری است و کلید محصول جدید ایجاد نشده است.",
+      "concentrationGuardFa": "نسبت جرمی به مقدار mg/mL یا mg/drop تبدیل نشود؛ حجم بطری ۱۰ میلی‌لیتر برای این محاسبه کافی نیست.",
+      "clinicalSafetyFa": "راهنمای تخصصی جرم گوش، مواد نرم‌کننده جرم را در پردهٔ صماخ غیرسالم توصیه نمی‌کند و برای کودکان زیر سه سال نیز محدودیت بیان می‌کند. این قاعدهٔ سطح کلاس، اثبات ایمنی فنل-گلیسرین یا تعیین حداقل سن مصرف این محصول نیست.",
+      "blockingReason": "Current exact manufacturer leaflet, density/dispensing details and age-specific indication unverified. No pediatric or family dosing.",
+      "mechanismFa": null,
+      "pkFa": null,
+      "halfLife": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "ownerExclusionsUnchanged": [
+    "family:cofex-toliddaru-60",
+    "family:combistil-sinapishgam-5"
+  ],
+  "releaseGate": "Keep both profiles held. No clinical or visual approval, dose engine import, family publication, or brand substitution. Requires exact current Iranian label and pharmacist review."
+}
