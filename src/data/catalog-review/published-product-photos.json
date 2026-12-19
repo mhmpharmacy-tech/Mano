@@ -3874,6 +3874,19 @@
       "publicationAuthorizedOn": "2026-12-18",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:salbutamol-emad-120",
+      "name": "سالبوتامول عماد — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a.jpg",
+      "sha256": "eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a",
+      "visualKind": "manufacturer_visual",
+      "sourcePage": "https://emaddarmanpars.com/fa/Store/Details/36",
+      "sourceManifest": "20261219-owner-authorized-emad-120-photo.json",
+      "publicationAuthorizedOn": "2026-12-19",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
     }
   ]
 }
