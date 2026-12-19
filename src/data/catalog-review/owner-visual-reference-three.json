@@ -55,6 +55,24 @@
       "visualApprovalBasis": "owner_visual_attestation_2026-12-19",
       "limitation": "طرح مرجع بسته است. تطابق با بسته جاری بازار ایران و متن برچسب تأیید نشده است.",
       "displayScope": "family_representative"
+    },
+    {
+      "productKey": "family:picodrop-nona-15",
+      "name": "پیکودراپ نونا — سدیم پیکوسولفات قطره خوراکی 7.5 mg/mL، ۳۰ میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/family-representatives/923c698df48ea8eab8f9fed73e46ef02923ce920e37393abe818567fd95b2804.webp",
+      "sha256": "923c698df48ea8eab8f9fed73e46ef02923ce920e37393abe818567fd95b2804",
+      "visualKind": "family_representative",
+      "sourceProductKey": "family:picodrop-nona-15",
+      "sourceName": "پیکودراپ نونا — سدیم پیکوسولفات قطره خوراکی 7.5 mg/mL، ۳۰ میلی‌لیتر",
+      "sourceArchive": "docs/review/assets/picodrop-nona-30-representative/source.jpg",
+      "imageOrigin": "real_photograph",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "ownerVisualApproved": true,
+      "visualApprovalBasis": "owner_visual_attestation_2026-12-19",
+      "limitation": "عکس نماینده بسته ۳۰ میلی‌لیتری است؛ رکورد انتخابی ۱۵ میلی‌لیتر است. حجم، متن برچسب و مقدار مصرف از تصویر تعیین نشود.",
+      "displayScope": "family_representative"
     }
   ]
 }
