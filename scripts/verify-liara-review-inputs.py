@@ -50,6 +50,13 @@ def inventory(root):
     for rel in re.findall(r"""['"](docs/review/[^'"]+)['"]""", validator.read_text(encoding="utf-8")):
         if resolve_inside(root, rel).is_file():
             paths.add(rel)
+            # Archive photo literals select a sibling manifest dynamically in the
+            # published-photo validator. Preserve the manifest, not the whole review tree.
+            archive = PurePosixPath(rel)
+            if archive.parts[:3] == ("docs", "review", "packshots") and len(archive.parts) == 5:
+                manifest = str(archive.with_name("manifest.json"))
+                if resolve_inside(root, manifest).is_file():
+                    paths.add(manifest)
     for folder in ("20261215-owner-selected-ten", "20261215-owner-nine-originals", "20261215-owner-cetadin-eight-originals"):
         base = f"docs/review/packshots/{folder}"
         rel = f"{base}/manifest.json"
