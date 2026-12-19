@@ -902,6 +902,28 @@
         "https://daroosanj.com/drug/triamcinolone/trilotop"
       ],
       "note": "physical carton and tube photograph; Trilotop 0.1%, 15g topical ointment printed on tube and carton; Persian panel identifies Sobhan Darou. Red surface, color cast; no SOP pass. Pillix https://pillix.ir/medicine/med-detp corroborates acetonide. Gallery IRC 8409649416236881 conflicts with textual IRC 2256597325727103; do not map as exact SKU.; actual bytes saved privately; PR #778 metadata updated; no mapping, SOP, clinical approval, or runtime import."
+    },
+    {
+      "id": "20261219-94aab8e-atlas-comparison-live",
+      "type": "deployment",
+      "observed_main": "9ef82da98a54936d24baa7d5b1e85806884c9cb8",
+      "status": "care-review-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/769",
+        "https://manokid.com/mano-release.json"
+      ],
+      "note": "Direct live marker returned exact comparison merge 94aab8e as care-review. No public activation inferred."
+    },
+    {
+      "id": "20261219-6456178-home-warning-copy-merge",
+      "type": "merge",
+      "observed_main": "9ef82da98a54936d24baa7d5b1e85806884c9cb8",
+      "status": "merged-live-not-yet-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/768",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50498121638"
+      ],
+      "note": "Eight exact PR checks passed, including both browsers and enlarged-text keyboard focus. General home wording and entry labels changed; severe-symptom escalation and actual emergency controls retained."
     }
   ]
 }
