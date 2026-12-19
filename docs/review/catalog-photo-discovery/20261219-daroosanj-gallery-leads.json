@@ -12,7 +12,9 @@
     "neither": 7,
     "sourceCandidates": 3,
     "directImageLinks": 8,
-    "newImages": 0
+    "newImages": 0,
+    "newPackVariantLeads": 2,
+    "existingVisualProvenanceLeads": 1
   },
   "inventoryScope": "Historical 80 target keys, excluding owner-excluded keys; not total family group coverage or proof of display or SOP. Direct entries include exact and representative registry entries; other members are review links, not automatic substitutions.",
   "unresolvedDirectRegistryTargets": [
@@ -188,14 +190,20 @@
       ],
       "originType": "source_gallery_claimed_photograph_unverified",
       "identityStatus": "secondary_page_only",
-      "limitation": "30 tablets stated. Owner preference for Actolukast as representative; not Daroupakhsh exact brand. Direct download timed out; inspect original, confirm chewable and strength, record rights and normalize only after acquisition.",
+      "limitation": "Actolukast 5 mg is already present in published registry. Preserve existing reference and do not reacquire for coverage or replace it without identity or SOP improvement demonstrated. The Daroupakhsh exact brand remains distinct; these source links are provenance leads only. Direct download timed out.",
       "originalHash": null,
       "outputHash": null,
       "bytesAcquired": false,
       "visualApproved": false,
       "sopPassed": false,
       "productionDisplayAllowed": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "sourceProductKey": "family:actolukast-5-chew",
+      "existingPublishedReference": {
+        "path": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+        "sha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+        "visualKind": "package_reference"
+      }
     },
     {
       "targetKey": "family:triamcinolone-irandarou-oint-15",
@@ -249,5 +257,5 @@
     "https://pillix.ir/medicine/med-owmc",
     "https://daroomaroo.com/product/قرص-جویدنی-اکتولوکاست-5-میلی-گرم-actolukast-5mg/"
   ],
-  "notes": "Source image hrefs obtained by opening gallery links. No photo content independently inspected in this turn. No Pillix image used. No clinical or runtime change. Retain all separate strengths, formulations and recall holds."
+  "notes": "Source image hrefs obtained by opening gallery links. No photo content independently inspected in this turn. No Pillix image used. No clinical or runtime change. Retain all separate strengths, formulations and recall holds. Actolukast existing direct registry entry confirmed by exact catalog key; not new group coverage."
 }
