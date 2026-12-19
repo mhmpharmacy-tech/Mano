@@ -1,3 +1,4 @@
+import { supplementPublishedVisualFor } from '../domain/supplementPublishedVisual.ts';
 import { VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
 import React from 'react';
 import { DisclosureSection } from './DisclosureSection.tsx';
@@ -114,6 +115,8 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
               onCompareVariant != null &&
               (findCompareCategoryByVariantId(variant.id)?.variants.length ?? 0) >= 2;
             const ageSuitability = evaluateVariantAgeSuitability(variant.id, childAgeMonths);
+            // The pinned visual supplies its own caption; the legacy badge describes a different asset.
+            const publishedReference = supplementPublishedVisualFor(variant.id);
             const provenance = resolveAssetProvenance(variant.id, variant.photoPath);
             const differentiators = extractVariantDifferentiators(
               `${variant.nameFa} ${variant.dosageFormFa} ${variant.elementalPerMlFa ?? ''}`,
@@ -165,12 +168,12 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                       {variant.brandMakerFa} · <span className="font-bold text-[var(--mano-primary)]">{variant.dosageFormFa}</span> · {variant.ageRangeFa}
                     </div>
                     <div className="flex flex-wrap gap-1.5 pt-1">
-                      <span
+                      {!publishedReference && <span
                         data-testid={`variant-provenance-${variant.id}`}
                         className={`rounded-lg border px-2 py-0.5 text-xs font-bold ${provenanceClass}`}
                       >
                         {provenance.labelFa}
-                      </span>
+                      </span>}
                       {differentiators.map((diff) => (
                         <span
                           key={diff.code}

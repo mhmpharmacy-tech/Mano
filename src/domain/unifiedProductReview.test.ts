@@ -571,7 +571,10 @@ import {ownerCatalogVisibleProducts} from './unifiedProductReview.ts';
 test('owner catalog scope hides only requested records without modifying source evidence',()=>{
  const visible=ownerCatalogVisibleProducts(d.items);
  assert.equal(d.items.length,550);
- assert.equal(visible.length,537);
+ assert.equal(visible.length,536);
+ assert.ok(!visible.some(p=>p.key==='base:nan-al110'));
+ assert.ok(visible.some(p=>p.key==='family:nan-expertpro-lf'));
+ assert.ok(d.items.some(p=>p.key==='base:nan-al110'));
  assert.ok(!visible.some(p=>p.key==='family:ciprofloxacin-irandarou-ointment-5'||p.key==='family:cofex-toliddaru-60'||p.key==='family:ibuprofen-kharazmi-40'));
  assert.ok(!visible.some(p=>p.key==='family:tobradex-reza-5'));
  assert.ok(d.items.some(p=>p.key==='family:tobradex-reza-5'));

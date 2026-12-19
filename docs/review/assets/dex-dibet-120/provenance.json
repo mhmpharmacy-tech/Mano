@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:dex-debet-alhavi-120",
+  "imageOrigin": "reference_artwork_crop",
+  "relationship": "exact_package_artwork_candidate",
+  "sourceBrand": "Dex DiBet",
+  "manufacturer": "Alhavi",
+  "sourceStrength": "dextromethorphan 15 mg/5 mL",
+  "sourceForm": "oral syrup",
+  "sourcePackMl": 120,
+  "sourcePage": "https://www.behance.net/gallery/83757181/Medicine-Packaging-Design-Deeezco",
+  "imageUrl": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/16c33a83757181.5d46a5dd33881.jpg",
+  "identityCrossCheck": "https://www.darooha.com/brands/dex-dibet",
+  "retrievedOn": "2026-12-19",
+  "originalFile": "source.jpg",
+  "originalSha256": "a53c6961af953e329ab2f6326d71ecbbc94b18263e87b817fed7f366297c8583",
+  "normalizedFile": "normalized-candidate.webp",
+  "normalizedSha256": "88f1b9a95490e266f10e3e87ff8d0973ac430273392a434e97e43bd2bbf76040",
+  "normalization": {
+    "canvas": [
+      1600,
+      1600
+    ],
+    "background": "#FFFFFF",
+    "longSidePx": 1312,
+    "format": "lossless_webp",
+    "method": "isolated left-hand Dex DiBet carton from design portfolio artwork",
+    "cropSourcePixels": [
+      264,
+      218,
+      631,
+      1060
+    ]
+  },
+  "rightsStatus": "unverified",
+  "reviewState": "pending_owner_visual_review",
+  "limitation": "Alternative carton view from the previously held design portfolio. Design artwork, not a photograph; current marketed pack identity and rights remain unverified.",
+  "photoApproved": false,
+  "clinicalApproved": false,
+  "productionDisplayAllowed": false,
+  "priorReference": "dex-dibet-120-design-reference.json"
+}
