@@ -146,26 +146,30 @@ export const HomeScreen: React.FC = () => {
           <button
             type="button"
             data-testid="home-family-entry"
+            aria-labelledby="home-family-title"
+            aria-describedby="home-family-description"
             onClick={() => navigate(privateCareEnabled ? { name: 'my-child', loginEntry: 'family' } : { name: 'my-child' })}
             className={HOME_ROLE_CARD + ' border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]'}
           >
             <span aria-hidden="true" className={HOME_ROLE_ICON + ' bg-white/15'}><ManoFeatureGlyph iconKey="Baby" className="h-5 w-5" /></span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-extrabold leading-6">{privateCareEnabled ? 'ورود خانواده' : 'فضای خانواده'}</span>
-              <span className="block text-xs leading-6">پرونده کودک و مراقبت</span>
+              <span id="home-family-title" className="block text-sm font-extrabold leading-6">{privateCareEnabled ? 'ورود خانواده' : 'فضای خانواده'}</span>
+              <span id="home-family-description" className="block text-xs leading-6">{privateCareEnabled ? 'ورود به حساب مراقبت و پروندهٔ کودک' : 'پروندهٔ محلی کودک روی همین دستگاه'}</span>
             </span>
             <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
           </button>
           <button
             type="button"
             data-testid="home-pharmacist-entry"
+            aria-labelledby="home-pharmacist-title"
+            aria-describedby="home-pharmacist-description"
             onClick={() => navigate(privateCareEnabled ? { name: 'ask-pharmacist', loginEntry: 'professional' } : { name: 'pharmacist-portal' })}
             className={HOME_ROLE_CARD + ' border-[var(--mano-plum-border)] bg-[var(--mano-surface)] text-[var(--mano-plum-ink)] hover:bg-[var(--mano-plum-soft)]'}
           >
             <span aria-hidden="true" className={HOME_ROLE_ICON + ' bg-[var(--mano-plum-soft)]'}><ManoFeatureGlyph iconKey="NotebookPen" className="h-5 w-5" /></span>
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-extrabold leading-6">{privateCareEnabled ? 'ورود داروساز' : 'پرتال داروسازان'}</span>
-              <span className="block text-xs leading-6 text-[var(--mano-muted)]">میز کار مستقل داروخانه</span>
+              <span id="home-pharmacist-title" className="block text-sm font-extrabold leading-6">{privateCareEnabled ? 'ورود داروساز' : 'راهنمای پرتال داروسازان'}</span>
+              <span id="home-pharmacist-description" className="block text-xs leading-6 text-[var(--mano-muted)]">{privateCareEnabled ? 'ورود به میز کار مستقل داروخانه' : 'مسیر آشنایی با ابزارهای داروساز'}</span>
             </span>
             <ArrowLeft aria-hidden="true" className="h-5 w-5 shrink-0" />
           </button>
