@@ -18,4 +18,5 @@ test('native RTL disclosures have a visible keyboard focus style and decorative 
   assert.match(s, /<ChevronDown aria-hidden="true"/);
   assert.match(s, /<bdi>\{item\}<\/bdi>/);
   assert.ok(s.includes('motion-safe:transition-transform'));
+  assert.ok(s.includes('[&[open]>summary>svg[data-atlas-disclosure]]:rotate-180'));
 });

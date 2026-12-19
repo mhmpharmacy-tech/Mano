@@ -3,10 +3,10 @@ import { ChevronDown, ClipboardList, HelpCircle, Users } from 'lucide-react';
 import {buildAtlasNutritionCounseling} from '../domain/atlasNutritionCounseling.ts';
 
 function NutritionDrawer({label, icon, children}:{label:ReactNode;icon?:ReactNode;children:ReactNode}){
- return <details className="group/nutrition-drawer min-w-0 overflow-hidden rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] open:border-[var(--mano-primary-border)]">
+ return <details className="[&[open]>summary>svg[data-atlas-disclosure]]:rotate-180 min-w-0 overflow-hidden rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] open:border-[var(--mano-primary-border)]">
   <summary className="flex min-h-[48px] cursor-pointer list-none items-center gap-2.5 px-3 py-2.5 text-sm font-bold text-[var(--mano-ink)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--mano-primary)] [&::-webkit-details-marker]:hidden">
    {icon}<span className="min-w-0 flex-1 break-words leading-6">{label}</span>
-   <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)] group-open/nutrition-drawer:rotate-180 motion-safe:transition-transform"/>
+   <ChevronDown aria-hidden="true" data-atlas-disclosure="" className="h-4 w-4 shrink-0 text-[var(--mano-primary)] motion-safe:transition-transform"/>
   </summary>
   <div className="min-w-0 space-y-2 border-t border-[var(--mano-hairline)] p-3">{children}</div>
  </details>;
