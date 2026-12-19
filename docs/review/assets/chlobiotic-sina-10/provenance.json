@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:clobiotic-sina-5",
+  "imageOrigin": "real_photograph",
+  "relationship": "family_representative_candidate",
+  "sourceBrand": "Chlobiotic",
+  "manufacturer": "Sina Darou",
+  "sourcePackMl": 10,
+  "targetPackMl": 5,
+  "sourceStrength": "0.5%",
+  "sourceForm": "ophthalmic drops",
+  "sourcePage": "https://setare.com/files/fa/news/1397/1/14/139465_621.jpg",
+  "imageUrl": "https://setare.com/files/fa/news/1397/1/14/139465_621.jpg",
+  "identityCrossCheck": "https://www.daroosazi.com/drug-brands/chlobiotic-0-5-oph-drop/",
+  "retrievedOn": "2026-12-19",
+  "originalFile": "source.jpg",
+  "originalSha256": "c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f",
+  "normalizedFile": "normalized-candidate.webp",
+  "normalizedSha256": "3fcd610a6ebaa0d386a7f5f81e6104e07c7dffbdda856714c18197482a49f54f",
+  "normalization": {
+    "canvas": [
+      1600,
+      1600
+    ],
+    "background": "#FFFFFF",
+    "longSidePx": 1312,
+    "format": "lossless_webp",
+    "method": "manual outer silhouette mask and proportional resize",
+    "cropSourcePixels": [
+      105,
+      123,
+      310,
+      482
+    ]
+  },
+  "rightsStatus": "unverified",
+  "reviewState": "pending_owner_visual_review",
+  "limitation": "Photo shows 10 mL, target record 5 mL. Family representative candidate only; no exact-pack or clinical approval.",
+  "photoApproved": false,
+  "clinicalApproved": false,
+  "productionDisplayAllowed": false
+}
