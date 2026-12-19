@@ -1073,7 +1073,12 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const status = section.getByTestId("atlas-search-status");
     const category = section.getByLabel("دسته‌بندی", { exact: true });
     const subcategory = section.getByTestId("atlas-subcategory-filters").getByRole("combobox");
-    await category.selectOption("medicine");
+    const shelves = section.getByTestId("atlas-quick-categories");
+    await shelves.locator("summary").filter({ hasText: "دارو و مکمل" }).click();
+    const medicine = shelves.getByRole("button", { name: /^داروها/ });
+    await medicine.click();
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
+    assert.equal(await category.inputValue(), "medicine");
     await subcategory.selectOption("antiviral");
     const pulmicort = "پالمیکورت ۰٫۲۵ mg/mL";
     await search.fill(pulmicort);
@@ -1092,6 +1097,28 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     assert.equal(await search.evaluate(element => element === document.activeElement), true);
     assert.doesNotMatch(await status.textContent(), /ضد ویروس/);
     await assertNoPageOverflow(page, "320px Atlas query widening at 200% text size");
+
+    // A detail round-trip belongs to the same mounted browse session.
+    await subcategory.selectOption("respiratory");
+    const result = catalog.locator('[data-atlas-product-link="family:pulmicort-cobel-neb-025"]');
+    await result.click();
+    const detail = page.getByTestId("atlas-product-detail");
+    await detail.getByRole("button", { name: "بازگشت به اطلس", exact: true }).click();
+    await result.waitFor();
+    assert.equal(await search.inputValue(), pulmicort);
+    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await subcategory.inputValue(), "respiratory");
+    assert.equal(await result.evaluate(element => element === document.activeElement), true, "Returning should focus the opened product");
+
+    const clearFilters = section.getByRole("button", { name: "پاک‌کردن فیلتر", exact: true });
+    await clearFilters.click();
+    assert.equal(await category.inputValue(), "");
+    assert.equal(await subcategory.count(), 0);
+    assert.ok(await clearFilters.isDisabled());
+    assert.equal(await search.inputValue(), pulmicort, "Clearing filters must not erase the exact package query");
+    assert.equal(await search.evaluate(element => element === document.activeElement), true);
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    assert.match(await status.textContent(), /۱ نتیجه در همهٔ دسته‌ها/);
   } finally {
     await context.close();
   }
