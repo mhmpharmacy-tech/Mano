@@ -61,6 +61,10 @@ test('file paths cannot escape a pack through a manifest or symlink', t => {
   symlinkSync(join(b.folder,'source.webp'), join(b.folder,'normalized.webp'));
   assert.equal(auditReviewImages(b.root).rows[1].status, 'unsafe_file_or_size');
 });
+test('older image manifests with a derivative field remain auditable', t => {
+  const { root } = fixture(t, { manifest:{ normalizedFile:null, derivative:'normalized.webp' } });
+  assert.equal(auditReviewImages(root, { strictMissing:true }).ok, true);
+});
 test('the committed review evidence contains no malformed or hash-mismatched present asset', () => {
   const root = process.env.MANO_REVIEW_ASSETS_TEST_ROOT ||
     fileURLToPath(new URL('../docs/review/assets', import.meta.url));
