@@ -606,6 +606,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/4716c88362625515c30ad0e35a38fab9f796ab7d"
       ],
       "note": "Draft-only one-file validation repair removes the old Emad representative alias from expected values while requiring the separate manufacturer photo. Clinical data, policy, rights, and public deployment untouched; no merge."
+    },
+    {
+      "id": "20261219-pr765-82f15b1-emad-merge",
+      "type": "merge",
+      "observed_main": "82f15b1173cfb2c1aaa0b74421f32d725610d8bc",
+      "catalog_id": "family:salbutamol-emad-120",
+      "status": "merged_visual_only_post_main_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/765",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50471564511"
+      ],
+      "note": "Only #765 merged with owner authorization after 16 exact-head workflows passed; one manufacturer visual added, unchanged clinical data, main readback verified. Live deployment not verified."
     }
   ]
 }
