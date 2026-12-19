@@ -22,6 +22,14 @@ class StageAllowlist(unittest.TestCase):
         selected = gate.select(self.fixtures(), self.exact)
         self.assertEqual(set(selected), gate.REQUIRED_ROOTS | self.exact | {"src/main.ts", "public/.well-known/assetlinks.json"})
 
+    def test_only_exact_preview_entry_is_required(self):
+        fixtures = self.fixtures()
+        self.assertIn("preview/index.html", gate.select(fixtures, self.exact))
+        self.assertNotIn("preview/file.html", gate.select(fixtures, self.exact))
+        del fixtures["preview/index.html"]
+        with self.assertRaisesRegex(ValueError, "preview/index.html"):
+            gate.select(fixtures, self.exact)
+
     def test_reject_protected_required_input(self):
         with self.assertRaisesRegex(ValueError, "violates exclusions"):
             gate.select(self.fixtures(), self.exact | {"src/.env"})

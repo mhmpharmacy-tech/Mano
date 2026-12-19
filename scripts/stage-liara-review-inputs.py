@@ -20,7 +20,7 @@ ROOT_INPUTS = {
     "tsconfig.json", "vite.config.ts", "eslint.config.js", "liara.json",
     "liara.care.json", "liara_post_build.sh",
 }
-REQUIRED_ROOTS = {"package.json", "package-lock.json", "index.html", "vite.config.ts"}
+REQUIRED_ROOTS = {"package.json", "package-lock.json", "index.html", "vite.config.ts", "preview/index.html"}
 DENIED_DIRS = {"node_modules", "dist", "dist-care-review", "coverage", "test", "tests", "preview", "build", "web-artifacts",
                "secrets", "credentials", "backups", "archives"}
 DENIED_EXTENSIONS = {".key", ".pem", ".p12", ".pfx", ".jks", ".keystore", ".apk", ".aab",
@@ -32,8 +32,8 @@ def git(root, *args):
 
 
 def protected(path):
-    if path == "public/.well-known/assetlinks.json":
-        return False  # Exact public Android association file, not a dot-directory exception.
+    if path in {"public/.well-known/assetlinks.json", "preview/index.html"}:
+        return False  # Exact Android association and Vite entry; sibling paths stay excluded.
     parts = PurePosixPath(path).parts
     return (not parts or path.startswith("/") or ".." in parts or "\\" in path
             or any(part.startswith(".") or part.casefold() in DENIED_DIRS for part in parts)

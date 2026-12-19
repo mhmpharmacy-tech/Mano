@@ -25,7 +25,7 @@ def resolve_inside(root, rel):
 
 def inventory(root):
     paths = {
-        "package.json", "package-lock.json",
+        "package.json", "package-lock.json", "preview/index.html",
         "scripts/validate-published-product-photos.mjs",
         "scripts/prepare-mascot.mjs", "scripts/prepare-care-build.mjs",
         "app/src/main/res/drawable/img_mano_orbit_hero.png",
