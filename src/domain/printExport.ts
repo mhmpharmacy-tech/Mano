@@ -33,18 +33,18 @@ export const DEFAULT_PRINT_DISCLAIMER_FA =
  */
 export function openSafePrintableClinicalSheet(docModel: PrintableClinicalDocument): boolean {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
-  const popup = window.open('', '_blank', 'noopener,noreferrer,width=900,height=920');
-  if (!popup || !popup.document) {
-    // Fallback to printing current page when popups are blocked.
-    try {
-      window.print();
-      return true;
-    } catch {
-      return false;
-    }
+  let popup: Window | null = null;
+  let d: Document;
+  try {
+    // Open only a controlled blank document, then sever its opener before
+    // inserting any user-visible data. A blocked popup must not print the workspace.
+    popup = window.open('about:blank', '_blank', 'popup,width=900,height=920');
+    if (!popup) return false;
+    popup.opener = null;
+    d = popup.document;
+  } catch {
+    return false;
   }
-
-  const d = popup.document;
   d.documentElement.setAttribute('lang', 'fa');
   d.documentElement.setAttribute('dir', 'rtl');
   d.title = docModel.titleFa;
