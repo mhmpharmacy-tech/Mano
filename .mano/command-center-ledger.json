@@ -536,6 +536,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/756"
       ],
       "note": "Full local decode and reviewed 1600px lossless WebP, complete Git blob SHA and size verified in draft. Original retailer/source blob unchanged. Reuse/visual decision remains pending; no public mapping or main changes. The six exact 5 mL Chlobiotic regulator attachments returned 503; separate 10 mL candidate stayed representative only (#752)."
+    },
+    {
+      "id": "20261219-pr763-three-review-derivatives",
+      "type": "image-review",
+      "observed_main": "f839b9cf28ca65b097148f50954a643f1824a26d",
+      "status": "three_review_files_restored_in_draft_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/763",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/760",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/761"
+      ],
+      "note": "Chlobiotic, Dex DiBet and Mahbaflu exact manifest derivatives recovered from existing Git blobs. All three SHA-256, full RIFF length, lossless 1600px decoding and white corners checked. Strict audit passes all four review packs when the separately approved pending Folimax repair is locally included. No site or main change."
     }
   ]
 }
