@@ -1,0 +1,26 @@
+{
+  "product": "Majan TaniLac Organic 1",
+  "canonicalProductKey": "darooyab-majan-tanilac-organic-1",
+  "sourcePage": "https://solico-group.com/brand/ماجان/",
+  "sourceImage": "https://solico-group.com/media/c58c4a7c5b22cea9be500e4997b6f65b4c1f7bda2cefc02c5a5d875d82e2cf35.png",
+  "retrievedDate": "2026-12-19",
+  "sourceDimensions": [
+    500,
+    599
+  ],
+  "sourceFile": "source.png",
+  "derivative": "normalized-candidate.webp",
+  "sourceSha256": "c58c4a7c5b22cea9be500e4997b6f65b4c1f7bda2cefc02c5a5d875d82e2cf35",
+  "normalizedSha256": "2a4ae5c04f2315b56222cb83da9579cd3e19e69683d654d34135e01c835fd065",
+  "imageOrigin": "manufacturer_pack_render",
+  "reconstruction": false,
+  "transform": "Cropped transparent manufacturer artwork with 4 px margin, composited on white, aspect preserved, centered on 1600x1600 canvas, 82% long side, lossless WebP.",
+  "status": "published_gallery_reference",
+  "ownerVisualDecision": "approved_for_gallery_only",
+  "rightsStatus": "not_reviewed",
+  "note": "Manufacturer artwork shows stage number and TaniLac Organic branding. Exact package weight is not established by this image. Clinical and label approval remain pending.",
+  "ownerDecisionDate": "2026-12-19",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "publicationScope": "standalone_visual_reference"
+}

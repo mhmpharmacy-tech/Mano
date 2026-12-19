@@ -25,8 +25,11 @@ jobs:
           import json, sys
           p=json.load(open(sys.argv[1]))
           rows=p["rows"]
-          assert p["historicalTargetTotal"] == 80 and p["expectedTotal"] == 79
-          assert p["excludedTargets"] == [{"targetKey": "family:tobradex-reza-5", "reason": "owner_excluded_no_active_group"}]
+          assert p["historicalTargetTotal"] == 80 and p["expectedTotal"] == 78
+          assert p["excludedTargets"] == [
+              {"targetKey": "family:tobradex-reza-5", "reason": "owner_excluded_no_active_group"},
+              {"targetKey": "base:nan-al110", "reason": "owner_excluded_no_active_group"},
+          ]
           assert p["coveredGroups"] == len(rows) == p["expectedTotal"]
           assert len({r["targetKey"] for r in rows}) == p["expectedTotal"]
           assert len({tuple(r["group"]) for r in rows}) == p["expectedTotal"]

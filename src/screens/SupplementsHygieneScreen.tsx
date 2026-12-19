@@ -72,6 +72,13 @@ import { PopularSupplementsQuickShowcase } from '../components/PopularSupplement
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
 type CareGuideTab = 'supplements' | 'food_supplements' | 'formula' | 'hygiene';
+const CATALOG_HERO: Record<CareGuideTab, {title: string; description: string}> = {
+  supplements: {title: 'مکمل و بهداشت کودک', description: 'مکمل‌ها را بر اساس نام یا دسته پیدا کنید.'},
+  food_supplements: {title: 'غذا و سرلاک کودک', description: 'نام و نوع غذای کودک را برای دیدن بسته و اطلاعات آن پیدا کنید.'},
+  formula: {title: 'شیرخشک کودک', description: 'بسته را از روی نام و مرحلهٔ شیرخشک شناسایی کنید.'},
+  hygiene: {title: 'بهداشت کودک', description: 'محصولات مراقبت و بهداشت را بر اساس دسته مرور کنید.'},
+};
+
 
 function SupplementTopicIcon({ iconKey, className = 'h-4 w-4 shrink-0' }: { iconKey: SupplementTopicIconKey; className?: string }) {
   switch (iconKey) {
@@ -274,9 +281,13 @@ export const SupplementsHygieneScreen: React.FC<{
       <div className="mano-sheet">
         <ManoPageHeader
           variant="sheet"
-          titleFa="مکمل و بهداشت کودک"
-          descriptionFa="دسته موردنظر را انتخاب کنید."
-          accentTone="olive"
+          density="compact"
+          eyebrowFa="کاتالوگ کودک"
+          titleFa={CATALOG_HERO[activeTab].title}
+          descriptionFa={CATALOG_HERO[activeTab].description}
+          accentTone="emerald"
+          withMascot={false}
+          testId="children-catalog-hero"
           className="mano-page-intro"
           onBackHome={() => navigate({ name: 'home' })}
         />

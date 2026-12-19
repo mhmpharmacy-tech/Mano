@@ -83,7 +83,6 @@ FAMILY_GALLERY_ALIAS_PINS = {
     "family:pulmicort-cobel-neb-025": "family:pulmicort-cobel-neb-05",
     "family:loratadine-nixada-60": "family:loratadine-tehranchemie-60",
     "family:salbutamol-kharazmi-120": "family:salbutamol-daroupakhsh-120",
-    "family:salbutamol-emad-120": "family:salbutamol-daroupakhsh-120",
     "family:flixotide-armad-mdi-125": "family:flutizox-jaber-mdi-50",
 }
 

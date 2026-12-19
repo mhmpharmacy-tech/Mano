@@ -5,8 +5,10 @@ import {buildAtlasNutritionCounseling} from './atlasNutritionCounseling.ts';
 const eligible=new Set(['supplement','appetite_growth','formula','special_formula','food','special_nutrition']);
 test('every active nutrition record has identity-bound educational FAQ without implying clinical approval',()=>{
  const rows=publicAtlasProducts.filter(p=>eligible.has(p.group));
- // Racip is a medicine, not an eligible nutrition product. Preserve the adjusted coverage floor.
- assert.ok(rows.length>=221);
+ // Racip is a medicine; retired AL110 is historical. All other nutrition records remain covered.
+ assert.ok(rows.length>=220);
+ assert.equal(buildAtlasNutritionCounseling('base:nan-al110'),null);
+ assert.ok(buildAtlasNutritionCounseling('family:nan-expertpro-lf'));
  const racip=publicAtlasProducts.find(p=>p.key==='family:rasip-raha');
  assert.equal(racip?.group,'medicine');
  assert.equal(buildAtlasNutritionCounseling('family:rasip-raha'),null);
@@ -31,7 +33,10 @@ test('conflicting strength is not shown as a quantitative table and specialty pr
  assert.ok(get('family:alfamino-400-recall-review').faqs.some(q=>q.answer.includes('فراخوان')));
  assert.ok(get('family:majan-wheat-honey-135').faqs.some(q=>q.answer.includes('زیر ۱۲ ماه')));
  assert.ok(get('family:majan-kid-350').audience.includes('در حال رشد'));
- assert.ok(get('family:vitabiotics-feroglobin-plus-liquid-200').audience.includes('احراز نشده'));
+ const plus=get('family:vitabiotics-feroglobin-plus-liquid-200');
+ assert.ok(plus.audience.includes('برای کودکان نامناسب'));
+ assert.equal(plus.source.url,'https://www.vitabiotics.com/products/feroglobin-liquid-plus');
+ assert.ok(plus.faqs[0].answer.includes('برچسب بستهٔ بازار ایران'));
 });
 
 test('all 28 reviewed iron records have distinct identity-bound FAQ and preserve safety holds',()=>{

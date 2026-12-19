@@ -61,7 +61,10 @@ def source_evidence():
                     and not discovery.PLACEHOLDER.search(urlparse(direct).path) else None})
     return out
 
-RETIRED_TARGET = "family:tobradex-reza-5"
+RETIRED_TARGETS = {
+    "family:tobradex-reza-5": "tobradexOwnerDecision",
+    "base:nan-al110": "nanAl110OwnerDecision",
+}
 RETIRED_REASON = "owner_excluded_no_active_group"
 
 
@@ -75,16 +78,23 @@ def active_targets(queue, targets, scope):
             assert key not in by_key, "duplicate catalog membership"
             by_key[key] = unit
     missing = [key for key in keys if key not in by_key or key not in by_key[key]["activeReviewKeys"]]
-    assert missing == [RETIRED_TARGET], f"unexpected inactive targets: {missing}"
-    unit = by_key.get(RETIRED_TARGET)
-    assert unit is not None, "excluded source record must still exist"
-    decision = scope["tobradexOwnerDecision"]
-    assert decision["productKey"] == RETIRED_TARGET
-    assert decision["decision"] == "exclude_from_active_catalog_and_image_acquisition"
-    assert decision["clinicalSourceRecordRetained"] is True
-    assert RETIRED_TARGET in scope["excludedKeys"]
-    assert RETIRED_TARGET in unit["ownerExcludedKeys"] and not unit["activeReviewKeys"]
-    active_keys = [key for key in keys if key != RETIRED_TARGET]
+    assert set(missing) == set(RETIRED_TARGETS), f"unexpected inactive targets: {missing}"
+    for key, decision_key in RETIRED_TARGETS.items():
+        unit = by_key.get(key)
+        assert unit is not None, "excluded source record must still exist"
+        decision = scope[decision_key]
+        assert decision["productKey"] == key
+        assert decision["decision"] == "exclude_from_active_catalog_and_image_acquisition"
+        assert decision["clinicalSourceRecordRetained"] is True
+        assert key in scope["excludedKeys"]
+        assert key in unit["ownerExcludedKeys"] and not unit["activeReviewKeys"]
+    nan_decision = scope[RETIRED_TARGETS["base:nan-al110"]]
+    kept = "family:nan-expertpro-lf"
+    assert nan_decision["retainedProductKey"] == kept
+    assert nan_decision["clinicalEquivalenceEstablished"] is False
+    assert kept not in scope["excludedKeys"]
+    assert kept in by_key and kept in by_key[kept]["activeReviewKeys"]
+    active_keys = [key for key in keys if key not in RETIRED_TARGETS]
     assert len({tuple(by_key[k]["group"]) for k in active_keys}) == len(active_keys), "duplicate image groups"
     return active_keys, by_key
 
@@ -168,7 +178,7 @@ def main():
             rows=list(pool.map(discover_one, rows))
     report=dict(schemaVersion=1, mode="metadata_only", planOnly=a.plan_only, offset=a.offset,
                 historicalTargetTotal=targets["expectedGroups"], expectedTotal=len(active_rows),
-                excludedTargets=[dict(targetKey=RETIRED_TARGET, reason=RETIRED_REASON)],
+                excludedTargets=[dict(targetKey=k, reason=RETIRED_REASON) for k in RETIRED_TARGETS],
                 coveredGroups=len(rows), bytesAcquired=0, newPhotoApprovals=0,
                 groupsWithCandidateLinks=sum(r.get("outcome")=="metadata_candidate" for r in rows),
                 rows=rows)

@@ -9,7 +9,7 @@ Reviewed main: 03173ddcd5e70f774434da75440ae6f1b3986e8e (PR #364 merged after 8/
 Retain the exact three historical source plans from #354, #356 and #359 in documentation only. The overlapping sets (8, 33, 27) must not be added as independent coverage. V14 supersedes earlier search attempts where overlapping. URLs and hashes are candidate/provenance evidence, not approvals. Actolukast remains held; all quarantines and current catalog exclusions take precedence. No one-time acquisition workflow, expiring certificate, or image binaries imported by this change.
 
 ## Google AI Studio
-- [e4a378e](https://github.com/mhmpharmacy-tech/Mano/commit/e4a378ec0061ad5baf2c7756ea33a9f872e26b1b), fix/google-ai-recovery-parity-20261205 (985ba7e), [d794a85](https://github.com/mhmpharmacy-tech/Mano/commit/d794a853d8eaf4d8248d088eeb8d0c2fe77b97c8): each 0 commits ahead of reviewed main.
+- fix/google-ai-safety-review-20261204 (e4a378e), fix/google-ai-recovery-parity-20261205 (985ba7e), fix/medication-ai-web-import-20261206: each 0 commits ahead of reviewed main.
 - feat/aistudio-care-home-web-2026-11-24 (be5f880): 21 commits ahead, 1940 behind; legacy index/app.js/server/build tooling conflicts with current Vite React application. Do not merge wholesale.
 - Existing incremental reviews dated Dec 4 document high-risk trackers, ORS, G6PD, exact dose matching and data isolation concerns. No new clinical authorization inferred. Actual AI Studio workspace not accessible here; unpushed edits not assessed.
 - #29 legacy dose proposal includes unresolved references and would replace stronger current age-conflict/child-specific confirmation/administration safeguards. Do not import wholesale. #27 legacy screen changes also require compatibility with modern navigation.

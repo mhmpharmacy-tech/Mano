@@ -1,0 +1,1930 @@
+{
+  "schemaVersion": 1,
+  "scope": "existing_v16_published_package_reference_provenance_only",
+  "baseMain": "b6ec5c02780174df56fef25fabe7254287831b74",
+  "method": "Exact productKey and SHA-256 match against source manifest and actual recovered archive bytes; historical source URL, not a fresh page or label verification.",
+  "archives": [
+    {
+      "name": "MANO-V107-private-review-complete-bundle.zip",
+      "sha256": "d83f36a14a83c5265060719920cd6c212c0228c73cae337ce9812a9d6ba9c18f"
+    },
+    {
+      "name": "MANO-V111-recovered-packshots.zip",
+      "sha256": "c57d11e380ec7734a75d7861ce9202509f654168540a0289d2b786f69053737a"
+    },
+    {
+      "name": "MANO-V16-complete-review-library.zip",
+      "sha256": "c964379a7091ddce5c4383b4d42ef0570dc253e321bc70a89673b65002100537"
+    }
+  ],
+  "independentThirdPartyRightsVerified": false,
+  "labelTextVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "base:abyan-liqo-zinc",
+      "sha256": "a9ce68580abd0dafb7a5754468c7d332407a41dbcdf52493b5223c5f3531ccf1",
+      "sourcePage": "https://daroozhi.com/product/abian-pharmed-liqo-zinc-syrup/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--abyan-liqo-zinc.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/a9ce68580abd0dafb7a5754468c7d332407a41dbcdf52493b5223c5f3531ccf1.webp"
+    },
+    {
+      "productKey": "base:alborzdarou-zinc-sulfate",
+      "sha256": "c6b1d1949af48f63a3bd1181e62cfca83e0ca7967cabb2c44e01187098a488ad",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-%D8%AF%D8%A7%D8%B1%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--alborzdarou-zinc-sulfate.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/c6b1d1949af48f63a3bd1181e62cfca83e0ca7967cabb2c44e01187098a488ad.webp"
+    },
+    {
+      "productKey": "base:alhavi-adokid",
+      "sha256": "9c5baa395a2c9f5bf7f24308d7a29c215b20cd89eefddc50ac22dc3241203304",
+      "sourcePage": "https://darunex.com/product/drops-of-adokide-vitamin-a-d/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--alhavi-adokid.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/9c5baa395a2c9f5bf7f24308d7a29c215b20cd89eefddc50ac22dc3241203304.webp"
+    },
+    {
+      "productKey": "base:alhavi-neo-zinc",
+      "sha256": "dd442c8d8fb2c7670e6adf7e57aacb47a4c814872773cef8e6f58be440af5bb3",
+      "sourcePage": "https://asamdaroo.com/product/alhavi-neozink-120-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/base--alhavi-neo-zinc.jpg",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/dd442c8d8fb2c7670e6adf7e57aacb47a4c814872773cef8e6f58be440af5bb3.jpg"
+    },
+    {
+      "productKey": "base:alhavi-vitokid",
+      "sha256": "9207c7a8e43d37c957d7c58ed43d71dbad2c11bae8e10f2654b71d5ccbb6ff87",
+      "sourcePage": "https://sabads.com/product/alhavi-vitokid/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V105-recovered-vitokid.zip",
+      "manifest": "manifest.json",
+      "file": "assets/base--alhavi-vitokid.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/9207c7a8e43d37c957d7c58ed43d71dbad2c11bae8e10f2654b71d5ccbb6ff87.webp"
+    },
+    {
+      "productKey": "base:aptamil-2",
+      "sha256": "462bbea113d89044d06488bcc90f7ad63ef4f3805141b2d41625738f4266cf7a",
+      "sourcePage": "https://khayyampharmacy.com/product/شیر-خشک-آپتامیل-2-400-گرم/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--aptamil-2.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/462bbea113d89044d06488bcc90f7ad63ef4f3805141b2d41625738f4266cf7a.webp"
+    },
+    {
+      "productKey": "base:aptamil-3",
+      "sha256": "792e443c8b8be293eaa7bf1946ac6c3b7d86c12330f8de6d9731437631a687b8",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%DB%B3-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%A8/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--aptamil-3.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/792e443c8b8be293eaa7bf1946ac6c3b7d86c12330f8de6d9731437631a687b8.webp"
+    },
+    {
+      "productKey": "base:bebelac-1",
+      "sha256": "b8aa27fd6b764beb2e9ac9fcd5b56bd79cfa4a0fed7a32c6cd846327a9682232",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DB%B1-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84%D8%AF/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--bebelac-1.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/b8aa27fd6b764beb2e9ac9fcd5b56bd79cfa4a0fed7a32c6cd846327a9682232.webp"
+    },
+    {
+      "productKey": "base:bebelac-2",
+      "sha256": "1ae04e8ed730addeb84fe879e099e836165e41c9211193fc9b1a3c6b96ecf0c4",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DB%B2-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D8%A7%D8%B2-%DB%B6-%D8%AA%D8%A7-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%DB%B4/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--bebelac-2.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/1ae04e8ed730addeb84fe879e099e836165e41c9211193fc9b1a3c6b96ecf0c4.webp"
+    },
+    {
+      "productKey": "base:biomil-plus-1",
+      "sha256": "36e2a880ff0a9c34983e9597d7cdae8224ffdcc22bf0b4a2b8ebda5910ca84f2",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B1-%D9%81%D8%A7%D8%B3%D8%A8%D9%84-%DB%B0-%D8%AA%D8%A7-%DB%B6-%D9%85%D8%A7%D9%87-%DB%B4%DB%B0/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--biomil-plus-1.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/36e2a880ff0a9c34983e9597d7cdae8224ffdcc22bf0b4a2b8ebda5910ca84f2.webp"
+    },
+    {
+      "productKey": "base:biomil-soy",
+      "sha256": "136d08569f7b9f14f97349ac6712d20cf6081cb2c55b589385338824da8bd638",
+      "sourcePage": "https://genesabz.com/product/888/biomil-milk-powder-soy",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--biomil-soy.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/136d08569f7b9f14f97349ac6712d20cf6081cb2c55b589385338824da8bd638.webp"
+    },
+    {
+      "productKey": "base:bsk-liposofer",
+      "sha256": "e178c3d4adfdfc76f05eb9151f9e52d64d5e11aea023312b35370a93347be3c2",
+      "sourcePage": "https://bsk.ir/products/قطره-لیپوزوفر/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--bsk-liposofer.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/e178c3d4adfdfc76f05eb9151f9e52d64d5e11aea023312b35370a93347be3c2.webp"
+    },
+    {
+      "productKey": "base:dayonix-kidssi-ad",
+      "sha256": "2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70",
+      "sourcePage": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C-%D8%A2%D8%AF-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-2/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--dayonix-kidssi-ad.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70.webp"
+    },
+    {
+      "productKey": "base:eternivit-omega3",
+      "sha256": "bc7902f39cceee8adda3c4fdff7ca76c651befdaa9a75d5588ae8948c47622d7",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A7%D8%AA%D8%B1%D9%86%DB%8C%D9%88%DB%8C%D8%AA-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--eternivit-omega3.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/bc7902f39cceee8adda3c4fdff7ca76c651befdaa9a75d5588ae8948c47622d7.webp"
+    },
+    {
+      "productKey": "base:eurhovital-ad-drops",
+      "sha256": "41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c",
+      "sourcePage": "https://darunex.com/product/eurovital-drops/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--eurhovital-ad-drops.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c.webp"
+    },
+    {
+      "productKey": "base:eurhovital-baby-juice",
+      "sha256": "41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db",
+      "sourcePage": "https://hakimanteb.com/en/products/babyjuice-drops/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--eurhovital-baby-juice.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db.webp"
+    },
+    {
+      "productKey": "base:eurhovital-omega3-plus",
+      "sha256": "d24b03b836bd7ada042aef592606fec1a484e44eb1e7b1e03f46c1d11b7085ef",
+      "sourcePage": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--eurhovital-omega3-plus.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/d24b03b836bd7ada042aef592606fec1a484e44eb1e7b1e03f46c1d11b7085ef.webp"
+    },
+    {
+      "productKey": "base:eurhovital-osteo-juice",
+      "sha256": "0a2165d0d0c10ccfb03a23d7c990ee16b1dddbbabefda40fa8d7e0558e64c767",
+      "sourcePage": "https://genesabz.com/product/14916/eurovital-osteojuice",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--eurhovital-osteo-juice.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0a2165d0d0c10ccfb03a23d7c990ee16b1dddbbabefda40fa8d7e0558e64c767.webp"
+    },
+    {
+      "productKey": "base:eurhovital-zinc-plus",
+      "sha256": "8067516a9b1474389c342ec9af35e23f435d5d019ce7cfe70dc0cd32f3bb0b46",
+      "sourcePage": "https://ebneyamin.ir/Store/eurho-vital-zink-plus-juice-200-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--eurhovital-zinc-plus.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/8067516a9b1474389c342ec9af35e23f435d5d019ce7cfe70dc0cd32f3bb0b46.webp"
+    },
+    {
+      "productKey": "base:firooz-baby-lotion",
+      "sha256": "6484f7eb64001bc31ab72de3a24c82adfbe03ba63c17b250d45ee963fc48bee4",
+      "sourcePage": "https://daroomaroo.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%A8%DA%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%DB%B2%DB%B0%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--firooz-baby-lotion.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/6484f7eb64001bc31ab72de3a24c82adfbe03ba63c17b250d45ee963fc48bee4.webp"
+    },
+    {
+      "productKey": "base:firooz-baby-moisturizing-cream",
+      "sha256": "a034c2d28e65df95174da7f0736eaa204807dc3a3edc71c1cf98789f5346947b",
+      "sourcePage": "https://ebneyamin.ir/Store/firooz-moisturizing-cream/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V103-identity-corrections.zip",
+      "manifest": "manifest.json",
+      "file": "assets/base--firooz-baby-moisturizing-cream.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/a034c2d28e65df95174da7f0736eaa204807dc3a3edc71c1cf98789f5346947b.webp"
+    },
+    {
+      "productKey": "base:firooz-nappy-cream-calendula",
+      "sha256": "9073e47e44b9a79b5885a9e0b5b2d56ccc2876e716e9f2d7e2342c015dda80a0",
+      "sourcePage": "https://darumika.com/product/کرم-محافظ-پای-کودک-حاوی-عصاره-کالندولا/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--firooz-nappy-cream-calendula.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/9073e47e44b9a79b5885a9e0b5b2d56ccc2876e716e9f2d7e2342c015dda80a0.webp"
+    },
+    {
+      "productKey": "base:freshmorning-lipoferrous",
+      "sha256": "7102fa5577504741b7479ae819beed05013e0339966f2283afdf633f4865bdde",
+      "sourcePage": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_30126210/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D9%81%D8%B1%D9%88%D8%B3-%D9%81%D8%B1%D8%B4-%D9%85%D9%88%D8%B1%D9%86%DB%8C%D9%86%DA%AF-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--freshmorning-lipoferrous.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/7102fa5577504741b7479ae819beed05013e0339966f2283afdf633f4865bdde.webp"
+    },
+    {
+      "productKey": "base:gmp-prokid-drops",
+      "sha256": "a32868d8075c78a42634c95bf40421f77c137b948a172241857ad565e3c88219",
+      "sourcePage": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%BE%D8%B1%D9%88%DA%A9%DB%8C%D8%AF-%D9%BE%D9%88%DB%8C%D8%A7-%DA%AF%D8%B3%D8%AA%D8%B1%D8%B4-%D9%85%DB%8C%D9%84%D8%A7%D8%AF-%D9%81%D8%A7/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--gmp-prokid-drops.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/a32868d8075c78a42634c95bf40421f77c137b948a172241857ad565e3c88219.webp"
+    },
+    {
+      "productKey": "base:gmp-prokid-sachet",
+      "sha256": "d48abc0c31b4314d0999e2062a09bf0ba1bd2c13cac4f98e3a582b9f865a4e55",
+      "sourcePage": "https://daroozhi.com/product/prokid-sachet-milad-pharmed-probiotic-10/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--gmp-prokid-sachet.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/d48abc0c31b4314d0999e2062a09bf0ba1bd2c13cac4f98e3a582b9f865a4e55.webp"
+    },
+    {
+      "productKey": "base:gmp-protect-pouya",
+      "sha256": "0cb3777ad65aeca718b8a7f0c7d0a08b72741739c237e9f7c59cca07c8250a2e",
+      "sourcePage": "https://asamdaroo.com/product/protect-gostaresh-milad-farmed-15-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--gmp-protect-pouya.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0cb3777ad65aeca718b8a7f0c7d0a08b72741739c237e9f7c59cca07c8250a2e.webp"
+    },
+    {
+      "productKey": "base:guigoz-1",
+      "sha256": "9e238201e5a86fff82b33a6346e7dee6d29a6ccca8796fd0a1ce58f0eb9c418e",
+      "sourcePage": "https://genesabz.com/product/15900/guigoz-1-milk-powder",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--guigoz-1.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/9e238201e5a86fff82b33a6346e7dee6d29a6ccca8796fd0a1ce58f0eb9c418e.webp"
+    },
+    {
+      "productKey": "base:healthaid-argitall",
+      "sha256": "3bacbe20ee30a169606fdc2307e8ef82467ad0b3f703b1f4aef2c788727f6108",
+      "sourcePage": "https://darunex.com/product/argital-health-aid-syrup/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--healthaid-argitall.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/3bacbe20ee30a169606fdc2307e8ef82467ad0b3f703b1f4aef2c788727f6108.webp"
+    },
+    {
+      "productKey": "base:hegmatan-ad-drops",
+      "sha256": "858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5",
+      "sourcePage": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2%D8%AF-%D9%87%DA%AF%D9%85%D8%AA%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C-%D8%BA%D8%B1%D8%A8-30-%D9%85%DB%8C%D9%84%DB%8C/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--hegmatan-ad-drops.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5.webp"
+    },
+    {
+      "productKey": "base:hihealth-camvit-ad",
+      "sha256": "51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9",
+      "sourcePage": "https://darunex.com/product/30-ml-drops-of-health-kamvits/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--hihealth-camvit-ad.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9.webp"
+    },
+    {
+      "productKey": "base:irox-baby-body-lotion",
+      "sha256": "274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50",
+      "sourcePage": "https://darumika.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%A8%D8%AF%D9%86-%D8%A8%DA%86%D9%87-100-%DA%AF%D8%B1%D9%85%DB%8C-baby-body-lotion-100-g/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V103-identity-corrections.zip",
+      "manifest": "manifest.json",
+      "file": "assets/base--irox-baby-body-lotion.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/274455500c0bba15692ca1ba54c141f2cbe2f0b6c920602e7c9a775c23f39c50.webp"
+    },
+    {
+      "productKey": "base:irox-nappy-cream-20",
+      "sha256": "eda544179986e9e9515bc47ef18ea87e0b16c0bf465619bac1aabbe13b90aafd",
+      "sourcePage": "https://www.davacenter.com/wp-content/uploads/2022/05/71-1.jpg",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V103-identity-corrections.zip",
+      "manifest": "manifest.json",
+      "file": "assets/base--irox-nappy-cream-20.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/eda544179986e9e9515bc47ef18ea87e0b16c0bf465619bac1aabbe13b90aafd.webp"
+    },
+    {
+      "productKey": "base:irox-sweet-sleep-hair-body",
+      "sha256": "54e6d53069d87ec218ae187cc94c94450fd3c74c64534f4496e0d1e7d2f67a0e",
+      "sourcePage": "https://kimiapluss.ir/product/شامپو-سر-و-بدن-سوییت-اسلیپ-ایروکس/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--irox-sweet-sleep-hair-body.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/54e6d53069d87ec218ae187cc94c94450fd3c74c64534f4496e0d1e7d2f67a0e.webp"
+    },
+    {
+      "productKey": "base:kharazmi-meldox",
+      "sha256": "fe8c217a28832d3d7bbc22e8e463e2a963fb8f91dcfc10ec200275ba753653e2",
+      "sourcePage": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%85%D9%84%D8%AF%D8%A7%DA%A9%D8%B3-%D9%85%D9%84%D8%A7%D8%AA%D9%88%D9%86%DB%8C%D9%86-%D9%88-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-b6-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--kharazmi-meldox.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/fe8c217a28832d3d7bbc22e8e463e2a963fb8f91dcfc10ec200275ba753653e2.webp"
+    },
+    {
+      "productKey": "base:kimiakala-lipiferr-forte",
+      "sha256": "8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548",
+      "sourcePage": "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-forte/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--kimiakala-lipiferr-forte.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548.webp"
+    },
+    {
+      "productKey": "base:kinder-l-arginine-plus",
+      "sha256": "c661582845aac8113f2de1fa59b4b173f771e0daa00e0b52b714673c132059f8",
+      "sourcePage": "https://darunex.com/wp-content/uploads/2024/11/IMG_3357.jpg",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--kinder-l-arginine-plus.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/c661582845aac8113f2de1fa59b4b173f771e0daa00e0b52b714673c132059f8.webp"
+    },
+    {
+      "productKey": "base:meyer-mim-syrup",
+      "sha256": "5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c",
+      "sourcePage": "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%DB%8C%D9%85-%D8%A7%D9%88%D8%B1%D9%86%D8%ACmimorange-li/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--meyer-mim-syrup.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c.webp"
+    },
+    {
+      "productKey": "base:nan-optipro-1",
+      "sha256": "fe6a70390bbc2f962d509cc81a947bd2e39e1eb2d9b3c0973b59a5ae69fdbdf8",
+      "sourcePage": "https://rx1.ir/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%D9%88%D9%BE%D8%AA%DB%8C-%D9%BE%D8%B1%D9%88-1-400-%DA%AF%D8%B1%D9%85%DB%8C/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--nan-optipro-1.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/fe6a70390bbc2f962d509cc81a947bd2e39e1eb2d9b3c0973b59a5ae69fdbdf8.webp"
+    },
+    {
+      "productKey": "base:nan-optipro-2",
+      "sha256": "5815fc747fbae72bca82a4cd4f45605c21d25da8a051b5836c311d34834b8e15",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%DB%B2-%D8%A7%D9%88%D9%BE%D8%AA%DB%8C-%D9%BE%D8%B1%D9%88-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DB%B6-%D8%AA%D8%A7/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--nan-optipro-2.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/5815fc747fbae72bca82a4cd4f45605c21d25da8a051b5836c311d34834b8e15.webp"
+    },
+    {
+      "productKey": "base:nan-optipro-3",
+      "sha256": "5b0adf659e6432da20e6b54eda809893b7778ba55ee36e82209ccb008c9cec6b",
+      "sourcePage": "https://khayyampharmacy.com/product/شیرخشک-نان-یک-سال-به-بالا-نان-۳-نستله-۴۰/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--nan-optipro-3.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/5b0adf659e6432da20e6b54eda809893b7778ba55ee36e82209ccb008c9cec6b.webp"
+    },
+    {
+      "productKey": "base:parsilact-kidiflora",
+      "sha256": "088da745a68ab498d4a6a09313915ac3724afe002a24344e6158ed7917b75654",
+      "sourcePage": "https://darunet.com/product/parsilact-kidiflora/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--parsilact-kidiflora.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/088da745a68ab498d4a6a09313915ac3724afe002a24344e6158ed7917b75654.webp"
+    },
+    {
+      "productKey": "base:pediabest-ad-drops",
+      "sha256": "73b1f5d13ab09cf738af778aa187cb48ef613dad24a06e5628d09050e935b817",
+      "sourcePage": "https://sabads.com/product/pedia-best-a-d-oral-drops-30ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--pediabest-ad-drops.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/73b1f5d13ab09cf738af778aa187cb48ef613dad24a06e5628d09050e935b817.webp"
+    },
+    {
+      "productKey": "base:pediabest-omega3",
+      "sha256": "4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526",
+      "sourcePage": "https://ebneyamin.ir/Store/pedia-best-omega-3-syrup-150ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--pediabest-omega3.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526.webp"
+    },
+    {
+      "productKey": "base:pediabest-sleep",
+      "sha256": "70137c66ea97911ddc2805880a687f8c47df52516d864a2ac3653c1f8ebc6654",
+      "sourcePage": "https://hivaj.com/product/pediabest-sleep-syrup/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--pediabest-sleep.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/70137c66ea97911ddc2805880a687f8c47df52516d864a2ac3653c1f8ebc6654.webp"
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-5",
+      "sha256": "40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%A7%D8%B2%DA%A9-%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--razak-zinc-sulfate-5.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0.webp"
+    },
+    {
+      "productKey": "base:supramil-1",
+      "sha256": "a2c588b69b2e57e8496d7162efa63c546c53f37c686d7cd52c4769e79158576b",
+      "sourcePage": "https://khayyampharmacy.com/product/شیر-خشک-سوپرامیل-۱-فاسکا-۴۰۰-گرم/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--supramil-1.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/a2c588b69b2e57e8496d7162efa63c546c53f37c686d7cd52c4769e79158576b.webp"
+    },
+    {
+      "productKey": "base:takgene-biokid",
+      "sha256": "977e1dbaefe96617562ce1349612226a92db3366cedffdba15ba694e727d1171",
+      "sourcePage": "https://www.davacenter.com/product/takgene-bio-kid-no-15/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--takgene-biokid.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/977e1dbaefe96617562ce1349612226a92db3366cedffdba15ba694e727d1171.webp"
+    },
+    {
+      "productKey": "base:takgene-biolact",
+      "sha256": "f754ff5c890952aaad2ac840cdba27bd0e2d10e2e3f783d8511b4cccc70b7abd",
+      "sourcePage": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--takgene-biolact.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/f754ff5c890952aaad2ac840cdba27bd0e2d10e2e3f783d8511b4cccc70b7abd.webp"
+    },
+    {
+      "productKey": "base:vitalogic-osteo-wellchild",
+      "sha256": "dbb3593778b295049dc575a44f6e850761fcb8dc1af5198aeecf16810c2a8c4b",
+      "sourcePage": "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--vitalogic-osteo-wellchild.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/dbb3593778b295049dc575a44f6e850761fcb8dc1af5198aeecf16810c2a8c4b.webp"
+    },
+    {
+      "productKey": "base:vivakids-ad-drops",
+      "sha256": "2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18",
+      "sourcePage": "https://sabads.com/product/viva-kids-vitamin-a-d/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--vivakids-ad-drops.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18.webp"
+    },
+    {
+      "productKey": "base:vivakids-ferosis-liposomal",
+      "sha256": "246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec",
+      "sourcePage": "https://darunet.com/product/%D9%81%D8%B1%D9%88%D8%B3%DB%8C%D8%B3-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%DA%A9%D9%88%D8%A6%DB%8C%D8%AF-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--vivakids-ferosis-liposomal.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec.webp"
+    },
+    {
+      "productKey": "base:vivakids-multivitamin-liquid",
+      "sha256": "72231eed3abe12068ad76330315ea5ee0f4dcbf37df7be3188a665a0e3e4a1f4",
+      "sourcePage": "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--vivakids-multivitamin-liquid.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/72231eed3abe12068ad76330315ea5ee0f4dcbf37df7be3188a665a0e3e4a1f4.webp"
+    },
+    {
+      "productKey": "base:vivakids-zinc-plus",
+      "sha256": "1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376",
+      "sourcePage": "https://darunex.com/product/vivakids-zinc-plus-syrup/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--vivakids-zinc-plus.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376.webp"
+    },
+    {
+      "productKey": "base:yomogi-capsule",
+      "sha256": "31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296",
+      "sourcePage": "https://asamdaroo.com/product/irenic-yomogi-20-caps/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--yomogi-capsule.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/31808e2503ffa2e3bd7b5ae17754465f70dfdf2d8ba8ce817eb9289059c96296.webp"
+    },
+    {
+      "productKey": "base:zisttakhmir-kidiguard",
+      "sha256": "20ed93d7be9e9a7bd7597651c2a530241bceb34fd134898a3e8f8bca94df8e71",
+      "sourcePage": "https://darunet.com/product/ساشه-کیدی-گارد-زیست-تخمیر/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--zisttakhmir-kidiguard.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/20ed93d7be9e9a7bd7597651c2a530241bceb34fd134898a3e8f8bca94df8e71.webp"
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact",
+      "sha256": "f9910e3b42cd05114cb0545eb3b0ab0f250117c40ae3916b1c372045afea8055",
+      "sourcePage": "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زیست-تخمیر/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--zisttakhmir-kidilact.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/f9910e3b42cd05114cb0545eb3b0ab0f250117c40ae3916b1c372045afea8055.webp"
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact-zinc",
+      "sha256": "cb1318cf12d724979bb19402e8fba57ff7afd1cb6e3dee7f3f5bdfd1af19a0ac",
+      "sourcePage": "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زینک-زیست-تخمیر-15-عددی/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--zisttakhmir-kidilact-zinc.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/cb1318cf12d724979bb19402e8fba57ff7afd1cb6e3dee7f3f5bdfd1af19a0ac.webp"
+    },
+    {
+      "productKey": "base:zisttakhmir-pedilact",
+      "sha256": "dce1ddd07519078a89e8db970810d9dac29b768b54155a98a86f6509868c0aa0",
+      "sourcePage": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%AF%DB%8C-%D9%84%D8%A7%DA%A9%D8%AA-%D8%B2%DB%8C%D8%B3%D8%AA-%D8%AA%D8%AE%D9%85%DB%8C%D8%B1-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--zisttakhmir-pedilact.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/dce1ddd07519078a89e8db970810d9dac29b768b54155a98a86f6509868c0aa0.webp"
+    },
+    {
+      "productKey": "family:adra-baby-gel-250",
+      "sha256": "7b28abe72056610fe24992260210948de187956633e73a03a189fb007d505a9c",
+      "sourcePage": "https://www.davacenter.com/product/adra-baby-gel-250ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--adra-baby-gel-250.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/7b28abe72056610fe24992260210948de187956633e73a03a189fb007d505a9c.webp"
+    },
+    {
+      "productKey": "family:alltone-albone-150",
+      "sha256": "72fdeaf88ea3cdf58cdb0eac4cd31764a7744bbe99263fd738c7d37fd130d7b2",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D9%85-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85-%D8%B1%D9%88%DB%8C-%D8%A2%D9%84%D8%A8%D9%88%D9%86-%D8%A2%D9%84%D8%AA%D9%88%D9%86-150-%D9%85%DB%8C%D9%84/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--alltone-albone-150.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/72fdeaf88ea3cdf58cdb0eac4cd31764a7744bbe99263fd738c7d37fd130d7b2.webp"
+    },
+    {
+      "productKey": "family:aras-co-night-60",
+      "sha256": "fcd75528488137b13fdb1646a7b9c312d9ec492706178878f3991b1ce6f3fdd1",
+      "sourcePage": "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--aras-co-night-60.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/fcd75528488137b13fdb1646a7b9c312d9ec492706178878f3991b1ce6f3fdd1.webp"
+    },
+    {
+      "productKey": "family:ardene-nappy",
+      "sha256": "d9005e4158cb864a091395852b5e8a686691b8eff9aed2a695ffe06f3057ee9b",
+      "sourcePage": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%B1%D8%AF%D9%86/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--ardene-nappy.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/d9005e4158cb864a091395852b5e8a686691b8eff9aed2a695ffe06f3057ee9b.webp"
+    },
+    {
+      "productKey": "family:argibest-nutribest",
+      "sha256": "edbb347f528b30fe1832eb2204b1faaebb79d23e929ed15e59749c2db6e8d8f8",
+      "sourcePage": "https://sabads.com/product/nutri-best-argi-best-syrup/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--argibest-nutribest.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/edbb347f528b30fe1832eb2204b1faaebb79d23e929ed15e59749c2db6e8d8f8.webp"
+    },
+    {
+      "productKey": "family:arian-calcipower-300",
+      "sha256": "68f90324a36b2161b5d24926afdf80a0ec48da7687d5c1d31db31f5e9f70835f",
+      "sourcePage": "https://ebneyamin.ir/Store/calci-power-syrup-300-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--arian-calcipower-300.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/68f90324a36b2161b5d24926afdf80a0ec48da7687d5c1d31db31f5e9f70835f.webp"
+    },
+    {
+      "productKey": "family:artiman-thyme-120",
+      "sha256": "6ee9817e7f84a05f0c6f058b4706e09dcf880d2e1e288946372d0d8328fe272a",
+      "sourcePage": "https://www.davacenter.com/product/avishan-s-g-artiman-syrup-avishanhoney-120ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--artiman-thyme-120.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/6ee9817e7f84a05f0c6f058b4706e09dcf880d2e1e288946372d0d8328fe272a.webp"
+    },
+    {
+      "productKey": "family:babyline-hair-body-shampoo",
+      "sha256": "b4f3ba7f62224f46209667008c9d725298861b21d6909349114852ec9bc30d7b",
+      "sourcePage": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D9%84%D8%A7%DB%8C%D9%85-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D8%A7%DB%8C%D9%86-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--babyline-hair-body-shampoo.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/b4f3ba7f62224f46209667008c9d725298861b21d6909349114852ec9bc30d7b.webp"
+    },
+    {
+      "productKey": "family:babyskin-kids-sun-35-50",
+      "sha256": "c68905c17d733c64f9eced9547f0145920b7ee8c100030271939eb9a8827a032",
+      "sourcePage": "https://ebneyamin.ir/Store/baby-skin-kids-mineral-sunscreen-cream-for-face-and-body-spf35-50-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--babyskin-kids-sun-35-50.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/c68905c17d733c64f9eced9547f0145920b7ee8c100030271939eb9a8827a032.webp"
+    },
+    {
+      "productKey": "family:behestan-prospan-cherry-100",
+      "sha256": "0be10882de4de832c24bd3280914cc804c9b9052cd853a4a8359d6a03522dd0f",
+      "sourcePage": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--behestan-prospan-cherry-100.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0be10882de4de832c24bd3280914cc804c9b9052cd853a4a8359d6a03522dd0f.webp"
+    },
+    {
+      "productKey": "family:behestan-prospan-menthol-100",
+      "sha256": "40a78ef53c3833e72231e9fe697054521990fefdba357024e14e22f6e2dd36a5",
+      "sourcePage": "https://ebneyamin.ir/Store/behestan-behdasht-prospan-liquid-100-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--behestan-prospan-menthol-100.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/40a78ef53c3833e72231e9fe697054521990fefdba357024e14e22f6e2dd36a5.webp"
+    },
+    {
+      "productKey": "family:bioformula-megakid-200",
+      "sha256": "17df08f700a5869c0a7c69cebc1d5a683576f76a018065ff6a1e69634006aa31",
+      "sourcePage": "https://ebneyamin.ir/Store/bioformula-megakid-omega-3-200ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--bioformula-megakid-200.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/17df08f700a5869c0a7c69cebc1d5a683576f76a018065ff6a1e69634006aa31.webp"
+    },
+    {
+      "productKey": "family:biomil-ar-400",
+      "sha256": "ba8e36d7ac720de10fdc63c47bc58bbd8c08159918d2a2450a030bea5782198a",
+      "sourcePage": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%DB%8C-%D8%A2%D8%B1-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7-%DB%B4%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--biomil-ar-400.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/ba8e36d7ac720de10fdc63c47bc58bbd8c08159918d2a2450a030bea5782198a.webp"
+    },
+    {
+      "productKey": "family:bronchotidi-toliddaru",
+      "sha256": "73dd33fbe13162c7ae99350c51ae443fe93a510810add90aa146ac03b6bc05f4",
+      "sourcePage": "https://ebneyamin.ir/Store/tolidaru-broncho-t-d-syrup-120-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v96private/manifest.json",
+      "file": "docs/review/packshots/20261206-v96private/family--bronchotidi-toliddaru.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/73dd33fbe13162c7ae99350c51ae443fe93a510810add90aa146ac03b6bc05f4.webp"
+    },
+    {
+      "productKey": "family:bsk-dear-bear-d3-60",
+      "sha256": "2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b",
+      "sourcePage": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%AE%D8%B1%D8%B3%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-d3/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--bsk-dear-bear-d3-60.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b.webp"
+    },
+    {
+      "productKey": "family:buddy-baby-arginine-multi-200",
+      "sha256": "8d320d92fad3646723e6a4f42b88a84392e261112d1d0441d7bc7ad8d6f883e7",
+      "sourcePage": "https://ebneyamin.ir/Store/l-arginine-plus-multivitamin-minerals-buddy-baby-syrup/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--buddy-baby-arginine-multi-200.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/8d320d92fad3646723e6a4f42b88a84392e261112d1d0441d7bc7ad8d6f883e7.webp"
+    },
+    {
+      "productKey": "family:cerelac-almond-puree",
+      "sha256": "4c7529d06451e84ed2a76ab320878183a3a7b025b2f15b33a083045f0523b70d",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D8%AD%D8%B1%DB%8C%D8%B1%D9%87-%D8%A8%D8%A7%D8%AF%D8%A7%D9%85-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%DB%8C%D8%B1-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D9%86/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--cerelac-almond-puree.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/4c7529d06451e84ed2a76ab320878183a3a7b025b2f15b33a083045f0523b70d.webp"
+    },
+    {
+      "productKey": "family:cerelac-wheat-date-milk",
+      "sha256": "ef1eac2a5e4e07cadd186f6f01c231e5ec038b880916351abe80a7f5502879c8",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D8%AE%D8%B1%D9%85%D8%A7-%D8%A8%D8%A7-%D8%B4%DB%8C%D8%B1-7-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--cerelac-wheat-date-milk.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/ef1eac2a5e4e07cadd186f6f01c231e5ec038b880916351abe80a7f5502879c8.webp"
+    },
+    {
+      "productKey": "family:dineh-avipact-120",
+      "sha256": "9ba6b072b4459934f39f8ee430134703eac182518f2d0a344e32a0420637fefa",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D9%88%DB%8C-%D9%BE%DA%A9%D8%AA-%D8%AF%DB%8C%D9%86%D9%87-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--dineh-avipact-120.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/9ba6b072b4459934f39f8ee430134703eac182518f2d0a344e32a0420637fefa.webp"
+    },
+    {
+      "productKey": "family:elvina-baby-hairbody-250",
+      "sha256": "bd52a72b80bca16fd7d4988187cdea1d092ffa4c492263417e77860cdf1e252d",
+      "sourcePage": "https://www.davacenter.com/product/elvina-baby-hair-shampoo-250ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--elvina-baby-hairbody-250.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/bd52a72b80bca16fd7d4988187cdea1d092ffa4c492263417e77860cdf1e252d.webp"
+    },
+    {
+      "productKey": "family:elvina-kids-sun-spray-150",
+      "sha256": "221800c06ee14d17459c4917ee9d32b64019d125b5c7da5fb328fd0dd369f531",
+      "sourcePage": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
+      "archive": "MANO-V111-recovered-packshots.zip",
+      "manifest": "manifest.json",
+      "file": "assets/family--elvina-kids-sun-spray-150.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/221800c06ee14d17459c4917ee9d32b64019d125b5c7da5fb328fd0dd369f531.webp"
+    },
+    {
+      "productKey": "family:eurhovital-calcikid-200",
+      "sha256": "99b42ad271b450da54ef75dabb38da0ab0d338e127dadf572cbff4e022b2caa6",
+      "sourcePage": "https://ebneyamin.ir/Store/eurhovital-calcikid-juice-calcium-d3-k2-200ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--eurhovital-calcikid-200.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/99b42ad271b450da54ef75dabb38da0ab0d338e127dadf572cbff4e022b2caa6.webp"
+    },
+    {
+      "productKey": "family:farabiotic-reuteflor-sachet-10",
+      "sha256": "bbbab3dd5190e2dae6ced167138e19e62aba71222794ddccd162674d60a61417",
+      "sourcePage": "https://ebneyamin.ir/Store/farabiotic-reuteflor-300-mg-sachets-10-pack/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--farabiotic-reuteflor-sachet-10.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/bbbab3dd5190e2dae6ced167138e19e62aba71222794ddccd162674d60a61417.webp"
+    },
+    {
+      "productKey": "family:hydroderm-kids-spf30",
+      "sha256": "369779206ef8a58bb336a257541b5d721472819f6a7b114d43c8047877bb4da8",
+      "sourcePage": "https://sabads.com/product/daa9d8b1d985-d8b6d8af-d8a2d981d8aad8a7d8a8-daa9d988d8afdaa9d8a7d986-d987db8cd8afd8b1d988d8afd8b1d985-d8a8d8a7-spf30/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--hydroderm-kids-spf30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/369779206ef8a58bb336a257541b5d721472819f6a7b114d43c8047877bb4da8.webp"
+    },
+    {
+      "productKey": "family:irox-kids-dental-banana",
+      "sha256": "b1b8074c5befa3e8403f4c8225a09ff3d2dce640749ff78f83a5efb5b702d6cf",
+      "sourcePage": "https://iranavandfar.com/wp-content/uploads/2020/11/Irox-Kids-Tooth-Gel-Banana.png",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--irox-kids-dental-banana.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/b1b8074c5befa3e8403f4c8225a09ff3d2dce640749ff78f83a5efb5b702d6cf.webp"
+    },
+    {
+      "productKey": "family:irox-kids-dental-strawberry",
+      "sha256": "641163ea984f727502f30eebb61fa9c2bce8cd847da5e7dd562db2a56602b084",
+      "sourcePage": "https://iranavandfar.com/product/ژل-دندان-بچه-توت-فرنگی/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--irox-kids-dental-strawberry.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/641163ea984f727502f30eebb61fa9c2bce8cd847da5e7dd562db2a56602b084.webp"
+    },
+    {
+      "productKey": "family:kasra-vitargin-200",
+      "sha256": "7030efd38664ee49f9e8c9a8d3481deebe5f8f671db962bf5fcc7c1105c4bf9f",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%DA%98%DB%8C%D9%86-%D8%A8%D9%86%DB%8C%D8%A7%D9%86-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%A9%D8%B3%D8%B1%DB%8C-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--kasra-vitargin-200.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/7030efd38664ee49f9e8c9a8d3481deebe5f8f671db962bf5fcc7c1105c4bf9f.webp"
+    },
+    {
+      "productKey": "family:ketoconazole-daroupakhsh-cream-30",
+      "sha256": "78563940e97e238404a8aa2a93aa68408bcb5eaea61732ed93237efa95faf984",
+      "sourcePage": "https://dppharma.com/products/detail/ketoconazole-cream2-/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V102-corrected-packshots.zip",
+      "manifest": "manifest.json",
+      "file": "assets/family--ketoconazole-daroupakhsh-cream-30.png",
+      "origin": "processed_source_candidate",
+      "publishedPath": "/assets/images/published-products/78563940e97e238404a8aa2a93aa68408bcb5eaea61732ed93237efa95faf984.png"
+    },
+    {
+      "productKey": "family:lovesea-kids-hairbody-pink-300",
+      "sha256": "d2c72c67d831c1be2760324764815099199c186c147dbba7048c92c5f659a0b7",
+      "sourcePage": "https://www.davacenter.com/wp-content/uploads/2025/02/Love-Sea-Kids-Hair-Body-Wash-Pink-300ml-600x600.webp",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--lovesea-kids-hairbody-pink-300.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/d2c72c67d831c1be2760324764815099199c186c147dbba7048c92c5f659a0b7.webp"
+    },
+    {
+      "productKey": "family:magnum-immumax-200",
+      "sha256": "b787c3b1a3cb8165ce24f6c9b53c8afc562b27d43f6bee7b260c242490fc0cd0",
+      "sourcePage": "https://darunet.com/product/magnum-vitamins-immumax/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--magnum-immumax-200.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/b787c3b1a3cb8165ce24f6c9b53c8afc562b27d43f6bee7b260c242490fc0cd0.webp"
+    },
+    {
+      "productKey": "family:majan-grains-date",
+      "sha256": "073408fcc8715199c96ec0e953d2182700ec23aa1bea36ed13aea76c8e2d0df5",
+      "sourcePage": "https://api.sabads.com/api/v1/media/01KXWKSWJS6K1DTMS4WJTGXF6A/variants/product_main",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--majan-grains-date.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/073408fcc8715199c96ec0e953d2182700ec23aa1bea36ed13aea76c8e2d0df5.webp"
+    },
+    {
+      "productKey": "family:majan-wheat-honey-135",
+      "sha256": "9ff4b463045f319c2c989543815ac1e413f3e516c8595f5c7c8d32025f30baa7",
+      "sourcePage": "https://lifepulsepharma.com/product/kaleh-majan-wheat-and-honey-puree/",
+      "archive": "MANO-V111-recovered-packshots.zip",
+      "manifest": "manifest.json",
+      "file": "assets/family--majan-wheat-honey-135.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/9ff4b463045f319c2c989543815ac1e413f3e516c8595f5c7c8d32025f30baa7.webp"
+    },
+    {
+      "productKey": "family:matilda-atopic-cleanser",
+      "sha256": "474f4e44027cff7bc3e7c530ff0797a3b33c848b5c9f9560f9636a8a12e86330",
+      "sourcePage": "https://ebneyamin.ir/Store/matilda-baby-atopic-cleansing-cream-200-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--matilda-atopic-cleanser.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/474f4e44027cff7bc3e7c530ff0797a3b33c848b5c9f9560f9636a8a12e86330.webp"
+    },
+    {
+      "productKey": "family:matilda-cradle-cap-50",
+      "sha256": "fa21ee2c66821e0ca0c21f41d27c4e46f70dd775bd191dcdefb79b3921d52a34",
+      "sourcePage": "https://sabads.com/product/matilda-baby-cradle-cap/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--matilda-cradle-cap-50.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/fa21ee2c66821e0ca0c21f41d27c4e46f70dd775bd191dcdefb79b3921d52a34.webp"
+    },
+    {
+      "productKey": "family:matilda-nappy-3in1",
+      "sha256": "868c8ca91fd9bcdc53aa4be73e5a2b3dfa66cfb50d880fb0dafdf3bf94c3d613",
+      "sourcePage": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7-%D9%85%D8%AF%D9%84-3-%D8%AF%D8%B1-1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--matilda-nappy-3in1.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/868c8ca91fd9bcdc53aa4be73e5a2b3dfa66cfb50d880fb0dafdf3bf94c3d613.webp"
+    },
+    {
+      "productKey": "family:medipain-baby-syndet-100",
+      "sha256": "605b6c8d68e0bea1819b86bdc6dfeccc59b8fb10103a4368abc02891e2526293",
+      "sourcePage": "https://www.davacenter.com/product/medipain-hypersensitive-baby-syndet-bar-100g/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--medipain-baby-syndet-100.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/605b6c8d68e0bea1819b86bdc6dfeccc59b8fb10103a4368abc02891e2526293.webp"
+    },
+    {
+      "productKey": "family:misswake-kitty-50",
+      "sha256": "433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611",
+      "sourcePage": "https://ebneyamin.ir/Store/%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9-%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%DB%8C%D8%AA%DB%8C/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--misswake-kitty-50.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/433104c6f9ac3200fc9ca281ba5d2ad939a63d00f8d0fb4bbf4a2f7e77726611.webp"
+    },
+    {
+      "productKey": "family:misswake-labubu-50",
+      "sha256": "e38409ca27c0a6f112c8b52147c763bb8169d937716d03a5bf6b194d6b580ab6",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9-%D9%85%D8%AF%D9%84-%D9%84%D8%A8%D9%88%D8%A8%D9%88-%D8%AD%D8%AC%D9%85-50-%D9%85/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--misswake-labubu-50.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/e38409ca27c0a6f112c8b52147c763bb8169d937716d03a5bf6b194d6b580ab6.webp"
+    },
+    {
+      "productKey": "family:restanex-sina-nasal-20",
+      "sha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0",
+      "sourcePage": "https://darunet.com/wp-content/uploads/2024/04/اسپری-بینی-رستانکس-20-میلی-لیتر-سینادارو-1.jpg",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--restanex-sina-nasal-20.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0.webp"
+    },
+    {
+      "productKey": "family:nova-liposomag-omega3-120",
+      "sha256": "4b72f3fd1ba52d3c11632ddee31d85f6e2072f2a6fe5900e041faaba238f902a",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D8%A7%D9%85%DA%AF%D8%A7-3-1000-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--nova-liposomag-omega3-120.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/4b72f3fd1ba52d3c11632ddee31d85f6e2072f2a6fe5900e041faaba238f902a.webp"
+    },
+    {
+      "productKey": "family:pediabest-colic-mint-30",
+      "sha256": "3a06a9bbfec07c62d864dcad72ccdda4937d33450cb92aa660b9a00db859a254",
+      "sourcePage": "https://www.davacenter.com/product/pedia-best-colic-drops-30-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--pediabest-colic-mint-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/3a06a9bbfec07c62d864dcad72ccdda4937d33450cb92aa660b9a00db859a254.webp"
+    },
+    {
+      "productKey": "family:pediabest-multivitamin",
+      "sha256": "30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa",
+      "sourcePage": "https://sabads.com/product/pedia-best-multivitamin/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--pediabest-multivitamin.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa.webp"
+    },
+    {
+      "productKey": "family:pediabest-multivitamin-drops-30",
+      "sha256": "bc2180cc4079f83fe2a35e220b914708875241e64af2412ae594f2705395dc2e",
+      "sourcePage": "https://darunex.com/product/pediabest-multivitamin-drops/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--pediabest-multivitamin-drops-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/bc2180cc4079f83fe2a35e220b914708875241e64af2412ae594f2705395dc2e.webp"
+    },
+    {
+      "productKey": "family:pediabest-zinc-plus-multi-150",
+      "sha256": "bfa75048038b251adb68ed8a60f2aa6aaa0d3811f87b8de9be54fdf8042720aa",
+      "sourcePage": "https://www.davacenter.com/product/pedia-best-zinc-plus-multi-150-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--pediabest-zinc-plus-multi-150.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/bfa75048038b251adb68ed8a60f2aa6aaa0d3811f87b8de9be54fdf8042720aa.webp"
+    },
+    {
+      "productKey": "family:pediasure-fsmp-400",
+      "sha256": "18abb4af0bb62b133ef31597bc4cd635eca3ebaed6d05af90ad5a3460dabe2c9",
+      "sourcePage": "https://ebneyamin.ir/Store/abbott-pedia-sure-complete/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--pediasure-fsmp-400.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/18abb4af0bb62b133ef31597bc4cd635eca3ebaed6d05af90ad5a3460dabe2c9.webp"
+    },
+    {
+      "productKey": "family:pelargin-drops",
+      "sha256": "c9023dd18d8452f676f06d0e15bd47c1a060caeb2500a2c62a3002153c2fee0f",
+      "sourcePage": "https://www.davacenter.com/product/pelargin-cold-cough-drop-30-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--pelargin-drops.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/c9023dd18d8452f676f06d0e15bd47c1a060caeb2500a2c62a3002153c2fee0f.webp"
+    },
+    {
+      "productKey": "family:proderma-cicavest",
+      "sha256": "df1d1a196784cbaff3065375746eafa842659a3ef7cde779c0c41df13805c1a4",
+      "sourcePage": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%BE%D8%B1%D9%88%D8%AF%D8%B1%D9%85%D8%A7-%D9%85%D8%AF%D9%84-%D8%B3%DB%8C%DA%A9%D8%A7%D9%88%D8%B3/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--proderma-cicavest.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/df1d1a196784cbaff3065375746eafa842659a3ef7cde779c0c41df13805c1a4.webp"
+    },
+    {
+      "productKey": "family:respovit-vitane",
+      "sha256": "d444e5aaf1e837aec82197e75b56b3f7af63b6b5d4015f96d2ae89fc72dc903d",
+      "sourcePage": "https://darunex.com/product/respovit-vitan-syrup/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--respovit-vitane.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/d444e5aaf1e837aec82197e75b56b3f7af63b6b5d4015f96d2ae89fc72dc903d.webp"
+    },
+    {
+      "productKey": "family:seagull-babyfirst-moisture-lotion-200",
+      "sha256": "8463bb59afedf911e625460b90704746d44355d2626686cc7072ff03352308e0",
+      "sourcePage": "https://www.davacenter.com/product/seagull-baby-first-moisturizing-lotion-200ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--seagull-babyfirst-moisture-lotion-200.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/8463bb59afedf911e625460b90704746d44355d2626686cc7072ff03352308e0.webp"
+    },
+    {
+      "productKey": "family:seagull-babyfirst-nappy",
+      "sha256": "fc4c7e888a9d88006f48a5e14f3462788ea6f079526388cc7fc80d0bf4d25e10",
+      "sourcePage": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B3%DB%8C-%DA%AF%D9%84-%D9%85%D8%AF%D9%84-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--seagull-babyfirst-nappy.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/fc4c7e888a9d88006f48a5e14f3462788ea6f079526388cc7fc80d0bf4d25e10.webp"
+    },
+    {
+      "productKey": "family:seagull-babyfirst-nappy-lotion-125",
+      "sha256": "007f50c62ace87ca7d74a365371830a5a68142bd3501932f09a65711c5e57f1a",
+      "sourcePage": "https://www.davacenter.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA-%D8%B3%DB%8C-%DA%AF%D9%84-125-%D9%85%DB%8C/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--seagull-babyfirst-nappy-lotion-125.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/007f50c62ace87ca7d74a365371830a5a68142bd3501932f09a65711c5e57f1a.webp"
+    },
+    {
+      "productKey": "family:seagull-babyfirst-shampoo-250g",
+      "sha256": "93ac58cc326eb9b7973b2ec96dba75dcd199d777b57253e3306e756f6bf0c074",
+      "sourcePage": "https://www.davacenter.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA-250-%DA%AF%D8%B1%D9%85/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--seagull-babyfirst-shampoo-250g.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/93ac58cc326eb9b7973b2ec96dba75dcd199d777b57253e3306e756f6bf0c074.webp"
+    },
+    {
+      "productKey": "family:smartymax-arginine-lysine-150",
+      "sha256": "2ca2e7acc1394eac337042f41b79e815e2823ddfbe69b7722b06b3d51eda0018",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%D9%86%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-%D9%84%DB%8C%D8%B2%DB%8C%D9%86-%D8%A7%D8%B3%D9%85%D8%A7%D8%B1%D8%AA%DB%8C-%D9%85%DA%A9%D8%B3-150/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--smartymax-arginine-lysine-150.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/2ca2e7acc1394eac337042f41b79e815e2823ddfbe69b7722b06b3d51eda0018.webp"
+    },
+    {
+      "productKey": "family:stemcell-kids-hairbody-250",
+      "sha256": "ece71cdfdc7a332a6b16cd844c64c7dac674456c6505426535a82f87898176a1",
+      "sourcePage": "https://www.davacenter.com/product/stem-cell-kids-shampoo-hair-body-250ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--stemcell-kids-hairbody-250.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/ece71cdfdc7a332a6b16cd844c64c7dac674456c6505426535a82f87898176a1.webp"
+    },
+    {
+      "productKey": "family:sunsafe-kids-spf30",
+      "sha256": "d9b6d7f840bacab5a322822b9b2b652eb8bb4019512f835af19a3298f0325223",
+      "sourcePage": "https://sabads.com/product/daa9d8b1d985-d8b6d8af-d8a2d981d8aad8a7d8a8-daa9d988d8afdaa9d8a7d986-d8b3d8a7d986-d8b3db8cd981-d985d8afd984-daa9db8cd8afd8b2-d8a8d8a7-spf30/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--sunsafe-kids-spf30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/d9b6d7f840bacab5a322822b9b2b652eb8bb4019512f835af19a3298f0325223.webp"
+    },
+    {
+      "productKey": "family:tacril-tehranchemie-003-30",
+      "sha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+      "sourcePage": "https://ebneyamin.ir/Store/tacril-003-30g/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--tacril-tehranchemie-003-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30.webp"
+    },
+    {
+      "productKey": "family:tru-vital-rice-milk",
+      "sha256": "34f7918902b4214c95cffc7af24f274a98374eb394f7a92b01f79b8fc6b4a7b8",
+      "sourcePage": "https://api.sabads.com/api/v1/media/01KXWN73RYFT9N6SXBSAT4B05K/variants/product_main",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--tru-vital-rice-milk.jpg",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/34f7918902b4214c95cffc7af24f274a98374eb394f7a92b01f79b8fc6b4a7b8.jpg"
+    },
+    {
+      "productKey": "family:trulac-wheat-milk",
+      "sha256": "7fbf0dbe0c5a27845a2d1c4865090f8e4cdb60ee983e1d8697ca2df2655b49bd",
+      "sourcePage": "https://daroomaroo.com/product/غذای-کودک-گندم-و-شیر-ترولاک-400-گرم/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--trulac-wheat-milk.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/7fbf0dbe0c5a27845a2d1c4865090f8e4cdb60ee983e1d8697ca2df2655b49bd.webp"
+    },
+    {
+      "productKey": "family:truvital-2-400",
+      "sha256": "83b096b444a3edc79ef5e810dacccdfb961a92b1779f8ee73002747d41460889",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-%DB%B2-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DB%B6-%D9%85%D8%A7%D9%87-%D8%A8%D9%87-%D8%A8%D8%B9%D8%AF-%DB%B4%DB%B0/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--truvital-2-400.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/83b096b444a3edc79ef5e810dacccdfb961a92b1779f8ee73002747d41460889.webp"
+    },
+    {
+      "productKey": "family:truvital-3-400",
+      "sha256": "54e400c23da9c399c257d35d93ef5f23eb1de15562ce95fbf2d0c4e873d448aa",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-%DB%B3-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%A8%D9%87-%D8%A8%D8%B9%D8%AF-%DB%B4%DB%B0/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--truvital-3-400.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/54e400c23da9c399c257d35d93ef5f23eb1de15562ce95fbf2d0c4e873d448aa.webp"
+    },
+    {
+      "productKey": "family:vitabiotics-ultra-omega-d-250",
+      "sha256": "a5ad306a3d23921fb1bce0f23ebdc726814d9988467756f97cc8b284c726389f",
+      "sourcePage": "https://ebneyamin.ir/Store/vitabiotics-ultra-omega-%DB%B3-with-vitamin-d-%DB%B2%DB%B5%DB%B0-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--vitabiotics-ultra-omega-d-250.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/a5ad306a3d23921fb1bce0f23ebdc726814d9988467756f97cc8b284c726389f.webp"
+    },
+    {
+      "productKey": "family:vitamediq-tallfactor-240",
+      "sha256": "a5a486646ac020b119a17d62392b677c5b17274188457cd655ef1e3152a9a613",
+      "sourcePage": "https://ebneyamin.ir/Store/vitamediq-tallfactor-syrap-%DB%B2%DB%B4%DB%B0-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--vitamediq-tallfactor-240.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/a5a486646ac020b119a17d62392b677c5b17274188457cd655ef1e3152a9a613.webp"
+    },
+    {
+      "productKey": "family:vitane-calcisure-200",
+      "sha256": "757a1b65367fb18969b4ddc76edb4acb9596a220b38c3fcfcae30b0239f18171",
+      "sourcePage": "https://ebneyamin.ir/Store/vitane-calcisure-oral-liquid-%DB%B2%DB%B0%DB%B0-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--vitane-calcisure-200.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/757a1b65367fb18969b4ddc76edb4acb9596a220b38c3fcfcae30b0239f18171.webp"
+    },
+    {
+      "productKey": "family:behzinc-behvazan-oint-30",
+      "sha256": "68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0",
+      "sourcePage": "https://ebneyamin.ir/Store/behzinc-zinc-oxide-25-percent-30g-ointment/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--behzinc-behvazan-oint-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0.webp"
+    },
+    {
+      "productKey": "family:zingavish-artiman",
+      "sha256": "2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b",
+      "sourcePage": "https://www.davacenter.com/product/artiman-zingavish-syrup-120ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v96private/manifest.json",
+      "file": "docs/review/packshots/20261206-v96private/family--zingavish-artiman.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b.webp"
+    },
+    {
+      "productKey": "family:mupirocin-najo-oint-15",
+      "sha256": "b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16",
+      "sourcePage": "https://darunet.com/drugs/%D9%BE%D9%85%D8%A7%D8%AF-%D9%85%D9%88%D8%B6%D8%B9%DB%8C-%D9%85%D9%88%D9%BE%DB%8C%D8%B1%D9%88%D8%B3%DB%8C%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%86%D8%A7%DA%98%D9%88/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--mupirocin-najo-oint-15.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16.webp"
+    },
+    {
+      "productKey": "family:bsk-kid3-15",
+      "sha256": "986a46de242ef3db0ddc5fd35c3767da8db0c5a289ca50d7b2cbd941c9f33fbc",
+      "sourcePage": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--bsk-kid3-15.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/986a46de242ef3db0ddc5fd35c3767da8db0c5a289ca50d7b2cbd941c9f33fbc.webp"
+    },
+    {
+      "productKey": "family:loprax-exir",
+      "sha256": "0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743",
+      "sourcePage": "https://darunet.com/drugs/%D9%84%D9%88%D9%BE%D8%B1%D8%A7%DA%A9%D8%B3/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--loprax-exir.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743.webp"
+    },
+    {
+      "productKey": "family:cerelac-rice-milk",
+      "sha256": "2c254544b8a513ef3b4fbc37defa63f24bd0e92266e1fb6ed3ac3d486bd76eac",
+      "sourcePage": "https://ebneyamin.ir/Store/سرلاک-فرنی-برنج-به-همراه-شیر-نستله-400-گرم/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--cerelac-rice-milk.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/2c254544b8a513ef3b4fbc37defa63f24bd0e92266e1fb6ed3ac3d486bd76eac.webp"
+    },
+    {
+      "productKey": "family:cetirizine-abidi-60",
+      "sha256": "16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead",
+      "sourcePage": "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%AA%DB%8C%D8%B1%DB%8C%D8%B2%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--cetirizine-abidi-60.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead.webp"
+    },
+    {
+      "productKey": "family:neotadine-abidi-120",
+      "sha256": "61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6",
+      "sourcePage": "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%86%D8%A6%D9%88%D8%AA%D8%A7%D8%AF%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--neotadine-abidi-120.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6.webp"
+    },
+    {
+      "productKey": "family:farabiotic-ramnoflor-drops-5",
+      "sha256": "075d8351dd1da710e104f5b020405da93a9cb29f5778f6eb22d433a610208a0b",
+      "sourcePage": "https://sabads.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%B1%D8%A7%D9%85%D9%86%D9%88%D9%81%D9%84%D9%88%D8%B1-%D9%81%D8%B1%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-5-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--farabiotic-ramnoflor-drops-5.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/075d8351dd1da710e104f5b020405da93a9cb29f5778f6eb22d433a610208a0b.webp"
+    },
+    {
+      "productKey": "family:hydrocortisone-irandarou-oint-15",
+      "sha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f",
+      "sourcePage": "https://darunet.com/drugs/%D9%BE%D9%85%D8%A7%D8%AF-%D9%85%D9%88%D8%B6%D8%B9%DB%8C-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--hydrocortisone-irandarou-oint-15.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f.webp"
+    },
+    {
+      "productKey": "family:lactulose-kimazi-120",
+      "sha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "sourcePage": "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--lactulose-kimazi-120.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp"
+    },
+    {
+      "productKey": "family:nystatin-kimazi",
+      "sha256": "1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315",
+      "sourcePage": "https://kimiakalarazi.com/nistatin/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--nystatin-kimazi.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315.webp"
+    },
+    {
+      "productKey": "family:pelargin-kids",
+      "sha256": "d288d2a756e7b71e68f238c3ee18507f55e46ee116260a4dddab111c849431d5",
+      "sourcePage": "https://pharmindo.com/product/pelargin-kids-syrup-2/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--pelargin-kids.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/d288d2a756e7b71e68f238c3ee18507f55e46ee116260a4dddab111c849431d5.webp"
+    },
+    {
+      "productKey": "family:rhinop-spray-065",
+      "sha256": "90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166",
+      "sourcePage": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_67153661/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%A8%DB%8C%D9%86%DB%8C-0-65-%D8%AF%D8%B1%D8%B5%D8%AF%C2%A0%D8%B1%D8%A7%DB%8C%D9%86%D9%88%D9%BE%C2%A0-%C2%A020-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--rhinop-spray-065.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166.webp"
+    },
+    {
+      "productKey": "base:irox-nappy-cream-10",
+      "sha256": "791ab92e8e23b02822d8d2fe3f2b557b1ef81e4a267c43eec199185943228b17",
+      "sourcePage": "https://iroxcare.com/product/کرم-محافظ-پای-بچه-ایروکس-صورتی/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/base--irox-nappy-cream-10.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/791ab92e8e23b02822d8d2fe3f2b557b1ef81e4a267c43eec199185943228b17.webp"
+    },
+    {
+      "productKey": "family:alhavi-zitokid-15",
+      "sha256": "a9add5016ea54c207dede9f1e9d966d3ed17e4235f0185567dcdf6df1b699b33",
+      "sourcePage": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%B2%DB%8C%D8%AA%D9%88-%DA%A9%DB%8C%D8%AF-%D8%A7%D9%84%D8%AD%D8%A7%D9%88%DB%8C-%DB%B1%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--alhavi-zitokid-15.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/a9add5016ea54c207dede9f1e9d966d3ed17e4235f0185567dcdf6df1b699b33.webp"
+    },
+    {
+      "productKey": "family:apovital-multivitamin-tropfen-30",
+      "sha256": "e57f617015f81733049dd6ae01b4d00633114bd26685f33a642b108fda70cd73",
+      "sourcePage": "https://www.davacenter.com/product/apovital-multivitamin-drops-30ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--apovital-multivitamin-tropfen-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/e57f617015f81733049dd6ae01b4d00633114bd26685f33a642b108fda70cd73.webp"
+    },
+    {
+      "productKey": "family:bsk-adzofer-30",
+      "sha256": "2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2",
+      "sourcePage": "https://www.davacenter.com/product/a-d-vitamin-zinc-drop-30-ml-adzofer/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--bsk-adzofer-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2.webp"
+    },
+    {
+      "productKey": "family:bsk-dear-bear-multi-60",
+      "sha256": "393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7",
+      "sourcePage": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--bsk-dear-bear-multi-60.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/393dec694b541e7595bc7c242affc719915356e4373368302721e2a33f0740a7.webp"
+    },
+    {
+      "productKey": "family:cerelac-multigrain-fruit",
+      "sha256": "268c18fbed776cba8014b76782da120c17727d1c2be1fedfedafbd6e44fc2e8c",
+      "sourcePage": "https://www.davacenter.com/product/cerelac-multi-grains-multi-fruits-milk-metal/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--cerelac-multigrain-fruit.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/268c18fbed776cba8014b76782da120c17727d1c2be1fedfedafbd6e44fc2e8c.webp"
+    },
+    {
+      "productKey": "family:cerelac-wheat-apple-milk",
+      "sha256": "404be29f9935bfc4d3d72ec9dd4e336cd2d1783404900266ace1ce7c3075e299",
+      "sourcePage": "https://daroomar.com/shop/nestle-wheat-and-apple-with-milk-cerelac-from-7-months",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--cerelac-wheat-apple-milk.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/404be29f9935bfc4d3d72ec9dd4e336cd2d1783404900266ace1ce7c3075e299.webp"
+    },
+    {
+      "productKey": "family:cerelac-wheat-banana-milk",
+      "sha256": "fd77eda4ccc8dbfa6b487c2ad52bb981a8d7a117fabf2111b1b27cd2700dc8ca",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D9%85%D9%88%D8%B2-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%DB%8C%D8%B1-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D8%A7%D8%B2-%D9%BE/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--cerelac-wheat-banana-milk.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/fd77eda4ccc8dbfa6b487c2ad52bb981a8d7a117fabf2111b1b27cd2700dc8ca.webp"
+    },
+    {
+      "productKey": "family:cerelac-wheat-honey-milk",
+      "sha256": "48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D8%B9%D8%B3%D9%84-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%DB%8C%D8%B1-%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--cerelac-wheat-honey-milk.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/48d7c7ef0ee69b95e130446a8ae207bbdb454dedbab44b8eecf75c674d49088a.webp"
+    },
+    {
+      "productKey": "family:colicez-vitane",
+      "sha256": "c71a0b6bb6a2b600f74777154489158518a4309b893577529aef1b8bfd8ae782",
+      "sourcePage": "https://sabads.com/product/vitane-colicez/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--colicez-vitane.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/c71a0b6bb6a2b600f74777154489158518a4309b893577529aef1b8bfd8ae782.webp"
+    },
+    {
+      "productKey": "family:coral-calcium-d-citrate-180",
+      "sha256": "35627a3ab73baac835a7ff49463bc31c1bc0dc9f1fdbd233c427f7fe995dd702",
+      "sourcePage": "https://www.davacenter.com/product/calcium-d-citrat-syrup-coralcitrat-1000mg/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--coral-calcium-d-citrate-180.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/35627a3ab73baac835a7ff49463bc31c1bc0dc9f1fdbd233c427f7fe995dd702.webp"
+    },
+    {
+      "productKey": "family:eadeh-sunactin-forte-30",
+      "sha256": "8a52793cb2a52ff5f46df19f6e082a772ebac50e2cde52b80b566e45242a9239",
+      "sourcePage": "https://www.davacenter.com/product/eadeh-forte-drop-30ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--eadeh-sunactin-forte-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/8a52793cb2a52ff5f46df19f6e082a772ebac50e2cde52b80b566e45242a9239.webp"
+    },
+    {
+      "productKey": "family:eurhovital-argi-plus-200",
+      "sha256": "a383b2565d0fc5f77f7b57e9e0dd4e96d326a5dba1862738bc2308e3509a6dc5",
+      "sourcePage": "https://sabads.com/product/eurho-vital-argi-plus/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--eurhovital-argi-plus-200.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/a383b2565d0fc5f77f7b57e9e0dd4e96d326a5dba1862738bc2308e3509a6dc5.webp"
+    },
+    {
+      "productKey": "family:firooz-shampoo-tropical",
+      "sha256": "9b594e81784676ece71e24df43897ae7317aa03a1e7cb73c1ec1351949d22d35",
+      "sourcePage": "https://firooz.com/product/%d8%b4%d8%a7%d9%85%d9%be%d9%88-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d9%85%db%8c%d9%88%d9%87%d9%87%d8%a7%db%8c-2/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--firooz-shampoo-tropical.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/9b594e81784676ece71e24df43897ae7317aa03a1e7cb73c1ec1351949d22d35.webp"
+    },
+    {
+      "productKey": "family:firooz-soap-aloe",
+      "sha256": "169095fc9e3b86e1d3743d9a7720df9d8569eb6d5b1b7d9f36de0893a854db9f",
+      "sourcePage": "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d8%a8%da%86%d9%87-%d8%ad%d8%a7%d9%88%db%8c-%d8%b9%d8%b5%d8%a7%d8%b1%d9%87-%d8%a2%d9%84%d9%88%d8%a6%d9%87-%d9%88%d8%b1%d8%a7/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--firooz-soap-aloe.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/169095fc9e3b86e1d3743d9a7720df9d8569eb6d5b1b7d9f36de0893a854db9f.webp"
+    },
+    {
+      "productKey": "family:firooz-soap-blueberry",
+      "sha256": "c888901563174c3bfbe206d96839b72cd5b2d768e231c65e6a9edeb3dff53611",
+      "sourcePage": "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d9%81%db%8c%d8%b1%d9%88%d8%b2-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d8%a8%d9%84%d9%88/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--firooz-soap-blueberry.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/c888901563174c3bfbe206d96839b72cd5b2d768e231c65e6a9edeb3dff53611.webp"
+    },
+    {
+      "productKey": "family:firooz-zinc-10-50",
+      "sha256": "89b6cee9d6b73175bc83c3fcd093097c56e77b17eb6f292028872bb232fb78cf",
+      "sourcePage": "https://sabads.com/product/firooz-zinc-oxide-cream/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--firooz-zinc-10-50.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/89b6cee9d6b73175bc83c3fcd093097c56e77b17eb6f292028872bb232fb78cf.webp"
+    },
+    {
+      "productKey": "family:guigoz-2-400",
+      "sha256": "820e169c8d2e8eceb2e6d9d823bb9ad57902613d14e531482053620b6d9d61e0",
+      "sourcePage": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B2-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%DB%B4%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--guigoz-2-400.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/820e169c8d2e8eceb2e6d9d823bb9ad57902613d14e531482053620b6d9d61e0.webp"
+    },
+    {
+      "productKey": "family:guigoz-3-400",
+      "sha256": "dd79dcac411e4109f867f4258e170277626d1022585950b65af7b593c9d2f323",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B3-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--guigoz-3-400.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/dd79dcac411e4109f867f4258e170277626d1022585950b65af7b593c9d2f323.webp"
+    },
+    {
+      "productKey": "family:hihealth-felip-30",
+      "sha256": "5d165798924b7614f9d7409a015d8e2588e6c1b6fe11c494a505115f436f8de3",
+      "sourcePage": "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--hihealth-felip-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/5d165798924b7614f9d7409a015d8e2588e6c1b6fe11c494a505115f436f8de3.webp"
+    },
+    {
+      "productKey": "family:hihealth-felip-fort-30",
+      "sha256": "2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae",
+      "sourcePage": "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%81%D9%88%D8%B1%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--hihealth-felip-fort-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae.webp"
+    },
+    {
+      "productKey": "family:kimazi-lipiferr-drops-30",
+      "sha256": "233523e1608fa63d9057ee68355c64611e09932b40b3278856ceaa85568511fb",
+      "sourcePage": "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-30-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--kimazi-lipiferr-drops-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/233523e1608fa63d9057ee68355c64611e09932b40b3278856ceaa85568511fb.webp"
+    },
+    {
+      "productKey": "family:liposofer-multi",
+      "sha256": "256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495",
+      "sourcePage": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--liposofer-multi.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495.webp"
+    },
+    {
+      "productKey": "family:majan-rice-135",
+      "sha256": "f2dbc82801bc57440a0994c901aa66861dfa50ccb61820f6a1de12073324fcae",
+      "sourcePage": "https://daroomaroo.com/product/%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7/",
+      "archive": "MANO-V111-recovered-packshots.zip",
+      "manifest": "manifest.json",
+      "file": "assets/family--majan-rice-135.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/f2dbc82801bc57440a0994c901aa66861dfa50ccb61820f6a1de12073324fcae.webp"
+    },
+    {
+      "productKey": "family:matilda-atopic-200",
+      "sha256": "197a00d4e910e17a31653e2efc4aca809f5995181383b75b72f1ad35f2f1b7c8",
+      "sourcePage": "https://ebneyamin.ir/Store/matilda-baby-atopic-emollient-cream-200-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--matilda-atopic-200.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/197a00d4e910e17a31653e2efc4aca809f5995181383b75b72f1ad35f2f1b7c8.webp"
+    },
+    {
+      "productKey": "family:matilda-gentle-shampoo",
+      "sha256": "302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0",
+      "sourcePage": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D9%84%D8%A7%DB%8C%D9%85-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--matilda-gentle-shampoo.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/302f981ac532ec05ddeafbd5d51c2601d522153707a95f78d0f7a7511f22a4f0.webp"
+    },
+    {
+      "productKey": "family:matilda-kids-roll-spf50plus",
+      "sha256": "418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb",
+      "sourcePage": "https://sabads.com/product/d984d988d8b3db8cd988d986-d8b1d988d984db8c-d8b6d8af-d8a2d981d8aad8a7d8a8-daa9d988d8afdaa9-d985d8a7d8aadb8cd984d8afd8a7-d8a8d8a7-spf50/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--matilda-kids-roll-spf50plus.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/418d6a06e4f453087d5a948cd4ca9923c6f3502bb5c3d917db4414678efe2cfb.webp"
+    },
+    {
+      "productKey": "family:meyer-kidicare-200",
+      "sha256": "0b099f3028e5917bf2de50aebbd5909acec537959b6ef4c395b2fed8028f60ce",
+      "sourcePage": "https://www.davacenter.com/product/meyer-kidicare-syrup-200ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--meyer-kidicare-200.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0b099f3028e5917bf2de50aebbd5909acec537959b6ef4c395b2fed8028f60ce.webp"
+    },
+    {
+      "productKey": "family:my-kids-roll-spf50plus",
+      "sha256": "019271c4460b787ab2d58ee7d8ee8fd2678b13001c1ad02eb436511b44af4af5",
+      "sourcePage": "https://sabads.com/product/%D8%B1%D9%88%D9%84-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%DB%8C-%D8%A8%D8%A7-spf50/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--my-kids-roll-spf50plus.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/019271c4460b787ab2d58ee7d8ee8fd2678b13001c1ad02eb436511b44af4af5.webp"
+    },
+    {
+      "productKey": "family:pediabest-appetite",
+      "sha256": "f3c5f954e7d8ee012566756f0f731a59fa58e8b22dd9044deb5c7d054728933b",
+      "sourcePage": "https://ebneyamin.ir/Store/pedia-best-appetite-syrup-150-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--pediabest-appetite.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/f3c5f954e7d8ee012566756f0f731a59fa58e8b22dd9044deb5c7d054728933b.webp"
+    },
+    {
+      "productKey": "family:pediabest-arginine",
+      "sha256": "0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704",
+      "sourcePage": "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%DB%8C%D9%86%DB%8C%D9%86-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--pediabest-arginine.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0a398d1d252e3e081d6a0c04c565fa88c4bc44c93e09d9d93f90f26c3c882704.webp"
+    },
+    {
+      "productKey": "family:pediabest-cough",
+      "sha256": "f1df89dafcc787e6e4df8f7c28c45436ba2447903914e31896716daf0d085c7a",
+      "sourcePage": "https://www.davacenter.com/product/pedia-best-cough-syrup-150-ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--pediabest-cough.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/f1df89dafcc787e6e4df8f7c28c45436ba2447903914e31896716daf0d085c7a.webp"
+    },
+    {
+      "productKey": "family:rasip-raha",
+      "sha256": "c9eedb20c714ca52e7e10fd75b49a450c663a50917d7dbc1fab85fd7b4a25587",
+      "sourcePage": "https://sabads.com/product/raha-rasip-appetite-syrup/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v93private/manifest.json",
+      "file": "docs/review/packshots/20261206-v93private/family--rasip-raha.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/c9eedb20c714ca52e7e10fd75b49a450c663a50917d7dbc1fab85fd7b4a25587.webp"
+    },
+    {
+      "productKey": "family:rinosaltin-sina",
+      "sha256": "6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904",
+      "sourcePage": "https://darunet.com/drugs/قطره-بینی-رینوسالتین-سینادارو-20-میلی-لی/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V102-corrected-packshots.zip",
+      "manifest": "manifest.json",
+      "file": "assets/family--rinosaltin-sina.png",
+      "origin": "processed_source_candidate",
+      "publishedPath": "/assets/images/published-products/6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904.png"
+    },
+    {
+      "productKey": "family:shayegan-quatrekids-zinc-30",
+      "sha256": "310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1",
+      "sourcePage": "https://www.davacenter.com/product/folate-zinc-vit-c-drop-quatrekids-30ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v94private/manifest.json",
+      "file": "docs/review/packshots/20261206-v94private/family--shayegan-quatrekids-zinc-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1.webp"
+    },
+    {
+      "productKey": "family:simorgh-ferrosomal-30",
+      "sha256": "e6119f38d6e9288198ba1a6e3f04b715eb3ef93d617eb1bd8140d81f8f17165a",
+      "sourcePage": "https://sabads.com/product/قطره-فروزومال-11-میلی-گرم-سیمرغ-دارو-عطار-30-میلی-لیتر/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v95private/manifest.json",
+      "file": "docs/review/packshots/20261206-v95private/family--simorgh-ferrosomal-30.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/e6119f38d6e9288198ba1a6e3f04b715eb3ef93d617eb1bd8140d81f8f17165a.webp"
+    },
+    {
+      "productKey": "family:supplex-multivitamin-mineral-300",
+      "sha256": "d4f54c3678a38893299495208a6ad7f91f1515d58d4b448d1d473597e6ab9b7e",
+      "sourcePage": "https://www.davacenter.com/product/supplex-syrup-300ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--supplex-multivitamin-mineral-300.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/d4f54c3678a38893299495208a6ad7f91f1515d58d4b448d1d473597e6ab9b7e.webp"
+    },
+    {
+      "productKey": "family:tussiyan-kids-goldaru",
+      "sha256": "30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf",
+      "sourcePage": "https://sabads.com/product/goldaru-children-tussian-cough/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v96private/manifest.json",
+      "file": "docs/review/packshots/20261206-v96private/family--tussiyan-kids-goldaru.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp"
+    },
+    {
+      "productKey": "family:zist-bbcare-15",
+      "sha256": "69aa2fe3474d68022d4e9cf1cac361796322c3e212308181ef6f1b2470104aca",
+      "sourcePage": "https://sabads.com/product/zist-takhmir-bbcare-drop-15ml/",
+      "archive": "MANO-V107-private-review-complete-bundle.zip/MANO-V101-private-library.zip",
+      "manifest": "docs/review/packshots/20261206-v97private/manifest.json",
+      "file": "docs/review/packshots/20261206-v97private/family--zist-bbcare-15.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/69aa2fe3474d68022d4e9cf1cac361796322c3e212308181ef6f1b2470104aca.webp"
+    },
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "sha256": "4b3c8fa30fe6064c5e99b043a9876d9ec3597998df1514f6b3d669fd6157a963",
+      "sourcePage": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/4b3c8fa30fe6064c5e99b043a9876d9ec3597998df1514f6b3d669fd6157a963.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/4b3c8fa30fe6064c5e99b043a9876d9ec3597998df1514f6b3d669fd6157a963.webp"
+    },
+    {
+      "productKey": "family:adt-baby-vanilla",
+      "sha256": "afa6b8394e8ff4a1043199b1d2fe4713e85232764a9984e1b54d9d96610a1cf0",
+      "sourcePage": "https://sabads.com/product/baby-adt-gel/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/afa6b8394e8ff4a1043199b1d2fe4713e85232764a9984e1b54d9d96610a1cf0.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/afa6b8394e8ff4a1043199b1d2fe4713e85232764a9984e1b54d9d96610a1cf0.webp"
+    },
+    {
+      "productKey": "family:bebelac-premature-400",
+      "sha256": "f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610",
+      "sourcePage": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-premature-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/f8fc45930b8076bd4dca12d4ebd56b8ae3d1910cdd0184e8e3f8db5a3029e610.webp"
+    },
+    {
+      "productKey": "family:biomil-plus-junior-400",
+      "sha256": "1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d",
+      "sourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/1fb0dc28fb96a454f9b14f8edcd7360069290e6128f8a17465cad5594b31854d.webp"
+    },
+    {
+      "productKey": "family:majan-almond-135",
+      "sha256": "502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71",
+      "sourcePage": "https://www.davacenter.com/product/majan-almond-puree-with-milk-over-6-months-135g/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71.webp"
+    },
+    {
+      "productKey": "family:majan-wheat-135",
+      "sha256": "e72914a0674b67c2c657add0eeaa11e6da8f03f776eea5c806515ec32d30fe9e",
+      "sourcePage": "https://www.davacenter.com/product/گندم-ماجان-کاله-مناسب-کودکان-بعد-از-6-ما/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/e72914a0674b67c2c657add0eeaa11e6da8f03f776eea5c806515ec32d30fe9e.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/e72914a0674b67c2c657add0eeaa11e6da8f03f776eea5c806515ec32d30fe9e.webp"
+    },
+    {
+      "productKey": "family:rhinop-spray-09",
+      "sha256": "0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28",
+      "sourcePage": "https://iranavandfarpharma.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%A8%DB%8C%D9%86%DB%8C-%D8%B1%D8%A7%DB%8C%D9%86%D9%88%D9%BE-0-9-%D8%AF%D8%B1%D8%B5%D8%AF/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp"
+    },
+    {
+      "productKey": "family:tacril-tehranchemie-01-30",
+      "sha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+      "sourcePage": "https://ebneyamin.ir/Store/tacril-tacrolimus-01-30g/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3.webp"
+    },
+    {
+      "productKey": "family:vanda-bonizom-plus-150",
+      "sha256": "21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%D9%86%DB%8C%DB%8C%D8%B2%D9%88%D9%85-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AD%D8%A7%D9%88%DB%8C-%DA%A9%D9%84%D8%B3%DB%8C%D9%88%D9%85%D8%8C%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/21e0ac709d33dba41ee938530a90a5aebc8dde9da300ede9b696ce1c45e6e212.webp"
+    },
+    {
+      "productKey": "family:vitabiotics-wellbaby-iron-30",
+      "sha256": "238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250",
+      "sourcePage": "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%D9%84-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-%DB%B3%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/238a40903fd0c05bed35c40cc5bb0164809f55ec31a12e6341097a38cf00d250.webp"
+    },
+    {
+      "productKey": "family:zist-wellgut-eczema-30",
+      "sha256": "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66",
+      "sourcePage": "https://ebneyamin.ir/Store/prozist-wellgut-eczema-30-sachet/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66.webp"
+    },
+    {
+      "productKey": "family:zist-wellgut-gum-gut-30",
+      "sha256": "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d",
+      "sourcePage": "https://ebneyamin.ir/Store/zist-takhmir-prozist-well-gut-gum-and-gut-30-tabs/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d.webp"
+    },
+    {
+      "productKey": "family:zist-wellgut-one-15",
+      "sha256": "918a6918f2db2caac5b9ab5fe871d9007127c43ea62bac263fd147ccba4d0f13",
+      "sourcePage": "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/918a6918f2db2caac5b9ab5fe871d9007127c43ea62bac263fd147ccba4d0f13.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/918a6918f2db2caac5b9ab5fe871d9007127c43ea62bac263fd147ccba4d0f13.webp"
+    },
+    {
+      "productKey": "family:bsk-klevikids-30",
+      "sha256": "0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a",
+      "sourcePage": "https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0b19d5acb40b8f818e29e9816866b90a947a806bdf3a712bcb03403edb83dd0a.webp"
+    },
+    {
+      "productKey": "family:farabiotic-sabular-sachet-10",
+      "sha256": "06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514",
+      "sourcePage": "https://sabads.com/product/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B3%D8%A7%D8%A8%D9%88%D9%84%D8%A7%D8%B1-%D9%81%D8%B1%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-10-%D8%B9%D8%AF%D8%AF%DB%8C/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/06d6e5963a18db8dcb93c8c8ced3d6579625a5906d596ada3583ba2d77930514.webp"
+    },
+    {
+      "productKey": "family:gripe-mixture-nurse-harveyse",
+      "sha256": "0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b",
+      "sourcePage": "https://sabads.com/product/nurse-harveyse-gripe-mixture/",
+      "archive": "MANO-V16-complete-review-library.zip",
+      "manifest": "manifest.json",
+      "file": "assets/0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b.webp",
+      "origin": "archived_source_candidate",
+      "publishedPath": "/assets/images/published-products/0afdc733712e96aaef95b9ac0426699aaf8fdddae589374b2023bbe0a6311d0b.webp"
+    }
+  ],
+  "additionalRecovery": {
+    "baseMain": "2aff429fa4b31050486fe9cc5fe2962a4cb85d05",
+    "addedEntries": 16,
+    "method": "Verified archive asset bytes against exact recorded productKey, SHA-256 and source URL; no image or approval changes."
+  }
+}
