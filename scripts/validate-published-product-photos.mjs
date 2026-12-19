@@ -161,7 +161,7 @@ const recoveredV16Sources = read('src/data/catalog-review/20261220-recovered-v16
 assert.equal(recoveredV16Sources.schemaVersion, 1);
 assert.equal(recoveredV16Sources.scope, 'existing_v16_published_package_reference_provenance_only');
 for (const field of ['independentThirdPartyRightsVerified','labelTextVerified','clinicalApprovalGranted']) assert.equal(recoveredV16Sources[field], false);
-assert.equal(recoveredV16Sources.entries.length, 174);
+assert.equal(recoveredV16Sources.entries.length, 190);
 const recoveredV16ByKey = new Map(recoveredV16Sources.entries.map(e => [e.productKey, e]));
 assert.equal(recoveredV16ByKey.size, recoveredV16Sources.entries.length);
 for (const e of recoveredV16ByKey.values()) {
