@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+  "mode": "review_only",
+  "sourcePage": "https://www.davadoni.com/product/dm-2958/vitabiotics-feroglobin-plus-liquid-200-ml-78027",
+  "sourceImage": "https://www.davadoni.com/images/products/Vitabiotics-Feroglobin-Plus-Liquid-200-ml-Khanoumi-202435132021464.jpg",
+  "suppliedOriginal": {
+    "filename": "feroglobin-plus-liquid-200-retailer-original.jpg",
+    "sha256": "88516beb386187e53417df77ff5af734469044c78109e4dd22d8b746c093ed53",
+    "width": 1030,
+    "height": 1134
+  },
+  "suppliedDerivative": {
+    "filename": "feroglobin-plus-liquid-200-original-normalized-REVIEW.webp",
+    "sha256": "f35b06757653effebf0f399d7dbaba5398ad7bdb6bb03e5f6dd7f45e81dc2712",
+    "width": 1600,
+    "height": 1600,
+    "origin": "retailer_photograph",
+    "reconstruction": false
+  },
+  "identityFinding": "The supplied bottle appears to say Biotin & Choline; current manufacturer Liquid Plus formula differs. Iranian-market label and clinical formulation have not been reconciled.",
+  "rightsStatus": "unverified",
+  "exactPhotoApproved": false,
+  "productionDisplayAllowed": false,
+  "clinicalApproved": false,
+  "requires": "Independent Iranian label/package verification, rights and visual review before any product mapping. The attached derivative is an evidence candidate, not an approved runtime asset."
+}
