@@ -9,7 +9,9 @@
     "exactPackageImagesAcquired": 0,
     "publicationChanges": 0,
     "rowsWithExistingSameStrengthReference": 4,
-    "rowsWithHistoricalExactPhotoCandidate": 1
+    "rowsWithHistoricalExactPhotoCandidate": 1,
+    "rowsWithIdentitySourceOrLead": 9,
+    "rowsWithDirectUnacquiredRegulatoryPhotoLinks": 1
   },
   "rows": [
     {
@@ -21,8 +23,8 @@
         "sourceName": "فاراموکس بی‌دی — آموکسی‌سیلین 200 mg/5 mL (بسته مرجع موجود)",
         "path": "/assets/images/published-products/4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9.webp"
       },
-      "identitySource": null,
-      "identityEvidence": null,
+      "identitySource": "https://www.daroosazi.com/company/%D8%AF%D8%A7%D8%B1%D9%88%D8%B3%D8%A7%D8%B2%DB%8C-%DA%A9%D9%88%D8%AB%D8%B1/",
+      "identityEvidence": "Lists Kowsar amoxicillin 250 mg suspension; per-volume concentration and pack size not independently confirmed by this page. No photo acquired.",
       "photoSource": null,
       "originalSha256": null,
       "normalizedSha256": null,
@@ -38,8 +40,8 @@
         "sourceName": "کلاویسیلین کوثر — آموکسی‌سیلین/کلاوولانات 400 mg + 57 mg/5 mL (بسته مرجع موجود)",
         "path": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp"
       },
-      "identitySource": null,
-      "identityEvidence": null,
+      "identitySource": "https://pillix.ir/medicine/med-hy2i",
+      "identityEvidence": "Indexed market record identifies Tehran Chemie powder for oral suspension 125 mg/31.25 mg/5 mL, 100 mL. Full page could not be opened; photo unverified.",
       "photoSource": null,
       "originalSha256": null,
       "normalizedSha256": null,
@@ -80,8 +82,8 @@
         "sourceName": "فلوتیزوکس جابر ۲۵۰ میکروگرم در پاف",
         "path": "/assets/images/family-representatives/77814c3e976ae8a8b5c754f8b660fde6c4a9ece65bd2775ce1d5690da75518af.webp"
       },
-      "identitySource": null,
-      "identityEvidence": null,
+      "identitySource": "https://pillix.ir/medicine/med-en3j",
+      "identityEvidence": "Indexed listing confirms 125 micrograms per dose, 120 actuations, but lists a different permit-holder from target's expected Armad identity. Do not equate importers or substitute package. Full page unavailable.",
       "photoSource": null,
       "originalSha256": null,
       "normalizedSha256": null,
@@ -108,9 +110,13 @@
         "sourceKey": "family:cephalexin-dana-250",
         "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
         "evidenceFile": "src/data/catalog-review/20261218-owner-authorized-daana-two-photos.json",
-        "originalSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "originalSha256": "52f3e290ab227806007f20df2bcba6e3160a02973e0a2e07055b567f064d1594",
         "normalizedSha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
-        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity."
+        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity.",
+        "publishedSourceSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "sourceImageURL": "https://www.daanapharma.com/files/menu/2024-12-03-01-12-36-2024-10-12-02-21-01-%D8%B3%D9%81%D8%A7%D9%84%DB%8C%DA%A9%D8%B3-250.jpg",
+        "sourcePath": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+        "displayPath": "/assets/images/normalized-display/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp"
       }
     },
     {
@@ -133,9 +139,13 @@
         "sourceKey": "family:cephalexin-dana-250",
         "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
         "evidenceFile": "src/data/catalog-review/20261218-owner-authorized-daana-two-photos.json",
-        "originalSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "originalSha256": "52f3e290ab227806007f20df2bcba6e3160a02973e0a2e07055b567f064d1594",
         "normalizedSha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
-        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity."
+        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity.",
+        "publishedSourceSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "sourceImageURL": "https://www.daanapharma.com/files/menu/2024-12-03-01-12-36-2024-10-12-02-21-01-%D8%B3%D9%81%D8%A7%D9%84%DB%8C%DA%A9%D8%B3-250.jpg",
+        "sourcePath": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+        "displayPath": "/assets/images/normalized-display/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp"
       }
     },
     {
@@ -147,8 +157,8 @@
         "sourceName": "سفالکسین ۱۲۵ تهران‌شیمی — بازسازی تصویری تأییدشده",
         "path": "/assets/images/family-representatives/ec65c1320d3a88bc20e880275e00fa212a29008ee733400b3f4edff05680d011.webp"
       },
-      "identitySource": null,
-      "identityEvidence": null,
+      "identitySource": "https://pillix.ir/medicine/med-nt4u",
+      "identityEvidence": "CEPHLEX, Kowsar, cefalexin powder for oral suspension 250 mg/5 mL, 100 mL in one bottle; secondary market registry listing, not current availability or image verification.",
       "photoSource": null,
       "originalSha256": null,
       "normalizedSha256": null,
@@ -158,10 +168,30 @@
         "sourceKey": "family:cephalexin-dana-250",
         "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
         "evidenceFile": "src/data/catalog-review/20261218-owner-authorized-daana-two-photos.json",
-        "originalSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "originalSha256": "52f3e290ab227806007f20df2bcba6e3160a02973e0a2e07055b567f064d1594",
         "normalizedSha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
-        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity."
-      }
+        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity.",
+        "publishedSourceSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "sourceImageURL": "https://www.daanapharma.com/files/menu/2024-12-03-01-12-36-2024-10-12-02-21-01-%D8%B3%D9%81%D8%A7%D9%84%DB%8C%DA%A9%D8%B3-250.jpg",
+        "sourcePath": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+        "displayPath": "/assets/images/normalized-display/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=138b4251-747f-4a50-a07e-36d49c0cb688",
+          "listedBy": "https://pillix.ir/medicine/med-nt4u",
+          "listedAs": "packaging",
+          "downloadStatus": "HTTP 403; no image bytes inspected",
+          "rights": "not established"
+        },
+        {
+          "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=30ef3332-ae88-4917-a8f4-89adfb4f29ec",
+          "listedBy": "https://pillix.ir/medicine/med-nt4u",
+          "listedAs": "packaging",
+          "downloadStatus": "HTTP 403; no image bytes inspected",
+          "rights": "not established"
+        }
+      ]
     },
     {
       "targetKey": "family:acetaminophen-pharmachemi-rectal-325",
@@ -205,5 +235,10 @@
     }
   ],
   "reconciledAgainstMain": "c00b1d83dddbf5b37d4dd960dba1ebdf9a81fc57",
-  "reconciliationNote": "Do not count archived references as newly acquired or published. Different-strength image blocks stay intact."
+  "reconciliationNote": "Do not count archived references as newly acquired or published. Different-strength image blocks stay intact.",
+  "lastSourceReconciliation": {
+    "baseMain": "3f02c06801bcac6293ef7f2b4f9c49acca4d15f3",
+    "date": "2026-12-19",
+    "note": "Original JPEG hash and published source WebP hash distinguished for Dana 250. No runtime, clinical or image changes."
+  }
 }
