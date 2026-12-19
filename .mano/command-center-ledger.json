@@ -548,6 +548,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/761"
       ],
       "note": "Chlobiotic, Dex DiBet and Mahbaflu exact manifest derivatives recovered from existing Git blobs. All three SHA-256, full RIFF length, lossless 1600px decoding and white corners checked. Strict audit passes all four review packs when the separately approved pending Folimax repair is locally included. No site or main change."
+    },
+    {
+      "id": "20261219-pr761-5e19730-review-only-merge",
+      "type": "merge",
+      "observed_main": "5e197307469de18447b15a325432e4e2b0a16bc4",
+      "catalog_id": "family:alltone-folimax-30",
+      "status": "merged_review_evidence_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/761",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50463080898"
+      ],
+      "note": "Only #761 merged after exact-head Android run succeeded. Exact review blob 6c92d13186f35a58e88b451eebcc3de99359ef35 and size 1133276 verified in main. Only two docs/review paths changed; public photo, clinical data and rights approvals unchanged."
     }
   ]
 }
