@@ -44,3 +44,12 @@ test('valid pairs provide a keyboard jump to results and a return to either exis
   assert.match(source,/onClick=\{\(\) => focusComparisonTarget\(secondSearchRef\.current\)\}/);
   assert.match(source,/candidate\.key !== other\.key && candidate\.group === other\.group/);
 });
+
+test('a long selected name and literal reported strength stay readable outside the native control',()=>{
+  const source=readFileSync(new URL('../components/AtlasCompare.tsx',import.meta.url),'utf8');
+  assert.match(source,/<\/select>[\s\S]*?data-testid="atlas-compare-selected-identity"[\s\S]*?<ProductName name=\{selected\.name\}/);
+  assert.match(source,/<bdi dir="auto"[^>]*\[overflow-wrap:anywhere\][^>]*>\{name\}<\/bdi>/);
+  assert.match(source,/selected\.reportedIdentity\?\.strength && <p[\s\S]*?<bdi dir="auto"[^>]*>\{selected\.reportedIdentity\.strength\}<\/bdi>/);
+  assert.match(source,/<ProductName name=\{a\.name\}/);
+  assert.match(source,/<ProductName name=\{b\.name\}/);
+});
