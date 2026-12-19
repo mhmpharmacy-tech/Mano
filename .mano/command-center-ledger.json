@@ -640,6 +640,33 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50475646691"
       ],
       "note": "External main commit changed emergency UI wording, removed direct dial and connection-status UI in affected Web/Android surfaces, and updated tests. Emergency guide entry remains; no exact build/clinical release sign-off here. GitHub account is known; editor origin not independently shown. No second commit to main."
+    },
+    {
+      "id": "20261219-42e634c-atlas-reference-disclosure-live",
+      "type": "deployment",
+      "observed_main": "b11149567e29b14eba441dc1da077f4b33c54ec9",
+      "status": "care-review-verified",
+      "evidence": [
+        "https://manokid.com/mano-release.json",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/718",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/c3486b8e0127e8d2fb4bebb87979964b3a0f66f0"
+      ],
+      "note": "Observed deployed care-review commit c3486b8; descendant of #718 merge 42e634c, 383 display assets. No public activation inferred."
+    },
+    {
+      "id": "20261219-b111495-scoped-ui-and-image-plan-retest",
+      "type": "test",
+      "observed_main": "b11149567e29b14eba441dc1da077f4b33c54ec9",
+      "status": "synchronized-ci-not-yet-verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/768/commits/76852cf1123be086ce0307bb86d2ea2973b728e0",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/769/commits/54222fee1f2e7f843699fe7a99315fb9ed7fb25c",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/770/commits/267e0f309126be769234e793ada97762371e9c70",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/771/commits/631deb89b4fe981146eadc2ff6f1c83a859a73e0",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/772/commits/bad6193da71764008f0cd727a1a0bb26cc24dc6a",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/747/commits/1ba5aee18bf3abb83e7ccd5581fd636a6a7db26c"
+      ],
+      "note": "Five scoped UI repair drafts (#768–772) and internal plan #747 synchronized by guarded refs. No merge or CI success inferred."
     }
   ]
 }
