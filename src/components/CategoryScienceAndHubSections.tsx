@@ -25,6 +25,37 @@ import { SeverityAlert } from './SeverityAlert.tsx';
 import { DisclosureSection } from './DisclosureSection.tsx';
 import { buildSupplementProductCounseling } from '../domain/supplementProductCounseling.ts';
 
+function CatalogSectionHero({
+  kind, context, title, backRef, backLabel, backTestId, onBack, children,
+}: {
+  kind: 'product' | 'category';
+  context: string;
+  title: string;
+  backRef: React.Ref<HTMLButtonElement>;
+  backLabel: string;
+  backTestId: string;
+  onBack: () => void;
+  children?: React.ReactNode;
+}) {
+  return (
+    <header
+      data-testid={`catalog-${kind}-hero`}
+      dir="rtl"
+      className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-start gap-2 rounded-2xl border border-[var(--mano-primary-border)] bg-gradient-to-l from-[var(--mano-primary-soft)] to-[var(--mano-surface)] px-3 py-2.5 sm:items-center sm:px-5 sm:py-3"
+    >
+      <div className="min-w-0 border-s-2 border-[var(--mano-primary)] ps-2.5">
+        <p className="break-words text-xs font-semibold leading-5 text-[var(--mano-primary)]">مانو کید <span aria-hidden="true">/</span> {context}</p>
+        <h1 dir="auto" className="break-words font-display-fa text-lg font-extrabold leading-8 text-[var(--mano-ink)] sm:text-xl">{title}</h1>
+      </div>
+      <button type="button" ref={backRef} data-testid={backTestId} aria-label={backLabel} onClick={onBack} className="mano-btn-outline inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-2.5 text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2">
+        <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+        <span>بازگشت</span>
+      </button>
+      {children && <div className="col-span-full">{children}</div>}
+    </header>
+  );
+}
+
 function accentClasses(tone: CategoryAccentTone) {
   switch (tone) {
     case 'gold':
@@ -232,13 +263,19 @@ export const DedicatedSupplementCategoryHub: React.FC<{
   const counseling = selectedVariant ? buildSupplementProductCounseling(selectedVariant) : null;
   const ironDetail = banner?.compareCategoryId === 'cmp_iron';
   const formulaDetail = guide.id === 'supp_formula';
-  const compactProductDetail = ironDetail || formulaDetail;
+  const foodDetail = guide.id === 'supp_food_cereal';
+  const compactDetailKind = formulaDetail ? 'formula' : foodDetail ? 'food' : ironDetail ? 'iron' : undefined;
 
   if (initialVariantId && !selectedVariant) return <section role="status" className="mano-sheet space-y-3 p-4"><h1 className="font-display-fa font-extrabold">محصول پیدا نشد</h1><p className="text-sm">شناسه محصول با این دسته تطابق ندارد.</p><button type="button" className="mano-btn-secondary min-h-[44px]" onClick={onBackToProducts ?? onBack}>بازگشت به محصولات</button></section>;
 
   const productFaq = counseling ? <section data-testid="supplement-product-faq" className="space-y-2">
         <h2 className="text-base font-extrabold text-[var(--mano-ink)]">پرسش‌های متداول همین محصول</h2>
-        {counseling.faqs.map(item => <details key={item.questionFa} className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)]">
+        {counseling.faqs.map(item => foodDetail ? (
+          <article key={item.questionFa} className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 py-2">
+            <h3 className="break-words text-sm font-bold text-[var(--mano-ink)]">{item.questionFa}</h3>
+            <p className="break-words text-sm leading-7 text-[var(--mano-muted)]">{item.answerFa}</p>
+          </article>
+        ) : <details key={item.questionFa} className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)]">
           <summary className="min-h-[44px] cursor-pointer break-words px-3 py-3 text-sm font-bold text-[var(--mano-ink)]">{item.questionFa}</summary>
           <p className="break-words border-t border-[var(--mano-hairline)] px-3 py-3 text-sm leading-7 text-[var(--mano-muted)]">{item.answerFa}</p>
         </details>)}
@@ -257,24 +294,35 @@ export const DedicatedSupplementCategoryHub: React.FC<{
       </section>
   ) : null;
 
-  if (selectedVariant && catalog) return (
-    <section data-testid={`supplement-variant-page-${selectedVariant.id}`} className="mano-sheet space-y-4 p-3 sm:p-5">
-      <button ref={backRef} type="button" data-testid="supplement-variant-back" onClick={onBackToProducts ?? onBack} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-sm font-bold text-[var(--mano-primary)] focus-visible:outline-2"><ArrowRight aria-hidden="true" className="h-4 w-4" />بازگشت به محصولات</button>
-      <h1 className="break-words font-display-fa text-lg font-extrabold text-[var(--mano-ink)]">{selectedVariant.nameFa}</h1>
-      {!compactProductDetail ? productAudience : null}
-      {guide.id === 'supp_food_cereal' && childAgeMonths !== null && (childAgeMonths < 6 || (childAgeMonths < 12 && ['var_food_cerelac_wheat_honey','var_food_gainup_pediatric','var_food_pediasure_complete'].includes(selectedVariant.id)) || (childAgeMonths < 24 && selectedVariant.id === 'var_food_gainup_pediatric')) ? <SeverityAlert severity="danger" title="محدودیت سنی؛ مصرف خودسرانه مجاز نیست" body="سن کودک و برچسب دقیق محصول باید پیش از مصرف بررسی شود." /> : null}
-      {formulaDetail ? <SeverityAlert severity="caution" title="شناسایی شیرخشک، نه توصیه تغییر" body="مرحله، ترکیب، نسبت آب و پودر و نیاز کودک باید با پزشک یا داروساز تأیید شوند؛ فرآورده‌های تخصصی صرفاً با نظر پزشک." /> : null}
-      <IranianProductVariantsSection key={selectedVariant.id} catalog={catalog} onlyVariantId={selectedVariant.id} childAgeMonths={childAgeMonths} compactDetail={compactProductDetail} formulaDetail={formulaDetail} detailSummary={formulaDetail ? (
-        <DisclosureSection titleFa="این بسته برای چه گروهی ثبت شده؟" summaryTestId="formula-product-audience">{productAudience}</DisclosureSection>
-      ) : ironDetail ? productAudience : undefined} />
+  const groupSafety = (
       <section className="rounded-xl border border-[var(--mano-danger-border)] p-3 text-xs leading-6 text-[var(--mano-ink)]">
         <h2 className="font-extrabold text-[var(--mano-danger)]">نکات ایمنی این گروه</h2>
         {guide.maxDoseFa ? <p>{guide.maxDoseFa}</p> : null}
         {guide.commonInteractionsFa ? <p>{guide.commonInteractionsFa}</p> : null}
         {[...guide.safetyChecksFa, ...guide.avoidOrCautionFa].map((note, i) => <p key={i}>• {note}</p>)}
       </section>
-      {compactProductDetail && productFaq ? (
-        <DisclosureSection key={`faq-${selectedVariant.id}`} titleFa="سؤال‌های رایج" summaryTestId={formulaDetail ? 'formula-product-faq' : 'iron-product-faq'}>{productFaq}</DisclosureSection>
+  );
+
+  if (selectedVariant && catalog) return (
+    <section data-testid={`supplement-variant-page-${selectedVariant.id}`} className="mano-sheet space-y-4 p-3 sm:p-5">
+      <CatalogSectionHero
+        kind="product"
+        context={guide.shortTitleFa}
+        title={selectedVariant.nameFa}
+        backRef={backRef}
+        backLabel="بازگشت به محصولات"
+        backTestId="supplement-variant-back"
+        onBack={onBackToProducts ?? onBack}
+      />
+      {!compactDetailKind ? productAudience : null}
+      {foodDetail && childAgeMonths !== null && (childAgeMonths < 6 || (childAgeMonths < 12 && ['var_food_cerelac_wheat_honey','var_food_gainup_pediatric','var_food_pediasure_complete'].includes(selectedVariant.id)) || (childAgeMonths < 24 && selectedVariant.id === 'var_food_gainup_pediatric')) ? <SeverityAlert severity="danger" title="محدودیت سنی؛ مصرف خودسرانه مجاز نیست" body="سن کودک و برچسب دقیق محصول باید پیش از مصرف بررسی شود." /> : null}
+      {formulaDetail ? <SeverityAlert severity="caution" title="شناسایی شیرخشک، نه توصیه تغییر" body="مرحله، ترکیب، نسبت آب و پودر و نیاز کودک باید با پزشک یا داروساز تأیید شوند؛ فرآورده‌های تخصصی صرفاً با نظر پزشک." /> : null}
+      <IranianProductVariantsSection key={selectedVariant.id} catalog={catalog} onlyVariantId={selectedVariant.id} childAgeMonths={childAgeMonths} compactDetailKind={compactDetailKind} detailSummary={formulaDetail ? (
+        <DisclosureSection titleFa="این بسته برای چه گروهی ثبت شده؟" summaryTestId="formula-product-audience">{productAudience}</DisclosureSection>
+      ) : foodDetail ? <>{groupSafety}{productAudience}</> : ironDetail ? productAudience : undefined} />
+      {!foodDetail ? groupSafety : null}
+      {compactDetailKind && productFaq ? (
+        <DisclosureSection key={`faq-${selectedVariant.id}`} titleFa="سؤال‌های رایج" summaryTestId={`${compactDetailKind}-product-faq`}>{productFaq}</DisclosureSection>
       ) : productFaq}
       {banner ? <DisclosureSection titleFa="راهنمای علمی این گروه"><CategoryScienceBanner spec={banner} unifiedGuide={guide} /></DisclosureSection> : null}
       <button type="button" onClick={() => onAskPharmacist('supplement')} className="mano-btn-primary min-h-[48px] w-full">پرسش از داروساز</button>
@@ -286,33 +334,24 @@ export const DedicatedSupplementCategoryHub: React.FC<{
       data-testid={`dedicated-category-hub-${guide.id}`}
       className="mano-sheet space-y-5"
     >
-      {/* Top Frosted Back & Pharmacist Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--mano-hairline)] bg-[var(--mano-surface)]/75 px-4 py-3 backdrop-blur-md sm:px-6">
-        <button
-          type="button"
-          data-testid="category-hub-back-btn"
-          ref={backRef}
-          onClick={onBack}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3.5 text-xs font-extrabold text-[var(--mano-ink)] hover:bg-[var(--mano-surface-soft)]"
+      <div className="px-3 pt-3 sm:px-5 sm:pt-5">
+        <CatalogSectionHero
+          kind="category"
+          context="دسته‌بندی محصولات"
+          title={guide.titleFa}
+          backRef={backRef}
+          backLabel="بازگشت به دسته‌بندی‌ها"
+          backTestId="category-hub-back-btn"
+          onBack={onBack}
         >
-          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>بازگشت به دسته‌بندی‌ها</span>
-        </button>
-
-        <button
-          type="button"
-          data-testid="category-hub-ask-pharmacist-btn"
-          onClick={() => onAskPharmacist('supplement')}
-          className="mano-btn-primary inline-flex min-h-[44px] items-center gap-1.5 text-xs"
-        >
-          <Stethoscope className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>مشورت با داروساز</span>
-        </button>
+          <button type="button" data-testid="category-hub-ask-pharmacist-btn" onClick={() => onAskPharmacist('supplement')} className="mano-btn-primary inline-flex min-h-[44px] items-center gap-1.5 text-xs">
+            <Stethoscope className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>مشورت با داروساز</span>
+          </button>
+        </CatalogSectionHero>
       </div>
 
       <div className="space-y-5 px-4 pb-6 sm:px-6">
-        {/* 1. Unified Soft-Glass Scientific Banner + Core Info */}
-        <h1 className="font-display-fa text-xl font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h1>
         {banner ? <DisclosureSection titleFa="راهنمای علمی و مصرف ایمن"><CategoryScienceBanner spec={banner} unifiedGuide={guide} /></DisclosureSection> : null}
 
         {/* 2. Pharmacy Brand Info Cards for this category */}
