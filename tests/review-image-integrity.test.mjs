@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -70,4 +70,45 @@ test('the committed review evidence contains no malformed or hash-mismatched pre
     fileURLToPath(new URL('../docs/review/assets', import.meta.url));
   const result = auditReviewImages(root);
   assert.equal(result.ok, true, JSON.stringify(result.rows, null, 2));
+});
+
+test('owner-approved public gallery assets retain exact source and derivative provenance', () => {
+  const repo = fileURLToPath(new URL('../', import.meta.url));
+  const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
+  const reports = [
+    ['owner-visual-reference-three.json', 'family_representative'],
+    ['owner-formula-gallery.json', 'general_reference'],
+  ];
+  const seen = new Set();
+  for (const [file, scope] of reports) {
+    const { entries } = readJson(join(repo, 'src/data/catalog-review', file));
+    assert(entries.length > 0);
+    for (const row of entries) {
+      const key = row.productKey;
+      assert(!seen.has(key), key + ': duplicate owner reference');
+      seen.add(key);
+      assert.equal(row.displayScope, scope, key);
+      assert.equal(row.clinicalApprovalGranted, false, key);
+      assert.equal(row.labelTextVerified, false, key);
+      assert.equal(row.ownerVisualApproved, true, key);
+      assert.match(row.path, /^\/assets\/images\/family-representatives\/[a-f0-9]{64}\.webp$/);
+      assert.match(row.sourceArchive, /^docs\/review\/assets\/[a-z0-9-]+\/[a-zA-Z0-9._-]+\.(?:png|jpe?g|webp)$/);
+      const directory = join(repo, row.sourceArchive.slice(0, row.sourceArchive.lastIndexOf('/')));
+      const source = row.sourceArchive.split('/').pop();
+      const p = readJson(join(directory, 'provenance.json'));
+      assert.equal(p.sourceFile ?? p.originalFile, source, key + ': source filename');
+      assert.equal(p.normalizedSha256, row.sha256, key + ': derivative provenance');
+      assert.match(p.sourceSha256 ?? p.originalSha256, /^[a-f0-9]{64}$/);
+      const bytes = readFileSync(join(repo, 'public', row.path));
+      assert.equal(sha(bytes), row.sha256, key + ': public bytes');
+      assert.deepEqual(inspectWebp(bytes), {
+        status:'ok', lossless:true, dimensions:[1600, 1600], animated:false,
+      }, key + ': public WebP structure');
+      const original = readFileSync(join(directory, source));
+      assert.equal(sha(original), p.sourceSha256 ?? p.originalSha256, key + ': archived original');
+      const normalized = p.normalizedFile ?? p.derivative;
+      assert.match(normalized, /^[a-zA-Z0-9._-]+\.webp$/);
+      assert.equal(sha(readFileSync(join(directory, normalized))), row.sha256, key + ': archived derivative');
+    }
+  }
 });
