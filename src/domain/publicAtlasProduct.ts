@@ -136,8 +136,8 @@ export function searchPublicAtlasProducts(query: string, category?: string) {
   const matches = createPackageSearchMatcher(query);
   const exactNanLf = isExactNanLfSearch(query);
   return publicAtlasProducts.filter(product => {
-    if (exactNanLf && product.key !== NAN_LF_KEY) return false;
     if (category && product.group !== category) return false;
+    if (exactNanLf) return product.key === NAN_LF_KEY;
     const identity = product.reportedIdentity;
     // Keep typed quantities on this catalog record, never on a family photo alias.
     const fields = [identity?.strength, identity?.pack].filter((value): value is string => !!value?.trim());
@@ -161,7 +161,9 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
  if(query.length<2||query.length>160||!/[\p{L}]/u.test(query))return {total:0,candidates:[]};
  const matches=createPackageSearchMatcher(query);
  const exactNanLf=isExactNanLfSearch(query);
- const matched=publicAtlasProducts.filter(product=>(!exactNanLf||product.key===NAN_LF_KEY)&&matches([atlasSearchableName(product.key, product.name),product.company??''].join(' ')));
+ const matched=publicAtlasProducts.filter(product=>exactNanLf
+   ? product.key===NAN_LF_KEY
+   : matches([atlasSearchableName(product.key, product.name),product.company??''].join(' ')));
  return {total:matched.length,candidates:matched.slice(0,20).map(product=>{
    const photo=atlasProductPhotoState(product.key);
    const visual=photo.kind==='available'?photo.entry:undefined;

@@ -138,11 +138,12 @@ test('retired NAN AL110 searches do not list NAN LF as a replacement', () => {
     assert.deepEqual(searchPublicAtlasProducts(q, 'special_formula'), [], q);
     assert.deepEqual(findLensLabelCandidates(q), {total:0,candidates:[]}, q);
   }
-  for (const q of ['NAN Expertpro LF', 'NAN LF', 'نان ال اف']) {
+  for (const q of ['NAN Expertpro LF', 'NAN LF', 'NAN-LF', 'نان ال اف', 'نان ال‌اف']) {
     assert.equal(isRetiredAtlasPackageSearch(q), false, q);
     assert.deepEqual(searchPublicAtlasProducts(q).map(product => product.key), ['family:nan-expertpro-lf'], q);
     assert.equal(findLensLabelCandidates(q).candidates[0]?.product.key, 'family:nan-expertpro-lf', q);
   }
+  assert.deepEqual(searchPublicAtlasProducts('NAN-LF', 'medicine'), []);
   assert.equal(isRetiredAtlasPackageSearch('110'), false);
   assert.equal(isRetiredAtlasPackageSearch('NAN AL 1100'), false);
   assert.equal(isRetiredAtlasPackageSearch('پالمیکورت ۰٫۲۵'), false);

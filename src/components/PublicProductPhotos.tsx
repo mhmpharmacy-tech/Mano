@@ -92,10 +92,13 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const activeCatalogPage=Math.min(catalogPage,catalogPageCount-1);
   const retiredQuery = isRetiredAtlasPackageSearch(query);
   const exactNanLf = isExactNanLfSearch(query);
-  const matchesRequestedProduct = (key: string) => !exactNanLf || key === 'family:nan-expertpro-lf';
-  const rows = retiredQuery ? [] : photos.entries.filter(p => matchesRequestedProduct(p.productKey) && (!category || p.category === category) && matchesSubcategory(p.productKey) &&
-    matchesPackageSearch(atlasSearchText(p), query));
-  const matchingReferences = retiredQuery ? [] : representatives.entries.filter(p => matchesRequestedProduct(p.productKey) && (!category || p.category === category) && matchesSubcategory(p.productKey) && matchesPackageSearch(atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])]), query));
+  const matchesRequestedProduct = (key: string, searchText: string) => exactNanLf
+    ? key === 'family:nan-expertpro-lf'
+    : matchesPackageSearch(searchText, query);
+  const rows = retiredQuery ? [] : photos.entries.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) &&
+    matchesRequestedProduct(p.productKey, atlasSearchText(p)));
+  const matchingReferences = retiredQuery ? [] : representatives.entries.filter(p => (!category || p.category === category) && matchesSubcategory(p.productKey) &&
+    matchesRequestedProduct(p.productKey, atlasSearchText(p, [p.sourceName, ...('otherBrandNames' in p && Array.isArray(p.otherBrandNames) ? p.otherBrandNames : [])])));
   const familyRows = matchingReferences.filter(p => p.displayScope !== 'general_reference');
   const generalRows = matchingReferences.filter(p => p.displayScope === 'general_reference');
   const visibleFamilyRows = atlasMode ? familyRows.slice(0,familyLimit) : familyRows;
