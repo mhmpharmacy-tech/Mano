@@ -29,9 +29,10 @@
     1600,
     1600
   ],
-  "ownerVisualDecision": "pending",
+  "ownerVisualDecision": "approved_general_reference_only_2026-12-19",
   "publishedAsProductPhoto": false,
   "clinicalApproved": false,
   "labelVerified": false,
-  "iranImportLabelVerified": false
+  "iranImportLabelVerified": false,
+  "generalReferencePublished": true
 }
