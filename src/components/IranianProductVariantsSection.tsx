@@ -1,3 +1,4 @@
+import { supplementPublishedVisualFor } from '../domain/supplementPublishedVisual.ts';
 import { VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
 import React from 'react';
 import { DisclosureSection } from './DisclosureSection.tsx';
@@ -30,7 +31,7 @@ interface IranianProductVariantsSectionProps {
   childAgeMonths?: number | null;
   onOpenVariant?: (variant: IranianPharmacyProductVariant) => void;
   onlyVariantId?: string;
-  compactDetail?: boolean;
+  compactDetailKind?: 'iron' | 'formula' | 'food';
   detailSummary?: React.ReactNode;
 }
 
@@ -40,9 +41,12 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
   childAgeMonths = null,
   onOpenVariant,
   onlyVariantId,
-  compactDetail = false,
+  compactDetailKind,
   detailSummary,
 }) => {
+  const compactDetail = compactDetailKind != null;
+  const formulaDetail = compactDetailKind === 'formula';
+  const foodDetail = compactDetailKind === 'food';
   const variants = onlyVariantId ? catalog.variants.filter(variant => variant.id === onlyVariantId) : catalog.variants;
   if (!variants.length) return null;
   const detailSection = (titleFa: string, testId: string, body: React.ReactNode) =>
@@ -111,6 +115,8 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
               onCompareVariant != null &&
               (findCompareCategoryByVariantId(variant.id)?.variants.length ?? 0) >= 2;
             const ageSuitability = evaluateVariantAgeSuitability(variant.id, childAgeMonths);
+            // The pinned visual supplies its own caption; the legacy badge describes a different asset.
+            const publishedReference = supplementPublishedVisualFor(variant.id);
             const provenance = resolveAssetProvenance(variant.id, variant.photoPath);
             const differentiators = extractVariantDifferentiators(
               `${variant.nameFa} ${variant.dosageFormFa} ${variant.elementalPerMlFa ?? ''}`,
@@ -129,6 +135,23 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
               </div>
             ) : null;
 
+            const productUsage = (
+              <div className="space-y-1.5 border-t border-[var(--mano-border)]/80 pt-2 text-xs leading-6">
+                <p className="text-[var(--mano-ink)]">
+                  <strong className="font-bold">نحوه مصرف: </strong>
+                  {variant.howToUseFa}
+                </p>
+                <p className="font-semibold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
+                  <strong className="font-extrabold">زمان مصرف: </strong>
+                  {variant.timingFa}
+                </p>
+                {!compactDetail ? <p className="text-xs text-[var(--mano-muted)]">
+                  <strong className="font-bold">نگهداری و احتیاط: </strong>
+                  {variant.storageOrSafetyNoteFa}
+                </p> : null}
+              </div>
+            );
+
             return (
               <article
                 key={variant.id}
@@ -145,12 +168,12 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                       {variant.brandMakerFa} · <span className="font-bold text-[var(--mano-primary)]">{variant.dosageFormFa}</span> · {variant.ageRangeFa}
                     </div>
                     <div className="flex flex-wrap gap-1.5 pt-1">
-                      <span
+                      {!publishedReference && <span
                         data-testid={`variant-provenance-${variant.id}`}
                         className={`rounded-lg border px-2 py-0.5 text-xs font-bold ${provenanceClass}`}
                       >
                         {provenance.labelFa}
-                      </span>
+                      </span>}
                       {differentiators.map((diff) => (
                         <span
                           key={diff.code}
@@ -208,11 +231,25 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                   </div>
                 ) : null}
 
-                {detailSummary}
+                {!foodDetail ? detailSummary : null}
                 {compactDetail ? overlapWarning : null}
 
+                {compactDetail ? <div className="rounded-xl border border-[var(--mano-border)] p-3 leading-6">
+                  <p className="text-xs text-[var(--mano-muted)]">
+                      <strong className="font-bold">نگهداری و احتیاط: </strong>
+                      {variant.storageOrSafetyNoteFa}
+                    </p>
+                  {(formulaDetail || foodDetail) && <>
+                    <p className="mt-1 text-xs font-bold text-[var(--mano-ink)]">{catalog.timingHeadlineFa}</p>
+                    <p className="text-xs text-[var(--mano-muted)]">{catalog.timingDetailsFa}</p>
+                  </>}
+                </div> : null}
+
+                {/* Food preparation and timing contain safety restrictions, so they cannot be collapsed. */}
+                {foodDetail ? <>{detailSummary}{productUsage}</> : null}
+
                 {/* Per-Dose Supplement Facts / Hygiene Active Ingredients Table */}
-                {variant.ingredients.length > 0 ? detailSection('ترکیبات', 'iron-product-ingredients', (
+                {variant.ingredients.length > 0 ? detailSection('ترکیبات', `${compactDetailKind}-product-ingredients`, (
                   <div
                     data-testid={`variant-ingredients-table-${variant.id}`}
                     className="overflow-hidden rounded-[12px] border border-[var(--mano-border)] bg-[var(--mano-bg)] dark:bg-[var(--mano-surface-soft)]"
@@ -241,28 +278,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                   </div>
                 )) : null}
 
-                {compactDetail ? <div className="rounded-xl border border-[var(--mano-border)] p-3 leading-6">
-                  <p className="text-xs text-[var(--mano-muted)]">
-                      <strong className="font-bold">نگهداری و احتیاط: </strong>
-                      {variant.storageOrSafetyNoteFa}
-                    </p>
-                </div> : null}
-                {detailSection('نحوه مصرف و زمان‌بندی', 'iron-product-use', (
-                  <div className="space-y-1.5 border-t border-[var(--mano-border)]/80 pt-2 text-xs leading-6">
-                    <p className="text-[var(--mano-ink)]">
-                      <strong className="font-bold">نحوه مصرف: </strong>
-                      {variant.howToUseFa}
-                    </p>
-                    <p className="font-semibold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
-                      <strong className="font-extrabold">زمان مصرف: </strong>
-                      {variant.timingFa}
-                    </p>
-                    {!compactDetail ? <p className="text-xs text-[var(--mano-muted)]">
-                      <strong className="font-bold">نگهداری و احتیاط: </strong>
-                      {variant.storageOrSafetyNoteFa}
-                    </p> : null}
-                  </div>
-                ))}
+                {!foodDetail ? detailSection(formulaDetail ? 'آماده‌سازی و زمان‌بندی' : 'نحوه مصرف و زمان‌بندی', `${compactDetailKind}-product-use`, productUsage) : null}
 
                 {!compactDetail ? overlapWarning : null}
 

@@ -2,11 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import guide from '../data/catalog-review/nonmedicine-text-guide-scope.json';
 import reconciliation from '../../docs/review/catalog-photo-discovery/20261214-v112-private-reconciliation.json';
-import { nonMedicineTextGuideScope } from './nonMedicineTextGuide.ts';
+import { nonMedicineTextGuideKeys, nonMedicineTextGuideScope } from './nonMedicineTextGuide.ts';
 import { medicineTextGuideScope } from './medicineTextGuide.ts';
 import { unifiedProductReview, searchUnifiedProducts, ownerCatalogVisibleProducts } from './unifiedProductReview.ts';
 
-test('49 non-medicine records reuse live identities and preserve independent review gates', () => {
+test('48 active non-medicine records reuse live identities and preserve independent review gates', () => {
   const original = JSON.stringify(unifiedProductReview.items);
   assert.equal(guide.scope, 'pharmacist_review_only');
   assert.equal(guide.clinicalApprovalGranted, false);
@@ -14,7 +14,9 @@ test('49 non-medicine records reuse live identities and preserve independent rev
   assert.equal(new Set(guide.productKeys).size, 49);
   assert.deepEqual(new Set(guide.productKeys), new Set(reconciliation.rows.map(r => r.key)));
   const rows = nonMedicineTextGuideScope(ownerCatalogVisibleProducts(unifiedProductReview.items));
-  assert.deepEqual(new Set(rows.map(p => p.key)), new Set(guide.productKeys));
+  assert.deepEqual(new Set(rows.map(p => p.key)), new Set(nonMedicineTextGuideKeys));
+  assert.deepEqual(new Set(nonMedicineTextGuideKeys), new Set(guide.productKeys.filter(k => k !== 'base:nan-al110')));
+  assert.equal(rows.length, 48);
   assert.equal(medicineTextGuideScope(rows).length, 0);
   assert.ok(rows.every(p => !p.clinicalApproved && !p.photoApproved && !p.labelVerified));
   assert.equal(JSON.stringify(unifiedProductReview.items), original);

@@ -2034,11 +2034,11 @@
       "productKey": "family:seagull-babyfirst-moisture-100",
       "name": "کرم مرطوب کننده کودک بیبی فرست — 100 میلی‌لیتر",
       "category": "skin_care",
-      "path": "/assets/images/published-products/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
-      "sha256": "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194",
+      "path": "/assets/images/published-products/95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73.jpg",
+      "sha256": "95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73",
       "visualKind": "package_reference",
-      "sourcePage": null,
-      "sourceManifest": "published-v16-source.json",
+      "sourcePage": "https://www.akhavilab.com/fa/product/549.html",
+      "sourceManifest": "20261218-babyfirst-official-source-rights-hold.json",
       "publicationAuthorizedOn": "2026-12-13",
       "clinicalApprovalGranted": false
     },
@@ -3872,6 +3872,19 @@
       "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
       "sourceManifest": "20261218-owner-authorized-daana-two-photos.json",
       "publicationAuthorizedOn": "2026-12-18",
+      "labelTextVerified": false,
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:salbutamol-emad-120",
+      "name": "سالبوتامول عماد — سالبوتامول (به صورت سولفات) شربت خوراکی 2 mg/5 mL، 120 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a.jpg",
+      "sha256": "eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a",
+      "visualKind": "manufacturer_visual",
+      "sourcePage": "https://emaddarmanpars.com/fa/Store/Details/36",
+      "sourceManifest": "20261219-owner-authorized-emad-120-photo.json",
+      "publicationAuthorizedOn": "2026-12-19",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
     }

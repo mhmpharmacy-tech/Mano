@@ -342,13 +342,11 @@
       "ownerVisualApproved": true,
       "otherBrandNames": [
         "سالبوتامول داروپخش",
-        "سالبوتامول خوارزمی",
-        "سالبوتامول عماد"
+        "سالبوتامول خوارزمی"
       ],
       "limitation": "عکس مرجع متعلق به البرز دارو است؛ برندهای درج‌شده در زیر تصویر، بسته‌بندی یکسان یا قابل‌جایگزینی بالینی ندارند. تصویر صرفاً برای تشخیص خانواده شربت است.",
       "representedProductKeys": [
-        "family:salbutamol-kharazmi-120",
-        "family:salbutamol-emad-120"
+        "family:salbutamol-kharazmi-120"
       ]
     },
     {
