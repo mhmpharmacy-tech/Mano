@@ -442,6 +442,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/156573a2be589e057c95e84b6f6bf8bcd0b87173"
       ],
       "note": "19 focused web search tests passed. Exact retired names do not return NAN LF; active LF searches still resolve. No catalog, images, approvals or deployment changes."
+    },
+    {
+      "id": "20261219-pr749-0e3b3c3-android-atlas-draft",
+      "type": "system-check",
+      "observed_main": "9553703446391fd708add0310878cd8781ea93b7",
+      "catalog_id": "base:nan-al110",
+      "status": "draft_awaiting_android_ci",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/749"
+      ],
+      "note": "Android-only search guard and Robolectric regression added; no local Android build or device test, no catalog or deployment change."
     }
   ]
 }
