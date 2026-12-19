@@ -1028,6 +1028,30 @@
         "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=157d8ad5-0bf4-4259-9e22-f94c74bad93c"
       ],
       "note": "Jaber Flutizox 50 microgram per actuation, 120 actuations. Gallery has three package attachments. Do not substitute 250 microgram or Flixotide. Listed validity date is historical; not current authorization. Direct retrieval returned HTTP 503 text/plain rather than image bytes. No exact pack, leaflet, reuse, or clinical approval established."
+    },
+    {
+      "id": "20261219-mah-darou-hakim-oseltamivir-60-not-hetero-fluvir",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "separate_carta_sources_photo_identity_hold",
+      "evidence": [
+        "https://pillix.ir/medicine/med-yo77",
+        "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%87%DB%8C%D9%87-%D9%85%D8%AD%D9%84%D9%88%D9%84-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D9%81%D9%84%D8%A7%D9%88%DB%8C%D8%B1-30-%D9%85%DB%8C/",
+        "https://apteknatura.az/virus-ve-gobelek/fluvir-os-6-mq6-ml-60-ml"
+      ],
+      "note": "Mah Darou Hakim (license holder per catalog) 30 mg/5 mL 60 mL record lists McNeil & Argus and powder for oral solution. Hetero Fluvir separately lists same strength and volume with different manufacturer. Azerbaijani Fluvir-OS image/merchant listing mismatch in concentration notation; image is a foreign-market lead only and never a substitute for Mah Darou Hakim."
+    },
+    {
+      "id": "20261219-armad-flixotide-125-120-importer-photo-hold",
+      "type": "image-review",
+      "observed_main": "9506b02d7032a8ac20a7ef0cf884fb292673b116",
+      "status": "exact_iran_catalog_record_no_verified_packshot",
+      "evidence": [
+        "https://pillix.ir/medicine/med-tecc",
+        "https://www.medicines.org.uk/emc/files/pil.7601.pdf?view=pil",
+        "https://pharmaciebriel.mesoigner.fr/medicament-produit-parapharmacie/80068-flixotide-125-microgrammes-dose-suspension-pour-inhalation-en-flacon-pressurise"
+      ],
+      "note": "Armad catalogue record identifies Flixotide 125 micrograms per actuation, 120 actuations, and historical license date. UK leaflet confirms count variations; French pack lead is not Armad evidence and no gallery links are shown in exact Iranian catalogue record. No current licence, leaflet, or pack confirmation."
     }
   ]
 }
