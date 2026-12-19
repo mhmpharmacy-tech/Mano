@@ -475,6 +475,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/750"
       ],
       "note": "21 focused tests passed. Comparison picker preserves selected products separately from matching results and progressively reveals more options. 360px browser regression pending."
+    },
+    {
+      "id": "20261219-pr753-98a5a6b-integrated-atlas",
+      "type": "test",
+      "observed_main": "9553703446391fd708add0310878cd8781ea93b7",
+      "status": "combined_draft_local_tests_passed_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/753",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/98a5a6b109065065d253bc1febeef8aae6e2dae7"
+      ],
+      "note": "Union of #748, #749, and #750 preserves all six non-overlapping blobs and both browser cases. 22 focused local tests passed. No catalog, images, clinical, deployment, or main change."
     }
   ]
 }
