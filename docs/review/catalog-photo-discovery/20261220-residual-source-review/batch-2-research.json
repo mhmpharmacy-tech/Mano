@@ -1,0 +1,101 @@
+{
+  "scope": "source leads only",
+  "entries": [
+    {
+      "query": "آیروفنت قطره ۱۵ میلی لیتر دایونیکس",
+      "sourcePage": "https://darunet.com/product/kharazmi-irofant/",
+      "pageTitle": "قطره آهن آیروفنت 15 میلی لیتر خوارزمی - دارونت",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "تاپ ویت قطره ۳۰ میلی لیتر زرافه توت",
+      "sourcePage": "https://witalife.com/product/%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AA%D8%A7%D9%BE-%D9%88%DB%8C%D8%AA/",
+      "pageTitle": "مولتی ویتامین تاپ ویت - ویتا لایف - Witalife",
+      "disposition": "exact_identity_or_clean_image_unverified"
+    },
+    {
+      "query": "زینک سافت آپوویتال شربت ۱۵۰",
+      "sourcePage": "https://salamdaro.ir/product/zink-saft/",
+      "pageTitle": "خرید، مشخصات و نحوه مصرف شربت زینک سافت آپوویتال (150 میلی لیتر) - سلام دارو",
+      "disposition": "exact_identity_or_clean_image_unverified"
+    },
+    {
+      "query": "کیدز فیز یوروویتال کولا ۲۰",
+      "sourcePage": "https://mosbatesabz.com/product/eurhovital-kids-fizz-effervescent-tabs/",
+      "pageTitle": "خرید و قیمت قرص جوشان کیدز فیز یوروویتال",
+      "disposition": "exact_identity_or_clean_image_unverified"
+    },
+    {
+      "query": "بزاق مصنوعی اسپری گلیسیرین ۵۰ میلی لیتر",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%A8%D8%B2%D8%A7%D9%82-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%DA%AF%D9%84%DB%8C%D8%B3%D8%B1%DB%8C%D9%86-35-50-%D9%85%DB%8C%D9%84%DB%8C/",
+      "pageTitle": "خرید اسپری دهانی بزاق مصنوعی گلیسرین 35%-داروخانه ابن یمین",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "دم یار اطفال FTECO",
+      "sourcePage": "https://mer30daru.com/product/98011/fteco-aerosol-spacer-device/",
+      "pageTitle": "دم یار اطفال همراه با محفظه استنشاقی فناور طب اسپادانا - مرسی دارو",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "پوار تنقیه FTECO",
+      "sourcePage": "https://nikmedic.com/product/%D9%BE%D9%88%D8%A7%D8%B1-%D8%AA%D9%86%D9%82%DB%8C%D9%87-%D8%A8%D8%B2%D8%B1%DA%AF%D8%B3%D8%A7%D9%84-f-t-e-c-o-%D8%A8%D8%A7-%DA%A9%DB%8C%D9%81%DB%8C%D8%AA-%D9%81%D9%88%D9%82-%D8%A7%D9%84%D8%B9%D8%A7/",
+      "pageTitle": "پوار تنقیه بزرگسال F.T.E.C.O با کیفیت فوق العاده – تجهیزات پزشکی نیک مدیک",
+      "disposition": "different_device_presentation"
+    },
+    {
+      "query": "پوآر بینی FTECO",
+      "sourcePage": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%BE%D9%88%D8%A7%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C/pid_5526335/%D9%BE%D9%88%D8%A2%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C-%D8%A7%D9%81-%D8%AA%DB%8C-%D8%A7%DB%8C-%DA%A9%D9%88-%D9%85%D8%AF%D9%84-1200/",
+      "pageTitle": "قیمت پوآر بینی اف تی ای کو مدل 1200",
+      "disposition": "exact_identity_or_clean_image_unverified"
+    },
+    {
+      "query": "سویت اسلیپ گلدن لایف اسپری دهانی",
+      "sourcePage": "https://darooshafa.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%B3%D9%88%DB%8C%DB%8C%D8%AA-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-30-%D9%85%DB%8C%D9%84-%DA%AF%D9%84%D8%AF%D9%86-%D9%84%D8%A7%DB%8C%D9%81/",
+      "pageTitle": "اسپری دهانی سوییت اسلیپ 30 میل گلدن لایف | داروشفا",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "ترس اوریکس فورت شربت فورته کودکان",
+      "sourcePage": "https://highnoon-labs.com/hi_products/tres-orix-forte/",
+      "pageTitle": "Tres Orix Forte - Highnoon",
+      "disposition": "different_product_type"
+    },
+    {
+      "query": "زینک سافت آپوویتال",
+      "sourcePage": "https://salamdaro.ir/product/zink-saft/",
+      "pageTitle": "خرید، مشخصات و نحوه مصرف شربت زینک سافت آپوویتال (150 میلی لیتر) - سلام دارو",
+      "disposition": "exact_identity_or_clean_image_unverified"
+    },
+    {
+      "query": "بست لایت محلول او آر اس زینک طعم وانیل",
+      "sourcePage": "https://asamdaroo.com/product/electrolyte-boost-ors-and-zn-solution-bestlyte/",
+      "pageTitle": "محلول او آر اس و زینک بست لایت 500 میلی لیتری - داروخانه آنلاین آسام دارو",
+      "disposition": "exact_identity_or_clean_image_unverified"
+    },
+    {
+      "query": "دهانشویه میسویک dental plaque zinc",
+      "sourcePage": "https://darooshafa.com/product/%D8%AF%D9%87%D8%A7%D9%86%D8%B4%D9%88%DB%8C%D9%87-%D8%AE%D9%88%D8%B4%D8%A8%D9%88-%DA%A9%D9%86%D9%86%D8%AF%D9%87-400-%D9%85%DB%8C%D9%84-%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9/",
+      "pageTitle": "دهانشویه خوشبو کننده 400 میل میسویک - داروخانه داروشفا",
+      "disposition": "different_mouthwash"
+    },
+    {
+      "query": "لامینین شوینده کرمی پوست کودکان fox",
+      "sourcePage": "https://poosteman.com/product/%D8%B4%D9%88%DB%8C%D9%86%D8%AF%D9%87-%DA%A9%D8%B1%D9%85%DB%8C-%D9%BE%D9%88%D8%B3%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%84%D8%A7%D9%85%DB%8C%D9%86%DB%8C%D9%86/",
+      "pageTitle": "شوینده کرمی پوست کودکان لامینین | فروشگاه اینترنتی پوست من",
+      "disposition": "exact_identity_or_clean_image_unverified"
+    },
+    {
+      "query": "نینی لاو لوسیون مرطوب کننده بدن کودک",
+      "sourcePage": "https://mer30daru.com/product/577006/nini-love-kids-hydrating-body-lotion/",
+      "pageTitle": "لوسیون مرطوب کننده بدن کودکان نی نی لاو 200g - مرسی دارو",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "کرم سینره بیبی مرطوب کننده ۷۵ میلی لیتر",
+      "sourcePage": "https://cinere.ir/product/baby-moisturizing-cream/",
+      "pageTitle": "کرم مرطوب‌کننده کودک سینره - 75 میلی‌لیتر - سینره",
+      "disposition": "different_container_and_background"
+    }
+  ]
+}
