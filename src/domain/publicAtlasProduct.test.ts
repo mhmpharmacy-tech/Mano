@@ -1,3 +1,5 @@
+import ownerCatalogScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
+import unifiedCatalog from '../data/clinical-rules/unified-product-review.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isRetiredAtlasPackageSearch, findLensLabelCandidates, findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
@@ -29,8 +31,12 @@ test('owner-authorized Daana photos show only the exact selected package', () =>
     assert.equal(state.entry.visual.labelTextVerified, false);
     assert.equal(state.entry.visual.clinicalApprovalGranted, false);
   }
-  assert.equal(findPublicAtlasProduct('family:cephalexin-jaber-250')?.visual.productKey, 'family:cephalexin-dana-125');
-  assert.equal(atlasProductPhotoState('family:cephalexin-jaber-250').kind, 'different-strength');
+  const jaber=findPublicAtlasProduct('family:cephalexin-jaber-250');
+  assert.equal(jaber?.visual.productKey, 'family:cephalexin-jaber-250');
+  assert.equal(jaber?.visual.visualKind, 'reference_reconstruction');
+  assert.equal(jaber?.visual.labelTextVerified, false);
+  assert.equal(jaber?.visual.clinicalApprovalGranted, false);
+  assert.equal(atlasProductPhotoState('family:cephalexin-jaber-250').kind, 'available');
 });
 test('excluded products never appear in the unified catalog or consultation draft',()=>{
   assert.equal(findPublicAtlasProduct('family:tamavir-60-75'),undefined);
@@ -58,8 +64,8 @@ test('a different-strength medicine is discoverable by name but cannot display t
   const targets = [
     'family:pulmicort-cobel-neb-025',
     'family:flixotide-armad-mdi-125',
-    'family:cephalexin-jaber-250', 'family:cephalexin-loghman-250',
-    'family:cephalexin-kowsar-250', 'family:acetaminophen-pharmachemi-rectal-325',
+    'family:cephalexin-loghman-250',
+    'family:cephalexin-kowsar-250',
     'family:acetaminophen-daroupakhsh-rectal-325',
   ];
   for (const key of targets) {
@@ -158,4 +164,34 @@ test('Persian Feroglobin Plus brand spelling finds only that catalog record',()=
   }
   assert.equal(findPublicAtlasProduct(key),undefined);
   assert.equal(atlasProductPhotoState(key).kind,'missing');
+});
+
+
+test('only the owner-removed Mahhakim 60 mL liquid is hidden; 30 mg capsules remain',()=>{
+  const key='family:oseltamivir-mahhakim-60';
+  assert.ok(!ownerCatalogScope.excludedKeys.includes(key));
+  assert.equal(unifiedCatalog.items.find(product=>product.key===key)?.reportedIdentity?.strength,'30 mg/5 mL');
+  assert.equal(findActiveAtlasProduct(key),undefined);
+  assert.equal(findPublicAtlasProduct(key),undefined);
+  assert.equal(atlasQuestionDraft('atlas:'+key),'');
+  assert.ok(!searchPublicAtlasProducts('').some(product=>product.key===key));
+  assert.ok(!searchPublicAtlasProducts('اسلتامیویر').some(product=>product.key===key));
+  assert.ok(!findLensLabelCandidates('اسلتامیویر').candidates.some(({product})=>product.key===key));
+  for(const capsule of ['family:mahbaflu-30','family:flubaan-tehrandaru-30','family:tamiflu-rojin-30']){
+    const product=findActiveAtlasProduct(capsule);
+    assert.equal(product?.reportedIdentity?.strength,'30 mg',capsule);
+    assert.ok(searchPublicAtlasProducts('اسلتامیویر 30 mg').some(result=>result.key===capsule),capsule);
+  }
+});
+
+test('owner-authorized 325 mg Pharma Chemie illustration does not spill into Daroupakhsh or clinical approval', () => {
+  const key='family:acetaminophen-pharmachemi-rectal-325';
+  const image=atlasProductPhotoState(key);
+  assert.equal(image.kind,'available');
+  if(image.kind!=='available') throw new Error('Expected reconstruction');
+  assert.equal(image.entry.visual.visualKind,'reference_reconstruction');
+  assert.equal(image.entry.visual.clinicalApprovalGranted,false);
+  assert.equal(image.entry.visual.labelTextVerified,false);
+  assert.equal(image.entry.product.reportedIdentity?.strength,'325 mg');
+  assert.equal(atlasProductPhotoState('family:acetaminophen-daroupakhsh-rectal-325').kind,'different-strength');
 });
