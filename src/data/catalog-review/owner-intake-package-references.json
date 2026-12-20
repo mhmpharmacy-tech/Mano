@@ -254,7 +254,7 @@
       "form": "کپسول",
       "pack": "۳۰ عدد",
       "ingredients": "ال‌آرژینین، روی، کلسیم و ویتامین D3",
-      "market": "unspecified",
+      "market": "foreign",
       "evidenceType": "manufacturer",
       "sourceUrl": "https://www.eurho-vital.com/produkte/eurho-vital-argizinkplus/",
       "photo": {
@@ -302,7 +302,7 @@
       "brand": "بایوکل",
       "form": "محلول خوراکی",
       "pack": "۱۵۰ میلی‌لیتر",
-      "ingredients": "DHA",
+      "ingredients": null,
       "market": "iran-pack",
       "evidenceType": "manufacturer",
       "sourceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol4/",
@@ -356,7 +356,7 @@
       "form": "قطره خوراکی",
       "pack": "۱۵ میلی‌لیتر",
       "ingredients": "لاکتاز",
-      "market": "iran-pack",
+      "market": "unspecified",
       "evidenceType": "maker_and_pack",
       "sourceUrl": "https://avivalco.com/product/pepazym/",
       "photo": {
@@ -375,7 +375,7 @@
       "form": "رول‌آن موضعی",
       "pack": "۴۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "iran-pack",
+      "market": "unspecified",
       "evidenceType": "maker_and_pack",
       "sourceUrl": "https://avivalco.com/product/mirabel/",
       "photo": null
