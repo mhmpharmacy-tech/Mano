@@ -961,7 +961,10 @@
       "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6437-6446/IMG_6443.jpeg",
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_submitted_original",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "identityReview": "TriD3 روی برچسب دیده می‌شود؛ منبع مرجع شربت الحاوی ۱۲۰ میلی‌لیتر را نشان می‌دهد. انتساب تصویر اولیه به همین نسخه قطعی نیست.",
+      "imageReview": "مرجع جدید درپوش سفید دارد؛ تصویر اولیه درپوش طلایی دارد. نسخه بسته نیازمند تطبیق است.",
+      "identityEvidenceUrl": "https://asamdaroo.com/product/alhavi-tri-d3-120-syrup-120-ml/"
     },
     {
       "candidate": "Osticap VivaTune 200 mL",
@@ -974,7 +977,10 @@
       "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6437-6446/IMG_6442.jpeg",
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_submitted_original",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "identityReview": "وب‌سایت Vita Pharmed نام VivaTune Osticap Liquid و حجم ۲۰۰ میلی‌لیتر را تأیید می‌کند.",
+      "imageReview": "مرجع تمیز جعبه است؛ تصویر اولیه بطری و جعبه دارای واترمارک است. مجوز بازنشر مرجع جدید احراز نشده.",
+      "identityEvidenceUrl": "https://vitapharmed.ch/en-gb/products/osticap-liquid"
     },
     {
       "candidate": "Calciren Kharazmi oral suspension 200 mL",
@@ -1001,7 +1007,10 @@
       "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6437-6446/IMG_6440.jpeg",
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_submitted_original",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "identityReview": "دارونت برند حکیم و سازنده داروسازی دانا را فهرست می‌کند؛ تصویر مرجع Multikim حجم ۱۲۰ میلی‌لیتر دارد. نام حکیم را نباید سازنده ثبت کرد.",
+      "imageReview": "مرجع ظاهراً با جعبه اولیه همخوان است؛ مجوز بازنشر مرجع جدید احراز نشده.",
+      "identityEvidenceUrl": "https://darunet.com/product/شربت-مولتی-کیم/"
     },
     {
       "candidate": "Pedi Cold Alborz Darou 60 mL",
@@ -1014,7 +1023,10 @@
       "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6437-6446/IMG_6439.jpeg",
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_submitted_original",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "identityReview": "پیلیکس پدی کلد البرز دارو، شربت خوراکی ۶۰ میلی‌لیتر را فهرست می‌کند؛ تطابق عکس با بسته رسمی تأیید نشده.",
+      "imageReview": "پس‌زمینه تبلیغاتی از تصویر اولیه حذف شده؛ جزئیات بسته کم‌وضوح است.",
+      "identityEvidenceUrl": "https://pillix.ir/medicine/med-mxmo"
     },
     {
       "candidate": "Osteo Healthimin 200 mL",
@@ -1027,7 +1039,10 @@
       "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6437-6446/IMG_6438.jpeg",
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_submitted_original",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "identityReview": "نام استئو هلثی مین در فهرست فروشگاه آمده است؛ شکل، حجم و نسخه دقیق از آن فهرست تأیید نمی‌شود.",
+      "imageReview": "عکس اولیه کم‌وضوح است؛ تصویر تمیز همسان تأیید نشده.",
+      "identityEvidenceUrl": "https://nikandaroo.com/product-category/supplement/supplement-kids/supplement-bone-strengthening-and-growth/"
     },
     {
       "candidate": "Arti Cold Kids propolis and honey 60 mL",
@@ -1040,7 +1055,10 @@
       "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6437-6446/IMG_6437.jpeg",
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_submitted_original",
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "identityReview": "نام و حجم از روی تصویر اولیه خوانده شده؛ منبع مستقل همسان پیدا نشد.",
+      "imageReview": "واترمارک روی بسته باقی مانده؛ تصویر تمیز همسان تأیید نشده.",
+      "identityEvidenceUrl": null
     },
     {
       "candidate": "Alhavi VitoKid Multivitamin 30 mL",
