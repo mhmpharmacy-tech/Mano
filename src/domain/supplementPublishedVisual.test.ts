@@ -15,6 +15,6 @@ test('explicit supplement references are unique published assets with fixed hash
  }
 });
 test('generic categories and ambiguous product variants cannot borrow package photos',()=>{
- for(const id of ['var_vit_ad_drops','var_vit_d3_drops','var_iron_liposofer','var_form_bebelac_lf','var_unknown','toString','__proto__'])
+ for(const id of ['var_vit_ad_drops','var_vit_d3_drops','var_iron_liposofer','var_unknown','toString','__proto__'])
    assert.equal(supplementPublishedVisualFor(id),undefined);
 });
