@@ -1397,6 +1397,28 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/387"
       ],
       "note": "Eleven draft paths absent on main; nine evidence blobs indexed without import. Keep original history; care/photo runtime and consent dependencies remain unresolved."
+    },
+    {
+      "id": "closed-formula-source-drafts-746-728-20261220",
+      "type": "system-check",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "private_archive_restore_verified_prs_closed_refs_retained",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/746",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/728",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/810"
+      ],
+      "note": "All nine unique assets/evidence objects verified against exact Git hashes after a private archive round-trip. Archive digest 8f44d7da7eb1fae3201cefb5aad174989316b1174d3ac8dfaf55704d058fb34e. Closed both PRs without merge. Original branch refs retained."
+    },
+    {
+      "id": "closed-pr-branch-census-20261220-1248",
+      "type": "blocker",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "blocked_no_guarded_delete_access",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/branches"
+      ],
+      "note": "230 refs total, 192 associated with closed PRs; one also active and 80 exact merged-head candidates. Not a deletion certificate; external dependencies and unique records must be preserved. No refs removed."
     }
   ]
 }
