@@ -1203,6 +1203,26 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/224f59c4a69b30dd3415812d2f1bffb0a26fbd86"
       ],
       "note": "Offline draft preview warnings remain visible before steps; synthetic negative tests reject hidden holds, release flags and injected preparation amount. No family publication or clinical sign-off."
+    },
+    {
+      "id": "draft-587-92db0650-offline-browser-rehearsal",
+      "type": "test",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "browser_rehearsal_pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/587"
+      ],
+      "note": "Pinned draft 92db065: Chromium, three offline scripted sessions, 25 synthetic case views. A/B order, independent decision lock, CSV/scorer and unsafe stop checked. No measured pharmacist performance."
+    },
+    {
+      "id": "draft-806-cf225ecd-jaber-staging-parity",
+      "type": "test",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "local_staging_pass_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/806"
+      ],
+      "note": "Pinned draft cf225ecd: 11 local tests, 1791 staged tracked files, 157 pinned inputs, 326 published-photo validator entries; preserved exact new Jaber sources; no provider acceptance or deployment."
     }
   ]
 }
