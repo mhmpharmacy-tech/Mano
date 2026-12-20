@@ -145,3 +145,17 @@ test('Pedi Cold and Osteo Healthimin retain owner photo identity without clinica
     assert.equal(atlasProductPhotoState(key).kind, 'available');
   }
 });
+
+test('three owner-approved reference files retain provenance and distinct pack variants', () => {
+  for (const slug of ['hakim-multikim-120', 'vivatune-osticap-liquid-200', 'alhavi-trid3-120-white-cap']) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo!.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
+    assert.equal(row.photo!.rights, receipt.imageRightsStatus);
+    assert.notEqual(receipt.ownerSubmissionReceiptSha256, receipt.imageReceiptSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
+});
