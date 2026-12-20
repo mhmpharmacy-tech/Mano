@@ -93,7 +93,8 @@ test('photo files are key-bound lossless WebP references, and held rows have no 
       assert.equal(createHash('sha256').update(originalBytes).digest('hex'), original.sha256);
     } else if ('ownerSubmissionPath' in receipt && typeof receipt.ownerSubmissionPath === 'string') {
       const originalBytes = readFileSync(new URL('../../' + receipt.ownerSubmissionPath, import.meta.url));
-      if ('ownerSubmissionReceiptSha256' in receipt && typeof receipt.ownerSubmissionReceiptSha256 === 'string') {
+      if ('imageOrigin' in receipt && receipt.imageOrigin === 'approved_reference_background_normalization') {
+        assert.ok('ownerSubmissionReceiptSha256' in receipt && typeof receipt.ownerSubmissionReceiptSha256 === 'string');
         const references = {
           'pack:hakim-multikim-120': 'multikim-darunet.jpg',
           'pack:vivatune-osticap-liquid-200': 'osticap-full.jpg',
