@@ -1,0 +1,108 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { atlasOwnerPackageEntries, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import { atlasProductPhotoState, findActiveAtlasProduct, findLensLabelCandidates, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
+import ledger from '../../docs/review/catalog-photo-discovery/20261220-owner-intake-batch-ledger.json';
+import intake from '../data/catalog-review/owner-intake-package-references.json';
+
+test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
+  assert.equal(ledger.entries.length, 77);
+  assert.equal(ledger.clinicalApprovalGranted, false);
+  assert.equal(intake.labelTextVerified, false);
+  assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
+  assert.equal(new Set(ledger.entries.filter(x => x.catalogKey).map(x => x.catalogKey)).size, atlasOwnerPackageEntries.length);
+  for (const row of atlasOwnerPackageEntries) {
+    assert.ok(isAtlasOwnerPackageEntry(row));
+    assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
+    assert.equal(findActiveAtlasProduct(row.key)?.reportedIdentity?.strength, null);
+    assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key), row.key);
+    assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key), row.key);
+    assert.equal(ledger.entries.find(item => item.catalogKey === row.key)?.evidenceUrl, row.sourceUrl);
+  }
+  assert.ok(!searchPublicAtlasProducts('IroVit Lipo Forte').some(p => p.packageIdentificationOnly));
+  assert.ok(!searchPublicAtlasProducts('Wellkid Multi-Vitamin Liquid', 'colic_support').some(p => p.packageIdentificationOnly));
+  assert.ok(!searchPublicAtlasProducts('Wellbaby Multi-Vitamin Liquid').some(p => p.key.includes('wellkid-')));
+});
+
+test('photo files are key-bound lossless WebP references, and held rows have no public asset', () => {
+  const sums = new Set<string>();
+  for (const row of atlasOwnerPackageEntries) {
+    const state = atlasProductPhotoState(row.key);
+    if (!row.photo) { assert.equal(state.kind, 'missing'); continue; }
+    assert.equal(state.kind, 'available');
+    const bytes = readFileSync(new URL('../..' + '/public' + row.photo.path, import.meta.url));
+    assert.equal(bytes.subarray(8, 16).toString(), 'WEBPVP8L');
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo.sha256);
+    assert.equal(bytes.readUInt32LE(21) & 0x3fff, 1599);
+    assert.equal((bytes.readUInt32LE(21) >>> 14) & 0x3fff, 1599);
+    assert.ok(!sums.has(row.photo.sha256)); sums.add(row.photo.sha256);
+    assert.equal(ledger.entries.find(item => item.catalogKey === row.key)?.imageReceiptSha256, row.photo.originalSha256);
+    assert.ok(!isAtlasOwnerPackageEntry({ ...row, evidenceType: 'market_reference' }));
+  }
+});
+
+test('the three owner-authorized Liqo photos each keep a distinct identity and source receipt', () => {
+  const keys = ['abian-liqo-mune-250', 'abian-liqo-multi-strawberry-250', 'abian-liqo-royal-jelly-250'];
+  const manifest = new Map(ledger.entries.map(entry => [entry.catalogKey, entry]));
+  const hashes = new Set<string>();
+  for (const slug of keys) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = manifest.get(key)!;
+    assert.equal(row.market, 'iran-pack');
+    assert.equal(row.pack, '۲۵۰ میلی‌لیتر');
+    assert.equal(row.photo?.path, '/assets/images/products/mano-intake-' + slug + '.webp');
+    assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_manufacturer_file');
+    assert.match(receipt.imageSourceUrl!, /^https:\/\/liqofamily\.com\//);
+    assert.notEqual(receipt.ownerSubmissionReceiptSha256, receipt.imageReceiptSha256);
+    hashes.add(row.photo!.originalSha256);
+  }
+  assert.equal(hashes.size, keys.length);
+});
+
+test('four approved manufacturer packshots preserve foreign versus Iran identity', () => {
+  const sources = [
+    ['apovital-immu-aktiv-family-200', 'foreign', 'www.apovital.de'],
+    ['neo-peques-probiotic-eight-vials', 'foreign', 'www.neovitalhealth.com'],
+    ['bioformula-zincokid-chocolate-200', 'iran-pack', 'ofoghdarou.com'],
+    ['vitane-liquid-orange-200', 'foreign', 'www.vitanepharma.com'],
+  ] as const;
+  const receipts = new Map(ledger.entries.map(entry => [entry.catalogKey, entry]));
+  for (const [slug, market, host] of sources) {
+    const key = 'pack:' + slug;
+    const product = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = receipts.get(key)!;
+    assert.equal(product.market, market);
+    assert.equal(new URL(receipt.imageSourceUrl!).hostname, host);
+    assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_manufacturer_file');
+    assert.equal(receipt.imageDerivativeSha256, product.photo!.sha256);
+  }
+  for (const slug of ['avival-mirabel-roll-on-40', 'magnum-zincomax-200', 'barij-baby-colic-120', 'barij-appetizer-elephant-120'])
+    assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)?.photo, null);
+});
+
+test('retail evidence does not qualify without a reviewed exact image and scoped rights', () => {
+  const keys = [
+    'vivakids-kidybiome-inulin-baby-15', 'pediabest-multi-iron-zinc-30',
+    'hihealth-orix-ors-orange-12', 'vanda-hemosom-plus-150',
+    'sanostol-immuno-orange-155', 'shayegan-quatrekids-multivitamins-30',
+  ];
+  const by = new Map(ledger.entries.map(entry => [entry.catalogKey, entry]));
+  for (const slug of keys) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = by.get(key)!;
+    assert.equal(row.evidenceType, 'market_and_reviewed_pack');
+    assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_retail_file');
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    const photo = row.photo!;
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: null }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { path: photo.path, sha256: photo.sha256, originalSha256: photo.originalSha256 } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file', sourceImageUrl: 'https://other.invalid/photo.webp' } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, market: 'foreign' }), false);
+  }
+  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-orix-ors-orange-12')?.group, 'oral_rehydration');
+});

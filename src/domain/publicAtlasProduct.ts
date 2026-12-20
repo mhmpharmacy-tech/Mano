@@ -1,3 +1,4 @@
+import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import published from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
@@ -9,7 +10,7 @@ import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from '.
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
 type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean };
-export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null };
+export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null; packageIdentificationOnly?: boolean };
 type Entry = { visual: Visual; representative: boolean };
 const NAN_LF_KEY = 'family:nan-expertpro-lf';
 export function atlasVisibleProductName(key: string, name: string) {
@@ -20,6 +21,21 @@ const excluded = new Set<string>(scope.excludedKeys);
 const retiredFromPublicAtlas = new Set<string>(['family:oseltamivir-mahhakim-60']);
 const products = new Map((catalog.items as AtlasProduct[]).filter(p=>!excluded.has(p.key)&&!retiredFromPublicAtlas.has(p.key)).map(p=>[p.key,p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)} : p]));
 const photos = new Map<string, Entry>();
+for (const row of atlasOwnerPackageEntries) {
+  if (products.has(row.key) || excluded.has(row.key)) continue;
+  const name = row.nameFa + ' (' + row.nameEn + ') — ' + row.pack;
+  products.set(row.key, {
+    key: row.key, name, group: row.group, company: row.brand, sourceStatus: row.evidenceType,
+    packageIdentificationOnly: true,
+    reportedIdentity: { active: row.ingredients, form: row.form, pack: row.pack, strength: null },
+  });
+  if (row.photo) photos.set(row.key, { visual: {
+    productKey: row.key, name, category: row.group, path: row.photo.path,
+    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: 'photographic_reference',
+    limitation: row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
+  }, representative: false });
+}
+
 const directKeys = new Set(published.entries.map(v=>v.productKey));
 // Mirrors the reviewed, explicit brand-alias allowlist in build-complete-image-queue.py.
 // Never infer an image from a similar product name or strength.
@@ -138,6 +154,8 @@ export function isRetiredAtlasPackageSearch(query: string): boolean {
 export function atlasSearchableName(key: string, name: string): string {
   // A transliteration of this exact written brand variant, not a supplement equivalence.
   if (key === 'family:vitabiotics-feroglobin-plus-liquid-200') return name+' Feroglobin Plus فروگلوبین پلاس فروگلوبین لیکوئید پلاس فروگلوبین لیکویید پلاس';
+  const intake = atlasOwnerPackageEntry(key);
+  if (intake) return [name, intake.nameEn, intake.brand].join(' ');
   if (key !== NAN_LF_KEY) return name;
   return [atlasVisibleProductName(key,name), NAN_LF_SEARCH_ALIASES].join(' ');
 }
@@ -172,9 +190,9 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
  if(query.length<2||query.length>160||!/[\p{L}]/u.test(query))return {total:0,candidates:[]};
  const matches=createPackageSearchMatcher(query);
  const exactNanLf=isExactNanLfSearch(query);
- const matched=publicAtlasProducts.filter(product=>exactNanLf
+ const matched=publicAtlasProducts.filter(product=>!product.packageIdentificationOnly && (exactNanLf
    ? product.key===NAN_LF_KEY
-   : matches([atlasSearchableName(product.key, product.name),product.company??''].join(' ')));
+   : matches([atlasSearchableName(product.key, product.name),product.company??''].join(' '))));
  return {total:matched.length,candidates:matched.slice(0,20).map(product=>{
    const photo=atlasProductPhotoState(product.key);
    const visual=photo.kind==='available'?photo.entry:undefined;

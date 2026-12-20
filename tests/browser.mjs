@@ -1004,11 +1004,28 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
 
   await page.setViewportSize({ width: 360, height: 820 });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  const roleLayout = await page.getByTestId('home-role-entry').evaluate(async section => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const family = section.querySelector('[data-testid="home-family-entry"]')?.getBoundingClientRect();
+    const pharmacist = section.querySelector('[data-testid="home-pharmacist-entry"]')?.getBoundingClientRect();
+    // Read both positions in the same frame so Chromium scroll anchoring after
+    // changing root text size cannot shift the coordinate origin between reads.
+    return family && pharmacist ? {
+      familyBottom: family.bottom, pharmacistTop: pharmacist.top,
+      familyWidth: family.width, pharmacistWidth: pharmacist.width,
+      familyLeft: family.left, pharmacistLeft: pharmacist.left,
+      familyTextWidth: section.querySelector('#home-family-title')?.getBoundingClientRect().width,
+      pharmacistTextWidth: section.querySelector('#home-pharmacist-title')?.getBoundingClientRect().width,
+    } : null;
+  });
+  assert.ok(roleLayout && roleLayout.familyWidth > 0 && roleLayout.pharmacistWidth > 0 &&
+    Math.abs(roleLayout.familyLeft - roleLayout.pharmacistLeft) <= 1 &&
+    roleLayout.pharmacistTop >= roleLayout.familyBottom - 1,
+    `Role entry cards must stack rather than split Persian words into narrow columns at 200% text size: ${JSON.stringify(roleLayout)}`);
+  assert.ok(roleLayout.familyTextWidth >= 160 && roleLayout.pharmacistTextWidth >= 160,
+    `Role cards must leave space for Persian text at 200% size: ${JSON.stringify(roleLayout)}`);
   await assertNoPageOverflow(page, "200% text-size home reflow");
-  const familyRole = await page.getByTestId('home-family-entry').boundingBox();
-  const pharmacistRole = await page.getByTestId('home-pharmacist-entry').boundingBox();
-  assert.ok(familyRole && pharmacistRole && pharmacistRole.y >= familyRole.y + familyRole.height - 1,
-    'Role entry cards must stack rather than split Persian words into narrow columns at 200% text size');
   const atlasCopy = await page.getByTestId('home-atlas-copy').boundingBox();
   assert.ok(atlasCopy && atlasCopy.width >= 160,
     'Atlas text must retain at least 160px at 360px viewport with 200% text size');
