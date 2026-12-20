@@ -1104,17 +1104,17 @@
     {
       "candidate": "Arti Cold Kids propolis and honey 60 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "1be9c4cca8a0ffc568beeac128c0b5626bc4b9af492387b41b5e6bd63afa99c4",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "Watermark overlaps label; clean exact source and independent manufacturer confirmation remain outstanding.",
-      "evidenceUrl": null,
-      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6437-6446/IMG_6437.jpeg",
-      "imageRightsStatus": "owner_attested_exact_file",
+      "imageReceiptSha256": "aabc091151bf452f00b569a68e785e99c3d85c954dcb41e3cb5919fdc087b53e",
+      "catalogKey": "pack:arti-cold-kids-artiman-60",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/a4e7d1e23fa6b4d4f7c87d2088360381a21a89c9/docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg",
+      "imageRightsStatus": "owner_supplied",
       "imageOrigin": "owner_submitted_original",
       "clinicalApprovalGranted": false,
-      "identityReview": "تصویر تازه IMG_6460.webp نام Arti Cold Kids، حجم ۶۰ میلی‌لیتر و نشان S.G. ARTMAN را نشان می‌دهد. هویت برچسبی با تصویر ۶۴۳۷ همخوان است؛ سازنده از منبع مستقل تأیید نشده.",
-      "imageReview": "تصویر تازه ۱۰۲۴×۱۰۲۴ است و واترمارک DrLuxe.ir روی برچسب دیده می‌شود. بازسازی مولد متن ریز بسته را تغییر داد و برای نمایش عمومی پذیرفته نشد.",
+      "identityReview": "تصویر ۶۴۸۷ نام آرتی کلد کودکان، بره موم و عسل و حجم ۶۰ میلی‌لیتر را نشان می‌دهد. شناسایی بر پایه برچسب ارسالی است؛ تأیید بالینی انجام نشده.",
+      "imageReview": "اصل حفظ شد؛ فقط پس‌زمینه و ابعاد استاندارد شد.",
       "identityEvidenceUrl": null,
       "investigatedSourceUrl": null,
       "ownerReviewReference": {
@@ -1124,7 +1124,10 @@
         "height": 1024,
         "watermarkPresent": true,
         "publicationApproved": false
-      }
+      },
+      "previousHeldReceiptSha256": "1be9c4cca8a0ffc568beeac128c0b5626bc4b9af492387b41b5e6bd63afa99c4",
+      "imageDerivativeSha256": "a7c182ba2f427f494e1416404f45bee71934dd301c8246570cadc4a42245675d",
+      "publicationScope": "visual_identification_only"
     },
     {
       "candidate": "Alhavi VitoKid Multivitamin 30 mL",
