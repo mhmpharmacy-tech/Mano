@@ -1,3 +1,4 @@
+import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { atlasResidualSearchNotice } from '../domain/atlasResidualReference.ts';
 import { useContext, useEffect, useId, useState, type ReactNode } from 'react';
@@ -28,6 +29,8 @@ const SUBCATEGORIES: Record<string, Record<string, string>> = {
   supplement: { multivitamin: 'مولتی‌ویتامین', iron: 'آهن', zinc: 'روی', vitamin_ad: 'ویتامین A و D', probiotics: 'پروبیوتیک', omega3: 'امگا ۳', calcium_growth: 'کلسیم و استخوان', amino_acid: 'آمینو اسیدها', sleep: 'ملاتونین و خواب', other: 'سایر / دسته‌بندی نشده' },
 };
 function subcategoryFor(key: string, category?: string): string {
+  const intake = atlasOwnerPackageEntry(key);
+  if (intake) return intake.subcategory;
   const item = catalogByKey.get(key);
   if (!item) return 'other';
   if (category === 'medicine') return item.drugGroup && SUBCATEGORIES.medicine[item.drugGroup] ? item.drugGroup : 'other';
@@ -103,6 +106,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const searchScope = [category ? ATLAS_CATEGORIES[category] : 'همهٔ دسته‌ها', activeSubcategoryLabel].filter(Boolean).join('، ');
   const focusSearch = () => document.getElementById(searchId)?.focus({ preventScroll: true });
   const catalogMatches = atlasMode ? activeProducts : [];
+  const hasIntakeReference = catalogMatches.some(product => product.packageIdentificationOnly);
   const catalogPageCount=Math.max(1,Math.ceil(catalogMatches.length/20));
   const activeCatalogPage=Math.min(catalogPage,catalogPageCount-1);
   const retiredQuery = isRetiredAtlasPackageSearch(query);
@@ -128,19 +132,19 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const updateQuery = (value: string) => {
     setQuery(value); setPage(0); setCatalogPage(0); setFamilyLimit(12); setShowMissing(false);
   };
-  const catalogResultPanel = (<details key={isIdentificationSearch ? 'typed-results' : noVisualResults ? 'text-first' : 'visual-first'} open={isIdentificationSearch || noVisualResults} className="space-y-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
+  const catalogResultPanel = (<details key={isIdentificationSearch ? 'typed-results' : noVisualResults ? 'text-first' : 'visual-first'} open={isIdentificationSearch || noVisualResults || Boolean(category && hasIntakeReference)} className="space-y-2 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3" aria-label="نتایج کاتالوگ" data-testid="atlas-catalog-results">
       <summary className="min-h-[44px] cursor-pointer font-bold leading-7 text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2">{isIdentificationSearch ? 'محصولات پیدا شده' : 'فهرست همه محصولات'} ({catalogMatches.length.toLocaleString('fa-IR')})</summary>
       <p className="text-xs leading-6">نتایج متنی و تصویری از کاتالوگ مرور محصولات؛ موجودی، برچسب و کاربرد بالینی تأیید نشده‌اند.</p>
       <ul className="space-y-2">{catalogMatches.slice(activeCatalogPage*20,(activeCatalogPage+1)*20).map(product=>{
         const photo=atlasProductPhotoState(product.key);
         const residualNotice=atlasResidualSearchNotice(product.key);
         const entry=!residualNotice&&photo.kind==='available'?photo.entry:undefined;
-        const thumbnail = isIdentificationSearch && entry && !entry.representative && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : undefined;
+        const thumbnail = (isIdentificationSearch || product.packageIdentificationOnly) && entry && !entry.representative && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : undefined;
         return <li key={product.key} className="min-w-0 break-words rounded-xl border border-[var(--mano-border)] p-3 text-sm">
           <div className={thumbnail ? 'grid grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-3' : ''}>
           {thumbnail && <AtlasResultThumbnail key={thumbnail} path={thumbnail}/>}
           <div className="min-w-0 space-y-2">
-          <p className="font-bold">{product.name}</p>
+          <p className="font-bold">{product.name}</p>{product.packageIdentificationOnly && <span className="text-xs">فقط شناسایی بسته</span>}
           <div className="flex flex-wrap gap-2 text-xs">
             {product.reportedIdentity?.strength&&<span data-testid="atlas-result-strength" className="rounded-md bg-[var(--mano-primary-soft)] px-2 py-1 font-extrabold tabular-nums text-[var(--mano-primary)]" dir="auto">{product.reportedIdentity.strength}</span>}
             {product.reportedIdentity?.form&&<span className="break-words rounded-md border border-[var(--mano-border)] px-2 py-1">{product.reportedIdentity.form}</span>}

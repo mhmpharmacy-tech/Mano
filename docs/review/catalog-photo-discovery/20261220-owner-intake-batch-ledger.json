@@ -1,0 +1,709 @@
+{
+  "schemaVersion": 1,
+  "sourceType": "owner_supplied_pack_photographs",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "entries": [
+    {
+      "candidate": "BABYEAST 15 oral sachets",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "5cbe806d07b59d325578f563cc15fe2931fd6a67b0606204c6427d1464b49344",
+      "catalogKey": "pack:babyeast-zist-takhmir-15",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://www.symbiotic-crusade.com/product/BABYEAST"
+    },
+    {
+      "candidate": "Biofant Baby drops 15 mL",
+      "proposedSection": "probiotic",
+      "imageReceiptSha256": "c7a44e46ab675bfb8227f1f97814cc0e9476804953a1e16eebc47caf31271227",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Neo Peques Probiotic drops tutti-frutti 8 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "2b3be7456ac87df46177a30594c4483ac0904eb66cb48bcc5cb35891e3079915",
+      "catalogKey": "pack:neo-peques-probiotic-eight-vials",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://www.neovitalhealth.com/products/neo-peques-probiotic-jarabe-infantil-8-viales"
+    },
+    {
+      "candidate": "VivaKids LacInfant Baby drops",
+      "proposedSection": "probiotic",
+      "imageReceiptSha256": "ad2f7dcec92e7a83fcdb7a184393613688ad481e8c2b3997f4c28c2af5ca3c33",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "VivaKids KidyBiome + Inulin BABY sachets",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "a37b36c2ce8c94193d45713b9346f917707bf6f414a5973aaa916d34f156ade0",
+      "catalogKey": "pack:vivakids-kidybiome-inulin-baby-15",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/viva-kids-kidy-biome-and-inulin-15-sachets/"
+    },
+    {
+      "candidate": "Biocol Kids GST drops",
+      "proposedSection": "colic_support",
+      "imageReceiptSha256": "553565f9af495ea2d4aba78c40b3d34e2f1a1b4d832546b12ffeeffc24791155",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Behestan L-Arginine Strawberry 200 mL",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "0a5a10349ffd5b908f40b0e1ddddb7e86e1818d542e023dc82016048fcae7be8",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Vita Khosh L-Arginine 200 mL",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "63e8782972f88097364939a76010820fb5980e14bf4e2e3881626962a30ded78",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Behestan Zinc Gluconate orange syrup",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "9f2581d355a12c49a76f3572d766e92b6d60ecfe73dc41ca9c80cc251489657e",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Drasanvi Sananitos (exact variant requires review)",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "5074befcbe377ca99ca2f2531afa878b617ee7a080b769c6614bb4e0a2b69540",
+      "catalogKey": "pack:drasanvi-sananitos-appetite-150",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://drasanvi.com/en/producto/sananitos-crecimiento-y-apetito/"
+    },
+    {
+      "candidate": "Bebewink Defense strawberry 150 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "2bc4f380da3eb076b185505c2351d2de75c66e53569d5070e0ffbf53c62fee3a",
+      "catalogKey": "pack:bebewink-defense-strawberry-150",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://abidipharma.com/product/bebewink-defense/"
+    },
+    {
+      "candidate": "Barij Baby Colic",
+      "proposedSection": "colic_support",
+      "imageReceiptSha256": "d32ba5b68af9af29e9d2b058bbc68f163cf4708c47d2b2b3d942eb37a236cdf1",
+      "catalogKey": "pack:barij-baby-colic-120",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://barijessence.com/product/baby-colic/"
+    },
+    {
+      "candidate": "BioFormula Osteokid chocolate 200 mL",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "d5fd319510708c32c520a7fec650c1621ac50a751f55063305cb0b00effc305f",
+      "catalogKey": "pack:bioformula-osteokid-chocolate-200",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://ofoghdarou.com/supplements/bioformula/osteokid-syrup/"
+    },
+    {
+      "candidate": "Karen EnteraMeal Pediatrics whey vanilla 400 g",
+      "proposedSection": "special_nutrition",
+      "imageReceiptSha256": "ee9c0a02bb617fef697992b89b33b0abadf9c4648a1c07fc487aae642f77d01d",
+      "catalogKey": "pack:karen-enterameal-pediatrics-vanilla-400",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://ebneyamin.ir/Store/karen-pediatrics-entera-meal-400-g/"
+    },
+    {
+      "candidate": "EuRho Vital MinaJuice orange 200 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "9c1f5359c2b35a058acbf552b5d0db94017436d8e192d444f6482a1be2ddc946",
+      "catalogKey": "pack:eurho-vital-minajuice-200",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://hakimanteb.com/en/products/minajuice-2/"
+    },
+    {
+      "candidate": "Vitabiotics Immunace Liquid",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "afe3cab85370b49b95682a419d5d6e4d062dcd4f96345ded08ff8283babc9f92",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "maker_does_not_confirm_liquid_pack",
+      "evidenceUrl": null,
+      "investigatedSourceUrl": "https://mer30daru.com/product/8062/vitabiotics-immunace-liquid/"
+    },
+    {
+      "candidate": "Alltone AlBone 200 mL",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "7c818ee626704f4f5b4212662d7c66a2d93437bdd1b366a413ae599b2f76543d",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "exact_200ml_pack_not_independently_confirmed",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Vitane Growth and Appetite Tonic orange 200 mL",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "8edda97b52126f7e9a3293dc4d90fc94bd4d6fd0879985b5730741931e358c04",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null,
+      "investigatedSourceUrl": "https://www.carrefouruae.com/mafuae/en/p/4204000410128"
+    },
+    {
+      "candidate": "Doobis Protein Child chocolate 300 g",
+      "proposedSection": "special_nutrition",
+      "imageReceiptSha256": "00025a506ea2476db6a70a2c1f6be2cb675ebf4b051f08f115b2fd9e2d4e70e8",
+      "catalogKey": "pack:doobis-protein-child-chocolate-300",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://doobis.ir/product/doobis-protein-child/"
+    },
+    {
+      "candidate": "HiHealth ORIX effervescent ORS 12 tablets",
+      "proposedSection": "gastrointestinal",
+      "imageReceiptSha256": "a8a0eeab922299ced6055b30172340da7f8527c693ade4ff59bc60ceb624d8d1",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "exact_preparation_label_not_confirmed",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Sanostol Immuno 155 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "d91c625da6a0cde271c6cf75e26ca73b7ff1062646aa2637040260e9406a4eed",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null,
+      "investigatedSourceUrl": "https://asamdaroo.com/product/sanostol-immuno-syrup-155-ml/"
+    },
+    {
+      "candidate": "EuRho Vital MultiPlus Kids 60 chewable tablets",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "aab645161c811c8e20c6724d1b825088aa04ad269ec9d1d4079ff01256281d26",
+      "catalogKey": "pack:eurho-vital-multiplus-kids-60",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://hakimanteb.com/en/products/multiplus-kids-2/"
+    },
+    {
+      "candidate": "Omega-3 plus vitamins, 60 soft gels (maker pending)",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "208c851ee1fe7a03fa579023d9782a284a25f3441afb40f35490f92147ab8218",
+      "catalogKey": "pack:dana-omega3-plus-acde-60",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://daanapharma.com/Products.php?SE=VmtaYVUxVnJNVE5RVkRBOQ%3D%3D"
+    },
+    {
+      "candidate": "Fisher Kinder Multi+Zinc",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "54c9ad9127df0a95e672d3aee3d497dfc1fbcb81776a13d1ca3c3ad4555f855e",
+      "catalogKey": "pack:fisher-kinder-multi-zinc-200",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://institutfisher.com/shop/multi-zinc/"
+    },
+    {
+      "candidate": "Shayegan QuatreKids Multivitamins",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "456741c1268d3afd0ead02708fe8ea300ecce3fa9e1176851a602bdeacd24937",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Nature’s Plenty Kids Multivitamin effervescent",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "213e0aeb9adb55024f77d18d7841efe5ae091276b2ae6d8ed6269e1dc945347c",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Nutricia NutriniDrink powder vanilla 400 g",
+      "proposedSection": "special_nutrition",
+      "imageReceiptSha256": "5baf28c403f3725768b49bd3285c9d23ff1314d661e1de1b4e3af6e77185a8a5",
+      "catalogKey": "pack:nutricia-nutrinidrink-vanilla-400",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://www.nutricia.com/el-gr/product/nutrinidrink-powder-400g"
+    },
+    {
+      "candidate": "Dr Kids Liquid",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "337ecfb8009e1ae436d963e06f7632b2f9829acc8d81981996b5920e2fc70a20",
+      "catalogKey": "pack:arian-dr-kids-orange-300",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://mosbatesabz.com/product/dr-kids-zinc-liquid-supplement-300-ml/"
+    },
+    {
+      "candidate": "Vitabiotics Wellbaby Multi-Vitamin Liquid",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "23e056da1812dac1e068516cfb5f8426ae3beb52b13dcfcf372721789c1c9630",
+      "catalogKey": "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://www.vitabiotics.com/products/wellbaby-multi-vitamin-liquid"
+    },
+    {
+      "candidate": "EuRho Vital FokusPlus Kids 60 chewable tablets",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "ae95d16c46049a657fc49da00234cf99d33876e58835c6ae6aa08141c9582426",
+      "catalogKey": "pack:eurho-vital-fokusplus-kids-60",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://hakimanteb.com/en/products/fokusplus-kids-2/"
+    },
+    {
+      "candidate": "Barij Appetizer 120 mL",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "78fca0a07887642f36f4d34a622a2dacaceea7d98ecb6f1d6c96ed3edc5e5256",
+      "catalogKey": "pack:barij-appetizer-elephant-120",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://barijessence.com/product/eshtehaavar/"
+    },
+    {
+      "candidate": "HiHealth AppFizz Kids",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "89d9bcdacb696cee7b4aa527a3bf68e74108d258c3a5512c451ced295d1e4dae",
+      "catalogKey": "pack:hihealth-app-fizz-kids-20",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://sabads.com/product/hi-health-app-fizz-kids/"
+    },
+    {
+      "candidate": "HiHealth AppFizz",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "89d9bcdacb696cee7b4aa527a3bf68e74108d258c3a5512c451ced295d1e4dae",
+      "catalogKey": "pack:hihealth-app-fizz-20",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://darunex.com/product/effervescent-tablets-of-app-fizz-health/"
+    },
+    {
+      "candidate": "HemoSom Plus 150 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "fa953164fae85ae01d46e17d47360f3bae61f787c0343e13f47cc3eb1086e1f3",
+      "catalogKey": "pack:vanda-hemosom-plus-150",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/vanda-pharmed-hemosom-plus-suspension-150-ml/"
+    },
+    {
+      "candidate": "Pediamond Lactoferrin orange oral drops 30 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "8e6e162c8238b167a66b8af8cb27799975e5d0acbf1eb4056fd653f49d05b54d",
+      "catalogKey": "pack:pediamond-lactoferrin-orange-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://mosbatesabz.com/product/daymond-pedia-mond-lactoferrin-oral-drop/"
+    },
+    {
+      "candidate": "Liqo Mune orange 250 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "e82315fd4ff29b031c4436d9c8748344ff1ab3489b2254de56ffb38eff733939",
+      "catalogKey": "pack:abian-liqo-mune-250",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://abianpharmed.com/liqomune/"
+    },
+    {
+      "candidate": "ApoVital Immu Aktiv Family orange 200 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "86cc121217582aa0f94fdb4bcca40cccb77d407f816510ec632a513334a34b87",
+      "catalogKey": "pack:apovital-immu-aktiv-family-200",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://www.apovital.de/produkte/apovital-immu-aktiv-family/"
+    },
+    {
+      "candidate": "Liqo Multi strawberry 250 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "a356d62ab9f590fe18d3ac0bb93ff40031fda1b3a246b4bb2fa9d8e95c02f1ad",
+      "catalogKey": "pack:abian-liqo-multi-strawberry-250",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://abianpharmed.com/liqomulti/"
+    },
+    {
+      "candidate": "BioFormula ZincoKid + multivitamin syrup",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "90d69715224bd43ddc2ccc2d0bd0a5dd15b88c896a7e7e31ca13bc09efc36d8d",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "requires_exact_pack_and_source_match",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Liqo Royal Jelly syrup",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "24d77ec1b65dee99d018f2aa592af6a0a00e27865de031a88273150d8976903d",
+      "catalogKey": "pack:abian-liqo-royal-jelly-250",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://abianpharmed.com/liqoroyal/"
+    },
+    {
+      "candidate": "EuRho Vital B12 Folic Acid Vitamin C 30 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "a25d80a2a4448ca542d17fc96d66ffb58287762dcf82e10e3d47d0f11eac7421",
+      "catalogKey": "pack:eurho-vital-b12-folic-c-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://www.eurho-vital.com/produkte/eurho-vital-b12-folic-acid-vitamin-c/"
+    },
+    {
+      "candidate": "Nature’s Plenty Multivitamin Teens",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "f07dcd095a3e57b0ce756d06da30cdb58057c3a98efd34750119595dd2c19072",
+      "catalogKey": "pack:natures-plenty-teens-multi-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://digionlinepharmacy.com/product/natures-plenty-multivitamin-for-teenagers-30-capsules/"
+    },
+    {
+      "candidate": "Vitabiotics Wellkid Multi-Vitamin Liquid",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "6d103ddfc8d4082e901f26cc0612b00dceb464cd6efa25842d1b9e0f02aa43cb",
+      "catalogKey": "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://www.vitabiotics.com/products/wellkid-multi-vitamin-liquid"
+    },
+    {
+      "candidate": "Zingaman Appetizer 120 mL",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "875b234a04e5cbdee572936d5fe7eb023909ad9ce54b84ea63c1f3d499f6dbce",
+      "catalogKey": "pack:artiman-zingaman-120",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://digionlinepharmacy.com/product/zingaman-apptizer/"
+    },
+    {
+      "candidate": "Smarty Max Attention & Focus 150 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "97cf5cdeeae6ba71b6186ad9fc0c40cac90925077a6c21b8b8c6a3a6de55d6a4",
+      "catalogKey": "pack:smarty-max-attention-focus-150",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/smarty-max-attention-and-focus-syrup/"
+    },
+    {
+      "candidate": "Alltone AnD Vitamins Infants 30 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "e2824494df9c3dd483295c14265be680862430bcb8d4c08826ec3668e77e5598",
+      "catalogKey": "pack:alltone-and-infants-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://darunet.com/product/alltone-and-vitamins/"
+    },
+    {
+      "candidate": "B&D Vitamin E oral drops 30 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "17acf3251dafc3a57770c5ab52ac934417f6ce375eb125efbcecb25e98d30b48",
+      "catalogKey": "pack:vana-bd-vitamin-e-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/vana-darou-gostar-vitamin-e-drops-30-ml/"
+    },
+    {
+      "candidate": "Gummy Galaxy Multi Vitamins 60 gummies",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "d7b43d0d097f337c21f2b9c37f7922691ed243d7290f166f09f7191e1794550b",
+      "catalogKey": "pack:gummy-galaxy-multi-60",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://baladdaroo.com/product/gummy-galaxy-multivitamin-gummies/"
+    },
+    {
+      "candidate": "Zincomax Zinc + B-complex 200 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "729416e2fb0cafa7d21903ac496ebbf7a1ee1fb96c13427dbc96d86371e950ff",
+      "catalogKey": "pack:magnum-zincomax-200",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://magnumvitamins.com/products/zincomax/"
+    },
+    {
+      "candidate": "Folico Oral Drops",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "4d5249aa883418d60b0503edd0bff4a1f284c084d7bd662ae40034f2c2b4d47d",
+      "catalogKey": "pack:intrapharm-folico-15",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://mosbatesabz.com/product/intrapharm-folico-oral-drops/"
+    },
+    {
+      "candidate": "EuRho Vital ArgiZink Plus 30 capsules",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "6cb733f685b6e4e3131fb7f1a0e95c28106236f4b492543c970988d17c455871",
+      "catalogKey": "pack:eurho-vital-argizink-plus-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://www.eurho-vital.com/produkte/eurho-vital-argizinkplus/"
+    },
+    {
+      "candidate": "AMS Pedia Well Multi drops 30 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "adfc233f6e375bc9c404451bf9a71caab20cfcf2dbfb7d3fe6681110726210fd",
+      "catalogKey": "pack:ams-pedia-well-multi-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://paksalamat.com/fa/product/22"
+    },
+    {
+      "candidate": "Simovit multivitamin drops",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "e1190cb62a113b98cda6b92f71bdec251bae4ef7f79c1fdb6bbbdbc7c99645d1",
+      "catalogKey": "pack:simorgh-simovit-multivitamin-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://darunet.com/product/قطره-سیموویت-سیمرغ-دارو/"
+    },
+    {
+      "candidate": "B&D Royal Sleep oral drops 30 mL",
+      "proposedSection": "sleep",
+      "imageReceiptSha256": "e22660e3c4602e796a7abbaca29e8201174177a5a4b06a034856bebb6d9a7d6b",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "sleep_product_label_strength_conflict_or_unconfirmed",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Bebewink AD+DHA drops",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "5ec1299e0a49e8b117de5d179e17b37bd4859773ee9790c85836677d6d67aa28",
+      "catalogKey": "pack:bebewink-ad-dha-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://abidipharma.com/product/bebewink-addha/"
+    },
+    {
+      "candidate": "BSK Clever Kids 200 DHA algae drops 30 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "ca4f45901f346eb0381a7e71fe00c5f0462719eb0454cbd20a460fa765fdba3d",
+      "catalogKey": "pack:bsk-clever-kids-200-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://ebneyamin.ir/Store/klever-kids-dha-200mg-30ml/"
+    },
+    {
+      "candidate": "Biocol Kids CTR orange",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "219d191e3fa64c2a68dff81d18577b438ff0a119dcc49e44ff9e2986582781cc",
+      "catalogKey": "pack:biocol-kids-ctr-orange-150",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol4/"
+    },
+    {
+      "candidate": "Colicaid Drops 30 mL",
+      "proposedSection": "colic_support",
+      "imageReceiptSha256": "c485aab4332bcb67f19e12685dd4a2e4ae93bfe20f617b1110a756ee0142f7df",
+      "catalogKey": "pack:meyer-colicaid-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://meyer.co.in/site3/colicaid-drops/"
+    },
+    {
+      "candidate": "Sega Nose syrup 200 mL",
+      "proposedSection": "colic_support",
+      "imageReceiptSha256": "19f3da40ad7b360ae09cf7f3513801e5eb7672f61a189a1421c0605575a08ef7",
+      "catalogKey": "pack:artiman-sega-nose-syrup-200",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://ebneyamin.ir/Store/artiman-sega-nose-syrup-200-ml/"
+    },
+    {
+      "candidate": "Minoo Gripe Mixture 120 mL",
+      "proposedSection": "colic_support",
+      "imageReceiptSha256": "148aaf240224c3862f86d3208735dfeeb8c4099435315abea6a7cde13fe7d38e",
+      "catalogKey": "pack:minoo-gripe-mixture-120",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://mosbatesabz.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup-120-ml/"
+    },
+    {
+      "candidate": "Dr Brown’s Options+ anti-colic baby bottle (model verification pending)",
+      "proposedSection": "feeding_device",
+      "imageReceiptSha256": "679d5efbc76c40388819bbae19c72f4e9d6d94f1d0956f41ac20f264e39a90b2",
+      "catalogKey": "pack:dr-browns-options-plus-narrow-120",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://drbrownsbaby.com/products/dr-browns-natural-flow-anti-colic-options-baby-bottle-4oz-120ml"
+    },
+    {
+      "candidate": "Dayonix Kidssi Colic strawberry 30 mL",
+      "proposedSection": "colic_support",
+      "imageReceiptSha256": "2493d2c9afcafde437b5de962eb62d421ee1cc740d11cd4dcc81733ec31cda0b",
+      "catalogKey": "pack:dayonix-kidssi-colic-strawberry-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://www.dayonixpharma.com/kidssi-colic/"
+    },
+    {
+      "candidate": "Ahura Nini Syrup 120 mL",
+      "proposedSection": "colic_support",
+      "imageReceiptSha256": "ed7bcc86ac685329f2ee0cf9f5299ba3a376a46315d397864c2921c4701f5cdf",
+      "catalogKey": "pack:ahura-nini-syrup-120",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/"
+    },
+    {
+      "candidate": "Vitane IroVit Lipo Forte oral drops 30 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "3df0d71bcf00661332f9e7bb587ddb69903b597c0d0f7123f8ab33d5870957e3",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "owner_photo_30ml_retail_reference_15ml",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Kolitic oral drops 30 mL",
+      "proposedSection": "colic_support",
+      "imageReceiptSha256": "cea01e0a804e4d0a5d62b5933e95cf33b50c7984c281af3e31ef8ce75e344662",
+      "catalogKey": "pack:giah-essence-kolitic-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://daroomaroo.com/product/قطره-کولی-تیک-colitic-drop/"
+    },
+    {
+      "candidate": "Dineh Gripe Water",
+      "proposedSection": "colic_support",
+      "imageReceiptSha256": "e841316df13efb666fa1c23403a87eb470a02fca32b069825e7bc31da458267e",
+      "catalogKey": "pack:dineh-gripe-water-120",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://ebneyamin.ir/Store/dineh-gripe-water-herbal-syrup-120-ml/"
+    },
+    {
+      "candidate": "Pepazym lactase oral drops 15 mL",
+      "proposedSection": "colic_support",
+      "imageReceiptSha256": "1381374d5c8ab578cfacb5c6a56c67a4373ff573130345a034eecd4f4636187e",
+      "catalogKey": "pack:avival-pepazym-15",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://avivalco.com/product/pepazym/"
+    },
+    {
+      "candidate": "Mirabel Roll-On",
+      "proposedSection": "skin_care",
+      "imageReceiptSha256": "f2a52fc965a02416ed32e18c3c681ec3fdd9d83594c340415791dacab9b83799",
+      "catalogKey": "pack:avival-mirabel-roll-on-40",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://avivalco.com/product/mirabel/"
+    },
+    {
+      "candidate": "Prokid 10-unit (confirm form vs sachets)",
+      "proposedSection": "identity_hold",
+      "imageReceiptSha256": "f8e853d6d78492af8d95a74f6f5cc1a71760c5c14eccc7f97409935d9ab4922d",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "form_unconfirmed",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "L-Arginine peach 200 mL (maker unreadable)",
+      "proposedSection": "identity_hold",
+      "imageReceiptSha256": "f1d038a6875a28fa5685d9d7d0fc06b3dfd906138ba4717eae808c2323919fc4",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "maker_unconfirmed",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "L-Arginine chocolate (maker unreadable)",
+      "proposedSection": "identity_hold",
+      "imageReceiptSha256": "72f92f8973d3b7967c1f1476d79330a20e39477e27fd21d3b5e8fb1ef84bbecb",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "maker_unconfirmed",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "PediaBest L-Arginine (label unreadable)",
+      "proposedSection": "identity_hold",
+      "imageReceiptSha256": "7f832761e662c6ac5c1255a28a4dec7a47aea335f32e14177ec77dc6759f5bcd",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "label_unreadable",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "PediaBest Multi+Iron+Zinc 30 mL (variant check)",
+      "proposedSection": "identity_hold",
+      "imageReceiptSha256": "25bdde29f5543d46e93d431a938529646197bf23a0acc7e884978476779fa862",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "variants_may_overlap",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Attentalin (exact label and positioning check)",
+      "proposedSection": "identity_hold",
+      "imageReceiptSha256": "c99a4c554cdd2319c44aa428d376d0a960a68a8126d2f315982ba09e1c6a162d",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "exact_label_and_market_unconfirmed",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "VitaGlobin Liquid Tonic (volume check)",
+      "proposedSection": "identity_hold",
+      "imageReceiptSha256": "969732d0693f5a7d7b6f6ce801dbf281f297e1a239ecf3766c69e073f17e1209",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "volume_unreadable",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "PediaBest L-Arginine 150 mL (catalog volume check)",
+      "proposedSection": "identity_hold",
+      "imageReceiptSha256": "1b26cebfff1d7a0b6e46573975e788bf3deea01a4522aa6cd409866aee2ab126",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "catalog_pack_volume_unconfirmed",
+      "evidenceUrl": null
+    },
+    {
+      "candidate": "Nurse Harvey’s Gripe Mixture (exact volume check)",
+      "proposedSection": "identity_hold",
+      "imageReceiptSha256": "2dca021538bdfebd196e0f014311a577908e3c432ade7194118f900113ddeb52",
+      "catalogKey": null,
+      "decision": "hold",
+      "holdReason": "pack_volume_unconfirmed",
+      "evidenceUrl": null
+    }
+  ],
+  "ownerDirectedCatalogUse": true,
+  "originalsKeptSeparate": true,
+  "independentThirdPartyRightsVerified": false,
+  "derivativeScope": "Owner-supplied photographs only; genuine source images resized and centered without changing package text or removing marks.",
+  "sourceLanguageNote": "Unmatched or visually ambiguous records are not a claim that the item is absent from the Iranian market."
+}
