@@ -1223,6 +1223,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/806"
       ],
       "note": "Pinned draft cf225ecd: 11 local tests, 1791 staged tracked files, 157 pinned inputs, 326 published-photo validator entries; preserved exact new Jaber sources; no provider acceptance or deployment."
+    },
+    {
+      "id": "draft-582-1745ce73-iran-label-intake",
+      "type": "blocker",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "review_only_exact_local_label_required",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/1745ce73c3a315e87e28efc790288387b7a5b433"
+      ],
+      "note": "Added scope-limited evidence intake for eye, ear and oral suspension. Exact Iranian package evidence and SKU-specific sign-off are missing; no approval flags or product-specific values changed."
     }
   ]
 }
