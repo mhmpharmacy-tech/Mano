@@ -94,6 +94,11 @@ const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
     "sha256": "2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2",
     "path": "/assets/images/published-products/2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2.webp"
   },
+  "var_iron_liposofer": {
+    "productKey": "base:bsk-liposofer",
+    "path": "/assets/images/published-products/e178c3d4adfdfc76f05eb9151f9e52d64d5e11aea023312b35370a93347be3c2.webp",
+    "sha256": "e178c3d4adfdfc76f05eb9151f9e52d64d5e11aea023312b35370a93347be3c2"
+  },
   "var_iron_liposofer_multi": {
     "productKey": "family:liposofer-multi",
     "sha256": "256d3f0e354330287ec61ddd0a15727391e7760d2389500eb3ee87e6db64f495",
