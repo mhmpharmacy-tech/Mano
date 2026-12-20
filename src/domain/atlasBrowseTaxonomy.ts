@@ -3,7 +3,7 @@
 export const ATLAS_CATEGORIES: Record<string, string> = {
   medicine: 'داروها', supplement: 'مکمل‌ها', formula: 'شیر خشک معمولی',
   special_formula: 'شیر خشک تخصصی', food: 'غذای کمکی', cough: 'محصولات سرفه',
-  skin_care: 'پوست', appetite_growth: 'رشد و اشتها', baby_cleanser: 'شوینده کودک',
+  care_device: 'تجهیزات مراقبتی', skin_care: 'پوست', appetite_growth: 'رشد و اشتها', baby_cleanser: 'شوینده کودک',
   teething: 'دندان درآوردن', diaper_care: 'مراقبت پوشک', sun_care: 'ضد آفتاب',
   oral_care: 'دهان و دندان', colic_support: 'کولیک', special_nutrition: 'تغذیه تخصصی', feeding_device: 'وسایل تغذیه شیرخوار', oral_rehydration: 'جبران آب و املاح',
 };
@@ -12,6 +12,7 @@ export const ATLAS_CATEGORY_SHELVES = [
   { id: 'medicine-supplements', label: 'دارو و مکمل', categories: ['medicine', 'supplement'] },
   { id: 'feeding-growth', label: 'تغذیه و رشد', categories: ['formula', 'special_formula', 'food', 'special_nutrition', 'appetite_growth', 'feeding_device'] },
   { id: 'skin-hygiene', label: 'پوست و بهداشت', categories: ['skin_care', 'baby_cleanser', 'diaper_care', 'sun_care', 'oral_care', 'teething'] },
+  { id: 'care-devices', label: 'تجهیزات مراقبتی', categories: ['care_device'] },
   { id: 'cough-colic', label: 'فرآورده‌های سرفه و گوارش', categories: ['cough', 'colic_support', 'oral_rehydration'] },
 ] satisfies ReadonlyArray<{ id: string; label: string; categories: readonly string[] }>;
 

@@ -1,0 +1,100 @@
+{
+  "mainSha": "eca220fd7390bce860c7a3fa2f9fd6f034a700a1",
+  "scope": "review_only",
+  "entries": [
+    {
+      "candidate": "kidsfizz",
+      "decision": "possible_duplicate_of_main_check_exact_variant_before_integration",
+      "mainReferences": [
+        {
+          "key": "pack:eurhovital-kids-fizz-cola-20",
+          "nameFa": "قرص جوشان کیدز فیز یوروویتال",
+          "pack": "۲۰ عدد",
+          "photoPath": "/assets/images/products/mano-intake-eurhovital-kids-fizz-cola-20.webp"
+        }
+      ]
+    },
+    {
+      "candidate": "r06",
+      "decision": "possible_duplicate_of_main_check_exact_variant_before_integration",
+      "mainReferences": [
+        {
+          "key": "pack:healthimin-zinc-gluconate-120",
+          "nameFa": "شربت زینک گلوکونات هلثی‌مین",
+          "pack": "۱۲۰ میلی‌لیتر"
+        }
+      ]
+    },
+    {
+      "candidate": "r17",
+      "decision": "possible_duplicate_of_main_check_exact_variant_before_integration",
+      "mainReferences": [
+        {
+          "key": "pack:cerita-kids-fortifying-200",
+          "nameFa": "شامپو تقویت‌کننده کودکان سریتا",
+          "pack": "۲۰۰ میلی‌لیتر"
+        }
+      ]
+    },
+    {
+      "candidate": "r20",
+      "decision": "possible_duplicate_of_main_check_exact_variant_before_integration",
+      "mainReferences": [
+        {
+          "key": "pack:babyland-cleansing-water-200",
+          "nameFa": "محلول پاک‌کننده پوست کودک بیبی‌لند",
+          "pack": "۲۰۰ میلی‌لیتر"
+        }
+      ]
+    },
+    {
+      "candidate": "r43",
+      "decision": "possible_duplicate_of_main_check_exact_variant_before_integration",
+      "mainReferences": [
+        {
+          "key": "pack:nini-love-kids-body-lotion-200",
+          "nameFa": "لوسیون مرطوب‌کننده بدن کودک نی‌نی‌لاو",
+          "pack": "۲۰۰ گرم"
+        }
+      ]
+    },
+    {
+      "candidate": "r34",
+      "decision": "possible_duplicate_of_main_check_exact_variant_before_integration",
+      "mainReferences": [
+        {
+          "key": "pack:fteco-pediatric-spacer",
+          "nameFa": "دم‌یار اطفال فناور طب اسپادانا",
+          "pack": "یک عدد"
+        }
+      ]
+    },
+    {
+      "candidate": "r22",
+      "decision": "possible_duplicate_of_main_check_exact_variant_before_integration",
+      "mainReferences": [
+        {
+          "key": "pack:frice-kids-gel",
+          "nameFa": "خمیردندان ژلی کودک فریس طعم کولا",
+          "pack": "نامشخص"
+        }
+      ]
+    },
+    {
+      "candidate": "r19",
+      "decision": "possible_duplicate_of_main_check_exact_variant_before_integration",
+      "mainReferences": [
+        {
+          "key": "pack:misswake-labubu-mouthwash-blue",
+          "nameFa": "دهان‌شویه کودک لبوبو آبی میسویک",
+          "pack": "۲۰۰ میلی‌لیتر"
+        },
+        {
+          "key": "pack:misswake-labubu-mouthwash-pink",
+          "nameFa": "دهان‌شویه کودک لبوبو صورتی میسویک",
+          "pack": "۲۰۰ میلی‌لیتر"
+        }
+      ]
+    }
+  ]
+}

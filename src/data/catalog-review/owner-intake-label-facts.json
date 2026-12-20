@@ -323,7 +323,7 @@
     {
       "key": "pack:biocol-kids-ctr-orange-150",
       "sourceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol4/",
-      "labelScopeFa": "مرجع رسمی محلول خوراکی پرتقالی ۱۵۰ میلی‌لیتری.",
+      "labelScopeFa": "صفحهٔ سازنده و عکس جلوی بستهٔ ایران: بایوکل کیدز CTR پرتقالی ۱۵۰ میلی‌لیتر؛ متن همراه فروشگاه مبنای فرمول نیست.",
       "compositionBasisFa": null,
       "compositionFa": [],
       "allergensFa": null,
@@ -333,7 +333,7 @@
       "distinctionFa": "این رکورد مخصوص CTR است؛ GST و APT مدل‌های دیگری هستند.",
       "reviewHoldFa": "در یکی از منابع بازار مبنای مقادیر ۵ و ۱۰ میلی‌لیتر با هم تعارض داشت؛ جدول کمی یا دستور مصرف منتشر نشده است.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": null
+      "secondarySourceUrl": "https://genesabz.com/storage/uploads/all/2023/02/32-1.webp"
     },
     {
       "key": "pack:babyeast-zist-takhmir-15",
@@ -396,19 +396,15 @@
     {
       "key": "pack:magnum-zincomax-200",
       "sourceUrl": "https://magnumvitamins.com/products/zincomax/",
-      "labelScopeFa": "صفحهٔ سازنده برای شربت زینکو‌مکس ۲۰۰ میلی‌لیتر.",
-      "compositionBasisFa": "جدول سازنده بر حسب هر ۵ میلی‌لیتر؛ این واحدِ جدول است، نه مقدار مصرف.",
-      "compositionFa": [
-        "A: ۱۰۰۰، D3: ۴۰۰ و E: ۱۰ واحد؛ C: ۳۸ میلی‌گرم",
-        "B1 و B2 هر کدام ۰٫۸، B3 مقدار ۵، B6 مقدار ۰٫۶ و B5 مقدار ۲ میلی‌گرم؛ فولات ۱۵۰ و B12 مقدار ۰٫۹ میکروگرم",
-        "روی از زینک گلوکونات؛ مقدار عنصر و جرم نمک از روی بستهٔ بازار ایران تأیید نشده است."
-      ],
+      "labelScopeFa": "اطلاعات بستهٔ بین‌المللی زینکو‌مکس مگنوم ۲۰۰ میلی‌لیتر؛ برچسب همین محصول در بازار ایران تطبیق داده نشده است.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
       "allergensFa": null,
-      "storageFa": "طبق برچسب منتشرشده، زیر ۳۰ درجه و دور از نور مستقیم و رطوبت؛ در بطری را ببندید.",
-      "handlingFa": "طبق سازنده بطری پیش از استفاده تکان داده می‌شود.",
+      "storageFa": null,
+      "handlingFa": null,
       "visibleWarningsFa": [],
       "distinctionFa": "زینکو‌مکس مگنوم با شربت‌های زینک گلوکونات یا زینک پلاس برندهای دیگر یکی نیست.",
-      "reviewHoldFa": "مدت بعد از بازکردن و یکسان‌بودن متن بستهٔ ایران با برچسب سازنده تأیید نشده است.",
+      "reviewHoldFa": "مقادیر ترکیبات، شیوهٔ آماده‌سازی و نگهداری بستهٔ ایران تا خواندن برچسب یا بروشور همان بسته نمایش داده نمی‌شود.",
       "labelPopulationFa": null,
       "secondarySourceUrl": "https://magnumvitamins.com/_m/369d3b3e6da1471a-1280-q80.webp"
     },
@@ -759,19 +755,19 @@
     {
       "key": "pack:ams-pedia-well-multi-30",
       "sourceUrl": "https://paksalamat.com/fa/product/22",
-      "labelScopeFa": "معرفی شرکت پاک سلامت تأمین برای قطره پدیاول مولتی عرضه‌شده در ایران.",
+      "labelScopeFa": "اطلاعات سازنده و عکس پشت بستهٔ ۳۰ میلی‌لیتری پاک سلامت تأمین.",
       "compositionBasisFa": null,
       "compositionFa": [
-        "مولتی‌ویتامین ۹‌جزئی با طعم تمشک قرمز؛ از جمله ویتامین‌های A، C، D، E و ویتامین‌های گروه B."
+        "در پنل بررسی‌شده، A، C، D3، B1، B2، B3 و E خوانا هستند. معرفی سازنده از ۹ ویتامین نام می‌برد؛ شمار و ترکیب کامل را هنوز یکسان فرض نمی‌کنیم."
       ],
       "allergensFa": null,
       "storageFa": "قبل از بازکردن در جای خشک و خنک و دور از دسترس کودک. طبق اعلام سازنده پس از بازکردن در یخچال.",
       "handlingFa": null,
       "visibleWarningsFa": [],
       "distinctionFa": "این ورودی پدیاول مولتی است، نه پدیاول کامپلیت حاوی آهن.",
-      "reviewHoldFa": "مقدار هر ویتامین، مدت ماندگاری بعد از بازکردن و دستور مصرف در مانو تأیید نشده است.",
+      "reviewHoldFa": "برای رفع اختلاف بین جدول و معرفی سازنده، جدول کمی و دستور مصرف در مانو نمایش داده نمی‌شود.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": "https://paksalamat.com/fa/product/24"
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2024/01/AMS-Multi-Vitamin-Pedia-Well-Drops-30-ml.webp"
     },
     {
       "key": "pack:meyer-colicaid-30",
@@ -795,19 +791,19 @@
     {
       "key": "pack:intrapharm-folico-15",
       "sourceUrl": "https://intapharmlab.com/products/folico/",
-      "labelScopeFa": "اطلاعات سازنده و عکس برچسب قطره شکلاتی ۱۵ میلی‌لیتری با نشان افق دارو.",
-      "compositionBasisFa": "جدول روی بطری، بر مبنای هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.",
+      "labelScopeFa": "اطلاعات سازنده و عکس برچسب قطره شکلاتی ۱۵ میلی‌لیتری با نشان افق دارو؛ دو تصویر، واحد عدد را متفاوت نمایش می‌دهند.",
+      "compositionBasisFa": "جدول عکس خواناتر بطری بر مبنای هر ۱ میلی‌لیتر است؛ این واحد جدول است، نه مقدار مصرف.",
       "compositionFa": [
-        "اسید فولیک (ویتامین B9): ۴۰۰ میکروگرم در هر ۱ میلی‌لیتر، مطابق جدول روی بطری."
+        "در جدول بستهٔ بررسی‌شده: ۴۰۰ میکروگرم DFE ویتامین B9 در هر ۱ میلی‌لیتر. DFE معادل فولات غذایی است و با وزن اسید فولیک یکسان نیست."
       ],
       "allergensFa": null,
       "storageFa": "برای بستهٔ معرفی‌شده توسط سازنده: جای خشک، زیر ۲۵ درجه و دور از نور و رطوبت؛ برچسب بستهٔ در دست را ملاک قرار دهید.",
       "handlingFa": null,
       "visibleWarningsFa": [],
       "distinctionFa": "فولیکو قطرهٔ اسید فولیک است؛ با قطره‌های آهن لیپوزومال همین برند یکی نیست.",
-      "reviewHoldFa": "این مقدار برای شناسایی غلظت است؛ سن و مقدار مصرف با بروشور همین بسته در مانو تأیید نشده‌اند.",
+      "reviewHoldFa": "تصویر دیگر پسوند DFE را ندارد؛ مقدار وزنی اسید فولیک از این تصاویر تأیید نمی‌شود. سن و مقدار مصرف هم در مانو تأیید نشده‌اند.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": "https://intapharmlab.com/_m/8b4533e748f2a589-1200.jpg"
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/09/Intrapharm-Folico-Oral-Drops-15.webp"
     },
     {
       "key": "pack:simorgh-simovit-multivitamin-30",
@@ -885,6 +881,176 @@
       "reviewHoldFa": "بدون مبنای خوانای جدول همین بسته، غلظت آهن و دستور مصرف نمایش داده نمی‌شود.",
       "labelPopulationFa": null,
       "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Vanda-Pharmed-Hemosom-Plus-Suspension-150-Ml.jpg"
+    },
+    {
+      "key": "pack:arian-dr-kids-orange-300",
+      "sourceUrl": "https://mosbatesabz.com/product/dr-kids-zinc-liquid-supplement-300-ml/",
+      "labelScopeFa": "عکس جلوی بطری مکمل مایع دکتر کیدز، طعم پرتقال و حجم ۳۰۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "روی، ویتامین C، مجموعه ویتامین‌های B، ویتامین D3 و K2 روی برچسب آمده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این محصول محلول تک‌جزئی زینک نیست.",
+      "reviewHoldFa": "مقادیر هر جزء، شرایط نگهداری و دستور مصرف با برچسب کامل همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2021/01/Dr-Kids-Zinc-Liquid-Supplement.jpg.webp"
+    },
+    {
+      "key": "pack:pediamond-lactoferrin-orange-30",
+      "sourceUrl": "https://mosbatesabz.com/product/daymond-pedia-mond-lactoferrin-oral-drop/",
+      "labelScopeFa": "جلو و پنل ترکیبات جعبهٔ قطرهٔ خوراکی لاکتوفرین پرتقالی دیموند، ۳۰ میلی‌لیتر.",
+      "compositionBasisFa": "جدول پنل انگلیسی بر مبنای هر ۲ میلی‌لیتر است؛ این واحد جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "لاکتوفرین ۲۰ میلی‌گرم در هر ۲ میلی‌لیتر."
+      ],
+      "allergensFa": "منشأ لاکتوفرین و وضعیت آلرژن شیر از پنل‌های بررسی‌شده مشخص نیست.",
+      "storageFa": "بر اساس پنل بسته، زیر ۳۰ درجه و دور از نور، رطوبت و دسترس کودکان.",
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این نسخه لاکتوفرین است، نه قطرهٔ آهن یا مدل سه‌آمینو.",
+      "reviewHoldFa": "مقدار مصرف، سن کاربرد و اثر بالینی در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/10/Daymond-Pedia-Mond-Lactoferrin-Oral-Drop-Compounds-جعبه-قطره-لاکتوفرین-پدیاموند-دیموند-.webp"
+    },
+    {
+      "key": "pack:alltone-and-infants-30",
+      "sourceUrl": "https://darunet.com/product/alltone-and-vitamins/",
+      "labelScopeFa": "بطری و جعبهٔ قطرهٔ A+D آل‌تون مدل Infants، ۳۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ویتامین A و ویتامین D."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "مدل Infants A+D است، نه قطرهٔ ویتامین D تنها یا محصول دیگر آلتون.",
+      "reviewHoldFa": "غلظت‌ها و دستور مصرف تا بررسی بروشور همین بسته در مانو نمایش داده نمی‌شوند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://darunet.com/wp-content/uploads/2025/10/قطره-ای-ان-دی-ویتامینز-آلتون-4.webp"
+    },
+    {
+      "key": "pack:vana-bd-vitamin-e-30",
+      "sourceUrl": "https://asamdaroo.com/product/vana-darou-gostar-vitamin-e-drops-30-ml/",
+      "labelScopeFa": "جلو جعبه و بطری قطرهٔ خوراکی ویتامین E بی‌انددی، وانا دارو گستر، ۳۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ویتامین E؛ سرنگ مدرج همراه بسته در عکس جعبه درج شده است."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "با قطره‌های A+D، D3 و رویال اسلیپ همین برند یکی نیست.",
+      "reviewHoldFa": "غلظت، سن، دستور مصرف و نگهداری هنوز با بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/Vitamin-E-30-ml1.webp"
+    },
+    {
+      "key": "pack:dineh-gripe-water-120",
+      "sourceUrl": "https://mosbatesabz.com/product/dineh-gripe-water-herbal-syrup-120-ml/",
+      "labelScopeFa": "اطلاعات از جلوی بستهٔ ایران: گرایپ‌واتر دینه، محلول خوراکی گیاهی ۱۲۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "«با طعم اسانس طبیعی نعنا» روی برچسب همین بطری درج شده است."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "گرایپ‌واتر دینه با گرایپ میکسچر مینو و بی‌بی کولیک باریج یکی نیست.",
+      "reviewHoldFa": "ترکیبات کامل، مقدار آنها، سن و دستور مصرف از روی جلوی بطری قابل تأیید نیستند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Gripe-Water-Herbal-Syrup-120-1.jpg.webp"
+    },
+    {
+      "key": "pack:smarty-max-attention-focus-150",
+      "sourceUrl": "https://asamdaroo.com/product/smarty-max-attention-and-focus-syrup/",
+      "labelScopeFa": "روی جعبه و پنل فارسی شربت اسمارتیمکس Attention & Focus پرتقالی ۱۵۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ال‌آرژنین، فسفاتیدیل‌سرین، B6، B12، اسید فولیک و منگنز در فهرست پنل فارسی آمده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": "طبق برچسب همین جعبه در جای خشک، زیر ۲۵ درجه و دور از دسترس کودک.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "نام تجاری و ادعای روی بسته به‌معنی تأیید درمان ADHD یا مشکلات تمرکز نیست."
+      ],
+      "distinctionFa": "بستهٔ شربت ۱۵۰ میلی‌لیتری؛ ترکیبات این محصول به سایر محصولات هم‌نام نسبت داده نمی‌شود.",
+      "reviewHoldFa": "سن، میزان مصرف، اثربخشی و کاربری بالینی در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2026/06/Smarty-Max-Attention-And-Focus-Syrup150-ml.webp"
+    },
+    {
+      "key": "pack:ahura-nini-syrup-120",
+      "sourceUrl": "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
+      "labelScopeFa": "بطری و جعبهٔ شربت اهورا نی‌نی ۱۲۰ میلی‌لیتری.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "اسانس زیرهٔ سیاه (Carum carvi)، اسانس شوید و بی‌کربنات سدیم روی بطری درج شده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "با قاشق خانگی اندازه‌گیری نکنید؛ دربارهٔ راهنمای همین بسته با داروساز هماهنگ کنید."
+      ],
+      "distinctionFa": "این ورودی شربت اهورا نی‌نی است، نه گرایپ‌واتر دینه یا گرایپ میکسچر مینو.",
+      "reviewHoldFa": "نسبت‌ها، سن و دستور مصرف چاپی با راهنمای بالینی مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Company-Ahura-Nini-Syrup-120.jpg"
+    },
+    {
+      "key": "pack:hihealth-app-fizz-kids-20",
+      "labelScopeFa": "عکس هم‌زمان لوله و جعبه؛ روی لوله Kids و روی جعبه ۲۰ قرص جوشان درج شده است.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "بستهٔ Kids بیست‌عددی؛ عکس یا ترکیبات آن به رکورد اپ‌فیز بدون عبارت Kids منتقل نمی‌شود.",
+      "reviewHoldFa": "دستور مصرف، ادعای اثر بر اشتها و تطابق فرمول با نسخه‌های دیگر در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-App-Fizz-20-Effervescent-Tablets.jpg",
+      "sourceUrl": "https://asamdaroo.com/product/hi-health-app-fizz-20-effervescent-tablets/"
+    },
+    {
+      "key": "pack:hihealth-app-fizz-20",
+      "labelScopeFa": "نام این رکورد با تصویری که در فهرست بازار به آن پیوست شده یکسان نیست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "روی عکس فروشگاه عبارت Kids دیده می‌شود؛ نباید به این رکورد بدون عبارت Kids وصل شود.",
+      "reviewHoldFa": "فرمول، دستور مصرف و عکس نسخهٔ بدون عبارت Kids تا پیدا شدن برچسب دقیق نمایش داده نمی‌شوند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null,
+      "sourceUrl": "https://darunex.com/product/effervescent-tablets-of-app-fizz-health/"
+    },
+    {
+      "key": "pack:artiman-sega-nose-syrup-200",
+      "labelScopeFa": "روی بطری و جعبهٔ سگا نوز آرتیمان، شربت ۲۰۰ میلی‌لیتری خوانده می‌شود.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "عبارت تبلیغاتی روی بسته به‌معنی تأیید جایگزینی با سیمتیکون نیست."
+      ],
+      "distinctionFa": "شربت سگا نوز آرتیمان؛ این رکورد برای شناسایی بسته است.",
+      "reviewHoldFa": "ترکیبات کمی، سن و دستور مصرف با برچسب کامل همین بسته در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://darukala.ir/image/Brands/S.G%20Artiman/Sega-Nose/-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86.png",
+      "sourceUrl": "https://darukala.ir/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86"
     }
   ]
 }

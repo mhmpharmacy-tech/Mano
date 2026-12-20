@@ -244,9 +244,15 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": "روی و ویتامین‌های گروه B",
       "market": "iran-pack",
-      "evidenceType": "manufacturer",
-      "sourceUrl": "https://magnumvitamins.com/products/zincomax/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/magnum-vitamins-zincomax-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-magnum-zincomax-200.webp",
+        "sha256": "5e207370b69b09dbd16daba16afca9d890ebe6526081c9a1ab9d2344fabeefc1",
+        "originalSha256": "080de15f8111df430f35b8c1d3e023cca2f6c5d1d7ee3cbe9e608327577bd0f3",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/10/Magnum-Vitamins-Zincomax-Syrup-200-ml-with-box-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9%D9%88%D9%85%DA%A9%D8%B3-%D9%85%DA%AF%D9%86%D9%88%D9%85-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86%D8%B2-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%A8%D8%A7-%D8%AC%D8%B9%D8%A8%D9%87.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:eurho-vital-argizink-plus-30",
@@ -278,9 +284,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "مولتی‌ویتامین",
       "market": "iran-pack",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://paksalamat.com/fa/product/22",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/ams-multi-vitamin-pedia-well-drops/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ams-pedia-well-multi-30.webp",
+        "sha256": "f8a2e09953f872e33e0244674c2521585542aff9d108d1b8d3ef60c5e5035716",
+        "originalSha256": "e5c0b1a6012dd02d963d96a82c6d5ccafb31e6b0af15753d9432f6af2afe7255",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2024/01/AMS-Multi-Vitamin-Pedia-Well-Drops.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:bebewink-ad-dha-30",
@@ -293,9 +305,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "ویتامین A و D به همراه DHA",
       "market": "iran-pack",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://abidipharma.com/product/bebewink-addha/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/bebewink-ad-dha-oral-drops/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bebewink-ad-dha-30.webp",
+        "sha256": "8a2f27a05a1d7643c07dd6b5615ceb9e342251a11d513b2dff60ceeebc0bf9a3",
+        "originalSha256": "b1ed89f7575cc81b50cfcaa7179dc585634f05930cd2d0521aa8f6a978d9d4f7",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2025/06/Bebe-wink-AD-Dha-Oral-Drops-30-ml.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:biocol-kids-ctr-orange-150",
@@ -308,9 +326,15 @@
       "pack": "۱۵۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "manufacturer",
-      "sourceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol4/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://genesabz.com/product/14907/biocol-kids",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-biocol-kids-ctr-orange-150.webp",
+        "sha256": "31d14c1b399a86976352e45a102c096a37082088bd754f831cbd8a2603e71e3d",
+        "originalSha256": "c53cecaf485c4e5eb4468e7dfd8baa298bcc1037db2a6211f59a8284a695ae9f",
+        "sourceImageUrl": "https://genesabz.com/storage/uploads/all/2023/02/32-1.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:dr-browns-options-plus-narrow-120",
@@ -379,10 +403,16 @@
       "form": "رول‌آن موضعی",
       "pack": "۴۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://avivalco.com/product/mirabel/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/avival-mirabel-roll-on/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-avival-mirabel-roll-on-40.webp",
+        "sha256": "66209702d9db5985f14090ef976a1095b3a721c4848ecd17d8b8b493bd195f30",
+        "originalSha256": "f5047b8b9a287290b3f53a8bd6e78d2063d515535c02c9e598acae86cbd9fea0",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/03/Avival-Mirabel-Roll-on-40-ml.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:neo-peques-probiotic-eight-vials",
@@ -436,8 +466,14 @@
       "ingredients": null,
       "market": "foreign",
       "evidenceType": "manufacturer",
-      "sourceUrl": "https://drasanvi.com/en/producto/sananitos-crecimiento-y-apetito/",
-      "photo": null
+      "sourceUrl": "https://vademecum.drasanvi.com/producto/sananitos-crecimiento-y-apetito-150-ml-032050296",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-drasanvi-sananitos-appetite-150.webp",
+        "sha256": "0cf0466f4d8c173e1b91c39e4579df693ba88023bff4698f4bb96aa6784973b8",
+        "originalSha256": "99834a5f266cb960a423b0276dd040483b42c44b91b2fa19aa324393a313a71c",
+        "sourceImageUrl": "https://panel.drasanvi.com/img/products/032050296.png",
+        "rights": "owner_attested_exact_manufacturer_file"
+      }
     },
     {
       "key": "pack:bebewink-defense-strawberry-150",
@@ -450,9 +486,15 @@
       "pack": "۱۵۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://abidipharma.com/product/bebewink-defense/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/bebewink-defense-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bebewink-defense-strawberry-150.webp",
+        "sha256": "be7db5918abba51e88287ed20296e7fa5158b9a493172a1c0ff5c0446e464f9e",
+        "originalSha256": "2fc9a2f3e940720c286eb9fed819b73eebfad19fa9244f8aa388c28326d374c7",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2024/12/Bebewink-Defense-Syrup.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:barij-baby-colic-120",
@@ -465,9 +507,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://barijessence.com/product/baby-colic/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/barij-essence-baby-colic-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-barij-baby-colic-120.webp",
+        "sha256": "a15013b893d497e33e509751575679f3d8217054b4c3c7e4131bef9ae6e76abe",
+        "originalSha256": "1a6b6650f11a1747e3d712f40c837ec5aa1b36334254849285bb52a52dd6b48f",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2023/12/Barij-Essence-Baby-Colic-Syrup-120-ml.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:karen-enterameal-pediatrics-vanilla-400",
@@ -480,9 +528,15 @@
       "pack": "۴۰۰ گرم",
       "ingredients": "پروتئین وی (شیر)",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/karen-pediatrics-entera-meal-400-g/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/karen-pediatrics-entera-meal-400-g/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-karen-enterameal-pediatrics-vanilla-400.webp",
+        "sha256": "b20a952a5c1335f8aff04a7dfcca643cc454adaa5f61c5ae1e28f9fcf7a47cd0",
+        "originalSha256": "e744efd126280e18dbe80e35d647b3933e9d38b45ef653f53f7011ce976ff8b9",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Karen-Pediatrics-Entera-Meal-400-g-vanilla-flavour-پودر-انترامیل-کودکان-کارن-400-گرم-با-طعم-وانیل.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:arian-dr-kids-orange-300",
@@ -495,9 +549,15 @@
       "pack": "۳۰۰ میلی‌لیتر",
       "ingredients": "روی و ویتامین‌های C، گروه B، D3 و K2",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/dr-kids-zinc-liquid-supplement-300-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-arian-dr-kids-orange-300.webp",
+        "sha256": "12337c94b0ab7ff91c7c14360b19dab40174668f6e3e6af459183cb7fd657ade",
+        "originalSha256": "2d207aa70656a91dc317110e273cbe8d248268e3ffbcb21e935a63876fdfc685",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2021/01/Dr-Kids-Zinc-Liquid-Supplement.jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:vanda-hemosom-plus-150",
@@ -531,9 +591,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "لاکتوفرین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/daymond-pedia-mond-lactoferrin-oral-drop/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pediamond-lactoferrin-orange-30.webp",
+        "sha256": "48cf9ac958e7703acf7eebd4ce4d4480f0dfa219b236c979310f15ab4d4c5e00",
+        "originalSha256": "89fad022d9a981e0e821d1496568815203efe433a3eff34d0223a8c0da067977",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/10/Daymond-Pedia-Mond-Lactoferrin-Oral-Drop-30-ml-قطره-لاکتوفرین-پدیاموند-دیموند-30-میلی-لیتر.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:abian-liqo-mune-250",
@@ -602,10 +668,16 @@
       "form": "کپسول",
       "pack": "۳۰ عدد",
       "ingredients": "مولتی‌ویتامین",
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://digionlinepharmacy.com/product/natures-plenty-multivitamin-for-teenagers-30-capsules/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/natures-plenty-multivitamin-for-teenagers/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-natures-plenty-teens-multi-30.webp",
+        "sha256": "9453dff523544751c11dce545b410bf5f168e931819857dde8bb841e46523b29",
+        "originalSha256": "a120ef82c79694e22b8c069c850bc259980bf25cfc3a2bf4142102da1fc25874",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2025/10/Natures-Plenty-Multivitamin-For-Teenagers-30-Capsules.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:artiman-zingaman-120",
@@ -618,9 +690,14 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://digionlinepharmacy.com/product/zingaman-apptizer/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-artiman-zingaman-120.webp",
+        "sha256": "ba898c59b19f3ad7d6eaf5a308f470d330a545abaab06ae48451f4bb4c9e2739",
+        "originalSha256": "b19efe749c57d0d1aec9c12bc977ab07b390364f0c1fed18765da6c12cabd41d",
+        "rights": "owner_attested_exact_file"
+      }
     },
     {
       "key": "pack:smarty-max-attention-focus-150",
@@ -632,10 +709,16 @@
       "form": "شربت",
       "pack": "۱۵۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/smarty-max-attention-and-focus-syrup/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-smarty-max-attention-focus-150.webp",
+        "sha256": "978d9a345e0c95f02758e3b73c23c817e97f616b5a1b0038bc660d1b7e5d6a82",
+        "originalSha256": "ad39957528682072f992cea7f53138d591ca823ce1fdf931c3e6444c703dc8a8",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2026/06/Smarty-Max-Attention-And-Focus-Syrup-.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:alltone-and-infants-30",
@@ -648,9 +731,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "ویتامین A و D",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://darunet.com/product/alltone-and-vitamins/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-alltone-and-infants-30.webp",
+        "sha256": "5347983cc272e873241607aeb2f139c32caf2db5385de4baea71421b312afb3d",
+        "originalSha256": "0eccf4a8051311d57bed8128af9af6fe47b32dbacb39de51fccf425e4d0718bc",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2025/10/قطره-ای-ان-دی-ویتامینز-آلتون-4.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:vana-bd-vitamin-e-30",
@@ -663,9 +752,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "ویتامین E",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/vana-darou-gostar-vitamin-e-drops-30-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vana-bd-vitamin-e-30.webp",
+        "sha256": "6f62aef7fe64c5094bda3735931eabf0a1c6972b0fb36ac1f9dd5cef29793759",
+        "originalSha256": "0f770f29ecb3b44a058f3d9b9a97a67f4670e1cba7236814068f1ed086df1303",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/Vitamin-E-30-ml1.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:gummy-galaxy-multi-60",
@@ -677,10 +772,16 @@
       "form": "پاستیل",
       "pack": "۶۰ عدد",
       "ingredients": "مولتی‌ویتامین",
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://baladdaroo.com/product/gummy-galaxy-multivitamin-gummies/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/gummy-galaxy-multi-vitamin-gummies/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-gummy-galaxy-multi-60.webp",
+        "sha256": "4c6bfcaa36eae916eda862a5d06b6dfd270cff4dc37774f5df9c88f9580a4e4d",
+        "originalSha256": "b5ec1e8a279b9f7e672635010ef41786c69c20475d4e93fe634d7cba8a33e468",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2025/10/Aras-Univers-Gummy-Galaxy-Multi-Vitamin-60-Gummies.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:intrapharm-folico-15",
@@ -693,9 +794,15 @@
       "pack": "۱۵ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/intrapharm-folico-oral-drops/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-intrapharm-folico-15.webp",
+        "sha256": "de6d82d737483d96a69290eee088fc98749372cee51d7cdc5e4cad9834751655",
+        "originalSha256": "745ca06f69f421898dc727d245cceed3814df600d96f88b1da71cee136028a95",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/09/Intrapharm-Folico-Oral-Drops-15.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:bsk-clever-kids-200-30",
@@ -708,9 +815,14 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "DHA با منشأ جلبک",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://ebneyamin.ir/Store/klever-kids-dha-200mg-30ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bsk-clever-kids-200-30.webp",
+        "sha256": "0dd90c6326fb41fc8115686723267e09245b519a6591da2e92e16424fd230b1c",
+        "originalSha256": "350fe6715e97e83ba66759f3d7ce5d338620c581bd3802f6988966a5d7f7689c",
+        "rights": "owner_attested_exact_file"
+      }
     },
     {
       "key": "pack:meyer-colicaid-30",
@@ -723,9 +835,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": null,
       "market": "foreign",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://meyer.co.in/site3/colicaid-drops/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_foreign_pack",
+      "sourceUrl": "https://pharmazone.com/en-ae/collections/colic-gas-digestion/products/colicaid-drops-30ml",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-meyer-colicaid-30.webp",
+        "sha256": "8f3228809807e03930fdb971650c175f445495beb0a5c956c0eda5426a0d0fc3",
+        "originalSha256": "6a8d99678c6e20179fb05a88fe17a10108b2d790e48221eb71c9aaa46e763cc1",
+        "sourceImageUrl": "https://pharmazone.com/cdn/shop/files/61261-Colicaid_Drops_30ml_6_copy.webp?v=1787035108&width=1080",
+        "rights": "owner_attested_exact_foreign_retail_file"
+      }
     },
     {
       "key": "pack:artiman-sega-nose-syrup-200",
@@ -738,9 +856,15 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/artiman-sega-nose-syrup-200-ml/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://darukala.ir/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-artiman-sega-nose-syrup-200.webp",
+        "sha256": "c9ddeada9e76a6f334479520c521429de5d69a04fd21eacb1cf57f365f3a0370",
+        "originalSha256": "6bc305f4091f3dad44060d255017c3d16156cae655ebcca6f7f8653e4dc902c6",
+        "sourceImageUrl": "https://darukala.ir/image/Brands/S.G%20Artiman/Sega-Nose/-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86.png",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:minoo-gripe-mixture-120",
@@ -753,9 +877,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup-120-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-minoo-gripe-mixture-120.webp",
+        "sha256": "fcf38ad75972af15ca6bd7f1ec1ed993406ca7058a31f02dc644b2e2b0cdfa1e",
+        "originalSha256": "eba2643d14e2bb3cb24d3dd49fe70dc6eff75d7dc2edf151dd603314ecea6e1f",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Minoo-Pharmaceutical-Company-Gripe-Mixture-Syrup-120-ml.jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:ahura-nini-syrup-120",
@@ -768,9 +898,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ahura-nini-syrup-120.webp",
+        "sha256": "cef1642f3c60158539c4026748c3581d7fee3fbb9fba8dc4b7b91ed074d5829d",
+        "originalSha256": "e1c0232c80988d925f062342c13d5032a121018f2b841dd4d03b5bd35bfc4740",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Company-Ahura-Nini-Syrup-120.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:giah-essence-kolitic-30",
@@ -783,9 +919,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "سایمتیکون و اسانس‌های شوید و رازیانه",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://daroomaroo.com/product/قطره-کولی-تیک-colitic-drop/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%D9%88%D9%84%DB%8C%D8%AA%DB%8C%DA%A9-%DA%AF%DB%8C%D8%A7%D9%87-%D8%A7%D8%B3%D8%A7%D9%86%D8%B3/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-giah-essence-kolitic-30.webp",
+        "sha256": "323234d4e688201e013fc8b4cf0eda12efbabce0f4fa7b3810851d320d959e32",
+        "originalSha256": "b3481b3a749bf670012731d18dfec6fbedbf00fbb740056178854a6c99cad8ae",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2023/11/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%D9%88%D9%84%DB%8C%D8%AA%DB%8C%DA%A9-%DA%AF%DB%8C%D8%A7%D9%87-%D8%A7%D8%B3%D8%A7%D9%86%D8%B3.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:dineh-gripe-water-120",
@@ -798,9 +940,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/dineh-gripe-water-herbal-syrup-120-ml/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/dineh-gripe-water-herbal-syrup-120-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-dineh-gripe-water-120.webp",
+        "sha256": "8ab9af823357e41f0cd2859f5e76220d9a41dd857a988ff4784363d7d4f22027",
+        "originalSha256": "d665abe2b264f9a6e81e58e190667e930c9ea82270c74396a32dea25ed0c181f",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Gripe-Water-Herbal-Syrup-120-1.jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:barij-appetizer-elephant-120",
@@ -813,9 +961,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://barijessence.com/product/eshtehaavar/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B4%D8%AA%D9%87%D8%A7-%D8%A2%D9%88%D8%B1-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-appetizer-syrup-for-children/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-barij-appetizer-elephant-120.webp",
+        "sha256": "f8608e2cd768724df5533af5cc685f459c458bdb4421c37bed2c463f88760f37",
+        "originalSha256": "7bb5d277a3157009d106583353404f747a6a30849abcd89397ea8f4a69556999",
+        "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/01/22-5.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:dana-omega3-plus-acde-60",
@@ -828,9 +982,15 @@
       "pack": "۶۰ عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://daanapharma.com/Products.php?SE=VmtaYVUxVnJNVE5RVkRBOQ%3D%3D",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://www.technolife.com/product-171139/%DA%A9%D9%BE%D8%B3%D9%88%D9%84-%DA%98%D9%84%D8%A7%D8%AA%DB%8C%D9%86%DB%8C-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AF%D8%A7%D9%86%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%88-%D9%86%D9%88%D8%AC%D9%88%D8%A7%D9%86%D8%A7%D9%86",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-dana-omega3-plus-acde-60.webp",
+        "sha256": "1c466b7b22403cd67b6c86ccc530a9c5769c985ce265924e8b8c4b8649648044",
+        "originalSha256": "bf4dbadbe6b6f75f8310065b3a6c77a0708af44fd7c2f496123a01011a27c8c4",
+        "sourceImageUrl": "https://www.technolife.com/image/color_image_TLP-171139_3284f62a-967e-40fc-ba11-46c38fbcd17a.png",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:hihealth-app-fizz-kids-20",
@@ -843,9 +1003,15 @@
       "pack": "۲۰ عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://sabads.com/product/hi-health-app-fizz-kids/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/hi-health-app-fizz-20-effervescent-tablets/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hihealth-app-fizz-kids-20.webp",
+        "sha256": "251c19f5ea6c75904076a5f599e9ffe046988e6bcb2842d99825d7fb1aff53da",
+        "originalSha256": "7b06c08a38bf8ad009f9a91caca857d49cedbb2b44b49d9b4092c132d24cbdb9",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-App-Fizz-20-Effervescent-Tablets.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:hihealth-app-fizz-20",
@@ -858,9 +1024,14 @@
       "pack": "۲۰ عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://darunex.com/product/effervescent-tablets-of-app-fizz-health/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hihealth-app-fizz-20.webp",
+        "sha256": "f1c8463aec0ee713659049478bb6e2bb75d8d959a4ef5207d6b8bf1eeac28704",
+        "originalSha256": "4378a019dc4dd1bb0e1091e046dc538d7d021c1c22e97aaa950e250d14e3ddb2",
+        "rights": "owner_attested_exact_file"
+      }
     },
     {
       "key": "pack:simorgh-simovit-multivitamin-30",
@@ -873,9 +1044,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "مولتی‌ویتامین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://darunet.com/product/قطره-سیموویت-سیمرغ-دارو/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-simorgh-simovit-multivitamin-30.webp",
+        "sha256": "993be158dfd1f9fb269764db1bcc80f01061985b71c716c885e361ac3c1cc9ad",
+        "originalSha256": "f37bad05e542b0c8c741ec8b898ebfb8afe280afc9c5653c48e3f4636ff1c38d",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2024/08/قطره-سیموویت-سیمرغ-دارو-داخی.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:biocol-kids-gst-apple-90",
@@ -907,9 +1084,15 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": "ال‌آرژینین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/l-arginine-syrup/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-behestan-l-arginine-strawberry-200.webp",
+        "sha256": "c0f95d73c4f506d4aa4dfca486311942f2d9e4a0baa006bdf384f629dd8bf181",
+        "originalSha256": "99f385fa0a07d3eff4e5265c4d4137245486cc0825999671b7b1ce62e5fec506",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/L-Arginine-Syrup1.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:behestan-zinc-gluconate-orange-120",
@@ -922,9 +1105,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": "روی به شکل گلوکونات",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://asamdaroo.com/product/zinc-gluconate-oral-syrup-behestan-behdasht/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pinned_cdn_pack",
+      "sourceUrl": "https://www.marketban.com/product/mkb-8000023649281/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%DA%AF%D9%84%D9%88%DA%A9%D9%88%D9%86%D8%A7%D8%AA-%D8%A8%D9%87%D8%B3%D8%AA%D8%A7%D9%86-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-behestan-zink-gluconate",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-behestan-zinc-gluconate-orange-120.webp",
+        "sha256": "ef9494875b041c30c11d144390d20ab0e194958ae364973ef86cbfc182b503fc",
+        "originalSha256": "e5d002d779c735a526a137b94628fa694d188fe0c1751ef3d6bed81cfa49b187",
+        "rights": "owner_attested_exact_pinned_cdn_file",
+        "sourceImageUrl": "https://static.marketban.com/marketban/%D8%B3%D9%84%D8%A7%D9%85%D8%AA_%D9%88_%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C/%D9%85%DA%A9%D9%85%D9%84_%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C_%D9%88_%D9%88%D8%B1%D8%B2%D8%B4%DB%8C/%D9%85%DA%A9%D9%85%D9%84_%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84_%DA%A9%D9%88%D8%AF%DA%A9_%D9%88_%D9%86%D9%88%D8%B2%D8%A7%D8%AF/%D9%85%DA%A9%D9%85%D9%84_%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C_%DA%A9%D9%88%D8%AF%DA%A9/8000023649281.jpg"
+      }
     },
     {
       "key": "pack:vitane-liquid-orange-200",
@@ -1057,9 +1246,15 @@
       "pack": "۱۰ عدد",
       "ingredients": "پروبیوتیک",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prokid-10-caps/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-gmp-prokid-capsules-10.webp",
+        "sha256": "1fa9cf4d577c974809a91c2ab0f5f174cfdb741dce0817778f128e29f967af54",
+        "originalSha256": "e82d901742438f96a2d6197b8957cc1fde95f3de41851231f5b5ac36f5afb018",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Prokid-10-Caps.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:kharazmi-l-arginine-peach-200",
@@ -1072,9 +1267,15 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": "ال‌آرژینین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://mer30daru.com/product/461716/kharazmi-l-arginine-syrup/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pinned_cdn_pack",
+      "sourceUrl": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_74547366/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%D9%86%DB%8C%D9%86-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%DB%8C-200-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-kharazmi-l-arginine-peach-200.webp",
+        "sha256": "0c5cbe79b6d6a3dfa528c4221b5fd3c477f34a3bff5669783898bb38d787cf67",
+        "originalSha256": "5ed317e30db83cc0f0f21d5e6e633bf905d8243bfc5cfe07e354d5f8a64e34b6",
+        "rights": "owner_attested_exact_pinned_cdn_file",
+        "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/62ade193b4e87c8958df4e39d19d9cd16c877c5f_1720182984.jpg?x-oss-process=image%2Fresize%2Cm_lfit%2Ch_800%2Cw_800%2Fquality%2Cq_90"
+      }
     },
     {
       "key": "pack:pediabest-multi-iron-zinc-30",
@@ -1214,6 +1415,1053 @@
         "path": "/assets/images/products/mano-intake-bio-basics-children-30.webp",
         "sha256": "fd176563b4b2f48396cd707866ffa8a1b2967de4d6a4f8fa93791d21e31ef50a",
         "originalSha256": "117b021fec4b7ec6f0556005bb5ed1e03b59064192868efc87b1e621a54dcd25"
+      }
+    },
+    {
+      "key": "pack:vitarol-kharazmi-d3-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "ویتارول خوارزمی D3",
+      "nameEn": "Vitarol",
+      "brand": "خوارزمی",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darunet.com/product/kharazmi-vitarol/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitarol-kharazmi-d3-30.webp",
+        "sha256": "6079a11297c79d40b5452094c1906fec69b5f00aaf42b575f9c60597d2ab898d",
+        "originalSha256": "29db5d404278347d0e7fb6d9bc5fe73b4235725fb9ca75a3fd23d8d9068728c2",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:apovital-new-calciumsoft-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "نیو کلسیم سافت آپوویتال",
+      "nameEn": "Apovital New Calciumsaft",
+      "brand": "آپوویتال",
+      "form": "شربت",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://hivaj.com/product/apovital-new-calcium-soft-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-apovital-new-calciumsoft-200.webp",
+        "sha256": "b2d3074219bbbefad0005c3d7c2ef1a941e467e12ab52b3e73993cc8053a8f1c",
+        "originalSha256": "f38006364a38c0b2bf4e3e831fdc4dbcf8ffbc5178861d585ca4a6e195f06f78",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:vivakids-calcijoy-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسی‌جوی لیکوئید ویواکیدز",
+      "nameEn": "VivaKids Liquid Calcijoy",
+      "brand": "ویواکیدز",
+      "form": "مایع خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/vivakids-calcijoy-liquid/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vivakids-calcijoy-200.webp",
+        "sha256": "c34a039d13820a022f25a05405590672aa19d92b3d9bbba606eec2932a7b71ba",
+        "originalSha256": "84f9a1769ea711374b1afb488fb215375bfbc6c3cefffb5b27756371695aa0b2",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:kharazmi-calcium-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسیم خوارزمی",
+      "nameEn": "Kharazmi Calcium Syrup",
+      "brand": "خوارزمی",
+      "form": "شربت",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم گلوبیونات و لاکتوبیونات",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darunet.com/product/kharazmi-calcium-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-kharazmi-calcium-200.webp",
+        "sha256": "45ccbc62531f2eccc76628fde3c442e10a13f1679eb217f536004755b736ff4c",
+        "originalSha256": "46422d72467eabd64693e45a33686a8dfe5db67d8ca1b59a02c8abdbcd2e6ab0",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:nora-calci-plus",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "نورا کلسی پلاس",
+      "nameEn": "Nora Calci Plus",
+      "brand": "نورا فار",
+      "form": "شربت",
+      "pack": "۲۴۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین‌های D3 و K",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://witalife.com/product/نورا-کلسی-پلاس/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nora-calci-plus.webp",
+        "sha256": "78beda40743f868a589b9e1b70810584e546ed37a379c6e36c5e52589de2a3be",
+        "originalSha256": "de35789f2f98d849296feb356ba8344d7302c1fa56864714c12c6c9460265702",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:eurho-vital-gelee-royal-plus-200",
+      "group": "supplement",
+      "subcategory": "multivitamin",
+      "nameFa": "ژله رویال پلاس مولتی‌ویتامین یوروویتال",
+      "nameEn": "EuRho Vital Gelée Royal plus Multivitamin",
+      "brand": "یوروویتال",
+      "form": "شربت",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "ویتامین‌ها، روی، عسل و ژل رویال",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://www.eurho-vital.com/produkte/eurho-vital-gelee-royal-multivitamin/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-eurho-vital-gelee-royal-plus-200.webp",
+        "sha256": "3f84172d86bc0a36a63002d1a77fd43e50bbd9949dbadfdc42f46a3a0101118b",
+        "originalSha256": "fd30fbbd708f7c97d7e90e42b1b2654c2147b0183904ecc79c5e75aa3604b21d",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:suprabion-calcitra-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسیترا سوپرابیون",
+      "nameEn": "Suprabion Calcitra",
+      "brand": "سوپرابیون",
+      "form": "شربت",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم سیترات، ویتامین D3، منیزیم و روی",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darunet.com/product/suprabion-calcitra-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-suprabion-calcitra-200.webp",
+        "sha256": "94228959bfdbd61f471af37f63190a67d8459a686d36b55c15debb829d3dcca0",
+        "originalSha256": "07d0c2be9481e746ebb6ced3ec86de9fb879d21cbcc0829c98176d7da06ab547",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:simosed-sleep-120",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "سیموسد سیمرغ دارو عطار",
+      "nameEn": "Simosed",
+      "brand": "سیمرغ دارو عطار",
+      "form": "شربت گیاهی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "ترکیب گیاهی؛ جزئیات برچسب تأیید نشده",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://asamdaroo.com/product/simosed-sleep-relax/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-simosed-sleep-120.webp",
+        "sha256": "961e5e75cbc254edf7cdbb1e8730bb5646ee6b5afad8d67d35cfd403fd1a055d",
+        "originalSha256": "1d454bfec7fa04a324353a84be93fffeefd2b9c2ad558f0936f463dd272b59f7",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:nutri-fizz-calcium-forte-500",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسیم فورت نوتری فیز",
+      "nameEn": "Nutri Fizz Calcium Forte",
+      "brand": "Nutri Fizz",
+      "form": "قرص جوشان",
+      "pack": "۵۰۰ میلی‌گرم؛ تعداد تأیید نشده",
+      "ingredients": "کلسیم؛ مبنای مقدار نیازمند تأیید",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://ebneyamin.ir/Store/قرص-جوشان-نوتری-فیز-کلسیم-فورت-با-طعم-پر/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nutri-fizz-calcium-forte-500.webp",
+        "sha256": "8d09e0e3705bd548757baff085a77b6053f41a4e6defb75a3aeec3b101e6a229",
+        "originalSha256": "b8cec68133d4125bc7252f392a25a7529634f15af5163426b4309e8d21f54d22",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:calciren-kharazmi-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسی‌رن خوارزمی",
+      "nameEn": "Calciren",
+      "brand": "خوارزمی",
+      "form": "سوسپانسیون خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D3",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://daroomaroo.com/product/سوسپانسیون-خوراکی-کلسی-رن-calciren-oral-suspension/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-calciren-kharazmi-200.webp",
+        "sha256": "f780bf4376a9eed42f6b8428531d55d7ef1a7c839086cd2935b2407190fc9cb9",
+        "originalSha256": "8e564cfe15b0fa01d558832d8cadaddbc997aa4285884e9d134432f1aa47ddc9",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:vitokid-alhavi-multivitamin-30",
+      "group": "supplement",
+      "subcategory": "multivitamin",
+      "nameFa": "قطره ویتوکید مولتی‌ویتامین الحاوی",
+      "nameEn": "Alhavi VitoKid Multivitamin 30 mL",
+      "brand": "الحاوی",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "مولتی‌ویتامین",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/zahravi-vito-kid-multivitamin-drop/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitokid-alhavi-multivitamin-30.webp",
+        "sha256": "76b3aee339ca97761c4f0b7696a4a02ddaeaddd57658b9c14c04fefb33eb2154",
+        "originalSha256": "14de8a017f1b1fb179e9af464c50fa15cba982726f733df2f191ba402798b57a",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zahravi-Vito-kid-Multivitamin-Drop2.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
+    },
+    {
+      "key": "pack:supplex-calcium-300",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت کلسیم ساپلکس",
+      "nameEn": "SuppleX Calcium Syrup 300 mL",
+      "brand": "ساپلکس",
+      "form": "شربت",
+      "pack": "۳۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D3",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://witalife.com/product/شربت-کلسیم/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-supplex-calcium-300.webp",
+        "sha256": "44b518818092634f2498c6c1bb2d2f60a3f2863f16f7fdfe2f380829eb63622e",
+        "originalSha256": "4c762c7578ec1f63ed5c9c5b9924ac6ce1d389214753c4978ad584707b3a2256",
+        "sourceImageUrl": "https://witalife.com/wp-content/uploads/2023/08/14265421625202171112.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
+    },
+    {
+      "key": "pack:daymond-pediamond-dha-vitamin-d-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قطره پدیاموند DHA + ویتامین D دیموند",
+      "nameEn": "Pediamond DHA + Vitamin D",
+      "brand": "دیموند",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "DHA و ویتامین D",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/daymond-dha-and-vit-d-oral-drop/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-daymond-pediamond-dha-vitamin-d-30.webp",
+        "sha256": "dfbe2ec387afbc1b4af57582b9a3e6f5f753bcab0ff53c4db3a9648a2393e255",
+        "originalSha256": "2648f7cf9ce7e53160917c5c17d4b39316b4b487220950feaab63b8d8e166106"
+      }
+    },
+    {
+      "key": "pack:bioformula-vitamin-d3-babies-15",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قطره ویتامین D3 بایوفرمولا برای کودکان",
+      "nameEn": "BioFormula Vitamin D3 for Babies",
+      "brand": "بایوفرمولا",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "ویتامین D3",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darunet.com/product/قطره-ویتامین-د3-بایو-فرمولا/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bioformula-vitamin-d3-babies-15.webp",
+        "sha256": "b95dfdd22ccec9a4cbb64cbdb6c60c96cbeb688bae74312a6a4d7b41380ecaca",
+        "originalSha256": "6e3015972448bb786da0ff8529ee76f3c87cd26b78d0b72cfc856b9ee6343f34"
+      }
+    },
+    {
+      "key": "pack:darou-afshan-pedia-ad-plus-k",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قطره پدیا آ د پلاس کا",
+      "nameEn": "Pedia A D Plus K",
+      "brand": "دارو افشان شایگان",
+      "form": "قطره خوراکی",
+      "pack": "نامشخص",
+      "ingredients": "ویتامین‌های A، D و K",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-darou-afshan-pedia-ad-plus-k.webp",
+        "sha256": "f3bd9ee34ccdc82c612b7e448a7a8417aef500b1f47fcf455b43fb547ed09c47",
+        "originalSha256": "ae9c21c21a87aa97c7b25ed65120b5dad831f5065fbe69219a8b013cc2324cff"
+      }
+    },
+    {
+      "key": "pack:osteo-healthimin-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "استئو هلثی مین",
+      "nameEn": "Osteo Healthimin",
+      "brand": "Healthimin",
+      "form": "فرآورده خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/6a37fbdadf66198075adc72b57da65c8635abef3/docs/review/care-packshot-originals/20261220-6437-6446/IMG_6438.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-osteo-healthimin-200.webp",
+        "sha256": "5f7e6735cb84005c1595ce066a4c26eef363dffffe8f9f67f7bab61f3d5bf0d0",
+        "originalSha256": "da40db1500ccf8ee1c076408a91e6b45257aefd5ec41939930cae22299cd0a36",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:pedicold-alborz-60",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "پدی کلد البرز دارو",
+      "nameEn": "Pedi Cold",
+      "brand": "البرز دارو",
+      "form": "شربت",
+      "pack": "۶۰ میلی‌لیتر",
+      "ingredients": "کلرفنیرامین و سودوافدرین",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/6a37fbdadf66198075adc72b57da65c8635abef3/docs/review/care-packshot-originals/20261220-6437-6446/IMG_6439.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pedicold-alborz-60.webp",
+        "sha256": "99fc790232f9c047a1ac8294f434bb200ffa60c585568db6fa2de80cf514e322",
+        "originalSha256": "36fbb10fd75a1558e0430e3614fd05eec48b6edd68063b77a585f59e242b5b59",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:hakim-multikim-120",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت مولتی‌کیم حکیم",
+      "nameEn": "Hakim Multikim Syrup 120 mL",
+      "brand": "حکیم",
+      "form": "شربت",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی مستقل برچسب",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/شربت-مولتی-کیم/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hakim-multikim-120.webp",
+        "sha256": "97af7f7785e7d586513ec08c948188547794ca2da4c35644c6a02cfe4dc541be",
+        "originalSha256": "ad2ffffb6315867e62664e688f3ae0541104fabe1ff19597948c4968012ea7f7",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2023/10/شربت-مولتی-کیم.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
+    },
+    {
+      "key": "pack:vivatune-osticap-liquid-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "اوستی‌کپ مایع ویواتیون",
+      "nameEn": "VivaTune Osticap Liquid 200 mL",
+      "brand": "VivaTune",
+      "form": "شربت",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی مستقل برچسب",
+      "market": "unspecified",
+      "evidenceType": "maker_and_pack",
+      "sourceUrl": "https://vitapharmed.ch/en-gb/products/osticap-liquid",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vivatune-osticap-liquid-200.webp",
+        "sha256": "d8f568598add33769588f443080fd1f3e59bc7524d3e180295e9be91eb3c084a",
+        "originalSha256": "6244479970e15290b4ede3eeb43964cb73dd96a5f43fa17b8daf47608e4040e0",
+        "sourceImageUrl": "https://vitapharmed.ch/sites/default/files/Osticap%20Liquiid_0.jpg",
+        "rights": "owner_attested_exact_manufacturer_file"
+      }
+    },
+    {
+      "key": "pack:alhavi-trid3-120-white-cap",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت تری‌دی‌تری الحاوی",
+      "nameEn": "Alhavi TriD3 Syrup 120 mL (white cap)",
+      "brand": "الحاوی",
+      "form": "شربت",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی مستقل برچسب",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/alhavi-tri-d3-120-syrup-120-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-alhavi-trid3-120-white-cap.webp",
+        "sha256": "76794e2ef44f9c36d82e2a4f0c240e6ff8adae85410dda9e3c8b7571b61dab9f",
+        "originalSha256": "82475896e0cc30418f989815ea09aad4c3726f8e64a8e080a3d7061664c3c6e5",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Alhavi-Tri-D3-120-Syrup-120-ml.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
+    },
+    {
+      "key": "pack:arti-cold-kids-artiman-60",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت آرتی‌کلد کودکان سلامت گستر آرتیمان",
+      "nameEn": "Arti Cold Kids Syrup 60 mL",
+      "brand": "سلامت گستر آرتیمان",
+      "form": "شربت",
+      "pack": "۶۰ میلی‌لیتر",
+      "ingredients": "بره‌موم و عسل (طبق نمای جلوی بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/a4e7d1e23fa6b4d4f7c87d2088360381a21a89c9/docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-arti-cold-kids-artiman-60.webp",
+        "sha256": "a7c182ba2f427f494e1416404f45bee71934dd301c8246570cadc4a42245675d",
+        "originalSha256": "aabc091151bf452f00b569a68e785e99c3d85c954dcb41e3cb5919fdc087b53e"
+      }
+    },
+    {
+      "key": "pack:irox-baby-shampoo",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو بچه ایروکس",
+      "nameEn": "Irox Baby Shampoo",
+      "brand": "ایروکس",
+      "form": "شامپو",
+      "pack": "نامشخص",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+      "photo": null
+    },
+    {
+      "key": "pack:irox-kids-anti-dandruff-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو ضد شوره اطفال ایروکس",
+      "nameEn": "Irox Kids Anti Dandruff Shampoo",
+      "brand": "ایروکس",
+      "form": "شامپو",
+      "pack": "۲۰۰ گرم",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B6%D8%AF-%D8%B4%D9%88%D8%B1%D9%87-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+      "photo": null
+    },
+    {
+      "key": "pack:irox-baby-moisturizer-50",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم مرطوب‌کننده بچه ایروکس",
+      "nameEn": "Irox Baby Moisturizing Cream",
+      "brand": "ایروکس",
+      "form": "کرم",
+      "pack": "۵۰ گرم",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://iroxcare.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DB%8C-%D8%A8%DA%86%D9%87/",
+      "photo": null
+    },
+    {
+      "key": "pack:irox-creamy-baby-body-wash",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو بدن کرمی بچه ایروکس",
+      "nameEn": "Irox Baby Creamy Body Wash",
+      "brand": "ایروکس",
+      "form": "شامپو بدن",
+      "pack": "نامشخص",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D8%B1%D9%85%DB%8C-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+      "photo": null
+    },
+    {
+      "key": "pack:cinere-baby-moisturizer-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم مرطوب‌کننده کودک سینره",
+      "nameEn": "Cinere Baby Moisturizing Cream",
+      "brand": "سینره",
+      "form": "کرم",
+      "pack": "۷۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://cinere.ir/product/baby-moisturizing-cream/",
+      "photo": null
+    },
+    {
+      "key": "pack:cerita-kids-fortifying-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو تقویت‌کننده کودکان سریتا",
+      "nameEn": "Cerita Kids Fortifying Shampoo",
+      "brand": "سریتا",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://ebneyamin.ir/Store/cerita-kids-fortifying-shampoo-200-ml/",
+      "photo": null
+    },
+    {
+      "key": "pack:cerita-kids-anti-dandruff-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو ضد شوره کودکان سریتا",
+      "nameEn": "Cerita Kids Anti Dandruff Shampoo",
+      "brand": "سریتا",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://bizma.ir/product/cerita-anti-dandruff-shampoo-for-kids-200ml/",
+      "photo": null
+    },
+    {
+      "key": "pack:babyland-aloe-shampoo-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو بچه آلوئه‌ورا بیبی‌لند",
+      "nameEn": "Babyland Aloe Vera Baby Shampoo",
+      "brand": "بیبی‌لند",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://daroocheh.com/Product/babyland-aloe-vera-extract-baby-shampoo-200-ml/",
+      "photo": null
+    },
+    {
+      "key": "pack:babyland-lavender-shampoo-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو نرم‌کننده اسطوخودوس بیبی‌لند",
+      "nameEn": "Babyland Lavender Baby Shampoo",
+      "brand": "بیبی‌لند",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://mosbatesabz.com/product/babyland-hypoallergenic-lavender-extract-shampoo/",
+      "photo": null
+    },
+    {
+      "key": "pack:babyland-detangling-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "اسپری نرم‌کننده مو کودک بیبی‌لند",
+      "nameEn": "Babyland Kids Detangling Spray",
+      "brand": "بیبی‌لند",
+      "form": "اسپری",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://mer30daru.com/product/344172/babyland-detangling-spray/",
+      "photo": null
+    },
+    {
+      "key": "pack:babyland-cleansing-water-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "محلول پاک‌کننده پوست کودک بیبی‌لند",
+      "nameEn": "Babyland Baby Cleansing Water",
+      "brand": "بیبی‌لند",
+      "form": "محلول",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://mer30daru.com/product/509669/babyland-cleansing-water/",
+      "photo": null
+    },
+    {
+      "key": "pack:nini-love-kids-body-lotion-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "لوسیون مرطوب‌کننده بدن کودک نی‌نی‌لاو",
+      "nameEn": "Nini Love Kids Hydrating Body Lotion",
+      "brand": "نی‌نی‌لاو",
+      "form": "لوسیون",
+      "pack": "۲۰۰ گرم",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://mer30daru.com/product/577006/nini-love-kids-hydrating-body-lotion/",
+      "photo": null
+    },
+    {
+      "key": "pack:nini-love-hair-body-foam-150",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو فوم سر و بدن کودک نی‌نی‌لاو",
+      "nameEn": "Nini Love Baby Hair and Body Wash Foam",
+      "brand": "نی‌نی‌لاو",
+      "form": "فوم شست‌وشو",
+      "pack": "۱۵۰ گرم",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://ebneyamin.ir/Store/nini-love-baby-hair-body-wash-foam-150-g/",
+      "photo": null
+    },
+    {
+      "key": "pack:firooz-baby-powder-120",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "پودر بچه فیروز ۱۲۰ گرم",
+      "nameEn": "Firooz Baby Powder 120 g",
+      "brand": "فیروز",
+      "form": "پودر",
+      "pack": "۱۲۰ گرم",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darooshafa.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%DA%86%D9%87-120-%DA%AF%D8%B1%D9%85%DB%8C-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-firooz-baby-powder-120.webp",
+        "sha256": "5c1e069f11f701a826eedc30c5e25162a93a61e1525df6608262913b6bae4943",
+        "originalSha256": "9111eb49f65bd6c1cab81e9196fb8919586796c2e88bcd07cea24a3bbdcd8fbc"
+      }
+    },
+    {
+      "key": "pack:firooz-baby-powder-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "پودر بچه فیروز ۲۰۰ گرم",
+      "nameEn": "Firooz Baby Powder 200 g",
+      "brand": "فیروز",
+      "form": "پودر",
+      "pack": "۲۰۰ گرم",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darooshafa.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%DA%86%D9%87-200-%DA%AF%D8%B1%D9%85%DB%8C-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-firooz-baby-powder-200.webp",
+        "sha256": "de7bb7aa66ca7d8f2bbb58e44de291ee1722496c8b3a2a0fe7e373dc5d6ed6c2",
+        "originalSha256": "9111eb49f65bd6c1cab81e9196fb8919586796c2e88bcd07cea24a3bbdcd8fbc"
+      }
+    },
+    {
+      "key": "pack:hydroderm-cradle-cap-30",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم برطرف‌کننده پوسته چرب سر نوزاد هیدرودرم",
+      "nameEn": "Hydroderm Cradle Cap Cream",
+      "brand": "هیدرودرم",
+      "form": "کرم",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://ebneyamin.ir/Store/hydroderm-cradle-cap-cream-30-ml/",
+      "photo": null
+    },
+    {
+      "key": "pack:healthimin-zinc-gluconate-120",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت زینک گلوکونات هلثی‌مین",
+      "nameEn": "Healthimin Zinc Gluconate Syrup",
+      "brand": "هلثی‌مین",
+      "form": "شربت",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://asamdaroo.com/product/healthimin-zinc-gluconate-syrup-120-ml/",
+      "photo": null
+    },
+    {
+      "key": "pack:pelaroka-kids-120",
+      "group": "cough",
+      "subcategory": "other",
+      "nameFa": "شربت پلاروکا کیدز فاران شیمی",
+      "nameEn": "Pelaroka Kids Syrup",
+      "brand": "فاران شیمی",
+      "form": "شربت",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/",
+      "photo": null
+    },
+    {
+      "key": "pack:eurhovital-kids-fizz-cola-20",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قرص جوشان کیدز فیز یوروویتال",
+      "nameEn": "EuRho Vital Kids Fizz Cola",
+      "brand": "یوروویتال",
+      "form": "قرص جوشان",
+      "pack": "۲۰ عدد",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darunet.com/product/eurhovital-kids-fizz-eff-tablets/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-eurhovital-kids-fizz-cola-20.webp",
+        "sha256": "0206c8514d80b72f2537e50e10ae6eceb3a32f78c7619cf1938c98b81c520126",
+        "originalSha256": "2b51f2e4550ebf591df2098681692beefa1084d78e1df2b7919a1cc20d5c68c5"
+      }
+    },
+    {
+      "key": "pack:fteco-pediatric-spacer",
+      "group": "care_device",
+      "subcategory": "other",
+      "nameFa": "دم‌یار اطفال فناور طب اسپادانا",
+      "nameEn": "FTECO Pediatric Spacer",
+      "brand": "فناور طب اسپادانا",
+      "form": "محفظه استنشاقی",
+      "pack": "یک عدد",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://mer30daru.com/product/98011/fteco-aerosol-spacer-device/",
+      "photo": null
+    },
+    {
+      "key": "pack:fteco-nasal-aspirator",
+      "group": "care_device",
+      "subcategory": "other",
+      "nameFa": "پوآر بینی اف‌تی‌ای‌کو",
+      "nameEn": "FTECO Nasal Aspirator",
+      "brand": "فناور طب اسپادانا",
+      "form": "پوآر بینی",
+      "pack": "یک عدد",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://besmark.ir/product/mother-and-child/personal-accessories/nasal-aspirator/%D9%BE%D9%88%D8%A2%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C-%D8%A7%D9%81-%D8%AA%DB%8C-%D8%A7%DB%8C-%DA%A9%D9%88/",
+      "photo": null
+    },
+    {
+      "key": "pack:babyland-kids-toothbrush-379",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "مسواک کودک بیبی‌لند کد ۳۷۹",
+      "nameEn": "Babyland Kids Toothbrush 379",
+      "brand": "بیبی‌لند",
+      "form": "مسواک",
+      "pack": "یک عدد",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://ebneyamin.ir/Store/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-5_3/",
+      "photo": null
+    },
+    {
+      "key": "pack:rejoy-reborn-toothbrush-202",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "مسواک کودک ریجوی ری‌بورن ۲۰۲",
+      "nameEn": "Rejoy Reborn Toothbrush 202",
+      "brand": "ریجوی",
+      "form": "مسواک",
+      "pack": "یک عدد",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://darooshafa.com/product/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B1%DB%8C-%D8%A8%D9%88%D8%B1%D9%86-%D8%AE%DB%8C%D9%84%DB%8C-%D9%86%D8%B1%D9%85-202-%D8%B1%DB%8C%D8%AC%D9%88%DB%8C/",
+      "photo": null
+    },
+    {
+      "key": "pack:misswake-kids-snowman-50",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "خمیردندان کودک میسویک طرح آدم‌برفی",
+      "nameEn": "Misswake Kids Snowman Toothpaste",
+      "brand": "میسویک",
+      "form": "خمیردندان",
+      "pack": "۵۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://ebneyamin.ir/Store/misswake-toothpaste-for-kids/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-misswake-kids-snowman-50.webp",
+        "sha256": "6b0434dd445b8c43decdd70273b2a6573f360bdfb0bf8e3707763444f681dfaa",
+        "originalSha256": "479a5a5103d8abd08e97b46e2b9447c72cdead3bd27e78a8b8bcfb9d798cc7b2"
+      }
+    },
+    {
+      "key": "pack:misswake-labubu-mouthwash-blue",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "دهان‌شویه کودک لبوبو آبی میسویک",
+      "nameEn": "Misswake Labubu Kids Mouthwash Blue",
+      "brand": "میسویک",
+      "form": "دهان‌شویه",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://www.ramin24.com/products/83048",
+      "photo": null
+    },
+    {
+      "key": "pack:misswake-labubu-mouthwash-pink",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "دهان‌شویه کودک لبوبو صورتی میسویک",
+      "nameEn": "Misswake Labubu Kids Mouthwash Pink",
+      "brand": "میسویک",
+      "form": "دهان‌شویه",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://www.ramin24.com/products/83049",
+      "photo": null
+    },
+    {
+      "key": "pack:prodentine-kids-icecream-70",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "خمیردندان ژلی کودک پرودنتین مدل بستنی",
+      "nameEn": "Prodentine Kids Ice Cream Gel Toothpaste",
+      "brand": "پرودنتین",
+      "form": "خمیردندان ژلی",
+      "pack": "۷۰ گرم",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
+      "photo": null
+    },
+    {
+      "key": "pack:frice-kids-gel",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "خمیردندان ژلی کودک فریس طعم کولا",
+      "nameEn": "Frice Kids Gel Toothpaste Cola",
+      "brand": "فریس",
+      "form": "خمیردندان ژلی",
+      "pack": "نامشخص",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://mer30daru.com/product/3517/frice-cola-kids-gel-toothpaste/",
+      "photo": null
+    },
+    {
+      "key": "pack:bioprosyn-liposomal-iron-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "بیوپروسین آهن لیپوزومال",
+      "nameEn": "BioProSyn Liposomal Iron Drops 30 mL",
+      "brand": "BioproSyn",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "آهن لیپوزومال (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6409.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bioprosyn-liposomal-iron-30.webp",
+        "sha256": "301f67d8c58c6dfdab21f5ed095b5b37c9021a4da56400ada959ad32121c291d",
+        "originalSha256": "a7b83e67b0f357c11b8db203e29790ea51f9033ce22ee6999ad44435fe5b8135"
+      }
+    },
+    {
+      "key": "pack:bioformula-ad3-strawberry-15",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "بایوفرمولا آ و د۳ توت‌فرنگی",
+      "nameEn": "BioFormula A+D3 Strawberry Drops 15 mL",
+      "brand": "BioFormula",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "ویتامین A و D3 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6410.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bioformula-ad3-strawberry-15.webp",
+        "sha256": "45f6040b7e825af54e45c556e239dd172a0f9f30c8649fa5919e57dc39864af9",
+        "originalSha256": "9326d17e7a0f754ddae138b04a3f97fe5c6ec74f9afc7ac9c98528d76dc80ce7"
+      }
+    },
+    {
+      "key": "pack:bioformula-lipokid-15",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "لیپوکید بایوفرمولا",
+      "nameEn": "BioFormula Lipokid Drops 15 mL",
+      "brand": "BioFormula",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "آهن لیپوزومال (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6411.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bioformula-lipokid-15.webp",
+        "sha256": "90be65532e735b7035de8bdd3425dd0b59163f2dd07c3cd25362e8c20b422f57",
+        "originalSha256": "382765bdb8cef06b61a7674aa51da0d32ec750ad62adf6dec1869d2451aa8553"
+      }
+    },
+    {
+      "key": "pack:ams-pediawell-d800-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "پدیاول دی ۸۰۰ آ ام اس",
+      "nameEn": "AMS PediaWell D-800 Drops 30 mL",
+      "brand": "AMS",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6413.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ams-pediawell-d800-30.webp",
+        "sha256": "422b31765afdfd87e86ccce335756a32a1e3645233bcc4f36cbc8830d9590913",
+        "originalSha256": "c068918bbc2dd5a12ef704606c3a85f15919db7cfbfcee0b82914ee59b11f9bc"
+      }
+    },
+    {
+      "key": "pack:hihealth-camvit-fort-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کامویت فورت های‌هلث",
+      "nameEn": "HiHealth Camvit Fort Drops 30 mL",
+      "brand": "HiHealth",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6414.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hihealth-camvit-fort-30.webp",
+        "sha256": "26c7f5b27b1da9870b4eb13f8734404a3e06bea530b6e1f7692caa02e17b1716",
+        "originalSha256": "ef20b9e17a433bee8b561ee90ed954c6567f8c79934ae358dfae4211c5c22d8c"
+      }
+    },
+    {
+      "key": "pack:optimum-vitamin-d3-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "اپتیموم ویتامین د۳",
+      "nameEn": "Optimum Vitamin D3 Drops 30 mL",
+      "brand": "Optimum",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6415.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-optimum-vitamin-d3-30.webp",
+        "sha256": "b79a5134c368370c23939679be921992f95f83f0d26a61d8a7dac402748804e5",
+        "originalSha256": "4df8ad8740c73bfffcc98f94054df47c14d023e3121d528eb333d5260102550a"
+      }
+    },
+    {
+      "key": "pack:vitabiotics-ultra-vitamin-d-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "اولترا ویتامین دی ویتابیوتیکس",
+      "nameEn": "Vitabiotics Ultra Vitamin D Drops 30 mL",
+      "brand": "Vitabiotics",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6416.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitabiotics-ultra-vitamin-d-30.webp",
+        "sha256": "e546084b5c14dd9236a0fd49a04d3d5137c26e9334687ed88c68954ee98e3b59",
+        "originalSha256": "cf87a46a174adc706a79fd4fee10c9202e3347b81fc19c8cb38f18822cb1dc04"
+      }
+    },
+    {
+      "key": "pack:eurhovital-ad3k2-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "آ د۳ کا۲ یوروویتال کودکان",
+      "nameEn": "EuRho Vital Kids A+D3+K2 Drops 30 mL",
+      "brand": "EuRho Vital",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین A و D3 و K2 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6418.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-eurhovital-ad3k2-30.webp",
+        "sha256": "1fd71e887da935860946176f8f5fefad23e7f503b924b39b8791d2a6d79d636f",
+        "originalSha256": "b910a53a89e0e85cc6fc26672c45ff1ec58fcc95824f0f303283e0ea696dc55a"
+      }
+    },
+    {
+      "key": "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "ویتامین د۳ هلثی کیدز هلند اند بارت",
+      "nameEn": "Holland & Barrett Healthy Kids Vitamin D3 Liquid Drops 30 mL",
+      "brand": "Holland & Barrett",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3 (طبق نمای بسته)",
+      "market": "foreign",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6420-6436/IMG_6422.png",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-holland-barrett-healthy-kids-vitamin-d3-30.webp",
+        "sha256": "70a823675b7d2f8fe08d9bdc60ad5fc418060bda0c8fb97caca36d4535eb9761",
+        "originalSha256": "e7cc324f835be1d712c09ef4edc0c047f6528b04b7c0bd096fab2e8c421a743c"
+      }
+    },
+    {
+      "key": "pack:pedia-d3-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "پدیا د۳ قطره خوراکی",
+      "nameEn": "Pedia D3 Oral Drops 30 mL",
+      "brand": "Pedia D3",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6420-6436/IMG_6424.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pedia-d3-30.webp",
+        "sha256": "a4ce109441ddfee3c5bf879c384c52da76107a8f78e2d5ab6079fb26085fb43d",
+        "originalSha256": "acc0842707e4f80189ef4aab63cc7e4679b2a443272aa13d0184cd2ff1bcfed5"
       }
     }
   ]

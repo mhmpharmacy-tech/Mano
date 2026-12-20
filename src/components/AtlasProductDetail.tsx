@@ -40,7 +40,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
     headingRef.current?.focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
   },[productKey]);
-  const residualImage=residual && residual.path && (failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر مرجع در دسترس نیست</p>:<a href={residual.path} target="_blank" rel="noopener noreferrer" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(residual.path)} decoding="async" loading="lazy" alt={residual.title} onError={()=>setFailed(true)} className="block h-full w-full object-contain"/></a>);
+  const residualImage=residual && residual.path && (failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر مرجع در دسترس نیست</p>:<a href={residual.path} target="_blank" rel="noopener noreferrer" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={regionalPack?residual.path:normalizedPackshotPath(residual.path)} decoding="async" loading="lazy" alt={residual.title} onError={()=>setFailed(true)} className="block h-full w-full object-contain"/></a>);
   return <section className="space-y-4 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4" dir="rtl" data-testid="atlas-product-detail">
     <button type="button" className="mano-btn-outline min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'product-atlas'})}>بازگشت به اطلس</button>
     {!product?<p role="status">این محصول در کاتالوگ فعال در دسترس نیست. از اطلس دوباره جست‌وجو کنید.</p>:<>
@@ -71,7 +71,10 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       </>:residual?<section className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-residual-reference">
         <h2 className="font-bold">{residual.title}</h2>
         <p className="text-sm font-bold leading-7">{residual.warning}</p>
-        {residual.kind==='related_form'||residual.kind==='related_strength'||adultPack?<DifferentPackageDisclosure key={productKey} adultPack={adultPack}>{residualImage}</DifferentPackageDisclosure>:residualImage}
+        {regionalPack?<figure className="space-y-2" aria-label="مرجع تصویری خارجی">
+          {residualImage}
+          <figcaption className="text-center text-sm font-semibold leading-7" data-testid="atlas-foreign-photo-caption">نمونهٔ خارجی؛ بسته‌بندی ایران تأیید نشده.</figcaption>
+        </figure>:residual.kind==='related_form'||residual.kind==='related_strength'||adultPack?<DifferentPackageDisclosure key={productKey} adultPack={adultPack}>{residualImage}</DifferentPackageDisclosure>:residualImage}
         {residual.noticeUrl&&<a href={residual.noticeUrl} target="_blank" rel="noopener noreferrer" className="text-sm underline">اطلاعیه فراخوان سازنده</a>}
         {residual.iranNoticeUrl&&<a href={residual.iranNoticeUrl} target="_blank" rel="noopener noreferrer" className="block text-sm underline">بیانیه فارسی نستله ایران</a>}
         {!adultPack&&<p className="text-xs">این مرجع تصویر دقیق محصول و مجوز مصرف یا جایگزینی نیست.</p>}

@@ -179,6 +179,11 @@ const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
     "sha256": "73b1f5d13ab09cf738af778aa187cb48ef613dad24a06e5628d09050e935b817",
     "path": "/assets/images/published-products/73b1f5d13ab09cf738af778aa187cb48ef613dad24a06e5628d09050e935b817.webp"
   },
+  "var_vit_d3_pediabest_30": {
+    "productKey": "family:pediabest-d3-30",
+    "path": "/assets/images/published-products/19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec.jpg",
+    "sha256": "19655006c61d6789f80f98e2d51217d2480e3da02263ee3f0bdd7e6c504655ec"
+  },
   "var_vit_d3_dearbear": {
     "productKey": "family:bsk-dear-bear-d3-60",
     "sha256": "2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b",

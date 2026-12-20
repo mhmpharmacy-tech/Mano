@@ -6,20 +6,80 @@ import { atlasOwnerPackageEntries, isAtlasOwnerPackageEntry } from './atlasOwner
 import { atlasProductPhotoState, findActiveAtlasProduct, findLensLabelCandidates, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 import ledger from '../../docs/review/catalog-photo-discovery/20261220-owner-intake-batch-ledger.json';
 import intake from '../data/catalog-review/owner-intake-package-references.json';
+import ownerOriginals from '../../docs/review/catalog-photo-discovery/20261220-owner-original-provenance.json';
+import ownerDerivatives from '../../docs/review/catalog-photo-discovery/20261220-normalized-owner-assets.json';
+
+const ownerRows = new Map(ownerDerivatives.entries.map(x => ['pack:' + x.name, x]));
+const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]));
+
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 77);
+  assert.equal(ledger.entries.length, 143);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
-  assert.equal(new Set(ledger.entries.filter(x => x.catalogKey).map(x => x.catalogKey)).size, atlasOwnerPackageEntries.length);
+  const originalKeys = ledger.entries.flatMap(x => x.catalogKey ? [x.catalogKey] : []);
+  assert.equal(new Set(originalKeys).size, originalKeys.length);
+  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size, atlasOwnerPackageEntries.length);
+  assert.deepEqual(new Set(originalKeys), new Set(atlasOwnerPackageEntries.map(row => row.key)));
   for (const row of atlasOwnerPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row));
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
     assert.equal(findActiveAtlasProduct(row.key)?.reportedIdentity?.strength, null);
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key), row.key);
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key), row.key);
-    assert.equal(ledger.entries.find(item => item.catalogKey === row.key)?.evidenceUrl, row.sourceUrl);
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(receipt.evidenceUrl, row.sourceUrl);
+    const review = ownerRows.get(row.key);
+    if (row.evidenceType === 'owner_supplied' && review) {
+      assert.equal(review.clinicalApproved, false);
+      assert.equal(review.publication, 'review_only');
+      assert.ok(row.sourceUrl.endsWith('/docs/review/care-packshot-originals/' + review.filename));
+      assert.equal(receipt.imageReceiptSha256, ownerSources.get(review.filename)?.sha256);
+      assert.equal(receipt.imageDerivativeSha256, review.sha256);
+    } else if (row.evidenceType === 'owner_supplied') {
+      assert.ok(row.photo);
+      assert.equal(receipt.imageReceiptSha256, row.photo.originalSha256);
+      assert.equal(receipt.imageDerivativeSha256, row.photo.sha256);
+      if (row.key === 'pack:arti-cold-kids-artiman-60') {
+        assert.equal(receipt.imageRightsStatus, 'owner_supplied');
+        assert.equal(receipt.publicationScope, 'visual_identification_only');
+        assert.equal(receipt.ownerSubmissionPath, 'docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg');
+        assert.equal(row.photo.originalSha256, 'aabc091151bf452f00b569a68e785e99c3d85c954dcb41e3cb5919fdc087b53e');
+      } else if ([
+        'pack:eurhovital-kids-fizz-cola-20', 'pack:firooz-baby-powder-120',
+        'pack:firooz-baby-powder-200', 'pack:misswake-kids-snowman-50',
+        'pack:holland-barrett-healthy-kids-vitamin-d3-30', 'pack:pedia-d3-30',
+        'pack:bioprosyn-liposomal-iron-30',
+        'pack:bioformula-ad3-strawberry-15',
+        'pack:bioformula-lipokid-15',
+        'pack:ams-pediawell-d800-30',
+        'pack:hihealth-camvit-fort-30',
+        'pack:optimum-vitamin-d3-30',
+        'pack:vitabiotics-ultra-vitamin-d-30',
+        'pack:eurhovital-ad3k2-30',
+      ].includes(row.key)) {
+        assert.equal(receipt.imageRightsStatus, 'owner_supplied');
+        assert.equal(receipt.publicationScope, 'visual_identification_only');
+        assert.equal(receipt.clinicalApprovalGranted, false);
+        assert.equal(row.photo.rights, undefined);
+      } else if (row.photo.rights == null) {
+        assert.ok([
+          'pack:daymond-pediamond-dha-vitamin-d-30',
+          'pack:bioformula-vitamin-d3-babies-15',
+          'pack:darou-afshan-pedia-ad-plus-k',
+        ].includes(row.key));
+        assert.equal(receipt.publicationScope, 'owner_approved_visual_only');
+      } else if (row.key === 'pack:vitarol-kharazmi-d3-30' && row.photo.rights === 'owner_supplied') {
+        // Preserve the newer, already-on-main Vitarol receipt without reclassifying the rights.
+        assert.equal(receipt.imageRightsStatus, 'owner_supplied');
+        assert.equal(receipt.sourceFile, 'IMG_6454.webp');
+        assert.equal(row.photo.originalSha256, '29db5d404278347d0e7fb6d9bc5fe73b4235725fb9ca75a3fd23d8d9068728c2');
+        assert.equal(row.photo.sha256, '6079a11297c79d40b5452094c1906fec69b5f00aaf42b575f9c60597d2ab898d');
+      } else {
+        assert.equal(row.photo.rights, 'owner_attested_exact_file');
+      }
+    }
   }
   assert.ok(!searchPublicAtlasProducts('IroVit Lipo Forte').some(p => p.packageIdentificationOnly));
   assert.ok(!searchPublicAtlasProducts('Wellkid Multi-Vitamin Liquid', 'colic_support').some(p => p.packageIdentificationOnly));
@@ -38,7 +98,34 @@ test('photo files are key-bound lossless WebP references, and held rows have no 
     assert.equal(bytes.readUInt32LE(21) & 0x3fff, 1599);
     assert.equal((bytes.readUInt32LE(21) >>> 14) & 0x3fff, 1599);
     assert.ok(!sums.has(row.photo.sha256)); sums.add(row.photo.sha256);
-    assert.equal(ledger.entries.find(item => item.catalogKey === row.key)?.imageReceiptSha256, row.photo.originalSha256);
+    const review = ownerRows.get(row.key);
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(receipt.imageReceiptSha256, row.photo.originalSha256);
+    if (row.evidenceType === 'owner_supplied' && review) {
+      const original = ownerSources.get(review.filename)!;
+      assert.equal(row.photo.rights, 'owner_attested_exact_file');
+      assert.equal(review.sha256, row.photo.sha256);
+      assert.equal(original.sha256, row.photo.originalSha256);
+      const originalBytes = readFileSync(new URL('../../docs/review/care-packshot-originals/' + review.filename, import.meta.url));
+      assert.equal(createHash('sha256').update(originalBytes).digest('hex'), original.sha256);
+    } else if ('ownerSubmissionPath' in receipt && typeof receipt.ownerSubmissionPath === 'string') {
+      const originalBytes = readFileSync(new URL('../../' + receipt.ownerSubmissionPath, import.meta.url));
+      if ('imageOrigin' in receipt && receipt.imageOrigin === 'approved_reference_background_normalization') {
+        assert.ok('ownerSubmissionReceiptSha256' in receipt && typeof receipt.ownerSubmissionReceiptSha256 === 'string');
+        const references = {
+          'pack:hakim-multikim-120': 'multikim-darunet.jpg',
+          'pack:vivatune-osticap-liquid-200': 'osticap-full.jpg',
+          'pack:alhavi-trid3-120-white-cap': 'trid3-asam.jpg',
+        } as const;
+        const reference = references[row.key as keyof typeof references];
+        assert.ok(reference, row.key);
+        assert.equal(createHash('sha256').update(originalBytes).digest('hex'), receipt.ownerSubmissionReceiptSha256);
+        const referenceBytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-approved-references/' + reference, import.meta.url));
+        assert.equal(createHash('sha256').update(referenceBytes).digest('hex'), row.photo.originalSha256);
+      } else {
+        assert.equal(createHash('sha256').update(originalBytes).digest('hex'), row.photo.originalSha256);
+      }
+    }
     assert.ok(!isAtlasOwnerPackageEntry({ ...row, evidenceType: 'market_reference' }));
   }
 });
@@ -79,8 +166,6 @@ test('four approved manufacturer packshots preserve foreign versus Iran identity
     assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_manufacturer_file');
     assert.equal(receipt.imageDerivativeSha256, product.photo!.sha256);
   }
-  for (const slug of ['avival-mirabel-roll-on-40', 'magnum-zincomax-200', 'barij-baby-colic-120', 'barij-appetizer-elephant-120'])
-    assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)?.photo, null);
 });
 
 test('retail evidence does not qualify without a reviewed exact image and scoped rights', () => {
@@ -105,4 +190,373 @@ test('retail evidence does not qualify without a reviewed exact image and scoped
     assert.equal(isAtlasOwnerPackageEntry({ ...row, market: 'foreign' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-orix-ors-orange-12')?.group, 'oral_rehydration');
+});
+
+test('round three authorized local photos remain on their exact identity keys', () => {
+  const keys = [
+    'arian-dr-kids-orange-300', 'pediamond-lactoferrin-orange-30', 'alltone-and-infants-30',
+    'vana-bd-vitamin-e-30', 'intrapharm-folico-15', 'minoo-gripe-mixture-120',
+    'simorgh-simovit-multivitamin-30', 'behestan-l-arginine-strawberry-200', 'gmp-prokid-capsules-10',
+  ];
+  for (const slug of keys) {
+    const key = 'pack:' + slug;
+    const product = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(product.evidenceType, 'market_and_reviewed_pack');
+    assert.equal(product.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(product.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+});
+
+test('three approved replacement packshots preserve earlier manufacturer and identity references', () => {
+  const keys = ['barij-baby-colic-120', 'dineh-gripe-water-120', 'karen-enterameal-pediatrics-vanilla-400'];
+  const groups = ['colic_support', 'colic_support', 'special_nutrition'];
+  for (const [i, slug] of keys.entries()) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const record = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.group, groups[i]);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(row.photo?.sourceImageUrl, record.imageSourceUrl);
+    assert.ok(record.priorIdentityEvidenceUrl);
+    assert.notEqual(record.priorIdentityEvidenceUrl, record.evidenceUrl);
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+});
+
+test('Bio-Basics added by #830 keeps its exact original and derivative', () => {
+  const key = 'pack:bio-basics-children-30';
+  const record = ledger.entries.find(entry => entry.catalogKey === key)!;
+  const product = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  assert.equal(record.mainIntegrationCommit, '78070d732d4a29614e187e30c45da5efd2e13ba4');
+  assert.equal(product.sourceUrl, 'https://www.naturesonly.ir/bio-basics-children');
+  assert.equal(product.photo?.sha256, record.imageDerivativeSha256);
+  const bytes = readFileSync(new URL('../../' + record.sourceOriginalPath!, import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), product.photo?.originalSha256);
+});
+
+test('four approved exact retail alternates stay in the identity-only atlas', () => {
+  const keys = ['ams-pedia-well-multi-30', 'biocol-kids-ctr-orange-150', 'smarty-max-attention-focus-150', 'ahura-nini-syrup-120'];
+  for (const slug of keys) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const record = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(row.photo?.sourceImageUrl, record.imageSourceUrl);
+    assert.ok(record.priorIdentityEvidenceUrl);
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+});
+
+test('round six source receipts bind the three owner-authorized photos to exact package keys', () => {
+  const sources = [
+    ['barij-appetizer-elephant-120', '۱۲۰ میلی‌لیتر', 'appetite_growth', 'darumika.com'],
+    ['hihealth-app-fizz-kids-20', '۲۰ عدد', 'appetite_growth', 'asamdaroo.com'],
+    ['artiman-sega-nose-syrup-200', '۲۰۰ میلی‌لیتر', 'colic_support', 'darukala.ir'],
+  ] as const;
+  for (const [slug, pack, group, host] of sources) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.pack, pack);
+    assert.equal(row.group, group);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(row.photo?.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+    assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(new URL(row.photo!.sourceImageUrl!).hostname, host);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+});
+
+test('Dana 60-count A+C+D+E uses only its own authorized carton', () => {
+  const key = 'pack:dana-omega3-plus-acde-60';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  assert.equal(row.pack, '۶۰ عدد');
+  assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+  assert.equal(row.photo?.originalSha256, 'bf4dbadbe6b6f75f8310065b3a6c77a0708af44fd7c2f496123a01011a27c8c4');
+  assert.equal(row.photo?.originalSha256, receipt.imageReceiptSha256);
+  assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+  assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+  const hundred = atlasProductPhotoState('family:dana-omega3-plus-kids-100');
+  if (hundred.kind === 'available') {
+    assert.notEqual(hundred.entry.visual.productKey, key);
+    assert.notEqual(hundred.entry.visual.sourceProductKey, key);
+  }
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+});
+
+test('Bebewink drops and Defense syrup retain separate exact photos and Abidi references', () => {
+  const keys = ['pack:bebewink-ad-dha-30', 'pack:bebewink-defense-strawberry-150'];
+  const packs = ['۳۰ میلی‌لیتر', '۱۵۰ میلی‌لیتر'];
+  const hashes = new Set<string>();
+  for (const [i, key] of keys.entries()) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.pack, packs[i]);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo?.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+    assert.equal(new URL(receipt.priorIdentityEvidenceUrl!).hostname, 'abidipharma.com');
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    hashes.add(row.photo!.sha256);
+  }
+  assert.equal(hashes.size, 2);
+});
+
+test('Zincomax and Gummy Galaxy attach only their authorized pack and retain source provenance', () => {
+  const keys = ['pack:magnum-zincomax-200', 'pack:gummy-galaxy-multi-60'];
+  const packs = ['۲۰۰ میلی‌لیتر', '۶۰ عدد'];
+  for (const [i, key] of keys.entries()) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.pack, packs[i]);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo?.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+    assert.ok(receipt.priorIdentityEvidenceUrl);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+});
+
+test('Mirabel is a local topical pack and Sananitos retains the foreign manufacturer classification', () => {
+  const cases = [
+    ['pack:avival-mirabel-roll-on-40', 'iran-pack', '۴۰ میلی‌لیتر', 'owner_attested_exact_retail_file', 'skin_care'],
+    ['pack:drasanvi-sananitos-appetite-150', 'foreign', '۱۵۰ میلی‌لیتر', 'owner_attested_exact_manufacturer_file', 'appetite_growth'],
+  ] as const;
+  for (const [key, market, pack, rights, group] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.market, market);
+    assert.equal(row.pack, pack);
+    assert.equal(row.group, group);
+    assert.equal(row.photo?.rights, rights);
+    assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo?.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+});
+
+test('Kolitic 30 mL uses the authorized exact carton without reusing it for Colicaid', () => {
+  const key = 'pack:giah-essence-kolitic-30';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  assert.equal(row.group, 'colic_support');
+  assert.equal(row.pack, '۳۰ میلی‌لیتر');
+  assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+  assert.equal(row.photo?.originalSha256, 'b3481b3a749bf670012731d18dfec6fbedbf00fbb740056178854a6c99cad8ae');
+  assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+  assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  assert.notEqual(atlasOwnerPackageEntries.find(item => item.key === 'pack:meyer-colicaid-30')?.photo?.sha256, row.photo!.sha256);
+});
+
+test('Nature’s Plenty Teens 30 capsules does not replace the Kids effervescent pack', () => {
+  const teenKey = 'pack:natures-plenty-teens-multi-30';
+  const kidsKey = 'pack:natures-plenty-kids-multi-effervescent-strawberry-20';
+  const teen = atlasOwnerPackageEntries.find(item => item.key === teenKey)!;
+  const kids = atlasOwnerPackageEntries.find(item => item.key === kidsKey)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === teenKey)!;
+  assert.equal(teen.pack, '۳۰ عدد');
+  assert.equal(teen.photo?.rights, 'owner_attested_exact_retail_file');
+  assert.equal(teen.photo?.originalSha256, 'a120ef82c79694e22b8c069c850bc259980bf25cfc3a2bf4142102da1fc25874');
+  assert.equal(teen.photo?.sourceImageUrl, receipt.imageSourceUrl);
+  assert.equal(teen.photo?.sha256, receipt.imageDerivativeSha256);
+  assert.ok(kids.photo);
+  assert.notEqual(teen.photo?.sha256, kids.photo.sha256);
+  assert.equal(atlasProductPhotoState(teenKey).kind, 'available');
+  assert.equal(findActiveAtlasProduct(teenKey)?.packageIdentificationOnly, true);
+});
+
+test('Meyer 30 mL foreign retail photo requires its own permission and cannot be relabeled as Iran packaging', () => {
+  const key = 'pack:meyer-colicaid-30';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  const photo = row.photo!;
+  assert.equal(row.market, 'foreign');
+  assert.equal(row.pack, '۳۰ میلی‌لیتر');
+  assert.equal(photo.rights, 'owner_attested_exact_foreign_retail_file');
+  assert.equal(photo.originalSha256, receipt.imageReceiptSha256);
+  assert.equal(photo.sha256, receipt.imageDerivativeSha256);
+  assert.equal(receipt.priorIdentityEvidenceUrl, 'https://meyer.co.in/site3/colicaid-drops/');
+  assert.equal(isAtlasOwnerPackageEntry({...row, photo:null}), false);
+  assert.equal(isAtlasOwnerPackageEntry({...row, market:'iran-pack'}), false);
+  assert.equal(isAtlasOwnerPackageEntry({...row, evidenceType:'maker_and_pack'}), false);
+  assert.equal(isAtlasOwnerPackageEntry({...row, photo:{...photo, rights:'owner_attested_exact_retail_file'}}), false);
+  assert.equal(isAtlasOwnerPackageEntry({...row, photo:{...photo, sourceImageUrl:'https://example.invalid/colicaid.webp'}}), false);
+  const state = atlasProductPhotoState(key);
+  assert.equal(state.kind, 'available');
+  assert.match(state.entry.visual.limitation!, /بسته‌بندی خارجی/);
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+});
+
+test('new owner submissions retain original receipts and only clean matching photos', () => {
+  const keys = ['pack:simosed-sleep-120', 'pack:nutri-fizz-calcium-forte-500', 'pack:calciren-kharazmi-200'];
+  for (const key of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.evidenceType, 'owner_supplied');
+    assert.equal(receipt.imageReceiptSha256, row.photo!.originalSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
+});
+
+test('clean replacements retain separate original receipts and exact approved retail sources', () => {
+  const cases = [
+    ['vitokid-alhavi-multivitamin-30', 'asamdaroo.com', 'a096205a8f3defc64cf8bcc81e4547fe51c505f7b02a890002eec1043be3bd0e'],
+    ['supplex-calcium-300', 'witalife.com', '18d504995e9a5769bb20e27eac401b53dd5db7fd5f9e8ef7f4bd5223615ff2f5'],
+  ];
+  for (const [slug, host, previous] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    assert.equal(row.evidenceType, 'market_and_reviewed_pack');
+    assert.equal(new URL(row.photo!.sourceImageUrl!).hostname, host);
+    assert.notEqual(row.photo!.originalSha256, previous);
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
+  }
+});
+
+
+test('three exact owner-submitted packshots remain scoped to identity-only pages', () => {
+  const cases = [
+    ['artiman-zingaman-120', '۱۲۰ میلی‌لیتر', 'appetite_growth', 'IMG_6455.jpeg'],
+    ['bsk-clever-kids-200-30', '۳۰ میلی‌لیتر', 'supplement', 'IMG_6456.jpeg'],
+    ['hihealth-app-fizz-20', '۲۰ عدد', 'appetite_growth', 'IMG_6459.jpeg'],
+  ] as const;
+  for (const [slug, size, group, file] of cases) {
+    const key = 'pack:' + slug;
+    const product = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(product.pack, size);
+    assert.equal(product.group, group);
+    assert.equal(product.market, 'iran-pack');
+    assert.equal(product.evidenceType, 'owner_supplied');
+    assert.equal(product.photo?.rights, 'owner_attested_exact_file');
+    assert.equal(product.photo?.sha256, receipt.imageDerivativeSha256);
+    assert.equal(product.photo?.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(receipt.ownerSubmissionPath, 'docs/review/care-packshot-originals/20261220-6455-6459/' + file);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+  const orange = atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-20')!;
+  const kids = atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-kids-20')!;
+  assert.ok(kids.photo && orange.photo);
+  assert.notEqual(orange.photo.sha256, kids.photo.sha256);
+  assert.notEqual(orange.photo.originalSha256, kids.photo.originalSha256);
+});
+
+
+test('the final two exact photos are tied to their specific cross-host source receipts', () => {
+  const cases = [
+    ['pack:behestan-zinc-gluconate-orange-120', '۱۲۰ میلی‌لیتر', 'www.marketban.com', 'static.marketban.com'],
+    ['pack:kharazmi-l-arginine-peach-200', '۲۰۰ میلی‌لیتر', 'nariix.com', 'dkstatics-public.digikala.com'],
+  ] as const;
+  for (const [key, pack, listingHost, photoHost] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    const photo = row.photo!;
+    assert.equal(row.market, 'iran-pack');
+    assert.equal(row.pack, pack);
+    assert.equal(row.evidenceType, 'market_and_reviewed_pinned_cdn_pack');
+    assert.equal(photo.rights, 'owner_attested_exact_pinned_cdn_file');
+    assert.equal(new URL(row.sourceUrl).hostname, listingHost);
+    assert.equal(new URL(photo.sourceImageUrl!).hostname, photoHost);
+    assert.equal(photo.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(photo.sha256, receipt.imageDerivativeSha256);
+    assert.equal(photo.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.match(receipt.sourceOriginalPath!, /20261220-final-sourced-packshots/);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), photo.originalSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, market: 'foreign' }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, key: 'pack:another-pack', photo: { ...photo, path: '/assets/images/products/mano-intake-another-pack.webp' } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, sourceUrl: row.sourceUrl + '?alternate=1' }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, originalSha256: '0'.repeat(64) } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, sourceImageUrl: 'https://' + photoHost + '/other.jpg' } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
+  }
+  assert.equal(atlasOwnerPackageEntries.length, 129);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 105);
+  for (const entry of atlasOwnerPackageEntries) {
+    assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
+  }
+});
+
+test('Pedi Cold and Osteo Healthimin retain owner photo identity without clinical approval', () => {
+  for (const key of ['pack:pedicold-alborz-60', 'pack:osteo-healthimin-200']) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.evidenceType, 'owner_supplied');
+    assert.equal(row.photo!.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
+});
+
+test('alternate owner files remain archived without replacing the authorized packshots', () => {
+  const cases = [
+    ['IMG_6457.jpeg', 'hihealth-app-fizz-kids-20', 'de593218f80a4fc7ba81da2b30431115a6a41fd007a69b49071d06b1d5ab7bf5'],
+    ['IMG_6458.jpg', 'hihealth-app-fizz-20', '2d6f8c877e86f61a7105661dc1254430a467ff16de44525ead74f265bcde224d'],
+  ] as const;
+  for (const [filename, slug, sha] of cases) {
+    const original = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6455-6459/' + filename, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), sha);
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    assert.notEqual(row.photo!.originalSha256, sha);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
+});
+
+test('three owner-approved reference files retain provenance and distinct pack variants', () => {
+  for (const slug of ['hakim-multikim-120', 'vivatune-osticap-liquid-200', 'alhavi-trid3-120-white-cap']) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo!.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
+    assert.equal(row.photo!.rights, receipt.imageRightsStatus);
+    assert.notEqual(receipt.ownerSubmissionReceiptSha256, receipt.imageReceiptSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
+});
+
+test('Arti Cold Kids owner image replaces the watermarked hold', () => {
+  const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:arti-cold-kids-artiman-60')!;
+  const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+  const original = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg', import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+  assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
+  assert.equal(receipt.evidenceUrl, row.sourceUrl);
+  assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+});
+
+
+test('new owner scene crops retain originals and distinct visual identities', () => {
+  const cases = [
+    ['eurhovital-kids-fizz-cola-20', 6478], ['firooz-baby-powder-120', 6497],
+    ['firooz-baby-powder-200', 6497], ['misswake-kids-snowman-50', 6503],
+  ] as const;
+  for (const [slug, n] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6478-6497-6503/IMG_' + n + '-owner.webp', import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo!.originalSha256);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
 });
