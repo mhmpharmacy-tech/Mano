@@ -180,3 +180,13 @@ test('three owner-approved reference files retain provenance and distinct pack v
     assert.equal(atlasProductPhotoState(row.key).kind, 'available');
   }
 });
+
+test('Arti Cold Kids owner image replaces the watermarked hold', () => {
+  const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:arti-cold-kids-artiman-60')!;
+  const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+  const original = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg', import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+  assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
+  assert.equal(receipt.evidenceUrl, row.sourceUrl);
+  assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+});
