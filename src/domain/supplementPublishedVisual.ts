@@ -3,6 +3,11 @@ import { publishedPackageVisualCaption, type PublishedPackageVisual } from './pu
 
 // Explicit visual-only associations. Never infer product identity from names or photo paths.
 const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
+  "var_vit_ad_hph": {
+    "productKey": "base:hegmatan-ad-drops",
+    "path": "/assets/images/published-products/858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5.webp",
+    "sha256": "858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5"
+  },
   "var_food_cerelac_almond": {
     "productKey": "family:cerelac-almond-puree",
     "path": "/assets/images/published-products/4c7529d06451e84ed2a76ab320878183a3a7b025b2f15b33a083045f0523b70d.webp",
@@ -297,6 +302,7 @@ export function supplementPublishedVisualFor(variantId:string) {
   if(matches.length!==1)return undefined;
   const row=matches[0];
   if(row.sha256!==pin.sha256||row.path!==pin.path||row.clinicalApprovalGranted!==false||('identityConflictReferenceOnly' in row && row.identityConflictReferenceOnly===true))return undefined;
-  const presentation=variantId==='var_food_cerelac_almond'?' · نمای قوطی حریره بادام؛ تصویر ساشه نیست.':'';
+  const presentation=variantId==='var_food_cerelac_almond'?' · نمای قوطی حریره بادام؛ تصویر ساشه نیست.'
+    : variantId==='var_vit_ad_hph'?' · نمای بطری ۳۰ میلی‌لیتری، بدون تصویر جعبه.':'';
   return {visual:row as PublishedPackageVisual,caption:publishedPackageVisualCaption(row as PublishedPackageVisual)+presentation+' · مرجع ظاهری محصول؛ تطابق بسته، فرمول و غلظت تأیید نشده است.'};
 }

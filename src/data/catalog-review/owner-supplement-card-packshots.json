@@ -157,6 +157,34 @@
       "visualKind": "package_reference",
       "source": "owner_provided",
       "reviewFlags": []
+    },
+    {
+      "id": "pediasure-complete-vanilla-900",
+      "variantId": "var_food_pediasure_complete",
+      "name": "پدیاشور کامپلیت وانیلی ابوت ۹۰۰ گرم",
+      "path": "/assets/images/supplement-card-packshots/c65a715c825ca925591db8388f19e12aad82a91d6a7a53c06832b26c72099f93.webp",
+      "sha256": "c65a715c825ca925591db8388f19e12aad82a91d6a7a53c06832b26c72099f93",
+      "originalSha256": "2c5fc32a1561bea5a367fb5a7c7f249c5d35a0b5c4738a3db4e251715be30f4f",
+      "originalSize": [
+        512,
+        511
+      ],
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "scope": "foreign_package_reference",
+      "primary": true,
+      "bBox": [
+        104,
+        32,
+        413,
+        479
+      ],
+      "visualKind": "package_reference",
+      "source": "owner_provided",
+      "reviewFlags": [],
+      "identityReference": "https://www.family.abbott/ae-en/pediasure/products/pediasure-complete-vanilla.html",
+      "limitation": "Owner-supplied foreign 900 g vanilla pack only; not FSMP 400 g, not a local listing, and not verification of the pictured formulation or preparation."
     }
   ]
 }

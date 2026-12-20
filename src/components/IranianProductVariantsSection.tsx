@@ -117,7 +117,8 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
               (findCompareCategoryByVariantId(variant.id)?.variants.length ?? 0) >= 2;
             const ageSuitability = evaluateVariantAgeSuitability(variant.id, childAgeMonths);
             // The pinned visual supplies its own caption; the legacy badge describes a different asset.
-            const publishedReference = supplementPublishedVisualFor(variant.id) ?? ownerSupplementCardPackshotsFor(variant.id).find(photo => photo.primary);
+            const publishedReference = supplementPublishedVisualFor(variant.id);
+            const hasOwnerPhoto = ownerSupplementCardPackshotsFor(variant.id).some(photo => photo.primary);
             const provenance = resolveAssetProvenance(variant.id, variant.photoPath);
             const differentiators = extractVariantDifferentiators(
               `${variant.nameFa} ${variant.dosageFormFa} ${variant.elementalPerMlFa ?? ''}`,
@@ -169,7 +170,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                       {variant.brandMakerFa} · <span className="font-bold text-[var(--mano-primary)]">{variant.dosageFormFa}</span> · {variant.ageRangeFa}
                     </div>
                     <div className="flex flex-wrap gap-1.5 pt-1">
-                      {!publishedReference && <span
+                      {!publishedReference && !hasOwnerPhoto && <span
                         data-testid={`variant-provenance-${variant.id}`}
                         className={`rounded-lg border px-2 py-0.5 text-xs font-bold ${provenanceClass}`}
                       >

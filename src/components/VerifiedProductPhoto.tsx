@@ -68,7 +68,7 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
         <img src={ownerPhoto.path} alt={ownerPhoto.name} width={1600} height={1600} loading="lazy" decoding="async" onError={() => setFailedPath(ownerPhoto.path)} className="aspect-square w-full rounded-[18px] bg-white object-contain" />
       </a>
       <figcaption className="mt-1 text-xs leading-5">
-        {ownerPhoto.scope === 'family_flavor_reference' ? `${ownerPhoto.name} · نمونهٔ یکی از طعم‌ها` : ownerPhoto.name} · فقط برای شناخت بسته؛ متن برچسب و اطلاعات بالینی از عکس تأیید نشده‌اند.
+        {ownerPhoto.scope === 'family_flavor_reference' ? `${ownerPhoto.name} · نمونهٔ یکی از طعم‌ها` : ownerPhoto.scope === 'foreign_package_reference' ? `${ownerPhoto.name} · نمونهٔ بسته‌بندی خارجی؛ Smart Choice FSMP نیست.` : ownerPhoto.name} · فقط برای شناخت بسته؛ متن برچسب و اطلاعات بالینی از عکس تأیید نشده‌اند.
       </figcaption>
     </figure>;
   }

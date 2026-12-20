@@ -13,7 +13,11 @@ test('authorized Adzir has one exact visual-only photo and GainUp has five named
   assert.equal(gain.length, 5);
   assert.equal(gain.find(p=>p.primary)?.id, 'gainup-banana-300');
   assert.equal(new Set(gain.map(p=>p.name)).size, 5);
-  for (const p of [...adzir, ...gain]) {
+  const complete = ownerSupplementCardPackshotsFor('var_food_pediasure_complete');
+  assert.equal(complete.length, 1);
+  assert.equal(complete[0].scope, 'foreign_package_reference');
+  assert.equal(complete[0].id, 'pediasure-complete-vanilla-900');
+  for (const p of [...adzir, ...gain, ...complete]) {
     assert.equal(p.clinicalApprovalGranted, false);
     assert.equal(p.labelTextVerified, false);
     const file = readFileSync(new URL('../../public' + p.path, import.meta.url));
@@ -26,7 +30,7 @@ test('authorized Adzir has one exact visual-only photo and GainUp has five named
     assert.equal((dimensions & 0x3fff) + 1, 1600);
     assert.equal(((dimensions >>> 14) & 0x3fff) + 1, 1600);
   }
-  for (const id of ['var_iron_adzofer','var_iron_pediabest','var_iron_feroglobin','var_food_pediasure_complete','var_omega3_eurhovital_kids_zink','__proto__']) {
+  for (const id of ['var_iron_adzofer','var_iron_pediabest','var_iron_feroglobin','var_food_pediasure_fsmp','family:pediasure-fsmp-400','var_omega3_eurhovital_kids_zink','__proto__']) {
     assert.deepEqual(ownerSupplementCardPackshotsFor(id), [], id);
   }
 });
