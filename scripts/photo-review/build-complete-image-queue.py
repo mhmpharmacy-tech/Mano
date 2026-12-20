@@ -64,7 +64,6 @@ FAMILY_GALLERY_ALIAS_PINS = {
     "family:salinal-sehat": "family:simethicone-amin",
     "family:acetaminophen-daroupakhsh-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
     "family:cephalexin-jaber-125": "family:cephalexin-dana-125",
-    "family:cephalexin-jaber-250": "family:cephalexin-dana-125",
     "family:cephalexin-loghman-125": "family:cephalexin-dana-125",
     "family:cephalexin-loghman-250": "family:cephalexin-dana-125",
     "family:cephalexin-kowsar-125": "family:cephalexin-dana-125",
