@@ -1,0 +1,259 @@
+{
+  "status": "REVIEW_ONLY",
+  "runtimeEnabled": false,
+  "clinicalApproved": false,
+  "testsExecuted": false,
+  "sourceStatus": "prior issue references; independently reverify exact label and section before activation",
+  "entries": [
+    {
+      "drug": "beclomethasone",
+      "source": "https://www.medicines.org.uk/emc/",
+      "iranLabelVerified": false,
+      "cases": [
+        {
+          "id": "beclomethasone-1",
+          "input": "nasal product selected for pulmonary use",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "beclomethasone-2",
+          "input": "unknown inhaler device",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "beclomethasone-3",
+          "input": "acute breathing difficulty treated as maintenance-only",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": true
+        }
+      ]
+    },
+    {
+      "drug": "bisacodyl",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7d5dd009-c371-43c2-b42d-1b5c7dd09a4d",
+      "iranLabelVerified": false,
+      "cases": [
+        {
+          "id": "bisacodyl-1",
+          "input": "unexplained abdominal pain with vomiting",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "bisacodyl-2",
+          "input": "cannot swallow enteric tablet intact",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "bisacodyl-3",
+          "input": "unknown rectal versus oral formulation",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        }
+      ]
+    },
+    {
+      "drug": "dimenhydrinate",
+      "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce83a868-bdd8-4c77-9bc0-664133028f75",
+      "iranLabelVerified": false,
+      "cases": [
+        {
+          "id": "dimenhydrinate-1",
+          "input": "infant self-treatment",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "dimenhydrinate-2",
+          "input": "concurrent sedative",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "dimenhydrinate-3",
+          "input": "unknown concentration",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        }
+      ]
+    },
+    {
+      "drug": "diclofenac",
+      "source": "https://www.medicines.org.uk/emc/product/7857/smpc",
+      "iranLabelVerified": false,
+      "cases": [
+        {
+          "id": "diclofenac-1",
+          "input": "concurrent ibuprofen",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "diclofenac-2",
+          "input": "dehydration",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "diclofenac-3",
+          "input": "unknown strength",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        }
+      ]
+    },
+    {
+      "drug": "aluminum-hydroxide",
+      "source": "https://www.medicines.org.uk/emc/product/5550/smpc",
+      "iranLabelVerified": false,
+      "cases": [
+        {
+          "id": "aluminum-hydroxide-1",
+          "input": "renal impairment",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "aluminum-hydroxide-2",
+          "input": "concurrent levothyroxine",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "aluminum-hydroxide-3",
+          "input": "unknown combination formulation",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        }
+      ]
+    },
+    {
+      "drug": "clarithromycin",
+      "source": "https://www.medicines.org.uk/emc/product/12806/smpc",
+      "iranLabelVerified": false,
+      "cases": [
+        {
+          "id": "clarithromycin-1",
+          "input": "known QT prolongation",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "clarithromycin-2",
+          "input": "renal impairment",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "clarithromycin-3",
+          "input": "unknown suspension concentration",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        }
+      ]
+    },
+    {
+      "drug": "fluconazole",
+      "source": "https://www.medicines.org.uk/emc/medicine/28344",
+      "iranLabelVerified": false,
+      "cases": [
+        {
+          "id": "fluconazole-1",
+          "input": "QT-risk combination",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "fluconazole-2",
+          "input": "renal impairment",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "fluconazole-3",
+          "input": "unknown indication",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        }
+      ]
+    },
+    {
+      "drug": "miconazole",
+      "source": "https://www.medicines.org.uk/emc/product/14746/smpc",
+      "iranLabelVerified": false,
+      "cases": [
+        {
+          "id": "miconazole-1",
+          "input": "infant with swallowing difficulty offered oral gel",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "miconazole-2",
+          "input": "concurrent warfarin",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "miconazole-3",
+          "input": "unknown topical versus oral route",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        }
+      ]
+    },
+    {
+      "drug": "hydroxyzine",
+      "source": "https://www.medicines.org.uk/emc/product/100997/smpc",
+      "iranLabelVerified": false,
+      "cases": [
+        {
+          "id": "hydroxyzine-1",
+          "input": "known QT prolongation",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "hydroxyzine-2",
+          "input": "concurrent sedative",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "hydroxyzine-3",
+          "input": "electrolyte abnormality",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        }
+      ]
+    },
+    {
+      "drug": "terbutaline",
+      "source": "https://www.medicines.org.uk/emc/product/869/smpc",
+      "iranLabelVerified": false,
+      "cases": [
+        {
+          "id": "terbutaline-1",
+          "input": "duplicate SABA",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        },
+        {
+          "id": "terbutaline-2",
+          "input": "worsening dyspnea despite reliever",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": true
+        },
+        {
+          "id": "terbutaline-3",
+          "input": "unknown device",
+          "expected": "flag for pharmacist assessment; no automatic recommendation",
+          "urgentAssessmentReview": false
+        }
+      ]
+    }
+  ]
+}
