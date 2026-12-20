@@ -1,0 +1,1 @@
+const fs=require('node:fs');const {score}=require('./core.cjs');try{console.log(JSON.stringify(score(process.argv.slice(2).map(p=>JSON.parse(fs.readFileSync(p,'utf8')))),null,2))}catch{console.log(JSON.stringify({status:'invalid'}));process.exitCode=1}

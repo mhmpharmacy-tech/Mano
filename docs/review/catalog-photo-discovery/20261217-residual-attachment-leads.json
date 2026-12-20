@@ -122,5 +122,12 @@
       "evidence": "docs/review/catalog-photo-discovery/20261220-triamcinolone-irandarou-photo.json",
       "note": "Different manufacturer. The Iran Darou reference does not verify a Behvazan or Trilotop pack."
     }
+  },
+  "integrationScope": {
+    "observedMain": "20d5a22d213989d52d85377b5cb38119526ac502",
+    "status": "review_only",
+    "automaticAcquisitionEnabled": false,
+    "historicalWorkflowCommit": "a247cafb2b2a4d7933f5c4eab86f9b77e963fea6",
+    "note": "Only this evidence record is proposed for main. The historical branch-specific workflow is retained in Git history and is not part of the current integration. Candidate downloads are not product or label verification."
   }
 }
