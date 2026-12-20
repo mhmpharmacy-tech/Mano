@@ -61,3 +61,9 @@ test('Bebewink leaflet quantities are a table, not a dose or an allergen-free cl
   assert.match(ad.allergensFa!, /آلرژن ماهی.*مشخص نیست/);
   assert.equal(ad.labelPopulationFa, null);
 });
+
+test('the Royal variant visibly identifies honey without extending pediatric eligibility', () => {
+  const row = facts.items.find(item => item.key === 'pack:abian-liqo-royal-jelly-250')!;
+  assert.ok(row.visibleWarningsFa.some(warning => /عسل.*زیر ۱۲ ماه/.test(warning)));
+  assert.equal(row.labelPopulationFa, null);
+});

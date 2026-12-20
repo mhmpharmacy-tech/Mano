@@ -42,3 +42,22 @@ test('photo files are key-bound lossless WebP references, and held rows have no 
     assert.ok(!isAtlasOwnerPackageEntry({ ...row, evidenceType: 'market_reference' }));
   }
 });
+
+test('the three owner-authorized Liqo photos each keep a distinct identity and source receipt', () => {
+  const keys = ['abian-liqo-mune-250', 'abian-liqo-multi-strawberry-250', 'abian-liqo-royal-jelly-250'];
+  const manifest = new Map(ledger.entries.map(entry => [entry.catalogKey, entry]));
+  const hashes = new Set<string>();
+  for (const slug of keys) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = manifest.get(key)!;
+    assert.equal(row.market, 'iran-pack');
+    assert.equal(row.pack, '۲۵۰ میلی‌لیتر');
+    assert.equal(row.photo?.path, '/assets/images/products/mano-intake-' + slug + '.webp');
+    assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_manufacturer_file');
+    assert.match(receipt.imageSourceUrl!, /^https:\/\/liqofamily\.com\//);
+    assert.notEqual(receipt.ownerSubmissionReceiptSha256, receipt.imageReceiptSha256);
+    hashes.add(row.photo!.originalSha256);
+  }
+  assert.equal(hashes.size, keys.length);
+});

@@ -470,18 +470,20 @@
       "labelScopeFa": "صفحهٔ رسمی خانوادهٔ لیکو؛ بستهٔ ۲۵۰ میلی‌لیتر.",
       "compositionBasisFa": null,
       "compositionFa": [
-        "ژل رویال و بره‌موم (فرآورده‌های زنبور عسل) به‌همراه ویتامین‌ها"
+        "ژل رویال و بره‌موم (فرآورده‌های زنبور عسل) به‌همراه ویتامین‌ها",
+        "در این بستهٔ آناناسی ۲۵۰ میلی‌لیتری، عسل و بیوتین روی جلوی بسته درج شده‌اند."
       ],
       "allergensFa": null,
       "storageFa": "طبق سازنده در جای خشک، دور از نور و زیر ۳۰ درجه؛ در بطری را ببندید. مدت پس از بازکردن ذکر نشده است.",
       "handlingFa": null,
       "visibleWarningsFa": [
-        "این فرآورده حاوی ژل رویال است؛ سابقهٔ حساسیت به فرآورده‌های زنبور عسل را با داروساز مطرح کنید."
+        "این فرآورده حاوی ژل رویال است؛ سابقهٔ حساسیت به فرآورده‌های زنبور عسل را با داروساز مطرح کنید.",
+        "این بسته حاوی عسل است؛ به کودک زیر ۱۲ ماه ندهید."
       ],
       "distinctionFa": "Liqo Royal با لیکو مولتی و لیکو میون یکی نیست.",
       "reviewHoldFa": "درصدهای توصیف ژل رویال خام، ترکیب کمی شربت نیستند.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": null
+      "secondarySourceUrl": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
     },
     {
       "key": "pack:barij-baby-colic-120",

@@ -326,11 +326,15 @@
     {
       "candidate": "Liqo Mune orange 250 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "e82315fd4ff29b031c4436d9c8748344ff1ab3489b2254de56ffb38eff733939",
+      "imageReceiptSha256": "4791ad06a3c36b6e60801d3f793c1d2e95ec5f7bca8b62ce6be01605e2fdac0c",
       "catalogKey": "pack:abian-liqo-mune-250",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://abianpharmed.com/liqomune/"
+      "evidenceUrl": "https://abianpharmed.com/liqomune/",
+      "ownerSubmissionReceiptSha256": "e82315fd4ff29b031c4436d9c8748344ff1ab3489b2254de56ffb38eff733939",
+      "imageSourceUrl": "https://liqofamily.com/wp-content/uploads/2024/03/LiQO-Mune.png",
+      "imageRightsStatus": "owner_attested_exact_manufacturer_file",
+      "imageDerivativeSha256": "a4dbab28b27ab7604edf183b6c71a595311a1dfa84128a4171ad16313940e72e"
     },
     {
       "candidate": "ApoVital Immu Aktiv Family orange 200 mL",
@@ -344,11 +348,15 @@
     {
       "candidate": "Liqo Multi strawberry 250 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "a356d62ab9f590fe18d3ac0bb93ff40031fda1b3a246b4bb2fa9d8e95c02f1ad",
+      "imageReceiptSha256": "dda0ad92df16d5f51bbe9e58bb78379d8a3342a71122afee093822e95a893dad",
       "catalogKey": "pack:abian-liqo-multi-strawberry-250",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://abianpharmed.com/liqomulti/"
+      "evidenceUrl": "https://abianpharmed.com/liqomulti/",
+      "ownerSubmissionReceiptSha256": "a356d62ab9f590fe18d3ac0bb93ff40031fda1b3a246b4bb2fa9d8e95c02f1ad",
+      "imageSourceUrl": "https://liqofamily.com/wp-content/uploads/2024/06/LiQO-Multi.png",
+      "imageRightsStatus": "owner_attested_exact_manufacturer_file",
+      "imageDerivativeSha256": "60fcf907c3af8b20834fc0dba8eac27bcb3da66a8e1efadab393b080bb256545"
     },
     {
       "candidate": "BioFormula ZincoKid + multivitamin syrup",
@@ -362,11 +370,15 @@
     {
       "candidate": "Liqo Royal Jelly syrup",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "24d77ec1b65dee99d018f2aa592af6a0a00e27865de031a88273150d8976903d",
+      "imageReceiptSha256": "0f06c748a30e95fc718ac0afad8ed136008e60463a268b87894fc661ca0189d2",
       "catalogKey": "pack:abian-liqo-royal-jelly-250",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://abianpharmed.com/liqoroyal/"
+      "evidenceUrl": "https://abianpharmed.com/liqoroyal/",
+      "ownerSubmissionReceiptSha256": "24d77ec1b65dee99d018f2aa592af6a0a00e27865de031a88273150d8976903d",
+      "imageSourceUrl": "https://liqofamily.com/wp-content/uploads/2024/03/LiQO-Royal.png",
+      "imageRightsStatus": "owner_attested_exact_manufacturer_file",
+      "imageDerivativeSha256": "c8b39c6c042fc6270c321a97650139739b1705fc8c3564b04440300d549d50d6"
     },
     {
       "candidate": "EuRho Vital B12 Folic Acid Vitamin C 30 mL",
