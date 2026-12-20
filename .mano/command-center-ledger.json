@@ -1571,6 +1571,68 @@
           ]
         }
       ]
+    },
+    {
+      "id": "diverged-branch-net-tree-20d5a22-20261220",
+      "type": "blocker",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "ten_net_path_equivalent_pending_dependencies",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/branches"
+      ],
+      "note": "All 39 diverged exact merged-PR tips checked at each changed path. 10 match current main at every changed path, including blob SHA/mode; 29 differ, of which 10 have paths absent from main. The 10 show no literal current workflow or visible open PR/release-target links, but exact path equivalence is not archive/deployment certification. No refs removed.",
+      "candidates": [
+        {
+          "ref": "review/v130-fms-recovered-visual-formulation-20261214",
+          "head": "56a4d22d008217675cadac6439b9f784a1a68980",
+          "comparedPaths": 1
+        },
+        {
+          "ref": "review/six-actual-archive-packshot-decisions-20261210",
+          "head": "49a751a03f7dd8ce373768a854cc220644afb7e9",
+          "comparedPaths": 1
+        },
+        {
+          "ref": "fix/android-emulator-launcher-anr-recovery-20261211",
+          "head": "42767a2ed83e76c669dfdb039d6f462437554b31",
+          "comparedPaths": 1
+        },
+        {
+          "ref": "audit/photo-path-hash-reconciliation-20261210",
+          "head": "16540e09fe4b290e1794d29ef21002b1ef6b3726",
+          "comparedPaths": 1
+        },
+        {
+          "ref": "fix/quarantine-pediabest-android-asset-20261211",
+          "head": "8b74c6fea4cc873ed58a4e18d770fd0d735f9caf",
+          "comparedPaths": 3
+        },
+        {
+          "ref": "review/integrate-v61-v70-preview-ledgers-20261210",
+          "head": "4a2f012ad0be57b77bc13985589fd11528d456d5",
+          "comparedPaths": 6
+        },
+        {
+          "ref": "review/preserve-v60-and-batch3-evidence-20261210",
+          "head": "21513413bcd57518f5b13c8185914803104e6234",
+          "comparedPaths": 2
+        },
+        {
+          "ref": "review/preserve-v114-v122-acquisition-history-20261210",
+          "head": "5b3b559d775e8ab95213ad2eabe10fd900a53da0",
+          "comparedPaths": 8
+        },
+        {
+          "ref": "review/three-packshot-visual-acceptance-20261209",
+          "head": "aa5de44887ec64e1789dd7050b517274944ea069",
+          "comparedPaths": 1
+        },
+        {
+          "ref": "review/unified-232-private-import-20261206",
+          "head": "cd9ca3725c7ea6d3b7e9b455a7e3407ee647f1fb",
+          "comparedPaths": 4
+        }
+      ]
     }
   ]
 }
