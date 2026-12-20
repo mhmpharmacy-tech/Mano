@@ -539,6 +539,8 @@ export const InfantFormulaHubAndComparatorSection: React.FC<{
       {onOpenVariant ? <IranianProductVariantsSection catalog={getIranianCatalogForGuideId('supp_formula')!} childAgeMonths={childAgeMonths} onOpenVariant={v=>onOpenVariant(v.id)} /> : null}
       <DisclosureSection tone="info" titleFa="سوابق شیرخشک · نان AL110">
         <p className="text-sm leading-7">نان AL110 در کاتالوگ فعال نیست و رکورد آن از ببلاک LF و NAN ExpertPro LF جداست.</p>
+        <a className="inline-flex min-h-[44px] items-center text-sm font-bold underline" href="https://grocerapp.pk/products/nestle-al-110-8952/" target="_blank" rel="noopener noreferrer">مشاهدهٔ بستهٔ AL110 در بازار پاکستان</a>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">مرجع تاریخی بازار دیگر؛ تطابق با بستهٔ بازار ایران بررسی نشده است.</p>
       </DisclosureSection>
       <DisclosureSection tone="sage" titleFa="راهنمای رده‌های شیرخشک و تصاویر">
       <VerifiedInfantFormulaGuideCard
