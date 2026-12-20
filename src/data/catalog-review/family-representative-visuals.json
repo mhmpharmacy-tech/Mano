@@ -460,23 +460,6 @@
       "limitation": "تنها نماینده دیداری شکل پودر سوسپانسیون است. تصویر متعلق به فاراموکس بی‌دی 200 mg/5 mL است؛ بسته و غلظت برند کوثر متفاوت است. از این تصویر برای انتخاب قدرت، دوز یا جایگزینی استفاده نشود."
     },
     {
-      "productKey": "family:coamoxiclav-tehranchemie-125",
-      "name": "نماینده تصویری آموکسی‌سیلین/کلاوولانات پودر سوسپانسیون خوراکی — چند برند",
-      "category": "medicine",
-      "path": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
-      "sha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
-      "visualKind": "family_representative",
-      "sourceProductKey": "family:clavicillin-kowsar",
-      "sourceName": "کلاویسیلین کوثر — آموکسی‌سیلین/کلاوولانات 400 mg + 57 mg/5 mL (بسته مرجع موجود)",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "ownerVisualApproved": true,
-      "otherBrandNames": [
-        "کوآموکسی‌کلاو تهران شیمی 125 mg + 31.25 mg/5 mL"
-      ],
-      "limitation": "تصویر فقط مرجع ظاهری خانواده آموکسی‌سیلین/کلاوولانات است. غلظت 400+57 روی بسته مرجع با محصول تهران شیمی 125+31.25 متفاوت است؛ استنباط دوز یا هم‌ارزی دارویی ممنوع است."
-    },
-    {
       "productKey": "family:dextromethorphan-exir-60",
       "name": "دکسترومتورفان اکسیر — شربت خوراکی 15 mg/5 mL، 60 میلی‌لیتر",
       "category": "medicine",
@@ -868,15 +851,13 @@
       "representedProductKeys": [
         "family:cephalexin-jaber-125",
         "family:cephalexin-loghman-125",
-        "family:cephalexin-loghman-250",
-        "family:cephalexin-kowsar-125",
-        "family:cephalexin-kowsar-250"
+        "family:cephalexin-kowsar-125"
       ],
       "otherBrandNames": [
         "سفال-ایکس دانا ۱۲۵",
         "کفالکس جابر ۱۲۵؛ بستهٔ ۲۵۰ جابر جداگانه با برچسب بازسازی منتشر شده است",
-        "سفالکسین لقمان ۱۲۵ و ۲۵۰",
-        "سفالکسین کوثر ۱۲۵ و ۲۵۰"
+        "سفالکسین لقمان ۱۲۵؛ بستهٔ ۲۵۰ لقمان جداگانه منتشر شده است",
+        "سفالکسین کوثر ۱۲۵؛ بستهٔ ۲۵۰ کوثر جداگانه منتشر شده است"
       ],
       "limitation": "تصویر بازسازی‌شده بسته تهران‌شیمی ۱۲۵ صرفاً نماینده خانواده سوسپانسیون خوراکی است؛ عکس بازسازی‌شدهٔ جداگانه کفالکس جابر ۲۵۰ ثبت شده و سایر ۲۵۰ها فقط به صورت متن هستند. تصویر برای تعیین غلظت یا دوز و تأیید متن برچسب نیست."
     },
