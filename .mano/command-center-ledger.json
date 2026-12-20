@@ -1807,6 +1807,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/2bf70e80177dadaf36351a07cf70623c3254907a"
       ],
       "note": "Mune orange, Multi strawberry and Royal pineapple 250 mL, owner attestation scoped to these files. All 47 local focused and Web tests passed plus TypeScript. No merge or deploy."
+    },
+    {
+      "id": "mano-intake-827-66de61c-four-manufacturer-packshots",
+      "type": "image-review",
+      "observed_main": "ddf070a93f14cbeedf2ba4453503a3ad330ed4a7",
+      "status": "four_exact_owner_attested_derivatives_on_pr_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/66de61c6a629cc9bede7d2645677eaa9b2d51fc1"
+      ],
+      "note": "Four exact identity references scoped to authorized files: Apovital 200, Neo Peques 8, BioFormula Zincokid 200, Vitane 200; three preserve foreign status. 48 local checks and TypeScript passed; PR-only."
     }
   ]
 }
