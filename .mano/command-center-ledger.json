@@ -1307,6 +1307,39 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/2233ed6b5a448fd22d34ca25c9edf7691b168001"
       ],
       "note": "Main diff verified to add only the evidence index, matching the checked draft blob. No other merges, branch changes or deployment."
+    },
+    {
+      "id": "merge-synthetic-587-939d0dd3",
+      "type": "merge",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "scope_verified_main_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/587",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/939d0dd3fe2a903977aedceb6b85d93737ef0d74"
+      ],
+      "note": "Exactly 13 added lab and dedicated CI paths; no product runtime, clinical data, real users, or provider deployment by this task."
+    },
+    {
+      "id": "merge-synthetic-617-7e84c321",
+      "type": "merge",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "scope_verified_main_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/617",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/7e84c32149ab510d14481fa9819d505bb0149e39"
+      ],
+      "note": "Exactly 12 added lab and dedicated CI paths; no product runtime, clinical data, real users, or provider deployment by this task."
+    },
+    {
+      "id": "merge-synthetic-631-20d5a22d",
+      "type": "merge",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "scope_verified_main_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/631",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/20d5a22d213989d52d85377b5cb38119526ac502"
+      ],
+      "note": "Exactly 11 added lab and dedicated CI paths; no product runtime, clinical data, real users, or provider deployment by this task."
     }
   ]
 }
