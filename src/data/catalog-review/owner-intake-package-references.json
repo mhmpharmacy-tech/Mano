@@ -1514,6 +1514,46 @@
         "sha256": "f3bd9ee34ccdc82c612b7e448a7a8417aef500b1f47fcf455b43fb547ed09c47",
         "originalSha256": "ae9c21c21a87aa97c7b25ed65120b5dad831f5065fbe69219a8b013cc2324cff"
       }
+    },
+    {
+      "key": "pack:osteo-healthimin-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "استئو هلثی مین",
+      "nameEn": "Osteo Healthimin",
+      "brand": "Healthimin",
+      "form": "فرآورده خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/6a37fbdadf66198075adc72b57da65c8635abef3/docs/review/care-packshot-originals/20261220-6437-6446/IMG_6438.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-osteo-healthimin-200.webp",
+        "sha256": "5f7e6735cb84005c1595ce066a4c26eef363dffffe8f9f67f7bab61f3d5bf0d0",
+        "originalSha256": "da40db1500ccf8ee1c076408a91e6b45257aefd5ec41939930cae22299cd0a36",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:pedicold-alborz-60",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "پدی کلد البرز دارو",
+      "nameEn": "Pedi Cold",
+      "brand": "البرز دارو",
+      "form": "شربت",
+      "pack": "۶۰ میلی‌لیتر",
+      "ingredients": "کلرفنیرامین و سودوافدرین",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/6a37fbdadf66198075adc72b57da65c8635abef3/docs/review/care-packshot-originals/20261220-6437-6446/IMG_6439.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pedicold-alborz-60.webp",
+        "sha256": "99fc790232f9c047a1ac8294f434bb200ffa60c585568db6fa2de80cf514e322",
+        "originalSha256": "36fbb10fd75a1558e0430e3614fd05eec48b6edd68063b77a585f59e242b5b59",
+        "rights": "owner_attested_exact_file"
+      }
     }
   ]
 }
