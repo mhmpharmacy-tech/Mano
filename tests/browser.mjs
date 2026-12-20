@@ -1079,6 +1079,20 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست/);
       assert.equal(await result.locator("img").count(), 0, "Restricted reference must remain detail-only");
     }
+    await search.fill("استامینوفن فارماشیمی");
+    const resultFor = (key) => catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="'+key+'"]') });
+    const rebuilt325 = resultFor("family:acetaminophen-pharmachemi-rectal-325");
+    const existing125 = resultFor("family:acetaminophen-pharmachemi-rectal-125");
+    await rebuilt325.waitFor();
+    assert.match(await rebuilt325.getByTestId("atlas-result-photo-status").innerText(), /بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست/);
+    const rebuiltImage = /6408f6f6359f61c2/;
+    assert.match(await rebuilt325.locator("img").getAttribute("src"), rebuiltImage);
+    assert.match(await existing125.getByTestId("atlas-result-photo-status").innerText(), /تصویر نماینده/);
+    assert.equal(await existing125.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
+    await search.fill("استامینوفن داروپخش");
+    const daroupakhsh325 = resultFor("family:acetaminophen-daroupakhsh-rectal-325");
+    await daroupakhsh325.waitFor();
+    assert.equal(await daroupakhsh325.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     const status = section.getByTestId("atlas-search-status");
