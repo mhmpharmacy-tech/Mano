@@ -1817,6 +1817,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/66de61c6a629cc9bede7d2645677eaa9b2d51fc1"
       ],
       "note": "Four exact identity references scoped to authorized files: Apovital 200, Neo Peques 8, BioFormula Zincokid 200, Vitane 200; three preserve foreign status. 48 local checks and TypeScript passed; PR-only."
+    },
+    {
+      "id": "mano-intake-827-c6c1045-six-retail-photo-refs",
+      "type": "image-review",
+      "observed_main": "ddf070a93f14cbeedf2ba4453503a3ad330ed4a7",
+      "status": "six_exact_owner_attested_derivatives_on_pr_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/c6c10456159a38a5747bd50142ba1c5d5fcffdad"
+      ],
+      "note": "Six verified Iran package photos mapped with exact retail source provenance; 30/64 intake photos. 50 local checks and TypeScript passed; ORIX preparation remains withheld. PR-only."
     }
   ]
 }
