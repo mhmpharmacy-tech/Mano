@@ -977,10 +977,33 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.setViewportSize({ width: 360, height: 820 });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
   await assertNoPageOverflow(page, "200% text-size home reflow");
-  const familyRole = await page.getByTestId('home-family-entry').boundingBox();
-  const pharmacistRole = await page.getByTestId('home-pharmacist-entry').boundingBox();
-  assert.ok(familyRole && pharmacistRole && pharmacistRole.y >= familyRole.y + familyRole.height - 1,
-    'Role entry cards must stack rather than split Persian words into narrow columns at 200% text size');
+  // Read both cards in the same frame so scrolling cannot skew their relative positions.
+  const layout = await page.getByTestId('home-role-entry').evaluate(async root => {
+    await document.fonts.ready;
+    const family = root.querySelector('[data-testid="home-family-entry"]').getBoundingClientRect();
+    const pharmacist = root.querySelector('[data-testid="home-pharmacist-entry"]').getBoundingClientRect();
+    const broken = [];
+    for (const id of ['home-family-title', 'home-family-description', 'home-pharmacist-title', 'home-pharmacist-description']) {
+      const label = root.querySelector('#' + id);
+      const bounds = label.getBoundingClientRect();
+      if (!bounds.width || !bounds.height || !label.textContent.trim()) broken.push(id);
+      const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const match of node.data.matchAll(/\S+/gu)) {
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          const parts = [...range.getClientRects()].filter(rect => rect.width > 0);
+          if (!parts.length || parts.some(rect =>
+            Math.abs(rect.top - parts[0].top) > 2 || rect.left < bounds.left - 1 || rect.right > bounds.right + 1
+          )) broken.push([id, match[0]]);
+        }
+      }
+    }
+    return { stacked: pharmacist.top >= family.bottom - 1, broken };
+  });
+  assert.ok(layout.stacked, 'Role entry cards must stack at 200% text size');
+  assert.deepEqual(layout.broken, [], 'Persian role titles and descriptions must wrap between words at 200%');
   const atlasCopy = await page.getByTestId('home-atlas-copy').boundingBox();
   assert.ok(atlasCopy && atlasCopy.width >= 160,
     'Atlas text must retain at least 160px at 360px viewport with 200% text size');

@@ -59,7 +59,7 @@ const SUPPLEMENT_HIGHLIGHT_GUIDE_IDS: Record<string, string> = {
   rec_omega3: 'supp_omega3',
 };
 
-const HOME_ROLE_CARD = 'flex min-h-[72px] w-full min-w-0 items-center gap-3 rounded-2xl border px-4 py-3 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]';
+const HOME_ROLE_CARD = 'mano-entry-card flex min-h-[72px] w-full min-w-0 items-center gap-3 rounded-2xl border px-4 py-3 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]';
 const HOME_ROLE_ICON = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl';
 
 type ToolboxSheetKey = 'core' | 'supplements' | 'more';
@@ -130,7 +130,7 @@ export const HomeScreen: React.FC = () => {
             aria-label="ادامهٔ مراقبت داروخانه (کارت مراقبت)"
             aria-describedby="home-continue-care-description"
             onClick={() => navigate({ name: 'care-cards' })}
-            className="flex min-h-[64px] w-full min-w-0 items-center gap-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-4 py-3 text-start text-[var(--mano-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]"
+            className="mano-entry-card flex min-h-[64px] w-full min-w-0 items-center gap-3 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-4 py-3 text-start text-[var(--mano-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mano-primary)]"
           >
             <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--mano-surface)]">
               <ManoFeatureGlyph iconKey="NotebookPen" className="h-5 w-5" />
