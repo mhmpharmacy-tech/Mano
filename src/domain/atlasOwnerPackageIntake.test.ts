@@ -41,7 +41,12 @@ test('approved identity-only rows are unique, traceable and available in exactly
       assert.ok(row.photo);
       assert.equal(receipt.imageReceiptSha256, row.photo.originalSha256);
       assert.equal(receipt.imageDerivativeSha256, row.photo.sha256);
-      if (row.photo.rights == null) {
+      if (row.key === 'pack:arti-cold-kids-artiman-60') {
+        assert.equal(receipt.imageRightsStatus, 'owner_supplied');
+        assert.equal(receipt.publicationScope, 'visual_identification_only');
+        assert.equal(receipt.ownerSubmissionPath, 'docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg');
+        assert.equal(row.photo.originalSha256, 'aabc091151bf452f00b569a68e785e99c3d85c954dcb41e3cb5919fdc087b53e');
+      } else if (row.photo.rights == null) {
         assert.ok([
           'pack:daymond-pediamond-dha-vitamin-d-30',
           'pack:bioformula-vitamin-d3-babies-15',
@@ -88,7 +93,20 @@ test('photo files are key-bound lossless WebP references, and held rows have no 
       assert.equal(createHash('sha256').update(originalBytes).digest('hex'), original.sha256);
     } else if ('ownerSubmissionPath' in receipt && typeof receipt.ownerSubmissionPath === 'string') {
       const originalBytes = readFileSync(new URL('../../' + receipt.ownerSubmissionPath, import.meta.url));
-      assert.equal(createHash('sha256').update(originalBytes).digest('hex'), row.photo.originalSha256);
+      if ('ownerSubmissionReceiptSha256' in receipt && typeof receipt.ownerSubmissionReceiptSha256 === 'string') {
+        const references = {
+          'pack:hakim-multikim-120': 'multikim-darunet.jpg',
+          'pack:vivatune-osticap-liquid-200': 'osticap-full.jpg',
+          'pack:alhavi-trid3-120-white-cap': 'trid3-asam.jpg',
+        } as const;
+        const reference = references[row.key as keyof typeof references];
+        assert.ok(reference, row.key);
+        assert.equal(createHash('sha256').update(originalBytes).digest('hex'), receipt.ownerSubmissionReceiptSha256);
+        const referenceBytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-approved-references/' + reference, import.meta.url));
+        assert.equal(createHash('sha256').update(referenceBytes).digest('hex'), row.photo.originalSha256);
+      } else {
+        assert.equal(createHash('sha256').update(originalBytes).digest('hex'), row.photo.originalSha256);
+      }
     }
     assert.ok(!isAtlasOwnerPackageEntry({ ...row, evidenceType: 'market_reference' }));
   }
@@ -456,7 +474,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 87);
+  assert.equal(atlasOwnerPackageEntries.length, 91);
   assert.ok(atlasOwnerPackageEntries.every(entry => atlasProductPhotoState(entry.key).kind === 'available'));
 });
 
@@ -496,4 +514,14 @@ test('three owner-approved reference files retain provenance and distinct pack v
     assert.equal(receipt.clinicalApprovalGranted, false);
     assert.equal(atlasProductPhotoState(row.key).kind, 'available');
   }
+});
+
+test('Arti Cold Kids owner image replaces the watermarked hold', () => {
+  const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:arti-cold-kids-artiman-60')!;
+  const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+  const original = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg', import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+  assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
+  assert.equal(receipt.evidenceUrl, row.sourceUrl);
+  assert.equal(atlasProductPhotoState(row.key).kind, 'available');
 });
