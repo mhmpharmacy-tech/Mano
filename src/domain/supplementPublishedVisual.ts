@@ -108,6 +108,7 @@ const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
     "path": "/assets/images/published-products/310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1.webp",
     "sha256": "310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1"
   },
+  "var_form_bebelac_lf": {"productKey":"base:bebelac-lf","path":"/assets/images/published-products/a0dd9786c63dcb57bf9bacb2ab3dd84ef7b216148ae050e105906cd2a57c11ee.png","sha256":"a0dd9786c63dcb57bf9bacb2ab3dd84ef7b216148ae050e105906cd2a57c11ee"},
   "var_form_aptamil_1": {
     "productKey": "base:aptamil-1",
     "path": "/assets/images/published-products/1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e.png",

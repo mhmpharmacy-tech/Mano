@@ -188,6 +188,18 @@ async function verifyIronProductDesign(browser) {
     await hph.locator('img').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('[data-testid="product-photo-published"] img')?.naturalWidth === 1600);
     assert.match(await hph.locator('img').getAttribute('src'), /normalized-display\/858540d284/);
+    // Formula: lactose-free does not remove the allergy warning.
+    const formulaVariant = 'var_form_bebelac_lf';
+    await openRoute(page, 'supplements-hygiene?guide=supp_formula&variant='+formulaVariant, 'supplement-variant-page-'+formulaVariant);
+    const formula = page.getByTestId('supplement-variant-page-'+formulaVariant);
+    await formula.getByRole('heading',{name:/ببلاک LF/}).first().waitFor();
+    assert.equal(await formula.getByTestId('formula-product-audience').getAttribute('aria-expanded'),'false');
+    assert.equal(await formula.getByTestId('formula-product-use').getAttribute('aria-expanded'),'false');
+    const allergy = formula.getByTestId('variant-overlap-warning');
+    await allergy.waitFor({state:'visible'});
+    assert.match(await allergy.textContent(),/آلرژی به پروتئین شیر گاو/);
+    assert.equal(await allergy.evaluate(el=>Boolean(el.closest('[hidden], [aria-hidden="true"], details:not([open])'))),false,'Allergy warning is not inside a collapsed panel');
+    await assertNoPageOverflow(page, '320px lactose-free formula detail');
     // Iron pilot: test real deep links, mobile disclosures, and deliberate selection.
     await openRoute(page, 'supplements-hygiene?guide=supp_iron&variant=var_iron_ferrofort', 'supplement-variant-page-var_iron_ferrofort');
     const ironPage = page.getByTestId('supplement-variant-page-var_iron_ferrofort');
@@ -1224,6 +1236,19 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     assert.equal(await search.evaluate(element => element === document.activeElement), true);
     assert.equal(await catalog.locator("ul > li").count(), 1);
     assert.match(await status.textContent(), /۱ نتیجه در همهٔ دسته‌ها/);
+
+    await search.fill("FTECO Nasal Aspirator");
+    const aspirator = catalog.locator('[data-atlas-product-link="pack:fteco-nasal-aspirator"]');
+    await aspirator.waitFor();
+    assert.equal(await aspirator.locator('img[src*="device-detail-references"]').count(), 0);
+    await aspirator.click();
+    const device = page.getByTestId("atlas-product-detail");
+    const caption = device.getByTestId("atlas-device-photo-caption");
+    await caption.waitFor();
+    assert.match(await caption.textContent(), /شمارهٔ مدل در عکس قابل تأیید نیست/);
+    const deviceImage = device.locator('img[src*="device-detail-references/fteco-nasal-aspirator.webp"]');
+    await deviceImage.evaluate(img => img.decode());
+    assert.equal(await deviceImage.count(), 1);
   } finally {
     await context.close();
   }

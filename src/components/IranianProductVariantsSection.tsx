@@ -6,7 +6,6 @@ import { DisclosureSection } from './DisclosureSection.tsx';
 import {
   ArrowLeftRight,
   ChevronLeft,
-  Clock,
   FlaskConical,
   Pill,
   ShieldAlert,
@@ -81,18 +80,12 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
   return (
     <div className="space-y-3" data-testid="iranian-product-variants-section">
       {/* Category guidance belongs on the hub, not the concise detail. */}
-      {!compactDetail ? <div className="rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/80 p-3.5">
-        <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
-          <Clock className="h-4 w-4 shrink-0" />
-          <span>زمان و روتین بهینه مصرف</span>
-        </div>
-        <p className="mt-1 text-xs font-bold leading-5 text-[var(--mano-ink)]">
-          {catalog.timingHeadlineFa}
-        </p>
-        <p className="mt-1 text-xs leading-6 text-[var(--mano-muted)]">
-          {catalog.timingDetailsFa}
-        </p>
-      </div> : null}
+      {!compactDetail ? (
+        <DisclosureSection tone="warm" titleFa="زمان و روش مصرف">
+          <p className="text-xs font-bold leading-5">{catalog.timingHeadlineFa}</p>
+          <p className="mt-1 text-xs leading-6 text-[var(--mano-muted)]">{catalog.timingDetailsFa}</p>
+        </DisclosureSection>
+      ) : null}
 
       {/* Product Cards with Studio 4:3 Photos & Per-Dose Ingredient Tables */}
       <div className="space-y-3 border-y border-[var(--mano-primary-border)] py-4 dark:border-[var(--mano-border)]">
