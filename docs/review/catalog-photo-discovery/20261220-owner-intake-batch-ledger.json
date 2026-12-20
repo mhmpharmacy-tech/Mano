@@ -1075,6 +1075,39 @@
         250,
         250
       ]
+    },
+    {
+      "candidate": "Pediamond DHA + Vitamin D",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "2648f7cf9ce7e53160917c5c17d4b39316b4b487220950feaab63b8d8e166106",
+      "catalogKey": "pack:daymond-pediamond-dha-vitamin-d-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://mosbatesabz.com/product/daymond-dha-and-vit-d-oral-drop/",
+      "imageDerivativeSha256": "dfbe2ec387afbc1b4af57582b9a3e6f5f753bcab0ff53c4db3a9648a2393e255",
+      "publicationScope": "owner_approved_visual_only"
+    },
+    {
+      "candidate": "BioFormula Vitamin D3 for Babies",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "6e3015972448bb786da0ff8529ee76f3c87cd26b78d0b72cfc856b9ee6343f34",
+      "catalogKey": "pack:bioformula-vitamin-d3-babies-15",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://darunet.com/product/قطره-ویتامین-د3-بایو-فرمولا/",
+      "imageDerivativeSha256": "b95dfdd22ccec9a4cbb64cbdb6c60c96cbeb688bae74312a6a4d7b41380ecaca",
+      "publicationScope": "owner_approved_visual_only"
+    },
+    {
+      "candidate": "Pedia A D Plus K",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "ae9c21c21a87aa97c7b25ed65120b5dad831f5065fbe69219a8b013cc2324cff",
+      "catalogKey": "pack:darou-afshan-pedia-ad-plus-k",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
+      "imageDerivativeSha256": "f3bd9ee34ccdc82c612b7e448a7a8417aef500b1f47fcf455b43fb547ed09c47",
+      "publicationScope": "owner_approved_visual_only"
     }
   ],
   "ownerDirectedCatalogUse": true,

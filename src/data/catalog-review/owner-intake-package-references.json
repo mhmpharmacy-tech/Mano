@@ -1457,6 +1457,63 @@
         "sourceImageUrl": "https://witalife.com/wp-content/uploads/2023/08/14265421625202171112.jpg",
         "rights": "owner_attested_exact_retail_file"
       }
+    },
+    {
+      "key": "pack:daymond-pediamond-dha-vitamin-d-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قطره پدیاموند DHA + ویتامین D دیموند",
+      "nameEn": "Pediamond DHA + Vitamin D",
+      "brand": "دیموند",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "DHA و ویتامین D",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/daymond-dha-and-vit-d-oral-drop/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-daymond-pediamond-dha-vitamin-d-30.webp",
+        "sha256": "dfbe2ec387afbc1b4af57582b9a3e6f5f753bcab0ff53c4db3a9648a2393e255",
+        "originalSha256": "2648f7cf9ce7e53160917c5c17d4b39316b4b487220950feaab63b8d8e166106"
+      }
+    },
+    {
+      "key": "pack:bioformula-vitamin-d3-babies-15",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قطره ویتامین D3 بایوفرمولا برای کودکان",
+      "nameEn": "BioFormula Vitamin D3 for Babies",
+      "brand": "بایوفرمولا",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "ویتامین D3",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darunet.com/product/قطره-ویتامین-د3-بایو-فرمولا/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bioformula-vitamin-d3-babies-15.webp",
+        "sha256": "b95dfdd22ccec9a4cbb64cbdb6c60c96cbeb688bae74312a6a4d7b41380ecaca",
+        "originalSha256": "6e3015972448bb786da0ff8529ee76f3c87cd26b78d0b72cfc856b9ee6343f34"
+      }
+    },
+    {
+      "key": "pack:darou-afshan-pedia-ad-plus-k",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قطره پدیا آ د پلاس کا",
+      "nameEn": "Pedia A D Plus K",
+      "brand": "دارو افشان شایگان",
+      "form": "قطره خوراکی",
+      "pack": "نامشخص",
+      "ingredients": "ویتامین‌های A، D و K",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-darou-afshan-pedia-ad-plus-k.webp",
+        "sha256": "f3bd9ee34ccdc82c612b7e448a7a8417aef500b1f47fcf455b43fb547ed09c47",
+        "originalSha256": "ae9c21c21a87aa97c7b25ed65120b5dad831f5065fbe69219a8b013cc2324cff"
+      }
     }
   ]
 }
