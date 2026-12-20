@@ -33,3 +33,31 @@ test('latest split keeps salt, package, and preparation boundaries distinct', ()
   assert.equal(by.get('pack:hihealth-orix-ors-orange-12')!.handlingFa, null);
   assert.match(by.get('pack:barij-appetizer-elephant-120')!.visibleWarningsFa[0], /زیر ۱۲ ماه/);
 });
+
+test('additional source-backed facts separate concentrations and international packages from dosing', () => {
+  const by = new Map(facts.items.map(f => [f.key, f]));
+  const simovit = by.get('pack:simorgh-simovit-multivitamin-30')!;
+  assert.match(simovit.compositionBasisFa!, /هر ۱ میلی‌لیتر.*نه مقدار مصرف/);
+  assert.match(simovit.storageFa!, /حداکثر یک ماه، ترجیحاً در یخچال/);
+  assert.match(simovit.distinctionFa!, /A\+D/);
+  assert.match(simovit.visibleWarningsFa[0], /متابی‌سولفیت/);
+  assert.equal(simovit.labelPopulationFa, null);
+  const colicaid = by.get('pack:meyer-colicaid-30')!;
+  assert.match(colicaid.labelScopeFa, /تأیید بسته‌بندی ایران نیست/);
+  assert.equal(colicaid.storageFa, null);
+  assert.equal(colicaid.handlingFa, null);
+  assert.equal(colicaid.labelPopulationFa, null);
+  const folico = by.get('pack:intrapharm-folico-15')!;
+  assert.match(folico.reviewHoldFa!, /غلظت عددی.*تأیید نشده/);
+  assert.equal(folico.compositionBasisFa, null);
+  assert.match(by.get('pack:ams-pedia-well-multi-30')!.storageFa!, /پس از بازکردن در یخچال/);
+});
+
+test('Bebewink leaflet quantities are a table, not a dose or an allergen-free claim', () => {
+  const ad = facts.items.find(row => row.key === 'pack:bebewink-ad-dha-30')!;
+  assert.match(ad.sourceUrl, /ADDHA-Leaflet-Abidi\.pdf$/);
+  assert.match(ad.compositionBasisFa!, /هر ۱ میلی‌لیتر.*نه مقدار مصرف/);
+  assert.match(ad.compositionFa[0], /DHA: ۱۰۰ میلی‌گرم.*D3: ۴۰۰ واحد/);
+  assert.match(ad.allergensFa!, /آلرژن ماهی.*مشخص نیست/);
+  assert.equal(ad.labelPopulationFa, null);
+});

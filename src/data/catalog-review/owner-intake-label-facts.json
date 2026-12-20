@@ -132,22 +132,23 @@
     },
     {
       "key": "pack:karen-enterameal-pediatrics-vanilla-400",
-      "sourceUrl": "https://ebneyamin.ir/Store/karen-pediatrics-entera-meal-400-g/",
-      "labelScopeFa": "نام و مشخصات بسته از عکس و فهرست بازار؛ بروشور رسمی بررسی نشده است.",
+      "sourceUrl": "https://mosbatesabz.com/product/karen-pediatrics-entera-meal-400-g/",
+      "labelScopeFa": "نوشته‌های پنل فارسی قوطی وانیلی ۴۰۰ گرمی کارن، از عکس همین بسته در صفحهٔ داروخانه؛ بروشور مستقل سازنده بررسی نشده است.",
       "compositionBasisFa": null,
       "compositionFa": [
         "پروتئین وی با منشأ شیر"
       ],
-      "allergensFa": "وی با منشأ شیر روی بسته آمده است.",
-      "storageFa": null,
+      "allergensFa": "حاوی پروتئین وی از شیر؛ عبارت «فاقد گلوتن» روی همین قوطی درج شده و به معنی فاقد شیر نیست.",
+      "storageFa": "روی قوطی: پودر در جای خشک، خنک و دور از نور، زیر ۲۵ درجه؛ پس از بازکردن قوطی حداکثر دو هفته و بدون نگهداری در یخچال. محصول آماده‌شده بلافاصله استفاده شود.",
       "handlingFa": null,
       "visibleWarningsFa": [
-        "حاوی پروتئین شیر است."
+        "حاوی پروتئین شیر است.",
+        "برای تغذیه وریدی مناسب نیست."
       ],
       "distinctionFa": "انترامیل پدیاتریکس کارن، وانیلی و ۴۰۰ گرم است. با گین‌آپ کارن یکی نیست.",
-      "reviewHoldFa": "از روی محصول مشابه، نسبت آماده‌سازی یا دستور مصرف استفاده نکنید.",
+      "reviewHoldFa": "نسبت آماده‌سازی، غلظت و انتخاب مسیر تغذیه طبق نظر تیم درمان؛ مانو دستور تهیه پیشنهاد نمی‌کند.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": null
+      "secondarySourceUrl": "https://ebneyamin.ir/Store/karen-pediatrics-entera-meal-400-g/"
     },
     {
       "key": "pack:avival-mirabel-roll-on-40",
@@ -302,22 +303,22 @@
     },
     {
       "key": "pack:bebewink-ad-dha-30",
-      "sourceUrl": "https://abidipharma.com/product/bebewink-addha/",
-      "labelScopeFa": "مرجع سازندهٔ بستهٔ ۳۰ میلی‌لیتری پرتقالی.",
-      "compositionBasisFa": null,
+      "sourceUrl": "https://abidipharma.com/wp-content/uploads/2024/07/Bebewink-ADDHA-Leaflet-Abidi.pdf",
+      "labelScopeFa": "بروشور عبیدی برای قطره خوراکی پرتقالی ۳۰ میلی‌لیتری.",
+      "compositionBasisFa": "مقادیر جدول بروشور در هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.",
       "compositionFa": [
-        "ویتامین A، ویتامین D3 و DHA"
+        "DHA: ۱۰۰ میلی‌گرم؛ ویتامین A: ۱۵۰۰ واحد بین‌المللی؛ ویتامین D3: ۴۰۰ واحد بین‌المللی."
       ],
-      "allergensFa": null,
+      "allergensFa": "در بروشور «فاقد گلوتن» ذکر شده است؛ منشأ DHA و وضعیت آلرژن ماهی از این بروشور مشخص نیست.",
       "storageFa": "طبق سازنده در بستهٔ اصلی و به‌شکل ایستاده، زیر ۲۵ درجه و دور از نور؛ از یخ‌زدن محافظت شود. مدت پس از بازکردن: یک ماه.",
       "handlingFa": null,
       "visibleWarningsFa": [
         "اگر کودک مکمل دیگری حاوی A یا D می‌گیرد یا اختلال خون‌ریزی دارد، مصرف همزمان را با داروساز بررسی کنید."
       ],
       "distinctionFa": "بب‌وینک A+D+DHA قطره است؛ دفنس بب‌وینک محصول جداگانه است.",
-      "reviewHoldFa": "مقادیر هر میلی‌لیتر تا تطبیق با بروشور همین بسته نمایش داده نمی‌شود.",
+      "reviewHoldFa": "مقدار مصرف، سن کاربرد و جایگزینی سایر فرآورده‌ها در مانو تأیید نشده است.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": null
+      "secondarySourceUrl": "https://abidipharma.com/product/bebewink-addha/"
     },
     {
       "key": "pack:biocol-kids-ctr-orange-150",
@@ -752,6 +753,99 @@
       "distinctionFa": "دفنسِ توت‌فرنگی ۱۵۰ میلی‌لیتری با قطرهٔ A+D+DHA بب‌وینک یکی نیست.",
       "reviewHoldFa": "عدد زینک گلوکونات جرم نمک است، نه مقدار روی عنصری. جدول بروشور به‌جای متن تبلیغی استفاده شده است.",
       "labelPopulationFa": "بروشور این بسته «بالای ۳ سال» را ذکر می‌کند؛ توصیهٔ مصرف شخصی نیست."
+    },
+    {
+      "key": "pack:ams-pedia-well-multi-30",
+      "sourceUrl": "https://paksalamat.com/fa/product/22",
+      "labelScopeFa": "معرفی شرکت پاک سلامت تأمین برای قطره پدیاول مولتی عرضه‌شده در ایران.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "مولتی‌ویتامین ۹‌جزئی با طعم تمشک قرمز؛ از جمله ویتامین‌های A، C، D، E و ویتامین‌های گروه B."
+      ],
+      "allergensFa": null,
+      "storageFa": "قبل از بازکردن در جای خشک و خنک و دور از دسترس کودک. طبق اعلام سازنده پس از بازکردن در یخچال.",
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این ورودی پدیاول مولتی است، نه پدیاول کامپلیت حاوی آهن.",
+      "reviewHoldFa": "مقدار هر ویتامین، مدت ماندگاری بعد از بازکردن و دستور مصرف در مانو تأیید نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://paksalamat.com/fa/product/24"
+    },
+    {
+      "key": "pack:meyer-colicaid-30",
+      "sourceUrl": "https://meyer.co.in/site3/colicaid-drops/",
+      "labelScopeFa": "مشخصات سازندهٔ خارجی برای قطره خوراکی مایر، بستهٔ ۳۰ میلی‌لیتری؛ تأیید بسته‌بندی ایران نیست.",
+      "compositionBasisFa": "ترکیبات اعلام‌شده در هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "سیمتیکون ۴۰ میلی‌گرم؛ روغن شوید ۰٫۰۰۵ میلی‌لیتر؛ روغن رازیانه ۰٫۰۰۰۷ میلی‌لیتر."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "به‌دلیل یکسان بودن نام، دستور مصرف را از بستهٔ دیگری به این محصول منتقل نکنید."
+      ],
+      "distinctionFa": "فرمول ترکیبی این بسته با قطرهٔ سیمتیکون تک‌جزئی یا هر فرآوردهٔ هم‌نام لزوماً یکی نیست.",
+      "reviewHoldFa": "سن، مقدار مصرف، تبدیل قطره و شرایط نگهداری برای بازار ایران تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:intrapharm-folico-15",
+      "sourceUrl": "https://intapharmlab.com/products/folico/",
+      "labelScopeFa": "معرفی سازنده برای قطره ۱۵ میلی‌لیتری؛ وجود قطره هم‌نام در کاتالوگ افق دارو ثبت شده است.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "اسید فولیک (ویتامین B9)؛ طعم شکلات در معرفی سازنده ذکر شده است."
+      ],
+      "allergensFa": null,
+      "storageFa": "برای بستهٔ معرفی‌شده توسط سازنده: جای خشک، زیر ۲۵ درجه و دور از نور و رطوبت؛ برچسب بستهٔ در دست را ملاک قرار دهید.",
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "فولیکو قطرهٔ اسید فولیک است؛ با قطره‌های آهن لیپوزومال همین برند یکی نیست.",
+      "reviewHoldFa": "غلظت عددی، سن و مقدار مصرف با بروشور همین بستهٔ ایران تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://ofoghdarou.com/en/catalog/products/"
+    },
+    {
+      "key": "pack:simorgh-simovit-multivitamin-30",
+      "sourceUrl": "https://simorghdarou.com/product/simovit-multivitamin/",
+      "labelScopeFa": "اطلاعات سازندهٔ ایرانی برای قطره مولتی‌ویتامین ۳۰ میلی‌لیتری سیمرغ دارو.",
+      "compositionBasisFa": "جدول سازنده بر مبنای هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "A به‌صورت پالمیتات ۱۵۰۰ واحد بین‌المللی؛ D3 برابر ۶۰۰ واحد؛ E برابر ۹ واحد.",
+        "B1: ۰٫۵، B2: ۰٫۶، B6: ۰٫۵ و نیکوتینامید: ۸ میلی‌گرم؛ B12: ۱٫۵ میکروگرم.",
+        "اسید فولیک ۱۵۰ میکروگرم و ویتامین C برابر ۳۵ میلی‌گرم."
+      ],
+      "allergensFa": "متابی‌سولفیت سدیم و اسانس پرتقال در ترکیبات درج شده‌اند.",
+      "storageFa": "در جعبه، زیر ۳۰ درجه و دور از نور مستقیم و رطوبت. پس از بازشدن حداکثر یک ماه، ترجیحاً در یخچال، طبق اعلام سازنده.",
+      "handlingFa": "طبق راهنمای شرکت، بطری را تکان دهید و در آن را پس از هر بار استفاده محکم ببندید.",
+      "visibleWarningsFa": [
+        "حاوی متابی‌سولفیت سدیم؛ اگر حساسیت شناخته‌شده دارید، برچسب را با داروساز بررسی کنید."
+      ],
+      "distinctionFa": "قطره مولتی‌ویتامین؛ متفاوت از قطره سیموویت A+D و شربت سیموویت رویال‌ژلی و زینک.",
+      "reviewHoldFa": "اطلاعات ترکیب و نگهداری است؛ سن، دوز یا جایگزینی در مانو تأیید نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:dana-omega3-plus-acde-60",
+      "sourceUrl": "https://www.daanapharma.com/ProductsDetails.php?id=256",
+      "labelScopeFa": "معرفی داروسازی دانا برای سافت‌ژل امگا۳ پلاس A+C+D+E در بستهٔ ۶۰ عددی.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "روغن ماهی به همراه ویتامین‌های A، C، D3 و E."
+      ],
+      "allergensFa": "حاوی روغن ماهی است.",
+      "storageFa": "در جای خشک و خنک، زیر ۲۵ درجه و دور از دسترس کودکان، طبق سازنده.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "در صورت حساسیت به اجزا یا مصرف داروهای مؤثر بر خون‌ریزی، پیش از مصرف با داروساز مشورت کنید."
+      ],
+      "distinctionFa": "این بستهٔ ۶۰ عددی است و مقدار ترکیبات بسته‌های دیگر به آن نسبت داده نمی‌شود.",
+      "reviewHoldFa": "مقدار روغن ماهی، EPA، DHA و ویتامین‌ها برای هر کپسول در متن همین صفحه نیامده است. سن و مقدار مصرف در مانو تأیید نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }
