@@ -1447,12 +1447,18 @@
     {
       "candidate": "Misswake Kids Snowman Toothpaste",
       "proposedSection": "oral_care",
-      "catalogKey": "pack:misswake-snowman-kids-50",
-      "decision": "identity_page_photo_held",
-      "holdReason": "Exact clean package image pending; market reference only.",
+      "catalogKey": "pack:misswake-kids-snowman-50",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
       "evidenceUrl": "https://ebneyamin.ir/Store/misswake-toothpaste-for-kids/",
-      "imageReceiptSha256": null,
-      "clinicalApprovalGranted": false
+      "imageReceiptSha256": "479a5a5103d8abd08e97b46e2b9447c72cdead3bd27e78a8b8bcfb9d798cc7b2",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "6b0434dd445b8c43decdd70273b2a6573f360bdfb0bf8e3707763444f681dfaa",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6478-6497-6503/IMG_6503-owner.webp",
+      "imageOrigin": "owner_submitted_original",
+      "imageRightsStatus": "owner_supplied",
+      "publicationScope": "visual_identification_only",
+      "imageReview": "Source crop isolated from scene; label pixels retained."
     },
     {
       "candidate": "Misswake Labubu Kids Mouthwash Blue",

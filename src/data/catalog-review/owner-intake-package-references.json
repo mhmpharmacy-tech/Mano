@@ -2011,7 +2011,7 @@
       "photo": null
     },
     {
-      "key": "pack:misswake-snowman-kids-50",
+      "key": "pack:misswake-kids-snowman-50",
       "group": "oral_care",
       "subcategory": "other",
       "nameFa": "خمیردندان کودک میسویک طرح آدم‌برفی",
@@ -2021,9 +2021,13 @@
       "pack": "۵۰ میلی‌لیتر",
       "ingredients": null,
       "market": "unspecified",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://ebneyamin.ir/Store/misswake-toothpaste-for-kids/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-misswake-kids-snowman-50.webp",
+        "sha256": "6b0434dd445b8c43decdd70273b2a6573f360bdfb0bf8e3707763444f681dfaa",
+        "originalSha256": "479a5a5103d8abd08e97b46e2b9447c72cdead3bd27e78a8b8bcfb9d798cc7b2"
+      }
     },
     {
       "key": "pack:misswake-labubu-mouthwash-blue",
