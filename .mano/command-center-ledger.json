@@ -1192,6 +1192,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/810"
       ],
       "note": "One provenance index preserves exact references to nine absent review artifacts from #746 and #728. No image bytes, active product records or deployment changes."
+    },
+    {
+      "id": "draft-582-224f59c4-static-clinical-review-hold",
+      "type": "test",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "local_4_pass_pharmacist_review_required",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/582",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/224f59c4a69b30dd3415812d2f1bffb0a26fbd86"
+      ],
+      "note": "Offline draft preview warnings remain visible before steps; synthetic negative tests reject hidden holds, release flags and injected preparation amount. No family publication or clinical sign-off."
     }
   ]
 }
