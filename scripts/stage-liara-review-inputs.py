@@ -15,6 +15,14 @@ import subprocess
 import sys
 
 ALLOWED_ROOTS = {"src", "server", "public", "scripts", "independent-backend"}
+# These exact offline research roots belong in Git and CI, not Liara source staging.
+REVIEW_ONLY_LABS = {
+    "mano-before-visit-lab",
+    "mano-medicine-rescue-lab",
+    "mano-near-miss-lab",
+    "mano-reconcile-lab",
+    "mano-supply-lab",
+}
 ROOT_INPUTS = {
     "package.json", "package-lock.json", "index.html", "server.ts", "app.cjs",
     "tsconfig.json", "vite.config.ts", "eslint.config.js", "liara.json",
@@ -35,7 +43,8 @@ def protected(path):
     if path in {"public/.well-known/assetlinks.json", "preview/index.html"}:
         return False  # Exact Android association and Vite entry; sibling paths stay excluded.
     parts = PurePosixPath(path).parts
-    return (not parts or path.startswith("/") or ".." in parts or "\\" in path
+    return (not parts or (len(parts) >= 2 and parts[0] == "scripts" and parts[1] in REVIEW_ONLY_LABS)
+            or path.startswith("/") or ".." in parts or "\\" in path
             or any(part.startswith(".") or part.casefold() in DENIED_DIRS for part in parts)
             or PurePosixPath(path).suffix.casefold() in DENIED_EXTENSIONS
             or any(word in PurePosixPath(path).name.casefold()
