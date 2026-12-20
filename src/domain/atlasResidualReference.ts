@@ -1,3 +1,4 @@
+import flixotideTurkey from '../data/catalog-review/20261220-flixotide-turkey-reference.json';
 import adultPack from '../data/catalog-review/20261220-owner-authorized-daroupakhsh-acetaminophen-325-photo.json';
 import iramox from '../data/catalog-review/20261220-iramox-250-export-reference.json';
 import regional from '../data/catalog-review/atlas-regional-pack-references.json';
@@ -47,6 +48,19 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
     return {kind:'regional_pack',path:iramox.displayPath,
       title:'ایراموکس کوثر ۲۵۰ mg/5 mL · عکس بستهٔ صادراتی',
       warning:'عکس واقعی ایراموکس ساخت کوثر با همان ماده، شکل و غلظت است؛ بستهٔ صادراتی است و ظاهر بستهٔ عرضه‌شده در ایران تأیید نشده. عکس دقیق محصول کوثر در ایران یا راهنمای تعیین دوز نیست.'};
+  }
+  if(key===flixotideTurkey.productKey && flixotideTurkey.displayScope==='atlas_detail_regional_reference_only' &&
+    flixotideTurkey.ownerReuseAttestedForExactOriginalOnly===true && flixotideTurkey.iranianRetailPackVerified===false &&
+    flixotideTurkey.labelTextVerified===false && flixotideTurkey.clinicalApprovalGranted===false &&
+    product.reportedIdentity?.active===flixotideTurkey.expectedIdentity.active &&
+    product.reportedIdentity?.form===flixotideTurkey.expectedIdentity.form &&
+    product.reportedIdentity?.strength===flixotideTurkey.expectedIdentity.strength &&
+    product.reportedIdentity?.pack===flixotideTurkey.expectedIdentity.pack &&
+    (!findPublicAtlasProduct(key) || findPublicAtlasProduct(key)?.representative===true ||
+      findPublicAtlasProduct(key)?.visual.identityConflictReferenceOnly===true)){
+    return {kind:'regional_pack',path:flixotideTurkey.displayPath,
+      title:'فلیکسوتاید ۱۲۵ میکروگرم در هر پاف، ۱۲۰ پاف · بستهٔ ترکیه',
+      warning:'نمونهٔ خارجی؛ بستهٔ بازار ایران تأیید نشده. عکس اصلی با نشان منبع نمایش داده می‌شود. برای تعیین دوز یا جایگزینی استفاده نشود.'};
   }
   const regionalPack=regional.entries.find(row=>row.productKey===key&&row.strength===product.reportedIdentity?.strength);
   if(regionalPack&&regional.displayScope==='atlas_detail_regional_reference_only'&&!regional.iranianPackVerified&&!regional.clinicalApprovalGranted){
