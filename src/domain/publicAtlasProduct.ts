@@ -32,7 +32,7 @@ for (const row of atlasOwnerPackageEntries) {
   if (row.photo) photos.set(row.key, { visual: {
     productKey: row.key, name, category: row.group, path: row.photo.path,
     clinicalApprovalGranted: false, labelTextVerified: false, visualKind: 'photographic_reference',
-    limitation: row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
+    limitation: row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
 }
 

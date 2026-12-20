@@ -1240,7 +1240,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await search.fill("FTECO Nasal Aspirator");
     const aspirator = catalog.locator('[data-atlas-product-link="pack:fteco-nasal-aspirator"]');
     await aspirator.waitFor();
-    assert.equal(await aspirator.locator('img[src*="device-detail-references"]').count(), 0);
+    assert.equal(await catalog.locator('img[src*="device-detail-references"]').count(), 0);
     await aspirator.click();
     const device = page.getByTestId("atlas-product-detail");
     const caption = device.getByTestId("atlas-device-photo-caption");
@@ -1249,6 +1249,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const deviceImage = device.locator('img[src*="device-detail-references/fteco-nasal-aspirator.webp"]');
     await deviceImage.evaluate(img => img.decode());
     assert.equal(await deviceImage.count(), 1);
+    await assertNoPageOverflow(page, "320px FTECO aspirator detail at 200% text size");
   } finally {
     await context.close();
   }
