@@ -4,8 +4,8 @@ import type { IranianPharmacyProductVariant } from '../data/iranianPediatricCata
 // Clinical sources below support ingredient-level context, not verification of the Iranian label.
 type Topic = 'ad' | 'd3' | 'adc' | 'iron' | 'ironMulti' | 'multi' | 'zinc' | 'zincMulti' | 'calcium' | 'growth' | 'probiotic' | 'eczema' | 'omega' | 'omegaZinc';
 const idsByTopic: Record<Topic, readonly string[]> = {
-  ad: ['var_vit_ad_drops','var_vit_ad_adokid','var_vit_ad_vivakids','var_vit_ad_camvit','var_vit_ad_pediabest','var_vit_ad_dayonix','var_vit_ad_hph','var_vit_ad_eurhovital'],
-  d3: ['var_vit_d3_drops','var_vit_d3_dearbear'],
+  ad: ['var_vit_ad_adokid','var_vit_ad_vivakids','var_vit_ad_camvit','var_vit_ad_pediabest','var_vit_ad_dayonix','var_vit_ad_hph','var_vit_ad_eurhovital'],
+  d3: ['var_vit_d3_pediabest_30','var_vit_d3_dearbear'],
   adc: ['var_vit_adc_vitane_kidsplus'],
   iron: ['var_iron_sideral','var_iron_liposofer','var_iron_liposofer_forte','var_iron_ferrofort','var_iron_pediabest','var_iron_lipiferr_forte','var_iron_lipoferrous','var_iron_felip_fort'],
   ironMulti: ['var_iron_feroglobin','var_iron_irofix_syrup','var_iron_vitaglobin_tonic','var_iron_vivakids_ferosis','var_iron_adzofer','var_iron_liposofer_multi'],
@@ -73,6 +73,7 @@ export function buildSupplementProductCounseling(variant: IranianPharmacyProduct
   if (!profile) return null;
   const specific: FAQ[] = [];
   const extraSources: Profile['sources'] = [];
+  if (variant.id === 'var_vit_d3_pediabest_30') extraSources.push(source('کیان سلامت پایدار — قطره ویتامین D3 پدیابست',"https://www.kiansalamat.com/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF3-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA/"));
   if (topic === 'iron' || topic === 'ironMulti') {
     specific.push(faq('سیاه شدن مدفوع یا یبوست بعد از مصرف آهن طبیعی است؟','تیره شدن مدفوع و یبوست می‌توانند از عوارض آهن خوراکی باشند. اگر کودک درد شدید، خون در مدفوع، استفراغ مکرر یا بدحالی دارد، ارزیابی پزشکی لازم است. مقدار مصرف را خودسرانه تغییر ندهید.'));
     extraSources.push(source('AAP — Iron deficiency and iron deficiency anemia, 2026',ironClinical));
