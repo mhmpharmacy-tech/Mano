@@ -556,7 +556,7 @@ export const INFANT_FORMULA_COMPARISON_CATALOG: IranianGuideProductCatalog = {
     },
     {
       id: 'var_form_bebelac_lf',
-      nameFa: 'شیرخشک بدون لاکتوز ببلاک LF / نان AL 110 (تخصصی پزشک)',
+      nameFa: 'شیرخشک بدون لاکتوز ببلاک LF (تخصصی پزشک)',
       brandMakerFa: 'فرمول تخصصی فاقد لاکتوز (Lactose-Free)',
       dosageFormFa: 'پودر شیرخشک بدون لاکتوز',
       ageRangeFa: 'بر اساس دستور پزشک (معمولاً موقت پس از اسهال)',
@@ -573,8 +573,8 @@ export const INFANT_FORMULA_COMPARISON_CATALOG: IranianGuideProductCatalog = {
       timingFa: 'دقیقاً مطابق دستور پزشک کودک.',
       storageOrSafetyNoteFa:
         'هشدار حیاتی: شیرخشک بدون لاکتوز (LF) همچنان حاوی پروتئین شیر گاو است و برای کودک دارای آلرژی به پروتئین شیر گاو (CMPA) خطرناک و ممنوع است.',
-      overlapWarningFa: 'ببلاک LF / نان AL110 مخصوص عدم تحمل لاکتوز است و هرگز جایگزین شیرخشک آلرژی (پپتی/نئوکیت) نیست.',
-      searchAliases: 'ببلاک LF نان AL110 بدون لاکتوز Lactose Free اسهال عدم تحمل لاکتوز',
+      overlapWarningFa: 'ببلاک LF حاوی پروتئین شیر گاو است و در آلرژی به پروتئین شیر گاو (CMPA) نباید جایگزین فرمول درمانی شود.',
+      searchAliases: 'ببلاک LF Bebelac LF بدون لاکتوز Lactose Free',
     },
   ],
 };
