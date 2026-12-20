@@ -14,28 +14,43 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 78);
+  assert.equal(ledger.entries.length, 105);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
   const originalKeys = ledger.entries.flatMap(x => x.catalogKey ? [x.catalogKey] : []);
   assert.equal(new Set(originalKeys).size, originalKeys.length);
   assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size, atlasOwnerPackageEntries.length);
-  for (const key of ownerRows.keys()) assert.ok(!originalKeys.includes(key));
+  assert.deepEqual(new Set(originalKeys), new Set(atlasOwnerPackageEntries.map(row => row.key)));
   for (const row of atlasOwnerPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row));
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
     assert.equal(findActiveAtlasProduct(row.key)?.reportedIdentity?.strength, null);
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key), row.key);
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key), row.key);
-    if (row.evidenceType === 'owner_supplied') {
-      const review = ownerRows.get(row.key)!;
-      assert.ok(review);
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(receipt.evidenceUrl, row.sourceUrl);
+    const review = ownerRows.get(row.key);
+    if (row.evidenceType === 'owner_supplied' && review) {
       assert.equal(review.clinicalApproved, false);
       assert.equal(review.publication, 'review_only');
       assert.ok(row.sourceUrl.endsWith('/docs/review/care-packshot-originals/' + review.filename));
-    } else {
-      assert.equal(ledger.entries.find(item => item.catalogKey === row.key)?.evidenceUrl, row.sourceUrl);
+      assert.equal(receipt.imageReceiptSha256, ownerSources.get(review.filename)?.sha256);
+      assert.equal(receipt.imageDerivativeSha256, review.sha256);
+    } else if (row.evidenceType === 'owner_supplied') {
+      assert.ok(row.photo);
+      assert.equal(receipt.imageReceiptSha256, row.photo.originalSha256);
+      assert.equal(receipt.imageDerivativeSha256, row.photo.sha256);
+      if (row.photo.rights == null) {
+        assert.ok([
+          'pack:daymond-pediamond-dha-vitamin-d-30',
+          'pack:bioformula-vitamin-d3-babies-15',
+          'pack:darou-afshan-pedia-ad-plus-k',
+        ].includes(row.key));
+        assert.equal(receipt.publicationScope, 'owner_approved_visual_only');
+      } else {
+        assert.equal(row.photo.rights, 'owner_attested_exact_file');
+      }
     }
   }
   assert.ok(!searchPublicAtlasProducts('IroVit Lipo Forte').some(p => p.packageIdentificationOnly));
@@ -55,16 +70,19 @@ test('photo files are key-bound lossless WebP references, and held rows have no 
     assert.equal(bytes.readUInt32LE(21) & 0x3fff, 1599);
     assert.equal((bytes.readUInt32LE(21) >>> 14) & 0x3fff, 1599);
     assert.ok(!sums.has(row.photo.sha256)); sums.add(row.photo.sha256);
-    if (row.evidenceType === 'owner_supplied') {
-      const review = ownerRows.get(row.key)!;
+    const review = ownerRows.get(row.key);
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(receipt.imageReceiptSha256, row.photo.originalSha256);
+    if (row.evidenceType === 'owner_supplied' && review) {
       const original = ownerSources.get(review.filename)!;
       assert.equal(row.photo.rights, 'owner_attested_exact_file');
       assert.equal(review.sha256, row.photo.sha256);
       assert.equal(original.sha256, row.photo.originalSha256);
       const originalBytes = readFileSync(new URL('../../docs/review/care-packshot-originals/' + review.filename, import.meta.url));
       assert.equal(createHash('sha256').update(originalBytes).digest('hex'), original.sha256);
-    } else {
-      assert.equal(ledger.entries.find(item => item.catalogKey === row.key)?.imageReceiptSha256, row.photo.originalSha256);
+    } else if ('ownerSubmissionPath' in receipt && typeof receipt.ownerSubmissionPath === 'string') {
+      const originalBytes = readFileSync(new URL('../../' + receipt.ownerSubmissionPath, import.meta.url));
+      assert.equal(createHash('sha256').update(originalBytes).digest('hex'), row.photo.originalSha256);
     }
     assert.ok(!isAtlasOwnerPackageEntry({ ...row, evidenceType: 'market_reference' }));
   }
@@ -344,4 +362,31 @@ test('Meyer 30 mL foreign retail photo requires its own permission and cannot be
   assert.equal(state.kind, 'available');
   assert.match(state.entry.visual.limitation!, /بسته‌بندی خارجی/);
   assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+});
+
+test('new owner submissions retain original receipts and only clean matching photos', () => {
+  const keys = ['pack:simosed-sleep-120', 'pack:nutri-fizz-calcium-forte-500', 'pack:calciren-kharazmi-200'];
+  for (const key of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.evidenceType, 'owner_supplied');
+    assert.equal(receipt.imageReceiptSha256, row.photo!.originalSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
+});
+
+test('clean replacements retain separate original receipts and exact approved retail sources', () => {
+  const cases = [
+    ['vitokid-alhavi-multivitamin-30', 'asamdaroo.com', 'a096205a8f3defc64cf8bcc81e4547fe51c505f7b02a890002eec1043be3bd0e'],
+    ['supplex-calcium-300', 'witalife.com', '18d504995e9a5769bb20e27eac401b53dd5db7fd5f9e8ef7f4bd5223615ff2f5'],
+  ];
+  for (const [slug, host, previous] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    assert.equal(row.evidenceType, 'market_and_reviewed_pack');
+    assert.equal(new URL(row.photo!.sourceImageUrl!).hostname, host);
+    assert.notEqual(row.photo!.originalSha256, previous);
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
+  }
 });

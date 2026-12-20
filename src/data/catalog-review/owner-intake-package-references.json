@@ -1389,6 +1389,305 @@
         "sha256": "fd176563b4b2f48396cd707866ffa8a1b2967de4d6a4f8fa93791d21e31ef50a",
         "originalSha256": "117b021fec4b7ec6f0556005bb5ed1e03b59064192868efc87b1e621a54dcd25"
       }
+    },
+    {
+      "key": "pack:vitarol-kharazmi-d3-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "ویتارول خوارزمی D3",
+      "nameEn": "Vitarol",
+      "brand": "خوارزمی",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darunet.com/product/kharazmi-vitarol/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitarol-kharazmi-d3-30.webp",
+        "sha256": "8e67ad1e3cd1ea6ac7c915e59254c73fc3e81312de987138e817363fb50db954",
+        "originalSha256": "e012207d70699d8e462ac96caf989d979bd5a3f24c4332bd84d647589fc3a96c",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:apovital-new-calciumsoft-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "نیو کلسیم سافت آپوویتال",
+      "nameEn": "Apovital New Calciumsaft",
+      "brand": "آپوویتال",
+      "form": "شربت",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://hivaj.com/product/apovital-new-calcium-soft-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-apovital-new-calciumsoft-200.webp",
+        "sha256": "b2d3074219bbbefad0005c3d7c2ef1a941e467e12ab52b3e73993cc8053a8f1c",
+        "originalSha256": "f38006364a38c0b2bf4e3e831fdc4dbcf8ffbc5178861d585ca4a6e195f06f78",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:vivakids-calcijoy-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسی‌جوی لیکوئید ویواکیدز",
+      "nameEn": "VivaKids Liquid Calcijoy",
+      "brand": "ویواکیدز",
+      "form": "مایع خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/vivakids-calcijoy-liquid/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vivakids-calcijoy-200.webp",
+        "sha256": "c34a039d13820a022f25a05405590672aa19d92b3d9bbba606eec2932a7b71ba",
+        "originalSha256": "84f9a1769ea711374b1afb488fb215375bfbc6c3cefffb5b27756371695aa0b2",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:kharazmi-calcium-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسیم خوارزمی",
+      "nameEn": "Kharazmi Calcium Syrup",
+      "brand": "خوارزمی",
+      "form": "شربت",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم گلوبیونات و لاکتوبیونات",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darunet.com/product/kharazmi-calcium-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-kharazmi-calcium-200.webp",
+        "sha256": "45ccbc62531f2eccc76628fde3c442e10a13f1679eb217f536004755b736ff4c",
+        "originalSha256": "46422d72467eabd64693e45a33686a8dfe5db67d8ca1b59a02c8abdbcd2e6ab0",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:nora-calci-plus",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "نورا کلسی پلاس",
+      "nameEn": "Nora Calci Plus",
+      "brand": "نورا فار",
+      "form": "شربت",
+      "pack": "۲۴۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین‌های D3 و K",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://witalife.com/product/نورا-کلسی-پلاس/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nora-calci-plus.webp",
+        "sha256": "78beda40743f868a589b9e1b70810584e546ed37a379c6e36c5e52589de2a3be",
+        "originalSha256": "de35789f2f98d849296feb356ba8344d7302c1fa56864714c12c6c9460265702",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:eurho-vital-gelee-royal-plus-200",
+      "group": "supplement",
+      "subcategory": "multivitamin",
+      "nameFa": "ژله رویال پلاس مولتی‌ویتامین یوروویتال",
+      "nameEn": "EuRho Vital Gelée Royal plus Multivitamin",
+      "brand": "یوروویتال",
+      "form": "شربت",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "ویتامین‌ها، روی، عسل و ژل رویال",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://www.eurho-vital.com/produkte/eurho-vital-gelee-royal-multivitamin/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-eurho-vital-gelee-royal-plus-200.webp",
+        "sha256": "3f84172d86bc0a36a63002d1a77fd43e50bbd9949dbadfdc42f46a3a0101118b",
+        "originalSha256": "fd30fbbd708f7c97d7e90e42b1b2654c2147b0183904ecc79c5e75aa3604b21d",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:suprabion-calcitra-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسیترا سوپرابیون",
+      "nameEn": "Suprabion Calcitra",
+      "brand": "سوپرابیون",
+      "form": "شربت",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم سیترات، ویتامین D3، منیزیم و روی",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darunet.com/product/suprabion-calcitra-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-suprabion-calcitra-200.webp",
+        "sha256": "94228959bfdbd61f471af37f63190a67d8459a686d36b55c15debb829d3dcca0",
+        "originalSha256": "07d0c2be9481e746ebb6ced3ec86de9fb879d21cbcc0829c98176d7da06ab547",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:simosed-sleep-120",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "سیموسد سیمرغ دارو عطار",
+      "nameEn": "Simosed",
+      "brand": "سیمرغ دارو عطار",
+      "form": "شربت گیاهی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "ترکیب گیاهی؛ جزئیات برچسب تأیید نشده",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://asamdaroo.com/product/simosed-sleep-relax/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-simosed-sleep-120.webp",
+        "sha256": "961e5e75cbc254edf7cdbb1e8730bb5646ee6b5afad8d67d35cfd403fd1a055d",
+        "originalSha256": "1d454bfec7fa04a324353a84be93fffeefd2b9c2ad558f0936f463dd272b59f7",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:nutri-fizz-calcium-forte-500",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسیم فورت نوتری فیز",
+      "nameEn": "Nutri Fizz Calcium Forte",
+      "brand": "Nutri Fizz",
+      "form": "قرص جوشان",
+      "pack": "۵۰۰ میلی‌گرم؛ تعداد تأیید نشده",
+      "ingredients": "کلسیم؛ مبنای مقدار نیازمند تأیید",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://ebneyamin.ir/Store/قرص-جوشان-نوتری-فیز-کلسیم-فورت-با-طعم-پر/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nutri-fizz-calcium-forte-500.webp",
+        "sha256": "8d09e0e3705bd548757baff085a77b6053f41a4e6defb75a3aeec3b101e6a229",
+        "originalSha256": "b8cec68133d4125bc7252f392a25a7529634f15af5163426b4309e8d21f54d22",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:calciren-kharazmi-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسی‌رن خوارزمی",
+      "nameEn": "Calciren",
+      "brand": "خوارزمی",
+      "form": "سوسپانسیون خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D3",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://daroomaroo.com/product/سوسپانسیون-خوراکی-کلسی-رن-calciren-oral-suspension/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-calciren-kharazmi-200.webp",
+        "sha256": "f780bf4376a9eed42f6b8428531d55d7ef1a7c839086cd2935b2407190fc9cb9",
+        "originalSha256": "8e564cfe15b0fa01d558832d8cadaddbc997aa4285884e9d134432f1aa47ddc9",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:vitokid-alhavi-multivitamin-30",
+      "group": "supplement",
+      "subcategory": "multivitamin",
+      "nameFa": "قطره ویتوکید مولتی‌ویتامین الحاوی",
+      "nameEn": "Alhavi VitoKid Multivitamin 30 mL",
+      "brand": "الحاوی",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "مولتی‌ویتامین",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/zahravi-vito-kid-multivitamin-drop/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitokid-alhavi-multivitamin-30.webp",
+        "sha256": "76b3aee339ca97761c4f0b7696a4a02ddaeaddd57658b9c14c04fefb33eb2154",
+        "originalSha256": "14de8a017f1b1fb179e9af464c50fa15cba982726f733df2f191ba402798b57a",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zahravi-Vito-kid-Multivitamin-Drop2.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
+    },
+    {
+      "key": "pack:supplex-calcium-300",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت کلسیم ساپلکس",
+      "nameEn": "SuppleX Calcium Syrup 300 mL",
+      "brand": "ساپلکس",
+      "form": "شربت",
+      "pack": "۳۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D3",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://witalife.com/product/شربت-کلسیم/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-supplex-calcium-300.webp",
+        "sha256": "44b518818092634f2498c6c1bb2d2f60a3f2863f16f7fdfe2f380829eb63622e",
+        "originalSha256": "4c762c7578ec1f63ed5c9c5b9924ac6ce1d389214753c4978ad584707b3a2256",
+        "sourceImageUrl": "https://witalife.com/wp-content/uploads/2023/08/14265421625202171112.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
+    },
+    {
+      "key": "pack:daymond-pediamond-dha-vitamin-d-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قطره پدیاموند DHA + ویتامین D دیموند",
+      "nameEn": "Pediamond DHA + Vitamin D",
+      "brand": "دیموند",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "DHA و ویتامین D",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/daymond-dha-and-vit-d-oral-drop/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-daymond-pediamond-dha-vitamin-d-30.webp",
+        "sha256": "dfbe2ec387afbc1b4af57582b9a3e6f5f753bcab0ff53c4db3a9648a2393e255",
+        "originalSha256": "2648f7cf9ce7e53160917c5c17d4b39316b4b487220950feaab63b8d8e166106"
+      }
+    },
+    {
+      "key": "pack:bioformula-vitamin-d3-babies-15",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قطره ویتامین D3 بایوفرمولا برای کودکان",
+      "nameEn": "BioFormula Vitamin D3 for Babies",
+      "brand": "بایوفرمولا",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "ویتامین D3",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://darunet.com/product/قطره-ویتامین-د3-بایو-فرمولا/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bioformula-vitamin-d3-babies-15.webp",
+        "sha256": "b95dfdd22ccec9a4cbb64cbdb6c60c96cbeb688bae74312a6a4d7b41380ecaca",
+        "originalSha256": "6e3015972448bb786da0ff8529ee76f3c87cd26b78d0b72cfc856b9ee6343f34"
+      }
+    },
+    {
+      "key": "pack:darou-afshan-pedia-ad-plus-k",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "قطره پدیا آ د پلاس کا",
+      "nameEn": "Pedia A D Plus K",
+      "brand": "دارو افشان شایگان",
+      "form": "قطره خوراکی",
+      "pack": "نامشخص",
+      "ingredients": "ویتامین‌های A، D و K",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-darou-afshan-pedia-ad-plus-k.webp",
+        "sha256": "f3bd9ee34ccdc82c612b7e448a7a8417aef500b1f47fcf455b43fb547ed09c47",
+        "originalSha256": "ae9c21c21a87aa97c7b25ed65120b5dad831f5065fbe69219a8b013cc2324cff"
+      }
     }
   ]
 }
