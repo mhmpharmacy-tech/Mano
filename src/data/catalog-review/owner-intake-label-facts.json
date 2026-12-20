@@ -1008,6 +1008,53 @@
       "reviewHoldFa": "نسبت‌ها، سن و دستور مصرف چاپی با راهنمای بالینی مانو تأیید نشده‌اند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Company-Ahura-Nini-Syrup-120.jpg"
+    },
+    {
+      "key": "pack:hihealth-app-fizz-kids-20",
+      "labelScopeFa": "عکس هم‌زمان لوله و جعبه؛ روی لوله Kids و روی جعبه ۲۰ قرص جوشان درج شده است.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "بستهٔ Kids بیست‌عددی؛ عکس یا ترکیبات آن به رکورد اپ‌فیز بدون عبارت Kids منتقل نمی‌شود.",
+      "reviewHoldFa": "دستور مصرف، ادعای اثر بر اشتها و تطابق فرمول با نسخه‌های دیگر در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-App-Fizz-20-Effervescent-Tablets.jpg",
+      "sourceUrl": "https://asamdaroo.com/product/hi-health-app-fizz-20-effervescent-tablets/"
+    },
+    {
+      "key": "pack:hihealth-app-fizz-20",
+      "labelScopeFa": "نام این رکورد با تصویری که در فهرست بازار به آن پیوست شده یکسان نیست.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "روی عکس فروشگاه عبارت Kids دیده می‌شود؛ نباید به این رکورد بدون عبارت Kids وصل شود.",
+      "reviewHoldFa": "فرمول، دستور مصرف و عکس نسخهٔ بدون عبارت Kids تا پیدا شدن برچسب دقیق نمایش داده نمی‌شوند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null,
+      "sourceUrl": "https://darunex.com/product/effervescent-tablets-of-app-fizz-health/"
+    },
+    {
+      "key": "pack:artiman-sega-nose-syrup-200",
+      "labelScopeFa": "روی بطری و جعبهٔ سگا نوز آرتیمان، شربت ۲۰۰ میلی‌لیتری خوانده می‌شود.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "عبارت تبلیغاتی روی بسته به‌معنی تأیید جایگزینی با سیمتیکون نیست."
+      ],
+      "distinctionFa": "شربت سگا نوز آرتیمان؛ این رکورد برای شناسایی بسته است.",
+      "reviewHoldFa": "ترکیبات کمی، سن و دستور مصرف با برچسب کامل همین بسته در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://darukala.ir/image/Brands/S.G%20Artiman/Sega-Nose/-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86.png",
+      "sourceUrl": "https://darukala.ir/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86"
     }
   ]
 }
