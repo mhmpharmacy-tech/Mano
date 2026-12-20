@@ -15,3 +15,10 @@ assert.deepEqual([...orderB].sort((a,b)=>a-b), [...ids].sort((a,b)=>a-b));
 assert.ok(orderB.every((id,index)=>id%2===ids[index]%2), 'Opposite modes at each ordinal with the complementary assignment');
 assert.match(html, /groupBCaseIds\.map\(id=>fixtures\.find\(c=>Number\(c\.id\)===id\)\)/);
 console.log('Scorer, trial contract and counterbalance checks passed; artificial timing, not human measurements.');
+
+const startHandler = html.split("$('start').onclick=()=>{")[1].split("$('lockDecision').onclick")[0];
+assert.doesNotMatch(startHandler,/compare\(c\)|Object\.entries\(labels\)|labels\[/);
+const lockHandler = html.split("$('lockDecision').onclick=()=>{")[1].split("$('finish').onclick")[0];
+assert.ok(lockHandler.indexOf('clearInterval(interval)') < lockHandler.indexOf('Object.entries(labels)'));
+assert.match(html, /id="observerFindings" hidden/);
+assert.match(html, /const seconds=lockedSeconds/);
