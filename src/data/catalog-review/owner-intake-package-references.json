@@ -1196,6 +1196,25 @@
         "originalSha256": "602c20296e53b16d89b813e44fcf0328ebbe10b9cfc09eec463147b5b6cab236",
         "rights": "owner_attested_exact_file"
       }
+    },
+    {
+      "key": "pack:bio-basics-children-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "بایوبیسیکس چیلدرن",
+      "nameEn": "Bio-Basics Children",
+      "brand": "Natures Only",
+      "form": "قرص جویدنی",
+      "pack": "۳۰ عدد",
+      "ingredients": "مولتی‌ویتامین و مینرال",
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://www.naturesonly.ir/bio-basics-children",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bio-basics-children-30.webp",
+        "sha256": "fd176563b4b2f48396cd707866ffa8a1b2967de4d6a4f8fa93791d21e31ef50a",
+        "originalSha256": "117b021fec4b7ec6f0556005bb5ed1e03b59064192868efc87b1e621a54dcd25"
+      }
     }
   ]
 }
