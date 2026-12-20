@@ -485,7 +485,9 @@ test('the final two exact photos are tied to their specific cross-host source re
   }
   assert.equal(atlasOwnerPackageEntries.length, 119);
   assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 95);
-  assert.ok(atlasOwnerPackageEntries.every(entry => atlasProductPhotoState(entry.key).kind === 'available'));
+  for (const entry of atlasOwnerPackageEntries) {
+    assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
+  }
 });
 
 test('Pedi Cold and Osteo Healthimin retain owner photo identity without clinical approval', () => {
