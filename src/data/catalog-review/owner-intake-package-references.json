@@ -618,9 +618,13 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://digionlinepharmacy.com/product/zingaman-apptizer/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-artiman-zingaman-120.webp",
+        "sha256": "16334216d1a0d859fa11645a23ced0dd41270286ae35d9d972e30bc813007e56",
+        "originalSha256": "b19efe749c57d0d1aec9c12bc977ab07b390364f0c1fed18765da6c12cabd41d"
+      }
     },
     {
       "key": "pack:smarty-max-attention-focus-150",
@@ -708,9 +712,13 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "DHA با منشأ جلبک",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://ebneyamin.ir/Store/klever-kids-dha-200mg-30ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bsk-clever-kids-200-30.webp",
+        "sha256": "596b60dcde82e35ab83cff3ac7849dfc7cc4de8d9ae50b50ac3c3500e4021e91",
+        "originalSha256": "350fe6715e97e83ba66759f3d7ce5d338620c581bd3802f6988966a5d7f7689c"
+      }
     },
     {
       "key": "pack:meyer-colicaid-30",
@@ -843,9 +851,13 @@
       "pack": "۲۰ عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://sabads.com/product/hi-health-app-fizz-kids/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hihealth-app-fizz-kids-20.webp",
+        "sha256": "d2427a7ea02b7c4f3240b29b6caf35df6078626d56109a6ed564ca7f94fcab8e",
+        "originalSha256": "de593218f80a4fc7ba81da2b30431115a6a41fd007a69b49071d06b1d5ab7bf5"
+      }
     },
     {
       "key": "pack:hihealth-app-fizz-20",
@@ -858,9 +870,13 @@
       "pack": "۲۰ عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://darunex.com/product/effervescent-tablets-of-app-fizz-health/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hihealth-app-fizz-20.webp",
+        "sha256": "2123b9ec5a46e71ee13123d953b7b32427e938820f51a25443f1e706225907b1",
+        "originalSha256": "4378a019dc4dd1bb0e1091e046dc538d7d021c1c22e97aaa950e250d14e3ddb2"
+      }
     },
     {
       "key": "pack:simorgh-simovit-multivitamin-30",
