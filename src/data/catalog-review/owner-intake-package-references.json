@@ -1755,6 +1755,69 @@
         "originalSha256": "36fbb10fd75a1558e0430e3614fd05eec48b6edd68063b77a585f59e242b5b59",
         "rights": "owner_attested_exact_file"
       }
+    },
+    {
+      "key": "pack:hakim-multikim-120",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت مولتی‌کیم حکیم",
+      "nameEn": "Hakim Multikim Syrup 120 mL",
+      "brand": "حکیم",
+      "form": "شربت",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی مستقل برچسب",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/شربت-مولتی-کیم/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hakim-multikim-120.webp",
+        "sha256": "97af7f7785e7d586513ec08c948188547794ca2da4c35644c6a02cfe4dc541be",
+        "originalSha256": "ad2ffffb6315867e62664e688f3ae0541104fabe1ff19597948c4968012ea7f7",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2023/10/شربت-مولتی-کیم.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
+    },
+    {
+      "key": "pack:vivatune-osticap-liquid-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "اوستی‌کپ مایع ویواتیون",
+      "nameEn": "VivaTune Osticap Liquid 200 mL",
+      "brand": "VivaTune",
+      "form": "شربت",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی مستقل برچسب",
+      "market": "unspecified",
+      "evidenceType": "maker_and_pack",
+      "sourceUrl": "https://vitapharmed.ch/en-gb/products/osticap-liquid",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vivatune-osticap-liquid-200.webp",
+        "sha256": "d8f568598add33769588f443080fd1f3e59bc7524d3e180295e9be91eb3c084a",
+        "originalSha256": "6244479970e15290b4ede3eeb43964cb73dd96a5f43fa17b8daf47608e4040e0",
+        "sourceImageUrl": "https://vitapharmed.ch/sites/default/files/Osticap%20Liquiid_0.jpg",
+        "rights": "owner_attested_exact_manufacturer_file"
+      }
+    },
+    {
+      "key": "pack:alhavi-trid3-120-white-cap",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت تری‌دی‌تری الحاوی",
+      "nameEn": "Alhavi TriD3 Syrup 120 mL (white cap)",
+      "brand": "الحاوی",
+      "form": "شربت",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی مستقل برچسب",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/alhavi-tri-d3-120-syrup-120-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-alhavi-trid3-120-white-cap.webp",
+        "sha256": "76794e2ef44f9c36d82e2a4f0c240e6ff8adae85410dda9e3c8b7571b61dab9f",
+        "originalSha256": "82475896e0cc30418f989815ea09aad4c3726f8e64a8e080a3d7061664c3c6e5",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Alhavi-Tri-D3-120-Syrup-120-ml.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     }
   ]
 }
