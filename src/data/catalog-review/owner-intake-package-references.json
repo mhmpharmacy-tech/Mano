@@ -2007,10 +2007,16 @@
       "form": "اسپری",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://mer30daru.com/product/344172/babyland-detangling-spray/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-detangling-200.webp",
+        "sha256": "1496bf25bd79c9fa271400f22287716312e5597252700395ef9305d64eac7a91",
+        "originalSha256": "c0a4ddc51a303d96e539c58f33b216c57a741bda4a512704598d929d7b5f270b",
+        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2024/02/Mer30daru-babyland-detangling-spray.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:babyland-cleansing-water-200",
@@ -2022,10 +2028,16 @@
       "form": "محلول",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://mer30daru.com/product/509669/babyland-cleansing-water/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-cleansing-water-200.webp",
+        "sha256": "5df1b5a7965379f8c00bc2503ab211ea50dff8266464bc95ed300742af1aa643",
+        "originalSha256": "e68e7702be9205000c12a4a7bae0ff78c94a3a840a1db9468a041cdc2b86f6d2",
+        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2025/11/Mer30daru-babyland-cleansing-water.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:nini-love-kids-body-lotion-200",
@@ -2037,10 +2049,16 @@
       "form": "لوسیون",
       "pack": "۲۰۰ گرم",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://mer30daru.com/product/577006/nini-love-kids-hydrating-body-lotion/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nini-love-kids-body-lotion-200.webp",
+        "sha256": "a147df004c17f83e048dd85eb2415e213e18d1c08ce97953424522395a26731e",
+        "originalSha256": "b675ed3edaac1c2affcc954341955d58792d5c2fb7bd3790f7bffcbcc5a50406",
+        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2026/07/Mer30daru-nini-love-kids-hydrating-body-lotion.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:nini-love-hair-body-foam-150",
@@ -2181,10 +2199,16 @@
       "form": "محفظه استنشاقی",
       "pack": "یک عدد",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://mer30daru.com/product/98011/fteco-aerosol-spacer-device/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-fteco-pediatric-spacer.webp",
+        "sha256": "03c9db4239e20505ce524c0e2dd4e0b520310b44a39357f85c5f05382a56386a",
+        "originalSha256": "5e2ceeae7d9dfa89cd2aa18d76de9a73ffe1a7462f946e95b1caf475f8bd5c5b",
+        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2023/08/Mer30daru-fteco-aerosol-spacer-device.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:fteco-nasal-aspirator",
@@ -2311,10 +2335,16 @@
       "form": "خمیردندان ژلی",
       "pack": "نامشخص",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://mer30daru.com/product/3517/frice-cola-kids-gel-toothpaste/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-frice-kids-gel.webp",
+        "sha256": "746f51cfe5526db77635c128da95319ce03fe995cbd914f0b214f69d69121b11",
+        "originalSha256": "6312fd78d7dc77c23b8b16d125f796a49602c3a37caa7798232fa01abfcc0c5d",
+        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2020/08/Mer30daru_خمیر-دندان-ژله-ای-کودک-فریس-با-طعم-کولا-2.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:bioprosyn-liposomal-iron-30",
