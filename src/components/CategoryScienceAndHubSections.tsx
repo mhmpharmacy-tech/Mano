@@ -541,6 +541,7 @@ export const InfantFormulaHubAndComparatorSection: React.FC<{
         <p className="text-sm leading-7">نان AL110 در کاتالوگ فعال نیست و رکورد آن از ببلاک LF و NAN ExpertPro LF جداست.</p>
         <a className="inline-flex min-h-[44px] items-center text-sm font-bold underline" href="https://grocerapp.pk/products/nestle-al-110-8952/" target="_blank" rel="noopener noreferrer">مشاهدهٔ بستهٔ AL110 در بازار پاکستان</a>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">مرجع تاریخی بازار دیگر؛ تطابق با بستهٔ بازار ایران بررسی نشده است.</p>
+        <a className="inline-flex min-h-[44px] items-center text-sm font-bold underline" href="https://www.nestle.ir/fa/brands/nan-lf" target="_blank" rel="noopener noreferrer">مرجع نستله ایران برای تغییر بسته‌بندی</a>
       </DisclosureSection>
       <DisclosureSection tone="sage" titleFa="راهنمای رده‌های شیرخشک و تصاویر">
       <VerifiedInfantFormulaGuideCard
