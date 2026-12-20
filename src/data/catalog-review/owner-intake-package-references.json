@@ -2157,10 +2157,16 @@
       "form": "محفظه استنشاقی",
       "pack": "یک عدد",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://mer30daru.com/product/98011/fteco-aerosol-spacer-device/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/f-t-e-co-pediatric-damyar-with-pediatric-mask/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-fteco-pediatric-spacer.webp",
+        "sha256": "fdae4e3871b82e751b7049abafcca2962a434517c4d493057cc9208af2a22b8a",
+        "originalSha256": "4e2e79e7bc2cb1badb57eff837d5e315a0162fbb1662701d14793609b1c17725",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/08/F.T.E-co.Pediatric-Damyar-With-Pediatric-Mask.jpg-600x600.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:fteco-nasal-aspirator",
@@ -2187,10 +2193,16 @@
       "form": "مسواک",
       "pack": "یک عدد",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-5_3/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/baby-land-kids-toothbrush-code-379-3-5-years/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-kids-toothbrush-379.webp",
+        "sha256": "610340b6f0d79dedbc8cedb12f3f5508a235f8aa4d0f922a20129112fef19476",
+        "originalSha256": "079eb3e5b6e2f7fd3ec063ee178cdf2a1fb2de622a5e04a5856f9bfe40e45146",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2020/11/Kids-Toothbrush-Baby-Land....jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:rejoy-reborn-toothbrush-202",
@@ -2266,10 +2278,16 @@
       "form": "خمیردندان ژلی",
       "pack": "۷۰ گرم",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-prodentine-kids-icecream-70.webp",
+        "sha256": "37440168f13f4027cf3d192a6ae34950ea85a90ad64768a93ce50ec5b103a442",
+        "originalSha256": "8dce45faedebb21e54a2730be9d921d25654a8928f68b43f676540757188bfb5",
+        "sourceImageUrl": "https://www.technolife.com/image/color_image_TLP-167691_0a60c257_1e14f4a5-80da-4c1d-8b0b-7a4a9fe69b4e.png",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:frice-kids-gel",

@@ -493,7 +493,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.length, 129);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 107);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 110);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -586,6 +586,42 @@ test('both approved Iranian priority syrups bind to exact retail originals and i
     assert.equal(atlasProductPhotoState(key).kind, 'available');
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
     const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-syrups/' + slug + '.jpg', import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+  }
+});
+
+test('approved device and oral-care files remain bound to their exact separate identities', () => {
+  const cases = [
+  [
+    "fteco-pediatric-spacer",
+    "webp",
+    "https://mosbatesabz.com/wp-content/uploads/2019/08/F.T.E-co.Pediatric-Damyar-With-Pediatric-Mask.jpg-600x600.webp",
+    "4e2e79e7bc2cb1badb57eff837d5e315a0162fbb1662701d14793609b1c17725"
+  ],
+  [
+    "babyland-kids-toothbrush-379",
+    "webp",
+    "https://mosbatesabz.com/wp-content/uploads/2020/11/Kids-Toothbrush-Baby-Land....jpg.webp",
+    "079eb3e5b6e2f7fd3ec063ee178cdf2a1fb2de622a5e04a5856f9bfe40e45146"
+  ],
+  [
+    "prodentine-kids-icecream-70",
+    "png",
+    "https://www.technolife.com/image/color_image_TLP-167691_0a60c257_1e14f4a5-80da-4c1d-8b0b-7a4a9fe69b4e.png",
+    "8dce45faedebb21e54a2730be9d921d25654a8928f68b43f676540757188bfb5"
+  ]
+] as const;
+  for (const [slug, ext, url, hash] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.photo?.sourceImageUrl, url);
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-device-oral/' + slug + '.' + ext, import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
   }
 });
