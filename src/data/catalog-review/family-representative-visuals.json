@@ -227,16 +227,10 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "ownerVisualApproved": true,
-      "limitation": "نمای بسته ۲۵۰ میکروگرم است، نه بسته ۵۰ میکروگرم؛ این دو قدرت قابل جایگزینی خودسرانه نیستند. اصل تصویر با زمینه آبی داخل قاب سفید نمایش داده می‌شود. برند فلیکسوتاید ۱۲۵ میکروگرم نیز فقط به‌صورت نام زیر همین تصویر معرفی می‌شود؛ هر سه قدرت ۵۰، ۱۲۵ و ۲۵۰ مجزا هستند و دوز از روی تصویر تعیین نمی‌شود.",
+      "limitation": "نمای بستهٔ فلوتیزوکس جابر ۲۵۰ میکروگرم است، نه بستهٔ ۵۰ میکروگرم. فلیکسوتاید ۱۲۵ عکس مستقل از بستهٔ خارجی در صفحهٔ اختصاصی دارد؛ هیچ‌یک برای تعیین دوز استفاده نمی‌شود.",
       "sourceEvidence": [
         "https://pillix.ir/medicine/med-bv3b",
         "https://www.darooha.com/brands/flutizox-50-mcg-1dose"
-      ],
-      "representedProductKeys": [
-        "family:flixotide-armad-mdi-125"
-      ],
-      "otherBrandNames": [
-        "فلیکسوتاید ۱۲۵ میکروگرم در هر پاف"
       ]
     },
     {
