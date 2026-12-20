@@ -2601,6 +2601,130 @@
         "sha256": "a4ce109441ddfee3c5bf879c384c52da76107a8f78e2d5ab6079fb26085fb43d",
         "originalSha256": "acc0842707e4f80189ef4aab63cc7e4679b2a443272aa13d0184cd2ff1bcfed5"
       }
+    },
+    {
+      "key": "pack:vivakids-lacinfant-baby-15",
+      "group": "supplement",
+      "subcategory": "probiotics",
+      "nameFa": "لاکت اینفنت بیبی ویواکیدز",
+      "nameEn": "VivaKids LacInfant Baby",
+      "brand": "VivaKids",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/قطره-لاکت-اینفنت-ویواکیدز/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vivakids-lacinfant-baby-15.webp",
+        "sha256": "a9ec2969a4b973e657fb750d250b8e4bb5da5b3342268068367caacd65b86a71",
+        "originalSha256": "b0da72aa7c54a406835736087d8c3bac0a46e2b3dbfd2e6bf04292c1057643e3",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2024/05/قطره-لاکت-اینفنت-ویواکیدز-1.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:vitabiotics-immunace-liquid-200",
+      "group": "supplement",
+      "subcategory": "multivitamin",
+      "nameFa": "ایمیونس مایع ویتابیوتیکس",
+      "nameEn": "Vitabiotics Immunace Liquid",
+      "brand": "Vitabiotics",
+      "form": "مایع خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://genesabz.com/product/14750/vitabiotics-immunace",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitabiotics-immunace-liquid-200.webp",
+        "sha256": "289cc385d560d739db5f9f9b691640d4a84f7eb32de8ce929d00fa10309f20d3",
+        "originalSha256": "766f90db3fa96b4fb4c7c8b95e8856ca7dcd046a4f708fde51f912022fe514e9",
+        "sourceImageUrl": "https://genesabz.com/storage/uploads/all/2023/02/Vitabiotics-Immunace-Liquid-200-ml..webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:baby-and-dad-royal-sleep-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "رویال اسلیپ بیبی اند دد",
+      "nameEn": "Baby & Dad Royal Sleep",
+      "brand": "Baby & Dad",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://prodaru.ir/product/قطره-ملاتونین-رویال-اسلیپ-30-میلی-لیتر/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-baby-and-dad-royal-sleep-30.webp",
+        "sha256": "ecf07ab803d38ce08f5c88d9c4867ba904f1a8ef381745f5ed547e3dbbc3307b",
+        "originalSha256": "c933b96cd30fa047b55c53c12e33d65e0322df66ad03d349e433c97819230165",
+        "sourceImageUrl": "https://prodaru.ir/wp-content/uploads/2025/10/رويال-اسليپ-ملاتونين-1-ميلي-گرم-قطره-30-ميلي-ليتر.png",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:vitane-irovit-lipo-forte-30",
+      "group": "supplement",
+      "subcategory": "iron",
+      "nameFa": "آیروویت لیپو فورت ویتان",
+      "nameEn": "Vitane IroVit Lipo Forte",
+      "brand": "Vitane",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/قطره-آیروویت-ویتان/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitane-irovit-lipo-forte-30.webp",
+        "sha256": "a3ded511fbc0331cc44a3795c7727f9a499520cb9ed3dc962e33b3fdde8500b0",
+        "originalSha256": "c9d49d563280afd98ef178f81a3de7cd431a23898a0f080234f4ecac27b01fdb",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2023/10/قطره-آیروویت-لیپو-فورت-ویتان-2.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:alltone-allbone-liquid-200",
+      "group": "appetite_growth",
+      "subcategory": "other",
+      "nameFa": "آل‌بون مایع آلتون",
+      "nameEn": "Alltone AllBone Liquid Vanilla Banana",
+      "brand": "Alltone",
+      "form": "مایع خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "unspecified",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://alltone.info/products/allbone/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-alltone-allbone-liquid-200.webp",
+        "sha256": "26c128f7e7d14a1ea9a7cbfe63407b0481a7a189200ad43b9c2f21193b1e143c",
+        "originalSha256": "e464d15f4dd849e3da4c33d6bb62cc1173dc709cd0e40a83fa2064ba0ec55851"
+      }
+    },
+    {
+      "key": "pack:simorgh-attentalin-120",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "اتنتالین سیمرغ دارو عطار",
+      "nameEn": "Simorgh Attentalin",
+      "brand": "سیمرغ دارو عطار",
+      "form": "شربت",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/simorgh-darou-attar-attentalin-syrup-120-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-simorgh-attentalin-120.webp",
+        "sha256": "d86717ac0592b79494a8dc51dd78cf695fa1961d5b6f7d69a1b72d5b6d3d22c7",
+        "originalSha256": "9249b5a71a20b99758d4b67786351a9a2fde64ac7db0e122bf21117671abee58",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Simorgh-Darou-Attar-Attentalin-Syrup-120-ml.jpg",
+        "rights": "retailer_published_source"
+      }
     }
   ]
 }
