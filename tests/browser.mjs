@@ -126,6 +126,34 @@ async function verifyIronProductDesign(browser) {
     const page = await context.newPage();
     await page.goto(`${origin}/?autostart=1`, { waitUntil: 'networkidle' });
     await page.getByTestId('home-screen').waitFor();
+    // Owner-provided packaging references, not clinical advice or cross-variant substitution.
+    await openRoute(page, 'supplements-hygiene?guide=supp_zinc_multi&variant=var_multi_adzir', 'supplement-variant-page-var_multi_adzir');
+    const adzir = page.getByTestId('supplement-variant-page-var_multi_adzir').getByTestId('owner-supplement-card-photo');
+    await adzir.locator('img').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('[data-testid="owner-supplement-card-photo"] img')?.naturalWidth === 1600);
+    assert.match(await adzir.textContent(), /آدزیر.*۳۰ میلی‌لیتر/);
+    await openRoute(page, 'supplements-hygiene?guide=supp_food_cereal&variant=var_food_gainup_pediatric', 'supplement-variant-page-var_food_gainup_pediatric');
+    const gain = page.getByTestId('supplement-variant-page-var_food_gainup_pediatric');
+    const cover = gain.getByTestId('owner-supplement-card-photo');
+    await cover.locator('img').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('[data-testid="owner-supplement-card-photo"] img')?.naturalWidth === 1600);
+    assert.match(await cover.textContent(), /موزی.*نمونهٔ یکی از طعم‌ها/);
+    const variants = gain.getByTestId('supplement-pack-flavors');
+    await variants.locator('summary').press('Enter');
+    assert.equal(await variants.evaluate(el => el.open), true);
+    assert.equal(await variants.locator('img').count(), 5);
+    assert.equal(new Set(await variants.locator('img').evaluateAll(imgs => imgs.map(img => img.getAttribute('src')))).size, 5);
+    await assertNoPageOverflow(page, '320px GainUp pack references');
+    await openRoute(page, 'supplements-hygiene?guide=supp_food_cereal&variant=var_food_pediasure_complete', 'supplement-variant-page-var_food_pediasure_complete');
+    const completePhoto = page.getByTestId('supplement-variant-page-var_food_pediasure_complete').getByTestId('owner-supplement-card-photo');
+    await completePhoto.locator('img').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('[data-testid="owner-supplement-card-photo"] img')?.naturalWidth === 1600);
+    assert.match(await completePhoto.textContent(), /کامپلیت وانیلی ابوت ۹۰۰ گرم.*بسته‌بندی خارجی.*Smart Choice FSMP نیست/);
+    await openRoute(page, 'supplements-hygiene?guide=supp_vit_ad_d3&variant=var_vit_ad_hph', 'supplement-variant-page-var_vit_ad_hph');
+    const hph = page.getByTestId('supplement-variant-page-var_vit_ad_hph').getByTestId('product-photo-published');
+    await hph.locator('img').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('[data-testid="product-photo-published"] img')?.naturalWidth === 1600);
+    assert.match(await hph.locator('img').getAttribute('src'), /normalized-display\/858540d284/);
     // Iron pilot: test real deep links, mobile disclosures, and deliberate selection.
     await openRoute(page, 'supplements-hygiene?guide=supp_iron&variant=var_iron_ferrofort', 'supplement-variant-page-var_iron_ferrofort');
     const ironPage = page.getByTestId('supplement-variant-page-var_iron_ferrofort');

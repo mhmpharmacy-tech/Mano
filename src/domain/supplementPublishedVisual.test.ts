@@ -15,7 +15,7 @@ test('explicit supplement references are unique published assets with fixed hash
  }
 });
 test('generic categories and ambiguous product variants cannot borrow package photos',()=>{
- for(const id of ['var_vit_ad_drops','var_vit_d3_drops','var_omega3_eurhovital_kids_zink','var_vit_ad_hph','var_iron_pediabest','var_iron_feroglobin','var_multi_adzir','var_form_bebelac_lf','var_unknown','toString','__proto__'])
+ for(const id of ['var_vit_ad_drops','var_vit_d3_drops','var_omega3_eurhovital_kids_zink','var_iron_pediabest','var_iron_feroglobin','var_multi_adzir','var_form_bebelac_lf','var_unknown','toString','__proto__'])
    assert.equal(supplementPublishedVisualFor(id),undefined);
 });
 
@@ -56,4 +56,13 @@ test('twenty audited supplement cards resolve their already-published pack refer
  assert.notEqual(supplementPublishedVisualFor('var_zinc_razak_10mg_syrup')?.visual.path,supplementPublishedVisualFor('var_zinc_sulfate_syrup')?.visual.path);
  assert.notEqual(supplementPublishedVisualFor('var_iron_lipiferr_forte')?.visual.path,supplementPublishedVisualFor('var_iron_liposofer')?.visual.path);
  assert.match(supplementPublishedVisualFor('var_food_cerelac_almond')?.caption??'',/نمای قوطی.*تصویر ساشه نیست/);
+});
+
+test('HPH uses the independently retained clean, normalized bottle reference',()=>{
+ const result=supplementPublishedVisualFor('var_vit_ad_hph');
+ assert.ok(result);
+ assert.equal(result.visual.productKey,'base:hegmatan-ad-drops');
+ assert.equal(result.visual.sha256,'858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5');
+ assert.match(result.caption,/نمای بطری ۳۰ میلی‌لیتری/);
+ assert.equal(result.visual.clinicalApprovalGranted,false);
 });
