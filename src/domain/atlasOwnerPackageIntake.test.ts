@@ -493,7 +493,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.length, 129);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 105);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 107);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -558,5 +558,34 @@ test('new owner scene crops retain originals and distinct visual identities', ()
     const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6478-6497-6503/IMG_' + n + '-owner.webp', import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo!.originalSha256);
     assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
+});
+
+test('both approved Iranian priority syrups bind to exact retail originals and identity only', () => {
+  const cases = [
+  [
+    "healthimin-zinc-gluconate-120",
+    "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup.jpg",
+    "261acd8eb675530fd1a469f60328bbef3df979447ff8624ef0f76bc1b412959a"
+  ],
+  [
+    "pelaroka-kids-120",
+    "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-l.jpg",
+    "874715a268c173f025282bd10e1640379a28ed51eaedcd9ba2e8c8051ae8da3d"
+  ]
+] as const;
+  for (const [slug, url, hash] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.pack, '۱۲۰ میلی‌لیتر');
+    assert.equal(row.photo?.sourceImageUrl, url);
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-syrups/' + slug + '.jpg', import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
   }
 });

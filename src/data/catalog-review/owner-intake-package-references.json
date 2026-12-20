@@ -2096,10 +2096,16 @@
       "form": "شربت",
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/healthimin-zinc-gluconate-syrup-120-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-healthimin-zinc-gluconate-120.webp",
+        "sha256": "23d7e19726dd047cea99bec01224972307edfa26d6058f55f47333a7b8130dfe",
+        "originalSha256": "261acd8eb675530fd1a469f60328bbef3df979447ff8624ef0f76bc1b412959a",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:pelaroka-kids-120",
@@ -2111,10 +2117,16 @@
       "form": "شربت",
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pelaroka-kids-120.webp",
+        "sha256": "92face6a56f61cc1f09891f93474f37a160caaf65adb6b427681095e56f98856",
+        "originalSha256": "874715a268c173f025282bd10e1640379a28ed51eaedcd9ba2e8c8051ae8da3d",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-l.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:eurhovital-kids-fizz-cola-20",
