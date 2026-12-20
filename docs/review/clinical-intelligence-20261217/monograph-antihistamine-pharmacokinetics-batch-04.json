@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "282ad73cdff1c52e3af823a3c37634968676ada1",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Professional drafts only. Route, indication, country, population, and source-access boundaries preserved. No clinical onset inferred from Tmax, no global sedation ranking or anticholinergic score without comparable evidence, no prescribing or publication.",
+  "sourceRegister": {
+    "lor": {
+      "url": "https://www.medicines.org.uk/emc/product/4567/smpc",
+      "section": "4.1–4.5, 4.8, 5.1–5.2",
+      "access": "direct HTML",
+      "scope": "UK syrup, revised August 2023"
+    },
+    "des": {
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=c671342e-69a2-4ca5-abc2-8166ed4240d4&type=display",
+      "section": "1, 2.5, 4, 6, 8.4, 12.3",
+      "access": "direct HTML",
+      "scope": "US CLARINEX label, oral"
+    },
+    "fexPK": {
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK556104/",
+      "section": "Pharmacokinetics, specific populations",
+      "access": "direct HTML",
+      "scope": "secondary reference; adult PK, no primary PK report reviewed in full"
+    },
+    "fexOTC": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fe864426-c0d6-492a-96be-cd44fd9ca054",
+      "section": "Drug Facts: uses, warnings, directions",
+      "access": "direct HTML",
+      "scope": "US OTC suspension September 2026"
+    },
+    "ketOral": {
+      "url": "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
+      "section": "4.1–4.8, 5.1–5.2, pages 1–4",
+      "access": "direct PDF text and visual inspection of pages 1–4",
+      "scope": "Irish oral solution SmPC 2021, historical reference"
+    },
+    "ketEye": {
+      "url": "https://www.medicines.org.uk/emc/product/4327/smpc",
+      "section": "2, 4.1–4.5, 5.1–5.2",
+      "access": "direct HTML",
+      "scope": "UK ophthalmic solution SmPC revised September 2025"
+    },
+    "ketStudy": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1600111/",
+      "section": "abstract",
+      "access": "indexed abstract only; direct page inaccessible",
+      "scope": "1992 adult male volunteers, oral syrup/capsule"
+    }
+  },
+  "rows": [
+    {
+      "id": "loratadine-oral",
+      "mechanismFa": "آنتاگونیست H1 با اثر عمدتاً محیطی؛ متابولیت فعال دسلوراتادین در اثر بالینی نقش دارد.",
+      "pkFa": "عبور اول کبدی عمدتاً از CYP3A4 و CYP2D6؛ Tmax داروی مادر ۱ تا ۱٫۵ ساعت و متابولیت ۱٫۵ تا ۳٫۷ ساعت در مرجع گزارش شده است.",
+      "halfLife": [
+        {
+          "analyte": "loratadine",
+          "valueText": "8.4 h",
+          "population": "healthy adults, mean",
+          "route": "oral",
+          "sourceId": "lor"
+        },
+        {
+          "analyte": "desloratadine metabolite",
+          "valueText": "28 h",
+          "population": "healthy adults, mean",
+          "route": "oral loratadine",
+          "sourceId": "lor"
+        }
+      ],
+      "refs": [
+        "lor"
+      ],
+      "safetyFa": "در SmPC بریتانیا رژیم کودکان ۲ تا ۱۲ سال بر اساس وزن تفکیک می‌شود؛ به حجم شربت ایران منتقل نشود. مهارکننده‌های CYP3A4/2D6 می‌توانند مواجهه را افزایش دهند. خواب‌آلودگی ممکن است؛ از مصرف تکراری با دسلوراتادین یا سایر آنتی‌هیستامین‌ها بدون بررسی اجتناب شود.",
+      "renalHepaticFa": "اختلال شدید کبدی نیازمند بازبینی رژیم است؛ در اختلال کلیوی مواجهه ممکن است افزایش یابد. جدول اختصاصی کودک ایران بررسی نشده.",
+      "active": "لوراتادین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:loratadine-tehranchemie-60",
+        "family:loratadine-nixada-60"
+      ],
+      "clinicalOnset": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "anticholinergicBurdenScore": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "desloratadine-oral",
+      "mechanismFa": "آنتاگونیست H1 با اثر عمدتاً محیطی.",
+      "pkFa": "متابولیسم به ۳-هیدروکسی‌دسلوراتادین؛ در برخی افراد متابولیسم کند و مواجهه بیشتر است. در برچسب آمریکا شواهد PK کودکان با مقایسه مواجهه بزرگسالان ارائه شده‌اند.",
+      "halfLife": [
+        {
+          "analyte": "desloratadine",
+          "valueText": "~27 h",
+          "population": "US label general adult reference; not infant-specific",
+          "route": "oral",
+          "sourceId": "des"
+        }
+      ],
+      "refs": [
+        "des"
+      ],
+      "safetyFa": "در برچسب CLARINEX رینیت فصلی از دو سال و رینیت دائمی و کهیر ایدیوپاتیک مزمن از شش ماه مجوز دارد. این موارد مختص برچسب آمریکاست. خواب‌آلودگی همچنان ممکن است؛ حساسیت به لوراتادین یا دسلوراتادین بررسی شود.",
+      "renalHepaticFa": "در کودکان دارای اختلال کلیوی یا کبدی توصیه دوز به علت کمبود داده ارائه نشده است؛ رژیم بزرگسالان به کودک منتقل نشود.",
+      "active": "دس لوراتادین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:dezokid-alhavi-120",
+        "family:desloratadine-asa-60",
+        "family:neotadine-abidi-120"
+      ],
+      "clinicalOnset": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "anticholinergicBurdenScore": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "fexofenadine-oral-suspension",
+      "mechanismFa": "آنتاگونیست H1 با اثر عمدتاً محیطی.",
+      "pkFa": "متابولیسم محدود؛ اختلال کلیه می‌تواند مواجهه و نیمه‌عمر را افزایش دهد. عدد زیر از مرجع ثانویه و داده داوطلب سالم است.",
+      "halfLife": [
+        {
+          "analyte": "fexofenadine",
+          "valueText": "14.4 h",
+          "population": "healthy adult volunteers, secondary source",
+          "route": "oral",
+          "sourceId": "fexPK"
+        }
+      ],
+      "refs": [
+        "fexPK",
+        "fexOTC"
+      ],
+      "safetyFa": "با آب مصرف شود؛ آبمیوه و مصرف هم‌زمان آنتی‌اسید آلومینیوم/منیزیم می‌توانند جذب را مختل کنند. برچسب OTC آمریکا برای زیر دو سال ارجاع به پزشک دارد؛ مجوز اندیکاسیون‌های نسخه‌ای را از این برچسب استنتاج نکنید. کم‌خواب‌آور بودن به معنی فقدان عوارض CNS نیست.",
+      "renalHepaticFa": "اختلال کلیه به بررسی اختصاصی نیاز دارد؛ جدول OTC یا دوز بزرگسالان مبنای محاسبه خودکار نیست.",
+      "active": "فکسوفنادین هیدروکلراید",
+      "forms": [
+        "سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:fexofenadine-shayegan-120",
+        "family:fexofenadine-kharazmi-120",
+        "family:fexofenadine-amin-120",
+        "family:kidofast-alhavi-120",
+        "family:allerband-darudarman-120",
+        "family:allegrax-omid-100"
+      ],
+      "clinicalOnset": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "anticholinergicBurdenScore": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "ketotifen-oral-syrup",
+      "mechanismFa": "مهار H1 و اثر مهاری بر آزادسازی برخی میانجی‌های آلرژیک؛ داروی برونکودیلاتور نجات نیست.",
+      "pkFa": "در SmPC خوراکی ایرلند زیست‌فراهمی حدود ۵۰٪ و Tmax ۲ تا ۴ ساعت گزارش شده است. دفع دومرحله‌ای است؛ کلیرانس در کودک زیر سه سال بیشتر گزارش شده، ولی این اطلاعات به دوز ایران منتقل نمی‌شود.",
+      "halfLife": [
+        {
+          "analyte": "ketotifen",
+          "valueText": "3–5 h",
+          "phase": "initial",
+          "population": "general label, not age-specific",
+          "route": "oral",
+          "sourceId": "ketEye"
+        },
+        {
+          "analyte": "ketotifen",
+          "valueText": "21 h",
+          "phase": "terminal",
+          "population": "general oral PK in SmPC",
+          "route": "oral",
+          "sourceId": "ketOral"
+        },
+        {
+          "analyte": "ketotifen",
+          "valueText": "7–27 h (mean ~12 h)",
+          "phase": "terminal",
+          "population": "healthy adult males, 1992 study",
+          "route": "oral syrup/capsule",
+          "sourceId": "ketStudy"
+        }
+      ],
+      "refs": [
+        "ketOral",
+        "ketEye",
+        "ketStudy"
+      ],
+      "safetyFa": "SmPC ایرلند رژیم خوراکی از دو سال دارد؛ صرع، شیردهی و مصرف هم‌زمان داروهای خوراکی ضددیابت در آن منع مصرف‌اند. خواب‌آلودگی، خشکی دهان، افزایش وزن و تحریک‌پذیری یا بی‌خوابی به‌ویژه در کودکان گزارش شده‌اند. داروهای تضعیف‌کننده CNS و سایر آنتی‌هیستامین‌ها نیازمند بررسی‌اند. خشکی دهان نشانه‌ای برای پایش است نه امتیاز اثبات‌شده بار آنتی‌کولینرژیک.",
+      "renalHepaticFa": "SmPC ایرلند داده کافی برای توصیه دوز اختلال کلیوی یا کبدی ندارد. وجود مالتیتول و اتانول در فرآورده مرجع به نسخه ایران تعمیم داده نشود.",
+      "limitsFa": "تفاوت نیمه‌عمر نهایی مطالعه قدیمی با خلاصه برچسب حفظ شده است؛ مطالعه کامل مستقیماً در دسترس نبود. از این اعداد فاصله مصرف یا اثر بالینی استنتاج نشود.",
+      "active": "کتوتیفن",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:ketotifen-alborz",
+        "family:amiten-amin",
+        "family:ketotifen-kharazmi-60",
+        "family:ketotifen-abidi",
+        "family:zadikid-alhavi",
+        "family:ketof-behestan"
+      ],
+      "clinicalOnset": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "anticholinergicBurdenScore": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "ketotifen-ophthalmic",
+      "mechanismFa": "مهار H1 موضعی؛ فعالیت پایدارسازی ماست‌سل در مطالعات پیش‌بالینی مطرح است.",
+      "pkFa": "در مطالعه ۱۸ داوطلب سالم پس از ۱۴ روز مصرف چشمی، غلظت پلاسمایی در اکثر موارد کمتر از حد اندازه‌گیری ۲۰ pg/mL بود؛ نه معادل جذب صفر.",
+      "halfLife": null,
+      "halfLifeReason": "No validated ocular clinical half-life in cited human study; oral half-life must not be transferred.",
+      "refs": [
+        "ketEye"
+      ],
+      "safetyFa": "در SmPC بریتانیا برای کونژکتیویت آلرژیک فصلی از سه سالگی و ایمنی زیر سه سال اثبات نشده است. غلظت ۰٫۲۵ mg/mL پایه معادل ۰٫۳۴۵ mg/mL فومارات در مرجع؛ مبنای نمک یا پایه در ایران بررسی شود. تماس نوک قطره‌چکان با سطوح و استفاده همراه لنز طبق برچسب کنترل شود. درد چشم یا کاهش دید نیازمند ارزیابی است.",
+      "renalHepaticFa": "تنظیم دوز اختصاصی کودک برای نسخه ایران بررسی نشده است.",
+      "active": "کتوتیفن (به صورت فومارات)",
+      "forms": [
+        "محلول قطره چشمی"
+      ],
+      "productKeys": [
+        "family:ketoftalmic-sina-5",
+        "family:ketozifen-behvazan-5",
+        "family:ketson-toliddaru-5"
+      ],
+      "clinicalOnset": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "anticholinergicBurdenScore": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "displayScope": "atlas_detail_regional_reference_only",
+  "origin": "third_party_product_photographs",
+  "reuse": "owner_attested_for_these_two_exact_files_2026-12-18",
+  "independentRightsVerified": false,
+  "iranianPackVerified": false,
+  "labelTextVerified": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "family:pulmicort-cobel-neb-025",
+      "strength": "0.25 mg/mL",
+      "strengthFa": "۰٫۲۵ mg/mL",
+      "displayPath": "/assets/images/regional-pack-references/618fd28cb603b403cea4c82f1fe97080120c8b20b2b2e0f5e4a5648e1bb6adab.webp",
+      "sourceUrl": "https://darooway.com/drug/8699786520011",
+      "sourceImageUrl": "https://darooway.com/img/source/8699786520011.png",
+      "sourceSha256": "95900d889c58e9abcef0bd644d7586744afa35317b93bcf56aba6c6a6665e16f",
+      "displaySha256": "618fd28cb603b403cea4c82f1fe97080120c8b20b2b2e0f5e4a5648e1bb6adab",
+      "market": "Turkey listing; Iranian importer not established"
+    },
+    {
+      "productKey": "family:pulmicort-cobel-neb-05",
+      "strength": "0.5 mg/mL",
+      "strengthFa": "۰٫۵ mg/mL",
+      "displayPath": "/assets/images/normalized-display/12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31.webp",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/b298a9ee0f90948649ff85fb6fb2ce35f9b56d71/docs/review/packshots/20261215-direct-three-recovered/manifest.json",
+      "sourceImageUrl": "https://cdn.salla.sa/YOmDa/jmx0pEwRS5mtfs4dDylLF6HGEl8u2G9DvshwTZ4o.png",
+      "sourceSha256": "12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31",
+      "displaySha256": "6a976e082cd8bc9e03e01c90832d1f64b7a46e375bf26f1e9dc550f7924e2e43",
+      "market": "Arabic regional pack; Iranian importer not established"
+    }
+  ]
+}

@@ -1,21 +1,46 @@
+import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { AtlasBrowseSession, type AtlasBrowseState } from '../components/atlasBrowseSession.ts';
 import { AtlasProductDetail } from '../components/AtlasProductDetail.tsx';
 import { AtlasCompare } from '../components/AtlasCompare.tsx';
+import { LensLabelLookup } from '../components/LensLabelLookup.tsx';
 import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
 import { useMano } from '../state/ManoStore.tsx';
 
 export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
   const { navigate } = useMano();
+  const [snapshot, remember] = useState<AtlasBrowseState | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const previousProduct = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (productKey) {
+      previousProduct.current = productKey;
+      return;
+    }
+    const key = previousProduct.current;
+    previousProduct.current = null;
+    if (!key || !listRef.current) return;
+    const links = Array.from(listRef.current.querySelectorAll<HTMLAnchorElement>('[data-atlas-product-link]'));
+    const target = links.find(link => link.dataset.atlasProductLink === key && link.getClientRects().length > 0)
+      ?? listRef.current.querySelector<HTMLInputElement>('input[type="search"]');
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, [productKey]);
   if(productKey) return <AtlasProductDetail key={productKey} productKey={productKey}/>;
-  return <div dir="rtl" className="mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
-    <button type="button" onClick={() => navigate({ name: 'home' })} className="mano-btn-outline min-h-[44px]">بازگشت به خانه</button>
-    <header className="space-y-2 rounded-2xl border border-[var(--mano-primary-border)] bg-[var(--mano-surface)] p-5">
-      <p className="text-xs font-bold text-[var(--mano-primary)]" lang="en" dir="ltr">MANO ATLAS</p>
-      <h1 className="font-display-fa text-xl font-extrabold">چه محصولی را می‌خواهید بشناسید؟</h1>
-      <p className="text-sm leading-7">نام فارسی یا انگلیسی، برند یا غلظت را جست‌وجو کنید و بسته‌بندی را با محصول خود مقایسه کنید.</p>
-      <p className="text-xs leading-6 text-[var(--mano-muted)]">این اطلس برای شناسایی ظاهر است؛ انتخاب دارو، جایگزینی و تعیین دوز نیازمند بررسی مشخصات واقعی و نظر داروساز است.</p>
-    </header>
-    <AtlasCompare />
-    <PublicProductPhotos atlasMode />
+  return <div ref={listRef} dir="rtl" className="mano-flow-page min-w-0 space-y-4" data-testid="product-atlas-screen">
+    <ManoPageHeader
+      density="compact"
+      accentTone="emerald"
+      eyebrowFa="شناخت بسته‌بندی"
+      titleFa="اطلس بسته‌بندی مانو"
+      descriptionFa="برای شناخت ظاهر بسته. انتخاب دارو، جایگزینی و تعیین دوز نیازمند بررسی با داروساز است."
+      withMascot={false}
+      testId="atlas-catalog-hero"
+      onBackHome={() => navigate({ name: 'home' })}
+    />
+    <AtlasBrowseSession.Provider value={{snapshot, remember}}>
+      <PublicProductPhotos atlasMode afterSearch={<><LensLabelLookup /><AtlasCompare /></>} />
+    </AtlasBrowseSession.Provider>
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">
       <h2 className="font-bold">برای تطبیق با دستور مصرف نیاز به کمک دارید؟</h2>
       <div className="flex flex-wrap gap-2">

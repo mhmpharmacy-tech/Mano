@@ -1,0 +1,1426 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "19585f95820a7bbfb97b1e09d9fd9434f117258d",
+  "mode": "internal_review_only_nonruntime",
+  "scope": "51 active formula/special formula/special nutrition rows; no exact Iranian label validation; no actual clinical approval. Draft educational content requires professional review. Sources are not brand efficacy endorsements. Candidate classifications explicitly tentative.",
+  "sourceRegister": {
+    "CMA": {
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1097/MPG.0000000000003897",
+      "year": 2024,
+      "section": "Therapeutic elimination, statements 52–55",
+      "access": "publisher HTML reviewed"
+    },
+    "FGID": {
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jpn3.12240",
+      "year": 2024,
+      "section": "3.4, 4.4, 5.4, 6.2",
+      "access": "publisher HTML reviewed"
+    },
+    "PRE": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40341618/",
+      "year": 2025,
+      "section": "Abstract, growth monitoring and individualized nutrition",
+      "access": "PubMed abstract reviewed; full text pending"
+    },
+    "CDC": {
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+      "year": 2026,
+      "section": "Preparation, storage, high-risk infants",
+      "access": "HTML reviewed"
+    },
+    "AAP": {
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Choosing-an-Infant-Formula.aspx",
+      "section": "Choosing formula; soy and iron",
+      "access": "HTML reviewed"
+    },
+    "TOD": {
+      "url": "https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2023-064050/194469/Older-Infant-Young-Child-Formulas",
+      "year": 2023,
+      "section": "Recommendations",
+      "access": "indexed recommendations reviewed"
+    },
+    "PEPTI": {
+      "url": "https://www.nutricia.com/products/allergy/aptamil-pepti",
+      "section": "Product description",
+      "access": "HTML reviewed; international formulation only"
+    },
+    "JUNIOR": {
+      "url": "https://www.nutricia.com/products/allergy/pepti-junior",
+      "section": "Product description/ingredients",
+      "access": "HTML reviewed; international formulation only"
+    },
+    "ALTHERA": {
+      "url": "https://www.nestlehealthscience.co.uk/brands/althera-and-alfamino/althera-hcp",
+      "section": "Product overview",
+      "access": "HTML reviewed; UK formulation only"
+    },
+    "ALFAMINO": {
+      "url": "https://www.nestlehealthscience.co.uk/brands/althera-and-alfamino/alfamino-hcp",
+      "section": "Indications",
+      "access": "HTML reviewed; UK formulation only"
+    },
+    "HMF": {
+      "url": "https://www.nutricia.com/products/preterm/nutrilon-human-milk-fortifier",
+      "section": "Product description",
+      "access": "indexed manufacturer description; local FMS identity not established"
+    },
+    "PEDIA": {
+      "url": "https://www.abbottnutrition.com/our-products/pediasure-grow-and-gain-shake-mix",
+      "section": "Product description",
+      "access": "indexed manufacturer description; different presentation, no transfer"
+    }
+  },
+  "rows": [
+    {
+      "key": "base:aptamil-1",
+      "name": "شیر خشک آپتامیل ۱ نوتریشیا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:aptamil-2",
+      "name": "شیر خشک آپتامیل ۲ نوتریشیا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:aptamil-3",
+      "name": "شیر خشک آپتامیل ۳ نوتریشیا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "toddler",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "TOD"
+      ],
+      "benefitDraftFa": "در صورت وجود نیاز تغذیه‌ای مشخص پس از ارزیابی رژیم کودک.",
+      "limitationsFa": "برای بیشتر کودکان سالم با رژیم متنوع ضرورت یا مزیت تغذیه‌ای ثابت‌شده ندارد؛ جایگزین فرمول شیرخوار زیر ۱۲ ماه نیست.",
+      "faqDraftFa": [
+        [
+          "آیا مرحله ۳ برای همه ضروری است؟",
+          "خیر؛ نیاز تغذیه‌ای و سن واقعی باید بررسی شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن مجاز، قند افزوده، انرژی، ترکیب و نقش در رژیم",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:aptamil-pepti-1",
+      "name": "شیر خشک آپتامیل پپتی ۱ نوتریشیا (۴۰۰ گرم)",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "ehf",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "CDC",
+        "PEPTI"
+      ],
+      "benefitDraftFa": "در شیرخوار تغذیه‌شونده با فرمول و آلرژی پروتئین شیر گاو، eHF در بسیاری موارد گزینه اولیه تحت نظر متخصص است.",
+      "limitationsFa": "با HA یا LF یکسان نیست؛ علائم غیراختصاصی تشخیص آلرژی را قطعی نمی‌کنند.",
+      "faqDraftFa": [
+        [
+          "آیا هر شیرخشک HA جایگزین است؟",
+          "خیر؛ درجه هیدرولیز و اندیکاسیون باید مشخص شود."
+        ],
+        [
+          "آیا وجود لاکتوز یعنی نامناسب برای آلرژی؟",
+          "نه لزوماً؛ آلرژی به پروتئین با عدم تحمل لاکتوز متفاوت است."
+        ]
+      ],
+      "localVerificationRequiredFa": "درجه هیدرولیز، پروتئین وی/کازئین، لاکتوز، سن و نسخه",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:aptamil-pepti-2",
+      "name": "شیر خشک آپتامیل پپتی ۲ نوتریشیا",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "ehf",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "CDC",
+        "PEPTI"
+      ],
+      "benefitDraftFa": "در شیرخوار تغذیه‌شونده با فرمول و آلرژی پروتئین شیر گاو، eHF در بسیاری موارد گزینه اولیه تحت نظر متخصص است.",
+      "limitationsFa": "با HA یا LF یکسان نیست؛ علائم غیراختصاصی تشخیص آلرژی را قطعی نمی‌کنند.",
+      "faqDraftFa": [
+        [
+          "آیا هر شیرخشک HA جایگزین است؟",
+          "خیر؛ درجه هیدرولیز و اندیکاسیون باید مشخص شود."
+        ],
+        [
+          "آیا وجود لاکتوز یعنی نامناسب برای آلرژی؟",
+          "نه لزوماً؛ آلرژی به پروتئین با عدم تحمل لاکتوز متفاوت است."
+        ]
+      ],
+      "localVerificationRequiredFa": "درجه هیدرولیز، پروتئین وی/کازئین، لاکتوز، سن و نسخه",
+      "productSpecificNoteFa": "در کاتالوگ فعلی formula است؛ دسته تخصصی پیشنهادی فقط پس از تطبیق نسخه ایران.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:nan-optipro-1",
+      "name": "شیر خشک نان ۱ اپتی‌پرو نستله",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:nan-optipro-2",
+      "name": "شیر خشک نان ۲ اپتی‌پرو نستله",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:nan-optipro-3",
+      "name": "شیر خشک نان ۳ اپتی‌پرو نستله",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "toddler",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "TOD"
+      ],
+      "benefitDraftFa": "در صورت وجود نیاز تغذیه‌ای مشخص پس از ارزیابی رژیم کودک.",
+      "limitationsFa": "برای بیشتر کودکان سالم با رژیم متنوع ضرورت یا مزیت تغذیه‌ای ثابت‌شده ندارد؛ جایگزین فرمول شیرخوار زیر ۱۲ ماه نیست.",
+      "faqDraftFa": [
+        [
+          "آیا مرحله ۳ برای همه ضروری است؟",
+          "خیر؛ نیاز تغذیه‌ای و سن واقعی باید بررسی شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن مجاز، قند افزوده، انرژی، ترکیب و نقش در رژیم",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:nan-ha-1",
+      "name": "شیر خشک نان اچ آ ۱ نستله (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "ha",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "CDC"
+      ],
+      "benefitDraftFa": "فقط در چارچوب اندیکاسیون دقیق فرمول و سن درج‌شده روی برچسب.",
+      "limitationsFa": "اگر پروتئین نیمه‌هیدرولیز باشد، درمان آلرژی شیر گاو نیست. HA نام تجاری/رده گزارش‌شده است نه اثبات درجه هیدرولیز.",
+      "faqDraftFa": [
+        [
+          "آیا HA درمان آلرژی است؟",
+          "HA به‌تنهایی کافی نیست؛ ترکیب باید مشخص شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "درجه هیدرولیز واقعی، پروتئین، مرحله و اندیکاسیون",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:bebelac-1",
+      "name": "شیر خشک ببلاک ۱ میلوپا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:bebelac-2",
+      "name": "شیر خشک ببلاک ۲ میلوپا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:bebelac-3",
+      "name": "شیر خشک ببلاک ۳ میلوپا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "toddler",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "TOD"
+      ],
+      "benefitDraftFa": "در صورت وجود نیاز تغذیه‌ای مشخص پس از ارزیابی رژیم کودک.",
+      "limitationsFa": "برای بیشتر کودکان سالم با رژیم متنوع ضرورت یا مزیت تغذیه‌ای ثابت‌شده ندارد؛ جایگزین فرمول شیرخوار زیر ۱۲ ماه نیست.",
+      "faqDraftFa": [
+        [
+          "آیا مرحله ۳ برای همه ضروری است؟",
+          "خیر؛ نیاز تغذیه‌ای و سن واقعی باید بررسی شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن مجاز، قند افزوده، انرژی، ترکیب و نقش در رژیم",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:bebelac-ar",
+      "name": "شیر خشک ببلاک AR (آنتی‌رفلاکس) میلوپا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "ar",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "FGID",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول غلیظ‌شده در موارد منتخب برگشت شیر تحت نظر متخصص قابل بررسی است.",
+      "limitationsFa": "همه موارد برگشت شیر نیاز به تغییر فرمول ندارند؛ AR درمان خودکار بیماری ریفلاکس یا آلرژی نیست.",
+      "faqDraftFa": [
+        [
+          "آیا AR برای هر بالا آوردن شیر لازم است؟",
+          "خیر؛ وضعیت رشد و علائم همراه مهم‌اند."
+        ],
+        [
+          "آیا خودم غلیظ‌تر درست کنم؟",
+          "خیر؛ نسبت آب و پودر را تغییر ندهید."
+        ]
+      ],
+      "localVerificationRequiredFa": "نوع غلیظ‌کننده، انرژی، پروتئین و روش آماده‌سازی",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:bebelac-lf",
+      "name": "شیر خشک ببلاک LF (بدون لاکتوز) میلوپا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "lf",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "در برخی موارد عدم تحمل لاکتوز با تشخیص بالینی، فرمول بدون لاکتوز ممکن است کاربرد داشته باشد.",
+      "limitationsFa": "حذف لاکتوز به معنی حذف پروتئین شیر گاو نیست؛ جایگزین خودکار eHF یا AAF نیست.",
+      "faqDraftFa": [
+        [
+          "آیا LF برای آلرژی شیر گاو مناسب است؟",
+          "صرف بدون لاکتوز بودن کافی نیست."
+        ]
+      ],
+      "localVerificationRequiredFa": "لاکتوز، پروتئین، کربوهیدرات جایگزین، مرحله؛ عدم ادغام نسخه‌ها",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:bebelac-comfort",
+      "name": "شیر خشک ببلاک کامفورت میلوپا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "comfort",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "FGID",
+        "CDC"
+      ],
+      "benefitDraftFa": "فقط در موارد منتخب و متناسب با ترکیب و مشکل ارزیابی‌شده.",
+      "limitationsFa": "شواهد برای مصرف روتین فرمول‌های ضدکولیک کافی نیست؛ برچسب Comfort اثربخشی را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برای هر نفخ یا گریه مناسب است؟",
+          "خیر؛ ابتدا تغذیه، رشد و علائم کودک بررسی شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "هیدرولیز، لاکتوز، منیزیم، بتاپالمیتات و شواهد همان فرمول",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:biomil-plus-1",
+      "name": "شیر خشک بیومیل پلاس ۱ فاسکا",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:biomil-2",
+      "name": "شیر خشک بیومیل ۲ فاسکا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:biomil-soy",
+      "name": "شیر خشک بیومیل سوی فاسکا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "soy",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CMA",
+        "FGID"
+      ],
+      "benefitDraftFa": "فرمول سویا در برخی موارد خاص مانند گالاکتوزمی با نظر تیم درمان کاربرد دارد.",
+      "limitationsFa": "در کولیک اثربخشی روتین اثبات نشده؛ برای آلرژی شیر گاو انتخاب خودکار نیست.",
+      "faqDraftFa": [
+        [
+          "آیا سویا برای کولیک بهتر است؟",
+          "شواهد کافی برای این کاربرد وجود ندارد."
+        ]
+      ],
+      "localVerificationRequiredFa": "پروتئین سویا، سن، ترکیبات و منع مصرف",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:supramil-1",
+      "name": "شیر خشک سوپرامیل ۱ فاسکا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:supramil-2",
+      "name": "شیر خشک سوپرامیل ۲ فاسکا (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:guigoz-1",
+      "name": "شیر خشک گیگوز ۱ نستله (۴۰۰ گرم)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:similac-neosure-400",
+      "name": "شیر خشک سیمیلاک نئوشور ۳۷۰ گرم؛ بازار و بسته نیازمند تطبیق",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "postdischarge",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "PRE",
+        "CDC"
+      ],
+      "benefitDraftFa": "در برخی نوزادان نارس پس از ترخیص با نیاز به حمایت رشد.",
+      "limitationsFa": "نیاز به ادامه یا قطع براساس رشد و ارزیابی تخصصی است؛ جایگزین خودکار فرمول بستری نیست.",
+      "faqDraftFa": [
+        [
+          "آیا برای تمام نوزادان نارس لازم است؟",
+          "خیر؛ برنامه تغذیه باید فردی باشد."
+        ]
+      ],
+      "localVerificationRequiredFa": "اندیکاسیون پس از ترخیص، انرژی، پروتئین و رشد",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:similac-total-comfort-1-400",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۱، ۳۶۰ گرم",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "comfort",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "FGID",
+        "CDC"
+      ],
+      "benefitDraftFa": "فقط در موارد منتخب و متناسب با ترکیب و مشکل ارزیابی‌شده.",
+      "limitationsFa": "شواهد برای مصرف روتین فرمول‌های ضدکولیک کافی نیست؛ برچسب Comfort اثربخشی را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برای هر نفخ یا گریه مناسب است؟",
+          "خیر؛ ابتدا تغذیه، رشد و علائم کودک بررسی شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "هیدرولیز، لاکتوز، منیزیم، بتاپالمیتات و شواهد همان فرمول",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:similac-total-comfort-2-400",
+      "name": "شیر خشک سیمیلاک توتال کامفورت ۲، ۳۶۰ گرم",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "comfort",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "FGID",
+        "CDC"
+      ],
+      "benefitDraftFa": "فقط در موارد منتخب و متناسب با ترکیب و مشکل ارزیابی‌شده.",
+      "limitationsFa": "شواهد برای مصرف روتین فرمول‌های ضدکولیک کافی نیست؛ برچسب Comfort اثربخشی را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برای هر نفخ یا گریه مناسب است؟",
+          "خیر؛ ابتدا تغذیه، رشد و علائم کودک بررسی شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "هیدرولیز، لاکتوز، منیزیم، بتاپالمیتات و شواهد همان فرمول",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediasure-fsmp-400",
+      "name": "پودر مکمل غذایی پدیاشور اسمارت چویس FSMP ابوت ۴۰۰ گرم",
+      "sourceGroup": "special_nutrition",
+      "candidateReviewClass": "pediatric_nutrition",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "PEDIA"
+      ],
+      "benefitDraftFa": "در صورت اثبات هویت و نیاز تغذیه‌ای کودک، تحت ارزیابی حرفه‌ای.",
+      "limitationsFa": "نسخه خارجی منبع، اثبات سن یا ترکیب Smart Choice ایران نیست؛ جایگزین شیرخشک شیرخوار نیست.",
+      "faqDraftFa": [
+        [
+          "آیا برای همه کودکان بدغذا مناسب است؟",
+          "خیر؛ علت بدغذایی و روند رشد باید بررسی شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "نسخه FSMP، سن، انرژی، آلرژن، نقش مکمل یا تغذیه کامل",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:guigoz-2-400",
+      "name": "شیر خشک گیگوز ۲ نستله ۴۰۰ گرم",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:guigoz-3-400",
+      "name": "شیر خشک گیگوز ۳ نستله ۴۰۰ گرم",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "toddler",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "TOD"
+      ],
+      "benefitDraftFa": "در صورت وجود نیاز تغذیه‌ای مشخص پس از ارزیابی رژیم کودک.",
+      "limitationsFa": "برای بیشتر کودکان سالم با رژیم متنوع ضرورت یا مزیت تغذیه‌ای ثابت‌شده ندارد؛ جایگزین فرمول شیرخوار زیر ۱۲ ماه نیست.",
+      "faqDraftFa": [
+        [
+          "آیا مرحله ۳ برای همه ضروری است؟",
+          "خیر؛ نیاز تغذیه‌ای و سن واقعی باید بررسی شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن مجاز، قند افزوده، انرژی، ترکیب و نقش در رژیم",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:biomil-plus-3-400",
+      "name": "شیر خشک بیومیل پلاس ۳ فاسبل ۴۰۰ گرم",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "toddler",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "TOD"
+      ],
+      "benefitDraftFa": "در صورت وجود نیاز تغذیه‌ای مشخص پس از ارزیابی رژیم کودک.",
+      "limitationsFa": "برای بیشتر کودکان سالم با رژیم متنوع ضرورت یا مزیت تغذیه‌ای ثابت‌شده ندارد؛ جایگزین فرمول شیرخوار زیر ۱۲ ماه نیست.",
+      "faqDraftFa": [
+        [
+          "آیا مرحله ۳ برای همه ضروری است؟",
+          "خیر؛ نیاز تغذیه‌ای و سن واقعی باید بررسی شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن مجاز، قند افزوده، انرژی، ترکیب و نقش در رژیم",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:truvital-1-400",
+      "name": "تروویتال ۱ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:truvital-2-400",
+      "name": "تروویتال ۲ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:aptamil-pepti-junior-400",
+      "name": "آپتامیل پپتی جونیور — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "ehf_mct",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "JUNIOR",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول‌های eHF همراه MCT در برخی اختلالات جذب تحت نظر متخصص بررسی می‌شوند.",
+      "limitationsFa": "هم‌ارز Pepti معمولی نیست؛ وجود MCT به معنی ضرورت مصرف برای کولیک نیست.",
+      "faqDraftFa": [
+        [
+          "فرق پپتی جونیور با پپتی چیست؟",
+          "نوع و نسبت چربی، ترکیب و کاربرد بالینی ممکن است متفاوت باشد."
+        ]
+      ],
+      "localVerificationRequiredFa": "MCT، درجه هیدرولیز، انرژی، سن و اندیکاسیون دقیق",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:aptamil-ha2-400",
+      "name": "آپتامیل HA ۲ — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "ha",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "CDC"
+      ],
+      "benefitDraftFa": "فقط در چارچوب اندیکاسیون دقیق فرمول و سن درج‌شده روی برچسب.",
+      "limitationsFa": "اگر پروتئین نیمه‌هیدرولیز باشد، درمان آلرژی شیر گاو نیست. HA نام تجاری/رده گزارش‌شده است نه اثبات درجه هیدرولیز.",
+      "faqDraftFa": [
+        [
+          "آیا HA درمان آلرژی است؟",
+          "HA به‌تنهایی کافی نیست؛ ترکیب باید مشخص شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "درجه هیدرولیز واقعی، پروتئین، مرحله و اندیکاسیون",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:aptamil-pdf-400",
+      "name": "آپتامیل PDF — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "postdischarge",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "PRE",
+        "CDC"
+      ],
+      "benefitDraftFa": "در برخی نوزادان نارس پس از ترخیص با نیاز به حمایت رشد.",
+      "limitationsFa": "نیاز به ادامه یا قطع براساس رشد و ارزیابی تخصصی است؛ جایگزین خودکار فرمول بستری نیست.",
+      "faqDraftFa": [
+        [
+          "آیا برای تمام نوزادان نارس لازم است؟",
+          "خیر؛ برنامه تغذیه باید فردی باشد."
+        ]
+      ],
+      "localVerificationRequiredFa": "اندیکاسیون پس از ترخیص، انرژی، پروتئین و رشد",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:biomil-plus-2-400",
+      "name": "بیومیل پلاس ۲ — ۴۰۰ گرم؛ پودر شیرخشک",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:biomil-lf-400",
+      "name": "بیومیل LF — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "lf",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "در برخی موارد عدم تحمل لاکتوز با تشخیص بالینی، فرمول بدون لاکتوز ممکن است کاربرد داشته باشد.",
+      "limitationsFa": "حذف لاکتوز به معنی حذف پروتئین شیر گاو نیست؛ جایگزین خودکار eHF یا AAF نیست.",
+      "faqDraftFa": [
+        [
+          "آیا LF برای آلرژی شیر گاو مناسب است؟",
+          "صرف بدون لاکتوز بودن کافی نیست."
+        ]
+      ],
+      "localVerificationRequiredFa": "لاکتوز، پروتئین، کربوهیدرات جایگزین، مرحله؛ عدم ادغام نسخه‌ها",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:biomil-ar-400",
+      "name": "بیومیل AR — ۴۰۰ گرم؛ پودر فرمول تخصصی",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "ar",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "FGID",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول غلیظ‌شده در موارد منتخب برگشت شیر تحت نظر متخصص قابل بررسی است.",
+      "limitationsFa": "همه موارد برگشت شیر نیاز به تغییر فرمول ندارند؛ AR درمان خودکار بیماری ریفلاکس یا آلرژی نیست.",
+      "faqDraftFa": [
+        [
+          "آیا AR برای هر بالا آوردن شیر لازم است؟",
+          "خیر؛ وضعیت رشد و علائم همراه مهم‌اند."
+        ],
+        [
+          "آیا خودم غلیظ‌تر درست کنم؟",
+          "خیر؛ نسبت آب و پودر را تغییر ندهید."
+        ]
+      ],
+      "localVerificationRequiredFa": "نوع غلیظ‌کننده، انرژی، پروتئین و روش آماده‌سازی",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pre-nan-400",
+      "name": "پری نان نستله — ۴۰۰ گرم",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "preterm",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "PRE",
+        "CDC"
+      ],
+      "benefitDraftFa": "برای برخی شیرخواران نارس یا کم‌وزن با نیاز تغذیه‌ای تعیین‌شده توسط تیم نوزادان.",
+      "limitationsFa": "فرمول دوران بستری و پس از ترخیص قابل جایگزینی خودکار نیستند.",
+      "faqDraftFa": [
+        [
+          "چه زمانی باید قطع شود؟",
+          "براساس روند رشد و ارزیابی تیم درمان، نه فقط سن تقویمی."
+        ]
+      ],
+      "localVerificationRequiredFa": "مرحله مراقبت، انرژی، پروتئین، مواد معدنی، سن اصلاح‌شده",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pre-aptamil-400",
+      "name": "پره آپتامیل — ۴۰۰ گرم",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "preterm",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "PRE",
+        "CDC"
+      ],
+      "benefitDraftFa": "برای برخی شیرخواران نارس یا کم‌وزن با نیاز تغذیه‌ای تعیین‌شده توسط تیم نوزادان.",
+      "limitationsFa": "فرمول دوران بستری و پس از ترخیص قابل جایگزینی خودکار نیستند.",
+      "faqDraftFa": [
+        [
+          "چه زمانی باید قطع شود؟",
+          "براساس روند رشد و ارزیابی تیم درمان، نه فقط سن تقویمی."
+        ]
+      ],
+      "localVerificationRequiredFa": "مرحله مراقبت، انرژی، پروتئین، مواد معدنی، سن اصلاح‌شده",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bebelac-premature-400",
+      "name": "ببلاک پری مچور — ۴۰۰ گرم",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "preterm",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "PRE",
+        "CDC"
+      ],
+      "benefitDraftFa": "برای برخی شیرخواران نارس یا کم‌وزن با نیاز تغذیه‌ای تعیین‌شده توسط تیم نوزادان.",
+      "limitationsFa": "فرمول دوران بستری و پس از ترخیص قابل جایگزینی خودکار نیستند.",
+      "faqDraftFa": [
+        [
+          "چه زمانی باید قطع شود؟",
+          "براساس روند رشد و ارزیابی تیم درمان، نه فقط سن تقویمی."
+        ]
+      ],
+      "localVerificationRequiredFa": "مرحله مراقبت، انرژی، پروتئین، مواد معدنی، سن اصلاح‌شده",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:sma-pro-1-400",
+      "name": "اس ام ای پرو ۱ — ۴۰۰ گرم",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:sma-pro-2-400",
+      "name": "اس ام ای پرو ۲ — ۴۰۰ گرم",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "standard",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی.",
+      "limitationsFa": "شماره مرحله به‌تنهایی سن مجاز یا برتری برند را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برند گران‌تر بهتر است؟",
+          "قیمت به‌تنهایی معیار اثربخشی یا مناسب بودن نیست."
+        ],
+        [
+          "آیا پیمانه برند دیگر قابل استفاده است؟",
+          "خیر؛ از پیمانه و دستور همان بسته استفاده شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "سن دقیق، پروتئین، آهن، انرژی و نسبت آب/پودر",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:aptamil-fms",
+      "name": "آپتامیل FMS — هویت دقیق بسته نیازمند تطبیق",
+      "sourceGroup": "special_nutrition",
+      "candidateReviewClass": "fortifier_candidate",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "PRE",
+        "HMF"
+      ],
+      "benefitDraftFa": "در صورت اثبات هویت تقویت‌کننده شیر مادر، برای موارد منتخب نیاز تغذیه‌ای نوزاد نارس.",
+      "limitationsFa": "هویت FMS هنوز قطعی نیست؛ نباید به‌عنوان شیرخشک کامل یا دستور اختلاط منتشر شود.",
+      "faqDraftFa": [
+        [
+          "آیا FMS یک شیرخشک کامل است؟",
+          "تا تعیین هویت دقیق بسته نمی‌توان نتیجه گرفت."
+        ]
+      ],
+      "localVerificationRequiredFa": "هویت دقیق FMS، نقش مکمل یا غذای کامل، نسبت اختلاط رسمی",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:nan-ha-2",
+      "name": "شیر خشک نان اچ آ ۲ نستله (۴۰۰ گرم)",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "ha",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "CDC"
+      ],
+      "benefitDraftFa": "فقط در چارچوب اندیکاسیون دقیق فرمول و سن درج‌شده روی برچسب.",
+      "limitationsFa": "اگر پروتئین نیمه‌هیدرولیز باشد، درمان آلرژی شیر گاو نیست. HA نام تجاری/رده گزارش‌شده است نه اثبات درجه هیدرولیز.",
+      "faqDraftFa": [
+        [
+          "آیا HA درمان آلرژی است؟",
+          "HA به‌تنهایی کافی نیست؛ ترکیب باید مشخص شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "درجه هیدرولیز واقعی، پروتئین، مرحله و اندیکاسیون",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:truvital-ar",
+      "name": "تروویتال AR — بسته نامشخص",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "ar",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "FGID",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول غلیظ‌شده در موارد منتخب برگشت شیر تحت نظر متخصص قابل بررسی است.",
+      "limitationsFa": "همه موارد برگشت شیر نیاز به تغییر فرمول ندارند؛ AR درمان خودکار بیماری ریفلاکس یا آلرژی نیست.",
+      "faqDraftFa": [
+        [
+          "آیا AR برای هر بالا آوردن شیر لازم است؟",
+          "خیر؛ وضعیت رشد و علائم همراه مهم‌اند."
+        ],
+        [
+          "آیا خودم غلیظ‌تر درست کنم؟",
+          "خیر؛ نسبت آب و پودر را تغییر ندهید."
+        ]
+      ],
+      "localVerificationRequiredFa": "نوع غلیظ‌کننده، انرژی، پروتئین و روش آماده‌سازی",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:alfamino-400-recall-review",
+      "name": "آلفامینو ۴۰۰ گرم — سابقه فراخوان سری ساخت؛ بررسی شماره سری و اطلاعیه جاری الزامی",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "aaf",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "ALFAMINO",
+        "CDC"
+      ],
+      "benefitDraftFa": "در موارد شدید آلرژی یا پاسخ ناکافی به eHF، تحت نظر متخصص.",
+      "limitationsFa": "برتری عمومی برای همه موارد آلرژی ثابت نشده؛ وضعیت فراخوان و شماره سری باید جداگانه بررسی شوند.",
+      "faqDraftFa": [
+        [
+          "آیا آمینواسیدی همیشه بهتر است؟",
+          "خیر؛ انتخاب به شدت بیماری و پاسخ بالینی بستگی دارد."
+        ]
+      ],
+      "localVerificationRequiredFa": "نسخه، ترکیب، سن، شماره سری و اطلاعیه رسمی جاری",
+      "productSpecificNoteFa": "هشدار تاریخی حفظ شود؛ هیچ وضعیت فراخوان جاری ادعا نشده.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bebelac-ha-400",
+      "name": "ببلاک HA — ۴۰۰ گرم",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "ha",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "CDC"
+      ],
+      "benefitDraftFa": "فقط در چارچوب اندیکاسیون دقیق فرمول و سن درج‌شده روی برچسب.",
+      "limitationsFa": "اگر پروتئین نیمه‌هیدرولیز باشد، درمان آلرژی شیر گاو نیست. HA نام تجاری/رده گزارش‌شده است نه اثبات درجه هیدرولیز.",
+      "faqDraftFa": [
+        [
+          "آیا HA درمان آلرژی است؟",
+          "HA به‌تنهایی کافی نیست؛ ترکیب باید مشخص شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "درجه هیدرولیز واقعی، پروتئین، مرحله و اندیکاسیون",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:aptamil-ha1-400",
+      "name": "آپتامیل HA ۱ — ۴۰۰ گرم",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "ha",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "CDC"
+      ],
+      "benefitDraftFa": "فقط در چارچوب اندیکاسیون دقیق فرمول و سن درج‌شده روی برچسب.",
+      "limitationsFa": "اگر پروتئین نیمه‌هیدرولیز باشد، درمان آلرژی شیر گاو نیست. HA نام تجاری/رده گزارش‌شده است نه اثبات درجه هیدرولیز.",
+      "faqDraftFa": [
+        [
+          "آیا HA درمان آلرژی است؟",
+          "HA به‌تنهایی کافی نیست؛ ترکیب باید مشخص شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "درجه هیدرولیز واقعی، پروتئین، مرحله و اندیکاسیون",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:nan-althera",
+      "name": "شیرخشک تخصصی Althéra نستله — نسخه و وزن نیازمند تطبیق",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "ehf",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "CDC",
+        "ALTHERA"
+      ],
+      "benefitDraftFa": "در شیرخوار تغذیه‌شونده با فرمول و آلرژی پروتئین شیر گاو، eHF در بسیاری موارد گزینه اولیه تحت نظر متخصص است.",
+      "limitationsFa": "با HA یا LF یکسان نیست؛ علائم غیراختصاصی تشخیص آلرژی را قطعی نمی‌کنند.",
+      "faqDraftFa": [
+        [
+          "آیا هر شیرخشک HA جایگزین است؟",
+          "خیر؛ درجه هیدرولیز و اندیکاسیون باید مشخص شود."
+        ],
+        [
+          "آیا وجود لاکتوز یعنی نامناسب برای آلرژی؟",
+          "نه لزوماً؛ آلرژی به پروتئین با عدم تحمل لاکتوز متفاوت است."
+        ]
+      ],
+      "localVerificationRequiredFa": "درجه هیدرولیز، پروتئین وی/کازئین، لاکتوز، سن و نسخه",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:nan-comfort",
+      "name": "شیرخشک نان کامفورت — نسخه و وزن نیازمند تطبیق",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "comfort",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "FGID",
+        "CDC"
+      ],
+      "benefitDraftFa": "فقط در موارد منتخب و متناسب با ترکیب و مشکل ارزیابی‌شده.",
+      "limitationsFa": "شواهد برای مصرف روتین فرمول‌های ضدکولیک کافی نیست؛ برچسب Comfort اثربخشی را ثابت نمی‌کند.",
+      "faqDraftFa": [
+        [
+          "آیا برای هر نفخ یا گریه مناسب است؟",
+          "خیر؛ ابتدا تغذیه، رشد و علائم کودک بررسی شود."
+        ]
+      ],
+      "localVerificationRequiredFa": "هیدرولیز، لاکتوز، منیزیم، بتاپالمیتات و شواهد همان فرمول",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:nan-expertpro-lf",
+      "name": "شیرخشک NAN Expertpro LF بدون لاکتوز — مستقل از AL 110",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "lf",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "در برخی موارد عدم تحمل لاکتوز با تشخیص بالینی، فرمول بدون لاکتوز ممکن است کاربرد داشته باشد.",
+      "limitationsFa": "حذف لاکتوز به معنی حذف پروتئین شیر گاو نیست؛ جایگزین خودکار eHF یا AAF نیست.",
+      "faqDraftFa": [
+        [
+          "آیا LF برای آلرژی شیر گاو مناسب است؟",
+          "صرف بدون لاکتوز بودن کافی نیست."
+        ]
+      ],
+      "localVerificationRequiredFa": "لاکتوز، پروتئین، کربوهیدرات جایگزین، مرحله؛ عدم ادغام نسخه‌ها",
+      "productSpecificNoteFa": "دو کلید مستقل؛ ادغام ممنوع تا بررسی هویت دقیق.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:nan-ar-iran-370",
+      "name": "شیرخشک نان AR نستله — ۳۷۰ گرم",
+      "sourceGroup": "special_formula",
+      "candidateReviewClass": "ar",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "FGID",
+        "CDC"
+      ],
+      "benefitDraftFa": "فرمول غلیظ‌شده در موارد منتخب برگشت شیر تحت نظر متخصص قابل بررسی است.",
+      "limitationsFa": "همه موارد برگشت شیر نیاز به تغییر فرمول ندارند؛ AR درمان خودکار بیماری ریفلاکس یا آلرژی نیست.",
+      "faqDraftFa": [
+        [
+          "آیا AR برای هر بالا آوردن شیر لازم است؟",
+          "خیر؛ وضعیت رشد و علائم همراه مهم‌اند."
+        ],
+        [
+          "آیا خودم غلیظ‌تر درست کنم؟",
+          "خیر؛ نسبت آب و پودر را تغییر ندهید."
+        ]
+      ],
+      "localVerificationRequiredFa": "نوع غلیظ‌کننده، انرژی، پروتئین و روش آماده‌سازی",
+      "productSpecificNoteFa": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    }
+  ],
+  "historicalExcludedRows": [
+    {
+      "key": "base:nan-al110",
+      "name": "شیر خشک نان AL 110 نستله (بدون لاکتوز)",
+      "sourceGroup": "formula",
+      "candidateReviewClass": "lf",
+      "scope": "class-level evidence mapped to reported product identity; exact local formulation unverified",
+      "sourceIds": [
+        "CMA",
+        "AAP",
+        "CDC"
+      ],
+      "benefitDraftFa": "در برخی موارد عدم تحمل لاکتوز با تشخیص بالینی، فرمول بدون لاکتوز ممکن است کاربرد داشته باشد.",
+      "limitationsFa": "حذف لاکتوز به معنی حذف پروتئین شیر گاو نیست؛ جایگزین خودکار eHF یا AAF نیست.",
+      "faqDraftFa": [
+        [
+          "آیا LF برای آلرژی شیر گاو مناسب است؟",
+          "صرف بدون لاکتوز بودن کافی نیست."
+        ]
+      ],
+      "localVerificationRequiredFa": "لاکتوز، پروتئین، کربوهیدرات جایگزین، مرحله؛ عدم ادغام نسخه‌ها",
+      "productSpecificNoteFa": "دو کلید مستقل؛ ادغام ممنوع تا بررسی هویت دقیق.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    }
+  ]
+}

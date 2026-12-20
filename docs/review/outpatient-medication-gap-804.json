@@ -1,0 +1,105 @@
+{
+  "issue": 804,
+  "status": "REVIEW_ONLY",
+  "runtimeEnabled": false,
+  "clinicalApproved": false,
+  "doseCalculationEligible": false,
+  "scope": "pediatric outpatient",
+  "source": "https://github.com/mhmpharmacy-tech/Mano/issues/804",
+  "entries": [
+    {
+      "id": "clindamycin",
+      "reviewTopics": "route mismatch; antibiotic-associated severe diarrhea",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "beclomethasone",
+      "reviewTopics": "nasal versus pulmonary; device mismatch",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "bisacodyl",
+      "reviewTopics": "age/route; abdominal pain; intact enteric tablet",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "dimenhydrinate",
+      "reviewTopics": "age; sedation; indication",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "diclofenac",
+      "reviewTopics": "NSAID duplication; dehydration; strength",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "aluminum-hydroxide",
+      "reviewTopics": "renal impairment; interactions; formulation",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "clarithromycin",
+      "reviewTopics": "QT; renal function; concentration",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "fluconazole",
+      "reviewTopics": "QT; CYP interactions; renal function",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "miconazole",
+      "reviewTopics": "oral gel choking; age; route",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "hydroxyzine",
+      "reviewTopics": "QT; sedation; electrolyte abnormalities",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "terbutaline",
+      "reviewTopics": "device; worsening respiratory symptoms; potassium-depleting drugs",
+      "iranLabelVerified": false,
+      "clinicalApproved": false,
+      "runtimeEnabled": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "deferred": [
+    "methylprednisolone systemic",
+    "natamycin"
+  ],
+  "limitations": "Unapproved outpatient candidates. Source scope and reconciliation are documented with #804. No verified local label, pediatric authorization, current stock, dose or family release.",
+  "iranLabelVerified": false
+}

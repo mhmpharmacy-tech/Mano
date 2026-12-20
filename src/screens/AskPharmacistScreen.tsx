@@ -117,7 +117,7 @@ const LegacyAskPharmacistScreen: React.FC<{ initialTopic?: string }> = ({ initia
         </div>
         <div className="px-4 py-3 text-xs leading-5">
           <div className="font-extrabold text-[var(--mano-primary)]">۳. یادداشت آماده داروخانه</div>
-          <p className="mt-0.5 text-[var(--mano-muted)]">تنظیم خلاصه دوز، وزن و برچسب بطری روی همین دستگاه برای ارائه به دکتر داروساز.</p>
+          <p className="mt-0.5 text-[var(--mano-muted)]">تنظیم خلاصه دوز، وزن و برچسب بطری روی همین دستگاه برای ارائه به داروساز.</p>
         </div>
       </section>
 
