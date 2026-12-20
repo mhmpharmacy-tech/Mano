@@ -166,3 +166,17 @@ test('owner batch 6455–6459 binds four identities and preserves the alternate 
   const alternate = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6455-6459/IMG_6458.jpg', import.meta.url));
   assert.equal(createHash('sha256').update(alternate).digest('hex'), '2d6f8c877e86f61a7105661dc1254430a467ff16de44525ead74f265bcde224d');
 });
+
+test('three owner-approved reference files retain provenance and distinct pack variants', () => {
+  for (const slug of ['hakim-multikim-120', 'vivatune-osticap-liquid-200', 'alhavi-trid3-120-white-cap']) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo!.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
+    assert.equal(row.photo!.rights, receipt.imageRightsStatus);
+    assert.notEqual(receipt.ownerSubmissionReceiptSha256, receipt.imageReceiptSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
+});
