@@ -94,6 +94,26 @@ const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
     "sha256": "2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2",
     "path": "/assets/images/published-products/2d9c1ba358724bd3f010597ced0e0d43f4a54f6d03f36eec58382b3fc4417ac2.webp"
   },
+  "var_multi_mim_zinc": {
+    "productKey": "base:meyer-mim-syrup",
+    "path": "/assets/images/published-products/5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c.webp",
+    "sha256": "5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c"
+  },
+  "var_zinc_sulfate_syrup": {
+    "productKey": "base:razak-zinc-sulfate-5",
+    "path": "/assets/images/published-products/40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0.webp",
+    "sha256": "40cb40e87270f5407d8821b45f883360edd439a1b525b7040d7a3732a9c458d0"
+  },
+  "var_prob_wellgut_eczema": {
+    "productKey": "family:zist-wellgut-eczema-30",
+    "path": "/assets/images/published-products/24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66.webp",
+    "sha256": "24bdca5cf8253c8b77dc6b974d263ce04720a5ab4f3457e581877b3f66433e66"
+  },
+  "var_prob_wellgut_gg": {
+    "productKey": "family:zist-wellgut-gum-gut-30",
+    "path": "/assets/images/published-products/4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d.webp",
+    "sha256": "4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d"
+  },
   "var_iron_liposofer": {
     "productKey": "base:bsk-liposofer",
     "path": "/assets/images/published-products/e178c3d4adfdfc76f05eb9151f9e52d64d5e11aea023312b35370a93347be3c2.webp",
