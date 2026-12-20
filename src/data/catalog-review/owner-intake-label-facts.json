@@ -795,19 +795,19 @@
     {
       "key": "pack:intrapharm-folico-15",
       "sourceUrl": "https://intapharmlab.com/products/folico/",
-      "labelScopeFa": "اطلاعات سازنده و عکس برچسب قطره شکلاتی ۱۵ میلی‌لیتری با نشان افق دارو.",
-      "compositionBasisFa": "جدول روی بطری، بر مبنای هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.",
+      "labelScopeFa": "اطلاعات سازنده و عکس برچسب قطره شکلاتی ۱۵ میلی‌لیتری با نشان افق دارو؛ دو تصویر، واحد عدد را متفاوت نمایش می‌دهند.",
+      "compositionBasisFa": "جدول عکس خواناتر بطری بر مبنای هر ۱ میلی‌لیتر است؛ این واحد جدول است، نه مقدار مصرف.",
       "compositionFa": [
-        "اسید فولیک (ویتامین B9): ۴۰۰ میکروگرم در هر ۱ میلی‌لیتر، مطابق جدول روی بطری."
+        "در جدول بستهٔ بررسی‌شده: ۴۰۰ میکروگرم DFE ویتامین B9 در هر ۱ میلی‌لیتر. DFE معادل فولات غذایی است و با وزن اسید فولیک یکسان نیست."
       ],
       "allergensFa": null,
       "storageFa": "برای بستهٔ معرفی‌شده توسط سازنده: جای خشک، زیر ۲۵ درجه و دور از نور و رطوبت؛ برچسب بستهٔ در دست را ملاک قرار دهید.",
       "handlingFa": null,
       "visibleWarningsFa": [],
       "distinctionFa": "فولیکو قطرهٔ اسید فولیک است؛ با قطره‌های آهن لیپوزومال همین برند یکی نیست.",
-      "reviewHoldFa": "این مقدار برای شناسایی غلظت است؛ سن و مقدار مصرف با بروشور همین بسته در مانو تأیید نشده‌اند.",
+      "reviewHoldFa": "تصویر دیگر پسوند DFE را ندارد؛ مقدار وزنی اسید فولیک از این تصاویر تأیید نمی‌شود. سن و مقدار مصرف هم در مانو تأیید نشده‌اند.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": "https://intapharmlab.com/_m/8b4533e748f2a589-1200.jpg"
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/09/Intrapharm-Folico-Oral-Drops-15.webp"
     },
     {
       "key": "pack:simorgh-simovit-multivitamin-30",
@@ -885,6 +885,74 @@
       "reviewHoldFa": "بدون مبنای خوانای جدول همین بسته، غلظت آهن و دستور مصرف نمایش داده نمی‌شود.",
       "labelPopulationFa": null,
       "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Vanda-Pharmed-Hemosom-Plus-Suspension-150-Ml.jpg"
+    },
+    {
+      "key": "pack:arian-dr-kids-orange-300",
+      "sourceUrl": "https://mosbatesabz.com/product/dr-kids-zinc-liquid-supplement-300-ml/",
+      "labelScopeFa": "عکس جلوی بطری مکمل مایع دکتر کیدز، طعم پرتقال و حجم ۳۰۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "روی، ویتامین C، مجموعه ویتامین‌های B، ویتامین D3 و K2 روی برچسب آمده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این محصول محلول تک‌جزئی زینک نیست.",
+      "reviewHoldFa": "مقادیر هر جزء، شرایط نگهداری و دستور مصرف با برچسب کامل همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2021/01/Dr-Kids-Zinc-Liquid-Supplement.jpg.webp"
+    },
+    {
+      "key": "pack:pediamond-lactoferrin-orange-30",
+      "sourceUrl": "https://mosbatesabz.com/product/daymond-pedia-mond-lactoferrin-oral-drop/",
+      "labelScopeFa": "جلو و پنل ترکیبات جعبهٔ قطرهٔ خوراکی لاکتوفرین پرتقالی دیموند، ۳۰ میلی‌لیتر.",
+      "compositionBasisFa": "جدول پنل انگلیسی بر مبنای هر ۲ میلی‌لیتر است؛ این واحد جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "لاکتوفرین ۲۰ میلی‌گرم در هر ۲ میلی‌لیتر."
+      ],
+      "allergensFa": "منشأ لاکتوفرین و وضعیت آلرژن شیر از پنل‌های بررسی‌شده مشخص نیست.",
+      "storageFa": "بر اساس پنل بسته، زیر ۳۰ درجه و دور از نور، رطوبت و دسترس کودکان.",
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این نسخه لاکتوفرین است، نه قطرهٔ آهن یا مدل سه‌آمینو.",
+      "reviewHoldFa": "مقدار مصرف، سن کاربرد و اثر بالینی در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/10/Daymond-Pedia-Mond-Lactoferrin-Oral-Drop-Compounds-جعبه-قطره-لاکتوفرین-پدیاموند-دیموند-.webp"
+    },
+    {
+      "key": "pack:alltone-and-infants-30",
+      "sourceUrl": "https://darunet.com/product/alltone-and-vitamins/",
+      "labelScopeFa": "بطری و جعبهٔ قطرهٔ A+D آل‌تون مدل Infants، ۳۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ویتامین A و ویتامین D."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "مدل Infants A+D است، نه قطرهٔ ویتامین D تنها یا محصول دیگر آلتون.",
+      "reviewHoldFa": "غلظت‌ها و دستور مصرف تا بررسی بروشور همین بسته در مانو نمایش داده نمی‌شوند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://darunet.com/wp-content/uploads/2025/10/قطره-ای-ان-دی-ویتامینز-آلتون-4.webp"
+    },
+    {
+      "key": "pack:vana-bd-vitamin-e-30",
+      "sourceUrl": "https://asamdaroo.com/product/vana-darou-gostar-vitamin-e-drops-30-ml/",
+      "labelScopeFa": "جلو جعبه و بطری قطرهٔ خوراکی ویتامین E بی‌انددی، وانا دارو گستر، ۳۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ویتامین E؛ سرنگ مدرج همراه بسته در عکس جعبه درج شده است."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "با قطره‌های A+D، D3 و رویال اسلیپ همین برند یکی نیست.",
+      "reviewHoldFa": "غلظت، سن، دستور مصرف و نگهداری هنوز با بروشور همین بسته تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/Vitamin-E-30-ml1.webp"
     }
   ]
 }

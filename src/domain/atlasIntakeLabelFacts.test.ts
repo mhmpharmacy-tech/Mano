@@ -82,3 +82,14 @@ test('new label checks preserve strength basis and preparation holds', () => {
   assert.match(orix.labelScopeFa, /۱۲ قرص جوشان/);
   assert.equal(orix.handlingFa, null);
 });
+
+test('Folico retains the printed DFE unit and lactoferrin does not assert milk absence', () => {
+  const by = new Map(facts.items.map(f => [f.key, f]));
+  const folico = by.get('pack:intrapharm-folico-15')!;
+  assert.match(folico.compositionFa[0], /۴۰۰ میکروگرم DFE/);
+  assert.match(folico.reviewHoldFa!, /مقدار وزنی اسید فولیک.*تأیید نمی‌شود/);
+  const lf = by.get('pack:pediamond-lactoferrin-orange-30')!;
+  assert.match(lf.compositionBasisFa!, /هر ۲ میلی‌لیتر.*نه مقدار مصرف/);
+  assert.match(lf.allergensFa!, /آلرژن شیر.*مشخص نیست/);
+  assert.equal(lf.labelPopulationFa, null);
+});
