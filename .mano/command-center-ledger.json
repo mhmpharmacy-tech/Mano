@@ -1797,6 +1797,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/dd00d4955c019a3e37e3985104a3b6f2d59bf763"
       ],
       "note": "Five new label notes and two strengthened notes; three exact Liqo photo candidates documented, reuse unconfirmed. No runtime image, dose, merge or deployment."
+    },
+    {
+      "id": "mano-intake-827-2bf70e8-three-liqo-packshots",
+      "type": "image-review",
+      "observed_main": "ddf070a93f14cbeedf2ba4453503a3ad330ed4a7",
+      "status": "three_exact_owner_attested_derivatives_on_pr_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/2bf70e80177dadaf36351a07cf70623c3254907a"
+      ],
+      "note": "Mune orange, Multi strawberry and Royal pineapple 250 mL, owner attestation scoped to these files. All 47 local focused and Web tests passed plus TypeScript. No merge or deploy."
     }
   ]
 }
