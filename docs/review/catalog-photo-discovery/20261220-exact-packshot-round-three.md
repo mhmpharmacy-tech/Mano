@@ -15,3 +15,9 @@ Nine readable front-package candidates were fetched and visually matched. These 
 | pack:gmp-prokid-capsules-10 | [listing](https://asamdaroo.com/product/gostaresh-milad-pharmed-prokid-10-caps/) · [image](https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Prokid-10-Caps.jpg) | 1024×1024 | `e82d901742438f96a2d6197b8957cc1fde95f3de41851231f5b5ac36f5afb018` | Gostaresh Milad Pharmed, exact carton says 10 capsules; not sachets. |
 
 Rejected or held: the Darunex page for regular AppFizz displays an image labelled **Kids**; do not attach it to the regular key. Nature’s Plenty Teens and Zingaman photos carry retailer watermarks. Gummy Galaxy source also shows repeated branding outside the pack. Behestan Zinc has only a low-resolution 300 px candidate in this check. Smarty Max marketing claims are not verified clinical indications. For Ahura Nini, the available front shows household-spoon directions: do not treat the photo as a dosing guide. On Folico, do not convert DFE into mass of folic acid from the available photographs.
+
+## Scoped authorization
+
+The owner attested permission to reuse exactly the nine image files listed above. Their normalized lossless 1600 px derivatives were connected only to those nine existing identity pages in the draft. The last paragraph's held or rejected files remain excluded. Independent third-party licence verification, new therapeutic recommendations, and release approval are not asserted.
+
+The five separate owner-supplied records carried forward from #827 have a different original and review-asset manifest. Regression checks use that manifest for their source hashes and do not treat it as clinical or publication approval for this batch.

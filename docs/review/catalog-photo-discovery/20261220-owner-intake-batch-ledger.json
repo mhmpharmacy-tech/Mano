@@ -69,11 +69,15 @@
     {
       "candidate": "Behestan L-Arginine Strawberry 200 mL",
       "proposedSection": "appetite_growth",
-      "imageReceiptSha256": "0a5a10349ffd5b908f40b0e1ddddb7e86e1818d542e023dc82016048fcae7be8",
+      "imageReceiptSha256": "99f385fa0a07d3eff4e5265c4d4137245486cc0825999671b7b1ce62e5fec506",
       "catalogKey": "pack:behestan-l-arginine-strawberry-200",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://asamdaroo.com/product/l-arginine-syrup/"
+      "evidenceUrl": "https://asamdaroo.com/product/l-arginine-syrup/",
+      "ownerSubmissionReceiptSha256": "0a5a10349ffd5b908f40b0e1ddddb7e86e1818d542e023dc82016048fcae7be8",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/L-Arginine-Syrup1.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "c0f95d73c4f506d4aa4dfca486311942f2d9e4a0baa006bdf384f629dd8bf181"
     },
     {
       "candidate": "Vita Khosh L-Arginine 200 mL",
@@ -278,11 +282,15 @@
     {
       "candidate": "Dr Kids Liquid",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "337ecfb8009e1ae436d963e06f7632b2f9829acc8d81981996b5920e2fc70a20",
+      "imageReceiptSha256": "2d207aa70656a91dc317110e273cbe8d248268e3ffbcb21e935a63876fdfc685",
       "catalogKey": "pack:arian-dr-kids-orange-300",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://mosbatesabz.com/product/dr-kids-zinc-liquid-supplement-300-ml/"
+      "evidenceUrl": "https://mosbatesabz.com/product/dr-kids-zinc-liquid-supplement-300-ml/",
+      "ownerSubmissionReceiptSha256": "337ecfb8009e1ae436d963e06f7632b2f9829acc8d81981996b5920e2fc70a20",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2021/01/Dr-Kids-Zinc-Liquid-Supplement.jpg.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "12337c94b0ab7ff91c7c14360b19dab40174668f6e3e6af459183cb7fd657ade"
     },
     {
       "candidate": "Vitabiotics Wellbaby Multi-Vitamin Liquid",
@@ -345,11 +353,15 @@
     {
       "candidate": "Pediamond Lactoferrin orange oral drops 30 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "8e6e162c8238b167a66b8af8cb27799975e5d0acbf1eb4056fd653f49d05b54d",
+      "imageReceiptSha256": "89fad022d9a981e0e821d1496568815203efe433a3eff34d0223a8c0da067977",
       "catalogKey": "pack:pediamond-lactoferrin-orange-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://mosbatesabz.com/product/daymond-pedia-mond-lactoferrin-oral-drop/"
+      "evidenceUrl": "https://mosbatesabz.com/product/daymond-pedia-mond-lactoferrin-oral-drop/",
+      "ownerSubmissionReceiptSha256": "8e6e162c8238b167a66b8af8cb27799975e5d0acbf1eb4056fd653f49d05b54d",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/10/Daymond-Pedia-Mond-Lactoferrin-Oral-Drop-30-ml-قطره-لاکتوفرین-پدیاموند-دیموند-30-میلی-لیتر.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "48cf9ac958e7703acf7eebd4ce4d4480f0dfa219b236c979310f15ab4d4c5e00"
     },
     {
       "candidate": "Liqo Mune orange 250 mL",
@@ -464,20 +476,28 @@
     {
       "candidate": "Alltone AnD Vitamins Infants 30 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "e2824494df9c3dd483295c14265be680862430bcb8d4c08826ec3668e77e5598",
+      "imageReceiptSha256": "0eccf4a8051311d57bed8128af9af6fe47b32dbacb39de51fccf425e4d0718bc",
       "catalogKey": "pack:alltone-and-infants-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://darunet.com/product/alltone-and-vitamins/"
+      "evidenceUrl": "https://darunet.com/product/alltone-and-vitamins/",
+      "ownerSubmissionReceiptSha256": "e2824494df9c3dd483295c14265be680862430bcb8d4c08826ec3668e77e5598",
+      "imageSourceUrl": "https://darunet.com/wp-content/uploads/2025/10/قطره-ای-ان-دی-ویتامینز-آلتون-4.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "5347983cc272e873241607aeb2f139c32caf2db5385de4baea71421b312afb3d"
     },
     {
       "candidate": "B&D Vitamin E oral drops 30 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "17acf3251dafc3a57770c5ab52ac934417f6ce375eb125efbcecb25e98d30b48",
+      "imageReceiptSha256": "0f770f29ecb3b44a058f3d9b9a97a67f4670e1cba7236814068f1ed086df1303",
       "catalogKey": "pack:vana-bd-vitamin-e-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://asamdaroo.com/product/vana-darou-gostar-vitamin-e-drops-30-ml/"
+      "evidenceUrl": "https://asamdaroo.com/product/vana-darou-gostar-vitamin-e-drops-30-ml/",
+      "ownerSubmissionReceiptSha256": "17acf3251dafc3a57770c5ab52ac934417f6ce375eb125efbcecb25e98d30b48",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/Vitamin-E-30-ml1.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "6f62aef7fe64c5094bda3735931eabf0a1c6972b0fb36ac1f9dd5cef29793759"
     },
     {
       "candidate": "Gummy Galaxy Multi Vitamins 60 gummies",
@@ -500,11 +520,15 @@
     {
       "candidate": "Folico Oral Drops",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "4d5249aa883418d60b0503edd0bff4a1f284c084d7bd662ae40034f2c2b4d47d",
+      "imageReceiptSha256": "745ca06f69f421898dc727d245cceed3814df600d96f88b1da71cee136028a95",
       "catalogKey": "pack:intrapharm-folico-15",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://mosbatesabz.com/product/intrapharm-folico-oral-drops/"
+      "evidenceUrl": "https://mosbatesabz.com/product/intrapharm-folico-oral-drops/",
+      "ownerSubmissionReceiptSha256": "4d5249aa883418d60b0503edd0bff4a1f284c084d7bd662ae40034f2c2b4d47d",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/09/Intrapharm-Folico-Oral-Drops-15.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "de6d82d737483d96a69290eee088fc98749372cee51d7cdc5e4cad9834751655"
     },
     {
       "candidate": "EuRho Vital ArgiZink Plus 30 capsules",
@@ -527,11 +551,15 @@
     {
       "candidate": "Simovit multivitamin drops",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "e1190cb62a113b98cda6b92f71bdec251bae4ef7f79c1fdb6bbbdbc7c99645d1",
+      "imageReceiptSha256": "f37bad05e542b0c8c741ec8b898ebfb8afe280afc9c5653c48e3f4636ff1c38d",
       "catalogKey": "pack:simorgh-simovit-multivitamin-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://darunet.com/product/قطره-سیموویت-سیمرغ-دارو/"
+      "evidenceUrl": "https://darunet.com/product/قطره-سیموویت-سیمرغ-دارو/",
+      "ownerSubmissionReceiptSha256": "e1190cb62a113b98cda6b92f71bdec251bae4ef7f79c1fdb6bbbdbc7c99645d1",
+      "imageSourceUrl": "https://darunet.com/wp-content/uploads/2024/08/قطره-سیموویت-سیمرغ-دارو-داخی.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "993be158dfd1f9fb269764db1bcc80f01061985b71c716c885e361ac3c1cc9ad"
     },
     {
       "candidate": "B&D Royal Sleep oral drops 30 mL",
@@ -590,11 +618,15 @@
     {
       "candidate": "Minoo Gripe Mixture 120 mL",
       "proposedSection": "colic_support",
-      "imageReceiptSha256": "148aaf240224c3862f86d3208735dfeeb8c4099435315abea6a7cde13fe7d38e",
+      "imageReceiptSha256": "eba2643d14e2bb3cb24d3dd49fe70dc6eff75d7dc2edf151dd603314ecea6e1f",
       "catalogKey": "pack:minoo-gripe-mixture-120",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://mosbatesabz.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup-120-ml/"
+      "evidenceUrl": "https://mosbatesabz.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup-120-ml/",
+      "ownerSubmissionReceiptSha256": "148aaf240224c3862f86d3208735dfeeb8c4099435315abea6a7cde13fe7d38e",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Minoo-Pharmaceutical-Company-Gripe-Mixture-Syrup-120-ml.jpg.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "fcf38ad75972af15ca6bd7f1ec1ed993406ca7058a31f02dc644b2e2b0cdfa1e"
     },
     {
       "candidate": "Dr Brown’s Options+ anti-colic baby bottle (model verification pending)",
@@ -671,11 +703,15 @@
     {
       "candidate": "Prokid 10-unit (confirm form vs sachets)",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "f8e853d6d78492af8d95a74f6f5cc1a71760c5c14eccc7f97409935d9ab4922d",
+      "imageReceiptSha256": "e82d901742438f96a2d6197b8957cc1fde95f3de41851231f5b5ac36f5afb018",
       "catalogKey": "pack:gmp-prokid-capsules-10",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prokid-10-caps/"
+      "evidenceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prokid-10-caps/",
+      "ownerSubmissionReceiptSha256": "f8e853d6d78492af8d95a74f6f5cc1a71760c5c14eccc7f97409935d9ab4922d",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Prokid-10-Caps.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "1fa9cf4d577c974809a91c2ab0f5f174cfdb741dce0817778f128e29f967af54"
     },
     {
       "candidate": "L-Arginine peach 200 mL (maker unreadable)",

@@ -495,9 +495,15 @@
       "pack": "۳۰۰ میلی‌لیتر",
       "ingredients": "روی و ویتامین‌های C، گروه B، D3 و K2",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/dr-kids-zinc-liquid-supplement-300-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-arian-dr-kids-orange-300.webp",
+        "sha256": "12337c94b0ab7ff91c7c14360b19dab40174668f6e3e6af459183cb7fd657ade",
+        "originalSha256": "2d207aa70656a91dc317110e273cbe8d248268e3ffbcb21e935a63876fdfc685",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2021/01/Dr-Kids-Zinc-Liquid-Supplement.jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:vanda-hemosom-plus-150",
@@ -531,9 +537,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "لاکتوفرین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/daymond-pedia-mond-lactoferrin-oral-drop/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pediamond-lactoferrin-orange-30.webp",
+        "sha256": "48cf9ac958e7703acf7eebd4ce4d4480f0dfa219b236c979310f15ab4d4c5e00",
+        "originalSha256": "89fad022d9a981e0e821d1496568815203efe433a3eff34d0223a8c0da067977",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/10/Daymond-Pedia-Mond-Lactoferrin-Oral-Drop-30-ml-قطره-لاکتوفرین-پدیاموند-دیموند-30-میلی-لیتر.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:abian-liqo-mune-250",
@@ -648,9 +660,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "ویتامین A و D",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://darunet.com/product/alltone-and-vitamins/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-alltone-and-infants-30.webp",
+        "sha256": "5347983cc272e873241607aeb2f139c32caf2db5385de4baea71421b312afb3d",
+        "originalSha256": "0eccf4a8051311d57bed8128af9af6fe47b32dbacb39de51fccf425e4d0718bc",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2025/10/قطره-ای-ان-دی-ویتامینز-آلتون-4.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:vana-bd-vitamin-e-30",
@@ -663,9 +681,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "ویتامین E",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/vana-darou-gostar-vitamin-e-drops-30-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vana-bd-vitamin-e-30.webp",
+        "sha256": "6f62aef7fe64c5094bda3735931eabf0a1c6972b0fb36ac1f9dd5cef29793759",
+        "originalSha256": "0f770f29ecb3b44a058f3d9b9a97a67f4670e1cba7236814068f1ed086df1303",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/Vitamin-E-30-ml1.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:gummy-galaxy-multi-60",
@@ -693,9 +717,15 @@
       "pack": "۱۵ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/intrapharm-folico-oral-drops/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-intrapharm-folico-15.webp",
+        "sha256": "de6d82d737483d96a69290eee088fc98749372cee51d7cdc5e4cad9834751655",
+        "originalSha256": "745ca06f69f421898dc727d245cceed3814df600d96f88b1da71cee136028a95",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/09/Intrapharm-Folico-Oral-Drops-15.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:bsk-clever-kids-200-30",
@@ -753,9 +783,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup-120-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-minoo-gripe-mixture-120.webp",
+        "sha256": "fcf38ad75972af15ca6bd7f1ec1ed993406ca7058a31f02dc644b2e2b0cdfa1e",
+        "originalSha256": "eba2643d14e2bb3cb24d3dd49fe70dc6eff75d7dc2edf151dd603314ecea6e1f",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Minoo-Pharmaceutical-Company-Gripe-Mixture-Syrup-120-ml.jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:ahura-nini-syrup-120",
@@ -873,9 +909,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "مولتی‌ویتامین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://darunet.com/product/قطره-سیموویت-سیمرغ-دارو/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-simorgh-simovit-multivitamin-30.webp",
+        "sha256": "993be158dfd1f9fb269764db1bcc80f01061985b71c716c885e361ac3c1cc9ad",
+        "originalSha256": "f37bad05e542b0c8c741ec8b898ebfb8afe280afc9c5653c48e3f4636ff1c38d",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2024/08/قطره-سیموویت-سیمرغ-دارو-داخی.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:biocol-kids-gst-apple-90",
@@ -907,9 +949,15 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": "ال‌آرژینین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/l-arginine-syrup/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-behestan-l-arginine-strawberry-200.webp",
+        "sha256": "c0f95d73c4f506d4aa4dfca486311942f2d9e4a0baa006bdf384f629dd8bf181",
+        "originalSha256": "99f385fa0a07d3eff4e5265c4d4137245486cc0825999671b7b1ce62e5fec506",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2025/09/L-Arginine-Syrup1.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:behestan-zinc-gluconate-orange-120",
@@ -1057,9 +1105,15 @@
       "pack": "۱۰ عدد",
       "ingredients": "پروبیوتیک",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prokid-10-caps/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-gmp-prokid-capsules-10.webp",
+        "sha256": "1fa9cf4d577c974809a91c2ab0f5f174cfdb741dce0817778f128e29f967af54",
+        "originalSha256": "e82d901742438f96a2d6197b8957cc1fde95f3de41851231f5b5ac36f5afb018",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Prokid-10-Caps.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:kharazmi-l-arginine-peach-200",
