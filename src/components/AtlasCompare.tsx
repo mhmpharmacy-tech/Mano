@@ -2,7 +2,7 @@ import { useId, useMemo, useRef, useState, type Ref } from 'react';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { compareAtlasIdentities } from '../domain/atlasComparison.ts';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
-const productByKey = new Map(publicAtlasProducts.map(p => [p.key, p]));
+const productByKey = new Map(publicAtlasProducts.filter(p => !p.packageIdentificationOnly).map(p => [p.key, p]));
 const PICKER_PAGE_SIZE = 40;
 
 function focusComparisonTarget(target: HTMLElement | null) {
@@ -22,7 +22,7 @@ function ProductPicker({ label, value, onChange, excluded, group, searchRef, res
   const id = useId();
   const [query, setQuery] = useState('');
   const [expansion, setExpansion] = useState<{ group?: string; limit: number }>({ limit: PICKER_PAGE_SIZE });
-  const results = useMemo(() => searchPublicAtlasProducts(query, group).filter(p => p.key !== excluded), [query, group, excluded]);
+  const results = useMemo(() => searchPublicAtlasProducts(query, group).filter(p => !p.packageIdentificationOnly && p.key !== excluded), [query, group, excluded]);
   const limit = expansion.group === group ? expansion.limit : PICKER_PAGE_SIZE;
   const visible = results.slice(0, limit);
   const selected = productByKey.get(value);

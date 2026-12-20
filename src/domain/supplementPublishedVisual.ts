@@ -3,6 +3,111 @@ import { publishedPackageVisualCaption, type PublishedPackageVisual } from './pu
 
 // Explicit visual-only associations. Never infer product identity from names or photo paths.
 const pins: Record<string,{productKey:string;sha256:string;path:string}> = {
+  "var_vit_ad_hph": {
+    "productKey": "base:hegmatan-ad-drops",
+    "path": "/assets/images/published-products/858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5.webp",
+    "sha256": "858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5"
+  },
+  "var_food_cerelac_almond": {
+    "productKey": "family:cerelac-almond-puree",
+    "path": "/assets/images/published-products/4c7529d06451e84ed2a76ab320878183a3a7b025b2f15b33a083045f0523b70d.webp",
+    "sha256": "4c7529d06451e84ed2a76ab320878183a3a7b025b2f15b33a083045f0523b70d"
+  },
+  "var_iron_lipiferr_forte": {
+    "productKey": "base:kimiakala-lipiferr-forte",
+    "path": "/assets/images/published-products/8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548.webp",
+    "sha256": "8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548"
+  },
+  "var_iron_lipoferrous": {
+    "productKey": "base:freshmorning-lipoferrous",
+    "path": "/assets/images/published-products/7102fa5577504741b7479ae819beed05013e0339966f2283afdf633f4865bdde.webp",
+    "sha256": "7102fa5577504741b7479ae819beed05013e0339966f2283afdf633f4865bdde"
+  },
+  "var_iron_felip_fort": {
+    "productKey": "family:hihealth-felip-fort-30",
+    "path": "/assets/images/published-products/2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae.webp",
+    "sha256": "2b5e9f36bc9453b8e883a37cfad32cc682c57d80b7de3f24e0c42b4933936eae"
+  },
+  "var_vit_ad_vivakids": {
+    "productKey": "base:vivakids-ad-drops",
+    "path": "/assets/images/published-products/2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18.webp",
+    "sha256": "2e7e7c76fba68237d467eeb0d5744b49a4e58a68c7bd63540237941f8ce3da18"
+  },
+  "var_vit_ad_camvit": {
+    "productKey": "base:hihealth-camvit-ad",
+    "path": "/assets/images/published-products/51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9.webp",
+    "sha256": "51cd70b92e440ab59899f1c1a8077c6b306cd80af77481a79231282921dcd6a9"
+  },
+  "var_vit_ad_dayonix": {
+    "productKey": "base:dayonix-kidssi-ad",
+    "path": "/assets/images/published-products/2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70.webp",
+    "sha256": "2126103fc0bdba526ef1938362f928c2d8925d72b1c634507a8cf773aefd6a70"
+  },
+  "var_vit_ad_eurhovital": {
+    "productKey": "base:eurhovital-ad-drops",
+    "path": "/assets/images/published-products/41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c.webp",
+    "sha256": "41a3cda66abee24738c08f39e2a9daa439146a1a2c8dd5d73f480a640980627c"
+  },
+  "var_omega3_syrup": {
+    "productKey": "base:pediabest-omega3",
+    "path": "/assets/images/published-products/4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526.webp",
+    "sha256": "4aedb3153e0d6ccdce501e75f71500991a742f678f7e40dd922feea6712e6526"
+  },
+  "var_multi_vivakids_liquid": {
+    "productKey": "base:vivakids-multivitamin-liquid",
+    "path": "/assets/images/published-products/72231eed3abe12068ad76330315ea5ee0f4dcbf37df7be3188a665a0e3e4a1f4.webp",
+    "sha256": "72231eed3abe12068ad76330315ea5ee0f4dcbf37df7be3188a665a0e3e4a1f4"
+  },
+  "var_multi_vitokid_drops": {
+    "productKey": "base:alhavi-vitokid",
+    "path": "/assets/images/published-products/9207c7a8e43d37c957d7c58ed43d71dbad2c11bae8e10f2654b71d5ccbb6ff87.webp",
+    "sha256": "9207c7a8e43d37c957d7c58ed43d71dbad2c11bae8e10f2654b71d5ccbb6ff87"
+  },
+  "var_multi_eurhovital_babyjuice": {
+    "productKey": "base:eurhovital-baby-juice",
+    "path": "/assets/images/published-products/41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db.webp",
+    "sha256": "41641de7e012e7c7ca4cddda36568ef4d96eaa562c8824b956a57cc284c7e7db"
+  },
+  "var_zinc_razak_10mg_syrup": {
+    "productKey": "base:razak-zinc-sulfate-10",
+    "path": "/assets/images/published-products/8caa10bb4895ac48befba108ade77bcb0259fdffab9973a17861bfc11b89790d.jpg",
+    "sha256": "8caa10bb4895ac48befba108ade77bcb0259fdffab9973a17861bfc11b89790d"
+  },
+  "var_zinc_alborz_5mg_syrup": {
+    "productKey": "base:alborzdarou-zinc-sulfate",
+    "path": "/assets/images/published-products/c6b1d1949af48f63a3bd1181e62cfca83e0ca7967cabb2c44e01187098a488ad.webp",
+    "sha256": "c6b1d1949af48f63a3bd1181e62cfca83e0ca7967cabb2c44e01187098a488ad"
+  },
+  "var_zinc_neozinc_syrup": {
+    "productKey": "base:alhavi-neo-zinc",
+    "path": "/assets/images/published-products/dd442c8d8fb2c7670e6adf7e57aacb47a4c814872773cef8e6f58be440af5bb3.jpg",
+    "sha256": "dd442c8d8fb2c7670e6adf7e57aacb47a4c814872773cef8e6f58be440af5bb3"
+  },
+  "var_zinc_liqozinc_syrup": {
+    "productKey": "base:abyan-liqo-zinc",
+    "path": "/assets/images/published-products/a9ce68580abd0dafb7a5754468c7d332407a41dbcdf52493b5223c5f3531ccf1.webp",
+    "sha256": "a9ce68580abd0dafb7a5754468c7d332407a41dbcdf52493b5223c5f3531ccf1"
+  },
+  "var_zinc_vivakids_plus": {
+    "productKey": "base:vivakids-zinc-plus",
+    "path": "/assets/images/published-products/1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376.webp",
+    "sha256": "1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376"
+  },
+  "var_zinc_sandrous_syrup": {
+    "productKey": "base:sandrous-multivitamin-zinc",
+    "path": "/assets/images/published-products/de5b5c50e70396350d3fc7f80d85b7876cc26eac45306739f24706ef436dc952.png",
+    "sha256": "de5b5c50e70396350d3fc7f80d85b7876cc26eac45306739f24706ef436dc952"
+  },
+  "var_multi_pediabest_syrup": {
+    "productKey": "family:pediabest-multivitamin",
+    "path": "/assets/images/published-products/30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa.webp",
+    "sha256": "30d15f9af9f2be7dcaaa407e379e5978d911473607eed5e511cfbeb8c20ac9aa"
+  },
+  "var_zinc_quatrekids_drops": {
+    "productKey": "family:shayegan-quatrekids-zinc-30",
+    "path": "/assets/images/published-products/310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1.webp",
+    "sha256": "310f2fdd46bf9e3ea1289e5f6db0c7cd113c86b53878728df94c34244f56b8b1"
+  },
   "var_form_aptamil_1": {
     "productKey": "base:aptamil-1",
     "path": "/assets/images/published-products/1fd986814fd5cbe72c43520a0a7929d345cd77df06b48063cbb24c322f2ce30e.png",
@@ -201,6 +306,8 @@ export function supplementPublishedVisualFor(variantId:string) {
   const matches=registry.entries.filter(row=>row.productKey===pin.productKey);
   if(matches.length!==1)return undefined;
   const row=matches[0];
-  if(row.sha256!==pin.sha256||row.path!==pin.path||row.clinicalApprovalGranted!==false)return undefined;
-  return {visual:row as PublishedPackageVisual,caption:publishedPackageVisualCaption(row as PublishedPackageVisual)+' · مرجع ظاهری محصول؛ تطابق بسته، فرمول و غلظت تأیید نشده است.'};
+  if(row.sha256!==pin.sha256||row.path!==pin.path||row.clinicalApprovalGranted!==false||('identityConflictReferenceOnly' in row && row.identityConflictReferenceOnly===true))return undefined;
+  const presentation=variantId==='var_food_cerelac_almond'?' · نمای قوطی حریره بادام؛ تصویر ساشه نیست.'
+    : variantId==='var_vit_ad_hph'?' · نمای بطری ۳۰ میلی‌لیتری، بدون تصویر جعبه.':'';
+  return {visual:row as PublishedPackageVisual,caption:publishedPackageVisualCaption(row as PublishedPackageVisual)+presentation+' · مرجع ظاهری محصول؛ تطابق بسته، فرمول و غلظت تأیید نشده است.'};
 }

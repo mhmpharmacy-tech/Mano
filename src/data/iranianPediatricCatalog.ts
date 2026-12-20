@@ -56,7 +56,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
       'ویتامین‌های A و D محلول در چربی هستند؛ مصرف روزانه در یک ساعت ثابت (ترجیحاً صبح یا ظهر) همراه یا بلافاصله پس از وعده شیر یا غذای کودک جذب بهتری دارد و احتمال فراموشی را کم می‌کند.',
     variants: [
       {
-        id: "var_vit_d3_pediabest_30",
+        id: 'var_vit_d3_pediabest_30',
         nameFa: "قطره ویتامین D3 پدیابست (PediaBest D3 — ۳۰ میلی‌لیتر)",
         brandMakerFa: "پدیابست / کیان سلامت پایدار • ۳۰ میلی‌لیتر",
         dosageFormFa: "قطره خوراکی ویتامین D3",
