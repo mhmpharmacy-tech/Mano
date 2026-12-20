@@ -61,7 +61,7 @@ test('a different-strength medicine is discoverable by name but cannot display t
     'family:pulmicort-cobel-neb-025',
     'family:flixotide-armad-mdi-125',
     'family:cephalexin-jaber-250', 'family:cephalexin-loghman-250',
-    'family:cephalexin-kowsar-250', 'family:acetaminophen-pharmachemi-rectal-325',
+    'family:cephalexin-kowsar-250',
     'family:acetaminophen-daroupakhsh-rectal-325',
   ];
   for (const key of targets) {
@@ -178,4 +178,16 @@ test('only the owner-removed Mahhakim 60 mL liquid is hidden; 30 mg capsules rem
     assert.equal(product?.reportedIdentity?.strength,'30 mg',capsule);
     assert.ok(searchPublicAtlasProducts('اسلتامیویر 30 mg').some(result=>result.key===capsule),capsule);
   }
+});
+
+test('owner-authorized 325 mg Pharma Chemie illustration does not spill into Daroupakhsh or clinical approval', () => {
+  const key='family:acetaminophen-pharmachemi-rectal-325';
+  const image=atlasProductPhotoState(key);
+  assert.equal(image.kind,'available');
+  if(image.kind!=='available') throw new Error('Expected reconstruction');
+  assert.equal(image.entry.visual.visualKind,'reference_reconstruction');
+  assert.equal(image.entry.visual.clinicalApprovalGranted,false);
+  assert.equal(image.entry.visual.labelTextVerified,false);
+  assert.equal(image.entry.product.reportedIdentity?.strength,'325 mg');
+  assert.equal(atlasProductPhotoState('family:acetaminophen-daroupakhsh-rectal-325').kind,'different-strength');
 });
