@@ -35,4 +35,4 @@ jobs:
           git diff --exit-code -- MANO-Supply-Human-Trial.html
       - name: Confirm no session data in repository
         run: |
-          test -z "$(git ls-files '*T0*-*.json' 'combined-local*')"
+          test -z "$(git ls-files -- '*.json' 'combined-local*')"

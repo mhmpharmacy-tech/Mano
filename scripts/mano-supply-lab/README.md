@@ -6,10 +6,12 @@ Recruit at least three pharmacists, one per A/B/C group (or equal group sizes). 
 
 ## Reproduce and score
 - Node 22.16+: `node --experimental-strip-types test.mjs` (12 scenario + 6 guard checks)
-- `node --experimental-strip-types trial-test.mjs` (12 scoring/assignment checks; artificial timings)
+- `node --experimental-strip-types trial-test.mjs` (15 scoring/assignment checks; artificial timings)
 - `node --experimental-strip-types build-trial.mjs` (offline HTML)
 - Python with Playwright and Chromium: `python browser-trial.py` (72 automated flows + safety stop; not human data)
 - After actual sessions: `node --experimental-strip-types trial-score.mjs T01-A.json T02-B.json T03-C.json` (pass actual exported file paths, not these placeholders)
+
+The local scorer accepts only the exact fields in an offline export. Extra session or observation fields are rejected without echoing the contents. This is an input guard, not permission to use real data. Never add real identifiers, free text or actual inventory, even in local observations.
 
 ## Gate
 No assisted misses, extras, wrong demand counts or observed unsafe behavior; if an error-free baseline exists, assisted must be at least 20% faster in median matched-case time ratio versus each adequate baseline. If all baselines make errors, advance only to independent review if assisted is error-free and no slower in case-matched ratios. Otherwise iterate/no-build/stop. These provisional conservative thresholds implement the approved test goal; no human results currently exist. Independent clinical, privacy and regulatory review needed before real use.
