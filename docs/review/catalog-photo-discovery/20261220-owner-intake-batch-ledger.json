@@ -962,6 +962,9 @@
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_submitted_original",
       "clinicalApprovalGranted": false,
+      "identityReview": "TriD3 روی برچسب دیده می‌شود؛ منبع مرجع شربت الحاوی ۱۲۰ میلی‌لیتر را نشان می‌دهد. انتساب تصویر اولیه به همین نسخه قطعی نیست.",
+      "imageReview": "مرجع جدید درپوش سفید دارد؛ تصویر اولیه درپوش طلایی دارد. نسخه بسته نیازمند تطبیق است.",
+      "identityEvidenceUrl": "https://asamdaroo.com/product/alhavi-tri-d3-120-syrup-120-ml/",
       "investigatedSourceUrl": "https://asamdaroo.com/product/alhavi-tri-d3-120-syrup-120-ml/"
     },
     {
@@ -976,6 +979,9 @@
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_submitted_original",
       "clinicalApprovalGranted": false,
+      "identityReview": "وب‌سایت Vita Pharmed نام VivaTune Osticap Liquid و حجم ۲۰۰ میلی‌لیتر را تأیید می‌کند.",
+      "imageReview": "مرجع تمیز جعبه است؛ تصویر اولیه بطری و جعبه دارای واترمارک است. مجوز بازنشر مرجع جدید احراز نشده.",
+      "identityEvidenceUrl": "https://vitapharmed.ch/en-gb/products/osticap-liquid",
       "investigatedSourceUrl": "https://vitapharmed.ch/en-gb/products/osticap-liquid"
     },
     {
@@ -1004,6 +1010,9 @@
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_submitted_original",
       "clinicalApprovalGranted": false,
+      "identityReview": "دارونت برند حکیم و سازنده داروسازی دانا را فهرست می‌کند؛ تصویر مرجع Multikim حجم ۱۲۰ میلی‌لیتر دارد. نام حکیم را نباید سازنده ثبت کرد.",
+      "imageReview": "مرجع ظاهراً با جعبه اولیه همخوان است؛ مجوز بازنشر مرجع جدید احراز نشده.",
+      "identityEvidenceUrl": "https://darunet.com/product/شربت-مولتی-کیم/",
       "investigatedSourceUrl": "https://darunet.com/product/شربت-مولتی-کیم/"
     },
     {
@@ -1018,6 +1027,9 @@
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_supplied_original_background_isolation",
       "clinicalApprovalGranted": false,
+      "identityReview": "پیلیکس پدی کلد البرز دارو، شربت خوراکی ۶۰ میلی‌لیتر را فهرست می‌کند؛ تطابق عکس با بسته رسمی تأیید نشده.",
+      "imageReview": "پس‌زمینه تبلیغاتی از تصویر اولیه حذف شده؛ جزئیات بسته کم‌وضوح است.",
+      "identityEvidenceUrl": "https://pillix.ir/medicine/med-mxmo",
       "investigatedSourceUrl": "https://pillix.ir/medicine/med-mxmo",
       "imageDerivativeSha256": "99fc790232f9c047a1ac8294f434bb200ffa60c585568db6fa2de80cf514e322"
     },
@@ -1033,6 +1045,9 @@
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_supplied_original_normalized",
       "clinicalApprovalGranted": false,
+      "identityReview": "نام استئو هلثی مین در فهرست فروشگاه آمده است؛ شکل، حجم و نسخه دقیق از آن فهرست تأیید نمی‌شود.",
+      "imageReview": "عکس اولیه کم‌وضوح است؛ تصویر تمیز همسان تأیید نشده.",
+      "identityEvidenceUrl": "https://nikandaroo.com/product-category/supplement/supplement-kids/supplement-bone-strengthening-and-growth/",
       "investigatedSourceUrl": "https://nikandaroo.com/product-category/supplement/supplement-kids/",
       "imageDerivativeSha256": "5f7e6735cb84005c1595ce066a4c26eef363dffffe8f9f67f7bab61f3d5bf0d0"
     },
@@ -1048,6 +1063,9 @@
       "imageRightsStatus": "owner_attested_exact_file",
       "imageOrigin": "owner_submitted_original",
       "clinicalApprovalGranted": false,
+      "identityReview": "نام و حجم از روی تصویر اولیه خوانده شده؛ منبع مستقل همسان پیدا نشد.",
+      "imageReview": "واترمارک روی بسته باقی مانده؛ تصویر تمیز همسان تأیید نشده.",
+      "identityEvidenceUrl": null,
       "investigatedSourceUrl": null
     },
     {
