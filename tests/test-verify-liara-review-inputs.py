@@ -96,6 +96,54 @@ class PackageParity(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unexpected original path"):
                 gate.inventory(root)
 
+    def test_pins_only_three_domestic_owner_four_packshots(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def write(rel, data):
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(data, encoding="utf-8")
+            write("src/data/catalog-review/published-product-photos.json", '{"entries":[]}')
+            for name in ("20261215-owner-selected-ten", "20261215-owner-nine-originals", "20261215-owner-cetadin-eight-originals"):
+                write(f"docs/review/packshots/{name}/manifest.json", '{"entries":[]}')
+            manifest = "docs/review/catalog-photo-discovery/20261220-owner-four-packshots.json"
+            folder = "docs/review/assets/20261220-owner-four-packshots"
+            write("scripts/validate-published-product-photos.mjs", f'const proof = "{manifest}";')
+            rows = []
+            for slug, key, ext in (
+                ("tehranchemie", "family:coamoxiclav-tehranchemie-125", "png"),
+                ("kowsar", "family:cephalexin-kowsar-250", "jpeg"),
+                ("loghman", "family:cephalexin-loghman-250", "webp"),
+            ):
+                rows.append({"slug": slug, "productKey": key,
+                             "sourceOriginal": f"{folder}/{slug}-source.{ext}",
+                             "generatedOriginal": f"{folder}/{slug}-generated.png",
+                             "normalized": f"{folder}/{slug}-normalized.webp"})
+            foreign = f"{folder}/flixotide-turkish-source.jpeg"
+            fixture = {"entries": rows, "foreignReference": {"sourceOriginal": foreign}}
+            write(manifest, json.dumps(fixture))
+            write(foreign, "ignored")
+            inputs = {r[k] for r in rows for k in ("sourceOriginal", "generatedOriginal", "normalized")}
+            self.assertEqual(len(inputs), 9)
+            self.assertTrue(inputs.issubset(gate.inventory(root)))
+            self.assertNotIn(foreign, gate.inventory(root))
+            original = rows[0]["sourceOriginal"]
+            rows[0]["sourceOriginal"] = f"{folder}/../outside.png"
+            write(manifest, json.dumps(fixture))
+            with self.assertRaisesRegex(ValueError, "Unexpected sourceOriginal path"):
+                gate.inventory(root)
+            rows[0]["sourceOriginal"] = original
+            rows.append(rows[0].copy())
+            write(manifest, json.dumps(fixture))
+            with self.assertRaisesRegex(ValueError, "duplicate entry"):
+                gate.inventory(root)
+            rows.pop()
+            rows.pop()
+            write(manifest, json.dumps(fixture))
+            with self.assertRaisesRegex(ValueError, "Missing published entry"):
+                gate.inventory(root)
+
     def test_reject_escape(self):
         for rel in ("../proof.json", "/outside", "a\\b"):
             with self.subTest(rel=rel), self.assertRaises(ValueError):
