@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "scope": "label_facts_only_not_clinical_approval",
+  "checkedOn": "2026-12-20",
+  "items": [
+    {
+      "key": "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+      "sourceUrl": "https://www.vitabiotics.com/products/wellbaby-multi-vitamin-liquid",
+      "labelScopeFa": "اطلاعات برچسب بریتانیا برای بستهٔ ۱۵۰ میلی‌لیتری.",
+      "compositionBasisFa": "مقدار اعلام‌شده در هر ۵ میلی‌لیتر؛ این واحدِ جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "ویتامین A: ۱۳۳ میکروگرم RE؛ D3: ۱۰ میکروگرم (۴۰۰ واحد)؛ E: ۵ میلی‌گرم α-TE؛ C: ۳۰ میلی‌گرم",
+        "B1: ۰٫۵، B2: ۰٫۸، نیاسین: ۶، B6: ۰٫۵ و پانتوتنات: ۲ میلی‌گرم؛ فولیک‌اسید: ۸۰ و B12: ۱ میکروگرم",
+        "آهن: ۴ میلی‌گرم؛ روی: ۲٫۵ میلی‌گرم؛ مس: ۱۵۰ میکروگرم؛ عصارهٔ مالت جو: ۵۰۰ میلی‌گرم"
+      ],
+      "allergensFa": "حاوی جو و گلوتن؛ سازنده از احتمال مواجهه با مغزها در کارخانه خبر می‌دهد.",
+      "storageFa": "در جای خشک، زیر ۲۵ درجه و با درِ بسته؛ پس از بازکردن در یخچال. سازنده برای همین بسته بازهٔ ۸ تا ۱۰ هفته را ذکر می‌کند.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی جو (گلوتن) و آهن است."
+      ],
+      "distinctionFa": "ول‌بیبی مولتی‌ویتامین مایع با قطرهٔ آهن ول‌بیبی و مایع ول‌کید یکی نیست.",
+      "reviewHoldFa": "دستور مصرف و سن مجاز بستهٔ ایران تأیید نشده‌اند.",
+      "labelPopulationFa": "بازهٔ درج‌شده روی برچسب بریتانیا: ۶ ماه تا ۴ سال. این بازه برای بستهٔ ایران تأیید نشده است.",
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+      "sourceUrl": "https://www.vitabiotics.com/products/wellkid-multi-vitamin-liquid",
+      "labelScopeFa": "اطلاعات برچسب بریتانیا برای مایع پرتقالی ۱۵۰ میلی‌لیتر.",
+      "compositionBasisFa": "مقدار اعلام‌شده در هر ۵ میلی‌لیتر؛ این واحدِ جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "ویتامین A: ۲۰۰ میکروگرم RE؛ D3: ۱۰ میکروگرم (۴۰۰ واحد)؛ E: ۵ میلی‌گرم α-TE؛ C: ۱۲ میلی‌گرم",
+        "B1: ۰٫۷، B2: ۰٫۸، نیاسین: ۸، B6: ۰٫۸ و پانتوتنات: ۲ میلی‌گرم؛ فولیک‌اسید: ۱۰۰ و B12: ۲٫۵ میکروگرم",
+        "آهن: ۵ میلی‌گرم؛ روی: ۴ میلی‌گرم؛ مس: ۱۵۰ و ید: ۴۰ میکروگرم؛ عصارهٔ مالت جو: ۵۰۰ میلی‌گرم"
+      ],
+      "allergensFa": "حاوی جو و گلوتن؛ سازنده به دی‌اکسید گوگرد در گلوکز مایع و احتمال مواجهه با مغزها در کارخانه اشاره می‌کند.",
+      "storageFa": "در جای خشک و زیر ۲۵ درجه؛ پس از بازکردن در یخچال و حداکثر تا ۶ هفته، طبق برچسب بریتانیا.",
+      "handlingFa": "طبق برچسب این نسخه، بطری پیش از استفاده تکان داده می‌شود.",
+      "visibleWarningsFa": [
+        "حاوی جو (گلوتن) و آهن است."
+      ],
+      "distinctionFa": "مولتی‌ویتامین مایع ول‌کید با ول‌بیبی یا ول‌کید آهن لیپوزومال یکی نیست.",
+      "reviewHoldFa": "دستور مصرف و سن مجاز بستهٔ ایران تأیید نشده‌اند.",
+      "labelPopulationFa": "بازهٔ درج‌شده روی برچسب بریتانیا: ۴ تا ۱۲ سال. این بازه برای بستهٔ ایران تأیید نشده است.",
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:bioformula-osteokid-chocolate-200",
+      "sourceUrl": "https://ofoghdarou.com/supplements/bioformula/osteokid-syrup/",
+      "labelScopeFa": "بررسی شربت شکلاتی ۲۰۰ میلی‌لیتر در منبع سازنده.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "کلسیم، منیزیم، روی، مس و ویتامین D3؛ در منبع ساکارز و سوربیتول هم ذکر شده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": "سازنده محل خشک، خنک و دور از نور و بسته‌ماندن درِ بطری را ذکر می‌کند؛ مدت مصرف بعد از بازکردن روشن نیست.",
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "استئوکید شکلاتی بایوفرمول با استئوکر ۲۰۰ میلی‌لیتری یکی نیست.",
+      "reviewHoldFa": "جدول و متن سازنده درباره مقدار ویتامین D3 و مقدار نمک در برابر عنصر یکسان نیستند؛ مقدار عددی تا تطبیق با بروشور همین بسته نمایش داده نمی‌شود.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:neo-peques-probiotic-eight-vials",
+      "sourceUrl": "https://www.neovitalhealth.com/products/neo-peques-probiotic-jarabe-infantil-8-viales",
+      "labelScopeFa": "مرجع سازنده برای بستهٔ خارجی توتی‌فروتی.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "سازنده ۷ سویهٔ پروبیوتیک و اینولین را فهرست کرده است. مبنای مقادیر در صفحهٔ محصول روشن نیست."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این فرآورده ۸ ویالِ ۱۰ میلی‌لیتری دارد؛ بطری یا قطرهٔ ۸ میلی‌لیتری نیست.",
+      "reviewHoldFa": "عبارت‌های سازنده دربارهٔ یخچال و نگهداری بعد از بازکردن روشن و هماهنگ نیستند؛ نگهداری بعد از بازکردن را با بروشور همان بسته و داروساز تطبیق دهید.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:eurho-vital-fokusplus-kids-60",
+      "sourceUrl": "https://hakimanteb.com/en/products/fokusplus-kids-2/",
+      "labelScopeFa": "مرجع عرضه‌کنندهٔ ایرانی برای بستهٔ ۶۰ قرص جویدنی.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "نام روی این بسته FokusPlus Kids و شکل آن قرص جویدنی است.",
+      "reviewHoldFa": "مبنای مقادیر بین منابع بازار یکسان نیست؛ جدول عددی و ادعای کاربرد درمانی نمایش داده نمی‌شود.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:nutricia-nutrinidrink-vanilla-400",
+      "sourceUrl": "https://www.nutricia.com/products/pediatric-drm/nutrinidrink",
+      "labelScopeFa": "مرجع سازنده برای خانوادهٔ تغذیه پزشکی؛ عکس قوطی وانیلی ۴۰۰ گرم بازار خارجی.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "تغذیهٔ پزشکی (FSMP) است و طبق منبع سازنده فقط تحت نظارت پزشکی استفاده می‌شود."
+      ],
+      "distinctionFa": "نوترینیدرینک وانیلی ۴۰۰ گرم با شیرخشک معمولی یا مدل آماده‌نوشیدن همین برند یکی نیست.",
+      "reviewHoldFa": "نسبت آماده‌سازی، جدول تغذیه و مدت نگهداریِ دقیق باید از دستور همین بسته تأیید شوند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:doobis-protein-child-chocolate-300",
+      "sourceUrl": "https://doobis.ir/product/doobis-protein-child/",
+      "labelScopeFa": "مرجع سازنده برای پودر پروتئین وی دوبیس؛ بستهٔ شکلاتی ۳۰۰ گرم از روی عکس.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "پروتئین وی با منشأ شیر"
+      ],
+      "allergensFa": "وی از شیر به دست می‌آید؛ برای آلرژی پروتئین شیر، پودر بدون شیر محسوب نمی‌شود.",
+      "storageFa": "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور نگهداری شود؛ مدت نگهداری پس از بازکردن مشخص نیست.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی پروتئین شیر است."
+      ],
+      "distinctionFa": "این قوطی پودر وی Protein Child شکلاتی است؛ گین‌آپ، انترامیل و شیرخشک نیست.",
+      "reviewHoldFa": "مقدار هر وعده، حداقل سن و روش آماده‌سازی برای همین بسته هنوز بازبینی نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:karen-enterameal-pediatrics-vanilla-400",
+      "sourceUrl": "https://mosbatesabz.com/product/karen-pediatrics-entera-meal-400-g/",
+      "labelScopeFa": "نوشته‌های پنل فارسی قوطی وانیلی ۴۰۰ گرمی کارن، از عکس همین بسته در صفحهٔ داروخانه؛ بروشور مستقل سازنده بررسی نشده است.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "پروتئین وی با منشأ شیر"
+      ],
+      "allergensFa": "حاوی پروتئین وی از شیر؛ عبارت «فاقد گلوتن» روی همین قوطی درج شده و به معنی فاقد شیر نیست.",
+      "storageFa": "روی قوطی: پودر در جای خشک، خنک و دور از نور، زیر ۲۵ درجه؛ پس از بازکردن قوطی حداکثر دو هفته و بدون نگهداری در یخچال. محصول آماده‌شده بلافاصله استفاده شود.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی پروتئین شیر است.",
+        "برای تغذیه وریدی مناسب نیست."
+      ],
+      "distinctionFa": "انترامیل پدیاتریکس کارن، وانیلی و ۴۰۰ گرم است. با گین‌آپ کارن یکی نیست.",
+      "reviewHoldFa": "نسبت آماده‌سازی، غلظت و انتخاب مسیر تغذیه طبق نظر تیم درمان؛ مانو دستور تهیه پیشنهاد نمی‌کند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://ebneyamin.ir/Store/karen-pediatrics-entera-meal-400-g/"
+    },
+    {
+      "key": "pack:avival-mirabel-roll-on-40",
+      "sourceUrl": "https://avivalco.com/product/mirabel/",
+      "labelScopeFa": "صفحهٔ سازنده برای رول‌آن موضعی میرابل.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "رول‌آن موضعی است؛ فرآوردهٔ خوراکی یا قطره نیست."
+      ],
+      "distinctionFa": "میرابل رول‌آن با قطرهٔ خوراکی پپازیم همین شرکت یکی نیست.",
+      "reviewHoldFa": "ترکیبات و دستور مصرف نوزاد فقط بعد از بررسی بروشور دقیق همان بسته قابل ثبت است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:avival-pepazym-15",
+      "sourceUrl": "https://avivalco.com/product/pepazym/",
+      "labelScopeFa": "مرجع سازنده و عکس بستهٔ قطرهٔ خوراکی ۱۵ میلی‌لیتری.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "آنزیم لاکتاز"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "پپازیم قطرهٔ لاکتاز است؛ با رول‌آن میرابل یا قطرهٔ سایمتیکون یکی نیست.",
+      "reviewHoldFa": "فعالیت آنزیم، شرایط نگهداری و روش مصرف باید از بروشور همان بسته تطبیق داده شوند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:dr-browns-options-plus-narrow-120",
+      "sourceUrl": "https://drbrownsbaby.com/pages/how-to-clean-and-sterilize-bottles",
+      "labelScopeFa": "مرجع رسمی بستهٔ خارجی گردن‌باریک ۱۲۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "بطری گردن‌باریک و دریچهٔ داخلی؛ سرشیشهٔ سطح ۱ در بستهٔ مرجع."
+      ],
+      "allergensFa": null,
+      "storageFa": "بعد از شست‌وشو، قطعات کاملاً در هوا خشک شوند و در جای تمیز بمانند.",
+      "handlingFa": "طبق راهنمای مدل، قطعات پس از هر استفاده جدا و شسته می‌شوند؛ برس کوچک برای سوراخ‌های دریچه و لوله است و ماشین ظرفشویی فقط سبد بالایی.",
+      "visibleWarningsFa": [
+        "سرشیشهٔ آسیب‌دیده را استفاده نکنید. برای جلوگیری از نقاط داغ، بطری پُر را در مایکروویو گرم نکنید و دما را پیش از تغذیه بررسی کنید."
+      ],
+      "distinctionFa": "مدل گردن‌باریک ۴ اونس/۱۲۰ میلی‌لیتر است، نه گردن‌پهن و نه مدل ۲۵۰ میلی‌لیتری.",
+      "reviewHoldFa": "روش شست‌وشو و مونتاژ را با راهنمای همان مدل بررسی کنید.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://cdn.shopify.com/s/files/1/0831/9071/0549/files/BFW001_F6_Universal_Bottle_WEB_ADA.pdf?v=1772126718"
+    },
+    {
+      "key": "pack:eurho-vital-minajuice-200",
+      "sourceUrl": "https://hakimanteb.com/en/products/minajuice-2/",
+      "labelScopeFa": "مرجع ایرانی حکیمان طب؛ میناجویس پرتقالی ۲۰۰ میلی‌لیتر.",
+      "compositionBasisFa": "مقادیر در هر ۵ میلی‌لیتر از جدول سازنده؛ نه مقدار مصرف.",
+      "compositionFa": [
+        "آهن عنصری: ۱۰ میلی‌گرم (فریک پیروفسفات ریزپوشانی‌شده)",
+        "ویتامین A: ۴۵۰ و D: ۱۰ میکروگرم؛ ویتامین C: ۴۰ میلی‌گرم",
+        "مس: ۰٫۳۴ و منگنز: ۰٫۳۸ میلی‌گرم"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی آهن است؛ برای مصرف همزمان با فرآوردهٔ آهن، برچسب را با داروساز بررسی کنید."
+      ],
+      "distinctionFa": "میناجویس شربت ۲۰۰ میلی‌لیتری با قطرهٔ مولتی‌ویتامین بیبی‌جویس یکی نیست.",
+      "reviewHoldFa": "حداقل سن و نگهداری پس از بازکردن از جدول ترکیب قابل استنباط نیست.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:eurho-vital-multiplus-kids-60",
+      "sourceUrl": "https://hakimanteb.com/en/products/multiplus-kids-2/",
+      "labelScopeFa": "مرجع ایرانی حکیمان طب؛ بستهٔ ۶۰ قرص جویدنی.",
+      "compositionBasisFa": "مقادیر اعلام‌شده در هر یک قرص جویدنی؛ نه مقدار مصرف.",
+      "compositionFa": [
+        "A: ۴۰۰ میکروگرم؛ D: ۱۰ میکروگرم؛ E: ۵ میلی‌گرم α-TE؛ K: ۴۵ میکروگرم؛ C: ۶۰ میلی‌گرم",
+        "کلسیم: ۱۲۰، منیزیم: ۶۰، آهن: ۷، روی: ۵، منگنز: ۱ و مس: ۰٫۵ میلی‌گرم؛ ید: ۷۵، کروم: ۲۰ و مولیبدن: ۲۰ میکروگرم",
+        "B1: ۰٫۷، B2: ۰٫۸، نیاسین: ۹، B6: ۰٫۸ و پانتوتنیک اسید: ۴ میلی‌گرم؛ فولیک‌اسید: ۲۰۰، B12: ۲ و بیوتین: ۲۵ میکروگرم"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی آهن است."
+      ],
+      "distinctionFa": "مولتی‌پلاس کیدز قرص جویدنی است، نه قطره یا شربت.",
+      "reviewHoldFa": "نگهداری و آلرژن‌ها از جدول ترکیب قابل استنباط نیستند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:eurho-vital-b12-folic-c-30",
+      "sourceUrl": "https://hakimanteb.com/en/products/b12-folic-acid-vitamin-c/",
+      "labelScopeFa": "جدول عرضه‌کنندهٔ ایران با مرجع اروپایی تطبیق داده شد.",
+      "compositionBasisFa": "مقادیر در هر ۱ میلی‌لیتر؛ نه مقدار مصرف.",
+      "compositionFa": [
+        "ویتامین B12: ۱٫۵ میکروگرم",
+        "فولیک‌اسید: ۱۵۰ میکروگرم",
+        "ویتامین C: ۳۰ میلی‌گرم"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "قطرهٔ سه‌جزئی ۳۰ میلی‌لیتری با فولیکو یا قطرهٔ مولتی‌ویتامین یکی نیست.",
+      "reviewHoldFa": "حداقل سن، نگهداری بعد از بازکردن و آلرژن‌ها از منابع بررسی‌شده تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:eurho-vital-argizink-plus-30",
+      "sourceUrl": "https://www.eurho-vital.com/produkte/eurho-vital-argizinkplus/",
+      "labelScopeFa": "جدول مرجع اروپایی برای بستهٔ ۳۰ کپسولی.",
+      "compositionBasisFa": "مقادیر در یک کپسول؛ نه مقدار مصرف.",
+      "compositionFa": [
+        "کلسیم: ۱۲۵ میلی‌گرم؛ روی: ۵ میلی‌گرم",
+        "ویتامین D3: ۱۰ میکروگرم (۴۰۰ واحد)؛ ال‌آرژینین: ۲۵۰ میلی‌گرم"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این مرجع مربوط به ۳۰ کپسول است؛ صفحهٔ شرکت ایرانی ۶۰ کپسول را ذکر می‌کند.",
+      "reviewHoldFa": "بستهٔ ۳۰تایی را نباید به‌عنوان همان بستهٔ بازار ایران یا محصول هم‌نام دیگر شناخت.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:dayonix-kidssi-colic-strawberry-30",
+      "sourceUrl": "https://www.dayonixpharma.com/kidssi-colic/",
+      "labelScopeFa": "منبع بین‌المللی سازنده برای کیدزسی کولیک؛ مبنای مقادیر بستهٔ ایران تأیید نشده است.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "عصاره‌های رازیانه، بابونهٔ آلمانی، بادرنجبویه، زیرهٔ Carum carvi و نعناع فلفلی در منبع سازنده آمده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": "سازنده نگهداری در یخچال پس از بازکردن و مصرف تا ۳۰ روز را برای این فرآورده ذکر می‌کند. دستور چاپ‌شدهٔ بستهٔ واقعی را تطبیق دهید.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "در صورت حساسیت به اجزا یا آسیب به مهر بسته، به هشدار سازنده توجه کنید."
+      ],
+      "distinctionFa": "کیدزسی کولیک توت‌فرنگی ۳۰ میلی‌لیتر با کیدزسی A+D و کیدزسی اپتایت یکی نیست.",
+      "reviewHoldFa": "مبنای مقدار بین منبع بین‌المللی و اطلاعات بازار ایران یکسان گزارش نشده؛ جدول عددی، سن و دوز در مانو ثبت نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:bebewink-ad-dha-30",
+      "sourceUrl": "https://abidipharma.com/wp-content/uploads/2024/07/Bebewink-ADDHA-Leaflet-Abidi.pdf",
+      "labelScopeFa": "بروشور عبیدی برای قطره خوراکی پرتقالی ۳۰ میلی‌لیتری.",
+      "compositionBasisFa": "مقادیر جدول بروشور در هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "DHA: ۱۰۰ میلی‌گرم؛ ویتامین A: ۱۵۰۰ واحد بین‌المللی؛ ویتامین D3: ۴۰۰ واحد بین‌المللی."
+      ],
+      "allergensFa": "در بروشور «فاقد گلوتن» ذکر شده است؛ منشأ DHA و وضعیت آلرژن ماهی از این بروشور مشخص نیست.",
+      "storageFa": "طبق سازنده در بستهٔ اصلی و به‌شکل ایستاده، زیر ۲۵ درجه و دور از نور؛ از یخ‌زدن محافظت شود. مدت پس از بازکردن: یک ماه.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "اگر کودک مکمل دیگری حاوی A یا D می‌گیرد یا اختلال خون‌ریزی دارد، مصرف همزمان را با داروساز بررسی کنید."
+      ],
+      "distinctionFa": "بب‌وینک A+D+DHA قطره است؛ دفنس بب‌وینک محصول جداگانه است.",
+      "reviewHoldFa": "مقدار مصرف، سن کاربرد و جایگزینی سایر فرآورده‌ها در مانو تأیید نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://abidipharma.com/product/bebewink-addha/"
+    },
+    {
+      "key": "pack:biocol-kids-ctr-orange-150",
+      "sourceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol4/",
+      "labelScopeFa": "مرجع رسمی محلول خوراکی پرتقالی ۱۵۰ میلی‌لیتری.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این رکورد مخصوص CTR است؛ GST و APT مدل‌های دیگری هستند.",
+      "reviewHoldFa": "در یکی از منابع بازار مبنای مقادیر ۵ و ۱۰ میلی‌لیتر با هم تعارض داشت؛ جدول کمی یا دستور مصرف منتشر نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:babyeast-zist-takhmir-15",
+      "sourceUrl": "https://www.symbiotic-crusade.com/product/BABYEAST",
+      "labelScopeFa": "منبع سازنده و عکس ساشهٔ بیبی‌ایست.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "مخمر پروبیوتیک Saccharomyces boulardii"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "بیبی‌ایست بستهٔ ۱۵ ساشه، نه قطره یا کپسول و نه برند سابولار.",
+      "reviewHoldFa": "مقدار زنده، سن مصرف و نگهداری این بسته به بروشور دقیق نیاز دارد.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:drasanvi-sananitos-appetite-150",
+      "sourceUrl": "https://drasanvi.com/en/producto/sananitos-crecimiento-y-apetito/",
+      "labelScopeFa": "صفحهٔ سازنده برای مدل Appetite & Grow Up؛ مرجع بستهٔ خارجی.",
+      "compositionBasisFa": "مقادیر در هر ۲۰ میلی‌لیتر برای نسخهٔ اسپانیا؛ این واحدِ جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "فروکتوالیگوساکارید ۵۰۰، مرزنجوش ۲۶۰، ژل رویال ۲۰۰ و عصارهٔ گردهٔ گل ۲۰۰ میلی‌گرم",
+        "عصارهٔ آسرولا ۱۱۲، گشنیز ۶۲٫۴ و شاهی آبی ۲۵ میلی‌گرم",
+        "ویتامین C مجموع ۸۰ میلی‌گرم؛ منگنز ۰٫۶، B3 مقدار ۴٫۸، B5 مقدار ۱٫۸، B2 و B6 هرکدام ۰٫۴۲ و B1 مقدار ۰٫۳۳ میلی‌گرم؛ فولیک‌اسید ۶۰، بیوتین ۱۵ و B12 مقدار ۰٫۷۵ میکروگرم"
+      ],
+      "allergensFa": null,
+      "storageFa": "طبق سازنده در جای خنک و خشک، دور از دسترس کودک.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی فرآورده‌های زنبور عسل است؛ سابقهٔ حساسیت به این فرآورده‌ها را با داروساز مطرح کنید."
+      ],
+      "distinctionFa": "مدل آبی Appetite & Grow Up است؛ با Sananitos Defensas یکی نیست.",
+      "reviewHoldFa": "جدول کمی و سن برای بستهٔ بازار ایران تأیید نشده است.",
+      "labelPopulationFa": "برچسب نسخهٔ اسپانیا سن ۳ سال و بالاتر را ذکر می‌کند؛ تأیید بستهٔ ایران نیست.",
+      "secondarySourceUrl": "https://vademecum.drasanvi.com/producto/sananitos-crecimiento-y-apetito-150-ml-032050296"
+    },
+    {
+      "key": "pack:apovital-immu-aktiv-family-200",
+      "sourceUrl": "https://www.apovital.de/produkte/apovital-immu-aktiv-family/",
+      "labelScopeFa": "صفحهٔ آلمانی سازنده برای Immu Aktiv Family پرتقالی ۲۰۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "آهن، روی، سلنیوم، مس، منگنز و ید",
+        "ویتامین‌های A، D، B6، نیاسین، بیوتین و پانتوتنیک اسید از مواد نام‌برده‌شده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی آهن است؛ مصرف همزمان با فرآورده‌های آهن را با داروساز بررسی کنید."
+      ],
+      "distinctionFa": "مدل Immu Aktiv Family است، نه فرمول یا بستهٔ دیگر ApoVital.",
+      "reviewHoldFa": "جدول عددی وب‌سایت سازنده نمایش داده نشد؛ از عنوان Family نتیجه‌گیری دربارهٔ سن نمی‌شود.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:magnum-zincomax-200",
+      "sourceUrl": "https://magnumvitamins.com/products/zincomax/",
+      "labelScopeFa": "صفحهٔ سازنده برای شربت زینکو‌مکس ۲۰۰ میلی‌لیتر.",
+      "compositionBasisFa": "جدول سازنده بر حسب هر ۵ میلی‌لیتر؛ این واحدِ جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "A: ۱۰۰۰، D3: ۴۰۰ و E: ۱۰ واحد؛ C: ۳۸ میلی‌گرم",
+        "B1 و B2 هر کدام ۰٫۸، B3 مقدار ۵، B6 مقدار ۰٫۶ و B5 مقدار ۲ میلی‌گرم؛ فولات ۱۵۰ و B12 مقدار ۰٫۹ میکروگرم",
+        "روی از زینک گلوکونات؛ مقدار عنصر و جرم نمک از روی بستهٔ بازار ایران تأیید نشده است."
+      ],
+      "allergensFa": null,
+      "storageFa": "طبق برچسب منتشرشده، زیر ۳۰ درجه و دور از نور مستقیم و رطوبت؛ در بطری را ببندید.",
+      "handlingFa": "طبق سازنده بطری پیش از استفاده تکان داده می‌شود.",
+      "visibleWarningsFa": [],
+      "distinctionFa": "زینکو‌مکس مگنوم با شربت‌های زینک گلوکونات یا زینک پلاس برندهای دیگر یکی نیست.",
+      "reviewHoldFa": "مدت بعد از بازکردن و یکسان‌بودن متن بستهٔ ایران با برچسب سازنده تأیید نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://magnumvitamins.com/_m/369d3b3e6da1471a-1280-q80.webp"
+    },
+    {
+      "key": "pack:fisher-kinder-multi-zinc-200",
+      "sourceUrl": "https://institutfisher.com/shop/multi-zinc/",
+      "labelScopeFa": "منبع رسمی نام و فرمول مدل Multi+Zinc؛ حجم ۲۰۰ از بستهٔ مرجع.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "روی، ویتامین‌های A، D3، E، K1، C و گروه B",
+        "شکر، اسانس پرتقال، پتاسیم سوربات، سدیم بنزوات و زانتان گام در فهرست سازنده ذکر شده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": "طبق سازنده پیش از بازکردن در جای خشک و خنک؛ پس از بازکردن در یخچال تا یک ماه. دستور همان بسته را تطبیق دهید.",
+      "handlingFa": "طبق سازنده بطری پیش از استفاده تکان داده می‌شود.",
+      "visibleWarningsFa": [],
+      "distinctionFa": "مدل Multi+Zinc برند Fisher Kinder است، نه مولتی‌ویتامین ساده Kinder یوروویتال.",
+      "reviewHoldFa": "مقادیر در واحد حجم از این صفحه استخراج نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:abian-liqo-mune-250",
+      "sourceUrl": "https://liqofamily.com/liqomune/",
+      "labelScopeFa": "صفحهٔ رسمی خانوادهٔ لیکو؛ بستهٔ پرتقالی ۲۵۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "عصاره‌های الدربری، قارچ شیتاکه و آسرولا؛ بتاکاروتن، ال‌کارنیتین، ویتامین‌ها و مواد معدنی"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "Liqo Mune با Liqo Multi و Liqo Royal برچسب و ترکیب متفاوت دارد.",
+      "reviewHoldFa": "مقدار کمی، نگهداری پس از بازکردن و سن مصرف برای همین بسته از متن و عکس تطبیق داده نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:abian-liqo-multi-strawberry-250",
+      "sourceUrl": "https://liqofamily.com/liqomulti/",
+      "labelScopeFa": "صفحهٔ رسمی خانوادهٔ لیکو؛ بستهٔ توت‌فرنگی ۲۵۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "شربت مولتی‌ویتامین و مواد معدنی"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "نام Liqo Multi و طعم توت‌فرنگی را روی بطری بررسی کنید؛ با Liqo Zinc یکی نیست.",
+      "reviewHoldFa": "در صفحهٔ سازنده در بخش احتیاط نام لیکو زینک هم دیده می‌شود؛ آن متن برای لیکو مولتی کپی نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:abian-liqo-royal-jelly-250",
+      "sourceUrl": "https://liqofamily.com/liqoroyal/",
+      "labelScopeFa": "صفحهٔ رسمی خانوادهٔ لیکو؛ بستهٔ ۲۵۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ژل رویال و بره‌موم (فرآورده‌های زنبور عسل) به‌همراه ویتامین‌ها",
+        "در این بستهٔ آناناسی ۲۵۰ میلی‌لیتری، عسل و بیوتین روی جلوی بسته درج شده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": "طبق سازنده در جای خشک، دور از نور و زیر ۳۰ درجه؛ در بطری را ببندید. مدت پس از بازکردن ذکر نشده است.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "این فرآورده حاوی ژل رویال است؛ سابقهٔ حساسیت به فرآورده‌های زنبور عسل را با داروساز مطرح کنید.",
+        "این بسته حاوی عسل است؛ به کودک زیر ۱۲ ماه ندهید."
+      ],
+      "distinctionFa": "Liqo Royal با لیکو مولتی و لیکو میون یکی نیست.",
+      "reviewHoldFa": "درصدهای توصیف ژل رویال خام، ترکیب کمی شربت نیستند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"
+    },
+    {
+      "key": "pack:barij-baby-colic-120",
+      "sourceUrl": "https://barijessence.com/product/baby-colic/",
+      "labelScopeFa": "فرمول از صفحهٔ سازنده و حجم از بسته؛ صفحهٔ شرکت کنار عدد ۱۲۰ خطای واحد دارد.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "بابونه، رازیانه، بادرنجبویه و زنجبیل"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": "سازنده تکان‌دادن بطری قبل از استفاده را ذکر کرده است.",
+      "visibleWarningsFa": [
+        "در صورت حساسیت شناخته‌شده به اجزای فرآورده استفاده نشود."
+      ],
+      "distinctionFa": "بی‌بی کولیک ۱۲۰ میلی‌لیتر با اشتهاآور باریج یا قطرهٔ سایمتیکون یکی نیست.",
+      "reviewHoldFa": "صفحهٔ وب کنار عدد حجم واحد میلی‌گرم نوشته است؛ حجم عکس با دستورهای وب یکی فرض نشده و مقدار مصرف نمایش داده نمی‌شود.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:barij-appetizer-elephant-120",
+      "sourceUrl": "https://barijessence.com/product/eshtehaavar/",
+      "labelScopeFa": "صفحهٔ سازنده برای مدل کودک؛ شکل بسته با طرح فیل.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "انار، نعناع و عسل"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی عسل است؛ به کودک زیر ۱۲ ماه ندهید."
+      ],
+      "distinctionFa": "مدل کودک با طرح فیل در انار، نه مدل بزرگسال.",
+      "reviewHoldFa": "دستور مصرف یا ادعاهای درمانی صفحهٔ سازنده در مانو نمایش داده نمی‌شوند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://www.cdc.gov/botulism/prevention/"
+    },
+    {
+      "key": "pack:biocol-kids-gst-apple-90",
+      "sourceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol7/",
+      "labelScopeFa": "منبع رسمی سامان فارمد و برچسب بستهٔ ۹۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "عصاره‌های گیاهی و مواد معدنی، بدون جدول کمیِ بررسی‌شده"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "مدل GST با طعم سیب، محلول خوراکی ۹۰ میلی‌لیتر است؛ نه CTR پرتقالی ۱۵۰ میلی‌لیتر.",
+      "reviewHoldFa": "نام دقیق عصاره‌ها، غلظت، سن و شرایط نگهداری از بروشور تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:behestan-l-arginine-strawberry-200",
+      "sourceUrl": "https://asamdaroo.com/product/l-arginine-syrup/",
+      "labelScopeFa": "برچسب جلوی بطری و نمایهٔ بازار برای طعم توت‌فرنگی.",
+      "compositionBasisFa": "غلظت درج‌شده روی بسته؛ این عدد دوز مصرف نیست.",
+      "compositionFa": [
+        "ال‌آرژینین: ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "شربت توت‌فرنگی ۲۰۰ میلی‌لیتری برند بهستان است، نه قرص ال‌آرژینین بهستان.",
+      "reviewHoldFa": "بروشور سازنده، حداقل سن و شرایط بعد از بازکردن تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:behestan-zinc-gluconate-orange-120",
+      "sourceUrl": "https://asamdaroo.com/product/zinc-gluconate-oral-syrup-behestan-behdasht/",
+      "labelScopeFa": "برچسب جلو و نمایهٔ بازار برای شربت پرتقالی ۱۲۰ میلی‌لیتر.",
+      "compositionBasisFa": "مقدار عنصر روی، نه جرم نمک گلوکونات و نه مقدار مصرف.",
+      "compositionFa": [
+        "۵ میلی‌گرم روی عنصری (به‌شکل زینک گلوکونات) در هر ۵ میلی‌لیتر"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این شربت گلوکونات ۱۲۰ میلی‌لیتری است؛ با شربت سولفات روی و غلظت‌های دیگر یکی نیست.",
+      "reviewHoldFa": "نگهداری، سن و دستور مصرف این بسته از بروشور سازنده تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:vitane-liquid-orange-200",
+      "sourceUrl": "https://www.vitanepharma.com/products/vitane-liquid/",
+      "labelScopeFa": "برچسب مرجع خارجی برای مایع پرتقالی ۲۰۰ میلی‌لیتر؛ نه بستهٔ بازار ایران.",
+      "compositionBasisFa": "مقادیر در هر ۵ میلی‌لیتر از جدول سازنده؛ این واحدِ جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "A: ۱۵۰۰ و D3: ۱۰۰ واحد؛ E: ۳ و C: ۳۰ میلی‌گرم",
+        "B1 و B2: هرکدام ۱٫۵ میلی‌گرم؛ B6: ۱ میلی‌گرم؛ B12: ۱٫۵ میکروگرم؛ نیکوتینامید: ۵ میلی‌گرم",
+        "ال‌لیزین هیدروکلراید: ۴۰ میلی‌گرم؛ فروس گلوکونات: ۴۲٫۸۵ میلی‌گرم (جرم نمک، نه آهن عنصری)."
+      ],
+      "allergensFa": null,
+      "storageFa": "ثبت مرجع عربستان: زیر ۲۵ درجه؛ مدت پس از بازکردن تأیید نشده است.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی آهن است؛ مقدار نمک با آهن عنصری یکی نیست."
+      ],
+      "distinctionFa": "مایع پرتقالی ویتان با ویتاگلوبین، آیروویت یا قطره‌های همین برند یکی نیست.",
+      "reviewHoldFa": "واحد بعضی سطرهای جدول سازنده روشن نیست؛ عددهای همان سطرها نقل نشده‌اند و سن یا دوز برای بسته ایران تأیید نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://sfda.gov.sa/en/details_data?id=1602&nid=17584&page=180&row=7"
+    },
+    {
+      "key": "pack:hihealth-orix-ors-orange-12",
+      "sourceUrl": "https://asamdaroo.com/product/hi-health-orix-ors-12-effervescent-tablets/",
+      "labelScopeFa": "روی لوله، پرتقالی و ۱۲ قرص جوشان درج شده است؛ بروشور دقیق همین بسته در دسترس نبود.",
+      "compositionBasisFa": null,
+      "compositionFa": [],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حجم آب و نسبت حل‌کردن را از روی بستهٔ دیگر یا ساشهٔ ORS حدس نزنید."
+      ],
+      "distinctionFa": "اوریکس معمولی پرتقالی ۱۲ عدد است؛ نه مدل ۱۰ عددی و نه اوریکس پلاس زینک.",
+      "reviewHoldFa": "ترکیب دقیق و مقدار آب تا پیدا شدن پشت لوله یا بروشور همین مدل منتشر نمی‌شود.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-Orix-ORS-12-Effervescent-Tablets.jpg"
+    },
+    {
+      "key": "pack:sanostol-immuno-orange-155",
+      "sourceUrl": "https://asamdaroo.com/product/sanostol-immuno-syrup-155-ml/",
+      "labelScopeFa": "مرجع بازار و عکس جعبه و بطری سانستول ایمونو ۱۵۵ میلی‌لیتری.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ویتامین‌های A، C، D3 و E و ویتامین‌های گروه B؛ روی، سلنیوم، ید، منیزیم و ژل رویال روی بسته ذکر شده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی ژل رویال است؛ سابقهٔ حساسیت به فرآورده‌های زنبور عسل را با داروساز مطرح کنید."
+      ],
+      "distinctionFa": "مدل Immuno با سانستول ساده، پلاس آهن و پلاس زینک یکی نیست.",
+      "reviewHoldFa": "جدول دقیق، سن و مدت نگهداری پس از بازکردن از بروشور سازندهٔ همین مدل تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:shayegan-quatrekids-multivitamins-30",
+      "sourceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-quatrekids-multivitamins-oral-drops/",
+      "labelScopeFa": "مرجع بازار برای قطرهٔ خوراکی مولتی‌ویتامین ۳۰ میلی‌لیتر؛ جدول سازنده هنوز مستقل بررسی نشده است.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "مولتی‌ویتامین؛ در فهرست بازار ویتامین‌های A، D3، E، C و ویتامین‌های گروه B آمده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "مدل مولتی‌ویتامین با مدل Zinc کواترکیدز یکی نیست.",
+      "reviewHoldFa": "اطلاعات دوز، مقادیر و طول نگهداری پس از بازکردن تا تطبیق بروشور چاپی نمایش داده نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+      "sourceUrl": "https://natures-plenty.ir/product/قرص-جوشان-مولتی-ویتامین-کودکان-با-طعم-ت/",
+      "labelScopeFa": "صفحه و بروشور سازنده؛ مدل توت‌فرنگی ۲۰ قرص.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "کلسیم کربنات و ویتامین‌های A، C، D3، E و خانوادهٔ B",
+        "لاکتوز مونوهیدرات در فهرست اجزا ذکر شده است."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": "شکل جوشان برای حل‌شدن در آب است؛ حجم و تعداد بر اساس دستور همان بسته بررسی شود.",
+      "visibleWarningsFa": [],
+      "distinctionFa": "قرص جوشان مولتی‌ویتامین Kids با مدل Immune Formula یا مولتی‌ویتامین Teens یکی نیست.",
+      "reviewHoldFa": "دو منبع برای مقدار B12 اختلاف جدی دارند؛ مقدار عددی نمایش داده نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://natures-plenty.ir/wp-content/uploads/2022/09/CXXXX_Flyer-multi-vit-kids-front-2.pdf"
+    },
+    {
+      "key": "pack:bioformula-zincokid-chocolate-200",
+      "sourceUrl": "https://ofoghdarou.com/supplements/bioformula/zincokid/",
+      "labelScopeFa": "صفحهٔ سازنده برای شربت شکلاتی زینکوکید؛ بستهٔ ۲۰۰ میلی‌لیتر.",
+      "compositionBasisFa": "مقادیر ویتامین‌ها در هر ۵ میلی‌لیتر از جدول سازنده؛ این واحدِ جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "A: ۱۰۰۰، D3: ۴۰۰ و E: ۱۰ واحد؛ C: ۳۸ میلی‌گرم",
+        "B1 و B2 هر کدام ۰٫۸، نیاسین ۵، B6 مقدار ۰٫۶ و B5 مقدار ۲ میلی‌گرم؛ B12 مقدار ۰٫۹ و فولات مقدار ۱۵۰ میکروگرم",
+        "روی به‌شکل زینک گلوکونات؛ تفسیر مقدار روی عنصری از برچسب همین بسته لازم است."
+      ],
+      "allergensFa": null,
+      "storageFa": "سازنده محل خنک و خشک، دور از نور و رطوبت را ذکر کرده است؛ مدت پس از بازکردن روشن نیست.",
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "زینکوکید شکلاتی مولتی‌ویتامین دارد و با شربت روی تک‌جزئی یکی نیست.",
+      "reviewHoldFa": "مقدار روی تا مشخص شدن اینکه عدد بر حسب عنصر است یا نمک، نمایش داده نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:gmp-prokid-capsules-10",
+      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prokid-10-caps/",
+      "labelScopeFa": "مرجع بازار و عکس پروکید ۱۰ کپسول گسترش میلاد فارمد.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "پروبیوتیک"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این بسته کپسول است؛ با پروکید ۱۰ ساشه یا قطره یکی نیست.",
+      "reviewHoldFa": "سویه‌ها و مقدار، نگهداری و کاربرد کودکان از بستهٔ دقیق تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:kharazmi-l-arginine-peach-200",
+      "sourceUrl": "https://mer30daru.com/product/461716/kharazmi-l-arginine-syrup/",
+      "labelScopeFa": "برچسب جلو و مرجع بازار برای شربت هلویی ۲۰۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ال‌آرژینین"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "مدل هلویی خوارزمی با شربت توت‌فرنگی بهستان یا ال‌آرژینین پرتقالی پدیابست یکی نیست.",
+      "reviewHoldFa": "عدد غلظت و شرایط نگهداری تا تأیید برچسب خوانا یا بروشور همین بسته نمایش داده نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:pediabest-multi-iron-zinc-30",
+      "sourceUrl": "https://mosbatesabz.com/product/pedia-best-multi-zinc-iron/",
+      "labelScopeFa": "عکس جلوی بطری Multi + Iron + Zinc با نشان New Formula، طعم لیمو و پرتقال و حجم ۳۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "مولتی‌ویتامین، آهن و روی"
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "حاوی آهن است؛ آن را به‌عنوان پدیابست آهن تک‌جزئی یا مولتی‌ویتامین بدون آهن به‌کار نبرید."
+      ],
+      "distinctionFa": "مدل Multi + Iron + Zinc طعم لیمو و پرتقال با سرنگ مدرج همراه بسته؛ نه قطرهٔ آهن یا شربت Zinc Plus Multi ۱۵۰ میلی‌لیتری.",
+      "reviewHoldFa": "غلظت آهن و روی و مدت پس از بازکردن بدون برچسب دقیق منتشر نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/05/Pedia-Best-Multi-Zinc-Iron-30-Ml.webp"
+    },
+    {
+      "key": "pack:bebewink-defense-strawberry-150",
+      "sourceUrl": "https://abidipharma.com/product/bebewink-defense/",
+      "secondarySourceUrl": "https://abidipharma.com/wp-content/uploads/2024/07/Bebewink-Defense_Leaflet_Abidi.pdf",
+      "labelScopeFa": "بروشور فارسی همان شربت توت‌فرنگی ۱۵۰ میلی‌لیتر دکتر عبیدی.",
+      "compositionBasisFa": "مقادیر در ۲۰ میلی‌لیتر طبق جدول بروشور؛ این واحدِ جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "ویتامین C مقدار ۴۰، زینک گلوکونات ۲۰٫۸ (جرم نمک)، B1 مقدار ۰٫۵۵، B2 مقدار ۰٫۷، B3 مقدار ۸، B5 مقدار ۳ و B6 مقدار ۰٫۷ میلی‌گرم؛ فولیک‌اسید ۱۰۰، B12 مقدار ۱٫۲۵ و بیوتین ۲۵ میکروگرم",
+        "آسرولا ۸۰، فروکتوالیگوساکارید ۵۰۰، لاکتوفرین ۲۵، ریشی ۲۰، گون ۴۰ و چغندر ۴۰ میلی‌گرم"
+      ],
+      "allergensFa": "در بروشور «بدون گلوتن» ذکر شده است؛ این عبارت به معنای بدون پروتئین شیر نیست.",
+      "storageFa": "بطری اصلی به‌شکل ایستاده، زیر ۲۵ درجه؛ پس از بازکردن در یخچال. وب‌سایت سازنده تا یک ماه پس از بازکردن را ذکر می‌کند.",
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "دفنسِ توت‌فرنگی ۱۵۰ میلی‌لیتری با قطرهٔ A+D+DHA بب‌وینک یکی نیست.",
+      "reviewHoldFa": "عدد زینک گلوکونات جرم نمک است، نه مقدار روی عنصری. جدول بروشور به‌جای متن تبلیغی استفاده شده است.",
+      "labelPopulationFa": "بروشور این بسته «بالای ۳ سال» را ذکر می‌کند؛ توصیهٔ مصرف شخصی نیست."
+    },
+    {
+      "key": "pack:ams-pedia-well-multi-30",
+      "sourceUrl": "https://paksalamat.com/fa/product/22",
+      "labelScopeFa": "معرفی شرکت پاک سلامت تأمین برای قطره پدیاول مولتی عرضه‌شده در ایران.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "مولتی‌ویتامین ۹‌جزئی با طعم تمشک قرمز؛ از جمله ویتامین‌های A، C، D، E و ویتامین‌های گروه B."
+      ],
+      "allergensFa": null,
+      "storageFa": "قبل از بازکردن در جای خشک و خنک و دور از دسترس کودک. طبق اعلام سازنده پس از بازکردن در یخچال.",
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "این ورودی پدیاول مولتی است، نه پدیاول کامپلیت حاوی آهن.",
+      "reviewHoldFa": "مقدار هر ویتامین، مدت ماندگاری بعد از بازکردن و دستور مصرف در مانو تأیید نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://paksalamat.com/fa/product/24"
+    },
+    {
+      "key": "pack:meyer-colicaid-30",
+      "sourceUrl": "https://meyer.co.in/site3/colicaid-drops/",
+      "labelScopeFa": "مشخصات سازندهٔ خارجی برای قطره خوراکی مایر، بستهٔ ۳۰ میلی‌لیتری؛ تأیید بسته‌بندی ایران نیست.",
+      "compositionBasisFa": "ترکیبات اعلام‌شده در هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "سیمتیکون ۴۰ میلی‌گرم؛ روغن شوید ۰٫۰۰۵ میلی‌لیتر؛ روغن رازیانه ۰٫۰۰۰۷ میلی‌لیتر."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "به‌دلیل یکسان بودن نام، دستور مصرف را از بستهٔ دیگری به این محصول منتقل نکنید."
+      ],
+      "distinctionFa": "فرمول ترکیبی این بسته با قطرهٔ سیمتیکون تک‌جزئی یا هر فرآوردهٔ هم‌نام لزوماً یکی نیست.",
+      "reviewHoldFa": "سن، مقدار مصرف، تبدیل قطره و شرایط نگهداری برای بازار ایران تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:intrapharm-folico-15",
+      "sourceUrl": "https://intapharmlab.com/products/folico/",
+      "labelScopeFa": "اطلاعات سازنده و عکس برچسب قطره شکلاتی ۱۵ میلی‌لیتری با نشان افق دارو.",
+      "compositionBasisFa": "جدول روی بطری، بر مبنای هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "اسید فولیک (ویتامین B9): ۴۰۰ میکروگرم در هر ۱ میلی‌لیتر، مطابق جدول روی بطری."
+      ],
+      "allergensFa": null,
+      "storageFa": "برای بستهٔ معرفی‌شده توسط سازنده: جای خشک، زیر ۲۵ درجه و دور از نور و رطوبت؛ برچسب بستهٔ در دست را ملاک قرار دهید.",
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "فولیکو قطرهٔ اسید فولیک است؛ با قطره‌های آهن لیپوزومال همین برند یکی نیست.",
+      "reviewHoldFa": "این مقدار برای شناسایی غلظت است؛ سن و مقدار مصرف با بروشور همین بسته در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://intapharmlab.com/_m/8b4533e748f2a589-1200.jpg"
+    },
+    {
+      "key": "pack:simorgh-simovit-multivitamin-30",
+      "sourceUrl": "https://simorghdarou.com/product/simovit-multivitamin/",
+      "labelScopeFa": "اطلاعات سازندهٔ ایرانی برای قطره مولتی‌ویتامین ۳۰ میلی‌لیتری سیمرغ دارو.",
+      "compositionBasisFa": "جدول سازنده بر مبنای هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "A به‌صورت پالمیتات ۱۵۰۰ واحد بین‌المللی؛ D3 برابر ۶۰۰ واحد؛ E برابر ۹ واحد.",
+        "B1: ۰٫۵، B2: ۰٫۶، B6: ۰٫۵ و نیکوتینامید: ۸ میلی‌گرم؛ B12: ۱٫۵ میکروگرم.",
+        "اسید فولیک ۱۵۰ میکروگرم و ویتامین C برابر ۳۵ میلی‌گرم."
+      ],
+      "allergensFa": "متابی‌سولفیت سدیم و اسانس پرتقال در ترکیبات درج شده‌اند.",
+      "storageFa": "در جعبه، زیر ۳۰ درجه و دور از نور مستقیم و رطوبت. پس از بازشدن حداکثر یک ماه، ترجیحاً در یخچال، طبق اعلام سازنده.",
+      "handlingFa": "طبق راهنمای شرکت، بطری را تکان دهید و در آن را پس از هر بار استفاده محکم ببندید.",
+      "visibleWarningsFa": [
+        "حاوی متابی‌سولفیت سدیم؛ اگر حساسیت شناخته‌شده دارید، برچسب را با داروساز بررسی کنید."
+      ],
+      "distinctionFa": "قطره مولتی‌ویتامین؛ متفاوت از قطره سیموویت A+D و شربت سیموویت رویال‌ژلی و زینک.",
+      "reviewHoldFa": "اطلاعات ترکیب و نگهداری است؛ سن، دوز یا جایگزینی در مانو تأیید نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:dana-omega3-plus-acde-60",
+      "sourceUrl": "https://www.daanapharma.com/ProductsDetails.php?id=256",
+      "labelScopeFa": "معرفی داروسازی دانا برای سافت‌ژل امگا۳ پلاس A+C+D+E در بستهٔ ۶۰ عددی.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "روغن ماهی به همراه ویتامین‌های A، C، D3 و E."
+      ],
+      "allergensFa": "حاوی روغن ماهی است.",
+      "storageFa": "در جای خشک و خنک، زیر ۲۵ درجه و دور از دسترس کودکان، طبق سازنده.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "در صورت حساسیت به اجزا یا مصرف داروهای مؤثر بر خون‌ریزی، پیش از مصرف با داروساز مشورت کنید."
+      ],
+      "distinctionFa": "این بستهٔ ۶۰ عددی است و مقدار ترکیبات بسته‌های دیگر به آن نسبت داده نمی‌شود.",
+      "reviewHoldFa": "مقدار روغن ماهی، EPA، DHA و ویتامین‌ها برای هر کپسول در متن همین صفحه نیامده است. سن و مقدار مصرف در مانو تأیید نشده است.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:vivakids-kidybiome-inulin-baby-15",
+      "sourceUrl": "https://asamdaroo.com/product/viva-kids-kidy-biome-and-inulin-15-sachets/",
+      "labelScopeFa": "اطلاعات از جلو و پشت بستهٔ ۱۵ ساشه‌ای KidyBiome+Inulin BABY.",
+      "compositionBasisFa": "جدول بسته بر مبنای یک ساشه؛ این واحد جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "بسته Lactobacillus rhamnosus را نام می‌برد و ۲٫۵ میلیارد CFU برای ترکیب پروبیوتیک درج می‌کند.",
+        "فیبر غذایی ۳٫۵ گرم؛ اینولین در نام و متن بسته آمده، اما عدد فیبر الزاماً مقدار اینولین خالص نیست."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "نسخهٔ BABY حاوی اینولین؛ با نسخه D3، Kids یا قطره LacInfant یکی نیست.",
+      "reviewHoldFa": "کد دقیق سویه، شرایط نگهداری و دستور مصرف در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Viva-Kids-Kidy-Biome-and-Inulin-15-Sachets.jpg"
+    },
+    {
+      "key": "pack:vanda-hemosom-plus-150",
+      "sourceUrl": "https://asamdaroo.com/product/vanda-pharmed-hemosom-plus-suspension-150-ml/",
+      "labelScopeFa": "عکس جلوی جعبهٔ سوسپانسیون خوراکی توت‌فرنگی هموسام پلاس واندا، ۱۵۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "آهن سوکروـلیپوزومال، اسید فولیک و ویتامین B12 روی بسته درج شده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "فرآورده حاوی آهن است؛ مقدار آهن را از نوشتهٔ جلوی جعبه به‌تنهایی به میلی‌گرم بر میلی‌لیتر تبدیل نکنید."
+      ],
+      "distinctionFa": "این ورودی سوسپانسیون Plus توت‌فرنگی ۱۵۰ میلی‌لیتری است.",
+      "reviewHoldFa": "بدون مبنای خوانای جدول همین بسته، غلظت آهن و دستور مصرف نمایش داده نمی‌شود.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Vanda-Pharmed-Hemosom-Plus-Suspension-150-Ml.jpg"
+    }
+  ]
+}

@@ -68,6 +68,40 @@ async function openRoute(page, routeName, testId) {
   if (testId) await page.getByTestId(testId).waitFor({ state: "visible" });
 }
 
+// Reproduce a stale tab after an update: the old lazy route asset no longer
+// loads. Recovery must keep navigation available and preserve the deep link.
+async function verifyLazyRouteFailureRecovery(browser) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    const chunk = /\/assets\/SupplementsHygieneScreen-[^/]+\.js(?:\?.*)?$/;
+    let blocked = 0;
+    await page.route(chunk, async route => { blocked++; await route.abort("failed"); });
+    await page.goto(`${origin}/?autostart=1`, { waitUntil: "networkidle" });
+    await page.getByTestId("home-screen").waitFor({ state: "visible" });
+    await page.getByTestId("home-drawer-supplements-toggle").click();
+    await page.getByTestId("home-supplement-rec_probiotic").click();
+    await page.getByTestId("route-load-error").waitFor({ state: "visible" });
+    assert.ok(blocked > 0, "The test must actually fail a lazy route asset");
+    assert.match(page.url(), /#\/supplements-hygiene\?guide=supp_probiotic$/);
+    assert.ok(await page.getByRole("button", { name: "خانه", exact: true }).first().isVisible(), "App shell must remain usable");
+    await assertNoPageOverflow(page, "Route load failure desktop");
+    await page.getByTestId("route-load-home").click();
+    await page.getByTestId("home-screen").waitFor({ state: "visible" });
+    // React.lazy may retain the failed promise until a full document reload.
+    await openRoute(page, "supplements-hygiene?guide=supp_probiotic", "route-load-error");
+    await page.unroute(chunk);
+    await page.getByTestId("route-load-retry").click();
+    await page.getByTestId("dedicated-category-hub-supp_probiotic").waitFor({ state: "visible" });
+    assert.equal(await page.getByTestId("route-load-error").count(), 0);
+    assert.match(page.url(), /#\/supplements-hygiene\?guide=supp_probiotic$/);
+    await page.getByTestId("open-supplement-variant-var_prob_pedilact").click();
+    await page.getByTestId("supplement-variant-page-var_prob_pedilact").waitFor({ state: "visible" });
+  } finally {
+    await context.close();
+  }
+}
+
 // Open the actual accessible disclosure, not a hidden control or forced click.
 async function openChildDisclosure(page, title) {
   const summary = page.locator("details > summary, button[aria-expanded][aria-controls]").filter({ hasText: title });
@@ -1004,11 +1038,28 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
 
   await page.setViewportSize({ width: 360, height: 820 });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  const roleLayout = await page.getByTestId('home-role-entry').evaluate(async section => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const family = section.querySelector('[data-testid="home-family-entry"]')?.getBoundingClientRect();
+    const pharmacist = section.querySelector('[data-testid="home-pharmacist-entry"]')?.getBoundingClientRect();
+    // Read both positions in the same frame so Chromium scroll anchoring after
+    // changing root text size cannot shift the coordinate origin between reads.
+    return family && pharmacist ? {
+      familyBottom: family.bottom, pharmacistTop: pharmacist.top,
+      familyWidth: family.width, pharmacistWidth: pharmacist.width,
+      familyLeft: family.left, pharmacistLeft: pharmacist.left,
+      familyTextWidth: section.querySelector('#home-family-title')?.getBoundingClientRect().width,
+      pharmacistTextWidth: section.querySelector('#home-pharmacist-title')?.getBoundingClientRect().width,
+    } : null;
+  });
+  assert.ok(roleLayout && roleLayout.familyWidth > 0 && roleLayout.pharmacistWidth > 0 &&
+    Math.abs(roleLayout.familyLeft - roleLayout.pharmacistLeft) <= 1 &&
+    roleLayout.pharmacistTop >= roleLayout.familyBottom - 1,
+    `Role entry cards must stack rather than split Persian words into narrow columns at 200% text size: ${JSON.stringify(roleLayout)}`);
+  assert.ok(roleLayout.familyTextWidth >= 160 && roleLayout.pharmacistTextWidth >= 160,
+    `Role cards must leave space for Persian text at 200% size: ${JSON.stringify(roleLayout)}`);
   await assertNoPageOverflow(page, "200% text-size home reflow");
-  const familyRole = await page.getByTestId('home-family-entry').boundingBox();
-  const pharmacistRole = await page.getByTestId('home-pharmacist-entry').boundingBox();
-  assert.ok(familyRole && pharmacistRole && pharmacistRole.y >= familyRole.y + familyRole.height - 1,
-    'Role entry cards must stack rather than split Persian words into narrow columns at 200% text size');
   const atlasCopy = await page.getByTestId('home-atlas-copy').boundingBox();
   assert.ok(atlasCopy && atlasCopy.width >= 160,
     'Atlas text must retain at least 160px at 360px viewport with 200% text size');
@@ -1596,6 +1647,7 @@ try {
   assert.ok(!(await (await fetch(`${origin}/api/health`)).text()).includes(serverOnlyToken), "Health response must not disclose server credentials");
 
   browser = await browserType.launch({ headless: true });
+  await verifyLazyRouteFailureRecovery(browser);
   const context = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1, locale: "fa-IR" });
   const page = await context.newPage();
   const errors = [];
