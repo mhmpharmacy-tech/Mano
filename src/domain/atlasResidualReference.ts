@@ -2,6 +2,7 @@ import adultPack from '../data/catalog-review/20261220-owner-authorized-daroupak
 import iramox from '../data/catalog-review/20261220-iramox-250-export-reference.json';
 import regional from '../data/catalog-review/atlas-regional-pack-references.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
+import { canShowRegionalAtlasReference } from './regionalAtlasPackPolicy.ts';
 import { findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
 type ResidualReference = {kind:'related_form'|'related_strength'|'same_form_strength_other_brand'|'unavailable'|'recall_only'|'general_only'|'regional_pack'|'adult_pack';path:string;title:string;warning:string;noticeUrl?:string;iranNoticeUrl?:string};
@@ -42,19 +43,20 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
       warning:'روی این بسته «بزرگسالان» درج شده است. این عکس راهنمای مصرف کودک نیست و برای تعیین دوز یا جایگزینی استفاده نمی‌شود.'};
   }
   if(key===iramox.productKey&&iramox.displayScope==='atlas_detail_regional_reference_only'&&
-    iramox.iranianRetailPackVerified===false&&iramox.clinicalApprovalGranted===false&&
-    product.reportedIdentity?.active==='آموکسی‌سیلین'&&product.reportedIdentity?.strength==='250 mg/5 mL'){
+    iramox.iranianRetailPackVerified===false&&iramox.clinicalApprovalGranted===false&&iramox.labelTextVerified===false&&
+    canShowRegionalAtlasReference(key, product.reportedIdentity, iramox.expectedIdentity, findPublicAtlasProduct(key))){
     return {kind:'regional_pack',path:iramox.displayPath,
       title:'ایراموکس کوثر ۲۵۰ mg/5 mL · عکس بستهٔ صادراتی',
       warning:'عکس واقعی ایراموکس ساخت کوثر با همان ماده، شکل و غلظت است؛ بستهٔ صادراتی است و ظاهر بستهٔ عرضه‌شده در ایران تأیید نشده. عکس دقیق محصول کوثر در ایران یا راهنمای تعیین دوز نیست.'};
   }
   const regionalPack=regional.entries.find(row=>row.productKey===key&&row.strength===product.reportedIdentity?.strength);
-  if(regionalPack&&regional.displayScope==='atlas_detail_regional_reference_only'&&!regional.iranianPackVerified&&!regional.clinicalApprovalGranted){
+  if(regionalPack&&regional.displayScope==='atlas_detail_regional_reference_only'&&regional.iranianPackVerified===false&&regional.clinicalApprovalGranted===false&&regional.labelTextVerified===false&&
+    canShowRegionalAtlasReference(key, product.reportedIdentity, regionalPack.expectedIdentity, findPublicAtlasProduct(key))){
     return {
       kind:'regional_pack',
       path:regionalPack.displayPath,
-      title:'پالمیکورت '+regionalPack.strengthFa+' · تصویر مرجع',
-      warning:'تصویر مرجع؛ بسته‌بندی ایران تأیید نشده. غلظت را از روی بستهٔ خودتان بررسی کنید.',
+      title:'پالمیکورت '+regionalPack.strengthFa+' · نمونهٔ خارجی',
+      warning:'مرجع تصویری خارجی؛ بسته‌بندی ایران تأیید نشده. برای تعیین دوز یا جایگزینی استفاده نشود؛ غلظت را از روی بستهٔ خودتان بررسی کنید.',
     };
   }
   if(findPublicAtlasProduct(key))return undefined;

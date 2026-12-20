@@ -17,7 +17,13 @@
       "sourceImageUrl": "https://darooway.com/img/source/8699786520011.png",
       "sourceSha256": "95900d889c58e9abcef0bd644d7586744afa35317b93bcf56aba6c6a6665e16f",
       "displaySha256": "618fd28cb603b403cea4c82f1fe97080120c8b20b2b2e0f5e4a5648e1bb6adab",
-      "market": "Turkey listing; Iranian importer not established"
+      "market": "Turkey listing; Iranian importer not established",
+      "expectedIdentity": {
+        "active": "بودزوناید",
+        "form": "سوسپانسیون استنشاقی نبولایزر",
+        "pack": "2 میلی‌لیتر در واحد",
+        "strength": "0.25 mg/mL"
+      }
     },
     {
       "productKey": "family:pulmicort-cobel-neb-05",
@@ -28,7 +34,13 @@
       "sourceImageUrl": "https://cdn.salla.sa/YOmDa/jmx0pEwRS5mtfs4dDylLF6HGEl8u2G9DvshwTZ4o.png",
       "sourceSha256": "12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31",
       "displaySha256": "6a976e082cd8bc9e03e01c90832d1f64b7a46e375bf26f1e9dc550f7924e2e43",
-      "market": "Arabic regional pack; Iranian importer not established"
+      "market": "Arabic regional pack; Iranian importer not established",
+      "expectedIdentity": {
+        "active": "بودزوناید",
+        "form": "سوسپانسیون استنشاقی نبولایزر",
+        "pack": "2 میلی‌لیتر در واحد",
+        "strength": "0.5 mg/mL"
+      }
     }
   ]
 }

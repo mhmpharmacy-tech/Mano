@@ -6,6 +6,7 @@ import scope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import { publishedPackageVisualFor } from './publishedPackageVisual.ts';
 import { createPackageSearchMatcher, normalizePackageSearch } from './packagePhotoSearch.ts';
 import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from './atlasComparison.ts';
+import { isRegionalAtlasAsset } from './regionalAtlasPackPolicy.ts';
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
 type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean };
@@ -117,6 +118,8 @@ export function atlasProductPhotoState(key: string) {
     if (/\d/.test(target) && /\d/.test(source) && target !== source) return { kind: 'different-strength' } as const;
     if (sourceKey !== key && !sameMedicineBrand(entry.product, sourceProduct)) return { kind: 'missing' } as const;
   }
+  // Regional pack bytes may historically share a family registry entry, but are detail-only.
+  if (isRegionalAtlasAsset(entry.visual.path, entry.visual.sha256)) return { kind: 'missing' } as const;
   return { kind: 'available', entry } as const;
 }
 export const publicAtlasProducts = [...products.values()];

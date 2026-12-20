@@ -71,7 +71,8 @@ test('a different-strength medicine is discoverable by name but cannot display t
     assert.ok(findPublicAtlasProduct(key)?.representative, key);
     assert.deepEqual(atlasProductPhotoState(key), { kind: 'different-strength' }, key);
   }
-  for (const key of ['family:pulmicort-cobel-neb-05', 'family:cephalexin-loghman-250', 'family:cephalexin-kowsar-250', 'family:coamoxiclav-tehranchemie-125', 'base:kharazmi-adsol']) {
+  assert.equal(atlasProductPhotoState('family:pulmicort-cobel-neb-05').kind, 'missing');
+  for (const key of ['family:cephalexin-loghman-250', 'family:cephalexin-kowsar-250', 'family:coamoxiclav-tehranchemie-125', 'base:kharazmi-adsol']) {
     assert.equal(atlasProductPhotoState(key).kind, 'available', key);
   }
 });

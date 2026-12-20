@@ -15,5 +15,12 @@
   "iranianRetailPackVerified": false,
   "labelTextVerified": false,
   "clinicalApprovalGranted": false,
-  "identityNote": "Same Iranian producer, active ingredient, oral-suspension form, strength and 100 ml volume. The photo is of an export-marked IRAMOX carton, not proven to be the Cosar retail carton in Iran. Identification reference only."
+  "identityNote": "Same Iranian producer, active ingredient, oral-suspension form, strength and 100 ml volume. The photo is of an export-marked IRAMOX carton, not proven to be the Cosar retail carton in Iran. Identification reference only.",
+  "expectedIdentity": {
+    "active": "آموکسی‌سیلین",
+    "form": "پودر تهیه سوسپانسیون خوراکی",
+    "strength": "250 mg/5 mL",
+    "pack": "100 میلی‌لیتر",
+    "manufacturer": "داروسازی کوثر"
+  }
 }

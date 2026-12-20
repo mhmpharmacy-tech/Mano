@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { atlasResidualReference, atlasResidualSearchNotice } from './atlasResidualReference.ts';
+import { canShowRegionalAtlasReference, isRegionalAtlasAsset } from './regionalAtlasPackPolicy.ts';
 import { findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
 test('active residual products retain distinct limitations without becoming ordinary product images',()=>{
@@ -59,6 +60,7 @@ test('each Pulmicort concentration uses only its own clearly labeled regional de
   assert.deepEqual(manifest.entries.map((row:{productKey:string})=>row.productKey),keys);
   assert.equal(manifest.clinicalApprovalGranted,false);
   assert.equal(manifest.iranianPackVerified,false);
+  assert.ok(isRegionalAtlasAsset('/other-copy.png', manifest.entries[1].sourceSha256));
   const paths=new Set<string>();
   for (const [index,key] of keys.entries()){
     const reference=atlasResidualReference(key);
@@ -74,6 +76,7 @@ test('each Pulmicort concentration uses only its own clearly labeled regional de
   }
   assert.equal(paths.size,2);
   assert.equal(atlasProductPhotoState(keys[0]).kind,'different-strength');
+  assert.equal(atlasProductPhotoState(keys[1]).kind,'missing');
 });
 
 test('Darou Pakhsh 325 adult pack is detail identification only, preserving ordinary safety holds', async()=>{
@@ -124,4 +127,27 @@ test('detail-only photo references have explicit search notices without exact-ph
   for(const [key,pattern] of cases)assert.match(atlasResidualSearchNotice(key)??'',pattern,key);
   assert.equal(atlasResidualSearchNotice('base:kharazmi-adsol'),undefined);
   assert.equal(atlasResidualSearchNotice('unknown'),undefined);
+});
+
+test('foreign fallback requires the exact identity and yields to a direct local image',()=>{
+  const key='family:amoxicillin-kowsar';
+  const exact={active:'آموکسی‌سیلین',form:'پودر تهیه سوسپانسیون خوراکی',strength:'250 mg/5 mL',pack:'100 میلی‌لیتر',manufacturer:'داروسازی کوثر'};
+  assert.equal(canShowRegionalAtlasReference(key,exact,exact),true);
+  for (const field of ['active','form','strength','pack','manufacturer'] as const) {
+    assert.equal(canShowRegionalAtlasReference(key,{...exact,[field]:null},exact),false);
+    assert.equal(canShowRegionalAtlasReference(key,{...exact,[field]:'different'},exact),false);
+  }
+  const local={representative:false,visual:{productKey:key,path:'/assets/images/published-products/local.webp'}};
+  assert.equal(canShowRegionalAtlasReference(key,exact,exact,local),false);
+  assert.equal(canShowRegionalAtlasReference(key,exact,exact,{...local,representative:true}),true);
+  assert.equal(canShowRegionalAtlasReference(key,exact,exact,{...local,visual:{...local.visual,identityConflictReferenceOnly:true}}),true);
+  const oldForeign=atlasResidualReference(key)?.path;
+  assert.ok(isRegionalAtlasAsset(oldForeign));
+  assert.equal(canShowRegionalAtlasReference(key,exact,exact,{...local,visual:{...local.visual,path:oldForeign!}}),true);
+});
+
+test('Lens does not report the Arabic Pulmicort reference as a recognition image',async()=>{
+  const {findLensLabelCandidates}=await import('./publicAtlasProduct.ts');
+  const match=findLensLabelCandidates('پالمیکورت').candidates.find(x=>x.product.key==='family:pulmicort-cobel-neb-05');
+  assert.equal(match?.referenceKind,'none');
 });
