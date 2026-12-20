@@ -1729,11 +1729,18 @@
       "candidate": "Rejoy Reborn Toothbrush 202",
       "proposedSection": "oral_care",
       "catalogKey": "pack:rejoy-reborn-toothbrush-202",
-      "decision": "identity_page_photo_held",
-      "holdReason": "Exact clean package image pending; market reference only.",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
       "evidenceUrl": "https://darooshafa.com/product/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B1%DB%8C-%D8%A8%D9%88%D8%B1%D9%86-%D8%AE%DB%8C%D9%84%DB%8C-%D9%86%D8%B1%D9%85-202-%D8%B1%DB%8C%D8%AC%D9%88%DB%8C/",
-      "imageReceiptSha256": null,
-      "clinicalApprovalGranted": false
+      "imageReceiptSha256": "cb4375278fdbdbc0916c5ec08f21cfd6d41ac90c3c6ca24ea5347a6be648e3c2",
+      "clinicalApprovalGranted": false,
+      "priorIdentityEvidenceUrl": "https://darooshafa.com/product/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B1%DB%8C-%D8%A8%D9%88%D8%B1%D9%86-%D8%AE%DB%8C%D9%84%DB%8C-%D9%86%D8%B1%D9%85-202-%D8%B1%DB%8C%D8%AC%D9%88%DB%8C/",
+      "imageDerivativeSha256": "733a6950b5fa610afac1844cc8a340c91339a42b7ec0207090dfcbee5c59d268",
+      "imageSourceUrl": "https://darooshafa.com/wp-content/uploads/2026/06/Rejoy-Reborn-Extra-Soft-Kids-2-Years-R202S-Toothbrush.webp",
+      "imageRightsStatus": "retailer_published_source",
+      "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/rejoy-reborn-toothbrush-202.webp",
+      "imageOrigin": "retailer_photo_background_normalization",
+      "publicationScope": "visual_identification_only"
     },
     {
       "candidate": "Misswake Kids Snowman Toothpaste",
