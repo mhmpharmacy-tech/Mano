@@ -81,7 +81,7 @@ test('approved identity-only rows are unique, traceable and available in exactly
       }
     }
   }
-  assert.ok(!searchPublicAtlasProducts('IroVit Lipo Forte').some(p => p.packageIdentificationOnly));
+  assert.ok(searchPublicAtlasProducts('IroVit Lipo Forte').some(p => p.key === 'pack:vitane-irovit-lipo-forte-30' && p.packageIdentificationOnly));
   assert.ok(!searchPublicAtlasProducts('Wellkid Multi-Vitamin Liquid', 'colic_support').some(p => p.packageIdentificationOnly));
   assert.ok(!searchPublicAtlasProducts('Wellbaby Multi-Vitamin Liquid').some(p => p.key.includes('wellkid-')));
 });
@@ -492,8 +492,8 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 129);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 128);
+  assert.equal(atlasOwnerPackageEntries.length, 135);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 134);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -698,6 +698,30 @@ test('hygiene approved photos keep variant identity, file receipts and clinical 
   }
   assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:babyland-aloe-shampoo-200')?.pack, '۲۰۰ میلی‌لیتر');
   assert.notEqual(atlasOwnerPackageEntries.find(item => item.key === 'pack:babyland-aloe-shampoo-200')?.photo?.originalSha256, 'a5eb780617d83b8cfb8f425607fc4dd09056df05b982b49bfe7cd7eae6c87ff1');
+});
+
+
+test('residual photo batch retains originals and separates unresolved identity', () => {
+  const keys = [
+    'vivakids-lacinfant-baby-15', 'vitabiotics-immunace-liquid-200',
+    'baby-and-dad-royal-sleep-30', 'vitane-irovit-lipo-forte-30',
+    'alltone-allbone-liquid-200', 'simorgh-attentalin-120',
+  ];
+  for (const slug of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.ok(row.photo && receipt.sourceOriginalPath);
+    assert.equal(receipt.evidenceUrl, row.sourceUrl);
+    assert.equal(receipt.imageDerivativeSha256, row.photo.sha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo.originalSha256);
+    assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
+  }
+  for (const key of ['pack:biofant-baby-15', 'pack:vita-khosh-arginine-200']) {
+    assert.ok(atlasOwnerPackageEntries.some(item => item.key === key));
+  }
+  assert.equal(ledger.entries.find(item => item.candidate.startsWith('L-Arginine chocolate'))?.decision, 'hold');
 });
 
 test('both approved Iranian priority syrups bind to exact retail originals and identity only', () => {

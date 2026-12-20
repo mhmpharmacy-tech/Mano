@@ -789,22 +789,21 @@ async function verifyAtlasComparePicker(browser, errors) {
     await panel.locator("summary").first().click();
     const searchFirst = panel.getByRole("searchbox", { name: "محصول اول", exact: true });
     const searchSecond = panel.getByRole("searchbox", { name: "محصول دوم", exact: true });
-    const first = panel.getByRole("combobox", { name: "محصول اول — انتخاب محصول", exact: true });
-    const second = panel.getByRole("combobox", { name: "محصول دوم — انتخاب محصول", exact: true });
+    const first = panel.getByRole("group", { name: "محصول اول — انتخاب تصویری", exact: true });
+    const second = panel.getByRole("group", { name: "محصول دوم — انتخاب تصویری", exact: true });
     await first.waitFor();
-    assert.equal(await first.locator("option").count(), 41);
+    assert.equal(await first.locator("[data-atlas-choice]").count(), 12);
     await panel.getByRole("button", { name: "نمایش گزینه‌های بیشتر", exact: true }).first().click();
-    assert.equal(await first.locator("option").count(), 81);
+    assert.equal(await first.locator("[data-atlas-choice]").count(), 24);
     await searchFirst.fill("Pulmicort 0.25 mg/mL");
-    await first.selectOption("family:pulmicort-cobel-neb-025");
+    await first.locator('[data-atlas-choice="family:pulmicort-cobel-neb-025"]').click();
     await searchSecond.fill("Pulmicort 0.5 mg/mL");
-    await second.selectOption("family:pulmicort-cobel-neb-05");
+    await second.locator('[data-atlas-choice="family:pulmicort-cobel-neb-05"]').click();
     await panel.getByTestId("atlas-compare-differences").waitFor();
     await searchFirst.fill("zzzz-unknown-pack");
     await panel.getByText("انتخاب فعلی حفظ شده و جزو نتایج این جست‌وجو نیست.", { exact: true }).waitFor();
-    assert.equal(await first.getAttribute("aria-label"), "محصول اول — انتخاب محصول");
-    assert.equal(await first.evaluate(el => el.value), "family:pulmicort-cobel-neb-025");
-    assert.equal(await first.locator("option").count(), 2, "The retained selection is not a new match");
+    assert.equal(await first.locator("[data-atlas-choice]").count(), 0);
+    assert.equal(await panel.locator('[data-atlas-choice="family:pulmicort-cobel-neb-025"]').getAttribute("aria-pressed"), "true");
     assert.match(await panel.getByTestId("atlas-compare-differences").textContent(), /0\.25|۰٫۲۵/);
     await assertNoPageOverflow(page, "360px Atlas comparison");
   } finally {
@@ -1878,3 +1877,4 @@ try {
     await once(server, "exit");
   }
 }
+

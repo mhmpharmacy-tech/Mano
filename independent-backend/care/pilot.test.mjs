@@ -156,7 +156,7 @@ try{
   await atlas.waitFor();
   const atlasLayout=atlas.getByTestId('atlas-layout-controls');
   const results=atlas.getByTestId('atlas-public-results');
-  assert.equal(await results.getAttribute('data-layout'),'compact');
+  assert.equal(await results.getAttribute('data-layout'),'grid');
   const catalogResults=atlas.getByTestId('atlas-catalog-results');
   assert.equal(await catalogResults.evaluate(el=>el.open),false,'Visual results are prioritized over the full textual list');
   await catalogResults.locator('summary').click();
