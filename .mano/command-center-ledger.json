@@ -1340,6 +1340,28 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/20d5a22d213989d52d85377b5cb38119526ac502"
       ],
       "note": "Exactly 11 added lab and dedicated CI paths; no product runtime, clinical data, real users, or provider deployment by this task."
+    },
+    {
+      "id": "main-810-2233ed6b-seven-ci-pass",
+      "type": "test",
+      "observed_main": "2233ed6b5a448fd22d34ca25c9edf7691b168001",
+      "status": "all_seven_triggered_pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50604701368",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50604701382"
+      ],
+      "note": "Seven push workflow groups pass on exact documentation-only merge. Chromium, Firefox, and synthetic Android emulator steps executed. No deployment checked."
+    },
+    {
+      "id": "draft-630-794ba261-pr-ref-reconciled",
+      "type": "system-check",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "one_file_scope_verified_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/630",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/794ba2610e946d8f82b0a39cdb72b976e90ede99"
+      ],
+      "note": "PR now resolves to its new narrow head containing one review JSON only. Historical workflow remains in history and is excluded from integration."
     }
   ]
 }
