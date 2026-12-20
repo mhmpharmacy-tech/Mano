@@ -1857,6 +1857,19 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/f6a6caa174659762703d490674758f22a9470a17"
       ],
       "note": "PediaWell Multi, Biocol CTR, Smarty Max and Ahura Nini. Draft 52/70; PediaWell composition basis and CTR conflicting formula withheld. 56 local tests and typecheck passed. No merge or deploy."
+    },
+    {
+      "id": "mano-intake-829-1fa953f-remaining-photo-source-check-51a3fa6",
+      "type": "image-candidate",
+      "observed_main": "51a3fa67d620b12b730f1e68227aefb3ade712ca",
+      "status": "originals_unverified_no_import",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/829",
+        "https://www.davacenter.com/product/s-g-artiman-syrup-120ml/",
+        "https://ebneyamin.ir/Store/klever-kids-dha-200mg-30ml/",
+        "https://mosbatesabz.com/product/hi-health-app-fizz-effervescent-tablets/"
+      ],
+      "note": "Exact draft 1fa953fd: 65/70; alternate Zingaman and BSK product-gallery leads found but full original files not verified; no distinct non-Kids App Fizz pack verified; no new photo or merge. Local candidate combining current main and draft retains 85 identities and 80 photo references; not published or release-verified."
     }
   ]
 }
