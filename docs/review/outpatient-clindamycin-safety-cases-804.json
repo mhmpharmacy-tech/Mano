@@ -1,0 +1,37 @@
+{
+  "status": "REVIEW_ONLY",
+  "runtimeEnabled": false,
+  "clinicalApproved": false,
+  "iranLabelVerified": false,
+  "drug": "clindamycin",
+  "source": "https://www.medicines.org.uk/emc/product/102409/smpc",
+  "sourceSections": [
+    "4.3",
+    "4.4"
+  ],
+  "reviewed": "2026-12-20",
+  "route": "oral",
+  "proposedCases": [
+    {
+      "id": "CLIN-01",
+      "input": "severe persistent or bloody diarrhea during or after treatment",
+      "expected": "urgent clinical assessment; no routine antidiarrheal recommendation"
+    },
+    {
+      "id": "CLIN-02",
+      "input": "known lincomycin hypersensitivity",
+      "expected": "contraindication review; block routine recommendation"
+    },
+    {
+      "id": "CLIN-03",
+      "input": "severe rash with systemic symptoms",
+      "expected": "urgent assessment"
+    },
+    {
+      "id": "CLIN-04",
+      "input": "unknown oral formulation or concentration",
+      "expected": "no dose calculation"
+    }
+  ],
+  "testsExecuted": false
+}
