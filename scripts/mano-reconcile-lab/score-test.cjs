@@ -8,4 +8,10 @@ assert.ok(pattern);const uiCode=new RegExp(pattern[1]);
 for(const code of ['T01','T0123','T01234','T012345','T1']){const allowed=/^T[0-9]{2,4}$/.test(code);assert.equal(uiCode.test(code),allowed);assert.equal(score(syntheticTrial(-5).replaceAll('T01',code)).status,allowed?'complete':'invalid-assignment');}
 assert.match(html,/id="participant" type="text" maxlength="5"/);
 assert.equal(score(syntheticTrial(-5).split('\n').slice(0,2).join('\n')).status,'incomplete');
-console.log('10/10 scorer and trial contract checks passed; artificial timing, not human measurements.');
+const orderB = html.match(/const groupBCaseIds=Object\.freeze\(\[([\d,]+)\]\)/)?.[1].split(',').map(Number);
+assert.deepEqual(orderB, [11,12,9,10,7,8,5,6,3,4,1,2]);
+const ids = fixtures.map(c => Number(c.id));
+assert.deepEqual([...orderB].sort((a,b)=>a-b), [...ids].sort((a,b)=>a-b));
+assert.ok(orderB.every((id,index)=>id%2===ids[index]%2), 'Opposite modes at each ordinal with the complementary assignment');
+assert.match(html, /groupBCaseIds\.map\(id=>fixtures\.find\(c=>Number\(c\.id\)===id\)\)/);
+console.log('Scorer, trial contract and counterbalance checks passed; artificial timing, not human measurements.');
