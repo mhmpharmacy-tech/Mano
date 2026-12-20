@@ -1,4 +1,5 @@
 import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import familyVisualCrosswalk from '../data/catalog-review/atlas-family-visual-crosswalk.json';
 import published from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
@@ -11,7 +12,7 @@ import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
 type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean };
 export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null; packageIdentificationOnly?: boolean };
-type Entry = { visual: Visual; representative: boolean };
+type Entry = { visual: Visual; representative: boolean; familyIdentityReference?: true };
 const NAN_LF_KEY = 'family:nan-expertpro-lf';
 export function atlasVisibleProductName(key: string, name: string) {
   return key === NAN_LF_KEY ? name.replace(/\s*—\s*مستقل از AL\s*110\s*$/i, '') : name;
@@ -122,9 +123,36 @@ function sameMedicineBrand(a: AtlasProduct | undefined, b: AtlasProduct | undefi
     compareAtlasField(a.reportedIdentity?.[field], b.reportedIdentity?.[field]) === 'same_text');
   return makerMatches && brandMatches && identityMatches;
 }
+// A separately reviewed display relation. It never changes exact-package or clinical identity.
+function familyVisualReference(key: string) {
+  if (familyVisualCrosswalk.schemaVersion !== 1 || familyVisualCrosswalk.scope !== 'family_visual_reference_only' ||
+      familyVisualCrosswalk.clinicalApprovalGranted !== false || familyVisualCrosswalk.labelTextVerified !== false) return undefined;
+  const row = familyVisualCrosswalk.entries.find(item => item.targetKey === key);
+  const target = products.get(key);
+  const source = row ? products.get(row.sourceKey) : undefined;
+  const sourceEntry = row ? photos.get(row.sourceKey) : undefined;
+  if (!row || !target || !source || !sourceEntry || target.group !== 'medicine' || source.group !== 'medicine' ||
+      target.packageIdentificationOnly || source.packageIdentificationOnly || sourceEntry.representative ||
+      sourceEntry.visual.identityConflictReferenceOnly || sourceEntry.visual.clinicalApprovalGranted !== false ||
+      sourceEntry.visual.path !== row.sourcePath || !/^[a-f0-9]{64}$/.test(row.sourceSha256) ||
+      !row.sourcePath.endsWith('/' + row.sourceSha256 + '.webp') && !row.sourcePath.endsWith('/' + row.sourceSha256 + '.png') &&
+      !row.sourcePath.endsWith('/' + row.sourceSha256 + '.jpg')) return undefined;
+  const fields = ['active','form','strength'] as const;
+  if (row.identity.length !== fields.length || !fields.every((field,i) => {
+    const expected = row.identity[i];
+    return !!expected && compareAtlasField(target.reportedIdentity?.[field], expected) === 'same_text' &&
+      compareAtlasField(source.reportedIdentity?.[field], expected) === 'same_text';
+  })) return undefined;
+  return {key, product:target, representative:true as const, familyIdentityReference:true as const,
+    visual:{...sourceEntry.visual, sourceProductKey:source.key, sourceName:sourceEntry.visual.name,
+      limitation:'تصویر نماینده از برند دیگر با ماده، شکل و غلظت ثبت‌شده یکسان؛ اصالت بسته و معادل‌بودن بالینی تأیید نشده است.'}};
+}
 export function atlasProductPhotoState(key: string) {
   const entry = findPublicAtlasProduct(key);
-  if (!entry) return { kind: 'missing' } as const;
+  if (!entry) {
+    const family = familyVisualReference(key);
+    return family ? {kind:'available', entry:family} as const : {kind:'missing'} as const;
+  }
   if (entry.representative && entry.product.group === 'medicine') {
     const target = normalizePackageSearch(entry.product.reportedIdentity?.strength ?? '').replace(/\s/g, '');
     const sourceKey = entry.visual.sourceProductKey ?? entry.visual.productKey;
