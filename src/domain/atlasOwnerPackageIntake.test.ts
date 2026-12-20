@@ -14,7 +14,7 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 133);
+  assert.equal(ledger.entries.length, 141);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
@@ -49,6 +49,14 @@ test('approved identity-only rows are unique, traceable and available in exactly
       } else if ([
         'pack:eurhovital-kids-fizz-cola-20', 'pack:firooz-baby-powder-120',
         'pack:firooz-baby-powder-200', 'pack:misswake-kids-snowman-50',
+        'pack:bioprosyn-liposomal-iron-30',
+        'pack:bioformula-ad3-strawberry-15',
+        'pack:bioformula-lipokid-15',
+        'pack:ams-pediawell-d800-30',
+        'pack:hihealth-camvit-fort-30',
+        'pack:optimum-vitamin-d3-30',
+        'pack:vitabiotics-ultra-vitamin-d-30',
+        'pack:eurhovital-ad3k2-30',
       ].includes(row.key)) {
         assert.equal(receipt.imageRightsStatus, 'owner_supplied');
         assert.equal(receipt.publicationScope, 'visual_identification_only');
@@ -483,8 +491,8 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 119);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 95);
+  assert.equal(atlasOwnerPackageEntries.length, 127);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 103);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }

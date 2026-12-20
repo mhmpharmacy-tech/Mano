@@ -2273,6 +2273,158 @@
       "evidenceType": "market_reference",
       "sourceUrl": "https://mer30daru.com/product/3517/frice-cola-kids-gel-toothpaste/",
       "photo": null
+    },
+    {
+      "key": "pack:bioprosyn-liposomal-iron-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "بیوپروسین آهن لیپوزومال",
+      "nameEn": "BioProSyn Liposomal Iron Drops 30 mL",
+      "brand": "BioproSyn",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "آهن لیپوزومال (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6409.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bioprosyn-liposomal-iron-30.webp",
+        "sha256": "301f67d8c58c6dfdab21f5ed095b5b37c9021a4da56400ada959ad32121c291d",
+        "originalSha256": "a7b83e67b0f357c11b8db203e29790ea51f9033ce22ee6999ad44435fe5b8135"
+      }
+    },
+    {
+      "key": "pack:bioformula-ad3-strawberry-15",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "بایوفرمولا آ و د۳ توت‌فرنگی",
+      "nameEn": "BioFormula A+D3 Strawberry Drops 15 mL",
+      "brand": "BioFormula",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "ویتامین A و D3 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6410.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bioformula-ad3-strawberry-15.webp",
+        "sha256": "45f6040b7e825af54e45c556e239dd172a0f9f30c8649fa5919e57dc39864af9",
+        "originalSha256": "9326d17e7a0f754ddae138b04a3f97fe5c6ec74f9afc7ac9c98528d76dc80ce7"
+      }
+    },
+    {
+      "key": "pack:bioformula-lipokid-15",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "لیپوکید بایوفرمولا",
+      "nameEn": "BioFormula Lipokid Drops 15 mL",
+      "brand": "BioFormula",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "آهن لیپوزومال (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6411.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bioformula-lipokid-15.webp",
+        "sha256": "90be65532e735b7035de8bdd3425dd0b59163f2dd07c3cd25362e8c20b422f57",
+        "originalSha256": "382765bdb8cef06b61a7674aa51da0d32ec750ad62adf6dec1869d2451aa8553"
+      }
+    },
+    {
+      "key": "pack:ams-pediawell-d800-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "پدیاول دی ۸۰۰ آ ام اس",
+      "nameEn": "AMS PediaWell D-800 Drops 30 mL",
+      "brand": "AMS",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6413.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ams-pediawell-d800-30.webp",
+        "sha256": "422b31765afdfd87e86ccce335756a32a1e3645233bcc4f36cbc8830d9590913",
+        "originalSha256": "c068918bbc2dd5a12ef704606c3a85f15919db7cfbfcee0b82914ee59b11f9bc"
+      }
+    },
+    {
+      "key": "pack:hihealth-camvit-fort-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کامویت فورت های‌هلث",
+      "nameEn": "HiHealth Camvit Fort Drops 30 mL",
+      "brand": "HiHealth",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6414.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hihealth-camvit-fort-30.webp",
+        "sha256": "26c7f5b27b1da9870b4eb13f8734404a3e06bea530b6e1f7692caa02e17b1716",
+        "originalSha256": "ef20b9e17a433bee8b561ee90ed954c6567f8c79934ae358dfae4211c5c22d8c"
+      }
+    },
+    {
+      "key": "pack:optimum-vitamin-d3-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "اپتیموم ویتامین د۳",
+      "nameEn": "Optimum Vitamin D3 Drops 30 mL",
+      "brand": "Optimum",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6415.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-optimum-vitamin-d3-30.webp",
+        "sha256": "b79a5134c368370c23939679be921992f95f83f0d26a61d8a7dac402748804e5",
+        "originalSha256": "4df8ad8740c73bfffcc98f94054df47c14d023e3121d528eb333d5260102550a"
+      }
+    },
+    {
+      "key": "pack:vitabiotics-ultra-vitamin-d-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "اولترا ویتامین دی ویتابیوتیکس",
+      "nameEn": "Vitabiotics Ultra Vitamin D Drops 30 mL",
+      "brand": "Vitabiotics",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6416.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitabiotics-ultra-vitamin-d-30.webp",
+        "sha256": "e546084b5c14dd9236a0fd49a04d3d5137c26e9334687ed88c68954ee98e3b59",
+        "originalSha256": "cf87a46a174adc706a79fd4fee10c9202e3347b81fc19c8cb38f18822cb1dc04"
+      }
+    },
+    {
+      "key": "pack:eurhovital-ad3k2-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "آ د۳ کا۲ یوروویتال کودکان",
+      "nameEn": "EuRho Vital Kids A+D3+K2 Drops 30 mL",
+      "brand": "EuRho Vital",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین A و D3 و K2 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6409-6418/IMG_6418.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-eurhovital-ad3k2-30.webp",
+        "sha256": "1fd71e887da935860946176f8f5fefad23e7f503b924b39b8791d2a6d79d636f",
+        "originalSha256": "b910a53a89e0e85cc6fc26672c45ff1ec58fcc95824f0f303283e0ea696dc55a"
+      }
     }
   ]
 }
