@@ -1837,6 +1837,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/e72f10ccd38263283aeb77cd0d54102f4df9ebb3"
       ],
       "note": "Nine scoped files on #829; 44 photos over 69 draft IDs, 25 lack a photo. Folico DFE distinction; no dose approval or publication. 52 local checks and TypeScript passed."
+    },
+    {
+      "id": "mano-intake-829-7603cb8-three-local-clean-alternates",
+      "type": "image-review",
+      "observed_main": "78070d732d4a29614e187e30c45da5efd2e13ba4",
+      "status": "three_exact_owner_attested_derivatives_on_draft_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/7603cb88021d8afc80df643ee7f897daf135e5c4"
+      ],
+      "note": "Barij Baby Colic 120, Dineh Gripe Water 120, Karen Pediatrics vanilla 400; synchronized #830 and verified its source/hash. Draft 48/70. 54 local tests and typecheck passed; no merge or deployment."
     }
   ]
 }
