@@ -1867,10 +1867,16 @@
       "form": "شامپو",
       "pack": "۲۰۰ گرم",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B6%D8%AF-%D8%B4%D9%88%D8%B1%D9%87-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://iranavandfar.com/product/شامپو-ضد-شوره-اطفال/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-irox-kids-anti-dandruff-200.webp",
+        "sha256": "f653a1254cf8ecc6ee19cccfa0962847fa097a978e78407a6c09c712e6329839",
+        "originalSha256": "03f9338a8d0801bc889f4ee8bed939f48f6e12c6e29450be8356c55d7eecec1c",
+        "sourceImageUrl": "https://iranavandfar.com/wp-content/uploads/2020/11/Irox-Body-Anti-Dandruff-Shampoo.png",
+        "rights": "owner_attested_exact_manufacturer_file"
+      }
     },
     {
       "key": "pack:irox-baby-moisturizer-50",
@@ -1899,12 +1905,18 @@
       "nameEn": "Irox Baby Creamy Body Wash",
       "brand": "ایروکس",
       "form": "شامپو بدن",
-      "pack": "نامشخص",
+      "pack": "۲۰۰ گرم",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D8%B1%D9%85%DB%8C-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://ninisalam.com/product/3926/شامپو-بدن-کرمی-بچه-ایروکس/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-irox-creamy-baby-body-wash.webp",
+        "sha256": "a712ccc63235e2d122b2bcc9065fdc4b86ffd47544aafef59fe47c321a286a73",
+        "originalSha256": "604e776039a4c1e32c9f47757c5bada22aaaf9141d9097d4fb4ae67dab07da0c",
+        "sourceImageUrl": "https://ninisalam.com/wp-content/uploads/2020/09/شامپو-بدن-بچه-کرمی-ایروکس.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:cinere-baby-moisturizer-75",
@@ -1935,10 +1947,16 @@
       "form": "شامپو",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/cerita-kids-fortifying-shampoo-200-ml/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://hivaj.com/product/cerita-fortifying-shampoo-for-kids-200ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-cerita-kids-fortifying-200.webp",
+        "sha256": "9260262f376ca1a11b0c413655f56169d1b0795d49d5355e49c79ad9713094de",
+        "originalSha256": "51d7ec3b88d68a1939d1ad0789c2bc59dbfaf9d394c2ff21401441f57ce5f9a4",
+        "sourceImageUrl": "https://hivaj.com/wp-content/uploads/2025/04/13365609-9d24-45be-a673-88b9dd21dbb6.webp?mano=1",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:cerita-kids-anti-dandruff-200",
@@ -1950,10 +1968,16 @@
       "form": "شامپو",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://bizma.ir/product/cerita-anti-dandruff-shampoo-for-kids-200ml/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/cerita-anti-dandruff-shampoo-for-kids-200-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-cerita-kids-anti-dandruff-200.webp",
+        "sha256": "88a8610f967afedd2e5a0a02b8a13613df0ede80a6e12e3af9c29cee854f3133",
+        "originalSha256": "bb0f22255679edc63f6b1715d41430740d850f96349763b4773bbd60d2289954",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/07/Cerita-Anti-Dandruff-For-Kids-Shampoo-200-ml-600x600.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:babyland-aloe-shampoo-200",
@@ -1966,14 +1990,14 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://daroocheh.com/Product/babyland-aloe-vera-extract-baby-shampoo-200-ml/",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://shekofa.com/productGuide/EN/Babyland.pdf#page=3",
       "photo": {
         "path": "/assets/images/products/mano-intake-babyland-aloe-shampoo-200.webp",
-        "sha256": "adddec107238d7b7d3cd425322c71a4f813046d550909319bd9c2567552b180e",
-        "originalSha256": "a5eb780617d83b8cfb8f425607fc4dd09056df05b982b49bfe7cd7eae6c87ff1",
-        "sourceImageUrl": "https://daroocheh.com/wp-content/uploads/2022/03/نک-600x600.png",
-        "rights": "retailer_published_source"
+        "sha256": "911eef135998d0c29a7dac59d14322d157c26688d70007d915aac531f93321e2",
+        "originalSha256": "311f2383c65e8be64ceab5d9587f2e69b923738cb217238cfb5fa91da07d9daf",
+        "sourceImageUrl": "https://shekofa.com/productGuide/EN/Babyland.pdf#page=3",
+        "rights": "owner_attested_exact_manufacturer_file"
       }
     },
     {
@@ -1987,14 +2011,14 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/babyland-hypoallergenic-lavender-extract-shampoo/",
       "photo": {
         "path": "/assets/images/products/mano-intake-babyland-lavender-shampoo-200.webp",
         "sha256": "ec5625c2000ce994c9be36cdc7cc91e59010287386900f4190677321c2c357ca",
         "originalSha256": "0fb0552ade286ade1a4378ef6c2a08ff04a89d702ce4a4a1d52e880e7518b0ef",
         "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Hypoallergenic-Lavender-Extract-Shampoo-200-Ml.jpg.webp",
-        "rights": "retailer_published_source"
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2008,14 +2032,14 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://mer30daru.com/product/344172/babyland-detangling-spray/",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://shekofa.com/productGuide/EN/Babyland.pdf#page=6",
       "photo": {
         "path": "/assets/images/products/mano-intake-babyland-detangling-200.webp",
-        "sha256": "1496bf25bd79c9fa271400f22287716312e5597252700395ef9305d64eac7a91",
-        "originalSha256": "c0a4ddc51a303d96e539c58f33b216c57a741bda4a512704598d929d7b5f270b",
-        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2024/02/Mer30daru-babyland-detangling-spray.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "a05b12006cb9651fec56ea06640a12d79371641f7a3f0691f54844903cb955a4",
+        "originalSha256": "dc8f9fad14b3f1d757a7ce14a8585b35b75963616c69d46aa960ddd16b538e05",
+        "sourceImageUrl": "https://shekofa.com/productGuide/EN/Babyland.pdf#page=6",
+        "rights": "owner_attested_exact_manufacturer_file"
       }
     },
     {
@@ -2050,14 +2074,14 @@
       "pack": "۲۰۰ گرم",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://mer30daru.com/product/577006/nini-love-kids-hydrating-body-lotion/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/ninilove-love/",
       "photo": {
         "path": "/assets/images/products/mano-intake-nini-love-kids-body-lotion-200.webp",
-        "sha256": "a147df004c17f83e048dd85eb2415e213e18d1c08ce97953424522395a26731e",
-        "originalSha256": "b675ed3edaac1c2affcc954341955d58792d5c2fb7bd3790f7bffcbcc5a50406",
-        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2026/07/Mer30daru-nini-love-kids-hydrating-body-lotion.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "a940abea25591d7493b569e502d3859ab770918ffde65173bfaabd6d158adbc7",
+        "originalSha256": "6cea8d01ed967de77a55a4bcb1fb574fdd8fae305cb4cd45c1cc6213922972e9",
+        "sourceImageUrl": "https://shirazbaby.ir/wp-content/uploads/2026/07/nini-love-loction.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2070,10 +2094,16 @@
       "form": "فوم شست‌وشو",
       "pack": "۱۵۰ گرم",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/nini-love-baby-hair-body-wash-foam-150-g/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/ninilove-hairand-body/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nini-love-hair-body-foam-150.webp",
+        "sha256": "b834cab5a27f055d07ca90c8cd2cc776bc925171111703fd5c22aa6ae9c9d7f3",
+        "originalSha256": "f28ca0eaedfe7de4c27bfab4c7967c06e61311b82b1c4a29f2dd7c677cee0a5d",
+        "sourceImageUrl": "https://shirazbaby.ir/wp-content/uploads/2026/07/nini-love-2in-1.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:firooz-baby-powder-120",
@@ -2123,10 +2153,16 @@
       "form": "کرم",
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/hydroderm-cradle-cap-cream-30-ml/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/hydroderm-cradle-cap-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hydroderm-cradle-cap-30.webp",
+        "sha256": "6cc0e73a4d1a7d3fce58e3f4b366389fd8869e101d1a589b564674bb8df47a9b",
+        "originalSha256": "f88a82a5891ec3a1ad3843ae24629b90b41c1e98877a4ccd03e02040b2fa83c9",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2022/06/hydroderm-cradle-cap-cream-1.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:healthimin-zinc-gluconate-120",
