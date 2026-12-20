@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "checkedDate": "2026-12-17",
+  "mode": "source_acquisition_review_only",
+  "baseCommit": "19585f95820a7bbfb97b1e09d9fd9434f117258d",
+  "existingEvidence": "docs/review/catalog-photo-discovery/20261212-iran-package-review.json",
+  "scope": "Supplemental source links not found by exact-ID repository search; candidate identities reported by product pages, not verified by image bytes.",
+  "entries": [
+    {
+      "sourcePage": "https://pillix.ir/medicine/med-3ilw",
+      "reportedName": "TRIMIZAN 0.1% topical ointment 15 g — Behvazan",
+      "canonicalTarget": "family:trimizan-behvazan-oint-15",
+      "sourceImageUrl": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=a97992d7-d172-4823-bdf4-040e0415e170",
+      "disposition": "source_required",
+      "retrievalResult": "DNS resolution failed in current acquisition environment; image not acquired or inspected",
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "rightsStatus": "unverified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "sourcePage": "https://pillix.ir/medicine/med-9fco",
+      "reportedName": "Triamcinolone-Behvazan 0.1% topical ointment 15 g",
+      "canonicalTarget": null,
+      "sourceImageUrl": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=afc40011-0f5c-4e03-9561-66a418a3634e",
+      "disposition": "source_required",
+      "retrievalResult": "DNS resolution failed in current acquisition environment; image not acquired or inspected",
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "rightsStatus": "unverified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "sourcePage": "https://pillix.ir/medicine/med-9fco",
+      "reportedName": "Triamcinolone-Behvazan 0.1% topical ointment 15 g",
+      "canonicalTarget": null,
+      "sourceImageUrl": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=82619523-3fe8-4857-a225-2cfd94932755",
+      "disposition": "source_required",
+      "retrievalResult": "DNS resolution failed in current acquisition environment; image not acquired or inspected",
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "rightsStatus": "unverified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "sourcePage": "https://pillix.ir/medicine/med-detp",
+      "reportedName": "Trilotop 0.1% topical ointment 15 g — Sobhan Darou",
+      "canonicalTarget": null,
+      "sourceImageUrl": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=04a12a57-2c03-4f55-8672-686084c59f9b",
+      "disposition": "source_required",
+      "retrievalResult": "DNS resolution failed in current acquisition environment; image not acquired or inspected",
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "rightsStatus": "unverified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "sourcePage": "https://pillix.ir/medicine/med-detp",
+      "reportedName": "Trilotop 0.1% topical ointment 15 g — Sobhan Darou",
+      "canonicalTarget": null,
+      "sourceImageUrl": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=5846fa21-c578-4a72-b634-caeee679d93b",
+      "disposition": "source_required",
+      "retrievalResult": "DNS resolution failed in current acquisition environment; image not acquired or inspected",
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "rightsStatus": "unverified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    },
+    {
+      "sourcePage": "https://pillix.ir/medicine/med-detp",
+      "reportedName": "Trilotop 0.1% topical ointment 15 g — Sobhan Darou",
+      "canonicalTarget": null,
+      "sourceImageUrl": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=5dbc26c6-2509-4385-9105-f90d0ba630f0",
+      "disposition": "source_required",
+      "retrievalResult": "DNS resolution failed in current acquisition environment; image not acquired or inspected",
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "rightsStatus": "unverified",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false,
+      "productionDisplayAllowed": false
+    }
+  ],
+  "publication": "None. Do not import image assets or modify exact-product, representative, recall, or clinical gates from this record.",
+  "retiredAtlasTarget": {
+    "productKey": "family:oseltamivir-mahhakim-60",
+    "sourcePage": "https://pillix.ir/medicine/med-yo77",
+    "disposition": "historical_only_retired_from_public_atlas",
+    "verificationCommit": "328c91a236869beb59ddaf737a3c7015aa4da051",
+    "decisionPullRequest": 803,
+    "historicalRetrievalResult": "Both existing attachment URLs in 20261212 report failed on repeat retrieval; no new exact image.",
+    "activeAcquisition": false,
+    "productionDisplayAllowed": false,
+    "note": "Preserve historical evidence only. Do not fetch, map or display this target from this queue; shared clinical and Android records are outside this review."
+  },
+  "currentCatalogReconciliation": {
+    "verificationCommit": "328c91a236869beb59ddaf737a3c7015aa4da051",
+    "iranDarouTriamcinolone": {
+      "productKey": "family:triamcinolone-irandarou-oint-15",
+      "evidence": "docs/review/catalog-photo-discovery/20261220-triamcinolone-irandarou-photo.json",
+      "note": "Different manufacturer. The Iran Darou reference does not verify a Behvazan or Trilotop pack."
+    }
+  },
+  "integrationScope": {
+    "observedMain": "20d5a22d213989d52d85377b5cb38119526ac502",
+    "status": "review_only",
+    "automaticAcquisitionEnabled": false,
+    "historicalWorkflowCommit": "a247cafb2b2a4d7933f5c4eab86f9b77e963fea6",
+    "note": "Only this evidence record is proposed for main. The historical branch-specific workflow is retained in Git history and is not part of the current integration. Candidate downloads are not product or label verification."
+  }
+}
