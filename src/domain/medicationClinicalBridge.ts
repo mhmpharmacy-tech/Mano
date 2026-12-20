@@ -1,3 +1,4 @@
+import outpatientBook from '../data/clinical-rules/outpatient-review.json';
 import rawBridge from '../data/clinical-rules/medication-clinical-bridge.json';
 import type { AlertSeverity } from './models.ts';
 import {
@@ -208,4 +209,29 @@ export function isSafeClinicalEvidenceUrl(rawUrl: string | null | undefined): bo
   } catch {
     return false;
   }
+}
+
+// Pharmacist review only. Never return an authorization, dose or family text.
+export function reviewOutpatientExposure(drug: string, ageMonths: unknown, facts: readonly string[]) {
+  const age = typeof ageMonths === 'number' && Number.isInteger(ageMonths)
+    && ageMonths >= 0 && ageMonths < 216 ? ageMonths : null;
+  const codes = new Set<string>();
+  if (age === null) codes.add('AGE_UNKNOWN');
+  if (!outpatientBook.drugs.includes(drug)) codes.add('UNKNOWN_DRUG');
+  const observations = new Set(facts);
+  let urgent = false;
+  for (const rule of outpatientBook.rules) {
+    if (rule.drug !== '*' && rule.drug !== drug) continue;
+    if (rule.underMonths !== undefined && (age === null || age >= rule.underMonths)) continue;
+    if (rule.all && !rule.all.every(item => observations.has(item))) continue;
+    if (rule.any && !rule.any.some(item => observations.has(item))) continue;
+    codes.add(rule.code);
+    if (rule.urgent === true) urgent = true;
+  }
+  return {
+    codes: [...codes].sort(),
+    disposition: urgent ? 'URGENT' as const : 'HOLD' as const,
+    doseCalculationEligible: false as const,
+    clinicalApproved: false as const,
+  };
 }

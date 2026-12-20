@@ -50,3 +50,11 @@ From the repository root, search for a generic, brand, company or source with `n
 - **Foreign references** record UK formulations separately for fluconazole, miconazole and terbutaline. The generic fluconazole listing remains unresolved. The topical cream and oral tablet listings cannot identify oral gel or inhalation powder.
 
 The review reads public product metadata only. No patient data, prescribing rules, release switches or family assets are modified.
+
+## Pharmacist review bridge · follow-up to #814
+
+Both medication clinical bridges expose reviewOutpatientExposure. Pass an exact drug ID, completed months (null if unavailable) and observed fact tokens from the rule book. Android also needs the application asset manager. This API has no patient UI binding. It must not replace emergency triage. HOLD includes empty matches. URGENT is additive. Android UNAVAILABLE means assessment failed and requires independent review. No result clears a prescription or an exposure.
+
+The shared asset src/data/clinical-rules/outpatient-review.json is a projection of the 52 reviewed candidate rules and the 11 + 7 IDs only. The offline product search rejects drift against the source rules and ID order. Keep the existing scenario interpreters separate as independent references. No drug registration, dose, family guidance or patient-facing alert was enabled.
+
+The listingReview fields record one public cross-check per family, sometimes the same historical listing. These are not new SKUs. The two Dalacin conflicts remain excluded even where the US comparator reports mg. That comparator does not establish Iranian dosage form. The page 80 inventory row cannot supply an alias or adverse reaction for either ingredient. Require a traceable replacement before import.

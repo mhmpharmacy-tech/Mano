@@ -1,0 +1,449 @@
+{
+  "status": "REVIEW_ONLY",
+  "doseCalculationEligible": false,
+  "drugs": [
+    "clindamycin",
+    "beclomethasone",
+    "bisacodyl",
+    "dimenhydrinate",
+    "diclofenac",
+    "aluminum-hydroxide",
+    "clarithromycin",
+    "fluconazole",
+    "miconazole",
+    "hydroxyzine",
+    "terbutaline",
+    "codeine",
+    "tramadol",
+    "promethazine",
+    "benzocaine",
+    "lidocaine",
+    "doxycycline",
+    "pseudoephedrine"
+  ],
+  "rules": [
+    {
+      "drug": "*",
+      "code": "POSSIBLE_POISONING",
+      "any": [
+        "overdose:suspected",
+        "ingestion:accidental"
+      ],
+      "urgent": true
+    },
+    {
+      "drug": "*",
+      "code": "ACUTE_BREATHING",
+      "all": [
+        "breathing:acute"
+      ],
+      "urgent": true
+    },
+    {
+      "drug": "*",
+      "code": "RELIEVER_FAILURE",
+      "all": [
+        "breathing:worse-after-reliever"
+      ],
+      "urgent": true
+    },
+    {
+      "drug": "*",
+      "code": "SYSTEMIC_RASH",
+      "all": [
+        "rash:severe",
+        "symptoms:systemic"
+      ],
+      "urgent": true
+    },
+    {
+      "drug": "*",
+      "code": "UNVERIFIED_PRODUCT",
+      "any": [
+        "route:unknown",
+        "strength:unknown",
+        "form:unknown"
+      ]
+    },
+    {
+      "drug": "*",
+      "code": "MISSING_WEIGHT",
+      "all": [
+        "weight:unknown"
+      ]
+    },
+    {
+      "drug": "*",
+      "code": "DOSE_REVIEW",
+      "any": [
+        "units:ambiguous",
+        "limit:unknown",
+        "interval:unknown"
+      ]
+    },
+    {
+      "drug": "clindamycin",
+      "code": "COLITIS",
+      "any": [
+        "stool:bloody",
+        "diarrhea:severe",
+        "diarrhea:persistent"
+      ],
+      "urgent": true
+    },
+    {
+      "drug": "clindamycin",
+      "code": "LINCOSAMIDE_ALLERGY",
+      "any": [
+        "allergy:lincomycin",
+        "allergy:clindamycin"
+      ]
+    },
+    {
+      "drug": "beclomethasone",
+      "code": "WRONG_ROUTE",
+      "all": [
+        "product:nasal",
+        "intended:inhalation"
+      ]
+    },
+    {
+      "drug": "beclomethasone",
+      "code": "WRONG_ROUTE",
+      "all": [
+        "product:inhaler",
+        "intended:nasal"
+      ]
+    },
+    {
+      "drug": "beclomethasone",
+      "code": "UNVERIFIED_DEVICE",
+      "all": [
+        "device:unknown"
+      ]
+    },
+    {
+      "drug": "bisacodyl",
+      "code": "GI_SYMPTOMS",
+      "any": [
+        "pain:abdominal",
+        "vomiting",
+        "nausea"
+      ]
+    },
+    {
+      "drug": "bisacodyl",
+      "code": "TABLET_INTEGRITY",
+      "all": [
+        "product:enteric-tablet",
+        "swallow:cannot-intact"
+      ]
+    },
+    {
+      "drug": "bisacodyl",
+      "code": "AGE_RESTRICTION",
+      "all": [
+        "product:enteric-tablet",
+        "use:self-care"
+      ],
+      "underMonths": 72
+    },
+    {
+      "drug": "dimenhydrinate",
+      "code": "AGE_RESTRICTION",
+      "all": [
+        "use:self-care"
+      ],
+      "underMonths": 24
+    },
+    {
+      "drug": "dimenhydrinate",
+      "code": "ADDITIVE_SEDATION",
+      "all": [
+        "co:sedative"
+      ]
+    },
+    {
+      "drug": "diclofenac",
+      "code": "NSAID_OVERLAP",
+      "any": [
+        "co:ibuprofen",
+        "co:systemic-nsaid"
+      ]
+    },
+    {
+      "drug": "diclofenac",
+      "code": "RENAL_RISK",
+      "any": [
+        "dehydration",
+        "renal:impaired"
+      ]
+    },
+    {
+      "drug": "aluminum-hydroxide",
+      "code": "RENAL_RISK",
+      "all": [
+        "renal:impaired"
+      ]
+    },
+    {
+      "drug": "aluminum-hydroxide",
+      "code": "ABSORPTION",
+      "all": [
+        "co:levothyroxine"
+      ]
+    },
+    {
+      "drug": "clarithromycin",
+      "code": "QT_HISTORY",
+      "all": [
+        "history:long-qt"
+      ]
+    },
+    {
+      "drug": "clarithromycin",
+      "code": "RENAL_RISK",
+      "all": [
+        "renal:impaired"
+      ]
+    },
+    {
+      "drug": "clarithromycin",
+      "code": "QT_COMBINATION",
+      "all": [
+        "co:domperidone"
+      ]
+    },
+    {
+      "drug": "fluconazole",
+      "code": "QT_COMBINATION",
+      "all": [
+        "co:erythromycin"
+      ]
+    },
+    {
+      "drug": "fluconazole",
+      "code": "RENAL_RISK",
+      "all": [
+        "renal:impaired"
+      ]
+    },
+    {
+      "drug": "fluconazole",
+      "code": "INDICATION_REQUIRED",
+      "all": [
+        "indication:unknown"
+      ]
+    },
+    {
+      "drug": "miconazole",
+      "code": "CHOKING_RISK",
+      "all": [
+        "product:oral-gel",
+        "swallow:impaired"
+      ]
+    },
+    {
+      "drug": "miconazole",
+      "code": "AGE_RESTRICTION",
+      "all": [
+        "product:oral-gel"
+      ],
+      "underMonths": 4
+    },
+    {
+      "drug": "miconazole",
+      "code": "MATURITY_REVIEW",
+      "all": [
+        "product:oral-gel"
+      ],
+      "any": [
+        "birth:preterm",
+        "development:delayed"
+      ],
+      "underMonths": 6
+    },
+    {
+      "drug": "miconazole",
+      "code": "BLEEDING_INTERACTION",
+      "all": [
+        "product:oral-gel",
+        "co:warfarin"
+      ]
+    },
+    {
+      "drug": "hydroxyzine",
+      "code": "QT_HISTORY",
+      "all": [
+        "history:long-qt"
+      ]
+    },
+    {
+      "drug": "hydroxyzine",
+      "code": "ADDITIVE_SEDATION",
+      "all": [
+        "co:sedative"
+      ]
+    },
+    {
+      "drug": "hydroxyzine",
+      "code": "ELECTROLYTE_QT",
+      "any": [
+        "lab:significant-low-potassium",
+        "lab:significant-low-magnesium"
+      ]
+    },
+    {
+      "drug": "terbutaline",
+      "code": "SABA_OVERLAP",
+      "any": [
+        "co:salbutamol",
+        "co:another-saba"
+      ]
+    },
+    {
+      "drug": "terbutaline",
+      "code": "UNVERIFIED_DEVICE",
+      "all": [
+        "device:unknown"
+      ]
+    },
+    {
+      "drug": "terbutaline",
+      "code": "POTASSIUM_RISK",
+      "all": [
+        "co:potassium-depleting"
+      ]
+    },
+    {
+      "drug": "codeine",
+      "code": "OPIOID_AGE",
+      "all": [
+        "route:oral"
+      ],
+      "underMonths": 144
+    },
+    {
+      "drug": "codeine",
+      "code": "POST_OPERATIVE",
+      "all": [
+        "route:oral"
+      ],
+      "any": [
+        "pain:post-tonsillectomy",
+        "pain:post-adenoidectomy"
+      ],
+      "underMonths": 216
+    },
+    {
+      "drug": "codeine",
+      "code": "RESPIRATORY_RISK",
+      "all": [
+        "route:oral",
+        "risk:hypoventilation"
+      ],
+      "underMonths": 216
+    },
+    {
+      "drug": "codeine",
+      "code": "OPIOID_COUGH",
+      "all": [
+        "product:rx-cough-cold"
+      ],
+      "underMonths": 216
+    },
+    {
+      "drug": "tramadol",
+      "code": "OPIOID_AGE",
+      "all": [
+        "route:oral"
+      ],
+      "underMonths": 144
+    },
+    {
+      "drug": "tramadol",
+      "code": "POST_OPERATIVE",
+      "all": [
+        "route:oral"
+      ],
+      "any": [
+        "pain:post-tonsillectomy",
+        "pain:post-adenoidectomy"
+      ],
+      "underMonths": 216
+    },
+    {
+      "drug": "tramadol",
+      "code": "RESPIRATORY_RISK",
+      "all": [
+        "route:oral",
+        "risk:hypoventilation"
+      ],
+      "underMonths": 216
+    },
+    {
+      "drug": "promethazine",
+      "code": "AGE_RESTRICTION",
+      "all": [
+        "product:oral-solution"
+      ],
+      "underMonths": 24
+    },
+    {
+      "drug": "promethazine",
+      "code": "RESPIRATORY_RISK",
+      "all": [
+        "product:oral-solution",
+        "co:respiratory-depressant"
+      ]
+    },
+    {
+      "drug": "benzocaine",
+      "code": "TEETHING",
+      "all": [
+        "product:oral-topical",
+        "indication:teething"
+      ]
+    },
+    {
+      "drug": "lidocaine",
+      "code": "TEETHING",
+      "all": [
+        "product:oral-viscous",
+        "indication:teething"
+      ]
+    },
+    {
+      "drug": "doxycycline",
+      "code": "INDICATION_REVIEW",
+      "all": [
+        "product:oral-tablet"
+      ],
+      "underMonths": 96
+    },
+    {
+      "drug": "doxycycline",
+      "code": "RMSF_URGENT",
+      "all": [
+        "indication:suspected-rmsf"
+      ],
+      "urgent": true
+    },
+    {
+      "drug": "pseudoephedrine",
+      "code": "DECONGESTANT_WARNING",
+      "all": [
+        "product:otc-cough-cold"
+      ],
+      "underMonths": 24
+    },
+    {
+      "drug": "pseudoephedrine",
+      "code": "OTC_LABEL",
+      "all": [
+        "product:otc-cough-cold"
+      ],
+      "underMonths": 48
+    }
+  ]
+}
