@@ -126,6 +126,18 @@ async function verifyIronProductDesign(browser) {
     const page = await context.newPage();
     await page.goto(`${origin}/?autostart=1`, { waitUntil: 'networkidle' });
     await page.getByTestId('home-screen').waitFor();
+    // Formula: lactose-free does not remove the allergy warning.
+    const formulaVariant = 'var_form_bebelac_lf';
+    await openRoute(page, 'supplements-hygiene?guide=supp_formula&variant='+formulaVariant, 'supplement-variant-page-'+formulaVariant);
+    const formula = page.getByTestId('supplement-variant-page-'+formulaVariant);
+    await formula.getByRole('heading',{name:/ببلاک LF/}).first().waitFor();
+    assert.equal(await formula.getByTestId('formula-product-audience').getAttribute('aria-expanded'),'false');
+    assert.equal(await formula.getByTestId('formula-product-use').getAttribute('aria-expanded'),'false');
+    const allergy = formula.getByTestId('variant-overlap-warning');
+    await allergy.waitFor({state:'visible'});
+    assert.match(await allergy.textContent(),/آلرژی به پروتئین شیر گاو/);
+    assert.equal(await allergy.evaluate(el=>Boolean(el.closest('[hidden], [aria-hidden="true"], details:not([open])'))),false,'Allergy warning is not inside a collapsed panel');
+    await assertNoPageOverflow(page, '320px lactose-free formula detail');
     // Iron pilot: test real deep links, mobile disclosures, and deliberate selection.
     await openRoute(page, 'supplements-hygiene?guide=supp_iron&variant=var_iron_ferrofort', 'supplement-variant-page-var_iron_ferrofort');
     const ironPage = page.getByTestId('supplement-variant-page-var_iron_ferrofort');
