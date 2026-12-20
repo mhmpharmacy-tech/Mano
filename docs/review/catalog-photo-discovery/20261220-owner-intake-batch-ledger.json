@@ -321,13 +321,13 @@
       "evidenceUrl": "https://sabads.com/product/hi-health-app-fizz-kids/"
     },
     {
-      "candidate": "HiHealth AppFizz",
+      "candidate": "HiHealth AppFizz Kids",
       "proposedSection": "appetite_growth",
       "imageReceiptSha256": "89d9bcdacb696cee7b4aa527a3bf68e74108d258c3a5512c451ced295d1e4dae",
-      "catalogKey": "pack:hihealth-app-fizz-20",
+      "catalogKey": "pack:hihealth-app-fizz-kids-20",
       "decision": "identity_page_photo_held",
       "holdReason": null,
-      "evidenceUrl": "https://darunex.com/product/effervescent-tablets-of-app-fizz-health/"
+      "evidenceUrl": "https://sabads.com/product/hi-health-app-fizz-kids/"
     },
     {
       "candidate": "HemoSom Plus 150 mL",
@@ -835,13 +835,15 @@
     {
       "candidate": "Vitarol",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "e012207d70699d8e462ac96caf989d979bd5a3f24c4332bd84d647589fc3a96c",
+      "imageReceiptSha256": "29db5d404278347d0e7fb6d9bc5fe73b4235725fb9ca75a3fd23d8d9068728c2",
       "catalogKey": "pack:vitarol-kharazmi-d3-30",
       "decision": "identity_page_with_photo",
       "holdReason": null,
       "evidenceUrl": "https://darunet.com/product/kharazmi-vitarol/",
-      "imageRightsStatus": "owner_attested_exact_file",
-      "imageDerivativeSha256": "8e67ad1e3cd1ea6ac7c915e59254c73fc3e81312de987138e817363fb50db954"
+      "imageRightsStatus": "owner_supplied",
+      "imageDerivativeSha256": "6079a11297c79d40b5452094c1906fec69b5f00aaf42b575f9c60597d2ab898d",
+      "sourceFile": "IMG_6454.webp",
+      "processing": "source_polygon_background_normalization"
     },
     {
       "candidate": "Apovital New Calciumsaft",
