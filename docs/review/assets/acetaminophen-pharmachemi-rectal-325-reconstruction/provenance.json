@@ -15,5 +15,9 @@
   "ownerVisualApproved": false,
   "clinicalApproved": false,
   "labelVerified": false,
-  "publicationAllowed": false
+  "publicationAllowed": false,
+  "originalFile": "generated-original.png",
+  "originalSha256": "fc078f1c08691c3f62a1b6550746bf2cb86741e240df8f726b171fd705147d4c",
+  "normalizedFile": "normalized-candidate.webp",
+  "normalizedSha256": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706"
 }
