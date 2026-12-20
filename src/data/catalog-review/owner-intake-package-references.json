@@ -2298,10 +2298,16 @@
       "form": "مسواک",
       "pack": "یک عدد",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://darooshafa.com/product/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B1%DB%8C-%D8%A8%D9%88%D8%B1%D9%86-%D8%AE%DB%8C%D9%84%DB%8C-%D9%86%D8%B1%D9%85-202-%D8%B1%DB%8C%D8%AC%D9%88%DB%8C/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-rejoy-reborn-toothbrush-202.webp",
+        "sha256": "733a6950b5fa610afac1844cc8a340c91339a42b7ec0207090dfcbee5c59d268",
+        "originalSha256": "cb4375278fdbdbc0916c5ec08f21cfd6d41ac90c3c6ca24ea5347a6be648e3c2",
+        "sourceImageUrl": "https://darooshafa.com/wp-content/uploads/2026/06/Rejoy-Reborn-Extra-Soft-Kids-2-Years-R202S-Toothbrush.webp",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:misswake-kids-snowman-50",

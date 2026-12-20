@@ -493,7 +493,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.length, 129);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 128);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 129);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -641,4 +641,14 @@ test('last held hygiene and device photos retain their exact sources', () => {
   }
   const nasal = atlasOwnerPackageEntries.find(item => item.key === 'pack:fteco-nasal-aspirator')!;
   assert.equal(isAtlasOwnerPackageEntry({ ...nasal, photo: { ...nasal.photo!, originalSha256: '0'.repeat(64) } }), false);
+});
+
+
+test('Rejoy Reborn 202 retains its exact retail photo', () => {
+  const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:rejoy-reborn-toothbrush-202')!;
+  const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+  assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+  assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
+  const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
 });
