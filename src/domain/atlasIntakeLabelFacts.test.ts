@@ -48,8 +48,9 @@ test('additional source-backed facts separate concentrations and international p
   assert.equal(colicaid.handlingFa, null);
   assert.equal(colicaid.labelPopulationFa, null);
   const folico = by.get('pack:intrapharm-folico-15')!;
-  assert.match(folico.reviewHoldFa!, /غلظت عددی.*تأیید نشده/);
-  assert.equal(folico.compositionBasisFa, null);
+  assert.match(folico.reviewHoldFa!, /سن و مقدار مصرف.*تأیید نشده/);
+  assert.match(folico.compositionBasisFa!, /هر ۱ میلی‌لیتر.*نه مقدار مصرف/);
+  assert.match(folico.compositionFa[0], /۴۰۰ میکروگرم/);
   assert.match(by.get('pack:ams-pedia-well-multi-30')!.storageFa!, /پس از بازکردن در یخچال/);
 });
 
@@ -66,4 +67,18 @@ test('the Royal variant visibly identifies honey without extending pediatric eli
   const row = facts.items.find(item => item.key === 'pack:abian-liqo-royal-jelly-250')!;
   assert.ok(row.visibleWarningsFa.some(warning => /عسل.*زیر ۱۲ ماه/.test(warning)));
   assert.equal(row.labelPopulationFa, null);
+});
+
+
+test('new label checks preserve strength basis and preparation holds', () => {
+  const by = new Map(facts.items.map(f => [f.key, f]));
+  const viva = by.get('pack:vivakids-kidybiome-inulin-baby-15')!;
+  assert.match(viva.compositionFa[1], /الزاماً مقدار اینولین خالص نیست/);
+  assert.equal(viva.handlingFa, null);
+  const hemo = by.get('pack:vanda-hemosom-plus-150')!;
+  assert.equal(hemo.compositionBasisFa, null);
+  assert.equal(hemo.labelPopulationFa, null);
+  const orix = by.get('pack:hihealth-orix-ors-orange-12')!;
+  assert.match(orix.labelScopeFa, /۱۲ قرص جوشان/);
+  assert.equal(orix.handlingFa, null);
 });
