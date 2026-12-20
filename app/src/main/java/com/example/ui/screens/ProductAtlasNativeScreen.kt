@@ -22,6 +22,7 @@ import com.example.ui.components.PublishedNativeVisual
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import com.example.ui.components.publicNativePackageName
 import java.text.Normalizer
 import java.util.Locale
 
@@ -118,7 +119,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
     val excluded = (0 until exclusions.length()).map { exclusions.getString(it) }.toSet()
     val rows = byKey.values.mapNotNull { product ->
         val key = product.optString("key")
-        val name = product.optString("name")
+        val name = publicNativePackageName(key, product.optString("name"))
         if (key in excluded || name.isBlank() || !(key.startsWith("base:") || key.startsWith("family:"))) return@mapNotNull null
         val identity = product.optJSONObject("reportedIdentity")
         fun field(name: String): String = if (identity == null || identity.isNull(name)) "" else identity.optString(name)
@@ -180,7 +181,7 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
             TextButton(onClick = { query = ""; category = "" }) { Text("پاک کردن فیلتر") }
             if (lookup == AtlasLookup.RETIRED_NAN) {
                 Text(
-                    "نان AL 110 در فهرست فعال اطلس نیست. اطلس محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهد.",
+                    "این محصول در فهرست فعال اطلس نیست. اطلس محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهد.",
                     modifier = Modifier.testTag("native_atlas_retired_search").semantics { liveRegion = LiveRegionMode.Polite },
                 )
             } else {

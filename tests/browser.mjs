@@ -1057,6 +1057,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       await notice.waitFor();
       assert.equal(await notice.getAttribute("role"), "status");
       assert.match(await notice.textContent(), /در فهرست فعال اطلس نیست/);
+      assert.doesNotMatch(await notice.textContent(), /AL\s*110|نان ال\s*۱۱۰/i);
       assert.equal(await catalog.count(), 0, "A retired query must not display a substitute card");
       assert.equal(await section.getByTestId("atlas-public-results").locator("img").count(), 0);
       assert.equal(await section.getByTestId("family-representative-gallery").count(), 0);
