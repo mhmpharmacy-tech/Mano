@@ -1,0 +1,78 @@
+name: MANO Firebase runtime security review
+on:
+  push:
+    branches: [main, review/firebase-13-5-1-runtime-security]
+    paths:
+      - '.github/workflows/mano-firebase-runtime-security-review.yml'
+      - 'package.json'
+      - 'package-lock.json'
+  pull_request:
+    paths:
+      - '.github/workflows/mano-firebase-runtime-security-review.yml'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify committed dependency versions without modifying lockfile
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync("package.json")); const l=JSON.parse(fs.readFileSync("package-lock.json")); assert.equal(p.dependencies.firebase,"13.5.1"); assert.equal(l.packages["node_modules/firebase"].version,"13.5.1"); assert.equal(l.packages["node_modules/@grpc/grpc-js"].version,"1.14.7");'
+          npm ci
+          git diff --exit-code -- package.json package-lock.json
+      - name: Capture and enforce production dependency audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mano-firebase-review"
+          set +e
+          npm audit --omit=dev --json > "$RUNNER_TEMP/mano-firebase-review/audit.json"
+          audit_status=$?
+          set -e
+          node --input-type=module - "$audit_status" <<'JS'
+          import fs from 'node:fs';
+          const a=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/mano-firebase-review/audit.json','utf8'));
+          const c=a.metadata?.vulnerabilities;
+          if(!c || typeof c.high!=='number' || typeof c.critical!=='number') throw Error('Audit result unavailable');
+          console.log('Runtime audit counts:',JSON.stringify(c));
+          for(const [name,v] of Object.entries(a.vulnerabilities??{})) console.log('Advisory:',JSON.stringify({name,severity:v.severity,fixAvailable:v.fixAvailable}));
+          if(c.high||c.critical) throw Error('Release hold: high or critical runtime advisory remains');
+          if(Number(process.argv[2])!==0 && !c.total) throw Error('Audit command failed unexpectedly');
+          JS
+      - name: Validate public application and candidate dependencies
+        shell: bash
+        env:
+          MANO_CARE_LIARA_REVIEW: 'false'
+          VITE_MANO_PRIVATE_CARE: 'false'
+          VITE_MANO_ONLINE_ENABLED: 'false'
+          VITE_MANO_CATALOG_REVIEW: 'false'
+        run: |
+          set -euo pipefail
+          npm run check
+          npm run build
+          npm run verify:web-build
+      - name: Record exact committed manifest checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- package.json package-lock.json
+          sha256sum package.json package-lock.json | tee "$RUNNER_TEMP/mano-firebase-review/manifest.sha256"
+          git rev-parse HEAD > "$RUNNER_TEMP/mano-firebase-review/checkout.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mano-firebase-security-candidate
+          path: ${{ runner.temp }}/mano-firebase-review/
+          if-no-files-found: error
+          retention-days: 7

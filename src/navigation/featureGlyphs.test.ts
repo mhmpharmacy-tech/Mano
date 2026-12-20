@@ -107,10 +107,10 @@ test('editorial finish preserves original brand assets and clinical actions', ()
   const minimumHeight = toolButton[1].match(/min-h-\[(\d+)px\]/);
   assert.ok(minimumHeight && Number(minimumHeight[1]) >= 62, 'Preserve at least the previous 62px touch target');
   assert.match(home, /home-cta-symptoms/);
-  assert.match(home, /اتصال اینترنت دستگاه برقرار است/);
-  assert.doesNotMatch(home, /آماده‌باش اورژانس ۲۴ ساعته|پاسخگویی سریع ۱۱۵/);
+  assert.doesNotMatch(home, /data-testid="hero-emergency-status"/);
+  assert.doesNotMatch(home, /آماده‌باش اورژانس ۲۴ ساعته|پاسخگویی سریع ۱۱۵|تماس فوری ۱۱۵/);
+  assert.doesNotMatch(home, /data-testid="hero-quick-call-115-btn"|href="tel:115"/);
   assert.match(home, /data-testid="hero-quick-emergency-btn"/);
-  assert.match(home, /href="tel:115"/);
   assert.match(home, /data-testid="home-continue-care"/);
   assert.match(home, /home-cta-fever-dose/);
   assert.match(home, /home-child-profile-btn/);
@@ -317,4 +317,13 @@ test('supplement category sliding bars, disclosures, and sheets use smooth frame
 
   const webQuick = readFileSync(new URL('../components/PopularSupplementsQuickShowcase.tsx', import.meta.url), 'utf8');
   assert.match(webQuick, /mano-drawer-panel-in/);
+});
+
+
+test('shared web controls preserve the MANO touch target and keyboard focus', () => {
+  const css = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
+  assert.match(css, /--mano-touch-min:\s*48px/);
+  assert.match(css, /\.mano-btn-danger\s*\{\s*display:\s*inline-flex;\s*min-height:\s*var\(--mano-touch-min\)/);
+  assert.match(css, /\.mano-input:focus-visible\s*\{\s*outline:\s*3px solid var\(--mano-primary\)/);
+  assert.match(css, /scroll-behavior:\s*auto !important/);
 });

@@ -246,6 +246,26 @@ export async function updateCase(client, actor, caseId, action, body) {
       AND strength=$4 AND instructions=$5 AND follow_up=$6 AND (review-'issuer')=$7::jsonb`, values);
     return;
   }
+  if(action==='followup-reply'){
+    requireValue(actor.role==='pharmacist'&&row.pharmacy_id===actor.pharmacy_id,403,'NOT_ALLOWED');
+    fields(body,['id','followupId','text','confirmed']);
+    requireValue(body.confirmed===true,400,'INVALID_INPUT');
+    const {rows:[ready]}=await client.query("SELECT EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='messages' AND column_name='followup_id') AND to_regclass('mano_care.followup_review_receipts') IS NOT NULL AS ready");
+    requireValue(ready.ready,503,'UNAVAILABLE');
+    const values=[idField(body.id),caseId,actor.id,textField(body.text,1000),idField(body.followupId)];
+    const eligible=await client.query(`SELECT 1 FROM mano_care.followup_records f JOIN mano_care.cases c
+      ON c.id=f.case_id AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+      JOIN mano_care.followup_review_receipts receipt ON receipt.followup_id=f.id
+      JOIN mano_care.cards k ON k.case_id=c.id
+      WHERE f.id=$1 AND c.id=$2 AND c.withdrawn_at IS NULL AND c.pharmacy_id=$3
+      AND NOT EXISTS(SELECT 1 FROM mano_care.card_recalls r WHERE r.case_id=c.id)`,[values[4],caseId,actor.pharmacy_id]);
+    requireValue(eligible.rowCount===1,409,'NOT_ALLOWED');
+    const inserted=await client.query(`INSERT INTO mano_care.messages(id,case_id,author_id,author_role,body,followup_id)
+      VALUES($1,$2,$3,'pharmacist',$4,$5) ON CONFLICT DO NOTHING`,values);
+    await matchesRetry(client,inserted,`SELECT 1 FROM mano_care.messages WHERE id=$1 AND case_id=$2 AND author_id=$3
+      AND author_role='pharmacist' AND body=$4 AND followup_id=$5`,values);
+    return;
+  }
   requireValue(action === 'message',404,'NOT_FOUND');
   fields(body, ['id','text']);
   const values = [idField(body.id), caseId, actor.id, actor.role, textField(body.text, 1000)];
@@ -278,28 +298,56 @@ export async function addLabRecord(client, actor, body) {
 
 export async function addFollowupRecord(client, actor, body) {
   requireValue(actor.role === 'family', 403, 'NOT_ALLOWED');
-  fields(body, ['id', 'childId', 'caseId', 'symptomTrend', 'adherence', 'actionLevel', 'noteText']);
+  fields(body, ['id', 'childId', 'caseId', 'symptomTrend', 'adherence', 'actionLevel', 'noteText', ...(body?.caseId !== null ? ['shareConsent'] : [])]);
   requireValue(SYMPTOM_TRENDS.has(body.symptomTrend) && ADHERENCE_STATES.has(body.adherence) && FOLLOWUP_LEVELS.has(body.actionLevel));
   const childId = idField(body.childId);
   const caseId = body.caseId === null ? null : idField(body.caseId);
+  if (caseId) {
+    requireValue(body.shareConsent === 'followup-share-v1', 400, 'FOLLOWUP_CONSENT_REQUIRED');
+    requireValue(body.symptomTrend !== 'worsening' && !['physician_today','emergency_115'].includes(body.actionLevel), 400, 'FOLLOWUP_URGENT_PRIVATE_ONLY');
+  }
   const values = [idField(body.id), childId, actor.id, caseId, body.symptomTrend, body.adherence,
-    body.actionLevel, textField(body.noteText, 1000)];
+    body.actionLevel, textField(body.noteText, 1000), caseId ? body.shareConsent : null];
   if (caseId) {
     await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,1))', [caseId]);
   }
   const inserted = await client.query(`INSERT INTO mano_care.followup_records
-    (id, child_id, family_id, case_id, symptom_trend, adherence, action_level, note_text)
-    SELECT $1,c.id,c.family_id,$4,$5,$6,$7,$8 FROM mano_care.children c
+    (id, child_id, family_id, case_id, symptom_trend, adherence, action_level, note_text, share_consent_version)
+    SELECT $1,c.id,c.family_id,$4,$5,$6,$7,$8,$9 FROM mano_care.children c
     WHERE c.id=$2 AND c.family_id=$3 AND ($4::uuid IS NULL OR EXISTS (
       SELECT 1 FROM mano_care.cases linked WHERE linked.id=$4 AND linked.child_id=c.id
         AND linked.family_id=c.family_id AND linked.withdrawn_at IS NULL
     )) ON CONFLICT(id) DO NOTHING`, values);
   await matchesRetry(client, inserted, `SELECT 1 FROM mano_care.followup_records
     WHERE id=$1 AND child_id=$2 AND family_id=$3 AND case_id IS NOT DISTINCT FROM $4
-      AND symptom_trend=$5 AND adherence=$6 AND action_level=$7 AND note_text=$8`, values);
+      AND symptom_trend=$5 AND adherence=$6 AND action_level=$7 AND note_text=$8 AND share_consent_version IS NOT DISTINCT FROM $9`, values);
 }
 
-export async function workspace(client, actor) {
+export async function acknowledgeFollowupReview(client,actor,body){
+  requireValue(actor.role==='pharmacist'&&actor.pharmacy_id,403,'NOT_ALLOWED');
+  fields(body,['followupId','confirmed']);
+  requireValue(body.confirmed===true,400,'INVALID_INPUT');
+  const id=idField(body.followupId);
+  const {rows:[schema]}=await client.query("SELECT to_regclass('mano_care.followup_review_receipts') IS NOT NULL AS ready");
+  requireValue(schema.ready,503,'UNAVAILABLE');
+  const {rows:[linked]}=await client.query(`SELECT c.id FROM mano_care.followup_records f JOIN mano_care.cases c
+    ON c.id=f.case_id AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    WHERE f.id=$1 AND c.pharmacy_id=$2 AND c.withdrawn_at IS NULL`,[id,actor.pharmacy_id]);
+  requireValue(linked,409,'NOT_ALLOWED');
+  // Same lock used by withdrawal and case writes; recheck after acquiring it.
+  await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,1))',[linked.id]);
+  const {rowCount}=await client.query(`INSERT INTO mano_care.followup_review_receipts(followup_id,reviewer_id)
+    SELECT f.id,$3 FROM mano_care.followup_records f JOIN mano_care.cases c
+    ON c.id=f.case_id AND (c.child_id,c.family_id)=(f.child_id,f.family_id)
+    WHERE f.id=$1 AND c.pharmacy_id=$2 AND c.withdrawn_at IS NULL
+    ON CONFLICT(followup_id) DO NOTHING`,[id,actor.pharmacy_id,actor.id]);
+  if(!rowCount){
+    const existing=await client.query('SELECT 1 FROM mano_care.followup_review_receipts WHERE followup_id=$1',[id]);
+    requireValue(existing.rowCount===1,409,'NOT_ALLOWED');
+  }
+}
+
+export async function workspace(client, actor, followupReceiptsEnabled=false) {
   // Explicit application-level tenant scope in addition to PostgreSQL RLS.
   requireValue(actor?.role === 'family' || (actor?.role === 'pharmacist' && actor.pharmacy_id),403,'NOT_ALLOWED');
   const children = actor.role === 'family' ? (await client.query(`SELECT id,alias,age_months AS "ageMonths",created_at AS "ageRecordedAt"
@@ -377,12 +425,28 @@ export async function workspace(client, actor) {
     WHERE r.family_id=$1 ORDER BY r.created_at DESC,r.id DESC LIMIT 40`, [actor.id])).rows : [];
   const followups = (await client.query(`SELECT r.id, r.child_id AS "childId", c.alias, r.case_id AS "caseId",
     r.symptom_trend AS "symptomTrend", r.adherence, r.action_level AS "actionLevel", r.note_text AS "noteText",
-    r.created_at AS "createdAt"
+    r.share_consent_version AS "shareConsentVersion", r.created_at AS "createdAt"
     FROM mano_care.followup_records r JOIN mano_care.children c ON (c.id,c.family_id)=(r.child_id,r.family_id)
     LEFT JOIN mano_care.cases linked ON linked.id=r.case_id AND (linked.child_id,linked.family_id)=(r.child_id,r.family_id)
     WHERE ($1::text='family' AND r.family_id=$2::uuid)
        OR ($1::text='pharmacist' AND linked.pharmacy_id=$3::uuid AND linked.withdrawn_at IS NULL)
     ORDER BY r.created_at DESC,r.id DESC LIMIT 40`, [actor.role,actor.id,actor.pharmacy_id??null])).rows;
+  const {rows:[receiptSchema]}=await client.query("SELECT to_regclass('mano_care.followup_review_receipts') IS NOT NULL AS ready");
+  const followupReceiptsAvailable=followupReceiptsEnabled===true&&receiptSchema.ready;
+  if(followupReceiptsAvailable&&followups.length){
+    const {rows:receipts}=await client.query('SELECT followup_id AS id,created_at AS "acknowledgedAt" FROM mano_care.followup_review_receipts WHERE followup_id=ANY($1::uuid[])',[followups.map(r=>r.id)]);
+    const byId=new Map(receipts.map(r=>[r.id,r.acknowledgedAt]));
+    for(const report of followups)if(byId.has(report.id))report.acknowledgedAt=byId.get(report.id);
+  }
+  const {rows:[replySchema]}=await client.query("SELECT EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='messages' AND column_name='followup_id') AS ready");
+  const followupRepliesAvailable=followupReceiptsAvailable&&replySchema.ready;
+  if(followupRepliesAvailable&&followups.length){
+    const {rows:replies}=await client.query(`SELECT m.followup_id AS id,m.id AS "messageId",m.body AS text,m.created_at AS at
+      FROM mano_care.messages m JOIN mano_care.cases c ON c.id=m.case_id
+      WHERE m.followup_id=ANY($1::uuid[]) AND m.author_role='pharmacist' AND c.withdrawn_at IS NULL`,[followups.map(r=>r.id)]);
+    const byId=new Map(replies.map(({id,...reply})=>[id,reply]));
+    for(const report of followups)if(byId.has(report.id))report.reply=byId.get(report.id);
+  }
   const profileRevisions = actor.role === 'family' ? (await client.query(`SELECT id,"childId","profileAlias","birthDate","exactAgeMonths","weightGrams","weightDate","allergyStatus",allergen,reaction,allergies,"legacyAllergySnapshot","pastHistoryStatus","pastMedicalHistory","createdAt"
     FROM (SELECT id,child_id AS "childId",profile_alias AS "profileAlias",birth_date::text AS "birthDate",
       exact_age_months AS "exactAgeMonths",
@@ -405,5 +469,5 @@ export async function workspace(client, actor) {
       row_number() OVER(PARTITION BY case_id ORDER BY created_at DESC,id DESC) AS rank
       FROM mano_care.handover_consent_events WHERE case_id=ANY($1::uuid[])) events
     WHERE rank<=20 ORDER BY "createdAt" DESC,rank ASC`,[cases.map(c=>c.id)])).rows:[];
-  return { children, pharmacies, cases, labs, followups, profileRevisions, trackingRecords, handoverAuditAvailable:audit.ready, handoverConsentEvents:consentEvents };
+  return { children, pharmacies, cases, labs, followups, followupReceiptsAvailable, followupRepliesAvailable, profileRevisions, trackingRecords, handoverAuditAvailable:audit.ready, handoverConsentEvents:consentEvents };
 }

@@ -1,4 +1,5 @@
-import { validatePushSubscription,sealPushSubscription,validPushPublicKey,pushRuntimeOptions } from './push-subscription.mjs';
+import { validatePushSubscription,sealPushSubscription,validPushPublicKey } from './push-subscription.mjs';
+import {careRuntimeOptions} from './runtime-options.mjs';
 import { currentCareReminderCount } from './current-care-reminders.mjs';
 import { validateMultiMedicineDraft } from './multi-medicine-draft.mjs';
 import { prepareConsultationNotifications } from './consultation-notifications.mjs';
@@ -13,7 +14,7 @@ import { connectDatabase, verifyDatabase, transaction, setSession, requireValue,
 import { beginAuthentication, finishAuthentication } from './auth.mjs';
 import { createAuthLimiter } from './auth-limiter.mjs';
 import { careRequestAllowed, exactBodyFields } from './request-policy.mjs';
-import { addFollowupRecord, addChild, addChildProfileRevision, addChildTrackingRecord, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
+import { acknowledgeFollowupReview, addFollowupRecord, addChild, addChildProfileRevision, addChildTrackingRecord, addLabRecord, requestCare, updateCase, workspace } from './records.mjs';
 import { checkLiquidConsistency } from './liquid-consistency.mjs';
 import { prepareFamilyAuth } from './family-auth.mjs';
 import { prepareStaffAuth } from './staff-auth.mjs';
@@ -167,11 +168,11 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       }
       if(req.method==='GET' && req.path==='/current-reminders') {
         requireValue(actor.role==='family',403,'NOT_ALLOWED');
-        const data=await workspace(client,actor);
+        const data=await workspace(client,actor,options.followupReceiptsEnabled===true);
         return {count:currentCareReminderCount(data.cases),scope:'current-workspace'};
       }
       if(req.method==='GET' && req.path==='/workspace') {
-        let data=await workspace(client,actor);
+        let data=await workspace(client,actor,options.followupReceiptsEnabled===true);
         if(actor.role==='family'){
           const {rows:[pushSchema]}=await client.query("SELECT to_regprocedure('mano_care.notice_push_device_status()') IS NOT NULL AS ready");
           if(pushSchema.ready){
@@ -237,10 +238,15 @@ export function careApp(pool, site, dist, familyAuth=null, staffAuth=null, notif
       else if(req.path==='/cases') await requestCare(client,actor,req.body);
       else if(req.path==='/labs') await addLabRecord(client,actor,req.body);
       else if(req.path==='/followups') await addFollowupRecord(client,actor,req.body);
+      else if(req.path==='/followup-receipt') {
+        requireValue(options.followupReceiptsEnabled===true,404,'NOT_FOUND');
+        await acknowledgeFollowupReview(client,actor,req.body);
+      }
       else {
-        const match=/^\/cases\/([a-f0-9-]{36})\/(card|multi-card|message|withdraw|recall|ack-recall|replacement|handover-consent)$/.exec(req.path);
+        const match=/^\/cases\/([a-f0-9-]{36})\/(card|multi-card|message|withdraw|recall|ack-recall|replacement|handover-consent|followup-reply)$/.exec(req.path);
         requireValue(match,404,'NOT_FOUND');
         if(match[2]==='multi-card') requireValue(options.multiCardIssuanceEnabled===true,404,'NOT_FOUND');
+        if(match[2]==='followup-reply') requireValue(options.followupReceiptsEnabled===true,404,'NOT_FOUND');
         await updateCase(client,actor,match[1],match[2],req.body);
       }
       return {ok:true};
@@ -262,7 +268,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
   await verifyDatabase(pool);
   const notifications=await prepareConsultationNotifications(pool,env);
-  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),notifications,{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true',...pushRuntimeOptions(env)});
+  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),notifications,careRuntimeOptions(env));
   const server=https.createServer({key:readFileSync(env.MANO_CARE_TLS_KEY_FILE),cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE)},app);
   server.listen(Number(env.MANO_CARE_PORT||site.port||443),'127.0.0.1');
   const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);

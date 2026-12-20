@@ -69,10 +69,16 @@ import {
   InfantFormulaHubAndComparatorSection,
 } from '../components/CategoryScienceAndHubSections.tsx';
 import { PopularSupplementsQuickShowcase } from '../components/PopularSupplementsQuickShowcase.tsx';
-import { getCategoryScienceBanner } from '../data/categoryScienceAndFoodCatalog.ts';
 
 type AgeFilter = 'ALL' | '0_6m' | '6_24m' | '2_6y';
 type CareGuideTab = 'supplements' | 'food_supplements' | 'formula' | 'hygiene';
+const CATALOG_HERO: Record<CareGuideTab, {title: string; description: string}> = {
+  supplements: {title: 'مکمل و بهداشت کودک', description: 'مکمل‌ها را بر اساس نام یا دسته پیدا کنید.'},
+  food_supplements: {title: 'غذا و سرلاک کودک', description: 'نام و نوع غذای کودک را برای دیدن بسته و اطلاعات آن پیدا کنید.'},
+  formula: {title: 'شیرخشک کودک', description: 'بسته را از روی نام و مرحلهٔ شیرخشک شناسایی کنید.'},
+  hygiene: {title: 'بهداشت کودک', description: 'محصولات مراقبت و بهداشت را بر اساس دسته مرور کنید.'},
+};
+
 
 function SupplementTopicIcon({ iconKey, className = 'h-4 w-4 shrink-0' }: { iconKey: SupplementTopicIconKey; className?: string }) {
   switch (iconKey) {
@@ -164,15 +170,17 @@ function AgeFilterIcon({ id }: { id: AgeFilter }) {
 export const SupplementsHygieneScreen: React.FC<{
   initialTab?: CareGuideTab;
   initialGuideId?: string;
+  initialVariantId?: string;
 }> = ({
   initialTab = 'supplements',
   initialGuideId,
+  initialVariantId,
 }) => {
   const preselectedGuide = initialGuideId
     ? SUPPLEMENTS_AND_HYGIENE_GUIDES.find((g) => g.id === initialGuideId) ?? null
     : null;
   const { checkedHygieneIds, toggleHygieneItem, navigate, childProfile, vaccineBirthDateEpochMs } = useMano();
-  const [activeTab, setActiveTab] = useState<CareGuideTab>(preselectedGuide?.tab ?? initialTab);
+  const [activeTab, setActiveTab] = useState<CareGuideTab>(initialGuideId === 'supp_food_cereal' ? 'food_supplements' : initialGuideId === 'supp_formula' ? 'formula' : preselectedGuide?.tab ?? initialTab);
   const [supplementTopicFilter, setSupplementTopicFilter] = useState<SupplementTopicId>('all');
   const [hygieneTopicFilter, setHygieneTopicFilter] = useState<HygieneTopicId>('all');
   const [ageFilter, setAgeFilter] = useState<AgeFilter>('ALL');
@@ -241,13 +249,27 @@ export const SupplementsHygieneScreen: React.FC<{
 
   const completedCount = DAILY_HYGIENE_CHECKLIST.filter((c) => checkedHygieneIds.includes(c.id)).length;
 
+  if (initialGuideId === 'supp_formula' && initialVariantId) {
+    const formulaGuide: SupplementOrHygieneGuide = {
+      id:'supp_formula', tab:'supplements', shortTitleFa:'شیرخشک', titleFa:'شیرخشک کودک', categoryFa:'شناسایی فرآورده تغذیه شیرخوار',
+      ageGroupFa:'طبق مرحله و برچسب', ageFilters:['0_6m','6_24m','2_6y'], accentRole:'sky',
+      summaryFa:'شناخت فرآورده؛ نه انتخاب یا تغییر شیرخشک.', howToUseTitleFa:'آماده‌سازی ایمن',
+      howToUseFa:['نسبت آب و پودر و پیمانه فقط از برچسب همان بسته تعیین شود.'],
+      safetyChecksFa:['فرآورده تخصصی تنها با نظر پزشک.'], avoidOrCautionFa:['نسبت آب و پودر را خودسرانه تغییر ندهید.'],
+      pharmacistNoteFa:'مرحله و ترکیب برچسب واقعی را تطبیق دهید.', sourceIds:[], sourceLabelFa:'WHO • ESPGHAN',
+    };
+    return <div className="mano-flow-page space-y-6" data-testid="supplements-hygiene-screen"><DedicatedSupplementCategoryHub guide={formulaGuide} childAgeMonths={effectiveChildAgeMonths} initialVariantId={initialVariantId} onBack={()=>navigate({name:'supplements-hygiene',initialTab:'formula'})} onBackToProducts={()=>navigate({name:'supplements-hygiene',initialTab:'formula'})} onAskPharmacist={()=>navigate({name:'ask-pharmacist',initialTopic:'supplement'})} /></div>;
+  }
   if (selectedGuide && selectedGuide.tab === 'supplements') {
     return (
       <div className="mano-flow-page space-y-6" data-testid="supplements-hygiene-screen">
         <DedicatedSupplementCategoryHub
           guide={selectedGuide}
           childAgeMonths={effectiveChildAgeMonths}
-          onBack={() => setSelectedGuide(null)}
+          initialVariantId={initialVariantId}
+          onOpenVariant={(id) => navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id, initialVariantId: id })}
+          onBackToProducts={() => selectedGuide.id === 'supp_food_cereal' ? navigate({name:'supplements-hygiene',initialTab:'food_supplements'}) : navigate({ name: 'supplements-hygiene', initialGuideId: selectedGuide.id })}
+          onBack={() => initialGuideId ? navigate({ name: 'supplements-hygiene' }) : setSelectedGuide(null)}
           onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
         />
       </div>
@@ -259,9 +281,13 @@ export const SupplementsHygieneScreen: React.FC<{
       <div className="mano-sheet">
         <ManoPageHeader
           variant="sheet"
-          titleFa="راهنمای آموزشی مکمل و بهداشت کودک"
-          descriptionFa="مرور کاربرد مکمل، دوز پیشنهادی، سقف ایمنی، تداخل‌ها و مراقبت‌های بهداشتی کودک"
-          accentTone="olive"
+          density="compact"
+          eyebrowFa="کاتالوگ کودک"
+          titleFa={CATALOG_HERO[activeTab].title}
+          descriptionFa={CATALOG_HERO[activeTab].description}
+          accentTone="emerald"
+          withMascot={false}
+          testId="children-catalog-hero"
           className="mano-page-intro"
           onBackHome={() => navigate({ name: 'home' })}
         />
@@ -277,14 +303,14 @@ export const SupplementsHygieneScreen: React.FC<{
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="بخش‌های مکمل، سرلاک، شیرخشک و بهداشت">
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4" role="tablist" aria-label="بخش‌های مکمل، سرلاک، شیرخشک و بهداشت">
             <button
               type="button"
               role="tab"
               data-testid="tab-supplements"
               aria-selected={activeTab === 'supplements'}
               onClick={() => setActiveTab('supplements')}
-              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+              className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'supplements'
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -299,7 +325,7 @@ export const SupplementsHygieneScreen: React.FC<{
               data-testid="tab-food-supplements"
               aria-selected={activeTab === 'food_supplements'}
               onClick={() => setActiveTab('food_supplements')}
-              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+              className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'food_supplements'
                   ? 'border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -314,7 +340,7 @@ export const SupplementsHygieneScreen: React.FC<{
               data-testid="tab-formula"
               aria-selected={activeTab === 'formula'}
               onClick={() => setActiveTab('formula')}
-              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+              className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'formula'
                   ? 'border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -329,7 +355,7 @@ export const SupplementsHygieneScreen: React.FC<{
               data-testid="tab-hygiene"
               aria-selected={activeTab === 'hygiene'}
               onClick={() => setActiveTab('hygiene')}
-              className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[14px] border px-2 text-xs font-extrabold transition-colors ${
+              className={`inline-flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-[14px] border px-3 py-2 text-sm font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] ${
                 activeTab === 'hygiene'
                   ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
                   : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
@@ -355,6 +381,7 @@ export const SupplementsHygieneScreen: React.FC<{
                     <button
                       key={f.id}
                       type="button"
+                      aria-pressed={ageFilter === f.id}
                       onClick={() => setAgeFilter(f.id)}
                       className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold ${
                         ageFilter === f.id
@@ -372,6 +399,7 @@ export const SupplementsHygieneScreen: React.FC<{
                   <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--mano-muted)]" />
                   <input
                     type="search"
+                    aria-label="جست‌وجوی راهنمای مکمل و بهداشت"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="جست‌وجو: سیدرال، پدی‌لاکت، سرلاک، گین‌آپ، فیروز..."
@@ -397,6 +425,7 @@ export const SupplementsHygieneScreen: React.FC<{
                       key={topic.id}
                       type="button"
                       data-testid={`supp-topic-chip-${topic.id}`}
+                      aria-pressed={supplementTopicFilter === topic.id}
                       onClick={() => setSupplementTopicFilter(topic.id)}
                       className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
                         supplementTopicFilter === topic.id
@@ -416,6 +445,7 @@ export const SupplementsHygieneScreen: React.FC<{
                       key={topic.id}
                       type="button"
                       data-testid={`hyg-topic-chip-${topic.id}`}
+                      aria-pressed={hygieneTopicFilter === topic.id}
                       onClick={() => setHygieneTopicFilter(topic.id)}
                       className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-[14px] border px-3 text-xs font-bold transition-colors ${
                         hygieneTopicFilter === topic.id
@@ -447,6 +477,7 @@ export const SupplementsHygieneScreen: React.FC<{
                 <button
                   type="button"
                   data-testid="supplements-match-child-age-btn"
+                  aria-pressed={ageFilter === recommendedChildBracket}
                   onClick={() =>
                     setAgeFilter(ageFilter === recommendedChildBracket ? 'ALL' : recommendedChildBracket)
                   }
@@ -467,18 +498,21 @@ export const SupplementsHygieneScreen: React.FC<{
 
         {/* Quick Showcase of Most Popular Child Supplements + Instant Brand Comparison */}
         {activeTab === 'supplements' ? (
+          <DisclosureSection titleFa="مرور سریع و مقایسه مکمل‌ها">
           <PopularSupplementsQuickShowcase
             onOpenCategoryHub={(categoryId) => {
               const target = SUPPLEMENTS_AND_HYGIENE_GUIDES.find((g) => g.id === categoryId) ?? null;
               if (target) setSelectedGuide(target);
             }}
           />
+          </DisclosureSection>
         ) : null}
 
         {/* Step 2: Dedicated Hub Content per Active Tab */}
         {activeTab === 'food_supplements' ? (
           <section className="mano-sheet-section">
             <FoodSupplementsHubSection
+              onOpenVariant={id=>navigate({name:'supplements-hygiene',initialTab:'food_supplements',initialGuideId:'supp_food_cereal',initialVariantId:id})}
               childAgeMonths={effectiveChildAgeMonths}
               onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
             />
@@ -486,6 +520,7 @@ export const SupplementsHygieneScreen: React.FC<{
         ) : activeTab === 'formula' ? (
           <section className="mano-sheet-section">
             <InfantFormulaHubAndComparatorSection
+              onOpenVariant={id=>navigate({name:'supplements-hygiene',initialTab:'formula',initialGuideId:'supp_formula',initialVariantId:id})}
               childAgeMonths={effectiveChildAgeMonths}
               childAliasFa={childDisplayName}
               onAskPharmacist={() => navigate({ name: 'ask-pharmacist', initialTopic: 'supplement' })}
@@ -497,7 +532,7 @@ export const SupplementsHygieneScreen: React.FC<{
               <div>
                 <h2 id="supplements-step2-heading" className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
                   {activeTab === 'supplements'
-                    ? 'دسته‌های مکمل کودک (با انتخاب هر دسته، صفحه علمی + کارت برندها + مقایسه اختصاصی باز می‌شود)'
+                    ? 'دسته‌های مکمل کودک'
                     : 'راهنمای ۴بخشی و فرم‌های بهداشتی داروخانه ایران'}
                 </h2>
               </div>
@@ -505,7 +540,7 @@ export const SupplementsHygieneScreen: React.FC<{
 
             {filteredGuides.length === 0 ? (
               <div className="space-y-3 py-6 text-center">
-                <p className="text-sm font-bold text-[var(--mano-ink)]">
+                <p role="status" className="text-sm font-bold text-[var(--mano-ink)]">
                   موردی با این فیلتر سنی یا جست‌وجو پیدا نشد.
                 </p>
                 <button
@@ -522,10 +557,9 @@ export const SupplementsHygieneScreen: React.FC<{
                 </button>
               </div>
             ) : (
-              <div className="mano-list-divided border-t border-[var(--mano-hairline)]">
+              <div className={activeTab === 'supplements' ? 'grid grid-cols-1 gap-2 sm:grid-cols-2' : 'mano-list-divided border-t border-[var(--mano-hairline)]'}>
                 {filteredGuides.map((guide) => {
                   const catalogCount = getIranianCatalogForGuideId(guide.id)?.variants.length ?? 0;
-                  const scienceBanner = guide.tab === 'supplements' ? getCategoryScienceBanner(guide.id) : null;
                   return (
                     <button
                       key={guide.id}
@@ -536,7 +570,7 @@ export const SupplementsHygieneScreen: React.FC<{
                       }}
                       data-testid={`supplement-guide-${guide.id}`}
                       aria-haspopup={guide.tab === 'hygiene' ? 'dialog' : undefined}
-                      className="mano-subrow group flex w-full min-w-0 items-start justify-between gap-3 px-2 py-4 text-right"
+                      className="mano-subrow group flex w-full min-w-0 items-center justify-between gap-2 rounded-xl border border-[var(--mano-border)] px-2 py-3 text-right"
                     >
                       {guide.photoPath ? (
                         <img
@@ -552,22 +586,17 @@ export const SupplementsHygieneScreen: React.FC<{
                       <div className="min-w-0 flex-1 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-[var(--mano-success)]">
                           <GuideTopicIcon guideId={guide.id} className="h-4 w-4 shrink-0" />
-                          <span>{guide.ageGroupFa} · {guide.sourceLabelFa}</span>
-                          {scienceBanner ? (
-                            <span className="inline-flex items-center rounded-full bg-[var(--mano-gold-soft)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
-                              {scienceBanner.characterNameFa}
-                            </span>
-                          ) : null}
+                          <span>{guide.ageGroupFa}{guide.tab !== 'supplements' ? ` · ${guide.sourceLabelFa}` : ''}</span>
                         </div>
-                        <h3 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
-                        <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p>
+                        <h3 className="font-display-fa break-words text-base font-extrabold text-[var(--mano-ink)]">{guide.titleFa}</h3>
+                        {guide.tab !== 'supplements' ? <p className="text-xs leading-5 text-[var(--mano-muted)]">{guide.summaryFa}</p> : null}
                         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                           {catalogCount > 0 ? (
                             <span className="inline-block rounded-[8px] bg-[var(--mano-primary-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--mano-primary)] dark:bg-[var(--mano-surface-soft)]">
-                              {toPersianDigits(catalogCount)} برند ایرانی + مقایسه اختصاصی
+                              {toPersianDigits(catalogCount)} محصول
                             </span>
                           ) : null}
-                          {guide.shortHighlightFa ? (
+                          {guide.tab !== 'supplements' && guide.shortHighlightFa ? (
                             <span className="inline-block rounded-[8px] bg-[var(--mano-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--mano-muted)] dark:bg-[var(--mano-surface-soft)]/80">
                               {guide.shortHighlightFa}
                             </span>
@@ -575,7 +604,7 @@ export const SupplementsHygieneScreen: React.FC<{
                         </div>
                       </div>
                       <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--mano-surface-soft)] px-2.5 py-1 text-xs font-bold text-[var(--mano-primary)] transition-colors group-hover:bg-[var(--mano-primary-soft)]">
-                        <span>{guide.tab === 'supplements' ? 'صفحه دسته' : 'جزئیات'}</span>
+                        {guide.tab !== 'supplements' ? <span>جزئیات</span> : null}
                         <ChevronLeft className="h-4 w-4 shrink-0" />
                       </span>
                     </button>
@@ -675,7 +704,7 @@ export const SupplementsHygieneScreen: React.FC<{
         </section>
       </div>
 
-      <PublicProductPhotos />
+      {activeTab === 'supplements' ? <DisclosureSection titleFa="اطلس تصاویر محصولات"><PublicProductPhotos /></DisclosureSection> : <PublicProductPhotos />}
 
       {import.meta.env.VITE_MANO_CATALOG_REVIEW === 'true' && (
         <CatalogIntakeReview />

@@ -274,6 +274,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
             <Search className="pointer-events-none absolute right-3 top-3.5 h-4 w-4 shrink-0 text-[var(--mano-muted)]" />
             <input
               type="search"
+              aria-label="جست‌وجو در پرسش‌های متداول"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`جست‌وجو در ${toPersianDigits(ALL_FAQS.length)} پرسش و پاسخ: تب، دندان، واکسن، آهن، عسل...`}
@@ -310,6 +311,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
             <button
               key={cat}
               type="button"
+              aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
               className={`min-h-[44px] rounded-[12px] border px-3 text-xs font-bold transition-colors ${
                 selectedCategory === cat
@@ -323,7 +325,7 @@ export const FaqScreen: React.FC<{ initialQuery?: string }> = ({ initialQuery = 
         </div>
 
         <div className="flex items-center justify-between border-t border-[var(--mano-hairline)] pt-2.5 text-xs text-[var(--mano-muted)]">
-          <span>نتایج یافت‌شده: {toPersianDigits(filteredFaqs.length)} پرسش</span>
+          <span role="status">نتایج یافت‌شده: {toPersianDigits(filteredFaqs.length)} پرسش</span>
           <button
             type="button"
             onClick={() => navigate({ name: 'ask-pharmacist' })}

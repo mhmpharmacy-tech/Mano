@@ -266,3 +266,74 @@ test('Liara post-build uses explicit review flags and keeps the public dist sepa
   const marker=await readFile(new URL('../scripts/prepare-care-build.mjs',import.meta.url),'utf8');
   assert.match(marker,/MANO_CARE_BUILD_OUT_DIR/);
 });
+
+
+test('Liara CLI preflight fails closed when filtered upload drops required build inputs', async () => {
+  const { runHostPreflight } = await import('../scripts/preflight-host.mjs');
+  const base = {target:'liara',ignoreEnvFile:true,env:{}};
+  const github = runHostPreflight(base);
+  assert.equal(github.ok,true);
+  assert.ok(github.warnings.some(w=>w.includes('Liara CLI upload is not build-complete')));
+  const cli = runHostPreflight({...base,cliUpload:true});
+  assert.equal(cli.ok,false);
+  const message = cli.errors.find(w=>w.includes('Liara CLI upload is not build-complete'));
+  assert.ok(message);
+  for(const folder of ['app/','docs/','preview/']) assert.ok(message.includes(folder));
+});
+
+
+test('public build marker contains only bounded release metadata and changes with actual input bytes', async () => {
+  const {createReleaseMarker}=await import('../scripts/write-web-release.mjs');
+  const indexBytes=Buffer.from('<html>synthetic</html>');
+  const registryBytes=Buffer.from(JSON.stringify({entries:[{displayAllowed:true},{displayAllowed:false}]}));
+  const input={indexBytes,registryBytes,checkoutCommit:'a'.repeat(40),buildDirectory:'dist'};
+  const result=createReleaseMarker(input);
+  assert.equal(result.checkoutCommit,'a'.repeat(40));
+  assert.equal(result.displayAssetCount,1);
+  assert.equal(result.buildKind,'public');
+  assert.equal(createReleaseMarker({...input,buildDirectory:'dist-care-review'}).buildKind,'care-review');
+  assert.equal(createReleaseMarker({...input,careReview:true}).buildKind,'care-review');
+  assert.throws(()=>createReleaseMarker({...input,careReview:'true'}));
+  assert.equal(createReleaseMarker({...input,checkoutCommit:'SYNTHETIC_SECRET'}).checkoutCommit,null);
+  assert.notEqual(createReleaseMarker({...input,indexBytes:Buffer.from('changed')}).indexSha256,result.indexSha256);
+  assert.notEqual(createReleaseMarker({...input,registryBytes:Buffer.from('{"entries":[{"displayAllowed":true}]}')}).displayRegistrySha256,result.displayRegistrySha256);
+  assert.equal(Object.keys(result).length,6);
+  assert.throws(()=>createReleaseMarker({...input,buildDirectory:'../'}));
+  assert.throws(()=>createReleaseMarker({...input,registryBytes:Buffer.from('{"entries":[]}')}));
+});
+
+
+test('followup receipt and reply runtime switch defaults off and is shared by care launchers', async()=>{
+  const {careRuntimeOptions}=await import('../independent-backend/care/runtime-options.mjs');
+  for(const env of [{},{MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'false'},{MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'TRUE'},{MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'1'}]) assert.equal(careRuntimeOptions(env).followupReceiptsEnabled,false);
+  assert.deepEqual(careRuntimeOptions({MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'true',MANO_CARE_MULTI_CARD_ENABLED:'true'}),{multiCardIssuanceEnabled:true,followupReceiptsEnabled:true});
+  const standalone=await readFile(new URL('../independent-backend/care/host.mjs',import.meta.url),'utf8');
+  const liara=await readFile(new URL('../independent-backend/care/liara-host.mjs',import.meta.url),'utf8');
+  assert.equal(standalone.split('careRuntimeOptions(env)').length-1,1);
+  assert.equal(liara.split('careRuntimeOptions(env)').length-1,2);
+});
+
+ test('release source identity rejects conflicts and malformed build metadata', async()=>{
+  const {resolveCheckoutCommit}=await import('../scripts/write-web-release.mjs');
+  const a='a'.repeat(40), b='b'.repeat(40);
+  assert.equal(resolveCheckoutCommit(null,undefined),null);
+  assert.equal(resolveCheckoutCommit(a,undefined),a);
+  assert.equal(resolveCheckoutCommit(null,a),a);
+  assert.equal(resolveCheckoutCommit(a,a),a);
+  assert.throws(()=>resolveCheckoutCommit(a,b));
+  for(const value of ['', 'main', 'A'.repeat(40), 'synthetic-secret']) assert.throws(()=>resolveCheckoutCommit(null,value));
+ });
+
+test('release source identity accepts Git archive substitution without guessing', async () => {
+  const {parseArchiveCommit,resolveCheckoutCommit}=await import('../scripts/write-web-release.mjs');
+  const sha='a'.repeat(40), other='b'.repeat(40);
+  assert.equal(parseArchiveCommit(undefined),null);
+  assert.equal(parseArchiveCommit('$Format:%H$\n'),null);
+  assert.equal(parseArchiveCommit(sha+'\n'),sha);
+  assert.throws(()=>parseArchiveCommit('main'));
+  assert.throws(()=>parseArchiveCommit(''));
+  assert.equal(resolveCheckoutCommit(null,undefined,sha),sha);
+  assert.equal(resolveCheckoutCommit(sha,sha,sha),sha);
+  assert.throws(()=>resolveCheckoutCommit(sha,undefined,other));
+  assert.throws(()=>resolveCheckoutCommit(null,sha,other));
+});

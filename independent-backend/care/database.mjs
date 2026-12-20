@@ -57,6 +57,8 @@ export async function verifyDatabase(pool) {
       AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='child_profile_revisions' AND column_name='exact_age_months' AND data_type='integer')
       AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='child_profile_revisions' AND column_name='past_history_status' AND data_type='text')
       AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='child_profile_revisions' AND column_name='past_medical_history' AND data_type='text')
+      AND has_column_privilege(current_user,'mano_care.followup_records','share_consent_version','INSERT')
+      AND NOT has_column_privilege(current_user,'mano_care.followup_records','created_at','INSERT')
       AND has_column_privilege(current_user,'mano_care.child_profile_revisions','allergies','INSERT')
       AND has_column_privilege(current_user,'mano_care.child_profile_revisions','exact_age_months','INSERT')
       AND has_column_privilege(current_user,'mano_care.child_profile_revisions','past_history_status','INSERT')
@@ -76,6 +78,20 @@ export async function verifyDatabase(pool) {
         AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['id','case_id','actor_id','source','decision','version']) AS col(name)
           WHERE NOT has_column_privilege(current_user,'mano_care.handover_consent_events',col.name,'INSERT'))
       ) END
+      AND CASE WHEN to_regclass('mano_care.followup_review_receipts') IS NULL THEN true ELSE (
+        EXISTS(SELECT 1 FROM pg_class c WHERE c.oid=to_regclass('mano_care.followup_review_receipts') AND c.relrowsecurity AND c.relforcerowsecurity AND c.relowner<>r.oid)
+        AND has_table_privilege(current_user,'mano_care.followup_review_receipts','SELECT')
+        AND NOT has_any_column_privilege(current_user,'mano_care.followup_review_receipts','UPDATE')
+        AND NOT has_table_privilege(current_user,'mano_care.followup_review_receipts','DELETE,TRUNCATE')
+        AND NOT has_column_privilege(current_user,'mano_care.followup_review_receipts','created_at','INSERT')
+        AND has_column_privilege(current_user,'mano_care.followup_review_receipts','followup_id','INSERT')
+        AND has_column_privilege(current_user,'mano_care.followup_review_receipts','reviewer_id','INSERT')
+      ) END
+      AND NOT has_any_column_privilege(current_user,'mano_care.messages','UPDATE')
+      AND CASE WHEN EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='messages' AND column_name='followup_id') THEN (
+        has_column_privilege(current_user,'mano_care.messages','followup_id','INSERT')
+        AND EXISTS(SELECT 1 FROM pg_policies WHERE schemaname='mano_care' AND tablename='messages' AND policyname='message_followup_scope' AND permissive='RESTRICTIVE' AND cmd='INSERT')
+      ) ELSE true END
       AND (SELECT count(*)=11 FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
            WHERE n.nspname='mano_care' AND c.relname IN ('children','cases','cards','messages','card_recalls','recall_receipts','case_replacements','lab_records','followup_records','child_profile_revisions','child_tracking_records')
              AND c.relrowsecurity AND c.relowner<>r.oid

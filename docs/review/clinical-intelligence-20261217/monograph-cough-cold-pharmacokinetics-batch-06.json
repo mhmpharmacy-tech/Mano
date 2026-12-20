@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "3d493dc0361f6ab00b4b74638a674e5b7d2af4e0",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Component-level professional drafts. Do not transfer foreign label age, dose, formulation or PK to Iranian packs. No numeric anticholinergic burden score, no automatic interaction clearance or drug substitution. Reported components are not verified labels.",
+  "excludedProfiles": [
+    {
+      "id": "guaifenesin-chlorpheniramine-phenylephrine",
+      "reason": "No active product keys after owner exclusion; not reintroduced"
+    }
+  ],
+  "generalEvidenceFa": "FDA عدم توصیه داروهای OTC سرفه/سرماخوردگی زیر دو سال و برچسب داوطلبانه عدم مصرف زیر چهار سال را بیان می‌کند؛ محدودیت اختصاصی می‌تواند سختگیرانه‌تر باشد. مرور کاکرین ۲۰۱۴ با ۱۰ مطالعه کودکان شواهد محکمی برای اثربخشی کلی نیافت. FDA پیشنهاد حذف فنیل‌افرین خوراکی به عنوان ضداحتقان را مطرح کرده؛ در منبع بررسی‌شده حکم نهایی احراز نشد و به فرم بینی یا قانون ایران تعمیم داده نمی‌شود.",
+  "sourceRegister": {
+    "dx": {
+      "url": "https://www.medicines.org.uk/emc/product/1523/smpc",
+      "section": "4.2–4.5, 5.2",
+      "access": "direct HTML",
+      "scope": "UK single ingredient syrup, revised 2026-09-30"
+    },
+    "gua": {
+      "url": "https://www.medicines.org.uk/emc/product/11926/smpc",
+      "section": "5.1–5.2",
+      "access": "indexed substantive SmPC text",
+      "scope": "UK oral guaifenesin"
+    },
+    "brom": {
+      "url": "https://www.medsafe.govt.nz/profs/Datasheet/b/BisolvonTabSol.pdf",
+      "section": "4.2–4.4, 5.2–5.3",
+      "access": "PDF extracted text; page 2 screenshot checked; page 6 screenshot unavailable",
+      "scope": "New Zealand oral solution/tablet, 2021"
+    },
+    "ema": {
+      "url": "https://www.ema.europa.eu/en/news/ambroxol-bromhexine-expectorants-safety-information-be-updated",
+      "section": "Safety recommendations",
+      "access": "indexed substantive text",
+      "scope": "EU 2015 safety communication"
+    },
+    "chlor": {
+      "url": "https://www.medicines.org.uk/emc/product/3928/smpc",
+      "section": "4.3–4.8, 5.1–5.2",
+      "access": "indexed substantive SmPC text",
+      "scope": "UK single-agent allergy syrup, not cold combination"
+    },
+    "dip": {
+      "url": "https://www.medicines.org.uk/emc/product/13533/smpc",
+      "section": "5.2",
+      "access": "indexed substantive SmPC text",
+      "scope": "UK oral tablet, healthy adults"
+    },
+    "dipCough": {
+      "url": "https://www.medicines.org.uk/emc/product/1476/smpc",
+      "section": "5.1–5.2",
+      "access": "indexed substantive SmPC text",
+      "scope": "UK cough formulation"
+    },
+    "pePK": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36480111/",
+      "section": "abstract",
+      "access": "indexed abstract only",
+      "scope": "41 children/adolescents with nasal congestion, single oral dose"
+    },
+    "peFDA": {
+      "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/key-information-about-nonprescription-over-counter-otc-oral-phenylephrine",
+      "section": "FDA actions",
+      "access": "direct HTML",
+      "scope": "US proposed order; no final order established in reviewed source"
+    },
+    "fda": {
+      "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "section": "Safety and dosing errors",
+      "access": "indexed substantive text",
+      "scope": "US general pediatric OTC counseling"
+    },
+    "age": {
+      "url": "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids",
+      "section": "Age restrictions",
+      "access": "indexed substantive text",
+      "scope": "US general OTC, not Iranian license"
+    },
+    "cochrane": {
+      "url": "https://www.cochrane.org/evidence/CD001831_over-counter-otc-medications-acute-cough-children-and-adults-community-settings",
+      "section": "Main results, conclusions",
+      "access": "direct HTML",
+      "scope": "2014 review, evidence through March 2014"
+    },
+    "aap": {
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Choosing-Over-the-Counter-Medicines-for-Your-Child.aspx",
+      "section": "Age limits and combination products",
+      "access": "indexed substantive text",
+      "scope": "AAP family education"
+    },
+    "mechanism": {
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK604212/",
+      "section": "Mechanism of action, pharmacokinetics",
+      "access": "indexed substantive text",
+      "scope": "secondary reference; not local label"
+    }
+  },
+  "rows": [
+    {
+      "id": "dextromethorphan-syrup",
+      "active": "دکسترومتورفان هیدروبروماید",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:dextromethorphan-exir-60",
+        "family:dextromethorphan-exir-120",
+        "family:dextromethorphan-amin-60",
+        "family:dex-debet-alhavi-60",
+        "family:dex-debet-alhavi-120"
+      ],
+      "components": [
+        {
+          "id": "dextromethorphan",
+          "mechanismFa": "ضدسرفه مرکزی؛ اثر بر گیرنده سیگما و مسیر NMDA مطرح است.",
+          "halfLife": [
+            {
+              "valueText": "1.4–3.9 h",
+              "population": "general oral SmPC; not pediatric-specific",
+              "sourceId": "dx"
+            },
+            {
+              "valueText": "~45 h",
+              "population": "CYP2D6 poor metabolizers, SmPC estimate",
+              "sourceId": "dx"
+            }
+          ],
+          "pkFa": "متابولیسم عبور اول CYP2D6 و متابولیت فعال دکسترورفان؛ مهارکننده‌های CYP2D6 و فنوتیپ متابولیک مواجهه را تغییر می‌دهند.",
+          "flags": [
+            "serotonergic_interaction",
+            "CYP2D6_inhibition",
+            "duplicate_dextromethorphan",
+            "CNS_depression"
+          ],
+          "refs": [
+            "dx",
+            "mechanism",
+            "cochrane"
+          ]
+        }
+      ],
+      "mechanismFa": "ضدسرفه مرکزی؛ اثر بر گیرنده سیگما و مسیر NMDA مطرح است.",
+      "halfLife": null,
+      "halfLifeReason": "See component-specific records; no aggregate or verified Iranian formulation half-life.",
+      "clinicalOnset": null,
+      "safetyFa": "برچسب Benylin بریتانیا در سپتامبر ۲۰۲۶ مصرف زیر ۱۲ سال و همراه SSRI را منع کرده است؛ MAOI طی ۱۴ روز اخیر نیز منع مصرف دارد. این محدودیت محصول خاص است، نه مجوز ایران. در علائم سندرم سروتونین یا کاهش هوشیاری ارزیابی فوری لازم است.",
+      "refs": [
+        "fda",
+        "age",
+        "cochrane",
+        "aap",
+        "dx",
+        "mechanism"
+      ],
+      "anticholinergicBurdenScore": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "guaifenesin-syrup",
+      "active": "گایافنزین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:guaiaphax-kharazmi-60",
+        "family:guaifenesin-amin-60",
+        "family:guaifenesin-ramo-60",
+        "family:guaifenesin-shahrdaru-60"
+      ],
+      "components": [
+        {
+          "id": "guaifenesin",
+          "mechanismFa": "خلط‌آور؛ کاهش چسبندگی و ویسکوزیته ترشحات مطرح است.",
+          "halfLife": [
+            {
+              "valueText": "~1 h",
+              "population": "general UK SmPC; not pediatric-specific",
+              "sourceId": "gua"
+            }
+          ],
+          "flags": [
+            "duplicate_guaifenesin",
+            "pediatric_efficacy_uncertain"
+          ],
+          "refs": [
+            "gua",
+            "cochrane"
+          ]
+        }
+      ],
+      "mechanismFa": "خلط‌آور؛ کاهش چسبندگی و ویسکوزیته ترشحات مطرح است.",
+      "halfLife": null,
+      "halfLifeReason": "See component-specific records; no aggregate or verified Iranian formulation half-life.",
+      "clinicalOnset": null,
+      "safetyFa": "مرور کاکرین ۲۰۱۴ هیچ مطالعه خلط‌آور واجد معیار در کودکان پیدا نکرد؛ این به معنی اثبات بی‌اثری همه فرآورده‌ها نیست. سرفه پایدار، تب یا بدحالی نیازمند بررسی است.",
+      "refs": [
+        "fda",
+        "age",
+        "cochrane",
+        "aap",
+        "gua"
+      ],
+      "anticholinergicBurdenScore": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "bromhexine-oral",
+      "active": "برم هگزین هیدروکلراید",
+      "forms": [
+        "محلول خوراکی"
+      ],
+      "productKeys": [
+        "family:bromhexine-kharazmi-60",
+        "family:bromhexine-kharazmi-120",
+        "family:bromhexine-ramo-60",
+        "family:mucolin-toliddaru-60",
+        "family:bromosil-daroupakhsh-60"
+      ],
+      "components": [
+        {
+          "id": "bromhexine",
+          "mechanismFa": "موکولیتیک؛ اثر بر ترشحات و انتقال موکوسی.",
+          "halfLife": [
+            {
+              "valueText": "6.6–31.4 h",
+              "population": "general single oral dose reference; terminal phase, not child-specific",
+              "sourceId": "brom"
+            },
+            {
+              "valueText": "~1 h",
+              "population": "effective half-life for multiple-dose PK prediction in reference; not terminal half-life or clinical onset",
+              "sourceId": "brom"
+            }
+          ],
+          "pkFa": "عبور اول گسترده، متابولیسم از جمله آمبروکسول؛ نیمه‌عمر انتهایی با نیمه‌عمر مؤثر برای تجمع یکسان نیست.",
+          "flags": [
+            "severe_skin_reaction",
+            "allergy",
+            "age_label_review"
+          ],
+          "refs": [
+            "brom",
+            "ema"
+          ]
+        }
+      ],
+      "mechanismFa": "موکولیتیک؛ اثر بر ترشحات و انتقال موکوسی.",
+      "halfLife": null,
+      "halfLifeReason": "See component-specific records; no aggregate or verified Iranian formulation half-life.",
+      "clinicalOnset": null,
+      "safetyFa": "برچسب نیوزیلند زیر ۶ سال منع مصرف و در ۶–۱۱ سال نیاز به نظر درمانگر دارد. EMA خطر نادر واکنش شدید پوستی را ثبت کرده؛ در راش پیشرونده مصرف قطع و ارزیابی شود.",
+      "refs": [
+        "fda",
+        "age",
+        "cochrane",
+        "aap",
+        "brom",
+        "ema"
+      ],
+      "anticholinergicBurdenScore": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "acetaminophen-guaifenesin-phenylephrine",
+      "active": "استامینوفن + گایافنزین + فنیل افرین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:stadin-g-raha-200",
+        "family:tidiflu-toliddaru-120"
+      ],
+      "components": [
+        {
+          "id": "acetaminophen",
+          "mechanismFa": "تب‌بر و مسکن؛ مکانیسم دقیق کاملاً روشن نیست.",
+          "existingMonograph": "acetaminophen-oral",
+          "halfLife": null,
+          "flags": [
+            "duplicate_acetaminophen",
+            "hepatic_overdose_risk"
+          ],
+          "refs": [
+            "fda"
+          ]
+        },
+        {
+          "id": "guaifenesin",
+          "mechanismFa": "خلط‌آور؛ کاهش چسبندگی و ویسکوزیته ترشحات مطرح است.",
+          "halfLife": [
+            {
+              "valueText": "~1 h",
+              "population": "general UK SmPC; not pediatric-specific",
+              "sourceId": "gua"
+            }
+          ],
+          "flags": [
+            "duplicate_guaifenesin",
+            "pediatric_efficacy_uncertain"
+          ],
+          "refs": [
+            "gua",
+            "cochrane"
+          ]
+        },
+        {
+          "id": "phenylephrine",
+          "mechanismFa": "آگونیست آلفا آدرنرژیک با اثر تنگ‌کننده عروقی؛ مکانیسم به تنهایی اثربخشی خوراکی را اثبات نمی‌کند.",
+          "halfLife": [
+            {
+              "valueText": "1.2–1.6 h",
+              "population": "41 children/adolescents, single dose, indexed abstract",
+              "sourceId": "pePK"
+            }
+          ],
+          "flags": [
+            "oral_efficacy_not_supported_FDA",
+            "sympathomimetic_review",
+            "duplicate_decongestant"
+          ],
+          "refs": [
+            "pePK",
+            "peFDA"
+          ]
+        }
+      ],
+      "mechanismFa": "تب‌بر و مسکن؛ مکانیسم دقیق کاملاً روشن نیست.؛ خلط‌آور؛ کاهش چسبندگی و ویسکوزیته ترشحات مطرح است.؛ آگونیست آلفا آدرنرژیک با اثر تنگ‌کننده عروقی؛ مکانیسم به تنهایی اثربخشی خوراکی را اثبات نمی‌کند.",
+      "halfLife": null,
+      "halfLifeReason": "See component-specific records; no aggregate or verified Iranian formulation half-life.",
+      "clinicalOnset": null,
+      "safetyFa": "هم‌پوشانی استامینوفن با تب‌بر مستقل، گایافنزین با خلط‌آور دیگر و فنیل‌افرین با ضداحتقان‌ها بررسی شود.",
+      "refs": [
+        "fda",
+        "age",
+        "cochrane",
+        "aap",
+        "gua",
+        "pePK",
+        "peFDA"
+      ],
+      "anticholinergicBurdenScore": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "acetaminophen-chlorpheniramine-dextromethorphan-phenylephrine",
+      "active": "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:stadin-dc-raha-200",
+        "family:dextacold-c-amin-60",
+        "family:fourcold-tidi-120"
+      ],
+      "components": [
+        {
+          "id": "acetaminophen",
+          "mechanismFa": "تب‌بر و مسکن؛ مکانیسم دقیق کاملاً روشن نیست.",
+          "existingMonograph": "acetaminophen-oral",
+          "halfLife": null,
+          "flags": [
+            "duplicate_acetaminophen",
+            "hepatic_overdose_risk"
+          ],
+          "refs": [
+            "fda"
+          ]
+        },
+        {
+          "id": "chlorpheniramine",
+          "mechanismFa": "آنتاگونیست H1 نسل اول همراه اثر آنتی‌موسکارینی.",
+          "halfLife": [
+            {
+              "valueText": "12–15 h",
+              "population": "general oral UK allergy syrup SmPC; not child-specific",
+              "sourceId": "chlor"
+            }
+          ],
+          "flags": [
+            "anticholinergic_effect",
+            "sedation",
+            "paradoxical_excitation",
+            "duplicate_antihistamine",
+            "MAOI_interaction"
+          ],
+          "refs": [
+            "chlor"
+          ]
+        },
+        {
+          "id": "dextromethorphan",
+          "mechanismFa": "ضدسرفه مرکزی؛ اثر بر گیرنده سیگما و مسیر NMDA مطرح است.",
+          "halfLife": [
+            {
+              "valueText": "1.4–3.9 h",
+              "population": "general oral SmPC; not pediatric-specific",
+              "sourceId": "dx"
+            },
+            {
+              "valueText": "~45 h",
+              "population": "CYP2D6 poor metabolizers, SmPC estimate",
+              "sourceId": "dx"
+            }
+          ],
+          "pkFa": "متابولیسم عبور اول CYP2D6 و متابولیت فعال دکسترورفان؛ مهارکننده‌های CYP2D6 و فنوتیپ متابولیک مواجهه را تغییر می‌دهند.",
+          "flags": [
+            "serotonergic_interaction",
+            "CYP2D6_inhibition",
+            "duplicate_dextromethorphan",
+            "CNS_depression"
+          ],
+          "refs": [
+            "dx",
+            "mechanism",
+            "cochrane"
+          ]
+        },
+        {
+          "id": "phenylephrine",
+          "mechanismFa": "آگونیست آلفا آدرنرژیک با اثر تنگ‌کننده عروقی؛ مکانیسم به تنهایی اثربخشی خوراکی را اثبات نمی‌کند.",
+          "halfLife": [
+            {
+              "valueText": "1.2–1.6 h",
+              "population": "41 children/adolescents, single dose, indexed abstract",
+              "sourceId": "pePK"
+            }
+          ],
+          "flags": [
+            "oral_efficacy_not_supported_FDA",
+            "sympathomimetic_review",
+            "duplicate_decongestant"
+          ],
+          "refs": [
+            "pePK",
+            "peFDA"
+          ]
+        }
+      ],
+      "mechanismFa": "تب‌بر و مسکن؛ مکانیسم دقیق کاملاً روشن نیست.؛ آنتاگونیست H1 نسل اول همراه اثر آنتی‌موسکارینی.؛ ضدسرفه مرکزی؛ اثر بر گیرنده سیگما و مسیر NMDA مطرح است.؛ آگونیست آلفا آدرنرژیک با اثر تنگ‌کننده عروقی؛ مکانیسم به تنهایی اثربخشی خوراکی را اثبات نمی‌کند.",
+      "halfLife": null,
+      "halfLifeReason": "See component-specific records; no aggregate or verified Iranian formulation half-life.",
+      "clinicalOnset": null,
+      "safetyFa": "هم‌زمانی با داروهای سروتونرژیک، مهارکننده CYP2D6، آنتی‌هیستامین‌ها، آرام‌بخش‌ها، تب‌بر و ضداحتقان تکراری بررسی شود. خواب‌آلودگی یا تحریک‌پذیری نباید به عنوان اثر مطلوب برای خواب کودک تلقی شود.",
+      "refs": [
+        "fda",
+        "age",
+        "cochrane",
+        "aap",
+        "chlor",
+        "dx",
+        "mechanism",
+        "pePK",
+        "peFDA"
+      ],
+      "anticholinergicBurdenScore": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "acetaminophen-diphenhydramine-phenylephrine",
+      "active": "استامینوفن + دیفن هیدرامین + فنیل افرین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:stadin-d-raha-200"
+      ],
+      "components": [
+        {
+          "id": "acetaminophen",
+          "mechanismFa": "تب‌بر و مسکن؛ مکانیسم دقیق کاملاً روشن نیست.",
+          "existingMonograph": "acetaminophen-oral",
+          "halfLife": null,
+          "flags": [
+            "duplicate_acetaminophen",
+            "hepatic_overdose_risk"
+          ],
+          "refs": [
+            "fda"
+          ]
+        },
+        {
+          "id": "diphenhydramine",
+          "mechanismFa": "آنتاگونیست H1 نسل اول با اثر مرکزی و آنتی‌موسکارینی.",
+          "halfLife": [
+            {
+              "valueText": "2.4–9.3 h",
+              "population": "healthy adults, oral tablet reference",
+              "sourceId": "dip"
+            }
+          ],
+          "flags": [
+            "anticholinergic_effect",
+            "sedation",
+            "duplicate_antihistamine",
+            "CNS_depression"
+          ],
+          "refs": [
+            "dip",
+            "dipCough"
+          ]
+        },
+        {
+          "id": "phenylephrine",
+          "mechanismFa": "آگونیست آلفا آدرنرژیک با اثر تنگ‌کننده عروقی؛ مکانیسم به تنهایی اثربخشی خوراکی را اثبات نمی‌کند.",
+          "halfLife": [
+            {
+              "valueText": "1.2–1.6 h",
+              "population": "41 children/adolescents, single dose, indexed abstract",
+              "sourceId": "pePK"
+            }
+          ],
+          "flags": [
+            "oral_efficacy_not_supported_FDA",
+            "sympathomimetic_review",
+            "duplicate_decongestant"
+          ],
+          "refs": [
+            "pePK",
+            "peFDA"
+          ]
+        }
+      ],
+      "mechanismFa": "تب‌بر و مسکن؛ مکانیسم دقیق کاملاً روشن نیست.؛ آنتاگونیست H1 نسل اول با اثر مرکزی و آنتی‌موسکارینی.؛ آگونیست آلفا آدرنرژیک با اثر تنگ‌کننده عروقی؛ مکانیسم به تنهایی اثربخشی خوراکی را اثبات نمی‌کند.",
+      "halfLife": null,
+      "halfLifeReason": "See component-specific records; no aggregate or verified Iranian formulation half-life.",
+      "clinicalOnset": null,
+      "safetyFa": "اثر آنتی‌موسکارینی، خواب‌آلودگی و ترکیبات تکراری از جمله استامینوفن و دیفن‌هیدرامین بررسی شود؛ این ترکیب برای خواباندن کودک مناسب نیست.",
+      "refs": [
+        "fda",
+        "age",
+        "cochrane",
+        "aap",
+        "dip",
+        "dipCough",
+        "pePK",
+        "peFDA"
+      ],
+      "anticholinergicBurdenScore": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "dextromethorphan-guaifenesin-phenylephrine",
+      "active": "دکسترومتورفان + گایافنزین + فنیل افرین",
+      "forms": [
+        "شربت خوراکی"
+      ],
+      "productKeys": [
+        "family:stadex-raha-200"
+      ],
+      "components": [
+        {
+          "id": "dextromethorphan",
+          "mechanismFa": "ضدسرفه مرکزی؛ اثر بر گیرنده سیگما و مسیر NMDA مطرح است.",
+          "halfLife": [
+            {
+              "valueText": "1.4–3.9 h",
+              "population": "general oral SmPC; not pediatric-specific",
+              "sourceId": "dx"
+            },
+            {
+              "valueText": "~45 h",
+              "population": "CYP2D6 poor metabolizers, SmPC estimate",
+              "sourceId": "dx"
+            }
+          ],
+          "pkFa": "متابولیسم عبور اول CYP2D6 و متابولیت فعال دکسترورفان؛ مهارکننده‌های CYP2D6 و فنوتیپ متابولیک مواجهه را تغییر می‌دهند.",
+          "flags": [
+            "serotonergic_interaction",
+            "CYP2D6_inhibition",
+            "duplicate_dextromethorphan",
+            "CNS_depression"
+          ],
+          "refs": [
+            "dx",
+            "mechanism",
+            "cochrane"
+          ]
+        },
+        {
+          "id": "guaifenesin",
+          "mechanismFa": "خلط‌آور؛ کاهش چسبندگی و ویسکوزیته ترشحات مطرح است.",
+          "halfLife": [
+            {
+              "valueText": "~1 h",
+              "population": "general UK SmPC; not pediatric-specific",
+              "sourceId": "gua"
+            }
+          ],
+          "flags": [
+            "duplicate_guaifenesin",
+            "pediatric_efficacy_uncertain"
+          ],
+          "refs": [
+            "gua",
+            "cochrane"
+          ]
+        },
+        {
+          "id": "phenylephrine",
+          "mechanismFa": "آگونیست آلفا آدرنرژیک با اثر تنگ‌کننده عروقی؛ مکانیسم به تنهایی اثربخشی خوراکی را اثبات نمی‌کند.",
+          "halfLife": [
+            {
+              "valueText": "1.2–1.6 h",
+              "population": "41 children/adolescents, single dose, indexed abstract",
+              "sourceId": "pePK"
+            }
+          ],
+          "flags": [
+            "oral_efficacy_not_supported_FDA",
+            "sympathomimetic_review",
+            "duplicate_decongestant"
+          ],
+          "refs": [
+            "pePK",
+            "peFDA"
+          ]
+        }
+      ],
+      "mechanismFa": "ضدسرفه مرکزی؛ اثر بر گیرنده سیگما و مسیر NMDA مطرح است.؛ خلط‌آور؛ کاهش چسبندگی و ویسکوزیته ترشحات مطرح است.؛ آگونیست آلفا آدرنرژیک با اثر تنگ‌کننده عروقی؛ مکانیسم به تنهایی اثربخشی خوراکی را اثبات نمی‌کند.",
+      "halfLife": null,
+      "halfLifeReason": "See component-specific records; no aggregate or verified Iranian formulation half-life.",
+      "clinicalOnset": null,
+      "safetyFa": "بررسی هم‌پوشانی سه جزء، تداخل سروتونرژیک و اثربخشی نامطمئن ضداحتقان خوراکی؛ از افزایش خودسرانه مقدار برای پاسخ ناکافی پرهیز شود.",
+      "refs": [
+        "fda",
+        "age",
+        "cochrane",
+        "aap",
+        "dx",
+        "mechanism",
+        "gua",
+        "pePK",
+        "peFDA"
+      ],
+      "anticholinergicBurdenScore": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

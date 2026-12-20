@@ -44,8 +44,8 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
   onSendToPharmacistQueue,
   embedded = false,
 }) => {
-  const [symptomTrend, setSymptomTrend] = useState<SymptomTrendId>('IMPROVING');
-  const [adherence, setAdherence] = useState<MedicationAdherenceId>('TAKEN_AS_DIRECTED');
+  const [symptomTrend, setSymptomTrend] = useState<SymptomTrendId | null>(null);
+  const [adherence, setAdherence] = useState<MedicationAdherenceId | null>(null);
   const [adverseFlagIds, setAdverseFlagIds] = useState<string[]>([]);
   const [parentNoteFa, setParentNoteFa] = useState('');
   const [sentQueueFingerprint, setSentQueueFingerprint] = useState('');
@@ -55,27 +55,29 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
   };
 
   const handleReset = () => {
-    setSymptomTrend('IMPROVING');
-    setAdherence('TAKEN_AS_DIRECTED');
+    setSymptomTrend(null);
+    setAdherence(null);
     setAdverseFlagIds([]);
     setParentNoteFa('');
     setSentQueueFingerprint('');
   };
 
   const evaluation = useMemo(
-    () => evaluateCareFollowUp({ symptomTrend, adherence, adverseFlagIds, parentNoteFa }),
+    () => symptomTrend && adherence ? evaluateCareFollowUp({ symptomTrend, adherence, adverseFlagIds, parentNoteFa }) : null,
     [symptomTrend, adherence, adverseFlagIds, parentNoteFa],
   );
 
   const handoffText = useMemo(
-    () => buildContinueCareSummaryFa({ symptomTrend, adherence, adverseFlagIds, parentNoteFa }, evaluation, context),
+    () => symptomTrend && adherence && evaluation ? buildContinueCareSummaryFa({ symptomTrend, adherence, adverseFlagIds, parentNoteFa }, evaluation, context) : '',
     [symptomTrend, adherence, adverseFlagIds, parentNoteFa, evaluation, context],
   );
 
   const draftFingerprint = `${symptomTrend}|${adherence}|${[...adverseFlagIds].sort().join(',')}|${parentNoteFa.trim()}`;
   const alreadySentToQueue = sentQueueFingerprint === draftFingerprint;
 
-  const buildPayload = (): CareFollowUpDraftPayload => ({
+  const buildPayload = (): CareFollowUpDraftPayload => {
+    if (!symptomTrend || !adherence || !evaluation) throw Error('Follow-up answers required');
+    return ({
     symptomTrend,
     adherence,
     adverseFlagIds: [...adverseFlagIds],
@@ -83,7 +85,8 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
     actionLevel: evaluation.actionLevel,
     headlineFa: evaluation.headlineFa,
     handoffTextFa: handoffText,
-  });
+    });
+  };
 
   const handleCopy = async () => {
     try {
@@ -95,6 +98,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
   };
 
   const handlePrint = () => {
+    if (!evaluation) return;
     const ok = openSafePrintableClinicalSheet({
       titleFa: 'خلاصه پیگیری منزل و ادامه مراقبت کودک',
       subtitleFa: context.childAliasFa ? `کودک: ${context.childAliasFa}` : 'گزارش پیگیری خانواده',
@@ -114,15 +118,17 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
   };
 
   const handleSendQueue = () => {
-    if (!onSendToPharmacistQueue || alreadySentToQueue) return;
+    if (!evaluation || !onSendToPharmacistQueue || alreadySentToQueue) return;
     onSendToPharmacistQueue(buildPayload());
     setSentQueueFingerprint(draftFingerprint);
   };
 
+  const urgentBeforeCompletion = !evaluation && (symptomTrend === 'WORSENING' || CARE_FOLLOWUP_ADVERSE_FLAGS.some(flag => flag.isRedFlag && adverseFlagIds.includes(flag.id)));
+
   const severity =
-    evaluation.actionLevel === 'URGENT_ESCALATION'
+    evaluation?.actionLevel === 'URGENT_ESCALATION'
       ? 'danger'
-      : evaluation.actionLevel === 'PHARMACIST_REVIEW'
+      : evaluation?.actionLevel === 'PHARMACIST_REVIEW'
         ? 'caution'
         : 'success';
 
@@ -162,6 +168,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
               key={opt.id}
               type="button"
               data-testid={`followup-trend-${opt.id}`}
+              aria-pressed={symptomTrend === opt.id}
               onClick={() => setSymptomTrend(opt.id)}
               className={`min-h-[48px] rounded-xl border px-3.5 text-xs font-bold transition-colors ${
                 symptomTrend === opt.id
@@ -188,6 +195,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
               key={opt.id}
               type="button"
               data-testid={`followup-adherence-${opt.id}`}
+              aria-pressed={adherence === opt.id}
               onClick={() => setAdherence(opt.id)}
               className={`min-h-[48px] rounded-xl border px-3.5 text-xs font-bold transition-colors ${
                 adherence === opt.id
@@ -248,12 +256,14 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
         />
       </div>
 
-      <SeverityAlert
+      {urgentBeforeCompletion && <p data-testid="care-followup-early-urgent" role="alert" className="font-bold text-[var(--mano-danger)]">نشانه هشدار یا بدتر شدن علائم ثبت شده است. منتظر تکمیل فرم یا پاسخ آنلاین نمانید؛ فوراً برای ارزیابی پزشکی اقدام کنید. در وضعیت اورژانسی با ۱۱۵ تماس بگیرید.</p>}
+      {!evaluation && <p role="status" className="text-sm">روند علائم و وضعیت مصرف دارو را مشخص کنید. در صورت وجود نشانه خطر، منتظر تکمیل فرم یا پاسخ داروساز نمانید و فوراً به پزشک یا اورژانس مراجعه کنید.</p>}
+      {evaluation && <SeverityAlert
         severity={severity}
         title={evaluation.headlineFa}
         body={evaluation.guidanceFa}
         bullets={evaluation.nextStepsFa as string[]}
-      />
+      />}
 
       {embedded ? (
         <DisclosureSection
@@ -268,7 +278,8 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
         <ExpectedRecoveryCard contextHint={context.activeCareCardTitleFa} />
       )}
 
-      <div className="space-y-3">
+      {evaluation && <div className="space-y-3">
+        <p className="text-xs leading-6">این گزارش محلی است؛ ثبت در صف محلی به معنی دریافت توسط داروساز نیست. برای ارتباط واقعی از مسیر مشاوره آنلاین فعال یا مراجعه حضوری استفاده کنید.</p>
         <pre
           data-testid="care-followup-handoff-preview"
           className="whitespace-pre-wrap rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 font-sans text-xs leading-6 text-[var(--mano-ink)]"
@@ -285,7 +296,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
               className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl bg-[var(--mano-plum)] px-4 text-xs font-bold text-[var(--mano-on-plum)] hover:bg-[var(--mano-plum-ink)] disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
-              <span>{alreadySentToQueue ? 'به صف داروساز ارسال شد ✓' : 'ارسال مستقیم به صف داروساز'}</span>
+              <span>{alreadySentToQueue ? 'در صف محلی ثبت شد ✓' : 'ثبت در صف محلی (بدون ارسال آنلاین)'}</span>
             </button>
           ) : null}
           {onSaveFollowUp ? (
@@ -317,7 +328,10 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
             <ClipboardCopy className="h-4 w-4" />
             <span>کپی خلاصه</span>
           </button>
-          <button
+
+        </div>
+      </div>}
+      <button
             type="button"
             data-testid="care-followup-ask-pharmacist-btn"
             onClick={onAskPharmacist}
@@ -326,8 +340,6 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
             <Stethoscope className="h-4 w-4" />
             <span>صفحه مشاوره داروساز</span>
           </button>
-        </div>
-      </div>
     </section>
   );
 };

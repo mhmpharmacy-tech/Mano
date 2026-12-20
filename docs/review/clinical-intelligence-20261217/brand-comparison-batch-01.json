@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "4245dab504c09cd27a89538f28896f48d9ad6800",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Source-attributed composition observations, not confirmed Iranian labels or dosing. Existing quantitative evidence preserved; this addendum only. No numeric conversion for unresolved denominator. No promotion of manufacturer efficacy or absence-of-adverse-effect claims.",
+  "rows": [
+    {
+      "key": "base:bsk-liposofer",
+      "status": "manufacturer_reported_not_local_label_verified",
+      "observations": [
+        {
+          "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1/",
+          "section": "اجزا و مواد تشکیل دهنده؛ شکل دارویی",
+          "access": "direct HTML",
+          "quantities": [
+            [
+              "آهن لیپوزومال",
+              "7 mg",
+              "1 mL"
+            ]
+          ],
+          "pack": "30 mL",
+          "form": "oral suspension drops"
+        }
+      ],
+      "faqFa": "آیا با فورت یکی است؟ خیر؛ طبق جدول سازنده مقدار آهن در حجم یکسان متفاوت است.",
+      "holdFa": "تطبیق بسته و بروشور؛ ادعای بدون عارضه یا بدون تداخل سازنده به عنوان حقیقت بالینی پذیرفته نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bsk-liposofer-forte-30",
+      "status": "manufacturer_reported_not_local_label_verified",
+      "observations": [
+        {
+          "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/",
+          "section": "اجزا و مواد تشکیل دهنده؛ بسته بندی",
+          "access": "direct HTML",
+          "quantities": [
+            [
+              "آهن لیپوزومال",
+              "14 mg",
+              "1 mL"
+            ]
+          ],
+          "pack": "30 mL",
+          "form": "oral suspension drops"
+        }
+      ],
+      "faqFa": "فورت چه تفاوتی دارد؟ مقدار آهن در حجم یکسان طبق جدول سازنده دو برابر معمولی است؛ این تفاوت به معنی برتری یا دستور جایگزینی نیست.",
+      "holdFa": "تطبیق بسته واقعی؛ هیچ معادل حجمی یا دوز بالینی صادر نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:liposofer-multi",
+      "status": "manufacturer_reported_not_local_label_verified",
+      "observations": [
+        {
+          "url": "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
+          "section": "اجزا و مواد تشکیل دهنده؛ توصیه ها",
+          "access": "direct HTML",
+          "quantities": [
+            [
+              "آهن لیپوزومال",
+              "10 mg",
+              "1 mL"
+            ],
+            [
+              "ویتامین A",
+              "1500 IU",
+              "1 mL"
+            ],
+            [
+              "ویتامین D",
+              "400 IU",
+              "1 mL"
+            ],
+            [
+              "ویتامین E",
+              "3 IU",
+              "1 mL"
+            ],
+            [
+              "فولیک اسید",
+              "80 mcg",
+              "1 mL"
+            ],
+            [
+              "ویتامین B12",
+              "2 mcg",
+              "1 mL"
+            ],
+            [
+              "ویتامین B1",
+              "0.5 mg",
+              "1 mL"
+            ],
+            [
+              "ویتامین B2",
+              "0.5 mg",
+              "1 mL"
+            ],
+            [
+              "ویتامین B3",
+              "4 mg",
+              "1 mL"
+            ],
+            [
+              "ویتامین B6",
+              "0.4 mg",
+              "1 mL"
+            ]
+          ],
+          "storageReported": "less than 25 C; after opening 3 months, manufacturer-reported",
+          "pack": "30 mL"
+        }
+      ],
+      "faqFa": "آیا همراه قطره A+D و آهن ساده مصرف شود؟ قبل از مصرف هم‌زمان، ترکیب و مجموع دریافت با داروساز بررسی شود.",
+      "holdFa": "شکل شیمیایی ویتامین A و E مشخص نیست؛ تبدیل IU به جرم ممنوع؛ نگهداری از بروشور همان بسته تأیید شود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bsk-kid3-15",
+      "status": "manufacturer_reported_not_local_label_verified",
+      "observations": [
+        {
+          "url": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
+          "section": "اجزا و مواد تشکیل دهنده",
+          "access": "direct HTML",
+          "quantities": [
+            [
+              "ویتامین D3",
+              "400 IU",
+              "1 mL"
+            ]
+          ],
+          "pack": "15 mL"
+        }
+      ],
+      "faqFa": "آیا قطره و میلی‌لیتر برابرند؟ خیر؛ مبنای این جدول میلی‌لیتر است.",
+      "holdFa": "عدم انتقال حجم به نسخه فورت؛ تأیید بسته.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "status": "conflict_hold",
+      "observations": [
+        {
+          "url": "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
+          "section": "اجزا و مواد تشکیل دهنده",
+          "access": "direct HTML",
+          "quantities": [
+            [
+              "ویتامین D3",
+              "1200 IU",
+              "1 mL"
+            ],
+            [
+              "ویتامین D3",
+              "400 IU",
+              "1 drop"
+            ]
+          ]
+        },
+        {
+          "url": "https://multikade.ir/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA-%DB%B1%DB%B2%DB%B0%DB%B0%DB%B0-%D9%88%D8%A7%D8%AD%D8%AF-%D8%A8%DB%8C-%D8%A7%D8%B3-%DA%A9%DB%8C-kid3fort-drops-bsk/",
+          "section": "معرفی محصول",
+          "access": "indexed excerpt",
+          "quantities": [
+            [
+              "ویتامین D3",
+              "12000 IU",
+              "1 mL"
+            ],
+            [
+              "ویتامین D3",
+              "400 IU",
+              "1 drop"
+            ]
+          ]
+        }
+      ],
+      "faqFa": "آیا فورت با معمولی قابل جایگزینی حجمی است؟ خیر؛ گزارش‌های غلظت متعارض‌اند.",
+      "holdFa": "تفاوت ده‌برابری IU/mL؛ بررسی عکس خوانای کارتن، بروشور و قطره‌چکان و تماس سازنده. هیچ غلظت قطعی یا تبدیل قطره به میلی‌لیتر.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "status": "multiple_presentations_hold",
+      "observations": [
+        {
+          "url": "https://fefolfamily.com/fefol-kids/",
+          "section": "طعم‌ها و قدرت‌ها",
+          "access": "direct HTML",
+          "quantities": [
+            [
+              "آهن لیپوزومال",
+              "7 mg",
+              "denominator not stated"
+            ],
+            [
+              "آهن لیپوزومال",
+              "14 mg",
+              "denominator not stated"
+            ]
+          ],
+          "pack": "15 mL",
+          "note": "۵ طعم مشترک میان دو قدرت؛ طعم شناسه قدرت نیست."
+        },
+        {
+          "url": "https://asamdaroo.com/product/interpharm-fefol-kids-drops/",
+          "section": "ترکیبات",
+          "access": "indexed excerpt",
+          "quantities": [
+            [
+              "آهن",
+              "7 mg",
+              "1 mL"
+            ]
+          ]
+        }
+      ],
+      "faqFa": "آیا طعم پرتقال قدرت قطره را مشخص می‌کند؟ خیر؛ این طعم در هر دو قدرت گزارش شده.",
+      "holdFa": "رونویسی کارتن ۷ mg/mL قبلی فقط برای همان نمونه؛ کلیدهای جداگانه نسخه‌ها بعد از تأیید مخرج و بسته. ۱۴ mg/mL نتیجه‌گیری نشود.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:dayonix-irofix-drops-30",
+      "status": "foreign_manufacturer_and_retail_report_not_local_label_verified",
+      "observations": [
+        {
+          "url": "https://www.dayonixpharma.com/irofix-drops/",
+          "section": "Nutritional Information",
+          "access": "indexed source excerpt; direct access challenge",
+          "quantities": [
+            [
+              "آهن میکروکپسوله",
+              "7 mg",
+              "1 mL"
+            ],
+            [
+              "ویتامین D3",
+              "2.5 mcg",
+              "1 mL"
+            ]
+          ],
+          "storageReported": "refrigerate after opening; 30 days (international source only)"
+        },
+        {
+          "url": "https://digionlinepharmacy.com/product/irofix-drops/",
+          "section": "ترکیب",
+          "access": "indexed excerpt",
+          "quantities": [
+            [
+              "ویتامین D",
+              "2.5 mcg",
+              "1 mL"
+            ]
+          ]
+        }
+      ],
+      "faqFa": "آیا همراه قطره D3 نیاز به بررسی دارد؟ بله؛ نسخه معمولی ویتامین D هم گزارش کرده است.",
+      "holdFa": "تفاوت توصیف میکروکپسوله و لیپوزومال؛ تطبیق فناوری، ترکیب و شرایط نگهداری نسخه ایران.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "status": "conflict_hold",
+      "observations": [
+        {
+          "url": "https://www.dayonixpharma.com/irofix-forte/",
+          "section": "indexed description",
+          "access": "indexed excerpt reports drops; direct URL now redirects to capsule product; exclude capsule data",
+          "quantities": [
+            [
+              "آهن میکروکپسوله",
+              "15 mg",
+              "dose (volume unspecified)"
+            ]
+          ]
+        },
+        {
+          "url": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+          "section": "معرفی",
+          "access": "indexed excerpt",
+          "quantities": [
+            [
+              "آهن",
+              "15 mg",
+              "1 mL"
+            ]
+          ]
+        },
+        {
+          "url": "https://asamdaroo.com/product/dayonix-irofix-forte-drops-30ml/",
+          "section": "معرفی",
+          "access": "indexed excerpt",
+          "quantities": [
+            [
+              "آهن",
+              "15 mg",
+              "1 drop"
+            ]
+          ]
+        }
+      ],
+      "faqFa": "آیا ۱۵ میلی‌گرم به ازای قطره است یا میلی‌لیتر؟ منابع اختلاف دارند؛ مقدار مصرف از این داده تعیین نشود.",
+      "holdFa": "تعارض مخرج؛ منبع سازنده فعلی کپسول است، نه قطره. برچسب ایرانی و پاسخ رسمی سازنده لازم است.",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "comparisonNotes": [
+    {
+      "keys": [
+        "base:bsk-liposofer",
+        "family:bsk-liposofer-forte-30",
+        "family:liposofer-multi"
+      ],
+      "note": "7/14/10 mg per mL respectively according to manufacturer; multi contains additional vitamins. No substitution or efficacy ranking."
+    },
+    {
+      "keys": [
+        "family:bsk-kid3-15",
+        "family:bsk-kid3-fort-15"
+      ],
+      "note": "Normal 400 IU/mL reported; forte conflicting 1200 vs 12000 IU/mL, both report 400 IU/drop. No normalization."
+    },
+    {
+      "keys": [
+        "family:dayonix-irofix-drops-30",
+        "family:dayonix-irofix-forte-drops-30"
+      ],
+      "note": "Ordinary reports added D3; forte denominator and exact composition unresolved. Do not infer absence of D3."
+    }
+  ]
+}

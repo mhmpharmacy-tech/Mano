@@ -120,6 +120,52 @@ async function assertShortScreenModal(page, dialog, { requireScroll = true } = {
   assert.equal(await dialog.evaluate(panel => document.activeElement === [...panel.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(element => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length).at(-1)), true);
 }
 
+async function verifyIronProductDesign(browser) {
+  const context = await browser.newContext({ viewport: { width: 320, height: 820 }, locale: 'fa-IR' });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${origin}/?autostart=1`, { waitUntil: 'networkidle' });
+    await page.getByTestId('home-screen').waitFor();
+    // Iron pilot: test real deep links, mobile disclosures, and deliberate selection.
+    await openRoute(page, 'supplements-hygiene?guide=supp_iron&variant=var_iron_ferrofort', 'supplement-variant-page-var_iron_ferrofort');
+    const ironPage = page.getByTestId('supplement-variant-page-var_iron_ferrofort');
+    const ingredients = ironPage.getByTestId('iron-product-ingredients');
+    assert.equal(await ingredients.getAttribute('aria-expanded'), 'false');
+    assert.equal(await ironPage.getByTestId('iron-product-use').getAttribute('aria-expanded'), 'false');
+    assert.equal(await ironPage.getByTestId('iron-product-faq').getAttribute('aria-expanded'), 'false');
+    assert.ok(await ironPage.getByTestId('variant-overlap-warning').isVisible());
+    await ingredients.press('Enter');
+    assert.equal(await ingredients.getAttribute('aria-expanded'), 'true');
+    await assertNoPageOverflow(page, '320px iron detail');
+    await ironPage.getByTestId('supplement-variant-back').click();
+    const ironHub = page.getByTestId('dedicated-category-hub-supp_iron');
+    await ironHub.getByRole('button', { name: 'مقایسه برندهای این دسته', exact: true }).click();
+    const names = ironHub.getByTestId('iron-name-picker');
+    await names.waitFor();
+    const result = ironHub.getByTestId('iron-comparison-results');
+    assert.equal(await result.count(), 0, 'No default pair is compared');
+    const search = names.getByTestId('iron-compare-search');
+    await search.fill('zzzznonexistent');
+    assert.equal(await names.getByRole('status').isVisible(), true);
+    await search.fill('');
+    const firstName = names.getByTestId('iron-compare-left');
+    const secondName = names.getByTestId('iron-compare-right');
+    await firstName.selectOption('var_iron_ferrofort');
+    assert.equal(await result.count(), 0, 'One selected product does not start a comparison');
+    await page.waitForFunction(() => document.querySelector('[data-testid=iron-compare-right] option[value=var_iron_ferrofort]')?.disabled === true);
+    await secondName.selectOption('var_iron_sideral');
+    await result.waitFor();
+    assert.match(await result.innerText(), /مقدار ترکیبات فقط در صفحه/);
+    await assertNoPageOverflow(page, '320px iron comparison');
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await assertNoPageOverflow(page, '1024px iron comparison');
+    assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+    console.log('Iron product details and name-first comparison passed at mobile and desktop widths.');
+  } finally {
+    await context.close();
+  }
+}
+
 async function verifyRemainingFormDialogs(browser, errors) {
   const context = await browser.newContext({ viewport: { width: 320, height: 480 }, locale: "fa-IR", reducedMotion: "reduce" });
   context.setDefaultTimeout(12_000);
@@ -200,6 +246,46 @@ async function verifyRemainingFormDialogs(browser, errors) {
   await back.click();
   await categoryHub.waitFor({ state: "hidden" });
   assert.equal(await categoryTrigger.evaluate(element => element === document.activeElement), true, "Returning from a category must restore focus");
+  await categoryTrigger.click();
+  await categoryHub.waitFor();
+  const supplementVariantTrigger = categoryHub.locator('[data-testid^="open-supplement-variant-"]').first();
+  const productId = (await supplementVariantTrigger.getAttribute('data-testid')).replace('open-supplement-variant-', '');
+  assert.equal(await categoryHub.locator('[data-testid^="variant-ingredients-table-"]').count(), 0, 'Category list must not contain expanded product ingredient tables');
+  await supplementVariantTrigger.click();
+  const productPage = page.getByTestId(`supplement-variant-page-${productId}`);
+  await productPage.waitFor();
+  assert.equal(await productPage.locator('[data-testid^="iranian-variant-"]').count(), 1);
+  assert.ok(await productPage.getByTestId('supplement-audience').isVisible());
+  const productFaq = productPage.getByTestId('supplement-product-faq');
+  const ironFaq = productPage.getByTestId('iron-product-faq');
+  if (await ironFaq.count()) await ironFaq.click();
+  assert.ok(await productFaq.locator('details').count() >= 5);
+  const question = productFaq.locator('details').first();
+  assert.equal(await question.getAttribute('open'), null);
+  await question.locator('summary').click();
+  assert.ok(await question.locator('p').isVisible());
+  assert.ok(page.url().includes('variant='));
+  await assertNoPageOverflow(page, '320px supplement product');
+  await page.reload({waitUntil:'networkidle'});
+  await productPage.waitFor();
+  await productPage.getByTestId('supplement-variant-back').click();
+  await categoryHub.waitFor();
+  assert.equal(await categoryHub.getByTestId(`open-supplement-variant-${productId}`).evaluate(element => element === document.activeElement), true, 'Returning to products restores focus to the selected product');
+  await categoryHub.getByTestId('category-hub-back-btn').click();
+  await categoryHub.waitFor({ state: "hidden" });
+  assert.ok(await categoryTrigger.isVisible(), 'Returning from a product and category must restore the list');
+  await page.getByTestId('tab-food-supplements').click();
+  await page.getByTestId('open-supplement-variant-var_food_cerelac_wheat_honey').click();
+  const honeyPage=page.getByTestId('supplement-variant-page-var_food_cerelac_wheat_honey');
+  await honeyPage.waitFor();
+  assert.ok(await honeyPage.getByTestId('supplement-audience').isVisible());
+  await honeyPage.getByTestId('supplement-variant-back').click();
+  await page.getByTestId('tab-formula').click();
+  await page.getByTestId('open-supplement-variant-var_form_nan_ha_1').click();
+  const formulaPage=page.getByTestId('supplement-variant-page-var_form_nan_ha_1');
+  await formulaPage.waitFor();
+  assert.ok(await formulaPage.getByTestId('supplement-product-faq').isVisible());
+  await formulaPage.getByTestId('supplement-variant-back').click();
   // Supplement guides now use dedicated pages; hygiene guides still exercise the modal contract.
   await page.getByTestId("tab-hygiene").click();
   const guideTrigger = page.locator('[data-testid^="supplement-guide-"][aria-haspopup="dialog"]').first();
@@ -619,6 +705,39 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   console.log("Short-screen care dialog browser checks passed: heading focus, both keyboard traps, inert background, scrolling, explicit emergency acknowledgement and preserved measurements.");
 }
 
+async function verifyAtlasComparePicker(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+    const panel = page.getByTestId("atlas-comparison");
+    await panel.locator("summary").first().click();
+    const searchFirst = panel.getByRole("searchbox", { name: "محصول اول", exact: true });
+    const searchSecond = panel.getByRole("searchbox", { name: "محصول دوم", exact: true });
+    const first = panel.getByRole("combobox", { name: "محصول اول — انتخاب محصول", exact: true });
+    const second = panel.getByRole("combobox", { name: "محصول دوم — انتخاب محصول", exact: true });
+    await first.waitFor();
+    assert.equal(await first.locator("option").count(), 41);
+    await panel.getByRole("button", { name: "نمایش گزینه‌های بیشتر", exact: true }).first().click();
+    assert.equal(await first.locator("option").count(), 81);
+    await searchFirst.fill("Pulmicort 0.25 mg/mL");
+    await first.selectOption("family:pulmicort-cobel-neb-025");
+    await searchSecond.fill("Pulmicort 0.5 mg/mL");
+    await second.selectOption("family:pulmicort-cobel-neb-05");
+    await panel.getByTestId("atlas-compare-differences").waitFor();
+    await searchFirst.fill("zzzz-unknown-pack");
+    await panel.getByText("انتخاب فعلی حفظ شده و جزو نتایج این جست‌وجو نیست.", { exact: true }).waitFor();
+    assert.equal(await first.getAttribute("aria-label"), "محصول اول — انتخاب محصول");
+    assert.equal(await first.evaluate(el => el.value), "family:pulmicort-cobel-neb-025");
+    assert.equal(await first.locator("option").count(), 2, "The retained selection is not a new match");
+    assert.match(await panel.getByTestId("atlas-compare-differences").textContent(), /0\.25|۰٫۲۵/);
+    await assertNoPageOverflow(page, "360px Atlas comparison");
+  } finally {
+    await context.close();
+  }
+}
+
 async function verifyKeyboardAndTaskNavigation(browser, errors) {
   const context = await browser.newContext({ viewport: { width: 360, height: 820 }, locale: "fa-IR", reducedMotion: "reduce" });
   context.setDefaultTimeout(12_000);
@@ -731,6 +850,46 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     assert.equal(await tools.count(), 0);
   }
 
+  await openRoute(page, "care-cards", "care-cards-screen");
+  const followup = page.getByTestId("care-followup-panel");
+  const trend = followup.getByTestId("followup-trend-IMPROVING");
+  const adherence = followup.getByTestId("followup-adherence-TAKEN_AS_DIRECTED");
+  const report = followup.getByTestId("care-followup-handoff-preview");
+  assert.equal(await trend.getAttribute("aria-pressed"), "false");
+  assert.equal(await adherence.getAttribute("aria-pressed"), "false");
+  assert.equal(await report.count(), 0);
+  assert.equal(await followup.getByTestId("care-followup-send-queue-btn").count(), 0);
+  const earlyUrgent = followup.getByTestId("care-followup-early-urgent");
+  const askPharmacist = followup.getByTestId("care-followup-ask-pharmacist-btn");
+  assert.ok(await askPharmacist.isVisible(), "Consultation must be available before answers");
+  assert.equal(await earlyUrgent.count(), 0);
+  await followup.getByTestId("followup-trend-WORSENING").click();
+  assert.ok(await earlyUrgent.isVisible());
+  assert.match(await earlyUrgent.textContent(), /منتظر تکمیل فرم یا پاسخ آنلاین نمانید/);
+  assert.equal(await report.count(), 0);
+  assert.ok(await askPharmacist.isEnabled());
+  await followup.getByRole("button", {name:"شروع مجدد"}).click();
+  assert.equal(await earlyUrgent.count(), 0);
+  await followup.getByTestId("followup-flag-breathing_trouble").check();
+  assert.ok(await earlyUrgent.isVisible(), "Red flag alone triggers urgent warning");
+  assert.equal(await report.count(), 0);
+  for (const id of ["care-followup-save-btn","care-followup-print-btn","care-followup-copy-btn","care-followup-send-queue-btn"]) {
+    assert.equal(await followup.getByTestId(id).count(), 0, "Incomplete report actions must remain absent");
+  }
+  await followup.getByRole("button", {name:"شروع مجدد"}).click();
+  assert.equal(await earlyUrgent.count(), 0);
+  await trend.click();
+  assert.equal(await report.count(), 0);
+  await adherence.click();
+  await report.waitFor();
+  assert.match(await report.textContent(), /علائم بهتر شده/);
+  await followup.getByTestId("followup-flag-breathing_trouble").check();
+  assert.match(await report.textContent(), /ارجاع فوری/);
+  await followup.getByRole("button", {name:"شروع مجدد"}).click();
+  assert.equal(await trend.getAttribute("aria-pressed"), "false");
+  assert.equal(await adherence.getAttribute("aria-pressed"), "false");
+  assert.equal(await report.count(), 0);
+
   await openRoute(page, "fever-dose", "fever-dose-screen");
   await page.getByTestId("dose-age-input").fill("18");
   await page.getByTestId("dose-weight-input").fill("11");
@@ -743,7 +902,10 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
 
   await openRoute(page, "growth", "growth-screen");
   await page.getByTestId("growth-sex-boy").click();
+  assert.equal(await page.getByTestId("growth-sex-boy").getAttribute("aria-pressed"), "true");
+  assert.equal(await page.getByTestId("growth-sex-girl").getAttribute("aria-pressed"), "false");
   await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).click();
+  assert.equal(await page.getByRole("button", { name: "قد برای سن (cm)", exact: true }).getAttribute("aria-pressed"), "true");
   await page.getByTestId("growth-age-input").fill("23");
   await page.getByTestId("growth-value-input").fill("84");
   const method = page.getByTestId("growth-height-method-confirm");
@@ -774,6 +936,22 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.equal(new URL(page.url()).hash, "#/pharmacist-portal");
   await openRoute(page, "home", "home-screen");
   assert.ok(await page.getByTestId("mobile-nav-family").isVisible());
+  const homeOrder = await page.getByTestId("home-screen").evaluate(root => {
+    const role = root.querySelector('[data-testid="home-role-entry"]');
+    const hero = root.querySelector('[data-testid="home-hero-banner"]');
+    const atlas = root.querySelector('[data-testid="home-product-atlas"]');
+    const toolbox = root.querySelector('[data-testid="home-apothecary-toolbox"]');
+    return Boolean(role && hero && atlas && toolbox &&
+      (role.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      (hero.compareDocumentPosition(atlas) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+      (atlas.compareDocumentPosition(toolbox) & Node.DOCUMENT_POSITION_FOLLOWING));
+  });
+  assert.equal(homeOrder, true, "Role access, primary care, atlas and extended tools follow the intended reading order");
+  assert.equal(await page.getByTestId("hero-emergency-status").count(), 0);
+  assert.equal(await page.getByTestId("hero-quick-call-115-btn").count(), 0);
+  assert.ok(await page.getByTestId("hero-quick-emergency-btn").isVisible());
+  assert.doesNotMatch(await page.getByTestId("orbit-hero-trust-strip").textContent(), /پاسخ سریع/);
+  assert.match(await page.getByTestId("home-pharmacist-spotlight").textContent(), /برای علائم خطر منتظر پاسخ نمانید/);
   const coreToggle = page.getByTestId("home-drawer-core-toggle");
   assert.equal(await coreToggle.getAttribute("aria-expanded"), "false");
   await coreToggle.click();
@@ -799,6 +977,13 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.setViewportSize({ width: 360, height: 820 });
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
   await assertNoPageOverflow(page, "200% text-size home reflow");
+  const familyRole = await page.getByTestId('home-family-entry').boundingBox();
+  const pharmacistRole = await page.getByTestId('home-pharmacist-entry').boundingBox();
+  assert.ok(familyRole && pharmacistRole && pharmacistRole.y >= familyRole.y + familyRole.height - 1,
+    'Role entry cards must stack rather than split Persian words into narrow columns at 200% text size');
+  const atlasCopy = await page.getByTestId('home-atlas-copy').boundingBox();
+  assert.ok(atlasCopy && atlasCopy.width >= 160,
+    'Atlas text must retain at least 160px at 360px viewport with 200% text size');
   for (const control of await page.locator('header button').all()) {
     const rect = await control.boundingBox();
     if (rect) assert.ok(rect.x >= 0 && rect.x + rect.width <= 361, "Header controls must not clip at 200% text size");
@@ -855,6 +1040,113 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await onboardingPage.screenshot({ path: "web-artifacts/react-home-short-screen.png", fullPage: true });
   await onboardingContext.close();
   console.log("UX browser checks passed: first-viewport tasks, 17 grouped routes, modal keyboard/inert/focus contracts, reduced motion, 200% text reflow and optional short-screen onboarding.");
+}
+
+async function verifyRetiredAtlasSearch(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+    const section = page.getByTestId("published-product-photos");
+    const search = section.getByRole("searchbox", { name: "جست‌وجوی محصول", exact: true });
+    const notice = section.getByTestId("atlas-retired-search");
+    const catalog = section.getByTestId("atlas-catalog-results");
+    for (const q of ["NAN AL 110", "نان ال ۱۱۰"]) {
+      await search.fill(q);
+      await notice.waitFor();
+      assert.equal(await notice.getAttribute("role"), "status");
+      assert.match(await notice.textContent(), /در فهرست فعال اطلس نیست/);
+      assert.equal(await catalog.count(), 0, "A retired query must not display a substitute card");
+      assert.equal(await section.getByTestId("atlas-public-results").locator("img").count(), 0);
+      assert.equal(await section.getByTestId("family-representative-gallery").count(), 0);
+      assert.equal(await section.getByTestId("general-reference-gallery").count(), 0);
+    }
+    for (const q of ["NAN-LF", "نان ال‌اف"]) {
+      await search.fill(q);
+      await notice.waitFor({ state: "detached" });
+      await catalog.getByText(/NAN Expertpro LF/).waitFor();
+      assert.equal(await catalog.locator("ul > li").count(), 1, "Only the active LF record should match an exact LF query");
+    }
+    for (const [q, key] of [
+      ["فولیمکس", "family:alltone-folimax-30"],
+      ["فروگلوبین پلاس", "family:vitabiotics-feroglobin-plus-liquid-200"],
+    ]) {
+      await search.fill(q);
+      await catalog.locator('[data-atlas-product-link="'+key+'"]').waitFor();
+      const result = catalog.locator("ul > li");
+      assert.equal(await result.count(), 1);
+      assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست/);
+      assert.equal(await result.locator("img").count(), 0, "Restricted reference must remain detail-only");
+    }
+    await search.fill("استامینوفن فارماشیمی");
+    const resultFor = (key) => catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="'+key+'"]') });
+    const rebuilt325 = resultFor("family:acetaminophen-pharmachemi-rectal-325");
+    const existing125 = resultFor("family:acetaminophen-pharmachemi-rectal-125");
+    await rebuilt325.waitFor();
+    assert.match(await rebuilt325.getByTestId("atlas-result-photo-status").innerText(), /بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست/);
+    const rebuiltImage = /6408f6f6359f61c2/;
+    assert.match(await rebuilt325.locator("img").getAttribute("src"), rebuiltImage);
+    assert.match(await existing125.getByTestId("atlas-result-photo-status").innerText(), /تصویر نماینده/);
+    assert.equal(await existing125.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
+    await search.fill("استامینوفن داروپخش");
+    const daroupakhsh325 = resultFor("family:acetaminophen-daroupakhsh-rectal-325");
+    await daroupakhsh325.waitFor();
+    assert.equal(await daroupakhsh325.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const status = section.getByTestId("atlas-search-status");
+    const category = section.getByLabel("دسته‌بندی", { exact: true });
+    const subcategory = section.getByTestId("atlas-subcategory-filters").getByRole("combobox");
+    const shelves = section.getByTestId("atlas-quick-categories");
+    await shelves.locator("summary").filter({ hasText: "دارو و مکمل" }).click();
+    const medicine = shelves.getByRole("button", { name: /^داروها/ });
+    await medicine.click();
+    assert.equal(await medicine.getAttribute("aria-pressed"), "true");
+    assert.equal(await category.inputValue(), "medicine");
+    await subcategory.selectOption("antiviral");
+    const pulmicort = "پالمیکورت ۰٫۲۵ mg/mL";
+    await search.fill(pulmicort);
+    assert.equal(await status.getAttribute("role"), "status");
+    assert.match(await status.textContent(), /۰ نتیجه در داروها، ضد ویروس/);
+    assert.equal(await catalog.locator("ul > li").count(), 0, "The unrelated subcategory must not show substitute cards");
+    assert.equal(await catalog.getByRole("status").count(), 0, "The search count must own the results announcement");
+    const broaden = section.getByRole("button", { name: "جست‌وجو در همهٔ زیرگروه‌های همین دسته", exact: true });
+    await broaden.focus();
+    await page.keyboard.press("Enter");
+    await catalog.locator('[data-atlas-product-link="family:pulmicort-cobel-neb-025"]').waitFor();
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    assert.equal(await search.inputValue(), pulmicort, "Widening the subcategory must keep the original query");
+    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await subcategory.inputValue(), "");
+    assert.equal(await search.evaluate(element => element === document.activeElement), true);
+    assert.doesNotMatch(await status.textContent(), /ضد ویروس/);
+    await assertNoPageOverflow(page, "320px Atlas query widening at 200% text size");
+
+    // A detail round-trip belongs to the same mounted browse session.
+    await subcategory.selectOption("respiratory");
+    const result = catalog.locator('[data-atlas-product-link="family:pulmicort-cobel-neb-025"]');
+    await result.click();
+    const detail = page.getByTestId("atlas-product-detail");
+    await detail.getByRole("button", { name: "بازگشت به اطلس", exact: true }).click();
+    await result.waitFor();
+    assert.equal(await search.inputValue(), pulmicort);
+    assert.equal(await category.inputValue(), "medicine");
+    assert.equal(await subcategory.inputValue(), "respiratory");
+    assert.equal(await result.evaluate(element => element === document.activeElement), true, "Returning should focus the opened product");
+
+    const clearFilters = section.getByRole("button", { name: "پاک‌کردن فیلتر", exact: true });
+    await clearFilters.click();
+    assert.equal(await category.inputValue(), "");
+    assert.equal(await subcategory.count(), 0);
+    assert.ok(await clearFilters.isDisabled());
+    assert.equal(await search.inputValue(), pulmicort, "Clearing filters must not erase the exact package query");
+    assert.equal(await search.evaluate(element => element === document.activeElement), true);
+    assert.equal(await catalog.locator("ul > li").count(), 1);
+    assert.match(await status.textContent(), /۱ نتیجه در همهٔ دسته‌ها/);
+  } finally {
+    await context.close();
+  }
 }
 
 async function verifyCarePlanTrust(browser, errors) {
@@ -973,6 +1265,73 @@ async function verifyCarePlanTrust(browser, errors) {
   assert.match(await page.getByTestId("treatment-progress-counter").textContent(), /۲\s*\/\s*۲/);
   await context.close();
   console.log("Care-plan trust browser checks passed: empty draft, honest reminders, explicit instructions/counts, preserved legacy archive, active custom checkoffs.");
+}
+
+async function verifyHistoricalCareCardPrintIdentity(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, locale: "fa-IR" });
+  context.setDefaultTimeout(12_000);
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    const originalAlias = "qa-care-card-child-A";
+    const otherAlias = "qa-care-card-child-B";
+    await page.goto(`${origin}/?autostart=1#/my-child`, { waitUntil: "networkidle" });
+    await page.getByTestId("my-child-screen").waitFor();
+    async function saveProfile(alias, age) {
+      await page.locator("#child-alias").fill(alias);
+      await page.locator("#child-age-months").fill(String(age));
+      await page.getByRole("button", { name: "ذخیره مشخصات کودک", exact: true }).click();
+      await page.waitForFunction(({ alias, age }) => {
+        const profile = JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.childProfile;
+        return profile?.aliasFa === alias && profile.ageMonthsExact === age;
+      }, { alias, age });
+    }
+    await saveProfile(originalAlias, 18);
+    await openRoute(page, "care-cards", "care-cards-screen");
+    await page.locator("#card-title-input").fill("qa-historical-card");
+    await page.getByRole("button", { name: "ساخت و ذخیره کارت", exact: true }).click();
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.careCards?.some(card => card.titleFa === "qa-historical-card"));
+    const card = (await savedSnapshot(page)).careCards.find(entry => entry.titleFa === "qa-historical-card");
+    assert.ok(card.summaryLinesFa.some(line => line.includes(originalAlias)));
+    await page.getByTestId("followup-trend-IMPROVING").click();
+    await page.getByTestId("followup-adherence-TAKEN_AS_DIRECTED").click();
+    await page.locator("#care-followup-note").fill("qa-historical-followup");
+    await page.getByTestId("care-followup-save-btn").click();
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.savedCareFollowUps?.some(entry => entry.parentNoteFa === "qa-historical-followup"));
+    const followup = (await savedSnapshot(page)).savedCareFollowUps.find(entry => entry.parentNoteFa === "qa-historical-followup");
+    assert.ok(followup.handoffSummaryFa.includes(originalAlias));
+    await openRoute(page, "my-child", "my-child-screen");
+    await saveProfile(otherAlias, 48);
+    await openRoute(page, "care-cards", "care-cards-screen");
+    // Capture the actual DOM generated by the print handler without opening an OS print dialog.
+    await page.evaluate(() => {
+      const printDocument = document.implementation.createHTMLDocument("synthetic print");
+      window.open = () => ({
+        document: printDocument,
+        focus() {},
+        print() { window.__manoTestPrintedCareCard = printDocument.body.textContent; },
+      });
+    });
+    await page.getByTestId(`care-card-print-${card.id}`).click();
+    const printed = await page.evaluate(() => window.__manoTestPrintedCareCard);
+    assert.equal(typeof printed, "string", "Print handler must create a printable document");
+    assert.ok(printed.includes(originalAlias), "Historical card must retain the original child identity");
+    assert.ok(!printed.includes(otherAlias), "Historical print must not contain the current profile identity");
+    assert.deepEqual((await savedSnapshot(page)).careCards.find(entry => entry.id === card.id), card);
+    const history = page.getByTestId("care-followup-history");
+    if (await history.getAttribute("data-open") !== "true") await history.getByRole("button", {name:/تاریخچه پیگیری‌های منزل/}).click();
+    await page.evaluate(() => { delete window.__manoTestPrintedCareCard; });
+    await page.getByTestId(`saved-followup-item-${followup.id}`).getByRole("button",{name:"چاپ / PDF",exact:true}).click();
+    const printedFollowup = await page.evaluate(() => window.__manoTestPrintedCareCard);
+    assert.equal(typeof printedFollowup,"string","Follow-up print handler must create a document");
+    assert.ok(printedFollowup.includes("qa-historical-followup"),"Must print the saved follow-up, not the previous card");
+    assert.ok(printedFollowup.includes(originalAlias),"Historical follow-up must retain the original child identity");
+    assert.ok(!printedFollowup.includes(otherAlias),"Historical follow-up must not insert the current child's identity");
+    assert.deepEqual((await savedSnapshot(page)).savedCareFollowUps.find(entry=>entry.id===followup.id),followup);
+  } finally {
+    await context.close();
+  }
+  console.log("Historical care-card and follow-up print identity regressions passed.");
 }
 
 async function verifyClinicalPrivacyAndDeletion(browser, errors) {
@@ -1270,8 +1629,11 @@ try {
   await weight.fill("11");
   await checkbox.waitFor({ state: "visible" });
   assert.equal(await result.count(), 0, "Valid measurements still require bottle confirmation");
+  assert.equal(await page.getByTestId("educational-syringe-scale").count(), 0, "Unconfirmed volume must not reveal a syringe marker");
   await checkbox.check();
   await result.waitFor({ state: "visible" });
+  assert.ok(await page.getByTestId("educational-syringe-scale").isVisible(), "Confirmed in-range educational volume can show a schematic");
+  assert.ok(await page.getByTestId("oral-volume-units-guide").isVisible(), "Existing safe unit guide is reachable from calculator");
   assert.ok(await save.isVisible());
   assert.ok(await save.isDisabled(), "A calculated dose is not an administered dose until explicitly confirmed");
   const actualVolume = page.getByTestId("dose-actual-volume");
@@ -1359,9 +1721,13 @@ try {
   assert.match(await page.getByTestId("triage-outcome-panel").textContent(), /فوری|اورژانس/);
   await page.screenshot({ path: "web-artifacts/react-infant-fever-triage.png", fullPage: true });
 
+  await verifyHistoricalCareCardPrintIdentity(browser, errors);
+  await verifyIronProductDesign(browser);
   await verifyClinicalPrivacyAndDeletion(browser, errors);
   await verifyCarePlanTrust(browser, errors);
+  await verifyRetiredAtlasSearch(browser, errors);
   await verifyKeyboardAndTaskNavigation(browser, errors);
+  await verifyAtlasComparePicker(browser, errors);
   await verifyShortScreenCareDialogs(browser, errors);
   await verifyRemainingFormDialogs(browser, errors);
   await verifyDailyChecklistRollover(browser, errors);

@@ -603,7 +603,7 @@ private fun OrbitDailySafetyTipsCard(
             modifier = Modifier.size(ManoIconScale.Xs),
           )
           Text(
-            text = "علائم خطر و تماس فوری ۱۱۵",
+            text = "علائم خطر و راهنمای اورژانس",
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
             color = colors.coral.accentInk,

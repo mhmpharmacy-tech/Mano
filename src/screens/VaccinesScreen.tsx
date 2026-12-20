@@ -86,7 +86,7 @@ export const VaccinesScreen: React.FC = () => {
             <Calendar className="h-4 w-4 shrink-0 text-[var(--mano-success)]" />
             <span>تاریخ تولد کودک (شمسی یا میلادی)</span>
           </label>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <input
               id="vaccine-birthdate-input"
               data-testid="vaccine-birthdate-input"
@@ -94,7 +94,7 @@ export const VaccinesScreen: React.FC = () => {
               value={birthDateInput}
               onChange={(e) => setBirthDateInput(e.target.value)}
               placeholder="مثال: 1403/06/15"
-              className="min-h-[44px] flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm tabular-nums"
+              className="min-h-[48px] min-w-0 flex-1 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm tabular-nums"
             />
             <button
               type="submit"
@@ -160,7 +160,7 @@ export const VaccinesScreen: React.FC = () => {
           <div className="space-y-1 p-4">
             <div className="text-xs text-[var(--mano-muted)]">نوبت بعدی</div>
             <div className="text-xs font-extrabold leading-5 text-[var(--mano-ink)]">
-              {vaccineSummary.nextUpcoming ? vaccineSummary.nextUpcoming.definition.titleFa : 'کامل / نامشخص'}
+              {vaccineSummary.nextUpcoming ? vaccineSummary.nextUpcoming.definition.titleFa : 'نوبت بعدی مشخص نشده'}
             </div>
           </div>
         </div>
@@ -172,8 +172,9 @@ export const VaccinesScreen: React.FC = () => {
           <button
             key={opt.id}
             type="button"
+            aria-pressed={filter === opt.id}
             onClick={() => setFilter(opt.id)}
-            className={`min-h-[44px] rounded-full border px-3.5 text-xs font-bold transition-colors ${
+            className={`min-h-[48px] rounded-full border px-3.5 text-xs font-bold transition-colors ${
               filter === opt.id
                 ? 'border-[var(--mano-success)] bg-[var(--mano-success-soft)] text-[var(--mano-success)]'
                 : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-muted)]'
@@ -186,6 +187,7 @@ export const VaccinesScreen: React.FC = () => {
 
       {/* Connected Vaccine List */}
       <div className="mano-list-divided">
+        {filteredItems.length === 0 && <p role="status" className="mano-sheet-section text-sm leading-7 text-[var(--mano-muted)]">در این فیلتر نوبتی برای نمایش وجود ندارد. برای بررسی همه نوبت‌ها، فیلتر «همه نوبت‌ها» را انتخاب کنید.</p>}
         {filteredItems.map((item) => {
           const badgeColors =
             item.status === 'ADMINISTERED'
@@ -223,7 +225,7 @@ export const VaccinesScreen: React.FC = () => {
               className={`mano-sheet-section space-y-3 ${rowToneClass}`}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
+                <div className="min-w-0 break-words">
                   <div className="text-xs font-semibold text-[var(--mano-muted)]">
                     {item.definition.milestoneLabelFa}
                     {item.effectiveDueDateEpochMs
@@ -261,7 +263,7 @@ export const VaccinesScreen: React.FC = () => {
                     type="button"
                     data-testid={`vaccine-mark-${item.definition.id}`}
                     onClick={() => markVaccineAdministered(item.definition.id, Date.now())}
-                    className="mano-btn-primary text-xs"
+                    className="mano-btn-primary min-h-[48px] text-xs whitespace-normal"
                   >
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span>ثبت تزریق امروز</span>
@@ -270,7 +272,7 @@ export const VaccinesScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => clearVaccineRecord(item.definition.id)}
-                    className="mano-btn-outline text-xs"
+                    className="mano-btn-outline min-h-[48px] text-xs whitespace-normal"
                   >
                     <RotateCcw className="h-4 w-4 shrink-0" />
                     <span>بازگردانی وضعیت</span>

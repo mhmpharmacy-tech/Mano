@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "scope": "verified_image_recovery_review_only",
+  "baseMain": "11d5de5f0d0774a8b322b797848093f0db1200fb",
+  "publicationAllowed": false,
+  "runtimeImported": false,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "products": [
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "baseMain": "efb47a460cd32848a97048a899a8947ebad7b790",
+      "sourceRun": 50057569970,
+      "encryptedArtifact": 17118976802,
+      "originalsTransferredAndHashVerified": 5,
+      "reviewed": 5,
+      "normalized": 2,
+      "rejected": 3,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "publicationAllowed": false,
+      "runtimeImported": false,
+      "priorReference": {
+        "sha256": "1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758",
+        "pixels": [
+          150,
+          150
+        ],
+        "note": "Existing owner-approved gallery-only image is a thumbnail of the same Asam bottle URL. Retain prior authorization scope; no independent reuse rights verified."
+      },
+      "candidates": [
+        {
+          "name": "asam-front.jpg",
+          "original": "c9c7dd73dd5c2ac3e1ee9d2b5a8cc129257b37e1086ce9be67513b8a6df9ef81",
+          "normalized": "3ad04fdbb0202b539cac5227460c2261624f0a9dcf1cb11d82e8269f58aaa602",
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "crop": [
+            342,
+            56,
+            681,
+            969
+          ],
+          "output": [
+            1600,
+            1600
+          ],
+          "estimatedLongSide": 1306,
+          "center": [
+            799.5,
+            800
+          ],
+          "lossless": true,
+          "visual": "matching bottle, clean white background; same photograph as prior thumbnail",
+          "disposition": "hold_reuse_rights"
+        },
+        {
+          "name": "asam-box.jpg",
+          "original": "5ade3d40f6e0065edf1cffa204d76533b10b8f9503e13038626910929415401b",
+          "normalized": "1501c96e303b8d8751a724c2961fa3f3e5e1f70de897668662889fda285a7803",
+          "sourcePixels": [
+            1024,
+            1024
+          ],
+          "crop": [
+            246,
+            54,
+            778,
+            969
+          ],
+          "output": [
+            1600,
+            1600
+          ],
+          "estimatedLongSide": 1306,
+          "center": [
+            799.5,
+            800
+          ],
+          "lossless": true,
+          "visual": "matching box and bottle, readable Thymex Plus and Iran Darouk, 140 mL label; preferred candidate, no clinical claim",
+          "disposition": "hold_reuse_rights"
+        },
+        {
+          "name": "balad-1.webp",
+          "sha256": "ce70c3a0fcea20236293c1abf7e8e780ff90d10a0893074ebeaafc4f2179c662",
+          "disposition": "reject_retailer_watermark"
+        },
+        {
+          "name": "balad-2.webp",
+          "sha256": "b4857713105347ff61575d687683f736f4cff53933bd7dec3768ab0b7c0e8e1e",
+          "disposition": "reject_retailer_watermark_and_measurement_overlay"
+        },
+        {
+          "name": "balad-3.webp",
+          "sha256": "5baed937e07c764ee44137f8747b79b95fef681edb3f954f423977834104988f",
+          "disposition": "reject_retailer_watermark_and_side_view"
+        }
+      ],
+      "note": "Source bytes and derivatives verified in private processing environment. No image bytes published to repository; original hashes preserved. Existing main assets unchanged. Rights unverified; do not merge temporary encrypted acquisition workflow."
+    },
+    {
+      "productKey": "family:asmavit-vitabiotics",
+      "sourceRun": 50058476292,
+      "encryptedArtifact": 17119123515,
+      "priorReference": {
+        "sha256": "f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416",
+        "pixels": [
+          150,
+          150
+        ],
+        "visualComparison": "front photograph visually matches prior thumbnail, no independent rights verification"
+      },
+      "entries": [
+        {
+          "view": "front",
+          "source": "https://darunex.com/wp-content/uploads/2025/01/a83f48ea574bec7c74de37b819b8475334c7e144_1685458663.jpg",
+          "sha256": "ec79f5a03aff75d8672e131e946a115395cd3e09dcc9cee19d07e1de2ae1c715",
+          "normalizedSha256": "0f77ae2a61a5e885c6c1a9c65b052b5ff135835e1f2e98448ae10b2f46e69da9",
+          "estimatedLongSide": 1301,
+          "scope": "family-display-candidate"
+        },
+        {
+          "view": "back",
+          "source": "https://darunex.com/wp-content/uploads/2025/01/97697c8bafda4eaa0f6322701a80385ec0ad0200_1685458668.jpg",
+          "sha256": "f7ce3fe84d5ec6a8d7e39f636903027699e77c3bb76a7ae998eacf51879a2fff",
+          "normalizedSha256": "584d32df38dae13c6e89d958295e34f07dbe31f5aba293913ea2d4cf92829ef0",
+          "estimatedLongSide": 1302,
+          "scope": "recognition-review-only"
+        },
+        {
+          "view": "box-and-bottle",
+          "source": "https://darunex.com/wp-content/uploads/2025/01/a0a048a588f681ab544554c7d00f558be567cba9_1685458672.jpg",
+          "sha256": "c6b8fdf30839b270cda6f83dec39f3a1506e6e176cef04feb84c942710ae84c4",
+          "normalizedSha256": "f67763a4d62d8a79169bdb2a9e75082c9f5317872ba18382bc00aeaf55e76ae4",
+          "estimatedLongSide": 1302,
+          "scope": "preferred-family-display-candidate"
+        }
+      ],
+      "sourcePixels": [
+        800,
+        800
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "whiteOuterBorder": true,
+      "originalHashesVerified": true,
+      "rights": "unverified",
+      "notes": [
+        "Front and box/bottle show Asmavit 200 mL and Dr Meyer mark. Back shows Persian label; retain as evidence, do not infer current formulation, indication, dose or manufacturer from photos alone.",
+        "Human figure is original printed package artwork, not a person outside packaging. No label pixels intentionally altered.",
+        "Files held in private processing; no binary published or clinical authorization."
+      ]
+    }
+  ]
+}

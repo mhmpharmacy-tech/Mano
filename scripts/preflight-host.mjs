@@ -31,6 +31,7 @@ function parseDotEnv(filePath) {
 export function runHostPreflight(options = {}) {
   const rootDir = options.rootDir ?? ROOT;
   const target = (options.target ?? 'generic').toLowerCase();
+  const cliUpload = options.cliUpload === true;
   const fileEnv = options.ignoreEnvFile ? {} : parseDotEnv(path.join(rootDir, '.env'));
   const env = { ...fileEnv, ...(options.env ?? process.env) };
 
@@ -179,6 +180,21 @@ export function runHostPreflight(options = {}) {
       if (/^\s*independent-backend\/?\s*$/m.test(ignoreContent)) {
         errors.push('.liaraignore must NOT exclude independent-backend/ because Liara Care Review imports it at runtime.');
       }
+      // A GitHub checkout and a filtered CLI upload are different build inputs.
+      // Do not infer CLI completeness from the existence of files on this machine.
+      const broadExcludes = new Set(ignoreContent.split(/\r?\n/).map(line=>line.trim()));
+      const blocked = [
+        ['app/', 'Android mascot source checked by prepare-mascot.mjs'],
+        ['docs/', 'archived source images and manifests checked by the product-photo validator'],
+        ['preview/', 'Vite preview HTML entry required by the build'],
+      ].filter(([folder])=>broadExcludes.has(folder)||broadExcludes.has('/'+folder)||broadExcludes.has(folder.slice(0,-1)));
+      if (blocked.length) {
+        const reason = 'Liara CLI upload is not build-complete: '+blocked.map(([folder,why])=>folder+' ('+why+')').join('; ')+'. Use the full GitHub checkout route; do not remove security exclusions or bypass image validation.';
+        (cliUpload ? errors : warnings).push(reason);
+      } else if (cliUpload) {
+        // A pattern inspection is not proof of the actual provider upload archive.
+        errors.push('CLI upload completeness has not been independently established. Verify the actual filtered build inputs before deployment.');
+      }
     }
 
     if (fs.existsSync(path.join(rootDir, 'liara.care.json'))) {
@@ -241,7 +257,7 @@ const isDirectRun = Boolean(process.argv[1]) && path.resolve(process.argv[1]) ==
 if (isDirectRun) {
   const targetArg = process.argv.find((arg) => arg.startsWith('--target='));
   const target = targetArg ? targetArg.slice('--target='.length) : 'generic';
-  const report = runHostPreflight({ target });
+  const report = runHostPreflight({ target, cliUpload: process.argv.includes('--cli-upload') });
   console.log(`=== MANO Kid Host Preflight Report (${target}) ===`);
   for (const item of report.checks) console.log(`[OK]   ${item}`);
   for (const warn of report.warnings) console.warn(`[WARN] ${warn}`);

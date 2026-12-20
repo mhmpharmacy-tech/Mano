@@ -143,6 +143,7 @@ export const SkinScreen: React.FC = () => {
           <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-ink)]">
             اطلس تصویری مشکلات پوستی رایج کودکان (آموزشی، غیرتشخیصی)
           </h2>
+          <p className="mt-2 text-sm leading-7 text-[var(--mano-muted)]">شباهت یا تفاوت ظاهری با تصاویر، بیماری را تأیید یا رد نمی‌کند. برای بررسی علائم از مسیر ارزیابی نشانه‌های خطر استفاده کنید.</p>
         </div>
 
         <div className="grid grid-cols-1 divide-y divide-[var(--mano-hairline)] md:grid-cols-2 md:divide-y-0">
@@ -157,7 +158,7 @@ export const SkinScreen: React.FC = () => {
                   src={item.imagePath}
                   alt={item.imageAltFa}
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
                 <span className="absolute right-3 top-3 rounded-full bg-[var(--mano-overlay)]/85 px-3 py-1 text-xs font-bold text-[var(--mano-on-danger)] backdrop-blur-xs">
                   {item.badgeFa}
@@ -187,7 +188,7 @@ export const SkinScreen: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate({ name: 'symptoms', initialFlowId: item.symptomFlowId })}
-                  className="mano-btn-outline w-full text-xs text-[var(--mano-primary)]"
+                  className="mano-btn-outline min-h-[48px] w-full whitespace-normal text-xs text-[var(--mano-primary)]"
                 >
                   <Stethoscope className="h-4 w-4 shrink-0" />
                   <span>بررسی نشانه‌های خطر مرتبط</span>

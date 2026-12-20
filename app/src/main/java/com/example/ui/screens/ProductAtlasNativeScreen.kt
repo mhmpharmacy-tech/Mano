@@ -11,6 +11,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.components.PublishedNativePackagePhoto
@@ -69,10 +72,42 @@ private val categoryLabels = linkedMapOf(
     "sun_care" to "ضدآفتاب", "oral_care" to "دهان و دندان",
     "colic_support" to "کولیک", "special_nutrition" to "تغذیه تخصصی"
 )
-private data class AtlasRow(val key: String, val name: String, val category: String, val active: String, val form: String, val strength: String, val pack: String, val manufacturer: String) {
-    val searchText: String get() = listOf(name, key.replace(Regex("[:_0-9-]"), " "), active, form, strength, pack, manufacturer).joinToString(" ")
+private const val RETIRED_NAN_AL110 = "base:nan-al110"
+private const val ACTIVE_NAN_LF = "family:nan-expertpro-lf"
+private val atlasNameSeparators = Regex("[\\s\\-‐‑–]")
+private val retiredNanAl110Names = Regex("(?:(?:شیرخشک)?(?:نان|nan))?(?:al|ال)110(?:نستله|nestle)?")
+private val exactNanLfNames = Regex("(?:nan(?:expertpro)?lf|نان(?:اکسپرتپرو)?(?:lf|الاف))")
+private val nanLfComparisonSuffix = Regex("\\s*—\\s*مستقل از AL\\s*110\\s*$", RegexOption.IGNORE_CASE)
+
+private enum class AtlasLookup { GENERAL, RETIRED_NAN, EXACT_NAN_LF }
+private fun atlasLookup(query: String, retiredNan: Boolean): AtlasLookup {
+    val compact = normalizeAtlasSearch(query).replace(atlasNameSeparators, "")
+    return when {
+        retiredNan && retiredNanAl110Names.matches(compact) -> AtlasLookup.RETIRED_NAN
+        exactNanLfNames.matches(compact) -> AtlasLookup.EXACT_NAN_LF
+        else -> AtlasLookup.GENERAL
+    }
 }
-private data class AtlasData(val registry: JSONObject, val rows: List<AtlasRow>)
+
+private data class AtlasRow(val key: String, val name: String, val category: String, val active: String, val form: String, val strength: String, val pack: String, val manufacturer: String) {
+    // Keep the caution visible on cards without indexing the retired name as an alias.
+    val searchText: String get() {
+        val searchableName = if (key == ACTIVE_NAN_LF) name.replace(nanLfComparisonSuffix, "") + " نان ال اف NAN LF" else name
+        return listOf(searchableName, key.replace(Regex("[:_0-9-]"), " "), active, form, strength, pack, manufacturer).joinToString(" ")
+    }
+}
+private data class AtlasData(val registry: JSONObject, val rows: List<AtlasRow>, val retiredNan: Boolean) {
+    fun search(query: String, category: String, lookup: AtlasLookup = atlasLookup(query, retiredNan)): List<AtlasRow> {
+        if (lookup == AtlasLookup.RETIRED_NAN) return emptyList()
+        return rows.filter {
+            (category.isEmpty() || it.category == category) &&
+                (if (lookup == AtlasLookup.EXACT_NAN_LF) it.key == ACTIVE_NAN_LF else matchesAtlasSearch(it.searchText, query))
+        }
+    }
+}
+
+internal fun searchNativeAtlasKeys(query: String, category: String = "", read: (String) -> String): List<String> =
+    loadAtlasData(read).search(query, category).map { it.key }
 
 private fun loadAtlasData(read: (String) -> String): AtlasData {
     val registry = JSONObject(read("published-package-visuals/registry.json"))
@@ -89,7 +124,7 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
         fun field(name: String): String = if (identity == null || identity.isNull(name)) "" else identity.optString(name)
         AtlasRow(key, name, product.optString("group"), field("active"), field("form"), field("strength"), field("pack"), field("manufacturer"))
     }.sortedBy { it.name }
-    return AtlasData(registry, rows)
+    return AtlasData(registry, rows, RETIRED_NAN_AL110 in excluded)
 }
 
 @Composable
@@ -108,8 +143,9 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
     var detailKey by remember { mutableStateOf<String?>(null) }
     val picked = selected.mapNotNull { key -> data?.rows?.find { it.key == key } }
     val detail = data?.rows?.find { it.key == detailKey }
-    val results = remember(data, query, category) {
-        data?.rows.orEmpty().filter { (category.isEmpty() || it.category == category) && matchesAtlasSearch(it.searchText, query) }
+    val lookup = remember(data, query) { atlasLookup(query, data?.retiredNan == true) }
+    val results = remember(data, query, category, lookup) {
+        data?.search(query, category, lookup).orEmpty()
     }
     if (compareOpen && picked.size == 2) {
         AtlasCompareDialog(picked[0], picked[1], data?.registry, onClose = { compareOpen = false })
@@ -142,7 +178,14 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
                 }
             }
             TextButton(onClick = { query = ""; category = "" }) { Text("پاک کردن فیلتر") }
-            Text(if (data == null) "فهرست عمومی هنوز در دسترس نیست." else "${results.size} محصول در کاتالوگ مرور")
+            if (lookup == AtlasLookup.RETIRED_NAN) {
+                Text(
+                    "نان AL 110 در فهرست فعال اطلس نیست. اطلس محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهد.",
+                    modifier = Modifier.testTag("native_atlas_retired_search").semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            } else {
+                Text(if (data == null) "فهرست عمومی هنوز در دسترس نیست." else "${results.size} محصول در کاتالوگ مرور")
+            }
             Text("برای مقایسه، دو محصول را انتخاب کنید؛ انتخاب‌ها هنگام تغییر فیلتر باقی می‌مانند.", style = MaterialTheme.typography.bodySmall)
             picked.forEach { Text(it.name, style = MaterialTheme.typography.bodySmall) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

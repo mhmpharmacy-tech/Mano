@@ -1,0 +1,1442 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "87ed9acac338d82d9b090282ebf5d7c0031bb8e7",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "25 active catalog records, 18 food/snack, 6 growing-up milk and 1 nutrition supplement. 24 product-specific leads of varying quality, one inventory only. Exact Iranian quantitative nutrition labels not verified, unknown numeric fields null. Existing category and runtime remain unchanged; no infant eligibility or publication approvals.",
+  "sourceRegister": {
+    "WHO": {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK596423/",
+      "access": "WHO 2023 recommendations and evidence summary, indexed",
+      "accessDate": "2026-12-17"
+    },
+    "WHOS": {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK596430/?report=printable",
+      "access": "WHO executive summary, indexed",
+      "accessDate": "2026-12-17"
+    },
+    "CDC": {
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+      "access": "CDC HTML excerpt, April 2026",
+      "accessDate": "2026-12-17"
+    },
+    "AVOID": {
+      "url": "https://cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+      "access": "CDC HTML excerpt, April 2026",
+      "accessDate": "2026-12-17"
+    },
+    "FDA": {
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/help-protect-children-environmental-contaminants-healthy-food-choices-your-baby-aged-6-12-months",
+      "access": "FDA indexed guidance 2026",
+      "accessDate": "2026-12-17"
+    },
+    "AAP": {
+      "url": "https://publications.aap.org/pediatrics/article/152/5/e2023064050/194469/Older-Infant-Young-Child-Formulas?autologincheck=redirected",
+      "access": "AAP 2023 indexed clinical report and nomenclature table",
+      "accessDate": "2026-12-17"
+    },
+    "NEST": {
+      "url": "https://www.nestle.ir/fa/سرلاک-مناسب-در-هر-سن-کودک",
+      "access": "Iran manufacturer direct HTML, general age suggestions, not exact SKU label",
+      "accessDate": "2026-12-17"
+    },
+    "NESTPREP": {
+      "url": "https://www.nestle.ir/fa/تغذیه-تکمیلی-از-۶-ماهگی؛-راهنمای-گام‌به‌گام-شروع-سرلاک",
+      "access": "manufacturer indexed educational guidance",
+      "accessDate": "2026-12-17"
+    },
+    "WHEAT": {
+      "url": "https://digionlinepharmacy.com/product/cerelac-wheat-with-milk/",
+      "access": "indexed Iranian retailer",
+      "accessDate": "2026-12-17"
+    },
+    "CERLIST": {
+      "url": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-nutrition/cerelac/",
+      "access": "indexed retailer category, not label",
+      "accessDate": "2026-12-17"
+    },
+    "FRUIT": {
+      "url": "https://digionlinepharmacy.com/product/cerelac-wheat-and-fruits-with-milk/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "FRUITHONEY": {
+      "url": "https://digionlinepharmacy.com/product/cerelac-wheat-and-fruit-honey-with-milk/",
+      "access": "indexed distinct variant, honey and 12+ months",
+      "accessDate": "2026-12-17"
+    },
+    "HONEY": {
+      "url": "https://digionlinepharmacy.com/product/cerelac-wheat-and-honey-with-milk/",
+      "access": "indexed retailer 12+ months and 400 g",
+      "accessDate": "2026-12-17"
+    },
+    "HONEYING": {
+      "url": "https://nariix.com/خرید/غذای-مادر-کودک/pid_66500676/غذای-کودک-گندم-عسل-سرلاک-400-گرم-/",
+      "access": "indexed retailer aggregator ingredients",
+      "accessDate": "2026-12-17"
+    },
+    "MULTI": {
+      "url": "https://www.davacenter.com/product/cerelac-multi-grains-multi-fruits-milk-metal/",
+      "access": "indexed retailer 12+ months",
+      "accessDate": "2026-12-17"
+    },
+    "MULTI2": {
+      "url": "https://daroomaroo.com/product/سرلاک-چند-غله-چند-میوه-به-همراه-شیر-نستله-از-12/",
+      "access": "indexed retailer ingredients",
+      "accessDate": "2026-12-17"
+    },
+    "ALMOND": {
+      "url": "https://nushdaru.com/product/سرلاک-حریره-بادام-نستله/",
+      "access": "indexed retailer milk and 6+ months",
+      "accessDate": "2026-12-17"
+    },
+    "ALMONDPACK": {
+      "url": "https://nariix.com/خرید/مادر-کودک/غذای-مادر-کودک/st_2/page_13/",
+      "access": "indexed retailer category, sachet pack lead",
+      "accessDate": "2026-12-17"
+    },
+    "BISCUIT": {
+      "url": "https://www.nestle.ir/fa/brands/nutribiscuit",
+      "access": "manufacturer indexed official product introduction",
+      "accessDate": "2026-12-17"
+    },
+    "DATEPIECE": {
+      "url": "https://digionlinepharmacy.com/product/cerelac-wheat-and-date-pieces-with-milk/",
+      "access": "indexed retailer exact date pieces SKU",
+      "accessDate": "2026-12-17"
+    },
+    "DATEAGE": {
+      "url": "https://www.davacenter.com/product/سرلاک-گندم-و-تکه-های-خرما-با-شیر-از-پایا/",
+      "access": "indexed retailer 8+ months",
+      "accessDate": "2026-12-17"
+    },
+    "DATELIST": {
+      "url": "https://www.davacenter.com/product-category/childcare/baby-foods/cerelac/",
+      "access": "indexed retailer distinct date and date-pieces titles",
+      "accessDate": "2026-12-17"
+    },
+    "TRURICE": {
+      "url": "https://sabads.com/product/غدای-مکمل-تروویتال-سرآل-با-طعم-برنج-به-همراه-شیر/",
+      "access": "indexed retailer exact brand lead",
+      "accessDate": "2026-12-17"
+    },
+    "TRUWHEAT": {
+      "url": "https://daroomaroo.com/product/غذای-کودک-گندم-و-شیر-ترولاک-400-گرم/",
+      "access": "indexed retailer",
+      "accessDate": "2026-12-17"
+    },
+    "MAJR": {
+      "url": "https://asamdaroo.com/product/kale-majan-rice-puree-135-g/",
+      "access": "indexed retailer ingredient narrative, not verified label",
+      "accessDate": "2026-12-17"
+    },
+    "MAJW": {
+      "url": "https://asamdaroo.com/product/kale-majan-wheat-puree-135-g/",
+      "access": "indexed retailer age and weight",
+      "accessDate": "2026-12-17"
+    },
+    "MAJH": {
+      "url": "https://asamdaroo.com/product/kaleh-majan-wheat-and-honey-puree-135-g/",
+      "access": "indexed retailer 12+ months",
+      "accessDate": "2026-12-17"
+    },
+    "MAJD": {
+      "url": "https://asamdaroo.com/product/kale-majan-multigrain-with-date-puree-135-g/",
+      "access": "indexed retailer ingredients and table headings",
+      "accessDate": "2026-12-17"
+    },
+    "MAJA": {
+      "url": "https://sismoonimaryam.com/brand/majan/",
+      "access": "indexed retailer category identity only",
+      "accessDate": "2026-12-17"
+    },
+    "MAJK": {
+      "url": "https://ebneyamin.ir/Store/پودر-ماجان-کید-350-گرم/",
+      "access": "indexed retailer age and probiotic claims",
+      "accessDate": "2026-12-17"
+    },
+    "TRU3": {
+      "url": "https://daroosanj.com/formula/trouvital/tro-003",
+      "access": "indexed secondary identity and age, price not used",
+      "accessDate": "2026-12-17"
+    },
+    "SUPRA": {
+      "url": "https://payadaroo.com/product/شیر-خشک-سوپرامیل-3/",
+      "access": "indexed retailer 400 g, DHA/AA and age category",
+      "accessDate": "2026-12-17"
+    },
+    "APTA": {
+      "url": "https://daroomaroo.com/product/شیر-خشک-آپتاکید-پرونوترا-نوتریشیا-منا/",
+      "access": "indexed retailer 3+ years",
+      "accessDate": "2026-12-17"
+    },
+    "APTA2": {
+      "url": "https://daroosanj.com/formula/aptamil",
+      "access": "indexed secondary database lists 2+ years; not assumed same SKU",
+      "accessDate": "2026-12-17"
+    },
+    "BIO": {
+      "url": "https://daroomaroo.com/product/شیر-خشک-بیومیل-پلاس-جونیور-مخصوص-کودکا/",
+      "access": "indexed retailer identity",
+      "accessDate": "2026-12-17"
+    },
+    "BIO2": {
+      "url": "https://daroosanj.com/formula/biomil",
+      "access": "indexed secondary database 2+ years",
+      "accessDate": "2026-12-17"
+    },
+    "KIDO": {
+      "url": "https://daroomaroo.com/product/پودر-جونیور-کیدوویت-ویتاپی-500-گرم/",
+      "access": "indexed retailer age and weight",
+      "accessDate": "2026-12-17"
+    }
+  },
+  "claims": [
+    {
+      "id": "START",
+      "sources": [
+        "WHO",
+        "CDC"
+      ],
+      "fa": "تغذیه کمکی معمولاً حدود شش ماه با آمادگی رشدی و ادامه شیر مادر یا شیرخشک مناسب شروع می‌شود؛ تنوع مواد غذایی و بافت متناسب با توانایی بلع مهم است."
+    },
+    {
+      "id": "HONEY",
+      "sources": [
+        "AVOID"
+      ],
+      "fa": "عسل قبل از ۱۲ ماه به علت خطر بوتولیسم شیرخوار ممنوع است. عنوان کوتاه محصول یا فرآوری نامشخص مجوز عبور از این محدودیت نیست."
+    },
+    {
+      "id": "SUGAR",
+      "sources": [
+        "WHO",
+        "AVOID"
+      ],
+      "fa": "مواد غذایی دارای قند افزوده برای شیرخواران و کودکان خردسال توصیه نمی‌شوند؛ قند کل، قند طبیعی شیر/میوه و قند افزوده جداگانه ثبت شوند. نبود داده، صفر محسوب نشود."
+    },
+    {
+      "id": "FORTIFICATION",
+      "sources": [
+        "WHO",
+        "WHOS"
+      ],
+      "fa": "غلات غنی‌شده در جمعیت‌هایی که از قبل آنها را مصرف می‌کنند ممکن است دریافت ریزمغذی‌ها و شاخص آهن را بهبود دهند؛ در شواهد WHO بهبود رشد یا وضعیت روی و A اثبات نشده. محصول تجاری جایگزین رژیم متنوع یا درمان کمبود نیست."
+    },
+    {
+      "id": "RICE",
+      "sources": [
+        "CDC",
+        "FDA"
+      ],
+      "fa": "تنوع غلات به جای مصرف انحصاری سرآل برنج برای کاهش مواجهه با آرسنیک توصیه می‌شود. این راهنما اثبات آلودگی یا سلامت برند مشخص نیست."
+    },
+    {
+      "id": "TODDLER",
+      "sources": [
+        "AAP",
+        "WHOS"
+      ],
+      "fa": "AAP شیرهای کودکان در حال رشد را برای اغلب کودکان سالم فاقد مزیت تغذیه‌ای روتین نسبت به رژیم متعادل می‌داند؛ با شیرخشک شیرخوار یا فرمول پزشکی یکسان نیستند. سیاست آمریکا و WHO با راهنمای ملی ایران جداگانه تطبیق داده شود."
+    },
+    {
+      "id": "PREP",
+      "sources": [
+        "NESTPREP",
+        "CDC"
+      ],
+      "fa": "روش آماده‌سازی و مهلت مصرف بسته باز از برچسب همان نسخه، بافت مناسب و نظارت هنگام خوردن بررسی شوند؛ پیمانه و نسبت آب به پودر بین محصولات منتقل نشود."
+    }
+  ],
+  "rows": [
+    {
+      "key": "family:cerelac-wheat-milk",
+      "name": "سرلاک گندم و شیر",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "WHEAT",
+          "NEST"
+        ],
+        "status": "retailer_identity",
+        "fa": "۴۰۰ g و ۶ ماه به بالا گزارش شده؛ گندم و شیر آلرژن‌های مورد انتظارند. جدول آهن، قند افزوده و وزن وعده خشک از برچسب جاری لازم است."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-apple-milk",
+      "name": "سرلاک گندم و سیب به همراه شیر ۴۰۰ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "NEST"
+        ],
+        "status": "manufacturer_category_only",
+        "fa": "سازنده گندم و سیب را در راهنمای عمومی ۸–۱۰ ماه مطرح می‌کند؛ سن دقیق بسته ۴۰۰ g و نوع شیر/میوه و شکر احراز نشده؛ توصیه مقاله جای برچسب نیست."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-rice-milk",
+      "name": "سرلاک فرنی برنج همراه شیر ۴۰۰ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "CERLIST",
+          "NEST",
+          "FDA"
+        ],
+        "status": "identity_lead",
+        "fa": "برنج همراه شیر در فهرست محصول؛ از برنج بدون شیر جداست. نبود گندم، گلوتن یا آلودگی متقاطع تأیید نشده؛ تنوع غلات و آهن بررسی شود."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-date-milk",
+      "name": "سرلاک گندم و خرما همراه شیر ۴۰۰ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "DATELIST",
+          "NEST"
+        ],
+        "status": "variant_boundary",
+        "fa": "گندم و خرما و گندم و تکه‌های خرما در فهرست جدا آمده‌اند؛ همسانی یا تفاوت فرمول قطعی نیست. خرما به معنی بدون قند افزوده نیست؛ بافت و سن بسته لازم."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:tru-vital-rice-milk",
+      "name": "تروویتال سرآل برنج به همراه شیر",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "TRURICE"
+        ],
+        "status": "identity_lead",
+        "fa": "عنوان دقیق تروویتال سرآل برنج و شیر در داروخانه؛ وزن، سن و ترکیب کمی احراز نشده. نام تروویتال و ترولاک بدون تطبیق بسته ادغام نشود."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:trulac-wheat-milk",
+      "name": "ترولاک گندم و شیر",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "TRUWHEAT"
+        ],
+        "status": "retailer_identity",
+        "fa": "۴۰۰ g، گندم و شیر گاو، ۶+ ماه در فروشگاه گزارش شده؛ ادعای تأمین تمام نیاز کودک نادرست به عنوان غذای انحصاری است. آهن و شکر و آماده‌سازی نیازمند برچسب."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-fruit-milk",
+      "name": "سرلاک گندم و میوه همراه شیر ۴۰۰ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "FRUIT",
+          "FRUITHONEY"
+        ],
+        "status": "priority_variant_honey",
+        "fa": "دو عنوان میوه و میوه با عسل در منابع مستقل موجودند. نوع میوه، وجود عسل، بافت و سن بسته دقیق تعیین شود؛ تا رفع ابهام عسل، مناسب زیر یک سال معرفی نشود. نبود عسل از نام کوتاه قابل استنتاج نیست."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-honey-milk",
+      "name": "سرلاک گندم و عسل با شیر ۴۰۰ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "HONEY",
+          "HONEYING",
+          "AVOID"
+        ],
+        "status": "priority_honey",
+        "fa": "۴۰۰ g و ۱۲+ ماه، گندم، شیر خشک، شکر و عسل در منابع گزارش شده. برای زیر ۱۲ ماه منع به علت عسل؛ این حد تأیید مصرف روتین بعد از یک سال نیست. مقدار قند افزوده و آهن نامعلوم."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-banana-milk",
+      "name": "سرلاک گندم و موز با شیر ۴۰۰ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "CERLIST",
+          "NEST"
+        ],
+        "status": "identity_lead",
+        "fa": "نسخه گندم، موز و شیر در فهرست فروش؛ سن، نوع موز (پودر یا تکه) و قند افزوده از برچسب لازم. عنوان موز دلیل بدون شکر یا درمان یبوست نیست."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-multigrain-fruit",
+      "name": "سرلاک چند غله چند میوه همراه شیر ۴۰۰ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "MULTI",
+          "MULTI2"
+        ],
+        "status": "retailer_composition_lead",
+        "fa": "۴۰۰ g، ۱۲+ ماه گزارش شده؛ فروشنده گندم، شیر خشک، شکر، ذرت، کرانچی سیب/موز/هویج و بیفیدوباکتریوم لاکتیس ذکر کرده. فرمول و بافت و شناسه سویه/CFU تأیید نشده؛ به همه نسخه‌های چندغله تعمیم نشود."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-almond-puree",
+      "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "ALMOND",
+          "ALMONDPACK",
+          "NEST"
+        ],
+        "status": "pack_variant_review",
+        "fa": "حریره بادام با شیر و ۶+ ماه گزارش شده؛ فهرست دیگر ساشه ۲۵ g ده عددی را نشان می‌دهد. قوطی یا ساشه، وجود بادام/شیر/غلات و آلرژن متقاطع بررسی شود؛ بادام کامل برای شیرخوار مناسب نیست."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-nutribiscuit",
+      "name": "نوتری بیسکوئیت سرلاک ۸۰ گرم",
+      "reviewClass": "snack",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "80 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "BISCUIT",
+          "AVOID"
+        ],
+        "status": "manufacturer_identity",
+        "fa": "نستله ایران بسته ۸۰ g و بالای یک سال را معرفی کرده است. با غذای کمکی پودری یا جایگزین وعده اصلی یکسان نیست؛ شکر، نمک، آلرژن‌ها و بافت ایمن بررسی شوند."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-rice-135",
+      "name": "فرنی برنج ماجان کاله ۱۳۵ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "MAJR"
+        ],
+        "status": "priority_gluten_sugar_lead",
+        "fa": "فروشنده برای فرنی برنج ۱۳۵ g، شیر، آرد گندم/برنج/ذرت/جو و شیره خرما و آب پنیر گزارش می‌کند. ممکن است متن متعلق به چندغله باشد؛ ترکیب واقعی تأیید نشده. نه فاقد گلوتن و نه بدون قند افزوده اعلام نشود."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-grains-date",
+      "name": "پوره چندغله با خرما ماجان",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "MAJD"
+        ],
+        "status": "retailer_composition_lead",
+        "fa": "۱۳۵ g و ۶+ ماه؛ شیر، گندم، برنج، ذرت، جو، شیره خرما و آب پنیر در شرح گزارش شده. جدول دارای مبنای ۱۰۰ kcal، ۱۰۰ g و ۱۳۵ g است؛ این مخرج‌ها جدا بمانند. شیره خرما با میوه کامل یکسان نیست."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-wheat-honey-135",
+      "name": "فرنی گندم و عسل ماجان کاله ۱۳۵ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "MAJH",
+          "AVOID"
+        ],
+        "status": "priority_honey",
+        "fa": "۱۳۵ g و ۱۲+ ماه طبق فروشنده؛ گندم، شیر و عسل مورد انتظار. مصرف زیر یک سال مجاز نیست؛ شرایط نگهداری بسته باز و قند افزوده بررسی شود."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-wheat-135",
+      "name": "فرنی گندم ماجان کاله ۱۳۵ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": "غذای کمکی گندم؛ ترکیب کامل نیازمند برچسب",
+        "form": "فرنی",
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "MAJW"
+        ],
+        "status": "retailer_identity",
+        "fa": "۱۳۵ g و پس از ۶ ماه گزارش شده. ترکیبات کامل، شیر و گندم، قند و آهن روی بسته تطبیق داده شوند. ادعای پیشگیری از سرطان در متن فروشنده مبنای آموزش خانواده نیست."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-almond-135",
+      "name": "حریره بادام ماجان کاله ۱۳۵ گرم",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": "شیر + بادام + برنج؛ آلرژن‌های شیر و بادام نیازمند تطبیق برچسب",
+        "form": "حریره",
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "MAJA"
+        ],
+        "status": "identity_lead",
+        "fa": "حریره بادام با شیر ۱۳۵ در فهرست فروش؛ واحد دقیق و برچسب و وجود بادام/شیر و برنج باید تطبیق شوند. برای حساسیت شیر یا بادام بدون بررسی مناسب معرفی نشود."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-kid-350",
+      "name": "پودر شیر ماجان کید ۳۵۰ گرم — شیر کودکان در حال رشد، نه شیرخشک نوزاد",
+      "reviewClass": "growing_up_milk",
+      "reportedIdentity": {
+        "active": "پودر شیر، ریزمغذی‌ها و پروبیوتیک‌های گزارش‌شده",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "350 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "MAJK",
+          "AAP"
+        ],
+        "status": "growing_up_milk",
+        "fa": "۳۵۰ g، بالای سه سال و چهار سویه بیفیدوباکتریا گزارش شده؛ کد سویه، CFU، قند، انرژی و آهن تأیید نشده. جایگزین شیر شیرخوار نیست؛ ادعای ارگانیک و ایمنی از فروشگاه تایید نشود."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول جایگزین شیرخشک نوزاد است؟",
+        "answerFa": "خیر؛ شیر کودکان بزرگ‌تر یا مکمل غذایی با شیرخشک شیرخوار متفاوت است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:truvital-3-400",
+      "name": "تروویتال ۳ — ۴۰۰ گرم؛ پودر شیر کودکان در حال رشد",
+      "reviewClass": "growing_up_milk",
+      "reportedIdentity": {
+        "active": "پودر شیر کودکان در حال رشد؛ مرحله ۳",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "TRU3",
+          "AAP"
+        ],
+        "status": "growing_up_milk",
+        "fa": "مرحله ۳ و ۴۰۰ g در پایگاه ثانویه؛ سن یک تا دو سال گزارش شده اما برچسب سازنده هنوز لازم است. از مرحله ۱/۲ و سرآل جدا."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول جایگزین شیرخشک نوزاد است؟",
+        "answerFa": "خیر؛ شیر کودکان بزرگ‌تر یا مکمل غذایی با شیرخشک شیرخوار متفاوت است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bebjunior-400",
+      "name": "ببجونیور — ۴۰۰ گرم؛ پودر شیر کودکان در حال رشد",
+      "reviewClass": "growing_up_milk",
+      "reportedIdentity": {
+        "active": "پودر شیر غنی‌شده کودکان در حال رشد؛ نه شیرخشک نوزاد",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "AAP"
+        ],
+        "status": "inventory_only",
+        "fa": "رکورد شیر کودکان در حال رشد ۴۰۰ g؛ در این نوبت منبع اختصاصی قابل اتکا برای همین نسخه پیدا نشد. سن، شرکت، ترکیب و بسته تایید نشده؛ با ببلاک ۳ یا نسخه خارجی ادغام نشود."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول جایگزین شیرخشک نوزاد است؟",
+        "answerFa": "خیر؛ شیر کودکان بزرگ‌تر یا مکمل غذایی با شیرخشک شیرخوار متفاوت است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:supramil-3-400",
+      "name": "سوپرامیل ۳ — ۴۰۰ گرم",
+      "reviewClass": "growing_up_milk",
+      "reportedIdentity": {
+        "active": "شیر کودکان در حال رشد؛ DHA و AA گزارش‌شده",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "SUPRA",
+          "AAP"
+        ],
+        "status": "growing_up_milk",
+        "fa": "۴۰۰ g و گروه یک سال به بالا، DHA و AA گزارش شده‌اند؛ مقادیر و سن دقیق برچسب و پیمانه نیازمند بررسی. جایگزین شیرخشک زیر یک سال نیست."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول جایگزین شیرخشک نوزاد است؟",
+        "answerFa": "خیر؛ شیر کودکان بزرگ‌تر یا مکمل غذایی با شیرخشک شیرخوار متفاوت است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:aptakid-pronutra-3plus-400",
+      "name": "آپتاکید پرونوترا بالای ۳ سال — ۴۰۰ گرم",
+      "reviewClass": "growing_up_milk",
+      "reportedIdentity": {
+        "active": "پودر شیر کودکان در حال رشد؛ ترکیب کمی نیازمند تطبیق",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "APTA",
+          "APTA2"
+        ],
+        "status": "priority_age_variant",
+        "fa": "داروخانه ۳+ سال، پایگاه ثانویه عنوان پرونوترا آپتاکید ۲+ سال را گزارش می‌کند؛ احتمال نسخه‌های متفاوت؛ هیچ سن مشترک یا جایگزینی استنتاج نشود. از آپتامیل پرونوترا ۱+ جدا."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول جایگزین شیرخشک نوزاد است؟",
+        "answerFa": "خیر؛ شیر کودکان بزرگ‌تر یا مکمل غذایی با شیرخشک شیرخوار متفاوت است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:biomil-plus-junior-400",
+      "name": "بیومیل پلاس جونیور — ۴۰۰ گرم؛ شیر کودکان در حال رشد",
+      "reviewClass": "growing_up_milk",
+      "reportedIdentity": {
+        "active": "پودر شیر کودکان در حال رشد؛ ترکیب دقیق نیازمند برچسب",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "BIO",
+          "BIO2"
+        ],
+        "status": "growing_up_milk",
+        "fa": "۴۰۰ g و سن بالای دو سال در منابع گزارش شده؛ جدول مواد مغذی و سن نسخه جاری لازم. از بیومیل پلاس ۳ و شیرخشک‌های درمانی جدا."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول جایگزین شیرخشک نوزاد است؟",
+        "answerFa": "خیر؛ شیر کودکان بزرگ‌تر یا مکمل غذایی با شیرخشک شیرخوار متفاوت است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:kidowit-junior-vitap-500",
+      "name": "پودر جونیور کیدوویت ویتاپی — ۵۰۰ گرم",
+      "reviewClass": "nutrition_supplement",
+      "reportedIdentity": {
+        "active": "پودر مکمل غذایی؛ جدول مواد مغذی نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "500 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "KIDO",
+          "AAP"
+        ],
+        "status": "nutrition_supplement",
+        "fa": "۵۰۰ g و مکمل غذایی بالای دو سال در فروشگاه گزارش شده؛ ترکیب، انرژی در حجم آماده، آلرژن‌ها و نقش بالینی نیازمند تأیید. کامل بودن تغذیه‌ای یا جایگزینی شیرخشک اثبات نشده."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول جایگزین شیرخشک نوزاد است؟",
+        "answerFa": "خیر؛ شیر کودکان بزرگ‌تر یا مکمل غذایی با شیرخشک شیرخوار متفاوت است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-date-pieces",
+      "name": "سرلاک گندم و تکه‌های خرما",
+      "reviewClass": "complementary_food",
+      "reportedIdentity": {
+        "active": null,
+        "form": "غذای غله‌ای کودک",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "observation": {
+        "sources": [
+          "DATEPIECE",
+          "DATEAGE",
+          "DATELIST"
+        ],
+        "status": "variant_boundary",
+        "fa": "۴۰۰ g و از پایان ۸ ماهگی گزارش شده؛ تکه‌های خرما و شیر و گندم، بافت و آلرژن و سن دقیق بررسی شوند؛ با گندم خرمای ساده ادغام نشود."
+      },
+      "nutritionData": {
+        "basis": null,
+        "energyKcal": null,
+        "ironMg": null,
+        "totalSugarG": null,
+        "addedSugarG": null,
+        "allergensVerified": null
+      },
+      "requiredLabelFields": [
+        "exact pack and age",
+        "full ingredients and allergen/cross-contact declaration",
+        "honey and added sugars",
+        "energy and iron per declared basis",
+        "total and added sugars",
+        "preparation and storage",
+        "texture and feeding readiness"
+      ],
+      "familyFaqDraft": {
+        "questionFa": "آیا این محصول به تنهایی نیاز غذایی کودک را تأمین می‌کند؟",
+        "answerFa": "خیر؛ غذای کمکی بخشی از تغذیه متنوع در کنار شیر مناسب سن است.",
+        "scope": "unapproved_category_level"
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "proposedTests": [
+    "honey under 12 months blocked",
+    "unknown honey not treated absent",
+    "rice product name not gluten-free assurance",
+    "milk ingredient not confused with milk as main infant beverage",
+    "date syrup not automatically no added sugar",
+    "100 kcal vs 100 g vs serving not interchanged",
+    "growing-up milk never auto substitute infant formula",
+    "Aptakid 2+ and 3+ variants not merged",
+    "unknown nutrient quantities not zero",
+    "cereal not sole infant diet"
+  ],
+  "testsExecuted": [
+    "25 unique active keys",
+    "all observation and claim source IDs exist",
+    "all approval flags false",
+    "all unverified quantitative nutrition fields null"
+  ]
+}
