@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { readV16Display } from './scripts/v16-private-display.ts';
 import { readIranReferences } from './scripts/iran-packshot-review.ts';
 import { assertPublicBuildEnv } from './scripts/public-build-env.ts';
+import { compactDisplayRegistry } from './scripts/compact-display-registry.ts';
 
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env };
@@ -25,6 +26,14 @@ export default defineConfig(({ mode }) => {
       const emptyReviewModule = 'export const approvedFiles = {}, candidateFiles = {}, familyApprovedFiles = {}, familyFiles = {}, familyReferenceFiles = {}, preservedManifests = {}, preservedFiles = {}, iranPackshots = [], v16Packshots = [];';
       if (!review && (id === '\0mano-empty-review-photo-assets' || id.includes('reviewPhotoAssets.ts'))) {
         return emptyReviewModule;
+      }
+    },
+  }, {
+    name: 'compact-normalized-display-registry',
+    enforce: 'pre',
+    transform(code, id) {
+      if (id.replaceAll('\\', '/').endsWith('/src/data/catalog-review/normalized-display-photos.json')) {
+        return { code: JSON.stringify(compactDisplayRegistry(JSON.parse(code))), map: null };
       }
     },
   }, react(), tailwindcss()],

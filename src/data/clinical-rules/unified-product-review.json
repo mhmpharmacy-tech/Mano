@@ -3,7 +3,7 @@
   "mode": "review_only",
   "sourceRevisions": {
     "base": "2026-12-04.1",
-    "family": "2026-12-06.1"
+    "family": "2026-12-17.1"
   },
   "groups": {
     "medicine": "دارو",
@@ -6555,18 +6555,18 @@
       "id": "rasip-raha",
       "origin": "family",
       "name": "شربت راسیپ ۲۰۰ میلی‌لیتر",
-      "group": "appetite_growth",
-      "sourceCategory": "appetite_growth",
+      "group": "medicine",
+      "sourceCategory": "medicine",
       "company": "رها فارما",
       "pack": null,
       "ingredients": [],
       "sources": [
-        "https://sabads.com/product/raha-rasip-appetite-syrup/"
+        "https://pillix.ir/medicine/med-uari"
       ],
       "sourceStatus": "market_reference",
       "photoReference": "https://sabads.com/product/raha-rasip-appetite-syrup/",
       "note": "پیوند گالری اختصاصی؛ دریافت و مشاهده فایل انجام نشده است. تطبیق بسته و مجوز بازنشر لازم است.",
-      "drugGroup": null,
+      "drugGroup": "antihistamine",
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
       "gtin": null,
@@ -6576,9 +6576,9 @@
       "stock": "unknown",
       "duplicateCandidates": [],
       "reportedIdentity": {
-        "active": null,
-        "form": "شربت",
-        "strength": null,
+        "active": "سیپروهپتادین هیدروکلراید (ترکیبات همراه نیازمند تطبیق)",
+        "form": "محلول خوراکی",
+        "strength": "2 mg/5 mL",
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null

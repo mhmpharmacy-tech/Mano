@@ -1,0 +1,38 @@
+name: MANO Reconcile synthetic validation
+on:
+  push:
+    paths:
+      - 'scripts/mano-reconcile-lab/**'
+      - '.github/workflows/mano-reconcile-synthetic.yml'
+  pull_request:
+    paths:
+      - 'scripts/mano-reconcile-lab/**'
+      - '.github/workflows/mano-reconcile-synthetic.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: scripts/mano-reconcile-lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm committed participant form is blank
+        run: |
+          node -e "const fs=require('node:fs'); const rows=fs.readFileSync('trial-record.csv','utf8').trim().split(/\\r?\\n/).slice(1); if(rows.length!==24 || rows.some(r=>{const c=r.split(',');return c.length!==7||c.slice(4).some(Boolean)})) process.exit(1)"
+      - name: Run isolated adapter and scoring tests
+        run: |
+          node adapter-test.cjs
+          node score-test.cjs
+          node wrong-hint-test.cjs
+          node -e "const r=require('./adapter-results.json'); if(r.total!==28||r.passed!==28||r.humanComparison!==null) process.exit(1)"
+      - name: Confirm blank observations cannot imply human success
+        run: |
+          node -e "const fs=require('node:fs');const r=require('./score-trial.cjs').score(fs.readFileSync('trial-record.csv','utf8'));if(r.status!=='incomplete'||r.observations!==0||r.missing!==24)process.exit(1)"

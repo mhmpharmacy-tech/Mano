@@ -102,3 +102,10 @@ it('keeps the staff portal explicitly professional and shared care surfaces role
   assert.deepEqual(parseHashToRoute('#/devices?guide='),{name:'devices'});
   assert.equal(explicitCareEntryRole(route),null);
 });
+
+ it('round-trips an exact supplement product and does not accept a variant without a category',()=>{
+  const route={name:'supplements-hygiene',initialTab:'supplements',initialGuideId:'supp_iron',initialVariantId:'var_iron_sideral'} as const;
+  assert.deepEqual(parseHashToRoute(routeToHash(route)),route);
+  assert.equal(routeToHash(route),'#/supplements-hygiene?guide=supp_iron&variant=var_iron_sideral');
+  assert.deepEqual(parseHashToRoute('#/supplements-hygiene?variant=var_iron_sideral'),{name:'supplements-hygiene',initialTab:'supplements'});
+});

@@ -1,0 +1,23 @@
+{
+  "product": "شیر خشک لاکتومیل شماره ۱، ۴۰۰ گرم",
+  "marketIdentity": "Iranian-market candidate. Iranian retailer page identifies Lactomil 1, 400 g, ages 0–6 months and hygiene license 7412679264942623; page links to Digikala seller. The image visibly shows Lactomil tin, but the photographed label is not independently confirmed as the currently distributed Iran-specific label.",
+  "sourcePage": "https://rotbe1.ir/shop/شیر-خشک-1-مخصوص-شیرخواران-0-تا-6-ماه-لاکتومیل-400-گرم/product_9593848",
+  "sourceImage": "https://dkstatics-public.digikala.com/digikala-products/98e9f2845389fc71d8e2156349a55cf50595e59a_1664998135.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90",
+  "sourceDimensions": "800x800 pixels",
+  "sourceFile": "source.webp",
+  "derivative": "normalized-candidate.webp",
+  "transform": "Preserved full package view; cropped to detected bounds (with 4 px safety margin); centered on pure #FFFFFF 1600x1600 canvas; product detected at approximately 82% of long side; exported lossless WebP.",
+  "reconstruction": false,
+  "status": "published_gallery_reference",
+  "rightsStatus": "not_reviewed",
+  "retrievedDate": "2026-12-19",
+  "imageOrigin": "retailer_photograph",
+  "sourceSha256": "5daf24b1fb7052ae99784459cd8b82b0274be6b3552650fa4f0c866a56611265",
+  "normalizedSha256": "941f239691bf24e2330f7bf9d03b9802d755d9117ce1985f520151cc3ee2b874",
+  "canonicalProductKey": "darooyab-lactomil-1",
+  "ownerVisualDecision": "approved_for_gallery_only",
+  "ownerDecisionDate": "2026-12-19",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "publicationScope": "standalone_visual_reference"
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "publicationScope": "package_visual_only",
+  "publicationAuthorizedBy": "owner",
+  "publicationAuthorizedOn": "2026-12-19",
+  "independentThirdPartyRightsVerified": false,
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "productKey": "family:dex-debet-alhavi-120",
+  "sourcePage": "https://www.alhavipharma.com/en/respiratory/",
+  "sourceImageURL": "https://www.alhavipharma.com/wp-content/uploads/2017/09/Dex-DiBet-En.jpg",
+  "sourceSha256": "98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67",
+  "displaySha256": "9400e2c95b284e75f03f9f2e11f7fa73a27734de7e8f18d3f180cf653bf0b3a7",
+  "sourceBytes": 63886,
+  "displayBytes": 295184,
+  "sourceOriginalPath": "docs/review/source-originals/20261219-alhavi-dex-dibet-120/98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67.jpg",
+  "identityCrosscheck": "https://pillix.ir/medicine/med-mytw",
+  "sourcePackMl": 120,
+  "sourceStrength": "15 mg/5 mL",
+  "note": "Manufacturer catalogue visual for recognition only. No verified current stock, IRC, or clinical approval; former reference artwork preserved."
+}

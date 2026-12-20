@@ -301,3 +301,39 @@ test('public build marker contains only bounded release metadata and changes wit
   assert.throws(()=>createReleaseMarker({...input,buildDirectory:'../'}));
   assert.throws(()=>createReleaseMarker({...input,registryBytes:Buffer.from('{"entries":[]}')}));
 });
+
+
+test('followup receipt and reply runtime switch defaults off and is shared by care launchers', async()=>{
+  const {careRuntimeOptions}=await import('../independent-backend/care/runtime-options.mjs');
+  for(const env of [{},{MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'false'},{MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'TRUE'},{MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'1'}]) assert.equal(careRuntimeOptions(env).followupReceiptsEnabled,false);
+  assert.deepEqual(careRuntimeOptions({MANO_CARE_FOLLOWUP_RECEIPTS_ENABLED:'true',MANO_CARE_MULTI_CARD_ENABLED:'true'}),{multiCardIssuanceEnabled:true,followupReceiptsEnabled:true});
+  const standalone=await readFile(new URL('../independent-backend/care/host.mjs',import.meta.url),'utf8');
+  const liara=await readFile(new URL('../independent-backend/care/liara-host.mjs',import.meta.url),'utf8');
+  assert.equal(standalone.split('careRuntimeOptions(env)').length-1,1);
+  assert.equal(liara.split('careRuntimeOptions(env)').length-1,2);
+});
+
+ test('release source identity rejects conflicts and malformed build metadata', async()=>{
+  const {resolveCheckoutCommit}=await import('../scripts/write-web-release.mjs');
+  const a='a'.repeat(40), b='b'.repeat(40);
+  assert.equal(resolveCheckoutCommit(null,undefined),null);
+  assert.equal(resolveCheckoutCommit(a,undefined),a);
+  assert.equal(resolveCheckoutCommit(null,a),a);
+  assert.equal(resolveCheckoutCommit(a,a),a);
+  assert.throws(()=>resolveCheckoutCommit(a,b));
+  for(const value of ['', 'main', 'A'.repeat(40), 'synthetic-secret']) assert.throws(()=>resolveCheckoutCommit(null,value));
+ });
+
+test('release source identity accepts Git archive substitution without guessing', async () => {
+  const {parseArchiveCommit,resolveCheckoutCommit}=await import('../scripts/write-web-release.mjs');
+  const sha='a'.repeat(40), other='b'.repeat(40);
+  assert.equal(parseArchiveCommit(undefined),null);
+  assert.equal(parseArchiveCommit('$Format:%H$\n'),null);
+  assert.equal(parseArchiveCommit(sha+'\n'),sha);
+  assert.throws(()=>parseArchiveCommit('main'));
+  assert.throws(()=>parseArchiveCommit(''));
+  assert.equal(resolveCheckoutCommit(null,undefined,sha),sha);
+  assert.equal(resolveCheckoutCommit(sha,sha,sha),sha);
+  assert.throws(()=>resolveCheckoutCommit(sha,undefined,other));
+  assert.throws(()=>resolveCheckoutCommit(null,sha,other));
+});
