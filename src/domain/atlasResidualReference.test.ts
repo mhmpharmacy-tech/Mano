@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { atlasResidualReference, atlasResidualSearchNotice } from './atlasResidualReference.ts';
 import { findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
@@ -91,6 +93,22 @@ test('Darou Pakhsh 325 adult pack is detail identification only, preserving ordi
   assert.equal(img.length,791936);
   assert.equal(createHash('sha256').update(img).digest('hex'),'0f2504bd7163fcf35ca9b826f331768d4327453f6acffc4bbd68a75892520e68');
   assert.equal(img.toString('ascii',12,16),'VP8L');
+});
+
+test('Cosar 250 export photo stays a labeled detail reference with intact provenance', async()=>{
+  const key='family:amoxicillin-kowsar';
+  const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/20261220-iramox-250-export-reference.json',import.meta.url),'utf8'));
+  const ref=atlasResidualReference(key);
+  assert.equal(ref?.kind,'regional_pack');
+  assert.match(ref?.warning??'',/صادراتی.*ایران تأیید نشده/);
+  assert.equal(ref?.path,manifest.displayPath);
+  const source=readFileSync(new URL('../..'+'/'+manifest.sourceOriginalPath,import.meta.url));
+  const display=readFileSync(new URL('../..'+'/public'+manifest.displayPath,import.meta.url));
+  assert.equal(createHash('sha256').update(source).digest('hex'),manifest.sourceSha256);
+  assert.equal(createHash('sha256').update(display).digest('hex'),manifest.displaySha256);
+  assert.equal(display.toString('ascii',12,16),'VP8L');
+  const {atlasProductPhotoState}=await import('./publicAtlasProduct.ts');
+  assert.equal(atlasProductPhotoState(key).kind,'different-strength');
 });
 
 test('detail-only photo references have explicit search notices without exact-photo promotion',()=>{

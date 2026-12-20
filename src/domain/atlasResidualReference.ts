@@ -1,4 +1,5 @@
 import adultPack from '../data/catalog-review/20261220-owner-authorized-daroupakhsh-acetaminophen-325-photo.json';
+import iramox from '../data/catalog-review/20261220-iramox-250-export-reference.json';
 import regional from '../data/catalog-review/atlas-regional-pack-references.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import { findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
@@ -39,6 +40,13 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
     product.reportedIdentity?.pack==='5 عدد'&&product.reportedIdentity?.manufacturer==='کارخانجات دارو پخش'){
     return {kind:'adult_pack',path:adultPack.displayPath,title:'عکس بستهٔ بزرگسالان داروپخش، فقط برای شناسایی',
       warning:'روی این بسته «بزرگسالان» درج شده است. این عکس راهنمای مصرف کودک نیست و برای تعیین دوز یا جایگزینی استفاده نمی‌شود.'};
+  }
+  if(key===iramox.productKey&&iramox.displayScope==='atlas_detail_regional_reference_only'&&
+    iramox.iranianRetailPackVerified===false&&iramox.clinicalApprovalGranted===false&&
+    product.reportedIdentity?.active==='آموکسی‌سیلین'&&product.reportedIdentity?.strength==='250 mg/5 mL'){
+    return {kind:'regional_pack',path:iramox.displayPath,
+      title:'ایراموکس کوثر ۲۵۰ mg/5 mL · عکس بستهٔ صادراتی',
+      warning:'عکس واقعی ایراموکس ساخت کوثر با همان ماده، شکل و غلظت است؛ بستهٔ صادراتی است و ظاهر بستهٔ عرضه‌شده در ایران تأیید نشده. عکس دقیق محصول کوثر در ایران یا راهنمای تعیین دوز نیست.'};
   }
   const regionalPack=regional.entries.find(row=>row.productKey===key&&row.strength===product.reportedIdentity?.strength);
   if(regionalPack&&regional.displayScope==='atlas_detail_regional_reference_only'&&!regional.iranianPackVerified&&!regional.clinicalApprovalGranted){
