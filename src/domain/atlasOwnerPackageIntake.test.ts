@@ -493,7 +493,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.length, 129);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 105);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 108);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -558,5 +558,26 @@ test('new owner scene crops retain originals and distinct visual identities', ()
     const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6478-6497-6503/IMG_' + n + '-owner.webp', import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo!.originalSha256);
     assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
+});
+
+
+test('recovered hygiene manufacturer photos retain their originals and source receipts', () => {
+  const sources = [
+    ['irox-baby-shampoo', 'iroxcare.com'],
+    ['irox-baby-moisturizer-50', 'iroxcare.com'],
+    ['cinere-baby-moisturizer-75', 'cinere.ir'],
+  ] as const;
+  for (const [slug, host] of sources) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.evidenceType, 'manufacturer');
+    assert.equal(new URL(row.sourceUrl).hostname, host);
+    assert.equal(new URL(receipt.imageSourceUrl!).hostname, host);
+    assert.equal(receipt.imageRightsStatus, 'manufacturer_published_source');
+    assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    const bytes = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo!.originalSha256);
   }
 });

@@ -1848,10 +1848,14 @@
       "form": "شامپو",
       "pack": "نامشخص",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://iroxcare.com/product/%d8%b4%d8%a7%d9%85%d9%be%d9%88-%d8%a8%da%86%d9%87-%d8%a7%db%8c%d8%b1%d9%88%da%a9%d8%b3/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-irox-baby-shampoo.webp",
+        "sha256": "df043c6ebd9550ace7018a0c49335b7072e4f97ea92137dd412656e3c49ffb27",
+        "originalSha256": "97692d41cdf918a05b4328426c0606eed0d4864b1cfd0d370d22668a7f468fd8"
+      }
     },
     {
       "key": "pack:irox-kids-anti-dandruff-200",
@@ -1878,10 +1882,14 @@
       "form": "کرم",
       "pack": "۵۰ گرم",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://iroxcare.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DB%8C-%D8%A8%DA%86%D9%87/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://iroxcare.com/product/%da%a9%d8%b1%d9%85-%d9%85%d8%b1%d8%b7%d9%88%d8%a8-%da%a9%d9%86%d9%86%d8%af%d9%87-%d8%a8%da%86%d9%87-%d8%a7%db%8c%d8%b1%d9%88%da%a9%d8%b3/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-irox-baby-moisturizer-50.webp",
+        "sha256": "07d1b1400807eb5e45ae9cb3d28ac476d93074e8e0f051c6b8740ea99967a303",
+        "originalSha256": "bc53119b76406c56817780821b2264903ba00bd8ceb16b1bd2db7257cb10637a"
+      }
     },
     {
       "key": "pack:irox-creamy-baby-body-wash",
@@ -1908,10 +1916,14 @@
       "form": "کرم",
       "pack": "۷۵ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
       "sourceUrl": "https://cinere.ir/product/baby-moisturizing-cream/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-cinere-baby-moisturizer-75.webp",
+        "sha256": "63c7e950c6fa32ade4a1440fdbcd3d2ba488a371bbd7490b2221372b65f85d74",
+        "originalSha256": "2bfd99363f56ad243d5e2595bf9f78e2284767b79f686c919043eebcf52fa5fb"
+      }
     },
     {
       "key": "pack:cerita-kids-fortifying-200",
