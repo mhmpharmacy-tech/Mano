@@ -493,7 +493,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.length, 129);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 110);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 113);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -622,6 +622,43 @@ test('approved device and oral-care files remain bound to their exact separate i
     assert.equal(atlasProductPhotoState(key).kind, 'available');
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
     const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-device-oral/' + slug + '.' + ext, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+  }
+});
+
+test('three Ramin24 images preserve exact colors and do not infer the Frice pack size', () => {
+  const cases = [
+  [
+    "misswake-labubu-mouthwash-blue",
+    "webp",
+    "https://www.ramin24.com/storage/media/2026/11/7e45a46b-911d-4dcd-870e-e8acbd9af36d.webp",
+    "fabb4f6a04176cdf425dac68e25f955561cd674559b142c3d78551ea865729de"
+  ],
+  [
+    "misswake-labubu-mouthwash-pink",
+    "webp",
+    "https://www.ramin24.com/storage/media/2026/11/88f8190d-3c6b-46e8-893b-a8027cebcffa.webp",
+    "2e00b7879f8712f22e0413f2ca28e206f921826169e7681d32715f90d22b9960"
+  ],
+  [
+    "frice-kids-gel",
+    "webp",
+    "https://www.ramin24.com/storage/media/transfer-rosheh/6c8e8330-363a-416f-8215-cb37eba3eb47.webp",
+    "df5d43139bff5ad2fb4cd447ed78f76d72cb10b1beb7015a226363fcb3b9e9b5"
+  ]
+] as const;
+  for (const [slug, ext, url, hash] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.photo?.sourceImageUrl, url);
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    if (slug === 'frice-kids-gel') assert.equal(row.pack, 'نامشخص');
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-ramin-oral/' + slug + '.' + ext, import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
   }
 });
