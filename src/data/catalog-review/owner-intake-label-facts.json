@@ -598,7 +598,7 @@
     {
       "key": "pack:hihealth-orix-ors-orange-12",
       "sourceUrl": "https://asamdaroo.com/product/hi-health-orix-ors-12-effervescent-tablets/",
-      "labelScopeFa": "مرجع بازار و عکس لولهٔ اوریکس پرتقالی ۱۲ قرص جوشان؛ بروشور همین بسته در دسترس نبود.",
+      "labelScopeFa": "روی لوله، پرتقالی و ۱۲ قرص جوشان درج شده است؛ بروشور دقیق همین بسته در دسترس نبود.",
       "compositionBasisFa": null,
       "compositionFa": [],
       "allergensFa": null,
@@ -610,7 +610,7 @@
       "distinctionFa": "اوریکس معمولی پرتقالی ۱۲ عدد است؛ نه مدل ۱۰ عددی و نه اوریکس پلاس زینک.",
       "reviewHoldFa": "ترکیب دقیق و مقدار آب تا پیدا شدن پشت لوله یا بروشور همین مدل منتشر نمی‌شود.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": null
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-Orix-ORS-12-Effervescent-Tablets.jpg"
     },
     {
       "key": "pack:sanostol-immuno-orange-155",
@@ -722,7 +722,7 @@
     {
       "key": "pack:pediabest-multi-iron-zinc-30",
       "sourceUrl": "https://mosbatesabz.com/product/pedia-best-multi-zinc-iron/",
-      "labelScopeFa": "مرجع بازار برای مدل چندجزئی ۳۰ میلی‌لیتری.",
+      "labelScopeFa": "عکس جلوی بطری Multi + Iron + Zinc با نشان New Formula، طعم لیمو و پرتقال و حجم ۳۰ میلی‌لیتر.",
       "compositionBasisFa": null,
       "compositionFa": [
         "مولتی‌ویتامین، آهن و روی"
@@ -733,10 +733,10 @@
       "visibleWarningsFa": [
         "حاوی آهن است؛ آن را به‌عنوان پدیابست آهن تک‌جزئی یا مولتی‌ویتامین بدون آهن به‌کار نبرید."
       ],
-      "distinctionFa": "نام کامل Multi + Iron + Zinc و حجم ۳۰ میلی‌لیتر؛ با قطرهٔ آهن یا شربت Zinc Plus Multi ۱۵۰ میلی‌لیتر متفاوت است.",
+      "distinctionFa": "مدل Multi + Iron + Zinc طعم لیمو و پرتقال با سرنگ مدرج همراه بسته؛ نه قطرهٔ آهن یا شربت Zinc Plus Multi ۱۵۰ میلی‌لیتری.",
       "reviewHoldFa": "غلظت آهن و روی و مدت پس از بازکردن بدون برچسب دقیق منتشر نشده‌اند.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": null
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/05/Pedia-Best-Multi-Zinc-Iron-30-Ml.webp"
     },
     {
       "key": "pack:bebewink-defense-strawberry-150",
@@ -795,19 +795,19 @@
     {
       "key": "pack:intrapharm-folico-15",
       "sourceUrl": "https://intapharmlab.com/products/folico/",
-      "labelScopeFa": "معرفی سازنده برای قطره ۱۵ میلی‌لیتری؛ وجود قطره هم‌نام در کاتالوگ افق دارو ثبت شده است.",
-      "compositionBasisFa": null,
+      "labelScopeFa": "اطلاعات سازنده و عکس برچسب قطره شکلاتی ۱۵ میلی‌لیتری با نشان افق دارو.",
+      "compositionBasisFa": "جدول روی بطری، بر مبنای هر ۱ میلی‌لیتر؛ این واحد جدول است، نه مقدار مصرف.",
       "compositionFa": [
-        "اسید فولیک (ویتامین B9)؛ طعم شکلات در معرفی سازنده ذکر شده است."
+        "اسید فولیک (ویتامین B9): ۴۰۰ میکروگرم در هر ۱ میلی‌لیتر، مطابق جدول روی بطری."
       ],
       "allergensFa": null,
       "storageFa": "برای بستهٔ معرفی‌شده توسط سازنده: جای خشک، زیر ۲۵ درجه و دور از نور و رطوبت؛ برچسب بستهٔ در دست را ملاک قرار دهید.",
       "handlingFa": null,
       "visibleWarningsFa": [],
       "distinctionFa": "فولیکو قطرهٔ اسید فولیک است؛ با قطره‌های آهن لیپوزومال همین برند یکی نیست.",
-      "reviewHoldFa": "غلظت عددی، سن و مقدار مصرف با بروشور همین بستهٔ ایران تأیید نشده‌اند.",
+      "reviewHoldFa": "این مقدار برای شناسایی غلظت است؛ سن و مقدار مصرف با بروشور همین بسته در مانو تأیید نشده‌اند.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": "https://ofoghdarou.com/en/catalog/products/"
+      "secondarySourceUrl": "https://intapharmlab.com/_m/8b4533e748f2a589-1200.jpg"
     },
     {
       "key": "pack:simorgh-simovit-multivitamin-30",
@@ -848,6 +848,43 @@
       "reviewHoldFa": "مقدار روغن ماهی، EPA، DHA و ویتامین‌ها برای هر کپسول در متن همین صفحه نیامده است. سن و مقدار مصرف در مانو تأیید نشده است.",
       "labelPopulationFa": null,
       "secondarySourceUrl": null
+    },
+    {
+      "key": "pack:vivakids-kidybiome-inulin-baby-15",
+      "sourceUrl": "https://asamdaroo.com/product/viva-kids-kidy-biome-and-inulin-15-sachets/",
+      "labelScopeFa": "اطلاعات از جلو و پشت بستهٔ ۱۵ ساشه‌ای KidyBiome+Inulin BABY.",
+      "compositionBasisFa": "جدول بسته بر مبنای یک ساشه؛ این واحد جدول است، نه مقدار مصرف.",
+      "compositionFa": [
+        "بسته Lactobacillus rhamnosus را نام می‌برد و ۲٫۵ میلیارد CFU برای ترکیب پروبیوتیک درج می‌کند.",
+        "فیبر غذایی ۳٫۵ گرم؛ اینولین در نام و متن بسته آمده، اما عدد فیبر الزاماً مقدار اینولین خالص نیست."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [],
+      "distinctionFa": "نسخهٔ BABY حاوی اینولین؛ با نسخه D3، Kids یا قطره LacInfant یکی نیست.",
+      "reviewHoldFa": "کد دقیق سویه، شرایط نگهداری و دستور مصرف در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Viva-Kids-Kidy-Biome-and-Inulin-15-Sachets.jpg"
+    },
+    {
+      "key": "pack:vanda-hemosom-plus-150",
+      "sourceUrl": "https://asamdaroo.com/product/vanda-pharmed-hemosom-plus-suspension-150-ml/",
+      "labelScopeFa": "عکس جلوی جعبهٔ سوسپانسیون خوراکی توت‌فرنگی هموسام پلاس واندا، ۱۵۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "آهن سوکروـلیپوزومال، اسید فولیک و ویتامین B12 روی بسته درج شده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "فرآورده حاوی آهن است؛ مقدار آهن را از نوشتهٔ جلوی جعبه به‌تنهایی به میلی‌گرم بر میلی‌لیتر تبدیل نکنید."
+      ],
+      "distinctionFa": "این ورودی سوسپانسیون Plus توت‌فرنگی ۱۵۰ میلی‌لیتری است.",
+      "reviewHoldFa": "بدون مبنای خوانای جدول همین بسته، غلظت آهن و دستور مصرف نمایش داده نمی‌شود.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Vanda-Pharmed-Hemosom-Plus-Suspension-150-Ml.jpg"
     }
   ]
 }
