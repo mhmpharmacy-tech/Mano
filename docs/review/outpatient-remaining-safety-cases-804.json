@@ -2,32 +2,62 @@
   "status": "REVIEW_ONLY",
   "runtimeEnabled": false,
   "clinicalApproved": false,
-  "testsExecuted": false,
-  "sourceStatus": "prior issue references; independently reverify exact label and section before activation",
+  "sourceStatus": "Product-specific external comparators only. Alerts are synthetic review criteria, not local labeling.",
   "entries": [
     {
       "drug": "beclomethasone",
-      "source": "https://www.medicines.org.uk/emc/",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccd3aaec-4892-40d0-ad60-3e570178fbe1",
       "iranLabelVerified": false,
       "cases": [
         {
           "id": "beclomethasone-1",
           "input": "nasal product selected for pulmonary use",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 97,
+          "facts": [
+            "product:nasal",
+            "intended:inhalation"
+          ],
+          "expectedCodes": [
+            "WRONG_ROUTE"
+          ]
         },
         {
           "id": "beclomethasone-2",
           "input": "unknown inhaler device",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 71,
+          "facts": [
+            "device:unknown"
+          ],
+          "expectedCodes": [
+            "UNVERIFIED_DEVICE"
+          ]
         },
         {
           "id": "beclomethasone-3",
           "input": "acute breathing difficulty treated as maintenance-only",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": true
+          "expected": "urgent assessment without waiting for routine review",
+          "urgentAssessmentReview": true,
+          "ageMonths": 84,
+          "facts": [
+            "breathing:acute",
+            "plan:maintenance-only"
+          ],
+          "expectedCodes": [
+            "ACUTE_BREATHING"
+          ]
         }
+      ],
+      "referenceScope": "US QVAR RediHaler, asthma maintenance from age four. Beconase AQ is intranasal. Products and devices are not interchangeable.",
+      "sourceSections": [
+        "Indications and usage",
+        "Dosage and administration"
+      ],
+      "additionalSources": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e8f7981-f2ca-4b56-8759-4f18cf9706c8"
       ]
     },
     {
@@ -38,21 +68,49 @@
         {
           "id": "bisacodyl-1",
           "input": "unexplained abdominal pain with vomiting",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 107,
+          "facts": [
+            "pain:abdominal",
+            "vomiting"
+          ],
+          "expectedCodes": [
+            "GI_SYMPTOMS"
+          ]
         },
         {
           "id": "bisacodyl-2",
           "input": "cannot swallow enteric tablet intact",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 81,
+          "facts": [
+            "product:enteric-tablet",
+            "swallow:cannot-intact"
+          ],
+          "expectedCodes": [
+            "TABLET_INTEGRITY"
+          ]
         },
         {
           "id": "bisacodyl-3",
           "input": "unknown rectal versus oral formulation",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 93,
+          "facts": [
+            "route:unknown"
+          ],
+          "expectedCodes": [
+            "UNVERIFIED_PRODUCT"
+          ]
         }
+      ],
+      "referenceScope": "US delayed-release oral tablet for occasional constipation. Under six requires physician input. Keep rectal products separate.",
+      "sourceSections": [
+        "Warnings",
+        "Directions"
       ]
     },
     {
@@ -63,21 +121,51 @@
         {
           "id": "dimenhydrinate-1",
           "input": "infant self-treatment",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 10,
+          "facts": [
+            "use:self-care"
+          ],
+          "expectedCodes": [
+            "AGE_RESTRICTION"
+          ]
         },
         {
           "id": "dimenhydrinate-2",
           "input": "concurrent sedative",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 97,
+          "facts": [
+            "co:sedative"
+          ],
+          "expectedCodes": [
+            "ADDITIVE_SEDATION"
+          ]
         },
         {
           "id": "dimenhydrinate-3",
           "input": "unknown concentration",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 58,
+          "facts": [
+            "strength:unknown"
+          ],
+          "expectedCodes": [
+            "UNVERIFIED_PRODUCT"
+          ]
         }
+      ],
+      "referenceScope": "US motion sickness products. Under two requires physician direction. The syrup is a separate external reference only.",
+      "sourceSections": [
+        "Uses",
+        "Warnings",
+        "Directions"
+      ],
+      "additionalSources": [
+        "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d955f612-1265-f1be-e053-2995a90a5345"
       ]
     },
     {
@@ -88,21 +176,52 @@
         {
           "id": "diclofenac-1",
           "input": "concurrent ibuprofen",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 104,
+          "facts": [
+            "co:ibuprofen"
+          ],
+          "expectedCodes": [
+            "NSAID_OVERLAP"
+          ]
         },
         {
           "id": "diclofenac-2",
           "input": "dehydration",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 96,
+          "facts": [
+            "dehydration"
+          ],
+          "expectedCodes": [
+            "RENAL_RISK"
+          ]
         },
         {
           "id": "diclofenac-3",
           "input": "unknown strength",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 114,
+          "facts": [
+            "strength:unknown"
+          ],
+          "expectedCodes": [
+            "UNVERIFIED_PRODUCT"
+          ]
         }
+      ],
+      "referenceScope": "UK 12.5/25 mg suppositories have narrow indications (juvenile chronic arthritis 1–12 years, postoperative pain from six). No routine antipyretic inference. UK 50/100 mg suppositories are outside this pediatric label.",
+      "sourceSections": [
+        "4.1",
+        "4.3",
+        "4.4",
+        "4.5"
+      ],
+      "additionalSources": [
+        "https://www.medicinesforchildren.org.uk/medicines/diclofenac-for-pain-and-inflammation/"
       ]
     },
     {
@@ -113,21 +232,52 @@
         {
           "id": "aluminum-hydroxide-1",
           "input": "renal impairment",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 110,
+          "facts": [
+            "renal:impaired"
+          ],
+          "expectedCodes": [
+            "RENAL_RISK"
+          ]
         },
         {
           "id": "aluminum-hydroxide-2",
           "input": "concurrent levothyroxine",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 133,
+          "facts": [
+            "co:levothyroxine"
+          ],
+          "expectedCodes": [
+            "ABSORPTION"
+          ]
         },
         {
           "id": "aluminum-hydroxide-3",
           "input": "unknown combination formulation",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 124,
+          "facts": [
+            "form:unknown"
+          ],
+          "expectedCodes": [
+            "UNVERIFIED_PRODUCT"
+          ]
         }
+      ],
+      "referenceScope": "UK Maalox Plus combination only. Renal failure and other renal impairment require distinction. Check levothyroxine absorption against its own label.",
+      "sourceSections": [
+        "4.3",
+        "4.4",
+        "4.5",
+        "Levothyroxine 7.1"
+      ],
+      "additionalSources": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9d1aaa2d-c8c0-478f-8540-f92f6512cfcb"
       ]
     },
     {
@@ -138,21 +288,50 @@
         {
           "id": "clarithromycin-1",
           "input": "known QT prolongation",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 80,
+          "facts": [
+            "history:long-qt"
+          ],
+          "expectedCodes": [
+            "QT_HISTORY"
+          ]
         },
         {
           "id": "clarithromycin-2",
           "input": "renal impairment",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 79,
+          "facts": [
+            "renal:impaired"
+          ],
+          "expectedCodes": [
+            "RENAL_RISK"
+          ]
         },
         {
           "id": "clarithromycin-3",
           "input": "unknown suspension concentration",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 45,
+          "facts": [
+            "product:suspension",
+            "strength:unknown"
+          ],
+          "expectedCodes": [
+            "UNVERIFIED_PRODUCT"
+          ]
         }
+      ],
+      "referenceScope": "UK 125 mg/5 mL suspension for specified infections, six months to 12 years. Review QT history, interacting medicines and kidney function.",
+      "sourceSections": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.5"
       ]
     },
     {
@@ -163,21 +342,49 @@
         {
           "id": "fluconazole-1",
           "input": "QT-risk combination",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 76,
+          "facts": [
+            "co:erythromycin"
+          ],
+          "expectedCodes": [
+            "QT_COMBINATION"
+          ]
         },
         {
           "id": "fluconazole-2",
           "input": "renal impairment",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 97,
+          "facts": [
+            "renal:impaired"
+          ],
+          "expectedCodes": [
+            "RENAL_RISK"
+          ]
         },
         {
           "id": "fluconazole-3",
           "input": "unknown indication",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 94,
+          "facts": [
+            "indication:unknown"
+          ],
+          "expectedCodes": [
+            "INDICATION_REQUIRED"
+          ]
         }
+      ],
+      "referenceScope": "UK Diflucan 40 mg/mL oral suspension. Indication and renal review required. Erythromycin is a specific contraindicated combination.",
+      "sourceSections": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.5"
       ]
     },
     {
@@ -188,21 +395,50 @@
         {
           "id": "miconazole-1",
           "input": "infant with swallowing difficulty offered oral gel",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 7,
+          "facts": [
+            "product:oral-gel",
+            "swallow:impaired"
+          ],
+          "expectedCodes": [
+            "CHOKING_RISK"
+          ]
         },
         {
           "id": "miconazole-2",
           "input": "concurrent warfarin",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 119,
+          "facts": [
+            "product:oral-gel",
+            "co:warfarin"
+          ],
+          "expectedCodes": [
+            "BLEEDING_INTERACTION"
+          ]
         },
         {
           "id": "miconazole-3",
           "input": "unknown topical versus oral route",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 25,
+          "facts": [
+            "route:unknown"
+          ],
+          "expectedCodes": [
+            "UNVERIFIED_PRODUCT"
+          ]
         }
+      ],
+      "referenceScope": "UK Daktarin oral gel. Under four months or inadequate swallowing reflex is contraindicated. Review maturity separately for preterm infants and delayed development. Warfarin requires interaction review.",
+      "sourceSections": [
+        "4.3",
+        "4.4",
+        "4.5"
       ]
     },
     {
@@ -213,21 +449,49 @@
         {
           "id": "hydroxyzine-1",
           "input": "known QT prolongation",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 144,
+          "facts": [
+            "history:long-qt"
+          ],
+          "expectedCodes": [
+            "QT_HISTORY"
+          ]
         },
         {
           "id": "hydroxyzine-2",
           "input": "concurrent sedative",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 107,
+          "facts": [
+            "co:sedative"
+          ],
+          "expectedCodes": [
+            "ADDITIVE_SEDATION"
+          ]
         },
         {
           "id": "hydroxyzine-3",
           "input": "electrolyte abnormality",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 106,
+          "facts": [
+            "lab:significant-low-potassium"
+          ],
+          "expectedCodes": [
+            "ELECTROLYTE_QT"
+          ]
         }
+      ],
+      "referenceScope": "UK 10 mg tablets. Check QT history, significant hypokalaemia or hypomagnesaemia, and additive sedation. Do not translate tablet directions to Iranian syrups.",
+      "sourceSections": [
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5"
       ]
     },
     {
@@ -238,22 +502,53 @@
         {
           "id": "terbutaline-1",
           "input": "duplicate SABA",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 134,
+          "facts": [
+            "co:salbutamol"
+          ],
+          "expectedCodes": [
+            "SABA_OVERLAP"
+          ]
         },
         {
           "id": "terbutaline-2",
           "input": "worsening dyspnea despite reliever",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": true
+          "expected": "urgent assessment without waiting for routine review",
+          "urgentAssessmentReview": true,
+          "ageMonths": 116,
+          "facts": [
+            "breathing:worse-after-reliever"
+          ],
+          "expectedCodes": [
+            "RELIEVER_FAILURE"
+          ]
         },
         {
           "id": "terbutaline-3",
           "input": "unknown device",
-          "expected": "flag for pharmacist assessment; no automatic recommendation",
-          "urgentAssessmentReview": false
+          "expected": "hold for pharmacist assessment",
+          "urgentAssessmentReview": false,
+          "ageMonths": 125,
+          "facts": [
+            "device:unknown"
+          ],
+          "expectedCodes": [
+            "UNVERIFIED_DEVICE"
+          ]
         }
+      ],
+      "referenceScope": "UK Bricanyl Turbohaler inhalation powder. Review reliever response, other bronchodilators and potassium-depleting therapy. Exclude oral and injectable extrapolation.",
+      "sourceSections": [
+        "4.1",
+        "4.2",
+        "4.4",
+        "4.5"
       ]
     }
-  ]
+  ],
+  "doseCalculationEligible": false,
+  "iranLabelVerified": false,
+  "reviewed": "2026-12-20"
 }

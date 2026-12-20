@@ -13,7 +13,7 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     },
     {
       "id": "beclomethasone",
@@ -21,7 +21,7 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     },
     {
       "id": "bisacodyl",
@@ -29,7 +29,7 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     },
     {
       "id": "dimenhydrinate",
@@ -37,7 +37,7 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     },
     {
       "id": "diclofenac",
@@ -45,7 +45,7 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     },
     {
       "id": "aluminum-hydroxide",
@@ -53,7 +53,7 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     },
     {
       "id": "clarithromycin",
@@ -61,7 +61,7 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     },
     {
       "id": "fluconazole",
@@ -69,7 +69,7 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     },
     {
       "id": "miconazole",
@@ -77,7 +77,7 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     },
     {
       "id": "hydroxyzine",
@@ -85,7 +85,7 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     },
     {
       "id": "terbutaline",
@@ -93,13 +93,13 @@
       "iranLabelVerified": false,
       "clinicalApproved": false,
       "runtimeEnabled": false,
-      "testsExecuted": false
+      "doseCalculationEligible": false
     }
   ],
   "deferred": [
     "methylprednisolone systemic",
     "natamycin"
   ],
-  "verifiedSourceThisPass": "https://www.medicines.org.uk/emc/product/869/smpc",
-  "limitations": "Candidate index only; reconcile existing records and archives, verify each source and Iranian formulation before implementation."
+  "limitations": "Unapproved outpatient candidates. Source scope and reconciliation are documented with #804. No verified local label, pediatric authorization, current stock, dose or family release.",
+  "iranLabelVerified": false
 }

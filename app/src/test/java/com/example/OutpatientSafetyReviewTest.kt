@@ -1,43 +1,139 @@
 package com.example
 
+import com.example.domain.util.MedicationClinicalBridge
 import java.io.File
 import kotlinx.serialization.json.*
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class OutpatientSafetyReviewTest {
-  private fun read(name: String): JsonObject {
-    val relative = "docs/review/$name.json"
-    val file = listOf(File(relative), File("..", relative)).firstOrNull { it.isFile }
-      ?: error("Missing $relative")
-    return Json.parseToJsonElement(file.readText()).jsonObject
+  private fun source(path: String): String =
+    (listOf(File(path), File("..", path)).firstOrNull { it.isFile }
+      ?: error("Missing $path")).readText()
+
+  private fun read(name: String) =
+    Json.parseToJsonElement(source("docs/review/outpatient-$name-804.json")).jsonObject
+
+  private fun JsonObject.rows(key: String) = getValue(key).jsonArray.map { it.jsonObject }
+  private fun JsonObject.text(key: String) = getValue(key).jsonPrimitive.content
+  private fun JsonObject.strings(key: String) = getValue(key).jsonArray.map {
+    require(it.jsonPrimitive.isString)
+    it.jsonPrimitive.content
+  }
+
+  private val index = read("medication-gap")
+  private val first = read("clindamycin-safety-cases")
+  private val rest = read("remaining-safety-cases")
+  private val book = read("review-rules")
+  private val validation = read("safety-validation")
+  private val rules = book.rows("rules")
+  private val candidates = listOf(first) + rest.rows("entries")
+  private val safetyIds = setOf("benzocaine", "codeine", "doxycycline", "lidocaine",
+    "promethazine", "pseudoephedrine", "tramadol")
+  private val drugs = index.rows("entries").map { it.text("id") }.toSet() + safetyIds
+  private fun cases(group: JsonObject) =
+    group.rows(if (group == first) "proposedCases" else "cases")
+
+  private data class Result(val codes: Set<String>, val urgent: Boolean, val matched: List<JsonObject>)
+
+  // Only raw observations enter this test interpreter. A non-urgent result remains held.
+  private fun assess(drug: String, age: JsonElement?, facts: List<String>): Result {
+    val months = (age as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull?.takeIf { it in 0..215 }
+    val codes = mutableSetOf<String>()
+    if (months == null) codes.add("AGE_UNKNOWN")
+    if (drug !in drugs) codes.add("UNKNOWN_DRUG")
+    val matched = rules.filter { rule ->
+      val under = rule["underMonths"]?.jsonPrimitive?.int
+      (rule.text("drug") == "*" || rule.text("drug") == drug) &&
+        (under == null || (months != null && months < under)) &&
+        ("all" !in rule || rule.strings("all").all { it in facts }) &&
+        ("any" !in rule || rule.strings("any").any { it in facts })
+    }
+    matched.forEach { codes.add(it.text("code")) }
+    return Result(codes, matched.any { it["urgent"] == JsonPrimitive(true) }, matched)
   }
 
   @Test
-  fun reviewCandidatesRemainCompleteAndDisabled() {
-    val index = read("outpatient-medication-gap-804")
-    val first = read("outpatient-clindamycin-safety-cases-804")
-    val rest = read("outpatient-remaining-safety-cases-804")
-    for (doc in listOf(index, first, rest)) {
-      assertEquals("REVIEW_ONLY", doc.getValue("status").jsonPrimitive.content)
-      assertFalse(doc.getValue("runtimeEnabled").jsonPrimitive.boolean)
-      assertFalse(doc.getValue("clinicalApproved").jsonPrimitive.boolean)
+  fun candidatesRemainOutsideTheMedicationBridge() {
+    val disabled = listOf("runtimeEnabled", "clinicalApproved", "doseCalculationEligible", "iranLabelVerified")
+    for (doc in listOf(index, first, rest, book, validation)) {
+      assertEquals("REVIEW_ONLY", doc.text("status"))
+      disabled.forEach { key -> assertEquals(key, JsonPrimitive(false), doc.getValue(key)) }
     }
-    val entries = index.getValue("entries").jsonArray.map { it.jsonObject }
-    val remaining = rest.getValue("entries").jsonArray.map { it.jsonObject }
-    val ids = listOf(first.getValue("drug").jsonPrimitive.content) +
-      remaining.map { it.getValue("drug").jsonPrimitive.content }
+    assertEquals("pediatric outpatient", index.text("scope"))
+    assertEquals(listOf("methylprednisolone systemic", "natamycin"), index.strings("deferred"))
+    val ids = index.rows("entries").map { entry ->
+      disabled.forEach { key -> assertEquals(key, JsonPrimitive(false), entry.getValue(key)) }
+      entry.text("id")
+    }
     assertEquals(11, ids.size)
     assertEquals(11, ids.toSet().size)
-    assertEquals(entries.map { it.getValue("id").jsonPrimitive.content }.sorted(), ids.sorted())
-    val cases = first.getValue("proposedCases").jsonArray +
-      remaining.flatMap { it.getValue("cases").jsonArray }
-    assertEquals(34, cases.size)
-    assertEquals(34, cases.map { it.jsonObject.getValue("id").jsonPrimitive.content }.toSet().size)
-    assertFalse(index.getValue("doseCalculationEligible").jsonPrimitive.boolean)
-    assertFalse(first.getValue("iranLabelVerified").jsonPrimitive.boolean)
-    for (entry in entries + remaining) {
-      assertFalse(entry.getValue("iranLabelVerified").jsonPrimitive.boolean)
+    assertEquals(ids.sorted(), candidates.map { it.text("drug") }.sorted())
+    val references = book.getValue("safetyReferences").jsonObject
+    assertEquals(safetyIds, references.keys)
+    for (ref in references.values) {
+      val urls = ref.jsonObject.strings("sources")
+      assertTrue(urls.isNotEmpty() && urls.all { it.startsWith("https://") })
+    }
+    val caseIds = candidates.flatMap { group ->
+      assertEquals(JsonPrimitive(false), group.getValue("iranLabelVerified"))
+      assertTrue(group.text("source").startsWith("https://"))
+      assertTrue(group.strings("sourceSections").isNotEmpty())
+      assertEquals(if (group.text("drug") == "clindamycin") 4 else 3, cases(group).size)
+      cases(group).map { it.text("id") }
+    }
+    assertEquals(34, caseIds.size)
+    assertEquals(34, caseIds.toSet().size)
+    val bridge = MedicationClinicalBridge.loadManifest(source("src/data/clinical-rules/medication-clinical-bridge.json"))
+    assertNotNull(bridge)
+    assertEquals(false, bridge?.policy?.publishUnapprovedDossiersToFamilyAllowed)
+    for (id in drugs + setOf("beclometasone", "aluminium-hydroxide")) {
+      assertNull(id, MedicationClinicalBridge.findBySlug(bridge, id))
+    }
+  }
+
+  @Test
+  fun all34ScenariosAnd53ControlsExerciseTheSharedReviewRules() {
+    val observed = mutableSetOf<JsonObject>()
+    for (rule in rules) {
+      assertTrue(rule.text("drug") == "*" || rule.text("drug") in drugs)
+      assertTrue(rule.text("code").isNotBlank())
+      assertTrue(listOf("all", "any").any { it in rule && rule.strings(it).isNotEmpty() })
+      rule["urgent"]?.let { assertEquals(JsonPrimitive(true), it) }
+      rule["underMonths"]?.jsonPrimitive?.let { assertTrue(!it.isString && it.int in 1..216) }
+    }
+    fun verify(drug: String, row: JsonObject, label: String) {
+      val result = assess(drug, row.getValue("ageMonths"), row.strings("facts"))
+      assertEquals(label, row.getValue("urgentAssessmentReview"), JsonPrimitive(result.urgent))
+      assertEquals(label, row.strings("expectedCodes").sorted(), result.codes.sorted())
+      observed.addAll(result.matched)
+    }
+    for (group in candidates) {
+      for (row in cases(group)) {
+        assertTrue(row.text("id").isNotBlank() && row.strings("expectedCodes").isNotEmpty())
+        verify(group.text("drug"), row, row.text("id"))
+      }
+    }
+    val controls = validation.rows("controls")
+    assertEquals(53, controls.size)
+    controls.forEachIndexed { i, row -> verify(row.text("drug"), row, "control $i") }
+    assertTrue("Untested rules: ${rules - observed}", observed.containsAll(rules))
+  }
+
+  @Test
+  fun invalidAgeCannotSuppressUrgentReferral() {
+    for (age in listOf(null, JsonNull, JsonPrimitive(-1), JsonPrimitive(1.5),
+      JsonPrimitive("12"), JsonPrimitive(true), JsonPrimitive(216))) {
+      val result = assess("unknown", age, listOf("overdose:suspected", "weight:unknown"))
+      assertTrue(result.urgent)
+      assertEquals(setOf("AGE_UNKNOWN", "UNKNOWN_DRUG", "POSSIBLE_POISONING", "MISSING_WEIGHT"), result.codes)
+    }
+    for (drug in drugs) {
+      assertTrue(assess(drug, JsonPrimitive(120), emptyList()).codes.isEmpty())
+      assertTrue(assess(drug, JsonPrimitive(0), listOf("ingestion:accidental")).urgent)
     }
   }
 }

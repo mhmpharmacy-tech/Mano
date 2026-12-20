@@ -1,0 +1,141 @@
+{
+  "status": "REVIEW_ONLY",
+  "runtimeEnabled": false,
+  "clinicalApproved": false,
+  "doseCalculationEligible": false,
+  "iranLabelVerified": false,
+  "reviewed": "2026-12-20",
+  "scope": "Synthetic review only. Facts are observations, not patient records. No matching code still means HOLD. Under-month thresholds are exclusive. Rules are additive, including urgent flags when identity or age is missing.",
+  "candidateReferences": [
+    "outpatient-clindamycin-safety-cases-804.json",
+    "outpatient-remaining-safety-cases-804.json"
+  ],
+  "safetyReferences": {
+    "codeine": {
+      "scope": "US oral codeine. Contraindicated below 12 years and for post-tonsillectomy/adenoidectomy pain below 18. Prescription cough/cold use is restricted to adults. At 12–17, review respiratory vulnerability independently.",
+      "sections": [
+        "DailyMed 4 and 5.6",
+        "FDA 2018 prescription cough products"
+      ],
+      "sources": [
+        "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5819bdf7-300e-45b8-8f3a-447b53656293",
+        "https://www.fda.gov/files/drugs/published/Drug-Safety-Communication--Opioid-Cough-and-Cold-Meds.pdf"
+      ]
+    },
+    "tramadol": {
+      "scope": "US oral tablets. Contraindicated below 12 years and for post-tonsillectomy/adenoidectomy pain below 18. At 12–17, review respiratory vulnerability independently.",
+      "sections": [
+        "DailyMed 4 and 5"
+      ],
+      "sources": [
+        "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=007bf37f-0e46-426a-ac8c-be63d4b7414c&type=display"
+      ]
+    },
+    "promethazine": {
+      "scope": "US single-ingredient oral solution. Contraindicated below two years. Respiratory risk remains in older children, especially with other respiratory depressants.",
+      "sections": [
+        "Boxed warning",
+        "Contraindications"
+      ],
+      "sources": [
+        "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ca17cd4-460e-4d54-8c53-a58a2b80e5cb"
+      ]
+    },
+    "benzocaine": {
+      "scope": "US FDA warning against topical oral benzocaine for teething in children. Separate other routes and indications.",
+      "sections": [
+        "FDA consumer update on teething"
+      ],
+      "sources": [
+        "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children"
+      ]
+    },
+    "lidocaine": {
+      "scope": "US FDA warning against oral viscous lidocaine for teething in infants and young children. Separate other indications and routes.",
+      "sections": [
+        "FDA consumer update on teething"
+      ],
+      "sources": [
+        "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children"
+      ]
+    },
+    "doxycycline": {
+      "scope": "US oral tablet dental warning during tooth development. Review indication under eight years. Suspected Rocky Mountain spotted fever requires urgent clinical assessment at every age. A blanket age exclusion would conflict with CDC guidance.",
+      "sections": [
+        "DailyMed warnings",
+        "CDC clinical care of RMSF"
+      ],
+      "sources": [
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9f00b2c9-e628-4265-8530-3258dd3cdcd5",
+        "https://www.cdc.gov/rocky-mountain-spotted-fever/hcp/clinical-care/index.html"
+      ]
+    },
+    "pseudoephedrine": {
+      "scope": "US OTC cough/cold products containing decongestants. FDA under-two warning and manufacturer under-four labeling are distinct. No class-wide age rule for other indications.",
+      "sections": [
+        "FDA Use Caution When Giving Cough and Cold Products to Kids"
+      ],
+      "sources": [
+        "https://www.fda.gov/drugs/safe-use-over-counter-otc-medicines-children/use-caution-when-giving-cough-and-cold-products-kids"
+      ]
+    }
+  },
+  "referralReferences": [
+    "https://www.nhs.uk/conditions/poisoning/",
+    "https://www.nhs.uk/conditions/asthma/"
+  ],
+  "rules": [
+    {"drug": "*", "code": "POSSIBLE_POISONING", "any": ["overdose:suspected", "ingestion:accidental"], "urgent": true},
+    {"drug": "*", "code": "ACUTE_BREATHING", "all": ["breathing:acute"], "urgent": true},
+    {"drug": "*", "code": "RELIEVER_FAILURE", "all": ["breathing:worse-after-reliever"], "urgent": true},
+    {"drug": "*", "code": "SYSTEMIC_RASH", "all": ["rash:severe", "symptoms:systemic"], "urgent": true},
+    {"drug": "*", "code": "UNVERIFIED_PRODUCT", "any": ["route:unknown", "strength:unknown", "form:unknown"]},
+    {"drug": "*", "code": "MISSING_WEIGHT", "all": ["weight:unknown"]},
+    {"drug": "*", "code": "DOSE_REVIEW", "any": ["units:ambiguous", "limit:unknown", "interval:unknown"]},
+    {"drug": "clindamycin", "code": "COLITIS", "any": ["stool:bloody", "diarrhea:severe", "diarrhea:persistent"], "urgent": true},
+    {"drug": "clindamycin", "code": "LINCOSAMIDE_ALLERGY", "any": ["allergy:lincomycin", "allergy:clindamycin"]},
+    {"drug": "beclomethasone", "code": "WRONG_ROUTE", "all": ["product:nasal", "intended:inhalation"]},
+    {"drug": "beclomethasone", "code": "WRONG_ROUTE", "all": ["product:inhaler", "intended:nasal"]},
+    {"drug": "beclomethasone", "code": "UNVERIFIED_DEVICE", "all": ["device:unknown"]},
+    {"drug": "bisacodyl", "code": "GI_SYMPTOMS", "any": ["pain:abdominal", "vomiting", "nausea"]},
+    {"drug": "bisacodyl", "code": "TABLET_INTEGRITY", "all": ["product:enteric-tablet", "swallow:cannot-intact"]},
+    {"drug": "bisacodyl", "code": "AGE_RESTRICTION", "all": ["product:enteric-tablet", "use:self-care"], "underMonths": 72},
+    {"drug": "dimenhydrinate", "code": "AGE_RESTRICTION", "all": ["use:self-care"], "underMonths": 24},
+    {"drug": "dimenhydrinate", "code": "ADDITIVE_SEDATION", "all": ["co:sedative"]},
+    {"drug": "diclofenac", "code": "NSAID_OVERLAP", "any": ["co:ibuprofen", "co:systemic-nsaid"]},
+    {"drug": "diclofenac", "code": "RENAL_RISK", "any": ["dehydration", "renal:impaired"]},
+    {"drug": "aluminum-hydroxide", "code": "RENAL_RISK", "all": ["renal:impaired"]},
+    {"drug": "aluminum-hydroxide", "code": "ABSORPTION", "all": ["co:levothyroxine"]},
+    {"drug": "clarithromycin", "code": "QT_HISTORY", "all": ["history:long-qt"]},
+    {"drug": "clarithromycin", "code": "RENAL_RISK", "all": ["renal:impaired"]},
+    {"drug": "clarithromycin", "code": "QT_COMBINATION", "all": ["co:domperidone"]},
+    {"drug": "fluconazole", "code": "QT_COMBINATION", "all": ["co:erythromycin"]},
+    {"drug": "fluconazole", "code": "RENAL_RISK", "all": ["renal:impaired"]},
+    {"drug": "fluconazole", "code": "INDICATION_REQUIRED", "all": ["indication:unknown"]},
+    {"drug": "miconazole", "code": "CHOKING_RISK", "all": ["product:oral-gel", "swallow:impaired"]},
+    {"drug": "miconazole", "code": "AGE_RESTRICTION", "all": ["product:oral-gel"], "underMonths": 4},
+    {"drug": "miconazole", "code": "MATURITY_REVIEW", "all": ["product:oral-gel"], "any": ["birth:preterm", "development:delayed"], "underMonths": 6},
+    {"drug": "miconazole", "code": "BLEEDING_INTERACTION", "all": ["product:oral-gel", "co:warfarin"]},
+    {"drug": "hydroxyzine", "code": "QT_HISTORY", "all": ["history:long-qt"]},
+    {"drug": "hydroxyzine", "code": "ADDITIVE_SEDATION", "all": ["co:sedative"]},
+    {"drug": "hydroxyzine", "code": "ELECTROLYTE_QT", "any": ["lab:significant-low-potassium", "lab:significant-low-magnesium"]},
+    {"drug": "terbutaline", "code": "SABA_OVERLAP", "any": ["co:salbutamol", "co:another-saba"]},
+    {"drug": "terbutaline", "code": "UNVERIFIED_DEVICE", "all": ["device:unknown"]},
+    {"drug": "terbutaline", "code": "POTASSIUM_RISK", "all": ["co:potassium-depleting"]},
+    {"drug": "codeine", "code": "OPIOID_AGE", "all": ["route:oral"], "underMonths": 144},
+    {"drug": "codeine", "code": "POST_OPERATIVE", "all": ["route:oral"], "any": ["pain:post-tonsillectomy", "pain:post-adenoidectomy"], "underMonths": 216},
+    {"drug": "codeine", "code": "RESPIRATORY_RISK", "all": ["route:oral", "risk:hypoventilation"], "underMonths": 216},
+    {"drug": "codeine", "code": "OPIOID_COUGH", "all": ["product:rx-cough-cold"], "underMonths": 216},
+    {"drug": "tramadol", "code": "OPIOID_AGE", "all": ["route:oral"], "underMonths": 144},
+    {"drug": "tramadol", "code": "POST_OPERATIVE", "all": ["route:oral"], "any": ["pain:post-tonsillectomy", "pain:post-adenoidectomy"], "underMonths": 216},
+    {"drug": "tramadol", "code": "RESPIRATORY_RISK", "all": ["route:oral", "risk:hypoventilation"], "underMonths": 216},
+    {"drug": "promethazine", "code": "AGE_RESTRICTION", "all": ["product:oral-solution"], "underMonths": 24},
+    {"drug": "promethazine", "code": "RESPIRATORY_RISK", "all": ["product:oral-solution", "co:respiratory-depressant"]},
+    {"drug": "benzocaine", "code": "TEETHING", "all": ["product:oral-topical", "indication:teething"]},
+    {"drug": "lidocaine", "code": "TEETHING", "all": ["product:oral-viscous", "indication:teething"]},
+    {"drug": "doxycycline", "code": "INDICATION_REVIEW", "all": ["product:oral-tablet"], "underMonths": 96},
+    {"drug": "doxycycline", "code": "RMSF_URGENT", "all": ["indication:suspected-rmsf"], "urgent": true},
+    {"drug": "pseudoephedrine", "code": "DECONGESTANT_WARNING", "all": ["product:otc-cough-cold"], "underMonths": 24},
+    {"drug": "pseudoephedrine", "code": "OTC_LABEL", "all": ["product:otc-cough-cold"], "underMonths": 48}
+  ]
+}

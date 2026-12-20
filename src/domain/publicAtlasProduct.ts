@@ -12,7 +12,9 @@ type Visual = { productKey: string; sourceProductKey?: string; name: string; pat
 export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null };
 type Entry = { visual: Visual; representative: boolean };
 const excluded = new Set<string>(scope.excludedKeys);
-const products = new Map((catalog.items as AtlasProduct[]).filter(p=>!excluded.has(p.key)).map(p=>[p.key,p]));
+// Owner-directed public Atlas visibility only; keep the shared clinical/native catalog intact.
+const retiredFromPublicAtlas = new Set<string>(['family:oseltamivir-mahhakim-60']);
+const products = new Map((catalog.items as AtlasProduct[]).filter(p=>!excluded.has(p.key)&&!retiredFromPublicAtlas.has(p.key)).map(p=>[p.key,p]));
 const photos = new Map<string, Entry>();
 const directKeys = new Set(published.entries.map(v=>v.productKey));
 // Mirrors the reviewed, explicit brand-alias allowlist in build-complete-image-queue.py.

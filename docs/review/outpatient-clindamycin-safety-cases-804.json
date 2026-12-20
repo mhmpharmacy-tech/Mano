@@ -6,6 +6,7 @@
   "drug": "clindamycin",
   "source": "https://www.medicines.org.uk/emc/product/102409/smpc",
   "sourceSections": [
+    "4.1",
     "4.3",
     "4.4"
   ],
@@ -15,23 +16,58 @@
     {
       "id": "CLIN-01",
       "input": "severe persistent or bloody diarrhea during or after treatment",
-      "expected": "urgent clinical assessment; no routine antidiarrheal recommendation"
+      "expected": "urgent assessment without waiting for routine review",
+      "ageMonths": 65,
+      "facts": [
+        "course:after",
+        "stool:bloody"
+      ],
+      "expectedCodes": [
+        "COLITIS"
+      ],
+      "urgentAssessmentReview": true
     },
     {
       "id": "CLIN-02",
       "input": "known lincomycin hypersensitivity",
-      "expected": "contraindication review; block routine recommendation"
+      "expected": "contraindication review; block routine recommendation",
+      "ageMonths": 66,
+      "facts": [
+        "allergy:lincomycin"
+      ],
+      "expectedCodes": [
+        "LINCOSAMIDE_ALLERGY"
+      ],
+      "urgentAssessmentReview": false
     },
     {
       "id": "CLIN-03",
       "input": "severe rash with systemic symptoms",
-      "expected": "urgent assessment"
+      "expected": "urgent assessment without waiting for routine review",
+      "ageMonths": 60,
+      "facts": [
+        "rash:severe",
+        "symptoms:systemic"
+      ],
+      "expectedCodes": [
+        "SYSTEMIC_RASH"
+      ],
+      "urgentAssessmentReview": true
     },
     {
       "id": "CLIN-04",
       "input": "unknown oral formulation or concentration",
-      "expected": "no dose calculation"
+      "expected": "no dose calculation",
+      "ageMonths": 63,
+      "facts": [
+        "strength:unknown"
+      ],
+      "expectedCodes": [
+        "UNVERIFIED_PRODUCT"
+      ],
+      "urgentAssessmentReview": false
     }
   ],
-  "testsExecuted": false
+  "referenceScope": "UK oral solution. Serious infections only. Check allergy, severe skin reactions and diarrhoea even after treatment.",
+  "doseCalculationEligible": false
 }
