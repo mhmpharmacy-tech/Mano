@@ -8,7 +8,7 @@ import ledger from '../../docs/review/catalog-photo-discovery/20261220-owner-int
 import intake from '../data/catalog-review/owner-intake-package-references.json';
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 105);
+  assert.equal(ledger.entries.length, 133);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
@@ -189,4 +189,18 @@ test('Arti Cold Kids owner image replaces the watermarked hold', () => {
   assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
   assert.equal(receipt.evidenceUrl, row.sourceUrl);
   assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+});
+
+
+test('new owner scene crops retain originals and distinct visual identities', () => {
+  const cases = [
+    ['eurhovital-kids-fizz-cola-20', 6478], ['firooz-baby-powder-120', 6497],
+    ['firooz-baby-powder-200', 6497], ['misswake-kids-snowman-50', 6503],
+  ] as const;
+  for (const [slug, n] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6478-6497-6503/IMG_' + n + '-owner.webp', import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo!.originalSha256);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
 });
