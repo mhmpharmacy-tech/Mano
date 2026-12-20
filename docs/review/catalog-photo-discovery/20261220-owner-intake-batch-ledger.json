@@ -767,6 +767,72 @@
       "investigatedSourceUrl": "https://digionlinepharmacy.com/product/nurse-harvey-gripe-mixture/"
     },
     {
+      "candidate": "Biofant Baby",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "fd93ab39280c14b500394f8f4cfd4798a53f5cf00695b64322f9d2508c8cc608",
+      "catalogKey": "pack:biofant-baby-15",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6398.jpeg",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageDerivativeSha256": "209881a0586dc6655cd135dee65041bd2ebbba1a33727186db3c8887d284d179"
+    },
+    {
+      "candidate": "Bio Sleep Melatonin",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "b9be40c237c00fccadceb6de7015a86edd31fd77e5e01929b59f632f9fff80e3",
+      "catalogKey": "pack:bio-sleep-melatonin-180",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6401.jpeg",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageDerivativeSha256": "5689b674f19278ebb72333e4cd1ed0bf8b34f9f2c294b5fa79897ac44d7c6d29"
+    },
+    {
+      "candidate": "Vita Khosh L-Arginine",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "344c98993e6de623e56bf24bb0f7160d45f2ae6b599b4640254f999907c476e1",
+      "catalogKey": "pack:vita-khosh-arginine-200",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6405.jpeg",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageDerivativeSha256": "8069bdffbad8fd14444b0bce5d162719f29ad25b50b20307c6b85f33fc9ba30f"
+    },
+    {
+      "candidate": "Pediamond 3 Amino Complex",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "9158c37c053604a8fc5c2b552091b7ca2d27258e53a43d38b30e465b3363695a",
+      "catalogKey": "pack:pediamond-three-amino",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6407.webp",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageDerivativeSha256": "a622d70139fafa070ec76524a559edaf9dc6955e124c52d82f95e9a3cc73cac7"
+    },
+    {
+      "candidate": "L-Arginine Chocolate",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "602c20296e53b16d89b813e44fcf0328ebbe10b9cfc09eec463147b5b6cab236",
+      "catalogKey": "pack:arginine-chocolate-180",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6408.webp",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageDerivativeSha256": "cb2391e11783c56dcea62f07426238a3dede578024dcee2c2d34a7340910b8c8"
+    },
+    {
+      "candidate": "Bio-Basics Children",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "117b021fec4b7ec6f0556005bb5ed1e03b59064192868efc87b1e621a54dcd25",
+      "catalogKey": "pack:bio-basics-children-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://www.naturesonly.ir/bio-basics-children",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageDerivativeSha256": "fd176563b4b2f48396cd707866ffa8a1b2967de4d6a4f8fa93791d21e31ef50a"
+    },
+    {
       "candidate": "Vitarol",
       "proposedSection": "supplement",
       "imageReceiptSha256": "e012207d70699d8e462ac96caf989d979bd5a3f24c4332bd84d647589fc3a96c",
@@ -775,8 +841,7 @@
       "holdReason": null,
       "evidenceUrl": "https://darunet.com/product/kharazmi-vitarol/",
       "imageRightsStatus": "owner_attested_exact_file",
-      "imageDerivativeSha256": "8e67ad1e3cd1ea6ac7c915e59254c73fc3e81312de987138e817363fb50db954",
-      "originalPath": "docs/review/care-packshot-originals/IMG_6428.webp"
+      "imageDerivativeSha256": "8e67ad1e3cd1ea6ac7c915e59254c73fc3e81312de987138e817363fb50db954"
     },
     {
       "candidate": "Apovital New Calciumsaft",
@@ -787,8 +852,7 @@
       "holdReason": null,
       "evidenceUrl": "https://hivaj.com/product/apovital-new-calcium-soft-syrup/",
       "imageRightsStatus": "owner_attested_exact_file",
-      "imageDerivativeSha256": "b2d3074219bbbefad0005c3d7c2ef1a941e467e12ab52b3e73993cc8053a8f1c",
-      "originalPath": "docs/review/care-packshot-originals/IMG_6431.jpeg"
+      "imageDerivativeSha256": "b2d3074219bbbefad0005c3d7c2ef1a941e467e12ab52b3e73993cc8053a8f1c"
     },
     {
       "candidate": "VivaKids Liquid Calcijoy",
@@ -799,8 +863,7 @@
       "holdReason": null,
       "evidenceUrl": "https://mosbatesabz.com/product/vivakids-calcijoy-liquid/",
       "imageRightsStatus": "owner_attested_exact_file",
-      "imageDerivativeSha256": "c34a039d13820a022f25a05405590672aa19d92b3d9bbba606eec2932a7b71ba",
-      "originalPath": "docs/review/care-packshot-originals/IMG_6432.webp"
+      "imageDerivativeSha256": "c34a039d13820a022f25a05405590672aa19d92b3d9bbba606eec2932a7b71ba"
     },
     {
       "candidate": "Kharazmi Calcium Syrup",
@@ -811,8 +874,7 @@
       "holdReason": null,
       "evidenceUrl": "https://darunet.com/product/kharazmi-calcium-syrup/",
       "imageRightsStatus": "owner_attested_exact_file",
-      "imageDerivativeSha256": "45ccbc62531f2eccc76628fde3c442e10a13f1679eb217f536004755b736ff4c",
-      "originalPath": "docs/review/care-packshot-originals/IMG_6433.jpeg"
+      "imageDerivativeSha256": "45ccbc62531f2eccc76628fde3c442e10a13f1679eb217f536004755b736ff4c"
     },
     {
       "candidate": "Nora Calci Plus",
@@ -823,8 +885,7 @@
       "holdReason": null,
       "evidenceUrl": "https://witalife.com/product/نورا-کلسی-پلاس/",
       "imageRightsStatus": "owner_attested_exact_file",
-      "imageDerivativeSha256": "78beda40743f868a589b9e1b70810584e546ed37a379c6e36c5e52589de2a3be",
-      "originalPath": "docs/review/care-packshot-originals/IMG_6434.jpeg"
+      "imageDerivativeSha256": "78beda40743f868a589b9e1b70810584e546ed37a379c6e36c5e52589de2a3be"
     },
     {
       "candidate": "EuRho Vital Gelée Royal plus Multivitamin",
@@ -835,8 +896,7 @@
       "holdReason": null,
       "evidenceUrl": "https://www.eurho-vital.com/produkte/eurho-vital-gelee-royal-multivitamin/",
       "imageRightsStatus": "owner_attested_exact_file",
-      "imageDerivativeSha256": "3f84172d86bc0a36a63002d1a77fd43e50bbd9949dbadfdc42f46a3a0101118b",
-      "originalPath": "docs/review/care-packshot-originals/IMG_6435.jpeg"
+      "imageDerivativeSha256": "3f84172d86bc0a36a63002d1a77fd43e50bbd9949dbadfdc42f46a3a0101118b"
     },
     {
       "candidate": "Suprabion Calcitra",
@@ -847,8 +907,7 @@
       "holdReason": null,
       "evidenceUrl": "https://darunet.com/product/suprabion-calcitra-syrup/",
       "imageRightsStatus": "owner_attested_exact_file",
-      "imageDerivativeSha256": "94228959bfdbd61f471af37f63190a67d8459a686d36b55c15debb829d3dcca0",
-      "originalPath": "docs/review/care-packshot-originals/IMG_6436.webp"
+      "imageDerivativeSha256": "94228959bfdbd61f471af37f63190a67d8459a686d36b55c15debb829d3dcca0"
     }
   ],
   "ownerDirectedCatalogUse": true,

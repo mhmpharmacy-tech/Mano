@@ -8,7 +8,7 @@ import ledger from '../../docs/review/catalog-photo-discovery/20261220-owner-int
 import intake from '../data/catalog-review/owner-intake-package-references.json';
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 84);
+  assert.equal(ledger.entries.length, 90);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
