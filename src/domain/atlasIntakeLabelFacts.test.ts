@@ -19,3 +19,17 @@ test('product-specific label notes do not apply outside their exact package key'
   assert.ok(get('avival-mirabel-roll-on-40').visibleWarningsFa.some(warning => warning.includes('موضعی')));
   assert.equal(atlasOwnerPackageEntry('pack:eurho-vital-argizink-plus-30')?.market, 'foreign');
 });
+
+test('latest split keeps salt, package, and preparation boundaries distinct', () => {
+  const by = new Map(facts.items.map(f => [f.key, f]));
+  assert.match(by.get('pack:behestan-zinc-gluconate-orange-120')!.compositionFa[0], /روی عنصری.*هر ۵ میلی/);
+  assert.match(by.get('pack:vitane-liquid-orange-200')!.compositionFa[2], /نه آهن عنصری/);
+  assert.match(by.get('pack:natures-plenty-kids-multi-effervescent-strawberry-20')!.reviewHoldFa!, /اختلاف/);
+  const orix = atlasOwnerPackageEntry('pack:hihealth-orix-ors-orange-12');
+  assert.equal(orix?.group, 'oral_rehydration');
+  assert.equal(orix?.pack, '۱۲ عدد');
+  assert.equal(orix?.photo, null);
+  assert.match(by.get('pack:hihealth-orix-ors-orange-12')!.reviewHoldFa!, /مقدار آب.*منتشر نمی‌شود/);
+  assert.equal(by.get('pack:hihealth-orix-ors-orange-12')!.handlingFa, null);
+  assert.match(by.get('pack:barij-appetizer-elephant-120')!.visibleWarningsFa[0], /زیر ۱۲ ماه/);
+});

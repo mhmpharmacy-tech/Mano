@@ -53,19 +53,19 @@
       "candidate": "Biocol Kids GST drops",
       "proposedSection": "colic_support",
       "imageReceiptSha256": "553565f9af495ea2d4aba78c40b3d34e2f1a1b4d832546b12ffeeffc24791155",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "requires_exact_pack_and_source_match",
-      "evidenceUrl": null
+      "catalogKey": "pack:biocol-kids-gst-apple-90",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol7/"
     },
     {
       "candidate": "Behestan L-Arginine Strawberry 200 mL",
       "proposedSection": "appetite_growth",
       "imageReceiptSha256": "0a5a10349ffd5b908f40b0e1ddddb7e86e1818d542e023dc82016048fcae7be8",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "requires_exact_pack_and_source_match",
-      "evidenceUrl": null
+      "catalogKey": "pack:behestan-l-arginine-strawberry-200",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/l-arginine-syrup/"
     },
     {
       "candidate": "Vita Khosh L-Arginine 200 mL",
@@ -80,10 +80,10 @@
       "candidate": "Behestan Zinc Gluconate orange syrup",
       "proposedSection": "supplement",
       "imageReceiptSha256": "9f2581d355a12c49a76f3572d766e92b6d60ecfe73dc41ca9c80cc251489657e",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "requires_exact_pack_and_source_match",
-      "evidenceUrl": null
+      "catalogKey": "pack:behestan-zinc-gluconate-orange-120",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/zinc-gluconate-oral-syrup-behestan-behdasht/"
     },
     {
       "candidate": "Drasanvi Sananitos (exact variant requires review)",
@@ -155,17 +155,18 @@
       "imageReceiptSha256": "7c818ee626704f4f5b4212662d7c66a2d93437bdd1b366a413ae599b2f76543d",
       "catalogKey": null,
       "decision": "hold",
-      "holdReason": "exact_200ml_pack_not_independently_confirmed",
-      "evidenceUrl": null
+      "holdReason": "200 mL photographed vanilla-banana + K2 is not verified by maker’s other vanilla recipe",
+      "evidenceUrl": null,
+      "investigatedSourceUrl": "https://alltone.info/products/allbone/"
     },
     {
       "candidate": "Vitane Growth and Appetite Tonic orange 200 mL",
       "proposedSection": "appetite_growth",
       "imageReceiptSha256": "8edda97b52126f7e9a3293dc4d90fc94bd4d6fd0879985b5730741931e358c04",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "requires_exact_pack_and_source_match",
-      "evidenceUrl": null,
+      "catalogKey": "pack:vitane-liquid-orange-200",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://www.vitanepharma.com/products/vitane-liquid/",
       "investigatedSourceUrl": "https://www.carrefouruae.com/mafuae/en/p/4204000410128"
     },
     {
@@ -179,21 +180,21 @@
     },
     {
       "candidate": "HiHealth ORIX effervescent ORS 12 tablets",
-      "proposedSection": "gastrointestinal",
+      "proposedSection": "oral_rehydration",
       "imageReceiptSha256": "a8a0eeab922299ced6055b30172340da7f8527c693ade4ff59bc60ceb624d8d1",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "exact_preparation_label_not_confirmed",
-      "evidenceUrl": null
+      "catalogKey": "pack:hihealth-orix-ors-orange-12",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/hi-health-orix-ors-12-effervescent-tablets/"
     },
     {
       "candidate": "Sanostol Immuno 155 mL",
       "proposedSection": "supplement",
       "imageReceiptSha256": "d91c625da6a0cde271c6cf75e26ca73b7ff1062646aa2637040260e9406a4eed",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "requires_exact_pack_and_source_match",
-      "evidenceUrl": null,
+      "catalogKey": "pack:sanostol-immuno-orange-155",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/sanostol-immuno-syrup-155-ml/",
       "investigatedSourceUrl": "https://asamdaroo.com/product/sanostol-immuno-syrup-155-ml/"
     },
     {
@@ -227,19 +228,19 @@
       "candidate": "Shayegan QuatreKids Multivitamins",
       "proposedSection": "supplement",
       "imageReceiptSha256": "456741c1268d3afd0ead02708fe8ea300ecce3fa9e1176851a602bdeacd24937",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "requires_exact_pack_and_source_match",
-      "evidenceUrl": null
+      "catalogKey": "pack:shayegan-quatrekids-multivitamins-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-quatrekids-multivitamins-oral-drops/"
     },
     {
       "candidate": "Nature’s Plenty Kids Multivitamin effervescent",
       "proposedSection": "supplement",
       "imageReceiptSha256": "213e0aeb9adb55024f77d18d7841efe5ae091276b2ae6d8ed6269e1dc945347c",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "requires_exact_pack_and_source_match",
-      "evidenceUrl": null
+      "catalogKey": "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://natures-plenty.ir/product/قرص-جوشان-مولتی-ویتامین-کودکان-با-طعم-ت/"
     },
     {
       "candidate": "Nutricia NutriniDrink powder vanilla 400 g",
@@ -353,10 +354,10 @@
       "candidate": "BioFormula ZincoKid + multivitamin syrup",
       "proposedSection": "supplement",
       "imageReceiptSha256": "90d69715224bd43ddc2ccc2d0bd0a5dd15b88c896a7e7e31ca13bc09efc36d8d",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "requires_exact_pack_and_source_match",
-      "evidenceUrl": null
+      "catalogKey": "pack:bioformula-zincokid-chocolate-200",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://ofoghdarou.com/supplements/bioformula/zincokid/"
     },
     {
       "candidate": "Liqo Royal Jelly syrup",
@@ -621,21 +622,21 @@
     },
     {
       "candidate": "Prokid 10-unit (confirm form vs sachets)",
-      "proposedSection": "identity_hold",
+      "proposedSection": "supplement",
       "imageReceiptSha256": "f8e853d6d78492af8d95a74f6f5cc1a71760c5c14eccc7f97409935d9ab4922d",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "form_unconfirmed",
-      "evidenceUrl": null
+      "catalogKey": "pack:gmp-prokid-capsules-10",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prokid-10-caps/"
     },
     {
       "candidate": "L-Arginine peach 200 mL (maker unreadable)",
-      "proposedSection": "identity_hold",
+      "proposedSection": "appetite_growth",
       "imageReceiptSha256": "f1d038a6875a28fa5685d9d7d0fc06b3dfd906138ba4717eae808c2323919fc4",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "maker_unconfirmed",
-      "evidenceUrl": null
+      "catalogKey": "pack:kharazmi-l-arginine-peach-200",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://mer30daru.com/product/461716/kharazmi-l-arginine-syrup/"
     },
     {
       "candidate": "L-Arginine chocolate (maker unreadable)",
@@ -643,7 +644,7 @@
       "imageReceiptSha256": "72f92f8973d3b7967c1f1476d79330a20e39477e27fd21d3b5e8fb1ef84bbecb",
       "catalogKey": null,
       "decision": "hold",
-      "holdReason": "maker_unconfirmed",
+      "holdReason": "blue bottle brand, volume and strength not legible; chocolate is not enough for a match",
       "evidenceUrl": null
     },
     {
@@ -651,18 +652,21 @@
       "proposedSection": "identity_hold",
       "imageReceiptSha256": "7f832761e662c6ac5c1255a28a4dec7a47aea335f32e14177ec77dc6759f5bcd",
       "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "label_unreadable",
-      "evidenceUrl": null
+      "decision": "existing_duplicate_photo",
+      "holdReason": null,
+      "evidenceUrl": null,
+      "existingCatalogKey": "family:pediabest-arginine",
+      "decisionEvidence": "150x150 bottle-only, do not replace exact pack",
+      "investigatedSourceUrl": "https://www.pediabest.com/l-arginine/"
     },
     {
       "candidate": "PediaBest Multi+Iron+Zinc 30 mL (variant check)",
-      "proposedSection": "identity_hold",
+      "proposedSection": "supplement",
       "imageReceiptSha256": "25bdde29f5543d46e93d431a938529646197bf23a0acc7e884978476779fa862",
-      "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "variants_may_overlap",
-      "evidenceUrl": null
+      "catalogKey": "pack:pediabest-multi-iron-zinc-30",
+      "decision": "identity_page_photo_held",
+      "holdReason": null,
+      "evidenceUrl": "https://mosbatesabz.com/product/pedia-best-multi-zinc-iron/"
     },
     {
       "candidate": "Attentalin (exact label and positioning check)",
@@ -670,35 +674,45 @@
       "imageReceiptSha256": "c99a4c554cdd2319c44aa428d376d0a960a68a8126d2f315982ba09e1c6a162d",
       "catalogKey": null,
       "decision": "hold",
-      "holdReason": "exact_label_and_market_unconfirmed",
-      "evidenceUrl": null
+      "holdReason": "identity corroborated by retail; exact manufacturer insert and low-resolution front with ADHD marketing remain unsuitable for public pediatric guidance",
+      "evidenceUrl": null,
+      "investigatedSourceUrl": "https://fardamarket.com/product/1005746/atenaline-syrup-120-ml-simorgh-darou-attar"
     },
     {
       "candidate": "VitaGlobin Liquid Tonic (volume check)",
       "proposedSection": "identity_hold",
       "imageReceiptSha256": "969732d0693f5a7d7b6f6ce801dbf281f297e1a239ecf3766c69e073f17e1209",
       "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "volume_unreadable",
-      "evidenceUrl": null
+      "decision": "existing_product_confirmed",
+      "holdReason": null,
+      "evidenceUrl": null,
+      "existingCatalogKey": "family:vitane-vitaglobin-tonic-200",
+      "decisionEvidence": "liquid tonic, not drops; catalog has an existing packshot",
+      "investigatedSourceUrl": "https://www.vitanepharma.com/"
     },
     {
       "candidate": "PediaBest L-Arginine 150 mL (catalog volume check)",
       "proposedSection": "identity_hold",
       "imageReceiptSha256": "1b26cebfff1d7a0b6e46573975e788bf3deea01a4522aa6cd409866aee2ab126",
       "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "catalog_pack_volume_unconfirmed",
-      "evidenceUrl": null
+      "decision": "existing_product_confirmed",
+      "holdReason": null,
+      "evidenceUrl": null,
+      "existingCatalogKey": "family:pediabest-arginine",
+      "decisionEvidence": "maker confirms orange syrup 150 mL",
+      "investigatedSourceUrl": "https://www.pediabest.com/l-arginine/"
     },
     {
       "candidate": "Nurse Harvey’s Gripe Mixture (exact volume check)",
       "proposedSection": "identity_hold",
       "imageReceiptSha256": "2dca021538bdfebd196e0f014311a577908e3c432ade7194118f900113ddeb52",
       "catalogKey": null,
-      "decision": "hold",
-      "holdReason": "pack_volume_unconfirmed",
-      "evidenceUrl": null
+      "decision": "existing_product_confirmed",
+      "holdReason": null,
+      "evidenceUrl": null,
+      "existingCatalogKey": "family:gripe-mixture-nurse-harveyse",
+      "decisionEvidence": "145 mL not Minoo 120 mL",
+      "investigatedSourceUrl": "https://digionlinepharmacy.com/product/nurse-harvey-gripe-mixture/"
     }
   ],
   "ownerDirectedCatalogUse": true,
