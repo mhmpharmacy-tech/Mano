@@ -491,8 +491,8 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 119);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 95);
+  assert.equal(atlasOwnerPackageEntries.length, 127);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 103);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
