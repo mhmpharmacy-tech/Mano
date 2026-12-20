@@ -291,3 +291,18 @@ test('Mirabel is a local topical pack and Sananitos retains the foreign manufact
   }
   assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:behestan-zinc-gluconate-orange-120')?.photo, null);
 });
+
+test('Kolitic 30 mL uses the authorized exact carton without reusing it for Colicaid', () => {
+  const key = 'pack:giah-essence-kolitic-30';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  assert.equal(row.group, 'colic_support');
+  assert.equal(row.pack, '۳۰ میلی‌لیتر');
+  assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+  assert.equal(row.photo?.originalSha256, 'b3481b3a749bf670012731d18dfec6fbedbf00fbb740056178854a6c99cad8ae');
+  assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+  assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:meyer-colicaid-30')?.photo, null);
+});

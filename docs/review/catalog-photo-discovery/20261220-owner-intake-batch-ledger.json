@@ -761,11 +761,17 @@
     {
       "candidate": "Kolitic oral drops 30 mL",
       "proposedSection": "colic_support",
-      "imageReceiptSha256": "cea01e0a804e4d0a5d62b5933e95cf33b50c7984c281af3e31ef8ce75e344662",
+      "imageReceiptSha256": "b3481b3a749bf670012731d18dfec6fbedbf00fbb740056178854a6c99cad8ae",
       "catalogKey": "pack:giah-essence-kolitic-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://daroomaroo.com/product/قطره-کولی-تیک-colitic-drop/"
+      "evidenceUrl": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%D9%88%D9%84%DB%8C%D8%AA%DB%8C%DA%A9-%DA%AF%DB%8C%D8%A7%D9%87-%D8%A7%D8%B3%D8%A7%D9%86%D8%B3/",
+      "priorIdentityEvidenceUrl": "https://daroomaroo.com/product/قطره-کولی-تیک-colitic-drop/",
+      "priorIdentityEvidenceType": "market_reference",
+      "ownerSubmissionReceiptSha256": "cea01e0a804e4d0a5d62b5933e95cf33b50c7984c281af3e31ef8ce75e344662",
+      "imageSourceUrl": "https://darunet.com/wp-content/uploads/2023/11/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%D9%88%D9%84%DB%8C%D8%AA%DB%8C%DA%A9-%DA%AF%DB%8C%D8%A7%D9%87-%D8%A7%D8%B3%D8%A7%D9%86%D8%B3.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "323234d4e688201e013fc8b4cf0eda12efbabce0f4fa7b3810851d320d959e32"
     },
     {
       "candidate": "Dineh Gripe Water",

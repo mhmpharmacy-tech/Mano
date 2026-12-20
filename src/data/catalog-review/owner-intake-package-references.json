@@ -897,9 +897,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "سایمتیکون و اسانس‌های شوید و رازیانه",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://daroomaroo.com/product/قطره-کولی-تیک-colitic-drop/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%D9%88%D9%84%DB%8C%D8%AA%DB%8C%DA%A9-%DA%AF%DB%8C%D8%A7%D9%87-%D8%A7%D8%B3%D8%A7%D9%86%D8%B3/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-giah-essence-kolitic-30.webp",
+        "sha256": "323234d4e688201e013fc8b4cf0eda12efbabce0f4fa7b3810851d320d959e32",
+        "originalSha256": "b3481b3a749bf670012731d18dfec6fbedbf00fbb740056178854a6c99cad8ae",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2023/11/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%D9%88%D9%84%DB%8C%D8%AA%DB%8C%DA%A9-%DA%AF%DB%8C%D8%A7%D9%87-%D8%A7%D8%B3%D8%A7%D9%86%D8%B3.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:dineh-gripe-water-120",
