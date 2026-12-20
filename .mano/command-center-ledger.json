@@ -1296,6 +1296,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/627"
       ],
       "note": "40 synthetic assertions pass. Pinned runtime reference source blobs byte-identical to inspected main. Staff role-play not performed."
+    },
+    {
+      "id": "merge-pr810-2233ed6b-evidence-index",
+      "type": "merge",
+      "observed_main": "2233ed6b5a448fd22d34ca25c9edf7691b168001",
+      "status": "merged_verified_main_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/810",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/2233ed6b5a448fd22d34ca25c9edf7691b168001"
+      ],
+      "note": "Main diff verified to add only the evidence index, matching the checked draft blob. No other merges, branch changes or deployment."
     }
   ]
 }
