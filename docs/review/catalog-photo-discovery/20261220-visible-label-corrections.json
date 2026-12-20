@@ -1,83 +1,65 @@
 {
-  "scope": "Visible label transcription from owner images; filename mapping requires byte verification before asset binding",
+  "scope": "Verified visually from locally materialized files",
   "clinicalApproval": false,
-  "publication": "pending source asset binding and label review",
+  "publication": "pending complete label and asset review",
+  "supersedes": "Previous filename mapping was incorrect",
   "records": [
     {
-      "imageCandidate": "IMG_6398",
+      "filename": "IMG_6398.jpeg",
       "name": "Biofant Baby",
       "pack": "15 mL",
-      "visibleLabel": "Probiotic & Prebiotic Drops",
-      "clinicalApproved": false
+      "label": "Probiotic & Prebiotic Drops"
     },
     {
-      "imageCandidate": "IMG_6400",
-      "name": "پدیاموند",
-      "pack": null,
-      "visibleLabel": "۳ آمینو کمپلکس؛ ال اورنیتین، ال آرژنین، ال لیزین",
-      "clinicalApproved": false
-    },
-    {
-      "imageCandidate": "IMG_6401",
-      "name": "L-Arginine Chocolate",
-      "pack": "180 mL",
-      "visibleLabel": "500 mg / 6 mL; syrup",
-      "clinicalApproved": false
-    },
-    {
-      "imageCandidate": "IMG_6402",
-      "name": "Vita Khosh L-Arginine",
-      "pack": null,
-      "visibleLabel": "نمای کم‌وضوح؛ تصویر ۶۴۰۳ را برای حجم بررسی کنید",
-      "clinicalApproved": false
-    },
-    {
-      "imageCandidate": "IMG_6403",
-      "name": "Vita Khosh L-Arginine",
-      "pack": "200 mL",
-      "visibleLabel": "شربت مکمل",
-      "clinicalApproved": false
-    },
-    {
-      "imageCandidate": "IMG_6404",
-      "name": "BioproSyn",
-      "pack": null,
-      "visibleLabel": "Liposomal Iron Drops",
-      "clinicalApproved": false
-    },
-    {
-      "imageCandidate": "IMG_6405",
-      "name": "BioFormula Vitamin A+D3",
-      "pack": "15 mL",
-      "visibleLabel": "Vitamin A 1500 IU + D3 400 IU؛ مبنای مقدار نیازمند بررسی",
-      "clinicalApproved": false
-    },
-    {
-      "imageCandidate": "IMG_6406",
-      "name": "BioFormula Vitamin A+D3 Strawberry",
-      "pack": "15 mL",
-      "visibleLabel": "طعم توت‌فرنگی؛ مبنای مقدار نیازمند بررسی",
-      "clinicalApproved": false
-    },
-    {
-      "imageCandidate": "IMG_6407",
-      "name": "Bio Sleep Melatonin",
-      "pack": "180 mL",
-      "visibleLabel": "2 mg / 5 mL; syrup",
-      "clinicalApproved": false
-    },
-    {
-      "imageCandidate": "IMG_6408",
+      "filename": "IMG_6400.jpeg",
       "name": "Bio-Basics Children",
       "pack": "30 chewable tablets",
-      "visibleLabel": "Multi Vitamin Multi Mineral",
-      "clinicalApproved": false
+      "label": "Multivitamin and multimineral"
+    },
+    {
+      "filename": "IMG_6401.jpeg",
+      "name": "Bio Sleep Melatonin",
+      "pack": "180 mL",
+      "label": "2 mg/5 mL syrup"
+    },
+    {
+      "filename": "IMG_6403.jpeg",
+      "name": "BioFormula Vitamin A+D3",
+      "pack": "15 mL",
+      "label": "1500 IU A + 400 IU D3 as printed; basis unverified"
+    },
+    {
+      "filename": "IMG_6404.jpeg",
+      "name": "BioproSyn",
+      "pack": null,
+      "label": "Liposomal Iron Drops"
+    },
+    {
+      "filename": "IMG_6405.jpeg",
+      "name": "Vita Khosh L-Arginine",
+      "pack": "200 mL",
+      "label": "Low resolution; identity visible"
+    },
+    {
+      "filename": "IMG_6407.webp",
+      "name": "PediAmond",
+      "pack": "",
+      "label": "3 Amino Complex: L-ornithine, L-arginine, L-lysine"
+    },
+    {
+      "filename": "IMG_6408.webp",
+      "name": "L-Arginine Chocolate",
+      "pack": "180 mL",
+      "label": "500 mg/6 mL as printed"
     }
   ],
+  "unverifiedFiles": [
+    "IMG_6402.jpeg",
+    "IMG_6406.jpeg"
+  ],
   "corrections": [
-    "Do not map chocolate arginine to Vita Khosh",
     "Do not map Bio Sleep to Royal Sleep",
-    "Separate BioFormula flavors",
-    "Do not infer dose from front label"
+    "Do not map chocolate arginine to Vita Khosh",
+    "Do not infer doses from front labels"
   ]
 }
