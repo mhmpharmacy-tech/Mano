@@ -1652,6 +1652,28 @@
       "status": "main_source_observed_in_two_latest_attempts_not_public_attestation",
       "evidence": [],
       "note": "Read-only authenticated Liara history: latest visible manokid attempt main 20d5a22 and manokid-public attempt main 4875cf0. Neither attempt proves an active public release or complete historical dependency inventory. No configuration mutation or deployment."
+    },
+    {
+      "id": "foreign-reference-local-first-pr812",
+      "type": "test",
+      "observed_main": "81e81f41d38f91037cec8c298a99f0677cd6b130",
+      "status": "local_47_and_types_pass_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/812",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/aa05a73ba0154e386ba1589fa231de4206cca8db"
+      ],
+      "note": "Repository policy and Atlas selectors require exact identity/pack for existing disclosed regional references; direct Iranian visuals take precedence. No clinical/image/native changes; no new foreign bytes published."
+    },
+    {
+      "id": "foreign-flixotide-125-turkey-rights-hold",
+      "type": "blocker",
+      "observed_main": "81e81f41d38f91037cec8c298a99f0677cd6b130",
+      "catalog_id": "family:flixotide-armad-mdi-125",
+      "status": "exact_foreign_identity_confirmed_rights_hold",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/811"
+      ],
+      "note": "Turkish 125 mcg/120 matched archive, but original has a third-party watermark. No documented rights for this exact input in the archived foreign record; photo and derivative not published."
     }
   ]
 }
