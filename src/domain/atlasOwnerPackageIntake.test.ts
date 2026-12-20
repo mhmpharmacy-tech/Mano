@@ -145,3 +145,24 @@ test('Pedi Cold and Osteo Healthimin retain owner photo identity without clinica
     assert.equal(atlasProductPhotoState(key).kind, 'available');
   }
 });
+
+test('owner batch 6455–6459 binds four identities and preserves the alternate tube receipt', () => {
+  const cases = [
+    ['artiman-zingaman-120', 'IMG_6455.jpeg'],
+    ['bsk-clever-kids-200-30', 'IMG_6456.jpeg'],
+    ['hihealth-app-fizz-kids-20', 'IMG_6457.jpeg'],
+    ['hihealth-app-fizz-20', 'IMG_6459.jpeg'],
+  ];
+  for (const [slug, filename] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.evidenceType, 'owner_supplied');
+    assert.equal(receipt.imageReceiptSha256, row.photo!.originalSha256);
+    assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
+    const original = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6455-6459/' + filename, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
+  const alternate = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6455-6459/IMG_6458.jpg', import.meta.url));
+  assert.equal(createHash('sha256').update(alternate).digest('hex'), '2d6f8c877e86f61a7105661dc1254430a467ff16de44525ead74f265bcde224d');
+});
