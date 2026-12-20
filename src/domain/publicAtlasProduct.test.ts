@@ -31,8 +31,12 @@ test('owner-authorized Daana photos show only the exact selected package', () =>
     assert.equal(state.entry.visual.labelTextVerified, false);
     assert.equal(state.entry.visual.clinicalApprovalGranted, false);
   }
-  assert.equal(findPublicAtlasProduct('family:cephalexin-jaber-250')?.visual.productKey, 'family:cephalexin-dana-125');
-  assert.equal(atlasProductPhotoState('family:cephalexin-jaber-250').kind, 'different-strength');
+  const jaber=findPublicAtlasProduct('family:cephalexin-jaber-250');
+  assert.equal(jaber?.visual.productKey, 'family:cephalexin-jaber-250');
+  assert.equal(jaber?.visual.visualKind, 'reference_reconstruction');
+  assert.equal(jaber?.visual.labelTextVerified, false);
+  assert.equal(jaber?.visual.clinicalApprovalGranted, false);
+  assert.equal(atlasProductPhotoState('family:cephalexin-jaber-250').kind, 'available');
 });
 test('excluded products never appear in the unified catalog or consultation draft',()=>{
   assert.equal(findPublicAtlasProduct('family:tamavir-60-75'),undefined);
@@ -60,7 +64,7 @@ test('a different-strength medicine is discoverable by name but cannot display t
   const targets = [
     'family:pulmicort-cobel-neb-025',
     'family:flixotide-armad-mdi-125',
-    'family:cephalexin-jaber-250', 'family:cephalexin-loghman-250',
+    'family:cephalexin-loghman-250',
     'family:cephalexin-kowsar-250',
     'family:acetaminophen-daroupakhsh-rectal-325',
   ];

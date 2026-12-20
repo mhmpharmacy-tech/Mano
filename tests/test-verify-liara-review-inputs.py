@@ -69,6 +69,32 @@ class PackageParity(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid retired photo archive path"):
                 gate.inventory(root)
 
+    def test_pins_only_the_jaber_validator_source_files(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def write(rel, data):
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(data, encoding="utf-8")
+            write("src/data/catalog-review/published-product-photos.json", '{"entries":[]}')
+            for name in ("20261215-owner-selected-ten", "20261215-owner-nine-originals", "20261215-owner-cetadin-eight-originals"):
+                write(f"docs/review/packshots/{name}/manifest.json", '{"entries":[]}')
+            manifest = "docs/review/catalog-photo-discovery/20261220-jaber-250-owner-approved-reconstruction.json"
+            folder = "docs/review/assets/kephalex-jaber-250-reconstruction"
+            write("scripts/validate-published-product-photos.mjs", f'const proof = "{manifest}";')
+            inputs = {"original": f"{folder}/source-original-watermarked.jpeg",
+                      "generatedOriginal": f"{folder}/generated-original.png",
+                      "normalized": f"{folder}/normalized-candidate.webp"}
+            write(manifest, json.dumps(inputs))
+            extra = f"{folder}/unrelated.png"
+            write(extra, "ignored")
+            self.assertTrue(set(inputs.values()).issubset(gate.inventory(root)))
+            self.assertNotIn(extra, gate.inventory(root))
+            inputs["original"] = extra
+            write(manifest, json.dumps(inputs))
+            with self.assertRaisesRegex(ValueError, "Unexpected original path"):
+                gate.inventory(root)
 
     def test_reject_escape(self):
         for rel in ("../proof.json", "/outside", "a\\b"):

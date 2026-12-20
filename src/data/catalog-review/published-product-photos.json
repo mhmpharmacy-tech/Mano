@@ -3926,6 +3926,20 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "بازسازی از تصویر بستهٔ ۱۲۵ میلی‌گرم همان برند و مشخصات متنی ۳۲۵ میلی‌گرم؛ ظاهر دقیق بستهٔ ۳۲۵ و متن کامل برچسب مستقلاً تأیید نشده است. برای شناسایی قطعی یا تعیین مقدار مصرف استفاده نشود."
+    },
+    {
+      "productKey": "family:cephalexin-jaber-250",
+      "name": "کفالکس جابر ابن حیان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e.webp",
+      "sha256": "80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261220-jaber-250-owner-approved-reconstruction.json",
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "بازسازی مرجع از عکس واقعی بستهٔ کفالکس جابر ۲۵۰ با حذف واترمارک؛ نوشته‌های پوشیده‌شدهٔ برچسب مستقلاً تأیید نشده‌اند. برای تعیین دوز یا تأیید بالینی استفاده نشود."
     }
   ]
 }

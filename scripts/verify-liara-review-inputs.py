@@ -87,6 +87,18 @@ def inventory(root):
                 if not isinstance(archive, str) or not re.fullmatch(allowed, archive):
                     raise ValueError(f"Invalid retired photo archive path in {residual_path}")
                 paths.add(archive)
+    # Pin only the three dynamic source inputs consumed by the Jaber validator.
+    jaber_path = "docs/review/catalog-photo-discovery/20261220-jaber-250-owner-approved-reconstruction.json"
+    if jaber_path in paths:
+        jaber = json.loads(resolve_inside(root, jaber_path).read_text(encoding="utf-8"))
+        folder = "docs/review/assets/kephalex-jaber-250-reconstruction"
+        for field, name in (("original", "source-original-watermarked.jpeg"),
+                            ("generatedOriginal", "generated-original.png"),
+                            ("normalized", "normalized-candidate.webp")):
+            expected = f"{folder}/{name}"
+            if jaber.get(field) != expected:
+                raise ValueError(f"Unexpected {field} path in {jaber_path}")
+            paths.add(expected)
     return sorted(paths)
 
 
