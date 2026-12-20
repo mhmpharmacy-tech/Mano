@@ -3900,6 +3900,18 @@
       "publicationAuthorizedOn": "2026-12-19",
       "labelTextVerified": false,
       "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:triamcinolone-irandarou-oint-15",
+      "name": "تریامسینولون ایران دارو — تریامسینولون استوناید پماد موضعی 0.1%، 15 گرم",
+      "category": "medicine",
+      "path": "/assets/images/published-products/6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174.webp",
+      "sha256": "6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174",
+      "visualKind": "photographic_reference",
+      "sourcePage": "https://daroosanj.com/drug/triamcinolone/triamcinolone-iran-darou",
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
     }
   ]
 }
