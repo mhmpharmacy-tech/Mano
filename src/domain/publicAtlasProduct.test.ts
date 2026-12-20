@@ -131,9 +131,13 @@ test('local Lens leaves unentered identity unknown and does not infer a photo fr
   assert.equal(findPublicAtlasProduct(old), undefined);
   assert.equal(atlasQuestionDraft('atlas:'+old), '');
   assert.ok(!publicAtlasProducts.some(p => p.key === old));
+  assert.doesNotMatch(findActiveAtlasProduct(current)?.name ?? '', /AL\s*110/i);
   const state = atlasProductPhotoState(current);
   assert.equal(state.kind, 'available');
-  if (state.kind === 'available') assert.equal(state.entry.visual.productKey, current);
+  if (state.kind === 'available') {
+    assert.equal(state.entry.visual.productKey, current);
+    assert.doesNotMatch(state.entry.visual.name, /AL\s*110/i);
+  }
 });
 
 test('retired NAN AL110 searches do not list NAN LF as a replacement', () => {

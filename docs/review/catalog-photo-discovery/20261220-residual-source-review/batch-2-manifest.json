@@ -1,0 +1,127 @@
+{
+  "scope": "review_only",
+  "runtimePublication": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "id": "r24",
+      "nameFa": "قطره آهن آیروفنت خوارزمی",
+      "sourcePage": "https://darunet.com/product/kharazmi-irofant/",
+      "sourceImage": "https://darunet.com/wp-content/uploads/2025/01/قطره-آیروفنت-خوارزمی-3.webp",
+      "originalSha256": "7c49d31af2d9f73af0584851d33700117974e46a82e13cb189e2e83fe9ecbabb",
+      "outputSha256": "854c61fdcebd43bff98609cc9a62771f5f41aa6b411e709275c76cabe2a295a9",
+      "outputFile": "r24.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1000,
+        1000
+      ],
+      "crop": [
+        81,
+        19,
+        916,
+        1000
+      ],
+      "gitBlob": "329f90897cf296157c2c05dafc5cb400419caaaf"
+    },
+    {
+      "id": "r33",
+      "nameFa": "اسپری دهانی بزاق مصنوعی",
+      "sourcePage": "https://ebneyamin.ir/Store/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%A8%D8%B2%D8%A7%D9%82-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%DA%AF%D9%84%DB%8C%D8%B3%D8%B1%DB%8C%D9%86-35-50-%D9%85%DB%8C%D9%84%DB%8C/",
+      "sourceImage": "https://ebneyamin.ir/wp-content/uploads/2025/12/IMG_6336-1024x1024.png",
+      "originalSha256": "a5408e2f257f66dcb2c90211760c4b1728be614564721464d5357722edfb9d55",
+      "outputSha256": "d5bb607f4e62ed861eb1f3f9ce857d1c81712098af59f204bdea83c4e84c75a8",
+      "outputFile": "r33.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "crop": [
+        317,
+        175,
+        706,
+        851
+      ],
+      "gitBlob": "79a3644325d2d60ef6dce32bc02f86bb2a315acd"
+    },
+    {
+      "id": "r34",
+      "nameFa": "محفظه استنشاقی اطفال F.T.E Co",
+      "sourcePage": "https://mer30daru.com/product/98011/fteco-aerosol-spacer-device/",
+      "sourceImage": "https://mer30daru.com/wp-content/uploads/2023/08/Mer30daru-fteco-aerosol-spacer-device.jpg",
+      "originalSha256": "5e2ceeae7d9dfa89cd2aa18d76de9a73ffe1a7462f946e95b1caf475f8bd5c5b",
+      "outputSha256": "ce2cc05933e6412340fafcfd6a99c2bff98ac3173e826d1852eb5244119231a9",
+      "outputFile": "r34.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1055,
+        1055
+      ],
+      "crop": [
+        325,
+        112,
+        727,
+        986
+      ],
+      "gitBlob": "be29e6a087777457f44dd49d76199b7355848027"
+    },
+    {
+      "id": "r37",
+      "nameFa": "اسپری دهانی سویت اسلیپ گلدن لایف",
+      "sourcePage": "https://darooshafa.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%B3%D9%88%DB%8C%DB%8C%D8%AA-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-30-%D9%85%DB%8C%D9%84-%DA%AF%D9%84%D8%AF%D9%86-%D9%84%D8%A7%DB%8C%D9%81/",
+      "sourceImage": "https://darooshafa.com/wp-content/uploads/2026/05/Golden-Life-Sweet-Sleep-Oral-Spray-With-Strawberry-Flavor.webp",
+      "originalSha256": "f83cb570d17010b5b58ce3b003f33ca76abdaa3f4db6718bda5368f44b5ab3c7",
+      "outputSha256": "d09edbaf4365e09d7ef62ea7688d3fcaa02257c7527dc651c462405d7e4ab3c7",
+      "outputFile": "r37.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1000,
+        1000
+      ],
+      "crop": [
+        155,
+        36,
+        840,
+        925
+      ],
+      "gitBlob": "0c546b1848fd38526d9517d9ede2f73e17945608"
+    },
+    {
+      "id": "r43",
+      "nameFa": "لوسیون مرطوب‌کننده بدن کودک نی‌نی‌لاو",
+      "sourcePage": "https://mer30daru.com/product/577006/nini-love-kids-hydrating-body-lotion/",
+      "sourceImage": "https://mer30daru.com/wp-content/uploads/2026/07/Mer30daru-nini-love-kids-hydrating-body-lotion.jpg",
+      "originalSha256": "b675ed3edaac1c2affcc954341955d58792d5c2fb7bd3790f7bffcbcc5a50406",
+      "outputSha256": "47d4814363389e34b7f964de0936a87cdbea8b86bd21952f447cfbc1025da0f8",
+      "outputFile": "r43.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1050,
+        1050
+      ],
+      "crop": [
+        345,
+        79,
+        702,
+        990
+      ],
+      "gitBlob": "7d85e5476fdb25208eaa3c79a196a5756858a2e8"
+    }
+  ]
+}

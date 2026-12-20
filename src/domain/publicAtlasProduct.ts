@@ -1,3 +1,4 @@
+import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import published from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
@@ -10,13 +11,32 @@ import { isRegionalAtlasAsset } from './regionalAtlasPackPolicy.ts';
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
 type Visual = { productKey: string; sha256?: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean };
-export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null };
+export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null; packageIdentificationOnly?: boolean };
 type Entry = { visual: Visual; representative: boolean };
+const NAN_LF_KEY = 'family:nan-expertpro-lf';
+export function atlasVisibleProductName(key: string, name: string) {
+  return key === NAN_LF_KEY ? name.replace(/\s*—\s*مستقل از AL\s*110\s*$/i, '') : name;
+}
 const excluded = new Set<string>(scope.excludedKeys);
 // Owner-directed public Atlas visibility only; keep the shared clinical/native catalog intact.
 const retiredFromPublicAtlas = new Set<string>(['family:oseltamivir-mahhakim-60']);
-const products = new Map((catalog.items as AtlasProduct[]).filter(p=>!excluded.has(p.key)&&!retiredFromPublicAtlas.has(p.key)).map(p=>[p.key,p]));
+const products = new Map((catalog.items as AtlasProduct[]).filter(p=>!excluded.has(p.key)&&!retiredFromPublicAtlas.has(p.key)).map(p=>[p.key,p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)} : p]));
 const photos = new Map<string, Entry>();
+for (const row of atlasOwnerPackageEntries) {
+  if (products.has(row.key) || excluded.has(row.key)) continue;
+  const name = row.nameFa + ' (' + row.nameEn + ') — ' + row.pack;
+  products.set(row.key, {
+    key: row.key, name, group: row.group, company: row.brand, sourceStatus: row.evidenceType,
+    packageIdentificationOnly: true,
+    reportedIdentity: { active: row.ingredients, form: row.form, pack: row.pack, strength: null },
+  });
+  if (row.photo) photos.set(row.key, { visual: {
+    productKey: row.key, name, category: row.group, path: row.photo.path,
+    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: 'photographic_reference',
+    limitation: row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
+  }, representative: false });
+}
+
 const directKeys = new Set(published.entries.map(v=>v.productKey));
 // Mirrors the reviewed, explicit brand-alias allowlist in build-complete-image-queue.py.
 // Never infer an image from a similar product name or strength.
@@ -58,7 +78,7 @@ const familyPins: Record<string,string> = {
   "family:flixotide-armad-mdi-125": "family:flutizox-jaber-mdi-50"
 };
 for (const visual of published.entries as Visual[]) {
-  if (products.has(visual.productKey) && visual.clinicalApprovalGranted === false) photos.set(visual.productKey,{visual,representative:false});
+  if (products.has(visual.productKey) && visual.clinicalApprovalGranted === false) photos.set(visual.productKey,{visual:visual.productKey === NAN_LF_KEY ? {...visual, name: atlasVisibleProductName(visual.productKey,visual.name)} : visual,representative:false});
 }
 // Owner-attested references remain separate from the exact-package registry.
 for (const visual of ownerVisual.entries as Visual[]) {
@@ -85,9 +105,6 @@ for (const [key,product] of products) {
   const visual = publishedPackageVisualFor(origin,parts.join(':'));
   if (visual) photos.set(key,{visual:{...visual,category:product.group},representative:visual.productKey !== key});
 }
-// NAN AL110 has an additional explicit image-inventory pin, not a clinical identity claim.
-const nan = published.entries.find(v=>v.productKey==='family:nan-expertpro-lf' && v.sha256==='9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6' && v.visualKind==='reference_reconstruction' && v.publicationAuthorizedOn==='2026-12-14' && v.clinicalApprovalGranted===false);
-if (nan && products.has('base:nan-al110') && !directKeys.has('base:nan-al110') && !photos.has('base:nan-al110')) photos.set('base:nan-al110',{visual:nan,representative:true});
 
 export function findPublicAtlasProduct(key: string) {
   const visual = photos.get(key);
@@ -125,7 +142,6 @@ export function atlasProductPhotoState(key: string) {
 export const publicAtlasProducts = [...products.values()];
 export function findActiveAtlasProduct(key: string) { return products.get(key); }
 const LEGACY_NAN_KEY = 'base:nan-al110';
-const NAN_LF_KEY = 'family:nan-expertpro-lf';
 const NAN_LF_SEARCH_ALIASES = 'نان ال اف NAN LF';
 export function isExactNanLfSearch(query: string): boolean {
   const compact = normalizePackageSearch(query).replace(/[\s\-‐‑–]/g, '');
@@ -137,12 +153,14 @@ export function isRetiredAtlasPackageSearch(query: string): boolean {
     /^(?:(?:شیرخشک)?(?:نان|nan))?(?:al|ال)110(?:نستله|nestle)?$/.test(compact);
 }
 
-// Preserve the distinction on the displayed card, but do not index it as an alias.
+// Search on the active product name only; the excluded SKU is never an alias.
 export function atlasSearchableName(key: string, name: string): string {
   // A transliteration of this exact written brand variant, not a supplement equivalence.
   if (key === 'family:vitabiotics-feroglobin-plus-liquid-200') return name+' Feroglobin Plus فروگلوبین پلاس فروگلوبین لیکوئید پلاس فروگلوبین لیکویید پلاس';
+  const intake = atlasOwnerPackageEntry(key);
+  if (intake) return [name, intake.nameEn, intake.brand].join(' ');
   if (key !== NAN_LF_KEY) return name;
-  return [name.replace(/\s*—\s*مستقل از AL\s*110\s*$/i, ''), NAN_LF_SEARCH_ALIASES].join(' ');
+  return [atlasVisibleProductName(key,name), NAN_LF_SEARCH_ALIASES].join(' ');
 }
 export function searchPublicAtlasProducts(query: string, category?: string) {
   if (isRetiredAtlasPackageSearch(query)) return [];
@@ -175,9 +193,9 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
  if(query.length<2||query.length>160||!/[\p{L}]/u.test(query))return {total:0,candidates:[]};
  const matches=createPackageSearchMatcher(query);
  const exactNanLf=isExactNanLfSearch(query);
- const matched=publicAtlasProducts.filter(product=>exactNanLf
+ const matched=publicAtlasProducts.filter(product=>!product.packageIdentificationOnly && (exactNanLf
    ? product.key===NAN_LF_KEY
-   : matches([atlasSearchableName(product.key, product.name),product.company??''].join(' ')));
+   : matches([atlasSearchableName(product.key, product.name),product.company??''].join(' '))));
  return {total:matched.length,candidates:matched.slice(0,20).map(product=>{
    const photo=atlasProductPhotoState(product.key);
    const visual=photo.kind==='available'?photo.entry:undefined;

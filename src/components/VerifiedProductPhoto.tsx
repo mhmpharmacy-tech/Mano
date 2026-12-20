@@ -1,3 +1,4 @@
+import { ownerSupplementCardPackshotsFor } from '../domain/ownerSupplementCardPackshots.ts';
 import { supplementPublishedVisualFor } from '../domain/supplementPublishedVisual.ts';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import publishedPhotos from '../data/catalog-review/published-product-photos.json';
@@ -60,6 +61,17 @@ function getDosageVisualStyle(dosageFormFa: string) {
 
 export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProductVariant }) {
   const [failedPath, setFailedPath] = useState<string | null>(null);
+  const ownerPhoto = ownerSupplementCardPackshotsFor(variant.id).find(row => row.primary);
+  if (ownerPhoto && failedPath !== ownerPhoto.path) {
+    return <figure className="w-28 max-w-[36%] shrink-0" data-testid="owner-supplement-card-photo">
+      <a href={ownerPhoto.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهدهٔ تصویر بزرگ ${ownerPhoto.name}`}>
+        <img src={ownerPhoto.path} alt={ownerPhoto.name} width={1600} height={1600} loading="lazy" decoding="async" onError={() => setFailedPath(ownerPhoto.path)} className="aspect-square w-full rounded-[18px] bg-white object-contain" />
+      </a>
+      <figcaption className="mt-1 text-xs leading-5">
+        {ownerPhoto.scope === 'family_flavor_reference' ? `${ownerPhoto.name} · نمونهٔ یکی از طعم‌ها` : ownerPhoto.scope === 'foreign_package_reference' ? `${ownerPhoto.name} · نمونهٔ بسته‌بندی خارجی؛ Smart Choice FSMP نیست.` : ownerPhoto.name} · فقط برای شناخت بسته؛ متن برچسب و اطلاعات بالینی از عکس تأیید نشده‌اند.
+      </figcaption>
+    </figure>;
+  }
   const publishedMatches = publishedPhotos.entries.filter(entry => entry.productKey === 'variant:' + variant.id);
   const reference = supplementPublishedVisualFor(variant.id);
   const published = reference?.visual ?? (publishedMatches.length === 1 ? publishedMatches[0] : undefined);
@@ -145,4 +157,21 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
       </span>
     </a>
   );
+}
+
+export function SupplementPackageFlavorGallery({ variantId }: { variantId: string }) {
+  const photos = ownerSupplementCardPackshotsFor(variantId).filter(photo => photo.scope === 'family_flavor_reference');
+  if (photos.length < 2) return null;
+  return <details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="supplement-pack-flavors">
+    <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">عکس بسته‌های پنج طعم گین‌آپ</summary>
+    <p className="mb-2 text-xs leading-6 text-[var(--mano-muted)]">عکس‌ها فقط برای تشخیص طعم و ظاهر بسته‌اند؛ ترکیب، آلرژن‌ها و روش آماده‌سازی را از بستهٔ خودتان بررسی کنید.</p>
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {photos.map(photo => <figure key={photo.id} className="min-w-0">
+        <a href={photo.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهدهٔ تصویر بزرگ ${photo.name}`}>
+          <img src={photo.path} alt={photo.name} width={1600} height={1600} loading="lazy" decoding="async" className="aspect-square w-full rounded-lg bg-white object-contain" />
+        </a>
+        <figcaption className="mt-1 break-words text-xs leading-6">{photo.name}</figcaption>
+      </figure>)}
+    </div>
+  </details>;
 }

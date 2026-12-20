@@ -1,0 +1,32 @@
+{
+  "scope": "review_only",
+  "originals": [
+    {
+      "filename": "IMG_6398.jpeg",
+      "blob": "91533633d9557c00bf3939ca4bb85fe12070e499",
+      "sha256": "fd93ab39280c14b500394f8f4cfd4798a53f5cf00695b64322f9d2508c8cc608"
+    },
+    {
+      "filename": "IMG_6401.jpeg",
+      "blob": "ea5b43aa56810d0e5a9d5eb26ade64e862a3d265",
+      "sha256": "b9be40c237c00fccadceb6de7015a86edd31fd77e5e01929b59f632f9fff80e3"
+    },
+    {
+      "filename": "IMG_6405.jpeg",
+      "blob": "34caf4783857ea6dc6f545543e5a9b2b71488011",
+      "sha256": "344c98993e6de623e56bf24bb0f7160d45f2ae6b599b4640254f999907c476e1"
+    },
+    {
+      "filename": "IMG_6407.webp",
+      "blob": "9ad13ceb172f5ba4e1b61485834e6986639904ce",
+      "sha256": "9158c37c053604a8fc5c2b552091b7ca2d27258e53a43d38b30e465b3363695a"
+    },
+    {
+      "filename": "IMG_6408.webp",
+      "blob": "5772eb0fa12eef5cd31db32b4465da4aba4ad929",
+      "sha256": "602c20296e53b16d89b813e44fcf0328ebbe10b9cfc09eec463147b5b6cab236"
+    }
+  ],
+  "derivativeManifest": "20261220-normalized-owner-assets.json",
+  "publication": "Requires exact file-specific reuse confirmation and label review"
+}

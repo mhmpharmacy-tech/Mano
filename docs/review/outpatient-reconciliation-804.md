@@ -37,3 +37,24 @@ Directory entries may be historical. No current authorization, physical pack, st
 - The tests use no clinical dose thresholds. Dose units, interval, individual and daily limits, route, weight and local instructions require independent product-level validation and pharmacist approval before any calculation. No automatic conversion or dose release is permitted by this review.
 
 Run `npx tsx --test src/domain/outpatientSafetyReview.test.ts` and `gradle :app:testDebugUnitTest --tests com.example.OutpatientSafetyReviewTest` with the repository's Android test configuration. Use the run for the exact commit as execution evidence.
+
+## Product evidence follow-up · 2026-12-20
+
+[Product identity records](outpatient-product-identities-804.json) group the 11 candidates by route, formulation, reported strength and pack. The 72 source rows across 25 groups are evidence leads. A row is neither a unique SKU nor proof of supply. Six source links point back to earlier archive records. The listed company can be an importer, holder or distributor. Missing pack information is represented by null.
+
+From the repository root, search for a generic, brand, company or source with `node scripts/outpatient-product-review.mjs "بکلکس"`. Use `node scripts/outpatient-product-review.mjs --conflicts` for conflicting source identities. A matching brand returns the entire family for comparison. No result authorizes dosing or publication.
+
+- **Local leads** may be expired or duplicated. The Behestan Dalacin entry lists Pfizer and a historical license date of 1396/06/31 in the Iranian calendar. Confirm current registration, physical carton, liquid preparation and local leaflet separately.
+- **Conflicts** are outside the 72 rows. One Dalacin C source disagrees by a factor of 1,000 between the name and the generic field. Another says syrup in the title and suspension in the generic field. Neither is used as a strength or formulation match. The ADR inventory's conflicting dimenhydrinate name is also isolated.
+- **Guard groups** document look-alike routes, strengths and different combinations. They do not enter the outpatient product list. Preserve the ingredient order of the two aluminum combinations.
+- **Foreign references** record UK formulations separately for fluconazole, miconazole and terbutaline. The generic fluconazole listing remains unresolved. The topical cream and oral tablet listings cannot identify oral gel or inhalation powder.
+
+The review reads public product metadata only. No patient data, prescribing rules, release switches or family assets are modified.
+
+## Pharmacist review bridge · follow-up to #814
+
+Both medication clinical bridges expose reviewOutpatientExposure. Pass an exact drug ID, completed months (null if unavailable) and observed fact tokens from the rule book. Android also needs the application asset manager. This API has no patient UI binding. It must not replace emergency triage. HOLD includes empty matches. URGENT is additive. Android UNAVAILABLE means assessment failed and requires independent review. No result clears a prescription or an exposure.
+
+The shared asset src/data/clinical-rules/outpatient-review.json is a projection of the 52 reviewed candidate rules and the 11 + 7 IDs only. The offline product search rejects drift against the source rules and ID order. Keep the existing scenario interpreters separate as independent references. No drug registration, dose, family guidance or patient-facing alert was enabled.
+
+The listingReview fields record one public cross-check per family, sometimes the same historical listing. These are not new SKUs. The two Dalacin conflicts remain excluded even where the US comparator reports mg. That comparator does not establish Iranian dosage form. The page 80 inventory row cannot supply an alias or adverse reaction for either ingredient. Require a traceable replacement before import.

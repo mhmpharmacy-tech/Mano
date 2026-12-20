@@ -1,3 +1,5 @@
+import { AtlasIntakePackageFacts } from './AtlasIntakePackageFacts.tsx';
+import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { buildAtlasBabyCareCounseling } from '../domain/atlasBabyCareCounseling.ts';
 import { buildAtlasDermatologyCounseling } from '../domain/atlasDermatologyCounseling.ts';
 import { buildAtlasRespiratoryCounseling } from '../domain/atlasRespiratoryCounseling.ts';
@@ -23,6 +25,7 @@ function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNo
 export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
   const product=findActiveAtlasProduct(productKey);
+  const packageReference=atlasOwnerPackageEntry(productKey);
   const photo=atlasProductPhotoState(productKey);
   const residual=atlasResidualReference(productKey);
   const regionalPack=residual?.kind==='regional_pack';
@@ -83,6 +86,14 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
       </section>
       </div>
+      {packageReference&&<AtlasIntakePackageFacts productKey={productKey} />}
+      {packageReference&&<section data-testid="atlas-package-identification-source" className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
+        <h2 className="font-bold">منبع و حدود این صفحه</h2>
+        <p className="text-sm leading-7">{packageReference.market==='foreign'?'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است. ':''}این صفحه فقط برای شناسایی بسته است. سن مصرف، دوز، کاربرد درمانی و جایگزینی بررسی نشده‌اند.</p>
+        <details><summary className="min-h-[44px] cursor-pointer py-2 font-semibold">{packageReference.evidenceType==='market_reference'?'مرجع بازار برای تطبیق بسته':'مرجع سازنده یا عرضه‌کننده'}</summary>
+          <a className="inline-flex min-h-[44px] items-center underline" href={packageReference.sourceUrl} target="_blank" rel="noopener noreferrer">مشاهدهٔ صفحهٔ مرجع</a>
+        </details>
+      </section>}
       <section aria-label="اقدام‌های بعدی برای این فرآورده" data-testid="atlas-detail-actions" className="space-y-2 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3">
         <h2 className="font-bold text-sm">نیاز به بررسی همین فرآورده دارید؟</h2>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -91,7 +102,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </div>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">پرسش دارویی غیرفوری است؛ در صورت علائم خطر منتظر پاسخ نمانید.</p>
       </section>
-      <AtlasNutritionCounseling productKey={product.key} />
+      {!packageReference && <AtlasNutritionCounseling productKey={product.key} />}
       {babyCare&&<section data-testid="atlas-baby-care-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده مراقبتی</h2>
         <p className="text-sm font-semibold leading-7">{babyCare.warning}</p>

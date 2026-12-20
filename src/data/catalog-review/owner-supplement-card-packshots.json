@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "scope": "supplement_card_visual_reference_only",
+  "entries": [
+    {
+      "id": "adz-30",
+      "variantId": "var_multi_adzir",
+      "name": "آدزیر ویتان ۳۰ میلی‌لیتر",
+      "path": "/assets/images/supplement-card-packshots/7dbd6d2e35aa3324f39c78bc28e6e591b5395ef8e9b53c20a2c2eff74e53577f.webp",
+      "sha256": "7dbd6d2e35aa3324f39c78bc28e6e591b5395ef8e9b53c20a2c2eff74e53577f",
+      "originalSha256": "7eee86158a4e9085096633f8f5e857b7d7d29dc2216b8b003057051ae56aad2b",
+      "originalSize": [
+        1024,
+        1024
+      ],
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "scope": "single_package",
+      "primary": true,
+      "bBox": [
+        142,
+        62,
+        882,
+        960
+      ],
+      "visualKind": "package_reference",
+      "source": "owner_provided",
+      "reviewFlags": []
+    },
+    {
+      "id": "gainup-banana-300",
+      "variantId": "var_food_gainup_pediatric",
+      "name": "گین‌آپ کارن موزی ۳۰۰ گرم",
+      "path": "/assets/images/supplement-card-packshots/27469c35d44fdcca8a3f9aef89e60a861de8a3c7661d853ca83352cf981331c2.webp",
+      "sha256": "27469c35d44fdcca8a3f9aef89e60a861de8a3c7661d853ca83352cf981331c2",
+      "originalSha256": "b7db82d7055d4e5c77e652340ebb531fc9b8970756d94c1533f87b0eae08a25c",
+      "originalSize": [
+        528,
+        579
+      ],
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "scope": "family_flavor_reference",
+      "primary": true,
+      "bBox": [
+        0,
+        72,
+        528,
+        552
+      ],
+      "visualKind": "package_reference",
+      "source": "owner_provided",
+      "reviewFlags": []
+    },
+    {
+      "id": "gainup-vanilla-300",
+      "variantId": "var_food_gainup_pediatric",
+      "name": "گین‌آپ کارن وانیلی ۳۰۰ گرم",
+      "path": "/assets/images/supplement-card-packshots/3975e2e1c9bf742755777469c367dac795e54e9e8c6810b9251afc17a4e700a8.webp",
+      "sha256": "3975e2e1c9bf742755777469c367dac795e54e9e8c6810b9251afc17a4e700a8",
+      "originalSha256": "0fbc09aca61c34104cea91f3fb9ed05e0f797655600aedf76c57be1afe5958e6",
+      "originalSize": [
+        427,
+        468
+      ],
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "scope": "family_flavor_reference",
+      "primary": false,
+      "bBox": [
+        0,
+        56,
+        427,
+        448
+      ],
+      "visualKind": "package_reference",
+      "source": "owner_provided",
+      "reviewFlags": []
+    },
+    {
+      "id": "gainup-strawberry-300",
+      "variantId": "var_food_gainup_pediatric",
+      "name": "گین‌آپ کارن توت‌فرنگی ۳۰۰ گرم",
+      "path": "/assets/images/supplement-card-packshots/4106c3809eab64558d376de7be5551ced2703499ced90c511ea23408e099c186.webp",
+      "sha256": "4106c3809eab64558d376de7be5551ced2703499ced90c511ea23408e099c186",
+      "originalSha256": "7a268f56067b267a3a45089e024df7c386943090853a949f00ae695fefcb727a",
+      "originalSize": [
+        427,
+        468
+      ],
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "scope": "family_flavor_reference",
+      "primary": false,
+      "bBox": [
+        0,
+        56,
+        427,
+        448
+      ],
+      "visualKind": "package_reference",
+      "source": "owner_provided",
+      "reviewFlags": []
+    },
+    {
+      "id": "gainup-biscuit-300",
+      "variantId": "var_food_gainup_pediatric",
+      "name": "گین‌آپ کارن بیسکوییتی ۳۰۰ گرم",
+      "path": "/assets/images/supplement-card-packshots/3f373db2e53266cf1430e9f703de54e527570b6e20ec4e02256cd1caa72dce2b.webp",
+      "sha256": "3f373db2e53266cf1430e9f703de54e527570b6e20ec4e02256cd1caa72dce2b",
+      "originalSha256": "26fb6b47744d3bb05caa86c5ec56e702129cd5269458aea61e1bcbfc1cba67ff",
+      "originalSize": [
+        426,
+        469
+      ],
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "scope": "family_flavor_reference",
+      "primary": false,
+      "bBox": [
+        0,
+        46,
+        426,
+        448
+      ],
+      "visualKind": "package_reference",
+      "source": "owner_provided",
+      "reviewFlags": []
+    },
+    {
+      "id": "gainup-chocolate-300",
+      "variantId": "var_food_gainup_pediatric",
+      "name": "گین‌آپ کارن شکلاتی ۳۰۰ گرم",
+      "path": "/assets/images/supplement-card-packshots/57952557b0be7f2be6cd62389ad943984d112c6e6fc9c1dde1cca669ac6425db.webp",
+      "sha256": "57952557b0be7f2be6cd62389ad943984d112c6e6fc9c1dde1cca669ac6425db",
+      "originalSha256": "6e8e746275e2bd4834717749c51e6be5ca9b41c9f0af337d43aa96067f864a35",
+      "originalSize": [
+        548,
+        457
+      ],
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "scope": "family_flavor_reference",
+      "primary": false,
+      "bBox": [
+        174,
+        85,
+        386,
+        352
+      ],
+      "visualKind": "package_reference",
+      "source": "owner_provided",
+      "reviewFlags": []
+    },
+    {
+      "id": "pediasure-complete-vanilla-900",
+      "variantId": "var_food_pediasure_complete",
+      "name": "پدیاشور کامپلیت وانیلی ابوت ۹۰۰ گرم",
+      "path": "/assets/images/supplement-card-packshots/c65a715c825ca925591db8388f19e12aad82a91d6a7a53c06832b26c72099f93.webp",
+      "sha256": "c65a715c825ca925591db8388f19e12aad82a91d6a7a53c06832b26c72099f93",
+      "originalSha256": "2c5fc32a1561bea5a367fb5a7c7f249c5d35a0b5c4738a3db4e251715be30f4f",
+      "originalSize": [
+        512,
+        511
+      ],
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "scope": "foreign_package_reference",
+      "primary": true,
+      "bBox": [
+        104,
+        32,
+        413,
+        479
+      ],
+      "visualKind": "package_reference",
+      "source": "owner_provided",
+      "reviewFlags": [],
+      "identityReference": "https://www.family.abbott/ae-en/pediasure/products/pediasure-complete-vanilla.html",
+      "limitation": "Owner-supplied foreign 900 g vanilla pack only; not FSMP 400 g, not a local listing, and not verification of the pictured formulation or preparation."
+    }
+  ]
+}
