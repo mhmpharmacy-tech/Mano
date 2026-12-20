@@ -1355,6 +1355,66 @@
         "originalSha256": "07d0c2be9481e746ebb6ced3ec86de9fb879d21cbcc0829c98176d7da06ab547",
         "rights": "owner_attested_exact_file"
       }
+    },
+    {
+      "key": "pack:simosed-sleep-120",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "سیموسد سیمرغ دارو عطار",
+      "nameEn": "Simosed",
+      "brand": "سیمرغ دارو عطار",
+      "form": "شربت گیاهی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "ترکیب گیاهی؛ جزئیات برچسب تأیید نشده",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://asamdaroo.com/product/simosed-sleep-relax/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-simosed-sleep-120.webp",
+        "sha256": "961e5e75cbc254edf7cdbb1e8730bb5646ee6b5afad8d67d35cfd403fd1a055d",
+        "originalSha256": "1d454bfec7fa04a324353a84be93fffeefd2b9c2ad558f0936f463dd272b59f7",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:nutri-fizz-calcium-forte-500",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسیم فورت نوتری فیز",
+      "nameEn": "Nutri Fizz Calcium Forte",
+      "brand": "Nutri Fizz",
+      "form": "قرص جوشان",
+      "pack": "۵۰۰ میلی‌گرم؛ تعداد تأیید نشده",
+      "ingredients": "کلسیم؛ مبنای مقدار نیازمند تأیید",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://ebneyamin.ir/Store/قرص-جوشان-نوتری-فیز-کلسیم-فورت-با-طعم-پر/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nutri-fizz-calcium-forte-500.webp",
+        "sha256": "8d09e0e3705bd548757baff085a77b6053f41a4e6defb75a3aeec3b101e6a229",
+        "originalSha256": "b8cec68133d4125bc7252f392a25a7529634f15af5163426b4309e8d21f54d22",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:calciren-kharazmi-200",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کلسی‌رن خوارزمی",
+      "nameEn": "Calciren",
+      "brand": "خوارزمی",
+      "form": "سوسپانسیون خوراکی",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D3",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://daroomaroo.com/product/سوسپانسیون-خوراکی-کلسی-رن-calciren-oral-suspension/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-calciren-kharazmi-200.webp",
+        "sha256": "f780bf4376a9eed42f6b8428531d55d7ef1a7c839086cd2935b2407190fc9cb9",
+        "originalSha256": "8e564cfe15b0fa01d558832d8cadaddbc997aa4285884e9d134432f1aa47ddc9",
+        "rights": "owner_attested_exact_file"
+      }
     }
   ]
 }
