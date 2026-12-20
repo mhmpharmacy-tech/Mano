@@ -38,6 +38,7 @@ export function AtlasIntakePackageFacts({ productKey }: { productKey: string }) 
       <p className="pb-2 text-sm leading-7">{row?.distinctionFa ?? 'نام کامل، شکل و اندازهٔ بسته را با محصول در دستتان تطبیق دهید. نام مشابه نشانهٔ ترکیب یا غلظت یکسان نیست.'}</p>
       {row?.reviewHoldFa && <p className="pb-2 text-xs leading-6">{row.reviewHoldFa}</p>}
       {row?.sourceUrl && <a className="inline-flex min-h-[44px] items-center underline" href={row.sourceUrl} target="_blank" rel="noopener noreferrer">منبع اطلاعات برچسب</a>}
+      {row?.secondarySourceUrl && <a className="block min-h-[44px] py-2 underline" href={row.secondarySourceUrl} target="_blank" rel="noopener noreferrer">دفترچهٔ ایمنی سازنده</a>}
     </details>
   </section>;
 }

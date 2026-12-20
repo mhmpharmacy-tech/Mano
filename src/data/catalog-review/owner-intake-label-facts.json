@@ -21,7 +21,8 @@
       ],
       "distinctionFa": "ول‌بیبی مولتی‌ویتامین مایع با قطرهٔ آهن ول‌بیبی و مایع ول‌کید یکی نیست.",
       "reviewHoldFa": "دستور مصرف و سن مجاز بستهٔ ایران تأیید نشده‌اند.",
-      "labelPopulationFa": "بازهٔ درج‌شده روی برچسب بریتانیا: ۶ ماه تا ۴ سال. این بازه برای بستهٔ ایران تأیید نشده است."
+      "labelPopulationFa": "بازهٔ درج‌شده روی برچسب بریتانیا: ۶ ماه تا ۴ سال. این بازه برای بستهٔ ایران تأیید نشده است.",
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:vitabiotics-wellkid-multivitamin-liquid-150",
@@ -41,7 +42,8 @@
       ],
       "distinctionFa": "مولتی‌ویتامین مایع ول‌کید با ول‌بیبی یا ول‌کید آهن لیپوزومال یکی نیست.",
       "reviewHoldFa": "دستور مصرف و سن مجاز بستهٔ ایران تأیید نشده‌اند.",
-      "labelPopulationFa": "بازهٔ درج‌شده روی برچسب بریتانیا: ۴ تا ۱۲ سال. این بازه برای بستهٔ ایران تأیید نشده است."
+      "labelPopulationFa": "بازهٔ درج‌شده روی برچسب بریتانیا: ۴ تا ۱۲ سال. این بازه برای بستهٔ ایران تأیید نشده است.",
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:bioformula-osteokid-chocolate-200",
@@ -57,7 +59,8 @@
       "visibleWarningsFa": [],
       "distinctionFa": "استئوکید شکلاتی بایوفرمول با استئوکر ۲۰۰ میلی‌لیتری یکی نیست.",
       "reviewHoldFa": "جدول و متن سازنده درباره مقدار ویتامین D3 و مقدار نمک در برابر عنصر یکسان نیستند؛ مقدار عددی تا تطبیق با بروشور همین بسته نمایش داده نمی‌شود.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:neo-peques-probiotic-eight-vials",
@@ -73,7 +76,8 @@
       "visibleWarningsFa": [],
       "distinctionFa": "این فرآورده ۸ ویالِ ۱۰ میلی‌لیتری دارد؛ بطری یا قطرهٔ ۸ میلی‌لیتری نیست.",
       "reviewHoldFa": "عبارت‌های سازنده دربارهٔ یخچال و نگهداری بعد از بازکردن روشن و هماهنگ نیستند؛ نگهداری بعد از بازکردن را با بروشور همان بسته و داروساز تطبیق دهید.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:eurho-vital-fokusplus-kids-60",
@@ -87,7 +91,8 @@
       "visibleWarningsFa": [],
       "distinctionFa": "نام روی این بسته FokusPlus Kids و شکل آن قرص جویدنی است.",
       "reviewHoldFa": "مبنای مقادیر بین منابع بازار یکسان نیست؛ جدول عددی و ادعای کاربرد درمانی نمایش داده نمی‌شود.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:nutricia-nutrinidrink-vanilla-400",
@@ -103,7 +108,8 @@
       ],
       "distinctionFa": "نوترینیدرینک وانیلی ۴۰۰ گرم با شیرخشک معمولی یا مدل آماده‌نوشیدن همین برند یکی نیست.",
       "reviewHoldFa": "نسبت آماده‌سازی، جدول تغذیه و مدت نگهداریِ دقیق باید از دستور همین بسته تأیید شوند.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:doobis-protein-child-chocolate-300",
@@ -121,7 +127,8 @@
       ],
       "distinctionFa": "این قوطی پودر وی Protein Child شکلاتی است؛ گین‌آپ، انترامیل و شیرخشک نیست.",
       "reviewHoldFa": "مقدار هر وعده، حداقل سن و روش آماده‌سازی برای همین بسته هنوز بازبینی نشده‌اند.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:karen-enterameal-pediatrics-vanilla-400",
@@ -139,7 +146,8 @@
       ],
       "distinctionFa": "انترامیل پدیاتریکس کارن، وانیلی و ۴۰۰ گرم است. با گین‌آپ کارن یکی نیست.",
       "reviewHoldFa": "از روی محصول مشابه، نسبت آماده‌سازی یا دستور مصرف استفاده نکنید.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:avival-mirabel-roll-on-40",
@@ -155,7 +163,8 @@
       ],
       "distinctionFa": "میرابل رول‌آن با قطرهٔ خوراکی پپازیم همین شرکت یکی نیست.",
       "reviewHoldFa": "ترکیبات و دستور مصرف نوزاد فقط بعد از بررسی بروشور دقیق همان بسته قابل ثبت است.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:avival-pepazym-15",
@@ -171,7 +180,8 @@
       "visibleWarningsFa": [],
       "distinctionFa": "پپازیم قطرهٔ لاکتاز است؛ با رول‌آن میرابل یا قطرهٔ سایمتیکون یکی نیست.",
       "reviewHoldFa": "فعالیت آنزیم، شرایط نگهداری و روش مصرف باید از بروشور همان بسته تطبیق داده شوند.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:dr-browns-options-plus-narrow-120",
@@ -189,7 +199,8 @@
       ],
       "distinctionFa": "مدل گردن‌باریک ۴ اونس/۱۲۰ میلی‌لیتر است، نه گردن‌پهن و نه مدل ۲۵۰ میلی‌لیتری.",
       "reviewHoldFa": "روش شست‌وشو و مونتاژ را با راهنمای همان مدل بررسی کنید.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://cdn.shopify.com/s/files/1/0831/9071/0549/files/BFW001_F6_Universal_Bottle_WEB_ADA.pdf?v=1772126718"
     },
     {
       "key": "pack:eurho-vital-minajuice-200",
@@ -209,7 +220,8 @@
       ],
       "distinctionFa": "میناجویس شربت ۲۰۰ میلی‌لیتری با قطرهٔ مولتی‌ویتامین بیبی‌جویس یکی نیست.",
       "reviewHoldFa": "حداقل سن و نگهداری پس از بازکردن از جدول ترکیب قابل استنباط نیست.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:eurho-vital-multiplus-kids-60",
@@ -229,7 +241,8 @@
       ],
       "distinctionFa": "مولتی‌پلاس کیدز قرص جویدنی است، نه قطره یا شربت.",
       "reviewHoldFa": "نگهداری و آلرژن‌ها از جدول ترکیب قابل استنباط نیستند.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:eurho-vital-b12-folic-c-30",
@@ -247,7 +260,8 @@
       "visibleWarningsFa": [],
       "distinctionFa": "قطرهٔ سه‌جزئی ۳۰ میلی‌لیتری با فولیکو یا قطرهٔ مولتی‌ویتامین یکی نیست.",
       "reviewHoldFa": "حداقل سن، نگهداری بعد از بازکردن و آلرژن‌ها از منابع بررسی‌شده تأیید نشده‌اند.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:eurho-vital-argizink-plus-30",
@@ -264,16 +278,16 @@
       "visibleWarningsFa": [],
       "distinctionFa": "این مرجع مربوط به ۳۰ کپسول است؛ صفحهٔ شرکت ایرانی ۶۰ کپسول را ذکر می‌کند.",
       "reviewHoldFa": "بستهٔ ۳۰تایی را نباید به‌عنوان همان بستهٔ بازار ایران یا محصول هم‌نام دیگر شناخت.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:dayonix-kidssi-colic-strawberry-30",
       "sourceUrl": "https://www.dayonixpharma.com/kidssi-colic/",
-      "labelScopeFa": "مصرف و نگهداری فقط در حد نکات برچسب سازنده، نه توصیهٔ مانو.",
-      "compositionBasisFa": "مقادیر در هر ۱ میلی‌لیتر؛ نه مقدار مصرف.",
+      "labelScopeFa": "منبع بین‌المللی سازنده برای کیدزسی کولیک؛ مبنای مقادیر بستهٔ ایران تأیید نشده است.",
+      "compositionBasisFa": null,
       "compositionFa": [
-        "عصارهٔ دانهٔ رازیانه: ۲۰۰، بابونهٔ آلمانی: ۱۵۰ و بادرنجبویه: ۱۰۰ میلی‌گرم",
-        "عصارهٔ زیرهٔ سیاه: ۷۵ و برگ نعناع فلفلی: ۷۵ میلی‌گرم"
+        "عصاره‌های رازیانه، بابونهٔ آلمانی، بادرنجبویه، زیرهٔ Carum carvi و نعناع فلفلی در منبع سازنده آمده‌اند."
       ],
       "allergensFa": null,
       "storageFa": "سازنده نگهداری در یخچال پس از بازکردن و مصرف تا ۳۰ روز را برای این فرآورده ذکر می‌کند. دستور چاپ‌شدهٔ بستهٔ واقعی را تطبیق دهید.",
@@ -282,8 +296,9 @@
         "در صورت حساسیت به اجزا یا آسیب به مهر بسته، به هشدار سازنده توجه کنید."
       ],
       "distinctionFa": "کیدزسی کولیک توت‌فرنگی ۳۰ میلی‌لیتر با کیدزسی A+D و کیدزسی اپتایت یکی نیست.",
-      "reviewHoldFa": "سن و دوز در مانو ثبت نشده‌اند.",
-      "labelPopulationFa": null
+      "reviewHoldFa": "مبنای مقدار بین منبع بین‌المللی و اطلاعات بازار ایران یکسان گزارش نشده؛ جدول عددی، سن و دوز در مانو ثبت نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:bebewink-ad-dha-30",
@@ -301,7 +316,8 @@
       ],
       "distinctionFa": "بب‌وینک A+D+DHA قطره است؛ دفنس بب‌وینک محصول جداگانه است.",
       "reviewHoldFa": "مقادیر هر میلی‌لیتر تا تطبیق با بروشور همین بسته نمایش داده نمی‌شود.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:biocol-kids-ctr-orange-150",
@@ -315,7 +331,8 @@
       "visibleWarningsFa": [],
       "distinctionFa": "این رکورد مخصوص CTR است؛ GST و APT مدل‌های دیگری هستند.",
       "reviewHoldFa": "در یکی از منابع بازار مبنای مقادیر ۵ و ۱۰ میلی‌لیتر با هم تعارض داشت؛ جدول کمی یا دستور مصرف منتشر نشده است.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     },
     {
       "key": "pack:babyeast-zist-takhmir-15",
@@ -331,7 +348,8 @@
       "visibleWarningsFa": [],
       "distinctionFa": "بیبی‌ایست بستهٔ ۱۵ ساشه، نه قطره یا کپسول و نه برند سابولار.",
       "reviewHoldFa": "مقدار زنده، سن مصرف و نگهداری این بسته به بروشور دقیق نیاز دارد.",
-      "labelPopulationFa": null
+      "labelPopulationFa": null,
+      "secondarySourceUrl": null
     }
   ]
 }
