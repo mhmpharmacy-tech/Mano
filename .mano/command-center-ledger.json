@@ -1233,6 +1233,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/1745ce73c3a315e87e28efc790288387b7a5b433"
       ],
       "note": "Added scope-limited evidence intake for eye, ear and oral suspension. Exact Iranian package evidence and SKU-specific sign-off are missing; no approval flags or product-specific values changed."
+    },
+    {
+      "id": "draft-587-be2faec6-wrong-hint-rehearsal",
+      "type": "test",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "local_tests_pass_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/587",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/be2faec6c5f38def232a27580e7db8cad21f9f6c"
+      ],
+      "note": "Separate untimed misleading-match rehearsal. Fourteen synthetic assertions and existing scorer/28 adapter checks passed; 24 observation slots remain blank. No browser render verified for the new sheet and no pharmacist was measured."
     }
   ]
 }
