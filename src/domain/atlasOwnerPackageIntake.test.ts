@@ -136,6 +136,16 @@ test('clean replacements retain separate original receipts and exact approved re
 });
 
 
+test('Pedi Cold and Osteo Healthimin retain owner photo identity without clinical approval', () => {
+  for (const key of ['pack:pedicold-alborz-60', 'pack:osteo-healthimin-200']) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.evidenceType, 'owner_supplied');
+    assert.equal(row.photo!.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
+});
+
 test('owner batch 6455–6459 binds four identities and preserves the alternate tube receipt', () => {
   const cases = [
     ['artiman-zingaman-120', 'IMG_6455.jpeg'],
@@ -156,4 +166,3 @@ test('owner batch 6455–6459 binds four identities and preserves the alternate 
   const alternate = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6455-6459/IMG_6458.jpg', import.meta.url));
   assert.equal(createHash('sha256').update(alternate).digest('hex'), '2d6f8c877e86f61a7105661dc1254430a467ff16de44525ead74f265bcde224d');
 });
-
