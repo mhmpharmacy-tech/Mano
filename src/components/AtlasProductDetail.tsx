@@ -60,8 +60,12 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </dl>
         <p className="text-xs leading-6 text-[var(--mano-ink)]">از روی بستهٔ خودتان تطبیق دهید؛ این اطلاعات تأیید برچسب یا توصیهٔ مصرف نیست.</p>
       </header>
+      <nav aria-label="دسترسی به بخش‌های محصول" className="mano-product-steps">
+        {([['atlas-package','۱ · ظاهر بسته'],['atlas-identity','۲ · مشخصات'],['atlas-actions','۳ · اقدام بعدی'],['atlas-education','۴ · آموزش']] as const).map(([target,label]) =>
+          <button key={target} type="button" onClick={() => { const section = document.getElementById(target); section?.focus({ preventScroll: true }); section?.scrollIntoView({ block: 'start', behavior: 'instant' }); }}>{label}</button>)}
+      </nav>
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" data-testid="atlas-detail-identity-layout">
-      <div className="min-w-0 space-y-3">
+      <div id="atlas-package" tabIndex={-1} className="min-w-0 space-y-3 scroll-mt-20">
       {!regionalPack&&!adultPack&&photo.kind==='different-strength'?<p data-testid="atlas-detail-strength-photo-hold" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm font-semibold leading-7">{ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE}</p>:entry?<>
       <p data-testid="atlas-detail-photo-status" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm font-semibold leading-7">{entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'مرجع ظاهری بسته؛ اصالت و متن برچسب را مستقل بررسی کنید.'}</p>
       {(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork')&&<p className="text-sm font-bold">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
@@ -81,7 +85,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         {!adultPack&&<p className="text-xs">این مرجع تصویر دقیق محصول و مجوز مصرف یا جایگزینی نیست.</p>}
       </section>:<p className="rounded-xl border border-[var(--mano-border)] p-3 text-sm">مرجع تصویری عمومی ثبت نشده است. اطلاعات زیر صرفاً داده‌های متنی کاتالوگ هستند.</p>}
       </div>
-      <section className="min-w-0 space-y-3" aria-label="اطلاعات تکمیلی محصول">
+      <section id="atlas-identity" tabIndex={-1} className="min-w-0 space-y-3 scroll-mt-20" aria-label="اطلاعات تکمیلی محصول">
       <div className="rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3">
         <h2 className="text-xs font-bold text-[var(--mano-muted)]">ماده مؤثره یا ترکیب ثبت‌شده</h2>
         <p dir="auto" className="break-words text-sm font-bold leading-7">{product.reportedIdentity?.active || 'اطلاعات کافی نیست'}</p>
@@ -101,7 +105,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
           <a className="inline-flex min-h-[44px] items-center underline" href={packageReference.sourceUrl} target="_blank" rel="noopener noreferrer">مشاهدهٔ صفحهٔ مرجع</a>
         </details>
       </section>}
-      <section aria-label="اقدام‌های بعدی برای این فرآورده" data-testid="atlas-detail-actions" className="space-y-2 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3">
+      <section id="atlas-actions" tabIndex={-1} aria-label="اقدام‌های بعدی برای این فرآورده" data-testid="atlas-detail-actions" className="space-y-2 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3">
         <h2 className="font-bold text-sm">نیاز به بررسی همین فرآورده دارید؟</h2>
         <div className="grid gap-2 sm:grid-cols-2">
         <button type="button" className="mano-btn-primary min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'ask-pharmacist',initialTopic:'atlas:'+product.key})}>پرسش از داروساز درباره این محصول</button>
@@ -109,6 +113,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </div>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">پرسش دارویی غیرفوری است؛ در صورت علائم خطر منتظر پاسخ نمانید.</p>
       </section>
+      <div id="atlas-education" tabIndex={-1} className="space-y-3 scroll-mt-20">
       {!packageReference && <AtlasNutritionCounseling productKey={product.key} />}
       {babyCare&&<section data-testid="atlas-baby-care-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده مراقبتی</h2>
@@ -129,6 +134,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         <p className="text-xs leading-6 text-[var(--mano-muted)]">{respiratory.limitation}</p>
       </section>}
       <AtlasDisclosure title="آموزش عمومی مصرف دارو" tone="guidance"><MedicationUseEducation /></AtlasDisclosure>
+      </div>
     </>}
   </section>;
 }
