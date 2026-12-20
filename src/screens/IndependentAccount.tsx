@@ -61,7 +61,7 @@ type FollowupRecord = {
   symptomTrend: 'improving' | 'unchanged' | 'worsening';
   adherence: 'as_directed' | 'missed_or_partial' | 'refused_or_vomited' | 'not_started';
   actionLevel: 'continue_home_monitoring' | 'pharmacist_review' | 'physician_today' | 'emergency_115';
-  noteText: string; createdAt: string; acknowledgedAt?: string; reply?: {messageId:string;text:string;at:string};
+  noteText: string; createdAt: string; shareConsentVersion?: string | null; acknowledgedAt?: string; reply?: {messageId:string;text:string;at:string};
 };
 type NoticeEmailPreference = { verified: boolean; enabled: boolean; reminderEnabled?: boolean };
 type NoticeEmailState = { caseId: string; kind: 'card'|'replacement'|'recall'|'message'|'reminder'; state: 'pending'|'cancelled'|'sending'|'accepted'|'uncertain'; createdAt: string };
@@ -279,13 +279,19 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
 }) {
   const [childId, setChildId] = useState(initialTarget?.childId ?? (children.length === 1 ? children[0].id : ''));
   const [caseId, setCaseId] = useState(initialTarget?.caseId ?? '');
+  const [trend, setTrend] = useState('');
+  const [action, setAction] = useState('');
+  const [shareConsent, setShareConsent] = useState(false);
+  const urgent = trend === 'worsening' || action === 'physician_today' || action === 'emergency_115';
   const selectedChild = children.find((child) => child.id === childId);
   const shareableCases = selectedChild ? cases.filter((row) => row.childId === childId && !row.withdrawn) : [];
   const selectedCase = shareableCases.find((row) => row.id === caseId);
   const unavailableCase = Boolean(caseId && !selectedCase);
 
-  return <form className={'no-print ' + section} data-testid="private-followup-form" onSubmit={(event) => {
-    if (!selectedChild || unavailableCase) {
+  return <form className={'no-print ' + section} data-testid="private-followup-form" onChange={(event) => {
+    if (!(event.target instanceof HTMLInputElement && event.target.name === 'shareConsent')) setShareConsent(false);
+  }} onSubmit={(event) => {
+    if (!selectedChild || unavailableCase || (caseId && (urgent || !shareConsent))) {
       event.preventDefault();
       return;
     }
@@ -296,6 +302,7 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
       <select required name="childId" value={selectedChild?.id ?? ''} className={inputStyle} onChange={(event) => {
         setChildId(event.target.value);
         setCaseId('');
+        setTrend(''); setAction(''); setShareConsent(false);
       }}>
         <option value="">انتخاب کودک</option>
         {children.map((child) => <option key={child.id} value={child.id}>{child.alias} · {child.ageMonths.toLocaleString('fa-IR')} ماه هنگام ثبت</option>)}
@@ -315,7 +322,7 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
       {selectedCase && <p className="break-words text-xs text-[var(--mano-muted)]">پرسش پروندهٔ انتخاب‌شده: {selectedCase.question}</p>}
       {unavailableCase && <p role="status" className="text-xs text-[var(--mano-danger-ink)]">دسترسی به پروندهٔ انتخاب‌شده برقرار نیست. مقصد دیگری انتخاب کنید.</p>}
       <label className="block text-sm">روند علائم
-        <select required name="symptomTrend" defaultValue="" className={inputStyle}>
+        <select required name="symptomTrend" value={trend} onChange={e=>setTrend(e.target.value)} className={inputStyle}>
           <option value="">انتخاب کنید</option>
           {Object.entries(trendLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
@@ -327,13 +334,18 @@ function FollowupRecordForm({ children, cases, onSubmit, initialTarget }: {
         </select>
       </label>
       <label className="block text-sm">اقدام بعدی والد
-        <select required name="actionLevel" defaultValue="" className={inputStyle}>
+        <select required name="actionLevel" value={action} onChange={e=>setAction(e.target.value)} className={inputStyle}>
           <option value="">انتخاب کنید</option>
           {Object.entries(actionLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
       </label>
+      {urgent && <p role="alert" data-testid="private-followup-urgent" className="font-bold text-[var(--mano-danger-ink)]">منتظر تکمیل فرم یا پاسخ آنلاین نمانید. برای ارزیابی پزشکی اقدام کنید؛ در وضعیت اورژانسی با ۱۱۵ تماس بگیرید. این گزارش وارد صف عادی داروخانه نمی‌شود. برای ثبت خصوصی، مقصد را به حساب خانواده تغییر دهید.</p>}
       <Field name="noteText" max={1000} placeholder="تغییر تب، اشتها، مصرف مایعات یا علائم جدید" />
-      <button className={button} disabled={unavailableCase}>ثبت پیگیری منزل</button>
+      {selectedCase && !urgent && <div className="space-y-2 rounded-xl border p-3" data-testid="private-followup-share-preview">
+        <p className="text-xs">مقصد: {selectedCase.pharmacy} · کودک: {selectedChild?.alias}. روند علائم، وضعیت مصرف، اقدام انتخابی و متن یادداشت همین فرم با داروخانهٔ این پرونده به اشتراک گذاشته می‌شود؛ ثبت به معنی مشاهده یا پاسخ داروساز نیست.</p>
+        <label className="flex items-start gap-2 text-sm"><input type="checkbox" name="shareConsent" value="followup-share-v1" checked={shareConsent} onChange={e=>setShareConsent(e.target.checked)} required /> با اشتراک همین اطلاعات با داروخانهٔ مشخص‌شده موافقم.</label>
+      </div>}
+      <button className={button} disabled={unavailableCase || Boolean(caseId && (urgent || !shareConsent))}>ثبت پیگیری منزل</button>
     </fieldset>
   </form>;
 }
@@ -915,7 +927,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
               <p className="text-xs font-bold text-[var(--mano-primary)]">MANO CARE • ادامه مراقبت در منزل</p>
               <h3 className="font-display-fa text-xl font-extrabold">برنامه‌های مراقبت کودک</h3>
               <p className="text-sm leading-7">دستور داروساز، تطبیق دارو و ثبت وضعیت کودک در یک مسیر.</p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div className="rounded-xl bg-[var(--mano-surface)] p-3"><strong className="block text-2xl tabular-nums">{availableCards.length.toLocaleString('fa-IR')}</strong><span className="text-xs">کارت صادرشده و بدون ابطال ثبت‌شده</span></div>
                 <div className="rounded-xl bg-[var(--mano-surface)] p-3"><strong className="block text-2xl tabular-nums">{safetyCards.length.toLocaleString('fa-IR')}</strong><span className="text-xs">سوابق نیازمند بررسی اعتبار</span></div>
               </div>
@@ -1022,6 +1034,13 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                   }
                 }}/></> : !c.withdrawn && <p>در انتظار بررسی داروساز</p>}
             {!family && surface==='desk' && c.card && !c.withdrawn && !c.recall && <FamilyHandoverLink key={user.context+':handover:'+c.id} events={(data.handoverConsentEvents??[]).filter(event=>event.caseId===c.id)} available={data.handoverAuditAvailable===true} record={()=>recordHandoverConsent(c,'granted')}/>}
+            {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
+              onReport={family&&surface==='cards'?()=>openCardFollowup(c):undefined}/>}
+            {familyCards && c.card && !c.recall && !c.withdrawn && <div className="no-print space-y-2 rounded-2xl border border-[var(--mano-primary-border)] p-3" data-testid="family-card-quick-followup">
+              <h5 className="font-display-fa text-base font-extrabold">وضعیت کودک چگونه است؟</h5>
+              <p className="text-xs leading-6">گزارش وضعیت و مصرف به همین پرونده متصل می‌شود. در وضعیت فوری منتظر پاسخ داروخانه نمانید.</p>
+              <button type="button" className="mano-btn-primary min-h-[48px] w-full whitespace-normal" onClick={()=>openCardFollowup(c)}>ثبت پیگیری این کارت</button>
+            </div>}
             {familyCards && <section className="no-print rounded-xl border p-3 space-y-2" data-testid="family-handover-consent">
               <h5 className="font-bold">رضایت دریافت لینک ورود</h5>
               <p className="text-xs leading-6">این انتخاب فقط درباره تحویل لینک یا QR عمومی ورود به حساب است. دسترسی به پرونده، ارسال ایمیل و اعتبار دستور دارو را تغییر نمی‌دهد.</p>
@@ -1031,13 +1050,6 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                 <button type="button" className={button} onClick={()=>recordHandoverConsent(c,'revoked')}>پس گرفتن رضایت دریافت لینک</button>
               </div>}
             </section>}
-            {c.card?.followupSchedule&&!c.withdrawn&&!c.recall&&<FollowupScheduleDisplay schedule={c.card.followupSchedule}
-              onReport={family&&surface==='cards'?()=>openCardFollowup(c):undefined}/>}
-            {familyCards && c.card && !c.recall && !c.withdrawn && <div className="no-print space-y-2 rounded-2xl border border-[var(--mano-primary-border)] p-3" data-testid="family-card-quick-followup">
-              <h5 className="font-bold">وضعیت کودک چگونه است؟</h5>
-              <p className="text-xs leading-6">گزارش وضعیت و مصرف به همین پرونده متصل می‌شود. در وضعیت فوری منتظر پاسخ داروخانه نمانید.</p>
-              <button type="button" className="mano-btn-primary min-h-11 w-full" onClick={()=>openCardFollowup(c)}>ثبت پیگیری این کارت</button>
-            </div>}
             {!family && surface === 'desk' && c.card && !c.withdrawn && <details>
               <summary className="cursor-pointer font-bold">ابطال ایمنی کارت</summary>
               <form className="space-y-2" onSubmit={e => send(e, 'cases/' + c.id + '/recall')}>
@@ -1187,6 +1199,7 @@ export function IndependentAccount({ surface }: { surface: CareSurface }) {
                     </div>
                     <p className="text-[var(--mano-muted)]">مصرف دارو: {adherenceLabels[item.adherence]}</p>
                     <p className="leading-5">{item.noteText}</p>
+                    {item.caseId && <p className="text-[var(--mano-muted)]" data-testid="followup-consent-evidence">{item.shareConsentVersion==='followup-share-v1'?'رضایت اشتراک هنگام ثبت گزارش ثبت شده است.':'مدرک نسخه رضایت این گزارش در دسترس نیست.'}</p>}
                     {data.followupReceiptsAvailable&&item.caseId&&visibleCases.some(row=>row.id===item.caseId&&row.childId===item.childId&&!row.withdrawn)&&<div className="no-print space-y-2 rounded-lg border p-2" data-testid="followup-receipt-status">
                       {item.acknowledgedAt?<p>مشاهده توسط داروساز ثبت شد. <time dateTime={item.acknowledgedAt}>{dateFormat.format(new Date(item.acknowledgedAt))}</time></p>:<p>هنوز تأیید مشاهده ثبت نشده است.</p>}
                       <p className="text-[var(--mano-muted)]">این وضعیت به معنی پاسخ بالینی، تأیید درمان یا رفع خطر نیست. در وضعیت فوری منتظر پاسخ نمانید.</p>

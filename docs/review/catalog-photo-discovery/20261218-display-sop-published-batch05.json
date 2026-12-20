@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "scope": "geometry-only derivatives of existing published visuals; no new images or product mappings",
+  "baseCommit": "a9f33779c2871d04b046b02ddb437de260dcb44f",
+  "clinicalApprovalGranted": false,
+  "sourceFilesModified": 0,
+  "count": 23,
+  "heldDuringVisualReview": [
+    {
+      "productKey": "family:hihealth-felip-30",
+      "reason": "Visible loose dosing accessory requires separate SOP assessment; unchanged."
+    }
+  ],
+  "entries": [
+    {
+      "previousDisplaySha256": "360914699c53d0394290b9689fbb9670c63ba6ef3d07dc13d60370aa3cf9cd86",
+      "previousBytes": 504426,
+      "displaySha256": "d00f99c9c0ee5bb739843cd9798bd5f17fdb0b15c0bab7ec4a7c41a1fdd07552",
+      "displayBytes": 556386,
+      "productKeys": [
+        "family:zist-wellgut-gum-gut-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7994,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d.webp",
+      "displayPath": "/assets/images/normalized-display/4c7fcbd02ca08235f4b28536d948f880555bcfe697fc57516993e88a2b29ea8d.webp",
+      "productKey": "family:zist-wellgut-gum-gut-30",
+      "name": "ول گات گام و گات پروزیست — 30 قرص"
+    },
+    {
+      "previousDisplaySha256": "4e7ab30dddfc1ef6a8c51f95014e3e8a3c0b9f2629ad35e036d58a605804f05a",
+      "previousBytes": 582710,
+      "displaySha256": "dd505108c6661af2d43478281a7bb0e4f1e882e0f44d4329225cb6c4ae7f5163",
+      "displayBytes": 647558,
+      "productKeys": [
+        "family:pedi-cough-dineh"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8037,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/4db6a3b73553c1caa2c7ace14ad06bc3039d586f0484979966a084a1856f25d4.png",
+      "displayPath": "/assets/images/normalized-display/4db6a3b73553c1caa2c7ace14ad06bc3039d586f0484979966a084a1856f25d4.webp",
+      "productKey": "family:pedi-cough-dineh",
+      "name": "شربت پدی کاف ۶۰ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "ada78d70973efbecf768eeaf6bb10ae53a76871bcfc7ab9abb1665e26c60b77e",
+      "previousBytes": 470750,
+      "displaySha256": "111b60996ccbeb4c8153dcc42b23c88c460691d97bbcc75043ed16e61b37132d",
+      "displayBytes": 526712,
+      "productKeys": [
+        "family:vitane-d-trol-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8006,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/4e9390246616877f65088c2eb9d18883e865af95e08716890758f6884688943b.png",
+      "displayPath": "/assets/images/normalized-display/4e9390246616877f65088c2eb9d18883e865af95e08716890758f6884688943b.webp",
+      "productKey": "family:vitane-d-trol-30",
+      "name": "قطره دی ترول ویتان — ۳۰ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "aae72513ac417c3c6f4b3f47f3d72585083d280d54607fc1936496ed390252a0",
+      "previousBytes": 623106,
+      "displaySha256": "127ff91ebd76dd45307a1fc1e38c31ea4c25061b1ffd0458b8fd8254bb4629fa",
+      "displayBytes": 702348,
+      "productKeys": [
+        "family:majan-almond-135"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7919,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71.webp",
+      "displayPath": "/assets/images/normalized-display/502835f1a8735e975bd884422c8f544c246dc71411d9f9e3b4337386be678c71.webp",
+      "productKey": "family:majan-almond-135",
+      "name": "حریره بادام ماجان کاله ۱۳۵ گرم"
+    },
+    {
+      "previousDisplaySha256": "e5283ce2cb0632e44927eab6e6ec992913bab8bfbc353f7a5458a2464c142915",
+      "previousBytes": 574480,
+      "displaySha256": "9ee4741ebe20ea119b8c1b950cdce2522289dca40b8a77af9d0c3d117ea22207",
+      "displayBytes": 758202,
+      "productKeys": [
+        "base:meyer-mim-syrup"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6887,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c.webp",
+      "displayPath": "/assets/images/normalized-display/5297e67293260e05c646a16d49c128b5ff71091e9793b71808fcf4cfe43ea53c.webp",
+      "productKey": "base:meyer-mim-syrup",
+      "name": "شربت مولتی ویتامین میم اورنج میر"
+    },
+    {
+      "previousDisplaySha256": "fc7163fbe50d54c27b39fd920ed960fecb97665e8667586270fad67ff886c9d6",
+      "previousBytes": 660888,
+      "displaySha256": "2f3346665db9025b583807fa8c676b5c34b754b75f0940013be8f9acd3ee6d87",
+      "displayBytes": 745908,
+      "productKeys": [
+        "family:truvital-3-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7956,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/54e400c23da9c399c257d35d93ef5f23eb1de15562ce95fbf2d0c4e873d448aa.webp",
+      "displayPath": "/assets/images/normalized-display/54e400c23da9c399c257d35d93ef5f23eb1de15562ce95fbf2d0c4e873d448aa.webp",
+      "productKey": "family:truvital-3-400",
+      "name": "تروویتال ۳ — ۴۰۰ گرم؛ پودر شیر کودکان در حال رشد"
+    },
+    {
+      "previousDisplaySha256": "72857bacf786dadabc91393398b4f91ff7c9e5dca4aad0c155783583bbd3474d",
+      "previousBytes": 516812,
+      "displaySha256": "2129deb776bff981b11037557927dfb5738ef543ad34b729eb90c23f1dfc61cb",
+      "displayBytes": 601006,
+      "productKeys": [
+        "base:irox-sweet-sleep-hair-body"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7556,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/54e6d53069d87ec218ae187cc94c94450fd3c74c64534f4496e0d1e7d2f67a0e.webp",
+      "displayPath": "/assets/images/normalized-display/54e6d53069d87ec218ae187cc94c94450fd3c74c64534f4496e0d1e7d2f67a0e.webp",
+      "productKey": "base:irox-sweet-sleep-hair-body",
+      "name": "شامپو سر و بدن بچه سوییت اسلیپ ایروکس (۲۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "9494619ddc2e4019df55a31312d894d1bdbeb62b11b664ebc776d1a6deb6e903",
+      "previousBytes": 505116,
+      "displaySha256": "786688ff5e8e88e63bf747116052e26ba68a3ac925256d857c4f5a1c6009fe30",
+      "displayBytes": 583896,
+      "productKeys": [
+        "family:nan-comfort"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7875,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/5708f7499d83503e268d8a6951fbdf4ffa615d09f0d07a1d2f0f80796a1d4967.png",
+      "displayPath": "/assets/images/normalized-display/5708f7499d83503e268d8a6951fbdf4ffa615d09f0d07a1d2f0f80796a1d4967.webp",
+      "productKey": "family:nan-comfort",
+      "name": "شیرخشک نان کامفورت — نسخه و وزن نیازمند تطبیق"
+    },
+    {
+      "previousDisplaySha256": "e90f33c6cb8923a15ee2375722f9eaeb9648188602e7553538257126589c69a7",
+      "previousBytes": 615328,
+      "displaySha256": "6cd40c1265b9f5f05ade04fe02f44c2b389a5f062786a038ee3e0261ff4249c2",
+      "displayBytes": 749618,
+      "productKeys": [
+        "base:nan-optipro-2"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7462,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/5815fc747fbae72bca82a4cd4f45605c21d25da8a051b5836c311d34834b8e15.webp",
+      "displayPath": "/assets/images/normalized-display/5815fc747fbae72bca82a4cd4f45605c21d25da8a051b5836c311d34834b8e15.webp",
+      "productKey": "base:nan-optipro-2",
+      "name": "شیر خشک نان ۲ اپتی‌پرو نستله"
+    },
+    {
+      "previousDisplaySha256": "13205aa45a93ff72a35a6b947d1737a7b5529c11d4739c578cdb9cadf07c975d",
+      "previousBytes": 730364,
+      "displaySha256": "211db5eac2bd1bb33314cd352ff07ce386d96046d08073d50f3187eb767dfeee",
+      "displayBytes": 814422,
+      "productKeys": [
+        "base:nan-optipro-3"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7969,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/5b0adf659e6432da20e6b54eda809893b7778ba55ee36e82209ccb008c9cec6b.webp",
+      "displayPath": "/assets/images/normalized-display/5b0adf659e6432da20e6b54eda809893b7778ba55ee36e82209ccb008c9cec6b.webp",
+      "productKey": "base:nan-optipro-3",
+      "name": "شیر خشک نان ۳ اپتی‌پرو نستله"
+    },
+    {
+      "previousDisplaySha256": "fe84c5f4039f1eeba6f13011e6ad444100eebb58db4b7c84f46598634ed1e2a8",
+      "previousBytes": 610792,
+      "displaySha256": "2205bc7e5b95c243e239eff047df69bc45f8009f132c6cd5bef20a8af6a72cfb",
+      "displayBytes": 684058,
+      "productKeys": [
+        "family:medipain-baby-syndet-100"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7956,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/605b6c8d68e0bea1819b86bdc6dfeccc59b8fb10103a4368abc02891e2526293.webp",
+      "displayPath": "/assets/images/normalized-display/605b6c8d68e0bea1819b86bdc6dfeccc59b8fb10103a4368abc02891e2526293.webp",
+      "productKey": "family:medipain-baby-syndet-100",
+      "name": "پن پوست حساس کودکان مدیپن — 100 گرم"
+    },
+    {
+      "previousDisplaySha256": "e61d0b0c2a937cd9c201343e8f3e0f8bb2356626263ec52850608305abcc3e3f",
+      "previousBytes": 570968,
+      "displaySha256": "511908d3cc249b60626bbd0efad2b67a676b8690873f574752735878a098bda1",
+      "displayBytes": 746800,
+      "productKeys": [
+        "family:kharazmi-calcicare-200"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6919,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d.png",
+      "displayPath": "/assets/images/normalized-display/60b0e1e7d693207c98b17fae23107ed664632bc9f81193f0fee28a6fd77d025d.webp",
+      "productKey": "family:kharazmi-calcicare-200",
+      "name": "کلسی کر خوارزمی — 200 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "22f77569be677a9e1531f3c5d7920dbc7d8e4cf5e0bff11bae16fd7ccdef3329",
+      "previousBytes": 485552,
+      "displaySha256": "4c0a22ce0027cb1e47e82fa30012af03dac1a3200d7fd9ad587a2324c9120033",
+      "displayBytes": 738568,
+      "productKeys": [
+        "family:pre-aptamil-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.5288,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/62380a2bdaae2e17082efae9a4ef5b2aeeaeebf1499e746a518ffc7a8c4d8080.png",
+      "displayPath": "/assets/images/normalized-display/62380a2bdaae2e17082efae9a4ef5b2aeeaeebf1499e746a518ffc7a8c4d8080.webp",
+      "productKey": "family:pre-aptamil-400",
+      "name": "پره آپتامیل — ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "bfe62fd2503742e9f5aaa71fa3eebc5609824083db103e89279d0848ff8d7a4a",
+      "previousBytes": 854282,
+      "displaySha256": "180d09f53836246a0e7638dbec23c8573d2a71b11bb743fe6c9d37bc3789bc21",
+      "displayBytes": 959636,
+      "productKeys": [
+        "family:biomil-plus-3-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8019,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/62f99abb5b4a4437d8670e849d948e8a3cb53ddf3a8f95881a181394ef9c16a8.png",
+      "displayPath": "/assets/images/normalized-display/62f99abb5b4a4437d8670e849d948e8a3cb53ddf3a8f95881a181394ef9c16a8.webp",
+      "productKey": "family:biomil-plus-3-400",
+      "name": "شیر خشک بیومیل پلاس ۳ فاسبل ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "960283615ed8d12263eb8f242b0330d9b178ff3cd307ae2a84d06cae285bd68b",
+      "previousBytes": 156630,
+      "displaySha256": "647d8c9201a5cab90979241f2c7a63ba750ce810fb46b97a404cd131375775a5",
+      "displayBytes": 175396,
+      "productKeys": [
+        "base:firooz-baby-lotion"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7869,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/6484f7eb64001bc31ab72de3a24c82adfbe03ba63c17b250d45ee963fc48bee4.webp",
+      "displayPath": "/assets/images/normalized-display/6484f7eb64001bc31ab72de3a24c82adfbe03ba63c17b250d45ee963fc48bee4.webp",
+      "productKey": "base:firooz-baby-lotion",
+      "name": "لوسیون بچه فیروز"
+    },
+    {
+      "previousDisplaySha256": "330c1522aa672e99e5af092e261689fe84145f70e41b0701fe61821661ba95b8",
+      "previousBytes": 682490,
+      "displaySha256": "7b45795191d77f3537c93553109d4f7d50bf2929be593a76179b190f2572524c",
+      "displayBytes": 758002,
+      "productKeys": [
+        "family:arian-calcipower-300"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7975,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/68f90324a36b2161b5d24926afdf80a0ec48da7687d5c1d31db31f5e9f70835f.webp",
+      "displayPath": "/assets/images/normalized-display/68f90324a36b2161b5d24926afdf80a0ec48da7687d5c1d31db31f5e9f70835f.webp",
+      "productKey": "family:arian-calcipower-300",
+      "name": "کلسی پاور آرین سلامت سینا — 300 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "201dbb700edb12d60c8d3fa04478def699ac5262508e33401f9468d73e1a4d57",
+      "previousBytes": 532312,
+      "displaySha256": "608b304d17bd166da671b674aaa46c1c8686df215f354cba8b4a27fe2d18c2c8",
+      "displayBytes": 593238,
+      "productKeys": [
+        "family:zist-bbcare-15"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7994,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/69aa2fe3474d68022d4e9cf1cac361796322c3e212308181ef6f1b2470104aca.webp",
+      "displayPath": "/assets/images/normalized-display/69aa2fe3474d68022d4e9cf1cac361796322c3e212308181ef6f1b2470104aca.webp",
+      "productKey": "family:zist-bbcare-15",
+      "name": "بی بی کر زیست تخمیر — 15 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "9e604c9b98e49f5394f0070e8a7132c8e75e7df28d64493cb785885c4ea7115d",
+      "previousBytes": 404754,
+      "displaySha256": "54d226c9c325a25064afa2f24916db4e3e0fa7f06857c1be4f7473a7a1f8b6ae",
+      "displayBytes": 461848,
+      "productKeys": [
+        "family:artiman-thyme-120"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7925,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/6ee9817e7f84a05f0c6f058b4706e09dcf880d2e1e288946372d0d8328fe272a.webp",
+      "displayPath": "/assets/images/normalized-display/6ee9817e7f84a05f0c6f058b4706e09dcf880d2e1e288946372d0d8328fe272a.webp",
+      "productKey": "family:artiman-thyme-120",
+      "name": "شربت آویشن سلامت گستر آرتیمان — 120 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "1f9aa64c3b65e2beacb344838643ece2fb1ba9705c808b77a3a4820e32c34964",
+      "previousBytes": 205414,
+      "displaySha256": "42aa0f9ff1fd57ed4ae4118f8f62bd8228f7f4423d70946f2a2cd389db04be7f",
+      "displayBytes": 232142,
+      "productKeys": [
+        "base:pediabest-sleep"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7812,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/70137c66ea97911ddc2805880a687f8c47df52516d864a2ac3653c1f8ebc6654.webp",
+      "displayPath": "/assets/images/normalized-display/70137c66ea97911ddc2805880a687f8c47df52516d864a2ac3653c1f8ebc6654.webp",
+      "productKey": "base:pediabest-sleep",
+      "name": "شربت پدیابست اسلیپ (۱۵۰ میلی‌لیتر)"
+    },
+    {
+      "previousDisplaySha256": "bef7819e1b714d0bf98460958e9d33195fb4b67869e579bb218b690d9613d9d5",
+      "previousBytes": 509242,
+      "displaySha256": "eabfcdf90ae4999742193f5d1ade861493145222bbea253081329822c64a8b8c",
+      "displayBytes": 778844,
+      "productKeys": [
+        "base:aptamil-pepti-2"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.5312,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/7017fd4d8f22d21aa0180779984bf1d2e36110d69603ea04ec2a39fa8215816c.png",
+      "displayPath": "/assets/images/normalized-display/7017fd4d8f22d21aa0180779984bf1d2e36110d69603ea04ec2a39fa8215816c.webp",
+      "productKey": "base:aptamil-pepti-2",
+      "name": "شیر خشک آپتامیل پپتی ۲ نوتریشیا"
+    },
+    {
+      "previousDisplaySha256": "b9685f6b8298e1aa4c7a3db3daa24fe6e747c2cfe94e6e75111a7fcadc297a19",
+      "previousBytes": 443958,
+      "displaySha256": "b163b78be0a2db14318679998a7c14fdc25aa869013d4e3cc92e025d98bcc900",
+      "displayBytes": 503190,
+      "productKeys": [
+        "base:arsham-baby-sleep"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7956,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/7071714ecc00fe4f7f679c975650d742c2a7d740b112f12e7478e987597aa22a.png",
+      "displayPath": "/assets/images/normalized-display/7071714ecc00fe4f7f679c975650d742c2a7d740b112f12e7478e987597aa22a.webp",
+      "productKey": "base:arsham-baby-sleep",
+      "name": "شربت گیاهی بی بی اسلیپ آرشام دارو (۱۲۰ میلی‌لیتر)"
+    },
+    {
+      "previousDisplaySha256": "f40d8b730c92d76b9336356a6103830bd642c600b6cb35dd4669cb6bd2f6c703",
+      "previousBytes": 315172,
+      "displaySha256": "89af7f85a974e46aa2d92d1390cd2e3147c584e22a33c936eb5bc17eb17a0dc2",
+      "displayBytes": 344640,
+      "productKeys": [
+        "base:freshmorning-lipoferrous"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8081,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/7102fa5577504741b7479ae819beed05013e0339966f2283afdf633f4865bdde.webp",
+      "displayPath": "/assets/images/normalized-display/7102fa5577504741b7479ae819beed05013e0339966f2283afdf633f4865bdde.webp",
+      "productKey": "base:freshmorning-lipoferrous",
+      "name": "قطره آهن لیپوفروس فرش مورنینگ"
+    },
+    {
+      "previousDisplaySha256": "146b01cafe0a3fef2bcaa047a7c7bc1e87c1119e6bf54e3a9b6f33b1da6fcd10",
+      "previousBytes": 580754,
+      "displaySha256": "3a2ed9f562661dc1e4776c9731bbeb7e7359e2f152cf54e9b575aec9eb3b7358",
+      "displayBytes": 637094,
+      "productKeys": [
+        "family:alltone-albone-150"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8069,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/72fdeaf88ea3cdf58cdb0eac4cd31764a7744bbe99263fd738c7d37fd130d7b2.webp",
+      "displayPath": "/assets/images/normalized-display/72fdeaf88ea3cdf58cdb0eac4cd31764a7744bbe99263fd738c7d37fd130d7b2.webp",
+      "productKey": "family:alltone-albone-150",
+      "name": "آلبون آلتون — 150 میلی‌لیتر"
+    }
+  ]
+}

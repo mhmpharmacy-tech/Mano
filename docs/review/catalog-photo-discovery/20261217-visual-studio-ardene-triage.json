@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "scope": "review_only_no_publication",
+  "baseMain": "9923d8ca9a4ab8485f8937ae1986e38d308b4cf1",
+  "discoveryRun": 50075879211,
+  "transferRun": 50077266765,
+  "artifactId": 17126788377,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "publicationAllowed": false,
+  "runtimeImported": false,
+  "entries": [
+    {
+      "productKey": "family:ardene-nappy",
+      "source": "https://witalife.com/wp-content/uploads/2023/12/0025881_0-800x800.jpeg",
+      "originalSha256": "e9ad44f504d28e61aa9e6cb8de889fd17b29ca6e54668722d20a6bf4c8589ecf",
+      "normalizedSha256": "1995e78ed6f48b5405ead1b64a12baeacdd24dbe93a1d65f4186df850861e027",
+      "sourcePixels": [
+        800,
+        800
+      ],
+      "crop": [
+        317,
+        142,
+        487,
+        660
+      ],
+      "contentSize": [
+        431,
+        1312
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "backgroundMethod": "largest nonblack connected silhouette, filled interior, black exterior replaced with white, proportional resize",
+      "disposition": "matches existing blue striped artwork; review only; rights unverified; limited intrinsic improvement",
+      "volumeEvidence": "100 ml and fluid-ounce marking appear on tube, but small text remains soft; external listings conflict between 100 g and 100 mL, no catalog edit"
+    },
+    {
+      "productKey": "family:bebelac-ha-400",
+      "source": "https://daroosell.com/wp-content/uploads/2017/12/143562668201781012.jpg",
+      "originalSha256": "a2015fc34fc24a3b051b6b51af18c8154eaa8f3c29126a9bc48e70ddc20de85e",
+      "sourcePixels": [
+        250,
+        250
+      ],
+      "disposition": "reject as quality upgrade; old yellow HA can, stage not verified"
+    },
+    {
+      "productKey": "family:adwikid-alhavi",
+      "source": "https://boroshor.ir/assets/registry/45145.png",
+      "originalSha256": "7dadae035654ccaf4048580a27bc53af5d7f842fcf0252030eb5596ec9beb367",
+      "sourcePixels": [
+        80,
+        80
+      ],
+      "disposition": "reject as quality upgrade; unreadable tiny label thumbnail"
+    }
+  ],
+  "notes": "All three original bytes hash verified and visually inspected. Ardene output lossless roundtrip verified; no image binary or runtime mapping published. Keep current images pending rights and meaningful quality gain."
+}

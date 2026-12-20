@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:amoxicillin-kowsar",
+  "displayScope": "atlas_detail_regional_reference_only",
+  "sourceProductName": "IRAMOX 250 mg/5 ml powder for oral suspension, 100 ml",
+  "sourceManufacturer": "Cosar Pharmaceutical Co., Iran",
+  "sourceMarket": "Uzbekistan export pack",
+  "sourcePage": "https://med24.uz/uz/product/iramoks-suspenziya",
+  "sourceImageURL": "https://main.med24.uz/uploads/drugs/226/226544039ad00390d35d1873d50e986c.png",
+  "sourceOriginalPath": "docs/review/source-originals/20261220-iramox-250-export/source.png",
+  "sourceSha256": "3710f613156527515e155f17c8e57382f435fbe58b6275a9434294b2a0bef8f3",
+  "displayPath": "/assets/images/regional-pack-references/20177584c14f4d7da1eb1d409fa7e8c9f048d61ff3c692154db3908b9645eb7a.webp",
+  "displaySha256": "20177584c14f4d7da1eb1d409fa7e8c9f048d61ff3c692154db3908b9645eb7a",
+  "normalization": "1600x1600 pure white, product longest side 1312 px, lossless WebP; source 600x450",
+  "iranianRetailPackVerified": false,
+  "labelTextVerified": false,
+  "clinicalApprovalGranted": false,
+  "identityNote": "Same Iranian producer, active ingredient, oral-suspension form, strength and 100 ml volume. The photo is of an export-marked IRAMOX carton, not proven to be the Cosar retail carton in Iran. Identification reference only."
+}

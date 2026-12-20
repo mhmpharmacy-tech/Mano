@@ -1,6 +1,6 @@
 import { privateCareEnabled } from '../components/PrivateCarePanel.tsx';
 import React, { useMemo, useState } from 'react';
-import { CheckSquare, MoonStar, Plus, Scale, Trash2 } from 'lucide-react';
+import { CheckSquare, MoonStar, Printer, Plus, Scale, Trash2 } from 'lucide-react';
 import { DEVELOPMENTAL_MILESTONES } from '../data/contentRepository.ts';
 import {
   GROWTH_METRICS,
@@ -11,6 +11,7 @@ import {
 import { parseClinicalDecimal } from '../domain/clinicalNumberInput.ts';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
+import { openSafePrintableClinicalSheet } from '../domain/printExport.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { WhoGrowthChartCard } from '../components/WhoGrowthChartCard.tsx';
@@ -100,6 +101,88 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
       bandLabelFa: evaluated.bandLabelFa,
       recordedAtLabelFa: 'هم‌اکنون',
     });
+  };
+
+  const handleExportGrowthPdf = () => {
+    const checkedMs = DEVELOPMENTAL_MILESTONES.filter((ms) => checkedMilestones.includes(ms.id));
+    if (growthMeasurements.length === 0 && checkedMs.length === 0) {
+      notify('ابتدا حداقل یک اندازه‌گیری رشد یا مهارت رشدی را ثبت کنید.', 'info');
+      return;
+    }
+    const sexLabel = selectedSex === 'boy' ? 'پسر' : selectedSex === 'girl' ? 'دختر' : 'انتخاب‌نشده';
+    const growthRows = growthMeasurements.map((entry, idx) => [
+      toPersianDigits(idx + 1),
+      entry.metricId === 'weight_for_age' ? 'وزن برای سن' : 'قد برای سن',
+      `${toPersianDigits(entry.ageMonths)} ماه`,
+      `${toPersianDigits(entry.measuredValue)} ${entry.metricId === 'weight_for_age' ? 'kg' : 'cm'}`,
+      `Z: ${toPersianDigits(entry.zScore.toFixed(2))} · صدک ${toPersianDigits(Math.round(entry.percentile))}`,
+      entry.bandLabelFa,
+      entry.recordedAtLabelFa || '—',
+    ]);
+    const milestoneRows = checkedMs.map((ms, idx) => [
+      toPersianDigits(idx + 1),
+      ms.ageRangeLabelFa,
+      ms.domainLabelFa,
+      [...ms.motorSkillsFa, ...ms.languageSocialFa].join('، '),
+    ]);
+    const ok = openSafePrintableClinicalSheet({
+      titleFa: 'گزارش و جدول رشد کودک (WHO)',
+      subtitleFa: 'سند استاندارد راست‌چین A4 جهت ارائه به پزشک اطفال',
+      badgeFa: `${toPersianDigits(growthMeasurements.length)} اندازه‌گیری ثبت‌شده`,
+      generatedAtFa: new Date().toLocaleDateString('fa-IR'),
+      metaPairs: [
+        { labelFa: 'نام / لقب کودک', valueFa: childProfile.aliasFa || 'ثبت‌نشده' },
+        { labelFa: 'جنسیت مرجع WHO', valueFa: sexLabel },
+        {
+          labelFa: 'سن ثبت‌شده فعلی',
+          valueFa: profileAge.ageMonths !== null ? `${toPersianDigits(profileAge.ageMonths)} ماه` : 'ثبت‌نشده',
+        },
+        {
+          labelFa: 'مهارت‌های رشدی علامت‌گذاری‌شده',
+          valueFa: `${toPersianDigits(checkedMs.length)} از ${toPersianDigits(DEVELOPMENTAL_MILESTONES.length)} مورد`,
+        },
+      ],
+      tables: [
+        ...(growthRows.length > 0
+          ? [
+              {
+                headingFa: 'جدول تاریخچه اندازه‌گیری‌های رشد',
+                captionFa: 'مقادیر Z-Score و صدک تقریب آموزشی بر اساس جداول ماهانه WHO (۰ تا ۶۰ ماه) هستند.',
+                columnsFa: ['ردیف', 'شاخص', 'سن', 'مقدار', 'Z-Score / صدک', 'تفسیر آموزشی', 'زمان ثبت'],
+                rowsFa: growthRows,
+                boldColumns: [1, 3],
+                centerColumns: [0, 2, 3, 4],
+              },
+            ]
+          : []),
+        ...(milestoneRows.length > 0
+          ? [
+              {
+                headingFa: 'نقاط عطف تکاملی علامت‌گذاری‌شده توسط والد',
+                columnsFa: ['ردیف', 'بازه سنی', 'حوزه', 'مهارت‌ها'],
+                rowsFa: milestoneRows,
+                boldColumns: [2],
+                centerColumns: [0],
+              },
+            ]
+          : []),
+      ],
+      sections:
+        growthRows.length === 0
+          ? [
+              {
+                headingFa: 'جدول اندازه‌گیری‌های رشد',
+                linesFa: ['هنوز اندازه‌گیری وزن یا قدی ثبت نشده است.'],
+                tone: 'info',
+              },
+            ]
+          : [],
+      disclaimerFa:
+        'این گزارش خلاصه ثبت‌های خانوادگی و تقریب آموزشی منحنی رشد سازمان جهانی بهداشت (WHO) است و جایگزین معاینه حضوری یا تفسیر رسمی پزشک اطفال نیست.',
+    });
+    if (!ok) {
+      notify('پنجره چاپ توسط مرورگر مسدود شد؛ لطفاً دسترسی Pop-up را بررسی کنید.', 'info');
+    }
   };
 
   return (
@@ -340,6 +423,21 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
             defaultOpen={growthMeasurements.length > 0}
             tone="warm"
           >
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)]/50 px-3 py-2.5">
+              <span className="text-xs leading-6 text-[var(--mano-ink)]">
+                خروجی استاندارد راست‌چین A4 برای ارائه جدول رشد و مهارت‌ها به پزشک
+              </span>
+              <button
+                type="button"
+                data-testid="growth-export-pdf-btn"
+                onClick={handleExportGrowthPdf}
+                disabled={growthMeasurements.length === 0 && checkedMilestones.length === 0}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--mano-primary)] px-3.5 text-xs font-bold text-[var(--mano-on-primary)] transition-colors hover:bg-[var(--mano-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Printer className="h-4 w-4 shrink-0" />
+                <span>خروجی PDF جدول رشد</span>
+              </button>
+            </div>
             {growthMeasurements.length === 0 ? (
               <p className="text-xs text-[var(--mano-muted)]">
                 هنوز اندازه‌گیری ثبت نشده است. با فرم بالا اولین وزن یا قد کودک را ثبت کنید تا روند رشد شکل بگیرد.

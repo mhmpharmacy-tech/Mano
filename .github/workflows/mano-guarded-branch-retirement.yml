@@ -1,0 +1,72 @@
+name: MANO guarded branch retirement
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Delete eligible audited branches (false = preview only)"
+        type: boolean
+        default: false
+      external_dependencies_verified:
+        description: "Checked external team, scheduled jobs, Liara and retention dependencies"
+        type: boolean
+        default: false
+      include_equivalent:
+        description: "Include exact-content branches with distinct commit history"
+        type: boolean
+        default: false
+      equivalent_backup_confirmed:
+        description: "Permanently saved the verified recovery bundle from preview"
+        type: boolean
+        default: false
+      max_deletions:
+        description: "Maximum deletions per run (1-290; start with 25)"
+        type: number
+        default: 25
+permissions:
+  contents: write
+  pull-requests: read
+  actions: read
+  deployments: read
+concurrency:
+  group: mano-guarded-branch-retirement
+  cancel-in-progress: false
+jobs:
+  retire:
+    if: github.repository == 'mhmpharmacy-tech/Mano' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Validate script
+        run: python3 -m py_compile scripts/governance/retire-audited-branches.py
+      - name: Revalidate and optionally retire audited refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPLY: ${{ inputs.apply }}
+          EXTERNAL_VERIFIED: ${{ inputs.external_dependencies_verified }}
+          INCLUDE_EQUIVALENT: ${{ inputs.include_equivalent }}
+          BACKUP_CONFIRMED: ${{ inputs.equivalent_backup_confirmed }}
+          MAX_DELETIONS: ${{ inputs.max_deletions }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--max-deletions "$MAX_DELETIONS")
+          if [[ "$APPLY" == true ]]; then args+=(--apply); fi
+          if [[ "$EXTERNAL_VERIFIED" == true ]]; then args+=(--external-dependencies-verified); fi
+          if [[ "$INCLUDE_EQUIVALENT" == true ]]; then args+=(--include-equivalent); fi
+          if [[ "$BACKUP_CONFIRMED" == true ]]; then args+=(--equivalent-backup-confirmed); fi
+          python3 scripts/governance/retire-audited-branches.py "${args[@]}"
+      - name: Preserve preflight and execution record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-branch-retirement-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            retirement-plan.json
+            retirement-execution.json
+            retirement-equivalent-history.bundle
+          if-no-files-found: warn
+          retention-days: 30

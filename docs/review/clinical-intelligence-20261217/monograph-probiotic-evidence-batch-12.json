@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseMain": "14ece12ea61f25f2b2c5d0d1633383c9dae8188b",
+  "mode": "PROFESSIONAL_REVIEW_ONLY",
+  "policy": "Registry identities are reported and product-label verification is pending. See probiotic-source-reconciliation-batch-02.json for local source observations.",
+  "sourceRegister": [
+    {
+      "id": "espghan",
+      "title": "ESPGHAN pediatric gastrointestinal disorders position paper",
+      "url": "https://www.espghan.org/dam/jcr%3A299e3330-b1b6-4940-aa72-786501bffff1/2023_Probiotics_ESPGHAN.pdf",
+      "sections": "Infant colic and acute gastroenteritis",
+      "accessedOn": "2026-12-18"
+    },
+    {
+      "id": "fda",
+      "title": "FDA risk of invasive disease in preterm infants",
+      "url": "https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast",
+      "sections": "Hospitalized preterm infants",
+      "accessedOn": "2026-12-18"
+    }
+  ],
+  "rows": [
+    {
+      "id": "supplement-probiotic-1",
+      "active": "Lactobacillus rhamnosus؛ شناسه سویه نیازمند تطبیق",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:farabiotic-ramnoflor-drops-5"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "گونه رامنوسوس برای انتساب شواهد LGG کافی نیست.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-2",
+      "active": "Lacticaseibacillus rhamnosus (LGG گزارش‌شده)؛ مقدار CFU نیازمند تطبیق",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "productKeys": [
+        "family:farabiotic-ramnoflor-sachet-10"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "LGG گزارش‌شده در ساشه باید با کد سویه و مقدار زنده‌مانی روی بسته تطبیق داده شود. شواهد وابسته به اندیکاسیون است.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-3",
+      "active": "Lactobacillus rhamnosus + Bifidobacterium lactis؛ شناسه سویه نامشخص",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:farabiotic-atoflor-drops-5"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "شواهد تک‌سویه LGG یا BB-12 به محصول ترکیبی منتقل نشود.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-4",
+      "active": "Saccharomyces boulardii؛ شناسه سویه نیازمند تطبیق",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "productKeys": [
+        "family:farabiotic-sabular-sachet-10"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "هویت مخمر، شناسه و زنده‌مانی احراز شود. توصیه ضعیف ESPGHAN در اسهال حاد با نظر مشروط مخالف AGA در کودکان آمریکای شمالی همراه ثبت شود.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-5",
+      "active": "Lactobacillus reuteri؛ تفاوت فرمول‌های گزارش‌شده نیازمند تطبیق",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "productKeys": [
+        "family:farabiotic-reuteflor-sachet-10"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "هویت سویه و اختلاف فرمول باید حل شود. DSM 17938 از نام گونه استنباط نشود.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-6",
+      "active": "Bifidobacterium lactis BB-12 + FOS",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "productKeys": [
+        "family:arta-baby-synbiotic-30"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "توصیه ضعیف ESPGHAN برای BB-12 در کولیک شیرخوار شیرمادرخوار به ترکیب دارای FOS بر اساس نام سویه منتقل نشود.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-7",
+      "active": "پروبیوتیک + پری‌بیوتیک؛ سویه‌ها و مقادیر نیازمند تطبیق",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:zist-bbcare-15"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "فرمول و کد همه سویه‌ها و نوع پری‌بیوتیک لازم است.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-8",
+      "active": "Lactobacillus reuteri + vitamin D3؛ مقدار و شناسه سویه نیازمند تطبیق",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:zist-wellgut-d3-15"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "کد سویه و D3 به‌ازای واحد مصرف جداگانه بررسی شوند. نسخه فاقد D3 قابل جایگزینی خودکار نیست.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-9",
+      "active": "پروبیوتیک؛ گونه، سویه، CFU و وجود پری‌بیوتیک تأیید نشده",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "family:zist-wellgut-one-15"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "تا تشخیص گونه و فرمول هیچ ادعای اختصاصی قابل انتساب نیست.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-10",
+      "active": "سه نوع پروبیوتیک + اینولین؛ شناسه سویه‌ها نیازمند تطبیق",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "productKeys": [
+        "family:zist-wellgut-eczema-30"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "نام تجاری اگزما جایگزین شواهد بالینی ترکیب دقیق نیست.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-11",
+      "active": "پروبیوتیک؛ ترکیب کامل نیازمند تطبیق",
+      "forms": [
+        "قرص جویدنی"
+      ],
+      "productKeys": [
+        "family:zist-wellgut-gum-gut-30"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "شکل عرضه و ترکیب قطعی با بسته و بروشور تطبیق یابد.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-probiotic-12",
+      "active": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق",
+      "forms": [
+        "قرص جویدنی"
+      ],
+      "productKeys": [
+        "family:zist-wellgut-multi-kids-30"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "کد سویه و مقدار ریزمغذی‌ها جدا ثبت شود و هم‌پوشانی مکمل‌ها بررسی شود.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "supplement-reuteri-unidentified-strain-sachet",
+      "active": "Limosilactobacillus reuteri (شناسه سویه نامشخص)",
+      "forms": [
+        "ساشه خوراکی"
+      ],
+      "productKeys": [
+        "base:parsilact-kidiflora"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "اثربخشی DSM 17938 به ساشه دارای شناسه نامعلوم منتقل نشود.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "biogaia-protectis-dsm17938-review",
+      "active": "Limosilactobacillus reuteri DSM 17938",
+      "forms": [
+        "قطره خوراکی"
+      ],
+      "productKeys": [
+        "base:biogaia-drops"
+      ],
+      "mechanismFa": "در مرور بالینی، اثر پروبیوتیک بر اساس سویه، ترکیب، جمعیت و پیامد بررسی می‌شود.",
+      "pkFa": "برای این فرآورده نیمه‌عمر حذف قابل استناد ثبت نشده است. ظرفیت زنده‌مانی با نیمه‌عمر دارویی یکسان نیست.",
+      "halfLife": null,
+      "evidenceReviewFa": "ESPGHAN برای کولیک شیرخوار شیرمادرخوار توصیه ضعیف با قطعیت متوسط دارد. درباره شیرخشک‌خوار داده کافی برای توصیه ندارد. نسخه مرجع بین‌المللی با بسته بازار ایران تطبیق داده شود.",
+      "safetyFa": "هشدار FDA درباره عفونت تهاجمی به نوزادان نارس بستری مربوط است. مسیر مراقبت بیمارستانی نیازمند ارزیابی تخصصی است.",
+      "identityReviewFa": "کد همه سویه‌ها، CFU در واحد مصرف، مبنای زنده‌مانی، سن درج‌شده، شرایط نگهداری و نسخه بسته ایرانی ثبت شود.",
+      "refs": [
+        "espghan",
+        "fda"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "coverageAudit": {
+    "priorProfiles": 81,
+    "addedProfiles": 14,
+    "projectedProfiles": 95,
+    "addedRegistryAssociations": 14
+  }
+}

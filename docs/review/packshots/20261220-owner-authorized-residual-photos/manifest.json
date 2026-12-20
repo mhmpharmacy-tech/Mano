@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-20",
+  "scope": "owner-authorized source photographs, scoped visual gallery only",
+  "ownerReuseAttestation": "Owner explicitly confirmed rights to the three specifically named source photos (Darunex Folimax, Genesabz Feroglobin Plus, Daroosanj Trilotop) on 2026-12-20.",
+  "independentThirdPartyRightsVerified": false,
+  "entries": [
+    {
+      "productKey": "family:alltone-folimax-30",
+      "file": "folimax-30.webp",
+      "sha256": "afb399c407735b6bc5016305953691a0276c7dc4d93bdaacb39c67ef702748fc",
+      "gitBlob": "330c09ca3eb36db1dd46923c3ff42af97658ae7d",
+      "originalFile": "folimax-darunex-front.jpg",
+      "originalSha256": "f1730e30182e8fb90afe8483a715c3fd5caa7627cb4808e391564e69037e5f6e",
+      "sourcePage": "https://darunex.com/product/folimax-alton-folic-acid-drops/",
+      "sourceImageUrl": "https://darunex.com/wp-content/uploads/2024/11/20240424_142437.jpg",
+      "previousSha256": "3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95",
+      "displayPath": "/assets/images/family-representatives/afb399c407735b6bc5016305953691a0276c7dc4d93bdaacb39c67ef702748fc.webp",
+      "scope": "general_reference",
+      "identity": "Alltone Folimax, 30 mL, Iranian packaging with printed preconception/pregnancy/lactation claim; not pediatric approval.",
+      "technical": "1600x1600 lossless RGB WebP on white; real photo, no label rewrite; separate display derivative mechanically trimmed and re-centered to exactly 1312px longest nonwhite extent.",
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "aiVisualReviewed": true,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "exactPhotoApproved": false,
+      "photoApproved": false,
+      "runtimeImported": false,
+      "recognitionGroundTruth": false,
+      "origin": "real_photograph_mechanically_normalized",
+      "displayInScopedGallery": true,
+      "normalizedDisplaySha256": "4f12b8ffb679320bfa2a129c59a9375d0ea988df4e57b3511bb6d6fd3a989133",
+      "normalizedDisplayPath": "/assets/images/normalized-display/afb399c407735b6bc5016305953691a0276c7dc4d93bdaacb39c67ef702748fc.webp"
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "file": "feroglobin-plus-200.webp",
+      "sha256": "51cfc87aa08415b74c6c82e6faef035b7d75f9ae07e4b8c0cd54ea8c975ea8ba",
+      "gitBlob": "b1650a522893df8fc438a824ae1f5e5220a75e11",
+      "originalFile": "feroglobin-genesabz.webp",
+      "originalSha256": "f2b18183fa07e36fb2457bfef79352efbb98bca057fde749114b873d7c4bb79e",
+      "sourcePage": "https://genesabz.com/product/956/vitabiotics-ferroglobin-plus",
+      "sourceImageUrl": "https://genesabz.com/storage/uploads/all/2022/08/Vitabiotics-Feroglobin-Plus-Liqui.webp",
+      "previousSha256": "e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f",
+      "displayPath": "/assets/images/family-representatives/51cfc87aa08415b74c6c82e6faef035b7d75f9ae07e4b8c0cd54ea8c975ea8ba.webp",
+      "scope": "general_reference",
+      "identity": "Feroglobin Liquid Plus 200 mL, Biotin & Choline, consistent with Iranian retailer evidence; licensee and full physical label unresolved; no pediatric approval.",
+      "technical": "1600x1600 lossless RGB WebP on white; factory-printed package imagery retained; separate display derivative mechanically trimmed and re-centered to exactly 1312px longest nonwhite extent.",
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "aiVisualReviewed": true,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "exactPhotoApproved": false,
+      "photoApproved": false,
+      "runtimeImported": false,
+      "recognitionGroundTruth": false,
+      "origin": "real_photograph_mechanically_normalized",
+      "displayInScopedGallery": true,
+      "normalizedDisplaySha256": "821bb6b59d8df6bf503412b68e48c22b24cc0b4323cb7b449a872481a36aab60",
+      "normalizedDisplayPath": "/assets/images/normalized-display/51cfc87aa08415b74c6c82e6faef035b7d75f9ae07e4b8c0cd54ea8c975ea8ba.webp"
+    },
+    {
+      "productKey": "family:triamcinolone-irandarou-oint-15",
+      "relatedKeys": [
+        "family:triamcinolone-irandarou-oint-15",
+        "family:trimizan-behvazan-oint-15"
+      ],
+      "file": "trilotop-ointment-15.webp",
+      "sha256": "007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86",
+      "gitBlob": "b8fd9341eee3df7c9fc15df580b0719c58056e66",
+      "originalFile": "trilotop-original.webp",
+      "originalSha256": "245c49eef73e08fc8be42756196994db48ae840311d41e6a280ec10970c7c64a",
+      "sourcePage": "https://daroosanj.com/drug/triamcinolone/trilotop",
+      "sourceImageUrl": "https://daroosanj.com/uploads/drugs/8409649416236881/2-38c44af5-9e3e-4b64-abdc-536b6e4d2679.webp",
+      "previousSha256": "0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8",
+      "displayPath": "/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp",
+      "scope": "same_form_strength_other_brand_reference",
+      "identity": "Sobhan Darou Trilotop triamcinolone acetonide 0.1% topical ointment 15 g; explicitly not Iran Darou/Behvazan exact packaging; IRC conflict remains.",
+      "technical": "Manual polygon mask and high-saturation red exterior removal, aspect-preserving 1312px extent on white 1600x1600, lossless WebP. Minor red cast at product edges remains; original photograph printed information retained. Generative reconstruction rejected after label text changed.",
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "aiVisualReviewed": true,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "exactPhotoApproved": false,
+      "photoApproved": false,
+      "runtimeImported": false,
+      "recognitionGroundTruth": false,
+      "origin": "real_photograph_mechanically_normalized",
+      "displayInScopedGallery": true,
+      "normalizedDisplaySha256": "007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86",
+      "normalizedDisplayPath": "/assets/images/normalized-display/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp"
+    }
+  ],
+  "holds": [
+    {
+      "productKey": "family:oseltamivir-mahhakim-60",
+      "status": "no_exact_photo",
+      "archivedWrongStrengthSha256": "77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7",
+      "action": "Do not display 60 mg/5 mL Tamavir as the 30 mg/5 mL target; historical files retained."
+    },
+    {
+      "productKey": "family:alfamino-400-recall-review",
+      "status": "recall_identification_only",
+      "iranNotice": "https://www.nestle.ir/fa/media/pressreleases/allpressreleases/%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%B1%DA%A9%D8%AA-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-0",
+      "action": "Retain existing recall-only regional identification and lot controls; no clearance."
+    }
+  ],
+  "retiredPublicAssets": [
+    {
+      "sourcePath": "/assets/images/family-representatives/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "sourceSha256": "3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95",
+      "displayPath": "/assets/images/normalized-display/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "displaySha256": "57878c53949ed745815d8ecbac9eb620ecb374a780d2e4b1d6e634f51087f517",
+      "archiveSource": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/family-representatives/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "archiveDisplay": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/normalized-display/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
+      "reason": "Superseded or wrong form/strength; historical bytes retained outside public bundle"
+    },
+    {
+      "sourcePath": "/assets/images/family-representatives/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "sourceSha256": "e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f",
+      "displayPath": "/assets/images/normalized-display/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "displaySha256": "2e8a50e49ca8e37a022883b14d07a6a787c720df22e6cb644a9f5bc2381f39c9",
+      "archiveSource": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/family-representatives/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "archiveDisplay": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/normalized-display/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
+      "reason": "Superseded or wrong form/strength; historical bytes retained outside public bundle"
+    },
+    {
+      "sourcePath": "/assets/images/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
+      "sourceSha256": "0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8",
+      "displayPath": "/assets/images/normalized-display/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
+      "displaySha256": "7488d8cef006a2c15f9e358eb6429ee5d9c3fea73fbc98c60bf8a5a981b58b27",
+      "archiveSource": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
+      "archiveDisplay": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/normalized-display/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp",
+      "reason": "Superseded or wrong form/strength; historical bytes retained outside public bundle"
+    },
+    {
+      "sourcePath": "/assets/images/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+      "sourceSha256": "77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7",
+      "displayPath": "/assets/images/normalized-display/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+      "displaySha256": "a8c802bff6eba3c1a8fce90da0fd7c295177566031d83783387b5bbc655d00f2",
+      "archiveSource": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+      "archiveDisplay": "docs/review/packshots/20261220-owner-authorized-residual-photos/retired-public/normalized-display/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp",
+      "reason": "Superseded or wrong form/strength; historical bytes retained outside public bundle"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "scope": "review_only_no_publication",
+  "transferRun": 50075220490,
+  "artifactId": 17127351116,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "publicationAllowed": false,
+  "runtimeImported": false,
+  "entries": [
+    {
+      "productKey": "family:carbomer-sina-gel-10",
+      "sourceProductKey": "unassigned:liposic-gel",
+      "source": "https://daroomaroo.com/wp-content/uploads/2022/01/bausch-lomb-liposic-eye-gel-10-g.jpg",
+      "originalSha256": "8c07ee0bfac1aa3172473d69724c7d88ef2662394bcce02832a86034dbab1f0c",
+      "normalizedSha256": "9d47c56981abf602cdbe5378d3b0da1141d6eec7c8f579e7eb027cdae9a75e91",
+      "sourcePixels": [
+        1024,
+        1024
+      ],
+      "crop": [
+        378,
+        77,
+        648,
+        942
+      ],
+      "contentSize": [
+        410,
+        1312
+      ],
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "whiteCorners": true,
+      "disposition": "alternate English Liposic packaging; not Sina or Persian-labelled Liposic exact reference; rights unverified"
+    },
+    {
+      "productKey": "family:seagull-babyfirst-moisture-100",
+      "source": "https://mer30daru.com/wp-content/uploads/2023/09/Mer30daru-seagull-baby-first-baby-herbal-hydrating-cream.jpg",
+      "originalSha256": "456c24af61cdb6187fa8d55d6eb5d640e127999baa1854d433edbd3725e93c2f",
+      "sourcePixels": [
+        1053,
+        1053
+      ],
+      "disposition": "reject watermarked source and alternate package artwork"
+    }
+  ],
+  "unresolved": [
+    "Bebelac HA original missing; keep stage-specific references separate"
+  ],
+  "notes": "Both original hashes verified locally. One aspect-preserving derivative inspected, with pure white corners and exact lossless WebP round-trip. No publication."
+}
