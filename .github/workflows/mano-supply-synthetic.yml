@@ -1,0 +1,38 @@
+name: MANO Supply synthetic validation
+on:
+  push:
+    paths:
+      - 'scripts/mano-supply-lab/**'
+      - '.github/workflows/mano-supply-synthetic.yml'
+  pull_request:
+    paths:
+      - 'scripts/mano-supply-lab/**'
+      - '.github/workflows/mano-supply-synthetic.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: scripts/mano-supply-lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Validate synthetic cases and scoring
+        run: |
+          node --experimental-strip-types test.mjs
+          node --experimental-strip-types trial-test.mjs
+          node -e "const r=require('./results.json');if(r.passed!==12||r.guardPassed!==6||r.humanComparison!==null)process.exit(1)"
+      - name: Rebuild exact offline participant trial
+        run: |
+          node --experimental-strip-types build-trial.mjs
+          git diff --exit-code -- MANO-Supply-Human-Trial.html
+      - name: Confirm no session data in repository
+        run: |
+          test -z "$(git ls-files -- '*.json' 'combined-local*')"

@@ -36,6 +36,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.SavedCareFollowUpRecord
@@ -96,6 +99,7 @@ fun CareFollowUpCard(
       parentNoteFa = parentNoteFa,
     ) else null
   val evaluation = input?.let { CareFollowUp.evaluate(it) }
+  val urgentBeforeCompletion = evaluation == null && (trendAnswer == SymptomTrend.WORSENING || CareFollowUp.ADVERSE_FLAGS.any { it.isRedFlag && it.id in activeFlags })
   val handoffText = if (input != null && evaluation != null) CareFollowUp.buildContinueCareSummaryFa(input, evaluation, careContext) else ""
   val draftFingerprint = "${trendAnswer?.id}|${adherenceAnswer?.id}|${activeFlags.joinToString(",")}|${parentNoteFa.trim()}"
   val alreadySentToQueue = sentFingerprint == draftFingerprint
@@ -236,6 +240,14 @@ fun CareFollowUpCard(
       testTag = "care_followup_note_input",
     )
 
+    if (urgentBeforeCompletion) {
+      Text(
+        text = "نشانه هشدار یا بدتر شدن علائم ثبت شده است. منتظر تکمیل فرم یا پاسخ آنلاین نمانید؛ فوراً برای ارزیابی پزشکی اقدام کنید. در وضعیت اورژانسی با ۱۱۵ تماس بگیرید.",
+        color = dangerAccent,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier.testTag("care_followup_early_urgent").semantics { liveRegion = LiveRegionMode.Assertive },
+      )
+    }
     if (evaluation == null) {
       Text("روند علائم و وضعیت مصرف دارو را مشخص کنید. در صورت وجود نشانه خطر، منتظر تکمیل فرم یا پاسخ داروساز نمانید و فوراً به پزشک یا اورژانس مراجعه کنید.", modifier = Modifier.testTag("care_followup_incomplete"))
     } else {
@@ -269,7 +281,7 @@ fun CareFollowUpCard(
 
     if (onSendToPharmacistQueue != null) {
       ManoButton(
-        text = if (alreadySentToQueue) "به صف بازبینی داروساز ارسال شد ✓" else "ارسال مستقیم پیگیری به صف داروساز",
+        text = if (alreadySentToQueue) "در صف محلی ثبت شد ✓" else "ثبت در صف محلی (بدون ارسال آنلاین)",
         onClick = {
           if (!alreadySentToQueue) {
             onSendToPharmacistQueue(buildRecord(sentToQueue = true))
@@ -331,15 +343,15 @@ fun CareFollowUpCard(
         modifier = Modifier.weight(1f),
         testTag = "care_followup_copy_btn",
       )
-      ManoButton(
-        text = "مشاوره داروساز",
-        onClick = onAskPharmacist,
-        variant = ManoButtonVariant.Outlined,
-        leadingIcon = Icons.Rounded.LocalPharmacy,
-        modifier = Modifier.weight(1f),
-        testTag = "care_followup_ask_pharmacist_btn",
-      )
     }
     }
+    ManoButton(
+      text = "صفحه مشاوره داروساز",
+      onClick = onAskPharmacist,
+      variant = ManoButtonVariant.Outlined,
+      leadingIcon = Icons.Rounded.LocalPharmacy,
+      fullWidth = true,
+      testTag = "care_followup_ask_pharmacist_btn",
+    )
   }
 }

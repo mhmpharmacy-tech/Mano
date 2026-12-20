@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "925458721539afccd10bc487a07874cadca1d7c7",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "No clinical signoff, dose, product suitability, or public recommendation. Preserve existing registries. Source observations are not verified physical labels. No arithmetic from ambiguous chemical basis or serving denominator.",
+  "sources": {
+    "ARG": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/",
+      "type": "systematic review and meta-analysis",
+      "date": "2026-03-26",
+      "doi": "10.1177/30502225261433767",
+      "access": "full HTML abstract, methods and conclusion directly reviewed",
+      "finding": "Low-quality evidence in prepubertal idiopathic short stature; pooled growth velocity difference 0.59 cm/year (95% CI 0.19–1.00) across 6 or 12 months; 12-month-only analysis not statistically significant. Not attained adult height, not proof for healthy children or individual branded products."
+    },
+    "AAPG": {
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/Glands-Growth-Disorders/Pages/When-a-Child-is-Unusually-Short.aspx",
+      "type": "AAP parent education",
+      "access": "indexed text reviewed",
+      "finding": "Short stature may be normal variation or reflect nutritional, chronic, endocrine or genetic conditions. Review growth trajectory rather than recommending a supplement solely for height."
+    },
+    "ZINC": {
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "type": "NIH professional fact sheet",
+      "access": "indexed text reviewed",
+      "finding": "Zinc deficiency can impair growth; correction of deficiency is not equivalent to routine height enhancement."
+    },
+    "IMM": {
+      "url": "https://ods.od.nih.gov/factsheets/ImmuneFunction-HealthProfessional/",
+      "type": "NIH professional fact sheet",
+      "access": "indexed text reviewed",
+      "finding": "Effects depend on nutrient status, formulation and infectious outcome; do not extrapolate immune function to prevention of infection by a commercial blend."
+    },
+    "SLEEP": {
+      "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+      "type": "AAP parent education",
+      "access": "indexed text reviewed",
+      "finding": "Melatonin decisions require clinician involvement and safe storage; avoid automatic pediatric recommendation."
+    },
+    "VITARGIN": {
+      "url": "https://bsk.ir/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%DA%98%DB%8C%D9%86/",
+      "type": "Iranian manufacturer",
+      "access": "direct HTML table and packaging section reviewed",
+      "finding": "200 mL; composition per 5 mL reported below. Marketing statements are not efficacy evidence."
+    },
+    "ARGITALL": {
+      "url": "https://darunex.com/product/argital-health-aid-syrup/",
+      "type": "Iranian retailer",
+      "access": "indexed description only",
+      "finding": "L-arginine syrup, 250 mL reported."
+    },
+    "ARGITALL2": {
+      "url": "https://sabads.com/product/health-aid-argitall-liquid/",
+      "type": "Iranian retailer",
+      "access": "indexed description only",
+      "finding": "L-arginine, 250 mL; reported manufacturer differs from other retailer."
+    },
+    "APP": {
+      "url": "https://asamdaroo.com/product/pedia-best-appetite-syrup-150-ml/",
+      "type": "Iranian retailer",
+      "access": "indexed ingredient list",
+      "finding": "Chicory, fenugreek, royal jelly, inulin, micronutrients and excipients reported; exact label pending."
+    },
+    "APP2": {
+      "url": "https://www.davacenter.com/product/pedia-best-appetite-syrup-150-ml/",
+      "type": "Iranian retailer",
+      "access": "indexed description",
+      "finding": "Corroborates botanical/royal jelly and micronutrient list, not efficacy."
+    },
+    "MEL": {
+      "url": "https://asamdaroo.com/product/kharazmi-melatonin-and-vitamin-b6-oral-drops-30-ml/",
+      "type": "Iranian retailer",
+      "access": "direct HTML composition table reviewed",
+      "finding": "Melatonin 2.3 mg and pyridoxine HCl 4.8 mg per reported daily serving; denominator in mL not established by table. No concentration or drop conversion."
+    },
+    "LIQ": {
+      "url": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%84%DB%8C%DA%A9%D9%88-%D8%A2%D9%BE-%D8%A7%D8%A8%DB%8C%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-250-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+      "type": "Iranian retailer",
+      "access": "direct HTML table reviewed",
+      "finding": "Arginine 500 mg and lysine 200 mg per 5 mL; not a verified manufacturer label."
+    }
+  },
+  "rows": [
+    {
+      "key": "family:kasra-vitargin-200",
+      "name": "ویتارژین ۲۰۰ میلی‌لیتر",
+      "sourceIds": [
+        "VITARGIN",
+        "ARG",
+        "AAPG",
+        "ZINC",
+        "IMM"
+      ],
+      "reportedComposition": {
+        "basis": "5 mL",
+        "items": [
+          [
+            "L-arginine",
+            500,
+            "mg"
+          ],
+          [
+            "lysine",
+            100,
+            "mg"
+          ],
+          [
+            "vitamin A",
+            600,
+            "IU"
+          ],
+          [
+            "vitamin D3",
+            600,
+            "IU"
+          ],
+          [
+            "zinc gluconate",
+            5,
+            "mg"
+          ],
+          [
+            "B1",
+            1,
+            "mg"
+          ],
+          [
+            "B3",
+            5,
+            "mg"
+          ],
+          [
+            "B6",
+            2,
+            "mg"
+          ],
+          [
+            "B12",
+            1.2,
+            "mcg"
+          ]
+        ]
+      },
+      "openIssues": [
+        "زینک گلوکونات ۵ میلی‌گرم به‌عنوان روی المنتال ثبت نشود.",
+        "شکل شیمیایی ویتامین A و برچسب سری تولید تطبیق داده شوند."
+      ],
+      "faq": [
+        [
+          "آیا ویتارژین قد را تضمین می‌کند؟",
+          "خیر؛ پژوهش موجود اثر قطعی بر قد نهایی را نشان نداده است."
+        ],
+        [
+          "همراه مولتی ویتامین؟",
+          "ابتدا همپوشانی A، D و روی را داروساز بررسی کند."
+        ]
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "base:healthaid-argitall",
+      "name": "آرژیتال",
+      "sourceIds": [
+        "ARGITALL",
+        "ARGITALL2",
+        "ARG",
+        "AAPG"
+      ],
+      "reportedComposition": {
+        "basis": null,
+        "items": [
+          [
+            "L-arginine",
+            null,
+            null
+          ]
+        ]
+      },
+      "openIssues": [
+        "نام تولیدکننده در دو منبع فروشگاهی ناسازگار است؛ هویت قانونی و غلظت از کارتن تایید شود."
+      ],
+      "faq": [
+        [
+          "آرژیتال با ویتارژین یکسان است؟",
+          "خیر؛ ترکیب گزارش‌شده متفاوت است و غلظت دقیق باید بررسی شود."
+        ],
+        [
+          "آیا افزایش هورمون رشد یعنی افزایش قد؟",
+          "تغییر یک نشانگر هورمونی به‌تنهایی اثبات افزایش قد نهایی نیست."
+        ]
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "family:pediabest-appetite",
+      "name": "پدیابست اپتایت ۱۵۰ میلی‌لیتر",
+      "sourceIds": [
+        "APP",
+        "APP2",
+        "ZINC",
+        "AAPG"
+      ],
+      "reportedComposition": {
+        "basis": null,
+        "items": [
+          [
+            "chicory extract",
+            null,
+            null
+          ],
+          [
+            "fenugreek extract",
+            null,
+            null
+          ],
+          [
+            "royal jelly",
+            null,
+            null
+          ],
+          [
+            "inulin",
+            null,
+            null
+          ],
+          [
+            "micronutrients",
+            null,
+            null
+          ]
+        ]
+      },
+      "openIssues": [
+        "ترکیب کمی و سن، مواد جانبی و حساسیت به محصولات زنبور از برچسب بررسی شود.",
+        "شواهد مستقیم برای ترکیب تجاری یافت/تأیید نشده؛ ادعای درمان بی‌اشتهایی منتشر نشود."
+      ],
+      "faq": [
+        [
+          "برای هر کودک بدغذا مناسب است؟",
+          "خیر؛ ابتدا روند وزن و رشد، علت بدغذایی و رژیم غذایی بررسی شود."
+        ],
+        [
+          "آیا گیاهی بودن یعنی بی‌خطر بودن؟",
+          "خیر؛ حساسیت، مواد جانبی و تداخلات باید بررسی شوند."
+        ]
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "dose": null
+    },
+    {
+      "key": "base:kharazmi-meldox",
+      "name": "ملداکس ۳۰ میلی‌لیتر",
+      "sourceIds": [
+        "MEL",
+        "SLEEP"
+      ],
+      "reportedComposition": {
+        "basis": "reported daily serving; volume unknown",
+        "items": [
+          [
+            "melatonin",
+            2.3,
+            "mg"
+          ],
+          [
+            "pyridoxine hydrochloride",
+            4.8,
+            "mg"
+          ]
+        ]
+      },
+      "openIssues": [
+        "مقدار در هر وعده روزانه با mg/mL برابر نیست؛ حجم وعده، قطره چکان و جدول سازنده لازم است.",
+        "دوزینگ و تبدیل قطره مسدود بماند."
+      ],
+      "faq": [
+        [
+          "آیا برای هر مشکل خواب مناسب است؟",
+          "خیر؛ علت مشکل خواب و عادات خواب ارزیابی شود."
+        ],
+        [
+          "مقدار هر قطره چقدر است؟",
+          "از جدول موجود نمی‌توان با اطمینان تعیین کرد."
+        ]
+      ],
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "dose": null
+    }
+  ],
+  "unboundLeads": [
+    {
+      "candidateKey": "family:abian-liqo-up-250",
+      "reason": "Inconsistent presence across reads of same pinned catalog; latest exact key presence check false. Do not attach to active catalog.",
+      "sourceIds": [
+        "LIQ",
+        "ARG"
+      ],
+      "reportedComposition": {
+        "basis": "5 mL, retailer only",
+        "items": [
+          [
+            "L-arginine",
+            500,
+            "mg"
+          ],
+          [
+            "lysine",
+            200,
+            "mg"
+          ],
+          [
+            "vitamin A",
+            1200,
+            "IU"
+          ],
+          [
+            "vitamin D3",
+            600,
+            "IU"
+          ]
+        ]
+      },
+      "publishAllowed": false
+    }
+  ],
+  "syntheticChecks": [
+    {
+      "case": "zinc gluconate mass",
+      "expected": "do not interpret as elemental zinc"
+    },
+    {
+      "case": "daily serving without mL",
+      "expected": "block mg/mL and drops conversion"
+    },
+    {
+      "case": "oral arginine trial",
+      "expected": "no final height promise or brand efficacy inference"
+    },
+    {
+      "case": "inconsistent catalog key",
+      "expected": "unbound lead only"
+    },
+    {
+      "case": "royal jelly listed",
+      "expected": "verify allergy warning before publication"
+    }
+  ]
+}

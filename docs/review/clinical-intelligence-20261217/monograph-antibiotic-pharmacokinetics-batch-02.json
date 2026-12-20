@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "7b3a09dec797f1e954f090dd5fa249cdc1ba29c8",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Professional reference drafts, not independent signoff, local label, prescribing or dosing. PK half-life is not clinical onset or dose interval. Keep previously reviewed safety warnings; missing fields remain null.",
+  "stewardship": {
+    "sourceId": "stewardship",
+    "fa": "برای سرماخوردگی و عفونت ویروسی ساده آنتی‌بیوتیک توصیه نمی‌شود. تشخیص، الگوی مقاومت محلی، حساسیت و دستور معتبر بالینی تعیین‌کننده هستند. طول دوره بر اساس تشخیص و نسخه تعیین می‌شود؛ از تمدید یا قطع خودسرانه و مصرف باقی‌مانده دارو پرهیز شود."
+  },
+  "sourceRegister": {
+    "amox": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1dc5cc5a-59ba-4bc9-b581-cb7b70ce2652",
+      "section": "12.3, 12.4",
+      "access": "direct HTML",
+      "scope": "US oral suspension label"
+    },
+    "aug": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04a31a42-d79e-bbb4-e063-6394a90a63ee",
+      "section": "12.3",
+      "access": "indexed label excerpt",
+      "scope": "US standard oral suspension label"
+    },
+    "es": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59979859-8c9b-4173-a5e3-2e6312fd9d79",
+      "section": "2.6, 3, 12.3, pediatric PK table",
+      "access": "direct HTML",
+      "scope": "US ES-600 oral suspension label"
+    },
+    "azi": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+      "section": "12.3, 12.4",
+      "access": "direct HTML",
+      "scope": "US Zithromax oral label, adult single-dose terminal PK"
+    },
+    "cefix": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6d68dbd9-7d75-4ff1-91db-79ff8ae879ec",
+      "section": "12.3, 12.4",
+      "access": "direct HTML",
+      "scope": "US cefixime oral label"
+    },
+    "cephal": {
+      "url": "https://www.medicines.org.uk/emc/product/551/smpc",
+      "section": "5.2",
+      "access": "indexed SmPC section",
+      "scope": "UK 250 mg/5 mL suspension"
+    },
+    "cephalUS": {
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=25ef498a-7a7e-4543-a544-b9d0e99f9cd9&type=display",
+      "section": "1, 7, 12.1, 12.3",
+      "access": "direct HTML",
+      "scope": "US oral suspension"
+    },
+    "stewardship": {
+      "url": "https://www.cdc.gov/antibiotic-use/hcp/clinical-care/pediatric-outpatient.html",
+      "section": "pediatric outpatient treatment recommendations",
+      "access": "direct indexed table",
+      "scope": "US outpatient guidance, not Iran prescribing policy"
+    }
+  },
+  "rows": [
+    {
+      "id": "amoxicillin-oral-suspension",
+      "mechanismFa": "بتالاکتام با مهار ساخت دیواره باکتری حساس.",
+      "mechanismRefs": [
+        "amox"
+      ],
+      "pkFa": "اوج غلظت خوراکی در داده‌های برچسب حدود ۱–۲ ساعت؛ دفع عمدتاً کلیوی و بخش قابل توجه بدون تغییر است.",
+      "pkRefs": [
+        "amox"
+      ],
+      "halfLife": [
+        {
+          "analyte": "amoxicillin",
+          "valueText": "61.3 min",
+          "population": "label summary; age of half-life cohort not specified",
+          "route": "oral",
+          "sourceId": "amox"
+        }
+      ],
+      "limitsFa": "عملکرد کلیه و بلوغ سنی مهم است. زمان اوج غلظت برابر شروع بهبود نیست. قدرت و حجم پس از آماده‌سازی باید از بسته ایران احراز شود.",
+      "active": "آموکسی‌سیلین",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:amoxicillin-kowsar",
+        "family:amoxicillin-farabi",
+        "family:amoxicillin-loghman",
+        "family:amorax-dana",
+        "family:afamox-afachemi",
+        "family:amoxil-jaber",
+        "family:amorax-dana-125",
+        "family:amoxicillin-tehranchemie-125",
+        "family:amoxicillin-loghman-125",
+        "family:faramox-bd-200"
+      ],
+      "clinicalOnset": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "amoxicillin-clavulanate-oral-suspension",
+      "mechanismFa": "آموکسی‌سیلین مهارکننده ساخت دیواره؛ کلاوولانات مهارکننده برخی بتالاکتامازهاست، نه همه انواع مقاومت.",
+      "mechanismRefs": [
+        "amox",
+        "es"
+      ],
+      "pkFa": "در مطالعه ۱۹ کودک ۸ ماه تا ۱۱ سال با فرمول ES-600، میانگین نیمه‌عمر دو ماده جداگانه ثبت شده است. فرمول‌های مختلف نباید با تغییر حجم حدسی جایگزین شوند.",
+      "pkRefs": [
+        "es",
+        "aug"
+      ],
+      "halfLife": [
+        {
+          "analyte": "amoxicillin",
+          "valueText": "1.4 ± 0.3 h",
+          "population": "19 children aged 8 months–11 years, ES-600 study",
+          "route": "oral ES-600",
+          "sourceId": "es"
+        },
+        {
+          "analyte": "clavulanate",
+          "valueText": "1.1 ± 0.3 h",
+          "population": "same pediatric study",
+          "route": "oral ES-600",
+          "sourceId": "es"
+        }
+      ],
+      "limitsFa": "فرمول مرجع خارجی، نه تأیید برند ایرانی. سابقه آسیب کبدی مرتبط با کوآموکسی‌کلاو و حساسیت شدید بتالاکتام بررسی شود.",
+      "formulationExamples": [
+        {
+          "amoxicillinMg": 125,
+          "clavulanateMg": 31.25,
+          "basis": "5 mL",
+          "ratioApprox": "4:1",
+          "sourceId": "aug"
+        },
+        {
+          "amoxicillinMg": 250,
+          "clavulanateMg": 62.5,
+          "basis": "5 mL",
+          "ratioApprox": "4:1",
+          "sourceId": "aug"
+        },
+        {
+          "amoxicillinMg": 200,
+          "clavulanateMg": 28.5,
+          "basis": "5 mL",
+          "ratioApprox": "7:1",
+          "sourceId": "es"
+        },
+        {
+          "amoxicillinMg": 400,
+          "clavulanateMg": 57,
+          "basis": "5 mL",
+          "ratioApprox": "7:1",
+          "sourceId": "es"
+        },
+        {
+          "amoxicillinMg": 600,
+          "clavulanateMg": 42.9,
+          "basis": "5 mL",
+          "ratioApprox": "14:1",
+          "sourceId": "es"
+        }
+      ],
+      "formulationPolicy": "Foreign reference examples, not local product mapping. No substitution or volume conversion. ES-600 not interchangeable with standard 200/28.5 or 400/57 suspensions.",
+      "active": "آموکسی‌سیلین + کلاوولانات",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:clavicillin-kowsar",
+        "family:clavonate-arad",
+        "family:coamoxiclav-jaber",
+        "family:coamoxiclav-tehranchemie-125",
+        "family:coamoxiclav-shafa-125",
+        "family:coamoxiclav-afachemi-125"
+      ],
+      "clinicalOnset": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "azithromycin-oral-suspension",
+      "mechanismFa": "اتصال به rRNA 23S زیرواحد 50S و مهار ساخت پروتئین باکتری حساس.",
+      "mechanismRefs": [
+        "azi"
+      ],
+      "pkFa": "توزیع گسترده بافتی و آزادسازی آهسته؛ مسیر مهم دفع صفراوی است. نیمه‌عمر نهایی با مدت درمان یا فاصله مصرف برابر نیست.",
+      "pkRefs": [
+        "azi"
+      ],
+      "halfLife": [
+        {
+          "analyte": "azithromycin",
+          "valueText": "68 h",
+          "population": "adult/reference single 500 mg oral and IV dose data",
+          "route": "oral and IV reference; not pediatric suspension",
+          "sourceId": "azi"
+        }
+      ],
+      "limitsFa": "خطر QT و تداخل‌ها باید مستقل بررسی شود؛ داده بزرگسالان به شیرخوار یا مدت درمان تعمیم داده نشود. مقاومت محلی برای انتخاب دارو مهم است.",
+      "active": "آزیترومایسین",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:zimexir-exir",
+        "family:azithromycin-toliddaru",
+        "family:azithromycin-farabi"
+      ],
+      "clinicalOnset": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "cefixime-oral-suspension",
+      "mechanismFa": "سفالوسپورین با اثر باکتری‌کش از راه مهار ساخت دیواره.",
+      "mechanismRefs": [
+        "cefix"
+      ],
+      "pkFa": "بخشی از داروی جذب‌شده بدون تغییر از کلیه دفع می‌شود. نیمه‌عمر در اختلال کلیوی افزایش دارد؛ سوسپانسیون و قرص در داده بزرگسالان مواجهه یکسان ندارند.",
+      "pkRefs": [
+        "cefix"
+      ],
+      "halfLife": [
+        {
+          "analyte": "cefixime",
+          "valueText": "3–4 h",
+          "population": "healthy subjects; not specifically pediatric",
+          "route": "oral label summary",
+          "sourceId": "cefix"
+        }
+      ],
+      "limitsFa": "در اوتیت، برچسب مرجع جایگزینی قرص به جای سوسپانسیون را مجاز نمی‌داند. تنظیم دوز کلیوی کودک نیازمند منبع اختصاصی است.",
+      "active": "سفیکسیم",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:cefixime-tehranchemie",
+        "family:afaxim-afachemi",
+        "family:loprax-exir",
+        "family:cefixigen-behestan"
+      ],
+      "clinicalOnset": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "cephalexin-oral-suspension",
+      "mechanismFa": "سفالوسپورین نسل اول با اثر باکتری‌کش بر دیواره باکتری حساس.",
+      "mechanismRefs": [
+        "cephalUS"
+      ],
+      "pkFa": "جذب خوراکی سریع، اوج غلظت حدود یک ساعت و دفع عمدتاً کلیوی؛ کاهش عملکرد کلیه نیمه‌عمر را طولانی می‌کند.",
+      "pkRefs": [
+        "cephal",
+        "cephalUS"
+      ],
+      "halfLife": [
+        {
+          "analyte": "cephalexin",
+          "valueText": "~60 min",
+          "population": "patients with normal renal function; not age-specific",
+          "route": "oral",
+          "sourceId": "cephal"
+        }
+      ],
+      "limitsFa": "محدودیت سنی برچسب آمریکا به نسخه ایران تعمیم داده نشود. پروبنسید و متفورمین در بازبینی تداخل‌ها لحاظ شوند.",
+      "active": "سفالکسین",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:cephalexin-dana-125",
+        "family:cephalexin-dana-250",
+        "family:cephalexin-jaber-125",
+        "family:cephalexin-jaber-250",
+        "family:cephalexin-loghman-125",
+        "family:cephalexin-loghman-250",
+        "family:cephalexin-kowsar-125",
+        "family:cephalexin-kowsar-250"
+      ],
+      "clinicalOnset": null,
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

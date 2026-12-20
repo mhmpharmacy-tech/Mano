@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "scope": "geometry-only derivatives of existing published visuals; no new images or product mappings",
+  "baseCommit": "a35519761ebb3ac40e8c971861f1cd7173277ce8",
+  "clinicalApprovalGranted": false,
+  "sourceFilesModified": 0,
+  "count": 22,
+  "heldDuringVisualReview": [
+    {
+      "productKey": "family:guigoz-2-400",
+      "reason": "Visible support under product requires separate SOP assessment; unchanged."
+    },
+    {
+      "productKey": "base:nan-ha-1",
+      "reason": "Additional text outside packaging requires separate SOP assessment; unchanged."
+    }
+  ],
+  "entries": [
+    {
+      "previousDisplaySha256": "1a18bb49e6b46b4468b5c232ee990893d2c11a1999c8fbaa869e0adf7edb7609",
+      "previousBytes": 425648,
+      "displaySha256": "0a4b4c6cf6f5dfd2c83010fd21d38cf05728f80d10426f7d0b635b7667e55ef6",
+      "displayBytes": 482072,
+      "productKeys": [
+        "base:pediabest-ad-drops"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7894,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/73b1f5d13ab09cf738af778aa187cb48ef613dad24a06e5628d09050e935b817.webp",
+      "displayPath": "/assets/images/normalized-display/73b1f5d13ab09cf738af778aa187cb48ef613dad24a06e5628d09050e935b817.webp",
+      "productKey": "base:pediabest-ad-drops",
+      "name": "قطره ویتامین آ د پدیابست"
+    },
+    {
+      "previousDisplaySha256": "c4fc48306ba22e20b3a5ca1d9e4fbe341a740ebf45b50dd32b3a5fa3f3f66bc8",
+      "previousBytes": 239490,
+      "displaySha256": "b6d1b3bd92db3ccfcbfe86fee59b21268f5ded526a132a83403bb4e3ea6df751",
+      "displayBytes": 269760,
+      "productKeys": [
+        "family:bronchotidi-toliddaru"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7875,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/73dd33fbe13162c7ae99350c51ae443fe93a510810add90aa146ac03b6bc05f4.webp",
+      "displayPath": "/assets/images/normalized-display/73dd33fbe13162c7ae99350c51ae443fe93a510810add90aa146ac03b6bc05f4.webp",
+      "productKey": "family:bronchotidi-toliddaru",
+      "name": "شربت برونکوتیدی ۱۲۰ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "c6e5586cab8f127c23680d6789611898d6d783865d68ead67e8817585c4d5dfe",
+      "previousBytes": 463526,
+      "displaySha256": "11aeaed04cc084889f4fcb43abcd56cc6997e05278d1e35f0a83d44399998b8d",
+      "displayBytes": 527146,
+      "productKeys": [
+        "family:pre-nan-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7812,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/74307eded6edff2459c1dfae0af56be3bae037b31d8e076ef2484f5031e72b36.webp",
+      "displayPath": "/assets/images/normalized-display/74307eded6edff2459c1dfae0af56be3bae037b31d8e076ef2484f5031e72b36.webp",
+      "productKey": "family:pre-nan-400",
+      "name": "پری نان نستله — ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "8fd3ee1b4af86132ee45de7958590346139a4aefc3623f854c38d6153b52a4d2",
+      "previousBytes": 817824,
+      "displaySha256": "f33ab9585aa3193616c11bba4766fc7d651b8173468cd2974b174a4e899c2059",
+      "displayBytes": 884674,
+      "productKeys": [
+        "family:vitane-calcisure-200"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8087,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/757a1b65367fb18969b4ddc76edb4acb9596a220b38c3fcfcae30b0239f18171.webp",
+      "displayPath": "/assets/images/normalized-display/757a1b65367fb18969b4ddc76edb4acb9596a220b38c3fcfcae30b0239f18171.webp",
+      "productKey": "family:vitane-calcisure-200",
+      "name": "کلسی شور ویتان — 200 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "7584d6557afce51dda40280249c03bf71e429c9b44b728c5dca9eaa4d203f0f9",
+      "previousBytes": 393448,
+      "displaySha256": "f8a5a2c80fc3871cc359a124ae411d3434e3e93b9c6a17d6be9541df1bb1bb30",
+      "displayBytes": 493500,
+      "productKeys": [
+        "family:nan-ar-iran-370"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7181,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b.png",
+      "displayPath": "/assets/images/normalized-display/7678b077c312a263e25747b9a1f38defd8c76d99e4aa7f5199cd06d67e6eff6b.webp",
+      "productKey": "family:nan-ar-iran-370",
+      "name": "شیرخشک نان AR نستله — ۳۷۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "14ba1d7c535ac1e888baff112cb0fd5c12e6e5e1665ad567dc7e624fcc324e32",
+      "previousBytes": 839050,
+      "displaySha256": "10f447d8191257b756d014e1b28b499b6f5407f9885c135320c827c3cd6cf7d0",
+      "displayBytes": 916904,
+      "productKeys": [
+        "family:cerelac-wheat-fruit-milk"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7963,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/771155bd269a96ea44469e02105c378c249327df626ddc7fc54208de932c2383.webp",
+      "displayPath": "/assets/images/normalized-display/771155bd269a96ea44469e02105c378c249327df626ddc7fc54208de932c2383.webp",
+      "productKey": "family:cerelac-wheat-fruit-milk",
+      "name": "سرلاک گندم و میوه همراه شیر ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "e1f85ff5c794280935251bf85053d6ef9d95f1f389669d993194149d3074f55f",
+      "previousBytes": 234480,
+      "displaySha256": "a2cf91ddf3a0cf1b73a4db7e35f0efa6f869bb1ac7c37ff72c4581b8b49285e4",
+      "displayBytes": 256116,
+      "productKeys": [
+        "base:irox-nappy-cream-10"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8031,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/791ab92e8e23b02822d8d2fe3f2b557b1ef81e4a267c43eec199185943228b17.webp",
+      "displayPath": "/assets/images/normalized-display/791ab92e8e23b02822d8d2fe3f2b557b1ef81e4a267c43eec199185943228b17.webp",
+      "productKey": "base:irox-nappy-cream-10",
+      "name": "کرم محافظ پای بچه ایروکس ۱۰٪ زینک اکساید (۱۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "01fd4f20690903d54197ee232ed3b7b22e3cdf48a1c320311fbd1ad56ec691de",
+      "previousBytes": 652954,
+      "displaySha256": "6aaf51bd407a9bc5827860f7c9d9725f6cfce8dd16ceab829af3535e70ad0d11",
+      "displayBytes": 775150,
+      "productKeys": [
+        "base:aptamil-3"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7612,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/792e443c8b8be293eaa7bf1946ac6c3b7d86c12330f8de6d9731437631a687b8.webp",
+      "displayPath": "/assets/images/normalized-display/792e443c8b8be293eaa7bf1946ac6c3b7d86c12330f8de6d9731437631a687b8.webp",
+      "productKey": "base:aptamil-3",
+      "name": "شیر خشک آپتامیل ۳ نوتریشیا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "2ea0350c35470d50e393118baabd25770ce7001cc8e61d6dd529b716917020b0",
+      "previousBytes": 452836,
+      "displaySha256": "91a768d6d53d06cfdac68086286d72d02d2ffc2dca0c0968e57d19e5f73a623f",
+      "displayBytes": 505910,
+      "productKeys": [
+        "family:adra-baby-gel-250"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7963,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/7b28abe72056610fe24992260210948de187956633e73a03a189fb007d505a9c.webp",
+      "displayPath": "/assets/images/normalized-display/7b28abe72056610fe24992260210948de187956633e73a03a189fb007d505a9c.webp",
+      "productKey": "family:adra-baby-gel-250",
+      "name": "شامپو بدن بچه آدرا — 250 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "13257da830f1db2499a3a45fed8cecda39801011806dea633acbf27886a756de",
+      "previousBytes": 1072836,
+      "displaySha256": "e9f375f3af38b3525206734201e559e70b9c574caf071535ec7612e251bb84c7",
+      "displayBytes": 1112270,
+      "productKeys": [
+        "family:aptamil-ha1-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7656,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/7b7d9a1eb4e007bcdb8506279ae83159987aed29c10b44bd916bb46ce8930a4b.png",
+      "displayPath": "/assets/images/normalized-display/7b7d9a1eb4e007bcdb8506279ae83159987aed29c10b44bd916bb46ce8930a4b.webp",
+      "productKey": "family:aptamil-ha1-400",
+      "name": "آپتامیل HA ۱ — ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "f958d4e762365b134ca5004013aa14229ae0c1cf74fb30dc66ff86fb05a37dee",
+      "previousBytes": 646250,
+      "displaySha256": "8cb164514529738c68a663b23237b4919762bda4e96eaa9dc7526b1b50cf6f0c",
+      "displayBytes": 723754,
+      "productKeys": [
+        "family:trulac-wheat-milk"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7987,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/7fbf0dbe0c5a27845a2d1c4865090f8e4cdb60ee983e1d8697ca2df2655b49bd.webp",
+      "displayPath": "/assets/images/normalized-display/7fbf0dbe0c5a27845a2d1c4865090f8e4cdb60ee983e1d8697ca2df2655b49bd.webp",
+      "productKey": "family:trulac-wheat-milk",
+      "name": "ترولاک گندم و شیر"
+    },
+    {
+      "previousDisplaySha256": "2fbbb178982c67d7fb9c0bc1f7224f16962928cd401c105e8420fe5a4f122252",
+      "previousBytes": 429594,
+      "displaySha256": "83737b2441417ef3f7f1ffad9ffeeeac53819c5d02a4db268774ebcddbf734e5",
+      "displayBytes": 483926,
+      "productKeys": [
+        "base:eurhovital-zinc-plus"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.795,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/8067516a9b1474389c342ec9af35e23f435d5d019ce7cfe70dc0cd32f3bb0b46.webp",
+      "displayPath": "/assets/images/normalized-display/8067516a9b1474389c342ec9af35e23f435d5d019ce7cfe70dc0cd32f3bb0b46.webp",
+      "productKey": "base:eurhovital-zinc-plus",
+      "name": "شربت زینک پلاس یوروویتال"
+    },
+    {
+      "previousDisplaySha256": "5c0f8a93f747fb32ae6ee36440a0ebe8d26af4bb6f9916ac11d39e10b0732d76",
+      "previousBytes": 684186,
+      "displaySha256": "cada7d242a30a2f4f09ff58c9f9b97a00b6ffc6b2d027432f849b57c15be714c",
+      "displayBytes": 787974,
+      "productKeys": [
+        "family:truvital-2-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7881,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/83b096b444a3edc79ef5e810dacccdfb961a92b1779f8ee73002747d41460889.webp",
+      "displayPath": "/assets/images/normalized-display/83b096b444a3edc79ef5e810dacccdfb961a92b1779f8ee73002747d41460889.webp",
+      "productKey": "family:truvital-2-400",
+      "name": "تروویتال ۲ — ۴۰۰ گرم؛ پودر شیرخشک"
+    },
+    {
+      "previousDisplaySha256": "d89019073aca5c7e7dc74a18dbd840f28612ab30cc859238ef6a780941cb2a3c",
+      "previousBytes": 344838,
+      "displaySha256": "6c10f81a627ad8d261c5e01c2ac210ca26b5bd13a520dc8f3de364436c26ec67",
+      "displayBytes": 388202,
+      "productKeys": [
+        "family:seagull-babyfirst-moisture-lotion-200"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7963,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/8463bb59afedf911e625460b90704746d44355d2626686cc7072ff03352308e0.webp",
+      "displayPath": "/assets/images/normalized-display/8463bb59afedf911e625460b90704746d44355d2626686cc7072ff03352308e0.webp",
+      "productKey": "family:seagull-babyfirst-moisture-lotion-200",
+      "name": "لوسیون مرطوب کننده گیاهی کودک بیبی فرست — 200 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "f9830533f162e204068569db57c5e87b75f5980ea2b026c5b02e8fdcbf99c27d",
+      "previousBytes": 291730,
+      "displaySha256": "cab978f2c363108d4f5503643807b064a5b0e6ed75849cb98e1c71f663ed4b9c",
+      "displayBytes": 323816,
+      "productKeys": [
+        "base:hegmatan-ad-drops"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.805,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5.webp",
+      "displayPath": "/assets/images/normalized-display/858540d2849907216babfb9422e5b959ac2aea1c3e9ddf2fbccd75c9a55703d5.webp",
+      "productKey": "base:hegmatan-ad-drops",
+      "name": "قطره ویتامین آ د هگمتان داروی غرب (۳۰ میلی‌لیتر)"
+    },
+    {
+      "previousDisplaySha256": "d64cac1640942f7ea6bb5590ce61dda6f669bedad6d8dc4bfde445ce9d53947d",
+      "previousBytes": 521072,
+      "displaySha256": "ada4867688f9e33833e6bd49fdf50c0d42e9d9e2683cbefa6d833619cc7924c2",
+      "displayBytes": 770090,
+      "productKeys": [
+        "family:supramil-3-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6338,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/85ac7df20c909e3689a7d7600957eb7f082d00290afd64a6fd863b91832bea7d.png",
+      "displayPath": "/assets/images/normalized-display/85ac7df20c909e3689a7d7600957eb7f082d00290afd64a6fd863b91832bea7d.webp",
+      "productKey": "family:supramil-3-400",
+      "name": "سوپرامیل ۳ — ۴۰۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "b2aef321a4b96b356399729d877db532fa21d509df59c940cb08bbb5524a8739",
+      "previousBytes": 234690,
+      "displaySha256": "f94d6b97ccf7530aef9ff630adf338522f015e7ce0e8a6d77e06860acb10fbda",
+      "displayBytes": 259806,
+      "productKeys": [
+        "family:matilda-nappy-3in1"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7969,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/868c8ca91fd9bcdc53aa4be73e5a2b3dfa66cfb50d880fb0dafdf3bf94c3d613.webp",
+      "displayPath": "/assets/images/normalized-display/868c8ca91fd9bcdc53aa4be73e5a2b3dfa66cfb50d880fb0dafdf3bf94c3d613.webp",
+      "productKey": "family:matilda-nappy-3in1",
+      "name": "کرم محافظ پای کودک ماتیلدا ۳ در ۱"
+    },
+    {
+      "previousDisplaySha256": "89bcc686bf2fe148db01d84980880aa76cf74934d85c330ccdad6c2b9caafd69",
+      "previousBytes": 329086,
+      "displaySha256": "58231b29c4b514e04da99ccb0aa41ef10e5556267ee8dc9018cdf277635acab2",
+      "displayBytes": 362774,
+      "productKeys": [
+        "base:seagull-kids-sunscreen-spf30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7913,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/8724f955bf2ec85080a14ab3d2ddc428bf9a443fe58086a0fe9ea02e919a39ac.jpg",
+      "displayPath": "/assets/images/normalized-display/8724f955bf2ec85080a14ab3d2ddc428bf9a443fe58086a0fe9ea02e919a39ac.webp",
+      "productKey": "base:seagull-kids-sunscreen-spf30",
+      "name": "کرم ضد آفتاب کودکان SPF30 سی گل"
+    },
+    {
+      "previousDisplaySha256": "cd153face9fbcade72787228fab2b6d77f59ddec173451a20b309c3b5289315a",
+      "previousBytes": 207290,
+      "displaySha256": "c43ebffc172d7143d3378206953b6589896589b230c5100e01b16b673ae62db2",
+      "displayBytes": 225658,
+      "productKeys": [
+        "family:firooz-zinc-10-50"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8006,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/89b6cee9d6b73175bc83c3fcd093097c56e77b17eb6f292028872bb232fb78cf.webp",
+      "displayPath": "/assets/images/normalized-display/89b6cee9d6b73175bc83c3fcd093097c56e77b17eb6f292028872bb232fb78cf.webp",
+      "productKey": "family:firooz-zinc-10-50",
+      "name": "کرم زینک اکساید ۱۰٪ فیروز ۵۰ گرم"
+    },
+    {
+      "previousDisplaySha256": "9fdcc5b210b775b3945f94904dbf97456a57c07ad5f2e40264612ca0bfc8e6f4",
+      "previousBytes": 537404,
+      "displaySha256": "01dd6a68860dbe2cbb700fe91238ac91aec2136b2f2a5ecead0ad973f213c88a",
+      "displayBytes": 607598,
+      "productKeys": [
+        "family:eadeh-sunactin-forte-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7969,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/8a52793cb2a52ff5f46df19f6e082a772ebac50e2cde52b80b566e45242a9239.webp",
+      "displayPath": "/assets/images/normalized-display/8a52793cb2a52ff5f46df19f6e082a772ebac50e2cde52b80b566e45242a9239.webp",
+      "productKey": "family:eadeh-sunactin-forte-30",
+      "name": "قطره سان اکتین فورت ایده دارو طب — 30 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "956fd70fb35374084de60ad4f76597d52381046c1071ce07ef713cdb6b14410d",
+      "previousBytes": 796902,
+      "displaySha256": "3a548505631d5e0c44b4ce4cebb01b3722d90cdc16ae085a3b27f990ca3a1d6e",
+      "displayBytes": 872982,
+      "productKeys": [
+        "base:bebelac-3"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8075,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/8c67140411ec1cba1bdd266befc6b12deb50191be74ab406d5aaee770dcbec24.jpg",
+      "displayPath": "/assets/images/normalized-display/8c67140411ec1cba1bdd266befc6b12deb50191be74ab406d5aaee770dcbec24.webp",
+      "productKey": "base:bebelac-3",
+      "name": "شیر خشک ببلاک ۳ میلوپا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "90d1211ee9d780b2037f2164c7c762dc3f8b75ced39ecf21653a7cc57cbd1adc",
+      "previousBytes": 761690,
+      "displaySha256": "86560ccfd6ed2ef084e52eb9ef033bff5b1a9d8f053bdef8bc104a2b82b25996",
+      "displayBytes": 834736,
+      "productKeys": [
+        "base:kimiakala-lipiferr-forte"
+      ],
+      "originalIssues": [
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.81,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548.webp",
+      "displayPath": "/assets/images/normalized-display/8cf4687df67fa91aba6b29b84e73dd435c55396bebd5504f1330663839094548.webp",
+      "productKey": "base:kimiakala-lipiferr-forte",
+      "name": "قطره آهن لیپیفر فورت کیمیا کالای رازی"
+    }
+  ]
+}

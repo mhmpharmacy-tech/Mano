@@ -123,6 +123,8 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
     setSentQueueFingerprint(draftFingerprint);
   };
 
+  const urgentBeforeCompletion = !evaluation && (symptomTrend === 'WORSENING' || CARE_FOLLOWUP_ADVERSE_FLAGS.some(flag => flag.isRedFlag && adverseFlagIds.includes(flag.id)));
+
   const severity =
     evaluation?.actionLevel === 'URGENT_ESCALATION'
       ? 'danger'
@@ -254,6 +256,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
         />
       </div>
 
+      {urgentBeforeCompletion && <p data-testid="care-followup-early-urgent" role="alert" className="font-bold text-[var(--mano-danger)]">نشانه هشدار یا بدتر شدن علائم ثبت شده است. منتظر تکمیل فرم یا پاسخ آنلاین نمانید؛ فوراً برای ارزیابی پزشکی اقدام کنید. در وضعیت اورژانسی با ۱۱۵ تماس بگیرید.</p>}
       {!evaluation && <p role="status" className="text-sm">روند علائم و وضعیت مصرف دارو را مشخص کنید. در صورت وجود نشانه خطر، منتظر تکمیل فرم یا پاسخ داروساز نمانید و فوراً به پزشک یا اورژانس مراجعه کنید.</p>}
       {evaluation && <SeverityAlert
         severity={severity}
@@ -276,6 +279,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
       )}
 
       {evaluation && <div className="space-y-3">
+        <p className="text-xs leading-6">این گزارش محلی است؛ ثبت در صف محلی به معنی دریافت توسط داروساز نیست. برای ارتباط واقعی از مسیر مشاوره آنلاین فعال یا مراجعه حضوری استفاده کنید.</p>
         <pre
           data-testid="care-followup-handoff-preview"
           className="whitespace-pre-wrap rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 font-sans text-xs leading-6 text-[var(--mano-ink)]"
@@ -292,7 +296,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
               className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl bg-[var(--mano-plum)] px-4 text-xs font-bold text-[var(--mano-on-plum)] hover:bg-[var(--mano-plum-ink)] disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
-              <span>{alreadySentToQueue ? 'به صف داروساز ارسال شد ✓' : 'ارسال مستقیم به صف داروساز'}</span>
+              <span>{alreadySentToQueue ? 'در صف محلی ثبت شد ✓' : 'ثبت در صف محلی (بدون ارسال آنلاین)'}</span>
             </button>
           ) : null}
           {onSaveFollowUp ? (
@@ -324,7 +328,10 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
             <ClipboardCopy className="h-4 w-4" />
             <span>کپی خلاصه</span>
           </button>
-          <button
+
+        </div>
+      </div>}
+      <button
             type="button"
             data-testid="care-followup-ask-pharmacist-btn"
             onClick={onAskPharmacist}
@@ -333,8 +340,6 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
             <Stethoscope className="h-4 w-4" />
             <span>صفحه مشاوره داروساز</span>
           </button>
-        </div>
-      </div>}
     </section>
   );
 };

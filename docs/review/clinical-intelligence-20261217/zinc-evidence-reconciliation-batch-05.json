@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "0731c7768e8afe7164adb6b64e1a27d4daf1c24f",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Targeted zinc catalog subset, not all products containing zinc. No active strength, dose, label, clinical or publication authorization. Existing registry remains authoritative. Numeric retailer observations not verified local label. No user-facing medication advice enabled. Iranian current protocol not verified.",
+  "sourceRegister": {
+    "WHO": {
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK611550/",
+      "access": "indexed recommendation and remarks, WHO 2024",
+      "section": "diarrhoea, zinc recommendation 3c"
+    },
+    "WHOS": {
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK611549/?report=printable",
+      "access": "indexed executive summary",
+      "section": "recommendations 3a–c, 4a–b, 5"
+    },
+    "WHOOLD": {
+      "url": "https://www.who.int/tools/elena/interventions/zinc-diarrhoea",
+      "access": "indexed historical regimen still displayed"
+    },
+    "RCT": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32966722/",
+      "access": "indexed abstract; direct page bot challenge"
+    },
+    "RCT2": {
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1915905",
+      "access": "indexed trial results, full text not independently reviewed"
+    },
+    "ODS": {
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "access": "reference excerpts including UL and interactions"
+    },
+    "GROWTH": {
+      "url": "https://www.cochrane.org/evidence/CD009384_zinc-supplementation-effective-preventing-death-and-disease-and-promoting-growth-children-aged-6",
+      "access": "indexed systematic review abstract, 2023"
+    },
+    "COLD": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38719213/",
+      "access": "indexed systematic review abstract, 2024"
+    },
+    "EU": {
+      "url": "https://hakimanteb.com/en/products/zinc-plus-juice/",
+      "access": "direct manufacturer HTML, lines 29–39"
+    },
+    "EUR": {
+      "url": "https://digionlinepharmacy.com/product/eurho-vital-zink-plus/",
+      "access": "indexed retailer"
+    },
+    "VIVA": {
+      "url": "https://asamdaroo.com/product/vivakids-zinc-plus-liquid-200-ml/",
+      "access": "indexed retailer"
+    },
+    "NEO": {
+      "url": "https://digionlinepharmacy.com/product/neo-zinc/",
+      "access": "indexed retailer"
+    },
+    "NEO2": {
+      "url": "https://asamdaroo.com/product/alhavi-neozink-120-ml/",
+      "access": "indexed retailer"
+    },
+    "ALB": {
+      "url": "https://ebneyamin.ir/Store/شربت-زینک-سولفات-البرز-دارو-120-میلی-لیتر/",
+      "access": "direct retailer HTML table"
+    },
+    "ALB2": {
+      "url": "https://asamdaroo.com/product/alborzdarou-zinc-sulfate-120-ml/",
+      "access": "indexed retailer composition"
+    },
+    "R5": {
+      "url": "https://ebneyamin.ir/Store/شربت-زینک-سولفات-رازک-۵-میلی-گرم/",
+      "access": "indexed retailer"
+    },
+    "R10": {
+      "url": "https://ebneyamin.ir/Store/razak-zinc-sulfate-10mg-120-ml/",
+      "access": "indexed retailer; ambiguous page title"
+    },
+    "LIQ": {
+      "url": "https://digionlinepharmacy.com/product/liqo-zinc/",
+      "access": "direct retailer HTML composition lines 86–99; storage lines 83–84"
+    },
+    "HI": {
+      "url": "https://daroubank.com/product/زینک-سولفات-30-میلی-لیتر-های-هلث/",
+      "access": "indexed retailer; no reliable strength"
+    },
+    "QUAT": {
+      "url": "https://www.davacenter.com/product/folate-zinc-vit-c-drop-quatrekids-30ml/",
+      "access": "indexed retailer"
+    },
+    "ZITO": {
+      "url": "https://darunet.com/product/قطره-زیتوکید-الحاوی-۱۵-میلی-لیتری/",
+      "access": "indexed historical retailer; expired listing"
+    },
+    "ZITO2": {
+      "url": "https://www.davacenter.com/product/alhavi-zitokid-drop-15ml/",
+      "access": "indexed retailer"
+    },
+    "PED": {
+      "url": "https://darooshafa.com/product/شربت-زینک-پلاس-مولتی-150-میل-پدیابست/",
+      "access": "direct retailer HTML description without quantitative table"
+    },
+    "VIT": {
+      "url": "https://drahmadipharmacy.com/product/ghatre-multi-vitamin-vitan-30-m-l/",
+      "access": "direct retailer HTML table lines 220–231"
+    },
+    "VIT2": {
+      "url": "https://www.davacenter.com/product/vitane-iron-drops-30ml/",
+      "access": "indexed retailer identity lead"
+    }
+  },
+  "claims": [
+    {
+      "id": "WHO24_ZINC",
+      "sources": [
+        "WHO",
+        "WHOS",
+        "WHOOLD"
+      ],
+      "fa": "WHO 2024 برای اسهال آبکی حاد/پایدار تا ۱۰ سال مصرف کمکی زینک را قویاً توصیه می‌کند (قطعیت متوسط) ولی پیشنهاد ۵ mg روزانه برای ۱۰–۱۴ روز مشروط و با قطعیت پایین است. صفحه تاریخی ۱۰/۲۰ mg همچنان در دسترس است؛ پروتکل جاری ایران مستقلاً احراز نشده. ORS و ارزیابی کم‌آبی اولویت دارند."
+    },
+    {
+      "id": "RCT20_DOSE",
+      "sources": [
+        "RCT",
+        "RCT2"
+      ],
+      "fa": "۴۵۰۰ کودک ۶–۵۹ ماهه هند/تانزانیا در کارآزمایی سه گروه ۵، ۱۰، ۲۰ mg برای ۱۴ روز؛ اثر دوزهای کمتر از نظر معیارهای مطالعه غیرکمتر و استفراغ کمتر بود. نتایج فراتر از جمعیت، فرآورده و معیار مطالعه تعمیم داده نشوند."
+    },
+    {
+      "id": "GROWTH23",
+      "sources": [
+        "GROWTH"
+      ],
+      "fa": "مرور Cochrane 2023 در ۶ ماه تا ۱۲ سال اثر کوچک بر قد گزارش کرد: SMD 0.12 (95% CI 0.09–0.14)، قطعیت متوسط. SMD سانتی‌متر نیست؛ افزایش قد نهایی یا اثر همه برندها اثبات نشده. سود به خطر کمبود زمینه‌ای وابسته است؛ ادعای درمان بی‌اشتهایی در کودک بدون کمبود مستند نیست."
+    },
+    {
+      "id": "COLD24",
+      "sources": [
+        "COLD"
+      ],
+      "fa": "مرور Cochrane 2024 اثر پیشگیری از سرماخوردگی کم یا صفر، و احتمال کوتاه‌شدن بیماری با قطعیت پایین و عوارض غیرجدی بیشتر گزارش کرد؛ عمدتاً شکل مکیدنی و جمعیت مختلط کودک/بزرگسال، و مکمل‌های ترکیبی حذف شده بودند. به شربت زینک پلاس تعمیم داده نشود."
+    },
+    {
+      "id": "ELEMENTAL",
+      "sources": [
+        "ODS"
+      ],
+      "fa": "مقدار المنتال، جرم نمک و نوع هیدرات باید جدا ثبت شوند؛ برچسب Supplement Facts آمریکا مقدار المنتال را گزارش می‌کند اما این قاعده به همه برچسب‌های ایران تعمیم نمی‌یابد. دریافت مزمن بیش از حد می‌تواند کمبود مس ایجاد کند؛ UL تغذیه‌ای برای درمان پزشکی به کار نمی‌رود."
+    },
+    {
+      "id": "INTERACTIONS",
+      "sources": [
+        "ODS"
+      ],
+      "fa": "تداخل جذب تتراسایکلین و کینولون با زینک و تداخل پنی‌سیلامین مستند است؛ زمان‌بندی باید با دستور داروی دقیق تطبیق داده شود. وجود ادعای فناوری جذب بهتر مجوز حذف تداخل نیست."
+    },
+    {
+      "id": "PROBIOTIC_WHO24",
+      "sources": [
+        "WHOS"
+      ],
+      "fa": "برای هماهنگی با PR #645: WHO 2024 در اسهال آبکی حاد کودکان تا ۱۰ سال علیه مصرف پروبیوتیک پیشنهاد مشروط با قطعیت پایین دارد؛ در اسهال پایدار شکاف دانش را ثبت می‌کند. اختلاف با ESPGHAN حفظ شود؛ به پیشگیری AAD تعمیم داده نشود."
+    }
+  ],
+  "rows": [
+    {
+      "key": "base:eurhovital-zinc-plus",
+      "name": "شربت زینک پلاس یوروویتال",
+      "reportedIdentity": {
+        "active": "روی + ویتامین C + ویتامین‌های گروه B",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "eurhovital-zinc-plus-oral-review"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "EU",
+          "EUR"
+        ],
+        "status": "P0_UNIT_CONFLICT",
+        "fa": "جدول رسمی انگلیسی عنوان per 1 ml و سطر Zinc با مقدار 5 ml دارد؛ منبع فروشگاهی ۵ mg/5 mL گزارش می‌کند. واحد حجم نمی‌تواند جرم عنصر باشد؛ غلظت از جدول معیوب استنتاج نشود. جدول فارسی/بروشور بسته جاری و مقدار المنتال لازم است.",
+        "faq": "آیا همه زینک پلاس‌ها غلظت یکسان دارند؟ خیر."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:vivakids-zinc-plus",
+      "name": "شربت زینک پلاس ویوا کیدز (۲۰۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "observation": {
+        "sources": [
+          "VIVA"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "فروشنده برای بسته ۲۰۰ mL مقدار ۵ mg zinc/5 mL و B-complex و کولین گزارش می‌کند؛ مقدار المنتال و جدول کامل بسته تأیید نشده. با زینک تک‌ماده یکی نیست."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:alhavi-neo-zinc",
+      "name": "شربت نئوزینک الحاوی",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "observation": {
+        "sources": [
+          "NEO",
+          "NEO2"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "گزارش ۵ mg zinc به فرم گلوکونات در ۵ mL، بطری ۱۲۰ mL؛ نگهداری یک ماه در یخچال پس از بازکردن صرفاً گزارش فروشنده است. یک منبع دیگر پیمانه را با واحد mg توصیف کرده؛ به عنوان حجم یا دوز پذیرفته نشود. گلوکونات به سولفات تغییر نکند."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:alborzdarou-zinc-sulfate",
+      "name": "شربت زینک سولفات البرز دارو (۱۲۰ میلی‌لیتر)",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "observation": {
+        "sources": [
+          "ALB",
+          "ALB2"
+        ],
+        "status": "P0_SALT_BASIS",
+        "fa": "منبع اول ۲۲ mg زینک سولفات در ۵ mL و منبع دوم هپتاهیدرات ۲۲ mg/5 mL معادل ۵ mg روی گزارش می‌کند. ۲۲ mg جرم نمک گزارش‌شده است نه ۲۲ mg المنتال. شکل هیدرات و مقدار معادل باید با بروشور رسمی همان بسته تطبیق شود؛ تبدیل خودکار فعلاً ممنوع."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:razak-zinc-sulfate-5",
+      "name": "شربت زینک سولفات ۵ میلی‌گرم رازک",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "observation": {
+        "sources": [
+          "R5"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "گزارش فروشگاهی ۵ mg روی المنتال در ۵ mL بسته ۱۲۰ mL؛ از ۱۰ mg مستقل بماند. تأیید فیزیکی لازم."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:razak-zinc-sulfate-10",
+      "name": "شربت زینک سولفات ۱۰ میلی‌گرم رازک",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "observation": {
+        "sources": [
+          "R10"
+        ],
+        "status": "INCOMPLETE_STRENGTH",
+        "fa": "وجود نسخه ۱۰ mg و بسته ۱۲۰ mL گزارش شده؛ مخرج و مبنای نمک/المنتال در نتیجه جستجو صریح نیست. از رکورد ۵ mg هیچ مقداری منتقل نشود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:abyan-liqo-zinc",
+      "name": "شربت لیکو زینک ابیان فارمد",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "observation": {
+        "sources": [
+          "LIQ"
+        ],
+        "status": "P0_COMPOSITION_SCOPE",
+        "fa": "جدول فروشنده علاوه بر ۵ mg روی به فرم گلوکونات در ۵ mL، A، D3، E، C و B را گزارش می‌کند؛ شرح کوتاه همان صفحه فقط B/C را برجسته کرده است. جدول کامل رسمی و نسخه جاری لازم؛ هم‌پوشانی A/D/E نیز ارزیابی شود. توصیه تداخل ماکرولیدهای فروشنده مستقلاً تأیید نشده و به همه زینک‌ها تعمیم نشود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:hihealth-zinc-sulfate-drops",
+      "name": "قطره زینک سولفات ۳۰ میلی‌لیتر های هلث",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "observation": {
+        "sources": [
+          "HI"
+        ],
+        "status": "IDENTITY_ONLY",
+        "fa": "قطره ۳۰ mL گزارش شده، غلظت المنتال یا نوع هیدرات از منبع قابل استنتاج نیست. نسبت قطره/mL و بسته جاری لازم."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:shayegan-quatrekids-zinc-30",
+      "name": "قطره کواترکیدز زینک — 30 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "فولات + روی + ویتامین C",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-immune-nutrients-1"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "QUAT"
+        ],
+        "status": "IDENTITY_ONLY",
+        "fa": "فولات، روی و C در قطره ۳۰ mL گزارش شده؛ مقدار و شکل فولات/روی تأیید نشده. به فرآورده تک‌ماده درمان اسهال تبدیل نشود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:alhavi-zitokid-15",
+      "name": "قطره زیتوکید الحاوی — ۱۵ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین + روی",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-2"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "ZITO",
+          "ZITO2"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "مولتی‌ویتامین و روی؛ منبع تاریخی فرم گلوکونات را گزارش می‌کند. ادعای جذب بیشتر/عوارض کمتر نسبت به سولفات به شواهد مستقیم نیاز دارد. قطره ۱۵ mL مستقل از شربت است."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-zinc-plus-multi-150",
+      "name": "شربت زینک پلاس مولتی پدیابست — ۱۵۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "روی + مولتی‌ویتامین",
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-3"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "PED"
+        ],
+        "status": "IDENTITY_ONLY",
+        "fa": "شربت ۱۵۰ mL روی همراه ویتامین‌ها؛ فروشنده سن بالای دو سال را گزارش می‌کند اما جدول مقدار زینک منتشر نشده؛ بررسی هم‌پوشانی ویتامین‌ها و منع ادعای افزایش قد تضمینی."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-multi-iron-zinc-30",
+      "name": "قطره مولتی‌ویتامین آهن و زینک ویتان — ۳۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین + آهن + روی",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-4"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "VIT",
+          "VIT2"
+        ],
+        "status": "P0_SALT_BASIS",
+        "fa": "جدول فروشگاهی ۶٫۹۷ mg زینک گلوکونات و ۱۷٫۱۴ mg فروس گلوکونات در ۱ mL گزارش می‌کند؛ این اعداد با عنوان نمک درج شده‌اند، نه مقدار المنتال. نسبت دادن جدول به نسخه دقیق ایران و تأیید معادل المنتال هر دو ماده لازم است."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "doseCalculationEligible": false,
+      "publishAllowed": false
+    }
+  ],
+  "proposedTests": [
+    "salt mass not elemental mass",
+    "unknown hydrate blocks conversion",
+    "invalid unit ml for zinc mass blocks normalization",
+    "5 and 10 mg Razak never share strength",
+    "unknown quantity never treated as zero",
+    "Liqo additional A/D/E flagged for reconciliation",
+    "combined supplements not approved as diarrhea therapy by zinc content alone",
+    "WHO old/new protocol and local authorization kept distinct",
+    "SMD not interpreted as cm",
+    "no cold efficacy inheritance to combination syrups"
+  ],
+  "testsExecuted": [
+    "12 unique active keys",
+    "all source IDs resolved in register",
+    "all approval flags false"
+  ]
+}
