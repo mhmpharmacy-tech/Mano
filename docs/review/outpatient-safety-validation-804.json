@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "coverage": true,
+    "uniqueCases": true,
+    "count": true,
+    "reviewOnly": true,
+    "iranUnverified": true
+  },
+  "caseCount": 34,
+  "drugCount": 11,
+  "validationType": "structural only; performed against fetched branch JSON",
+  "clinicalTestsExecuted": false,
+  "runtimeEnabled": false,
+  "remaining": [
+    "exact label verification",
+    "Iranian formulation reconciliation",
+    "Web and Android executable tests",
+    "clinical approval"
+  ]
+}
