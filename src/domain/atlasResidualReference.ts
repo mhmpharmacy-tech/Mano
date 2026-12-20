@@ -5,7 +5,7 @@ import regional from '../data/catalog-review/atlas-regional-pack-references.json
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import { findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
-type ResidualReference = {kind:'related_form'|'related_strength'|'same_form_strength_other_brand'|'unavailable'|'recall_only'|'general_only'|'regional_pack'|'adult_pack';path:string;title:string;warning:string;noticeUrl?:string;iranNoticeUrl?:string};
+type ResidualReference = {kind:'related_form'|'related_strength'|'same_form_strength_other_brand'|'unavailable'|'recall_only'|'general_only'|'regional_pack'|'adult_pack'|'reviewed_alternate';path:string;title:string;warning:string;noticeUrl?:string;iranNoticeUrl?:string};
 const triamcinolone: ResidualReference = {
   kind:'same_form_strength_other_brand',
   path:'/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp',
@@ -32,6 +32,14 @@ const special:Record<string,ResidualReference>={
 };
 const generalKeys=new Set(['family:alltone-folimax-30','family:vitabiotics-feroglobin-plus-liquid-200']);
 // Separate gallery-only references never enter the exact-public resolver or care-card matching.
+// These owner-reviewed images show another package. Keep them outside the
+// selected-product photo resolver and all clinical or label verification paths.
+const reviewedAlternateKeys = new Set([
+  'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
+  'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
+  'family:picolaxin-behsa-15', 'family:dextromethorphan-exir-60',
+  'family:famotidine-shayegan', 'family:minophen-minoo',
+]);
 export function atlasResidualReference(key:string):ResidualReference|undefined {
   const product=findActiveAtlasProduct(key);
   if(!product)return undefined;
@@ -71,6 +79,14 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
       warning:'تصویر مرجع؛ بسته‌بندی ایران تأیید نشده. غلظت را از روی بستهٔ خودتان بررسی کنید.',
     };
   }
+  if(reviewedAlternateKeys.has(key)){
+    const row=representatives.entries.find(v=>v.productKey===key);
+    if(row?.ownerVisualApproved===true && row.clinicalApprovalGranted===false &&
+      row.labelTextVerified===false && row.sourceName && row.path.startsWith('/assets/images/')){
+      return {kind:'reviewed_alternate',path:row.path,title:'مرجع تصویری بررسی‌شده: '+row.sourceName,
+        warning:'این تصویر بستهٔ مرجع متفاوت است. '+row.limitation+' غلظت محصول انتخابی را از روی این تصویر تغییر ندهید.'};
+    }
+  }
   if(findPublicAtlasProduct(key))return undefined;
   if(Object.hasOwn(special,key))return special[key];
   if(!generalKeys.has(key))return undefined;
@@ -83,6 +99,7 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
 export function atlasResidualSearchNotice(key:string):string|undefined {
   const reference=atlasResidualReference(key);
   switch(reference?.kind){
+    case 'reviewed_alternate':return 'مرجع تصویری بستهٔ متفاوت در صفحه اختصاصی؛ مشخصات محصول انتخابی را جداگانه بررسی کنید.';
     case 'general_only':return 'مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست.';
     case 'same_form_strength_other_brand':return 'تصویر نماینده هم‌شکل و هم‌غلظت از برند دیگر؛ عکس دقیق این فرآورده نیست.';
     case 'unavailable':return 'عکس دقیق این فرآورده در دسترس نیست.';

@@ -144,3 +144,22 @@ test('Flixotide is a disclosed Turkish normalized detail reference',()=>{
   assert.notEqual(atlasResidualReference('family:flutizox-jaber-mdi-50')?.path,reference?.path);
   assert.equal(findPublicAtlasProduct(key)?.visual.path===reference?.path,false);
 });
+
+test('reviewed alternate images remain separate from selected-product identity', async () => {
+  const keys = [
+    'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
+    'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
+    'family:picolaxin-behsa-15', 'family:dextromethorphan-exir-60',
+    'family:famotidine-shayegan', 'family:minophen-minoo',
+  ];
+  const {atlasProductPhotoState, findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
+  for(const key of keys){
+    const ref=atlasResidualReference(key);
+    assert.equal(ref?.kind,'reviewed_alternate',key);
+    assert.match(ref!.warning,/بستهٔ مرجع متفاوت/);
+    assert.equal(atlasProductPhotoState(key).kind,'missing');
+    const bytes=readFileSync(new URL('../..'+'/public'+ref!.path,import.meta.url));
+    assert.ok(bytes.length>100);
+    assert.ok(findActiveAtlasProduct(key));
+  }
+});
