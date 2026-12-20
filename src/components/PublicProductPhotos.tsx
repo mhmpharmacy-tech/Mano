@@ -87,7 +87,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
   const missingUnits = new Map(activeProducts.filter(p => !coveredUnits.has(unitKey(p))).map(p => [unitKey(p), p]));
   const missingProducts = [...missingUnits.values()];
   const [page, setPage] = useState(saved?.page ?? 0);
-  const [layout, setLayout] = useState<'compact'|'grid'>(saved?.layout ?? 'compact');
+  const [layout, setLayout] = useState<'compact'|'grid'>(saved?.layout ?? (atlasMode ? 'grid' : 'compact'));
   const compact = atlasMode && layout === 'compact';
   const galleryGrid = compact ? 'grid grid-cols-1 gap-3 lg:grid-cols-2' : 'grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3';
   const [catalogPage,setCatalogPage] = useState(saved?.catalogPage ?? 0);
@@ -332,3 +332,4 @@ function AtlasDetailLink({productKey}:{productKey:string}){
   if(!findActiveAtlasProduct(productKey))return null;
   return <a data-atlas-product-link={productKey} className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-[var(--mano-primary)] underline" href={'#/product-atlas/'+encodeURIComponent(productKey)}>مشخصات و پرسش از داروساز</a>;
 }
+
