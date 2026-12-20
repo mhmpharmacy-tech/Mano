@@ -403,10 +403,16 @@
       "form": "رول‌آن موضعی",
       "pack": "۴۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://avivalco.com/product/mirabel/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/avival-mirabel-roll-on/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-avival-mirabel-roll-on-40.webp",
+        "sha256": "66209702d9db5985f14090ef976a1095b3a721c4848ecd17d8b8b493bd195f30",
+        "originalSha256": "f5047b8b9a287290b3f53a8bd6e78d2063d515535c02c9e598acae86cbd9fea0",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/03/Avival-Mirabel-Roll-on-40-ml.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:neo-peques-probiotic-eight-vials",
@@ -460,8 +466,14 @@
       "ingredients": null,
       "market": "foreign",
       "evidenceType": "manufacturer",
-      "sourceUrl": "https://drasanvi.com/en/producto/sananitos-crecimiento-y-apetito/",
-      "photo": null
+      "sourceUrl": "https://vademecum.drasanvi.com/producto/sananitos-crecimiento-y-apetito-150-ml-032050296",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-drasanvi-sananitos-appetite-150.webp",
+        "sha256": "0cf0466f4d8c173e1b91c39e4579df693ba88023bff4698f4bb96aa6784973b8",
+        "originalSha256": "99834a5f266cb960a423b0276dd040483b42c44b91b2fa19aa324393a313a71c",
+        "sourceImageUrl": "https://panel.drasanvi.com/img/products/032050296.png",
+        "rights": "owner_attested_exact_manufacturer_file"
+      }
     },
     {
       "key": "pack:bebewink-defense-strawberry-150",

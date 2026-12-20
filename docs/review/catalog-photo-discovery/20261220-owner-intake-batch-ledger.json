@@ -100,11 +100,17 @@
     {
       "candidate": "Drasanvi Sananitos (exact variant requires review)",
       "proposedSection": "appetite_growth",
-      "imageReceiptSha256": "5074befcbe377ca99ca2f2531afa878b617ee7a080b769c6614bb4e0a2b69540",
+      "imageReceiptSha256": "99834a5f266cb960a423b0276dd040483b42c44b91b2fa19aa324393a313a71c",
       "catalogKey": "pack:drasanvi-sananitos-appetite-150",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://drasanvi.com/en/producto/sananitos-crecimiento-y-apetito/"
+      "evidenceUrl": "https://vademecum.drasanvi.com/producto/sananitos-crecimiento-y-apetito-150-ml-032050296",
+      "priorIdentityEvidenceUrl": "https://drasanvi.com/en/producto/sananitos-crecimiento-y-apetito/",
+      "priorIdentityEvidenceType": "manufacturer",
+      "ownerSubmissionReceiptSha256": "5074befcbe377ca99ca2f2531afa878b617ee7a080b769c6614bb4e0a2b69540",
+      "imageSourceUrl": "https://panel.drasanvi.com/img/products/032050296.png",
+      "imageRightsStatus": "owner_attested_exact_manufacturer_file",
+      "imageDerivativeSha256": "0cf0466f4d8c173e1b91c39e4579df693ba88023bff4698f4bb96aa6784973b8"
     },
     {
       "candidate": "Bebewink Defense strawberry 150 mL",
@@ -788,11 +794,19 @@
     {
       "candidate": "Mirabel Roll-On",
       "proposedSection": "skin_care",
-      "imageReceiptSha256": "f2a52fc965a02416ed32e18c3c681ec3fdd9d83594c340415791dacab9b83799",
+      "imageReceiptSha256": "f5047b8b9a287290b3f53a8bd6e78d2063d515535c02c9e598acae86cbd9fea0",
       "catalogKey": "pack:avival-mirabel-roll-on-40",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://avivalco.com/product/mirabel/"
+      "evidenceUrl": "https://mosbatesabz.com/product/avival-mirabel-roll-on/",
+      "priorMarketClassification": "unspecified",
+      "marketClassificationBasis": "Persian-labeled 40 mL roll-on pictured in the exact Iranian retail listing; no regulatory or clinical status inferred.",
+      "priorIdentityEvidenceUrl": "https://avivalco.com/product/mirabel/",
+      "priorIdentityEvidenceType": "maker_and_pack",
+      "ownerSubmissionReceiptSha256": "f2a52fc965a02416ed32e18c3c681ec3fdd9d83594c340415791dacab9b83799",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/03/Avival-Mirabel-Roll-on-40-ml.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "66209702d9db5985f14090ef976a1095b3a721c4848ecd17d8b8b493bd195f30"
     },
     {
       "candidate": "Prokid 10-unit (confirm form vs sachets)",

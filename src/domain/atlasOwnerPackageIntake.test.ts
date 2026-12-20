@@ -106,7 +106,6 @@ test('four approved manufacturer packshots preserve foreign versus Iran identity
     assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_manufacturer_file');
     assert.equal(receipt.imageDerivativeSha256, product.photo!.sha256);
   }
-  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:avival-mirabel-roll-on-40')?.photo, null);
 });
 
 test('retail evidence does not qualify without a reviewed exact image and scoped rights', () => {
@@ -270,4 +269,25 @@ test('Zincomax and Gummy Galaxy attach only their authorized pack and retain sou
     assert.equal(atlasProductPhotoState(key).kind, 'available');
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   }
+});
+
+test('Mirabel is a local topical pack and Sananitos retains the foreign manufacturer classification', () => {
+  const cases = [
+    ['pack:avival-mirabel-roll-on-40', 'iran-pack', '۴۰ میلی‌لیتر', 'owner_attested_exact_retail_file', 'skin_care'],
+    ['pack:drasanvi-sananitos-appetite-150', 'foreign', '۱۵۰ میلی‌لیتر', 'owner_attested_exact_manufacturer_file', 'appetite_growth'],
+  ] as const;
+  for (const [key, market, pack, rights, group] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.market, market);
+    assert.equal(row.pack, pack);
+    assert.equal(row.group, group);
+    assert.equal(row.photo?.rights, rights);
+    assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo?.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:behestan-zinc-gluconate-orange-120')?.photo, null);
 });
