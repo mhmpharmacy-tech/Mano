@@ -1362,6 +1362,41 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/794ba2610e946d8f82b0a39cdb72b976e90ede99"
       ],
       "note": "PR now resolves to its new narrow head containing one review JSON only. Historical workflow remains in history and is excluded from integration."
+    },
+    {
+      "id": "archive-old-drafts-2-3-4-20261220",
+      "type": "system-check",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "closed_without_merge_refs_retained",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/2",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/3",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/4",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/8"
+      ],
+      "note": "Exact heads of #2, #3 and #4 are ancestors of retained #8 d7cafd27. Closed the three historical review items without merging or deleting refs. #8 remains no-merge/no-deploy."
+    },
+    {
+      "id": "isolated-627-623-synchronized-20261220",
+      "type": "test",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "scope_verified_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/623",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/627"
+      ],
+      "note": "Each refreshed head adds only nine isolated experimental paths. No merge, public launch, or human study."
+    },
+    {
+      "id": "index-387-archival-evidence-20261220",
+      "type": "blocker",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "unique_review_evidence_retained",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/issues/386",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/387"
+      ],
+      "note": "Eleven draft paths absent on main; nine evidence blobs indexed without import. Keep original history; care/photo runtime and consent dependencies remain unresolved."
     }
   ]
 }
