@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "publicationAuthorizedBy": "owner",
+  "reconstructionDisclosed": true,
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "normalization": "1600x1600 lossless WebP, pure white, longest side approximately 82%",
+  "entries": [
+    {
+      "slug": "tehranchemie",
+      "productKey": "family:coamoxiclav-tehranchemie-125",
+      "sourceOriginal": "docs/review/assets/20261220-owner-four-packshots/tehranchemie-source.png",
+      "sourceSha256": "4ce3c909d3450f23a6e4b91c932cd1665b5a5984deb694339fd803bb3e2252c6",
+      "generatedOriginal": "docs/review/assets/20261220-owner-four-packshots/tehranchemie-generated.png",
+      "generatedSha256": "ee0731006ff52610077eebf2b8f469729b937cb9066e3509fe7d416630af1c6d",
+      "normalized": "docs/review/assets/20261220-owner-four-packshots/tehranchemie-normalized.webp",
+      "normalizedSha256": "ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8",
+      "publishedPath": "/assets/images/published-products/ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8.webp"
+    },
+    {
+      "slug": "kowsar",
+      "productKey": "family:cephalexin-kowsar-250",
+      "sourceOriginal": "docs/review/assets/20261220-owner-four-packshots/kowsar-source.jpeg",
+      "sourceSha256": "9521ac1ae6e5d9cddd880f390533c56c2b1d8a68ec622c5406cd5807d14d9414",
+      "generatedOriginal": "docs/review/assets/20261220-owner-four-packshots/kowsar-generated.png",
+      "generatedSha256": "adc55668036ad21b1787a5fcce43f30561f0b39cd3df596845f731e7c7febc1c",
+      "normalized": "docs/review/assets/20261220-owner-four-packshots/kowsar-normalized.webp",
+      "normalizedSha256": "18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf",
+      "publishedPath": "/assets/images/published-products/18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf.webp"
+    },
+    {
+      "slug": "loghman",
+      "productKey": "family:cephalexin-loghman-250",
+      "sourceOriginal": "docs/review/assets/20261220-owner-four-packshots/loghman-source.webp",
+      "sourceSha256": "928311c229e77c05ed3d3736230c16d39a6cac05d538ed1742ee2bc4f4e58d0e",
+      "generatedOriginal": "docs/review/assets/20261220-owner-four-packshots/loghman-generated.png",
+      "generatedSha256": "f065f2086f9d706a76462ea69a6cf9b73441990ea75ae88c826fc0592598bc12",
+      "normalized": "docs/review/assets/20261220-owner-four-packshots/loghman-normalized.webp",
+      "normalizedSha256": "0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263",
+      "publishedPath": "/assets/images/published-products/0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263.webp"
+    }
+  ],
+  "foreignReference": {
+    "market": "Turkey",
+    "product": "GSK Flixotide 125 mcg, 120 doses",
+    "sourceOriginal": "docs/review/assets/20261220-owner-four-packshots/flixotide-turkish-source.jpeg",
+    "sourceSha256": "7e1f3d0c040446ee860c6d77296a2b6e7ff3d119db686b987f53c069c920ccce",
+    "generatedOriginal": "docs/review/assets/20261220-owner-four-packshots/flixotide-turkish-generated.png",
+    "generatedSha256": "e5d0e65eea58c4d1f1f0af3b200b6ab289d13295335971cc0febf2a720765fca",
+    "normalized": "docs/review/assets/20261220-owner-four-packshots/flixotide-turkish-normalized.webp",
+    "normalizedSha256": "704a4303139bc2a1fd2476c7998939dc90a2465924abd5f9ce86c7bf62b246d5",
+    "publishedForIranianPack": false,
+    "reason": "Turkish language and market packaging; cannot substantiate Iranian Armad pack identity."
+  }
+}
