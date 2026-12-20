@@ -14,7 +14,7 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 105);
+  assert.equal(ledger.entries.length, 133);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
@@ -46,6 +46,14 @@ test('approved identity-only rows are unique, traceable and available in exactly
         assert.equal(receipt.publicationScope, 'visual_identification_only');
         assert.equal(receipt.ownerSubmissionPath, 'docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg');
         assert.equal(row.photo.originalSha256, 'aabc091151bf452f00b569a68e785e99c3d85c954dcb41e3cb5919fdc087b53e');
+      } else if ([
+        'pack:eurhovital-kids-fizz-cola-20', 'pack:firooz-baby-powder-120',
+        'pack:firooz-baby-powder-200', 'pack:misswake-kids-snowman-50',
+      ].includes(row.key)) {
+        assert.equal(receipt.imageRightsStatus, 'owner_supplied');
+        assert.equal(receipt.publicationScope, 'visual_identification_only');
+        assert.equal(receipt.clinicalApprovalGranted, false);
+        assert.equal(row.photo.rights, undefined);
       } else if (row.photo.rights == null) {
         assert.ok([
           'pack:daymond-pediamond-dha-vitamin-d-30',
@@ -475,7 +483,8 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 91);
+  assert.equal(atlasOwnerPackageEntries.length, 119);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 95);
   assert.ok(atlasOwnerPackageEntries.every(entry => atlasProductPhotoState(entry.key).kind === 'available'));
 });
 
@@ -525,4 +534,18 @@ test('Arti Cold Kids owner image replaces the watermarked hold', () => {
   assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
   assert.equal(receipt.evidenceUrl, row.sourceUrl);
   assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+});
+
+
+test('new owner scene crops retain originals and distinct visual identities', () => {
+  const cases = [
+    ['eurhovital-kids-fizz-cola-20', 6478], ['firooz-baby-powder-120', 6497],
+    ['firooz-baby-powder-200', 6497], ['misswake-kids-snowman-50', 6503],
+  ] as const;
+  for (const [slug, n] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6478-6497-6503/IMG_' + n + '-owner.webp', import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo!.originalSha256);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
 });
