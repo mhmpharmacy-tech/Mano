@@ -26,6 +26,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ShowChart
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.MonitorWeight
+import androidx.compose.material.icons.rounded.PictureAsPdf
+import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.Vaccines
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -48,8 +50,10 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.example.ui.util.ManoDoctorPdfExporter
 import com.example.R
 import com.example.data.ManoSourcesAndClinicalSeed
 import com.example.domain.model.AgeBand
@@ -108,12 +112,15 @@ fun GrowthScreen(
   vaccineProgressSummaryFa: String = "",
   onOpenVaccinesSchedule: () -> Unit = {},
   onOpenSafeSleepArticle: () -> Unit = {},
+  onShowFeedback: (String) -> Unit = {},
 ) {
+  val context = LocalContext.current
   var showHistory by rememberSaveable { mutableStateOf(openHistory) }
   var weight by rememberSaveable { mutableStateOf("") }
   var height by rememberSaveable { mutableStateOf("") }
   var saving by remember { mutableStateOf(false) }
   var saveMessage by rememberSaveable { mutableStateOf<String?>(null) }
+  var exportMessage by rememberSaveable { mutableStateOf<String?>(null) }
   val scope = rememberCoroutineScope()
   val kg = ClinicalNumberInput.decimal(weight)
   val cm = ClinicalNumberInput.decimal(height)
@@ -209,6 +216,87 @@ fun GrowthScreen(
             Text(remember(measurement.recordedAtMs) { measurementTimeFa(measurement.recordedAtMs) }, style = MaterialTheme.typography.labelLarge)
             Text(remember(measurement) { measurement.summaryFa() })
           }
+        }
+      }
+
+      item {
+        val canExportGrowthPdf = history.isNotEmpty() || milestones.any { it.id in checkedMilestoneIds }
+        SectionCard(modifier = Modifier.testTag("growth_pdf_export_card")) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+          ) {
+            Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+              Text("خروجی PDF استاندارد جدول رشد", style = MaterialTheme.typography.titleMedium)
+              Text(
+                text =
+                  if (canExportGrowthPdf) {
+                    "گزارش راست‌چین A4 شامل جدول وزن و قد، روند تغییرات و مهارت‌های رشدی ثبت‌شده جهت ارائه به پزشک."
+                  } else {
+                    "ابتدا حداقل یک اندازه وزن/قد یا مهارت رشدی ثبت کنید تا فایل PDF برای پزشک ساخته شود."
+                  },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+          }
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            ManoButton(
+              text = "دریافت / اشتراک PDF",
+              onClick = {
+                val res =
+                  ManoDoctorPdfExporter.exportAndShareGrowthTablePdf(
+                    context = context,
+                    childProfile = childProfile,
+                    selectedAgeBand = selectedAgeBand,
+                    history = history,
+                    milestones = milestones,
+                    checkedMilestoneIds = checkedMilestoneIds,
+                  )
+                val msg =
+                  if (res.isSuccess) "فایل PDF جدول رشد آماده اشتراک‌گذاری شد."
+                  else "امکان ساخت یا اشتراک‌گذاری PDF در این دستگاه فراهم نشد."
+                exportMessage = msg
+                onShowFeedback(msg)
+              },
+              enabled = canExportGrowthPdf,
+              variant = ManoButtonVariant.Primary,
+              leadingIcon = Icons.Rounded.PictureAsPdf,
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+              modifier = Modifier.weight(1.15f),
+              testTag = "growth_export_pdf_btn",
+            )
+            ManoButton(
+              text = "چاپ A4",
+              onClick = {
+                val ok =
+                  ManoDoctorPdfExporter.printGrowthTablePdf(
+                    context = context,
+                    childProfile = childProfile,
+                    selectedAgeBand = selectedAgeBand,
+                    history = history,
+                    milestones = milestones,
+                    checkedMilestoneIds = checkedMilestoneIds,
+                  )
+                val msg =
+                  if (ok) "صفحه چاپ و ذخیره PDF باز شد."
+                  else "سرویس چاپ در این دستگاه در دسترس نیست."
+                exportMessage = msg
+                onShowFeedback(msg)
+              },
+              enabled = canExportGrowthPdf,
+              variant = ManoButtonVariant.Secondary,
+              leadingIcon = Icons.Rounded.Print,
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+              modifier = Modifier.weight(0.85f),
+              testTag = "growth_print_pdf_btn",
+            )
+          }
+          exportMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
         }
       }
 

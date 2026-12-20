@@ -1,4 +1,4 @@
-name: MANO targeted 80-group private gap source audit
+name: MANO active-target private gap source audit
 on:
   pull_request:
     branches: [main]
@@ -25,9 +25,14 @@ jobs:
           import json, sys
           p=json.load(open(sys.argv[1]))
           rows=p["rows"]
-          assert p["coveredGroups"]==len(rows)==80
-          assert len({r["targetKey"] for r in rows})==80
-          assert len({tuple(r["group"]) for r in rows})==80
+          assert p["historicalTargetTotal"] == 80 and p["expectedTotal"] == 78
+          assert p["excludedTargets"] == [
+              {"targetKey": "family:tobradex-reza-5", "reason": "owner_excluded_no_active_group"},
+              {"targetKey": "base:nan-al110", "reason": "owner_excluded_no_active_group"},
+          ]
+          assert p["coveredGroups"] == len(rows) == p["expectedTotal"]
+          assert len({r["targetKey"] for r in rows}) == p["expectedTotal"]
+          assert len({tuple(r["group"]) for r in rows}) == p["expectedTotal"]
           assert sum(r["recallGatePreserved"] for r in rows)==1
           for r in rows:
               assert r["targetKey"] in r["activeKeys"]
@@ -43,7 +48,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
   discover:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'fix/owner-scope-image-acquisition-20261212'
+    if: github.event_name == 'workflow_dispatch'
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 20

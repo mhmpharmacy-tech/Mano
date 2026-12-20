@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "scope": "review_only_no_publication",
+  "baseMain": "0f8f5e89fe8df25e6a2e9eff4a2df67511a884ea",
+  "discoveryRun": 50072652233,
+  "transferRun": 50072985515,
+  "artifactId": 17125152251,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "publicationAllowed": false,
+  "runtimeImported": false,
+  "entries": [
+    {
+      "name": "eczacin-1.jpg",
+      "source": "https://asamdaroo.com/wp-content/uploads/2024/06/Holistica-Eczacin-Atopy-Control-50-ml.jpg",
+      "originalSha256": "f0135f81e40c89d44e06ca6976b780c3e96ce2f64bfe356c8e4275dcca89b026",
+      "normalizedSha256": "42476c9ccb3a48b43c07619c9b40e8a89c6b8a898baf8efb71c43cafa9bdfee1",
+      "sourcePixels": [
+        1024,
+        1024
+      ],
+      "crop": [
+        348,
+        71,
+        688,
+        939
+      ],
+      "contentSize": [
+        514,
+        1312
+      ],
+      "productKey": "family:eczacin-atopy-control-50",
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "disposition": "candidate_review_only_rights_unverified",
+      "rights": "unverified"
+    },
+    {
+      "name": "eczacin-2.jpg",
+      "source": "https://asamdaroo.com/wp-content/uploads/2024/06/Holistica-Eczacin-Atopy-Control.jpg",
+      "originalSha256": "bcb6707a56805743edef5ae055c2d215f8d7923f0afc7d803351e8fed9cb4c9f",
+      "normalizedSha256": "b09b0e89614f29ea26dcea8e8579483bbd7ac40cc1f8ab61623f7c50d735e870",
+      "sourcePixels": [
+        1024,
+        1024
+      ],
+      "crop": [
+        264,
+        70,
+        756,
+        929
+      ],
+      "contentSize": [
+        751,
+        1312
+      ],
+      "productKey": "family:eczacin-atopy-control-50",
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "disposition": "candidate_review_only_rights_unverified",
+      "rights": "unverified"
+    },
+    {
+      "name": "eczacin-3.webp",
+      "source": "https://daroozhi.com/wp-content/uploads/2026/04/daa9d8b1d985-d985d8b1d8b7d988d8a8-daa9d986d986d8afd987-d9bed988d8b3d8aa-daa9d988d8afdaa9-d8a7daafd8b2d8a7d8b3db8cd986-50-d985db8cd984.webp",
+      "originalSha256": "9b9b2c8adfb499225598d4748e25ba8a73b13afa270dccb2f3bd64edf6ea3cdf",
+      "normalizedSha256": "51ac3b81eb88d2535694f8ff02518e00e5f3a5f03586b4fca16d814adeed1c7c",
+      "sourcePixels": [
+        1024,
+        1024
+      ],
+      "crop": [
+        348,
+        88,
+        676,
+        937
+      ],
+      "contentSize": [
+        507,
+        1312
+      ],
+      "productKey": "family:eczacin-atopy-control-50",
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "disposition": "candidate_review_only_rights_unverified",
+      "rights": "unverified"
+    },
+    {
+      "name": "mustela.jpg",
+      "source": "https://www.mustela.com/cdn/shop/files/CCetui_tube-FR.jpg?v=1765814850&width=3680",
+      "originalSha256": "ffee7b55654793df1259bc7d50e2dd60b431d53bfe9da2a0bcb9614ee7efad46",
+      "normalizedSha256": "b93c81a615de9bfc2f59ecb71f5184f300f585738a8f191720c15bd247248898",
+      "sourcePixels": [
+        3680,
+        2456
+      ],
+      "crop": [
+        656,
+        915,
+        3187,
+        1684
+      ],
+      "contentSize": [
+        1312,
+        399
+      ],
+      "productKey": "base:mustela-vitamin-barrier-123",
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "disposition": "alternate_french_package_review_only_size_and_iran_market_unverified",
+      "rights": "unverified"
+    },
+    {
+      "name": "elvina-1.webp",
+      "source": "https://atisashop.com/uploads/products/01_elvina_hair_body_shampoo_250ml.webp",
+      "originalSha256": "b703de5cf793055e6cb4464a04d0ad80bd07b613ca683a676d1e11496f85232f",
+      "normalizedSha256": "28ecd41cb8beee145e36ad700e4dcd0cdb39ddb9118f49c2b59a6d750c59046d",
+      "sourcePixels": [
+        800,
+        800
+      ],
+      "crop": [
+        297,
+        59,
+        526,
+        678
+      ],
+      "contentSize": [
+        485,
+        1312
+      ],
+      "productKey": "family:elvina-baby-hairbody-250",
+      "outputPixels": [
+        1600,
+        1600
+      ],
+      "lossless": true,
+      "disposition": "alternate_package_artwork_review_only",
+      "rights": "unverified"
+    }
+  ],
+  "rejected": [
+    {
+      "name": "elvina-2.jpg",
+      "source": "https://mer30daru.com/wp-content/uploads/2024/03/Mer30daru-elvina-body-shampoo.jpg",
+      "sha256": "c0dab3b915b8333e067220b735d4404e34470c0a173122d9888012f1e0eef844",
+      "reason": "retailer watermark and different package"
+    }
+  ],
+  "unresolved": [
+    "Ardene Nappy: three sources unavailable due TLS errors"
+  ],
+  "notes": "Six original hashes verified. Five derivatives normalized with border-connected near-white processing, proportional scaling to 1312 px and lossless roundtrip validation; visual review done. Mustela France variant and Elvina different artwork are not replacements; Eczacin Kids visual candidates still require rights verification and exact volume confirmation. No image binaries published."
+}

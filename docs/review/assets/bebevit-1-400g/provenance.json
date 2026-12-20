@@ -1,0 +1,38 @@
+{
+  "product": "Bebevit 1 infant formula, 400 g",
+  "barcode": "8683125160235",
+  "marketIdentity": "Darooyab lists Bebevit 1 400 g by Santasya; the source retailer's exact product page displays barcode 8683125160235 and the matching stage-1 400 g package. Iranian import-label match has not been independently checked.",
+  "sourcePage": "https://www.iyikapsul.com.tr/urun/bebevit-bebek-devam-sutu-0-6-ay-no-1",
+  "sourceImage": "https://www.iyikapsul.com.tr/idea/on/85/myassets/products/221/bebevit-1.jpg?revision=1763372278",
+  "sourceDimensions": "1512x1512 pixels",
+  "sourceFile": "source-highres.jpg",
+  "derivative": "normalized-candidate.webp",
+  "transform": "Preserved original package view; cropped to detected package bounds with a 4-pixel safety margin; centered on pure #FFFFFF 1600x1600 canvas; product detected at approximately 82% of the long side; exported lossless WebP.",
+  "reconstruction": false,
+  "imageQuality": "Good source resolution; package text and stage remain legible at source size.",
+  "status": "review_candidate; exact barcode and package match in source retailer; Iran import-label match and production review remain pending",
+  "rightsStatus": "not_reviewed",
+  "secondarySource": {
+    "productPage": "https://dermoevim.com/bebevit-1-bebek-sutu-400-gr",
+    "imageUrl": "https://cdn.myikas.com/images/20e5b491-2eb1-4cb0-bf6a-4be385b5e3fe/dd610500-70f8-4250-bae5-288a5000378f/image_900.webp",
+    "file": "source.avif",
+    "dimensions": "190x266 pixels",
+    "use": "Secondary low-resolution rendering; page also displays barcode 8683125160235.",
+    "sha256": "389785d6fcbea697eb086dcc1efdff8ed0b5c8392d5c0f4ec4544d5eabd1f701"
+  },
+  "schemaVersion": 1,
+  "catalogStatus": "candidate_not_active; no MANO canonical product key verified",
+  "sourceSha256": "92e0cd74dc34bccdd27e3a680b6b616ce7482db2fe54de2f1292d415c09b0f7e",
+  "normalizedFile": "normalized-candidate.webp",
+  "normalizedSha256": "aa6bea6491d2f7ff285c0a6258ea055860f3994161d2528219d71a502e65ed26",
+  "normalizedDimensions": [
+    1600,
+    1600
+  ],
+  "ownerVisualDecision": "approved_general_reference_only_2026-12-19",
+  "publishedAsProductPhoto": false,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "iranImportLabelVerified": false,
+  "generalReferencePublished": true
+}

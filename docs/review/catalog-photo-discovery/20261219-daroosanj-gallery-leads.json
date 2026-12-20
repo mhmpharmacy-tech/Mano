@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "sourceMain": "00b7bcd020dbe38bb9fe0505d95a4b524f913f17",
+  "mode": "review_only_source_leads",
+  "counts": {
+    "historicalTargetKeys": 80,
+    "excluded": 2,
+    "active": 78,
+    "directRegistryEntries": 65,
+    "otherMemberRegistryEntriesOnly": 6,
+    "neither": 7,
+    "sourceCandidates": 3,
+    "directImageLinks": 8,
+    "newImages": 0,
+    "newPackVariantLeads": 2,
+    "existingVisualProvenanceLeads": 1,
+    "downloadedPrivateOriginals": 5,
+    "physicalPackPhotos": 1,
+    "packagingArtworkFiles": 4,
+    "sopPassedDerivatives": 0
+  },
+  "inventoryScope": "Historical 80 target keys, excluding owner-excluded keys; not total family group coverage or proof of display or SOP. Direct entries include exact and representative registry entries; other members are review links, not automatic substitutions.",
+  "unresolvedDirectRegistryTargets": [
+    {
+      "k": "family:albendazole-cipla-400",
+      "members": [
+        "family:albendazole-cipla-400",
+        "family:alenda-sina-400",
+        "family:kingazole-rayan-400"
+      ],
+      "direct": false,
+      "other": [
+        [
+          "family:alenda-sina-400",
+          "family_representative",
+          "/assets/images/family-representatives/44a19be678271af849b1695e13d351cfa652f16cc04fdf0d01ce1cf0bf6a7035.webp"
+        ]
+      ]
+    },
+    {
+      "k": "family:alfamino-400-recall-review",
+      "members": [
+        "family:alfamino-400-recall-review"
+      ],
+      "direct": false,
+      "other": []
+    },
+    {
+      "k": "family:ciplex-sina-5",
+      "members": [
+        "family:ciplex-sina-5"
+      ],
+      "direct": false,
+      "other": []
+    },
+    {
+      "k": "family:clobiotic-sina-5",
+      "members": [
+        "family:clobiotic-sina-5",
+        "family:clobiotic-sina-10"
+      ],
+      "direct": false,
+      "other": [
+        [
+          "family:clobiotic-sina-10",
+          "family_representative",
+          "/assets/images/family-representatives/c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f.jpg"
+        ]
+      ]
+    },
+    {
+      "k": "family:flixotide-armad-mdi-125",
+      "members": [
+        "family:flixotide-armad-mdi-125"
+      ],
+      "direct": false,
+      "other": []
+    },
+    {
+      "k": "family:mebendazole-mehr-100",
+      "members": [
+        "family:mebendazole-mehr-100",
+        "family:mebendazole-rouz-100",
+        "family:mebendazole-modava-100",
+        "family:mebendazole-nikan-100"
+      ],
+      "direct": false,
+      "other": [
+        [
+          "family:mebendazole-nikan-100",
+          "family_representative",
+          "/assets/images/family-representatives/8c8e51af79d6e84df59b987bb85779f2bd5be69e2edc8f44a9e7fdeff28a4506.webp"
+        ]
+      ]
+    },
+    {
+      "k": "family:metoclopramide-daroupakhsh-15",
+      "members": [
+        "family:metoclopramide-daroupakhsh-15",
+        "family:metoclopramide-amin-15",
+        "family:metoclopramide-behsa-15",
+        "family:metoclopramide-hakim-15",
+        "family:plamid-gut-kharazmi-15",
+        "family:plazilin-zahravi-15"
+      ],
+      "direct": false,
+      "other": [
+        [
+          "family:plamid-gut-kharazmi-15",
+          "package_reference",
+          "/assets/images/published-products/a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa.webp"
+        ]
+      ]
+    },
+    {
+      "k": "family:montelukast-daroupakhsh-5-chew",
+      "members": [
+        "family:montelukast-daroupakhsh-5-chew"
+      ],
+      "direct": false,
+      "other": []
+    },
+    {
+      "k": "family:oseltamivir-mahhakim-60",
+      "members": [
+        "family:oseltamivir-mahhakim-60"
+      ],
+      "direct": false,
+      "other": []
+    },
+    {
+      "k": "family:phenolglycerin-kimiagar-10",
+      "members": [
+        "family:phenolglycerin-kimiagar-10",
+        "family:phenolglycerin-hannan-10"
+      ],
+      "direct": false,
+      "other": [
+        [
+          "family:phenolglycerin-hannan-10",
+          "family_representative",
+          "/assets/images/family-representatives/c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b.webp"
+        ]
+      ]
+    },
+    {
+      "k": "family:pulmicort-cobel-neb-025",
+      "members": [
+        "family:pulmicort-cobel-neb-025"
+      ],
+      "direct": false,
+      "other": []
+    },
+    {
+      "k": "family:tamiflu-rojin-30",
+      "members": [
+        "family:tamiflu-rojin-30",
+        "family:flubaan-tehrandaru-30",
+        "family:mahbaflu-30"
+      ],
+      "direct": false,
+      "other": [
+        [
+          "family:mahbaflu-30",
+          "family_representative",
+          "/assets/images/published-products/3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93.png"
+        ]
+      ]
+    },
+    {
+      "k": "family:triamcinolone-irandarou-oint-15",
+      "members": [
+        "family:triamcinolone-irandarou-oint-15",
+        "family:trimizan-behvazan-oint-15"
+      ],
+      "direct": false,
+      "other": []
+    }
+  ],
+  "sources": [
+    {
+      "targetKey": "family:montelukast-daroupakhsh-5-chew",
+      "brand": "Actolukast",
+      "company": "Actoverco",
+      "reportedForm": "chewable tablet (reported by Pillix and Daroomaroo; Daroosanj says tablet)",
+      "reportedStrength": "5 mg",
+      "reportedPhotoIrc": "2414166347323052",
+      "sourcePage": "https://daroosanj.com/drug/montelukast/actolukast/tablet-5mg",
+      "directImageUrls": [
+        "https://daroosanj.com/uploads/drugs/2414166347323052/1-afff4000-a05f-42b1-819e-f415ced80a31.webp",
+        "https://daroosanj.com/uploads/drugs/2414166347323052/2-8e668861-901e-410f-8691-b8fcf115ffc2.webp",
+        "https://daroosanj.com/uploads/drugs/2414166347323052/3-e38d48af-5c7a-4502-afb2-c91f5b90f9ca.webp"
+      ],
+      "originType": "source_gallery_claimed_photograph_unverified",
+      "identityStatus": "secondary_page_only",
+      "limitation": "Actolukast 5 mg is already present in published registry. Preserve existing reference and do not reacquire for coverage or replace it without identity or SOP improvement demonstrated. The Daroupakhsh exact brand remains distinct; these source links are provenance leads only. Direct download timed out.",
+      "originalHash": null,
+      "outputHash": null,
+      "bytesAcquired": false,
+      "visualApproved": false,
+      "sopPassed": false,
+      "productionDisplayAllowed": false,
+      "clinicalApproved": false,
+      "sourceProductKey": "family:actolukast-5-chew",
+      "existingPublishedReference": {
+        "path": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+        "sha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+        "visualKind": "package_reference"
+      }
+    },
+    {
+      "targetKey": "family:triamcinolone-irandarou-oint-15",
+      "brand": "Triamcicort",
+      "company": "Jaber Ibn Hayyan",
+      "reportedForm": "ointment",
+      "reportedStrength": "0.1%",
+      "reportedPhotoIrc": "0584161007951718",
+      "sourcePage": "https://daroosanj.com/drug/triamcinolone/triamcicort",
+      "directImageUrls": [
+        "https://daroosanj.com/uploads/drugs/0584161007951718/1-071ddaff-e1a0-4c37-b40f-7929ff37b462.webp",
+        "https://daroosanj.com/uploads/drugs/0584161007951718/2-64818b7d-6091-4c74-ae6e-cd2e703cda2a.webp",
+        "https://daroosanj.com/uploads/drugs/0584161007951718/3-4511a788-4181-48a4-8366-edd20f999773.webp"
+      ],
+      "originType": "mixed_gallery_inspected",
+      "identityStatus": "printed_brand_acetonide_0.1_percent_15g_artwork_only",
+      "limitation": "Three artwork files: 120-tube outer carton, 15g tube artwork, 15g retail carton dieline. No physical pack photo; different brand from target. Rights unverified; no mapping.",
+      "originalHash": null,
+      "outputHash": null,
+      "bytesAcquired": true,
+      "visualApproved": false,
+      "sopPassed": false,
+      "productionDisplayAllowed": false,
+      "clinicalApproved": false,
+      "originalFiles": [
+        {
+          "url": "https://daroosanj.com/uploads/drugs/0584161007951718/1-071ddaff-e1a0-4c37-b40f-7929ff37b462.webp",
+          "sha256": "8cb8cf610987565e0cabc8c0895c0c6a8f9a1898963372b088ff90e9c6e6b2ea",
+          "dimensions": [
+            800,
+            752
+          ],
+          "originType": "outer shipping carton artwork",
+          "visualIdentityNote": "Printed acetonide 0.1%, topical ointment, 120 tubes; not consumer photo."
+        },
+        {
+          "url": "https://daroosanj.com/uploads/drugs/0584161007951718/2-64818b7d-6091-4c74-ae6e-cd2e703cda2a.webp",
+          "sha256": "0b2b75bd0fa95567fd80dab8a24c9166279d7cdd7643a40e66d2f8ba3f5dfdc1",
+          "dimensions": [
+            800,
+            464
+          ],
+          "originType": "tube artwork",
+          "visualIdentityNote": "Printed triamcinolone acetonide 0.1%, topical ointment, 15g; not a photograph."
+        },
+        {
+          "url": "https://daroosanj.com/uploads/drugs/0584161007951718/3-4511a788-4181-48a4-8366-edd20f999773.webp",
+          "sha256": "84c92e30af9d11b91e08617d4b892b84a756a61775378d000daa8f24257fa43a",
+          "dimensions": [
+            596,
+            800
+          ],
+          "originType": "carton dieline",
+          "visualIdentityNote": "Printed triamcinolone acetonide 0.1% and 15g; not folded physical carton."
+        }
+      ],
+      "rightsStatus": "unverified"
+    },
+    {
+      "targetKey": "family:triamcinolone-irandarou-oint-15",
+      "brand": "Trilotop",
+      "company": "Sobhan Darou",
+      "reportedForm": "ointment",
+      "reportedStrength": "0.1%",
+      "reportedPhotoIrc": "8409649416236881",
+      "sourcePage": "https://daroosanj.com/drug/triamcinolone/trilotop",
+      "directImageUrls": [
+        "https://daroosanj.com/uploads/drugs/8409649416236881/1-4a5fa305-6cee-450a-9521-8da8375e80c0.webp",
+        "https://daroosanj.com/uploads/drugs/8409649416236881/2-38c44af5-9e3e-4b64-abdc-536b6e4d2679.webp"
+      ],
+      "originType": "mixed_gallery_inspected",
+      "identityStatus": "visible_brand_0.1_percent_15g_ointment_not_exact_target_sku",
+      "limitation": "One real photograph with red background; separate dieline. Confirmed brand and printed strength/mass; not Iran Darou/Behvazan. Pillix https://pillix.ir/medicine/med-detp corroborates acetonide; gallery IRC differs from textual IRC. Rights unverified; no SOP pass, no mapping or runtime publish.",
+      "originalHash": null,
+      "outputHash": null,
+      "bytesAcquired": true,
+      "visualApproved": false,
+      "sopPassed": false,
+      "productionDisplayAllowed": false,
+      "clinicalApproved": false,
+      "originalFiles": [
+        {
+          "url": "https://daroosanj.com/uploads/drugs/8409649416236881/1-4a5fa305-6cee-450a-9521-8da8375e80c0.webp",
+          "sha256": "365139a91bb4637767fe1b22cae778eccdaf11fb8e39bfcfb34bd9f8d703dbc2",
+          "dimensions": [
+            800,
+            565
+          ],
+          "originType": "carton dieline",
+          "visualIdentityNote": "0.1%, topical ointment, 15g artwork; not a photograph."
+        },
+        {
+          "url": "https://daroosanj.com/uploads/drugs/8409649416236881/2-38c44af5-9e3e-4b64-abdc-536b6e4d2679.webp",
+          "sha256": "245c49eef73e08fc8be42756196994db48ae840311d41e6a280ec10970c7c64a",
+          "dimensions": [
+            800,
+            486
+          ],
+          "originType": "physical carton and tube photograph",
+          "visualIdentityNote": "Trilotop 0.1%, 15g topical ointment printed on tube and carton; Persian panel identifies Sobhan Darou. Red surface, color cast; no SOP pass. Pillix https://pillix.ir/medicine/med-detp corroborates acetonide. Gallery IRC 8409649416236881 conflicts with textual IRC 2256597325727103; do not map as exact SKU."
+        }
+      ],
+      "rightsStatus": "unverified"
+    }
+  ],
+  "identitySupplement": [
+    "https://pillix.ir/medicine/med-owmc",
+    "https://daroomaroo.com/product/قرص-جویدنی-اکتولوکاست-5-میلی-گرم-actolukast-5mg/"
+  ],
+  "notes": "Initial gallery-link discovery did not independently inspect image content. Later private evidence review inspected five originals: four packaging artworks and one physical pack photo. No Pillix image was imported. No original, derivative, catalog pin, or clinical content was published. Keep strength, formulation, market identity, and recall holds separate. The existing Actolukast registry entry is not new coverage.",
+  "latestSourceReview": {
+    "observedMain": "94aab8e5fa900e0b28912e23b12e2578ccdbb830",
+    "inventoryArtifactId": 17312904252,
+    "archiveSha256": "a726428f20382fdaf7730b917c50e41c479e963e2515976439579dc756a45e0a",
+    "rejectedSource": {
+      "targetKey": "family:flubaan-tehrandaru-30",
+      "sourceImageUrl": "https://old.tehrandarou.com/uploads/banner/banner/125.jpg",
+      "sha256": "f614c46c22f50e2cab96e216831b36f471d213c0d93ef54d0a14a2ab700661bd",
+      "dimensions": [
+        1500,
+        416
+      ],
+      "reason": "generic antimicrobial category banner; no Flubaan 30 pack; excluded from photo archive"
+    },
+    "scope": "Private evidence saved, no image files committed. No change to original historical scope, counts or runtime."
+  }
+}

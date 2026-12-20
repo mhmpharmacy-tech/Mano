@@ -1,0 +1,54 @@
+{
+  "canonicalProductKey": "family:alltone-folimax-30",
+  "product": "Alltone Folimax oral drops 30 mL",
+  "sourcePage": "https://darunet.com/product/alltone-folimax/",
+  "sourceImage": "https://darunet.com/wp-content/uploads/2025/12/قطره-فولیمکس-آلتون.webp",
+  "sourceFile": "source.webp",
+  "sourceSha256": "9593dddb8afc3305e05d3973cc777a3bec0c07a2e8da25aac8483cebaa740bb0",
+  "sourceDimensions": [
+    1000,
+    1000
+  ],
+  "normalizedFile": "normalized-candidate.webp",
+  "normalizedSha256": "d98ffb1fa9f384c4a4937175e18b8cda4bc5b97e0621041d5680f87146c531ad",
+  "normalizedDimensions": [
+    1600,
+    1600
+  ],
+  "productBounds": [
+    1113,
+    1312
+  ],
+  "imageOrigin": "Iranian retailer photograph",
+  "reconstruction": false,
+  "status": "review_candidate",
+  "ownerVisualDecision": "pending",
+  "rightsStatus": "not_reviewed",
+  "identityNote": "English front says FOLIMAX and 30 ml; Persian side says فولیمکس and identifies folic acid. Manufacturer image also shows FOLIMAX 30ml but lacks the Iran-market Persian side. No pediatric use or dose inferred from package image.",
+  "publishedAsProductPhoto": false,
+  "backgroundTreatment": "Exterior-connected near-white background standardized to pure white; retained source photograph, text, and proportions. No synthesized label or packaging details.",
+  "integrityRepair": {
+    "verifiedAt": "2026-12-19",
+    "retainedSourceBlob": "b29f89f14126cc99e59d3dacc7134d848c0562d6",
+    "previousTruncatedBlob": "f37c182b831b38875159974f3ef15a52703c1467",
+    "previousStoredBytes": 786445,
+    "previousDeclaredBytes": 1117446,
+    "replacementBlob": "6c92d13186f35a58e88b451eebcc3de99359ef35",
+    "replacementBytes": 1133276,
+    "reviewOnly": true
+  },
+  "manufacturerDesignReference": {
+    "sourcePage": "https://alltone.info/folimax/",
+    "sourceImage": "https://alltone.info/wp-content/uploads/2026/12/Alltone-Folimax-1024x1024.jpg",
+    "file": "manufacturer-design-reference.jpg",
+    "sha256": "307a4a2a98015ed400f763471291b212a558038ba273817653997eee50c6a092",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "relationship": "brand design corroboration only; English-front package, not the Iran-market Persian-side pack",
+    "reviewOnly": true,
+    "publicationAuthorized": false,
+    "clinicalApprovalGranted": false
+  }
+}

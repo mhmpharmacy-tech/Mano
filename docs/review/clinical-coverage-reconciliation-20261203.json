@@ -7,7 +7,7 @@
     "catalog": 550,
     "profiles": 138,
     "linked": 327,
-    "pending": 83
+    "pending": 84
   },
   "policy": "Do not infer ingredients, concentrations, species, dose or duplicate identity from names. Existing reported identity is not a verified label. Reconcile upstream records and run matching tests before linking. No approval or release.",
   "items": [
@@ -6273,6 +6273,35 @@
         "status": "REPORTED_NOT_VERIFIED",
         "note": "Secondary registry identity only. Local carton, route-specific clinical suitability and product-specific storage remain unverified.",
         "integrationBlocker": "Physical Iranian label and independent clinical review required."
+      }
+    },
+    {
+      "productKey": "family:rasip-raha",
+      "group": "medicine",
+      "name": "شربت راسیپ ۲۰۰ میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "سیپروهپتادین هیدروکلراید (ترکیبات همراه نیازمند تطبیق)",
+        "form": "محلول خوراکی",
+        "strength": "2 mg/5 mL",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "reportedIngredients": [],
+      "sourceStatus": "market_reference",
+      "sourceUrls": [
+        "https://pillix.ir/medicine/med-uari"
+      ],
+      "duplicateCandidates": [],
+      "status": "NEEDS_FORMULATION_RECONCILIATION",
+      "additionalEvidence": null,
+      "clinicalApproved": false,
+      "labelVerified": false,
+      "dose": null,
+      "identityEvidenceReview": {
+        "status": "REPORTED_NOT_VERIFIED",
+        "note": "Reclassified from appetite_growth to medicine on 2026-12-17; secondary registry only.",
+        "integrationBlocker": "Physical Iranian leaflet, complete combination and independent clinical review required."
       }
     }
   ],

@@ -1,0 +1,117 @@
+{
+  "ownerDecisionDate": "2026-12-19",
+  "decision": "publish_visual_references_only",
+  "sourcePR": 746,
+  "entries": [
+    {
+      "referenceKey": "reference:lactomil-1-400g",
+      "sha256": "941f239691bf24e2330f7bf9d03b9802d755d9117ce1985f520151cc3ee2b874",
+      "originalSha256": "5daf24b1fb7052ae99784459cd8b82b0274be6b3552650fa4f0c866a56611265",
+      "sourcePage": "https://rotbe1.ir/shop/شیر-خشک-1-مخصوص-شیرخواران-0-تا-6-ماه-لاکتومیل-400-گرم/product_9593848",
+      "imageOrigin": "retailer_photograph",
+      "rightsStatus": "unverified",
+      "ownerVisualApproved": true,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "referenceKey": "reference:lactomil-2-400g",
+      "sha256": "32f9e9c2be9a3e20e00879bb871567362dc8e42f4e0aac526a96894e4bfc97b6",
+      "originalSha256": "befea75cca206f7a2808708df6ff8d3bc6fdaddf9ad35e3a93ddb57536ecc920",
+      "sourcePage": "https://rotbe1.ir/shop/شیر-خشک-2-مناسب-از-6-تا-12-ماه-لاکتومیل-400-گرم/product_9593859",
+      "imageOrigin": "retailer_photograph",
+      "rightsStatus": "unverified",
+      "ownerVisualApproved": true,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "referenceKey": "reference:lactomil-growing-up-400g",
+      "sha256": "15377e01b500bb65570642f6b8bce136d5add8174a60714f5ac1eeec43799374",
+      "originalSha256": "9f41a6c8f004344d1966ac1dc54fdd2ef7db4978c8c7ae1a04d6526d0dfaba27",
+      "sourcePage": "https://rotbe1.ir/shop/شیر-خشک-کودکان-بالای-یک-سال-لاکتومیل-پگاه-400-گرم/product_8422937",
+      "imageOrigin": "retailer_photograph",
+      "rightsStatus": "unverified",
+      "ownerVisualApproved": true,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "referenceKey": "reference:bebevit-2-400g",
+      "sha256": "c19e1de1f728f0fd7104f3ef6464bbbb0b80d7e295df8ca7cbb40ff9e4f77d73",
+      "originalSha256": "34e99ccf0b235f7b6a7f8ecd099687643b967eaf252ca7b6a7476af52b990707",
+      "sourcePage": "https://www.iyikapsul.com.tr/urun/bebevit-bebek-devam-sutu-400-gr-6-12-ay-no-2",
+      "imageOrigin": "retailer_photograph",
+      "rightsStatus": "unverified",
+      "ownerVisualApproved": true,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "referenceKey": "reference:bebevit-3-400g",
+      "sha256": "5e3edb9b65377702eb63f10f20a2a68459c764c27df865cee7f1d8b0032ef2d6",
+      "originalSha256": "495ca9cdec3049a0ffc82725be4d0aa42632efb9fa0a0f8f45903e9259d9be26",
+      "sourcePage": "https://www.iyikapsul.com.tr/urun/bebevit-bebek-devam-sutu-400-gr-12-18-ay-no-3",
+      "imageOrigin": "retailer_photograph",
+      "rightsStatus": "unverified",
+      "ownerVisualApproved": true,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "referenceKey": "reference:majan-tanilac-organic-1",
+      "sha256": "2a4ae5c04f2315b56222cb83da9579cd3e19e69683d654d34135e01c835fd065",
+      "originalSha256": "c58c4a7c5b22cea9be500e4997b6f65b4c1f7bda2cefc02c5a5d875d82e2cf35",
+      "sourcePage": "https://solico-group.com/brand/ماجان/",
+      "imageOrigin": "manufacturer_pack_render",
+      "rightsStatus": "unverified",
+      "ownerVisualApproved": true,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "referenceKey": "reference:majan-tanilac-organic-2",
+      "sha256": "8ab90f6a77f385472f6d1ae9a98e005ff91db9a60a0325f670a3f37c13022c95",
+      "originalSha256": "0022fa1923c7f7f680401e82efab831057e20bbab4323978ed57fcdae41d90b2",
+      "sourcePage": "https://solico-group.com/brand/ماجان/",
+      "imageOrigin": "manufacturer_pack_render",
+      "rightsStatus": "unverified",
+      "ownerVisualApproved": true,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "referenceKey": "reference:majan-cobiotic-1",
+      "sha256": "8a51074abdd87f52a43269888bfe8a7e29bc195e8cecd5cdcb4392b2959858c5",
+      "originalSha256": "a6f737b5a9cb38a7157f97c38c7541482d01f788fff055e4789714003097e9eb",
+      "sourcePage": "https://solico-group.com/brand/ماجان/",
+      "imageOrigin": "manufacturer_pack_render",
+      "rightsStatus": "unverified",
+      "ownerVisualApproved": true,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "referenceKey": "reference:majan-cobiotic-2",
+      "sha256": "89f91e5b6293c72d52e789c9bd3bf7e27522c877be7eba0c926da4fc3a55b8bc",
+      "originalSha256": "cbda44bcad7e5685d6a2706c3e50fcd7a7910868afde8c42d6a3afd68aa9c717",
+      "sourcePage": "https://solico-group.com/brand/ماجان/",
+      "imageOrigin": "manufacturer_pack_render",
+      "rightsStatus": "unverified",
+      "ownerVisualApproved": true,
+      "labelVerified": false,
+      "clinicalApproved": false
+    },
+    {
+      "referenceKey": "reference:majan-tanilac-organic-kid",
+      "sha256": "793d8249eb0b9001dbfd39085b1a67f06424cf2ef7be59090b33d26281e23f14",
+      "originalSha256": "4d6a539287a8d6c4cb52806273b0b77b58dcc61aee89413404a28c9a1932d12e",
+      "sourcePage": "https://solico-group.com/brand/ماجان/",
+      "imageOrigin": "manufacturer_pack_render",
+      "rightsStatus": "unverified",
+      "ownerVisualApproved": true,
+      "labelVerified": false,
+      "clinicalApproved": false
+    }
+  ]
+}

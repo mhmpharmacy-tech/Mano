@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "scope": "geometry-only derivatives of existing published visuals; no new images or product mappings",
+  "baseCommit": "0d5ffaa37687caa2796c52959581158ab973e5bc",
+  "clinicalApprovalGranted": false,
+  "sourceFilesModified": 0,
+  "count": 23,
+  "heldDuringVisualReview": [
+    {
+      "productKey": "base:alhavi-vitokid",
+      "reason": "Visible loose dosing accessory requires separate SOP assessment; unchanged."
+    }
+  ],
+  "entries": [
+    {
+      "previousDisplaySha256": "a132ec7ed0d6f20bb6bdc92a5c3a6136741045790f900ea311575baca5f6561c",
+      "previousBytes": 534054,
+      "displaySha256": "f77e178f1795e2555009d7449da0bab60e476f6525b51634972216515289391f",
+      "displayBytes": 591928,
+      "productKeys": [
+        "family:buddy-baby-arginine-multi-200"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7963,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/8d320d92fad3646723e6a4f42b88a84392e261112d1d0441d7bc7ad8d6f883e7.webp",
+      "displayPath": "/assets/images/normalized-display/8d320d92fad3646723e6a4f42b88a84392e261112d1d0441d7bc7ad8d6f883e7.webp",
+      "productKey": "family:buddy-baby-arginine-multi-200",
+      "name": "آرژینین پلاس مولتی ویتامین و مینرال بادی بیبی — 200 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "f2e9c13dde698c2b80e89b4e570942c64861680f6ed17ca35df500fc8f11cfa3",
+      "previousBytes": 856208,
+      "displaySha256": "aa52fa7a65cab2f582ef35aea19fdd952f940efd997c4fc3f6c395d0ac763624",
+      "displayBytes": 978534,
+      "productKeys": [
+        "family:biomil-plus-2-400"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7831,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/9020c964a1eb912e06491666e84ce182faebb1d4ee3604942a8adaa19d4122f7.jpg",
+      "displayPath": "/assets/images/normalized-display/9020c964a1eb912e06491666e84ce182faebb1d4ee3604942a8adaa19d4122f7.webp",
+      "productKey": "family:biomil-plus-2-400",
+      "name": "بیومیل پلاس ۲ — ۴۰۰ گرم؛ پودر شیرخشک"
+    },
+    {
+      "previousDisplaySha256": "6684ed43f7c200796b2bcc2aa8cd7b0d50d923e2d34ef950004915124ca45e78",
+      "previousBytes": 269252,
+      "displaySha256": "3f5e66e74174f61ab040ad9cf33a85fde849d960a1eed06405efcc66e1ca2b54",
+      "displayBytes": 355614,
+      "productKeys": [
+        "base:firooz-nappy-cream-calendula"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6856,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/9073e47e44b9a79b5885a9e0b5b2d56ccc2876e716e9f2d7e2342c015dda80a0.webp",
+      "displayPath": "/assets/images/normalized-display/9073e47e44b9a79b5885a9e0b5b2d56ccc2876e716e9f2d7e2342c015dda80a0.webp",
+      "productKey": "base:firooz-nappy-cream-calendula",
+      "name": "کرم محافظ پای کودک حاوی عصاره کالاندولا فیروز"
+    },
+    {
+      "previousDisplaySha256": "a0f0be71ed9fa2230196b147507e5078c6140e26aa52b5e51af31666652c7baa",
+      "previousBytes": 269832,
+      "displaySha256": "41bd11a41c3cbcb9967e2429849219f92181d9a384e4701d67d5b3a41d3aca36",
+      "displayBytes": 303050,
+      "productKeys": [
+        "family:zist-wellgut-one-15"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7806,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/918a6918f2db2caac5b9ab5fe871d9007127c43ea62bac263fd147ccba4d0f13.webp",
+      "displayPath": "/assets/images/normalized-display/918a6918f2db2caac5b9ab5fe871d9007127c43ea62bac263fd147ccba4d0f13.webp",
+      "productKey": "family:zist-wellgut-one-15",
+      "name": "ول گات وان زیست تخمیر — 15 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "4b679308c00792eebe346bdd418b820d380efa4fea60052bd42086815e30bdc6",
+      "previousBytes": 458142,
+      "displaySha256": "9bd8c210fe3b5ba92d02cc3d4b61a5f4324b4855c87ea47939051dc9ceb536a0",
+      "displayBytes": 522138,
+      "productKeys": [
+        "base:multi-sanostol"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7712,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/92ccbac85607c121cb8fcd01852990a5bf7cb3b012ecc106b29e13ed4fa43edd.png",
+      "displayPath": "/assets/images/normalized-display/92ccbac85607c121cb8fcd01852990a5bf7cb3b012ecc106b29e13ed4fa43edd.webp",
+      "productKey": "base:multi-sanostol",
+      "name": "شربت مولتی سانستول (ساده)"
+    },
+    {
+      "previousDisplaySha256": "e3227dd8b07d6340ffb264768387a2a61513f102373c85792bd21c78a0253193",
+      "previousBytes": 197994,
+      "displaySha256": "201fd12dec675d061c915da911de3ac7960d62662423cb9d9c0bfc1a1011e2ce",
+      "displayBytes": 216528,
+      "productKeys": [
+        "family:seagull-babyfirst-shampoo-250g"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8025,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/93ac58cc326eb9b7973b2ec96dba75dcd199d777b57253e3306e756f6bf0c074.webp",
+      "displayPath": "/assets/images/normalized-display/93ac58cc326eb9b7973b2ec96dba75dcd199d777b57253e3306e756f6bf0c074.webp",
+      "productKey": "family:seagull-babyfirst-shampoo-250g",
+      "name": "شامپو بچه بیبی فرست — 250 گرم"
+    },
+    {
+      "previousDisplaySha256": "51584de4b32bba2a4b28cffaf1c6083b768adcb957cd8e27abc53e1ea5a97592",
+      "previousBytes": 961742,
+      "displaySha256": "e4603c671d4c3832127792d79b995bf4f91f33071a31630188d34c320c113b81",
+      "displayBytes": 958770,
+      "productKeys": [
+        "base:takgene-biokid"
+      ],
+      "originalIssues": [
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.82,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/977e1dbaefe96617562ce1349612226a92db3366cedffdba15ba694e727d1171.webp",
+      "displayPath": "/assets/images/normalized-display/977e1dbaefe96617562ce1349612226a92db3366cedffdba15ba694e727d1171.webp",
+      "productKey": "base:takgene-biokid",
+      "name": "پودر پروبیوتیک بایوکید تک ژن فارما"
+    },
+    {
+      "previousDisplaySha256": "facd2f7ccbda57a23d136dc72f31a5acbbb66aa6a487dee4b7f49d27405b18e4",
+      "previousBytes": 766812,
+      "displaySha256": "d371b6877e413c2c48f54768c139cd5a1183b283684a0cdd9873b4917f63c758",
+      "displayBytes": 822820,
+      "productKeys": [
+        "family:eurhovital-calcikid-200"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8069,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/99b42ad271b450da54ef75dabb38da0ab0d338e127dadf572cbff4e022b2caa6.webp",
+      "displayPath": "/assets/images/normalized-display/99b42ad271b450da54ef75dabb38da0ab0d338e127dadf572cbff4e022b2caa6.webp",
+      "productKey": "family:eurhovital-calcikid-200",
+      "name": "کلسی کید جویس یوروویتال — 200 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "ba190b9db728194e7d0949763428910e641560af3d77b3f0ea3cf8c5a202e194",
+      "previousBytes": 227242,
+      "displaySha256": "f134f6751f45d70bfefa677e9ae73646eb6757e7600dc6659cfd01d8c4f25a2c",
+      "displayBytes": 246482,
+      "productKeys": [
+        "family:firooz-shampoo-tropical"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7969,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/9b594e81784676ece71e24df43897ae7317aa03a1e7cb73c1ec1351949d22d35.webp",
+      "displayPath": "/assets/images/normalized-display/9b594e81784676ece71e24df43897ae7317aa03a1e7cb73c1ec1351949d22d35.webp",
+      "productKey": "family:firooz-shampoo-tropical",
+      "name": "شامپو ویتامینه کودک با رایحه میوه‌های استوایی"
+    },
+    {
+      "previousDisplaySha256": "65fb844fc22e1251680b7119570ec94f305c9472f06a7e854861d036d05d126d",
+      "previousBytes": 458120,
+      "displaySha256": "a41c7282252d32a52a358e100e5807171fe3da26ad4b3385961f0f99f92f5920",
+      "displayBytes": 493532,
+      "productKeys": [
+        "base:alhavi-adokid"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8044,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/9c5baa395a2c9f5bf7f24308d7a29c215b20cd89eefddc50ac22dc3241203304.webp",
+      "displayPath": "/assets/images/normalized-display/9c5baa395a2c9f5bf7f24308d7a29c215b20cd89eefddc50ac22dc3241203304.webp",
+      "productKey": "base:alhavi-adokid",
+      "name": "قطره ویتامین آ د آدوکید الحاوی"
+    },
+    {
+      "previousDisplaySha256": "8d05d865f84ec9c952045c15752971325320ba8cfa9a1889e9022bd61cc920ea",
+      "previousBytes": 984660,
+      "displaySha256": "bcc3c068ab91c42da95a508338a9fcde62170b2c24fb25e324fab1d89dc3de2c",
+      "displayBytes": 1062900,
+      "productKeys": [
+        "family:nan-expertpro-lf"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7919,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6.png",
+      "displayPath": "/assets/images/normalized-display/9d74080eccf53ca83fd9c3c89cd733e91bc3d59de2fde42921bb0d914ed6b7d6.webp",
+      "productKey": "family:nan-expertpro-lf",
+      "name": "شیرخشک NAN Expertpro LF بدون لاکتوز — مستقل از AL 110"
+    },
+    {
+      "previousDisplaySha256": "f2bc902c12ce91061c864e1243ea805c0eb400d4803c95b557ab5f127c8c8afb",
+      "previousBytes": 1121204,
+      "displaySha256": "4aee3c63335426530d7a2cc7a633e0497b129e8a9ec3a5b9413fc64de51c9833",
+      "displayBytes": 1212032,
+      "productKeys": [
+        "family:majan-wheat-honey-135"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.805,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/9ff4b463045f319c2c989543815ac1e413f3e516c8595f5c7c8d32025f30baa7.webp",
+      "displayPath": "/assets/images/normalized-display/9ff4b463045f319c2c989543815ac1e413f3e516c8595f5c7c8d32025f30baa7.webp",
+      "productKey": "family:majan-wheat-honey-135",
+      "name": "فرنی گندم و عسل ماجان کاله ۱۳۵ گرم"
+    },
+    {
+      "previousDisplaySha256": "da5abb10f020df0b457c68dc2aef18a7990f4abf83d43261345b6bd622f510bc",
+      "previousBytes": 594774,
+      "displaySha256": "7a7b86b76af5088a0abc3562818852d903f4d6b534c8bd942ada0211f95798e6",
+      "displayBytes": 726026,
+      "productKeys": [
+        "base:bebelac-lf"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.6931,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/a0dd9786c63dcb57bf9bacb2ab3dd84ef7b216148ae050e105906cd2a57c11ee.png",
+      "displayPath": "/assets/images/normalized-display/a0dd9786c63dcb57bf9bacb2ab3dd84ef7b216148ae050e105906cd2a57c11ee.webp",
+      "productKey": "base:bebelac-lf",
+      "name": "شیر خشک ببلاک LF (بدون لاکتوز) میلوپا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "48bc0b3376136a83dbcd6c2bb05a188216d5bc4ccc1a324dd234ae960ff3f56a",
+      "previousBytes": 751062,
+      "displaySha256": "e54d89e01aa89c2c3e2356ecdb24f0069238fa43c86f4013e84d57382f8da961",
+      "displayBytes": 872580,
+      "productKeys": [
+        "base:supramil-1"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.78,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/a2c588b69b2e57e8496d7162efa63c546c53f37c686d7cd52c4769e79158576b.webp",
+      "displayPath": "/assets/images/normalized-display/a2c588b69b2e57e8496d7162efa63c546c53f37c686d7cd52c4769e79158576b.webp",
+      "productKey": "base:supramil-1",
+      "name": "شیر خشک سوپرامیل ۱ فاسکا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "8e4bc73c7b094c937306f8067e6bdb6eda36657e14d1b25cdc4cee94dc0a2551",
+      "previousBytes": 499516,
+      "displaySha256": "5a4f4bd4b2215b5e8c61a27cb3ac9d66e69eb65c90b65cd853e8857188448487",
+      "displayBytes": 545454,
+      "productKeys": [
+        "base:gmp-prokid-drops"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8044,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/a32868d8075c78a42634c95bf40421f77c137b948a172241857ad565e3c88219.webp",
+      "displayPath": "/assets/images/normalized-display/a32868d8075c78a42634c95bf40421f77c137b948a172241857ad565e3c88219.webp",
+      "productKey": "base:gmp-prokid-drops",
+      "name": "قطره پروبیوتیک پروکید پویا گسترش میلاد فارمد (۱۵ میلی‌لیتر)"
+    },
+    {
+      "previousDisplaySha256": "fcc868412a7eb9f6ec562a460829478f88fad5b892f87ae6d3fd6d6e57908f91",
+      "previousBytes": 449636,
+      "displaySha256": "f433a7309422334e5de7dd817fd94f50acaa910fa5d9a937085853bd50bf0cc6",
+      "displayBytes": 504554,
+      "productKeys": [
+        "family:eurhovital-argi-plus-200"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/a383b2565d0fc5f77f7b57e9e0dd4e96d326a5dba1862738bc2308e3509a6dc5.webp",
+      "displayPath": "/assets/images/normalized-display/a383b2565d0fc5f77f7b57e9e0dd4e96d326a5dba1862738bc2308e3509a6dc5.webp",
+      "productKey": "family:eurhovital-argi-plus-200",
+      "name": "آرژی پلاس یوروویتال — 200 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "5fa53597fd4040215664f48504bdc42bc2dbe0555ce5ec8be23e87ad5dd098ce",
+      "previousBytes": 451262,
+      "displaySha256": "1aa6910a5fd22da721150a4700b6e1495fedbaf235c8138b21f694b049398f41",
+      "displayBytes": 489748,
+      "productKeys": [
+        "family:vitamediq-tallfactor-240"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.8063,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/a5a486646ac020b119a17d62392b677c5b17274188457cd655ef1e3152a9a613.webp",
+      "displayPath": "/assets/images/normalized-display/a5a486646ac020b119a17d62392b677c5b17274188457cd655ef1e3152a9a613.webp",
+      "productKey": "family:vitamediq-tallfactor-240",
+      "name": "تالفکتور ویتامدیک — 240 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "fe9632f5e22369033b272cec283b11c2ac5aac0757fcf6a272e991d699cb1c15",
+      "previousBytes": 325772,
+      "displaySha256": "294a5fc4d4d28c5ab4ead6e2d61e333581257abb89fd9d38715e7efa3f9a0a29",
+      "displayBytes": 362270,
+      "productKeys": [
+        "family:vitabiotics-ultra-omega-d-250"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7913,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/a5ad306a3d23921fb1bce0f23ebdc726814d9988467756f97cc8b284c726389f.webp",
+      "displayPath": "/assets/images/normalized-display/a5ad306a3d23921fb1bce0f23ebdc726814d9988467756f97cc8b284c726389f.webp",
+      "productKey": "family:vitabiotics-ultra-omega-d-250",
+      "name": "اولترا امگا ۳ همراه ویتامین D ویتابیوتیکس — 250 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "bdc73a6fa404855277beb995257bbedf42b9cee4308db8398e189541e7bcbe07",
+      "previousBytes": 615880,
+      "displaySha256": "558eb942029a78cb97b0e4a3cfbf49d3282630fc0fee5d1674da8ab39155fd54",
+      "displayBytes": 682122,
+      "productKeys": [
+        "base:bebelac-ar"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance",
+        "estimated_center_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7963,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/a98642bbf82fb582aedc2761b3238cbfd44e0a5b094f4006ac906d9fc3563407.webp",
+      "displayPath": "/assets/images/normalized-display/a98642bbf82fb582aedc2761b3238cbfd44e0a5b094f4006ac906d9fc3563407.webp",
+      "productKey": "base:bebelac-ar",
+      "name": "شیر خشک ببلاک AR (آنتی‌رفلاکس) میلوپا (۴۰۰ گرم)"
+    },
+    {
+      "previousDisplaySha256": "72af5dc0011eeab119dabaa5773e4c3614fedde57dc17966d14abd9d840ebb49",
+      "previousBytes": 276602,
+      "displaySha256": "73a08264da1e8ca87abbd3353438f25da72a038183a3a97b086a210f55ab339d",
+      "displayBytes": 307736,
+      "productKeys": [
+        "family:alhavi-zitokid-15"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7987,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/a9add5016ea54c207dede9f1e9d966d3ed17e4235f0185567dcdf6df1b699b33.webp",
+      "displayPath": "/assets/images/normalized-display/a9add5016ea54c207dede9f1e9d966d3ed17e4235f0185567dcdf6df1b699b33.webp",
+      "productKey": "family:alhavi-zitokid-15",
+      "name": "قطره زیتوکید الحاوی — ۱۵ میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "eb2cc0020766239d76a4823c7570e441b0168b9f31fad6200645c18579537591",
+      "previousBytes": 388126,
+      "displaySha256": "f7631e638b5e74ed89d3a3bf3617b6115f5727602e10479801cae9cae8a78979",
+      "displayBytes": 427162,
+      "productKeys": [
+        "base:abyan-liqo-zinc"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7919,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/a9ce68580abd0dafb7a5754468c7d332407a41dbcdf52493b5223c5f3531ccf1.webp",
+      "displayPath": "/assets/images/normalized-display/a9ce68580abd0dafb7a5754468c7d332407a41dbcdf52493b5223c5f3531ccf1.webp",
+      "productKey": "base:abyan-liqo-zinc",
+      "name": "شربت لیکو زینک ابیان فارمد"
+    },
+    {
+      "previousDisplaySha256": "9ea5be3db127c3bea9c62737ad64daa3fa3c8e8533c1e2e7b579e3da04709924",
+      "previousBytes": 319714,
+      "displaySha256": "f0ffba448bfca63d793eee3cb78d7c28fe0c2e14578c678337e26e6246328484",
+      "displayBytes": 353012,
+      "productKeys": [
+        "family:apovital-omega3-150"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7969,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/aa6f548887141057cc1e81406bf6abd54a5bdf42657d3607e0101e904b8d842f.png",
+      "displayPath": "/assets/images/normalized-display/aa6f548887141057cc1e81406bf6abd54a5bdf42657d3607e0101e904b8d842f.webp",
+      "productKey": "family:apovital-omega3-150",
+      "name": "امگا ۳ آپوویتال — 150 میلی‌لیتر"
+    },
+    {
+      "previousDisplaySha256": "53c30b3931a03b640d94d31be947a3d009bc3850f82fcf69cce4e1babc96d6f5",
+      "previousBytes": 759668,
+      "displaySha256": "d40b1f79bcc4467db71a856665fc4d0c2d38228fc9e31f8bd8e83f5776242b44",
+      "displayBytes": 851900,
+      "productKeys": [
+        "family:vitane-vitaglobin-drops-30"
+      ],
+      "originalIssues": [
+        "estimated_scale_outside_tolerance"
+      ],
+      "previousOccupancy": 0.7969,
+      "newOccupancy": 0.82,
+      "sourcePath": "/assets/images/published-products/aed3ba23ff585637d420fac5bab3ad922574ee840bacb710878bcf62bdcd769b.jpg",
+      "displayPath": "/assets/images/normalized-display/aed3ba23ff585637d420fac5bab3ad922574ee840bacb710878bcf62bdcd769b.webp",
+      "productKey": "family:vitane-vitaglobin-drops-30",
+      "name": "قطره ویتاگلوبین ویتان — 30 میلی‌لیتر"
+    }
+  ]
+}

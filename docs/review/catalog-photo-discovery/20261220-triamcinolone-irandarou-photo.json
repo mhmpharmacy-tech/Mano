@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:triamcinolone-irandarou-oint-15",
+  "sourcePage": "https://daroosanj.com/drug/triamcinolone/triamcinolone-iran-darou",
+  "sourceImageUrl": "https://daroosanj.com/uploads/drugs/1609593721020969/1-039b2f69-8635-4990-b0c2-15d522d30563.webp",
+  "sourceSha256": "135b47b81326434ef0cd83efc0ce6925b86243019785ea60520fdea56175390d",
+  "sourceOriginalPath": "docs/review/source-originals/20261220-triamcinolone-irandarou/135b47b81326434ef0cd83efc0ce6925b86243019785ea60520fdea56175390d.webp",
+  "displaySha256": "6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174",
+  "displayPath": "/assets/images/published-products/6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174.webp",
+  "identityVisible": [
+    "ایران دارو",
+    "تریامسینولون استوناید",
+    "پماد موضعی",
+    "۰٫۱ درصد",
+    "۱۵ گرم"
+  ],
+  "transformation": "Manual polygon crop, proportional resizing and white canvas; original printed label preserved. Lossless WebP, 1600 square, longest side 1312 pixels.",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "independentThirdPartyRightsVerified": false,
+  "publicationBasis": "User requested completion and publication using documented Iranian pharmacy images."
+}

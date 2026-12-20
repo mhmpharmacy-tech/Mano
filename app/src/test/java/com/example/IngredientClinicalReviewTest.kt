@@ -316,7 +316,8 @@ class IngredientClinicalReviewTest {
   val gaps=nativeClinicalReviewGaps(rows,registry)!!
   val unlinked=gaps.getValue("clinical_unlinked")
   val missing=gaps.getValue("linked_missing_strength")
-  assertEquals(83,unlinked.size)
+  assertEquals(84,unlinked.size)
+  assertTrue(unlinked.contains("family:rasip-raha"))
   assertEquals(69,missing.size)
   assertTrue(unlinked.intersect(missing).isEmpty())
   assertEquals(63,rows.count{it.getString("key") in missing && it.getString("group")=="supplement"})

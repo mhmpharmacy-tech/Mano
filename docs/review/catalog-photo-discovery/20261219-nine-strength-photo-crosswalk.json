@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "baseMain": "ce760ef12b413a07f430c13627756b6473d239e0",
+  "mode": "review_only",
+  "scope": "nine active Atlas records with different-strength photo references",
+  "sourcePolicy": "Identity and image may come from separate documented sources. Keep original photo bytes. A reconstruction is labeled and never asserted as an original photograph or verified label.",
+  "counts": {
+    "targets": 9,
+    "exactPackageImagesAcquired": 0,
+    "publicationChanges": 0,
+    "rowsWithExistingSameStrengthReference": 4,
+    "rowsWithHistoricalExactPhotoCandidate": 1,
+    "rowsWithIdentitySourceOrLead": 9,
+    "rowsWithDirectUnacquiredRegulatoryPhotoLinks": 1
+  },
+  "rows": [
+    {
+      "targetKey": "family:amoxicillin-kowsar",
+      "targetName": "آموکسی سیلین — آموکسی‌سیلین پودر تهیه سوسپانسیون خوراکی 250 mg/5 mL، 100 میلی‌لیتر",
+      "targetStrength": "250 mg/5 mL",
+      "existingReference": {
+        "sourceKey": "family:faramox-bd-200",
+        "sourceName": "فاراموکس بی‌دی — آموکسی‌سیلین 200 mg/5 mL (بسته مرجع موجود)",
+        "path": "/assets/images/published-products/4a464c61453db34c1131a6cd1b8b31a546d348ae26013b6962c3e8947f5d77d9.webp"
+      },
+      "identitySource": "https://www.daroosazi.com/company/%D8%AF%D8%A7%D8%B1%D9%88%D8%B3%D8%A7%D8%B2%DB%8C-%DA%A9%D9%88%D8%AB%D8%B1/",
+      "identityEvidence": "Lists Kowsar amoxicillin 250 mg suspension; per-volume concentration and pack size not independently confirmed by this page. No photo acquired.",
+      "photoSource": null,
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "origin": null,
+      "status": "exact_package_image_required; current different-strength reference remains blocked"
+    },
+    {
+      "targetKey": "family:coamoxiclav-tehranchemie-125",
+      "targetName": "کوآموکسی‌کلاو تهران شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+      "targetStrength": "125 mg + 31.25 mg/5 mL",
+      "existingReference": {
+        "sourceKey": "family:clavicillin-kowsar",
+        "sourceName": "کلاویسیلین کوثر — آموکسی‌سیلین/کلاوولانات 400 mg + 57 mg/5 mL (بسته مرجع موجود)",
+        "path": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp"
+      },
+      "identitySource": "https://pillix.ir/medicine/med-hy2i",
+      "identityEvidence": "Indexed market record identifies Tehran Chemie powder for oral suspension 125 mg/31.25 mg/5 mL, 100 mL. Full page could not be opened; photo unverified.",
+      "photoSource": null,
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "origin": null,
+      "status": "exact_package_image_required; current different-strength reference remains blocked"
+    },
+    {
+      "targetKey": "family:pulmicort-cobel-neb-025",
+      "targetName": "پالمیکورت نبولایزر — بودزوناید سوسپانسیون استنشاقی نبولایزر 0.25 mg/mL، 2 میلی‌لیتر در واحد",
+      "targetStrength": "0.25 mg/mL",
+      "existingReference": {
+        "sourceKey": "family:pulmicort-cobel-neb-05",
+        "sourceName": "Pulmicort 0.5 mg/mL — 2 mL (بسته منطقه‌ای AstraZeneca)",
+        "path": "/assets/images/family-representatives/12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31.png"
+      },
+      "identitySource": null,
+      "identityEvidence": null,
+      "photoSource": null,
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "origin": null,
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "sameStrengthReference": {
+        "sourcePage": "https://darooway.com/drug/8699786520011",
+        "sourceImage": "https://darooway.com/img/source/8699786520011.png",
+        "evidenceFile": "src/data/catalog-review/atlas-regional-pack-references.json",
+        "originalSha256": "95900d889c58e9abcef0bd644d7586744afa35317b93bcf56aba6c6a6665e16f",
+        "normalizedSha256": "618fd28cb603b403cea4c82f1fe97080120c8b20b2b2e0f5e4a5648e1bb6adab",
+        "restriction": "Regional pack already recorded in main; Iran-market importer not confirmed."
+      }
+    },
+    {
+      "targetKey": "family:flixotide-armad-mdi-125",
+      "targetName": "فلیکسوتاید — فلوتیکازون پروپیونات اسپری استنشاقی با دوز اندازه‌گیری‌شده 125 µg/dose، 120 پاف",
+      "targetStrength": "125 µg/dose",
+      "existingReference": {
+        "sourceKey": "unassigned:flutizox-250",
+        "sourceName": "فلوتیزوکس جابر ۲۵۰ میکروگرم در پاف",
+        "path": "/assets/images/family-representatives/77814c3e976ae8a8b5c754f8b660fde6c4a9ece65bd2775ce1d5690da75518af.webp"
+      },
+      "identitySource": "https://pillix.ir/medicine/med-en3j",
+      "identityEvidence": "Indexed listing confirms 125 micrograms per dose, 120 actuations, but lists a different permit-holder from target's expected Armad identity. Do not equate importers or substitute package. Full page unavailable.",
+      "photoSource": null,
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "origin": null,
+      "status": "exact_package_image_required; current different-strength reference remains blocked"
+    },
+    {
+      "targetKey": "family:cephalexin-jaber-250",
+      "targetName": "کفالکس جابر ابن حیان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "targetStrength": "250 mg/5 mL",
+      "existingReference": {
+        "sourceKey": "family:cephalexin-dana-125",
+        "sourceName": "سفالکسین ۱۲۵ تهران‌شیمی — بازسازی تصویری تأییدشده",
+        "path": "/assets/images/family-representatives/ec65c1320d3a88bc20e880275e00fa212a29008ee733400b3f4edff05680d011.webp"
+      },
+      "identitySource": "https://www.darooyab.ir/B-1228046650/KEPHALEX-250MG-5ML-SUSP",
+      "identityEvidence": "Manufacturer Jaber, 250 mg/5 mL suspension and product identifier 1228046650 confirmed on page; no pack image on page",
+      "photoSource": null,
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "origin": null,
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "sameStrengthReference": {
+        "sourceKey": "family:cephalexin-dana-250",
+        "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
+        "evidenceFile": "src/data/catalog-review/20261218-owner-authorized-daana-two-photos.json",
+        "originalSha256": "52f3e290ab227806007f20df2bcba6e3160a02973e0a2e07055b567f064d1594",
+        "normalizedSha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
+        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity.",
+        "publishedSourceSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "sourceImageURL": "https://www.daanapharma.com/files/menu/2024-12-03-01-12-36-2024-10-12-02-21-01-%D8%B3%D9%81%D8%A7%D9%84%DB%8C%DA%A9%D8%B3-250.jpg",
+        "sourcePath": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+        "displayPath": "/assets/images/normalized-display/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp"
+      }
+    },
+    {
+      "targetKey": "family:cephalexin-loghman-250",
+      "targetName": "سفالکسین لقمان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "targetStrength": "250 mg/5 mL",
+      "existingReference": {
+        "sourceKey": "family:cephalexin-dana-125",
+        "sourceName": "سفالکسین ۱۲۵ تهران‌شیمی — بازسازی تصویری تأییدشده",
+        "path": "/assets/images/family-representatives/ec65c1320d3a88bc20e880275e00fa212a29008ee733400b3f4edff05680d011.webp"
+      },
+      "identitySource": "https://pillix.ir/medicine/med-c74e",
+      "identityEvidence": "Loghman 250 mg/5 mL suspension, 100 mL; identity only, no acquired photo.",
+      "photoSource": null,
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "origin": null,
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "sameStrengthReference": {
+        "sourceKey": "family:cephalexin-dana-250",
+        "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
+        "evidenceFile": "src/data/catalog-review/20261218-owner-authorized-daana-two-photos.json",
+        "originalSha256": "52f3e290ab227806007f20df2bcba6e3160a02973e0a2e07055b567f064d1594",
+        "normalizedSha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
+        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity.",
+        "publishedSourceSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "sourceImageURL": "https://www.daanapharma.com/files/menu/2024-12-03-01-12-36-2024-10-12-02-21-01-%D8%B3%D9%81%D8%A7%D9%84%DB%8C%DA%A9%D8%B3-250.jpg",
+        "sourcePath": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+        "displayPath": "/assets/images/normalized-display/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp"
+      }
+    },
+    {
+      "targetKey": "family:cephalexin-kowsar-250",
+      "targetName": "سفلکس کوثر — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "targetStrength": "250 mg/5 mL",
+      "existingReference": {
+        "sourceKey": "family:cephalexin-dana-125",
+        "sourceName": "سفالکسین ۱۲۵ تهران‌شیمی — بازسازی تصویری تأییدشده",
+        "path": "/assets/images/family-representatives/ec65c1320d3a88bc20e880275e00fa212a29008ee733400b3f4edff05680d011.webp"
+      },
+      "identitySource": "https://pillix.ir/medicine/med-nt4u",
+      "identityEvidence": "CEPHLEX, Kowsar, cefalexin powder for oral suspension 250 mg/5 mL, 100 mL in one bottle; secondary market registry listing, not current availability or image verification.",
+      "photoSource": null,
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "origin": null,
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "sameStrengthReference": {
+        "sourceKey": "family:cephalexin-dana-250",
+        "sourcePage": "https://www.daanapharma.com/ProductsDetails.php?id=407",
+        "evidenceFile": "src/data/catalog-review/20261218-owner-authorized-daana-two-photos.json",
+        "originalSha256": "52f3e290ab227806007f20df2bcba6e3160a02973e0a2e07055b567f064d1594",
+        "normalizedSha256": "88805a72257c58f74c27cb9bb28a2c7c697ee3686c1e210f589c58b098967d02",
+        "restriction": "Same-strength family reference only; not an exact target-brand package or permission to replace target-brand identity.",
+        "publishedSourceSha256": "dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906",
+        "sourceImageURL": "https://www.daanapharma.com/files/menu/2024-12-03-01-12-36-2024-10-12-02-21-01-%D8%B3%D9%81%D8%A7%D9%84%DB%8C%DA%A9%D8%B3-250.jpg",
+        "sourcePath": "/assets/images/published-products/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp",
+        "displayPath": "/assets/images/normalized-display/dfb4f802fc92f87792da1acb1b28991ec51da0473b089f413b43d328d9193906.webp"
+      },
+      "photoCandidates": [
+        {
+          "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=138b4251-747f-4a50-a07e-36d49c0cb688",
+          "listedBy": "https://pillix.ir/medicine/med-nt4u",
+          "listedAs": "packaging",
+          "downloadStatus": "HTTP 403; no image bytes inspected",
+          "rights": "not established"
+        },
+        {
+          "url": "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=30ef3332-ae88-4917-a8f4-89adfb4f29ec",
+          "listedBy": "https://pillix.ir/medicine/med-nt4u",
+          "listedAs": "packaging",
+          "downloadStatus": "HTTP 403; no image bytes inspected",
+          "rights": "not established"
+        }
+      ]
+    },
+    {
+      "targetKey": "family:acetaminophen-pharmachemi-rectal-325",
+      "targetName": "استامینوفن فارماشیمی — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+      "targetStrength": "325 mg",
+      "existingReference": {
+        "sourceKey": "family:acetaminophen-pharmachemi-rectal-125",
+        "sourceName": "استامینوفن فارماشیمی شیاف ۱۲۵ میلی‌گرم",
+        "path": "/assets/images/family-representatives/e444bfc17f6c6ec5f87aedf12f79bed62ddb07fa7360ec97e7485fd44b7b6ae2.webp"
+      },
+      "identitySource": "https://pillix.ir/medicine/med-eopu",
+      "identityEvidence": "325 mg suppository identity only; no verified package image acquired.",
+      "photoSource": null,
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "origin": null,
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "reconstructionCandidate": "docs/review/assets/acetaminophen-pharmachemi-rectal-325-reconstruction/normalized-candidate.webp",
+      "reconstructionStatus": "review_only; exact 325 mg package artwork not verified"
+    },
+    {
+      "targetKey": "family:acetaminophen-daroupakhsh-rectal-325",
+      "targetName": "استامینوفن داروپخش — استامینوفن شیاف مقعدی 325 mg، 5 عدد",
+      "targetStrength": "325 mg",
+      "existingReference": {
+        "sourceKey": "family:acetaminophen-pharmachemi-rectal-125",
+        "sourceName": "استامینوفن فارماشیمی شیاف ۱۲۵ میلی‌گرم",
+        "path": "/assets/images/family-representatives/e444bfc17f6c6ec5f87aedf12f79bed62ddb07fa7360ec97e7485fd44b7b6ae2.webp"
+      },
+      "identitySource": "https://dppharma.com/products/detail/acetaminophen-rectal-suppository-125mg/",
+      "identityEvidence": "Official page lists 125 and 325 mg, 5 suppositories each; separate 325 image link.",
+      "photoSource": null,
+      "originalSha256": null,
+      "normalizedSha256": null,
+      "origin": null,
+      "status": "exact_package_image_required; current different-strength reference remains blocked",
+      "photoCandidate": {
+        "sourceImage": "https://dppharma.com/content/uploads/images/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%2F%D9%85%D8%B3%DA%A9%D9%86%20%D9%88%20%D8%B6%D8%AF%20%D8%AA%D8%A8%2FAcetaminophen%20Supp%20325%20copy.png",
+        "historicalEvidenceFile": "docs/review/catalog-photo-discovery/20261207-v24-analgesic-packshots.json",
+        "historicalOriginalSha256": "78e6abdc781dddbc47f5e8560fa97b3423a5200c55005936c5fe5dea11e1b5b2",
+        "restriction": "Previously reviewed adult-marked carton; preserve adult marking; current download returned 503, bytes not reacquired; rights and runtime approval not established."
+      }
+    }
+  ],
+  "reconciledAgainstMain": "c00b1d83dddbf5b37d4dd960dba1ebdf9a81fc57",
+  "reconciliationNote": "Do not count archived references as newly acquired or published. Different-strength image blocks stay intact.",
+  "lastSourceReconciliation": {
+    "baseMain": "3f02c06801bcac6293ef7f2b4f9c49acca4d15f3",
+    "date": "2026-12-19",
+    "note": "Original JPEG hash and published source WebP hash distinguished for Dana 250. No runtime, clinical or image changes."
+  }
+}
