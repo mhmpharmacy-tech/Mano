@@ -245,11 +245,17 @@
     {
       "candidate": "Omega-3 plus vitamins, 60 soft gels (maker pending)",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "208c851ee1fe7a03fa579023d9782a284a25f3441afb40f35490f92147ab8218",
+      "imageReceiptSha256": "bf4dbadbe6b6f75f8310065b3a6c77a0708af44fd7c2f496123a01011a27c8c4",
       "catalogKey": "pack:dana-omega3-plus-acde-60",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://daanapharma.com/Products.php?SE=VmtaYVUxVnJNVE5RVkRBOQ%3D%3D"
+      "evidenceUrl": "https://www.technolife.com/product-171139/%DA%A9%D9%BE%D8%B3%D9%88%D9%84-%DA%98%D9%84%D8%A7%D8%AA%DB%8C%D9%86%DB%8C-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AF%D8%A7%D9%86%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%88-%D9%86%D9%88%D8%AC%D9%88%D8%A7%D9%86%D8%A7%D9%86",
+      "priorIdentityEvidenceUrl": "https://daanapharma.com/Products.php?SE=VmtaYVUxVnJNVE5RVkRBOQ%3D%3D",
+      "priorIdentityEvidenceType": "maker_and_pack",
+      "ownerSubmissionReceiptSha256": "208c851ee1fe7a03fa579023d9782a284a25f3441afb40f35490f92147ab8218",
+      "imageSourceUrl": "https://www.technolife.com/image/color_image_TLP-171139_3284f62a-967e-40fc-ba11-46c38fbcd17a.png",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "1c466b7b22403cd67b6c86ccc530a9c5769c985ce265924e8b8c4b8649648044"
     },
     {
       "candidate": "Fisher Kinder Multi+Zinc",

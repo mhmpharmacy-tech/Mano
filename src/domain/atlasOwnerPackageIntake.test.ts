@@ -167,7 +167,6 @@ test('three approved replacement packshots preserve earlier manufacturer and ide
     assert.notEqual(record.priorIdentityEvidenceUrl, record.evidenceUrl);
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   }
-  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:dana-omega3-plus-acde-60')?.photo, null);
 });
 
 test('Bio-Basics added by #830 keeps its exact original and derivative', () => {
@@ -216,4 +215,23 @@ test('round six source receipts bind the three owner-authorized photos to exact 
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   }
   assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-20')?.photo, null);
+});
+
+test('Dana 60-count A+C+D+E uses only its own authorized carton', () => {
+  const key = 'pack:dana-omega3-plus-acde-60';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  assert.equal(row.pack, '۶۰ عدد');
+  assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+  assert.equal(row.photo?.originalSha256, 'bf4dbadbe6b6f75f8310065b3a6c77a0708af44fd7c2f496123a01011a27c8c4');
+  assert.equal(row.photo?.originalSha256, receipt.imageReceiptSha256);
+  assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+  assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+  const hundred = atlasProductPhotoState('family:dana-omega3-plus-kids-100');
+  if (hundred.kind === 'available') {
+    assert.notEqual(hundred.entry.visual.productKey, key);
+    assert.notEqual(hundred.entry.visual.sourceProductKey, key);
+  }
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
 });
