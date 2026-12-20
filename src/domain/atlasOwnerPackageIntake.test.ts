@@ -48,6 +48,12 @@ test('approved identity-only rows are unique, traceable and available in exactly
           'pack:darou-afshan-pedia-ad-plus-k',
         ].includes(row.key));
         assert.equal(receipt.publicationScope, 'owner_approved_visual_only');
+      } else if (row.key === 'pack:vitarol-kharazmi-d3-30' && row.photo.rights === 'owner_supplied') {
+        // Preserve the newer, already-on-main Vitarol receipt without reclassifying the rights.
+        assert.equal(receipt.imageRightsStatus, 'owner_supplied');
+        assert.equal(receipt.sourceFile, 'IMG_6454.webp');
+        assert.equal(row.photo.originalSha256, '29db5d404278347d0e7fb6d9bc5fe73b4235725fb9ca75a3fd23d8d9068728c2');
+        assert.equal(row.photo.sha256, '6079a11297c79d40b5452094c1906fec69b5f00aaf42b575f9c60597d2ab898d');
       } else {
         assert.equal(row.photo.rights, 'owner_attested_exact_file');
       }
