@@ -14,8 +14,14 @@
       ],
       "nameFa": "ویتوکید مولتی‌ویتامین الحاوی",
       "sourceUrl": "https://sabads.com/product/alhavi-vitokid/",
-      "decision": "held_watermark_and_30ml_variant",
-      "notes": "تصویر ۳۰ میلی‌لیتر؛ منبع پیوندی ۱۵ میلی‌لیتر است. تطبیق نسخه لازم است."
+      "decision": "replaced_with_authorized_clean_source",
+      "notes": "بطری ۳۰ میلی‌لیتری بدون جعبه؛ منبع تصویر مستقل از تصویر قبلی است.",
+      "catalogKey": "pack:vitokid-alhavi-multivitamin-30",
+      "normalizedSha256": "76b3aee339ca97761c4f0b7696a4a02ddaeaddd57658b9c14c04fefb33eb2154",
+      "replacementSourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zahravi-Vito-kid-Multivitamin-Drop2.jpg",
+      "replacementOriginalSha256": "14de8a017f1b1fb179e9af464c50fa15cba982726f733df2f191ba402798b57a",
+      "replacementOriginalPath": "docs/review/care-packshot-originals/authorized-asamdaroo-vitokid-30.jpg",
+      "replacementRights": "owner_attested_exact_retail_file"
     },
     {
       "originalPath": "docs/review/care-packshot-originals/IMG_6428.webp",
@@ -40,8 +46,14 @@
       ],
       "nameFa": "کلسیم ساپلکس",
       "sourceUrl": "https://darunet.com/product/شربت-کلسیم-ساپلکس/",
-      "decision": "held_watermark_distinct_calcium_variant",
-      "notes": "اثر واترمارک در اصل دیده می‌شود؛ بررسی روی برچسب لازم است."
+      "decision": "replaced_with_authorized_clean_source",
+      "notes": "جعبه و بطری ۳۰۰ میلی‌لیتری؛ منبع کم‌وضوح است و بزرگ‌نمایی جزئیات تازه ایجاد نمی‌کند.",
+      "catalogKey": "pack:supplex-calcium-300",
+      "normalizedSha256": "44b518818092634f2498c6c1bb2d2f60a3f2863f16f7fdfe2f380829eb63622e",
+      "replacementSourceImageUrl": "https://witalife.com/wp-content/uploads/2023/08/14265421625202171112.jpg",
+      "replacementOriginalSha256": "4c762c7578ec1f63ed5c9c5b9924ac6ce1d389214753c4978ad584707b3a2256",
+      "replacementOriginalPath": "docs/review/care-packshot-originals/authorized-witalife-supplex-calcium-300.jpg",
+      "replacementRights": "owner_attested_exact_retail_file"
     },
     {
       "originalPath": "docs/review/care-packshot-originals/IMG_6430.jpeg",

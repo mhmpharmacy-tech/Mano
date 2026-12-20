@@ -1417,6 +1417,48 @@
       }
     },
     {
+      "key": "pack:vitokid-alhavi-multivitamin-30",
+      "group": "supplement",
+      "subcategory": "multivitamin",
+      "nameFa": "قطره ویتوکید مولتی‌ویتامین الحاوی",
+      "nameEn": "Alhavi VitoKid Multivitamin 30 mL",
+      "brand": "الحاوی",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "مولتی‌ویتامین",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/zahravi-vito-kid-multivitamin-drop/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitokid-alhavi-multivitamin-30.webp",
+        "sha256": "76b3aee339ca97761c4f0b7696a4a02ddaeaddd57658b9c14c04fefb33eb2154",
+        "originalSha256": "14de8a017f1b1fb179e9af464c50fa15cba982726f733df2f191ba402798b57a",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zahravi-Vito-kid-Multivitamin-Drop2.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
+    },
+    {
+      "key": "pack:supplex-calcium-300",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شربت کلسیم ساپلکس",
+      "nameEn": "SuppleX Calcium Syrup 300 mL",
+      "brand": "ساپلکس",
+      "form": "شربت",
+      "pack": "۳۰۰ میلی‌لیتر",
+      "ingredients": "کلسیم، منیزیم، روی و ویتامین D3",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://witalife.com/product/شربت-کلسیم/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-supplex-calcium-300.webp",
+        "sha256": "44b518818092634f2498c6c1bb2d2f60a3f2863f16f7fdfe2f380829eb63622e",
+        "originalSha256": "4c762c7578ec1f63ed5c9c5b9924ac6ce1d389214753c4978ad584707b3a2256",
+        "sourceImageUrl": "https://witalife.com/wp-content/uploads/2023/08/14265421625202171112.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
+    },
+    {
       "key": "pack:daymond-pediamond-dha-vitamin-d-30",
       "group": "supplement",
       "subcategory": "other",

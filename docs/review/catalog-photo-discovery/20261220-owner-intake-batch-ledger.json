@@ -1043,6 +1043,40 @@
       "clinicalApprovalGranted": false
     },
     {
+      "candidate": "Alhavi VitoKid Multivitamin 30 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "14de8a017f1b1fb179e9af464c50fa15cba982726f733df2f191ba402798b57a",
+      "catalogKey": "pack:vitokid-alhavi-multivitamin-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://asamdaroo.com/product/zahravi-vito-kid-multivitamin-drop/",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zahravi-Vito-kid-Multivitamin-Drop2.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "76b3aee339ca97761c4f0b7696a4a02ddaeaddd57658b9c14c04fefb33eb2154",
+      "originalPath": "docs/review/care-packshot-originals/authorized-asamdaroo-vitokid-30.jpg",
+      "sourceSize": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "candidate": "SuppleX Calcium Syrup 300 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "4c762c7578ec1f63ed5c9c5b9924ac6ce1d389214753c4978ad584707b3a2256",
+      "catalogKey": "pack:supplex-calcium-300",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://witalife.com/product/شربت-کلسیم/",
+      "imageSourceUrl": "https://witalife.com/wp-content/uploads/2023/08/14265421625202171112.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "44b518818092634f2498c6c1bb2d2f60a3f2863f16f7fdfe2f380829eb63622e",
+      "originalPath": "docs/review/care-packshot-originals/authorized-witalife-supplex-calcium-300.jpg",
+      "sourceSize": [
+        250,
+        250
+      ]
+    },
+    {
       "candidate": "Pediamond DHA + Vitamin D",
       "proposedSection": "supplement",
       "imageReceiptSha256": "2648f7cf9ce7e53160917c5c17d4b39316b4b487220950feaab63b8d8e166106",
