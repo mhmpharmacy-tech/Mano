@@ -139,7 +139,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         const photo=atlasProductPhotoState(product.key);
         const residualNotice=atlasResidualSearchNotice(product.key);
         const entry=!residualNotice&&photo.kind==='available'?photo.entry:undefined;
-        const thumbnail = (isIdentificationSearch || product.packageIdentificationOnly) && entry && !entry.representative && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : undefined;
+        const thumbnail = (isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : undefined;
         return <li key={product.key} className="min-w-0 break-words rounded-xl border border-[var(--mano-border)] p-3 text-sm">
           <div className={thumbnail ? 'grid grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-3' : ''}>
           {thumbnail && <AtlasResultThumbnail key={thumbnail} path={thumbnail}/>}
@@ -149,7 +149,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
             {product.reportedIdentity?.strength&&<span data-testid="atlas-result-strength" className="rounded-md bg-[var(--mano-primary-soft)] px-2 py-1 font-extrabold tabular-nums text-[var(--mano-primary)]" dir="auto">{product.reportedIdentity.strength}</span>}
             {product.reportedIdentity?.form&&<span className="break-words rounded-md border border-[var(--mano-border)] px-2 py-1">{product.reportedIdentity.form}</span>}
           </div>
-          <p className="text-xs" data-testid="atlas-result-photo-status">{entry?(entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork'?'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.':'مرجع تصویری عمومی'):photo.kind==='different-strength'?([ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE,residualNotice].filter(Boolean).join(' ')):residualNotice??'مرجع تصویری عمومی ثبت نشده است.'}</p><AtlasDetailLink productKey={product.key}/>
+          <p className="text-xs" data-testid="atlas-result-photo-status">{entry?(entry.familyIdentityReference?'نماینده از برند دیگر: '+entry.visual.sourceName+'؛ عکس دقیق این محصول نیست.':entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork'?'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.':'مرجع تصویری عمومی'):photo.kind==='different-strength'?([ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE,residualNotice].filter(Boolean).join(' ')):residualNotice??'مرجع تصویری عمومی ثبت نشده است.'}</p><AtlasDetailLink productKey={product.key}/>
           </div>
           </div>
         </li>;
