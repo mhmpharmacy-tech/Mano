@@ -1881,6 +1881,17 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/829"
       ],
       "note": "Guarded fast-forward of draft only, identical tested tree 2c925d2. 85 package records, 80 unique hash-checked WebP, 5 held. 27 unit and 39 web tests, TypeScript and published photo validator passed locally. No CI or deployment claim."
+    },
+    {
+      "id": "mano-intake-829-df3a269-6455-6456-6459",
+      "type": "image-review",
+      "observed_main": "51a3fa67d620b12b730f1e68227aefb3ade712ca",
+      "status": "owner_attested_exact_photos_on_draft_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/df3a269f0903d52f47559ed3963ac6baac8abd58",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/829"
+      ],
+      "note": "Three authorized original JPEGs: Zingaman 120 mL, Clever Kids 200 30 mL and orange App Fizz 20-count. Draft 83/85; 67 local tests and image validator passed. Red Kids asset and all clinical gates unchanged; unmerged."
     }
   ]
 }
