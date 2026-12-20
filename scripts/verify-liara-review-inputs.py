@@ -69,6 +69,24 @@ def inventory(root):
             original = f"{base}/{path}"
             if resolve_inside(root, original).is_file():
                 paths.add(original)
+    # The current residual-photo validator reads these files dynamically.
+    residual_folder = "docs/review/packshots/20261220-owner-authorized-residual-photos"
+    residual_path = f"{residual_folder}/manifest.json"
+    if residual_path in paths:
+        residual = json.loads(resolve_inside(root, residual_path).read_text(encoding="utf-8"))
+        for row in residual["entries"]:
+            for field in ("originalFile", "file"):
+                name = row[field]
+                if not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+[.](?:jpg|jpeg|png|webp)", name):
+                    raise ValueError(f"Invalid reviewed photo filename in {residual_path}")
+                paths.add(f"{residual_folder}/{name}")
+        for row in residual["retiredPublicAssets"]:
+            for field in ("archiveSource", "archiveDisplay"):
+                archive = row[field]
+                allowed = re.escape(residual_folder) + r"/retired-public/(?:family-representatives|related-form-references|normalized-display)/[a-f0-9]{64}[.]webp"
+                if not isinstance(archive, str) or not re.fullmatch(allowed, archive):
+                    raise ValueError(f"Invalid retired photo archive path in {residual_path}")
+                paths.add(archive)
     return sorted(paths)
 
 

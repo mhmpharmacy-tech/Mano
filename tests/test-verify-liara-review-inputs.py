@@ -48,6 +48,28 @@ class PackageParity(unittest.TestCase):
                 write(f"docs/review/packshots/{name}/manifest.json", '{"entries":[]}')
             self.assertIn(f"{archive}/manifest.json", gate.inventory(root))
 
+            residual = "docs/review/packshots/20261220-owner-authorized-residual-photos"
+            manifest = f"{residual}/manifest.json"
+            retired_source = f"{residual}/retired-public/related-form-references/" + "a" * 64 + ".webp"
+            retired_display = f"{residual}/retired-public/normalized-display/" + "a" * 64 + ".webp"
+            write("scripts/validate-published-product-photos.mjs", f'const manifest = "{manifest}";')
+            import json
+            fixture = {"entries": [{"originalFile": "source.webp", "file": "normalized.webp"}],
+                       "retiredPublicAssets": [{"archiveSource": retired_source, "archiveDisplay": retired_display}]}
+            write(manifest, json.dumps(fixture))
+            expected_paths = {manifest, f"{residual}/source.webp", f"{residual}/normalized.webp", retired_source, retired_display}
+            self.assertTrue(expected_paths.issubset(gate.inventory(root)))
+            fixture["entries"][0]["originalFile"] = "../outside.webp"
+            write(manifest, json.dumps(fixture))
+            with self.assertRaisesRegex(ValueError, "Invalid reviewed photo filename"):
+                gate.inventory(root)
+            fixture["entries"][0]["originalFile"] = "source.webp"
+            fixture["retiredPublicAssets"][0]["archiveSource"] = f"{residual}/retired-public/../outside.webp"
+            write(manifest, json.dumps(fixture))
+            with self.assertRaisesRegex(ValueError, "Invalid retired photo archive path"):
+                gate.inventory(root)
+
+
     def test_reject_escape(self):
         for rel in ("../proof.json", "/outside", "a\\b"):
             with self.subTest(rel=rel), self.assertRaises(ValueError):
