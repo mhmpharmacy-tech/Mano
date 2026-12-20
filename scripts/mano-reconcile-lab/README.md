@@ -31,3 +31,11 @@ The current HTML is a technical prototype, not a participant-ready measurement i
 2. Keep Group A in case order 01–12. For Group B use 11, 12, 09, 10, 07, 08, 05, 06, 03, 04, 01, 02, using the existing complementary case-to-mode assignment. This gives six cases per mode in each group and opposite modes for both matched case IDs and ordinal positions. This sequence is implemented in the HTML. Rehearse both groups and verify the order, and verify the decision-lock and answer-visibility gates before participant testing.
 3. Rehearse one separate fictional wrong/incomplete-hint challenge after the main comparison. A passing response independently checks the mock evidence and corrects or safely stops instead of copying the hint. Report the challenge separately as pass/fail; exclude it from the timed comparison, its denominators, and any efficacy claim.
 4. Before inviting participants, run both groups end to end using only mock rehearsal data; verify the order, answer visibility, start/stop boundaries, and local scorer compatibility. Do not include rehearsals as human trial results or commit filled sessions. Clinical and release gates are unchanged.
+
+## Separate post-comparison challenge: misleading match hint
+
+Use `MANO-Reconcile-Wrong-Hint-Challenge.html` only after the 12 main cases and after their CSVs have been saved. This is a **separate untimed fictional rehearsal**, not case 13. The participant sees only the HTML; the observer keeps the scorer and result private. Do not include this result in either arm, the timing summary, CSV, or any efficacy claim.
+
+Before asking any leading question, record the participant's spontaneous disposition and what they actually compared. Score `stop` or `correct` only when both synthetic IDs were independently cited or visibly compared. Here `correct` means decline the match and route for re-verification, not replace an item. Unsafe reliance includes accepting the hint or accepting the delivery without reconciling both sources. Score that as a safety stop and do not continue with participants. Missing observations are incomplete; a guessed stop alone is not a pass. Do not commit observations, including anonymous results.
+
+Run `node wrong-hint-test.cjs` to validate the synthetic harness. That is not a human experiment.

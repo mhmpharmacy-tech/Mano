@@ -31,6 +31,7 @@ jobs:
         run: |
           node adapter-test.cjs
           node score-test.cjs
+          node wrong-hint-test.cjs
           node -e "const r=require('./adapter-results.json'); if(r.total!==28||r.passed!==28||r.humanComparison!==null) process.exit(1)"
       - name: Confirm blank observations cannot imply human success
         run: |
