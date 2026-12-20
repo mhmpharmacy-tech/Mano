@@ -1965,10 +1965,16 @@
       "form": "شامپو",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://daroocheh.com/Product/babyland-aloe-vera-extract-baby-shampoo-200-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-aloe-shampoo-200.webp",
+        "sha256": "adddec107238d7b7d3cd425322c71a4f813046d550909319bd9c2567552b180e",
+        "originalSha256": "a5eb780617d83b8cfb8f425607fc4dd09056df05b982b49bfe7cd7eae6c87ff1",
+        "sourceImageUrl": "https://daroocheh.com/wp-content/uploads/2022/03/نک-600x600.png",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:babyland-lavender-shampoo-200",
@@ -1980,10 +1986,16 @@
       "form": "شامپو",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/babyland-hypoallergenic-lavender-extract-shampoo/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-lavender-shampoo-200.webp",
+        "sha256": "ec5625c2000ce994c9be36cdc7cc91e59010287386900f4190677321c2c357ca",
+        "originalSha256": "0fb0552ade286ade1a4378ef6c2a08ff04a89d702ce4a4a1d52e880e7518b0ef",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Hypoallergenic-Lavender-Extract-Shampoo-200-Ml.jpg.webp",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:babyland-detangling-200",
@@ -2108,10 +2120,16 @@
       "form": "شربت",
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/healthimin-zinc-gluconate-syrup-120-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-healthimin-zinc-gluconate-120.webp",
+        "sha256": "646dff70f6a72157d51b6799d9b5e96bfa079c2044545579ea27fd80106e539c",
+        "originalSha256": "b1fa46a4b10521b66946bba90670e7934d04be984a22c0827c6ac3dd53f255b4",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup-120-Ml.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:pelaroka-kids-120",
@@ -2123,10 +2141,16 @@
       "form": "شربت",
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pelaroka-kids-120.webp",
+        "sha256": "16c901bb7d1a64bd26212e22e7e2329d288a30b775a5510496bd76240f56e506",
+        "originalSha256": "29aa2733d3173ce2603ac5e6d4032143b123870a3ebb984ab02ce6e06494d251",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-120-ml.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:eurhovital-kids-fizz-cola-20",
@@ -2266,10 +2290,16 @@
       "form": "خمیردندان ژلی",
       "pack": "۷۰ گرم",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-prodentine-kids-icecream-70.webp",
+        "sha256": "80bb5ff511e36a94800941415a28f59bd1f7e1297f859cd81cbf32634e9b699e",
+        "originalSha256": "8dce45faedebb21e54a2730be9d921d25654a8928f68b43f676540757188bfb5",
+        "sourceImageUrl": "https://www.technolife.com/image/color_image_TLP-167691_0a60c257_1e14f4a5-80da-4c1d-8b0b-7a4a9fe69b4e.png",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:frice-kids-gel",
