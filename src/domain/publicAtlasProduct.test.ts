@@ -63,7 +63,6 @@ test('text-only active products support direct detail and consultation without c
 test('a different-strength medicine is discoverable by name but cannot display the alternate pack', () => {
   const targets = [
     'family:pulmicort-cobel-neb-025',
-    'family:flixotide-armad-mdi-125',
     'family:acetaminophen-daroupakhsh-rectal-325',
   ];
   for (const key of targets) {
@@ -80,6 +79,7 @@ test('medicine representatives cannot borrow another manufacturer or an unverifi
   for (const key of ['family:cephalexin-jaber-125', 'family:loratadine-tehranchemie-60', 'family:minophen-minoo']) {
     assert.notEqual(atlasProductPhotoState(key).kind, 'available', key);
   }
+  assert.deepEqual(atlasProductPhotoState('family:flixotide-armad-mdi-125'), { kind: 'missing' });
   assert.equal(atlasProductPhotoState('family:bromhexine-kharazmi-120').kind, 'available');
 });
 

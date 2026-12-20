@@ -50,7 +50,7 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
       warning:'عکس واقعی ایراموکس ساخت کوثر با همان ماده، شکل و غلظت است؛ بستهٔ صادراتی است و ظاهر بستهٔ عرضه‌شده در ایران تأیید نشده. عکس دقیق محصول کوثر در ایران یا راهنمای تعیین دوز نیست.'};
   }
   if(key===flixotideTurkey.productKey && flixotideTurkey.displayScope==='atlas_detail_regional_reference_only' &&
-    flixotideTurkey.ownerReuseAttestedForExactOriginalOnly===true && flixotideTurkey.iranianRetailPackVerified===false &&
+    flixotideTurkey.ownerApprovedReconstruction===true && flixotideTurkey.iranianRetailPackVerified===false &&
     flixotideTurkey.labelTextVerified===false && flixotideTurkey.clinicalApprovalGranted===false &&
     product.reportedIdentity?.active===flixotideTurkey.expectedIdentity.active &&
     product.reportedIdentity?.form===flixotideTurkey.expectedIdentity.form &&
@@ -60,7 +60,7 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
       findPublicAtlasProduct(key)?.visual.identityConflictReferenceOnly===true)){
     return {kind:'regional_pack',path:flixotideTurkey.displayPath,
       title:'فلیکسوتاید ۱۲۵ میکروگرم در هر پاف، ۱۲۰ پاف · بستهٔ ترکیه',
-      warning:'نمونهٔ خارجی؛ بستهٔ بازار ایران تأیید نشده. عکس اصلی با نشان منبع نمایش داده می‌شود. برای تعیین دوز یا جایگزینی استفاده نشود.'};
+      warning:'نمونهٔ خارجی تأییدشده برای شناسایی بصری؛ بستهٔ بازار ایران تأیید نشده. واترمارک در بازسازی حذف شده و اصل عکس با منبع حفظ شده است. نوشته‌های ریز بازسازی‌شده تأیید مستقل برچسب نیستند.'};
   }
   const regionalPack=regional.entries.find(row=>row.productKey===key&&row.strength===product.reportedIdentity?.strength);
   if(regionalPack&&regional.displayScope==='atlas_detail_regional_reference_only'&&!regional.iranianPackVerified&&!regional.clinicalApprovalGranted){
