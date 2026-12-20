@@ -19,3 +19,7 @@ Owner scope: the recent three clinical and operational status messages plus the 
 2. Confirm separate queues for consultation and family reminders; validate a single synthetic consultation and an explicitly consented soon-due synthetic reminder to an approved owner-controlled inbox. Check actual delivery, timing and duplicate behavior after restart; do not equate SMTP acceptance with inbox arrival. Record redacted evidence only and turn rehearsal flags off when done.
 3. Rehearse on an actual phone: exact build SHA, model/OS, RTL and large text, keyboard/readability, offline return, permission/consent, consultation and reminder receipt. Record reproducible steps and pass/fail without PII. An emulator does not clear this gate.
 4. Keep release blocked until the exact clinical label/device and operations evidence is complete. No known observation here is authorizing public patient access.
+
+## Reproducible static safety check
+
+Run `python3 docs/review/care-tool-education/check-preview.py`. The check rejects seven mutations: missing noindex, a missing hold, duplicate topic, an input form, a dose quantity, an inline event handler, and a missing not-for-family warning. This is a static review check, not validation of device instructions, human usability, or delivery.
