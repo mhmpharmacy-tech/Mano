@@ -1,0 +1,68 @@
+{
+  "clinicalApproval": false,
+  "entries": [
+    {
+      "candidate": "Biofant Baby",
+      "finding": "نام و برند دقیق تأیید نشد",
+      "source": "https://shafacenter.com/product/drops-with-y-and-lakt-15-ml/",
+      "reason": "Bio Lact is a different name; do not merge.",
+      "publication": "HOLD_EXACT_PACKAGE"
+    },
+    {
+      "candidate": "VivaKids LacInfant",
+      "finding": "فاریاب دارو محصولات ویواکیدز را فهرست می‌کند؛ LacInfant در فهرست بررسی‌شده نیست",
+      "source": "https://www.pharyabdarou.com/viva-kids",
+      "reason": "Brand alone cannot establish identity.",
+      "publication": "HOLD_EXACT_PACKAGE"
+    },
+    {
+      "candidate": "Vita Khosh L-Arginine 200 mL",
+      "finding": "برند و حجم تأیید نشد",
+      "source": "https://darmanyab.com/fa/product/l-arginine-2000/",
+      "reason": "Different manufacturer/product; no substitution.",
+      "publication": "HOLD_EXACT_PACKAGE"
+    },
+    {
+      "candidate": "Vitabiotics Immunace Liquid",
+      "finding": "منبع سازنده شکل مایع را در صفحه بررسی‌شده تأیید نمی‌کند",
+      "source": "https://www.vitabiotics.com/pages/immune-system-vitamins-immunace",
+      "reason": "Do not transfer tablet composition to liquid.",
+      "publication": "HOLD_EXACT_PACKAGE"
+    },
+    {
+      "candidate": "Alltone AlBone 200 mL",
+      "finding": "تطابق فرمول وانیل موز و K2 با بسته تأیید نشد",
+      "source": "https://alltone.info/products/allbone/",
+      "reason": "Different recipe cannot establish composition.",
+      "publication": "HOLD_EXACT_PACKAGE"
+    },
+    {
+      "candidate": "B&D Royal Sleep 30 mL",
+      "finding": "فهرست فروش موجود است؛ غلظت و برچسب سازنده تأیید نشد",
+      "source": "https://mer30daru.com/product/480761/vana-darou-gostar-royal-sleep-oral-drop/",
+      "reason": "No pediatric sleep guidance or dose.",
+      "publication": "HOLD_EXACT_PACKAGE"
+    },
+    {
+      "candidate": "Vitane IroVit Lipo Forte 30 mL",
+      "finding": "اختلاف حجم ۳۰ و ۱۵ میلی‌لیتر همچنان حل نشده",
+      "source": "https://www.davacenter.com/product/vitane-irovit-drops-30ml/",
+      "reason": "Retail lead only; formulation not verified.",
+      "publication": "HOLD_EXACT_PACKAGE"
+    },
+    {
+      "candidate": "L-Arginine chocolate",
+      "finding": "نام سازنده و غلظت خوانا نیست",
+      "source": "https://darmanyab.com/fa/product/l-arginine-2000/",
+      "reason": "Unrelated candidate cannot identify photographed bottle.",
+      "publication": "HOLD_EXACT_PACKAGE"
+    },
+    {
+      "candidate": "Attentalin",
+      "finding": "هویت تجاری در فروشگاه‌ها ذکر شده؛ بروشور و ادعای بالینی تأیید نشده",
+      "source": "https://bargesalamat.ir/Attentalin",
+      "reason": "No ADHD claim or public pediatric guidance.",
+      "publication": "HOLD_EXACT_PACKAGE"
+    }
+  ]
+}

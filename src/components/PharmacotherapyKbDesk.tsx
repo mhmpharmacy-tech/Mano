@@ -34,7 +34,7 @@ export function PharmacotherapyKbDesk() {
   const signOffList = mano ? mano.clinicalSignOffs : localSignOffs;
 
   const filtered = data ? searchPharmacotherapyKb(query, data) : [];
-  const active = filtered.find((e) => e.id === selectedId) ?? (selectedId ? data?.entries.find((e) => e.id === selectedId) : undefined);
+  const active = filtered.find((e) => e.id === selectedId);
   const reviewSheet = active ? buildPharmacotherapyReviewSheetText(active.id, data) : null;
   const regimenCheck = evaluatePharmacotherapyRegimenAlerts(regimenIds);
   const activeFingerprint = active ? computePharmacotherapyEntryFingerprint(active) : '';
@@ -162,6 +162,7 @@ export function PharmacotherapyKbDesk() {
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
+                setSelectedId('');
                 setNotice('');
               }}
               maxLength={80}

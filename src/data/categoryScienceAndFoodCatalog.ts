@@ -298,13 +298,13 @@ export const FOOD_SUPPLEMENTS_CATALOG: IranianGuideProductCatalog = {
       openedShelfLifeFa: 'پس از باز شدن: حداکثر تا ۴ هفته با در بسته',
       ingredients: [
         { nameFa: 'انرژی (کالری)', amountPerDoseFa: 'حدود ۲۱۲ kcal (۴۲۵ kcal در ۱۰۰g)', roleOrNoteFa: 'انرژی کمی بالاتر به دلیل چربی مفید بادام' },
-        { nameFa: 'پروتئین و پودر بادام پوست‌گرفته', amountPerDoseFa: 'حدود ۸ g در ۵۰g • فاقد گلوتن', roleOrNoteFa: 'طعم آشنای حریره بادام ایرانی برای پذیرش بهتر' },
+        { nameFa: 'پروتئین و پودر بادام پوست‌گرفته', amountPerDoseFa: 'حدود ۸ g در ۵۰g', roleOrNoteFa: 'طعم آشنای حریره بادام ایرانی برای پذیرش بهتر' },
         { nameFa: 'آهن، روی، کلسیم و ۱۲ ویتامین', amountPerDoseFa: 'مطابق جدول قوطی', roleOrNoteFa: 'حمایت از رشد و تکامل نیمه دوم سال اول' },
       ],
-      highlightsFa: ['طعم حریره بادام', 'فاقد گلوتن', 'بررسی آلرژی بادام و شیر'],
+      highlightsFa: ['طعم حریره بادام', 'بررسی برچسب برای گلوتن', 'بررسی آلرژی بادام و شیر'],
       howToUseFa: 'در نوبت‌های اول مقدار کمی بدهید و ۳ روز علائم حساسیت (کهیر، استفراغ یا خس‌خس) را پایش کنید؛ فقط با قاشق تغذیه شود.',
       timingFa: 'صبح یا میان‌وعده ظهر (برای پایش راحت‌تر حساسیت غذایی در طول روز).',
-      storageOrSafetyNoteFa: 'حاوی شیر و بادام (مغز درختی) است — در سابقه آلرژی به مغزها یا CMPA بدون نظر پزشک مصرف نشود.',
+      storageOrSafetyNoteFa: 'حاوی شیر و بادام (مغز درختی) است — در سابقه آلرژی به مغزها یا CMPA بدون نظر پزشک مصرف نشود. برای گلوتن و سایر آلرژن‌ها، برچسب همین بسته را بررسی کنید.',
       overlapWarningFa: 'به‌دلیل وجود بادام و شیر، در نوزادان دارای اگزمای شدید یا آلرژی غذایی ابتدا با پزشک مشورت شود.',
       searchAliases: 'سرلاک حریره بادام بادام نستله Cerelac Almond غذای کمکی کودک',
     },
@@ -561,6 +561,7 @@ export const INFANT_FORMULA_COMPARISON_CATALOG: IranianGuideProductCatalog = {
       dosageFormFa: 'پودر شیرخشک بدون لاکتوز',
       ageRangeFa: 'طبق برچسب همان بسته و نظر پزشک',
       photoPath: '/assets/images/img_supp_3d_formula.jpg',
+
       servingUnitFa: 'طبق برچسب همان بسته',
       ingredients: [],
       highlightsFa: ['فرمول بدون لاکتوز'],
@@ -569,6 +570,7 @@ export const INFANT_FORMULA_COMPARISON_CATALOG: IranianGuideProductCatalog = {
       storageOrSafetyNoteFa: 'شرایط نگهداری و مهلت پس از باز شدن را روی همین بسته بررسی کنید.',
       overlapWarningFa: 'هشدار حیاتی: شیرخشک بدون لاکتوز (LF) همچنان حاوی پروتئین شیر گاو است و برای کودک دارای آلرژی به پروتئین شیر گاو (CMPA) خطرناک و ممنوع است.',
       searchAliases: 'شیرخشک بدون لاکتوز ببلاک LF Bebelac LF',
+
     },
   ],
 };

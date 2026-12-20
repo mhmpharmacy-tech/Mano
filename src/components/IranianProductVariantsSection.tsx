@@ -1,5 +1,6 @@
+import { ownerSupplementCardPackshotsFor } from '../domain/ownerSupplementCardPackshots.ts';
 import { supplementPublishedVisualFor } from '../domain/supplementPublishedVisual.ts';
-import { VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
+import { SupplementPackageFlavorGallery, VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
 import React from 'react';
 import { DisclosureSection } from './DisclosureSection.tsx';
 import {
@@ -110,6 +111,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
             const ageSuitability = evaluateVariantAgeSuitability(variant.id, childAgeMonths);
             // The pinned visual supplies its own caption; the legacy badge describes a different asset.
             const publishedReference = supplementPublishedVisualFor(variant.id);
+            const hasOwnerPhoto = ownerSupplementCardPackshotsFor(variant.id).some(photo => photo.primary);
             const provenance = resolveAssetProvenance(variant.id, variant.photoPath);
             const differentiators = extractVariantDifferentiators(
               `${variant.nameFa} ${variant.dosageFormFa} ${variant.elementalPerMlFa ?? ''}`,
@@ -161,7 +163,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                       {variant.brandMakerFa} · <span className="font-bold text-[var(--mano-primary)]">{variant.dosageFormFa}</span> · {variant.ageRangeFa}
                     </div>
                     <div className="flex flex-wrap gap-1.5 pt-1">
-                      {!publishedReference && <span
+                      {!publishedReference && !hasOwnerPhoto && <span
                         data-testid={`variant-provenance-${variant.id}`}
                         className={`rounded-lg border px-2 py-0.5 text-xs font-bold ${provenanceClass}`}
                       >
@@ -226,6 +228,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
 
                 {!foodDetail ? detailSummary : null}
                 {compactDetail ? overlapWarning : null}
+                {foodDetail && <SupplementPackageFlavorGallery variantId={variant.id} />}
 
                 {compactDetail ? <div className="rounded-xl border border-[var(--mano-border)] p-3 leading-6">
                   <p className="text-xs text-[var(--mano-muted)]">

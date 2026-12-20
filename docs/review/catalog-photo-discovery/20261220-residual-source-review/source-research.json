@@ -1,0 +1,143 @@
+{
+  "scope": "source leads only",
+  "entries": [
+    {
+      "query": "تاپ ویت قطره مولتی ویتامین ۳۰ میلی لیتر",
+      "sourcePage": "https://witalife.com/product/%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AA%D8%A7%D9%BE-%D9%88%DB%8C%D8%AA/",
+      "pageTitle": "مولتی ویتامین تاپ ویت - ویتا لایف - Witalife",
+      "disposition": "different_pack_design_or_low_resolution"
+    },
+    {
+      "query": "مسترویت قطره مولتی ویتامین ۱۵ میلی لیتر",
+      "sourcePage": "https://mer30daru.com/product/15927/shahr-darou-mester-vit-multi-vitamin-syrup/",
+      "pageTitle": "قطره مولتی ویتامین کودک شهر دارو مدل Mester Vit - مرسی دارو",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "دایمتیکون قطره ۳۰ میلی لیتر داروسازی",
+      "sourcePage": "https://pillix.ir/medicine/med-tlmr",
+      "pageTitle": "دایمتیکون - سایمتیکون (دایمتیکون فعال شده) سوسپانسیون، قطره خوراکی 40 mg/1mL 30میلی لیتر 【داروسازی امین】 - پیلیکس",
+      "disposition": "no_usable_packshot"
+    },
+    {
+      "query": "اهورا اسلیپ شربت ۶۰ میلی لیتر",
+      "sourcePage": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_23775473/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%87%D9%88%D8%B1%D8%A7-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A7%D9%87%D9%88%D8%B1%D8%A7-%D8%AF%D8%A7%D8%B1%D9%88-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "pageTitle": "قیمت شربت اهورا اسلیپ اهورا دارو - 60 میلی لیتر",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "دانا گروث ژل ۶۰ کپسول",
+      "sourcePage": "https://digionlinepharmacy.com/product/daana-growth-gel/",
+      "pageTitle": "گروث ژل دانا دیجی فارماسی",
+      "disposition": "watermarked_source"
+    },
+    {
+      "query": "Tres Orix Forte syrup Iran",
+      "sourcePage": "https://aspenghana.com/product/tres-orix-forte/",
+      "pageTitle": "TRES-ORIX FORTE – Kama Industries Ltd | Pharmaceuticals Manufacturer",
+      "disposition": "different_market_pack"
+    },
+    {
+      "query": "زینک گلوکونات هلثی مین شربت ۱۲۰",
+      "sourcePage": "https://mosbatesabz.com/product/healthimin-zinc-gluconate-syrup/",
+      "pageTitle": "قیمت و خرید شربت زینک گلوکونات هلثی مین 120 میلی لیتر",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "نئو نیستر مانیتول قطره ۱۵ میلی لیتر",
+      "sourcePage": "https://ebneyamin.ir/Store/aras-neoneaster-oral-suspension-15-ml/",
+      "pageTitle": "خرید قطره شیرخشت نئوناستر ارس 15 میل - داروخانه ابن یمین",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "بست لایت محلول او آر اس زینک ۵۰۰",
+      "sourcePage": "https://asamdaroo.com/product/electrolyte-boost-ors-and-zn-solution-bestlyte/",
+      "pageTitle": "محلول او آر اس و زینک بست لایت 500 میلی لیتری - داروخانه آنلاین آسام دارو",
+      "disposition": "different_flavour_pack"
+    },
+    {
+      "query": "نازونکس اسپری بینی ۱۲۰ پاف",
+      "sourcePage": "https://behestandarou.com/product/nasonex/",
+      "pageTitle": "Forbidden",
+      "disposition": "no_usable_packshot"
+    },
+    {
+      "query": "دئولین رسپول",
+      "sourcePage": "https://pillix.ir/medicine/med-nhex",
+      "pageTitle": "دائولین - ایپراتروپیوم برماید / سالبوتامول (بصورت سولفات) آئروسل با دوز اندازه گیری شده استنشاقی 20 ug/100 ug 200دوز 【کوشان فارمد】 - پیلیکس",
+      "disposition": "different_device_form"
+    },
+    {
+      "query": "آلرگل اسپری بینی گل دارو",
+      "sourcePage": "https://asamdaroo.com/product/gol-darou-allergol-nasal-spray-20-ml/",
+      "pageTitle": "اسپری بینی آلرگل گل دارو 20 میلی لیتر - داروخانه آنلاین آسام دارو",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "نازوفیت اسپری بینی",
+      "sourcePage": "https://www.medicib.com/product/130/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D9%86%D8%A7%D8%B2%D9%88%D9%81%DB%8C%D8%AA",
+      "pageTitle": "اسپری نازوفیت | مدی‌سیب",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "سزانوز اسپری بینی رها",
+      "sourcePage": "https://ebneyamin.ir/Store/raha-sesanose-nasal-spray-15-ml/",
+      "pageTitle": "اسپری بینی سزانوز رها - 15 میلی لیتر - داروخانه شبانه روزی ابن یمین",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "اسومراز ۱۰ ساشه راز‌ان فارمد",
+      "sourcePage": "https://pillix.ir/medicine/med-s0nr",
+      "pageTitle": "اسومراز - اس امپرازول (بصورت منیزیم) گرانول انتریک کوتد خوراکی 10 mg 【رازان فارمد ایرانیان】 - پیلیکس",
+      "disposition": "no_usable_packshot"
+    },
+    {
+      "query": "نینی لاو لوسیون کودک",
+      "sourcePage": "https://mer30daru.com/product/529100/nini-love-baby-body-cleansing-lotion/",
+      "pageTitle": "لوسیون پاک کننده بدن کودک نی نی لاو 300 گرم - مرسی دارو",
+      "disposition": "different_product_variant"
+    },
+    {
+      "query": "شامپو کودک سریتا فورتیفایینگ",
+      "sourcePage": "https://mer30daru.com/product/15125/cerita-fortifying-shampoo-200ml/",
+      "pageTitle": "شامپو کودک تقویت کننده سریتا حاوی ویتامین E - مرسی دارو",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "سینره بیبی کرم مرطوب کننده ۷۵",
+      "sourcePage": "https://cinere.ir/product/baby-moisturizing-cream/",
+      "pageTitle": "کرم مرطوب‌کننده کودک سینره - 75 میلی‌لیتر - سینره",
+      "disposition": "different_container_and_background"
+    },
+    {
+      "query": "دهانشویه میسویک لبوبو کودکان",
+      "sourcePage": "https://mosbatesabz.com/product/misswake-labubu-kids-mouthwash/",
+      "pageTitle": "خرید و قیمت دهانشویه کودک لبوبو میسویک",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "آب پاک کننده بیبی لند ۲۰۰",
+      "sourcePage": "https://mer30daru.com/product/509669/babyland-cleansing-water/",
+      "pageTitle": "محلول پاک کننده پوست کودک بی بی لند بدون نیاز به شستشو 200ml - مرسی دارو",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "پرودنتین کیدز بستنی خمیردندان",
+      "sourcePage": "https://mer30daru.com/product/27506/prodentine-gel-toothpaste/",
+      "pageTitle": "خمیر دندان ژله ای پرودنتین برای کودکان - مرسی دارو",
+      "disposition": "variant_requires_match"
+    },
+    {
+      "query": "فریس ژل خمیردندان کودک",
+      "sourcePage": "https://mer30daru.com/product/3517/frice-cola-kids-gel-toothpaste/",
+      "pageTitle": "خمیردندان ژله ای کودک فریس - مرسی دارو",
+      "disposition": "normalized_candidate_review_only"
+    },
+    {
+      "query": "لامینین کرمی کلنزر کودک",
+      "sourcePage": "https://poosteman.com/product/%D8%B4%D9%88%DB%8C%D9%86%D8%AF%D9%87-%DA%A9%D8%B1%D9%85%DB%8C-%D9%BE%D9%88%D8%B3%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%84%D8%A7%D9%85%DB%8C%D9%86%DB%8C%D9%86/",
+      "pageTitle": "شوینده کرمی پوست کودکان لامینین | فروشگاه اینترنتی پوست من",
+      "disposition": "different_product_type"
+    }
+  ]
+}

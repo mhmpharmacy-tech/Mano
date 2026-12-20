@@ -3940,6 +3940,48 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "بازسازی مرجع از عکس واقعی بستهٔ کفالکس جابر ۲۵۰ با حذف واترمارک؛ نوشته‌های پوشیده‌شدهٔ برچسب مستقلاً تأیید نشده‌اند. برای تعیین دوز یا تأیید بالینی استفاده نشود."
+    },
+    {
+      "productKey": "family:coamoxiclav-tehranchemie-125",
+      "name": "کوآموکسی‌کلاو تهران شیمی — آموکسی‌سیلین + کلاوولانات پودر تهیه سوسپانسیون خوراکی 125 mg + 31.25 mg/5 mL، 100 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8.webp",
+      "sha256": "ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261220-owner-four-packshots.json",
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "نمای بازسازی‌شده از تصویر بستهٔ تهران‌شیمی ۱۲۵/۳۱٫۲۵؛ نوشته‌های ریز و قسمت‌های بازسازی‌شده مستقلاً تأیید نشده‌اند. برای تعیین دوز استفاده نشود."
+    },
+    {
+      "productKey": "family:cephalexin-kowsar-250",
+      "name": "سفلکس کوثر — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf.webp",
+      "sha256": "18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261220-owner-four-packshots.json",
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "بازسازی از تصویر واقعی بطری کوثر ۲۵۰ با حذف واترمارک؛ نوشته‌های پوشیده‌شدهٔ برچسب مستقلاً تأیید نشده‌اند. برای تعیین دوز استفاده نشود."
+    },
+    {
+      "productKey": "family:cephalexin-loghman-250",
+      "name": "سفالکسین لقمان — سفالکسین 250 mg/5 mL، 100 میلی‌لیتر",
+      "category": "medicine",
+      "path": "/assets/images/published-products/0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263.webp",
+      "sha256": "0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263",
+      "visualKind": "reference_reconstruction",
+      "sourcePage": null,
+      "sourceManifest": "20261220-owner-four-packshots.json",
+      "publicationAuthorizedOn": "2026-12-20",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "بازسازی از تصویر واقعی بسته و بطری لقمان ۲۵۰ با حذف واترمارک؛ نوشته‌های پوشیده‌شدهٔ برچسب مستقلاً تأیید نشده‌اند. برای تعیین دوز استفاده نشود."
     }
   ]
 }
