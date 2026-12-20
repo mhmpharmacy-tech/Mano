@@ -1,9 +1,10 @@
+import { ImageOff, Check } from 'lucide-react';
 import { useId, useMemo, useRef, useState, type Ref } from 'react';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
 import { compareAtlasIdentities } from '../domain/atlasComparison.ts';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, publicAtlasProducts, searchPublicAtlasProducts, type AtlasProduct as Product } from '../domain/publicAtlasProduct.ts';
 const productByKey = new Map(publicAtlasProducts.filter(p => !p.packageIdentificationOnly).map(p => [p.key, p]));
-const PICKER_PAGE_SIZE = 40;
+const PICKER_PAGE_SIZE = 12;
 
 function focusComparisonTarget(target: HTMLElement | null) {
   target?.focus({ preventScroll: true });
@@ -30,11 +31,11 @@ function ProductPicker({ label, value, onChange, excluded, group, searchRef, res
   return <div className="min-w-0 space-y-2">
     <label htmlFor={id} className="block font-bold text-sm">{label}</label>
     <input id={id} ref={searchRef} type="search" dir="auto" value={query} onChange={e => { setQuery(e.target.value); setExpansion({ group, limit: PICKER_PAGE_SIZE }); }} placeholder="نام، برند یا غلظت" className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3" />
-    <select aria-label={label + ' — انتخاب محصول'} value={value} onChange={e => onChange(e.target.value)} className="min-h-[44px] w-full rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-2 text-sm">
-      <option value="">انتخاب کنید</option>
-      {selected && !visible.some(p => p.key === selected.key) && <option value={selected.key}>{selected.name}</option>}
-      {visible.map(p => <option key={p.key} value={p.key}>{p.name}</option>)}
-    </select>
+    <div role="group" aria-label={label + ' — انتخاب تصویری'} className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      {visible.map(p => <ProductChoice key={p.key} product={p} selected={p.key===value} onSelect={()=>onChange(p.key)} />)}
+    </div>
+    {selected && !visible.some(p=>p.key===selected.key) && <ProductChoice product={selected} selected onSelect={()=>onChange(selected.key)} />}
+    {selected && <button type="button" onClick={()=>onChange('')} className="mano-btn-outline min-h-[44px] text-sm">پاک‌کردن انتخاب</button>}
     {resultsJump && <button type="button" aria-controls={resultsJump.controls} onClick={resultsJump.show} className="mano-btn-primary min-h-[44px] w-full text-sm">مشاهده نتیجهٔ مقایسه</button>}
     <p role="status" className="text-xs leading-6 text-[var(--mano-muted)]">
       {results.length === 0 ? 'محصولی با این جست‌وجو پیدا نشد.' :
@@ -64,6 +65,21 @@ function ProductName({ product }: { product: Product }) {
   return <bdi dir="auto" className="block min-w-0 [overflow-wrap:anywhere]">{strength && at >= 0 ? <>
     {name.slice(0, at)}<bdi dir="auto" className="inline-block max-w-full [overflow-wrap:anywhere]">{strength}</bdi>{name.slice(at + strength.length)}
   </> : name}</bdi>;
+}
+
+function ProductChoice({product,selected,onSelect}:{product:Product;selected:boolean;onSelect:()=>void}) {
+  const photo = atlasProductPhotoState(product.key);
+  const [failed,setFailed] = useState(false);
+  const entry = photo.kind==='available' ? photo.entry : undefined;
+  return <button type="button" data-atlas-choice={product.key} aria-pressed={selected} onClick={onSelect}
+    className={'min-w-0 rounded-xl border p-2 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] '+(selected?'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)] ring-2 ring-[var(--mano-primary)]':'border-[var(--mano-border)] bg-[var(--mano-surface)]')}>
+    {entry && !failed ? <img src={normalizedPackshotPath(entry.visual.path)} decoding="async" loading="lazy" onError={()=>setFailed(true)} alt="" className="aspect-square w-full rounded-lg bg-white object-contain"/> :
+      <span className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-lg bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]"><ImageOff aria-hidden="true" className="h-6 w-6"/><span className="text-xs">تصویر موجود نیست</span></span>}
+    <span className="mt-2 block text-xs font-bold leading-6"><ProductName product={product}/></span>
+    {product.reportedIdentity?.strength && <span className="block break-words text-xs" dir="auto">{product.reportedIdentity.strength}</span>}
+    {entry?.representative && <span className="block text-xs">تصویر نماینده</span>}
+    {selected && <span className="mt-1 flex items-center gap-1 text-xs font-bold text-[var(--mano-primary)]"><Check aria-hidden="true" className="h-4 w-4"/>انتخاب شده</span>}
+  </button>;
 }
 
 function SelectedPackage({ product }: { product: Product }) {
@@ -154,3 +170,4 @@ function ComparisonRow({row}:{row:ReturnType<typeof compareAtlasIdentities>[numb
     </div>
   </article>;
 }
+
