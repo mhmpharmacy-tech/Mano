@@ -373,11 +373,17 @@
     {
       "candidate": "HiHealth AppFizz",
       "proposedSection": "appetite_growth",
-      "imageReceiptSha256": "89d9bcdacb696cee7b4aa527a3bf68e74108d258c3a5512c451ced295d1e4dae",
+      "imageReceiptSha256": "4378a019dc4dd1bb0e1091e046dc538d7d021c1c22e97aaa950e250d14e3ddb2",
       "catalogKey": "pack:hihealth-app-fizz-20",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://darunex.com/product/effervescent-tablets-of-app-fizz-health/"
+      "evidenceUrl": "https://darunex.com/product/effervescent-tablets-of-app-fizz-health/",
+      "ownerSubmissionReceiptSha256": "89d9bcdacb696cee7b4aa527a3bf68e74108d258c3a5512c451ced295d1e4dae",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6455-6459/IMG_6459.jpeg",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageOrigin": "owner_submitted_original",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "f1c8463aec0ee713659049478bb6e2bb75d8d959a4ef5207d6b8bf1eeac28704"
     },
     {
       "candidate": "HemoSom Plus 150 mL",
@@ -508,11 +514,17 @@
     {
       "candidate": "Zingaman Appetizer 120 mL",
       "proposedSection": "appetite_growth",
-      "imageReceiptSha256": "875b234a04e5cbdee572936d5fe7eb023909ad9ce54b84ea63c1f3d499f6dbce",
+      "imageReceiptSha256": "b19efe749c57d0d1aec9c12bc977ab07b390364f0c1fed18765da6c12cabd41d",
       "catalogKey": "pack:artiman-zingaman-120",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://digionlinepharmacy.com/product/zingaman-apptizer/"
+      "evidenceUrl": "https://digionlinepharmacy.com/product/zingaman-apptizer/",
+      "ownerSubmissionReceiptSha256": "875b234a04e5cbdee572936d5fe7eb023909ad9ce54b84ea63c1f3d499f6dbce",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6455-6459/IMG_6455.jpeg",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageOrigin": "owner_submitted_original",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "ba898c59b19f3ad7d6eaf5a308f470d330a545abaab06ae48451f4bb4c9e2739"
     },
     {
       "candidate": "Smarty Max Attention & Focus 150 mL",
@@ -666,11 +678,17 @@
     {
       "candidate": "BSK Clever Kids 200 DHA algae drops 30 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "ca4f45901f346eb0381a7e71fe00c5f0462719eb0454cbd20a460fa765fdba3d",
+      "imageReceiptSha256": "350fe6715e97e83ba66759f3d7ce5d338620c581bd3802f6988966a5d7f7689c",
       "catalogKey": "pack:bsk-clever-kids-200-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://ebneyamin.ir/Store/klever-kids-dha-200mg-30ml/"
+      "evidenceUrl": "https://ebneyamin.ir/Store/klever-kids-dha-200mg-30ml/",
+      "ownerSubmissionReceiptSha256": "ca4f45901f346eb0381a7e71fe00c5f0462719eb0454cbd20a460fa765fdba3d",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-6455-6459/IMG_6456.jpeg",
+      "imageRightsStatus": "owner_attested_exact_file",
+      "imageOrigin": "owner_submitted_original",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "0dd90c6326fb41fc8115686723267e09245b519a6591da2e92e16424fd230b1c"
     },
     {
       "candidate": "Biocol Kids CTR orange",

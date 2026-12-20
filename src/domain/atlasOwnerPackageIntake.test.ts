@@ -166,7 +166,6 @@ test('round three authorized local photos remain on their exact identity keys', 
     assert.equal(atlasProductPhotoState(key).kind, 'available');
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   }
-  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-20')?.photo, null);
 });
 
 test('three approved replacement packshots preserve earlier manufacturer and identity references', () => {
@@ -207,7 +206,6 @@ test('four approved exact retail alternates stay in the identity-only atlas', ()
     assert.ok(record.priorIdentityEvidenceUrl);
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   }
-  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-20')?.photo, null);
 });
 
 test('round six source receipts bind the three owner-authorized photos to exact package keys', () => {
@@ -230,7 +228,6 @@ test('round six source receipts bind the three owner-authorized photos to exact 
     assert.equal(atlasProductPhotoState(key).kind, 'available');
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   }
-  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-20')?.photo, null);
 });
 
 test('Dana 60-count A+C+D+E uses only its own authorized carton', () => {
@@ -388,5 +385,38 @@ test('clean replacements retain separate original receipts and exact approved re
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_retail_file');
     assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
+  }
+});
+
+
+test('three exact owner-submitted packshots remain scoped to identity-only pages', () => {
+  const cases = [
+    ['artiman-zingaman-120', '۱۲۰ میلی‌لیتر', 'appetite_growth', 'IMG_6455.jpeg'],
+    ['bsk-clever-kids-200-30', '۳۰ میلی‌لیتر', 'supplement', 'IMG_6456.jpeg'],
+    ['hihealth-app-fizz-20', '۲۰ عدد', 'appetite_growth', 'IMG_6459.jpeg'],
+  ] as const;
+  for (const [slug, size, group, file] of cases) {
+    const key = 'pack:' + slug;
+    const product = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(product.pack, size);
+    assert.equal(product.group, group);
+    assert.equal(product.market, 'iran-pack');
+    assert.equal(product.evidenceType, 'owner_supplied');
+    assert.equal(product.photo?.rights, 'owner_attested_exact_file');
+    assert.equal(product.photo?.sha256, receipt.imageDerivativeSha256);
+    assert.equal(product.photo?.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(receipt.ownerSubmissionPath, 'docs/review/care-packshot-originals/20261220-6455-6459/' + file);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+  const orange = atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-20')!;
+  const kids = atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-kids-20')!;
+  assert.ok(kids.photo && orange.photo);
+  assert.notEqual(orange.photo.sha256, kids.photo.sha256);
+  assert.notEqual(orange.photo.originalSha256, kids.photo.originalSha256);
+  for (const key of ['pack:behestan-zinc-gluconate-orange-120', 'pack:kharazmi-l-arginine-peach-200']) {
+    assert.equal(atlasProductPhotoState(key).kind, 'missing');
   }
 });
