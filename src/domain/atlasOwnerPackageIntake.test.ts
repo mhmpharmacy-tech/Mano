@@ -584,7 +584,7 @@ test('recovered hygiene manufacturer photos retain their originals and source re
 
 
 test('retailer recovery photos preserve source files and exact identity scope', () => {
-  for (const slug of ['babyland-aloe-shampoo-200', 'babyland-lavender-shampoo-200', 'healthimin-zinc-gluconate-120', 'pelaroka-kids-120', 'prodentine-kids-icecream-70']) {
+  for (const slug of ['healthimin-zinc-gluconate-120', 'pelaroka-kids-120', 'prodentine-kids-icecream-70']) {
     const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
@@ -600,7 +600,7 @@ test('retailer recovery photos preserve source files and exact identity scope', 
 
 
 test('additional retail images retain original sources and identity scope', () => {
-  for (const slug of ['babyland-detangling-200', 'babyland-cleansing-water-200', 'nini-love-kids-body-lotion-200', 'fteco-pediatric-spacer', 'frice-kids-gel']) {
+  for (const slug of ['babyland-cleansing-water-200', 'fteco-pediatric-spacer', 'frice-kids-gel']) {
     const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
@@ -614,7 +614,7 @@ test('additional retail images retain original sources and identity scope', () =
 
 
 test('further retail images retain their original listing and source files', () => {
-  for (const slug of ['cerita-kids-fortifying-200', 'cerita-kids-anti-dandruff-200', 'babyland-kids-toothbrush-379', 'misswake-labubu-mouthwash-blue', 'misswake-labubu-mouthwash-pink']) {
+  for (const slug of ['babyland-kids-toothbrush-379', 'misswake-labubu-mouthwash-blue', 'misswake-labubu-mouthwash-pink']) {
     const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(row.sourceUrl, receipt.evidenceUrl);
@@ -629,7 +629,7 @@ test('further retail images retain their original listing and source files', () 
 
 
 test('last held hygiene and device photos retain their exact sources', () => {
-  for (const slug of ['irox-creamy-baby-body-wash', 'nini-love-hair-body-foam-150', 'irox-kids-anti-dandruff-200', 'fteco-nasal-aspirator', 'hydroderm-cradle-cap-30']) {
+  for (const slug of ['fteco-nasal-aspirator']) {
     const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(row.sourceUrl, receipt.evidenceUrl);
@@ -651,4 +651,95 @@ test('Rejoy Reborn 202 retains its exact retail photo', () => {
   assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
   const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
   assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+});
+
+test('hygiene approved photos keep variant identity, file receipts and clinical boundaries', () => {
+  const cases = [
+  [
+    "irox-kids-anti-dandruff-200",
+    "03f9338a8d0801bc889f4ee8bed939f48f6e12c6e29450be8356c55d7eecec1c",
+    "https://iranavandfar.com/wp-content/uploads/2020/11/Irox-Body-Anti-Dandruff-Shampoo.png",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/irox-kids-anti-dandruff-200.png",
+    "owner_attested_exact_manufacturer_file"
+  ],
+  [
+    "irox-creamy-baby-body-wash",
+    "604e776039a4c1e32c9f47757c5bada22aaaf9141d9097d4fb4ae67dab07da0c",
+    "https://ninisalam.com/wp-content/uploads/2020/09/شامپو-بدن-بچه-کرمی-ایروکس.jpg",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/irox-creamy-baby-body-wash.jpg",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "cerita-kids-fortifying-200",
+    "51d7ec3b88d68a1939d1ad0789c2bc59dbfaf9d394c2ff21401441f57ce5f9a4",
+    "https://hivaj.com/wp-content/uploads/2025/04/13365609-9d24-45be-a673-88b9dd21dbb6.webp?mano=1",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/cerita-kids-fortifying-200.webp",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "cerita-kids-anti-dandruff-200",
+    "bb0f22255679edc63f6b1715d41430740d850f96349763b4773bbd60d2289954",
+    "https://asamdaroo.com/wp-content/uploads/2024/07/Cerita-Anti-Dandruff-For-Kids-Shampoo-200-ml-600x600.jpg",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/cerita-kids-anti-dandruff-200.jpg",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "babyland-aloe-shampoo-200",
+    "311f2383c65e8be64ceab5d9587f2e69b923738cb217238cfb5fa91da07d9daf",
+    "https://shekofa.com/productGuide/EN/Babyland.pdf#page=3",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/babyland-aloe-shampoo-200.jpg",
+    "owner_attested_exact_manufacturer_file"
+  ],
+  [
+    "babyland-lavender-shampoo-200",
+    "0fb0552ade286ade1a4378ef6c2a08ff04a89d702ce4a4a1d52e880e7518b0ef",
+    "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Hypoallergenic-Lavender-Extract-Shampoo-200-Ml.jpg.webp",
+    "docs/review/care-packshot-originals/20261220-retail-recovery/babyland-lavender-shampoo-200.webp",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "babyland-detangling-200",
+    "dc8f9fad14b3f1d757a7ce14a8585b35b75963616c69d46aa960ddd16b538e05",
+    "https://shekofa.com/productGuide/EN/Babyland.pdf#page=6",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/babyland-detangling-200.jpg",
+    "owner_attested_exact_manufacturer_file"
+  ],
+  [
+    "nini-love-kids-body-lotion-200",
+    "6cea8d01ed967de77a55a4bcb1fb574fdd8fae305cb4cd45c1cc6213922972e9",
+    "https://shirazbaby.ir/wp-content/uploads/2026/07/nini-love-loction.webp",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/nini-love-kids-body-lotion-200.webp",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "nini-love-hair-body-foam-150",
+    "f28ca0eaedfe7de4c27bfab4c7967c06e61311b82b1c4a29f2dd7c677cee0a5d",
+    "https://shirazbaby.ir/wp-content/uploads/2026/07/nini-love-2in-1.webp",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/nini-love-hair-body-foam-150.webp",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "hydroderm-cradle-cap-30",
+    "f88a82a5891ec3a1ad3843ae24629b90b41c1e98877a4ccd03e02040b2fa83c9",
+    "https://mosbatesabz.com/wp-content/uploads/2022/06/hydroderm-cradle-cap-cream-1.jpg",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/hydroderm-cradle-cap-30.jpg",
+    "owner_attested_exact_retail_file"
+  ]
+] as const;
+  for (const [slug, hash, sourceUrl, archive, rights] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.sourceImageUrl, sourceUrl);
+    assert.equal(row.photo?.rights, rights);
+    assert.equal(receipt.imageDerivativeSha256, row.photo?.sha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    const bytes = readFileSync(new URL('../../' + archive, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+  }
+  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:babyland-aloe-shampoo-200')?.pack, '۲۰۰ میلی‌لیتر');
+  assert.notEqual(atlasOwnerPackageEntries.find(item => item.key === 'pack:babyland-aloe-shampoo-200')?.photo?.originalSha256, 'a5eb780617d83b8cfb8f425607fc4dd09056df05b982b49bfe7cd7eae6c87ff1');
 });
