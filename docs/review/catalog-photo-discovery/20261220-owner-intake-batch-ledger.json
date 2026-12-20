@@ -91,11 +91,20 @@
     {
       "candidate": "Behestan Zinc Gluconate orange syrup",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "9f2581d355a12c49a76f3572d766e92b6d60ecfe73dc41ca9c80cc251489657e",
+      "imageReceiptSha256": "e5d002d779c735a526a137b94628fa694d188fe0c1751ef3d6bed81cfa49b187",
       "catalogKey": "pack:behestan-zinc-gluconate-orange-120",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://asamdaroo.com/product/zinc-gluconate-oral-syrup-behestan-behdasht/"
+      "evidenceUrl": "https://www.marketban.com/product/mkb-8000023649281/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%DA%AF%D9%84%D9%88%DA%A9%D9%88%D9%86%D8%A7%D8%AA-%D8%A8%D9%87%D8%B3%D8%AA%D8%A7%D9%86-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-behestan-zink-gluconate",
+      "priorIdentityEvidenceUrl": "https://asamdaroo.com/product/zinc-gluconate-oral-syrup-behestan-behdasht/",
+      "priorIdentityEvidenceType": "market_reference",
+      "ownerSubmissionReceiptSha256": "9f2581d355a12c49a76f3572d766e92b6d60ecfe73dc41ca9c80cc251489657e",
+      "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-final-sourced-packshots/behestan-zinc-gluconate-orange-120.jpg",
+      "imageSourceUrl": "https://static.marketban.com/marketban/%D8%B3%D9%84%D8%A7%D9%85%D8%AA_%D9%88_%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C/%D9%85%DA%A9%D9%85%D9%84_%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C_%D9%88_%D9%88%D8%B1%D8%B2%D8%B4%DB%8C/%D9%85%DA%A9%D9%85%D9%84_%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84_%DA%A9%D9%88%D8%AF%DA%A9_%D9%88_%D9%86%D9%88%D8%B2%D8%A7%D8%AF/%D9%85%DA%A9%D9%85%D9%84_%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C_%DA%A9%D9%88%D8%AF%DA%A9/8000023649281.jpg",
+      "imageRightsStatus": "owner_attested_exact_pinned_cdn_file",
+      "imageOrigin": "authorized_retail_listing_linked_cdn",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "ef9494875b041c30c11d144390d20ab0e194958ae364973ef86cbfc182b503fc"
     },
     {
       "candidate": "Drasanvi Sananitos (exact variant requires review)",
@@ -862,11 +871,20 @@
     {
       "candidate": "L-Arginine peach 200 mL (maker unreadable)",
       "proposedSection": "appetite_growth",
-      "imageReceiptSha256": "f1d038a6875a28fa5685d9d7d0fc06b3dfd906138ba4717eae808c2323919fc4",
+      "imageReceiptSha256": "5ed317e30db83cc0f0f21d5e6e633bf905d8243bfc5cfe07e354d5f8a64e34b6",
       "catalogKey": "pack:kharazmi-l-arginine-peach-200",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://mer30daru.com/product/461716/kharazmi-l-arginine-syrup/"
+      "evidenceUrl": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_74547366/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%D9%86%DB%8C%D9%86-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%DB%8C-200-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+      "priorIdentityEvidenceUrl": "https://mer30daru.com/product/461716/kharazmi-l-arginine-syrup/",
+      "priorIdentityEvidenceType": "market_reference",
+      "ownerSubmissionReceiptSha256": "f1d038a6875a28fa5685d9d7d0fc06b3dfd906138ba4717eae808c2323919fc4",
+      "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-final-sourced-packshots/kharazmi-l-arginine-peach-200.jpg",
+      "imageSourceUrl": "https://dkstatics-public.digikala.com/digikala-products/62ade193b4e87c8958df4e39d19d9cd16c877c5f_1720182984.jpg?x-oss-process=image%2Fresize%2Cm_lfit%2Ch_800%2Cw_800%2Fquality%2Cq_90",
+      "imageRightsStatus": "owner_attested_exact_pinned_cdn_file",
+      "imageOrigin": "authorized_retail_listing_linked_cdn",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "0c5cbe79b6d6a3dfa528c4221b5fd3c477f34a3bff5669783898bb38d787cf67"
     },
     {
       "candidate": "L-Arginine chocolate (maker unreadable)",

@@ -304,7 +304,6 @@ test('Mirabel is a local topical pack and Sananitos retains the foreign manufact
     assert.equal(atlasProductPhotoState(key).kind, 'available');
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   }
-  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:behestan-zinc-gluconate-orange-120')?.photo, null);
 });
 
 test('Kolitic 30 mL uses the authorized exact carton without reusing it for Colicaid', () => {
@@ -416,7 +415,41 @@ test('three exact owner-submitted packshots remain scoped to identity-only pages
   assert.ok(kids.photo && orange.photo);
   assert.notEqual(orange.photo.sha256, kids.photo.sha256);
   assert.notEqual(orange.photo.originalSha256, kids.photo.originalSha256);
-  for (const key of ['pack:behestan-zinc-gluconate-orange-120', 'pack:kharazmi-l-arginine-peach-200']) {
-    assert.equal(atlasProductPhotoState(key).kind, 'missing');
+});
+
+
+test('the final two exact photos are tied to their specific cross-host source receipts', () => {
+  const cases = [
+    ['pack:behestan-zinc-gluconate-orange-120', '۱۲۰ میلی‌لیتر', 'www.marketban.com', 'static.marketban.com'],
+    ['pack:kharazmi-l-arginine-peach-200', '۲۰۰ میلی‌لیتر', 'nariix.com', 'dkstatics-public.digikala.com'],
+  ] as const;
+  for (const [key, pack, listingHost, photoHost] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    const photo = row.photo!;
+    assert.equal(row.market, 'iran-pack');
+    assert.equal(row.pack, pack);
+    assert.equal(row.evidenceType, 'market_and_reviewed_pinned_cdn_pack');
+    assert.equal(photo.rights, 'owner_attested_exact_pinned_cdn_file');
+    assert.equal(new URL(row.sourceUrl).hostname, listingHost);
+    assert.equal(new URL(photo.sourceImageUrl!).hostname, photoHost);
+    assert.equal(photo.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(photo.sha256, receipt.imageDerivativeSha256);
+    assert.equal(photo.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.match(receipt.sourceOriginalPath!, /20261220-final-sourced-packshots/);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), photo.originalSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, market: 'foreign' }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, key: 'pack:another-pack', photo: { ...photo, path: '/assets/images/products/mano-intake-another-pack.webp' } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, sourceUrl: row.sourceUrl + '?alternate=1' }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, originalSha256: '0'.repeat(64) } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, sourceImageUrl: 'https://' + photoHost + '/other.jpg' } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
+  assert.equal(atlasOwnerPackageEntries.length, 85);
+  assert.ok(atlasOwnerPackageEntries.every(entry => atlasProductPhotoState(entry.key).kind === 'available'));
 });
