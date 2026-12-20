@@ -30,6 +30,30 @@ const special:Record<string,ResidualReference>={
     iranNoticeUrl:'https://www.nestle.ir/fa/media/pressreleases/allpressreleases/%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D9%87-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%B4%D8%B1%DA%A9%D8%AA-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-0',
   },
 };
+// Detail-only links to already published packages. Different strengths never become
+// the selected product photo or a clinical/label approval.
+const sameBrandOtherStrength: Record<string, {sourceKey:string; path:string; targetStrength:string; sourceStrength:string; manufacturer:string; title:string}> = {
+  'family:amorax-dana': {
+    sourceKey:'family:amorax-dana-125',
+    path:'/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp',
+    targetStrength:'250 mg/5 mL', sourceStrength:'125 mg/5 mL', manufacturer:'داروسازی دانا', title:'آموراکس دانا ۱۲۵ mg/5 mL'
+  },
+  'family:cephalexin-jaber-125': {
+    sourceKey:'family:cephalexin-jaber-250',
+    path:'/assets/images/published-products/80a6e229c39f9ee73788420147fc62836d36d873a56aa99a5d11cc04d6d46c8e.webp',
+    targetStrength:'125 mg/5 mL', sourceStrength:'250 mg/5 mL', manufacturer:'جابر ابن حیان', title:'کفالکس جابر ابن حیان ۲۵۰ mg/5 mL'
+  },
+  'family:cephalexin-loghman-125': {
+    sourceKey:'family:cephalexin-loghman-250',
+    path:'/assets/images/published-products/0de46c123e9c2dd511ca6b70e35f7f4dcff09f0f112bad4972bde17de2ea8263.webp',
+    targetStrength:'125 mg/5 mL', sourceStrength:'250 mg/5 mL', manufacturer:'لقمان', title:'سفالکسین لقمان ۲۵۰ mg/5 mL'
+  },
+  'family:cephalexin-kowsar-125': {
+    sourceKey:'family:cephalexin-kowsar-250',
+    path:'/assets/images/published-products/18dc5371f089302811057f778c4fac8c28efee7011ea3ef249ac719b910eeedf.webp',
+    targetStrength:'125 mg/5 mL', sourceStrength:'250 mg/5 mL', manufacturer:'کوثر', title:'سفالکسین کوثر ۲۵۰ mg/5 mL'
+  },
+};
 const generalKeys=new Set(['family:alltone-folimax-30','family:vitabiotics-feroglobin-plus-liquid-200']);
 // Separate gallery-only references never enter the exact-public resolver or care-card matching.
 // These owner-reviewed images show another package. Keep them outside the
@@ -78,6 +102,20 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
       title:'پالمیکورت '+regionalPack.strengthFa+' · تصویر مرجع',
       warning:'تصویر مرجع؛ بسته‌بندی ایران تأیید نشده. غلظت را از روی بستهٔ خودتان بررسی کنید.',
     };
+  }
+  const otherStrength=sameBrandOtherStrength[key];
+  if(otherStrength){
+    const source=findActiveAtlasProduct(otherStrength.sourceKey);
+    const photo=findPublicAtlasProduct(otherStrength.sourceKey);
+    const a=product.reportedIdentity, b=source?.reportedIdentity;
+    if(source?.group==='medicine' && product.group==='medicine' && photo && !photo.representative &&
+      photo.visual.path===otherStrength.path && !photo.visual.identityConflictReferenceOnly &&
+      a?.strength===otherStrength.targetStrength && b?.strength===otherStrength.sourceStrength &&
+      a.manufacturer===otherStrength.manufacturer && b.manufacturer===otherStrength.manufacturer &&
+      a.active && a.active===b.active && a.form && a.form===b.form){
+      return {kind:'related_strength',path:otherStrength.path,title:'بسته با غلظت متفاوت: '+otherStrength.title,
+        warning:'این تصویر فقط برای شناخت بسته با غلظت متفاوت است. عکس دقیق محصول انتخابی نیست و برای تعیین دوز یا جایگزینی استفاده نشود.'};
+    }
   }
   if(reviewedAlternateKeys.has(key)){
     const row=representatives.entries.find(v=>v.productKey===key);
