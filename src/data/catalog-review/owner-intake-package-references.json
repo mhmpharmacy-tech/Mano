@@ -2425,6 +2425,44 @@
         "sha256": "1fd71e887da935860946176f8f5fefad23e7f503b924b39b8791d2a6d79d636f",
         "originalSha256": "b910a53a89e0e85cc6fc26672c45ff1ec58fcc95824f0f303283e0ea696dc55a"
       }
+    },
+    {
+      "key": "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "ویتامین د۳ هلثی کیدز هلند اند بارت",
+      "nameEn": "Holland & Barrett Healthy Kids Vitamin D3 Liquid Drops 30 mL",
+      "brand": "Holland & Barrett",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3 (طبق نمای بسته)",
+      "market": "foreign",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6420-6436/IMG_6422.png",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-holland-barrett-healthy-kids-vitamin-d3-30.webp",
+        "sha256": "70a823675b7d2f8fe08d9bdc60ad5fc418060bda0c8fb97caca36d4535eb9761",
+        "originalSha256": "e7cc324f835be1d712c09ef4edc0c047f6528b04b7c0bd096fab2e8c421a743c"
+      }
+    },
+    {
+      "key": "pack:pedia-d3-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "پدیا د۳ قطره خوراکی",
+      "nameEn": "Pedia D3 Oral Drops 30 mL",
+      "brand": "Pedia D3",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "ویتامین D3 (طبق نمای بسته)",
+      "market": "unspecified",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6420-6436/IMG_6424.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pedia-d3-30.webp",
+        "sha256": "a4ce109441ddfee3c5bf879c384c52da76107a8f78e2d5ab6079fb26085fb43d",
+        "originalSha256": "acc0842707e4f80189ef4aab63cc7e4679b2a443272aa13d0184cd2ff1bcfed5"
+      }
     }
   ]
 }

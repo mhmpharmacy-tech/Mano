@@ -1796,6 +1796,38 @@
       "publicationScope": "visual_identification_only",
       "imageDerivativeSha256": "1fd71e887da935860946176f8f5fefad23e7f503b924b39b8791d2a6d79d636f",
       "identityReview": "شناسایی ظاهری بر پایه تصویر ارسالی؛ متن و دوز بالینی تأیید نشده است."
+    },
+    {
+      "candidate": "Holland & Barrett Healthy Kids Vitamin D3 Liquid Drops 30 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "e7cc324f835be1d712c09ef4edc0c047f6528b04b7c0bd096fab2e8c421a743c",
+      "catalogKey": "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6420-6436/IMG_6422.png",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-batch-6420-6436/IMG_6422.png",
+      "imageRightsStatus": "owner_supplied",
+      "imageOrigin": "owner_submitted_original",
+      "clinicalApprovalGranted": false,
+      "publicationScope": "visual_identification_only",
+      "imageDerivativeSha256": "70a823675b7d2f8fe08d9bdc60ad5fc418060bda0c8fb97caca36d4535eb9761",
+      "identityReview": "شناسایی ظاهری بر پایه تصویر ارسالی؛ متن و دوز بالینی تأیید نشده است."
+    },
+    {
+      "candidate": "Pedia D3 Oral Drops 30 mL",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "acc0842707e4f80189ef4aab63cc7e4679b2a443272aa13d0184cd2ff1bcfed5",
+      "catalogKey": "pack:pedia-d3-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261220-batch-6420-6436/IMG_6424.jpeg",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261220-batch-6420-6436/IMG_6424.jpeg",
+      "imageRightsStatus": "owner_supplied",
+      "imageOrigin": "owner_submitted_original",
+      "clinicalApprovalGranted": false,
+      "publicationScope": "visual_identification_only",
+      "imageDerivativeSha256": "a4ce109441ddfee3c5bf879c384c52da76107a8f78e2d5ab6079fb26085fb43d",
+      "identityReview": "شناسایی ظاهری بر پایه تصویر ارسالی؛ متن و دوز بالینی تأیید نشده است."
     }
   ],
   "ownerDirectedCatalogUse": true,
