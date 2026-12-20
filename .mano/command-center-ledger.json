@@ -1776,6 +1776,27 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50611340335/attempts/2"
       ],
       "note": "Exact-head Android rerun passed unit tests and synthetic emulator journey. Main delta is one review runbook; real delivery, handset and care deployment remain unverified."
+    },
+    {
+      "id": "mano-intake-827-2e24fe3-ci-14-pass",
+      "type": "test",
+      "observed_main": "ddf070a93f14cbeedf2ba4453503a3ad330ed4a7",
+      "status": "pr_head_14_workflows_success",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50632899703",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50632899632"
+      ],
+      "note": "Prior #827 head passed Chromium, Firefox, Android and 11 other workflows; not merged."
+    },
+    {
+      "id": "mano-intake-827-dd00d49-evidence",
+      "type": "image-review",
+      "observed_main": "ddf070a93f14cbeedf2ba4453503a3ad330ed4a7",
+      "status": "pr_only_sources_updated",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/dd00d4955c019a3e37e3985104a3b6f2d59bf763"
+      ],
+      "note": "Five new label notes and two strengthened notes; three exact Liqo photo candidates documented, reuse unconfirmed. No runtime image, dose, merge or deployment."
     }
   ]
 }
