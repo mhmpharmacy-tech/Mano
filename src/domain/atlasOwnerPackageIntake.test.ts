@@ -14,7 +14,7 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 77);
+  assert.equal(ledger.entries.length, 78);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
@@ -151,4 +151,32 @@ test('round three authorized local photos remain on their exact identity keys', 
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   }
   assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-20')?.photo, null);
+});
+
+test('three approved replacement packshots preserve earlier manufacturer and identity references', () => {
+  const keys = ['barij-baby-colic-120', 'dineh-gripe-water-120', 'karen-enterameal-pediatrics-vanilla-400'];
+  const groups = ['colic_support', 'colic_support', 'special_nutrition'];
+  for (const [i, slug] of keys.entries()) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const record = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.group, groups[i]);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(row.photo?.sourceImageUrl, record.imageSourceUrl);
+    assert.ok(record.priorIdentityEvidenceUrl);
+    assert.notEqual(record.priorIdentityEvidenceUrl, record.evidenceUrl);
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:dana-omega3-plus-acde-60')?.photo, null);
+});
+
+test('Bio-Basics added by #830 keeps its exact original and derivative', () => {
+  const key = 'pack:bio-basics-children-30';
+  const record = ledger.entries.find(entry => entry.catalogKey === key)!;
+  const product = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  assert.equal(record.mainIntegrationCommit, '78070d732d4a29614e187e30c45da5efd2e13ba4');
+  assert.equal(product.sourceUrl, 'https://www.naturesonly.ir/bio-basics-children');
+  assert.equal(product.photo?.sha256, record.imageDerivativeSha256);
+  const bytes = readFileSync(new URL('../../' + record.sourceOriginalPath!, import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), product.photo?.originalSha256);
 });

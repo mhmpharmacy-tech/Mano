@@ -13,3 +13,7 @@ Three clean Iranian references were visually matched. No files are authorized by
 | pack:karen-enterameal-pediatrics-vanilla-400 | [source page](https://digionlinepharmacy.com/wp-content/uploads/2022/07/EntraMeal-Pediatrics.jpg) · [image](https://digionlinepharmacy.com/wp-content/uploads/2022/07/EntraMeal-Pediatrics.jpg) | be1ab65468d3499729c1a903ff0f1349897c4a87860510961deda42c7276006e | Rejected: repeated retailer watermark in the source. |
 
 PediaWell direct images remain unavailable, and the original source for Kolitic was accessible without suitable package image bytes. This review does not resolve concentrations, pediatric indications, or dosing.
+
+## Scoped follow-up authorization
+
+The owner attested reuse of the first three exact files on 2026-12-20. Their 1600 px lossless derivatives are connected to the existing identification pages in this draft; earlier identity sources remain recorded in the ledger. Other observations remain on hold. No therapeutic, dosing, or clinical flags changed.

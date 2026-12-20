@@ -118,11 +118,17 @@
     {
       "candidate": "Barij Baby Colic",
       "proposedSection": "colic_support",
-      "imageReceiptSha256": "d32ba5b68af9af29e9d2b058bbc68f163cf4708c47d2b2b3d942eb37a236cdf1",
+      "imageReceiptSha256": "1a6b6650f11a1747e3d712f40c837ec5aa1b36334254849285bb52a52dd6b48f",
       "catalogKey": "pack:barij-baby-colic-120",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://barijessence.com/product/baby-colic/"
+      "evidenceUrl": "https://mosbatesabz.com/product/barij-essence-baby-colic-syrup/",
+      "priorIdentityEvidenceUrl": "https://barijessence.com/product/baby-colic/",
+      "priorIdentityEvidenceType": "maker_and_pack",
+      "ownerSubmissionReceiptSha256": "d32ba5b68af9af29e9d2b058bbc68f163cf4708c47d2b2b3d942eb37a236cdf1",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2023/12/Barij-Essence-Baby-Colic-Syrup-120-ml.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "a15013b893d497e33e509751575679f3d8217054b4c3c7e4131bef9ae6e76abe"
     },
     {
       "candidate": "BioFormula Osteokid chocolate 200 mL",
@@ -136,11 +142,17 @@
     {
       "candidate": "Karen EnteraMeal Pediatrics whey vanilla 400 g",
       "proposedSection": "special_nutrition",
-      "imageReceiptSha256": "ee9c0a02bb617fef697992b89b33b0abadf9c4648a1c07fc487aae642f77d01d",
+      "imageReceiptSha256": "e744efd126280e18dbe80e35d647b3933e9d38b45ef653f53f7011ce976ff8b9",
       "catalogKey": "pack:karen-enterameal-pediatrics-vanilla-400",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://ebneyamin.ir/Store/karen-pediatrics-entera-meal-400-g/"
+      "evidenceUrl": "https://mosbatesabz.com/product/karen-pediatrics-entera-meal-400-g/",
+      "priorIdentityEvidenceUrl": "https://ebneyamin.ir/Store/karen-pediatrics-entera-meal-400-g/",
+      "priorIdentityEvidenceType": "market_reference",
+      "ownerSubmissionReceiptSha256": "ee9c0a02bb617fef697992b89b33b0abadf9c4648a1c07fc487aae642f77d01d",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Karen-Pediatrics-Entera-Meal-400-g-vanilla-flavour-پودر-انترامیل-کودکان-کارن-400-گرم-با-طعم-وانیل.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "b20a952a5c1335f8aff04a7dfcca643cc454adaa5f61c5ae1e28f9fcf7a47cd0"
     },
     {
       "candidate": "EuRho Vital MinaJuice orange 200 mL",
@@ -676,11 +688,17 @@
     {
       "candidate": "Dineh Gripe Water",
       "proposedSection": "colic_support",
-      "imageReceiptSha256": "e841316df13efb666fa1c23403a87eb470a02fca32b069825e7bc31da458267e",
+      "imageReceiptSha256": "d665abe2b264f9a6e81e58e190667e930c9ea82270c74396a32dea25ed0c181f",
       "catalogKey": "pack:dineh-gripe-water-120",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://ebneyamin.ir/Store/dineh-gripe-water-herbal-syrup-120-ml/"
+      "evidenceUrl": "https://mosbatesabz.com/product/dineh-gripe-water-herbal-syrup-120-ml/",
+      "priorIdentityEvidenceUrl": "https://ebneyamin.ir/Store/dineh-gripe-water-herbal-syrup-120-ml/",
+      "priorIdentityEvidenceType": "market_reference",
+      "ownerSubmissionReceiptSha256": "e841316df13efb666fa1c23403a87eb470a02fca32b069825e7bc31da458267e",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Gripe-Water-Herbal-Syrup-120-1.jpg.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "8ab9af823357e41f0cd2859f5e76220d9a41dd857a988ff4784363d7d4f22027"
     },
     {
       "candidate": "Pepazym lactase oral drops 15 mL",
@@ -801,6 +819,18 @@
       "existingCatalogKey": "family:gripe-mixture-nurse-harveyse",
       "decisionEvidence": "145 mL not Minoo 120 mL",
       "investigatedSourceUrl": "https://digionlinepharmacy.com/product/nurse-harvey-gripe-mixture/"
+    },
+    {
+      "candidate": "Natures Only Bio-Basics Children chewable tablets, 30",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "117b021fec4b7ec6f0556005bb5ed1e03b59064192868efc87b1e621a54dcd25",
+      "catalogKey": "pack:bio-basics-children-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://www.naturesonly.ir/bio-basics-children",
+      "imageDerivativeSha256": "fd176563b4b2f48396cd707866ffa8a1b2967de4d6a4f8fa93791d21e31ef50a",
+      "mainIntegrationCommit": "78070d732d4a29614e187e30c45da5efd2e13ba4",
+      "sourceOriginalPath": "docs/review/care-packshot-originals/naturesonly-bio-basics-children.webp"
     }
   ],
   "ownerDirectedCatalogUse": true,

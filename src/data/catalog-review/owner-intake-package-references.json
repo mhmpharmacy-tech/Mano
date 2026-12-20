@@ -465,9 +465,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://barijessence.com/product/baby-colic/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/barij-essence-baby-colic-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-barij-baby-colic-120.webp",
+        "sha256": "a15013b893d497e33e509751575679f3d8217054b4c3c7e4131bef9ae6e76abe",
+        "originalSha256": "1a6b6650f11a1747e3d712f40c837ec5aa1b36334254849285bb52a52dd6b48f",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2023/12/Barij-Essence-Baby-Colic-Syrup-120-ml.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:karen-enterameal-pediatrics-vanilla-400",
@@ -480,9 +486,15 @@
       "pack": "۴۰۰ گرم",
       "ingredients": "پروتئین وی (شیر)",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/karen-pediatrics-entera-meal-400-g/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/karen-pediatrics-entera-meal-400-g/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-karen-enterameal-pediatrics-vanilla-400.webp",
+        "sha256": "b20a952a5c1335f8aff04a7dfcca643cc454adaa5f61c5ae1e28f9fcf7a47cd0",
+        "originalSha256": "e744efd126280e18dbe80e35d647b3933e9d38b45ef653f53f7011ce976ff8b9",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Karen-Pediatrics-Entera-Meal-400-g-vanilla-flavour-پودر-انترامیل-کودکان-کارن-400-گرم-با-طعم-وانیل.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:arian-dr-kids-orange-300",
@@ -834,9 +846,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/dineh-gripe-water-herbal-syrup-120-ml/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/dineh-gripe-water-herbal-syrup-120-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-dineh-gripe-water-120.webp",
+        "sha256": "8ab9af823357e41f0cd2859f5e76220d9a41dd857a988ff4784363d7d4f22027",
+        "originalSha256": "d665abe2b264f9a6e81e58e190667e930c9ea82270c74396a32dea25ed0c181f",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Gripe-Water-Herbal-Syrup-120-1.jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:barij-appetizer-elephant-120",
@@ -1249,6 +1267,25 @@
         "sha256": "cb2391e11783c56dcea62f07426238a3dede578024dcee2c2d34a7340910b8c8",
         "originalSha256": "602c20296e53b16d89b813e44fcf0328ebbe10b9cfc09eec463147b5b6cab236",
         "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:bio-basics-children-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "بایوبیسیکس چیلدرن",
+      "nameEn": "Bio-Basics Children",
+      "brand": "Natures Only",
+      "form": "قرص جویدنی",
+      "pack": "۳۰ عدد",
+      "ingredients": "مولتی‌ویتامین و مینرال",
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://www.naturesonly.ir/bio-basics-children",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bio-basics-children-30.webp",
+        "sha256": "fd176563b4b2f48396cd707866ffa8a1b2967de4d6a4f8fa93791d21e31ef50a",
+        "originalSha256": "117b021fec4b7ec6f0556005bb5ed1e03b59064192868efc87b1e621a54dcd25"
       }
     }
   ]
