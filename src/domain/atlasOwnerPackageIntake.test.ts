@@ -306,3 +306,20 @@ test('Kolitic 30 mL uses the authorized exact carton without reusing it for Coli
   assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:meyer-colicaid-30')?.photo, null);
 });
+
+test('Nature’s Plenty Teens 30 capsules does not replace the Kids effervescent pack', () => {
+  const teenKey = 'pack:natures-plenty-teens-multi-30';
+  const kidsKey = 'pack:natures-plenty-kids-multi-effervescent-strawberry-20';
+  const teen = atlasOwnerPackageEntries.find(item => item.key === teenKey)!;
+  const kids = atlasOwnerPackageEntries.find(item => item.key === kidsKey)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === teenKey)!;
+  assert.equal(teen.pack, '۳۰ عدد');
+  assert.equal(teen.photo?.rights, 'owner_attested_exact_retail_file');
+  assert.equal(teen.photo?.originalSha256, 'a120ef82c79694e22b8c069c850bc259980bf25cfc3a2bf4142102da1fc25874');
+  assert.equal(teen.photo?.sourceImageUrl, receipt.imageSourceUrl);
+  assert.equal(teen.photo?.sha256, receipt.imageDerivativeSha256);
+  assert.ok(kids.photo);
+  assert.notEqual(teen.photo?.sha256, kids.photo.sha256);
+  assert.equal(atlasProductPhotoState(teenKey).kind, 'available');
+  assert.equal(findActiveAtlasProduct(teenKey)?.packageIdentificationOnly, true);
+});

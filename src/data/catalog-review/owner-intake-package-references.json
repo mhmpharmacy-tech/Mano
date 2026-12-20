@@ -668,10 +668,16 @@
       "form": "کپسول",
       "pack": "۳۰ عدد",
       "ingredients": "مولتی‌ویتامین",
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://digionlinepharmacy.com/product/natures-plenty-multivitamin-for-teenagers-30-capsules/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/natures-plenty-multivitamin-for-teenagers/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-natures-plenty-teens-multi-30.webp",
+        "sha256": "9453dff523544751c11dce545b410bf5f168e931819857dde8bb841e46523b29",
+        "originalSha256": "a120ef82c79694e22b8c069c850bc259980bf25cfc3a2bf4142102da1fc25874",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2025/10/Natures-Plenty-Multivitamin-For-Teenagers-30-Capsules.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:artiman-zingaman-120",

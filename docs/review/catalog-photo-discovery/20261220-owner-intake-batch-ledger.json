@@ -482,11 +482,19 @@
     {
       "candidate": "Nature’s Plenty Multivitamin Teens",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "f07dcd095a3e57b0ce756d06da30cdb58057c3a98efd34750119595dd2c19072",
+      "imageReceiptSha256": "a120ef82c79694e22b8c069c850bc259980bf25cfc3a2bf4142102da1fc25874",
       "catalogKey": "pack:natures-plenty-teens-multi-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://digionlinepharmacy.com/product/natures-plenty-multivitamin-for-teenagers-30-capsules/"
+      "evidenceUrl": "https://mosbatesabz.com/product/natures-plenty-multivitamin-for-teenagers/",
+      "priorIdentityEvidenceUrl": "https://digionlinepharmacy.com/product/natures-plenty-multivitamin-for-teenagers-30-capsules/",
+      "priorIdentityEvidenceType": "market_reference",
+      "ownerSubmissionReceiptSha256": "f07dcd095a3e57b0ce756d06da30cdb58057c3a98efd34750119595dd2c19072",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2025/10/Natures-Plenty-Multivitamin-For-Teenagers-30-Capsules.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "9453dff523544751c11dce545b410bf5f168e931819857dde8bb841e46523b29",
+      "priorMarketClassification": "unspecified",
+      "marketClassificationBasis": "Persian-labeled carton in the exact Iranian pharmacy listing, listing country of manufacture Iran; no regulatory or clinical status inferred."
     },
     {
       "candidate": "Vitabiotics Wellkid Multi-Vitamin Liquid",
