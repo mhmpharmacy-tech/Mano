@@ -1171,6 +1171,27 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50565645977"
       ],
       "note": "Owner-confirmed public Atlas removal only. Shared clinical visibility, underlying identity and Android source remain unchanged. Live release not asserted."
+    },
+    {
+      "id": "draft-630-a247caf2-retired-atlas-target",
+      "type": "test",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "static_pass_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/630",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/a247cafb2b2a4d7933f5c4eab86f9b77e963fea6"
+      ],
+      "note": "Draft-only queue excludes retired Mahhakim 60 mL liquid; six source leads retain false approval/runtime flags. YAML/Python and evidence read-back pass; no gallery, clinical or Android changes."
+    },
+    {
+      "id": "draft-810-1a63792a-formula-evidence-index",
+      "type": "test",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "diff_verified_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/810"
+      ],
+      "note": "One provenance index preserves exact references to nine absent review artifacts from #746 and #728. No image bytes, active product records or deployment changes."
     }
   ]
 }
