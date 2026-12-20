@@ -99,6 +99,32 @@ def inventory(root):
             if jaber.get(field) != expected:
                 raise ValueError(f"Unexpected {field} path in {jaber_path}")
             paths.add(expected)
+    # Only the three published domestic entries are consumed by the validator.
+    # Do not stage the unrelated foreignReference or the entire review folder.
+    four_path = "docs/review/catalog-photo-discovery/20261220-owner-four-packshots.json"
+    if four_path in paths:
+        four = json.loads(resolve_inside(root, four_path).read_text(encoding="utf-8"))
+        folder = "docs/review/assets/20261220-owner-four-packshots"
+        allowed = {"tehranchemie": ("family:coamoxiclav-tehranchemie-125", "png"),
+                   "kowsar": ("family:cephalexin-kowsar-250", "jpeg"),
+                   "loghman": ("family:cephalexin-loghman-250", "webp")}
+        seen = set()
+        for row in four["entries"]:
+            slug = row.get("slug")
+            if slug not in allowed or slug in seen or row.get("productKey") != allowed[slug][0]:
+                raise ValueError(f"Unexpected or duplicate entry in {four_path}")
+            seen.add(slug)
+            for field, name in (
+                ("sourceOriginal", f"{slug}-source.{allowed[slug][1]}"),
+                ("generatedOriginal", f"{slug}-generated.png"),
+                ("normalized", f"{slug}-normalized.webp"),
+            ):
+                expected = f"{folder}/{name}"
+                if row.get(field) != expected:
+                    raise ValueError(f"Unexpected {field} path in {four_path}")
+                paths.add(expected)
+        if seen != set(allowed):
+            raise ValueError(f"Missing published entry in {four_path}")
     return sorted(paths)
 
 
