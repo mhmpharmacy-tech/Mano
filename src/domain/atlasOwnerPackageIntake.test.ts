@@ -8,7 +8,7 @@ import ledger from '../../docs/review/catalog-photo-discovery/20261220-owner-int
 import intake from '../data/catalog-review/owner-intake-package-references.json';
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 100);
+  assert.equal(ledger.entries.length, 102);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
@@ -116,5 +116,21 @@ test('new owner submissions retain original receipts and only clean matching pho
     assert.equal(row.evidenceType, 'owner_supplied');
     assert.equal(receipt.imageReceiptSha256, row.photo!.originalSha256);
     assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
+});
+
+test('clean replacements retain separate original receipts and exact approved retail sources', () => {
+  const cases = [
+    ['vitokid-alhavi-multivitamin-30', 'asamdaroo.com', 'a096205a8f3defc64cf8bcc81e4547fe51c505f7b02a890002eec1043be3bd0e'],
+    ['supplex-calcium-300', 'witalife.com', '18d504995e9a5769bb20e27eac401b53dd5db7fd5f9e8ef7f4bd5223615ff2f5'],
+  ];
+  for (const [slug, host, previous] of cases) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    assert.equal(row.evidenceType, 'market_and_reviewed_pack');
+    assert.equal(new URL(row.photo!.sourceImageUrl!).hostname, host);
+    assert.notEqual(row.photo!.originalSha256, previous);
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
   }
 });
