@@ -493,7 +493,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.length, 129);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 113);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 114);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -661,4 +661,18 @@ test('three Ramin24 images preserve exact colors and do not infer the Frice pack
     const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-ramin-oral/' + slug + '.' + ext, import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
   }
+});
+
+test('Rejoy R202S visual reference binds to the clean approved blister file', () => {
+  const key = 'pack:rejoy-reborn-toothbrush-202';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  assert.equal(row.photo?.sourceImageUrl, 'https://bazaarshiraz.ir/wp-content/uploads/2026/10/e443efddb5f2273f50b6603767ebb9d7a550c7e0_1734951263-1.jpg');
+  assert.equal(row.photo?.originalSha256, '41b5d64b56d9c3e0ce23aac776f91277b5fe2c3367e0eb0eee0d0b999553c458');
+  assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+  assert.equal(receipt.clinicalApprovalGranted, false);
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-rejoy/rejoy-reborn-toothbrush-202.jpg', import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo?.originalSha256);
 });
