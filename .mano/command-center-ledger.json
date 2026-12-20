@@ -1244,6 +1244,18 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/be2faec6c5f38def232a27580e7db8cad21f9f6c"
       ],
       "note": "Separate untimed misleading-match rehearsal. Fourteen synthetic assertions and existing scorer/28 adapter checks passed; 24 observation slots remain blank. No browser render verified for the new sheet and no pharmacist was measured."
+    },
+    {
+      "id": "release-readiness-328c91a-20261220",
+      "type": "blocker",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "main_ci_pass_exact_public_archive_unavailable",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/665",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/636",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/806"
+      ],
+      "note": "Eight main groups successful. Exact #806 web and disposable passkey passed; not provider acceptance. Latest #636 archive build had all three upload steps skipped and zero artifacts. Historical fixture expires 2026-12-24; not usable for current-main approval."
     }
   ]
 }
