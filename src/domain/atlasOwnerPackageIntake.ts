@@ -31,6 +31,12 @@ const pinnedRetailCdnPhotos = new Map<string, { listing: string; image: string; 
 
 function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
   if (row.evidenceType === 'retailer_and_reviewed_pack') {
+    if (row.key === 'pack:fteco-nasal-aspirator') {
+      return row.market === 'iran-pack' && row.photo?.rights === 'retailer_published_source'
+        && row.sourceUrl === "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%BE%D9%88%D8%A7%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C/pid_7615640/%D9%BE%D9%88%D8%A7%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C-%D9%86%D9%88%D8%B2%D8%A7%D8%AF-%D8%A7%D9%81-%D8%AA%DB%8C-%D8%A7%DB%8C-%DA%A9%D9%88-%DA%A9%D8%AF-AB12/"
+        && row.photo.sourceImageUrl === "https://dkstatics-public.digikala.com/digikala-products/113411983.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90"
+        && row.photo.originalSha256 === "f2b7ed46eea3153d5a2890a5b42b508258e83aae6b267e6032d383febaa47831";
+    }
     if (row.market !== 'iran-pack' || row.photo?.rights !== 'retailer_published_source' || !row.photo.sourceImageUrl) return false;
     try {
       const listing = new URL(row.sourceUrl);
