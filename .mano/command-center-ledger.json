@@ -1920,6 +1920,29 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/829"
       ],
       "note": "Pack volume and flavor visible in downloaded original; no watermark visible. No import and no label, dosing, or clinical approval."
+    },
+    {
+      "id": "mano-intake-829-05ef97b-final-two",
+      "type": "image-review",
+      "observed_main": "51a3fa67d620b12b730f1e68227aefb3ade712ca",
+      "status": "authorized_exact_photos_on_draft_85_of_85",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/05ef97b004746a9706ce195553434899e5460315",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/829"
+      ],
+      "note": "Exact Behestan orange 120 mL and Kharazmi peach 200 mL originals and derivatives verified. Catalog 85/85 in draft; 68 local tests and image validator passed. Not merged or deployed."
+    },
+    {
+      "id": "mano-intake-829-last-two-5ed317e-correction",
+      "type": "image-review",
+      "observed_main": "51a3fa67d620b12b730f1e68227aefb3ade712ca",
+      "catalog_id": "pack:kharazmi-l-arginine-peach-200",
+      "original_sha256": "5ed317e30db83cc0f0f21d5e6e633bf905d8243bfc5cfe07e354d5f8a64e34b6",
+      "status": "correct_original_hash_same_observed_download",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/05ef97b004746a9706ce195553434899e5460315"
+      ],
+      "note": "Corrects two missing hex characters in mano-intake-829-last-two-5ed317e. Exact same downloaded file/link, no source change."
     }
   ]
 }
