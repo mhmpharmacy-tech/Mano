@@ -8,7 +8,7 @@ import ledger from '../../docs/review/catalog-photo-discovery/20261220-owner-int
 import intake from '../data/catalog-review/owner-intake-package-references.json';
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 77);
+  assert.equal(ledger.entries.length, 93);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
@@ -105,4 +105,16 @@ test('retail evidence does not qualify without a reviewed exact image and scoped
     assert.equal(isAtlasOwnerPackageEntry({ ...row, market: 'foreign' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-orix-ors-orange-12')?.group, 'oral_rehydration');
+});
+
+
+test('new owner submissions retain original receipts and only clean matching photos', () => {
+  const keys = ['pack:simosed-sleep-120', 'pack:nutri-fizz-calcium-forte-500', 'pack:calciren-kharazmi-200'];
+  for (const key of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.evidenceType, 'owner_supplied');
+    assert.equal(receipt.imageReceiptSha256, row.photo!.originalSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
 });
