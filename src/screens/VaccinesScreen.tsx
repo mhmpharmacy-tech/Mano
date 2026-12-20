@@ -8,6 +8,7 @@ import {
 } from '../domain/vaccinationScheduleEngine.ts';
 import { toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
+import { AtlasDisclosure } from '../components/AtlasDisclosure.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 
@@ -254,7 +255,7 @@ export const VaccinesScreen: React.FC = () => {
                 <div className="text-[var(--mano-muted)]">
                   روش تجویز: {item.definition.administrationMethodFa}
                 </div>
-                <p className="text-[var(--mano-muted)]">{item.definition.careNotesFa}</p>
+                <AtlasDisclosure tone="guidance" title="مراقبت پس از واکسن"><p className="text-[var(--mano-muted)]">{item.definition.careNotesFa}</p></AtlasDisclosure>
               </div>
 
               <div className="flex flex-wrap gap-2 pt-1">

@@ -222,19 +222,19 @@ async function verifyIronProductDesign(browser) {
     await search.fill('zzzznonexistent');
     assert.equal(await names.getByRole('status').isVisible(), true);
     await search.fill('');
-    const firstName = names.getByTestId('iron-compare-left');
-    const secondName = names.getByTestId('iron-compare-right');
-    await firstName.selectOption('var_iron_ferrofort');
+    const firstChoice = names.getByTestId('visual-compare-left-var_iron_ferrofort');
+    const duplicate = names.getByTestId('visual-compare-right-var_iron_ferrofort');
+    await firstChoice.click();
     assert.equal(await result.count(), 0, 'One selected product does not start a comparison');
-    await page.waitForFunction(() => document.querySelector('[data-testid=iron-compare-right] option[value=var_iron_ferrofort]')?.disabled === true);
-    await secondName.selectOption('var_iron_sideral');
+    assert.equal(await duplicate.isDisabled(), true);
+    await names.getByTestId('visual-compare-right-var_iron_sideral').click();
     await result.waitFor();
     assert.match(await result.innerText(), /مقدار ترکیبات فقط در صفحه/);
     await assertNoPageOverflow(page, '320px iron comparison');
     await page.setViewportSize({ width: 1024, height: 900 });
     await assertNoPageOverflow(page, '1024px iron comparison');
     assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
-    console.log('Iron product details and name-first comparison passed at mobile and desktop widths.');
+    console.log('Iron product details and image-first comparison passed at mobile and desktop widths.');
   } finally {
     await context.close();
   }
