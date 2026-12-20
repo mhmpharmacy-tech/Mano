@@ -1743,6 +1743,39 @@
         "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50610334666"
       ],
       "note": "Pin nine exact domestic package evidence files from current main validator's dynamic manifest; reject path alterations, duplicates and missing rows; omit unrelated foreign review source inputs. 13 direct unit tests pass; actual main manifest isolated inventory selects nine expected and zero unrelated foreign inputs. Readback verified both updated files. Draft CI queued, full exact-main archive and provider acceptance not verified."
+    },
+    {
+      "id": "mano-care-819-9e69060-postmerge",
+      "type": "test",
+      "observed_main": "9e69060512365b3fe9be41606b4d6271e7bac85e",
+      "status": "all_seven_triggered_push_workflows_success",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/819",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50612671665"
+      ],
+      "note": "Seven exact push workflows passed, including synthetic Android installation and participant screen navigation. No real handset or deployment test."
+    },
+    {
+      "id": "mano-care-820-1790aea-preview-merge",
+      "type": "merge",
+      "observed_main": "1790aea6fad07325ea0ff56d3ea6370bb130b87d",
+      "status": "merged_review_docs_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/820",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50611673391"
+      ],
+      "note": "Seven topic standalone review preview, README and validation script; no family runtime route, dosing numbers, or live activation."
+    },
+    {
+      "id": "mano-care-818-7c4b430-runbook-merge",
+      "type": "merge",
+      "observed_main": "7c4b430cdcaf797241cc4da11f712ec2665a7ed8",
+      "status": "merged_review_docs_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/818",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50611340335/attempts/2"
+      ],
+      "note": "Exact-head Android rerun passed unit tests and synthetic emulator journey. Main delta is one review runbook; real delivery, handset and care deployment remain unverified."
     }
   ]
 }
