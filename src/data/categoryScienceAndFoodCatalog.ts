@@ -567,6 +567,7 @@ export const INFANT_FORMULA_COMPARISON_CATALOG: IranianGuideProductCatalog = {
       howToUseFa: 'دستور آماده‌سازی را از روی بسته همین محصول بررسی کنید.',
       timingFa: 'مطابق دستور پزشک کودک.',
       storageOrSafetyNoteFa: 'شرایط نگهداری و مهلت پس از باز شدن را روی همین بسته بررسی کنید.',
+      overlapWarningFa: 'هشدار حیاتی: شیرخشک بدون لاکتوز (LF) همچنان حاوی پروتئین شیر گاو است و برای کودک دارای آلرژی به پروتئین شیر گاو (CMPA) خطرناک و ممنوع است.',
       searchAliases: 'شیرخشک بدون لاکتوز ببلاک LF Bebelac LF',
     },
   ],
