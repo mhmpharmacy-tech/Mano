@@ -1730,6 +1730,19 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/806"
       ],
       "note": "Direct credential-free HTTPS GET: marker care-review 0aad1972b2c243612e8d27f2d451d42a9975b896, 33 commits behind observed main; index hash and exact main normalized-display registry hash/count (383) match marker, not individual asset attestation. All five public image paths added between reported live SHA and main return 404. Health and app ready 200; care ready 503 CARE_UNAVAILABLE; Android assetlinks 404. No deployment, patient data or configuration changes."
+    },
+    {
+      "id": "liara-draft806-owner-three-packs-a401dfa",
+      "type": "test",
+      "observed_main": "81e81f41d38f91037cec8c298a99f0677cd6b130",
+      "status": "draft_updated_local_13_pass_nine_inputs_ci_queued",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/806",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/a401dfaaf8dbdcf3668a10e99f64269caa4ffef7",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50610334642",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50610334666"
+      ],
+      "note": "Pin nine exact domestic package evidence files from current main validator's dynamic manifest; reject path alterations, duplicates and missing rows; omit unrelated foreign review source inputs. 13 direct unit tests pass; actual main manifest isolated inventory selects nine expected and zero unrelated foreign inputs. Readback verified both updated files. Draft CI queued, full exact-main archive and provider acceptance not verified."
     }
   ]
 }
