@@ -9,3 +9,6 @@ Acceptance case: a synthetic pair of conflicting leaflet/carton records exposes 
 
 ## Eye and ear
 Pharmacist to review the no-automatic-repeat wording and when a suspected or known eardrum perforation or tube makes generic ear-drop guidance inappropriate. See the [AAO-HNSF acute otitis externa guideline summary](https://www.entnet.org/resource/aao-hnsf-updated-cpg-acute-otitis-externa-press-release-fact-sheet/) for review context. Before family release, confirm the official current Iranian labels for all included products and have a pharmacist sign off on the final wording and visible warnings. Keep this branch's approval/publication flags false meanwhile.
+
+## Offline review check
+Run `python3 docs/review/medication-use-education-v2/check-review.py`. This verifies the preview is review-only, warnings are visible before the illustrated steps, and no product-specific preparation data is present. The synthetic negative cases are not clinical sign-off or runtime validation.
