@@ -1,0 +1,257 @@
+{
+  "entries": [
+    {
+      "file": "IMG_6420.jpeg",
+      "name": "Pediamond DHA + Vitamin D",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        554,
+        554
+      ],
+      "originalSha256": "2648f7cf9ce7e53160917c5c17d4b39316b4b487220950feaab63b8d8e166106",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6420.webp",
+      "sha256": "2d627b24fa033571f999057acbe231c0de6175c9669ef6c849380cf103a76f1f",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6421.webp",
+      "name": "D3 Liposome syrup",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        1024,
+        1024
+      ],
+      "originalSha256": "70e3c7152393723f6cf0abbd9c538d6bbeca95ff6c6ccde4b561e50195ecd284",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6421.webp",
+      "sha256": "6884b2da3feee73b715e67f7e8a9075661fc2e71a326ea65c422d12db6538ee9",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6422.png",
+      "name": "Healthy Kids Vitamin D3",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        300,
+        300
+      ],
+      "originalSha256": "e7cc324f835be1d712c09ef4edc0c047f6528b04b7c0bd096fab2e8c421a743c",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6422.webp",
+      "sha256": "70a823675b7d2f8fe08d9bdc60ad5fc418060bda0c8fb97caca36d4535eb9761",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6423.jpeg",
+      "name": "ZitoKid multivitamin + zinc",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        554,
+        554
+      ],
+      "originalSha256": "1636081d190a1d30fb331a3df1dcecf670d9e88e18a3cdee469e4d37e7f6bf31",
+      "clinicalApproved": false,
+      "status": "hold",
+      "reason": "watermark"
+    },
+    {
+      "file": "IMG_6424.jpeg",
+      "name": "Pedia D3",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        547,
+        365
+      ],
+      "originalSha256": "acc0842707e4f80189ef4aab63cc7e4679b2a443272aa13d0184cd2ff1bcfed5",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6424.webp",
+      "sha256": "a4ce109441ddfee3c5bf879c384c52da76107a8f78e2d5ab6079fb26085fb43d",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6425.jpeg",
+      "name": "BioFormula Vitamin D3",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        447,
+        447
+      ],
+      "originalSha256": "6e3015972448bb786da0ff8529ee76f3c87cd26b78d0b72cfc856b9ee6343f34",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6425.webp",
+      "sha256": "c5162d6027b1d305f11f5976b2204238de717876c63985564e78f127a6536192",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6426.jpeg",
+      "name": "Pedia A+D+K Plus",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        320,
+        320
+      ],
+      "originalSha256": "ae9c21c21a87aa97c7b25ed65120b5dad831f5065fbe69219a8b013cc2324cff",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6426.webp",
+      "sha256": "4540f40ca33e6b9018230482ce2ebd2816849ad0c8d6628d9c19396ff89571f4",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6427.jpeg",
+      "name": "VitoKid",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        447,
+        447
+      ],
+      "originalSha256": "a096205a8f3defc64cf8bcc81e4547fe51c505f7b02a890002eec1043be3bd0e",
+      "clinicalApproved": false,
+      "status": "hold",
+      "reason": "watermark"
+    },
+    {
+      "file": "IMG_6428.webp",
+      "name": "Vitarol Vitamin D3",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        200,
+        200
+      ],
+      "originalSha256": "e012207d70699d8e462ac96caf989d979bd5a3f24c4332bd84d647589fc3a96c",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6428.webp",
+      "sha256": "5166ecaa050d78af6bc4c155a0261f1cf6883dc453a4c8528e74d191cf7c3bf4",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6429.jpeg",
+      "name": "SuppleX Calcium",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        447,
+        447
+      ],
+      "originalSha256": "18d504995e9a5769bb20e27eac401b53dd5db7fd5f9e8ef7f4bd5223615ff2f5",
+      "clinicalApproved": false,
+      "status": "hold",
+      "reason": "watermark"
+    },
+    {
+      "file": "IMG_6430.jpeg",
+      "name": "CalciCare",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        447,
+        447
+      ],
+      "originalSha256": "acadf6795a7a979895d7112865dc659acfd5ac91dfc78368e3fd7587040a713d",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6430.webp",
+      "sha256": "a0cebeaa988e75b99439b1d37bd9a8d5ccacc9ae2b6dc32e5b8e8ff32a9d9762",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6431.jpeg",
+      "name": "Apovital New Calciumsaf",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        447,
+        447
+      ],
+      "originalSha256": "f38006364a38c0b2bf4e3e831fdc4dbcf8ffbc5178861d585ca4a6e195f06f78",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6431.webp",
+      "sha256": "e39067faf5ca0765f3a5f363b85934b84cd32f5ba720afd42d62dbb0c2985b9b",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6432.webp",
+      "name": "VivaKids CalciJoy",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        1000,
+        1000
+      ],
+      "originalSha256": "84f9a1769ea711374b1afb488fb215375bfbc6c3cefffb5b27756371695aa0b2",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6432.webp",
+      "sha256": "63049f0515fc897837bbd073ca86b4b5d5178ece3193e4ace1220bb90abca666",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6433.jpeg",
+      "name": "Calcium Kharazmi",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        554,
+        554
+      ],
+      "originalSha256": "46422d72467eabd64693e45a33686a8dfe5db67d8ca1b59a02c8abdbcd2e6ab0",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6433.webp",
+      "sha256": "f0dc56eaca980cf2d1d9829ec2a697e1fe1be63a388c465c048d8f11e9230220",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6434.jpeg",
+      "name": "Nora Calci Plus",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        447,
+        447
+      ],
+      "originalSha256": "de35789f2f98d849296feb356ba8344d7302c1fa56864714c12c6c9460265702",
+      "clinicalApproved": false,
+      "status": "hold",
+      "reason": "watermark"
+    },
+    {
+      "file": "IMG_6435.jpeg",
+      "name": "Gold Royal (name uncertain)",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        447,
+        447
+      ],
+      "originalSha256": "fd30fbbd708f7c97d7e90e42b1b2654c2147b0183904ecc79c5e75aa3604b21d",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6435.webp",
+      "sha256": "39d758bb0652adb32b1ad86d6eef28751d0efca2ea558286ca53d019c16f6164",
+      "upscaled": true
+    },
+    {
+      "file": "IMG_6436.webp",
+      "name": "Calcitra syrup",
+      "identity": "visual_transcription_unverified",
+      "sourcePixels": [
+        450,
+        450
+      ],
+      "originalSha256": "07d0c2be9481e746ebb6ced3ec86de9fb879d21cbcc0829c98176d7da06ab547",
+      "clinicalApproved": false,
+      "status": "review",
+      "output": "IMG_6436.webp",
+      "sha256": "5d2c3ac3f5564791a70fc07f30763258e8f6de79f08ec4298caddbfff1845358",
+      "upscaled": true
+    }
+  ],
+  "duplicates": [
+    "IMG_6427(1).jpeg",
+    "IMG_6428(1).webp",
+    "IMG_6429(1).jpeg"
+  ],
+  "note": "Names are visual transcriptions. Strength basis, market, and release remain unverified."
+}

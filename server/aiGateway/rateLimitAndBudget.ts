@@ -9,8 +9,13 @@ export class SlidingWindowRateLimiter {
   private readonly maxRequests: number;
   private readonly windowMs: number;
   private readonly now: () => number;
+  private readonly maxKeys: number;
+  private nextSweepAt = 0;
 
-  constructor(params: { maxRequests: number; windowMs: number; now?: () => number }) {
+  constructor(params: { maxRequests: number; windowMs: number; maxKeys?: number; now?: () => number }) {
+    const maxKeys = params.maxKeys ?? 2_000;
+    if (!Number.isSafeInteger(maxKeys) || maxKeys < 1) throw new RangeError('Invalid rate limiter capacity');
+    this.maxKeys = maxKeys;
     this.maxRequests = Math.max(1, params.maxRequests);
     this.windowMs = Math.max(1_000, params.windowMs);
     this.now = params.now ?? (() => Date.now());
@@ -19,6 +24,28 @@ export class SlidingWindowRateLimiter {
   checkAndConsume(clientKey: string): RateLimitResult {
     const currentMs = this.now();
     const cutoff = currentMs - this.windowMs;
+    // Reject oversized keys and new identities when all slots are active.
+    // Evicting active entries would allow their rate limits to be bypassed.
+    if (!clientKey || clientKey.length > 256) {
+      return { allowed: false, remaining: 0, retryAfterMs: this.windowMs };
+    }
+    if (!this.hits.has(clientKey) && this.hits.size >= this.maxKeys) {
+      if (currentMs >= this.nextSweepAt) {
+        let earliestExpiry = Infinity;
+        for (const [key, timestamps] of this.hits) {
+          const active = timestamps.filter((ts) => ts > cutoff);
+          if (!active.length) this.hits.delete(key);
+          else {
+            this.hits.set(key, active);
+            earliestExpiry = Math.min(earliestExpiry, active[active.length - 1] + this.windowMs);
+          }
+        }
+        this.nextSweepAt = this.hits.size < this.maxKeys ? 0 : earliestExpiry;
+      }
+      if (this.hits.size >= this.maxKeys) {
+        return { allowed: false, remaining: 0, retryAfterMs: Math.max(100, this.nextSweepAt - currentMs) };
+      }
+    }
     const prev = (this.hits.get(clientKey) ?? []).filter((ts) => ts > cutoff);
 
     if (prev.length >= this.maxRequests) {
@@ -30,13 +57,7 @@ export class SlidingWindowRateLimiter {
 
     prev.push(currentMs);
     this.hits.set(clientKey, prev);
-    if (this.hits.size > 2_000) {
-      for (const [key, timestamps] of this.hits.entries()) {
-        if (timestamps.every((ts) => ts <= cutoff)) {
-          this.hits.delete(key);
-        }
-      }
-    }
+    // Existing keys may extend their expiry. A scheduled sweep can safely run early.
 
     return {
       allowed: true,
@@ -86,6 +107,10 @@ export class GatewayBudgetTracker {
 
   reserve(estimatedChars: number): BudgetStatus {
     this.rollWindowIfNeeded();
+    if (!Number.isFinite(estimatedChars) || estimatedChars < 0) {
+      return { allowed: false, remainingRequests: Math.max(0, this.maxRequests - this.usedRequests),
+        remainingChars: Math.max(0, this.maxChars - this.usedChars), reason: 'INVALID_CHAR_ESTIMATE' };
+    }
     const cleanChars = Math.max(1, Math.round(estimatedChars));
 
     if (this.usedRequests + 1 > this.maxRequests) {
