@@ -537,6 +537,9 @@ export const InfantFormulaHubAndComparatorSection: React.FC<{
 
       <p className="rounded-xl border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)] p-3 text-sm leading-7 text-[var(--mano-info)]">این بخش برای شناخت و مقایسه ترکیبات است؛ انتخاب یا تغییر شیرخشک، به‌ویژه فرآورده‌های ویژه، نیازمند بررسی شرایط کودک با پزشک یا داروساز است.</p>
       {onOpenVariant ? <IranianProductVariantsSection catalog={getIranianCatalogForGuideId('supp_formula')!} childAgeMonths={childAgeMonths} onOpenVariant={v=>onOpenVariant(v.id)} /> : null}
+      <DisclosureSection tone="info" titleFa="سوابق شیرخشک · نان AL110">
+        <p className="text-sm leading-7">نان AL110 در کاتالوگ فعال نیست و رکورد آن از ببلاک LF و NAN ExpertPro LF جداست.</p>
+      </DisclosureSection>
       <DisclosureSection tone="sage" titleFa="راهنمای رده‌های شیرخشک و تصاویر">
       <VerifiedInfantFormulaGuideCard
         childAgeMonths={childAgeMonths}
