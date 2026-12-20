@@ -690,11 +690,17 @@
     {
       "candidate": "Colicaid Drops 30 mL",
       "proposedSection": "colic_support",
-      "imageReceiptSha256": "c485aab4332bcb67f19e12685dd4a2e4ae93bfe20f617b1110a756ee0142f7df",
+      "imageReceiptSha256": "6a8d99678c6e20179fb05a88fe17a10108b2d790e48221eb71c9aaa46e763cc1",
       "catalogKey": "pack:meyer-colicaid-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://meyer.co.in/site3/colicaid-drops/"
+      "evidenceUrl": "https://pharmazone.com/en-ae/collections/colic-gas-digestion/products/colicaid-drops-30ml",
+      "priorIdentityEvidenceUrl": "https://meyer.co.in/site3/colicaid-drops/",
+      "priorIdentityEvidenceType": "maker_and_pack",
+      "ownerSubmissionReceiptSha256": "c485aab4332bcb67f19e12685dd4a2e4ae93bfe20f617b1110a756ee0142f7df",
+      "imageSourceUrl": "https://pharmazone.com/cdn/shop/files/61261-Colicaid_Drops_30ml_6_copy.webp?v=1787035108&width=1080",
+      "imageRightsStatus": "owner_attested_exact_foreign_retail_file",
+      "imageDerivativeSha256": "8f3228809807e03930fdb971650c175f445495beb0a5c956c0eda5426a0d0fc3"
     },
     {
       "candidate": "Sega Nose syrup 200 mL",

@@ -825,9 +825,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": null,
       "market": "foreign",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://meyer.co.in/site3/colicaid-drops/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_foreign_pack",
+      "sourceUrl": "https://pharmazone.com/en-ae/collections/colic-gas-digestion/products/colicaid-drops-30ml",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-meyer-colicaid-30.webp",
+        "sha256": "8f3228809807e03930fdb971650c175f445495beb0a5c956c0eda5426a0d0fc3",
+        "originalSha256": "6a8d99678c6e20179fb05a88fe17a10108b2d790e48221eb71c9aaa46e763cc1",
+        "sourceImageUrl": "https://pharmazone.com/cdn/shop/files/61261-Colicaid_Drops_30ml_6_copy.webp?v=1787035108&width=1080",
+        "rights": "owner_attested_exact_foreign_retail_file"
+      }
     },
     {
       "key": "pack:artiman-sega-nose-syrup-200",

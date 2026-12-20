@@ -304,7 +304,7 @@ test('Kolitic 30 mL uses the authorized exact carton without reusing it for Coli
   assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
   assert.equal(atlasProductPhotoState(key).kind, 'available');
   assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
-  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:meyer-colicaid-30')?.photo, null);
+  assert.notEqual(atlasOwnerPackageEntries.find(item => item.key === 'pack:meyer-colicaid-30')?.photo?.sha256, row.photo!.sha256);
 });
 
 test('Nature’s Plenty Teens 30 capsules does not replace the Kids effervescent pack', () => {
@@ -322,4 +322,26 @@ test('Nature’s Plenty Teens 30 capsules does not replace the Kids effervescent
   assert.notEqual(teen.photo?.sha256, kids.photo.sha256);
   assert.equal(atlasProductPhotoState(teenKey).kind, 'available');
   assert.equal(findActiveAtlasProduct(teenKey)?.packageIdentificationOnly, true);
+});
+
+test('Meyer 30 mL foreign retail photo requires its own permission and cannot be relabeled as Iran packaging', () => {
+  const key = 'pack:meyer-colicaid-30';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  const photo = row.photo!;
+  assert.equal(row.market, 'foreign');
+  assert.equal(row.pack, '۳۰ میلی‌لیتر');
+  assert.equal(photo.rights, 'owner_attested_exact_foreign_retail_file');
+  assert.equal(photo.originalSha256, receipt.imageReceiptSha256);
+  assert.equal(photo.sha256, receipt.imageDerivativeSha256);
+  assert.equal(receipt.priorIdentityEvidenceUrl, 'https://meyer.co.in/site3/colicaid-drops/');
+  assert.equal(isAtlasOwnerPackageEntry({...row, photo:null}), false);
+  assert.equal(isAtlasOwnerPackageEntry({...row, market:'iran-pack'}), false);
+  assert.equal(isAtlasOwnerPackageEntry({...row, evidenceType:'maker_and_pack'}), false);
+  assert.equal(isAtlasOwnerPackageEntry({...row, photo:{...photo, rights:'owner_attested_exact_retail_file'}}), false);
+  assert.equal(isAtlasOwnerPackageEntry({...row, photo:{...photo, sourceImageUrl:'https://example.invalid/colicaid.webp'}}), false);
+  const state = atlasProductPhotoState(key);
+  assert.equal(state.kind, 'available');
+  assert.match(state.entry.visual.limitation!, /بسته‌بندی خارجی/);
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
 });

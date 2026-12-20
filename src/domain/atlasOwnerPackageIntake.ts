@@ -1,7 +1,7 @@
 import intake from '../data/catalog-review/owner-intake-package-references.json';
 import { ATLAS_CATEGORIES } from './atlasBrowseTaxonomy.ts';
 
-const validEvidence = new Set(['manufacturer', 'maker_and_pack', 'market_reference', 'market_and_reviewed_pack', 'owner_supplied']);
+const validEvidence = new Set(['manufacturer', 'maker_and_pack', 'market_reference', 'market_and_reviewed_pack', 'market_and_reviewed_foreign_pack', 'owner_supplied']);
 const validMarket = new Set(['iran-pack', 'foreign', 'unspecified']);
 const hex = /^[a-f0-9]{64}$/;
 type OwnerPackageValidationInput = Pick<(typeof intake.items)[number],
@@ -16,14 +16,18 @@ type OwnerPackageValidationInput = Pick<(typeof intake.items)[number],
   } | null;
 };
 function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
-  if (row.evidenceType !== 'market_and_reviewed_pack') return true;
-  if (row.market !== 'iran-pack' || !row.photo
-    || row.photo.rights !== 'owner_attested_exact_retail_file'
+  const local = row.evidenceType === 'market_and_reviewed_pack';
+  const foreign = row.evidenceType === 'market_and_reviewed_foreign_pack';
+  if (!local && !foreign) return row.photo?.rights !== 'owner_attested_exact_foreign_retail_file';
+  const expectedMarket = local ? 'iran-pack' : 'foreign';
+  const expectedRights = local ? 'owner_attested_exact_retail_file' : 'owner_attested_exact_foreign_retail_file';
+  if (row.market !== expectedMarket || !row.photo
+    || row.photo.rights !== expectedRights
     || typeof row.photo.sourceImageUrl !== 'string') return false;
   try {
     const listing = new URL(row.sourceUrl);
     const image = new URL(row.photo.sourceImageUrl);
-    return listing.protocol === 'https:' && image.origin === listing.origin
+    return listing.protocol === 'https:' && !listing.username && !listing.password && image.origin === listing.origin
       && !image.username && !image.password && /\.(webp|jpe?g|png)$/i.test(image.pathname);
   } catch {
     return false;
