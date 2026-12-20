@@ -1633,6 +1633,25 @@
           "comparedPaths": 4
         }
       ]
+    },
+    {
+      "id": "merge-pr630-9740b89-review-only",
+      "type": "merge",
+      "observed_main": "9740b89b91ac48d8e37b3efe4b80c29e468ae0d0",
+      "status": "one_document_only_main_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/630",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/9740b89b91ac48d8e37b3efe4b80c29e468ae0d0"
+      ],
+      "note": "Exact PR workflow and actual Android emulator passed. Main comparison confirms a single candidate-evidence JSON, excluding all old automatic acquisition and image or runtime changes."
+    },
+    {
+      "id": "liara-observed-deploy-source-20261220-1252",
+      "type": "deployment",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "main_source_observed_in_two_latest_attempts_not_public_attestation",
+      "evidence": [],
+      "note": "Read-only authenticated Liara history: latest visible manokid attempt main 20d5a22 and manokid-public attempt main 4875cf0. Neither attempt proves an active public release or complete historical dependency inventory. No configuration mutation or deployment."
     }
   ]
 }
