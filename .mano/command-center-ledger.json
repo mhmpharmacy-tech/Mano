@@ -1158,6 +1158,19 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/774"
       ],
       "note": "Closed superseded proposals; retained branch refs and unmerged review evidence. No branch deletion."
+    },
+    {
+      "id": "atlas-mahhakim-60-owner-retirement-3358773",
+      "type": "merge",
+      "observed_main": "33587738f0252b91af50dacbfc598d5a6a05d81c",
+      "catalog_id": "family:oseltamivir-mahhakim-60",
+      "status": "verified",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/803",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50565645965",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50565645977"
+      ],
+      "note": "Owner-confirmed public Atlas removal only. Shared clinical visibility, underlying identity and Android source remain unchanged. Live release not asserted."
     }
   ]
 }
