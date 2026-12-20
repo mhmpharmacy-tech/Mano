@@ -111,3 +111,11 @@ export function atlasResidualSearchNotice(key:string):string|undefined {
     default:return undefined;
   }
 }
+
+// These are identification aids only. Recall and general references stay on their dedicated pages.
+export function atlasDisplayableIdentificationReference(key:string) {
+  const reference=atlasResidualReference(key);
+  return reference && reference.path &&
+    (reference.kind==='regional_pack' || reference.kind==='adult_pack' || reference.kind==='same_form_strength_other_brand' || reference.kind==='reviewed_alternate')
+    ? reference : undefined;
+}

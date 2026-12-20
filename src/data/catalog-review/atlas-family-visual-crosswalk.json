@@ -993,6 +993,50 @@
         "سوسپانسیون خوراکی",
         "100 mg/5 mL"
       ]
+    },
+    {
+      "targetKey": "family:allegrax-omid-100",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادینهیدروکلراید",
+        "سوسپانسیونخوراکی",
+        "30mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:tidiflu-toliddaru-120",
+      "sourceKey": "family:stadin-g-raha-200",
+      "sourcePath": "/assets/images/published-products/3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd.webp",
+      "sourceSha256": "3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd",
+      "identity": [
+        "استامینوفن+گایافنزین+فنیلافرین",
+        "شربتخوراکی",
+        "125mg+50mg+2.5mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:montelukast-daroupakhsh-5-chew",
+      "sourceKey": "family:actolukast-5-chew",
+      "sourcePath": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+      "sourceSha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "identity": [
+        "مونتهلوکاست(بهصورتسدیم)",
+        "قرصجویدنیخوراکی",
+        "5mg"
+      ]
+    },
+    {
+      "targetKey": "family:ciplex-sina-5",
+      "sourceKey": "family:ciplex-sina-10",
+      "sourcePath": "/assets/images/published-products/28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp",
+      "sourceSha256": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114",
+      "identity": [
+        "سیپروفلوکساسین(بهصورتهیدروکلراید)",
+        "محلولقطرهچشمی",
+        "0.3%"
+      ]
     }
   ]
 }

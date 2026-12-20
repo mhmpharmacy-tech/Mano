@@ -1,3 +1,4 @@
+import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
 import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import familyVisualCrosswalk from '../data/catalog-review/atlas-family-visual-crosswalk.json';
 import published from '../data/catalog-review/published-product-photos.json';
@@ -140,12 +141,13 @@ function familyVisualReference(key: string) {
   const fields = ['active','form','strength'] as const;
   if (row.identity.length !== fields.length || !fields.every((field,i) => {
     const expected = row.identity[i];
-    return !!expected && compareAtlasField(target.reportedIdentity?.[field], expected) === 'same_text' &&
-      compareAtlasField(source.reportedIdentity?.[field], expected) === 'same_text';
+    const identity = atlasVisualIdentityText(expected);
+    return !!identity && atlasVisualIdentityText(target.reportedIdentity?.[field]) === identity &&
+      atlasVisualIdentityText(source.reportedIdentity?.[field]) === identity;
   })) return undefined;
   return {key, product:target, representative:true as const, familyIdentityReference:true as const,
     visual:{...sourceEntry.visual, sourceProductKey:source.key, sourceName:sourceEntry.visual.name,
-      limitation:'تصویر نماینده از برند دیگر با ماده، شکل و غلظت ثبت‌شده یکسان؛ اصالت بسته و معادل‌بودن بالینی تأیید نشده است.'}};
+      limitation:'تصویر نماینده از بستهٔ مرجع با ماده، شکل و غلظت ثبت‌شده یکسان؛ اصالت بسته و معادل‌بودن بالینی تأیید نشده است.'}};
 }
 export function atlasProductPhotoState(key: string) {
   const entry = findPublicAtlasProduct(key);
