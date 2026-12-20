@@ -1870,6 +1870,17 @@
         "https://mosbatesabz.com/product/hi-health-app-fizz-effervescent-tablets/"
       ],
       "note": "Exact draft 1fa953fd: 65/70; alternate Zingaman and BSK product-gallery leads found but full original files not verified; no distinct non-Kids App Fizz pack verified; no new photo or merge. Local candidate combining current main and draft retains 85 identities and 80 photo references; not published or release-verified."
+    },
+    {
+      "id": "mano-intake-829-255a4b7-sync-main-51a3fa6",
+      "type": "test",
+      "observed_main": "51a3fa67d620b12b730f1e68227aefb3ade712ca",
+      "status": "draft_synced_locally_verified_unmerged",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/255a4b7ee2c452495b0da304987336c0c286e1c6",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/829"
+      ],
+      "note": "Guarded fast-forward of draft only, identical tested tree 2c925d2. 85 package records, 80 unique hash-checked WebP, 5 held. 27 unit and 39 web tests, TypeScript and published photo validator passed locally. No CI or deployment claim."
     }
   ]
 }
