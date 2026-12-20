@@ -493,7 +493,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.length, 129);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 117);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 122);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -695,5 +695,35 @@ test('recovered hygiene manufacturer photos retain their originals and source re
     assert.equal(receipt.clinicalApprovalGranted, false);
     const bytes = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo!.originalSha256);
+  }
+});
+
+
+test('retailer recovery photos preserve source files and exact identity scope', () => {
+  for (const slug of ['babyland-aloe-shampoo-200', 'babyland-lavender-shampoo-200']) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo!.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...row.photo!, sourceImageUrl: 'https://other.invalid/photo.jpg' } }), false);
+  }
+});
+
+
+test('additional retail images retain original sources and identity scope', () => {
+  for (const slug of ['babyland-detangling-200', 'babyland-cleansing-water-200', 'nini-love-kids-body-lotion-200']) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
   }
 });

@@ -1965,10 +1965,16 @@
       "form": "شامپو",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://daroocheh.com/Product/babyland-aloe-vera-extract-baby-shampoo-200-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-aloe-shampoo-200.webp",
+        "sha256": "adddec107238d7b7d3cd425322c71a4f813046d550909319bd9c2567552b180e",
+        "originalSha256": "a5eb780617d83b8cfb8f425607fc4dd09056df05b982b49bfe7cd7eae6c87ff1",
+        "sourceImageUrl": "https://daroocheh.com/wp-content/uploads/2022/03/نک-600x600.png",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:babyland-lavender-shampoo-200",
@@ -1980,10 +1986,16 @@
       "form": "شامپو",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/babyland-hypoallergenic-lavender-extract-shampoo/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-lavender-shampoo-200.webp",
+        "sha256": "ec5625c2000ce994c9be36cdc7cc91e59010287386900f4190677321c2c357ca",
+        "originalSha256": "0fb0552ade286ade1a4378ef6c2a08ff04a89d702ce4a4a1d52e880e7518b0ef",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Hypoallergenic-Lavender-Extract-Shampoo-200-Ml.jpg.webp",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:babyland-detangling-200",
@@ -1995,10 +2007,16 @@
       "form": "اسپری",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://mer30daru.com/product/344172/babyland-detangling-spray/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-detangling-200.webp",
+        "sha256": "1496bf25bd79c9fa271400f22287716312e5597252700395ef9305d64eac7a91",
+        "originalSha256": "c0a4ddc51a303d96e539c58f33b216c57a741bda4a512704598d929d7b5f270b",
+        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2024/02/Mer30daru-babyland-detangling-spray.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:babyland-cleansing-water-200",
@@ -2010,10 +2028,16 @@
       "form": "محلول",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://mer30daru.com/product/509669/babyland-cleansing-water/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-cleansing-water-200.webp",
+        "sha256": "5df1b5a7965379f8c00bc2503ab211ea50dff8266464bc95ed300742af1aa643",
+        "originalSha256": "e68e7702be9205000c12a4a7bae0ff78c94a3a840a1db9468a041cdc2b86f6d2",
+        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2025/11/Mer30daru-babyland-cleansing-water.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:nini-love-kids-body-lotion-200",
@@ -2025,10 +2049,16 @@
       "form": "لوسیون",
       "pack": "۲۰۰ گرم",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://mer30daru.com/product/577006/nini-love-kids-hydrating-body-lotion/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nini-love-kids-body-lotion-200.webp",
+        "sha256": "a147df004c17f83e048dd85eb2415e213e18d1c08ce97953424522395a26731e",
+        "originalSha256": "b675ed3edaac1c2affcc954341955d58792d5c2fb7bd3790f7bffcbcc5a50406",
+        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2026/07/Mer30daru-nini-love-kids-hydrating-body-lotion.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:nini-love-hair-body-foam-150",

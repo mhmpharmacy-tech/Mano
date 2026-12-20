@@ -1457,51 +1457,81 @@
       "candidate": "Babyland Aloe Vera Baby Shampoo",
       "proposedSection": "baby_cleanser",
       "catalogKey": "pack:babyland-aloe-shampoo-200",
-      "decision": "identity_page_photo_held",
-      "holdReason": "Exact clean package image pending; market reference only.",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
       "evidenceUrl": "https://daroocheh.com/Product/babyland-aloe-vera-extract-baby-shampoo-200-ml/",
-      "imageReceiptSha256": null,
-      "clinicalApprovalGranted": false
+      "imageReceiptSha256": "a5eb780617d83b8cfb8f425607fc4dd09056df05b982b49bfe7cd7eae6c87ff1",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "adddec107238d7b7d3cd425322c71a4f813046d550909319bd9c2567552b180e",
+      "imageSourceUrl": "https://daroocheh.com/wp-content/uploads/2022/03/نک-600x600.png",
+      "imageRightsStatus": "retailer_published_source",
+      "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/babyland-aloe-shampoo-200.png",
+      "imageOrigin": "retailer_photo_background_normalization",
+      "publicationScope": "visual_identification_only"
     },
     {
       "candidate": "Babyland Lavender Baby Shampoo",
       "proposedSection": "baby_cleanser",
       "catalogKey": "pack:babyland-lavender-shampoo-200",
-      "decision": "identity_page_photo_held",
-      "holdReason": "Exact clean package image pending; market reference only.",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
       "evidenceUrl": "https://mosbatesabz.com/product/babyland-hypoallergenic-lavender-extract-shampoo/",
-      "imageReceiptSha256": null,
-      "clinicalApprovalGranted": false
+      "imageReceiptSha256": "0fb0552ade286ade1a4378ef6c2a08ff04a89d702ce4a4a1d52e880e7518b0ef",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "ec5625c2000ce994c9be36cdc7cc91e59010287386900f4190677321c2c357ca",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Hypoallergenic-Lavender-Extract-Shampoo-200-Ml.jpg.webp",
+      "imageRightsStatus": "retailer_published_source",
+      "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/babyland-lavender-shampoo-200.webp",
+      "imageOrigin": "retailer_photo_background_normalization",
+      "publicationScope": "visual_identification_only"
     },
     {
       "candidate": "Babyland Kids Detangling Spray",
       "proposedSection": "baby_cleanser",
       "catalogKey": "pack:babyland-detangling-200",
-      "decision": "identity_page_photo_held",
-      "holdReason": "Exact clean package image pending; market reference only.",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
       "evidenceUrl": "https://mer30daru.com/product/344172/babyland-detangling-spray/",
-      "imageReceiptSha256": null,
-      "clinicalApprovalGranted": false
+      "imageReceiptSha256": "c0a4ddc51a303d96e539c58f33b216c57a741bda4a512704598d929d7b5f270b",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "1496bf25bd79c9fa271400f22287716312e5597252700395ef9305d64eac7a91",
+      "imageSourceUrl": "https://mer30daru.com/wp-content/uploads/2024/02/Mer30daru-babyland-detangling-spray.jpg",
+      "imageRightsStatus": "retailer_published_source",
+      "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/babyland-detangling-200.jpg",
+      "imageOrigin": "retailer_photo_background_normalization",
+      "publicationScope": "visual_identification_only"
     },
     {
       "candidate": "Babyland Baby Cleansing Water",
       "proposedSection": "baby_cleanser",
       "catalogKey": "pack:babyland-cleansing-water-200",
-      "decision": "identity_page_photo_held",
-      "holdReason": "Exact clean package image pending; market reference only.",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
       "evidenceUrl": "https://mer30daru.com/product/509669/babyland-cleansing-water/",
-      "imageReceiptSha256": null,
-      "clinicalApprovalGranted": false
+      "imageReceiptSha256": "e68e7702be9205000c12a4a7bae0ff78c94a3a840a1db9468a041cdc2b86f6d2",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "5df1b5a7965379f8c00bc2503ab211ea50dff8266464bc95ed300742af1aa643",
+      "imageSourceUrl": "https://mer30daru.com/wp-content/uploads/2025/11/Mer30daru-babyland-cleansing-water.jpg",
+      "imageRightsStatus": "retailer_published_source",
+      "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/babyland-cleansing-water-200.jpg",
+      "imageOrigin": "retailer_photo_background_normalization",
+      "publicationScope": "visual_identification_only"
     },
     {
       "candidate": "Nini Love Kids Hydrating Body Lotion",
       "proposedSection": "skin_care",
       "catalogKey": "pack:nini-love-kids-body-lotion-200",
-      "decision": "identity_page_photo_held",
-      "holdReason": "Exact clean package image pending; market reference only.",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
       "evidenceUrl": "https://mer30daru.com/product/577006/nini-love-kids-hydrating-body-lotion/",
-      "imageReceiptSha256": null,
-      "clinicalApprovalGranted": false
+      "imageReceiptSha256": "b675ed3edaac1c2affcc954341955d58792d5c2fb7bd3790f7bffcbcc5a50406",
+      "clinicalApprovalGranted": false,
+      "imageDerivativeSha256": "a147df004c17f83e048dd85eb2415e213e18d1c08ce97953424522395a26731e",
+      "imageSourceUrl": "https://mer30daru.com/wp-content/uploads/2026/07/Mer30daru-nini-love-kids-hydrating-body-lotion.jpg",
+      "imageRightsStatus": "retailer_published_source",
+      "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/nini-love-kids-body-lotion-200.jpg",
+      "imageOrigin": "retailer_photo_background_normalization",
+      "publicationScope": "visual_identification_only"
     },
     {
       "candidate": "Nini Love Baby Hair and Body Wash Foam",
@@ -1570,7 +1600,12 @@
       "imageOrigin": "retailer_exact_packshot",
       "reviewedSourceArchivePath": "docs/review/care-packshot-originals/20261221-priority-syrups/healthimin-zinc-gluconate-120.jpg",
       "imageReview": "Healthimin Zinc Gluconate, 120 mL, orange flavour; bottle and carton.",
-      "publicationScope": "visual_identification_only"
+      "publicationScope": "visual_identification_only",
+      "priorPhotoReference": {
+        "sourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup-120-Ml.jpg",
+        "originalSha256": "b1fa46a4b10521b66946bba90670e7934d04be984a22c0827c6ac3dd53f255b4",
+        "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/healthimin-zinc-gluconate-120.jpg"
+      }
     },
     {
       "candidate": "Pelaroka Kids Syrup",
@@ -1587,7 +1622,12 @@
       "imageOrigin": "retailer_exact_packshot",
       "reviewedSourceArchivePath": "docs/review/care-packshot-originals/20261221-priority-syrups/pelaroka-kids-120.jpg",
       "imageReview": "Pelaroka Cough & Cold Kids, 120 mL, mixed berry; bottle and carton, not adult variant.",
-      "publicationScope": "visual_identification_only"
+      "publicationScope": "visual_identification_only",
+      "priorPhotoReference": {
+        "sourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-120-ml.jpg",
+        "originalSha256": "29aa2733d3173ce2603ac5e6d4032143b123870a3ebb984ab02ce6e06494d251",
+        "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/pelaroka-kids-120.jpg"
+      }
     },
     {
       "candidate": "EuRho Vital Kids Fizz Cola",
@@ -1621,7 +1661,12 @@
       "imageOrigin": "retailer_exact_packshot",
       "reviewedSourceArchivePath": "docs/review/care-packshot-originals/20261221-priority-device-oral/fteco-pediatric-spacer.webp",
       "imageReview": "Photos show the exact standard pediatric spacer and mask, not the carton or alternate Gold or infant models.",
-      "publicationScope": "visual_identification_only"
+      "publicationScope": "visual_identification_only",
+      "priorPhotoReference": {
+        "sourceUrl": "https://mer30daru.com/wp-content/uploads/2023/08/Mer30daru-fteco-aerosol-spacer-device.jpg",
+        "originalSha256": "5e2ceeae7d9dfa89cd2aa18d76de9a73ffe1a7462f946e95b1caf475f8bd5c5b",
+        "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/fteco-pediatric-spacer.jpg"
+      }
     },
     {
       "candidate": "FTECO Nasal Aspirator",
@@ -1737,7 +1782,12 @@
       "imageOrigin": "retailer_exact_packshot",
       "reviewedSourceArchivePath": "docs/review/care-packshot-originals/20261221-priority-device-oral/prodentine-kids-icecream-70.png",
       "imageReview": "Ice Cream Brave tube; 70 g variant confirmed by the exact listing.",
-      "publicationScope": "visual_identification_only"
+      "publicationScope": "visual_identification_only",
+      "priorPhotoReference": {
+        "sourceUrl": "https://www.technolife.com/image/color_image_TLP-167691_0a60c257_1e14f4a5-80da-4c1d-8b0b-7a4a9fe69b4e.png",
+        "originalSha256": "8dce45faedebb21e54a2730be9d921d25654a8928f68b43f676540757188bfb5",
+        "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/prodentine-kids-icecream-70.png"
+      }
     },
     {
       "candidate": "Frice Kids Gel Toothpaste Cola",
@@ -1755,7 +1805,12 @@
       "imageOrigin": "retailer_exact_packshot",
       "reviewedSourceArchivePath": "docs/review/care-packshot-originals/20261221-priority-ramin-oral/frice-kids-gel.webp",
       "imageReview": "Tube marked Frice Gel Kids and Cola Flavor; weight/volume not visible and not inferred.",
-      "publicationScope": "visual_identification_only"
+      "publicationScope": "visual_identification_only",
+      "priorPhotoReference": {
+        "sourceUrl": "https://mer30daru.com/wp-content/uploads/2020/08/Mer30daru_خمیر-دندان-ژله-ای-کودک-فریس-با-طعم-کولا-2.jpg",
+        "originalSha256": "6312fd78d7dc77c23b8b16d125f796a49602c3a37caa7798232fa01abfcc0c5d",
+        "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/frice-kids-gel.jpg"
+      }
     },
     {
       "candidate": "BioProSyn Liposomal Iron Drops 30 mL",

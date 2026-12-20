@@ -1247,7 +1247,15 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     await caption.waitFor();
     assert.match(await caption.textContent(), /شمارهٔ مدل در عکس قابل تأیید نیست/);
     const deviceImage = device.locator('img[src*="device-detail-references/fteco-nasal-aspirator.webp"]');
-    await deviceImage.evaluate(img => img.decode());
+    await deviceImage.scrollIntoViewIfNeeded();
+    await page.waitForFunction(
+      () => {
+        const img = document.querySelector('[data-testid="atlas-product-detail"] img[src*="device-detail-references/fteco-nasal-aspirator.webp"]');
+        return img instanceof HTMLImageElement && img.complete && img.naturalWidth === 1600;
+      },
+      undefined,
+      { timeout: 12_000 }
+    );
     assert.equal(await deviceImage.count(), 1);
     await assertNoPageOverflow(page, "320px FTECO aspirator detail at 200% text size");
   } finally {
