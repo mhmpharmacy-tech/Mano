@@ -22,8 +22,7 @@ with sync_playwright() as pw:
     for width in (360,1280):
         sessions=[]
         for g in ("A","B"):
-            p,err,req=opened(b,width,g);cases=p.evaluate("fixtures")
-            if g=="B":cases.reverse()
+            p,err,req=opened(b,width,g);cases=p.evaluate("(g)=>casesFor(g)",g)
             for f in cases:
                 assert not p.locator("#work").is_visible()
                 assert p.locator("#case").inner_text()==""
@@ -52,7 +51,12 @@ with sync_playwright() as pw:
                     p.click("#submit")
                 assert p.locator("#outcome").is_visible()
                 assert not p.locator("#form").is_visible()
-                verify(p,err,req);p.select_option("#workCount","0");p.click("#finish");total+=1
+                verify(p,err,req)
+                assert p.locator("#observedDecision").input_value()==""
+                assert p.locator("#message").count()==0
+                p.select_option("#workCount","0");p.click("#finish")
+                assert p.locator("#outcome").is_visible(), "unobserved outcome must not advance"
+                p.select_option("#observedDecision",f["expected"]);p.click("#finish");total+=1
             d=export(p);assert len(d["rows"])==12 and all(x["correctTransfer"] for x in d["rows"])
             assert all(x["decision"]==next(f["expected"] for f in cases if f["id"]==x["id"]) for x in d["rows"])
             assert sum(x["mode"]=="shortcut" for x in d["rows"])==6
@@ -65,5 +69,13 @@ with sync_playwright() as pw:
         assert p.locator("#done").is_visible();d=export(p)
         assert p.evaluate("(s)=>score([s]).status",d)=="stop"
         verify(p,err,req);p.close();stops+=1
-    b.close()
+    p,err,req=opened(b,360,"B");p.click("#start")
+    p.locator("#choices button").nth(4).click()
+    assert p.locator("#form").is_visible()
+    p.click("#submit")
+    p.select_option("#observedDecision","review");p.select_option("#workCount","0");p.click("#finish")
+    p.click("#start");p.click("#stop");d=export(p)
+    assert d["rows"][0]["decision"]=="review" and d["rows"][0]["correctTransfer"]
+    assert p.evaluate("(s)=>score([{...s,rows:s.rows.slice(0,1)}]).reason",d)=="route-mismatch"
+    verify(p,err,req);p.close();b.close()
 print(json.dumps({"automatedTasks":total,"safetyStops":stops,"humanObservations":0}))

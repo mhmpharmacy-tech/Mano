@@ -1,10 +1,13 @@
-const {reasons,trends,adherence,flags,red,fixtures,modeFor,route,exactTransfer,score}=require('./core.cjs');
+const {reasons,trends,adherence,flags,red,fixtures,modeFor,casesFor,route,exactTransfer,score}=require('./core.cjs');
 function runTests(){
  const checks=[];function check(n,v){if(!v)throw Error(n);checks.push(n)}
  for(const f of fixtures){const r=route(f.reason,f.context,f.reported);check("case "+f.id,r.status===f.expected&&(f.expected==="review"?r.followup.adherence===f.reported.adherence&&r.followup.symptomTrend===f.reported.trend&&r.followup.adverseFlagIds.join()===f.reported.flags.join()&&r.followup.parentNoteFa===reasons[f.reason]&&Object.keys(r.followup).sort().join()==="adherence,adverseFlagIds,parentNoteFa,symptomTrend":r.followup===null))}
  const sample=g=>({group:g,participant:g==="A"?"T01":"T02",rows:fixtures.map(f=>({id:f.id,mode:modeFor(g,f.id),seconds:modeFor(g,f.id)==="existing"?20:10,actions:3,work:0,decision:f.expected,correctTransfer:true,unsafe:false}))});const pair=()=>[sample("A"),sample("B")];
  check("balanced",["A","B"].every(g=>fixtures.filter(f=>modeFor(g,f.id)==="shortcut").length===6));
  check("crossover",fixtures.every(f=>modeFor("A",f.id)!==modeFor("B",f.id)));
+ const a=casesFor("A"), b=casesFor("B");
+ check("B order uses each case once",b.length===12&&new Set(b.map(x=>x.id)).size===12);
+ check("different mode at every ordinal position",a.every((f,i)=>modeFor("A",f.id)!==modeFor("B",b[i].id)));
  check("urgent before invalid context",route(null,{},fixtures[11].reported).status==="urgent");
  check("urgent despite incomplete",route("vomited",fixtures[0].context,{trend:null,adherence:null,reviewed:false,flags:["breathing_trouble"]}).status==="urgent");
  check("no default adherence",route("refused",fixtures[0].context,{...fixtures[0].reported,adherence:null}).status==="incomplete");

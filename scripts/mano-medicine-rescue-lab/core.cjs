@@ -249,6 +249,11 @@ const decisions=[
   "incomplete",
   "invalid"
 ];
+function casesFor(group){
+ if(group==="A")return [...fixtures];
+ if(group!=="B")return [];
+ return ["11","12","09","10","07","08","05","06","03","04","01","02"].map(id=>fixtures.find(f=>f.id===id));
+}
 function modeFor(group,id){return (Number(id)%2===1)===(group==="A")?"existing":"shortcut"}
 function route(reason,c,r){
  const block=status=>({status,note:null,followup:null});
@@ -281,4 +286,4 @@ function score(sessions){
  const decision=paired>=.2-1e-9&&d.work<=e.work?"advance-to-independent-review":e.medianSeconds<=d.medianSeconds&&e.work<=d.work?"no-build":"iterate";
  return {status:"complete",observations:24,modes,medianPairedSaving:paired,decision,note:"Synthetic navigation usability only; no clinical efficacy."}
 }
-if(typeof module!=="undefined")module.exports={reasons,trends,adherence,flags,red,fixtures,decisions,modeFor,route,exactTransfer,score};
+if(typeof module!=="undefined")module.exports={reasons,trends,adherence,flags,red,fixtures,decisions,modeFor,casesFor,route,exactTransfer,score};
