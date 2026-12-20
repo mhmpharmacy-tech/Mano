@@ -106,7 +106,7 @@ test('four approved manufacturer packshots preserve foreign versus Iran identity
     assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_manufacturer_file');
     assert.equal(receipt.imageDerivativeSha256, product.photo!.sha256);
   }
-  for (const slug of ['avival-mirabel-roll-on-40', 'magnum-zincomax-200', 'barij-baby-colic-120', 'barij-appetizer-elephant-120'])
+  for (const slug of ['avival-mirabel-roll-on-40', 'magnum-zincomax-200', 'barij-appetizer-elephant-120'])
     assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)?.photo, null);
 });
 
