@@ -1,7 +1,7 @@
 import intake from '../data/catalog-review/owner-intake-package-references.json';
 import { ATLAS_CATEGORIES } from './atlasBrowseTaxonomy.ts';
 
-const validEvidence = new Set(['manufacturer', 'maker_and_pack', 'market_reference', 'market_and_reviewed_pack']);
+const validEvidence = new Set(['manufacturer', 'maker_and_pack', 'market_reference', 'market_and_reviewed_pack', 'owner_supplied']);
 const validMarket = new Set(['iran-pack', 'foreign', 'unspecified']);
 const hex = /^[a-f0-9]{64}$/;
 type OwnerPackageValidationInput = Pick<(typeof intake.items)[number],
