@@ -159,3 +159,19 @@ test('Persian Feroglobin Plus brand spelling finds only that catalog record',()=
   assert.equal(findPublicAtlasProduct(key),undefined);
   assert.equal(atlasProductPhotoState(key).kind,'missing');
 });
+
+
+test('only the owner-removed Mahhakim 60 mL liquid is hidden; 30 mg capsules remain',()=>{
+  const key='family:oseltamivir-mahhakim-60';
+  assert.equal(findActiveAtlasProduct(key),undefined);
+  assert.equal(findPublicAtlasProduct(key),undefined);
+  assert.equal(atlasQuestionDraft('atlas:'+key),'');
+  assert.ok(!searchPublicAtlasProducts('').some(product=>product.key===key));
+  assert.ok(!searchPublicAtlasProducts('اسلتامیویر').some(product=>product.key===key));
+  assert.ok(!findLensLabelCandidates('اسلتامیویر').candidates.some(({product})=>product.key===key));
+  for(const capsule of ['family:mahbaflu-30','family:flubaan-tehrandaru-30','family:tamiflu-rojin-30']){
+    const product=findActiveAtlasProduct(capsule);
+    assert.equal(product?.reportedIdentity?.strength,'30 mg',capsule);
+    assert.ok(searchPublicAtlasProducts('اسلتامیویر 30 mg').some(result=>result.key===capsule),capsule);
+  }
+});
