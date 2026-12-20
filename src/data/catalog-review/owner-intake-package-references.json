@@ -1935,10 +1935,16 @@
       "form": "شامپو",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/cerita-kids-fortifying-shampoo-200-ml/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://hivaj.com/product/cerita-fortifying-shampoo-for-kids-200ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-cerita-kids-fortifying-200.webp",
+        "sha256": "734cbd8ce1ae1318e6821286449ae4b21c5012b8a8ab97a4256f07dd4f704b57",
+        "originalSha256": "51d7ec3b88d68a1939d1ad0789c2bc59dbfaf9d394c2ff21401441f57ce5f9a4",
+        "sourceImageUrl": "https://hivaj.com/wp-content/uploads/2025/04/13365609-9d24-45be-a673-88b9dd21dbb6.webp",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:cerita-kids-anti-dandruff-200",
@@ -1950,10 +1956,16 @@
       "form": "شامپو",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://bizma.ir/product/cerita-anti-dandruff-shampoo-for-kids-200ml/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darumika.com/product/شامپو-ضد-شوره-کودکان-سریتا-cerita-anti-dandruff-for-kids-shampoo/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-cerita-kids-anti-dandruff-200.webp",
+        "sha256": "dcc7e80f8584a6b791ce0ba6c418cb4465a027e7b775bcb17ea8e0d766a77f70",
+        "originalSha256": "29d22d25772fefb4ca7c5fe392271e1ae17285fb94fa3aeac757bd1f6716cfdf",
+        "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/02/111-31.webp",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:babyland-aloe-shampoo-200",
@@ -2235,10 +2247,16 @@
       "form": "مسواک",
       "pack": "یک عدد",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-5_3/",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mer30daru.com/product/111596/babyland-soft-toothbrush/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-kids-toothbrush-379.webp",
+        "sha256": "2ce13c072d619fba7425620d5eeb5463f0ef15307f521cb3fdcb00a922ec7398",
+        "originalSha256": "03b7fc0630502dc5e7aaf9cd6bc84c9fa98ddfae5e7d5a1778b6ea95801c8a86",
+        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2023/10/Mer30daru-babyland-soft-toothbrush.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:rejoy-reborn-toothbrush-202",
@@ -2284,10 +2302,16 @@
       "form": "دهان‌شویه",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://www.ramin24.com/products/83048",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://poosteman.com/product/دهانشویه-کودک-لبوبو-آبی-میسویک/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-misswake-labubu-mouthwash-blue.webp",
+        "sha256": "4d29b52ac91979979848c1751fd0d5382a50b39ab0c59faa776aabcccb6aab50",
+        "originalSha256": "742deb66a309a60a5e2d6cfd9bace649f368e6e32da6d808bc46e91fee371dc1",
+        "sourceImageUrl": "https://poosteman.com/wp-content/uploads/2025/08/دهانشویه-کودک-لبوبو-آبی-میسویک.webp",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:misswake-labubu-mouthwash-pink",
@@ -2299,10 +2323,16 @@
       "form": "دهان‌شویه",
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://www.ramin24.com/products/83049",
-      "photo": null
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://poosteman.com/product/دهانشویه-کودک-لبوبو-صورتی-میسویک/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-misswake-labubu-mouthwash-pink.webp",
+        "sha256": "40b3c798c509c0d42b81533ccede26e99656e840c63e7f530cd92f77934039d6",
+        "originalSha256": "f75b06a4b4e75e0a703057fb777c8ec2a0fe3dec8263f402857966548c16d11e",
+        "sourceImageUrl": "https://poosteman.com/wp-content/uploads/2025/08/دهانشویه-کودک-لبوبو-صورتی-میسویک.webp",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:prodentine-kids-icecream-70",

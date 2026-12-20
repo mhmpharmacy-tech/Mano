@@ -493,7 +493,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.length, 129);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 118);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 123);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -604,6 +604,21 @@ test('additional retail images retain original sources and identity scope', () =
     const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+  }
+});
+
+
+test('further retail images retain their original listing and source files', () => {
+  for (const slug of ['cerita-kids-fortifying-200', 'cerita-kids-anti-dandruff-200', 'babyland-kids-toothbrush-379', 'misswake-labubu-mouthwash-blue', 'misswake-labubu-mouthwash-pink']) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.sourceUrl, receipt.evidenceUrl);
+    assert.ok(receipt.priorIdentityEvidenceUrl);
     assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
     assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
     assert.equal(receipt.clinicalApprovalGranted, false);
