@@ -26,8 +26,7 @@ jobs:
           for key, page, ids in [
             ("trimizan", "med-3ilw", ["a97992d7-d172-4823-bdf4-040e0415e170", "8082b6e0-d9b7-48d1-82c3-113cc9fd4974", "16d3fcaa-803c-4366-b59f-cc4b231e8238", "e6bacd96-35ad-4947-a6c5-f0f734aab1b2"]),
             ("behvazan", "med-9fco", ["afc40011-0f5c-4e03-9561-66a418a3634e", "82619523-3fe8-4857-a225-2cfd94932755"]),
-            ("sobhan", "med-detp", ["04a12a57-2c03-4f55-8672-686084c59f9b", "5846fa21-c578-4a72-b634-caeee679d93b", "5dbc26c6-2509-4385-9105-f90d0ba630f0"]),
-            ("oseltamivir-mahhakim", "med-yo77", ["1cb402a2-a6bc-41d1-9557-03f1a1599d3b", "9e512e68-8a4a-41f1-b738-1cc7b3f19001"])
+            ("sobhan", "med-detp", ["04a12a57-2c03-4f55-8672-686084c59f9b", "5846fa21-c578-4a72-b634-caeee679d93b", "5dbc26c6-2509-4385-9105-f90d0ba630f0"])
           ]:
             for i, identifier in enumerate(ids, 1):
               targets.append((f"{key}-{i}", "https://pillix.ir/medicine/"+page, "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id="+identifier))

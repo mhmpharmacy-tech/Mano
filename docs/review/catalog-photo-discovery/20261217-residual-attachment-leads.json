@@ -103,12 +103,24 @@
       "productionDisplayAllowed": false
     }
   ],
-  "remainingExactOseltamivir": {
+  "publication": "None. Do not import image assets or modify exact-product, representative, recall, or clinical gates from this record.",
+  "retiredAtlasTarget": {
     "productKey": "family:oseltamivir-mahhakim-60",
     "sourcePage": "https://pillix.ir/medicine/med-yo77",
-    "disposition": "source_required",
-    "retrievalResult": "Both existing attachment URLs in 20261212 report failed on repeat retrieval; no new exact image.",
-    "existingGalleryReference": "Preserve explicitly related-strength reference; do not treat as exact product."
+    "disposition": "historical_only_retired_from_public_atlas",
+    "verificationCommit": "328c91a236869beb59ddaf737a3c7015aa4da051",
+    "decisionPullRequest": 803,
+    "historicalRetrievalResult": "Both existing attachment URLs in 20261212 report failed on repeat retrieval; no new exact image.",
+    "activeAcquisition": false,
+    "productionDisplayAllowed": false,
+    "note": "Preserve historical evidence only. Do not fetch, map or display this target from this queue; shared clinical and Android records are outside this review."
   },
-  "publication": "None. Do not import image assets or modify exact-product, representative, recall, or clinical gates from this record."
+  "currentCatalogReconciliation": {
+    "verificationCommit": "328c91a236869beb59ddaf737a3c7015aa4da051",
+    "iranDarouTriamcinolone": {
+      "productKey": "family:triamcinolone-irandarou-oint-15",
+      "evidence": "docs/review/catalog-photo-discovery/20261220-triamcinolone-irandarou-photo.json",
+      "note": "Different manufacturer. The Iran Darou reference does not verify a Behvazan or Trilotop pack."
+    }
+  }
 }
