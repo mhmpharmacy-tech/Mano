@@ -1,3 +1,4 @@
+import { AtlasDisclosure } from './AtlasDisclosure.tsx';
 import { AtlasIntakePackageFacts } from './AtlasIntakePackageFacts.tsx';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { buildAtlasBabyCareCounseling } from '../domain/atlasBabyCareCounseling.ts';
@@ -80,9 +81,15 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         {!adultPack&&<p className="text-xs">این مرجع تصویر دقیق محصول و مجوز مصرف یا جایگزینی نیست.</p>}
       </section>:<p className="rounded-xl border border-[var(--mano-border)] p-3 text-sm">مرجع تصویری عمومی ثبت نشده است. اطلاعات زیر صرفاً داده‌های متنی کاتالوگ هستند.</p>}
       </div>
-      <section className="min-w-0 space-y-3" aria-labelledby="atlas-detail-identity-heading">
+      <section className="min-w-0 space-y-3" aria-label="اطلاعات تکمیلی محصول">
+      <div className="rounded-xl border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] p-3">
+        <h2 className="text-xs font-bold text-[var(--mano-muted)]">ماده مؤثره یا ترکیب ثبت‌شده</h2>
+        <p dir="auto" className="break-words text-sm font-bold leading-7">{product.reportedIdentity?.active || 'اطلاعات کافی نیست'}</p>
+      </div>
+      <AtlasDisclosure title="مشخصات تکمیلی فرآورده" tone="identity">
       <h2 id="atlas-detail-identity-heading" className="font-bold leading-7">مشخصات ثبت‌شده در کاتالوگ (تأیید برچسب نیست)</h2>
-      <dl className="grid min-w-0 gap-2 sm:grid-cols-2">{ATLAS_IDENTITY_FIELDS.filter(({key})=>key!=='strength'&&key!=='form').map(({key,label})=><div key={key} className="min-w-0 rounded-xl border border-[var(--mano-border)] p-3"><dt className="text-xs text-[var(--mano-muted)]">{label}</dt><dd className="text-sm font-medium break-words" dir="auto">{product.reportedIdentity?.[key]||'اطلاعات کافی نیست'}</dd></div>)}</dl>
+      <dl className="grid min-w-0 gap-2 sm:grid-cols-2">{ATLAS_IDENTITY_FIELDS.filter(({key})=>key!=='strength'&&key!=='form'&&key!=='active').map(({key,label})=><div key={key} className="min-w-0 rounded-xl border border-[var(--mano-border)] p-3"><dt className="text-xs text-[var(--mano-muted)]">{label}</dt><dd className="text-sm font-medium break-words" dir="auto">{product.reportedIdentity?.[key]||'اطلاعات کافی نیست'}</dd></div>)}</dl>
+      </AtlasDisclosure>
       <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
       </section>
       </div>
@@ -105,23 +112,24 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       {!packageReference && <AtlasNutritionCounseling productKey={product.key} />}
       {babyCare&&<section data-testid="atlas-baby-care-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده مراقبتی</h2>
-        <p className="text-sm font-semibold leading-7">{babyCare.warning}</p>
-        <details><summary className="min-h-[44px] cursor-pointer break-words py-2 text-sm font-bold">{babyCare.question}</summary><p className="break-words text-sm leading-7">{babyCare.answer}</p></details>
+        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold leading-7 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">{babyCare.warning}</p>
+        <AtlasDisclosure title={babyCare.question} tone="guidance"><p className="break-words text-sm leading-7">{babyCare.answer}</p></AtlasDisclosure>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">{babyCare.limitation}</p>
       </section>}
       {dermatology&&<section data-testid="atlas-dermatology-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده پوستی</h2>
-        <p className="text-sm font-semibold leading-7">{dermatology.warning}</p>
-        <details><summary className="min-h-[44px] cursor-pointer break-words py-2 text-sm font-bold">{dermatology.question}</summary><p className="break-words text-sm leading-7">{dermatology.answer}</p></details>
+        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold leading-7 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">{dermatology.warning}</p>
+        <AtlasDisclosure title={dermatology.question} tone="guidance"><p className="break-words text-sm leading-7">{dermatology.answer}</p></AtlasDisclosure>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">{dermatology.limitation}</p>
       </section>}
       {respiratory&&<section data-testid="atlas-respiratory-counseling" className="min-w-0 space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">پرسش متداول این فرآورده تنفسی</h2>
-        <p className="text-sm font-semibold leading-7">{respiratory.warning}</p>
-        <details><summary className="min-h-[44px] cursor-pointer break-words py-2 text-sm font-bold">{respiratory.question}</summary><p className="break-words text-sm leading-7">{respiratory.answer}</p></details>
+        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm font-semibold leading-7 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">{respiratory.warning}</p>
+        <AtlasDisclosure title={respiratory.question} tone="guidance"><p className="break-words text-sm leading-7">{respiratory.answer}</p></AtlasDisclosure>
         <p className="text-xs leading-6 text-[var(--mano-muted)]">{respiratory.limitation}</p>
       </section>}
-      <details className="rounded-xl border border-[var(--mano-border)]"><summary className="min-h-[48px] cursor-pointer p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">آموزش عمومی مصرف دارو</summary><MedicationUseEducation /></details>
+      <AtlasDisclosure title="آموزش عمومی مصرف دارو" tone="guidance"><MedicationUseEducation /></AtlasDisclosure>
     </>}
   </section>;
 }
+
