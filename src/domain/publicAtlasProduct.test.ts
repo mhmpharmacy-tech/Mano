@@ -1,3 +1,5 @@
+import ownerCatalogScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
+import unifiedCatalog from '../data/clinical-rules/unified-product-review.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isRetiredAtlasPackageSearch, findLensLabelCandidates, findActiveAtlasProduct, atlasProductPhotoState, atlasQuestionDraft, findPublicAtlasProduct, publicAtlasProducts, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
@@ -163,6 +165,8 @@ test('Persian Feroglobin Plus brand spelling finds only that catalog record',()=
 
 test('only the owner-removed Mahhakim 60 mL liquid is hidden; 30 mg capsules remain',()=>{
   const key='family:oseltamivir-mahhakim-60';
+  assert.ok(!ownerCatalogScope.excludedKeys.includes(key));
+  assert.equal(unifiedCatalog.items.find(product=>product.key===key)?.reportedIdentity?.strength,'30 mg/5 mL');
   assert.equal(findActiveAtlasProduct(key),undefined);
   assert.equal(findPublicAtlasProduct(key),undefined);
   assert.equal(atlasQuestionDraft('atlas:'+key),'');
