@@ -765,6 +765,39 @@
       "existingCatalogKey": "family:gripe-mixture-nurse-harveyse",
       "decisionEvidence": "145 mL not Minoo 120 mL",
       "investigatedSourceUrl": "https://digionlinepharmacy.com/product/nurse-harvey-gripe-mixture/"
+    },
+    {
+      "candidate": "Pediamond DHA + Vitamin D",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "2648f7cf9ce7e53160917c5c17d4b39316b4b487220950feaab63b8d8e166106",
+      "catalogKey": "pack:daymond-pediamond-dha-vitamin-d-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://mosbatesabz.com/product/daymond-dha-and-vit-d-oral-drop/",
+      "imageDerivativeSha256": "b948d5f38e22edaf504c49015c5b4c68c0793b63be41688ccc4729f2556dc2d6",
+      "publicationScope": "owner_approved_visual_only"
+    },
+    {
+      "candidate": "BioFormula Vitamin D3 for Babies",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "6e3015972448bb786da0ff8529ee76f3c87cd26b78d0b72cfc856b9ee6343f34",
+      "catalogKey": "pack:bioformula-vitamin-d3-babies-15",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://darunet.com/product/قطره-ویتامین-د3-بایو-فرمولا/",
+      "imageDerivativeSha256": "9a092d5a530c4d346a411efa0752afc5c1b230b684a9d7c0b7b1bdab9a1f76f6",
+      "publicationScope": "owner_approved_visual_only"
+    },
+    {
+      "candidate": "Pedia A D Plus K",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "ae9c21c21a87aa97c7b25ed65120b5dad831f5065fbe69219a8b013cc2324cff",
+      "catalogKey": "pack:darou-afshan-pedia-ad-plus-k",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
+      "imageDerivativeSha256": "0ecd3fec5b5e382a7d329b16a9f23928f2db35aa86038db2aff192bda1653c1d",
+      "publicationScope": "owner_approved_visual_only"
     }
   ],
   "ownerDirectedCatalogUse": true,
