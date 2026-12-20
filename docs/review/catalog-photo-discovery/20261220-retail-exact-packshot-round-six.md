@@ -1,6 +1,6 @@
 # Round six exact retail packshot evidence (2026-12-20)
 
-Three clean files were downloaded and inspected. No file in this note is installed or licensed by this review alone.
+The catalog owner confirmed republication rights for these three exact files on 2026-12-20. Their white-background, lossless 1600 × 1600 derivatives are staged in the draft; this receipt is not a clinical or production release approval.
 
 | Catalog key | Exact file | SHA-256 | Evidence |
 | --- | --- | --- | --- |
@@ -9,3 +9,5 @@ Three clean files were downloaded and inspected. No file in this note is install
 | pack:artiman-sega-nose-syrup-200 | [listing](https://darukala.ir/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86) · [image](https://darukala.ir/image/Brands/S.G%20Artiman/Sega-Nose/-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86.png) | 6bc305f4091f3dad44060d255017c3d16156cae655ebcca6f7f8653e4dc902c6 | 800×800, Sega Nose 200 mL on carton and bottle; the marketing line does not establish substitution for simethicone. |
 
 The Darunex picture and the Asam Daroo listing both show **Kids** on the tube. Neither supports the regular/non-Kids key. The 300 px Behestan Zinc and the gray-background Mirabel are still held, and the Kharazmi source is marked over the carton. No age, dosage or treatment claim was approved.
+
+The three derivatives use only the pictured packaging, with no redrawing or added claims. The prior identity sources are retained in the batch ledger.

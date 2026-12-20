@@ -106,7 +106,7 @@ test('four approved manufacturer packshots preserve foreign versus Iran identity
     assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_manufacturer_file');
     assert.equal(receipt.imageDerivativeSha256, product.photo!.sha256);
   }
-  for (const slug of ['avival-mirabel-roll-on-40', 'magnum-zincomax-200', 'barij-appetizer-elephant-120'])
+  for (const slug of ['avival-mirabel-roll-on-40', 'magnum-zincomax-200'])
     assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)?.photo, null);
 });
 
@@ -192,6 +192,28 @@ test('four approved exact retail alternates stay in the identity-only atlas', ()
     assert.ok(record.priorIdentityEvidenceUrl);
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   }
-  for (const key of ['pack:hihealth-app-fizz-20', 'pack:hihealth-app-fizz-kids-20'])
-    assert.equal(atlasOwnerPackageEntries.find(item => item.key === key)?.photo, null);
+  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-20')?.photo, null);
+});
+
+test('round six source receipts bind the three owner-authorized photos to exact package keys', () => {
+  const sources = [
+    ['barij-appetizer-elephant-120', '۱۲۰ میلی‌لیتر', 'appetite_growth', 'darumika.com'],
+    ['hihealth-app-fizz-kids-20', '۲۰ عدد', 'appetite_growth', 'asamdaroo.com'],
+    ['artiman-sega-nose-syrup-200', '۲۰۰ میلی‌لیتر', 'colic_support', 'darukala.ir'],
+  ] as const;
+  for (const [slug, pack, group, host] of sources) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.pack, pack);
+    assert.equal(row.group, group);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(row.photo?.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+    assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(new URL(row.photo!.sourceImageUrl!).hostname, host);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-app-fizz-20')?.photo, null);
 });

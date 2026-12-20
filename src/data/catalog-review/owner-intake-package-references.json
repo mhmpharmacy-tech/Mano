@@ -798,9 +798,15 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/artiman-sega-nose-syrup-200-ml/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://darukala.ir/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-artiman-sega-nose-syrup-200.webp",
+        "sha256": "c9ddeada9e76a6f334479520c521429de5d69a04fd21eacb1cf57f365f3a0370",
+        "originalSha256": "6bc305f4091f3dad44060d255017c3d16156cae655ebcca6f7f8653e4dc902c6",
+        "sourceImageUrl": "https://darukala.ir/image/Brands/S.G%20Artiman/Sega-Nose/-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86.png",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:minoo-gripe-mixture-120",
@@ -891,9 +897,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://barijessence.com/product/eshtehaavar/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B4%D8%AA%D9%87%D8%A7-%D8%A2%D9%88%D8%B1-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-appetizer-syrup-for-children/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-barij-appetizer-elephant-120.webp",
+        "sha256": "f8608e2cd768724df5533af5cc685f459c458bdb4421c37bed2c463f88760f37",
+        "originalSha256": "7bb5d277a3157009d106583353404f747a6a30849abcd89397ea8f4a69556999",
+        "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/01/22-5.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:dana-omega3-plus-acde-60",
@@ -921,9 +933,15 @@
       "pack": "۲۰ عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://sabads.com/product/hi-health-app-fizz-kids/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/hi-health-app-fizz-20-effervescent-tablets/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hihealth-app-fizz-kids-20.webp",
+        "sha256": "251c19f5ea6c75904076a5f599e9ffe046988e6bcb2842d99825d7fb1aff53da",
+        "originalSha256": "7b06c08a38bf8ad009f9a91caca857d49cedbb2b44b49d9b4092c132d24cbdb9",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-App-Fizz-20-Effervescent-Tablets.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:hihealth-app-fizz-20",
