@@ -25,11 +25,15 @@
     {
       "candidate": "Neo Peques Probiotic drops tutti-frutti 8 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "2b3be7456ac87df46177a30594c4483ac0904eb66cb48bcc5cb35891e3079915",
+      "imageReceiptSha256": "ff6bb5ef10cc4643b29c342a78d2c2491389443cc51d02feed6bf699b1949be8",
       "catalogKey": "pack:neo-peques-probiotic-eight-vials",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://www.neovitalhealth.com/products/neo-peques-probiotic-jarabe-infantil-8-viales"
+      "evidenceUrl": "https://www.neovitalhealth.com/products/neo-peques-probiotic-jarabe-infantil-8-viales",
+      "ownerSubmissionReceiptSha256": "2b3be7456ac87df46177a30594c4483ac0904eb66cb48bcc5cb35891e3079915",
+      "imageSourceUrl": "https://www.neovitalhealth.com/cdn/shop/files/probiotic1.png?v=1789643521",
+      "imageRightsStatus": "owner_attested_exact_manufacturer_file",
+      "imageDerivativeSha256": "a923f308eb32488ae21f56a2c9bdcb24ab9cd226e41bb243800be8325f2d32e5"
     },
     {
       "candidate": "VivaKids LacInfant Baby drops",
@@ -162,12 +166,16 @@
     {
       "candidate": "Vitane Growth and Appetite Tonic orange 200 mL",
       "proposedSection": "appetite_growth",
-      "imageReceiptSha256": "8edda97b52126f7e9a3293dc4d90fc94bd4d6fd0879985b5730741931e358c04",
+      "imageReceiptSha256": "3a89e28632037b5b6ed05b93ee617e36de63a364c63cc53997e96af7572706a1",
       "catalogKey": "pack:vitane-liquid-orange-200",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
       "evidenceUrl": "https://www.vitanepharma.com/products/vitane-liquid/",
-      "investigatedSourceUrl": "https://www.carrefouruae.com/mafuae/en/p/4204000410128"
+      "investigatedSourceUrl": "https://www.carrefouruae.com/mafuae/en/p/4204000410128",
+      "ownerSubmissionReceiptSha256": "8edda97b52126f7e9a3293dc4d90fc94bd4d6fd0879985b5730741931e358c04",
+      "imageSourceUrl": "https://www.vitanepharma.com/images/products/vitane-liquid3.jpg",
+      "imageRightsStatus": "owner_attested_exact_manufacturer_file",
+      "imageDerivativeSha256": "29f63642bbff87698f4b40b0ea70990b919e7333cab022c86c530dfa9d5d34ce"
     },
     {
       "candidate": "Doobis Protein Child chocolate 300 g",
@@ -339,11 +347,15 @@
     {
       "candidate": "ApoVital Immu Aktiv Family orange 200 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "86cc121217582aa0f94fdb4bcca40cccb77d407f816510ec632a513334a34b87",
+      "imageReceiptSha256": "5d6d2b8e0c8f41247066151f453e86d312eeefc3dfd7b31c828fc931482d5998",
       "catalogKey": "pack:apovital-immu-aktiv-family-200",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://www.apovital.de/produkte/apovital-immu-aktiv-family/"
+      "evidenceUrl": "https://www.apovital.de/produkte/apovital-immu-aktiv-family/",
+      "ownerSubmissionReceiptSha256": "86cc121217582aa0f94fdb4bcca40cccb77d407f816510ec632a513334a34b87",
+      "imageSourceUrl": "https://www.apovital.de/wp-content/uploads/2021/06/AV-90109-Immu-Aktiv-Family.png",
+      "imageRightsStatus": "owner_attested_exact_manufacturer_file",
+      "imageDerivativeSha256": "6218ff7578b425ad5954c8f290a0da11e3f4c219b16b275db9fea9dbefdc85a8"
     },
     {
       "candidate": "Liqo Multi strawberry 250 mL",
@@ -361,11 +373,15 @@
     {
       "candidate": "BioFormula ZincoKid + multivitamin syrup",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "90d69715224bd43ddc2ccc2d0bd0a5dd15b88c896a7e7e31ca13bc09efc36d8d",
+      "imageReceiptSha256": "7bdc5edfd21caf09beb66f17f5264f17c4faef2e854598737d1d031d78c3c542",
       "catalogKey": "pack:bioformula-zincokid-chocolate-200",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://ofoghdarou.com/supplements/bioformula/zincokid/"
+      "evidenceUrl": "https://ofoghdarou.com/supplements/bioformula/zincokid/",
+      "ownerSubmissionReceiptSha256": "90d69715224bd43ddc2ccc2d0bd0a5dd15b88c896a7e7e31ca13bc09efc36d8d",
+      "imageSourceUrl": "https://ofoghdarou.com/_m/7bdc5edfd21caf09.webp",
+      "imageRightsStatus": "owner_attested_exact_manufacturer_file",
+      "imageDerivativeSha256": "e027f39e0121cee53bd9d7fd589a04c9d8a5460bc914a7c661e8f224893e07f1"
     },
     {
       "candidate": "Liqo Royal Jelly syrup",

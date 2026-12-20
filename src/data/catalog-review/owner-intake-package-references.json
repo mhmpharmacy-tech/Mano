@@ -189,7 +189,11 @@
       "market": "foreign",
       "evidenceType": "manufacturer",
       "sourceUrl": "https://www.apovital.de/produkte/apovital-immu-aktiv-family/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-apovital-immu-aktiv-family-200.webp",
+        "sha256": "6218ff7578b425ad5954c8f290a0da11e3f4c219b16b275db9fea9dbefdc85a8",
+        "originalSha256": "5d6d2b8e0c8f41247066151f453e86d312eeefc3dfd7b31c828fc931482d5998"
+      }
     },
     {
       "key": "pack:eurho-vital-b12-folic-c-30",
@@ -393,7 +397,11 @@
       "market": "foreign",
       "evidenceType": "manufacturer",
       "sourceUrl": "https://www.neovitalhealth.com/products/neo-peques-probiotic-jarabe-infantil-8-viales",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-neo-peques-probiotic-eight-vials.webp",
+        "sha256": "a923f308eb32488ae21f56a2c9bdcb24ab9cd226e41bb243800be8325f2d32e5",
+        "originalSha256": "ff6bb5ef10cc4643b29c342a78d2c2491389443cc51d02feed6bf699b1949be8"
+      }
     },
     {
       "key": "pack:vivakids-kidybiome-inulin-baby-15",
@@ -919,7 +927,11 @@
       "market": "foreign",
       "evidenceType": "manufacturer",
       "sourceUrl": "https://www.vitanepharma.com/products/vitane-liquid/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vitane-liquid-orange-200.webp",
+        "sha256": "29f63642bbff87698f4b40b0ea70990b919e7333cab022c86c530dfa9d5d34ce",
+        "originalSha256": "3a89e28632037b5b6ed05b93ee617e36de63a364c63cc53997e96af7572706a1"
+      }
     },
     {
       "key": "pack:hihealth-orix-ors-orange-12",
@@ -998,7 +1010,11 @@
       "market": "iran-pack",
       "evidenceType": "maker_and_pack",
       "sourceUrl": "https://ofoghdarou.com/supplements/bioformula/zincokid/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bioformula-zincokid-chocolate-200.webp",
+        "sha256": "e027f39e0121cee53bd9d7fd589a04c9d8a5460bc914a7c661e8f224893e07f1",
+        "originalSha256": "7bdc5edfd21caf09beb66f17f5264f17c4faef2e854598737d1d031d78c3c542"
+      }
     },
     {
       "key": "pack:gmp-prokid-capsules-10",

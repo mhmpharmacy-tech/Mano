@@ -61,3 +61,24 @@ test('the three owner-authorized Liqo photos each keep a distinct identity and s
   }
   assert.equal(hashes.size, keys.length);
 });
+
+test('four approved manufacturer packshots preserve foreign versus Iran identity', () => {
+  const sources = [
+    ['apovital-immu-aktiv-family-200', 'foreign', 'www.apovital.de'],
+    ['neo-peques-probiotic-eight-vials', 'foreign', 'www.neovitalhealth.com'],
+    ['bioformula-zincokid-chocolate-200', 'iran-pack', 'ofoghdarou.com'],
+    ['vitane-liquid-orange-200', 'foreign', 'www.vitanepharma.com'],
+  ] as const;
+  const receipts = new Map(ledger.entries.map(entry => [entry.catalogKey, entry]));
+  for (const [slug, market, host] of sources) {
+    const key = 'pack:' + slug;
+    const product = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = receipts.get(key)!;
+    assert.equal(product.market, market);
+    assert.equal(new URL(receipt.imageSourceUrl!).hostname, host);
+    assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_manufacturer_file');
+    assert.equal(receipt.imageDerivativeSha256, product.photo!.sha256);
+  }
+  for (const slug of ['avival-mirabel-roll-on-40', 'magnum-zincomax-200', 'barij-baby-colic-120', 'barij-appetizer-elephant-120'])
+    assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)?.photo, null);
+});
