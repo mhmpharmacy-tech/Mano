@@ -323,7 +323,7 @@
     {
       "key": "pack:biocol-kids-ctr-orange-150",
       "sourceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol4/",
-      "labelScopeFa": "مرجع رسمی محلول خوراکی پرتقالی ۱۵۰ میلی‌لیتری.",
+      "labelScopeFa": "صفحهٔ سازنده و عکس جلوی بستهٔ ایران: بایوکل کیدز CTR پرتقالی ۱۵۰ میلی‌لیتر؛ متن همراه فروشگاه مبنای فرمول نیست.",
       "compositionBasisFa": null,
       "compositionFa": [],
       "allergensFa": null,
@@ -333,7 +333,7 @@
       "distinctionFa": "این رکورد مخصوص CTR است؛ GST و APT مدل‌های دیگری هستند.",
       "reviewHoldFa": "در یکی از منابع بازار مبنای مقادیر ۵ و ۱۰ میلی‌لیتر با هم تعارض داشت؛ جدول کمی یا دستور مصرف منتشر نشده است.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": null
+      "secondarySourceUrl": "https://genesabz.com/storage/uploads/all/2023/02/32-1.webp"
     },
     {
       "key": "pack:babyeast-zist-takhmir-15",
@@ -759,19 +759,19 @@
     {
       "key": "pack:ams-pedia-well-multi-30",
       "sourceUrl": "https://paksalamat.com/fa/product/22",
-      "labelScopeFa": "معرفی شرکت پاک سلامت تأمین برای قطره پدیاول مولتی عرضه‌شده در ایران.",
+      "labelScopeFa": "اطلاعات سازنده و عکس پشت بستهٔ ۳۰ میلی‌لیتری پاک سلامت تأمین.",
       "compositionBasisFa": null,
       "compositionFa": [
-        "مولتی‌ویتامین ۹‌جزئی با طعم تمشک قرمز؛ از جمله ویتامین‌های A، C، D، E و ویتامین‌های گروه B."
+        "در پنل بررسی‌شده، A، C، D3، B1، B2، B3 و E خوانا هستند. معرفی سازنده از ۹ ویتامین نام می‌برد؛ شمار و ترکیب کامل را هنوز یکسان فرض نمی‌کنیم."
       ],
       "allergensFa": null,
       "storageFa": "قبل از بازکردن در جای خشک و خنک و دور از دسترس کودک. طبق اعلام سازنده پس از بازکردن در یخچال.",
       "handlingFa": null,
       "visibleWarningsFa": [],
       "distinctionFa": "این ورودی پدیاول مولتی است، نه پدیاول کامپلیت حاوی آهن.",
-      "reviewHoldFa": "مقدار هر ویتامین، مدت ماندگاری بعد از بازکردن و دستور مصرف در مانو تأیید نشده است.",
+      "reviewHoldFa": "برای رفع اختلاف بین جدول و معرفی سازنده، جدول کمی و دستور مصرف در مانو نمایش داده نمی‌شود.",
       "labelPopulationFa": null,
-      "secondarySourceUrl": "https://paksalamat.com/fa/product/24"
+      "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2024/01/AMS-Multi-Vitamin-Pedia-Well-Drops-30-ml.webp"
     },
     {
       "key": "pack:meyer-colicaid-30",
@@ -970,6 +970,44 @@
       "reviewHoldFa": "ترکیبات کامل، مقدار آنها، سن و دستور مصرف از روی جلوی بطری قابل تأیید نیستند.",
       "labelPopulationFa": null,
       "secondarySourceUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Dineh-Gripe-Water-Herbal-Syrup-120-1.jpg.webp"
+    },
+    {
+      "key": "pack:smarty-max-attention-focus-150",
+      "sourceUrl": "https://asamdaroo.com/product/smarty-max-attention-and-focus-syrup/",
+      "labelScopeFa": "روی جعبه و پنل فارسی شربت اسمارتیمکس Attention & Focus پرتقالی ۱۵۰ میلی‌لیتر.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "ال‌آرژنین، فسفاتیدیل‌سرین، B6، B12، اسید فولیک و منگنز در فهرست پنل فارسی آمده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": "طبق برچسب همین جعبه در جای خشک، زیر ۲۵ درجه و دور از دسترس کودک.",
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "نام تجاری و ادعای روی بسته به‌معنی تأیید درمان ADHD یا مشکلات تمرکز نیست."
+      ],
+      "distinctionFa": "بستهٔ شربت ۱۵۰ میلی‌لیتری؛ ترکیبات این محصول به سایر محصولات هم‌نام نسبت داده نمی‌شود.",
+      "reviewHoldFa": "سن، میزان مصرف، اثربخشی و کاربری بالینی در مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2026/06/Smarty-Max-Attention-And-Focus-Syrup150-ml.webp"
+    },
+    {
+      "key": "pack:ahura-nini-syrup-120",
+      "sourceUrl": "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
+      "labelScopeFa": "بطری و جعبهٔ شربت اهورا نی‌نی ۱۲۰ میلی‌لیتری.",
+      "compositionBasisFa": null,
+      "compositionFa": [
+        "اسانس زیرهٔ سیاه (Carum carvi)، اسانس شوید و بی‌کربنات سدیم روی بطری درج شده‌اند."
+      ],
+      "allergensFa": null,
+      "storageFa": null,
+      "handlingFa": null,
+      "visibleWarningsFa": [
+        "با قاشق خانگی اندازه‌گیری نکنید؛ دربارهٔ راهنمای همین بسته با داروساز هماهنگ کنید."
+      ],
+      "distinctionFa": "این ورودی شربت اهورا نی‌نی است، نه گرایپ‌واتر دینه یا گرایپ میکسچر مینو.",
+      "reviewHoldFa": "نسبت‌ها، سن و دستور مصرف چاپی با راهنمای بالینی مانو تأیید نشده‌اند.",
+      "labelPopulationFa": null,
+      "secondarySourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Company-Ahura-Nini-Syrup-120.jpg"
     }
   ]
 }
