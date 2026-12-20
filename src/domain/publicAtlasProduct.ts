@@ -9,7 +9,7 @@ import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from '.
 import { isRegionalAtlasAsset } from './regionalAtlasPackPolicy.ts';
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
-type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean };
+type Visual = { productKey: string; sha256?: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean };
 export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null };
 type Entry = { visual: Visual; representative: boolean };
 const excluded = new Set<string>(scope.excludedKeys);
