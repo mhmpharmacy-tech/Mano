@@ -1,9 +1,10 @@
+import flixotideTurkey from '../data/catalog-review/20261220-flixotide-turkey-reference.json';
 import iramox from '../data/catalog-review/20261220-iramox-250-export-reference.json';
 import regional from '../data/catalog-review/atlas-regional-pack-references.json';
 import type { AtlasIdentity } from './atlasComparison.ts';
 
-const foreignPaths = new Set([iramox.displayPath, ...regional.entries.map(entry => entry.displayPath)]);
-const foreignHashes = new Set([iramox.sourceSha256, iramox.displaySha256,
+const foreignPaths = new Set([iramox.displayPath, flixotideTurkey.displayPath, ...regional.entries.map(entry => entry.displayPath)]);
+const foreignHashes = new Set([iramox.sourceSha256, iramox.displaySha256, flixotideTurkey.sourceSha256, flixotideTurkey.displaySha256,
   ...regional.entries.flatMap(entry => [entry.sourceSha256, entry.displaySha256])]);
 export function isRegionalAtlasAsset(path?: string, sha256?: string): boolean {
   return (typeof path === 'string' && foreignPaths.has(path)) ||

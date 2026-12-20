@@ -151,3 +151,28 @@ test('Lens does not report the Arabic Pulmicort reference as a recognition image
   const match=findLensLabelCandidates('پالمیکورت').candidates.find(x=>x.product.key==='family:pulmicort-cobel-neb-05');
   assert.equal(match?.referenceKind,'none');
 });
+
+test('Flixotide is a disclosed Turkish detail reference; the original JPEG and source mark are preserved', async()=>{
+  const key='family:flixotide-armad-mdi-125';
+  const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/20261220-flixotide-turkey-reference.json',import.meta.url),'utf8'));
+  const reference=atlasResidualReference(key);
+  assert.equal(reference?.kind,'regional_pack');
+  assert.match(reference?.title??'',/۱۲۵.*۱۲۰.*ترکیه/);
+  assert.match(reference?.warning??'',/نمونهٔ خارجی.*بازار ایران تأیید نشده.*نشان منبع/);
+  assert.match(atlasResidualSearchNotice(key)??'',/صفحه اختصاصی/);
+  assert.equal(manifest.ownerReuseAttestedForExactOriginalOnly,true);
+  assert.equal(manifest.sourceAttributionVisible,'zhobino');
+  assert.equal(manifest.iranianRetailPackVerified,false);
+  assert.equal(manifest.labelTextVerified,false);
+  assert.equal(manifest.clinicalApprovalGranted,false);
+  const bytes=readFileSync(new URL('../..'+'/public'+reference!.path,import.meta.url));
+  assert.equal(bytes.length,manifest.sourceBytes);
+  assert.equal(bytes.subarray(0,3).toString('hex'),'ffd8ff');
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.sourceSha256);
+  assert.equal(manifest.displaySha256,manifest.sourceSha256);
+  assert.ok(isRegionalAtlasAsset(reference?.path,manifest.displaySha256));
+  const {atlasProductPhotoState,findLensLabelCandidates}=await import('./publicAtlasProduct.ts');
+  assert.equal(atlasProductPhotoState(key).kind,'different-strength');
+  assert.equal(findLensLabelCandidates('فلیکسوتاید').candidates.find(x=>x.product.key===key)?.referenceKind,'different_strength');
+  assert.equal(atlasResidualReference('family:flutizox-jaber-mdi-50')?.path===reference?.path,false);
+});
