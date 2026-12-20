@@ -1419,6 +1419,158 @@
         "https://github.com/mhmpharmacy-tech/Mano/branches"
       ],
       "note": "230 refs total, 192 associated with closed PRs; one also active and 80 exact merged-head candidates. Not a deletion certificate; external dependencies and unique records must be preserved. No refs removed."
+    },
+    {
+      "id": "branch-retirement-ancestry-20d5a22-20261220",
+      "type": "blocker",
+      "observed_main": "20d5a22d213989d52d85377b5cb38119526ac502",
+      "status": "retirement_precheck_not_deletion_certificate",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/branches"
+      ],
+      "note": "80 exactly recorded merged heads checked; 41 are Git ancestors, 21 of those have literal workflow references in 95 scanned files, 20 lacked open-PR/literal-workflow/public-release target references. Remaining 39 diverged; verify true patch equivalence separately. External Liara/settings references and exact-lease delete access not verified. No deletion.",
+      "candidates": [
+        {
+          "ref": "release/public-product-photos-20261213",
+          "head": "4ab015f82ae1ae78caf05e6f20d2028f103ca6d1",
+          "sourcePrs": [
+            382
+          ]
+        },
+        {
+          "ref": "release/public-bulk-product-photos-20261213",
+          "head": "a55ae17939e27d740f0fcb8b2667731965581d4b",
+          "sourcePrs": [
+            383
+          ]
+        },
+        {
+          "ref": "release/nan-ha2-public-image-20261213",
+          "head": "c8082b37f4e212f8967d38abc94bf84714d9d651",
+          "sourcePrs": [
+            388
+          ]
+        },
+        {
+          "ref": "release/v21-main-reconciled-20261212",
+          "head": "fef96bdcb08e2afd37b29aca916bb77abf40df8e",
+          "sourcePrs": [
+            364
+          ]
+        },
+        {
+          "ref": "feature/isolated-liara-devops-agent-20261213",
+          "head": "de6c45097e1d531f08622c236d8b96018baf65ba",
+          "sourcePrs": [
+            379
+          ]
+        },
+        {
+          "ref": "fix/owner-scope-image-acquisition-20261212",
+          "head": "9a00230a6bb29b621115987865f2c01c8edaf23c",
+          "sourcePrs": [
+            347
+          ]
+        },
+        {
+          "ref": "review/v97-remaining-candidate-packshots-20261207",
+          "head": "860f4f82f962ec25dc00314e7ff9326e8da58cc8",
+          "sourcePrs": [
+            248
+          ]
+        },
+        {
+          "ref": "fix/medication-ai-web-import-20261206",
+          "head": "d794a853d8eaf4d8248d088eeb8d0c2fe77b97c8",
+          "sourcePrs": [
+            197
+          ]
+        },
+        {
+          "ref": "review/acquire-all-existing-catalog-image-links-20261206",
+          "head": "8f470175fb9f70b78e8fb56a5430559f418a04c4",
+          "sourcePrs": [
+            171
+          ]
+        },
+        {
+          "ref": "review/chymublock-nystatin-evidence-20261206",
+          "head": "c6e31ee20e2a144f87695b21cb024832df1bfdce",
+          "sourcePrs": [
+            146
+          ]
+        },
+        {
+          "ref": "review/acquire-discovered-image-batch0-20261206",
+          "head": "539b20a29bf674470f6617ee8a5b87c00777311e",
+          "sourcePrs": [
+            172
+          ]
+        },
+        {
+          "ref": "fix/google-ai-recovery-parity-20261205",
+          "head": "985ba7e43532fbea515d0a6a11285140c78f1172",
+          "sourcePrs": [
+            133
+          ]
+        },
+        {
+          "ref": "review/preparation-manufacturer-identities-20261205",
+          "head": "6b1c462ff6a61dc0e228fee9737b70e93045294a",
+          "sourcePrs": [
+            145
+          ]
+        },
+        {
+          "ref": "review/cetirizine-identity-dedup-20261205",
+          "head": "3f41a77c3a05c48c2c136a44870d3d9cbaf3fff3",
+          "sourcePrs": [
+            126
+          ]
+        },
+        {
+          "ref": "integration/finalization-20261204",
+          "head": "9759c85a53d0a9e18a2212709e658c4a137ddfb9",
+          "sourcePrs": [
+            72
+          ]
+        },
+        {
+          "ref": "feature/premium-family-care-20261202",
+          "head": "1e61d7a5f668c64922fc692d901189526a0a6200",
+          "sourcePrs": [
+            69
+          ]
+        },
+        {
+          "ref": "qa/local-review-apk-20261202",
+          "head": "dd62365d9ebbed4078efbc6c21c948c04a56a9a9",
+          "sourcePrs": [
+            67
+          ]
+        },
+        {
+          "ref": "fix/google-ai-safety-review-20261204",
+          "head": "e4a378ec0061ad5baf2c7756ea33a9f872e26b1b",
+          "sourcePrs": [
+            79
+          ]
+        },
+        {
+          "ref": "safety/clinical-guardrails-20261202",
+          "head": "b7fdb08a99877975768ad62eef82a57c4d1a7a61",
+          "sourcePrs": [
+            66
+          ]
+        },
+        {
+          "ref": "chore/liara-deployment-config",
+          "head": "9b8a026daf4249e00153ce1af6a37b964f8c2ec6",
+          "sourcePrs": [
+            32
+          ]
+        }
+      ]
     }
   ]
 }
