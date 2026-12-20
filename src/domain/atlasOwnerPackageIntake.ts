@@ -1,7 +1,7 @@
 import intake from '../data/catalog-review/owner-intake-package-references.json';
 import { ATLAS_CATEGORIES } from './atlasBrowseTaxonomy.ts';
 
-const validEvidence = new Set(['manufacturer', 'maker_and_pack', 'market_reference', 'market_and_reviewed_pack', 'owner_supplied']);
+const validEvidence = new Set(['manufacturer', 'maker_and_pack', 'market_reference', 'market_and_reviewed_pack', 'market_and_reviewed_foreign_pack', 'market_and_reviewed_pinned_cdn_pack', 'owner_supplied']);
 const validMarket = new Set(['iran-pack', 'foreign', 'unspecified']);
 const hex = /^[a-f0-9]{64}$/;
 type OwnerPackageValidationInput = Pick<(typeof intake.items)[number],
@@ -15,15 +15,41 @@ type OwnerPackageValidationInput = Pick<(typeof intake.items)[number],
     rights?: string;
   } | null;
 };
+// Cross-host provenance is allowed only for these exact product/listing/file/receipt tuples.
+const pinnedRetailCdnPhotos = new Map<string, { listing: string; image: string; originalSha256: string }>([
+  ["pack:behestan-zinc-gluconate-orange-120", {
+    listing: "https://www.marketban.com/product/mkb-8000023649281/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%DA%AF%D9%84%D9%88%DA%A9%D9%88%D9%86%D8%A7%D8%AA-%D8%A8%D9%87%D8%B3%D8%AA%D8%A7%D9%86-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-behestan-zink-gluconate",
+    image: "https://static.marketban.com/marketban/%D8%B3%D9%84%D8%A7%D9%85%D8%AA_%D9%88_%D9%BE%D8%B2%D8%B4%DA%A9%DB%8C/%D9%85%DA%A9%D9%85%D9%84_%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C_%D9%88_%D9%88%D8%B1%D8%B2%D8%B4%DB%8C/%D9%85%DA%A9%D9%85%D9%84_%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84_%DA%A9%D9%88%D8%AF%DA%A9_%D9%88_%D9%86%D9%88%D8%B2%D8%A7%D8%AF/%D9%85%DA%A9%D9%85%D9%84_%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C_%DA%A9%D9%88%D8%AF%DA%A9/8000023649281.jpg",
+    originalSha256: "e5d002d779c735a526a137b94628fa694d188fe0c1751ef3d6bed81cfa49b187",
+  }],
+  ["pack:kharazmi-l-arginine-peach-200", {
+    listing: "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_74547366/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%D9%86%DB%8C%D9%86-%D8%AE%D9%88%D8%A7%D8%B1%D8%B2%D9%85%DB%8C-200-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+    image: "https://dkstatics-public.digikala.com/digikala-products/62ade193b4e87c8958df4e39d19d9cd16c877c5f_1720182984.jpg?x-oss-process=image%2Fresize%2Cm_lfit%2Ch_800%2Cw_800%2Fquality%2Cq_90",
+    originalSha256: "5ed317e30db83cc0f0f21d5e6e633bf905d8243bfc5cfe07e354d5f8a64e34b6",
+  }],
+]);
+
 function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
-  if (row.evidenceType !== 'market_and_reviewed_pack') return true;
-  if (row.market !== 'iran-pack' || !row.photo
-    || row.photo.rights !== 'owner_attested_exact_retail_file'
+  const pinnedEvidence = row.evidenceType === 'market_and_reviewed_pinned_cdn_pack';
+  const pinnedRights = row.photo?.rights === 'owner_attested_exact_pinned_cdn_file';
+  if (pinnedEvidence || pinnedRights) {
+    const pin = pinnedRetailCdnPhotos.get(row.key);
+    return pinnedEvidence && pinnedRights && row.market === 'iran-pack' && pin !== undefined
+      && row.sourceUrl === pin.listing && row.photo?.sourceImageUrl === pin.image
+      && row.photo?.originalSha256 === pin.originalSha256;
+  }
+  const local = row.evidenceType === 'market_and_reviewed_pack';
+  const foreign = row.evidenceType === 'market_and_reviewed_foreign_pack';
+  if (!local && !foreign) return row.photo?.rights !== 'owner_attested_exact_foreign_retail_file';
+  const expectedMarket = local ? 'iran-pack' : 'foreign';
+  const expectedRights = local ? 'owner_attested_exact_retail_file' : 'owner_attested_exact_foreign_retail_file';
+  if (row.market !== expectedMarket || !row.photo
+    || row.photo.rights !== expectedRights
     || typeof row.photo.sourceImageUrl !== 'string') return false;
   try {
     const listing = new URL(row.sourceUrl);
     const image = new URL(row.photo.sourceImageUrl);
-    return listing.protocol === 'https:' && image.origin === listing.origin
+    return listing.protocol === 'https:' && !listing.username && !listing.password && image.origin === listing.origin
       && !image.username && !image.password && /\.(webp|jpe?g|png)$/i.test(image.pathname);
   } catch {
     return false;

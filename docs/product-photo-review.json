@@ -569,15 +569,6 @@
       "approvedSha256": null
     },
     {
-      "id": "var_vit_ad_drops",
-      "name": "قطره ویتامین A+D نوزادان (الحاوی / داروپخش / شهاب)",
-      "status": "requires-exact-variant",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
-      "approvedSha256": null
-    },
-    {
       "id": "var_vit_ad_eurhovital",
       "name": "قطره ویتامین آ+د یوروویتال (EuRho Vital A+D Drops — ۳۰ میلی‌لیتر)",
       "status": "source-required",
@@ -629,15 +620,6 @@
       "localPath": null,
       "candidateSource": "owner-submitted clean packshot (dearbear-vitd3-gummies-60.webp)",
       "notes": "Clean watermark-free Dear Bear Vitamin D3 Gummies packshot verified on Web and Android. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/dearbear-vitd3-gummies-60.webp is absent from this repository revision; prior hash 2d8c632dc87e59a9868036a75ec761b290e621251680ed334a1c9e552e2f416b is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
-      "approvedSha256": null
-    },
-    {
-      "id": "var_vit_d3_drops",
-      "name": "قطره ویتامین D3 خالص کودک (پدیابست / ویتان / دانا)",
-      "status": "requires-exact-variant",
-      "localPath": null,
-      "candidateSource": null,
-      "notes": "Verify exact manufacturer, variant, label and reuse permission before approval; never infer dose from artwork.",
       "approvedSha256": null
     },
     {
@@ -710,6 +692,15 @@
       "localPath": null,
       "candidateSource": "Owner-submitted clean VivaKids Zinc Plus Liquid 200 mL packshot (synced Web + Android, 2026-12-10)",
       "notes": "Owner-submitted original packaging asset in central registry; exact SHA-256 synchronized. Packaging identification only; no clinical, dosage, label, equivalence, or third-party reuse claim. Previous approval withdrawn on 2026-12-10: referenced binary /assets/images/products/vivakids-zinc-plus-liquid-200.webp is absent from this repository revision; prior hash 1d2a51a4668596f241c59d78fe71be58a3a3979d5f74072290313f1806a9a376 is retained here for audit only. Re-import only after exact package identity, local bytes and SHA-256 are verified.",
+      "approvedSha256": null
+    },
+    {
+      "id": "var_vit_d3_pediabest_30",
+      "name": "قطره ویتامین D3 پدیابست (۳۰ میلی‌لیتر)",
+      "status": "source-required",
+      "localPath": null,
+      "candidateSource": "https://www.kiansalamat.com/قطره-ویتامین-د3-پدیابست/",
+      "notes": "Identity-only card. Any displayed image must match the separately validated published visual pin; no dose approval.",
       "approvedSha256": null
     }
   ]
