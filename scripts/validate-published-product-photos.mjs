@@ -177,12 +177,29 @@ for (const e of recoveredV16ByKey.values()) {
   assert(recoveredV16Sources.archives.some(a => e.archive === a.name || e.archive.startsWith(a.name + '/')));
   assert(e.manifest && e.file && ['archived_source_candidate','processed_source_candidate'].includes(e.origin));
 }
+const triamKey = 'family:triamcinolone-irandarou-oint-15';
+const triamSource = 'https://daroosanj.com/drug/triamcinolone/triamcinolone-iran-darou';
+const triamOriginal = 'docs/review/source-originals/20261220-triamcinolone-irandarou/135b47b81326434ef0cd83efc0ce6925b86243019785ea60520fdea56175390d.webp';
+const triamOriginalHash = '135b47b81326434ef0cd83efc0ce6925b86243019785ea60520fdea56175390d';
+const triamDisplayHash = '6926d9313a857e71fdffd4ecf3cbe15ef2a315cc83d2c14272866a381358f174';
+const triamDisplayPath = '/assets/images/published-products/' + triamDisplayHash + '.webp';
+const triamReceipt = read('docs/review/catalog-photo-discovery/20261220-triamcinolone-irandarou-photo.json');
+assert.equal(triamReceipt.schemaVersion, 1);
+assert.equal(triamReceipt.productKey, triamKey);
+assert.equal(triamReceipt.sourcePage, triamSource);
+assert.equal(triamReceipt.sourceImageUrl, 'https://daroosanj.com/uploads/drugs/1609593721020969/1-039b2f69-8635-4990-b0c2-15d522d30563.webp');
+assert.equal(triamReceipt.sourceOriginalPath, triamOriginal);
+assert.equal(triamReceipt.sourceSha256, triamOriginalHash);
+assert.equal(triamReceipt.displayPath, triamDisplayPath);
+assert.equal(triamReceipt.displaySha256, triamDisplayHash);
+for (const field of ['clinicalApprovalGranted', 'labelTextVerified', 'independentThirdPartyRightsVerified']) assert.equal(triamReceipt[field], false);
+assert.equal(createHash('sha256').update(readFileSync(resolve(root, triamOriginal))).digest('hex'), triamOriginalHash);
 const keys = new Set(), hashes = new Set();
 for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, p.sourceManifest === '20261220-pharmachemi-325-owner-approved-reconstruction.json' ? '2026-12-20' : (p.sourceManifest === emadManifest || p.sourceManifest === dexManifest) ? '2026-12-19' : p.sourceManifest === daanaManifest ? '2026-12-18' : ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-nine-original-references.json','20261215-owner-cetadin-eight-references.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, (p.productKey === triamKey || p.sourceManifest === '20261220-pharmachemi-325-owner-approved-reconstruction.json') ? '2026-12-20' : (p.sourceManifest === emadManifest || p.sourceManifest === dexManifest) ? '2026-12-19' : p.sourceManifest === daanaManifest ? '2026-12-18' : ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-nine-original-references.json','20261215-owner-cetadin-eight-references.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   if (p.sourceManifest === '20261215-owner-approved-two-market-reference-photos.json') {
     assert(conflictKeys.has(p.productKey), 'Keep underlying identity conflict active');
@@ -220,6 +237,8 @@ for (const p of registry.entries) {
     assert.equal(p.sourcePage, null);
     assert.equal(p.name, c.name); assert.equal(p.category, c.group);
     assert.equal(createHash('sha256').update(readFileSync(resolve(root, e.original))).digest('hex'), 'fc078f1c08691c3f62a1b6550746bf2cb86741e240df8f726b171fd705147d4c');
+    assert.equal(e.original, 'docs/review/assets/acetaminophen-pharmachemi-rectal-325-reconstruction/generated-original.png');
+    assert.equal(e.provenance, 'docs/review/assets/acetaminophen-pharmachemi-rectal-325-reconstruction/provenance.json');
     assert.equal(read(e.provenance).derivativeSha256, p.sha256);
   } else if (p.sourceManifest === 'v112-owner-approved-reconstructions.json') {
     const e = v112.entries.find(e => e.productKey === p.productKey);
@@ -697,6 +716,22 @@ for (const p of registry.entries) {
     assert.equal(d.clinicalApprovalGranted, false);
     const display = readFileSync(resolve(root, 'public' + d.displayPath));
     assert.equal(createHash('sha256').update(display).digest('hex'), displayHash);
+  } else if (p.productKey === triamKey) {
+    const c = catalog.items.find(c => c.key === triamKey);
+    assert(c && c.sourceStatus === 'market_reference');
+    assert.equal(c.identityStatus, 'needs_exact_irc_match');
+    assert.equal(c.company, 'ایران دارو');
+    assert.equal(c.reportedIdentity.form, 'پماد موضعی');
+    assert.equal(c.reportedIdentity.strength, '0.1%');
+    assert.equal(c.reportedIdentity.pack, '15 گرم');
+    for (const field of ['clinicalApproved', 'labelVerified', 'photoApproved']) assert.equal(c[field], false);
+    assert.equal(p.name, c.name); assert.equal(p.category, c.group);
+    assert.equal(p.sourceManifest, undefined);
+    assert.equal(p.sourcePage, triamSource);
+    assert.equal(p.path, triamDisplayPath);
+    assert.equal(p.sha256, triamDisplayHash);
+    assert.equal(p.visualKind, 'photographic_reference');
+    assert.equal(p.labelTextVerified, false);
   } else if (p.sourceManifest === 'published-v16-source.json') {
     const e = bulk.entries.find(e => e.productKey === p.productKey);
     const c = catalog.items.find(c => c.key === p.productKey);
@@ -766,7 +801,15 @@ for(const e of residualReplacement.entries){
   assert(displayRegistry.entries.some(d=>d.sourcePath===e.displayPath&&d.sourceSha256===e.sha256&&d.displayPath===e.normalizedDisplayPath&&d.displaySha256===e.normalizedDisplaySha256));
   assert.equal(image.toString('ascii',12,16),'VP8L'); assert.equal(image[20],0x2f);
   const bits=image.readUInt32LE(21); assert.equal(1+(bits&0x3fff),1600); assert.equal(1+((bits>>>14)&0x3fff),1600);
-  assert(!registry.entries.some(p=>p.productKey===e.productKey),'Scoped visual must not become exact registry photo');
+  assert(!registry.entries.some(p => p.sha256 === e.sha256), 'Scoped visual must not become exact registry photo');
+  if (e.productKey === triamKey) {
+    const direct = registry.entries.find(p => p.productKey === triamKey);
+    assert.equal(direct?.sha256, triamDisplayHash);
+    assert.equal(direct?.path, triamDisplayPath);
+    assert.notEqual(direct.sha256, e.sha256);
+  } else {
+    assert(!registry.entries.some(p => p.productKey === e.productKey), 'Scoped product must not have an exact registry photo');
+  }
 }
 
 assert.equal(residualReplacement.retiredPublicAssets.length,4);

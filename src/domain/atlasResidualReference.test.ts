@@ -3,11 +3,9 @@ import assert from 'node:assert/strict';
 import { atlasResidualReference, atlasResidualSearchNotice } from './atlasResidualReference.ts';
 import { findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
-test('five residual groups retain distinct limitations without becoming ordinary product images',()=>{
+test('active residual products retain distinct limitations without becoming ordinary product images',()=>{
   for(const [key,kind] of [
-    ['family:triamcinolone-irandarou-oint-15','same_form_strength_other_brand'],
     ['family:trimizan-behvazan-oint-15','same_form_strength_other_brand'],
-    ['family:oseltamivir-mahhakim-60','unavailable'],
     ['family:alfamino-400-recall-review','recall_only'],
     ['family:alltone-folimax-30','general_only'],
     ['family:vitabiotics-feroglobin-plus-liquid-200','general_only'],
@@ -19,23 +17,35 @@ test('five residual groups retain distinct limitations without becoming ordinary
   assert.equal(atlasResidualReference('unknown'),undefined);
 });
 
-test('oseltamivir reference leads with the selected concentration and distinguishes the mismatched package',()=>{
-  const ref=atlasResidualReference('family:oseltamivir-mahhakim-60');
-  assert.ok(ref);
-  assert.equal(ref.kind,'unavailable');
-  assert.equal(ref.path,'');
-  assert.ok(ref.title.startsWith('غلظت ثبت‌شده اوسلتامیویر: ۳۰ mg/5 mL'));
-  assert.ok(ref.title.includes('عکس دقیق در دسترس نیست'));
-  assert.ok(ref.warning.includes('تاماویر ۶۰ mg/5 mL'));
-  assert.ok(ref.warning.includes('حجم نهایی ۶۰ mL'));
-  assert.ok(ref.warning.includes('۷۵ mL'));
-  assert.ok(ref.warning.includes('استفاده نشود'));
-  assert.equal(findPublicAtlasProduct('family:oseltamivir-mahhakim-60'),undefined);
+test('removed Mahhakim 60 mL liquid has no Atlas image, search notice or detail reference',()=>{
+  const key='family:oseltamivir-mahhakim-60';
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(atlasResidualSearchNotice(key),undefined);
+  assert.equal(findPublicAtlasProduct(key),undefined);
 });
 
-test('ointment group uses only a clearly labeled same-form same-strength different-brand reference',()=>{
-  const keys=['family:triamcinolone-irandarou-oint-15','family:trimizan-behvazan-oint-15'];
-  for(const key of keys){const r=atlasResidualReference(key);assert.equal(r?.path,'/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp');assert.ok(r?.warning.includes('تصویر دقیق ایران دارو یا تریمیزان بهوزان نیست'));assert.equal(findPublicAtlasProduct(key),undefined);}
+test('Trimizan retains a labeled other-brand reference and no ordinary product image',()=>{
+  const key='family:trimizan-behvazan-oint-15';
+  const ref=atlasResidualReference(key);
+  assert.equal(ref?.kind,'same_form_strength_other_brand');
+  assert.equal(ref?.path,'/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp');
+  assert.match(ref?.warning??'',/تصویر دقیق ایران دارو یا تریمیزان بهوزان نیست/);
+  assert.match(ref?.warning??'',/برای جایگزینی یا تعیین مصرف استفاده نشود/);
+  assert.equal(findPublicAtlasProduct(key),undefined);
+});
+
+test('Iran Darou has its own public ointment reference; no label or clinical approval',()=>{
+  const key='family:triamcinolone-irandarou-oint-15';
+  const result=findPublicAtlasProduct(key);
+  assert.ok(result?.product);
+  assert.equal(result.product.key,key);
+  assert.equal(result.visual.productKey,key);
+  assert.equal(result.visual.visualKind,'photographic_reference');
+  assert.equal(result.representative,false);
+  assert.equal(result.visual.labelTextVerified,false);
+  assert.equal(result.visual.clinicalApprovalGranted,false);
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(atlasResidualSearchNotice(key),undefined);
 });
 
 test('each Pulmicort concentration uses only its own clearly labeled regional detail photo', async()=>{
@@ -88,7 +98,6 @@ test('detail-only photo references have explicit search notices without exact-ph
     ['family:alltone-folimax-30',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
     ['family:vitabiotics-feroglobin-plus-liquid-200',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
     ['family:trimizan-behvazan-oint-15',/برند دیگر.*عکس دقیق/],
-    ['family:oseltamivir-mahhakim-60',/عکس دقیق.*در دسترس نیست/],
     ['family:alfamino-400-recall-review',/فراخوان.*تأیید ایمنی/],
     ['family:pulmicort-cobel-neb-025',/منطقه‌ای.*ایران تأیید نشده/],
     ['family:pulmicort-cobel-neb-05',/منطقه‌ای.*ایران تأیید نشده/],
