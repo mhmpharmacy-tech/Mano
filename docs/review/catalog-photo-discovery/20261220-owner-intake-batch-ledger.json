@@ -546,20 +546,34 @@
     {
       "candidate": "Gummy Galaxy Multi Vitamins 60 gummies",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "d7b43d0d097f337c21f2b9c37f7922691ed243d7290f166f09f7191e1794550b",
+      "imageReceiptSha256": "b5ec1e8a279b9f7e672635010ef41786c69c20475d4e93fe634d7cba8a33e468",
       "catalogKey": "pack:gummy-galaxy-multi-60",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://baladdaroo.com/product/gummy-galaxy-multivitamin-gummies/"
+      "evidenceUrl": "https://mosbatesabz.com/product/gummy-galaxy-multi-vitamin-gummies/",
+      "priorMarketClassification": "unspecified",
+      "marketClassificationBasis": "Both Iranian retail identity sources describe the exact 60-count Aras Universe multivitamin as manufactured in Iran; front image matches product, variant and count. This is not regulatory verification.",
+      "priorIdentityEvidenceUrl": "https://baladdaroo.com/product/gummy-galaxy-multivitamin-gummies/",
+      "priorIdentityEvidenceType": "market_reference",
+      "ownerSubmissionReceiptSha256": "d7b43d0d097f337c21f2b9c37f7922691ed243d7290f166f09f7191e1794550b",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2025/10/Aras-Univers-Gummy-Galaxy-Multi-Vitamin-60-Gummies.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "4c6bfcaa36eae916eda862a5d06b6dfd270cff4dc37774f5df9c88f9580a4e4d"
     },
     {
       "candidate": "Zincomax Zinc + B-complex 200 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "729416e2fb0cafa7d21903ac496ebbf7a1ee1fb96c13427dbc96d86371e950ff",
+      "imageReceiptSha256": "080de15f8111df430f35b8c1d3e023cca2f6c5d1d7ee3cbe9e608327577bd0f3",
       "catalogKey": "pack:magnum-zincomax-200",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://magnumvitamins.com/products/zincomax/"
+      "evidenceUrl": "https://mosbatesabz.com/product/magnum-vitamins-zincomax-syrup/",
+      "priorIdentityEvidenceUrl": "https://magnumvitamins.com/products/zincomax/",
+      "priorIdentityEvidenceType": "manufacturer",
+      "ownerSubmissionReceiptSha256": "729416e2fb0cafa7d21903ac496ebbf7a1ee1fb96c13427dbc96d86371e950ff",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/10/Magnum-Vitamins-Zincomax-Syrup-200-ml-with-box-%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9%D9%88%D9%85%DA%A9%D8%B3-%D9%85%DA%AF%D9%86%D9%88%D9%85-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86%D8%B2-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%A8%D8%A7-%D8%AC%D8%B9%D8%A8%D9%87.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "5e207370b69b09dbd16daba16afca9d890ebe6526081c9a1ab9d2344fabeefc1"
     },
     {
       "candidate": "Folico Oral Drops",

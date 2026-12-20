@@ -106,8 +106,7 @@ test('four approved manufacturer packshots preserve foreign versus Iran identity
     assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_manufacturer_file');
     assert.equal(receipt.imageDerivativeSha256, product.photo!.sha256);
   }
-  for (const slug of ['avival-mirabel-roll-on-40', 'magnum-zincomax-200'])
-    assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)?.photo, null);
+  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:avival-mirabel-roll-on-40')?.photo, null);
 });
 
 test('retail evidence does not qualify without a reviewed exact image and scoped rights', () => {
@@ -254,4 +253,21 @@ test('Bebewink drops and Defense syrup retain separate exact photos and Abidi re
     hashes.add(row.photo!.sha256);
   }
   assert.equal(hashes.size, 2);
+});
+
+test('Zincomax and Gummy Galaxy attach only their authorized pack and retain source provenance', () => {
+  const keys = ['pack:magnum-zincomax-200', 'pack:gummy-galaxy-multi-60'];
+  const packs = ['۲۰۰ میلی‌لیتر', '۶۰ عدد'];
+  for (const [i, key] of keys.entries()) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.pack, packs[i]);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo?.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+    assert.ok(receipt.priorIdentityEvidenceUrl);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
 });
