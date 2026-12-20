@@ -817,6 +817,226 @@
         "کپسول خوراکی",
         "75 mg"
       ]
+    },
+    {
+      "targetKey": "family:ibukim-hakim",
+      "sourceKey": "family:adwikid-alhavi",
+      "sourcePath": "/assets/images/published-products/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.png",
+      "sourceSha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+      "identity": [
+        "ایبوپروفن",
+        "سوسپانسیونخوراکی",
+        "100mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:ibuprofen-kharazmi",
+      "sourceKey": "family:adwikid-alhavi",
+      "sourcePath": "/assets/images/published-products/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.png",
+      "sourceSha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+      "identity": [
+        "ایبوپروفن",
+        "سوسپانسیونخوراکی",
+        "100mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:ibuprofen-daroupakhsh",
+      "sourceKey": "family:adwikid-alhavi",
+      "sourcePath": "/assets/images/published-products/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.png",
+      "sourceSha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+      "identity": [
+        "ایبوپروفن",
+        "سوسپانسیونخوراکی",
+        "100mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:saline-ani-spray-09",
+      "sourceKey": "family:rhinop-spray-09",
+      "sourcePath": "/assets/images/published-products/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp",
+      "sourceSha256": "0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28",
+      "identity": [
+        "سدیمکلراید",
+        "اسپریبینی",
+        "0.9%"
+      ]
+    },
+    {
+      "targetKey": "family:amoxicillin-tehranchemie-125",
+      "sourceKey": "family:amorax-dana-125",
+      "sourcePath": "/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "sourceSha256": "5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0",
+      "identity": [
+        "آموکسیسیلین",
+        "پودرتهیهسوسپانسیونخوراکی",
+        "125mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:amoxicillin-loghman-125",
+      "sourceKey": "family:amorax-dana-125",
+      "sourcePath": "/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "sourceSha256": "5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0",
+      "identity": [
+        "آموکسیسیلین",
+        "پودرتهیهسوسپانسیونخوراکی",
+        "125mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:fexofenadine-shayegan-120",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادینهیدروکلراید",
+        "سوسپانسیونخوراکی",
+        "30mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:fexofenadine-kharazmi-120",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادینهیدروکلراید",
+        "سوسپانسیونخوراکی",
+        "30mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:fexofenadine-amin-120",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادینهیدروکلراید",
+        "سوسپانسیونخوراکی",
+        "30mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:allerband-darudarman-120",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادینهیدروکلراید",
+        "سوسپانسیونخوراکی",
+        "30mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:allegrax-omid-100",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادینهیدروکلراید",
+        "سوسپانسیونخوراکی",
+        "30mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:salbudic-caspian-120",
+      "sourceKey": "family:salbutamol-emad-120",
+      "sourcePath": "/assets/images/published-products/eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a.jpg",
+      "sourceSha256": "eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a",
+      "identity": [
+        "سالبوتامول(بهصورتسولفات)",
+        "شربتخوراکی",
+        "2mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:tidiflu-toliddaru-120",
+      "sourceKey": "family:stadin-g-raha-200",
+      "sourcePath": "/assets/images/published-products/3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd.webp",
+      "sourceSha256": "3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd",
+      "identity": [
+        "استامینوفن+گایافنزین+فنیلافرین",
+        "شربتخوراکی",
+        "125mg+50mg+2.5mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:montelukast-daroupakhsh-5-chew",
+      "sourceKey": "family:actolukast-5-chew",
+      "sourcePath": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+      "sourceSha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "identity": [
+        "مونتهلوکاست(بهصورتسدیم)",
+        "قرصجویدنیخوراکی",
+        "5mg"
+      ]
+    },
+    {
+      "targetKey": "family:montex-aburaihan-5-chew",
+      "sourceKey": "family:actolukast-5-chew",
+      "sourcePath": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+      "sourceSha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "identity": [
+        "مونتهلوکاست(بهصورتسدیم)",
+        "قرصجویدنیخوراکی",
+        "5mg"
+      ]
+    },
+    {
+      "targetKey": "family:airokast-abidi-5-chew",
+      "sourceKey": "family:actolukast-5-chew",
+      "sourcePath": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+      "sourceSha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "identity": [
+        "مونتهلوکاست(بهصورتسدیم)",
+        "قرصجویدنیخوراکی",
+        "5mg"
+      ]
+    },
+    {
+      "targetKey": "family:ciplex-sina-5",
+      "sourceKey": "family:ciplex-sina-10",
+      "sourcePath": "/assets/images/published-products/28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp",
+      "sourceSha256": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114",
+      "identity": [
+        "سیپروفلوکساسین(بهصورتهیدروکلراید)",
+        "محلولقطرهچشمی",
+        "0.3%"
+      ]
+    },
+    {
+      "targetKey": "family:ketozifen-behvazan-5",
+      "sourceKey": "family:ketoftalmic-sina-5",
+      "sourcePath": "/assets/images/published-products/7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac.webp",
+      "sourceSha256": "7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac",
+      "identity": [
+        "کتوتیفن(بهصورتفومارات)",
+        "محلولقطرهچشمی",
+        "0.025%"
+      ]
+    },
+    {
+      "targetKey": "family:ketson-toliddaru-5",
+      "sourceKey": "family:ketoftalmic-sina-5",
+      "sourcePath": "/assets/images/published-products/7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac.webp",
+      "sourceSha256": "7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac",
+      "identity": [
+        "کتوتیفن(بهصورتفومارات)",
+        "محلولقطرهچشمی",
+        "0.025%"
+      ]
+    },
+    {
+      "targetKey": "family:ibuprofen-pharmachemi-100",
+      "sourceKey": "family:adwikid-alhavi",
+      "sourcePath": "/assets/images/published-products/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.png",
+      "sourceSha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+      "identity": [
+        "ایبوپروفن",
+        "سوسپانسیونخوراکی",
+        "100mg/5ml"
+      ]
     }
   ]
 }
