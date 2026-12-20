@@ -767,6 +767,71 @@
       "investigatedSourceUrl": "https://digionlinepharmacy.com/product/nurse-harvey-gripe-mixture/"
     },
     {
+      "candidate": "Biofant Baby",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "fd93ab39280c14b500394f8f4cfd4798a53f5cf00695b64322f9d2508c8cc608",
+      "catalogKey": "pack:biofant-baby-15",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6398.jpeg",
+      "imageDerivativeSha256": "209881a0586dc6655cd135dee65041bd2ebbba1a33727186db3c8887d284d179",
+      "imageRightsStatus": "owner_attested_exact_file"
+    },
+    {
+      "candidate": "Bio Sleep Melatonin",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "b9be40c237c00fccadceb6de7015a86edd31fd77e5e01929b59f632f9fff80e3",
+      "catalogKey": "pack:bio-sleep-melatonin-180",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6401.jpeg",
+      "imageDerivativeSha256": "5689b674f19278ebb72333e4cd1ed0bf8b34f9f2c294b5fa79897ac44d7c6d29",
+      "imageRightsStatus": "owner_attested_exact_file"
+    },
+    {
+      "candidate": "Vita Khosh L-Arginine",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "344c98993e6de623e56bf24bb0f7160d45f2ae6b599b4640254f999907c476e1",
+      "catalogKey": "pack:vita-khosh-arginine-200",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6405.jpeg",
+      "imageDerivativeSha256": "8069bdffbad8fd14444b0bce5d162719f29ad25b50b20307c6b85f33fc9ba30f",
+      "imageRightsStatus": "owner_attested_exact_file"
+    },
+    {
+      "candidate": "Pediamond 3 Amino Complex",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "9158c37c053604a8fc5c2b552091b7ca2d27258e53a43d38b30e465b3363695a",
+      "catalogKey": "pack:pediamond-three-amino",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6407.webp",
+      "imageDerivativeSha256": "a622d70139fafa070ec76524a559edaf9dc6955e124c52d82f95e9a3cc73cac7",
+      "imageRightsStatus": "owner_attested_exact_file"
+    },
+    {
+      "candidate": "L-Arginine Chocolate",
+      "proposedSection": "appetite_growth",
+      "imageReceiptSha256": "602c20296e53b16d89b813e44fcf0328ebbe10b9cfc09eec463147b5b6cab236",
+      "catalogKey": "pack:arginine-chocolate-180",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6408.webp",
+      "imageDerivativeSha256": "cb2391e11783c56dcea62f07426238a3dede578024dcee2c2d34a7340910b8c8",
+      "imageRightsStatus": "owner_attested_exact_file"
+    },
+    {
+      "candidate": "Bio-Basics Children",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "117b021fec4b7ec6f0556005bb5ed1e03b59064192868efc87b1e621a54dcd25",
+      "catalogKey": "pack:bio-basics-children-30",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://www.naturesonly.ir/bio-basics-children",
+      "imageDerivativeSha256": "fd176563b4b2f48396cd707866ffa8a1b2967de4d6a4f8fa93791d21e31ef50a"
+    },
+    {
       "candidate": "Pediamond DHA + Vitamin D",
       "proposedSection": "supplement",
       "imageReceiptSha256": "2648f7cf9ce7e53160917c5c17d4b39316b4b487220950feaab63b8d8e166106",
@@ -774,8 +839,7 @@
       "decision": "identity_page_with_photo",
       "holdReason": null,
       "evidenceUrl": "https://mosbatesabz.com/product/daymond-dha-and-vit-d-oral-drop/",
-      "imageDerivativeSha256": "b948d5f38e22edaf504c49015c5b4c68c0793b63be41688ccc4729f2556dc2d6",
-      "publicationScope": "owner_approved_visual_only"
+      "imageDerivativeSha256": "b948d5f38e22edaf504c49015c5b4c68c0793b63be41688ccc4729f2556dc2d6"
     },
     {
       "candidate": "BioFormula Vitamin D3 for Babies",
@@ -785,8 +849,7 @@
       "decision": "identity_page_with_photo",
       "holdReason": null,
       "evidenceUrl": "https://darunet.com/product/قطره-ویتامین-د3-بایو-فرمولا/",
-      "imageDerivativeSha256": "9a092d5a530c4d346a411efa0752afc5c1b230b684a9d7c0b7b1bdab9a1f76f6",
-      "publicationScope": "owner_approved_visual_only"
+      "imageDerivativeSha256": "9a092d5a530c4d346a411efa0752afc5c1b230b684a9d7c0b7b1bdab9a1f76f6"
     },
     {
       "candidate": "Pedia A D Plus K",
@@ -796,8 +859,7 @@
       "decision": "identity_page_with_photo",
       "holdReason": null,
       "evidenceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-pedia-a-d-plus-k-oral-drops/",
-      "imageDerivativeSha256": "0ecd3fec5b5e382a7d329b16a9f23928f2db35aa86038db2aff192bda1653c1d",
-      "publicationScope": "owner_approved_visual_only"
+      "imageDerivativeSha256": "0ecd3fec5b5e382a7d329b16a9f23928f2db35aa86038db2aff192bda1653c1d"
     }
   ],
   "ownerDirectedCatalogUse": true,
