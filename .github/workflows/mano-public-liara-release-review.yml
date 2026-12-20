@@ -105,6 +105,8 @@ jobs:
                      "liara.json":json.dumps({"port":3000,"node":{"version":"24"},"build":{"location":"iran"},"disks":[]}),
                      "server.ts":"// synthetic server",
                      "src/synthetic-app.ts":"// required app module",
+                     "scripts/mano-supply-lab/offline-research.html":"synthetic research lab",
+                     "scripts/mano-supply-lab-runtime/required.mjs":"// legitimate runtime sibling",
                      "public/assets/images/normalized-display/synthetic.webp":"synthetic recoverable image",
                      "scripts/validate-published-product-photos.mjs":"// synthetic validator",
                      "scripts/write-web-release.mjs":"// synthetic release marker",
@@ -116,6 +118,7 @@ jobs:
               subprocess.run(["git","-C",str(reference),"add","."],check=True)
               candidate=dict(files)
               candidate.pop("public/assets/images/normalized-display/synthetic.webp")
+              candidate.pop("scripts/mano-supply-lab/offline-research.html")
               candidate["package.json"]=json.dumps({"scripts":{"prebuild":"node scripts/restore-pinned-display-assets.mjs && node scripts/validate-published-product-photos.mjs","postbuild":"node scripts/prepare-care-build.mjs finish && MANO_BUILD_SOURCE_SHA="+pin+" node scripts/write-web-release.mjs"}})
               candidate[".liaraignore"]=".git/\n\n# Staged review inputs only; retain mascot and provenance files\n*.pem\n*.cms\n*.zip\n*.tar\n*.gz\n*.base64\n".replace(".git/\n\n",".git/\n")
               candidate["scripts/restore-pinned-display-assets.mjs"]="const pin='"+pin+"';"
@@ -142,6 +145,10 @@ jobs:
               (dest/"untracked.js").unlink()
               missing=dest/"src/synthetic-app.ts";original=missing.read_text();missing.unlink()
               run(compare,env,root,False,"missing tracked application module");missing.write_text(original)
+              runtime=dest/"scripts/mano-supply-lab-runtime/required.mjs";original=runtime.read_text();runtime.unlink()
+              run(compare,env,root,False,"missing legitimate runtime sibling");runtime.write_text(original)
+              lab=dest/"scripts/mano-supply-lab/offline-research.html";lab.parent.mkdir(parents=True,exist_ok=True);lab.write_text(files["scripts/mano-supply-lab/offline-research.html"])
+              run(compare,env,root,False,"offline research lab in archive");lab.unlink()
               (dest/"package-lock.json").unlink()
               run(compare,env,root,False,"missing required lockfile")
               archive_case("wrong approved archive hash",candidate,False,wrong_hash=True)

@@ -148,6 +148,12 @@ jobs:
           root_files={".liaraignore","package.json","package-lock.json","index.html","server.ts","app.cjs","tsconfig.json","vite.config.ts","eslint.config.js","liara.json","liara.care.json","liara_post_build.sh"}
           denied={".git",".github","node_modules",".gradle",".kotlin","build",".build-outputs","dist","dist-care-review"}
           denied_suffix={".key",".pem",".p12",".pfx",".jks",".keystore",".apk",".aab",".base64",".zip",".tar",".gz",".cms"}
+          # Exact offline research roots are deliberately excluded by bounded staging (#806).
+          review_only_labs={"mano-before-visit-lab","mano-medicine-rescue-lab","mano-near-miss-lab","mano-reconcile-lab","mano-supply-lab"}
+          def review_lab(name):
+              parts=pathlib.PurePosixPath(name).parts
+              return len(parts)>=2 and parts[0]=="scripts" and parts[1] in review_only_labs
+          assert not any(review_lab(name) for name in paths),"Offline research lab included in release archive"
           expected_core=set()
           for name in tracked:
               p=pathlib.PurePosixPath(name)
@@ -155,7 +161,7 @@ jobs:
                   continue
               if denied.intersection(p.parts) or any(x==".env" or x.startswith(".env.") for x in p.parts) or p.suffix.lower() in denied_suffix:
                   continue
-              if name.startswith("public/assets/images/normalized-display/"):
+              if review_lab(name) or name.startswith("public/assets/images/normalized-display/"):
                   continue
               expected_core.add(name)
           assert expected_core<=paths,"Missing tracked application inputs: "+str(sorted(expected_core-paths)[:20])
