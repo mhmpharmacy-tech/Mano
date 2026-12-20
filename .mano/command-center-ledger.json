@@ -1847,6 +1847,16 @@
         "https://github.com/mhmpharmacy-tech/Mano/commit/7603cb88021d8afc80df643ee7f897daf135e5c4"
       ],
       "note": "Barij Baby Colic 120, Dineh Gripe Water 120, Karen Pediatrics vanilla 400; synchronized #830 and verified its source/hash. Draft 48/70. 54 local tests and typecheck passed; no merge or deployment."
+    },
+    {
+      "id": "mano-intake-829-f6a6caa-four-label-matched-photos",
+      "type": "image-review",
+      "observed_main": "78070d732d4a29614e187e30c45da5efd2e13ba4",
+      "status": "four_exact_owner_attested_derivatives_on_draft_only",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/commit/f6a6caa174659762703d490674758f22a9470a17"
+      ],
+      "note": "PediaWell Multi, Biocol CTR, Smarty Max and Ahura Nini. Draft 52/70; PediaWell composition basis and CTR conflicting formula withheld. 56 local tests and typecheck passed. No merge or deploy."
     }
   ]
 }
