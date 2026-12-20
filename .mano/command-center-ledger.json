@@ -1698,6 +1698,38 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/630"
       ],
       "note": "All seven exact postmerge workflow groups succeeded. No public image, workflow, runtime or deployment changed by the documentation-only merge."
+    },
+    {
+      "id": "20261220-care-final-main-81e81f41-eight-pass",
+      "type": "test",
+      "observed_main": "81e81f41d38f91037cec8c298a99f0677cd6b130",
+      "status": "all_eight_triggered_push_workflows_success",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50607691018",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50607691089",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50607691028",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50607691029",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50607690980",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50607690977",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50607690983",
+        "https://github.com/mhmpharmacy-tech/Mano/actions/runs/50607691021",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/609"
+      ],
+      "note": "Exact main includes merged synthetic consent replay regression #609 (61315522b8b46beddc95c5227ffa4a9a6b5c8afc); comparison confirms descendant. All eight push workflow groups succeeded."
+    },
+    {
+      "id": "20261220-public-release-81e81f41-live-0aad1972-hold",
+      "type": "deployment",
+      "observed_main": "81e81f41d38f91037cec8c298a99f0677cd6b130",
+      "status": "public_release_hold_live_care_review_33_commits_behind",
+      "evidence": [
+        "https://manokid.com/mano-release.json",
+        "https://manokid.com/",
+        "https://github.com/mhmpharmacy-tech/Mano/commit/0aad1972b2c243612e8d27f2d451d42a9975b896",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/665",
+        "https://github.com/mhmpharmacy-tech/Mano/pull/806"
+      ],
+      "note": "Direct credential-free HTTPS GET: marker care-review 0aad1972b2c243612e8d27f2d451d42a9975b896, 33 commits behind observed main; index hash and exact main normalized-display registry hash/count (383) match marker, not individual asset attestation. All five public image paths added between reported live SHA and main return 404. Health and app ready 200; care ready 503 CARE_UNAVAILABLE; Android assetlinks 404. No deployment, patient data or configuration changes."
     }
   ]
 }
