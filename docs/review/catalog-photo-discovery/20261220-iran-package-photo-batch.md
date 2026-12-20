@@ -1,6 +1,6 @@
 # Iranian packshot review batch for #827 (2026-12-20)
 
-These six source files were fetched as 1024×1024 images and individually inspected. Images are evidence only until exact-file reuse is confirmed; no binary has been added. Exact identity, technical approval, clinical approval, and publication are distinct.
+These six source files were fetched as 1024×1024 images and individually inspected. On 2026-12-20 the owner attested reuse of these six exact source files. A separate lossless derivative for each pack was added to the PR only; no original retail file was added. This scope does not extend to the holds below. Exact identity, technical approval, clinical approval, and publication are distinct.
 
 | Catalog key | Retail listing and exact file | Source SHA-256 | Visible identity |
 | --- | --- | --- | --- |

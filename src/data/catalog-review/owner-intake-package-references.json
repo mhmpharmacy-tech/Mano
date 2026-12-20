@@ -414,9 +414,15 @@
       "pack": "۱۵ ساشه",
       "ingredients": "پروبیوتیک و اینولین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/viva-kids-kidy-biome-and-inulin-15-sachets/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vivakids-kidybiome-inulin-baby-15.webp",
+        "sha256": "1360a41ea2225409df791d5972934b4b4c0b3d04964201ea61b33082c8f06ecd",
+        "originalSha256": "d4f48c2b25ed456cf7d57988d0e99fec47d544cc5484500548c38e4c2de6c585",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Viva-Kids-Kidy-Biome-and-Inulin.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:drasanvi-sananitos-appetite-150",
@@ -504,9 +510,15 @@
       "pack": "۱۵۰ میلی‌لیتر",
       "ingredients": "آهن، فولیک‌اسید و ویتامین B12",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/vanda-pharmed-hemosom-plus-suspension-150-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-vanda-hemosom-plus-150.webp",
+        "sha256": "9d918afb958384f2d4c4785d90ff96220bdf4a71d96b8de42f9c956a893fe2e6",
+        "originalSha256": "8ed07fffcd782e4a044543a3216b99b38c41b6d75786265eea9dfff7ce5f859d",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Vanda-Pharmed-Hemosom-Plus-Suspension-150-Ml.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:pediamond-lactoferrin-orange-30",
@@ -944,9 +956,15 @@
       "pack": "۱۲ عدد",
       "ingredients": "فرآوردهٔ خوراکی جبران آب و املاح",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/hi-health-orix-ors-12-effervescent-tablets/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hihealth-orix-ors-orange-12.webp",
+        "sha256": "0b04f68ce7206745df792458f3a98686004588d9b31ec8d1905b74b043f4434c",
+        "originalSha256": "60dc4270e23534f4197ae1e4e9ec07c4b3aa06d1706bb4ba3a51bf4446c24063",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-Orix-ORS-12-Effervescent-Tablets.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:sanostol-immuno-orange-155",
@@ -959,9 +977,15 @@
       "pack": "۱۵۵ میلی‌لیتر",
       "ingredients": "ویتامین‌ها و مواد معدنی",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/sanostol-immuno-syrup-155-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-sanostol-immuno-orange-155.webp",
+        "sha256": "b2cd7da9b790669bb123bf622593972abd3617f43a7eed1f28ed1aa5628773b5",
+        "originalSha256": "c747f3fa8b2bf66d6c49de484a1a6c2d23e2a91c83187c2d16a112575c8c28dd",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Sanostol-Immuno-Syrup-155-ml.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:shayegan-quatrekids-multivitamins-30",
@@ -974,9 +998,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "مولتی‌ویتامین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-quatrekids-multivitamins-oral-drops/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shayegan-quatrekids-multivitamins-30.webp",
+        "sha256": "ce9c1365738b81b73c5e13c63d70c5a9eee7a449915244260e39ec3fcebfd684",
+        "originalSha256": "0455ad43a2b1f2b0dcdde602d4af1650ff864d9b3282854550eeef610a5c9bf4",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2021/12/Shaygan-Darou-Afshan-Quatrekids-Multivitamins-Oral-Drops-30-ml.jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
@@ -1057,9 +1087,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "مولتی‌ویتامین، آهن و روی",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://mosbatesabz.com/product/pedia-best-multi-zinc-iron/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pediabest-multi-iron-zinc-30.webp",
+        "sha256": "af4c95fd55450904ef3479a226d94d87ac2163178a4bbe951169cf3a3b15ddc2",
+        "originalSha256": "e0b3060cf9002e30f6d1a25746bf10edea749d9f3df8812478ed035f2c928dfd",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/05/Pedia-Best-Multi-Zinc-Iron-30-Ml.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     }
   ]
 }

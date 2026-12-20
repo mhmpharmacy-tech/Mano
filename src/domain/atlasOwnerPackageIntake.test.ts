@@ -82,3 +82,27 @@ test('four approved manufacturer packshots preserve foreign versus Iran identity
   for (const slug of ['avival-mirabel-roll-on-40', 'magnum-zincomax-200', 'barij-baby-colic-120', 'barij-appetizer-elephant-120'])
     assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)?.photo, null);
 });
+
+test('retail evidence does not qualify without a reviewed exact image and scoped rights', () => {
+  const keys = [
+    'vivakids-kidybiome-inulin-baby-15', 'pediabest-multi-iron-zinc-30',
+    'hihealth-orix-ors-orange-12', 'vanda-hemosom-plus-150',
+    'sanostol-immuno-orange-155', 'shayegan-quatrekids-multivitamins-30',
+  ];
+  const by = new Map(ledger.entries.map(entry => [entry.catalogKey, entry]));
+  for (const slug of keys) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = by.get(key)!;
+    assert.equal(row.evidenceType, 'market_and_reviewed_pack');
+    assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(receipt.imageRightsStatus, 'owner_attested_exact_retail_file');
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    const photo = row.photo!;
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: null }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { path: photo.path, sha256: photo.sha256, originalSha256: photo.originalSha256 } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file', sourceImageUrl: 'https://other.invalid/photo.webp' } }), false);
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, market: 'foreign' }), false);
+  }
+  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:hihealth-orix-ors-orange-12')?.group, 'oral_rehydration');
+});

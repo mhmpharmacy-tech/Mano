@@ -47,11 +47,15 @@
     {
       "candidate": "VivaKids KidyBiome + Inulin BABY sachets",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "a37b36c2ce8c94193d45713b9346f917707bf6f414a5973aaa916d34f156ade0",
+      "imageReceiptSha256": "d4f48c2b25ed456cf7d57988d0e99fec47d544cc5484500548c38e4c2de6c585",
       "catalogKey": "pack:vivakids-kidybiome-inulin-baby-15",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://asamdaroo.com/product/viva-kids-kidy-biome-and-inulin-15-sachets/"
+      "evidenceUrl": "https://asamdaroo.com/product/viva-kids-kidy-biome-and-inulin-15-sachets/",
+      "ownerSubmissionReceiptSha256": "a37b36c2ce8c94193d45713b9346f917707bf6f414a5973aaa916d34f156ade0",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Viva-Kids-Kidy-Biome-and-Inulin.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "1360a41ea2225409df791d5972934b4b4c0b3d04964201ea61b33082c8f06ecd"
     },
     {
       "candidate": "Biocol Kids GST drops",
@@ -189,21 +193,29 @@
     {
       "candidate": "HiHealth ORIX effervescent ORS 12 tablets",
       "proposedSection": "oral_rehydration",
-      "imageReceiptSha256": "a8a0eeab922299ced6055b30172340da7f8527c693ade4ff59bc60ceb624d8d1",
+      "imageReceiptSha256": "60dc4270e23534f4197ae1e4e9ec07c4b3aa06d1706bb4ba3a51bf4446c24063",
       "catalogKey": "pack:hihealth-orix-ors-orange-12",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://asamdaroo.com/product/hi-health-orix-ors-12-effervescent-tablets/"
+      "evidenceUrl": "https://asamdaroo.com/product/hi-health-orix-ors-12-effervescent-tablets/",
+      "ownerSubmissionReceiptSha256": "a8a0eeab922299ced6055b30172340da7f8527c693ade4ff59bc60ceb624d8d1",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-Orix-ORS-12-Effervescent-Tablets.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "0b04f68ce7206745df792458f3a98686004588d9b31ec8d1905b74b043f4434c"
     },
     {
       "candidate": "Sanostol Immuno 155 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "d91c625da6a0cde271c6cf75e26ca73b7ff1062646aa2637040260e9406a4eed",
+      "imageReceiptSha256": "c747f3fa8b2bf66d6c49de484a1a6c2d23e2a91c83187c2d16a112575c8c28dd",
       "catalogKey": "pack:sanostol-immuno-orange-155",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
       "evidenceUrl": "https://asamdaroo.com/product/sanostol-immuno-syrup-155-ml/",
-      "investigatedSourceUrl": "https://asamdaroo.com/product/sanostol-immuno-syrup-155-ml/"
+      "investigatedSourceUrl": "https://asamdaroo.com/product/sanostol-immuno-syrup-155-ml/",
+      "ownerSubmissionReceiptSha256": "d91c625da6a0cde271c6cf75e26ca73b7ff1062646aa2637040260e9406a4eed",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Sanostol-Immuno-Syrup-155-ml.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "b2cd7da9b790669bb123bf622593972abd3617f43a7eed1f28ed1aa5628773b5"
     },
     {
       "candidate": "EuRho Vital MultiPlus Kids 60 chewable tablets",
@@ -235,11 +247,15 @@
     {
       "candidate": "Shayegan QuatreKids Multivitamins",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "456741c1268d3afd0ead02708fe8ea300ecce3fa9e1176851a602bdeacd24937",
+      "imageReceiptSha256": "0455ad43a2b1f2b0dcdde602d4af1650ff864d9b3282854550eeef610a5c9bf4",
       "catalogKey": "pack:shayegan-quatrekids-multivitamins-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-quatrekids-multivitamins-oral-drops/"
+      "evidenceUrl": "https://mosbatesabz.com/product/shaygan-darou-afshan-quatrekids-multivitamins-oral-drops/",
+      "ownerSubmissionReceiptSha256": "456741c1268d3afd0ead02708fe8ea300ecce3fa9e1176851a602bdeacd24937",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2021/12/Shaygan-Darou-Afshan-Quatrekids-Multivitamins-Oral-Drops-30-ml.jpg.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "ce9c1365738b81b73c5e13c63d70c5a9eee7a449915244260e39ec3fcebfd684"
     },
     {
       "candidate": "Nature’s Plenty Kids Multivitamin effervescent",
@@ -316,11 +332,15 @@
     {
       "candidate": "HemoSom Plus 150 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "fa953164fae85ae01d46e17d47360f3bae61f787c0343e13f47cc3eb1086e1f3",
+      "imageReceiptSha256": "8ed07fffcd782e4a044543a3216b99b38c41b6d75786265eea9dfff7ce5f859d",
       "catalogKey": "pack:vanda-hemosom-plus-150",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://asamdaroo.com/product/vanda-pharmed-hemosom-plus-suspension-150-ml/"
+      "evidenceUrl": "https://asamdaroo.com/product/vanda-pharmed-hemosom-plus-suspension-150-ml/",
+      "ownerSubmissionReceiptSha256": "fa953164fae85ae01d46e17d47360f3bae61f787c0343e13f47cc3eb1086e1f3",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Vanda-Pharmed-Hemosom-Plus-Suspension-150-Ml.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "9d918afb958384f2d4c4785d90ff96220bdf4a71d96b8de42f9c956a893fe2e6"
     },
     {
       "candidate": "Pediamond Lactoferrin orange oral drops 30 mL",
@@ -690,11 +710,15 @@
     {
       "candidate": "PediaBest Multi+Iron+Zinc 30 mL (variant check)",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "25bdde29f5543d46e93d431a938529646197bf23a0acc7e884978476779fa862",
+      "imageReceiptSha256": "e0b3060cf9002e30f6d1a25746bf10edea749d9f3df8812478ed035f2c928dfd",
       "catalogKey": "pack:pediabest-multi-iron-zinc-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://mosbatesabz.com/product/pedia-best-multi-zinc-iron/"
+      "evidenceUrl": "https://mosbatesabz.com/product/pedia-best-multi-zinc-iron/",
+      "ownerSubmissionReceiptSha256": "25bdde29f5543d46e93d431a938529646197bf23a0acc7e884978476779fa862",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2026/05/Pedia-Best-Multi-Zinc-Iron-30-Ml.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "af4c95fd55450904ef3479a226d94d87ac2163178a4bbe951169cf3a3b15ddc2"
     },
     {
       "candidate": "Attentalin (exact label and positioning check)",

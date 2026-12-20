@@ -28,7 +28,7 @@ test('latest split keeps salt, package, and preparation boundaries distinct', ()
   const orix = atlasOwnerPackageEntry('pack:hihealth-orix-ors-orange-12');
   assert.equal(orix?.group, 'oral_rehydration');
   assert.equal(orix?.pack, '۱۲ عدد');
-  assert.equal(orix?.photo, null);
+  assert.ok(orix?.photo?.path.endsWith('hihealth-orix-ors-orange-12.webp'));
   assert.match(by.get('pack:hihealth-orix-ors-orange-12')!.reviewHoldFa!, /مقدار آب.*منتشر نمی‌شود/);
   assert.equal(by.get('pack:hihealth-orix-ors-orange-12')!.handlingFa, null);
   assert.match(by.get('pack:barij-appetizer-elephant-120')!.visibleWarningsFa[0], /زیر ۱۲ ماه/);
