@@ -479,11 +479,19 @@
     {
       "candidate": "Smarty Max Attention & Focus 150 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "97cf5cdeeae6ba71b6186ad9fc0c40cac90925077a6c21b8b8c6a3a6de55d6a4",
+      "imageReceiptSha256": "ad39957528682072f992cea7f53138d591ca823ce1fdf931c3e6444c703dc8a8",
       "catalogKey": "pack:smarty-max-attention-focus-150",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://asamdaroo.com/product/smarty-max-attention-and-focus-syrup/"
+      "evidenceUrl": "https://asamdaroo.com/product/smarty-max-attention-and-focus-syrup/",
+      "priorMarket": "unspecified",
+      "marketEvidenceNote": "Persistent Persian package panel plus Iranian listing identify this pack; not regulatory or clinical approval.",
+      "priorIdentityEvidenceUrl": "https://asamdaroo.com/product/smarty-max-attention-and-focus-syrup/",
+      "priorIdentityEvidenceType": "market_reference",
+      "ownerSubmissionReceiptSha256": "97cf5cdeeae6ba71b6186ad9fc0c40cac90925077a6c21b8b8c6a3a6de55d6a4",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2026/06/Smarty-Max-Attention-And-Focus-Syrup-.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "978d9a345e0c95f02758e3b73c23c817e97f616b5a1b0038bc660d1b7e5d6a82"
     },
     {
       "candidate": "Alltone AnD Vitamins Infants 30 mL",
@@ -554,11 +562,17 @@
     {
       "candidate": "AMS Pedia Well Multi drops 30 mL",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "adfc233f6e375bc9c404451bf9a71caab20cfcf2dbfb7d3fe6681110726210fd",
+      "imageReceiptSha256": "e5c0b1a6012dd02d963d96a82c6d5ccafb31e6b0af15753d9432f6af2afe7255",
       "catalogKey": "pack:ams-pedia-well-multi-30",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://paksalamat.com/fa/product/22"
+      "evidenceUrl": "https://mosbatesabz.com/product/ams-multi-vitamin-pedia-well-drops/",
+      "priorIdentityEvidenceUrl": "https://paksalamat.com/fa/product/22",
+      "priorIdentityEvidenceType": "maker_and_pack",
+      "ownerSubmissionReceiptSha256": "adfc233f6e375bc9c404451bf9a71caab20cfcf2dbfb7d3fe6681110726210fd",
+      "imageSourceUrl": "https://mosbatesabz.com/wp-content/uploads/2024/01/AMS-Multi-Vitamin-Pedia-Well-Drops.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "f8a2e09953f872e33e0244674c2521585542aff9d108d1b8d3ef60c5e5035716"
     },
     {
       "candidate": "Simovit multivitamin drops",
@@ -603,11 +617,17 @@
     {
       "candidate": "Biocol Kids CTR orange",
       "proposedSection": "supplement",
-      "imageReceiptSha256": "219d191e3fa64c2a68dff81d18577b438ff0a119dcc49e44ff9e2986582781cc",
+      "imageReceiptSha256": "c53cecaf485c4e5eb4468e7dfd8baa298bcc1037db2a6211f59a8284a695ae9f",
       "catalogKey": "pack:biocol-kids-ctr-orange-150",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol4/"
+      "evidenceUrl": "https://genesabz.com/product/14907/biocol-kids",
+      "priorIdentityEvidenceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol4/",
+      "priorIdentityEvidenceType": "manufacturer",
+      "ownerSubmissionReceiptSha256": "219d191e3fa64c2a68dff81d18577b438ff0a119dcc49e44ff9e2986582781cc",
+      "imageSourceUrl": "https://genesabz.com/storage/uploads/all/2023/02/32-1.webp",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "31d14c1b399a86976352e45a102c096a37082088bd754f831cbd8a2603e71e3d"
     },
     {
       "candidate": "Colicaid Drops 30 mL",
@@ -661,11 +681,17 @@
     {
       "candidate": "Ahura Nini Syrup 120 mL",
       "proposedSection": "colic_support",
-      "imageReceiptSha256": "ed7bcc86ac685329f2ee0cf9f5299ba3a376a46315d397864c2921c4701f5cdf",
+      "imageReceiptSha256": "e1c0232c80988d925f062342c13d5032a121018f2b841dd4d03b5bd35bfc4740",
       "catalogKey": "pack:ahura-nini-syrup-120",
-      "decision": "identity_page_photo_held",
+      "decision": "identity_page_with_photo",
       "holdReason": null,
-      "evidenceUrl": "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/"
+      "evidenceUrl": "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
+      "priorIdentityEvidenceUrl": "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
+      "priorIdentityEvidenceType": "market_reference",
+      "ownerSubmissionReceiptSha256": "ed7bcc86ac685329f2ee0cf9f5299ba3a376a46315d397864c2921c4701f5cdf",
+      "imageSourceUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Company-Ahura-Nini-Syrup-120.jpg",
+      "imageRightsStatus": "owner_attested_exact_retail_file",
+      "imageDerivativeSha256": "cef1642f3c60158539c4026748c3581d7fee3fbb9fba8dc4b7b91ed074d5829d"
     },
     {
       "candidate": "Vitane IroVit Lipo Forte oral drops 30 mL",

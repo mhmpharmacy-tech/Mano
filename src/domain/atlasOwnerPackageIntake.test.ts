@@ -180,3 +180,18 @@ test('Bio-Basics added by #830 keeps its exact original and derivative', () => {
   const bytes = readFileSync(new URL('../../' + record.sourceOriginalPath!, import.meta.url));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), product.photo?.originalSha256);
 });
+
+test('four approved exact retail alternates stay in the identity-only atlas', () => {
+  const keys = ['ams-pedia-well-multi-30', 'biocol-kids-ctr-orange-150', 'smarty-max-attention-focus-150', 'ahura-nini-syrup-120'];
+  for (const slug of keys) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const record = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(row.photo?.sourceImageUrl, record.imageSourceUrl);
+    assert.ok(record.priorIdentityEvidenceUrl);
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  }
+  for (const key of ['pack:hihealth-app-fizz-20', 'pack:hihealth-app-fizz-kids-20'])
+    assert.equal(atlasOwnerPackageEntries.find(item => item.key === key)?.photo, null);
+});

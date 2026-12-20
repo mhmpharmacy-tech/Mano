@@ -10,3 +10,7 @@ Exact package identity review only. No image bytes from this batch installed unt
 | pack:ahura-nini-syrup-120 | [listing](https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/) · [image](https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Company-Ahura-Nini-Syrup-120.jpg) | e1c0232c80988d925f062342c13d5032a121018f2b841dd4d03b5bd35bfc4740 | Ahura Nini 120 mL bottle and box. Printed household-spoon directions are not adopted by MANO. |
 
 The 300 px Behestan zinc image is still on a clarity hold. The listing for regular AppFizz still serves a Kids carton; do not attach it either to normal AppFizz or assume that bottle count is exact. BSK and Sega Nose source images were not acquired from the checked endpoint. Previously held Dana and inconsistent package photos remain excluded.
+
+## Scoped follow-up authorization
+
+On 2026-12-20 the owner attested reuse of the four exact image files in the table. White-background 1600 px lossless derivatives are connected to those four existing identification pages in this draft; earlier identity sources remain recorded in the ledger. The dedicated Persian panel and matching local listing support the Iran package identity for Smarty Max, not a regulatory or clinical claim. PediaWell's disputed quantities and CTR's disputed formula remain withheld. No therapeutic, dosing, or clinical flags changed.

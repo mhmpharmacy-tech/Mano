@@ -278,9 +278,15 @@
       "pack": "۳۰ میلی‌لیتر",
       "ingredients": "مولتی‌ویتامین",
       "market": "iran-pack",
-      "evidenceType": "maker_and_pack",
-      "sourceUrl": "https://paksalamat.com/fa/product/22",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/ams-multi-vitamin-pedia-well-drops/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ams-pedia-well-multi-30.webp",
+        "sha256": "f8a2e09953f872e33e0244674c2521585542aff9d108d1b8d3ef60c5e5035716",
+        "originalSha256": "e5c0b1a6012dd02d963d96a82c6d5ccafb31e6b0af15753d9432f6af2afe7255",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2024/01/AMS-Multi-Vitamin-Pedia-Well-Drops.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:bebewink-ad-dha-30",
@@ -308,9 +314,15 @@
       "pack": "۱۵۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "manufacturer",
-      "sourceUrl": "https://samanpharma.com/test/en/portfolio-item/biocol4/",
-      "photo": null
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://genesabz.com/product/14907/biocol-kids",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-biocol-kids-ctr-orange-150.webp",
+        "sha256": "31d14c1b399a86976352e45a102c096a37082088bd754f831cbd8a2603e71e3d",
+        "originalSha256": "c53cecaf485c4e5eb4468e7dfd8baa298bcc1037db2a6211f59a8284a695ae9f",
+        "sourceImageUrl": "https://genesabz.com/storage/uploads/all/2023/02/32-1.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:dr-browns-options-plus-narrow-120",
@@ -656,10 +668,16 @@
       "form": "شربت",
       "pack": "۱۵۰ میلی‌لیتر",
       "ingredients": null,
-      "market": "unspecified",
-      "evidenceType": "market_reference",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/smarty-max-attention-and-focus-syrup/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-smarty-max-attention-focus-150.webp",
+        "sha256": "978d9a345e0c95f02758e3b73c23c817e97f616b5a1b0038bc660d1b7e5d6a82",
+        "originalSha256": "ad39957528682072f992cea7f53138d591ca823ce1fdf931c3e6444c703dc8a8",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2026/06/Smarty-Max-Attention-And-Focus-Syrup-.webp",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:alltone-and-infants-30",
@@ -816,9 +834,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ahura-nini-syrup-120.webp",
+        "sha256": "cef1642f3c60158539c4026748c3581d7fee3fbb9fba8dc4b7b91ed074d5829d",
+        "originalSha256": "e1c0232c80988d925f062342c13d5032a121018f2b841dd4d03b5bd35bfc4740",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Ahura-Darou-Company-Ahura-Nini-Syrup-120.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      }
     },
     {
       "key": "pack:giah-essence-kolitic-30",

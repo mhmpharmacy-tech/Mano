@@ -93,3 +93,15 @@ test('Folico retains the printed DFE unit and lactoferrin does not assert milk a
   assert.match(lf.allergensFa!, /آلرژن شیر.*مشخص نیست/);
   assert.equal(lf.labelPopulationFa, null);
 });
+
+test('local packaging facts do not promote conflicting formula or dosing', () => {
+  const by = new Map(facts.items.map(f => [f.key, f]));
+  const pedia = by.get('pack:ams-pedia-well-multi-30')!;
+  assert.match(pedia.reviewHoldFa!, /اختلاف.*جدول کمی/);
+  assert.equal(pedia.compositionBasisFa, null);
+  const ctr = by.get('pack:biocol-kids-ctr-orange-150')!;
+  assert.equal(ctr.compositionBasisFa, null);
+  assert.equal(ctr.compositionFa.length, 0);
+  assert.equal(by.get('pack:ahura-nini-syrup-120')!.handlingFa, null);
+  assert.equal(by.get('pack:smarty-max-attention-focus-150')!.labelPopulationFa, null);
+});
