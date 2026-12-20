@@ -456,6 +456,16 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 85);
+  assert.equal(atlasOwnerPackageEntries.length, 87);
   assert.ok(atlasOwnerPackageEntries.every(entry => atlasProductPhotoState(entry.key).kind === 'available'));
+});
+
+test('Pedi Cold and Osteo Healthimin retain owner photo identity without clinical approval', () => {
+  for (const key of ['pack:pedicold-alborz-60', 'pack:osteo-healthimin-200']) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.evidenceType, 'owner_supplied');
+    assert.equal(row.photo!.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
 });
