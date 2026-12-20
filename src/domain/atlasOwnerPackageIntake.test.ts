@@ -469,3 +469,17 @@ test('Pedi Cold and Osteo Healthimin retain owner photo identity without clinica
     assert.equal(atlasProductPhotoState(key).kind, 'available');
   }
 });
+
+test('alternate owner files remain archived without replacing the authorized packshots', () => {
+  const cases = [
+    ['IMG_6457.jpeg', 'hihealth-app-fizz-kids-20', 'de593218f80a4fc7ba81da2b30431115a6a41fd007a69b49071d06b1d5ab7bf5'],
+    ['IMG_6458.jpg', 'hihealth-app-fizz-20', '2d6f8c877e86f61a7105661dc1254430a467ff16de44525ead74f265bcde224d'],
+  ] as const;
+  for (const [filename, slug, sha] of cases) {
+    const original = readFileSync(new URL('../../docs/review/care-packshot-originals/20261220-6455-6459/' + filename, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), sha);
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    assert.notEqual(row.photo!.originalSha256, sha);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
+});
