@@ -126,6 +126,24 @@ async function verifyIronProductDesign(browser) {
     const page = await context.newPage();
     await page.goto(`${origin}/?autostart=1`, { waitUntil: 'networkidle' });
     await page.getByTestId('home-screen').waitFor();
+    // Owner-provided packaging references, not clinical advice or cross-variant substitution.
+    await openRoute(page, 'supplements-hygiene?guide=supp_zinc_multi&variant=var_multi_adzir', 'supplement-variant-page-var_multi_adzir');
+    const adzir = page.getByTestId('supplement-variant-page-var_multi_adzir').getByTestId('owner-supplement-card-photo');
+    await adzir.locator('img').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('[data-testid="owner-supplement-card-photo"] img')?.naturalWidth === 1600);
+    assert.match(await adzir.textContent(), /آدزیر.*۳۰ میلی‌لیتر/);
+    await openRoute(page, 'supplements-hygiene?guide=supp_food_cereal&variant=var_food_gainup_pediatric', 'supplement-variant-page-var_food_gainup_pediatric');
+    const gain = page.getByTestId('supplement-variant-page-var_food_gainup_pediatric');
+    const cover = gain.getByTestId('owner-supplement-card-photo');
+    await cover.locator('img').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('[data-testid="owner-supplement-card-photo"] img')?.naturalWidth === 1600);
+    assert.match(await cover.textContent(), /موزی.*نمونهٔ یکی از طعم‌ها/);
+    const variants = gain.getByTestId('supplement-pack-flavors');
+    await variants.locator('summary').press('Enter');
+    assert.equal(await variants.evaluate(el => el.open), true);
+    assert.equal(await variants.locator('img').count(), 5);
+    assert.equal(new Set(await variants.locator('img').evaluateAll(imgs => imgs.map(img => img.getAttribute('src')))).size, 5);
+    await assertNoPageOverflow(page, '320px GainUp pack references');
     // Iron pilot: test real deep links, mobile disclosures, and deliberate selection.
     await openRoute(page, 'supplements-hygiene?guide=supp_iron&variant=var_iron_ferrofort', 'supplement-variant-page-var_iron_ferrofort');
     const ironPage = page.getByTestId('supplement-variant-page-var_iron_ferrofort');
