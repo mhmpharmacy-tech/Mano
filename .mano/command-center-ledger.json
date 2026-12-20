@@ -1256,6 +1256,46 @@
         "https://github.com/mhmpharmacy-tech/Mano/pull/806"
       ],
       "note": "Eight main groups successful. Exact #806 web and disposable passkey passed; not provider acceptance. Latest #636 archive build had all three upload steps skipped and zero artifacts. Historical fixture expires 2026-12-24; not usable for current-main approval."
+    },
+    {
+      "id": "draft-631-0516c2f2-independent-observer",
+      "type": "test",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "local_59_pass_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/631"
+      ],
+      "note": "Independent observer enters the stated route; an incorrect recorded route cannot pass. Opposite A/B mode at each ordinal. 59 synthetic tests; no human observations."
+    },
+    {
+      "id": "draft-617-fc975a02-reject-private-metadata",
+      "type": "test",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "local_15_pass_ci_pending",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/617"
+      ],
+      "note": "Offline scorer rejects unexpected session/observation metadata and invalid participant ID type. 15 synthetic assertions; no data collected."
+    },
+    {
+      "id": "draft-623-9ad88926-recheck",
+      "type": "test",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "36_checks_pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/623"
+      ],
+      "note": "Revalidated 36 synthetic assertions, participant HTML parity and actual offline browser run on exact draft. Staff rehearsal not performed."
+    },
+    {
+      "id": "draft-627-6a135a3f-recheck",
+      "type": "test",
+      "observed_main": "328c91a236869beb59ddaf737a3c7015aa4da051",
+      "status": "40_checks_pass",
+      "evidence": [
+        "https://github.com/mhmpharmacy-tech/Mano/pull/627"
+      ],
+      "note": "40 synthetic assertions pass. Pinned runtime reference source blobs byte-identical to inspected main. Staff role-play not performed."
     }
   ]
 }
