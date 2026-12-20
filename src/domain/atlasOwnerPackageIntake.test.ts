@@ -235,3 +235,23 @@ test('Dana 60-count A+C+D+E uses only its own authorized carton', () => {
   assert.equal(atlasProductPhotoState(key).kind, 'available');
   assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
 });
+
+test('Bebewink drops and Defense syrup retain separate exact photos and Abidi references', () => {
+  const keys = ['pack:bebewink-ad-dha-30', 'pack:bebewink-defense-strawberry-150'];
+  const packs = ['۳۰ میلی‌لیتر', '۱۵۰ میلی‌لیتر'];
+  const hashes = new Set<string>();
+  for (const [i, key] of keys.entries()) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.pack, packs[i]);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(row.photo?.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo?.originalSha256, receipt.imageReceiptSha256);
+    assert.equal(row.photo?.sha256, receipt.imageDerivativeSha256);
+    assert.equal(new URL(receipt.priorIdentityEvidenceUrl!).hostname, 'abidipharma.com');
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    hashes.add(row.photo!.sha256);
+  }
+  assert.equal(hashes.size, 2);
+});
