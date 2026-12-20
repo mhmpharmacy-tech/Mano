@@ -1043,9 +1043,31 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const family = section.querySelector('[data-testid="home-family-entry"]')?.getBoundingClientRect();
     const pharmacist = section.querySelector('[data-testid="home-pharmacist-entry"]')?.getBoundingClientRect();
+    const brokenWords = [];
+    for (const id of ['home-family-title', 'home-family-description', 'home-pharmacist-title', 'home-pharmacist-description']) {
+      const label = section.querySelector('#' + id);
+      const bounds = label?.getBoundingClientRect();
+      if (!bounds?.width || !bounds.height || !label.textContent.trim()) {
+        brokenWords.push([id, 'missing or hidden label']);
+        continue;
+      }
+      const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const match of node.data.matchAll(/\S+/gu)) {
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          const parts = [...range.getClientRects()].filter(rect => rect.width > 0);
+          if (!parts.length || parts.some(rect =>
+            Math.abs(rect.top - parts[0].top) > 2 || rect.left < bounds.left - 1 || rect.right > bounds.right + 1
+          )) brokenWords.push([id, match[0]]);
+        }
+      }
+    }
     // Read both positions in the same frame so Chromium scroll anchoring after
     // changing root text size cannot shift the coordinate origin between reads.
     return family && pharmacist ? {
+      brokenWords,
       familyBottom: family.bottom, pharmacistTop: pharmacist.top,
       familyWidth: family.width, pharmacistWidth: pharmacist.width,
       familyLeft: family.left, pharmacistLeft: pharmacist.left,
@@ -1059,6 +1081,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     `Role entry cards must stack rather than split Persian words into narrow columns at 200% text size: ${JSON.stringify(roleLayout)}`);
   assert.ok(roleLayout.familyTextWidth >= 160 && roleLayout.pharmacistTextWidth >= 160,
     `Role cards must leave space for Persian text at 200% size: ${JSON.stringify(roleLayout)}`);
+  assert.deepEqual(roleLayout.brokenWords, [], 'Persian role titles and descriptions must wrap between words at 200%');
   await assertNoPageOverflow(page, "200% text-size home reflow");
   const atlasCopy = await page.getByTestId('home-atlas-copy').boundingBox();
   assert.ok(atlasCopy && atlasCopy.width >= 160,
