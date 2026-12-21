@@ -9,8 +9,26 @@ const registry = JSON.parse(readFileSync('src/data/catalog-review/20261221-shelf
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 
 test('shelf follow-up preserves sources and distinguishes missing imagery', () => {
-  assert.equal(registry.items.length, 2);
-  assert.equal(registry.visuals.length, 1);
+  assert.equal(registry.clinicalApprovalGranted, false);
+  assert.equal(registry.labelTextVerified, false);
+  const itemKeys: string[] = registry.items.map((row: { key: string }) => row.key);
+  const visualKeys: string[] = registry.visuals.map((row: { productKey: string }) => row.productKey);
+  const excludedKeys: string[] = registry.excludedFromPediatricIntake.map((row: { key: string }) => row.key);
+  assert.equal(new Set(itemKeys).size, itemKeys.length, 'duplicate shelf product');
+  assert.equal(new Set(visualKeys).size, visualKeys.length, 'duplicate shelf visual');
+  assert.equal(new Set(excludedKeys).size, excludedKeys.length, 'duplicate exclusion');
+  for (const key of ["pack:shelf-peponen-zardband-30","pack:shelf-mucolin-toliddaru-8-tablet","pack:shelf-firooz-nappy-liners-50","pack:shelf-firooz-lilium-breast-pump","pack:shelf-wee-care-u201-spoon-fork","pack:shelf-wee-care-p110-pacifier-holder","pack:shelf-wee-care-807-scissors-nail-file"]) {
+    assert.ok(itemKeys.includes(key), 'missing previously registered shelf product: ' + key);
+  }
+  for (const key of ["pack:shelf-peponen-zardband-30","pack:shelf-firooz-nappy-liners-50","pack:shelf-firooz-lilium-breast-pump","pack:shelf-wee-care-u201-spoon-fork","pack:shelf-wee-care-p110-pacifier-holder","pack:shelf-wee-care-807-scissors-nail-file"]) {
+    assert.ok(visualKeys.includes(key), 'missing previously registered shelf image: ' + key);
+  }
+  for (const key of ["pack:shelf-urtica-zb-250","pack:shelf-vitagnus-pursina-30","pack:shelf-shirafza-goldaru-30"]) {
+    assert.ok(excludedKeys.includes(key), 'missing pediatric exclusion: ' + key);
+  }
+  const photoKeys: string[] = registry.items.filter((row: { photo: unknown }) => Boolean(row.photo)).map((row: { key: string }) => row.key);
+  assert.deepEqual([...visualKeys].sort(), [...photoKeys].sort(), 'visual records must bind exactly to products with photos');
+  for (const key of excludedKeys) assert.ok(!itemKeys.includes(key), 'excluded product in active registry: ' + key);
   for (const excluded of registry.excludedFromPediatricIntake) {
     assert.equal(findActiveAtlasProduct(excluded.key), undefined);
     assert.equal(atlasProductPhotoState(excluded.key).kind, 'missing');
@@ -23,6 +41,9 @@ test('shelf follow-up preserves sources and distinguishes missing imagery', () =
     assert.equal(state.kind, 'available');
     const visual = registry.visuals.find((v: { productKey: string }) => v.productKey === row.key);
     assert.ok(visual);
+    assert.equal(visual.originalSha256, row.photo.originalSha256);
+    assert.equal(visual.displaySha256, row.photo.sha256);
+    assert.equal(visual.displayPath, row.photo.path);
     assert.equal(visual.clinicalApprovalGranted, false);
     assert.equal(visual.labelTextVerified, false);
     assert.equal(hash(readFileSync(visual.originalPath)), row.photo.originalSha256);
