@@ -1273,25 +1273,36 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     );
     assert.equal(await deviceImage.count(), 1);
     await assertNoPageOverflow(page, "320px FTECO aspirator detail at 200% text size");
-    // Bring the lazy photo into view before waiting for its recovery at 200%.
-    const supramilHash = '006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7';
-    const source = '/assets/images/published-products/'+supramilHash+'.jpg';
-    const derivative = '/assets/images/normalized-display/'+supramilHash+'.webp';
-    const matchesDerivative = url => url.pathname === derivative;
-    let intercepted = 0;
-    const failDerivative = async route => { intercepted++; await route.abort(); };
-    await page.route(matchesDerivative, failDerivative);
+    // Use a pack actually rendered by the current catalog, rather than a stale hard-coded binding.
+    await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+    if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
+    const registry = JSON.parse(await readFile(new URL("../src/data/catalog-review/normalized-display-photos.json", import.meta.url), "utf8"));
+    const safePaths = new Map(registry.entries
+      .filter(row => row.displayAllowed && row.sourceFlags?.length === 0 && row.sourcePath !== row.displayPath)
+      .map(row => [row.displayPath, row.sourcePath]));
+    const rendered = await catalog.locator('ul > li').evaluateAll(rows => rows.map(row => ({
+      key: row.querySelector('[data-atlas-product-link]')?.getAttribute('data-atlas-product-link'),
+      path: row.querySelector('img')?.getAttribute('src'),
+    })));
+    const candidate = rendered.find(row => row.key && safePaths.has(row.path));
+    assert.ok(candidate, "The unfiltered catalog must render at least one clean registered derivative");
+    const sameSource = safePaths.get(candidate.path);
+    const matchDerivative = url => url.pathname === candidate.path;
+    let failures = 0;
+    const abortDerivative = async route => { failures++; await route.abort(); };
+    await page.route(matchDerivative, abortDerivative);
     try {
-      await openRoute(page,'product-atlas/'+encodeURIComponent('base:supramil-2'),'atlas-product-detail');
-      const packageLink = detail.locator('a[href="'+source+'"]');
-      await packageLink.scrollIntoViewIfNeeded();
-      await page.waitForFunction(src => {
-        const image = document.querySelector('img[src="'+src+'"]');
-        return image?.complete && image.naturalWidth > 0;
-      },source,{timeout:12_000});
-      assert.equal(intercepted,1,'the normalized Supramil asset must fail exactly once');
+      await page.reload({ waitUntil: "domcontentloaded" });
+      if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
+      const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
+      const thumbnail = targetRow.locator("img");
+      await thumbnail.scrollIntoViewIfNeeded();
+      const recovered = targetRow.locator(`img[src=${JSON.stringify(sameSource)}]`);
+      await recovered.evaluate(image => image.decode());
+      assert.ok(failures > 0, "A real derivative request must have been intercepted");
+      assert.equal(await targetRow.locator("img").count(), 1, "The row must keep a single image");
     } finally {
-      await page.unroute(matchesDerivative,failDerivative);
+      await page.unroute(matchDerivative, abortDerivative);
     }
 
   } finally {

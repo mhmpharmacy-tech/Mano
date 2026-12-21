@@ -42,8 +42,24 @@
         "marketReferenceUrl": "https://ebneyamin.ir/Store/dilice-dimethicone-4-60ml/"
       },
       "reviewPath": "docs/review/owner-shelf-holds-20261221/mano-intake-dilice-4-lotion-60.webp",
-      "status": "hold_incomplete_front_panel_crop",
-      "reason": "Owner-approved visual identification only; not full intact package. Clean complete authorized packshot required."
+      "status": "replaced_by_authorized_complete_packshot",
+      "reason": "Owner-approved visual identification only; not full intact package. Clean complete authorized packshot required.",
+      "replacement": {
+        "productKey": "pack:dilice-4-lotion-60",
+        "sourcePage": "https://ebneyamin.ir/Store/dilice-dimethicone-4-60ml/",
+        "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2026/11/Dilice-4-Anti-Lice-Lotion.jpg",
+        "originalPath": "docs/review/source-originals/20261221-kid-shelf-replacements/dilice-4-lotion-60.jpg",
+        "originalSha256": "768548fdf194da4ec1c978b56b4b562113eff2ecf110814e851a3c9886bfffa8",
+        "displayPath": "/assets/images/products/mano-intake-dilice-4-lotion-60.webp",
+        "displaySha256": "334a7287989dffd909781cef95c281c41afae97546c8202e1a62bba047740f9f",
+        "imageOrigin": "retailer_photograph",
+        "retrievedOn": "2026-12-21",
+        "visualOwnerDecision": "approved_for_visual_identification",
+        "clinicalApprovalGranted": false,
+        "labelTextVerified": false,
+        "rightsStatus": "owner_attested_reuse; independent_rights_not_verified",
+        "visualReviewNote": "Full bottle, carton and included comb; 4% and 60 mL visible."
+      }
     },
     {
       "product": {
@@ -85,8 +101,24 @@
         "marketReferenceUrl": "https://mosbatesabz.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/"
       },
       "reviewPath": "docs/review/owner-shelf-holds-20261221/mano-intake-nixetrin-1-shampoo-60.webp",
-      "status": "hold_incomplete_front_panel_crop",
-      "reason": "Owner-approved visual identification only; not full intact package. Clean complete authorized packshot required."
+      "status": "replaced_by_authorized_complete_packshot",
+      "reason": "Owner-approved visual identification only; not full intact package. Clean complete authorized packshot required.",
+      "replacement": {
+        "productKey": "pack:nixetrin-1-shampoo-60",
+        "sourcePage": "https://asamdaroo.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gilaranco-Nixetrin-1-Permethrin-Shampoo-60-ml.jpg",
+        "originalPath": "docs/review/source-originals/20261221-kid-shelf-replacements/nixetrin-1-shampoo-60.jpg",
+        "originalSha256": "738456de1668e797924beb01b95a7df4a84f8b13a60024936c53d0e6ea45b88b",
+        "displayPath": "/assets/images/products/mano-intake-nixetrin-1-shampoo-60.webp",
+        "displaySha256": "90aaf7fa2587af595f8e313ecdd073c26278bb185ff37fe099fed1abcdae2385",
+        "imageOrigin": "retailer_photograph",
+        "retrievedOn": "2026-12-21",
+        "visualOwnerDecision": "approved_for_visual_identification",
+        "clinicalApprovalGranted": false,
+        "labelTextVerified": false,
+        "rightsStatus": "owner_attested_reuse; independent_rights_not_verified",
+        "visualReviewNote": "Complete bottle, Nixetrin 1% permethrin shampoo and comb pictured on label; exact 60 mL listing."
+      }
     },
     {
       "product": {
@@ -128,8 +160,24 @@
         "marketReferenceUrl": "https://ebneyamin.ir/Store/laminin-liquid-syndet-for-babies-200-ml/"
       },
       "reviewPath": "docs/review/owner-shelf-holds-20261221/mano-intake-laminin-baby-cleanser-200.webp",
-      "status": "hold_incomplete_front_panel_crop",
-      "reason": "Owner-approved visual identification only; not full intact package. Clean complete authorized packshot required."
+      "status": "replaced_by_authorized_complete_packshot",
+      "reason": "Owner-approved visual identification only; not full intact package. Clean complete authorized packshot required.",
+      "replacement": {
+        "productKey": "pack:laminin-baby-cleanser-200",
+        "sourcePage": "https://ebneyamin.ir/Store/laminin-liquid-syndet-for-babies-200-ml/",
+        "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2026/07/Laminin-Liquid-Syndet-For-Babies-200-ml-1.jpg",
+        "originalPath": "docs/review/source-originals/20261221-kid-shelf-replacements/laminin-baby-cleanser-200.jpg",
+        "originalSha256": "ebd239f05ba4c0d4a23cbffacb749ba113fd899cba9ec25c8a8d3f2ecb92186f",
+        "displayPath": "/assets/images/products/mano-intake-laminin-baby-cleanser-200.webp",
+        "displaySha256": "89e6a1eba4b51a43e4077712d90ee49d865a79bbb2db00d8ec1e2a23ff3623a1",
+        "imageOrigin": "retailer_photograph",
+        "retrievedOn": "2026-12-21",
+        "visualOwnerDecision": "approved_for_visual_identification",
+        "clinicalApprovalGranted": false,
+        "labelTextVerified": false,
+        "rightsStatus": "owner_attested_reuse; independent_rights_not_verified",
+        "visualReviewNote": "Full bottle and carton, 200 mL liquid syndet for babies; same product, different Iranian packaging revision than owner shelf fox carton. Kept historical revision in review evidence. Pure #FEFEFE only on connected exterior background converted to #FFFFFF before normalization."
+      }
     }
   ]
 }
