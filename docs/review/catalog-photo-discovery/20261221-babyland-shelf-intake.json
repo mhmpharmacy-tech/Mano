@@ -113,7 +113,7 @@
       "type": "Spoon & Fork Set",
       "modelCode": "218",
       "photo": 3,
-      "status": "needs_exact_record_check",
+      "status": "package_reference_published",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
@@ -124,7 +124,15 @@
         "status": "retailer_listing_identity_only"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-218",
+      "reviewAsset": {
+        "path": "/assets/images/products/babyland-guide-218.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-retail-originals/218-original.webp",
+        "sha256": "ab288a6dd35695b8056ac0a35e54d1ef3f5c27d684d6f49ad06992dd05d51f3a",
+        "originalSha256": "d02bf6b2b25cee183955587b6fe883a0f2c57bfe28db1f8907e22d4a4b04573c",
+        "publication": "package_identification_only"
+      }
     },
     {
       "brand": "Babyland",
@@ -832,8 +840,8 @@
     "brandGuideCodeMatches": 14,
     "retailerOnly": 10,
     "unresolved": 10,
-    "normalizedReviewAssets": 14,
-    "publishedPackageReferences": 16,
-    "pendingPackageReferences": 18
+    "normalizedReviewAssets": 15,
+    "publishedPackageReferences": 17,
+    "pendingPackageReferences": 17
   }
 }
