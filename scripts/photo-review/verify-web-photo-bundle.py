@@ -3,6 +3,7 @@
 import argparse
 import base64
 import hashlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -19,8 +20,22 @@ def verify(mode, require_fixtures=False):
     records = []
     for name, field in manifests:
         records.extend((name, e.get('id', '?'), e['sha256']) for e in json.loads((root / name).read_text())[field])
+    atlas_displays = {}
+    reconstruction_private = set()
+    atlas = {e['key']: e for e in json.loads((root / 'pediatric-shelf-package-intake.json').read_text())['items']}
+    spec = importlib.util.spec_from_file_location('image_queue', Path(__file__).with_name('build-complete-image-queue.py'))
+    queue = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(queue)
     for path in Path('docs/review/packshots').glob('*/manifest.json'):
-        records.extend((str(path), e.get('productKey', '?'), e['sha256']) for e in json.loads(path.read_text())['entries'])
+        for entry in json.loads(path.read_text())['entries']:
+            if entry.get('origin') == 'reference_reconstruction':
+                queue.verify_atlas_reconstruction(Path.cwd(), path, entry, atlas)
+                digest = entry['displaySha256']
+                records.append((str(path), entry['key'], digest))
+                atlas_displays.setdefault(digest, set()).add('dist/' + entry['display'].removeprefix('public/'))
+                reconstruction_private.update((entry['sourceSha256'], entry['generatedSha256']))
+            else:
+                records.append((str(path), entry.get('productKey', '?'), entry['sha256']))
     hashes = [record[2] for record in records]
     if require_fixtures and len(hashes) < 2:
         raise ValueError('Synthetic test requires at least two review-only assets')
@@ -56,7 +71,7 @@ def verify(mode, require_fixtures=False):
     gallery = json.loads((root / 'family-representative-visuals.json').read_text())
     if gallery.get('scope') != 'standalone_gallery_only' or gallery.get('clinicalApprovalGranted') is not False:
         raise ValueError('Invalid gallery publication scope')
-    gallery_paths = {}
+    gallery_paths = dict(atlas_displays)
     for e in gallery['entries']:
         digest, path = e['sha256'], e['path']
         if not re.fullmatch(r'[a-f0-9]{64}', digest) or not re.fullmatch(r'/assets/images/(?:family-representatives/[a-f0-9]{64}|published-products/[a-f0-9]{64}|products/[a-z0-9-]+)\.(webp|png|jpg|jpeg)', path):
@@ -111,6 +126,8 @@ def verify(mode, require_fixtures=False):
                     raise ValueError('Retired image still appears in production: ' + e[key])
 
     if mode == 'production':
+        if reconstruction_private.intersection(bundled):
+            raise ValueError('Private reconstruction source or generated image in production bundle')
         leaked = {digest for digest in present - production_allowed
                   if not set(bundled[digest]).issubset(gallery_paths.get(digest, set()))}
         if leaked:
