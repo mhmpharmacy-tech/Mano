@@ -151,10 +151,12 @@ function familyVisualReference(key: string) {
 }
 export function atlasProductPhotoState(key: string) {
   const entry = findPublicAtlasProduct(key);
-  if (!entry) {
+  // A validated same-identity reference takes precedence over a legacy family pin.
+  if (!entry || entry.representative) {
     const family = familyVisualReference(key);
-    return family ? {kind:'available', entry:family} as const : {kind:'missing'} as const;
+    if (family) return {kind:'available', entry:family} as const;
   }
+  if (!entry) return {kind:'missing'} as const;
   if (entry.representative && entry.product.group === 'medicine') {
     const target = normalizePackageSearch(entry.product.reportedIdentity?.strength ?? '').replace(/\s/g, '');
     const sourceKey = entry.visual.sourceProductKey ?? entry.visual.productKey;

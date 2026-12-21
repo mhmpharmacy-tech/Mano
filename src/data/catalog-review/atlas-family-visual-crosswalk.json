@@ -1037,6 +1037,17 @@
         "محلولقطرهچشمی",
         "0.3%"
       ]
+    },
+    {
+      "targetKey": "family:salbutamol-kharazmi-120",
+      "sourceKey": "family:salbutamol-emad-120",
+      "sourcePath": "/assets/images/published-products/eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a.jpg",
+      "sourceSha256": "eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a",
+      "identity": [
+        "سالبوتامول (به صورت سولفات)",
+        "شربت خوراکی",
+        "2 mg/5 mL"
+      ]
     }
   ]
 }
