@@ -237,6 +237,60 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "بازسازی تصویری از مرجع ارسالی مالک؛ ریزنوشته‌ها و جزئیات گرافیکی ممکن است تفاوت داشته باشند. اصل مرجع در manifest بازسازی محفوظ است؛ متن برچسب تأیید نشده است."
+    },
+    {
+      "key": "pack:baby-first-daily-wash-300",
+      "sourcePage": "https://mer30daru.com/product/452503/baby-first-baby-daily-wash-shampoo/",
+      "original": "docs/review/care-packshot-originals/20261222-shelf-6529/IMG_6529.webp",
+      "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+      "display": "public/assets/images/products/mano-intake-baby-first-daily-wash-300.webp",
+      "displaySha256": "542b61e3f8125492de40d8c0d40eaf77428567838b8631e81e1190e8b299e2b8",
+      "origin": "owner_supplied_photograph_crop",
+      "crop": [
+        532,
+        156,
+        837,
+        941
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "نام و وزن از نمای جلوی بسته خوانده شد."
+    },
+    {
+      "key": "pack:nini-love-kidsy-sunblock-35-50",
+      "sourcePage": "https://ebneyamin.ir/Store/%DA%A9%D8%B1%D9%85-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%81%D8%A7%D9%82%D8%AF-%D8%AC%D8%A7%D8%B0%D8%A8-%D9%87%D8%A7%DB%8C-%D8%B4%DB%8C%D9%85%DB%8C%D8%A7/",
+      "original": "docs/review/care-packshot-originals/20261222-shelf-6529/IMG_6529.webp",
+      "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+      "display": "public/assets/images/products/mano-intake-nini-love-kidsy-sunblock-35-50.webp",
+      "displaySha256": "beacd453f78b7bd125fc11417a39810ab9f2936a6e978afbecc7e7cd7996e1f4",
+      "origin": "owner_supplied_photograph_crop",
+      "crop": [
+        840,
+        335,
+        1035,
+        933
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "SPF35 و ۵۰ گرم بر اساس بسته ارسالی؛ متن صفحه فروشگاه در برخی قسمت‌ها SPF30 دارد."
+    },
+    {
+      "key": "pack:ardene-kids-sunscreen-spf30-75",
+      "sourcePage": "https://www.ramin24.com/products/87278",
+      "original": "docs/review/care-packshot-originals/20261222-shelf-6529/IMG_6529.webp",
+      "originalSha256": "4d58eee576edb19c8984d5021e5cd1ed2c257637503f440c9a36f5ee6ef894dd",
+      "display": "public/assets/images/products/mano-intake-ardene-kids-sunscreen-spf30-75.webp",
+      "displaySha256": "c87c5a9ce6baaf5078716e3e794cc92d6f28a606bfb83b4bbcef46614603ead9",
+      "origin": "owner_supplied_photograph_crop",
+      "crop": [
+        1168,
+        235,
+        1495,
+        930
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر از بسته قفسه برش خورده است؛ برچسب اصالت روی ضلع جانبی دیده می‌شود."
     }
   ]
 }

@@ -1273,6 +1273,26 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     );
     assert.equal(await deviceImage.count(), 1);
     await assertNoPageOverflow(page, "320px FTECO aspirator detail at 200% text size");
+    // Bring the lazy photo into view before waiting for its recovery at 200%.
+    const supramilHash = '006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7';
+    const source = '/assets/images/published-products/'+supramilHash+'.jpg';
+    const derivative = '/assets/images/normalized-display/'+supramilHash+'.webp';
+    const matchesDerivative = url => url.pathname === derivative;
+    let intercepted = 0;
+    const failDerivative = async route => { intercepted++; await route.abort(); };
+    await page.route(matchesDerivative, failDerivative);
+    try {
+      await openRoute(page,'product-atlas/'+encodeURIComponent('base:supramil-2'),'atlas-product-detail');
+      const packageLink = detail.locator('a[href="'+source+'"]');
+      await packageLink.scrollIntoViewIfNeeded();
+      await page.waitForFunction(src => {
+        const image = document.querySelector('img[src="'+src+'"]');
+        return image?.complete && image.naturalWidth > 0;
+      },source,{timeout:12_000});
+      assert.equal(intercepted,1,'the normalized Supramil asset must fail exactly once');
+    } finally {
+      await page.unroute(matchesDerivative,failDerivative);
+    }
     // Use a pack actually rendered by the current catalog, rather than a stale hard-coded binding.
     await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
     if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();

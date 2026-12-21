@@ -165,6 +165,69 @@
         "originalSha256": "c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1",
         "rights": "owner_supplied_image"
       }
+    },
+    {
+      "key": "pack:shelf-matilda-baby-cold-cream-50",
+      "group": "skin_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "کلد کرم کودک ماتیلدا",
+      "nameEn": "Matilda Baby Cold Cream",
+      "brand": "ماتیلدا",
+      "form": "کرم موضعی",
+      "pack": "۵۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی برچسب",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://daroozhi.com/product/matilda-baby-cold-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-matilda-baby-cold-cream-50.webp",
+        "sha256": "7ebb97d41b799732f09da9ad8b111b0b7212b07c55e2672b60077b049de803f8",
+        "originalSha256": "93986d3df3659f7ee75b6426cf8e9b3166dd93e1643055e0e7ac374a986b755c",
+        "sourceImageUrl": "https://daroozhi.com/wp-content/uploads/2026/04/daa9d984d8af-daa9d8b1d985-daa9d988d8afdaa9-d985d8a7d8aadb8cd984d8afd8a7-50-d985db8cd984db8c-d984db8cd8aad8b1.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-eczacin-nipple-fissures-30",
+      "group": "skin_care",
+      "subcategory": "maternal_care",
+      "nameFa": "بالم رفع شقاق سینه اگزاسین",
+      "nameEn": "Eczacin Nipple Fissures Repairing Balm",
+      "brand": "اگزاسین",
+      "form": "بالم موضعی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی برچسب",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/eczacin-nipple-fissures-repairing-balm/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-eczacin-nipple-fissures-30.webp",
+        "sha256": "da971e0104cc56538d68ea0bbd52486069d0ce8b6b111c503f15bcbcb50c12be",
+        "originalSha256": "f43c18343125d711f1a5f75f35a01b98c7133a39e58edf1c75cae2c90eb38535",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2025/02/Eczacin-Nipple-Fissures-Repairing-Balm-30-ml.jpg.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-matilda-baby-moisturizing-face-50",
+      "group": "skin_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "کرم مرطوب‌کننده صورت کودک ماتیلدا",
+      "nameEn": "Matilda Baby Moisturizing Face Cream",
+      "brand": "ماتیلدا",
+      "form": "کرم موضعی",
+      "pack": "۵۰ میلی‌لیتر",
+      "ingredients": "نیازمند بررسی برچسب",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/matilda-baby-moisturizing-face-cream/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-matilda-baby-moisturizing-face-50.webp",
+        "sha256": "11318a59335c8ff7e5d4f942761ccd21640176fff7473e693ac4ff36bb9a80c0",
+        "originalSha256": "033f3ecbfe2696b4761b2c49a411c5fbbebdf1507ce25dd5ba4683097612572a",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2022/01/Matilda-Baby-Moisturizing-Face-Cream-50-ml.jpg",
+        "rights": "retailer_published_source"
+      }
     }
   ],
   "visuals": [
@@ -265,6 +328,48 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "تصویر بسته ارسالی کاربر؛ متن برچسب و مشخصات بالینی مستقلاً تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-matilda-baby-cold-cream-50",
+      "sourcePage": "https://daroozhi.com/product/matilda-baby-cold-cream/",
+      "sourceImageUrl": "https://daroozhi.com/wp-content/uploads/2026/04/daa9d984d8af-daa9d8b1d985-daa9d988d8afdaa9-d985d8a7d8aadb8cd984d8afd8a7-50-d985db8cd984db8c-d984db8cd8aad8b1.webp",
+      "originalPath": "docs/review/source-originals/20261222-clean-replacements/shelf-matilda-baby-cold-cream-50.webp",
+      "originalSha256": "93986d3df3659f7ee75b6426cf8e9b3166dd93e1643055e0e7ac374a986b755c",
+      "displayPath": "/assets/images/products/mano-intake-shelf-matilda-baby-cold-cream-50.webp",
+      "displaySha256": "7ebb97d41b799732f09da9ad8b111b0b7212b07c55e2672b60077b049de803f8",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع فروشگاهی همین محصول؛ تطابق با بسته فیزیکی فعلی و متن برچسب مستقلاً تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-eczacin-nipple-fissures-30",
+      "sourcePage": "https://mosbatesabz.com/product/eczacin-nipple-fissures-repairing-balm/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2025/02/Eczacin-Nipple-Fissures-Repairing-Balm-30-ml.jpg.webp",
+      "originalPath": "docs/review/source-originals/20261222-clean-replacements/shelf-eczacin-nipple-fissures-30.webp",
+      "originalSha256": "f43c18343125d711f1a5f75f35a01b98c7133a39e58edf1c75cae2c90eb38535",
+      "displayPath": "/assets/images/products/mano-intake-shelf-eczacin-nipple-fissures-30.webp",
+      "displaySha256": "da971e0104cc56538d68ea0bbd52486069d0ce8b6b111c503f15bcbcb50c12be",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع فروشگاهی همین محصول؛ تطابق با بسته فیزیکی فعلی و متن برچسب مستقلاً تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-matilda-baby-moisturizing-face-50",
+      "sourcePage": "https://mosbatesabz.com/product/matilda-baby-moisturizing-face-cream/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2022/01/Matilda-Baby-Moisturizing-Face-Cream-50-ml.jpg",
+      "originalPath": "docs/review/source-originals/20261222-clean-replacements/shelf-matilda-baby-moisturizing-face-50.jpg",
+      "originalSha256": "033f3ecbfe2696b4761b2c49a411c5fbbebdf1507ce25dd5ba4683097612572a",
+      "displayPath": "/assets/images/products/mano-intake-shelf-matilda-baby-moisturizing-face-50.webp",
+      "displaySha256": "11318a59335c8ff7e5d4f942761ccd21640176fff7473e693ac4ff36bb9a80c0",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-22",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر مرجع فروشگاهی همین محصول؛ تطابق با بسته فیزیکی فعلی و متن برچسب مستقلاً تأیید نشده است."
     }
   ],
   "excludedFromPediatricIntake": [

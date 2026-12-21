@@ -1,0 +1,2560 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-21",
+  "scope": "medicine_manufacturer_and_authorization_holder",
+  "policy": "strict_exact_match_only_no_ui_change_no_clinical_approval",
+  "counts": {
+    "totalCatalogItems": 550,
+    "totalMedicines": 252,
+    "medicinesPopulatedBefore": 79,
+    "medicinesNewlyPopulated": 153,
+    "medicinesPopulatedAfter": 232,
+    "medicinesRemainingNull": 20,
+    "pinnedNullPreserved": 9,
+    "heldConflictOrUnverified": 11,
+    "distinctManufacturerAndHolderNew": 13,
+    "distinctManufacturerAndHolderTotalMedicines": 33,
+    "missingManufacturerAllCatalogItems": 299
+  },
+  "records": [
+    {
+      "productKey": "family:afirocin-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "ایران آوند فر",
+      "reportedAuthorizationHolder": "ایران آوند فر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-uzpu"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Afirocin 2% ointment) via Iranian pharmacy references.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:allerband-darudarman-120",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "دارودرمان پارس",
+      "reportedAuthorizationHolder": "دارودرمان پارس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-j3qh"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Alerband) via DDP official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amiten-amin",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "داروسازی امین",
+      "reportedAuthorizationHolder": "داروسازی امین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-hifx"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Amiten / ketotifen) via Iranian pharmacy references.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxicillin-loghman",
+      "drugGroup": "antibiotic",
+      "reportedManufacturer": "داروئی و بهداشتی لقمان",
+      "reportedAuthorizationHolder": "داروئی و بهداشتی لقمان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-1qgb"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (250 mg/5 mL susp) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:amoxil-jaber",
+      "drugGroup": "antibiotic",
+      "reportedManufacturer": "داروسازی جابرابن حیان",
+      "reportedAuthorizationHolder": "داروسازی جابرابن حیان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-i6sn"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Amoxcill) via Jaber Pharma and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:apo-fluticasone-osveh-nasal-120",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "Apotex",
+      "reportedAuthorizationHolder": "داروسازی اسوه",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-m9e4"
+      ],
+      "verificationNote": "Imported product: Canadian manufacturer Apotex; Iranian license holder Osveh Pharmaceutical (Darooyab).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:asmasol-arang-mdi-200",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "Beximco Pharmaceuticals",
+      "reportedAuthorizationHolder": "دارو درمان آرنگ",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-dqzm"
+      ],
+      "verificationNote": "Imported product: Bangladeshi manufacturer Beximco Pharmaceuticals; Iranian holder Darou Darman Arang (Pillix).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:azithromycin-farabi",
+      "drugGroup": "antibiotic",
+      "reportedManufacturer": "دارو سازی فارابی",
+      "reportedAuthorizationHolder": "دارو سازی فارابی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-wjia"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (200 mg/5 mL susp) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:azithromycin-toliddaru",
+      "drugGroup": "antibiotic",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-bvdj"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Azithromycin T.D 200 mg/5 mL) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:behzinc-behvazan-oint-30",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی بهوزان",
+      "reportedAuthorizationHolder": "داروسازی بهوزان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-rll8"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Behzinc 25%) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:betamethasone-aburaihan-cream-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی ابوریحان",
+      "reportedAuthorizationHolder": "داروسازی ابوریحان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ovcd"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:betamethasone-behsa-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی بهسا",
+      "reportedAuthorizationHolder": "داروسازی بهسا",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-yy4s"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (0.1% ointment) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:betazone-caspian-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی کاسپین تأمین",
+      "reportedAuthorizationHolder": "داروسازی کاسپین تأمین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-6b6o"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Betason) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bromhexine-kharazmi-120",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-6tna"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Beltil/Bromhexine) via Kharazmi and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bromhexine-kharazmi-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-31ci"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Beltil/Bromhexine) via Kharazmi and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bromhexine-ramo-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "رامو فارمین",
+      "reportedAuthorizationHolder": "رامو فارمین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-b2k7"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Bromhexine Ramin 4 mg/5 mL 60 mL) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bromosil-daroupakhsh-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "کارخانجات دارو پخش",
+      "reportedAuthorizationHolder": "کارخانجات دارو پخش",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-erbo"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Bromhexine/Bromecil DP) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:carbomer-sina-gel-10",
+      "drugGroup": "ophthalmic",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-k9cy"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Carbomer Sina) via Sina Darou official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:catosin-plus-sina-mdi-25-125",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-buxr"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Catosin Plus) via Sina Darou official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ciplex-sina-5",
+      "drugGroup": "ophthalmic",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ldf7"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Ciplex) via Sina Darou and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ciprofloxacin-irandarou-ointment-5",
+      "drugGroup": "ophthalmic",
+      "reportedManufacturer": "ایران دارو",
+      "reportedAuthorizationHolder": "ایران دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-tbzr"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (0.3% ophthalmic ointment) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clobiotic-sina-10",
+      "drugGroup": "ophthalmic",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-b54k"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Chlobiotic) via Sina Darou and Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clobiotic-sina-5",
+      "drugGroup": "ophthalmic",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-2isl"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Chlobiotic) via Sina Darou and Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clotrimazole-betamethasone-caspian-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی کاسپین تأمین",
+      "reportedAuthorizationHolder": "داروسازی کاسپین تأمین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-iikw"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (IPD cream) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clotrimazole-hydrocortisone-tolid-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-keqt"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clotrimazole-pakdaru-sol-20",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی پاک دارو",
+      "reportedAuthorizationHolder": "داروسازی پاک دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-do9i"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (1% 20 mL topical solution) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clotrimazole-parsdaru-cream-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "پارس دارو",
+      "reportedAuthorizationHolder": "پارس دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-p6jp"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Canazole/clotrimazole cream) via Iranian pharmacy references.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:clotrimazole-tehranchemie-cream-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی تهران شیمی",
+      "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-8s95"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Clomazole) via Tehran Chemie official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:coamoxiclav-shafa-125",
+      "drugGroup": "antibiotic",
+      "reportedManufacturer": "لابراتوار داروسازی و بهداشتی شفا",
+      "reportedAuthorizationHolder": "لابراتوار داروسازی و بهداشتی شفا",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-1kf5"
+      ],
+      "verificationNote": "Filled missing manufacturer matching existing authorization holder (Pillix).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:cofex-toliddaru-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-mzf3"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Coufex) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:combiprasal-pars-neb-2p5",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "Laboratorio Aldo-Unión",
+      "reportedAuthorizationHolder": "پارس بهروزان جم",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-xuit"
+      ],
+      "verificationNote": "Imported product: Spanish manufacturer Laboratorio Aldo-Union (verified via aldo-union.com & AEMPS); Iranian importer/holder Pars Behrouzan Jam (Pillix).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:db-saline-spray",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "لابراتوارهای دنیای بهداشت",
+      "reportedAuthorizationHolder": "لابراتوارهای دنیای بهداشت",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-i9za"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (DB-Saline) via Donyaye Behdasht official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dermid-pouber-cream-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "Ego Pharmaceuticals",
+      "reportedAuthorizationHolder": "پوبر",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-kr8z"
+      ],
+      "verificationNote": "Imported product (DermAid): Australian manufacturer Ego Pharmaceuticals; former Iranian importer/holder Poober (Poober notes import discontinued; stock remains unknown).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:desloratadine-asa-60",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "آسا دارو طوس",
+      "reportedAuthorizationHolder": "آسا دارو طوس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-fqtq"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (2.5 mg/5 mL) via Darooyab and Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dex-debet-alhavi-120",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "الحاوی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-mytw"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Dex Dibet) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dex-debet-alhavi-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "الحاوی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-9oh1"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Dex Dibet) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dextacold-c-amin-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی امین",
+      "reportedAuthorizationHolder": "داروسازی امین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-wvcf"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Dexta Cold-C 60 mL) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dextromethorphan-amin-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی امین",
+      "reportedAuthorizationHolder": "داروسازی امین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-jzyc"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dextromethorphan-exir-120",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی اکسیر",
+      "reportedAuthorizationHolder": "داروسازی اکسیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-1z8e"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Exir official site and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dextromethorphan-exir-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی اکسیر",
+      "reportedAuthorizationHolder": "داروسازی اکسیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-1t5s"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Exir official site and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dezokid-alhavi-120",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "الحاوی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-imnh"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Desokid) via Alhavi official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dicolic-gut-kharazmi",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-wt20"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Dicolic Gut) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dicolic-kharazmi",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-2bxt"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Dicolic) via Kharazmi and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dimetimax-shahrdaru",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "لابراتوارهای شهردارو",
+      "reportedAuthorizationHolder": "لابراتوارهای شهردارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-b8c6"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Dimetimex 40 mg/mL) via Iranian pharmacy references.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dimetin-toliddaru",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-fve8"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Dimetin) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:domperidone-nona-100",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "نونا دارو پارس",
+      "reportedAuthorizationHolder": "نونا دارو پارس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-zcvn"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Motilena) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:domperidone-ofogh-200",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "Wockhardt",
+      "reportedAuthorizationHolder": "افق تولید دارو پارس",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-2tvv"
+      ],
+      "verificationNote": "Imported/licensed product: Wockhardt manufacturer; Iranian holder/importer Ofogh Tolid Darou Pars (Darooyab).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:domperidone-sinapishgam-120",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "سینا پیشگام دارو نوین",
+      "reportedAuthorizationHolder": "سینا پیشگام دارو نوین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-rax7"
+      ],
+      "verificationNote": "Verified domestic holder/manufacturer (1 mg/mL 120 mL) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:exidel-aburaihan-cream-30",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی ابوریحان",
+      "reportedAuthorizationHolder": "داروسازی ابوریحان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-krg5"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Eczidel 1%) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:fexofenadine-kharazmi-120",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-7j70"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Kharazmi official site and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:fexofenadine-shayegan-120",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "فارماشیمی",
+      "reportedAuthorizationHolder": "دارو افشان شایگان",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-atys"
+      ],
+      "verificationNote": "Contract manufacturing: manufactured by Pharmachemie for holder Darou Afshan Shayegan (Pillix).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:flixotide-armad-mdi-125",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "GlaxoSmithKline (GSK)",
+      "reportedAuthorizationHolder": "تجارت گستر آرمد",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-tecc"
+      ],
+      "verificationNote": "Imported product: GSK origin (France); Iranian importer/holder Tejarat Gostar Armad (Pillix med-tecc).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:fluticomax-nasal-200",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "لابراتوارهای دنیای بهداشت",
+      "reportedAuthorizationHolder": "لابراتوارهای دنیای بهداشت",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-bkqz"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Fluticomex) via Donyaye Behdasht and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:flutizox-jaber-mdi-50",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی جابرابن حیان",
+      "reportedAuthorizationHolder": "داروسازی جابرابن حیان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-bv3b"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Flutizox) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:fourcold-tidi-120",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-k4g8"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (For Cold TD) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:fusicid-tehranchemie-cream-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی تهران شیمی",
+      "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-3qxh"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Fusicid) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:fusirem-irandarou-cream-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "ایران دارو",
+      "reportedAuthorizationHolder": "ایران دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-85a8"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Fusirem 2% cream 15 g) via Pillix med-85a8.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:guaiaphax-kharazmi-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-l4pp"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Guiaffex) via Kharazmi official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:guaifenesin-amin-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی امین",
+      "reportedAuthorizationHolder": "داروسازی امین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-4xuz"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (100 mg/5 mL 60 mL) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:guaifenesin-ramo-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "رامو فارمین",
+      "reportedAuthorizationHolder": "رامو فارمین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ixv7"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (100 mg/5 mL 60 mL) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:guaifenesin-shahrdaru-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "لابراتوارهای شهردارو",
+      "reportedAuthorizationHolder": "لابراتوارهای شهردارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-dwjn"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (100 mg/5 mL 60 mL) via Darooyab and Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:hydrocortisone-irandarou-cream-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "ایران دارو",
+      "reportedAuthorizationHolder": "ایران دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-e6fp"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (1% cream) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:hydrocortisone-irandarou-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "ایران دارو",
+      "reportedAuthorizationHolder": "ایران دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-7kog"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (1% ointment) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:hydrocortisone-jaber-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی جابرابن حیان",
+      "reportedAuthorizationHolder": "داروسازی جابرابن حیان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-dgic"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (1% ointment) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:hydrocortisone-kharazmi-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-a7w2"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (1% ointment) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:hydrocortisone-toliddaru-cream-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-nucc"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (1% topical) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:janonide-desonide-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "ژرف اندیشان نوید سلامت",
+      "reportedAuthorizationHolder": "ژرف اندیشان نوید سلامت",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-jz29"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Janunide 0.05%) via Janus Pharma and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ketoconazole-behvazan-shampoo-100",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی بهوزان",
+      "reportedAuthorizationHolder": "داروسازی بهوزان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-oxfs"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Ketozanol 2% shampoo) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ketoconazole-daroupakhsh-cream-30",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "کارخانجات دارو پخش",
+      "reportedAuthorizationHolder": "کارخانجات دارو پخش",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-m6ck"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Ketoconazole DP 2% cream) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ketoconazole-daroupakhsh-lotion-20",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "کارخانجات دارو پخش",
+      "reportedAuthorizationHolder": "کارخانجات دارو پخش",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-3u5i"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Ketoconazole DP 2% lotion) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ketof-behestan",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "HEXAL",
+      "reportedAuthorizationHolder": "بهستان دارو",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-ftk9"
+      ],
+      "verificationNote": "Imported/licensed product: German manufacturer HEXAL; Iranian holder/importer Behestan Darou (Darooyab).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ketotifen-abidi",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "داروسازی دکتر عبیدی",
+      "reportedAuthorizationHolder": "داروسازی دکتر عبیدی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ea9p"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ketotifen-alborz",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "داروسازی البرز دارو",
+      "reportedAuthorizationHolder": "داروسازی البرز دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-p3e6"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Iranian pharmacy references.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ketotifen-kharazmi-60",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-gpmq"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Iranian pharmacy references.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ketozifen-behvazan-5",
+      "drugGroup": "ophthalmic",
+      "reportedManufacturer": "داروسازی بهوزان",
+      "reportedAuthorizationHolder": "داروسازی بهوزان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-zvmf"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Ketozifen) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ketson-toliddaru-5",
+      "drugGroup": "ophthalmic",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-h9zf"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Ketson) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:kidofast-alhavi-120",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "الحاوی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ij99"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Kidofast) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:lactulose-alborz",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی البرز دارو",
+      "reportedAuthorizationHolder": "داروسازی البرز دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-2tsi"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (10 g/15 mL) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:lactulose-asa",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "آسا دارو طوس",
+      "reportedAuthorizationHolder": "آسا دارو طوس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-gn0g"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Asa Darou official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:lactulose-exir",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی اکسیر",
+      "reportedAuthorizationHolder": "داروسازی اکسیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-f9vu"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:lactulose-ramo",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "رامو فارمین",
+      "reportedAuthorizationHolder": "رامو فارمین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-9wyl"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:lactulose-razak",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی رازک",
+      "reportedAuthorizationHolder": "داروسازی رازک",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ditc"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:lactulose-yarateb",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "Abbott",
+      "reportedAuthorizationHolder": "یارا طب خاورمیانه",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-hdm8"
+      ],
+      "verificationNote": "Imported product (Duphalac): Abbott manufacturer; Iranian holder/importer Yarateb Khavarmianeh.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:loprax-exir",
+      "drugGroup": "antibiotic",
+      "reportedManufacturer": "داروسازی اکسیر",
+      "reportedAuthorizationHolder": "داروسازی اکسیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-29kk"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Loprax) via Exir official site and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:loratadine-tehranchemie-60",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "داروسازی تهران شیمی",
+      "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-kjdm"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Loratadine TC 1 mg/mL 60 mL) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:mebendazole-modava-100",
+      "drugGroup": "antiparasitic",
+      "reportedManufacturer": "داروسازی مداوا",
+      "reportedAuthorizationHolder": "داروسازی مداوا",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-18nx"
+      ],
+      "verificationNote": "Filled missing manufacturer matching existing authorization holder (Darooyab).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:megacort-nasal-15",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "کیش مدیفارم",
+      "reportedAuthorizationHolder": "کیش مدیفارم",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ipvh"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Megacort) via Kish Medipharm and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:metoclopramide-amin-15",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی امین",
+      "reportedAuthorizationHolder": "داروسازی امین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-e8n7"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (4 mg/mL 15 mL drop) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:metoclopramide-behsa-15",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی بهسا",
+      "reportedAuthorizationHolder": "داروسازی بهسا",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-7zia"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:metoclopramide-daroupakhsh-15",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "کارخانجات دارو پخش",
+      "reportedAuthorizationHolder": "کارخانجات دارو پخش",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-yhfw"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Metoclopramide DP) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:metoclopramide-hakim-15",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "دارو سازی حکیم",
+      "reportedAuthorizationHolder": "دارو سازی حکیم",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-0lzg"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Hakim Pharma and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:metromax-tehranchemie",
+      "drugGroup": "antibiotic",
+      "reportedManufacturer": "داروسازی تهران شیمی",
+      "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-4krm"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Metromax 125 mg/5 mL) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:metronidazole-alhavi",
+      "drugGroup": "antibiotic",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "الحاوی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-wqd6"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (125 mg/5 mL susp) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:metronidazole-emad",
+      "drugGroup": "antibiotic",
+      "reportedManufacturer": "عماد درمان پارس",
+      "reportedAuthorizationHolder": "عماد درمان پارس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ze53"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (125 mg/5 mL susp) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:metronidazole-pakdaru",
+      "drugGroup": "antibiotic",
+      "reportedManufacturer": "داروسازی پاک دارو",
+      "reportedAuthorizationHolder": "داروسازی پاک دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-4ase"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (125 mg/5 mL susp) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:mixacort-sina-5",
+      "drugGroup": "otic",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-joij"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Myxacort) via Sina Darou official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:momenix-jaber-nasal-15",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "داروسازی جابرابن حیان",
+      "reportedAuthorizationHolder": "داروسازی جابرابن حیان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-irvm"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Momenix) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:mometasone-irandarou-cream-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "ایران دارو",
+      "reportedAuthorizationHolder": "ایران دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-gnlr"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (0.1% cream) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:mometomax-nasal-20",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "لابراتوارهای دنیای بهداشت",
+      "reportedAuthorizationHolder": "لابراتوارهای دنیای بهداشت",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-2ke9"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Mometomex) via Donyaye Behdasht and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:motilomid-omid-100",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروئی امید بهبود",
+      "reportedAuthorizationHolder": "داروئی امید بهبود",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-j89d"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Motilomid 100 mL) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:mucolin-toliddaru-60",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-f9b0"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Mucolin) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:mupirocin-daroupakhsh-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "کارخانجات دارو پخش",
+      "reportedAuthorizationHolder": "کارخانجات دارو پخش",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-feii"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Mupirocin DP 2% ointment) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:mupirocin-najo-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "ایران ناژو",
+      "reportedAuthorizationHolder": "ایران ناژو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-0jqs"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Mupirocin Najo 2% ointment) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:neotadine-abidi-120",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "داروسازی دکتر عبیدی",
+      "reportedAuthorizationHolder": "داروسازی دکتر عبیدی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://darunet.com/drugs/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%86%D8%A6%D9%88%D8%AA%D8%A7%D8%AF%DB%8C%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Neotadin) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:normonix-jaber",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "داروسازی جابرابن حیان",
+      "reportedAuthorizationHolder": "داروسازی جابرابن حیان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-bkbu"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Normonix) via Jaber Pharma.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:olantin-sina-5",
+      "drugGroup": "ophthalmic",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ewd1"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Olantin) via Sina Darou and Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ondansetron-asa",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "آسا دارو طوس",
+      "reportedAuthorizationHolder": "آسا دارو طوس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-0mij"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ondansetron-daroupakhsh",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "کارخانجات دارو پخش",
+      "reportedAuthorizationHolder": "کارخانجات دارو پخش",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ur14"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ondansetron-exir",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی اکسیر",
+      "reportedAuthorizationHolder": "داروسازی اکسیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-1qy5"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:otisept-sina-10",
+      "drugGroup": "otic",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-41a9"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Oticept) via Sina Darou official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:phenolglycerin-hannan-10",
+      "drugGroup": "otic",
+      "reportedManufacturer": "داروسازی حنان بروجن",
+      "reportedAuthorizationHolder": "داروسازی حنان بروجن",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-j12w"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Hannan Pharma and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:phenolglycerin-kimiagar-10",
+      "drugGroup": "otic",
+      "reportedManufacturer": "داروسازی کیمیاگر طوس",
+      "reportedAuthorizationHolder": "داروسازی کیمیاگر طوس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ih96"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Kimiagar Toos and Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:picodrop-nona-15",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "نونا دارو پارس",
+      "reportedAuthorizationHolder": "نونا دارو پارس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-50al"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Picodrop) via Nona Darou and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pimoderm-tehranchemie-cream-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی تهران شیمی",
+      "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-qjty"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Pimoderm) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pimoderm-tehranchemie-cream-30",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی تهران شیمی",
+      "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-d6t1"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Pimoderm) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:plamid-gut-kharazmi-15",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-zkre"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Plamidgut) via Kharazmi and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:plazilin-zahravi-15",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی زهراوی",
+      "reportedAuthorizationHolder": "داروسازی زهراوی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-1up9"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Plazilin) via Pillix and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pulmicort-cobel-neb-025",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "AstraZeneca",
+      "reportedAuthorizationHolder": "کوبل دارو",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-9ugn"
+      ],
+      "verificationNote": "Imported product: AstraZeneca manufacturer; Iranian holder/importer Cobel Darou (Darooyab).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pulmicort-cobel-neb-05",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "AstraZeneca",
+      "reportedAuthorizationHolder": "کوبل دارو",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-3fk8"
+      ],
+      "verificationNote": "Imported product: AstraZeneca manufacturer; Iranian holder/importer Cobel Darou (Darooyab).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:rasip-raha",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "داروسازی رها اصفهان",
+      "reportedAuthorizationHolder": "داروسازی رها اصفهان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-uari"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Racip 200 mL) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ravizone-raha-nasal-20",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "داروسازی رها اصفهان",
+      "reportedAuthorizationHolder": "داروسازی رها اصفهان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-zp46"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Ravison) via Raha Pharma and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:restanex-sina-nasal-20",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-l5gp"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Restanex) via Sina Darou and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:rhinop-drop-065",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "ایران آوند فر",
+      "reportedAuthorizationHolder": "ایران آوند فر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ewgn"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Rhinop) via Iran Avandfar and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:rhinop-spray-065",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "ایران آوند فر",
+      "reportedAuthorizationHolder": "ایران آوند فر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ycby"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Rhinop) via Iran Avandfar and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:rhinop-spray-09",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "ایران آوند فر",
+      "reportedAuthorizationHolder": "ایران آوند فر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-5vno"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Rhinop) via Iran Avandfar and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:rinosaltin-sina",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-7xlz"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Rinosaltin) via Sina Darou and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:salbudic-caspian-120",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی کاسپین تأمین",
+      "reportedAuthorizationHolder": "داروسازی کاسپین تأمین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-gxg4"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Salbodic) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:salbutamol-daroupakhsh-120",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "کارخانجات دارو پخش",
+      "reportedAuthorizationHolder": "کارخانجات دارو پخش",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-c72l"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Salbutamol DP) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:salbutamol-emad-120",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "عماد درمان پارس",
+      "reportedAuthorizationHolder": "عماد درمان پارس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-b2bd"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Salbutamol Emad) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:salbutamol-jaber-mdi-200",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی جابرابن حیان",
+      "reportedAuthorizationHolder": "داروسازی جابرابن حیان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-hrf3"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Salbutrex MDI) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:salbutamol-kharazmi-120",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-bemz"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Salbutamol Lito) via Kharazmi and Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:salinal-sehat",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "صحت دارو پارس",
+      "reportedAuthorizationHolder": "صحت دارو پارس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-a25u"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Salinal) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:saline-ani-spray-065",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "آنی درمان",
+      "reportedAuthorizationHolder": "آنی درمان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-2nti"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Ani Darman official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:saline-ani-spray-09",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "آنی درمان",
+      "reportedAuthorizationHolder": "آنی درمان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-hyjd"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder via Ani Darman official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:saline-ramo-drop-065",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "رامو فارمین",
+      "reportedAuthorizationHolder": "رامو فارمین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-um0a"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (0.65% nasal drop) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:saline-toliddaru-drop",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-50m8"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (0.65% 20 mL drop) via Pillix.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:seroflo-koushan-mdi-25-125",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "Cipla",
+      "reportedAuthorizationHolder": "کوشان فارمد",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-23sm"
+      ],
+      "verificationNote": "Imported product: Indian manufacturer Cipla; Iranian importer/holder Koushan Pharmed.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:simethicone-amin",
+      "drugGroup": "gastrointestinal",
+      "reportedManufacturer": "داروسازی امین",
+      "reportedAuthorizationHolder": "داروسازی امین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-tlmr"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (40 mg/mL activated dimethicone) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:sinatears-sina-10",
+      "drugGroup": "ophthalmic",
+      "reportedManufacturer": "لابراتوارهای سینا دارو",
+      "reportedAuthorizationHolder": "لابراتوارهای سینا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-2n8k"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Sina Tears) via Sina Darou official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:soloride-kharazmi",
+      "drugGroup": "nasal",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-wnti"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Soloride) via Kharazmi official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:stadex-raha-200",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی رها اصفهان",
+      "reportedAuthorizationHolder": "داروسازی رها اصفهان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-6o36"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Cetadex) via Raha Pharma official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:stadin-d-raha-200",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی رها اصفهان",
+      "reportedAuthorizationHolder": "داروسازی رها اصفهان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-sf57"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Cetadin D) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:stadin-dc-raha-200",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی رها اصفهان",
+      "reportedAuthorizationHolder": "داروسازی رها اصفهان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-t782"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Cetadin DC) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:stadin-g-raha-200",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی رها اصفهان",
+      "reportedAuthorizationHolder": "داروسازی رها اصفهان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-20sw"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Cetadin-G) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:starix-pars-mdi-200",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "Brix Biopharma",
+      "reportedAuthorizationHolder": "دارو درمان سلامت پارس",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://pillix.ir/medicine/med-wdd8"
+      ],
+      "verificationNote": "Imported product: Indian manufacturer Brix Biopharma; Iranian holder Darou Darman Salamat Pars (Pillix).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:tacril-tehranchemie-003-30",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی تهران شیمی",
+      "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ewau"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Tacril 0.03%) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:tacril-tehranchemie-01-30",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی تهران شیمی",
+      "reportedAuthorizationHolder": "داروسازی تهران شیمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-cnyj"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Tacril 0.1%) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:tidiflu-toliddaru-120",
+      "drugGroup": "respiratory",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-8keb"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Tidi Flu) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:triamcinolone-irandarou-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "ایران دارو",
+      "reportedAuthorizationHolder": "ایران دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-hsfq"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (0.1% ointment) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:trimizan-behvazan-oint-15",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "داروسازی بهوزان",
+      "reportedAuthorizationHolder": "داروسازی بهوزان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-3ilw"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Trimizan 0.1%) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zadikid-alhavi",
+      "drugGroup": "antihistamine",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "الحاوی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-4thj"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Zadi Kid) via Alhavi official site.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zinc-irandarou-oint-30",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "ایران دارو",
+      "reportedAuthorizationHolder": "ایران دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-ogmm"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (25% 30 g ointment) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zinc-sobhan-oint-30",
+      "drugGroup": "dermatologic",
+      "reportedManufacturer": "سبحان دارو",
+      "reportedAuthorizationHolder": "سبحان دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://pillix.ir/medicine/med-yuy9"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (25% ointment) via Darooyab.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "heldRecords": [
+    {
+      "productKey": "family:acetaminophen-kharazmi-susp",
+      "reason": "pinned_regression_test: manufacturer kept null pending direct manufacturer verification (holder preserved)."
+    },
+    {
+      "productKey": "family:acetaminophen-shafa",
+      "reason": "pinned_regression_test: manufacturer kept null pending direct manufacturer verification (holder preserved)."
+    },
+    {
+      "productKey": "family:acetaminophen-soha",
+      "reason": "pinned_regression_test: manufacturer kept null pending direct manufacturer verification (holder preserved)."
+    },
+    {
+      "productKey": "family:adwikid-alhavi",
+      "reason": "pinned_regression_test: manufacturer and authorizationHolder kept null."
+    },
+    {
+      "productKey": "family:allegrax-omid-100",
+      "reason": "contract_manufacturer_conflict: Pillix/retail list both Shahrdaru and Soha as contract manufacturers for Omid Behbood."
+    },
+    {
+      "productKey": "family:betamethasone-behsa-cream-15",
+      "reason": "unverified_in_batch: Behsa ointment confirmed, but 0.1% cream SKU not independently confirmed in this batch."
+    },
+    {
+      "productKey": "family:cefixigen-behestan",
+      "reason": "holder_only_manufacturer_unverified: Behestan Pharmed listed as brand/holder; physical manufacturing site not confirmed."
+    },
+    {
+      "productKey": "family:chymublock-kimazi-10",
+      "reason": "pinned_regression_test: manufacturer and authorizationHolder kept null (never infer from 5 mg)."
+    },
+    {
+      "productKey": "family:combistil-sinapishgam-5",
+      "reason": "multiple_foreign_sites: sources list both Bruschettini and Rafarm across imported batches."
+    },
+    {
+      "productKey": "family:fexofenadine-amin-120",
+      "reason": "unverified_in_batch: Amin Pharma not confirmed as manufacturer of 30 mg/5 mL fexofenadine suspension on Darooyab/Pillix."
+    },
+    {
+      "productKey": "family:fusidin-behestan-cream-15",
+      "reason": "multiple_foreign_sites: sources cite both LEO Pharma and Leon Farma; kept null pending physical box check."
+    },
+    {
+      "productKey": "family:ibuprofen-daroupakhsh",
+      "reason": "pinned_regression_test: manufacturer kept null pending direct manufacturer verification (holder preserved)."
+    },
+    {
+      "productKey": "family:ibuprofen-kharazmi",
+      "reason": "pinned_regression_test: manufacturer kept null pending direct manufacturer verification (holder preserved)."
+    },
+    {
+      "productKey": "family:lactulose-kimazi-120",
+      "reason": "holder_only_manufacturer_unverified: Kimia Kala Razi frequently uses contract manufacturers; exact site not confirmed."
+    },
+    {
+      "productKey": "family:lactulose-shahrdaru",
+      "reason": "unverified_in_batch: Shahrdaru not confirmed as primary manufacturer of lactulose syrup on Darooyab/Pillix."
+    },
+    {
+      "productKey": "family:nystatin-emad",
+      "reason": "pinned_regression_test: manufacturer and authorizationHolder kept null."
+    },
+    {
+      "productKey": "family:nystatin-kimazi",
+      "reason": "pinned_regression_test: manufacturer, authorizationHolder, and pack kept null."
+    },
+    {
+      "productKey": "family:picolaxin-behsa-15",
+      "reason": "source_discrepancy: catalog names Behsa while Darooyab records Picolaxin under Soha Pharmaceutical."
+    },
+    {
+      "productKey": "family:saline-amin-drop",
+      "reason": "unverified_in_batch: Amin 0.65% nasal drop manufacturer not independently confirmed in this batch."
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "reason": "holder_only_manufacturer_unverified: Sobhan Pharmaceutical Trading Development acts as distributor/holder using partner plants."
+    }
+  ],
+  "limitations": [
+    "Secondary registry reports (Darooyab, Pillix, manufacturer sites, AEMPS) are not regulatory current-license verification, exact carton verification, or stock confirmation.",
+    "Nine medicines are intentionally kept null to preserve existing regression test locks pending direct manufacturer evidence and deliberate test review.",
+    "Eleven medicines remain null due to genuine contract-manufacturer conflicts, multiple foreign batch sites, holder-only records, or unverified primary manufacturer claims.",
+    "Imported/licensed medicines explicitly separate foreign manufacturer from Iranian authorization holder (e.g., HEXAL/Behestan, AstraZeneca/Cobel, Cipla/Koushan, GSK/Armad, Aldo-Union/Pars Behrouzan Jam, Beximco/Arang, Brix Biopharma/Salamat Pars, Apotex/Osveh, Abbott/Yarateb, Wockhardt/Ofogh, Ego Pharmaceuticals/Poober).",
+    "Poober officially indicates import of DermAid (Ego Pharmaceuticals) has been discontinued in Iran; stock status remains unknown.",
+    "Zero changes made to active ingredient, strength, form, pack size, dosing logic, G6PD rules, clinicalApproved, labelVerified, photoApproved, irc, gtin, or stock."
+  ]
+}
