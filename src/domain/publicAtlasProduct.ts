@@ -1,4 +1,5 @@
 import manufacturerRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
+import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
 import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import regionalPhotos from '../data/catalog-review/atlas-regional-photo-references.json';
@@ -33,9 +34,11 @@ for (const row of atlasOwnerPackageEntries) {
     packageIdentificationOnly: true,
     reportedIdentity: { active: row.ingredients, form: row.form, pack: row.pack, strength: null },
   });
+  const marketVisual = marketVisuals.entries.find(entry => entry.productKey === row.key);
   if (row.photo) photos.set(row.key, { visual: {
     productKey: row.key, name, category: row.group, path: row.photo.path,
-    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: 'photographic_reference',
+    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: marketVisual?.imageOrigin === 'manufacturer_pack_render' ? 'manufacturer_pack_render' : 'photographic_reference',
+    imageOrigin: marketVisual?.imageOrigin,
     limitation: row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
 }

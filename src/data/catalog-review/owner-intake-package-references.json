@@ -2719,6 +2719,105 @@
         "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Simorgh-Darou-Attar-Attentalin-Syrup-120-ml.jpg",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:norm-life-mct-oil-250",
+      "group": "special_nutrition",
+      "subcategory": "other",
+      "nameFa": "روغن ام سی تی نورم لایف",
+      "nameEn": "Norm Life MCT Oil",
+      "brand": "نورم لایف",
+      "form": "روغن خوراکی",
+      "pack": "۲۵۰ میلی‌لیتر",
+      "ingredients": "Medium-chain triglycerides",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6525.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-norm-life-mct-oil-250.webp",
+        "sha256": "49f0de280c73e74dc3cb100f1c1933e8f648acb77b11807880b2d919d9a60651",
+        "originalSha256": "fb95e41c7443245069587f9c5484749e914604c672435e7e93252f0fbfef4802",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:simorgh-mct-oil-120",
+      "group": "special_nutrition",
+      "subcategory": "other",
+      "nameFa": "روغن ام سی تی سیمرغ داروی عطار",
+      "nameEn": "MCT Oil SDA",
+      "brand": "سیمرغ داروی عطار",
+      "form": "مایع خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "Medium-chain triglycerides",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6524.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-simorgh-mct-oil-120.webp",
+        "sha256": "c3b0276d1c0795a2eaff9633674ea2df83854999de5e89bea844a84f31551e94",
+        "originalSha256": "a9a5012b8ead1d634c94c734a7743d6457c6cded464ef3470e3de667043d6f38",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:bildex-raha-250",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "بایلدکس رها",
+      "nameEn": "Bildex",
+      "brand": "داروسازی رها",
+      "form": "سوسپانسیون خوراکی ۲۵۰ mg/5 mL",
+      "pack": "۲۵۰ میلی‌لیتر",
+      "ingredients": "Ursodeoxycholic acid",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6520.png",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bildex-raha-250.webp",
+        "sha256": "2f4b787a2b765c7dd5775405979e4a9aa4bda22561b7b4d05a9375061e338699",
+        "originalSha256": "4098105df5cbefd3fb90430698e31c3d3609406986847676cb09eaf650faa19c",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:joyfast-ofogh-120",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "جوی فست افق تولید دارو",
+      "nameEn": "JOYFAST",
+      "brand": "افق تولید دارو پارس",
+      "form": "سوسپانسیون خوراکی ۳۰ mg/5 mL",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "Fexofenadine hydrochloride",
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://ofoghdarou.com/medical/allergy/joyfast/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-joyfast-ofogh-120.webp",
+        "sha256": "26f4a8ce3dd2070df8f0d22889af9521a83da14156859fd905adba2a1e246ee1",
+        "originalSha256": "ad3e9b2d031e609dd0540ad26420d930745510274b78d2d7a5b3e82c342e7a32"
+      }
+    },
+    {
+      "key": "pack:children-advalgin-abidi-120",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "ادوالژین کودکان",
+      "nameEn": "Children Advalgin",
+      "brand": "دکتر عبیدی",
+      "form": "سوسپانسیون خوراکی ۱۰۰ mg/5 mL",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "Ibuprofen",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6514.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-children-advalgin-abidi-120.webp",
+        "sha256": "f5ada9caf2114e3c0017131d42bbc1911a9ae846a8e783241abcf4f0da3ab953",
+        "originalSha256": "0c4e1abf79b825e2fbdf1fed526da0ea7d787d16851306fdd276971d0e0becbf",
+        "rights": "owner_supplied"
+      }
     }
   ]
 }

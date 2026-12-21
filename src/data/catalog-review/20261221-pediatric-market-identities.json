@@ -15,9 +15,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": "سالبوتامول به صورت سولفات",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://pillix.ir/medicine/med-kwo8",
-      "photo": null,
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://exir.co.ir/product/salbutamol-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-salbutamol-exir-120.webp",
+        "sha256": "86c02caa82c265082216b3857c5cf1fe41de3ff15396ee14ae512359bb717df1",
+        "originalSha256": "996aebf34afc4f0f40345bc488720b56f06532fb232c916cbad197e27fae7401",
+        "sourceImageUrl": "https://exir.co.ir/wp-content/uploads/2025/04/SALBUTAMOL-SYRUP.jpg",
+        "rights": "manufacturer_published_source"
+      },
       "strengthReferenceFa": "۲ میلی‌گرم در ۵ میلی‌لیتر"
     },
     {
@@ -47,9 +53,15 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": "سالبوتامول به صورت سولفات",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://pillix.ir/medicine/med-8b92",
-      "photo": null,
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://www.rahapharm.com/product/salbutamol-syrup/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-salbutamol-raha-120.webp",
+        "sha256": "55865a329dc5aac84bcc23658f64ef4191ef15c5c4c6e76db91a1132a226a7e2",
+        "originalSha256": "a5bc75b683141a30058997d7c50a50f673a9b1c9bfb5dd53b3e45946cda89d91",
+        "sourceImageUrl": "https://www.rahapharm.com/wp-content/uploads/2024/11/salbutamol.webp",
+        "rights": "manufacturer_published_source"
+      },
       "strengthReferenceFa": "۲ میلی‌گرم در ۵ میلی‌لیتر"
     },
     {
@@ -63,26 +75,16 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": "دسلوراتادین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://pillix.ir/medicine/med-uqx9",
-      "photo": null,
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://kharazmipharm.com/product/lorextadin/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-lorextadin-kharazmi-120.webp",
+        "sha256": "d1394e7edc1970416cf13b92de9c4ea707cda67767dcffbbe72659e13c432de8",
+        "originalSha256": "36fbde17e0ccf3c1260e637d1d37ec847323dae991156f273fd81a30258ccf8c",
+        "sourceImageUrl": "https://kharazmipharm.com/wp-content/uploads/2025/03/لوركستادين-mockup-back.jpg",
+        "rights": "manufacturer_published_source"
+      },
       "strengthReferenceFa": "۲٫۵ میلی‌گرم در ۵ میلی‌لیتر"
-    },
-    {
-      "key": "pack:bildex-raha-250",
-      "group": "medicine",
-      "subcategory": "oral",
-      "nameFa": "بایلدکس رها",
-      "nameEn": "Bildex Raha",
-      "brand": "داروسازی رها اصفهان",
-      "form": "سوسپانسیون خوراکی",
-      "pack": "۲۵۰ میلی‌لیتر",
-      "ingredients": "اورسودئوکسی‌کولیک اسید",
-      "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://pillix.ir/medicine/med-1nsx",
-      "photo": null,
-      "strengthReferenceFa": "۲۵۰ میلی‌گرم در ۵ میلی‌لیتر"
     },
     {
       "key": "pack:firooz-glycerin-soap-100",
@@ -95,9 +97,15 @@
       "pack": "۱۰۰ گرم",
       "ingredients": "گلیسیرین",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/صابون-بچه-شفاف-حاوی-گلسیرینه-فیروز-100گر/",
-      "photo": null,
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ninisalamat.com/product/1212_صابون-گلیسیرینه-فیروز-مناسب-پوست-های/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-firooz-glycerin-soap-100.webp",
+        "sha256": "ac63bf3c74501e28fa8f215c73b0acf00ca9d5b370d9c67d4bceca80d79e1f4f",
+        "originalSha256": "ea99936760361014bb573d21d6e48119519540038a7054fe5a0e4390f2d2c3b8",
+        "sourceImageUrl": "https://www.ninisalamat.com/wp-content/uploads/2018/12/ca606a6b922b3138a09ea4a71159b364.png",
+        "rights": "retailer_published_source"
+      },
       "strengthReferenceFa": null
     }
   ]

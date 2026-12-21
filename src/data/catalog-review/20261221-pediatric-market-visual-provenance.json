@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "productKey": "pack:salbutamol-exir-120",
+      "sourcePage": "https://exir.co.ir/product/salbutamol-syrup/",
+      "sourceImageUrl": "https://exir.co.ir/wp-content/uploads/2025/04/SALBUTAMOL-SYRUP.jpg",
+      "originalPath": "docs/review/source-originals/20261221-pediatric-market/salbutamol-exir.jpg",
+      "originalSha256": "996aebf34afc4f0f40345bc488720b56f06532fb232c916cbad197e27fae7401",
+      "displayPath": "/assets/images/products/mano-intake-salbutamol-exir-120.webp",
+      "displaySha256": "86c02caa82c265082216b3857c5cf1fe41de3ff15396ee14ae512359bb717df1",
+      "imageOrigin": "manufacturer_photograph",
+      "retrievedOn": "2026-12-21",
+      "visualOwnerDecision": "approved_for_visual_identification",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "rightsStatus": "owner_attested_reuse; independent_rights_not_verified"
+    },
+    {
+      "productKey": "pack:salbutamol-raha-120",
+      "sourcePage": "https://www.rahapharm.com/product/salbutamol-syrup/",
+      "sourceImageUrl": "https://www.rahapharm.com/wp-content/uploads/2024/11/salbutamol.webp",
+      "originalPath": "docs/review/source-originals/20261221-pediatric-market/salbutamol-raha.webp",
+      "originalSha256": "a5bc75b683141a30058997d7c50a50f673a9b1c9bfb5dd53b3e45946cda89d91",
+      "displayPath": "/assets/images/products/mano-intake-salbutamol-raha-120.webp",
+      "displaySha256": "55865a329dc5aac84bcc23658f64ef4191ef15c5c4c6e76db91a1132a226a7e2",
+      "imageOrigin": "manufacturer_photograph",
+      "retrievedOn": "2026-12-21",
+      "visualOwnerDecision": "approved_for_visual_identification",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "rightsStatus": "owner_attested_reuse; independent_rights_not_verified"
+    },
+    {
+      "productKey": "pack:lorextadin-kharazmi-120",
+      "sourcePage": "https://kharazmipharm.com/product/lorextadin/",
+      "sourceImageUrl": "https://kharazmipharm.com/wp-content/uploads/2025/03/لوركستادين-mockup-back.jpg",
+      "originalPath": "docs/review/source-originals/20261221-pediatric-market/lorextadin.jpg",
+      "originalSha256": "36fbde17e0ccf3c1260e637d1d37ec847323dae991156f273fd81a30258ccf8c",
+      "displayPath": "/assets/images/products/mano-intake-lorextadin-kharazmi-120.webp",
+      "displaySha256": "d1394e7edc1970416cf13b92de9c4ea707cda67767dcffbbe72659e13c432de8",
+      "imageOrigin": "manufacturer_pack_render",
+      "retrievedOn": "2026-12-21",
+      "visualOwnerDecision": "approved_for_visual_identification",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "rightsStatus": "owner_attested_reuse; independent_rights_not_verified"
+    },
+    {
+      "productKey": "pack:firooz-glycerin-soap-100",
+      "sourcePage": "https://www.ninisalamat.com/product/1212_صابون-گلیسیرینه-فیروز-مناسب-پوست-های/",
+      "sourceImageUrl": "https://www.ninisalamat.com/wp-content/uploads/2018/12/ca606a6b922b3138a09ea4a71159b364.png",
+      "originalPath": "docs/review/source-originals/20261221-pediatric-market/firooz-glycerin.png",
+      "originalSha256": "ea99936760361014bb573d21d6e48119519540038a7054fe5a0e4390f2d2c3b8",
+      "displayPath": "/assets/images/products/mano-intake-firooz-glycerin-soap-100.webp",
+      "displaySha256": "ac63bf3c74501e28fa8f215c73b0acf00ca9d5b370d9c67d4bceca80d79e1f4f",
+      "imageOrigin": "retailer_photograph",
+      "retrievedOn": "2026-12-21",
+      "visualOwnerDecision": "approved_for_visual_identification",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "rightsStatus": "owner_attested_reuse; independent_rights_not_verified"
+    }
+  ]
+}
