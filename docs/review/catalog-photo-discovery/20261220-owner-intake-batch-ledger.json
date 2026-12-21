@@ -2204,6 +2204,23 @@
       "labelTextVerified": false,
       "imageOrigin": "manufacturer_photo",
       "normalization": "alpha crop, 1600px lossless WebP, 82% long edge"
+    },
+    {
+      "candidate": "Children Advalgin",
+      "proposedSection": "medicine",
+      "imageReceiptSha256": "0c4e1abf79b825e2fbdf1fed526da0ea7d787d16851306fdd276971d0e0becbf",
+      "imageDerivativeSha256": "f5ada9caf2114e3c0017131d42bbc1911a9ae846a8e783241abcf4f0da3ab953",
+      "catalogKey": "pack:children-advalgin-abidi-120",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6514.webp",
+      "ownerSubmissionPath": "docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6514.webp",
+      "imageRightsStatus": "owner_supplied",
+      "publicationScope": "visual_identification_only",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "imageOrigin": "owner_supplied_photo",
+      "normalization": "front panel crop, 1600px lossless WebP, 82% long edge"
     }
   ],
   "ownerDirectedCatalogUse": true,
