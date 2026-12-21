@@ -29,7 +29,13 @@ test('approved identity-only rows are unique, traceable and available in exactly
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key), row.key);
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key), row.key);
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
-    assert.equal(receipt.evidenceUrl, row.sourceUrl);
+    if (row.key === 'pack:fteco-nasal-aspirator') {
+      // Preserve the historic AB12 photo receipt without treating it as the active package.
+      assert.equal(receipt.priorIdentityEvidenceUrl, row.sourceUrl);
+      assert.equal(row.photo, null);
+    } else {
+      assert.equal(receipt.evidenceUrl, row.sourceUrl);
+    }
     const review = ownerRows.get(row.key);
     if (row.evidenceType === 'owner_supplied' && review) {
       assert.equal(review.clinicalApproved, false);
