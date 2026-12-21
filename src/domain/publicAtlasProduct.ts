@@ -40,11 +40,14 @@ for (const row of atlasBrowsablePackageEntries) {
   });
   const marketVisual = marketVisuals.entries.find(entry => entry.productKey === row.key);
   const shelfVisual = shelfProvenance.entries.find(entry => entry.key === row.key);
+  const manufacturerRender = row.key === 'pack:gmp-proflor-pouya-10' && row.evidenceType === 'manufacturer'
+    && row.photo && 'imageOrigin' in row.photo && row.photo.imageOrigin === 'manufacturer_pack_render'
+    && row.photo.rights === 'manufacturer_published_source';
   if (row.photo) photos.set(row.key, { visual: {
     productKey: row.key, name, category: row.group, path: row.photo.path,
-    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: shelfVisual?.origin === 'published_pack_render_normalized' ? 'reference_reconstruction' : marketVisual?.imageOrigin === 'manufacturer_pack_render' ? 'manufacturer_pack_render' : 'photographic_reference',
-    imageOrigin: shelfVisual?.origin ?? marketVisual?.imageOrigin,
-    limitation: shelfVisual?.origin === 'published_pack_render_normalized' ? 'رندر مرجع بسته؛ برای تأیید متن برچسب معتبر نیست.' : row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
+    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: manufacturerRender || marketVisual?.imageOrigin === 'manufacturer_pack_render' ? 'manufacturer_pack_render' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'reference_reconstruction' : 'photographic_reference',
+    imageOrigin: manufacturerRender ? 'manufacturer_pack_render' : shelfVisual?.origin ?? marketVisual?.imageOrigin,
+    limitation: manufacturerRender ? 'طرح بسته از سایت سازنده؛ تطابق با بسته فعلی بازار ایران و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'رندر مرجع بسته؛ برای تأیید متن برچسب معتبر نیست.' : row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
 }
 
