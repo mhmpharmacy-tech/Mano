@@ -863,7 +863,27 @@
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "needs_exact_source"
+        "status": "candidate_sources_reviewed_identity_unconfirmed",
+        "candidates": [
+          {
+            "brand": "Firooz",
+            "url": "https://mosbatesabz.com/product/firooz-nasal-aspirator/",
+            "reason": "Manual bulb matches general device type; source image lacks matching shelf packaging."
+          },
+          {
+            "brand": "Wee Care",
+            "modelCode": "903",
+            "url": "https://digionlinepharmacy.com/product/پوار-بینی-وی-کر-کد-903/",
+            "reason": "Silicone nasal aspirator listing; shelf brand and model unverified."
+          },
+          {
+            "brand": "Babyland",
+            "modelCode": "223",
+            "url": "https://mosbatesabz.com/product-category/mother-and-child/baby-equipment/silicone-nasal-aspirator/",
+            "reason": "Two-tip nasal aspirator listing; shelf identity unverified."
+          }
+        ],
+        "note": "No candidate assigned to shelf image. A readable front label or matching packaging photograph is needed."
       },
       "photoApproved": false,
       "clinicalApproved": false
