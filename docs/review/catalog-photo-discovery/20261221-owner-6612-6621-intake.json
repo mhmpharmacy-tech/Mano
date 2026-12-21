@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "scope": "owner_photo_intake_visual_only",
+  "clinicalApprovalGranted": false,
+  "normalizationComplete": false,
+  "notesFa": "خوانش اولیه از تصاویر چندمحصولی؛ تطبیق بسته و منبع و بررسی تکرار پیش از انتشار لازم است.",
+  "photos": [
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6621(1).webp",
+      "candidates": [
+        {
+          "labelRead": "شیلاجیت ۲۵۰ میلی‌گرم، ۳۰ کپسول (خوانش اولیه)",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6620.webp",
+      "candidates": [
+        {
+          "labelRead": "Frice liquid gel toothpaste watermelon 2 in 1",
+          "possibleExistingKeys": [
+            "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+            "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+            "pack:arian-dr-kids-orange-300",
+            "pack:dineh-gripe-water-120",
+            "pack:vitane-liquid-orange-200",
+            "pack:vivakids-calcijoy-200",
+            "pack:vivatune-osticap-liquid-200",
+            "pack:babyland-cleansing-water-200",
+            "pack:misswake-kids-snowman-50",
+            "pack:prodentine-kids-icecream-70",
+            "pack:frice-kids-gel",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:vitabiotics-immunace-liquid-200",
+            "pack:alltone-allbone-liquid-200",
+            "pack:facedoux-hydrasome-micellar-water"
+          ],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6619.webp",
+      "candidates": [
+        {
+          "labelRead": "Karen EnteraMeal Standard vanilla 1000 mL",
+          "possibleExistingKeys": [
+            "pack:nutricia-nutrinidrink-vanilla-400",
+            "pack:karen-enterameal-pediatrics-vanilla-400",
+            "pack:alltone-allbone-liquid-200"
+          ],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6618.webp",
+      "candidates": [
+        {
+          "labelRead": "EuRho Vital Vitamin C 500 DIREKT 14 sachets",
+          "possibleExistingKeys": [
+            "pack:eurho-vital-minajuice-200",
+            "pack:eurho-vital-multiplus-kids-60",
+            "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+            "pack:eurho-vital-fokusplus-kids-60",
+            "pack:eurho-vital-b12-folic-c-30",
+            "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+            "pack:eurho-vital-argizink-plus-30",
+            "pack:vana-bd-vitamin-e-30",
+            "pack:vita-khosh-arginine-200",
+            "pack:eurho-vital-gelee-royal-plus-200",
+            "pack:daymond-pediamond-dha-vitamin-d-30",
+            "pack:bioformula-vitamin-d3-babies-15",
+            "pack:eurhovital-kids-fizz-cola-20",
+            "pack:optimum-vitamin-d3-30",
+            "pack:vitabiotics-ultra-vitamin-d-30",
+            "pack:eurhovital-ad3k2-30",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:sivand-calendula-vitamin-e-baby-soap"
+          ],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6617(1).webp",
+      "candidates": [
+        {
+          "labelRead": "Pasta del Capitano Baby strawberry +3 75 mL",
+          "possibleExistingKeys": [
+            "pack:dayonix-kidssi-colic-strawberry-30",
+            "pack:vivakids-kidybiome-inulin-baby-15",
+            "pack:bebewink-defense-strawberry-150",
+            "pack:barij-baby-colic-120",
+            "pack:vana-bd-vitamin-e-30",
+            "pack:behestan-l-arginine-strawberry-200",
+            "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+            "pack:biofant-baby-15",
+            "pack:irox-baby-shampoo",
+            "pack:irox-baby-moisturizer-50",
+            "pack:irox-creamy-baby-body-wash",
+            "pack:cinere-baby-moisturizer-75",
+            "pack:babyland-aloe-shampoo-200",
+            "pack:babyland-lavender-shampoo-200",
+            "pack:babyland-cleansing-water-200",
+            "pack:nini-love-hair-body-foam-150",
+            "pack:firooz-baby-powder-120",
+            "pack:firooz-baby-powder-200",
+            "pack:bioformula-ad3-strawberry-15",
+            "pack:vivakids-lacinfant-baby-15",
+            "pack:baby-and-dad-royal-sleep-30",
+            "pack:sivand-calendula-vitamin-e-baby-soap",
+            "pack:ardene-baby-moisturizing-75",
+            "pack:firooz-baby-body-lavender-300"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Pasta del Capitano Junior soft mint +6 75 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Misswake Total 12 Xylitol",
+          "possibleExistingKeys": [
+            "pack:misswake-kids-snowman-50",
+            "pack:misswake-labubu-mouthwash-blue",
+            "pack:misswake-labubu-mouthwash-pink"
+          ],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6616.webp",
+      "candidates": [
+        {
+          "labelRead": "Avival Pepazym 15 mL",
+          "possibleExistingKeys": [
+            "pack:avival-pepazym-15",
+            "pack:avival-mirabel-roll-on-40"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Alltone AnD Vitamins Infants 30 mL",
+          "possibleExistingKeys": [
+            "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+            "pack:eurho-vital-b12-folic-c-30",
+            "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+            "pack:alltone-and-infants-30",
+            "pack:vana-bd-vitamin-e-30",
+            "pack:gummy-galaxy-multi-60",
+            "pack:vita-khosh-arginine-200",
+            "pack:daymond-pediamond-dha-vitamin-d-30",
+            "pack:bioformula-vitamin-d3-babies-15",
+            "pack:optimum-vitamin-d3-30",
+            "pack:vitabiotics-ultra-vitamin-d-30",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:alltone-allbone-liquid-200",
+            "pack:sivand-calendula-vitamin-e-baby-soap"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "EuRho Vital MultiVit Eisen & Zink 30 mL",
+          "possibleExistingKeys": [
+            "pack:eurho-vital-minajuice-200",
+            "pack:eurho-vital-multiplus-kids-60",
+            "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+            "pack:eurho-vital-fokusplus-kids-60",
+            "pack:eurho-vital-b12-folic-c-30",
+            "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+            "pack:eurho-vital-argizink-plus-30",
+            "pack:ams-pedia-well-multi-30",
+            "pack:abian-liqo-multi-strawberry-250",
+            "pack:gummy-galaxy-multi-60",
+            "pack:pediabest-multi-iron-zinc-30",
+            "pack:vita-khosh-arginine-200",
+            "pack:eurho-vital-gelee-royal-plus-200",
+            "pack:eurhovital-kids-fizz-cola-20",
+            "pack:eurhovital-ad3k2-30"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Adokid A+D",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Folimax 30 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Parakid acetaminophen drops",
+          "possibleExistingKeys": [
+            "pack:meyer-colicaid-30",
+            "pack:simorgh-simovit-multivitamin-30",
+            "pack:pediamond-three-amino",
+            "pack:bioprosyn-liposomal-iron-30",
+            "pack:bioformula-ad3-strawberry-15",
+            "pack:bioformula-lipokid-15",
+            "pack:ams-pediawell-d800-30",
+            "pack:hihealth-camvit-fort-30",
+            "pack:optimum-vitamin-d3-30",
+            "pack:vitabiotics-ultra-vitamin-d-30",
+            "pack:eurhovital-ad3k2-30",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:pedia-d3-30"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Ayorami cough syrup",
+          "possibleExistingKeys": [
+            "pack:artiman-sega-nose-syrup-200",
+            "pack:ahura-nini-syrup-120",
+            "pack:barij-appetizer-elephant-120",
+            "pack:bioformula-zincokid-chocolate-200",
+            "pack:kharazmi-calcium-200",
+            "pack:supplex-calcium-300",
+            "pack:hakim-multikim-120",
+            "pack:alhavi-trid3-120-white-cap",
+            "pack:arti-cold-kids-artiman-60",
+            "pack:healthimin-zinc-gluconate-120",
+            "pack:pelaroka-kids-120"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Ketocheat MCT Oil",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Pedia Best cough",
+          "possibleExistingKeys": [
+            "pack:ams-pedia-well-multi-30",
+            "pack:darou-afshan-pedia-ad-plus-k",
+            "pack:pedicold-alborz-60",
+            "pack:pedia-d3-30"
+          ],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6615(1).webp",
+      "candidates": [
+        {
+          "labelRead": "Alhavi VitoKid Multivitamin 30 mL",
+          "possibleExistingKeys": [
+            "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+            "pack:eurho-vital-b12-folic-c-30",
+            "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+            "pack:ams-pedia-well-multi-30",
+            "pack:abian-liqo-multi-strawberry-250",
+            "pack:natures-plenty-teens-multi-30",
+            "pack:vana-bd-vitamin-e-30",
+            "pack:gummy-galaxy-multi-60",
+            "pack:simorgh-simovit-multivitamin-30",
+            "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+            "pack:pediabest-multi-iron-zinc-30",
+            "pack:vita-khosh-arginine-200",
+            "pack:eurho-vital-gelee-royal-plus-200",
+            "pack:vitokid-alhavi-multivitamin-30",
+            "pack:daymond-pediamond-dha-vitamin-d-30",
+            "pack:bioformula-vitamin-d3-babies-15",
+            "pack:alhavi-trid3-120-white-cap",
+            "pack:optimum-vitamin-d3-30",
+            "pack:vitabiotics-ultra-vitamin-d-30",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:sivand-calendula-vitamin-e-baby-soap"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Qualifol drops 30 mL",
+          "possibleExistingKeys": [
+            "pack:meyer-colicaid-30",
+            "pack:simorgh-simovit-multivitamin-30",
+            "pack:bioprosyn-liposomal-iron-30",
+            "pack:bioformula-ad3-strawberry-15",
+            "pack:bioformula-lipokid-15",
+            "pack:ams-pediawell-d800-30",
+            "pack:hihealth-camvit-fort-30",
+            "pack:optimum-vitamin-d3-30",
+            "pack:vitabiotics-ultra-vitamin-d-30",
+            "pack:eurhovital-ad3k2-30",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:pedia-d3-30"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "AMS PediaWell D-800 drops 30 mL",
+          "possibleExistingKeys": [
+            "pack:ams-pedia-well-multi-30",
+            "pack:meyer-colicaid-30",
+            "pack:simorgh-simovit-multivitamin-30",
+            "pack:darou-afshan-pedia-ad-plus-k",
+            "pack:pedicold-alborz-60",
+            "pack:bioprosyn-liposomal-iron-30",
+            "pack:bioformula-ad3-strawberry-15",
+            "pack:bioformula-lipokid-15",
+            "pack:ams-pediawell-d800-30",
+            "pack:hihealth-camvit-fort-30",
+            "pack:optimum-vitamin-d3-30",
+            "pack:vitabiotics-ultra-vitamin-d-30",
+            "pack:eurhovital-ad3k2-30",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:pedia-d3-30"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Lipiferr oral drops 30 mL",
+          "possibleExistingKeys": [
+            "pack:meyer-colicaid-30",
+            "pack:simorgh-simovit-multivitamin-30",
+            "pack:bioprosyn-liposomal-iron-30",
+            "pack:bioformula-ad3-strawberry-15",
+            "pack:bioformula-lipokid-15",
+            "pack:ams-pediawell-d800-30",
+            "pack:hihealth-camvit-fort-30",
+            "pack:optimum-vitamin-d3-30",
+            "pack:vitabiotics-ultra-vitamin-d-30",
+            "pack:eurhovital-ad3k2-30",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:pedia-d3-30"
+          ],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6614.webp",
+      "candidates": [
+        {
+          "labelRead": "VivaKids Ferosis Liposomal Liquid 200 mL",
+          "possibleExistingKeys": [
+            "pack:eurho-vital-multiplus-kids-60",
+            "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+            "pack:eurho-vital-fokusplus-kids-60",
+            "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+            "pack:biocol-kids-ctr-orange-150",
+            "pack:vivakids-kidybiome-inulin-baby-15",
+            "pack:arian-dr-kids-orange-300",
+            "pack:bsk-clever-kids-200-30",
+            "pack:hihealth-app-fizz-kids-20",
+            "pack:biocol-kids-gst-apple-90",
+            "pack:vitane-liquid-orange-200",
+            "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+            "pack:vivakids-calcijoy-200",
+            "pack:vivatune-osticap-liquid-200",
+            "pack:arti-cold-kids-artiman-60",
+            "pack:irox-kids-anti-dandruff-200",
+            "pack:cerita-kids-fortifying-200",
+            "pack:cerita-kids-anti-dandruff-200",
+            "pack:babyland-detangling-200",
+            "pack:nini-love-kids-body-lotion-200",
+            "pack:pelaroka-kids-120",
+            "pack:eurhovital-kids-fizz-cola-20",
+            "pack:babyland-kids-toothbrush-379",
+            "pack:misswake-kids-snowman-50",
+            "pack:misswake-labubu-mouthwash-blue",
+            "pack:misswake-labubu-mouthwash-pink",
+            "pack:prodentine-kids-icecream-70",
+            "pack:frice-kids-gel",
+            "pack:bioprosyn-liposomal-iron-30",
+            "pack:eurhovital-ad3k2-30",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:vivakids-lacinfant-baby-15",
+            "pack:vitabiotics-immunace-liquid-200",
+            "pack:vitane-irovit-lipo-forte-30",
+            "pack:alltone-allbone-liquid-200"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Simosed Herbal Sleep Syrup",
+          "possibleExistingKeys": [
+            "pack:artiman-sega-nose-syrup-200",
+            "pack:ahura-nini-syrup-120",
+            "pack:barij-appetizer-elephant-120",
+            "pack:bioformula-zincokid-chocolate-200",
+            "pack:bio-sleep-melatonin-180",
+            "pack:kharazmi-calcium-200",
+            "pack:simosed-sleep-120",
+            "pack:supplex-calcium-300",
+            "pack:hakim-multikim-120",
+            "pack:alhavi-trid3-120-white-cap",
+            "pack:arti-cold-kids-artiman-60",
+            "pack:healthimin-zinc-gluconate-120",
+            "pack:pelaroka-kids-120",
+            "pack:baby-and-dad-royal-sleep-30"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Ginkgoviton syrup 200 mL",
+          "possibleExistingKeys": [
+            "pack:artiman-sega-nose-syrup-200",
+            "pack:ahura-nini-syrup-120",
+            "pack:barij-appetizer-elephant-120",
+            "pack:bioformula-zincokid-chocolate-200",
+            "pack:kharazmi-calcium-200",
+            "pack:supplex-calcium-300",
+            "pack:hakim-multikim-120",
+            "pack:alhavi-trid3-120-white-cap",
+            "pack:arti-cold-kids-artiman-60",
+            "pack:healthimin-zinc-gluconate-120",
+            "pack:pelaroka-kids-120"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Bebewink Defense Strawberry 150 mL",
+          "possibleExistingKeys": [
+            "pack:bebewink-ad-dha-30",
+            "pack:dayonix-kidssi-colic-strawberry-30",
+            "pack:bebewink-defense-strawberry-150",
+            "pack:behestan-l-arginine-strawberry-200",
+            "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+            "pack:bioformula-ad3-strawberry-15"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Milkazyme lactase",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Simadex (نام نیازمند بررسی)",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6613(1).webp",
+      "candidates": [
+        {
+          "labelRead": "Pedia Best Vitamin D3 30 mL",
+          "possibleExistingKeys": [
+            "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+            "pack:eurho-vital-b12-folic-c-30",
+            "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+            "pack:ams-pedia-well-multi-30",
+            "pack:vana-bd-vitamin-e-30",
+            "pack:vita-khosh-arginine-200",
+            "pack:daymond-pediamond-dha-vitamin-d-30",
+            "pack:bioformula-vitamin-d3-babies-15",
+            "pack:darou-afshan-pedia-ad-plus-k",
+            "pack:pedicold-alborz-60",
+            "pack:optimum-vitamin-d3-30",
+            "pack:vitabiotics-ultra-vitamin-d-30",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:pedia-d3-30",
+            "pack:sivand-calendula-vitamin-e-baby-soap"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Suprabion Ultra-D 1000 IU",
+          "possibleExistingKeys": [
+            "pack:suprabion-calcitra-200",
+            "pack:vitabiotics-ultra-vitamin-d-30"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Pedia Best A+D 30 mL",
+          "possibleExistingKeys": [
+            "pack:ams-pedia-well-multi-30",
+            "pack:darou-afshan-pedia-ad-plus-k",
+            "pack:pedicold-alborz-60",
+            "pack:pedia-d3-30"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Kid3 BSK",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Klevikids",
+          "possibleExistingKeys": [
+            "pack:eurho-vital-multiplus-kids-60",
+            "pack:eurho-vital-fokusplus-kids-60",
+            "pack:biocol-kids-ctr-orange-150",
+            "pack:arian-dr-kids-orange-300",
+            "pack:bsk-clever-kids-200-30",
+            "pack:hihealth-app-fizz-kids-20",
+            "pack:biocol-kids-gst-apple-90",
+            "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+            "pack:arti-cold-kids-artiman-60",
+            "pack:irox-kids-anti-dandruff-200",
+            "pack:cerita-kids-fortifying-200",
+            "pack:cerita-kids-anti-dandruff-200",
+            "pack:babyland-detangling-200",
+            "pack:nini-love-kids-body-lotion-200",
+            "pack:pelaroka-kids-120",
+            "pack:eurhovital-kids-fizz-cola-20",
+            "pack:babyland-kids-toothbrush-379",
+            "pack:misswake-kids-snowman-50",
+            "pack:misswake-labubu-mouthwash-blue",
+            "pack:misswake-labubu-mouthwash-pink",
+            "pack:prodentine-kids-icecream-70",
+            "pack:frice-kids-gel",
+            "pack:eurhovital-ad3k2-30",
+            "pack:holland-barrett-healthy-kids-vitamin-d3-30",
+            "pack:eviderm-evikids-head-body-200"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "SunActin Forte",
+          "possibleExistingKeys": [
+            "pack:nutri-fizz-calcium-forte-500",
+            "pack:hihealth-camvit-fort-30",
+            "pack:vitane-irovit-lipo-forte-30"
+          ],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6612(1).webp",
+      "candidates": [
+        {
+          "labelRead": "Broncold syrup 200 mL",
+          "possibleExistingKeys": [
+            "pack:artiman-sega-nose-syrup-200",
+            "pack:ahura-nini-syrup-120",
+            "pack:barij-appetizer-elephant-120",
+            "pack:bioformula-zincokid-chocolate-200",
+            "pack:kharazmi-calcium-200",
+            "pack:supplex-calcium-300",
+            "pack:pedicold-alborz-60",
+            "pack:hakim-multikim-120",
+            "pack:alhavi-trid3-120-white-cap",
+            "pack:arti-cold-kids-artiman-60",
+            "pack:healthimin-zinc-gluconate-120",
+            "pack:pelaroka-kids-120"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Zofa Asali syrup 120 mL",
+          "possibleExistingKeys": [
+            "pack:artiman-sega-nose-syrup-200",
+            "pack:ahura-nini-syrup-120",
+            "pack:barij-appetizer-elephant-120",
+            "pack:bioformula-zincokid-chocolate-200",
+            "pack:kharazmi-calcium-200",
+            "pack:supplex-calcium-300",
+            "pack:hakim-multikim-120",
+            "pack:alhavi-trid3-120-white-cap",
+            "pack:arti-cold-kids-artiman-60",
+            "pack:healthimin-zinc-gluconate-120",
+            "pack:pelaroka-kids-120"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Zingavish syrup 120 mL",
+          "possibleExistingKeys": [
+            "pack:artiman-sega-nose-syrup-200",
+            "pack:ahura-nini-syrup-120",
+            "pack:barij-appetizer-elephant-120",
+            "pack:bioformula-zincokid-chocolate-200",
+            "pack:kharazmi-calcium-200",
+            "pack:supplex-calcium-300",
+            "pack:hakim-multikim-120",
+            "pack:alhavi-trid3-120-white-cap",
+            "pack:arti-cold-kids-artiman-60",
+            "pack:healthimin-zinc-gluconate-120",
+            "pack:pelaroka-kids-120"
+          ],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Peliom Plus syrup 120 mL",
+          "possibleExistingKeys": [
+            "pack:eurho-vital-argizink-plus-30",
+            "pack:vanda-hemosom-plus-150",
+            "pack:artiman-sega-nose-syrup-200",
+            "pack:ahura-nini-syrup-120",
+            "pack:barij-appetizer-elephant-120",
+            "pack:dana-omega3-plus-acde-60",
+            "pack:bioformula-zincokid-chocolate-200",
+            "pack:kharazmi-calcium-200",
+            "pack:nora-calci-plus",
+            "pack:eurho-vital-gelee-royal-plus-200",
+            "pack:supplex-calcium-300",
+            "pack:darou-afshan-pedia-ad-plus-k",
+            "pack:hakim-multikim-120",
+            "pack:alhavi-trid3-120-white-cap",
+            "pack:arti-cold-kids-artiman-60",
+            "pack:healthimin-zinc-gluconate-120",
+            "pack:pelaroka-kids-120",
+            "pack:colda-maris-plus-20"
+          ],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    }
+  ]
+}
