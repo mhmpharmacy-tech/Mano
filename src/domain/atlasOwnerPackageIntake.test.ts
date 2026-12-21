@@ -14,7 +14,7 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 143);
+  assert.equal(ledger.entries.length, 154);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
@@ -492,8 +492,8 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 135);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 134);
+  assert.equal(atlasOwnerPackageEntries.length, 146);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 145);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -853,5 +853,24 @@ test('nine priority derivatives retain their registered hashes and 1600 square l
     const bits = bytes.readUInt32LE(21);
     assert.equal((bits & 0x3fff) + 1, 1600, key);
     assert.equal(((bits >>> 14) & 0x3fff) + 1, 1600, key);
+  }
+});
+
+
+test('shelf additions retain distinct original files and identity-only photos', () => {
+  for (const slug of [
+    'colda-maris-pro-20', 'sivand-calendula-vitamin-e-baby-soap',
+    'saponine-sapo-zinc-200', 'facedoux-keratosome-urea-5-75',
+    'facedoux-keratosome-urea-10-75', 'facedoux-keratosome-urea-15-75',
+    'eviderm-evikids-head-body-200',
+  ]) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
   }
 });
