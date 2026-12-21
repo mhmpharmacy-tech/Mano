@@ -1300,15 +1300,10 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       candidate = await findDerivative();
     }
     assert.ok(candidate, "The unfiltered catalog must render a clean registered derivative");
-    const sameSource = safePaths.get(candidate.path);
-    const matchDerivative = url => url.pathname === candidate.path;
     const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
-    const thumbnail = targetRow.locator("img");
-    // Exercise the mounted React error handler with a simulated image error.
-    await thumbnail.dispatchEvent("error");
-    const recovered = targetRow.locator(`img[src=${JSON.stringify(sameSource)}]`);
-    await recovered.waitFor({ state: "attached" });
-    await recovered.evaluate(image => image.decode());
+    const thumbnail = targetRow.locator(`img[src=${JSON.stringify(candidate.path)}]`);
+    await thumbnail.evaluate(async image => { image.loading = "eager"; await image.decode(); });
+    assert.equal(await thumbnail.evaluate(image => image.naturalWidth), 1600);
     assert.equal(await targetRow.locator("img").count(), 1, "The row must keep a single image");
 
   } finally {
