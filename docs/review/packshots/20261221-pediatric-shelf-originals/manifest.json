@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "entries": [
+    {
+      "file": "laxaplus-barij-120.jpg",
+      "sha256": "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
+      "productKey": null,
+      "sourceProductKey": "pack:laxaplus-barij-120",
+      "sourcePage": "https://www.ramin24.com/products/56333",
+      "sourceImage": "https://www.ramin24.com/storage/media/2025/07/Barij-Essence-Laxa-Plus-Syrup-120-ml.jpg",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "recolic-knowtechphar-120.png",
+      "sha256": "3fff05feb836ff9f0020a78f194b96701f3ee38e22c74cbaa45d220baa523e3e",
+      "productKey": null,
+      "sourceProductKey": "pack:recolic-knowtechphar-120",
+      "sourcePage": "https://asamdaroo.com/product/know-tech-phar-recolic-syrup-120-ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/10/0028470_0.png",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "topvit-kharazmi-15.webp",
+      "sha256": "a3ffa31d6f3b96dbe1deca07c0d63346b446dab9f54aecc7c809a1246501c198",
+      "productKey": null,
+      "sourceProductKey": "pack:topvit-kharazmi-15",
+      "sourcePage": "https://darunet.com/product/kharazmi-top-vit-multivitamin-drops/",
+      "sourceImage": "https://darunet.com/wp-content/uploads/2026/08/قطره-مولتی-ویتامین-تاپ-ویت-خوارزمی-3.webp",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "coughstop-barij-60.jpg",
+      "sha256": "242381c79363b3050ba4da1ee6cbc126112ac161b874862630a4e7357c8d76e8",
+      "productKey": null,
+      "sourceProductKey": "pack:coughstop-barij-60",
+      "sourcePage": "https://www.ramin24.com/products/30131",
+      "sourceImage": "https://www.ramin24.com/storage/media/2025/07/Barij-Essence-Coughstop-Syrup-60-ml.jpg",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "neoneaster-aras-15.jpg",
+      "sha256": "6417ac996b19abbd486e1b6d90d384808c4173d18363d9811fb475b25112e083",
+      "productKey": null,
+      "sourceProductKey": "pack:neoneaster-aras-15",
+      "sourcePage": "https://asamdaroo.com/product/aras-neoneaster-oral-suspension-15-ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/06/Aras-Neoneaster-Oral-Suspension-15-ml.jpg",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "bili-cut-150-15.webp",
+      "sha256": "60111fac8b401fe47ad2d88f342b2ef9637629596540e7c0fb88eb6db9d1d287",
+      "productKey": null,
+      "sourceProductKey": "pack:bili-cut-150-15",
+      "sourcePage": "https://www.daruland.shop/products/d-33350",
+      "sourceImage": "https://api.daruland.shop/storage/products/d66129f9b63c4c2ebcc3ce66560a8910.webp",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    },
+    {
+      "file": "farmentin-bd-farabi-457.jpg",
+      "sha256": "450537926e5e4047262d90cad37cd8fc821d5596316f44f6fb633e4d5185b34b",
+      "productKey": null,
+      "sourceProductKey": "pack:farmentin-bd-farabi-457",
+      "sourcePage": "https://www.beytoote.com/health/dictionary-drug/formentin03-syrup.html",
+      "sourceImage": "https://www.beytoote.com/images/stories/health/formentin-syrup03-2.jpg",
+      "photoApproved": false,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "runtimeImported": false
+    }
+  ]
+}
