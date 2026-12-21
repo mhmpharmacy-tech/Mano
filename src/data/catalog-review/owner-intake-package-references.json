@@ -2818,6 +2818,298 @@
         "originalSha256": "0c4e1abf79b825e2fbdf1fed526da0ea7d787d16851306fdd276971d0e0becbf",
         "rights": "owner_supplied"
       }
+    },
+    {
+      "key": "pack:colda-maris-pro-20",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "اسپری بینی کلداماریس پرو",
+      "nameEn": "Colda Maris Pro Nasal Spray",
+      "brand": "سیگما فارم",
+      "form": "اسپری بینی",
+      "pack": "۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/colda-maris-prophylactic/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-colda-maris-pro-20.webp",
+        "sha256": "a59c873e45dccdb9ab07255589572d6a3b480bd49bb2e03440fe3d966f4415ae",
+        "originalSha256": "dfa3e5db46a548ce263b2fc70ab6a636f888074caffa3d91a40a68dd45be888e",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2025/12/اسپری-بینی-پروفیلاکتیک-کلداماریس-1.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:sivand-calendula-vitamin-e-baby-soap",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "صابون کودک کالاندولا و ویتامین E سیوند",
+      "nameEn": "Sivand Calendula Vitamin E Baby Soap",
+      "brand": "سیوند",
+      "form": "صابون",
+      "pack": "یک قالب",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darooshafa.com/product/%D8%B5%D8%A7%D8%A8%D9%88%D9%86-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A7%DB%8C-%DA%A9%D8%A7%D9%84%D8%A7%D9%86%D8%AF%D9%88%D9%84%D8%A7-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B3%DB%8C%D9%88%D9%86%D8%AF/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-sivand-calendula-vitamin-e-baby-soap.webp",
+        "sha256": "5ad0b22eb82058ce09761afe0f4fdefd981e45439df24d73825158d6263d9859",
+        "originalSha256": "7f973db5d1de42d976720e9aa76815b37de3c1f4897a5fb98757f1ac40f3bc8b",
+        "sourceImageUrl": "https://darooshafa.com/wp-content/uploads/2026/05/Sivand-Calendula-Vitamin-E-Wheat-Germ-Oil-Baby-Soap-1.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:saponine-sapo-zinc-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "شامپو ساپو زینک ساپونین",
+      "nameEn": "Saponine Sapo-Zinc Shampoo",
+      "brand": "ساپونین",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://daroozhi.com/product/saponine-sapo-zinc-shampoo/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-saponine-sapo-zinc-200.webp",
+        "sha256": "ab92164732aa3517241009ca454853488c6e05585fa5d863c8105f8add63ef59",
+        "originalSha256": "a1c9c44e637dac4540e1b4e0525be25cc6f38f68aea6824a8b74ff468453190c",
+        "sourceImageUrl": "https://daroozhi.com/wp-content/uploads/2026/04/d8b4d8a7d985d9bed988-d8b3d8a7d9bed988-d8b2db8cd986daa9-d8b3d8a7d9bed988d986db8cd986-200-d985db8cd984db8c-d984db8cd8aad8b1.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-5-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم کراتوزوم اوره ۵٪ فیس دوکس",
+      "nameEn": "FaceDoux Keratosome Urea 5%",
+      "brand": "فیس دوکس",
+      "form": "کرم",
+      "pack": "۷۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/face-doux-urea-5-keratosome-moisturizing/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-keratosome-urea-5-75.webp",
+        "sha256": "6f5143610157de94e25686205252fe6b1a973d960ec247491d3a499aa43da718",
+        "originalSha256": "6730fd37c4698b10e7fb0a09b49d29500d841b83e0f33c81f27f8dd7d6834408",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/01/Face-Doux-Urea-5-Keratosome-Moisturizing-Cream-75-ml.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-10-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم کراتوزوم اوره ۱۰٪ فیس دوکس",
+      "nameEn": "FaceDoux Keratosome Urea 10%",
+      "brand": "فیس دوکس",
+      "form": "کرم",
+      "pack": "۷۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/face-doux-urea-10-keratosome-moisturizing/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-keratosome-urea-10-75.webp",
+        "sha256": "2401c4d87902f59edc433edc909b51b7058706a64007151817ad1f3833f902d9",
+        "originalSha256": "b7f60de69f8495d66ea6efc2b9745d5af85f04b0009e1b9e5a8f3524bd8cee4d",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/01/Face-Doux-Urea-10-Keratosome-Moisturizing-Cream-75-ml.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-15-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم کراتوزوم اوره ۱۵٪ فیس دوکس",
+      "nameEn": "FaceDoux Keratosome Urea 15%",
+      "brand": "فیس دوکس",
+      "form": "کرم",
+      "pack": "۷۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/face-doux-urea-15-keratosome-moisturizing/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-keratosome-urea-15-75.webp",
+        "sha256": "14aa3629987a3591c01c74a4f909998457217cb04139adce2ebd7011ebfc7c16",
+        "originalSha256": "2a421928d467b978668338816efe22e419675b42704a404017779ec559d0ad15",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/01/Face-Doux-Urea-15-Keratosome-Moisturizing-Cream-75-ml.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:eviderm-evikids-head-body-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو سر و بدن کودک اویکیدز اویدرم",
+      "nameEn": "Eviderm Evikids Head and Body Shampoo",
+      "brand": "اویدرم",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/eviderm-evikids-head-and-body-baby-shampoo/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-eviderm-evikids-head-body-200.webp",
+        "sha256": "57c058c41ee1a88af599d55f068320253e834de5f164d587a8c67d03add3e972",
+        "originalSha256": "2d87d406b81c22f754809a63f0c6c9df0d4ed4278ca02e4ee622cf4cb2f1aae3",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2023/07/Eviderm-Evikids-Head-And-Body-Baby-Shampoo-200-Ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-hydrasome-face-wash-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "ژل شستشوی صورت هیدرازوم فیس دوکس",
+      "nameEn": "FaceDoux Hydrasome Face Wash Gel",
+      "brand": "فیس دوکس",
+      "form": "ژل شستشو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://beautikadeh.com/shop/personal-care-products/face-doux-hydrasome-cleansing-gel/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-hydrasome-face-wash-200.webp",
+        "sha256": "6b298d7c75f5ec63da5d902bf575f4eff0494ff70c7e75fdcc23bb6705c17d77",
+        "originalSha256": "fe4f9e941473ce8ed36abd55766559f8b015ea69480cacb52789a00c691b1a31",
+        "sourceImageUrl": "https://beautikadeh.com/wp-content/uploads/2026/08/1-facedoux-hydrasomec-face-wash-gel-copy.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-pigmasome-face-wash-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "ژل شستشوی صورت پیگمازوم فیس دوکس",
+      "nameEn": "FaceDoux Pigmasome Face Wash Gel",
+      "brand": "فیس دوکس",
+      "form": "ژل شستشو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://beautikadeh.com/shop/personal-care-products/%DA%98%D9%84-%D8%B4%D8%B3%D8%AA%D8%B4%D9%88-%D8%B6%D8%AF-%D9%84%DA%A9-%D9%BE%DB%8C%DA%AF%D9%85%D8%A7%D8%B2%D9%88%D9%85-%D9%81%DB%8C%D8%B3-%D8%AF%D9%88%DA%A9%D8%B3/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-pigmasome-face-wash-200.webp",
+        "sha256": "0f4f4d20303a14855ceb5ffac05242f7ca4b43e285dbb44276331280d42ae9f0",
+        "originalSha256": "bacc1399dfc950e8201a726e6451fca756139de7101d984815f6ffddb57a0cbf",
+        "sourceImageUrl": "https://beautikadeh.com/wp-content/uploads/2026/07/1-facedoux-igmasome-facewash-gel.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-hydrasome-micellar-water",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "میسلار واتر هیدرازوم فیس دوکس",
+      "nameEn": "FaceDoux Hydrasome Micellar Cleansing Water",
+      "brand": "فیس دوکس",
+      "form": "میسلار واتر",
+      "pack": "حجم نیازمند بررسی",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://digionlinepharmacy.com/product/hydrasome-micellar-cleansing-water/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-hydrasome-micellar-water.webp",
+        "sha256": "87361f463236d3973ba35d46f142c6e72923cd68ae6b8387f2ffd144369cf2a3",
+        "originalSha256": "359029a716a474f2b7964ddcba7fb7b11ff757e9ccb79063b2e01c07371b3391",
+        "sourceImageUrl": "https://digionlinepharmacy.com/wp-content/uploads/2025/10/محلول-پاک-کننده-آرایش-هیدرازوم.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-hydrasome-hand-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم دست هیدرازوم فیس دوکس",
+      "nameEn": "FaceDoux Hydrasome Hand Cream",
+      "brand": "فیس دوکس",
+      "form": "کرم دست",
+      "pack": "۷۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/facedoux-hydrasome-hand-cream-75-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-hydrasome-hand-75.webp",
+        "sha256": "a8784553a9d32223d3d0fc637767952386ea4ceb25148efa6bb04004e96a7efe",
+        "originalSha256": "763e1126776411af8dc7505d1e2f56d3717659df761354db8ef0f8905e053e2b",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/04/0024277_0.jpeg.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:colda-maris-plus-20",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "اسپری بینی کلداماریس پلاس",
+      "nameEn": "Colda Maris Plus Nasal Spray",
+      "brand": "سیگما فارم",
+      "form": "اسپری بینی",
+      "pack": "۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "foreign",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://coldamaris.at/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-colda-maris-plus-20.webp",
+        "sha256": "75f037be0e83e376bd549bb855666f03fb523b59f508d1d0a6f5cd6b681f845f",
+        "originalSha256": "a1e93734188955781a808ea736849120e7eb0a303ee88dc752a6bde2370088b0",
+        "sourceImageUrl": "https://coldamaris.at/wp-content/uploads/sites/10/2022/08/coldamaris-plus-1.png",
+        "rights": "manufacturer_published_source"
+      }
+    },
+    {
+      "key": "pack:flutizox-jaber-mdi-125-120",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "فلوتیزوکس ۱۲۵ جابر ابن حیان",
+      "nameEn": "Flutizox 125 mcg/dose Jaber",
+      "brand": "جابر ابن حیان",
+      "form": "اسپری استنشاقی",
+      "pack": "۱۲۰ پاف",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/flutizox-jaber-mdi-125-120-scene.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-flutizox-jaber-mdi-125-120.webp",
+        "sha256": "54d74ffa18581b3f7305798a04a6f43a044fd11f75d8bed8f6bc475db7c76bfa",
+        "originalSha256": "3da71fef6fc3e37d7fd9214adf16e782da67877f54661edf26c354700c6979c8",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:salmex-sina-mdi-25-200",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "سالمکس سینادارو ۲۵ میکروگرم در دوز",
+      "nameEn": "Salmex 25 mcg/dose Sina Darou",
+      "brand": "سینادارو",
+      "form": "اسپری استنشاقی",
+      "pack": "۲۰۰ پاف",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-salmex-sina-mdi-25-200.webp",
+        "sha256": "2d7b0910158018965f4f50fc3c9bebfdeb05959d931af0c467490c3935a2ae63",
+        "originalSha256": "0b89f8a6f67fa2447bc70b61c2d0d45af41119766e8a3e84dcd9831728adad65",
+        "rights": "owner_attested_exact_file"
+      }
     }
   ]
 }

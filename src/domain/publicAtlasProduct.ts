@@ -297,7 +297,7 @@ export function searchPublicAtlasProducts(query: string, category?: string) {
     if (exactNanLf) return product.key === NAN_LF_KEY;
     const identity = product.reportedIdentity;
     // Keep typed quantities on this catalog record, never on a family photo alias.
-    const fields = [identity?.strength, identity?.pack].filter((value): value is string => !!value?.trim());
+    const fields = [identity?.strength, identity?.pack, ...(product.packageIdentificationOnly ? [product.name] : [])].filter((value): value is string => !!value?.trim());
     const searchText = [atlasSearchableName(product.key, product.name), product.key.replace(/[:_0-9-]/g, ' '),
       ...Object.values(identity ?? {}).filter(Boolean)].join(' ');
     return matches(searchText, fields.length ? fields : [product.name]);
