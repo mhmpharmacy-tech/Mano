@@ -16,7 +16,7 @@
       "normalizedSha256": "a52688c812e01c33fa7688c5f774662ac59994b1a1b9810b3dfc51cfaee82016",
       "imageOrigin": "retailer_photograph",
       "rightsStatus": "owner_attestation",
-      "reviewStatus": "pending_shelf_identity_match",
+      "reviewStatus": "excluded_from_pediatric_intake",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
     },
@@ -34,7 +34,7 @@
       "normalizedSha256": "bb00957271c87ebcc080fde8ff1e11c2d037c669b2951b4490da00e3fa7f2759",
       "imageOrigin": "retailer_photograph",
       "rightsStatus": "owner_attestation",
-      "reviewStatus": "pending_shelf_identity_match",
+      "reviewStatus": "excluded_from_pediatric_intake",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
     },
@@ -52,7 +52,7 @@
       "normalizedSha256": "cd0c7d507b479890feefe904431ede57d688361c6994891d27c6ad3a3f8eeb56",
       "imageOrigin": "retailer_photograph",
       "rightsStatus": "owner_attestation",
-      "reviewStatus": "pending_shelf_identity_match",
+      "reviewStatus": "excluded_from_pediatric_intake",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
     }
