@@ -44,6 +44,7 @@ def run(out):
         try:
             page = discovery.parse(row["page"], discovery.fetch(row["page"]))
             result["pageTitle"] = page["pageTitle"]
+            result["pageCandidates"] = page["candidates"]
             for candidate in page["candidates"][:3]:
                 url = candidate["url"]
                 if urlsplit(url).hostname != "daroomaroo.com":
