@@ -20,7 +20,9 @@ import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PharmacistMedicationReferenceTab } from '../components/PharmacistMedicationReferenceTab.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
+import { AtlasDisclosure } from '../components/AtlasDisclosure.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
+import { MedicationUseEducation } from '../components/MedicationUseEducation.tsx';
 
 function safetyTierBadgeClasses(tier: MedicationSafetyTier): string {
   switch (tier) {
@@ -178,7 +180,7 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
         <>
           {med.photoPath ? (
             <section className="mano-sheet-section mano-sheet-band-sage grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
-              <div className="overflow-hidden rounded-2xl bg-[var(--mano-surface)] sm:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[var(--mano-border)] bg-white p-2 sm:col-span-5">
                 {!imageFailed ? (
                   <img
                     src={med.photoPath}
@@ -187,10 +189,10 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
                     decoding="async"
                     onError={() => setImageFailed(true)}
                     data-testid={`med-detail-photo-${med.slug}`}
-                    className="aspect-[4/3] w-full object-cover"
+                    className="aspect-square w-full object-contain"
                   />
                 ) : (
-                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 p-4 text-center text-xs text-[var(--mano-muted)]">
+                  <div className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 p-4 text-center text-xs text-[var(--mano-muted)]">
                     <Stethoscope className="h-6 w-6 shrink-0 text-[var(--mano-primary)]" />
                     <span>تصویر نمونه در دسترس نیست؛ به نام ژنریک روی بطری بسنده کنید.</span>
                   </div>
@@ -262,10 +264,9 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
               <p className="text-xs font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
                 {med.ageMinimumNoteFa}
               </p>
-              <div className="pt-2 text-xs text-[var(--mano-muted)]">
-                <span className="font-bold">شرایط نگهداری: </span>
-                {med.storageAndShelfLifeFa}
-              </div>
+              <AtlasDisclosure title="شرایط نگهداری" tone="source">
+                <p className="text-sm leading-6">{med.storageAndShelfLifeFa}</p>
+              </AtlasDisclosure>
             </section>
 
             <section className="mano-sheet-section space-y-2.5">
@@ -277,9 +278,9 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
                   <li key={i}>{f}</li>
                 ))}
               </ul>
-              <p className="rounded-xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-5">
-                {med.measurementGuidanceFa}
-              </p>
+              <AtlasDisclosure title="راهنمای اندازه‌گیری" tone="guidance">
+                <p className="text-sm leading-6">{med.measurementGuidanceFa}</p>
+              </AtlasDisclosure>
             </section>
           </div>
 
@@ -319,6 +320,10 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
               </button>
             </div>
           ) : null}
+
+          <div className="mano-sheet-section">
+            <MedicationUseEducation />
+          </div>
 
           <SourceBadge embedded sourceIds={med.sourceIds} />
         </>

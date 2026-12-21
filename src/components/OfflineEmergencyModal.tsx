@@ -5,7 +5,6 @@ import {
   Check,
   CheckCircle2,
   Copy,
-  PhoneCall,
   ShieldAlert,
   WifiOff,
   X,
@@ -44,7 +43,7 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
     try {
       await navigator.clipboard.writeText(summaryText);
       setCopied(true);
-      notify('مشخصات فوری کودک برای اعلام به اورژانس ۱۱۵ کپی شد.', 'success');
+      notify('مشخصات فوری کودک برای ارائه به پزشک یا مرکز اورژانس کپی شد.', 'success');
       setTimeout(() => setCopied(false), 2500);
     } catch {
       notify('امکان کپی خودکار نبود؛ مشخصات کودک روی صفحه نمایش داده شده است.', 'info');
@@ -100,36 +99,31 @@ export const OfflineEmergencyModal: React.FC<OfflineEmergencyModalProps> = ({ op
           </button>
         </div>
 
-        {/* Immediate 115 Call + Copy Child Summary Actions */}
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <a
-            href="tel:115"
-            data-testid="emergency-dial-115-btn"
-            className="flex min-h-[54px] items-center justify-center gap-2 rounded-[14px] bg-[var(--mano-danger-solid)] px-4 py-3 text-sm font-extrabold text-[var(--mano-on-danger)] transition-colors hover:bg-[var(--mano-danger-solid-hover)]"
-          >
-            <PhoneCall className="h-5 w-5 shrink-0" />
-            <span>تماس فوری با اورژانس ۱۱۵</span>
-          </a>
+        {/* Copy Child Summary Action (no 115 dial link) */}
+        <div className="flex flex-col gap-2.5">
+          <div className="rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-4 py-3 text-center text-sm font-extrabold text-[var(--mano-danger-ink)]">
+            در علائم خطر فوری، بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال یا بیمارستان مراجعه کنید.
+          </div>
 
           <button
             type="button"
             onClick={handleCopySummary}
             data-testid="emergency-copy-child-summary-btn"
-            className="flex min-h-[54px] items-center justify-center gap-2 rounded-[16px] border border-[var(--mano-primary)]/35 bg-[var(--mano-primary-soft)] px-4 py-3 text-sm font-extrabold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft-hover)]"
+            className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[16px] border border-[var(--mano-primary)]/35 bg-[var(--mano-primary-soft)] px-4 py-3 text-sm font-extrabold text-[var(--mano-primary)] transition-colors hover:bg-[var(--mano-primary-soft-hover)]"
           >
             {copied ? <Check className="h-5 w-5 shrink-0" /> : <Copy className="h-5 w-5 shrink-0" />}
             <span>{copied ? 'مشخصات کودک کپی شد!' : 'کپی مشخصات فوری کودک'}</span>
           </button>
         </div>
 
-        {/* Snapshot Box for Quick Reading to Paramedic */}
+        {/* Snapshot Box for Quick Reference at Hospital / ER */}
         <div
           data-testid="emergency-child-summary-box"
           className="rounded-[16px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3.5 text-xs leading-6 text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]"
         >
           <div className="mb-1 flex items-center gap-1.5 font-extrabold text-[var(--mano-primary)]">
             <ShieldAlert className="h-4 w-4 shrink-0" />
-            <span>خلاصه آماده برای خواندن پشت تلفن با ۱۱۵:</span>
+            <span>خلاصه آماده برای ارائه به پزشک یا مرکز اورژانس:</span>
           </div>
           <pre className="whitespace-pre-wrap font-sans text-xs leading-6">{summaryText}</pre>
         </div>

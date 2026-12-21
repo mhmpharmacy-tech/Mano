@@ -316,10 +316,10 @@ fun AskPharmacistScreen(
           border = BorderStroke(1.dp, if (state.hasUrgentFlags) MaterialTheme.colorScheme.error else manoBorderColor()),
           modifier =
             Modifier
-              .fillMaxWidth()
-              .clickable { onUrgentFlagChange(!state.hasUrgentFlags) }
-              .minimumInteractiveComponentSize()
-              .testTag("ask_pharmacist_urgent_row"),
+.fillMaxWidth()
+.clickable { onUrgentFlagChange(!state.hasUrgentFlags) }
+.minimumInteractiveComponentSize()
+.testTag("ask_pharmacist_urgent_row"),
         ) {
           Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -352,7 +352,7 @@ fun AskPharmacistScreen(
           checked = state.consentAccepted,
           onCheckedChange = onConsentChange,
           title = "تأیید شرایط ثبت پرسش",
-          description = "می‌دانم که این بخش جایگزین معاینه حضوری پزشک یا اورژانس نیست و در موارد فوری باید با ۱۱۵ تماس بگیرم.",
+          description = "می‌دانم که این بخش جایگزین معاینه حضوری پزشک یا اورژانس نیست و در موارد فوری باید به نزدیک‌ترین مرکز اورژانس مراجعه کنم.",
         )
 
         val activeError = serverErrorFa ?: state.validationErrorFa
@@ -999,11 +999,11 @@ fun MyChildScreen(
           }
         backupBusy = false
         writeRes
-          .onSuccess {
+.onSuccess {
             resetBackupDialogState(keepStatus = true)
             backupStatusFa = "فایل پشتیبان رمزدار با موفقیت ذخیره شد. رمز عبور را در جای امن نگه دارید."
           }
-          .onFailure { err ->
+.onFailure { err ->
             backupErrorFa = err.localizedMessage ?: "خطا در ذخیره فایل پشتیبان."
           }
       }
@@ -1038,14 +1038,14 @@ fun MyChildScreen(
           }
         backupBusy = false
         readRes
-          .onSuccess { raw ->
+.onSuccess { raw ->
             importedFileRawJson = raw
             importedCandidate = null
             backupReplaceConfirmed = false
             backupPassphrase = ""
             backupDialogMode = "import"
           }
-          .onFailure { err ->
+.onFailure { err ->
             backupErrorFa = err.localizedMessage ?: "خواندن فایل پشتیبان ممکن نشد."
           }
       }
@@ -1114,11 +1114,11 @@ fun MyChildScreen(
               backupBusy = true
               backupErrorFa = null
               onBuildEncryptedBackup(backupPassphrase)
-                .onSuccess { encrypted ->
+.onSuccess { encrypted ->
                   pendingExportPayload = encrypted
                   createBackupDocLauncher.launch("mano-kid-backup.json")
                 }
-                .onFailure { err ->
+.onFailure { err ->
                   backupBusy = false
                   backupErrorFa = err.localizedMessage ?: "ساخت پشتیبان رمزدار انجام نشد."
                 }
@@ -1130,11 +1130,11 @@ fun MyChildScreen(
               backupBusy = true
               backupErrorFa = null
               onInspectEncryptedBackup(raw, backupPassphrase)
-                .onSuccess { pair ->
+.onSuccess { pair ->
                   importedCandidate = pair
                   backupBusy = false
                 }
-                .onFailure { err ->
+.onFailure { err ->
                   backupBusy = false
                   backupErrorFa = err.localizedMessage ?: "رمز درست نیست یا فایل معتبر نیست."
                 }
@@ -1146,11 +1146,11 @@ fun MyChildScreen(
               backupBusy = true
               backupErrorFa = null
               onApplyRestoredBackup(prepared)
-                .onSuccess {
+.onSuccess {
                   resetBackupDialogState(keepStatus = true)
                   backupStatusFa = "بازیابی اطلاعات محلی انجام شد؛ یادآورها و وضعیت‌های بالینی برای ایمنی غیرفعال ماندند."
                 }
-                .onFailure { err ->
+.onFailure { err ->
                   backupBusy = false
                   backupErrorFa = err.localizedMessage ?: "بازیابی پشتیبان انجام نشد."
                 }
@@ -1322,9 +1322,9 @@ fun MyChildScreen(
             Box(
               modifier =
                 Modifier
-                  .size(ManoIconScale.MedallionXl)
-                  .clip(CircleShape)
-                  .background(ManoTheme.colors.sage.container),
+.size(ManoIconScale.MedallionXl)
+.clip(CircleShape)
+.background(ManoTheme.colors.sage.container),
               contentAlignment = Alignment.Center,
             ) {
               Icon(
@@ -1508,8 +1508,8 @@ fun MyChildScreen(
       item {
         val emergencySubtitle =
           profile?.allergiesFa?.trim()?.takeIf { it.isNotEmpty() }?.let {
-            "حساسیت ثبت‌شده: $it · مشاهده راهنمای اورژانس ۱۱۵"
-          } ?: "کپی مشخصات فوری کودک و راهنمای شرایط اورژانسی ۱۱۵"
+            "حساسیت ثبت‌شده: $it · مشاهده راهنمای اورژانس"
+          } ?: "کپی مشخصات فوری کودک و راهنمای شرایط اورژانسی"
 
         Surface(
           onClick = { onOpenEmergency?.invoke() ?: onOpenFeverCalculator() },
@@ -1527,9 +1527,9 @@ fun MyChildScreen(
             Box(
               modifier =
                 Modifier
-                  .size(40.dp)
-                  .clip(RoundedCornerShape(12.dp))
-                  .background(ManoTheme.colors.card),
+.size(40.dp)
+.clip(RoundedCornerShape(12.dp))
+.background(ManoTheme.colors.card),
               contentAlignment = Alignment.Center,
             ) {
               Icon(
@@ -1575,9 +1575,9 @@ fun MyChildScreen(
             Box(
               modifier =
                 Modifier
-                  .size(ManoIconScale.MedallionMd)
-                  .clip(CircleShape)
-                  .background(ManoTheme.colors.olive.container),
+.size(ManoIconScale.MedallionMd)
+.clip(CircleShape)
+.background(ManoTheme.colors.olive.container),
               contentAlignment = Alignment.Center,
             ) {
               Icon(
@@ -1962,9 +1962,9 @@ fun MyChildScreen(
               border = BorderStroke(0.75.dp, ManoTheme.colors.sage.border.copy(alpha = 0.65f)),
               modifier =
                 Modifier
-                  .fillMaxWidth()
-                  .minimumInteractiveComponentSize()
-                  .testTag("profile_continue_care"),
+.fillMaxWidth()
+.minimumInteractiveComponentSize()
+.testTag("profile_continue_care"),
             ) {
               Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
@@ -1974,9 +1974,9 @@ fun MyChildScreen(
                 Box(
                   modifier =
                     Modifier
-                      .size(ManoIconScale.MedallionMd)
-                      .clip(CircleShape)
-                      .background(ManoTheme.colors.card),
+.size(ManoIconScale.MedallionMd)
+.clip(CircleShape)
+.background(ManoTheme.colors.card),
                   contentAlignment = Alignment.Center,
                 ) {
                   Icon(
@@ -2298,11 +2298,11 @@ fun MyChildScreen(
               contentScale = androidx.compose.ui.layout.ContentScale.Fit,
               modifier =
                 Modifier
-                  .size(58.dp)
-                  .clip(RoundedCornerShape(16.dp))
-                  .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
-                  .border(1.4.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.36f), RoundedCornerShape(16.dp))
-                  .padding(4.dp),
+.size(58.dp)
+.clip(RoundedCornerShape(16.dp))
+.background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
+.border(1.4.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.36f), RoundedCornerShape(16.dp))
+.padding(4.dp),
             )
             Column(modifier = Modifier.weight(1f)) {
               Row(
@@ -2421,7 +2421,7 @@ fun MyChildScreen(
               when {
                 currentUser == null ->
                   "پرونده فقط روی همین دستگاه ذخیره می‌شود. پس از ورود با حساب گوگل می‌توانید همگام‌سازی ابری را فعال کنید."
-                !profileSyncDiagnostic.messageFa.isNullOrBlank() ->
+!profileSyncDiagnostic.messageFa.isNullOrBlank() ->
                   profileSyncDiagnostic.messageFa
                 pendingCloudSync ->
                   "پرونده روی گوشی ذخیره شد و به محض اتصال پایدار با حساب ابری همگام می‌شود."
@@ -2659,9 +2659,9 @@ private fun ChildQuickHubTile(
       Box(
         modifier =
           Modifier
-            .size(ManoIconScale.MedallionMd)
-            .clip(CircleShape)
-            .background(family.container),
+.size(ManoIconScale.MedallionMd)
+.clip(CircleShape)
+.background(family.container),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
@@ -2823,7 +2823,7 @@ fun InfoScreen(
                 Text("معرفی ۳ مرحله‌ای و راهنمای دسترسی", style = MaterialTheme.typography.titleMedium, color = sageAccent)
               }
               listOf(
-                "مرور سریع راهنماهای فارسی، هشدارهای نوزاد زیر ۳ ماه و ارجاع فوری اورژانس ۱۱۵",
+                "مرور سریع راهنماهای فارسی، هشدارهای نوزاد زیر ۳ ماه و ارجاع فوری به نزدیک‌ترین مرکز اورژانس",
                 "تنظیم پروفایل خصوصی کودک روی همین دستگاه و همگام‌سازی اختیاری با حساب امن",
                 "دسترسی آفلاین و فوری به ماشین‌حساب آموزشی حجم داروی مایع، اسکنر بطری و تقویم واکسن",
                 "مشاهده وضعیت اتصال دامنه‌های رسمی manokid.ir و manokid.com در بخش دامنه",
@@ -2898,7 +2898,7 @@ fun InfoScreen(
                         contentDescription = "باز کردن در مرورگر",
                         onClick = {
                           ManoLinkShareHelper.openExternalBrowserUrl(context, url)
-                            .onFailure {
+.onFailure {
                               ManoLinkShareHelper.copyToClipboard(context, domain, url)
                               onShowFeedback("مرورگر در دسترس نیست؛ نشانی کپی شد.")
                             }

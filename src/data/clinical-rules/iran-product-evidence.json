@@ -99,8 +99,8 @@
           "form": "شربت خوراکی",
           "strength": "آهن 10 mg / 5 mL",
           "pack": "155 mL",
-          "manufacturer": null,
-          "authorizationHolder": "Rougine Pharmed Co."
+          "manufacturer": "داروسازی روژین",
+          "authorizationHolder": "شرکت روژین فارمد"
         }
       }
     },
@@ -148,7 +148,7 @@
           "form": "شربت خوراکی",
           "strength": "روی 5 mg / 5 mL",
           "pack": "155 mL",
-          "manufacturer": null,
+          "manufacturer": "داروسازی روژین",
           "authorizationHolder": "شرکت روژین فارمد"
         }
       }
@@ -391,8 +391,8 @@
           "form": "قطره خوراکی",
           "strength": null,
           "pack": "30 mL",
-          "manufacturer": null,
-          "authorizationHolder": null
+          "manufacturer": "بنیان سلامت کسری",
+          "authorizationHolder": "بنیان سلامت کسری"
         }
       }
     },
@@ -480,8 +480,8 @@
           "form": "قطره خوراکی",
           "strength": null,
           "pack": null,
-          "manufacturer": null,
-          "authorizationHolder": null
+          "manufacturer": "کیمیا کالای رازی",
+          "authorizationHolder": "کیمیا کالای رازی"
         }
       }
     },
@@ -557,8 +557,8 @@
           "form": "قطره خوراکی",
           "strength": null,
           "pack": "15 mL",
-          "manufacturer": null,
-          "authorizationHolder": null
+          "manufacturer": "افق تولید دارو پارس",
+          "authorizationHolder": "افق تولید دارو پارس"
         }
       }
     },
@@ -646,8 +646,8 @@
           "form": "شربت خوراکی",
           "strength": null,
           "pack": "200 mL",
-          "manufacturer": null,
-          "authorizationHolder": null
+          "manufacturer": "هگمتان داروی غرب",
+          "authorizationHolder": "حکیمان طب کار"
         }
       }
     },
@@ -1041,7 +1041,7 @@
           "strength": null,
           "pack": "30 mL",
           "manufacturer": null,
-          "authorizationHolder": null
+          "authorizationHolder": "امید دارو سلامت"
         }
       }
     },
@@ -1184,8 +1184,8 @@
           "form": "قطره خوراکی",
           "strength": null,
           "pack": "5 mL",
-          "manufacturer": null,
-          "authorizationHolder": null
+          "manufacturer": "BioGaia AB",
+          "authorizationHolder": "BioGaia AB"
         }
       }
     },
@@ -1330,8 +1330,8 @@
           "form": "ساشه خوراکی",
           "strength": null,
           "pack": null,
-          "manufacturer": null,
-          "authorizationHolder": null
+          "manufacturer": "پردیس رشد مهرگان",
+          "authorizationHolder": "پردیس رشد مهرگان"
         }
       }
     },
@@ -1396,8 +1396,8 @@
           "form": "شربت خوراکی",
           "strength": null,
           "pack": "200 mL",
-          "manufacturer": null,
-          "authorizationHolder": null
+          "manufacturer": "هگمتان داروی غرب",
+          "authorizationHolder": "حکیمان طب کار"
         }
       }
     },
@@ -1576,8 +1576,8 @@
           "form": "شربت خوراکی",
           "strength": null,
           "pack": "200 mL",
-          "manufacturer": null,
-          "authorizationHolder": null
+          "manufacturer": "هگمتان داروی غرب",
+          "authorizationHolder": "حکیمان طب کار"
         }
       }
     },
@@ -1646,8 +1646,8 @@
           "form": "شربت خوراکی",
           "strength": null,
           "pack": "200 mL",
-          "manufacturer": null,
-          "authorizationHolder": null
+          "manufacturer": "ویتا آریا",
+          "authorizationHolder": "ویتالوجیک"
         }
       }
     },

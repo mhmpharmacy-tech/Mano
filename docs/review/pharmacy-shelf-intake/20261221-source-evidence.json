@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "scope": "private_review_evidence",
+  "items": [
+    {
+      "nameEn": "Urtica ZB",
+      "nameFa": "عصاره اورتیکا",
+      "brand": "زردبند",
+      "form": "عصاره خوراکی",
+      "sourcePage": "https://darumika.com/product/عصاره-اورتیکا-urtica-zb/",
+      "sourceImage": "https://darumika.com/wp-content/uploads/2024/01/22-153.webp",
+      "retrievedOn": "2026-12-21",
+      "originalPath": "docs/review/pharmacy-shelf-intake/source-originals/urtica.webp",
+      "originalSha256": "04bf20d997a90adb500a52d3e904c38589cc9176a8578ecf6a5cda005a8366d4",
+      "normalizedPath": "docs/review/pharmacy-shelf-intake/normalized/urtica.webp",
+      "normalizedSha256": "a52688c812e01c33fa7688c5f774662ac59994b1a1b9810b3dfc51cfaee82016",
+      "imageOrigin": "retailer_photograph",
+      "rightsStatus": "owner_attestation",
+      "reviewStatus": "excluded_from_pediatric_intake",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "nameEn": "Vitagnus",
+      "nameFa": "ویتاگنوس",
+      "brand": "پورسینا",
+      "form": "قرص روکش‌دار",
+      "sourcePage": "https://darumika.com/product/ویتاگنوس-vitagnus/",
+      "sourceImage": "https://darumika.com/wp-content/uploads/2024/01/11-51.webp",
+      "retrievedOn": "2026-12-21",
+      "originalPath": "docs/review/pharmacy-shelf-intake/source-originals/vitagnus.webp",
+      "originalSha256": "ac8879eb0867e65c000962e4d5cc6beb37f1a1167817a21267dee7e143eaa749",
+      "normalizedPath": "docs/review/pharmacy-shelf-intake/normalized/vitagnus.webp",
+      "normalizedSha256": "bb00957271c87ebcc080fde8ff1e11c2d037c669b2951b4490da00e3fa7f2759",
+      "imageOrigin": "retailer_photograph",
+      "rightsStatus": "owner_attestation",
+      "reviewStatus": "excluded_from_pediatric_intake",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "nameEn": "Shirafza",
+      "nameFa": "شیرافزا",
+      "brand": "گل دارو",
+      "form": "کپسول",
+      "sourcePage": "https://darumika.com/product/شیرافزا-30-عددی-shirafza-30/",
+      "sourceImage": "https://darumika.com/wp-content/uploads/2023/12/11-84.webp",
+      "retrievedOn": "2026-12-21",
+      "originalPath": "docs/review/pharmacy-shelf-intake/source-originals/shirafza.webp",
+      "originalSha256": "e6d96ba37653366697635e66f05db6e46a6265f12202c0d6088ca27211cf554b",
+      "normalizedPath": "docs/review/pharmacy-shelf-intake/normalized/shirafza.webp",
+      "normalizedSha256": "cd0c7d507b479890feefe904431ede57d688361c6994891d27c6ad3a3f8eeb56",
+      "imageOrigin": "retailer_photograph",
+      "rightsStatus": "owner_attestation",
+      "reviewStatus": "excluded_from_pediatric_intake",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    }
+  ]
+}

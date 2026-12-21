@@ -115,8 +115,8 @@ fun PharmacistPortalScreen(
           Column(
             modifier =
               Modifier
-                .fillMaxWidth()
-                .background(
+.fillMaxWidth()
+.background(
                   Brush.verticalGradient(
                     colors = listOf(
                       colors.lavender.container,
@@ -124,7 +124,7 @@ fun PharmacistPortalScreen(
                     ),
                   ),
                 )
-                .padding(16.dp),
+.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
           ) {
             Row(
@@ -208,7 +208,7 @@ fun PharmacistPortalScreen(
         ManoClinicalAlert(
           title = "مرز ایمنی و احراز صلاحیت سروری",
           message =
-            "این بخش ویژه مسئولان فنی و داروسازان تاییدشده است. نقش داروساز و مجوز دسترسی به پرونده‌ها صرفاً توسط سرور بررسی می‌شود و در شرایط اورژانسی پاسخ‌گویی متوقف و ارجاع فوری به ۱۱۵ الزامی است.",
+            "این بخش ویژه مسئولان فنی و داروسازان تاییدشده است. نقش داروساز و مجوز دسترسی به پرونده‌ها صرفاً توسط سرور بررسی می‌شود و در شرایط اورژانسی پاسخ‌گویی متوقف و ارجاع فوری به مرکز اورژانس الزامی است.",
           severity = AlertSeverity.CAUTION,
           testTag = "pharmacist_portal_boundary_alert",
         )
@@ -291,9 +291,9 @@ private fun PharmacistQuickDeskCard(
         Box(
           modifier =
             Modifier
-              .size(30.dp)
-              .clip(RoundedCornerShape(9.dp))
-              .background(family.container),
+.size(30.dp)
+.clip(RoundedCornerShape(9.dp))
+.background(family.container),
           contentAlignment = Alignment.Center,
         ) {
           Icon(

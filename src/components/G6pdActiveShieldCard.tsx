@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  PhoneCall,
   Search,
   Shield,
   ShieldCheck,
@@ -192,14 +191,12 @@ export const G6pdActiveShieldCard: React.FC<{ embedded?: boolean }> = ({ embedde
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>علائم خطر حمله همولیز حاد — مراجعه فوری به اورژانس</span>
           </div>
-          <a
-            href="tel:115"
-            data-testid="g6pd-call-115-btn"
-            className="mano-btn-danger text-xs font-extrabold"
+          <span
+            data-testid="g6pd-er-referral-badge"
+            className="inline-flex items-center rounded-full bg-[var(--mano-danger-solid)] px-3 py-1 text-xs font-extrabold text-[var(--mano-on-danger)]"
           >
-            <PhoneCall className="h-4 w-4" />
-            <span>تماس فوری ۱۱۵</span>
-          </a>
+            مراجعه فوری به مرکز اورژانس
+          </span>
         </div>
         <ul className="list-disc space-y-1 pr-5 text-xs leading-6 text-[var(--mano-ink)]">
           {ACUTE_HEMOLYSIS_RED_FLAGS_FA.map((flag, i) => (

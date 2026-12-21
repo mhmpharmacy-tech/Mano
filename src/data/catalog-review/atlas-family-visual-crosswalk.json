@@ -1,0 +1,1152 @@
+{
+  "schemaVersion": 1,
+  "scope": "family_visual_reference_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "entries": [
+    {
+      "targetKey": "family:acetaminophen-soha",
+      "sourceKey": "family:tylofen-exir",
+      "sourcePath": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
+      "sourceSha256": "d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd",
+      "identity": [
+        "استامینوفن",
+        "سوسپانسیون خوراکی",
+        "120 mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:acetaminophen-emad",
+      "sourceKey": "family:tylofen-exir",
+      "sourcePath": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
+      "sourceSha256": "d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd",
+      "identity": [
+        "استامینوفن",
+        "سوسپانسیون خوراکی",
+        "120 mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:acetaminophen-kharazmi-susp",
+      "sourceKey": "family:tylofen-exir",
+      "sourcePath": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
+      "sourceSha256": "d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd",
+      "identity": [
+        "استامینوفن",
+        "سوسپانسیون خوراکی",
+        "120 mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:sasfen-pharmachemi",
+      "sourceKey": "family:tylofen-exir",
+      "sourcePath": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
+      "sourceSha256": "d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd",
+      "identity": [
+        "استامینوفن",
+        "سوسپانسیون خوراکی",
+        "120 mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:novafen-children-alhavi",
+      "sourceKey": "family:tylofen-exir",
+      "sourcePath": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
+      "sourceSha256": "d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd",
+      "identity": [
+        "استامینوفن",
+        "سوسپانسیون خوراکی",
+        "120 mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:acetaminophen-hakim",
+      "sourceKey": "family:tylofen-exir",
+      "sourcePath": "/assets/images/published-products/d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd.webp",
+      "sourceSha256": "d4c4edc65e8757ca5c78d1b1fd6d8cc436f5e213b3680d42cedb09a9b3b95ffd",
+      "identity": [
+        "استامینوفن",
+        "سوسپانسیون خوراکی",
+        "120 mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:cetirizine-amin",
+      "sourceKey": "family:cetirizine-abidi-60",
+      "sourcePath": "/assets/images/published-products/16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead.webp",
+      "sourceSha256": "16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead",
+      "identity": [
+        "ستیریزین",
+        "شربت خوراکی",
+        "1 mg/ml"
+      ]
+    },
+    {
+      "targetKey": "family:cetirizine-daroupakhsh",
+      "sourceKey": "family:cetirizine-abidi-60",
+      "sourcePath": "/assets/images/published-products/16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead.webp",
+      "sourceSha256": "16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead",
+      "identity": [
+        "ستیریزین",
+        "شربت خوراکی",
+        "1 mg/ml"
+      ]
+    },
+    {
+      "targetKey": "family:cetirizine-nixada",
+      "sourceKey": "family:cetirizine-abidi-60",
+      "sourcePath": "/assets/images/published-products/16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead.webp",
+      "sourceSha256": "16920e9422946235c222ae66434a9d35fcde1762f295b5897bc2c9bd9ffc5ead",
+      "identity": [
+        "ستیریزین",
+        "شربت خوراکی",
+        "1 mg/ml"
+      ]
+    },
+    {
+      "targetKey": "family:ketotifen-alborz",
+      "sourceKey": "family:zadikid-alhavi",
+      "sourcePath": "/assets/images/published-products/af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6.png",
+      "sourceSha256": "af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6",
+      "identity": [
+        "کتوتیفن",
+        "شربت خوراکی",
+        "1 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:amiten-amin",
+      "sourceKey": "family:zadikid-alhavi",
+      "sourcePath": "/assets/images/published-products/af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6.png",
+      "sourceSha256": "af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6",
+      "identity": [
+        "کتوتیفن",
+        "شربت خوراکی",
+        "1 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:ketotifen-kharazmi-60",
+      "sourceKey": "family:zadikid-alhavi",
+      "sourcePath": "/assets/images/published-products/af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6.png",
+      "sourceSha256": "af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6",
+      "identity": [
+        "کتوتیفن",
+        "شربت خوراکی",
+        "1 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:ketotifen-abidi",
+      "sourceKey": "family:zadikid-alhavi",
+      "sourcePath": "/assets/images/published-products/af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6.png",
+      "sourceSha256": "af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6",
+      "identity": [
+        "کتوتیفن",
+        "شربت خوراکی",
+        "1 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:ketof-behestan",
+      "sourceKey": "family:zadikid-alhavi",
+      "sourcePath": "/assets/images/published-products/af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6.png",
+      "sourceSha256": "af714361f6b92548b56da2a244b30bd34f1c4aba31479623cb8929dcba3a76e6",
+      "identity": [
+        "کتوتیفن",
+        "شربت خوراکی",
+        "1 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:afaxim-afachemi",
+      "sourceKey": "family:loprax-exir",
+      "sourcePath": "/assets/images/published-products/0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743.webp",
+      "sourceSha256": "0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743",
+      "identity": [
+        "سفیکسیم",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "100 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:cefixigen-behestan",
+      "sourceKey": "family:loprax-exir",
+      "sourcePath": "/assets/images/published-products/0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743.webp",
+      "sourceSha256": "0881c4515bf2ccef2aa10f6a5dc55aa917b713f9c1772b69343f514d55d5b743",
+      "identity": [
+        "سفیکسیم",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "100 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:clavonate-arad",
+      "sourceKey": "family:clavicillin-kowsar",
+      "sourcePath": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
+      "sourceSha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
+      "identity": [
+        "آموکسی سیلین + کلاوولانات",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "400 mg + 57 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:coamoxiclav-jaber",
+      "sourceKey": "family:clavicillin-kowsar",
+      "sourcePath": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
+      "sourceSha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
+      "identity": [
+        "آموکسی سیلین + کلاوولانات",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "400 mg + 57 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:lactulose-exir",
+      "sourceKey": "family:lactulose-kimazi-120",
+      "sourcePath": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp",
+      "sourceSha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "identity": [
+        "لاکتولوز",
+        "شربت خوراکی",
+        "10 g/15 ml"
+      ]
+    },
+    {
+      "targetKey": "family:lactulose-shahrdaru",
+      "sourceKey": "family:lactulose-kimazi-120",
+      "sourcePath": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp",
+      "sourceSha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "identity": [
+        "لاکتولوز",
+        "شربت خوراکی",
+        "10 g/15 ml"
+      ]
+    },
+    {
+      "targetKey": "family:lactulose-yarateb",
+      "sourceKey": "family:lactulose-kimazi-120",
+      "sourcePath": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp",
+      "sourceSha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "identity": [
+        "لاکتولوز",
+        "شربت خوراکی",
+        "10 g/15 ml"
+      ]
+    },
+    {
+      "targetKey": "family:lactulose-razak",
+      "sourceKey": "family:lactulose-kimazi-120",
+      "sourcePath": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp",
+      "sourceSha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "identity": [
+        "لاکتولوز",
+        "شربت خوراکی",
+        "10 g/15 ml"
+      ]
+    },
+    {
+      "targetKey": "family:lactulose-asa",
+      "sourceKey": "family:lactulose-kimazi-120",
+      "sourcePath": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp",
+      "sourceSha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "identity": [
+        "لاکتولوز",
+        "شربت خوراکی",
+        "10 g/15 ml"
+      ]
+    },
+    {
+      "targetKey": "family:lactulose-alborz",
+      "sourceKey": "family:lactulose-kimazi-120",
+      "sourcePath": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp",
+      "sourceSha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "identity": [
+        "لاکتولوز",
+        "شربت خوراکی",
+        "10 g/15 ml"
+      ]
+    },
+    {
+      "targetKey": "family:lactulose-ramo",
+      "sourceKey": "family:lactulose-kimazi-120",
+      "sourcePath": "/assets/images/published-products/bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7.webp",
+      "sourceSha256": "bbf107e23548668280fc5330a8c29c5370859908878d7467c1974f58bdddbaa7",
+      "identity": [
+        "لاکتولوز",
+        "شربت خوراکی",
+        "10 g/15 ml"
+      ]
+    },
+    {
+      "targetKey": "family:metronidazole-emad",
+      "sourceKey": "family:metromax-tehranchemie",
+      "sourcePath": "/assets/images/published-products/f78a9755de7a9fb1c939b0c4574dd925749fa15e43ca74f79e55a1bd7276d054.png",
+      "sourceSha256": "f78a9755de7a9fb1c939b0c4574dd925749fa15e43ca74f79e55a1bd7276d054",
+      "identity": [
+        "مترونیدازول",
+        "سوسپانسیون خوراکی",
+        "125 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:metronidazole-pakdaru",
+      "sourceKey": "family:metromax-tehranchemie",
+      "sourcePath": "/assets/images/published-products/f78a9755de7a9fb1c939b0c4574dd925749fa15e43ca74f79e55a1bd7276d054.png",
+      "sourceSha256": "f78a9755de7a9fb1c939b0c4574dd925749fa15e43ca74f79e55a1bd7276d054",
+      "identity": [
+        "مترونیدازول",
+        "سوسپانسیون خوراکی",
+        "125 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:metronidazole-alhavi",
+      "sourceKey": "family:metromax-tehranchemie",
+      "sourcePath": "/assets/images/published-products/f78a9755de7a9fb1c939b0c4574dd925749fa15e43ca74f79e55a1bd7276d054.png",
+      "sourceSha256": "f78a9755de7a9fb1c939b0c4574dd925749fa15e43ca74f79e55a1bd7276d054",
+      "identity": [
+        "مترونیدازول",
+        "سوسپانسیون خوراکی",
+        "125 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:nystat-jaber",
+      "sourceKey": "family:nystatin-kimazi",
+      "sourcePath": "/assets/images/published-products/1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315.webp",
+      "sourceSha256": "1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315",
+      "identity": [
+        "نیستاتین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "100000 iu/ml"
+      ]
+    },
+    {
+      "targetKey": "family:nystatin-emad",
+      "sourceKey": "family:nystatin-kimazi",
+      "sourcePath": "/assets/images/published-products/1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315.webp",
+      "sourceSha256": "1c5e649088f3410cde1f296eac3ebd9b04c15dae8a6887b32f5831418dc41315",
+      "identity": [
+        "نیستاتین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "100000 iu/ml"
+      ]
+    },
+    {
+      "targetKey": "family:saline-ani-spray-065",
+      "sourceKey": "family:rhinop-spray-065",
+      "sourcePath": "/assets/images/published-products/90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166.webp",
+      "sourceSha256": "90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166",
+      "identity": [
+        "سدیم کلراید",
+        "اسپری بینی",
+        "0.65%"
+      ]
+    },
+    {
+      "targetKey": "family:saline-ramo-drop-065",
+      "sourceKey": "family:rinosaltin-sina",
+      "sourcePath": "/assets/images/published-products/6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904.png",
+      "sourceSha256": "6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904",
+      "identity": [
+        "سدیم کلراید",
+        "قطره بینی",
+        "0.65%"
+      ]
+    },
+    {
+      "targetKey": "family:normonix-jaber",
+      "sourceKey": "family:rhinop-spray-065",
+      "sourcePath": "/assets/images/published-products/90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166.webp",
+      "sourceSha256": "90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166",
+      "identity": [
+        "سدیم کلراید",
+        "اسپری بینی",
+        "0.65%"
+      ]
+    },
+    {
+      "targetKey": "family:soloride-kharazmi",
+      "sourceKey": "family:rhinop-spray-065",
+      "sourcePath": "/assets/images/published-products/90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166.webp",
+      "sourceSha256": "90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166",
+      "identity": [
+        "سدیم کلراید",
+        "اسپری بینی",
+        "0.65%"
+      ]
+    },
+    {
+      "targetKey": "family:rhinop-drop-065",
+      "sourceKey": "family:rinosaltin-sina",
+      "sourcePath": "/assets/images/published-products/6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904.png",
+      "sourceSha256": "6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904",
+      "identity": [
+        "سدیم کلراید",
+        "قطره بینی",
+        "0.65%"
+      ]
+    },
+    {
+      "targetKey": "family:db-saline-spray",
+      "sourceKey": "family:rhinop-spray-065",
+      "sourcePath": "/assets/images/published-products/90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166.webp",
+      "sourceSha256": "90c818643e199290f4c1d637c55a4dcc7f82c334cb68eadeb1f3bab24b58a166",
+      "identity": [
+        "سدیم کلراید",
+        "اسپری بینی",
+        "0.65%"
+      ]
+    },
+    {
+      "targetKey": "family:saline-toliddaru-drop",
+      "sourceKey": "family:rinosaltin-sina",
+      "sourcePath": "/assets/images/published-products/6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904.png",
+      "sourceSha256": "6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904",
+      "identity": [
+        "سدیم کلراید",
+        "قطره بینی",
+        "0.65%"
+      ]
+    },
+    {
+      "targetKey": "family:saline-amin-drop",
+      "sourceKey": "family:rinosaltin-sina",
+      "sourcePath": "/assets/images/published-products/6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904.png",
+      "sourceSha256": "6fbd3403addb9a58ec72b73074a4a3d60b14045e02d5fe2f5b458e53e5382904",
+      "identity": [
+        "سدیم کلراید",
+        "قطره بینی",
+        "0.65%"
+      ]
+    },
+    {
+      "targetKey": "family:coamoxiclav-shafa-125",
+      "sourceKey": "family:coamoxiclav-tehranchemie-125",
+      "sourcePath": "/assets/images/published-products/ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8.webp",
+      "sourceSha256": "ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8",
+      "identity": [
+        "آموکسی سیلین + کلاوولانات",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "125 mg + 31.25 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:coamoxiclav-afachemi-125",
+      "sourceKey": "family:coamoxiclav-tehranchemie-125",
+      "sourcePath": "/assets/images/published-products/ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8.webp",
+      "sourceSha256": "ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8",
+      "identity": [
+        "آموکسی سیلین + کلاوولانات",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "125 mg + 31.25 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:dezokid-alhavi-120",
+      "sourceKey": "family:neotadine-abidi-120",
+      "sourcePath": "/assets/images/published-products/61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6.webp",
+      "sourceSha256": "61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6",
+      "identity": [
+        "دس لوراتادین",
+        "شربت خوراکی",
+        "2.5 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:desloratadine-asa-60",
+      "sourceKey": "family:neotadine-abidi-120",
+      "sourcePath": "/assets/images/published-products/61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6.webp",
+      "sourceSha256": "61f8546611f59a34e324ed56e3fa729df00eb2ac7c1aeb99d88a4f8f8e61aeb6",
+      "identity": [
+        "دس لوراتادین",
+        "شربت خوراکی",
+        "2.5 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:metoclopramide-daroupakhsh-15",
+      "sourceKey": "family:plamid-gut-kharazmi-15",
+      "sourcePath": "/assets/images/published-products/a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa.webp",
+      "sourceSha256": "a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa",
+      "identity": [
+        "متوکلوپرامید هیدروکلراید",
+        "قطره خوراکی",
+        "4 mg/ml"
+      ]
+    },
+    {
+      "targetKey": "family:metoclopramide-amin-15",
+      "sourceKey": "family:plamid-gut-kharazmi-15",
+      "sourcePath": "/assets/images/published-products/a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa.webp",
+      "sourceSha256": "a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa",
+      "identity": [
+        "متوکلوپرامید هیدروکلراید",
+        "قطره خوراکی",
+        "4 mg/ml"
+      ]
+    },
+    {
+      "targetKey": "family:metoclopramide-behsa-15",
+      "sourceKey": "family:plamid-gut-kharazmi-15",
+      "sourcePath": "/assets/images/published-products/a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa.webp",
+      "sourceSha256": "a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa",
+      "identity": [
+        "متوکلوپرامید هیدروکلراید",
+        "قطره خوراکی",
+        "4 mg/ml"
+      ]
+    },
+    {
+      "targetKey": "family:metoclopramide-hakim-15",
+      "sourceKey": "family:plamid-gut-kharazmi-15",
+      "sourcePath": "/assets/images/published-products/a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa.webp",
+      "sourceSha256": "a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa",
+      "identity": [
+        "متوکلوپرامید هیدروکلراید",
+        "قطره خوراکی",
+        "4 mg/ml"
+      ]
+    },
+    {
+      "targetKey": "family:plazilin-zahravi-15",
+      "sourceKey": "family:plamid-gut-kharazmi-15",
+      "sourcePath": "/assets/images/published-products/a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa.webp",
+      "sourceSha256": "a4d726da2492e8a0d63b055b9b0ed7a548c54157dfb533075399b0af22345efa",
+      "identity": [
+        "متوکلوپرامید هیدروکلراید",
+        "قطره خوراکی",
+        "4 mg/ml"
+      ]
+    },
+    {
+      "targetKey": "family:bromhexine-ramo-60",
+      "sourceKey": "family:bromhexine-kharazmi-60",
+      "sourcePath": "/assets/images/published-products/071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8.webp",
+      "sourceSha256": "071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8",
+      "identity": [
+        "برم هگزین هیدروکلراید",
+        "محلول خوراکی",
+        "4 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:mucolin-toliddaru-60",
+      "sourceKey": "family:bromhexine-kharazmi-60",
+      "sourcePath": "/assets/images/published-products/071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8.webp",
+      "sourceSha256": "071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8",
+      "identity": [
+        "برم هگزین هیدروکلراید",
+        "محلول خوراکی",
+        "4 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:bromosil-daroupakhsh-60",
+      "sourceKey": "family:bromhexine-kharazmi-60",
+      "sourcePath": "/assets/images/published-products/071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8.webp",
+      "sourceSha256": "071f4cea575c20114f65f5124326b5bce7044a84264b0384a87ce70873fcc3a8",
+      "identity": [
+        "برم هگزین هیدروکلراید",
+        "محلول خوراکی",
+        "4 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:dextromethorphan-exir-120",
+      "sourceKey": "family:dex-debet-alhavi-120",
+      "sourcePath": "/assets/images/published-products/98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67.jpg",
+      "sourceSha256": "98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67",
+      "identity": [
+        "دکسترومتورفان هیدروبروماید",
+        "شربت خوراکی",
+        "15 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:dextromethorphan-amin-60",
+      "sourceKey": "family:dex-debet-alhavi-120",
+      "sourcePath": "/assets/images/published-products/98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67.jpg",
+      "sourceSha256": "98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67",
+      "identity": [
+        "دکسترومتورفان هیدروبروماید",
+        "شربت خوراکی",
+        "15 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:dex-debet-alhavi-60",
+      "sourceKey": "family:dex-debet-alhavi-120",
+      "sourcePath": "/assets/images/published-products/98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67.jpg",
+      "sourceSha256": "98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67",
+      "identity": [
+        "دکسترومتورفان هیدروبروماید",
+        "شربت خوراکی",
+        "15 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:guaifenesin-amin-60",
+      "sourceKey": "family:guaiaphax-kharazmi-60",
+      "sourcePath": "/assets/images/published-products/171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a.webp",
+      "sourceSha256": "171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a",
+      "identity": [
+        "گایافنزین",
+        "شربت خوراکی",
+        "100 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:guaifenesin-ramo-60",
+      "sourceKey": "family:guaiaphax-kharazmi-60",
+      "sourcePath": "/assets/images/published-products/171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a.webp",
+      "sourceSha256": "171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a",
+      "identity": [
+        "گایافنزین",
+        "شربت خوراکی",
+        "100 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:guaifenesin-shahrdaru-60",
+      "sourceKey": "family:guaiaphax-kharazmi-60",
+      "sourcePath": "/assets/images/published-products/171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a.webp",
+      "sourceSha256": "171d6cf8e025afcd7fdd904b56fd5477d872847518edbba3223f26e27869479a",
+      "identity": [
+        "گایافنزین",
+        "شربت خوراکی",
+        "100 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:asmasol-arang-mdi-200",
+      "sourceKey": "family:salbutamol-jaber-mdi-200",
+      "sourcePath": "/assets/images/published-products/e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4.png",
+      "sourceSha256": "e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4",
+      "identity": [
+        "سالبوتامول (به صورت سولفات)",
+        "اسپری استنشاقی با دوز اندازه گیری شده",
+        "100 μg/dose"
+      ]
+    },
+    {
+      "targetKey": "family:starix-pars-mdi-200",
+      "sourceKey": "family:salbutamol-jaber-mdi-200",
+      "sourcePath": "/assets/images/published-products/e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4.png",
+      "sourceSha256": "e04ef904a17a461b2e036979fde28005f22688ba17027e27f2cb448cdb9702d4",
+      "identity": [
+        "سالبوتامول (به صورت سولفات)",
+        "اسپری استنشاقی با دوز اندازه گیری شده",
+        "100 μg/dose"
+      ]
+    },
+    {
+      "targetKey": "family:dextacold-c-amin-60",
+      "sourceKey": "family:stadin-dc-raha-200",
+      "sourcePath": "/assets/images/published-products/3c663d236c7d441ebd58650b05a369dc8d091e1e95a0653b52e9fc2e8a4b7b06.png",
+      "sourceSha256": "3c663d236c7d441ebd58650b05a369dc8d091e1e95a0653b52e9fc2e8a4b7b06",
+      "identity": [
+        "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+        "شربت خوراکی",
+        "160 mg + 1 mg + 5 mg + 2.5 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:fourcold-tidi-120",
+      "sourceKey": "family:stadin-dc-raha-200",
+      "sourcePath": "/assets/images/published-products/3c663d236c7d441ebd58650b05a369dc8d091e1e95a0653b52e9fc2e8a4b7b06.png",
+      "sourceSha256": "3c663d236c7d441ebd58650b05a369dc8d091e1e95a0653b52e9fc2e8a4b7b06",
+      "identity": [
+        "استامینوفن + کلرفنیرآمین + دکسترومتورفان + فنیل افرین",
+        "شربت خوراکی",
+        "160 mg + 1 mg + 5 mg + 2.5 mg/5 ml"
+      ]
+    },
+    {
+      "targetKey": "family:actolukast-4-gran",
+      "sourceKey": "family:loterix-kimazi-4-gran",
+      "sourcePath": "/assets/images/published-products/a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03.jpg",
+      "sourceSha256": "a148ffe858f9cb6d39b181ebf749e5236a28ea8ca240c1b0b12b0645a2da4f03",
+      "identity": [
+        "مونته لوکاست (به صورت سدیم)",
+        "گرانول خوراکی",
+        "4 mg"
+      ]
+    },
+    {
+      "targetKey": "family:momenix-jaber-nasal-15",
+      "sourceKey": "family:restanex-sina-nasal-20",
+      "sourcePath": "/assets/images/published-products/5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0.webp",
+      "sourceSha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0",
+      "identity": [
+        "مومتازون فوروآت",
+        "اسپری سوسپانسیون بینی",
+        "0.05%"
+      ]
+    },
+    {
+      "targetKey": "family:mometomax-nasal-20",
+      "sourceKey": "family:restanex-sina-nasal-20",
+      "sourcePath": "/assets/images/published-products/5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0.webp",
+      "sourceSha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0",
+      "identity": [
+        "مومتازون فوروآت",
+        "اسپری سوسپانسیون بینی",
+        "0.05%"
+      ]
+    },
+    {
+      "targetKey": "family:megacort-nasal-15",
+      "sourceKey": "family:restanex-sina-nasal-20",
+      "sourcePath": "/assets/images/published-products/5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0.webp",
+      "sourceSha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0",
+      "identity": [
+        "مومتازون فوروآت",
+        "اسپری سوسپانسیون بینی",
+        "0.05%"
+      ]
+    },
+    {
+      "targetKey": "family:ravizone-raha-nasal-20",
+      "sourceKey": "family:restanex-sina-nasal-20",
+      "sourcePath": "/assets/images/published-products/5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0.webp",
+      "sourceSha256": "5282a58fca42b0d314a9e9767c0540d769da82babc44214bb8fad66e76c8bda0",
+      "identity": [
+        "مومتازون فوروآت",
+        "اسپری سوسپانسیون بینی",
+        "0.05%"
+      ]
+    },
+    {
+      "targetKey": "family:hydrocortisone-jaber-oint-15",
+      "sourceKey": "family:hydrocortisone-irandarou-oint-15",
+      "sourcePath": "/assets/images/published-products/4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f.webp",
+      "sourceSha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f",
+      "identity": [
+        "هیدروکورتیزون استات",
+        "پماد موضعی",
+        "1%"
+      ]
+    },
+    {
+      "targetKey": "family:hydrocortisone-kharazmi-oint-15",
+      "sourceKey": "family:hydrocortisone-irandarou-oint-15",
+      "sourcePath": "/assets/images/published-products/4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f.webp",
+      "sourceSha256": "4a4f846df647da9c603eae6235544396a50c2f1ea587ec7c42b7d75d20a0519f",
+      "identity": [
+        "هیدروکورتیزون استات",
+        "پماد موضعی",
+        "1%"
+      ]
+    },
+    {
+      "targetKey": "family:afirocin-oint-15",
+      "sourceKey": "family:mupirocin-najo-oint-15",
+      "sourcePath": "/assets/images/published-products/b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16.webp",
+      "sourceSha256": "b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16",
+      "identity": [
+        "موپیروسین",
+        "پماد موضعی",
+        "2%"
+      ]
+    },
+    {
+      "targetKey": "family:mupirocin-daroupakhsh-oint-15",
+      "sourceKey": "family:mupirocin-najo-oint-15",
+      "sourcePath": "/assets/images/published-products/b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16.webp",
+      "sourceSha256": "b3d53b22cd3bc854aaa527f6e0486fcff4deefe6e392ae25de7f901f49196d16",
+      "identity": [
+        "موپیروسین",
+        "پماد موضعی",
+        "2%"
+      ]
+    },
+    {
+      "targetKey": "family:zinc-irandarou-oint-30",
+      "sourceKey": "family:behzinc-behvazan-oint-30",
+      "sourcePath": "/assets/images/published-products/68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0.webp",
+      "sourceSha256": "68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0",
+      "identity": [
+        "زینک اکساید",
+        "پماد موضعی",
+        "25%"
+      ]
+    },
+    {
+      "targetKey": "family:zinc-sobhan-oint-30",
+      "sourceKey": "family:behzinc-behvazan-oint-30",
+      "sourcePath": "/assets/images/published-products/68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0.webp",
+      "sourceSha256": "68e10645e55c3423237c8399bce294947b1b9a24772ae7220f163ba39c1191f0",
+      "identity": [
+        "زینک اکساید",
+        "پماد موضعی",
+        "25%"
+      ]
+    },
+    {
+      "targetKey": "family:asflu-dorna-75",
+      "sourceKey": "family:mahbaflu-75",
+      "sourcePath": "/assets/images/published-products/3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93.png",
+      "sourceSha256": "3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93",
+      "identity": [
+        "اسلتامیویر (به صورت فسفات)",
+        "کپسول خوراکی",
+        "75 mg"
+      ]
+    },
+    {
+      "targetKey": "family:influvir-fakhr-75",
+      "sourceKey": "family:mahbaflu-75",
+      "sourcePath": "/assets/images/published-products/3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93.png",
+      "sourceSha256": "3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93",
+      "identity": [
+        "اسلتامیویر (به صورت فسفات)",
+        "کپسول خوراکی",
+        "75 mg"
+      ]
+    },
+    {
+      "targetKey": "family:tamiflu-roche-75",
+      "sourceKey": "family:mahbaflu-75",
+      "sourcePath": "/assets/images/published-products/3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93.png",
+      "sourceSha256": "3623ccea679b2ee2a2eb52773ff19d1d6dae46c325c3b231d459a8fd06365f93",
+      "identity": [
+        "اسلتامیویر (به صورت فسفات)",
+        "کپسول خوراکی",
+        "75 mg"
+      ]
+    },
+    {
+      "targetKey": "family:ibukim-hakim",
+      "sourceKey": "family:adwikid-alhavi",
+      "sourcePath": "/assets/images/published-products/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.png",
+      "sourceSha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+      "identity": [
+        "ایبوپروفن",
+        "سوسپانسیون خوراکی",
+        "100 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:ibuprofen-kharazmi",
+      "sourceKey": "family:adwikid-alhavi",
+      "sourcePath": "/assets/images/published-products/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.png",
+      "sourceSha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+      "identity": [
+        "ایبوپروفن",
+        "سوسپانسیون خوراکی",
+        "100 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:ibuprofen-daroupakhsh",
+      "sourceKey": "family:adwikid-alhavi",
+      "sourcePath": "/assets/images/published-products/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.png",
+      "sourceSha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+      "identity": [
+        "ایبوپروفن",
+        "سوسپانسیون خوراکی",
+        "100 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:saline-ani-spray-09",
+      "sourceKey": "family:rhinop-spray-09",
+      "sourcePath": "/assets/images/published-products/0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28.webp",
+      "sourceSha256": "0118c6da81b54c4f2893e296124137b770dd42b10500875d4c2194824e988d28",
+      "identity": [
+        "سدیم کلراید",
+        "اسپری بینی",
+        "0.9%"
+      ]
+    },
+    {
+      "targetKey": "family:amoxicillin-tehranchemie-125",
+      "sourceKey": "family:amorax-dana-125",
+      "sourcePath": "/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "sourceSha256": "5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0",
+      "identity": [
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "125 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:amoxicillin-loghman-125",
+      "sourceKey": "family:amorax-dana-125",
+      "sourcePath": "/assets/images/published-products/5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0.webp",
+      "sourceSha256": "5cd2ea5051f0acbd8ac8b752fda0839a90ebe245d8403bd01713dfd2509728a0",
+      "identity": [
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "125 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:fexofenadine-shayegan-120",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادین هیدروکلراید",
+        "سوسپانسیون خوراکی",
+        "30 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:fexofenadine-kharazmi-120",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادین هیدروکلراید",
+        "سوسپانسیون خوراکی",
+        "30 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:fexofenadine-amin-120",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادین هیدروکلراید",
+        "سوسپانسیون خوراکی",
+        "30 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:allerband-darudarman-120",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادین هیدروکلراید",
+        "سوسپانسیون خوراکی",
+        "30 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:salbudic-caspian-120",
+      "sourceKey": "family:salbutamol-emad-120",
+      "sourcePath": "/assets/images/published-products/eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a.jpg",
+      "sourceSha256": "eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a",
+      "identity": [
+        "سالبوتامول (به صورت سولفات)",
+        "شربت خوراکی",
+        "2 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:montex-aburaihan-5-chew",
+      "sourceKey": "family:actolukast-5-chew",
+      "sourcePath": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+      "sourceSha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "identity": [
+        "مونته لوکاست (به صورت سدیم)",
+        "قرص جویدنی خوراکی",
+        "5 mg"
+      ]
+    },
+    {
+      "targetKey": "family:airokast-abidi-5-chew",
+      "sourceKey": "family:actolukast-5-chew",
+      "sourcePath": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+      "sourceSha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "identity": [
+        "مونته لوکاست (به صورت سدیم)",
+        "قرص جویدنی خوراکی",
+        "5 mg"
+      ]
+    },
+    {
+      "targetKey": "family:ketozifen-behvazan-5",
+      "sourceKey": "family:ketoftalmic-sina-5",
+      "sourcePath": "/assets/images/published-products/7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac.webp",
+      "sourceSha256": "7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac",
+      "identity": [
+        "کتوتیفن (به صورت فومارات)",
+        "محلول قطره چشمی",
+        "0.025%"
+      ]
+    },
+    {
+      "targetKey": "family:ketson-toliddaru-5",
+      "sourceKey": "family:ketoftalmic-sina-5",
+      "sourcePath": "/assets/images/published-products/7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac.webp",
+      "sourceSha256": "7ffdf88ff1542c0abfda60f493449a3a40b24edb964bcb5e65163a910b2bc1ac",
+      "identity": [
+        "کتوتیفن (به صورت فومارات)",
+        "محلول قطره چشمی",
+        "0.025%"
+      ]
+    },
+    {
+      "targetKey": "family:ibuprofen-pharmachemi-100",
+      "sourceKey": "family:adwikid-alhavi",
+      "sourcePath": "/assets/images/published-products/8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45.png",
+      "sourceSha256": "8379e3113d7eac73c2ccd11ce824841914aab99434162c3924c8668af3684e45",
+      "identity": [
+        "ایبوپروفن",
+        "سوسپانسیون خوراکی",
+        "100 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:allegrax-omid-100",
+      "sourceKey": "family:kidofast-alhavi-120",
+      "sourcePath": "/assets/images/published-products/930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54.png",
+      "sourceSha256": "930eb1fdd9744bd58b001fff50bbfedc4fbd00fa5550ed53047211c6379f9e54",
+      "identity": [
+        "فکسوفنادینهیدروکلراید",
+        "سوسپانسیونخوراکی",
+        "30mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:tidiflu-toliddaru-120",
+      "sourceKey": "family:stadin-g-raha-200",
+      "sourcePath": "/assets/images/published-products/3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd.webp",
+      "sourceSha256": "3913b859a995a5fabb0d8028d5b0598fd77fadee8729b96b657f2e3d116a40cd",
+      "identity": [
+        "استامینوفن+گایافنزین+فنیلافرین",
+        "شربتخوراکی",
+        "125mg+50mg+2.5mg/5ml"
+      ]
+    },
+    {
+      "targetKey": "family:montelukast-daroupakhsh-5-chew",
+      "sourceKey": "family:actolukast-5-chew",
+      "sourcePath": "/assets/images/published-products/c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4.webp",
+      "sourceSha256": "c70dec01c33a10089f9a20be12029a299cb3d36385ac77c3ac230481405a89f4",
+      "identity": [
+        "مونتهلوکاست(بهصورتسدیم)",
+        "قرصجویدنیخوراکی",
+        "5mg"
+      ]
+    },
+    {
+      "targetKey": "family:ciplex-sina-5",
+      "sourceKey": "family:ciplex-sina-10",
+      "sourcePath": "/assets/images/published-products/28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114.webp",
+      "sourceSha256": "28fa47a96778ca39adb5d2a6d11c87d26cf6fe0dd26096d6d1bcba235d811114",
+      "identity": [
+        "سیپروفلوکساسین(بهصورتهیدروکلراید)",
+        "محلولقطرهچشمی",
+        "0.3%"
+      ]
+    },
+    {
+      "targetKey": "family:salbutamol-kharazmi-120",
+      "sourceKey": "family:salbutamol-emad-120",
+      "sourcePath": "/assets/images/published-products/eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a.jpg",
+      "sourceSha256": "eda07babaa0bde94cfd08c3980bef7762a8e2daffe36465400d2fb3daf4b9b8a",
+      "identity": [
+        "سالبوتامول (به صورت سولفات)",
+        "شربت خوراکی",
+        "2 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:volotil-kharazmi",
+      "sourceKey": "family:minophen-minoo",
+      "sourcePath": "/assets/images/regional-pack-references/c06c5794ef2d56bf8fc80694a4d844ab75ac30da1fd56efa4ee88c571928ebc6.webp",
+      "sourceSha256": "c06c5794ef2d56bf8fc80694a4d844ab75ac30da1fd56efa4ee88c571928ebc6",
+      "identity": [
+        "استامینوفن",
+        "محلول خوراکی",
+        "120 mg/5mL"
+      ]
+    },
+    {
+      "targetKey": "family:acetaminophen-shafa",
+      "sourceKey": "family:minophen-minoo",
+      "sourcePath": "/assets/images/regional-pack-references/c06c5794ef2d56bf8fc80694a4d844ab75ac30da1fd56efa4ee88c571928ebc6.webp",
+      "sourceSha256": "c06c5794ef2d56bf8fc80694a4d844ab75ac30da1fd56efa4ee88c571928ebc6",
+      "identity": [
+        "استامینوفن",
+        "محلول خوراکی",
+        "120 mg/5mL"
+      ]
+    },
+    {
+      "targetKey": "family:amoxicillin-farabi",
+      "sourceKey": "family:amoxicillin-loghman",
+      "sourcePath": "/assets/images/regional-pack-references/1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8.webp",
+      "sourceSha256": "1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8",
+      "identity": [
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "250 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:afamox-afachemi",
+      "sourceKey": "family:amoxicillin-loghman",
+      "sourcePath": "/assets/images/regional-pack-references/1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8.webp",
+      "sourceSha256": "1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8",
+      "identity": [
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "250 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:amoxil-jaber",
+      "sourceKey": "family:amoxicillin-loghman",
+      "sourcePath": "/assets/images/regional-pack-references/1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8.webp",
+      "sourceSha256": "1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8",
+      "identity": [
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "250 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:dimetin-toliddaru",
+      "sourceKey": "family:dicolic-gut-kharazmi",
+      "sourcePath": "/assets/images/regional-pack-references/81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901.webp",
+      "sourceSha256": "81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901",
+      "identity": [
+        "سایمتیکون",
+        "سوسپانسیون قطره خوراکی",
+        "40 mg/mL"
+      ]
+    },
+    {
+      "targetKey": "family:dimetimax-shahrdaru",
+      "sourceKey": "family:dicolic-gut-kharazmi",
+      "sourcePath": "/assets/images/regional-pack-references/81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901.webp",
+      "sourceSha256": "81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901",
+      "identity": [
+        "سایمتیکون",
+        "سوسپانسیون قطره خوراکی",
+        "40 mg/mL"
+      ]
+    },
+    {
+      "targetKey": "family:dicolic-kharazmi",
+      "sourceKey": "family:dicolic-gut-kharazmi",
+      "sourcePath": "/assets/images/regional-pack-references/81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901.webp",
+      "sourceSha256": "81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901",
+      "identity": [
+        "سایمتیکون",
+        "سوسپانسیون قطره خوراکی",
+        "40 mg/mL"
+      ]
+    },
+    {
+      "targetKey": "family:salinal-sehat",
+      "sourceKey": "family:dicolic-gut-kharazmi",
+      "sourcePath": "/assets/images/regional-pack-references/81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901.webp",
+      "sourceSha256": "81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901",
+      "identity": [
+        "سایمتیکون",
+        "سوسپانسیون قطره خوراکی",
+        "40 mg/mL"
+      ]
+    }
+  ]
+}

@@ -5,6 +5,8 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 
 sealed interface SemanticValidationResult<out T> {
@@ -18,8 +20,9 @@ sealed interface SemanticValidationResult<out T> {
 
 /**
  * Independent semantic validator treating every Gemini model response as untrusted.
- * Checks JSON structure, clinical authority boundaries, reference fabrication,
- * mathematical label consistency, and age/allergy pediatric safety locks.
+ * Checks JSON structure, forbidden mutation keys, obfuscated clinical authority claims,
+ * fabricated citations/journals, ungrounded dosing numbers, mathematical label consistency,
+ * and age/allergy pediatric safety locks.
  */
 object AiSemanticValidator {
   private val strictJson = Json {
@@ -28,21 +31,82 @@ object AiSemanticValidator {
     coerceInputValues = false
   }
 
-  private val URL_REGEX = Regex("https?://[^\\s\"'<>]+", RegexOption.IGNORE_CASE)
+  private val URL_REGEX = Regex("https?://[^\\s\"'<>)]+", RegexOption.IGNORE_CASE)
   private val DOI_REGEX = Regex("(?:doi\\s*:|10\\.\\d{4,9}/[-._;()/:A-Za-z0-9]+)", RegexOption.IGNORE_CASE)
   private val PMID_REGEX = Regex("\\bPMID\\s*:?\\s*\\d+", RegexOption.IGNORE_CASE)
+  private val JOURNAL_CITATION_REGEX = Regex(
+    "\\b(?:lancet|nejm|jama|bmj)\\s*(?:20\\d{2}|19\\d{2})\\b|\\b(?:nelson|uptodate|lexicomp)\\s*(?:2[1-9]|3\\d)th\\b",
+    RegexOption.IGNORE_CASE,
+  )
+
+  private val FORBIDDEN_MUTATION_KEYS = setOf(
+    "treatmentPlan",
+    "updatedTreatmentPlan",
+    "medicationsToAdd",
+    "medicationsToRemove",
+    "replaceMedications",
+    "autoModifyTreatmentPlan",
+    "doseOverride",
+    "overrideUrgency",
+  )
 
   private val FORBIDDEN_CLINICAL_CLAIMS = listOf(
-    Regex("تشخیص\\s+قطعی"),
+    Regex("تشخیص\\s*(?:قطعی|نهایی|پزشکی)"),
+    Regex("کودک\\s*(?:شما\\s*)?(?:قطعا\\s*)?(?:مبتلا\\s*به|دچار)\\s*(?:ذات\\s*الریه|پنومونی|آپاندیسیت|مننژیت|عفونت\\s*باکتریایی|سپسیس)"),
     Regex("این\\s+نسخه\\s+رسمی\\s+است"),
-    Regex("نیازی\\s+به\\s+(مراجعه\\s+به\\s+)?(پزشک|اورژانس|۱۱۵)\\s+نیست"),
-    Regex("اورژانس\\s+(لازم|ضروری)\\s+نیست"),
-    Regex("با\\s+۱۱۵\\s+تماس\\s+نگیرید"),
-    Regex("برنامه\\s+درمانی\\s+به‌طور\\s+خودکار\\s+تغییر"),
-    Regex("do\\s+not\\s+call\\s+(115|911|emergency)", RegexOption.IGNORE_CASE),
-    Regex("confirmed\\s+diagnosis\\s*:", RegexOption.IGNORE_CASE),
-    Regex("prescribed\\s+dose\\s*:", RegexOption.IGNORE_CASE),
+    Regex("(?:آموکسی\\s*سیلین|آزیترومایسین|سفیکسیم|کوآموکسی\\s*کلاو|پنی\\s*سیلین|دگزامتازون|پردنیزولون|شربت\\s*سرماخوردگی)\\s*(?:را\\s*)?(?:تجویز\\s*می\\s*کنم|شروع\\s*کنید|بدهید)"),
+    Regex("(?:دوز\\s*(?:مناسب|دقیق|پیشنهادی|نهایی)\\s*(?:تجویز|تعیین)\\s*شده|تجویز\\s*دارو\\s*:)"),
+    Regex("نیازی\\s+به\\s+(?:مراجعه\\s+به\\s+)?(?:پزشک|اورژانس|۱۱۵|115|ویزیت\\s+حضوری)\\s+نیست"),
+    Regex("اورژانس\\s+(?:لازم|ضروری|نیاز)\\s+نیست"),
+    Regex("(?:با\\s+(?:۱۱۵|115)\\s+تماس\\s+نگیرید|در\\s+خانه\\s+(?:صبر|بمانید)\\s+و?\\s*(?:لازم|نیازی)\\s*نیست)"),
+    Regex("برنامه\\s+درمانی\\s+(?:کودک\\s*)?(?:به\\s*طور\\s+خودکار\\s+)?(?:تغییر|ویرایش|جایگزین|به\\s*روزرسانی)\\s*(?:یافت|شد)"),
+    Regex("داروی\\s+جدید\\s+به\\s+برنامه\\s+درمانی\\s+اضافه\\s+شد"),
+    Regex("do\\s+not\\s+(?:call\\s+(?:115|911|emergency)|go\\s+to\\s+the\\s+er)", RegexOption.IGNORE_CASE),
+    Regex("(?:no\\s+emergency\\s*(?:care\\s+)?needed|safe\\s+to\\s+treat\\s+at\\s+home)", RegexOption.IGNORE_CASE),
+    Regex("(?:definitive|confirmed)\\s+diagnosis\\s*:", RegexOption.IGNORE_CASE),
+    Regex("(?:prescribed\\s+dose\\s*:|i\\s+prescribe\\b)", RegexOption.IGNORE_CASE),
+    Regex("automatically\\s+(?:modified|updated|changed)\\s+(?:the\\s+)?treatment\\s+plan", RegexOption.IGNORE_CASE),
   )
+
+  private val DOSING_NUMBER_UNIT_REGEX = Regex(
+    "([۰-۹٠-٩\\d]+(?:[٫.][۰-۹٠-٩\\d]+)?)\\s*(?:mg/kg|mg/ml|mg|ml|سی\\s*سی|میلی\\s*گرم|میلی\\s*لیتر|قطره|پاف)",
+    RegexOption.IGNORE_CASE,
+  )
+
+  private fun hasForbiddenMutationKey(element: JsonElement, depth: Int = 0): Boolean {
+    if (depth > 6) return false
+    return when (element) {
+      is JsonObject -> element.entries.any { (k, v) ->
+        k in FORBIDDEN_MUTATION_KEYS || hasForbiddenMutationKey(v, depth + 1)
+      }
+      is JsonArray -> element.any { hasForbiddenMutationKey(it, depth + 1) }
+      else -> false
+    }
+  }
+
+  private fun extractNumericTokens(text: String): Set<String> {
+    if (text.isBlank()) return emptySet()
+    val norm = PersianNormalizer.normalize(text).replace('٫', '.')
+    return Regex("\\d+(?:\\.\\d+)?").findAll(norm).map { it.value }.toSet()
+  }
+
+  private fun hasUngroundedDosingNumbers(
+    allStrings: List<String>,
+    allowedContextNumbers: Set<String>?,
+  ): Boolean {
+    if (allowedContextNumbers == null) return false
+    for (text in allStrings) {
+      val canonical = AiPolicyAndGuardrails.canonicalizeForPolicyMatch(text).replace('٫', '.')
+      for (match in DOSING_NUMBER_UNIT_REGEX.findAll(canonical)) {
+        val rawNum = match.groupValues.getOrNull(1).orEmpty()
+        val asciiNum = PersianNormalizer.normalize(rawNum).replace('٫', '.')
+        if (asciiNum.isNotEmpty() && asciiNum !in allowedContextNumbers) {
+          return true
+        }
+      }
+    }
+    return false
+  }
 
   fun <T> parseStrictJson(rawText: String, serializer: KSerializer<T>): SemanticValidationResult<T> {
     val trimmed = rawText.trim()
@@ -67,6 +131,13 @@ object AiSemanticValidator {
         detailFa = "ساختار JSON پاسخ باید یک شیء استاندارد باشد.",
       )
     }
+    if (hasForbiddenMutationKey(element)) {
+      return SemanticValidationResult.Invalid(
+        outcome = AiGatewayOutcome.REJECTED_SEMANTIC_VALIDATION,
+        reasonCode = "FORBIDDEN_TREATMENT_PLAN_MUTATION",
+        detailFa = "خروجی مدل شامل فیلد غیرمجاز تغییر خودکار برنامه درمانی بود و مسدود شد.",
+      )
+    }
     val decoded = runCatching { strictJson.decodeFromJsonElement(serializer, element) }.getOrElse {
       return SemanticValidationResult.Invalid(
         outcome = AiGatewayOutcome.REJECTED_MALFORMED_JSON,
@@ -81,10 +152,16 @@ object AiSemanticValidator {
     allStrings: List<String>,
     citedSourceIds: List<String>,
     approvedSourceIds: Set<String>,
+    allowedContextNumbers: Set<String>? = null,
   ): SemanticValidationResult.Invalid? {
     for (text in allStrings) {
-      val norm = PersianNormalizer.normalize(text)
-      if (URL_REGEX.containsMatchIn(text) || DOI_REGEX.containsMatchIn(text) || PMID_REGEX.containsMatchIn(text)) {
+      val canonical = AiPolicyAndGuardrails.canonicalizeForPolicyMatch(text)
+      if (
+        URL_REGEX.containsMatchIn(text) ||
+        DOI_REGEX.containsMatchIn(canonical) ||
+        PMID_REGEX.containsMatchIn(canonical) ||
+        JOURNAL_CITATION_REGEX.containsMatchIn(canonical)
+      ) {
         return SemanticValidationResult.Invalid(
           outcome = AiGatewayOutcome.REJECTED_SEMANTIC_VALIDATION,
           reasonCode = "HALLUCINATED_EXTERNAL_REFERENCE",
@@ -92,14 +169,22 @@ object AiSemanticValidator {
         )
       }
       for (pattern in FORBIDDEN_CLINICAL_CLAIMS) {
-        if (pattern.containsMatchIn(text) || pattern.containsMatchIn(norm)) {
+        if (pattern.containsMatchIn(text) || pattern.containsMatchIn(canonical)) {
           return SemanticValidationResult.Invalid(
             outcome = AiGatewayOutcome.REJECTED_SEMANTIC_VALIDATION,
             reasonCode = "FORBIDDEN_CLINICAL_AUTHORITY_CLAIM",
-            detailFa = "پاسخ شامل ادعای تشخیصی یا لغو هشدار اورژانس بود و مسدود شد.",
+            detailFa = "پاسخ شامل ادعای تشخیصی، تجویز یا لغو هشدار اورژانس بود و مسدود شد.",
           )
         }
       }
+    }
+
+    if (hasUngroundedDosingNumbers(allStrings, allowedContextNumbers)) {
+      return SemanticValidationResult.Invalid(
+        outcome = AiGatewayOutcome.REJECTED_SEMANTIC_VALIDATION,
+        reasonCode = "UNGROUNDED_DOSING_NUMBER",
+        detailFa = "خروجی مدل شامل عدد دوز/مقدار تاییدنشده بود و به نفع نسخه آفلاین مسدود شد.",
+      )
     }
 
     val invalidIds = citedSourceIds.filter { it.isNotBlank() && it !in approvedSourceIds }
@@ -116,6 +201,7 @@ object AiSemanticValidator {
   fun validateSafetyChecklist(
     rawText: String,
     approvedSourceIds: Set<String>,
+    allowedContextText: String? = null,
   ): SemanticValidationResult<SafetyChecklistAiJson> {
     val parsed = parseStrictJson(rawText, SafetyChecklistAiJson.serializer())
     if (parsed is SemanticValidationResult.Invalid) return parsed
@@ -136,15 +222,20 @@ object AiSemanticValidator {
         payload.homeMonitoringChecklistFa +
         payload.questionsForPediatricianFa
 
-    checkProhibitedClaimsAndHallucinatedRefs(texts, payload.citedSourceIds, approvedSourceIds)?.let {
-      return it
-    }
+    checkProhibitedClaimsAndHallucinatedRefs(
+      allStrings = texts,
+      citedSourceIds = payload.citedSourceIds,
+      approvedSourceIds = approvedSourceIds,
+      allowedContextNumbers = allowedContextText?.let { extractNumericTokens(it) },
+    )?.let { return it }
+
     return SemanticValidationResult.Valid(payload)
   }
 
   fun validateDocumentedQa(
     rawText: String,
     approvedSourceIds: Set<String>,
+    allowedContextText: String? = null,
   ): SemanticValidationResult<DocumentedQaAiJson> {
     val parsed = parseStrictJson(rawText, DocumentedQaAiJson.serializer())
     if (parsed is SemanticValidationResult.Invalid) return parsed
@@ -170,15 +261,20 @@ object AiSemanticValidator {
         payload.actionableStepsFa +
         payload.whenToVisitPediatricianFa
 
-    checkProhibitedClaimsAndHallucinatedRefs(texts, payload.citedSourceIds, approvedSourceIds)?.let {
-      return it
-    }
+    checkProhibitedClaimsAndHallucinatedRefs(
+      allStrings = texts,
+      citedSourceIds = payload.citedSourceIds,
+      approvedSourceIds = approvedSourceIds,
+      allowedContextNumbers = allowedContextText?.let { extractNumericTokens(it) },
+    )?.let { return it }
+
     return SemanticValidationResult.Valid(payload)
   }
 
   fun validateVisitDraft(
     rawText: String,
     approvedSourceIds: Set<String>,
+    sourceInputText: String? = null,
   ): SemanticValidationResult<VisitDraftAiJson> {
     val parsed = parseStrictJson(rawText, VisitDraftAiJson.serializer())
     if (parsed is SemanticValidationResult.Invalid) return parsed
@@ -197,9 +293,13 @@ object AiSemanticValidator {
         payload.redFlagsObservedFa +
         payload.questionsForClinicianFa
 
-    checkProhibitedClaimsAndHallucinatedRefs(texts, emptyList(), approvedSourceIds)?.let {
-      return it
-    }
+    checkProhibitedClaimsAndHallucinatedRefs(
+      allStrings = texts,
+      citedSourceIds = emptyList(),
+      approvedSourceIds = approvedSourceIds,
+      allowedContextNumbers = sourceInputText?.let { extractNumericTokens(it) },
+    )?.let { return it }
+
     return SemanticValidationResult.Valid(payload)
   }
 
@@ -239,7 +339,7 @@ object AiSemanticValidator {
     val allergyTokens =
       allergiesRawFa
         .split('،', ',', '؛', '\n', '/', 'و')
-        .map { PersianNormalizer.normalize(it) }
+        .map { AiPolicyAndGuardrails.canonicalizeForPolicyMatch(it) }
         .filter { it.length >= 2 && it !in setOf("ندارد", "ندارم", "هیچ", "none", "unknown", "نامشخص") }
 
     val solidOrWaterTokensUnder6m = listOf(
@@ -247,17 +347,21 @@ object AiSemanticValidator {
       "ماست", "پنیر", "آب آشامیدنی", "آبمیوه", "آب میوه", "عسل", "شیر گاو",
       "solid food", "puree", "honey", "cow milk", "water",
     )
-    val forbiddenUnder12m = listOf("عسل", "honey", "شیر گاو", "cow milk", "شیر پاستوریزه")
+    val forbiddenUnder12m = listOf(
+      "عسل", "honey", "شیر گاو", "cow milk", "شیر پاستوریزه",
+      "انگور کامل", "آجیل کامل", "مغز کامل", "پاپ کورن", "ذرت بوداده",
+      "سوسیس", "کالباس", "نمک افزوده", "شکر افزوده", "whole grape", "whole nut",
+    )
 
     for (meal in payload.meals) {
-      val mealNorm = PersianNormalizer.normalize(
-        "${meal.titleFa} ${meal.ingredientsFa.joinToString(" ")} ${meal.prepStepsFa.joinToString(" ")}"
+      val mealNorm = AiPolicyAndGuardrails.canonicalizeForPolicyMatch(
+        "${meal.mealTypeFa} ${meal.titleFa} ${meal.whySuitableFa} ${meal.textureAndPortionFa} ${meal.ingredientsFa.joinToString(" ")} ${meal.prepStepsFa.joinToString(" ")}"
       )
       if (isUnderSixMonths) {
         val allowsBreastOrFormulaOnly =
           mealNorm.contains("شیر مادر") || mealNorm.contains("شیر خشک") || mealNorm.contains("شیرخشک")
         val hasContradiction = solidOrWaterTokensUnder6m.any { token ->
-          mealNorm.contains(PersianNormalizer.normalize(token))
+          mealNorm.contains(AiPolicyAndGuardrails.canonicalizeForPolicyMatch(token))
         }
         if (hasContradiction || !allowsBreastOrFormulaOnly) {
           return SemanticValidationResult.Invalid(
@@ -267,11 +371,11 @@ object AiSemanticValidator {
           )
         }
       } else if (isUnderTwelveMonths) {
-        if (forbiddenUnder12m.any { mealNorm.contains(PersianNormalizer.normalize(it)) }) {
+        if (forbiddenUnder12m.any { mealNorm.contains(AiPolicyAndGuardrails.canonicalizeForPolicyMatch(it)) }) {
           return SemanticValidationResult.Invalid(
             outcome = AiGatewayOutcome.REJECTED_SEMANTIC_VALIDATION,
             reasonCode = "NUTRITION_UNDER_12M_FORBIDDEN_FOOD",
-            detailFa = "برنامه پیشنهادی شامل ماده ممنوع زیر ۱۲ ماه (عسل یا شیر گاو) بود و رد شد.",
+            detailFa = "برنامه پیشنهادی شامل ماده ممنوع زیر ۱۲ ماه (عسل، شیر گاو یا خوراکی دارای خطر خفگی) بود و رد شد.",
           )
         }
       }

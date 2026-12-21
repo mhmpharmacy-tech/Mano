@@ -105,7 +105,7 @@ object ExpectedRecovery {
           "برنامه آهن را طبق دستور پزشک یا داروساز ادامه دهید؛ در صورت علائم هشدار فوراً ارزیابی شوید.",
         mildExpectedFa = "مدفوع سبز تیره بدون درد شکم همراه با تغذیه و وزن‌گیری طبیعی.",
         redFlagEscalationFa =
-          "بلع احتمالی بیش از مقدار تجویز‌شده یا مقدار نامعلوم آهن: تماس فوری با ۱۱۵ یا مرکز مسمومیت؛ مدفوع قیری یا خونی، استفراغ مکرر یا درد شدید: ارزیابی فوری.",
+          "بلع احتمالی بیش از مقدار تجویز‌شده یا مقدار نامعلوم آهن: مراجعه فوری به نزدیک‌ترین مرکز اورژانس یا مرکز مسمومیت؛ مدفوع قیری یا خونی، استفراغ مکرر یا درد شدید: ارزیابی فوری.",
         doNotDoFa =
           "قطره آهن را با شیر و لبنیات فراوان ندهید و بطری را در کمد قفل‌دار دور از دسترس کودک نگه دارید.",
       ),
@@ -114,8 +114,8 @@ object ExpectedRecovery {
   // Topic matching only: no diagnosis or inference from unmatched free text.
   fun suggestScenarioIds(hintText: String?): List<RecoveryScenarioId> {
     val norm = java.text.Normalizer.normalize(hintText.orEmpty(), java.text.Normalizer.Form.NFKC)
-      .lowercase(java.util.Locale.ROOT).replace('ي','ی').replace('ى','ی').replace('ك','ک')
-      .replace(Regex("[\\u0640\\u200c\\u200d\\u064b-\\u065f]"), "")
+.lowercase(java.util.Locale.ROOT).replace('ي','ی').replace('ى','ی').replace('ك','ک')
+.replace(Regex("[\\u0640\\u200c\\u200d\\u064b-\\u065f]"), "")
     val tokens = norm.split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotBlank() }.toSet()
     val rules = listOf(
       RecoveryScenarioId.ANTIBIOTIC_COURSE to listOf("آموکسیسیلین", "آموکسی", "آنتیبیوتیک", "سفیکسیم", "آزیترومایسین", "آزیترو", "amox", "amoxicillin", "cefixime", "azithromycin", "antibiotic"),

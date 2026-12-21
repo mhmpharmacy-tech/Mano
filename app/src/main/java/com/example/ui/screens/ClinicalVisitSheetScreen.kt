@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ShowChart
 import androidx.compose.material.icons.rounded.Assignment
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ContentCopy
@@ -53,6 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.DoctorVisitDraft
+import com.example.domain.model.GrowthMeasurement
 import com.example.domain.model.PediatricTreatmentPlan
 import com.example.domain.model.SavedLabReviewRecord
 import com.example.domain.model.SavedSyrupScan
@@ -97,6 +99,7 @@ fun ClinicalVisitSheetScreen(
   treatmentPlan: PediatricTreatmentPlan?,
   heightCmText: String = "",
   birthDateEpochMs: Long? = null,
+  growthHistory: List<GrowthMeasurement> = emptyList(),
   recentSyrupScans: List<SavedSyrupScan> = emptyList(),
   recentLabReviews: List<SavedLabReviewRecord> = emptyList(),
   recentVisitDrafts: List<DoctorVisitDraft> = emptyList(),
@@ -112,6 +115,7 @@ fun ClinicalVisitSheetScreen(
       treatmentPlan,
       heightCmText,
       birthDateEpochMs,
+      growthHistory,
       recentSyrupScans,
       recentLabReviews,
       recentVisitDrafts,
@@ -123,6 +127,7 @@ fun ClinicalVisitSheetScreen(
         treatmentPlan = treatmentPlan,
         heightCmText = heightCmText,
         birthDateEpochMs = birthDateEpochMs,
+        growthHistory = growthHistory,
         recentSyrupScans = recentSyrupScans,
         recentLabReviews = recentLabReviews,
         recentVisitDrafts = recentVisitDrafts,
@@ -455,6 +460,21 @@ fun ClinicalVisitSheetScreen(
                   style = MaterialTheme.typography.bodySmall,
                   color = ManoTheme.colors.muted,
                 )
+              }
+            }
+
+            if (sheet.growthSummaryLinesFa.isNotEmpty()) {
+              VisitSheetSectionBlock(
+                icon = Icons.AutoMirrored.Rounded.ShowChart,
+                titleFa = "روند رشد و دور سر ثبت‌شده",
+              ) {
+                sheet.growthSummaryLinesFa.forEach { line ->
+                  Text(
+                    text = "• $line",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = ManoTheme.colors.ink,
+                  )
+                }
               }
             }
 

@@ -2,6 +2,7 @@ package com.example.domain.util
 
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.DoctorVisitDraft
+import com.example.domain.model.GrowthMeasurement
 import com.example.domain.model.PediatricTreatmentPlan
 import com.example.domain.model.SavedLabReviewRecord
 import com.example.domain.model.SavedSyrupScan
@@ -52,6 +53,7 @@ data class ClinicalVisitSheetData(
   val ageDisplayFa: String,
   val weightDisplayFa: String,
   val heightDisplayFa: String,
+  val headCircumferenceDisplayFa: String = "ثبت نشده",
   val g6pdStatusEffective: ChildG6pdStatus,
   val g6pdAutoDetectedFromText: Boolean,
   val g6pdBadge: ClinicalWarningBadge,
@@ -65,6 +67,7 @@ data class ClinicalVisitSheetData(
   val antipyreticCountSummaryFa: String?,
   val currentMedsFa: String,
   val treatmentPlanLinesFa: List<String>,
+  val growthSummaryLinesFa: List<String> = emptyList(),
   val syrupScanLinesFa: List<String>,
   val labSummaryLinesFa: List<String>,
   val consultationNoteLinesFa: List<String>,
@@ -77,6 +80,7 @@ data class ClinicalVisitSheetData(
       VisitSheetKeyValue("سن / رده سنی", ageDisplayFa),
       VisitSheetKeyValue("وزن ثبت‌شده", weightDisplayFa),
       VisitSheetKeyValue("قد ثبت‌شده", heightDisplayFa),
+      VisitSheetKeyValue("دور سر ثبت‌شده", headCircumferenceDisplayFa),
     )
 }
 
@@ -175,6 +179,7 @@ object ClinicalVisitSheetEngine {
     treatmentPlan: PediatricTreatmentPlan? = null,
     heightCmText: String = "",
     birthDateEpochMs: Long? = null,
+    growthHistory: List<GrowthMeasurement> = emptyList(),
     recentSyrupScans: List<SavedSyrupScan> = emptyList(),
     recentLabReviews: List<SavedLabReviewRecord> = emptyList(),
     recentVisitDrafts: List<DoctorVisitDraft> = emptyList(),
@@ -203,6 +208,10 @@ object ClinicalVisitSheetEngine {
         else -> "نامشخص — نیازمند بررسی"
       }
 
+    val latestGrowthWeight = growthHistory.filter { it.weightKg > 0.0 }.maxByOrNull { it.recordedAtMs }
+    val latestGrowthHeight = growthHistory.filter { (it.heightCm ?: 0.0) > 0.0 }.maxByOrNull { it.recordedAtMs }
+    val latestGrowthHeadCirc = growthHistory.filter { (it.headCircumferenceCm ?: 0.0) > 0.0 }.maxByOrNull { it.recordedAtMs }
+
     val cleanWeight = profile?.weightKgText?.trim().orEmpty()
     val cleanWeightDate = profile?.weightDateFa?.trim().orEmpty()
     val weightDisplayFa =
@@ -210,14 +219,34 @@ object ClinicalVisitSheetEngine {
         val kgLabel = "${PersianNormalizer.toPersianDigits(cleanWeight)} کیلوگرم"
         if (cleanWeightDate.isNotEmpty()) "$kgLabel (تاریخ: ${PersianNormalizer.toPersianDigits(cleanWeightDate)})"
         else kgLabel
+      } else if (latestGrowthWeight != null) {
+        val wStr = FeverDoseCalculatorEngine.formatPersianDecimal(latestGrowthWeight.weightKg.toFloat())
+        "$wStr کیلوگرم (ثبت‌شده در تاریخچه رشد)"
       } else {
         "نامشخص — نیازمند توزین"
       }
 
     val cleanHeight = heightCmText.trim()
     val heightDisplayFa =
-      if (cleanHeight.isNotEmpty()) "${PersianNormalizer.toPersianDigits(cleanHeight)} سانتی‌متر"
-      else "نامشخص"
+      if (cleanHeight.isNotEmpty()) {
+        "${PersianNormalizer.toPersianDigits(cleanHeight)} سانتی‌متر"
+      } else if (latestGrowthHeight?.heightCm != null) {
+        val hStr = FeverDoseCalculatorEngine.formatPersianDecimal(latestGrowthHeight.heightCm.toFloat())
+        "$hStr سانتی‌متر (ثبت‌شده در تاریخچه رشد)"
+      } else {
+        "نامشخص"
+      }
+
+    val headCircumferenceDisplayFa =
+      latestGrowthHeadCirc?.headCircumferenceCm?.let { hc ->
+        val hcStr = FeverDoseCalculatorEngine.formatPersianDecimal(hc.toFloat())
+        val dateSuffix = if (latestGrowthHeadCirc.recordedAtMs > 0L) {
+          " (${VaccinationScheduleEngine.formatPersianDate(latestGrowthHeadCirc.recordedAtMs)})"
+        } else {
+          ""
+        }
+        "$hcStr سانتی‌متر$dateSuffix"
+      } ?: "ثبت نشده"
 
     // Fail-safe G6PD detection: explicit CONFIRMED_DEFICIENT or text signal in allergies/meds
     val g6pdSignalInText = containsG6pdSignal(profile?.allergiesFa, profile?.currentMedsFa)
@@ -336,6 +365,17 @@ object ClinicalVisitSheetEngine {
         "${med.nameWithStrengthFa} ($form)$dose$schedule"
       }
 
+    val growthSummaryLinesFa =
+      growthHistory
+        .sortedByDescending { it.recordedAtMs }
+        .take(5)
+        .map { entry ->
+          val datePrefix =
+            if (entry.recordedAtMs > 0L) "${VaccinationScheduleEngine.formatPersianDate(entry.recordedAtMs)}: "
+            else ""
+          "$datePrefix${entry.summaryFa()}"
+        }
+
     val syrupScanLinesFa =
       recentSyrupScans.take(4).map { scan ->
         val conc = scan.concentrationDisplayFa.takeIf { it.isNotBlank() }?.let { " — $it" } ?: ""
@@ -370,7 +410,7 @@ object ClinicalVisitSheetEngine {
         }
         appendLine("----------------------------------------")
         appendLine("کودک: $childAliasFa | سن: $ageDisplayFa")
-        appendLine("وزن: $weightDisplayFa | قد: $heightDisplayFa")
+        appendLine("وزن: $weightDisplayFa | قد: $heightDisplayFa | دور سر: $headCircumferenceDisplayFa")
         appendLine("داروهای فعلی پروفایل: $currentMedsFa")
         appendLine("تب ۲۴ ساعت اخیر: $latestFeverFa${peakFever24hFa?.let { " (بیشینه: $it)" } ?: ""}")
         if (antipyreticCountSummaryFa != null) {
@@ -383,6 +423,10 @@ object ClinicalVisitSheetEngine {
         if (treatmentPlanLinesFa.isNotEmpty()) {
           appendLine("برنامه درمانی ثبت‌شده:")
           treatmentPlanLinesFa.forEach { appendLine("• $it") }
+        }
+        if (growthSummaryLinesFa.isNotEmpty()) {
+          appendLine("روند رشد و دور سر اخیر:")
+          growthSummaryLinesFa.forEach { appendLine("• $it") }
         }
         if (syrupScanLinesFa.isNotEmpty()) {
           appendLine("بطری‌های اسکن‌شده اخیر:")
@@ -406,6 +450,7 @@ object ClinicalVisitSheetEngine {
       ageDisplayFa = ageDisplayFa,
       weightDisplayFa = weightDisplayFa,
       heightDisplayFa = heightDisplayFa,
+      headCircumferenceDisplayFa = headCircumferenceDisplayFa,
       g6pdStatusEffective = effectiveG6pd,
       g6pdAutoDetectedFromText = g6pdAutoDetected,
       g6pdBadge = g6pdBadge,
@@ -419,6 +464,7 @@ object ClinicalVisitSheetEngine {
       antipyreticCountSummaryFa = antipyreticCountSummaryFa,
       currentMedsFa = currentMedsFa,
       treatmentPlanLinesFa = treatmentPlanLinesFa,
+      growthSummaryLinesFa = growthSummaryLinesFa,
       syrupScanLinesFa = syrupScanLinesFa,
       labSummaryLinesFa = labSummaryLinesFa,
       consultationNoteLinesFa = consultationNoteLinesFa,

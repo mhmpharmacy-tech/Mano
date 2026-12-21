@@ -1,3 +1,4 @@
+import ownerShelfVariantVisuals from '../data/catalog-review/owner-shelf-variant-visuals.json';
 import centralRegistry from '../data/catalog-review/central-asset-registry.json';
 import photoReview from '../../docs/product-photo-review.json';
 
@@ -217,6 +218,12 @@ export function resolveAssetProvenance(
   photoPath?: string | null,
 ): AssetProvenanceBadge {
   const canonicalId = PRODUCT_ID_ALIASES[productIdOrSlug] ?? productIdOrSlug;
+  const reconstruction = ownerShelfVariantVisuals.items.find(row =>
+    row.variantId === canonicalId && row.path === photoPath &&
+    row.visualKind === 'reference_reconstruction' && /^[a-f0-9]{64}$/.test(row.sha256));
+  if (reconstruction) {
+    return { kind: 'PENDING_VERIFICATION', labelFa: 'بازسازی تصویری', detailFa: 'فقط برای شناخت ظاهر بسته؛ متن برچسب و اطلاعات بالینی تأیید نشده‌اند.', assetId: reconstruction.variantId };
+  }
   const byProductId = REGISTRY_ASSETS.find(
     (entry) =>
       entry.productId === canonicalId ||
