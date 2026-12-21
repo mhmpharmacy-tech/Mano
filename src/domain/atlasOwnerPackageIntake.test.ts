@@ -14,7 +14,7 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 143);
+  assert.equal(ledger.entries.length, 150);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
@@ -492,7 +492,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 135);
+  assert.equal(atlasOwnerPackageEntries.length, 142);
   assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 134);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
@@ -853,5 +853,18 @@ test('nine priority derivatives retain their registered hashes and 1600 square l
     const bits = bytes.readUInt32LE(21);
     assert.equal((bits & 0x3fff) + 1, 1600, key);
     assert.equal(((bits >>> 14) & 0x3fff) + 1, 1600, key);
+  }
+});
+
+
+test('shelf follow-up market references remain image and clinical review pending', () => {
+  const keys = ["pack:ardene-baby-moisturizing-75","pack:firooz-baby-body-lavender-300","pack:gmp-prodigest-30","pack:gmp-proflor-pouya-10","pack:gmp-provage-10","pack:takgene-biofem-30","pack:ardene-healing-soothing-50"];
+  for (const key of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key);
+    assert.ok(row, key);
+    assert.equal(row.evidenceType, 'market_reference');
+    assert.equal(row.photo, null);
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    assert.equal(atlasProductPhotoState(key).kind, 'missing');
   }
 });
