@@ -124,7 +124,7 @@ if (regionalPhotos.schemaVersion === 1 && regionalPhotos.scope === 'regional_pho
       productKey:row.productKey, sourceProductKey:row.productKey, name:row.sourceName,
       sourceName:row.sourceName, path:row.path, visualKind:'photographic_reference', regionalPhotographicReference:true,
       clinicalApprovalGranted:false, labelTextVerified:false,
-      limitation:'عکس مرجع شناسایی؛ تطابق دقیق بسته بازار ایران و متن برچسب مستقل تأیید نشده است.'
+      limitation:('limitation' in row && typeof row.limitation==='string') ? row.limitation : 'عکس مرجع شناسایی؛ تطابق دقیق بسته بازار ایران و متن برچسب مستقل تأیید نشده است.'
     }});
   }
 }

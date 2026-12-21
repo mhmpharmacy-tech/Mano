@@ -7,7 +7,6 @@ import { findPublicAtlasProduct, atlasProductPhotoState } from './publicAtlasPro
 
 test('active residual products retain distinct limitations without becoming ordinary product images',()=>{
   for(const [key,kind] of [
-    ['family:trimizan-behvazan-oint-15','same_form_strength_other_brand'],
     ['family:alfamino-400-recall-review','recall_only'],
     ['family:vitabiotics-feroglobin-plus-liquid-200','general_only'],
   ] as const){
@@ -25,14 +24,20 @@ test('removed Mahhakim 60 mL liquid has no Atlas image, search notice or detail 
   assert.equal(findPublicAtlasProduct(key),undefined);
 });
 
-test('Trimizan retains a labeled other-brand reference and no ordinary product image',()=>{
+test('Trimizan uses its own photographic reference without clinical approval',()=>{
   const key='family:trimizan-behvazan-oint-15';
-  const ref=atlasResidualReference(key);
-  assert.equal(ref?.kind,'same_form_strength_other_brand');
-  assert.equal(ref?.path,'/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp');
-  assert.match(ref?.warning??'',/تصویر دقیق ایران دارو یا تریمیزان بهوزان نیست/);
-  assert.match(ref?.warning??'',/برای جایگزینی یا تعیین مصرف استفاده نشود/);
-  assert.equal(findPublicAtlasProduct(key),undefined);
+  const photo=findPublicAtlasProduct(key);
+  assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
+  assert.equal(photo.visual.clinicalApprovalGranted,false);
+  assert.equal(photo.visual.labelTextVerified,false);
+  assert.equal(atlasResidualReference(key),undefined);
+});
+
+test('Exir dextromethorphan 120 mL is explicitly labeled for the 60 mL selection',()=>{
+  const photo=findPublicAtlasProduct('family:dextromethorphan-exir-60');
+  assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
+  assert.match(photo.visual.limitation??'',/۱۲۰.*۶۰/);
+  assert.equal(photo.visual.clinicalApprovalGranted,false);
 });
 
 test('Iran Darou has its own public ointment reference; no label or clinical approval',()=>{
@@ -122,7 +127,6 @@ test('Cosar 250 export photo stays a labeled detail reference with intact proven
 test('detail-only photo references have explicit search notices without exact-photo promotion',()=>{
   const cases=[
     ['family:vitabiotics-feroglobin-plus-liquid-200',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
-    ['family:trimizan-behvazan-oint-15',/برند دیگر.*عکس دقیق/],
     ['family:alfamino-400-recall-review',/فراخوان.*تأیید ایمنی/],
     ['family:pulmicort-cobel-neb-05',/منطقه‌ای.*ایران تأیید نشده/],
     ['family:acetaminophen-daroupakhsh-rectal-325',/بزرگسالان.*راهنمای مصرف کودک نیست/],
@@ -149,7 +153,7 @@ test('reviewed alternate images remain separate from selected-product identity',
   const keys = [
     'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
     'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
-    'family:picolaxin-behsa-15', 'family:dextromethorphan-exir-60',
+    'family:picolaxin-behsa-15',
     'family:famotidine-shayegan',
   ];
   const {atlasProductPhotoState, findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
