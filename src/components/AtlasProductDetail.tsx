@@ -1,3 +1,4 @@
+import iranCompositionEvidence from '../data/catalog-review/20261221-iranian-composition-evidence.json';
 import thymexReconstruction from '../data/catalog-review/thymex-public-reconstruction.json';
 import proFlorReconstruction from '../data/catalog-review/proflor-public-reconstruction.json';
 import { atlasPediatricSafetyNote } from '../domain/atlasPediatricSafetyNotes.ts';
@@ -78,6 +79,14 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
           <figcaption className="text-sm leading-7">مرجع شناسایی ظاهری؛ نوشته‌ها و حجم از روی این بازسازی تأیید نشده‌اند. برای تعیین دوز یا جایگزینی استفاده نشود.</figcaption>
         </figure>
       </details>}
+      {iranCompositionEvidence.entries.filter(row=>row.productKey===productKey).map(row=>
+        <details key={row.productKey} className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" data-testid="iran-composition-evidence">
+          <summary className="cursor-pointer font-bold">ترکیبات گزارش‌شده بسته ایرانی</summary>
+          <p className="text-sm leading-7">{row.note}</p>
+          <ul className="list-disc space-y-1 pr-5 text-sm">{row.ingredients.map((ingredient,index)=><li key={index}>{ingredient}</li>)}</ul>
+          <p className="text-xs">اطلاعات منبع برای شناسایی است. تأیید بالینی و تأیید کامل برچسب انجام نشده است.</p>
+          <div className="flex flex-wrap gap-3">{row.sources.map((url,index)=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-xs underline">منبع {index+1}</a>)}</div>
+        </details>)}
       <nav aria-label="دسترسی به بخش‌های محصول" className="mano-product-steps">
         {([['atlas-package','۱ · ظاهر بسته'],['atlas-identity','۲ · مشخصات'],['atlas-actions','۳ · اقدام بعدی'],['atlas-education','۴ · آموزش']] as const).map(([target,label]) =>
           <button key={target} type="button" onClick={() => { const section = document.getElementById(target); section?.focus({ preventScroll: true }); section?.scrollIntoView({ block: 'start', behavior: 'instant' }); }}>{label}</button>)}
@@ -168,5 +177,6 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
     </>}
   </section>;
 }
+
 
 
