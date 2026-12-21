@@ -4318,12 +4318,12 @@
       "group": "cough",
       "name": "شربت کاف پدیابست",
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره برگ پیچک (عشقه) + عسل + ویتامین C + زینک",
         "form": "شربت",
         "strength": null,
-        "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "کیان سلامت پایدار"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -4424,12 +4424,12 @@
       "group": "supplement",
       "name": "قطره آهن پدیابست",
       "reportedIdentity": {
-        "active": null,
+        "active": "آهن لیپوزومال",
         "form": "قطره",
         "strength": null,
-        "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "pack": "30 mL",
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "کیان سلامت پایدار"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -4508,12 +4508,12 @@
       "group": "cough",
       "name": "شربت زینگاویش ۱۲۰ میلی‌لیتر",
       "reportedIdentity": {
-        "active": null,
+        "active": "آویشن + ختمی + برگ عشقه + زنجبیل + عسل",
         "form": "شربت",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی گلچای",
+        "authorizationHolder": "سلامت گستر آرتیمان"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -4611,12 +4611,12 @@
       "group": "cough",
       "name": "شربت توسیان اطفال ۶۰ میلی‌لیتر",
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره آویشن (استانداردشده بر حسب تیمول و کارواکرول)",
         "form": "شربت",
         "strength": null,
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "گل دارو",
+        "authorizationHolder": "گل دارو"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -4702,12 +4702,12 @@
       "group": "cough",
       "name": "شربت برونکوتیدی ۱۲۰ میلی‌لیتر",
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره آویشن شیرازی (Zataria multiflora؛ استانداردشده بر حسب تیمول و کارواکرول)",
         "form": "شربت",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی تولید دارو",
+        "authorizationHolder": "داروسازی تولید دارو"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -4802,12 +4802,12 @@
       "group": "cough",
       "name": "قطره پلارژین ۳۰ میلی‌لیتر",
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره ریشه پلارگونیوم سیدوئیدز",
         "form": "قطره",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "پارس گیتا دارو",
+        "authorizationHolder": "پارس گیتا دارو"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -4888,12 +4888,12 @@
       "group": "cough",
       "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
       "reportedIdentity": {
-        "active": null,
-        "form": null,
+        "active": "مولتی‌ویتامین و مواد معدنی + ال-لیزین + بیوفلاونوئیدهای مرکبات",
+        "form": "سوسپانسیون خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "ویتا آریا"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5023,12 +5023,12 @@
       "group": "cough",
       "name": "پماد ب ب کلد ۳۰ گرم",
       "reportedIdentity": {
-        "active": null,
+        "active": "اسانس اکالیپتوس + اسانس آویشن + منتول",
         "form": "پماد",
         "strength": null,
         "pack": "30 گرم",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "گل دارو",
+        "authorizationHolder": "گل دارو"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5116,12 +5116,12 @@
       "group": "cough",
       "name": "شربت رسپوویت ۲۰۰ میلی‌لیتر",
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره برگ عشقه + بیوفلاونوئیدهای مرکبات + ویتامین‌های D3، E، C، B12 + سلنیوم + منگنز",
         "form": "شربت",
         "strength": null,
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی امین",
+        "authorizationHolder": "دارو درمان سپهر"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5218,8 +5218,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی آرام پیشداد ارس‌آزما",
+        "authorizationHolder": "داروسازی آرام پیشداد ارس‌آزما"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5278,8 +5278,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی گلچای",
+        "authorizationHolder": "سلامت گستر آرتیمان"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5360,8 +5360,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "مجتمع صنایع دینه ایران",
+        "authorizationHolder": "مجتمع صنایع دینه ایران"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5442,8 +5442,8 @@
         "form": "قطره سوسپانسیون خوراکی",
         "strength": "14 mg/mL",
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": "بنیان سلامت کسری"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5529,8 +5529,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "پارس گیتا دارو",
+        "authorizationHolder": "آلتون"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5559,7 +5559,7 @@
         "strength": null,
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "امید دارو سلامت"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5583,12 +5583,12 @@
       "group": "cough",
       "name": "شربت پلیوم بهشاد دارو",
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره خشک ریشه پلارگونیوم سیدوئیدز",
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بهشاد دارو",
+        "authorizationHolder": "بهشاد دارو"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5631,8 +5631,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بهشاد دارو",
+        "authorizationHolder": "بهشاد دارو"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5676,9 +5676,9 @@
         "active": "عصاره آویشن باغی",
         "form": "شربت خوراکی",
         "strength": null,
-        "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "pack": "140 میلی‌لیتر",
+        "manufacturer": "ایران داروک",
+        "authorizationHolder": "ایران داروک"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5722,8 +5722,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "140 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "ایران داروک",
+        "authorizationHolder": "ایران داروک"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5840,8 +5840,8 @@
         "form": "پودر ساشه خوراکی",
         "strength": null,
         "pack": "30 ساشه 2 گرمی",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "برسام فارمد البرز",
+        "authorizationHolder": "برسام فارمد البرز"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5865,12 +5865,12 @@
       "group": "supplement",
       "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
       "reportedIdentity": {
-        "active": null,
+        "active": "آهن المنتال (فریک گلیسینات) + مولتی‌ویتامین + زینک",
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "افق تولید دارو پارس",
+        "authorizationHolder": "افق تولید دارو پارس"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5899,7 +5899,7 @@
         "strength": null,
         "pack": "150 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "امید دارو سلامت"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5928,7 +5928,7 @@
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "دارو درمان سپهر"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5957,7 +5957,7 @@
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "ویتا آریا"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -5981,12 +5981,12 @@
       "group": "supplement",
       "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
       "reportedIdentity": {
-        "active": null,
+        "active": "آهن + زینک + مس + ویتامین‌های B و C و D3 + عصاره‌های گیاهی",
         "form": "مایع خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "ویتا آریا"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
@@ -6284,8 +6284,8 @@
         "form": "محلول خوراکی",
         "strength": "2 mg/5 mL",
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی رها اصفهان",
+        "authorizationHolder": "داروسازی رها اصفهان"
       },
       "reportedIngredients": [],
       "sourceStatus": "market_reference",
