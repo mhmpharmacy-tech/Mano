@@ -1,0 +1,26 @@
+name: MANO targeted remaining photo candidates
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/photo-review/acquire-remaining-three-20261221.py'
+      - '.github/workflows/mano-remaining-three-candidates.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.head_ref == 'review/remaining-three-photo-candidates-20261221'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --break-system-packages Pillow
+      - run: python3 scripts/photo-review/acquire-remaining-three-20261221.py "$RUNNER_TEMP/candidates"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mano-remaining-three-candidates
+          path: ${{ runner.temp }}/candidates
+          retention-days: 7
+          if-no-files-found: error
