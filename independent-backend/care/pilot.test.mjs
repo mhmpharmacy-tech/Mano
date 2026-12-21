@@ -156,7 +156,7 @@ try{
   await atlas.waitFor();
   const atlasLayout=atlas.getByTestId('atlas-layout-controls');
   const results=atlas.getByTestId('atlas-public-results');
-  assert.equal(await results.getAttribute('data-layout'),'compact');
+  assert.equal(await results.getAttribute('data-layout'),'grid');
   const catalogResults=atlas.getByTestId('atlas-catalog-results');
   assert.equal(await catalogResults.evaluate(el=>el.open),false,'Visual results are prioritized over the full textual list');
   await catalogResults.locator('summary').click();
@@ -199,10 +199,12 @@ try{
   await selectedProduct.waitFor();
   await selectedProduct.press('Enter');
   await atlasPage.getByTestId('atlas-detail-identity-layout').waitFor();
-  const regionalPhoto = atlasPage.getByTestId('atlas-residual-reference');
-  await regionalPhoto.getByRole('heading', {name:'پالمیکورت ۰٫۲۵ mg/mL · تصویر مرجع',exact:true}).waitFor();
-  await regionalPhoto.getByText('تصویر مرجع؛ بسته‌بندی ایران تأیید نشده. غلظت را از روی بستهٔ خودتان بررسی کنید.',{exact:true}).waitFor();
-  assert.equal(await atlasPage.getByTestId('atlas-detail-photo-status').count(),0,'A regional reference is not promoted to the label identity photo');
+  const photoStatus = atlasPage.getByTestId('atlas-detail-photo-status');
+  await photoStatus.waitFor();
+  assert.match(await photoStatus.textContent(),/تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست/);
+  await atlasPage.getByText('Pulmicort 0.25 mg/mL · بسته مرجع خارجی',{exact:false}).waitFor();
+  await atlasPage.getByText(/تطابق دقیق بسته بازار ایران و متن برچسب مستقل تأیید نشده است/).waitFor();
+  assert.equal(await atlasPage.getByTestId('atlas-residual-reference').count(),0,'The selected reference remains explicitly representative');
   await atlasPage.getByRole('button',{name:'بازگشت به اطلس',exact:true}).click();
   await selectedProduct.waitFor();
   assert.equal(await search.inputValue(),returnQuery,'Returning to the Atlas restores the query for this visit');

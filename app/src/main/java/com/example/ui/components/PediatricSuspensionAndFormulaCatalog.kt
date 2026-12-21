@@ -272,10 +272,10 @@ object PediatricSuspensionAndFormulaCatalog {
       ),
       VerifiedInfantFormulaGroup(
         id = "specialty_allergy_lf_soy",
-        titleFa = "شیرخشک تخصصی حساسیت (HA/پپتی)، بدون لاکتوز (LF/AL110) و سویا",
+        titleFa = "شیرخشک تخصصی حساسیت (HA/پپتی)، بدون لاکتوز (LF) و سویا",
         ageRangeFa = "فقط با تجویز پزشک اطفال",
         clinicalRoleFa = "فرمول‌های تخصصی با ترکیبات و کاربردهای متفاوت؛ HA، پپتی، LF و سویا معادل یکدیگر نیستند و انتخاب آن‌ها نیازمند ارزیابی پزشک است.",
-        exampleBrandsFa = listOf("آپتامیل پپتی ۱ و ۲", "نان HA ۱", "نان AL 110", "ببلاک LF", "بیومیل سوی"),
+        exampleBrandsFa = listOf("آپتامیل پپتی ۱ و ۲", "نان HA ۱", "ببلاک LF", "بیومیل سوی"),
         requiresClinicianOrder = true,
         preparationRuleFa = "دستور آماده‌سازی و مدت مصرف پس از بازشدن قوطی باید از برچسب همان فرآورده بررسی شود؛ برای فرمول‌های تخصصی با تیم درمان هماهنگ کنید.",
         safetyNoteFa = "HA با هیدرولیز جزئی برای درمان حساسیت اثبات‌شده به پروتئین شیر گاو مناسب نیست؛ پزشک نوع فرمول درمانی را تعیین می‌کند.",

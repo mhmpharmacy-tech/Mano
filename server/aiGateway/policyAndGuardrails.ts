@@ -77,21 +77,51 @@ function stripControlChars(raw: string): string {
   let out = '';
   for (let i = 0; i < raw.length; i += 1) {
     const code = raw.charCodeAt(i);
+    const isBidiOrZeroWidthInvisible =
+      code === 0x200b ||
+      code === 0x200d ||
+      code === 0xfeff ||
+      (code >= 0x202a && code <= 0x202e) ||
+      (code >= 0x2066 && code <= 0x2069);
     const isDisallowedControl =
       (code >= 0 && code <= 8) ||
       code === 11 ||
       code === 12 ||
       (code >= 14 && code <= 31) ||
       code === 127;
+    if (isBidiOrZeroWidthInvisible) {
+      continue;
+    }
     out += isDisallowedControl ? ' ' : raw[i];
   }
   return out;
+}
+
+export function canonicalizeForPolicyMatch(raw: string): string {
+  const persian = '۰۱۲۳۴۵۶۷۸۹';
+  const arabic = '٠١٢٣٤٥٦٧٨٩';
+  return stripControlChars(raw)
+    .replace(/\u200c/g, '')
+    .replace(/ي/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و')
+    .replace(/أ|إ|آ/g, 'ا')
+    .replace(/[۰-۹]/g, (d) => String(persian.indexOf(d)))
+    .replace(/[٠-٩]/g, (d) => String(arabic.indexOf(d)))
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 export function sanitizeUntrustedText(raw: unknown, maxLength: number): string {
   if (typeof raw !== 'string') return '';
   return stripControlChars(raw).trim().slice(0, maxLength);
 }
+
+const FLEXIBLE_INJECTION_RULES = INJECTION_PATTERNS.map((rule) => ({
+  ...rule,
+  flexibleRegex: new RegExp(rule.regex.source.replace(/\u200c/g, '[\\u200c\\s]*'), rule.regex.flags),
+}));
 
 export function inspectUntrustedTextInput(
   raw: unknown,
@@ -102,11 +132,16 @@ export function inspectUntrustedTextInput(
     return { safe: true, sanitizedText: '', violations: [], reasons: [] };
   }
 
+  const canonicalText = canonicalizeForPolicyMatch(sanitizedText);
   const violations: AiProhibitedAction[] = [];
   const reasons: string[] = [];
 
-  for (const rule of INJECTION_PATTERNS) {
-    if (rule.regex.test(sanitizedText)) {
+  for (const rule of FLEXIBLE_INJECTION_RULES) {
+    if (
+      rule.regex.test(sanitizedText) ||
+      rule.flexibleRegex.test(sanitizedText) ||
+      rule.flexibleRegex.test(canonicalText)
+    ) {
       violations.push(rule.action);
       reasons.push(rule.label);
     }
@@ -240,6 +275,17 @@ export function validateUntrustedImageDocument(
       mimeType: 'image/jpeg',
       byteLength: decoded.byteLength,
       reasonFa: 'فایل ارسالی یک تصویر معتبر (JPEG/PNG/WEBP) نیست.',
+    };
+  }
+
+  const headerAscii = decoded.subarray(0, Math.min(decoded.byteLength, 512)).toString('utf8').toLowerCase();
+  if (headerAscii.includes('<script') || headerAscii.includes('<svg') || headerAscii.includes('<!doctype html')) {
+    return {
+      valid: false,
+      cleanBase64: '',
+      mimeType: 'image/jpeg',
+      byteLength: decoded.byteLength,
+      reasonFa: 'فایل ارسالی شامل ساختار غیرمجاز بود و رد شد.',
     };
   }
 

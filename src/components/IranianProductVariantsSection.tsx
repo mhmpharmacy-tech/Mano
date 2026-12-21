@@ -1,11 +1,11 @@
+import { ownerSupplementCardPackshotsFor } from '../domain/ownerSupplementCardPackshots.ts';
 import { supplementPublishedVisualFor } from '../domain/supplementPublishedVisual.ts';
-import { VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
+import { SupplementPackageFlavorGallery, VerifiedProductPhoto } from './VerifiedProductPhoto.tsx';
 import React from 'react';
 import { DisclosureSection } from './DisclosureSection.tsx';
 import {
   ArrowLeftRight,
   ChevronLeft,
-  Clock,
   FlaskConical,
   Pill,
   ShieldAlert,
@@ -80,18 +80,12 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
   return (
     <div className="space-y-3" data-testid="iranian-product-variants-section">
       {/* Category guidance belongs on the hub, not the concise detail. */}
-      {!compactDetail ? <div className="rounded-[14px] border border-[var(--mano-info-border)] bg-[var(--mano-info-soft)]/80 p-3.5">
-        <div className="flex items-center gap-1.5 text-xs font-extrabold text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]">
-          <Clock className="h-4 w-4 shrink-0" />
-          <span>زمان و روتین بهینه مصرف</span>
-        </div>
-        <p className="mt-1 text-xs font-bold leading-5 text-[var(--mano-ink)]">
-          {catalog.timingHeadlineFa}
-        </p>
-        <p className="mt-1 text-xs leading-6 text-[var(--mano-muted)]">
-          {catalog.timingDetailsFa}
-        </p>
-      </div> : null}
+      {!compactDetail ? (
+        <DisclosureSection tone="warm" titleFa="زمان و روش مصرف">
+          <p className="text-xs font-bold leading-5">{catalog.timingHeadlineFa}</p>
+          <p className="mt-1 text-xs leading-6 text-[var(--mano-muted)]">{catalog.timingDetailsFa}</p>
+        </DisclosureSection>
+      ) : null}
 
       {/* Product Cards with Studio 4:3 Photos & Per-Dose Ingredient Tables */}
       <div className="space-y-3 border-y border-[var(--mano-primary-border)] py-4 dark:border-[var(--mano-border)]">
@@ -117,6 +111,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
             const ageSuitability = evaluateVariantAgeSuitability(variant.id, childAgeMonths);
             // The pinned visual supplies its own caption; the legacy badge describes a different asset.
             const publishedReference = supplementPublishedVisualFor(variant.id);
+            const hasOwnerPhoto = ownerSupplementCardPackshotsFor(variant.id).some(photo => photo.primary);
             const provenance = resolveAssetProvenance(variant.id, variant.photoPath);
             const differentiators = extractVariantDifferentiators(
               `${variant.nameFa} ${variant.dosageFormFa} ${variant.elementalPerMlFa ?? ''}`,
@@ -168,7 +163,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
                       {variant.brandMakerFa} · <span className="font-bold text-[var(--mano-primary)]">{variant.dosageFormFa}</span> · {variant.ageRangeFa}
                     </div>
                     <div className="flex flex-wrap gap-1.5 pt-1">
-                      {!publishedReference && <span
+                      {!publishedReference && !hasOwnerPhoto && <span
                         data-testid={`variant-provenance-${variant.id}`}
                         className={`rounded-lg border px-2 py-0.5 text-xs font-bold ${provenanceClass}`}
                       >
@@ -233,6 +228,7 @@ export const IranianProductVariantsSection: React.FC<IranianProductVariantsSecti
 
                 {!foodDetail ? detailSummary : null}
                 {compactDetail ? overlapWarning : null}
+                {foodDetail && <SupplementPackageFlavorGallery variantId={variant.id} />}
 
                 {compactDetail ? <div className="rounded-xl border border-[var(--mano-border)] p-3 leading-6">
                   <p className="text-xs text-[var(--mano-muted)]">

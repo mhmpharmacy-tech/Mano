@@ -48,7 +48,7 @@ export function PrivateCareScreen({ surface }: { surface: CareSurface }) {
           <SeverityAlert
             severity="danger"
             title="تذکر فوری ایمنی"
-            body="در موارد فوری به اورژانس ۱۱۵ مراجعه کنید؛ این مسیر فقط برای پرسش غیرفوری است."
+            body="در موارد فوری به اورژانس اطفال مراجعه کنید؛ این مسیر فقط برای پرسش غیرفوری است."
           />
         </div>
       ) : null}

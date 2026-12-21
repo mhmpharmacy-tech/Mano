@@ -242,7 +242,7 @@ fun CareFollowUpCard(
 
     if (urgentBeforeCompletion) {
       Text(
-        text = "نشانه هشدار یا بدتر شدن علائم ثبت شده است. منتظر تکمیل فرم یا پاسخ آنلاین نمانید؛ فوراً برای ارزیابی پزشکی اقدام کنید. در وضعیت اورژانسی با ۱۱۵ تماس بگیرید.",
+        text = "نشانه هشدار یا بدتر شدن علائم ثبت شده است. منتظر تکمیل فرم یا پاسخ آنلاین نمانید؛ فوراً برای ارزیابی پزشکی اقدام کنید. در وضعیت اورژانسی به نزدیک‌ترین مرکز اورژانس مراجعه کنید.",
         color = dangerAccent,
         fontWeight = FontWeight.Bold,
         modifier = Modifier.testTag("care_followup_early_urgent").semantics { liveRegion = LiveRegionMode.Assertive },

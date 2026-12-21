@@ -50,52 +50,26 @@ export interface IranianCompareCategory {
 
 export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> = {
   supp_vit_ad_d3: {
-    formsBadgeFa: 'قطره A+D و D3 (الحاوی، پدیابست، دانا)',
+    formsBadgeFa: 'قطره A+D و D3 بر اساس بسته و برند',
     timingHeadlineFa: 'صبح یا ظهر، همراه وعده شیر یا غذا',
     timingDetailsFa:
       'ویتامین‌های A و D محلول در چربی هستند؛ مصرف روزانه در یک ساعت ثابت (ترجیحاً صبح یا ظهر) همراه یا بلافاصله پس از وعده شیر یا غذای کودک جذب بهتری دارد و احتمال فراموشی را کم می‌کند.',
     variants: [
       {
-        id: 'var_vit_ad_drops',
-        nameFa: 'قطره ویتامین A+D نوزادان (الحاوی / داروپخش / شهاب)',
-        brandMakerFa: 'تولید استاندارد داروخانه‌ای ایران',
-        dosageFormFa: 'قطره خوراکی',
-        ageRangeFa: '۱۵ روزگی تا ۲ سال',
-        photoPath: '/assets/images/img_supp_vit_d3.jpg',
-        servingUnitFa: 'حجم مبنا باید از برچسب دقیق فرآورده تعیین شود؛ ضریب عمومی قطره وجود ندارد.',
-        elementalPerMlFa: '۴۰۰ IU D3 + ۱۵۰۰ IU A در ۱ mL',
-        ingredients: [
-          { nameFa: 'ویتامین A (رتینیل پالمیتات)', amountPerDoseFa: '۱۵۰۰ واحد (IU)', roleOrNoteFa: 'حمایت از بینایی، مخاط و ایمنی' },
-          { nameFa: 'ویتامین D3 (کوله‌کلسیفرول)', amountPerDoseFa: '۴۰۰ واحد (IU)', roleOrNoteFa: 'جذب کلسیم و پیشگیری از راشیتیسم' },
-        ],
-        highlightsFa: ['مطابق برنامه کشوری نوزادان', 'قطره‌چکان مدرج', 'دور از نور نگهداری شود'],
-        howToUseFa:
-          'مقدار تجویزی را فقط بر اساس غلظت و وسیله مدرج همان فرآورده با داروساز تطبیق دهید.',
-        timingFa: 'یک‌بار در روز، صبح یا ظهر همراه یا بلافاصله پس از شیر یا غذا.',
-        storageOrSafetyNoteFa: 'در جای خشک و خنک (زیر ۲۵ درجه) و دور از نور مستقیم نگهداری شود.',
-        overlapWarningFa: 'هشدار هم‌پوشانی: هم‌زمان با قطره مولتی‌ویتامین یا قطره آدزیر حاوی A+D مصرف نشود.',
-        searchAliases: 'قطره آ د اد A+D الحاوی داروپخش شهاب نوزاد',
-      },
-      {
-        id: 'var_vit_d3_drops',
-        nameFa: 'قطره ویتامین D3 خالص کودک (پدیابست / ویتان / دانا)',
-        brandMakerFa: 'برندهای رایج داروخانه‌ای ایران',
-        dosageFormFa: 'قطره خوراکی',
-        ageRangeFa: '۱۵ روزگی تا ۶ سال',
-        photoPath: '/assets/images/img_supp_vit_d3.jpg',
-        servingUnitFa: 'در هر دوز مرجع روی برچسب (۱ میلی‌لیتر یا ۱ قطره)',
-        elementalPerMlFa: '۴۰۰ IU D3 در ۱ mL یا ۱ قطره (برچسب چک شود)',
-        ingredients: [
-          { nameFa: 'ویتامین D3 خالص (Cholecalciferol)', amountPerDoseFa: '۴۰۰ واحد (IU)', roleOrNoteFa: 'بدون ویتامین A؛ مناسب شیرخشک غنی‌شده' },
-          { nameFa: 'پایه روغنی MCT / خوراکی', amountPerDoseFa: 'کمک به جذب محلول در چربی', roleOrNoteFa: 'فاقد قند و رنگ مصنوعی' },
-        ],
-        highlightsFa: ['فاقد ویتامین A اضافی', 'مناسب شیرخشک غنی‌شده', 'بررسی غلظت روی جعبه ضروری'],
-        howToUseFa:
-          'برخی برندها ۴۰۰ واحد را در ۱ قطره و برخی در ۱ میلی‌لیتر دارند؛ تنها با قطره‌چکان اختصاصی همان بطری اندازه‌گیری شود و با پزشک یا داروساز هماهنگ شود.',
-        timingFa: 'یک‌بار در روز در ساعت ثابت، بلافاصله پس از شیر یا وعده اصلی غذا.',
-        storageOrSafetyNoteFa: 'از نگهداری در محیط گرم یا نور مستقیم خودداری کنید تا پایداری ویتامین D حفظ شود.',
-        overlapWarningFa: 'دقت حیاتی: پیش از چکاندن، برچسب «۴۰۰ IU در ۱ قطره» یا «۴۰۰ IU در ۱ میلی‌لیتر» را حتماً چک کنید.',
-        searchAliases: 'ویتامین دی۳ D3 پدیابست ویتان دانا قطره دی',
+        id: 'var_vit_d3_pediabest_30',
+        nameFa: "قطره ویتامین D3 پدیابست (PediaBest D3 — ۳۰ میلی‌لیتر)",
+        brandMakerFa: "پدیابست / کیان سلامت پایدار • ۳۰ میلی‌لیتر",
+        dosageFormFa: "قطره خوراکی ویتامین D3",
+        ageRangeFa: "سن مناسب طبق برچسب همین فرآورده و نظر داروساز",
+        servingUnitFa: "واحد و غلظت را از برچسب همین بطری بخوانید؛ قطره و میلی‌لیتر یکسان نیستند.",
+        howToUseFa: "مقدار تجویزشده را با وسیلهٔ اندازه‌گیری همین بسته و نظر داروساز تطبیق دهید.",
+        timingFa: "زمان مصرف طبق برچسب همین فرآورده و دستور داروساز.",
+        storageOrSafetyNoteFa: "شرایط نگهداری و مهلت پس از بازشدن را از برچسب همین بسته بررسی کنید.",
+        overlapWarningFa: "حجم یا تعداد قطرهٔ برند دیگر را تکرار نکنید؛ مجموع ویتامین D از مکمل‌های دیگر را با داروساز بررسی کنید.",
+        searchAliases: "ویتامین دی سه D3 پدیابست PediaBest ۳۰ میلی‌لیتر 30 ml",
+        photoPath: "",
+        ingredients: [{ nameFa: "ویتامین D3 (کوله‌کلسیفرول)", amountPerDoseFa: "طبق جدول همین بسته", roleOrNoteFa: "این کارت مربوط به فرآوردهٔ D3 است، نه پدیابست A+D." }],
+        highlightsFa: ['بستهٔ مستقل پدیابست D3', 'با پدیابست A+D اشتباه نشود'],
       },
       {
         id: 'var_vit_ad_adokid',
@@ -1348,7 +1322,7 @@ export const IRANIAN_GUIDE_CATALOGS: Record<string, IranianGuideProductCatalog> 
         brandMakerFa: 'لابراتوار پارس حیان • ایران',
         dosageFormFa: 'شوینده سندت پمپی',
         ageRangeFa: 'بدو تولد تا ۶ سال',
-        photoPath: '/assets/images/img_hyg_bath_shampoo.jpg',
+        photoPath: '/assets/images/shelf-reference-reconstructions/7a498d7be954e2e913fc5147a4548e6d3b9a9704515d55df256a5b42f6552d8c.webp',
         servingUnitFa: 'ترکیبات کلیدی و مشخصات ایمنی',
         ingredients: [
           { nameFa: 'پایه سندت بدون سولفات (SLS/SLES-Free)', amountPerDoseFa: 'سورفکتانت بسیار ملایم', roleOrNoteFa: 'پاکسازی بدون خشک‌کردن سد پوستی' },

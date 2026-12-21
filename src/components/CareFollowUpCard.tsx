@@ -256,7 +256,7 @@ export const CareFollowUpCard: React.FC<CareFollowUpCardProps> = ({
         />
       </div>
 
-      {urgentBeforeCompletion && <p data-testid="care-followup-early-urgent" role="alert" className="font-bold text-[var(--mano-danger)]">نشانه هشدار یا بدتر شدن علائم ثبت شده است. منتظر تکمیل فرم یا پاسخ آنلاین نمانید؛ فوراً برای ارزیابی پزشکی اقدام کنید. در وضعیت اورژانسی با ۱۱۵ تماس بگیرید.</p>}
+      {urgentBeforeCompletion && <p data-testid="care-followup-early-urgent" role="alert" className="font-bold text-[var(--mano-danger)]">نشانه هشدار یا بدتر شدن علائم ثبت شده است. منتظر تکمیل فرم یا پاسخ آنلاین نمانید؛ فوراً برای ارزیابی پزشکی اقدام کنید. در وضعیت اورژانسی به نزدیک‌ترین مرکز اورژانس مراجعه کنید.</p>}
       {!evaluation && <p role="status" className="text-sm">روند علائم و وضعیت مصرف دارو را مشخص کنید. در صورت وجود نشانه خطر، منتظر تکمیل فرم یا پاسخ داروساز نمانید و فوراً به پزشک یا اورژانس مراجعه کنید.</p>}
       {evaluation && <SeverityAlert
         severity={severity}

@@ -108,7 +108,7 @@ class ManoCloudSyncViewModel(
 
   val scopedPendingConsultations: StateFlow<List<ConsultationRequestDemo>> =
     scopedPendingConsultationsRaw
-      .map { list ->
+.map { list ->
         list.map { item ->
           ConsultationRequestDemo(
             id = item.id,
@@ -126,7 +126,7 @@ class ManoCloudSyncViewModel(
           )
         }
       }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 
   private val _inMemoryPendingDoses = MutableStateFlow<List<TimelineDosePoint>>(emptyList())
 
@@ -143,61 +143,61 @@ class ManoCloudSyncViewModel(
 
   val childProfileState: StateFlow<CloudDataState<ChildProfileDemo?>> =
     repository
-      .observePrimaryChildProfile(currentUserId)
-      .map<ChildProfileDemo?, CloudDataState<ChildProfileDemo?>> { CloudDataState.Success(it) }
-      .catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری پروفایل کودک"))) }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
+.observePrimaryChildProfile(currentUserId)
+.map<ChildProfileDemo?, CloudDataState<ChildProfileDemo?>> { CloudDataState.Success(it) }
+.catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری پروفایل کودک"))) }
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
 
   val doseLogsState: StateFlow<CloudDataState<List<MedicationDoseLogCloud>>> =
     repository
-      .observeDoseLogs(currentUserId)
-      .map<List<MedicationDoseLogCloud>, CloudDataState<List<MedicationDoseLogCloud>>> { CloudDataState.Success(it) }
-      .catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری دفترچه مصرف دارو"))) }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
+.observeDoseLogs(currentUserId)
+.map<List<MedicationDoseLogCloud>, CloudDataState<List<MedicationDoseLogCloud>>> { CloudDataState.Success(it) }
+.catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری دفترچه مصرف دارو"))) }
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
 
   val feverLogsState: StateFlow<CloudDataState<List<FeverLogCloud>>> =
     repository
-      .observeFeverLogs(currentUserId)
-      .map<List<FeverLogCloud>, CloudDataState<List<FeverLogCloud>>> { CloudDataState.Success(it) }
-      .catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری ثبت دمای بدن"))) }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
+.observeFeverLogs(currentUserId)
+.map<List<FeverLogCloud>, CloudDataState<List<FeverLogCloud>>> { CloudDataState.Success(it) }
+.catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری ثبت دمای بدن"))) }
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
 
   val consultationsState: StateFlow<CloudDataState<List<ConsultationRequestDemo>>> =
     repository
-      .observeConsultations(currentUserId)
-      .map<List<ConsultationRequestDemo>, CloudDataState<List<ConsultationRequestDemo>>> { CloudDataState.Success(it) }
-      .catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری درخواست‌های مشاوره"))) }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
+.observeConsultations(currentUserId)
+.map<List<ConsultationRequestDemo>, CloudDataState<List<ConsultationRequestDemo>>> { CloudDataState.Success(it) }
+.catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری درخواست‌های مشاوره"))) }
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
 
   val bookmarkedSlugsState: StateFlow<Set<String>> =
     repository
-      .observeBookmarkedSlugs(currentUserId)
-      .catch { error ->
+.observeBookmarkedSlugs(currentUserId)
+.catch { error ->
         unwrapError(error, "بارگذاری نشانک‌ها")
         emit(emptySet())
       }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptySet())
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptySet())
 
   val visitDraftsState: StateFlow<CloudDataState<List<DoctorVisitDraft>>> =
     repository
-      .observeVisitDrafts(currentUserId)
-      .map<List<DoctorVisitDraft>, CloudDataState<List<DoctorVisitDraft>>> { CloudDataState.Success(it) }
-      .catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری پیش‌نویس‌های ویزیت"))) }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
+.observeVisitDrafts(currentUserId)
+.map<List<DoctorVisitDraft>, CloudDataState<List<DoctorVisitDraft>>> { CloudDataState.Success(it) }
+.catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری پیش‌نویس‌های ویزیت"))) }
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
 
   val vaccineRecordsState: StateFlow<CloudDataState<List<VaccineRecord>>> =
     repository
-      .observeVaccineRecords(currentUserId)
-      .map<List<VaccineRecord>, CloudDataState<List<VaccineRecord>>> { CloudDataState.Success(it) }
-      .catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری پرونده واکسیناسیون"))) }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
+.observeVaccineRecords(currentUserId)
+.map<List<VaccineRecord>, CloudDataState<List<VaccineRecord>>> { CloudDataState.Success(it) }
+.catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری پرونده واکسیناسیون"))) }
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
 
   val syrupScansState: StateFlow<CloudDataState<List<SavedSyrupScan>>> =
     repository
-      .observeSyrupScans(currentUserId)
-      .map<List<SavedSyrupScan>, CloudDataState<List<SavedSyrupScan>>> { CloudDataState.Success(it) }
-      .catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری اسکن‌های دارو"))) }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
+.observeSyrupScans(currentUserId)
+.map<List<SavedSyrupScan>, CloudDataState<List<SavedSyrupScan>>> { CloudDataState.Success(it) }
+.catch { error -> emit(CloudDataState.Error(unwrapError(error, "بارگذاری اسکن‌های دارو"))) }
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), CloudDataState.Loading)
 
   private val _cloudToastFa = MutableStateFlow<String?>(null)
   val cloudToastFa: StateFlow<String?> = _cloudToastFa.asStateFlow()
@@ -791,7 +791,7 @@ class ManoCloudSyncViewModel(
     if (_isSubmittingConsultation.value) return
     if (hasUrgentFlag) {
       val urgentMsg =
-        "در صورت وجود علائم هشدار فوری، مشاوره آنلاین جایگزین معاینه فوری نیست؛ لطفاً بلافاصله با اورژانس ۱۱۵ تماس بگیرید."
+        "در صورت وجود علائم هشدار فوری، مشاوره آنلاین جایگزین معاینه فوری نیست؛ لطفاً بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید."
       _serverConsultationErrorFa.value = urgentMsg
       _cloudToastFa.value = urgentMsg
       return

@@ -114,8 +114,8 @@ export function normalizePlanForToday(
     ? plan.medications.filter((med) => !LEGACY_DEMO_MEDICATION_IDS.has(med.id))
     : plan.medications;
   const normalized = {
-    ...plan,
-    ...metadataUpdates,
+...plan,
+...metadataUpdates,
     // Automatic reminders have never been implemented; an old preference cannot enable them.
     smartRemindersEnabled: false,
     lastCheckoffDayKey: todayKey,
@@ -125,8 +125,8 @@ export function normalizePlanForToday(
   };
   if (legacyRows.length) {
     normalized.legacyUnreviewedMedications = [
-      ...(plan.legacyUnreviewedMedications ?? []),
-      ...legacyRows,
+...(plan.legacyUnreviewedMedications ?? []),
+...legacyRows,
     ];
   }
   return normalized;
@@ -215,7 +215,7 @@ export function buildTreatmentCaregiverShareText(
     lines.push(`شرایط نگهداری ثبت‌شده: ${plan.storageInstructionFa}`);
   }
   lines.push(
-    'هشدار فوری: در صورت بروز کهیر، تورم لب/پلک یا تنگی نفس، دارو را فوراً قطع کرده و با اورژانس ۱۱۵ یا پزشک تماس بگیرید.',
+    'هشدار فوری: در صورت بروز کهیر، تورم لب/پلک یا تنگی نفس، دارو را فوراً قطع کرده و با مرکز اورژانس یا پزشک تماس بگیرید.',
   );
   return lines.join('\n');
 }

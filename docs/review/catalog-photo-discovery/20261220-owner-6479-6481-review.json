@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual_discovery_only",
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "fileName": "IMG_6479.webp",
+      "sha256": "2844ee7a927a4964c2dbd6f700876070ae4efb1d36736d8572f2e7197dddfde2",
+      "observed": "Nature's Plenty Kids Vitamin C 250 mg tube and a second multivitamin tube",
+      "status": "hold",
+      "reason": "Two products in one scene; second label incomplete. Obtain isolated matching packshots.",
+      "identityReference": "https://ebneyamin.ir/Store/natures-plenty-kids-vitamin-c-250-mg-20-effervescent-tablets/"
+    },
+    {
+      "fileName": "IMG_6480.webp",
+      "sha256": "af0960992971d1ce1b315783360c9e2f1d068793cc538d4992f8a72471bdb2fc",
+      "observed": "Asher Collagen oral solution",
+      "status": "hold",
+      "reason": "Scene and hand visible; volume not readable in supplied image. Match the exact pack before publication.",
+      "identityReference": "https://ebneyamin.ir/Store/asher-collagen-oral-solution-500-ml/"
+    },
+    {
+      "fileName": "IMG_6481.webp",
+      "sha256": "0a04b67753b147e0e659d056c4574e2bacc90c9601c1e55865e3418b78cb637e",
+      "observed": "Dr Aid Vitamin C strawberry 250 mg, 20 effervescent tablets",
+      "status": "hold",
+      "reason": "Hand and scene overlap the tube edges; obtain an isolated packshot.",
+      "identityReference": "https://ebneyamin.ir/Store/قرص-جوشان-ویتامین-ث-250-میلی-گرم-با-طعم-توت/"
+    }
+  ]
+}

@@ -20,6 +20,7 @@ class MainActivity : ComponentActivity() {
   private var openTimelineOnLaunch by mutableStateOf(false)
   private var openVaccinesOnLaunch by mutableStateOf(false)
   private var openTreatmentPlanOnLaunch by mutableStateOf(false)
+  private var openMedicationAcademyOnLaunch by mutableStateOf(false)
   private var pendingDeepLinkUri by mutableStateOf<String?>(null)
 
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,6 +42,8 @@ class MainActivity : ComponentActivity() {
             onConsumedVaccinesLaunch = { openVaccinesOnLaunch = false },
             openTreatmentPlanOnLaunch = openTreatmentPlanOnLaunch,
             onConsumedTreatmentPlanLaunch = { openTreatmentPlanOnLaunch = false },
+            openMedicationAcademyOnLaunch = openMedicationAcademyOnLaunch,
+            onConsumedMedicationAcademyLaunch = { openMedicationAcademyOnLaunch = false },
             pendingDeepLinkUri = pendingDeepLinkUri,
             onConsumedDeepLinkUri = { pendingDeepLinkUri = null },
           )
@@ -62,6 +65,7 @@ class MainActivity : ComponentActivity() {
       LAUNCH_TARGET_TIMELINE -> openTimelineOnLaunch = true
       LAUNCH_TARGET_VACCINES -> openVaccinesOnLaunch = true
       LAUNCH_TARGET_TREATMENT_PLAN -> openTreatmentPlanOnLaunch = true
+      LAUNCH_TARGET_MEDICATION_ACADEMY -> openMedicationAcademyOnLaunch = true
     }
     intent.dataString?.takeIf { it.isNotBlank() }?.let { uri ->
       pendingDeepLinkUri = uri
@@ -73,5 +77,6 @@ class MainActivity : ComponentActivity() {
     const val LAUNCH_TARGET_TIMELINE = "timeline"
     const val LAUNCH_TARGET_VACCINES = "vaccines"
     const val LAUNCH_TARGET_TREATMENT_PLAN = "treatment_plan"
+    const val LAUNCH_TARGET_MEDICATION_ACADEMY = "medication_academy"
   }
 }

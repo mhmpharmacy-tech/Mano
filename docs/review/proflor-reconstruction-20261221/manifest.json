@@ -1,0 +1,14 @@
+{
+  "product": "ProFlor Pouya 10 Caps",
+  "status": "reconstruction_review_only",
+  "clinicalApprovalGranted": false,
+  "sourcePage": "https://mosbatesabz.com/product/gostaresh-milad-pharmed-proflor-pouya-caps/",
+  "sourceImage": "https://mosbatesabz.com/wp-content/uploads/2023/11/Gostaresh-Milad-Pharmed-Proflor-Pouya-Caps.jpg",
+  "sourceOriginal": "source-original.jpg",
+  "sourceSha256": "6515772383198fd7893e8bfe8893bd9d75acc2d82ec594dc916012c81f3253d6",
+  "generatedOriginal": "generated-original.png",
+  "generatedSha256": "e30d2428239d0e66294ba768980d17d2092f81941abac4615e641a8215219522",
+  "derivative": "proflor-reconstructed-review.webp",
+  "derivativeSha256": "8e5f085e008c655ee5fc65767c67ae766359e7bf1f44502a86c8e7751762b7a5",
+  "notes": "AI reconstruction. The obscured word was inferred from product composition. Side-panel lettering and barcode may differ from the original. Visual review required before any public identification mapping. No label or clinical verification."
+}

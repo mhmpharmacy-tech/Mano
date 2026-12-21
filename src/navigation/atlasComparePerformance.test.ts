@@ -45,13 +45,23 @@ test('valid pairs provide a keyboard jump to results and a return to either exis
   assert.match(source,/candidate\.key !== other\.key && candidate\.group === other\.group/);
 });
 
-test('a long selected name and literal reported strength stay readable outside the native control',()=>{
+test('a long selected name and literal reported strength stay readable in the selected identity card',()=>{
   const source=readFileSync(new URL('../components/AtlasCompare.tsx',import.meta.url),'utf8');
-  assert.match(source,/<\/select>[\s\S]*?data-testid="atlas-compare-selected-identity"[\s\S]*?<ProductName product=\{selected\}/);
+  assert.match(source, /data-atlas-choice=\{product.key\}/);
+  assert.match(source, /aria-pressed=\{selected\}/);
+  assert.match(source, /data-testid="atlas-compare-selected-identity"[\s\S]*?<ProductName product=\{selected\}/);
   assert.match(source,/const at = strength \? name\.indexOf\(strength\) : -1/);
   assert.match(source,/<bdi dir="auto"[^>]*inline-block[^>]*\[overflow-wrap:anywhere\][^>]*>\{strength\}<\/bdi>/);
   assert.match(source,/name\.slice\(at \+ strength\.length\)[\s\S]*?: name/);
   assert.match(source,/selected\.reportedIdentity\?\.strength && <p[\s\S]*?<bdi dir="auto"[^>]*>\{selected\.reportedIdentity\.strength\}<\/bdi>/);
   assert.match(source,/<ProductName product=\{a\}/);
   assert.match(source,/<ProductName product=\{b\}/);
+});
+
+
+test('atlas provides direct access to search, categories and comparison',()=>{
+  const source=readFileSync(new URL('../screens/ProductAtlasScreen.tsx',import.meta.url),'utf8');
+  assert.match(source,/aria-label="مسیر دسترسی به محصولات"/);
+  assert.match(source,/disclosure.open=true/);
+  assert.match(source,/<AtlasCompare \/>/);
 });

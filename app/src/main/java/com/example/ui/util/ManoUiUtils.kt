@@ -205,7 +205,7 @@ object PharmacyQrCard {
         canvas.drawBitmap(qr, 147.5f, 170f, null)
       }
       canvas.drawText(invitationUrl, 297.5f, 510f, bodyPaint)
-      canvas.drawText("این کارت صرفاً معرفی ارتباط با داروخانه است و جایگزین اورژانس ۱۱۵ نیست.", 297.5f, 560f, bodyPaint)
+      canvas.drawText("این کارت صرفاً معرفی ارتباط با داروخانه است و جایگزین اورژانس اطفال نیست.", 297.5f, 560f, bodyPaint)
       doc.finishPage(page)
 
       val outDir = VisitDraftPdfHelper.visitPdfDirectory(context)
@@ -277,8 +277,8 @@ object VisitDraftPdfHelper {
     val dir = visitPdfDirectory(context)
     val safeName =
       File(requestedName).name
-        .replace(Regex("[^a-zA-Z0-9._-]"), "_")
-        .ifBlank { "mano_document_${System.currentTimeMillis()}.pdf" }
+.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+.ifBlank { "mano_document_${System.currentTimeMillis()}.pdf" }
     val candidate = File(dir, if (safeName.endsWith(".pdf", ignoreCase = true)) safeName else "$safeName.pdf")
     require(candidate.canonicalPath.startsWith("${dir.canonicalPath}${File.separator}")) {
       "Invalid PDF output path"
@@ -362,9 +362,9 @@ object VisitDraftPdfHelper {
 
       val layout =
         StaticLayout.Builder.obtain(fullContent, 0, fullContent.length, bodyPaint, usableWidth)
-          .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-          .setLineSpacing(4f, 1.25f)
-          .build()
+.setAlignment(Layout.Alignment.ALIGN_NORMAL)
+.setLineSpacing(4f, 1.25f)
+.build()
 
       var lineIdx = 0
       var pageNumber = 0
@@ -459,9 +459,9 @@ object VisitDraftPdfHelper {
               }
               val info =
                 android.print.PrintDocumentInfo.Builder(cached.fileName)
-                  .setContentType(android.print.PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
-                  .setPageCount(cached.pageCount)
-                  .build()
+.setContentType(android.print.PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
+.setPageCount(cached.pageCount)
+.build()
               callback.onLayoutFinished(info, true)
             }
 
@@ -553,11 +553,11 @@ object ClinicalReportPdfHelper {
 
       fun makeRtl(text: String, paint: TextPaint, widthPx: Int): StaticLayout =
         StaticLayout.Builder.obtain(text, 0, text.length, paint, widthPx.coerceAtLeast(40))
-          .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-          .setTextDirection(TextDirectionHeuristics.RTL)
-          .setLineSpacing(3.5f, 1.15f)
-          .setIncludePad(false)
-          .build()
+.setAlignment(Layout.Alignment.ALIGN_NORMAL)
+.setTextDirection(TextDirectionHeuristics.RTL)
+.setLineSpacing(3.5f, 1.15f)
+.setIncludePad(false)
+.build()
 
       val fullContent =
         buildString {

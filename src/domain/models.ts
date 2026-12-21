@@ -423,7 +423,7 @@ export interface SavedVisitDraft {
 
 export interface GrowthMeasurementEntry {
   id: string;
-  metricId: 'weight_for_age' | 'height_for_age';
+  metricId: 'weight_for_age' | 'height_for_age' | 'head_circumference_for_age';
   sex: 'boy' | 'girl';
   ageMonths: number;
   measuredValue: number;

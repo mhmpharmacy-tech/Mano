@@ -85,6 +85,8 @@ fun TopicsScreen(
   onNavigateDevices: () -> Unit,
   onNavigate3DStudio: () -> Unit,
   onShowFeedback: (String) -> Unit = {},
+  childAgeMonths: Int? = null,
+  onOpenChildProfile: () -> Unit = {},
 ) {
   val tealAccent = manoSemanticAccent(DeepTeal, DarkPrimary)
 
@@ -121,6 +123,33 @@ fun TopicsScreen(
           },
           testTag = "topics_search_input",
         )
+      }
+
+      item {
+        val childBand = childAgeMonths?.let { com.example.domain.util.HomePriorityEngine.ageBandFromExactMonths(it) }
+        val isMatched = childBand != null && selectedAgeBand == childBand
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          FilterChip(
+            selected = isMatched,
+            onClick = {
+              if (childBand != null) {
+                onAgeSelect(if (isMatched) null else childBand)
+              } else {
+                onShowFeedback("برای فیلتر متناسب با سن، ابتدا سن کودک را در پرونده ثبت کنید.")
+                onOpenChildProfile()
+              }
+            },
+            label = {
+              val ageSuffix = childAgeMonths?.let { " (${com.example.domain.util.PersianNormalizer.toPersianDigits(it.toString())} ماه)" }.orEmpty()
+              Text("متناسب با سن کودک من$ageSuffix", fontWeight = FontWeight.Bold)
+            },
+            modifier = Modifier.minimumInteractiveComponentSize().testTag("topics_match_child_age_chip"),
+          )
+        }
       }
 
       item {
