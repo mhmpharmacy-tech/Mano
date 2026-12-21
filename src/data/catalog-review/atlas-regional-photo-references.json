@@ -1124,6 +1124,122 @@
       "iranianRetailPackVerified": false,
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
+    },
+    {
+      "productKey": "family:dextromethorphan-exir-60",
+      "path": "/assets/images/regional-pack-references/53217664afa499a2b7a0b98e94ce74f9ee5679d2ca98e57bf793eaef655b34ae.webp",
+      "sha256": "53217664afa499a2b7a0b98e94ce74f9ee5679d2ca98e57bf793eaef655b34ae",
+      "sourcePage": "https://www.darooyab.ir/B-1856674819871571/DEXTROMETHORPHAN-EXIR-15MG-5ML-120ML-SYRUP",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/dbf45924-e640-429b-bf9d-105b487d3250_Dextromethorphan%20.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/4968e33511e4d30b4814066e252f1cbb3dfa5f6d45c368d59061e3b1ca761ec3.webp",
+      "sourceSha256": "4968e33511e4d30b4814066e252f1cbb3dfa5f6d45c368d59061e3b1ca761ec3",
+      "sourceDimensions": [
+        296,
+        583
+      ],
+      "sourceMaskPolygon": [
+        [
+          69,
+          22
+        ],
+        [
+          219,
+          19
+        ],
+        [
+          228,
+          36
+        ],
+        [
+          226,
+          100
+        ],
+        [
+          210,
+          110
+        ],
+        [
+          228,
+          151
+        ],
+        [
+          251,
+          192
+        ],
+        [
+          258,
+          234
+        ],
+        [
+          260,
+          486
+        ],
+        [
+          250,
+          535
+        ],
+        [
+          228,
+          561
+        ],
+        [
+          191,
+          574
+        ],
+        [
+          100,
+          573
+        ],
+        [
+          63,
+          557
+        ],
+        [
+          39,
+          526
+        ],
+        [
+          28,
+          480
+        ],
+        [
+          26,
+          231
+        ],
+        [
+          36,
+          184
+        ],
+        [
+          61,
+          139
+        ],
+        [
+          81,
+          109
+        ],
+        [
+          69,
+          96
+        ]
+      ],
+      "sourceName": "شربت دکسترومتورفان اکسیر ۱۵ mg/5 mL، بطری ۱۲۰ میلی‌لیتر · تصویر نماینده",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "دکسترومتورفان هیدروبروماید",
+        "form": "شربت خوراکی",
+        "strength": "15 mg/5 mL",
+        "pack": "60 میلی‌لیتر"
+      },
+      "limitation": "تصویر نماینده شربت اکسیر ۱۲۰ میلی‌لیتر است. حجم محصول انتخابی ۶۰ میلی‌لیتر است؛ مشخصات را از بسته واقعی بررسی کنید.",
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
     }
   ]
 }
