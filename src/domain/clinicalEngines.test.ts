@@ -261,6 +261,31 @@ describe('WhoGrowthStandardsEngine', () => {
     const ht24 = interpolateLms('height_for_age', 'boy', 24.0);
     assert.ok(len23_5.m > ht24.m - 0.5); // 24m length table is slightly higher than standing height
   });
+
+  it('evaluates WHO 0–24m head circumference-for-age and rejects ages above 24 months', () => {
+    const boy0 = evaluateWhoGrowth('head_circumference_for_age', 'boy', 0, 34.4618);
+    assert.ok(boy0);
+    assert.ok(Math.abs(boy0.percentile - 50.0) < 0.2);
+
+    const boy12 = evaluateWhoGrowth('head_circumference_for_age', 'boy', 12, 46.0661);
+    assert.ok(boy12);
+    assert.equal(boy12.zScore, 0);
+
+    const girl0 = evaluateWhoGrowth('head_circumference_for_age', 'girl', 0, 33.8787);
+    assert.ok(girl0);
+    assert.ok(Math.abs(girl0.percentile - 50.0) < 0.2);
+
+    const girl24 = evaluateWhoGrowth('head_circumference_for_age', 'girl', 24, 47.1822);
+    assert.ok(girl24);
+    assert.equal(girl24.zScore, 0);
+
+    // Strictly capped at 24 months
+    assert.equal(evaluateWhoGrowth('head_circumference_for_age', 'boy', 24.5, 48.5), null);
+    assert.equal(evaluateWhoGrowth('head_circumference_for_age', 'girl', 36, 49.0), null);
+    // Out-of-range measurements rejected
+    assert.equal(evaluateWhoGrowth('head_circumference_for_age', 'boy', 6, 20.0), null);
+    assert.equal(evaluateWhoGrowth('head_circumference_for_age', 'boy', 6, 60.0), null);
+  });
 });
 
 describe('VaccinationScheduleEngine', () => {

@@ -176,11 +176,14 @@ import com.example.domain.util.HighFeverClinicalAlert
 import com.example.domain.util.ManoDeepLinkParser
 import com.example.domain.util.PersianNormalizer
 import com.example.domain.util.VaccinationScheduleEngine
+import com.example.notifications.BottleDiscardReminderScheduler
 import com.example.notifications.HighFeverNotificationHelper
 import com.example.notifications.TreatmentPlanNotificationHelper
 import com.example.notifications.TreatmentPlanReminderScheduler
 import com.example.notifications.VaccineNotificationHelper
 import com.example.notifications.VaccineReminderScheduler
+import com.example.ui.components.AcademyPrefsStore
+import com.example.ui.components.SuspensionDiscardTrackerEngine
 import com.example.ui.auth.attemptAutoSignIn
 import com.example.ui.auth.authStateFlow
 import com.example.ui.components.AlertSeverity
@@ -326,6 +329,8 @@ fun ManoApp(
   onConsumedVaccinesLaunch: () -> Unit = {},
   openTreatmentPlanOnLaunch: Boolean = false,
   onConsumedTreatmentPlanLaunch: () -> Unit = {},
+  openMedicationAcademyOnLaunch: Boolean = false,
+  onConsumedMedicationAcademyLaunch: () -> Unit = {},
   pendingDeepLinkUri: String? = null,
   onConsumedDeepLinkUri: () -> Unit = {},
   forceShowOnboarding: Boolean = false,
@@ -347,7 +352,7 @@ fun ManoApp(
   }
   val currentUser: FirebaseUser? by
     (auth?.authStateFlow() ?: remember { flowOf<FirebaseUser?>(null) })
-      .collectAsStateWithLifecycle(initialValue = auth?.currentUser)
+.collectAsStateWithLifecycle(initialValue = auth?.currentUser)
 
   val navController = rememberNavController()
   val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -396,6 +401,7 @@ fun ManoApp(
   val scope = rememberCoroutineScope()
   var showGlobalSearchSheet by remember { mutableStateOf(false) }
   var showVisitDraftSheet by remember { mutableStateOf(false) }
+  var pendingAcademyGuideId by rememberSaveable { mutableStateOf<String?>(null) }
   var manualOnboardingOpen by remember { mutableStateOf(forceShowOnboarding) }
   var isPreviewBannerDismissed by remember { mutableStateOf(false) }
   var localEraseEpoch by remember { mutableIntStateOf(0) }
@@ -654,6 +660,24 @@ fun ManoApp(
     if (openTreatmentPlanOnLaunch) {
       navController.navigate(TreatmentPlanRoute) { launchSingleTop = true }
       onConsumedTreatmentPlanLaunch()
+    }
+  }
+
+  LaunchedEffect(openMedicationAcademyOnLaunch) {
+    if (openMedicationAcademyOnLaunch) {
+      navController.navigate(DevicesRoute) { launchSingleTop = true }
+      onConsumedMedicationAcademyLaunch()
+    }
+  }
+
+  LaunchedEffect(Unit) {
+    withContext(Dispatchers.IO) {
+      runCatching {
+        val academyRecords = AcademyPrefsStore.loadOpened(context)
+        BottleDiscardReminderScheduler.syncAcademyBottles(context, academyRecords)
+        val suspensions = SuspensionDiscardTrackerEngine.loadFromPreferences(context)
+        BottleDiscardReminderScheduler.syncSuspensions(context, suspensions)
+      }
     }
   }
 
@@ -1093,9 +1117,9 @@ fun ManoApp(
           Row(
             modifier =
               Modifier
-                .fillMaxWidth()
-                .padding(horizontal = ManoTheme.spacing.xxs, vertical = ManoTheme.spacing.xs)
-                .testTag("drawer_theme_selector"),
+.fillMaxWidth()
+.padding(horizontal = ManoTheme.spacing.xxs, vertical = ManoTheme.spacing.xs)
+.testTag("drawer_theme_selector"),
             horizontalArrangement = Arrangement.spacedBy(ManoTheme.spacing.xs),
           ) {
             listOf(
@@ -1194,17 +1218,17 @@ fun ManoApp(
                       horizontalArrangement = Arrangement.spacedBy(8.dp),
                       modifier =
                         Modifier
-                          .clip(RoundedCornerShape(14.dp))
-                          .clickable { enterPharmacistWorkspace() }
-                          .padding(vertical = 4.dp, horizontal = 2.dp)
-                          .testTag("topbar_pharmacist_brand"),
+.clip(RoundedCornerShape(14.dp))
+.clickable { enterPharmacistWorkspace() }
+.padding(vertical = 4.dp, horizontal = 2.dp)
+.testTag("topbar_pharmacist_brand"),
                     ) {
                       Box(
                         modifier =
                           Modifier
-                            .size(32.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(colors.lavender.accent),
+.size(32.dp)
+.clip(RoundedCornerShape(10.dp))
+.background(colors.lavender.accent),
                         contentAlignment = Alignment.Center,
                       ) {
                         Icon(
@@ -1236,9 +1260,9 @@ fun ManoApp(
                       horizontalArrangement = Arrangement.spacedBy(8.dp),
                       modifier =
                         Modifier
-                          .clip(RoundedCornerShape(14.dp))
-                          .clickable { returnToFamilyWorkspace() }
-                          .padding(vertical = 4.dp, horizontal = 2.dp),
+.clip(RoundedCornerShape(14.dp))
+.clickable { returnToFamilyWorkspace() }
+.padding(vertical = 4.dp, horizontal = 2.dp),
                     ) {
                       Image(
                         painter = painterResource(R.drawable.img_mano_orbit_hero),
@@ -1272,9 +1296,9 @@ fun ManoApp(
                       shape = RoundedCornerShape(50),
                       modifier =
                         Modifier
-                          .padding(end = 6.dp)
-                          .minimumInteractiveComponentSize()
-                          .testTag("topbar_return_family_btn"),
+.padding(end = 6.dp)
+.minimumInteractiveComponentSize()
+.testTag("topbar_return_family_btn"),
                     ) {
                       Row(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
@@ -1304,9 +1328,9 @@ fun ManoApp(
                       shape = RoundedCornerShape(50),
                       modifier =
                         Modifier
-                          .padding(end = 4.dp)
-                          .minimumInteractiveComponentSize()
-                          .testTag("topbar_pharmacist_portal_btn"),
+.padding(end = 4.dp)
+.minimumInteractiveComponentSize()
+.testTag("topbar_pharmacist_portal_btn"),
                     ) {
                       Row(
                         modifier = Modifier.padding(
@@ -1337,9 +1361,9 @@ fun ManoApp(
                       shape = RoundedCornerShape(50),
                       modifier =
                         Modifier
-                          .padding(end = 4.dp)
-                          .minimumInteractiveComponentSize()
-                          .testTag("topbar_menu"),
+.padding(end = 4.dp)
+.minimumInteractiveComponentSize()
+.testTag("topbar_menu"),
                     ) {
                       Row(
                         modifier = Modifier.padding(
@@ -1392,13 +1416,13 @@ fun ManoApp(
                     Row(
                       modifier =
                         Modifier
-                          .fillMaxWidth()
-                          .padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+.fillMaxWidth()
+.padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                       verticalAlignment = Alignment.CenterVertically,
                       horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                       Text(
-                        text = "همراه آموزشی مراقبت کودک مانو کید؛ جایگزین معاینه پزشک، نسخه رسمی یا اورژانس ۱۱۵ نیست.",
+                        text = "همراه آموزشی مراقبت کودک مانو کید؛ جایگزین معاینه پزشک، نسخه رسمی یا اورژانس اطفال نیست.",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Medium,
                         color = colors.previewBanner.accentInk,
@@ -1782,6 +1806,8 @@ fun ManoApp(
                   onNavigateDevices = { navController.navigate(DevicesRoute) },
                   onNavigate3DStudio = { navController.navigate(SupplementsHygieneRoute) { launchSingleTop = true } },
                   onShowFeedback = viewModel::showToast,
+                  childAgeMonths = com.example.domain.util.LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(effectiveChildProfile, resolvedChildBirthDateEpochMs),
+                  onOpenChildProfile = { navController.navigate(MyChildRoute) { launchSingleTop = true } },
                 )
               }
 
@@ -1868,6 +1894,8 @@ fun ManoApp(
                   onBack = { navController.popBackStack() },
                   onAskPharmacist = { navController.navigate(AskPharmacistRoute()) { launchSingleTop = true } },
                   onCareCards = { navController.navigate(CareCardsRoute) { launchSingleTop = true } },
+                  childAgeMonths = com.example.domain.util.LiquidDoseVisualizerEngine.initialAgeMonthsFromProfile(effectiveChildProfile, resolvedChildBirthDateEpochMs),
+                  onOpenChildProfile = { navController.navigate(MyChildRoute) { launchSingleTop = true } },
                 )
               }
 
@@ -1880,6 +1908,10 @@ fun ManoApp(
                   onNavigateNutrition = { navController.navigate(NutritionRoute) { launchSingleTop = true } },
                   childProfile = effectiveChildProfile,
                   childBirthDateEpochMs = resolvedChildBirthDateEpochMs,
+                  onNavigateMedicationAcademy = { guideId ->
+                    pendingAcademyGuideId = guideId
+                    navController.navigate(DevicesRoute) { launchSingleTop = true }
+                  },
                 )
               }
 
@@ -1964,6 +1996,10 @@ fun ManoApp(
                   currentUser = currentUser,
                   staffAccess = staffAccessStatus,
                   onOpenPharmacistPortal = { navController.navigate(PharmacistPortalRoute) { launchSingleTop = true } },
+                  onNavigateMedicationAcademy = { guideId ->
+                    pendingAcademyGuideId = guideId
+                    navController.navigate(DevicesRoute) { launchSingleTop = true }
+                  },
                 )
               }
 
@@ -1971,11 +2007,21 @@ fun ManoApp(
                 val uid = currentUser?.uid
                 androidx.compose.runtime.key(uid) {
                   val measurements by remember(uid) { viewModel.growthHistory(uid) }
-                    .collectAsStateWithLifecycle(initialValue = emptyList())
+.collectAsStateWithLifecycle(initialValue = emptyList())
                   GrowthScreen(
                     openHistory = entry.savedStateHandle.get<Boolean>("open_growth_history") == true,
                     history = measurements,
-                    onSaveMeasurement = { weight, height -> viewModel.saveGrowthMeasurement(uid, weight, height) },
+                    onSaveMeasurement = { weight, height, headCirc, ageMonths, sexId ->
+                      viewModel.saveGrowthMeasurement(
+                        uid = uid,
+                        weightKg = weight,
+                        heightCm = height,
+                        headCircumferenceCm = headCirc,
+                        ageMonthsAtMeasurement = ageMonths,
+                        sexId = sexId,
+                      )
+                    },
+                    onDeleteMeasurement = { id -> viewModel.deleteGrowthMeasurement(uid, id) },
                     selectedAgeBand = selectedAgeBand,
                     milestones = viewModel.milestonesForAge(selectedAgeBand),
                     checkedMilestoneIds = checkedMilestoneIds,
@@ -2113,6 +2159,7 @@ fun ManoApp(
                   onNavigateSupplementsHygiene = {
                     navController.navigate(SupplementsHygieneRoute) { launchSingleTop = true }
                   },
+                  initialAcademyGuideId = pendingAcademyGuideId,
                 )
               }
 
@@ -2513,6 +2560,11 @@ fun ManoApp(
               }
 
               composable<ClinicalVisitSheetRoute> {
+                val visitUid = currentUser?.uid
+                val visitGrowthHistory = key(visitUid) {
+                  remember(visitUid) { viewModel.growthHistory(visitUid) }
+                    .collectAsStateWithLifecycle(initialValue = emptyList()).value
+                }
                 ClinicalVisitSheetScreen(
                   profile = effectiveChildProfile,
                   g6pdStatus = childG6pdStatus,
@@ -2527,6 +2579,7 @@ fun ManoApp(
                   treatmentPlan = treatmentPlan,
                   heightCmText = effectiveChildHeightCm,
                   birthDateEpochMs = resolvedChildBirthDateEpochMs,
+                  growthHistory = visitGrowthHistory,
                   recentSyrupScans = effectiveSyrupScans,
                   recentLabReviews = if (currentUser == null) savedLabReviews else emptyList(),
                   recentVisitDrafts = effectiveSavedVisitDrafts,
@@ -2745,7 +2798,7 @@ fun ManoApp(
             ) { cached ->
               val titleFa = (visitDraftUiState as? com.example.ui.viewmodel.VisitDraftUiState.Ready)?.titleFa ?: "گزارش ویزیت مانو کید"
               com.example.ui.util.VisitDraftPdfHelper.printCachedPdf(context, cached, titleFa)
-                .onFailure { err ->
+.onFailure { err ->
                   viewModel.showToast("راه‌اندازی چاپ انجام نشد: ${err.localizedMessage ?: "خطای دستگاه"}")
                 }
             }
@@ -2758,14 +2811,14 @@ fun ManoApp(
             ) { cached ->
               val titleFa = (visitDraftUiState as? com.example.ui.viewmodel.VisitDraftUiState.Ready)?.titleFa ?: "گزارش ویزیت مانو کید"
               com.example.ui.util.VisitDraftPdfHelper.shareCachedPdf(context, cached, titleFa)
-                .onFailure { err ->
+.onFailure { err ->
                   viewModel.showToast("اشتراک‌گذاری PDF انجام نشد: ${err.localizedMessage ?: "اپلیکیشن مناسب یافت نشد"}")
                 }
             }
           },
           onOpenCachedPdf = { cached ->
             com.example.ui.util.VisitDraftPdfHelper.openCachedPdf(context, cached)
-              .onFailure {
+.onFailure {
                 viewModel.showToast("نمایشگر PDF روی این دستگاه یافت نشد؛ می‌توانید فایل را چاپ یا ارسال کنید.")
               }
           },
@@ -2800,11 +2853,11 @@ fun ManoApp(
           Column(
             modifier =
               Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .imePadding()
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .verticalScroll(rememberScrollState()),
+.fillMaxWidth()
+.navigationBarsPadding()
+.imePadding()
+.padding(horizontal = 16.dp, vertical = 8.dp)
+.verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp),
           ) {
             Row(
@@ -2843,7 +2896,7 @@ fun ManoApp(
               SeverityAlert(
                 severity = AlertSeverity.DANGER,
                 title = "توجه فوری در موضوعات پرخطر",
-                body = "در نوزاد زیر ۳ ماه با تب ۳۸ درجه، تنگی نفس یا بی‌حالی شدید بلافاصله به اورژانس ۱۱۵ مراجعه کنید.",
+                body = "در نوزاد زیر ۳ ماه با تب ۳۸ درجه، تنگی نفس یا بی‌حالی شدید بلافاصله به اورژانس اطفال مراجعه کنید.",
                 showCautionMascot = true,
               )
             }
@@ -2882,9 +2935,9 @@ fun ManoApp(
                     border = resultBorder,
                     modifier =
                       Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable {
+.fillMaxWidth()
+.clip(RoundedCornerShape(14.dp))
+.clickable {
                           showGlobalSearchSheet = false
                           navController.navigate(TopicDetailRoute(art.slug))
                         },
@@ -2906,9 +2959,9 @@ fun ManoApp(
                     border = resultBorder,
                     modifier =
                       Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable {
+.fillMaxWidth()
+.clip(RoundedCornerShape(14.dp))
+.clickable {
                           showGlobalSearchSheet = false
                           viewModel.setFaqSearchQuery(uiState.globalSearchQuery)
                           navController.navigate(FaqRoute(uiState.globalSearchQuery))
@@ -2931,13 +2984,13 @@ fun ManoApp(
               border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
               modifier =
                 Modifier
-                  .fillMaxWidth()
-                  .clip(RoundedCornerShape(14.dp))
-                  .clickable {
+.fillMaxWidth()
+.clip(RoundedCornerShape(14.dp))
+.clickable {
                     showGlobalSearchSheet = false
                     navController.navigate(AskPharmacistRoute("otc")) { launchSingleTop = true }
                   }
-                  .testTag("global_search_ask_pharmacist_cta"),
+.testTag("global_search_ask_pharmacist_cta"),
             ) {
               ListItem(
                 colors = resultItemColors,
@@ -3031,9 +3084,9 @@ private fun ManoFloatingBottomNavBar(
     BoxWithConstraints(
       modifier =
         Modifier
-          .fillMaxWidth()
-          .navigationBarsPadding()
-          .padding(horizontal = spacing.sm, vertical = 6.dp),
+.fillMaxWidth()
+.navigationBarsPadding()
+.padding(horizontal = spacing.sm, vertical = 6.dp),
     ) {
       val tabCount = tabs.size.coerceAtLeast(1)
       val slotGap = spacing.xxs
@@ -3055,9 +3108,9 @@ private fun ManoFloatingBottomNavBar(
           shape = itemShape,
           modifier =
             Modifier
-              .offset(x = pillOffsetX)
-              .width(slotWidth)
-              .height(54.dp),
+.offset(x = pillOffsetX)
+.width(slotWidth)
+.height(54.dp),
         ) {
           Box(
             modifier = Modifier.fillMaxSize().padding(top = 4.dp),
@@ -3066,10 +3119,10 @@ private fun ManoFloatingBottomNavBar(
             Box(
               modifier =
                 Modifier
-                  .width(animatedAccentWidth)
-                  .height(3.dp)
-                  .clip(RoundedCornerShape(50))
-                  .background(animatedPillAccent),
+.width(animatedAccentWidth)
+.height(3.dp)
+.clip(RoundedCornerShape(50))
+.background(animatedPillAccent),
             )
           }
         }
@@ -3104,10 +3157,10 @@ private fun ManoFloatingBottomNavBar(
             shape = itemShape,
             modifier =
               Modifier
-                .weight(1f)
-                .height(54.dp)
-                .minimumInteractiveComponentSize()
-                .testTag(tab.tag),
+.weight(1f)
+.height(54.dp)
+.minimumInteractiveComponentSize()
+.testTag(tab.tag),
           ) {
             Column(
               modifier = Modifier.fillMaxSize().padding(top = 8.dp, bottom = 5.dp, start = spacing.xxs, end = spacing.xxs),

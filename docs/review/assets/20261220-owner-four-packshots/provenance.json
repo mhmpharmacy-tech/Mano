@@ -1,0 +1,14 @@
+{
+  "productKey": "family:coamoxiclav-tehranchemie-125",
+  "sourceFile": "tehranchemie-source.png",
+  "sourceSha256": "4ce3c909d3450f23a6e4b91c932cd1665b5a5984deb694339fd803bb3e2252c6",
+  "normalizedFile": "tehranchemie-normalized.webp",
+  "normalizedSha256": "ffed039e3ecf73672a1c6bc53bb82b6c8c8448dcec68234091ac416890ba74a8",
+  "otherProducts": [
+    "family:cephalexin-kowsar-250",
+    "family:cephalexin-loghman-250"
+  ],
+  "foreignReference": "GSK Flixotide 125 mcg, 120 doses",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false
+}

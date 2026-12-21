@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "decisions": [
+    {
+      "productKey": "family:alfamino-400-recall-review",
+      "decision": "owner_visual_approved",
+      "scope": "recall_identification_only",
+      "date": "2026-12-21",
+      "clinicalApprovalGranted": false
+    },
+    {
+      "productKey": "family:tamavir-60-75",
+      "decision": "concentration_confirmed",
+      "strength": "60 mg/5 mL",
+      "pack": "75 mL",
+      "sourcePage": "https://daroomaroo.com/product/پودر-برای-تهیه-سوسپانسیون-تاماویر-60-میل/",
+      "clinicalApprovalGranted": false
+    }
+  ]
+}

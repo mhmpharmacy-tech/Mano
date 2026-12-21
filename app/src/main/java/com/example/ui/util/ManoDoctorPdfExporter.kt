@@ -772,6 +772,7 @@ object ManoDoctorPdfExporter {
     val checkedMilestones = milestones.filter { it.id in checkedMilestoneIds }
     val latestWeight = history.filter { it.weightKg > 0.0 }.maxByOrNull { it.recordedAtMs }
     val latestHeight = history.filter { (it.heightCm ?: 0.0) > 0.0 }.maxByOrNull { it.recordedAtMs }
+    val latestHeadCirc = history.filter { (it.headCircumferenceCm ?: 0.0) > 0.0 }.maxByOrNull { it.recordedAtMs }
 
     builder.drawKeyValueGrid(
       listOf(
@@ -779,6 +780,7 @@ object ManoDoctorPdfExporter {
         "سن / رده سنی" to ageLabel,
         "آخرین وزن ثبت‌شده" to (latestWeight?.let { "${formatDecimalFa(it.weightKg)} کیلوگرم" } ?: "ثبت‌نشده"),
         "آخرین قد ثبت‌شده" to (latestHeight?.heightCm?.let { "${formatDecimalFa(it)} سانتی‌متر" } ?: "ثبت‌نشده"),
+        "آخرین دور سر ثبت‌شده" to (latestHeadCirc?.headCircumferenceCm?.let { "${formatDecimalFa(it)} سانتی‌متر" } ?: "ثبت‌نشده"),
         "حساسیت / سابقه مهم" to (childProfile?.allergiesFa?.takeIf { it.isNotBlank() } ?: "ذکر نشده"),
         "مهارت‌های رشدی ثبت‌شده" to "${PersianNormalizer.toPersianDigits(checkedMilestones.size.toString())} از ${PersianNormalizer.toPersianDigits(milestones.size.toString())} مورد",
       ),
@@ -789,6 +791,7 @@ object ManoDoctorPdfExporter {
     val deltasById = mutableMapOf<String, String>()
     var prevWeight: Double? = null
     var prevHeight: Double? = null
+    var prevHeadCirc: Double? = null
     chronological.forEach { m ->
       val parts = mutableListOf<String>()
       if (m.weightKg > 0.0) {
@@ -800,11 +803,17 @@ object ManoDoctorPdfExporter {
         if (prevHeight != null) parts.add("قد: ${formatSignedDeltaFa(h - prevHeight!!, "cm")}")
         prevHeight = h
       }
+      val hc = m.headCircumferenceCm
+      if (hc != null && hc > 0.0) {
+        if (prevHeadCirc != null) parts.add("دور سر: ${formatSignedDeltaFa(hc - prevHeadCirc!!, "cm")}")
+        prevHeadCirc = hc
+      }
       deltasById[m.id] = if (parts.isEmpty()) "ثبت اولیه" else parts.joinToString(" | ")
     }
 
     val weightPoints = chronological.filter { it.weightKg > 0.0 }.map { it.recordedAtMs to it.weightKg }
     val heightPoints = chronological.mapNotNull { m -> m.heightCm?.takeIf { it > 0.0 }?.let { m.recordedAtMs to it } }
+    val headCircPoints = chronological.mapNotNull { m -> m.headCircumferenceCm?.takeIf { it > 0.0 }?.let { m.recordedAtMs to it } }
 
     if (weightPoints.size >= 2) {
       builder.drawGrowthMiniChart(
@@ -822,6 +831,14 @@ object ManoDoctorPdfExporter {
         points = heightPoints,
       )
     }
+    if (headCircPoints.size >= 2) {
+      builder.drawGrowthMiniChart(
+        titleFa = "روند دور سر ثبت‌شده (سانتی‌متر، ۰ تا ۲۴ ماه)",
+        unitFa = "cm",
+        lineColor = AndroidColor.rgb(25, 118, 165),
+        points = headCircPoints,
+      )
+    }
 
     if (chronological.isNotEmpty()) {
       val newestFirst = chronological.asReversed()
@@ -829,26 +846,28 @@ object ManoDoctorPdfExporter {
         newestFirst.mapIndexed { idx, m ->
           val weightText = if (m.weightKg > 0.0) "${formatDecimalFa(m.weightKg)} kg" else "—"
           val heightText = m.heightCm?.takeIf { it > 0.0 }?.let { "${formatDecimalFa(it)} cm" } ?: "—"
+          val headCircText = m.headCircumferenceCm?.takeIf { it > 0.0 }?.let { "${formatDecimalFa(it)} cm" } ?: "—"
           listOf(
             PersianNormalizer.toPersianDigits((idx + 1).toString()),
             if (m.recordedAtMs > 0L) VaccinationScheduleEngine.formatPersianDate(m.recordedAtMs) else "نامشخص",
             weightText,
             heightText,
+            headCircText,
             deltasById[m.id].orEmpty(),
           )
         }
       builder.drawRtlTable(
         headingFa = "جدول تاریخچه اندازه‌گیری‌های رشد (جدیدترین به قدیمی‌ترین)",
-        columnsFa = listOf("ردیف", "تاریخ ثبت", "وزن (kg)", "قد (cm)", "تغییر نسبت به ثبت قبلی"),
-        colWeights = listOf(0.45f, 1.15f, 0.9f, 0.9f, 1.5f),
+        columnsFa = listOf("ردیف", "تاریخ ثبت", "وزن (kg)", "قد (cm)", "دور سر (cm)", "تغییر نسبت به ثبت قبلی"),
+        colWeights = listOf(0.4f, 1.0f, 0.78f, 0.78f, 0.84f, 1.4f),
         rows = tableRows,
-        boldColumns = setOf(2, 3),
-        centeredColumns = setOf(0, 2, 3),
+        boldColumns = setOf(2, 3, 4),
+        centeredColumns = setOf(0, 2, 3, 4),
       )
     } else {
       builder.drawSectionCard(
         headingFa = "جدول اندازه‌گیری‌های رشد",
-        linesFa = listOf("هنوز وزن یا قدی در این دفتر ثبت نشده است."),
+        linesFa = listOf("هنوز وزن، قد یا دور سری در این دفتر ثبت نشده است."),
       )
     }
 

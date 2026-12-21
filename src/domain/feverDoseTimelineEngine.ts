@@ -1,9 +1,10 @@
 import type {
   AlertSeverity,
   ChildProfile,
-  TimelineDosePoint,
   TimelineTempPoint,
 } from './models.ts';
+import type { TimelineDosePoint } from './models.ts';
+export type { TimelineDosePoint } from './models.ts';
 import { clinicalRuleReviewStatus } from './clinicalRuleReview.ts';
 import { resolveClinicalAge, shouldShowFeverAlert } from './clinicalAge.ts';
 import { toAsciiDigits } from './persianNormalizer.ts';
@@ -300,12 +301,12 @@ export function buildTimelineSnapshot(
   const windowStart = nowMs - WINDOW_24H_MS;
 
   const allTemps = feverLogs
-    .filter((t) => t.timestampMs >= windowStart && t.timestampMs <= nowMs + 60_000)
-    .sort((a, b) => a.timestampMs - b.timestampMs);
+.filter((t) => t.timestampMs >= windowStart && t.timestampMs <= nowMs + 60_000)
+.sort((a, b) => a.timestampMs - b.timestampMs);
 
   const allDoses = doseLogs
-    .filter((d) => d.timestampMs >= windowStart && d.timestampMs <= nowMs + 60_000)
-    .sort((a, b) => a.timestampMs - b.timestampMs);
+.filter((d) => d.timestampMs >= windowStart && d.timestampMs <= nowMs + 60_000)
+.sort((a, b) => a.timestampMs - b.timestampMs);
 
   const latestTempCelsius = allTemps.length > 0 ? allTemps[allTemps.length - 1].tempCelsius : null;
   const peakTemp24h =
@@ -387,7 +388,7 @@ export function evaluateHighFeverAlert(
         ? 'سن واقعی کودک مشخص نیست یا منابع سن با هم ناسازگارند؛ تب ۳۸ درجه یا بیشتر را برای ارزیابی فوری حضوری با پزشک مطرح کنید و خودسرانه دارو ندهید.'
       : `دمای ثبت‌شده ${childLabel}در ساعت ${latestHigh.timeLabelFa} (توسط ${latestHigh.caregiverFa}) به ${tempStr} رسیده و از آستانه ۳۹.۰°C فراتر رفته است. لطفاً وضعیت کودک را فوری بررسی کرده و برای ویزیت به پزشک یا مرکز درمانی مراجعه کنید.`,
     checklistFa: [
-      'در صورت بی‌حالی شدید، خواب‌آلودگی غیرعادی، تنفس تند یا تشنج فوراً با اورژانس ۱۱۵ تماس بگیرید.',
+      'در صورت بی‌حالی شدید، خواب‌آلودگی غیرعادی، تنفس تند یا تشنج بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید.',
       'در نوزاد زیر ۳ ماه حتی تب ۳۸.۰°C نیازمند ارجاع فوری و اورژانسی است.',
       'از پاشویه با آب یخ یا الکل و دادن خودسرانه آسپیرین اکیداً خودداری کنید.',
       'گزارش ۲۴ ساعته خط زمانی و نوبت داروهای داده‌شده را همراه داشته باشید.',
@@ -414,9 +415,9 @@ export function buildDoctorTimelineReportFa(
     lines.push('• موردی ثبت نشده است');
   } else {
     [...snapshot.tempPoints]
-      .reverse()
-      .slice(0, 8)
-      .forEach((t) => {
+.reverse()
+.slice(0, 8)
+.forEach((t) => {
         lines.push(`• ${t.timeLabelFa}: ${formatTempC(t.tempCelsius)} (${t.siteFa}) — توسط ${t.caregiverFa}`);
       });
   }
@@ -425,9 +426,9 @@ export function buildDoctorTimelineReportFa(
     lines.push('• موردی ثبت نشده است');
   } else {
     [...snapshot.dosePoints]
-      .reverse()
-      .slice(0, 8)
-      .forEach((d) => {
+.reverse()
+.slice(0, 8)
+.forEach((d) => {
         const notePart = d.noteFa.trim() ? ` (${d.noteFa})` : '';
         lines.push(`• ${d.givenAtLabelFa}: ${d.medicationNameFa} — ${d.volumeMlText}${notePart}`);
       });

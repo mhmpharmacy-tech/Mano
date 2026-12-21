@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual source review only",
+  "clinicalApprovalGranted": false,
+  "runtimePublication": false,
+  "entries": [
+    {
+      "id": "dayomeg",
+      "nameFa": "شربت دیومگ امگا ۳ دایونیکس",
+      "pack": "۱۵۰ میلی‌لیتر",
+      "sourcePage": "https://asamdaroo.com/product/dayonix-daymeg-omega-3-150ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/06/Dayonix-Daymeg-Omega-3-150.jpg",
+      "originalSha256": "0cd9a33ca6e785720a3b77922d2671ad12ccad38f80d3d64caef497e159af17e",
+      "outputSha256": "08ca0f2e586152c13dec426bdeefcb36de538a011c128d76f760422edc8e7438",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "clinicalApprovalGranted": false,
+      "outputFile": "dayomeg.webp",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "canvas": [
+        1600,
+        1600
+      ],
+      "longEdgeOccupancy": 0.82,
+      "status": "review_only",
+      "visualReview": "front label compared with supplied shelf photo; exact pack label requires final verification",
+      "gitBlob": "33f6ae7464c249f91bd56d6ac74493847cb09329"
+    },
+    {
+      "id": "kidsfizz",
+      "nameFa": "قرص جوشان کیدز فیز یوروویتال",
+      "pack": "۲۰ عدد، طعم کولا",
+      "sourcePage": "https://darunet.com/product/eurhovital-kids-fizz-eff-tablets/",
+      "sourceImage": "https://darunet.com/wp-content/uploads/2026/01/قرص-جوشان-کیدز-فیز-یوروویتال-2.webp",
+      "originalSha256": "69d46a9443d7c1a5b0f4371659ae3bcb4aab865087c5c098ab3e49c118df3e18",
+      "outputSha256": "cc70923bf1f36eee5c50acf44832c09c1e9327c2764b93ccca76eb20e5ee39f5",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "clinicalApprovalGranted": false,
+      "outputFile": "kidsfizz.webp",
+      "sourceSize": [
+        1000,
+        1000
+      ],
+      "canvas": [
+        1600,
+        1600
+      ],
+      "longEdgeOccupancy": 0.82,
+      "status": "review_only",
+      "visualReview": "front label compared with supplied shelf photo; exact pack label requires final verification",
+      "gitBlob": "a863cee61bf07233f554102b61b1ce74ebc01f33"
+    },
+    {
+      "id": "attentalin",
+      "nameFa": "شربت اتنتالین",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "sourcePage": "https://www.medicib.com/product/1052/شربت-اتنتالین",
+      "sourceImage": "https://www.medicib.com/storage/legacy/medicib/product/Slide4%2818%29.JPG",
+      "originalSha256": "f42817327191503ad81dfec1722dad3d204cdf2aa8e8baec6ca391052eaf1e3a",
+      "outputSha256": "76824357adbe0f0d2b2577e4107407943d50df5fdd81e1788a19feecbf605608",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "clinicalApprovalGranted": false,
+      "outputFile": "attentalin.webp",
+      "sourceSize": [
+        463,
+        623
+      ],
+      "canvas": [
+        1600,
+        1600
+      ],
+      "longEdgeOccupancy": 0.82,
+      "status": "review_only",
+      "visualReview": "front label compared with supplied shelf photo; exact pack label requires final verification",
+      "gitBlob": "32cb46cd80c1c53f3d6e45410eafaa670cbaac40"
+    }
+  ]
+}

@@ -183,7 +183,7 @@ fun VerifiedPediatricOtcPackagingCard(modifier: Modifier = Modifier) {
                   color = colors.packshotStage,
                   shape = RoundedCornerShape(14.dp),
                   border = BorderStroke(0.8.dp, manoBorderColor().copy(alpha = 0.65f)),
-                  modifier = Modifier.fillMaxWidth().aspectRatio(4f / 3f),
+                  modifier = Modifier.fillMaxWidth().aspectRatio(1f),
                 ) {
                   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     if (item.photoResId != 0) {

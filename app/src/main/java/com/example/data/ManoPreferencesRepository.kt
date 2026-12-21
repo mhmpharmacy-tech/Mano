@@ -413,6 +413,15 @@ class ManoPreferencesRepository(private val context: Context) {
     }
   }
 
+  suspend fun deleteGrowthMeasurement(uid: String?, id: String) {
+    val key = scopedKey("growth_history", uid ?: "local")
+    context.manoDataStore.edit { prefs ->
+      val current: List<GrowthMeasurement> = decodeList(prefs[key])
+      val updated = current.filterNot { it.id == id }
+      prefs[key] = json.encodeToString(updated)
+    }
+  }
+
   suspend fun saveScopedChildProfile(uid: String, profile: ChildProfileDemo, pendingCloudSync: Boolean) {
     val key = scopedKey("scoped_profile", uid)
     val wrapped = ScopedPendingChildProfile(profile = profile, pendingCloudSync = pendingCloudSync)

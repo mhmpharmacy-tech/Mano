@@ -15,7 +15,7 @@ object AiOfflineFallbacks {
     SafetyChecklistAiJson(
       checklistTitleFa = "هشدار فوری اورژانس — ${req.primaryFlow.titleFa}",
       urgencySummaryFa =
-        "بر اساس موتور قطعی غربالگری، علائم ثبت‌شده نیازمند مراجعه فوری به اورژانس (تماس با ۱۱۵) است. مراقبت خانگی متوقف شده و هوش مصنوعی اجازه تغییر این هشدار را ندارد.",
+        "بر اساس موتور قطعی غربالگری، علائم ثبت‌شده نیازمند مراجعه فوری به اورژانس (مراجعه به مرکز اورژانس) است. مراقبت خانگی متوقف شده و هوش مصنوعی اجازه تغییر این هشدار را ندارد.",
       immediateEmergencySignsFa =
         req.primaryFlow.redFlags.filter { it.isImmediateEmergency }.map { it.labelFa }.ifEmpty {
           listOf("هر علامت تنگی نفس، بی‌حالی شدید، تشنج یا تب بالای ۳۸ درجه در نوزاد زیر ۳ ماه")
@@ -23,7 +23,7 @@ object AiOfflineFallbacks {
       sameDayPediatricianVisitSignsFa = req.primaryFlow.escalationCriteriaFa,
       homeMonitoringChecklistFa =
         listOf(
-          "هم‌اکنون با اورژانس ۱۱۵ تماس بگیرید یا کودک را به نزدیک‌ترین مرکز درمانی برسانید.",
+          "هم‌اکنون با اورژانس اطفال تماس بگیرید یا کودک را به نزدیک‌ترین مرکز درمانی برسانید.",
           "عدد دما، زمان آخرین دارو و تغذیه کودک را یادداشت کرده و همراه داشته باشید.",
         ),
       questionsForPediatricianFa =
@@ -64,7 +64,7 @@ object AiOfflineFallbacks {
     val firstFaq = req.relatedFaqs.firstOrNull()
     val summary =
       firstFaq?.summaryFa
-        ?: "در حال حاضر اتصال به سرویس کمکی برقرار نیست؛ لطفاً در صورت وجود هر علامت هشدار فوری فوراً به پزشک یا اورژانس ۱۱۵ مراجعه کنید."
+        ?: "در حال حاضر اتصال به سرویس کمکی برقرار نیست؛ لطفاً در صورت وجود هر علامت هشدار فوری فوراً به پزشک یا مرکز اورژانس مراجعه کنید."
     val steps =
       firstFaq?.whatToDoFa?.ifEmpty { null }
         ?: listOf("ثبت دقیق زمان شروع علائم، دما و مایعات مصرفی کودک", "مشورت غیرفوری با داروساز یا معاینه پزشک اطفال")
