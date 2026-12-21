@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "scope": "Owner shelf photos, 2026-12-21",
+  "baseline": "main",
+  "limitations": "Indexed search and selected main catalog and review registries. Candidate gaps require full catalog and archive reconciliation; no clinical approval or runtime import.",
+  "imageSop": {
+    "width": 1600,
+    "height": 1600,
+    "background": "#FFFFFF",
+    "longEdgeOccupancy": 0.82,
+    "format": "lossless WebP",
+    "retainOriginal": true
+  },
+  "rows": [
+    {
+      "photo": 1,
+      "nameEn": "Hydroderm Cradle Cap Cream",
+      "nameFa": "کرم رفع پوسته چرب سر نوزاد هیدرودرم",
+      "status": "existing_intake",
+      "related": "pack:hydroderm-cradle-cap-30",
+      "notes": "حجم ۳۰ میلی‌لیتر از سابقه؛ انتقال به کاتالوگ فعال بررسی شود"
+    },
+    {
+      "photo": 2,
+      "nameEn": "Ardene Baby Nappy Cream",
+      "nameFa": "کرم محافظ پای کودک آردن بیبی",
+      "status": "existing_family",
+      "related": "hyg_ardene_diaper / family:ardene-nappy",
+      "notes": "۱۰۰ گرم روی تصویر؛ عکس و فرمول دقیق تطبیق شود"
+    },
+    {
+      "photo": 4,
+      "nameEn": "Firooz Detangling Spray green",
+      "nameFa": "اسپری نرم‌کننده و گره‌بازکن موی کودک فیروز سبز",
+      "status": "existing_family",
+      "related": "hyg_firooz_detangler",
+      "notes": "۳۰۰ میلی‌لیتر؛ بسته سبز و آبی به‌عنوان گونه بررسی شوند"
+    },
+    {
+      "photo": 4,
+      "nameEn": "Firooz Detangling Spray blue",
+      "nameFa": "اسپری نرم‌کننده و گره‌بازکن موی کودک فیروز آبی",
+      "status": "existing_family",
+      "related": "hyg_firooz_detangler",
+      "notes": "۳۰۰ میلی‌لیتر؛ روی بسته بدون اسانس"
+    },
+    {
+      "photo": 5,
+      "nameEn": "Babyland Kids 378",
+      "nameFa": "مسواک آموزشی بیبی‌لند کد ۳۷۸",
+      "status": "existing_family",
+      "related": "hyg_babyland_brush_0_2",
+      "notes": "۰ تا ۲ سال؛ تصویر اختصاصی بررسی شود"
+    },
+    {
+      "photo": 5,
+      "nameEn": "Babyland Kids 379",
+      "nameFa": "مسواک کودک بیبی‌لند کد ۳۷۹",
+      "status": "existing_intake",
+      "related": "hyg_babyland_brush_2_5 / pack:babyland-kids-toothbrush-379",
+      "notes": "۳ تا ۵ سال؛ رکورد و تصویر مستقل بررسی شود"
+    },
+    {
+      "photo": 7,
+      "nameEn": "BioKid Takgene",
+      "nameFa": "بایوکید تک‌ژن",
+      "status": "existing_family",
+      "related": "base:takgene-biokid / var_prob_biokid",
+      "notes": "فرم دقیق و سازنده روی بسته تطبیق شود"
+    },
+    {
+      "photo": 7,
+      "nameEn": "Bio…est",
+      "nameFa": "نام ناقص محصول سمت چپ",
+      "status": "identity_hold",
+      "related": null,
+      "notes": "نام کامل از تصویر مشخص نیست"
+    },
+    {
+      "photo": 8,
+      "nameEn": "Airokast 5 mg",
+      "nameFa": "ایروکاست مونته‌لوکاست ۵ میلی‌گرم",
+      "status": "existing_evidence",
+      "related": "family:airokast-abidi-5-chew",
+      "notes": "۳۰ قرص جویدنی؛ وضعیت نمایش و تصویر بررسی شود"
+    },
+    {
+      "photo": 8,
+      "nameEn": "Hydroxyzine 25 mg",
+      "nameFa": "هیدروکسی‌زین ۲۵ میلی‌گرم",
+      "status": "identity_hold",
+      "related": null,
+      "notes": "قرص روکش‌دار ۱۰۰ عددی؛ نام سازنده و برند کامل خوانا نیست"
+    },
+    {
+      "photo": 2,
+      "nameEn": "Ardene Baby Moisturizing Cream",
+      "nameFa": "کرم مرطوب‌کننده کودک آردن",
+      "status": "visual_reference_added",
+      "related": null,
+      "notes": "تصویر منبع بررسی و استاندارد شد؛ تأیید بالینی صادر نشده است.",
+      "catalogKey": "pack:ardene-baby-moisturizing-75",
+      "sourceUrl": "https://ebneyamin.ir/Store/ardene-baby-moisturizing-cream-75-g/",
+      "photoPath": "/assets/images/products/mano-intake-ardene-baby-moisturizing-75.webp"
+    },
+    {
+      "photo": 3,
+      "nameEn": "Firooz Baby Body Shampoo Lavender",
+      "nameFa": "شامپو بدن کودک فیروز اسطوخودوس",
+      "status": "visual_reference_added",
+      "related": "hyg_firooz_shampoo",
+      "notes": "تصویر منبع بررسی و استاندارد شد؛ تأیید بالینی صادر نشده است.",
+      "catalogKey": "pack:firooz-baby-body-lavender-300",
+      "sourceUrl": "https://asamdaroo.com/product/firooz-baby-body-shampoo-with-lavender/",
+      "photoPath": "/assets/images/products/mano-intake-firooz-baby-body-lavender-300.webp"
+    },
+    {
+      "photo": 6,
+      "nameEn": "ProDigest",
+      "nameFa": "پرودایجست گسترش میلاد فارمد",
+      "status": "visual_reference_added",
+      "related": null,
+      "notes": "تصویر منبع بررسی و استاندارد شد؛ تأیید بالینی صادر نشده است.",
+      "catalogKey": "pack:gmp-prodigest-30",
+      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
+      "photoPath": "/assets/images/products/mano-intake-gmp-prodigest-30.webp"
+    },
+    {
+      "photo": 6,
+      "nameEn": "ProFlor Pouya",
+      "nameFa": "پروفلور پویا",
+      "status": "identity_hold",
+      "related": null,
+      "notes": "تصویر منبع دارای برچسب پوشاننده متن است؛ منبع بدون برچسب لازم است.",
+      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/"
+    },
+    {
+      "photo": 9,
+      "nameEn": "Ardene Healing & Soothing Cream",
+      "nameFa": "کرم التیام‌بخش آردن",
+      "status": "visual_reference_added",
+      "related": "hyg_ardene_diaper",
+      "notes": "تصویر منبع بررسی و استاندارد شد؛ تأیید بالینی صادر نشده است.",
+      "catalogKey": "pack:ardene-healing-soothing-50",
+      "sourceUrl": "https://asamdaroo.com/product/ardene-healing-and-soothing-cream-50-ml/",
+      "photoPath": "/assets/images/products/mano-intake-ardene-healing-soothing-50.webp"
+    }
+  ],
+  "excludedFromPediatricScope": [
+    {
+      "name": "ProVage",
+      "reason": "adult vaginal product; excluded by owner"
+    },
+    {
+      "name": "BioFem",
+      "reason": "adult women's product; excluded by owner"
+    }
+  ]
+}
