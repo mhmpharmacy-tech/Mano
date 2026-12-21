@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "baseline": "de1756f3eb00c6126b9f4810c4c10a75d5257ffa",
   "scope": "Owner supplied 10 photos, 2026-12-21",
-  "limitations": "Main catalog and selected registries checked; candidate gaps require final runtime and archive reconciliation. No clinical approval or runtime import.",
+  "limitations": "Four identity-only entries registered on this branch. Other candidates need clean exact photos or identity verification. No clinical approval or label verification.",
   "imageSop": {
     "width": 1600,
     "height": 1600,
@@ -34,9 +34,10 @@
       "pack": "120 mL",
       "manufacturer": "Ofogh Tolid Darou Pars",
       "photo": 1,
-      "status": "candidate_gap",
+      "status": "identity_only_registered",
       "notes": "حجم و سازنده از منبع؛ عکس جوی فست با کیدوفست یکسان نیست",
-      "source": "https://ofoghdarou.com/medical/allergy/joyfast/"
+      "source": "https://ofoghdarou.com/medical/allergy/joyfast/",
+      "catalogKey": "pack:joyfast-ofogh-120"
     },
     {
       "nameEn": "Kidofast",
@@ -49,7 +50,8 @@
       "photo": 1,
       "status": "existing_published",
       "notes": "family:kidofast-alhavi-120",
-      "source": null
+      "source": null,
+      "catalogKey": "family:kidofast-alhavi-120"
     },
     {
       "nameEn": "Hydroxyzine Alborz Darou",
@@ -86,9 +88,10 @@
       "pack": "250 mL",
       "manufacturer": "Norm Life",
       "photo": 3,
-      "status": "candidate_gap",
+      "status": "identity_only_registered",
       "notes": "نقش تولیدکننده و صاحب برند بررسی شود",
-      "source": "https://hivaj.com/product/norm-life-mct-oil-250-ml/"
+      "source": "https://hivaj.com/product/norm-life-mct-oil-250-ml/",
+      "catalogKey": "pack:norm-life-mct-oil-250"
     },
     {
       "nameEn": "MCT Oil SDA",
@@ -99,9 +102,10 @@
       "pack": "120 mL",
       "manufacturer": "Simorgh Darou Attar",
       "photo": 4,
-      "status": "candidate_gap",
+      "status": "identity_only_registered",
       "notes": "طرح بنفش و آبی؛ تصویر بسته‌بندی جدا حفظ شود",
-      "source": "https://digionlinepharmacy.com/product/mct-oil/"
+      "source": "https://digionlinepharmacy.com/product/mct-oil/",
+      "catalogKey": "pack:simorgh-mct-oil-120"
     },
     {
       "nameEn": "MCT Oil SDA",
@@ -112,9 +116,10 @@
       "pack": "120 mL",
       "manufacturer": "SDA",
       "photo": 5,
-      "status": "packaging_review",
+      "status": "historical_packaging_review",
       "notes": "احتمال طرح دیگر محصول سیمرغ؛ سازنده و هم‌ارزی تأیید شود",
-      "source": "https://www.daroosazi.com/drugs/medium-chain-triglycerides-mct-oil/"
+      "source": "https://www.daroosazi.com/drugs/medium-chain-triglycerides-mct-oil/",
+      "relatedKey": "pack:simorgh-mct-oil-120"
     },
     {
       "nameEn": "Bildex",
@@ -125,9 +130,10 @@
       "pack": "250 mL",
       "manufacturer": "Raha Esfahan",
       "photo": 6,
-      "status": "candidate_gap",
+      "status": "identity_only_registered",
       "notes": "نام تجاری بایلدکس؛ برچسب عکس و منبع تطبیق شود",
-      "source": "https://pillix.ir/medicine/med-1nsx"
+      "source": "https://pillix.ir/medicine/med-1nsx",
+      "catalogKey": "pack:bildex-raha-250"
     },
     {
       "nameEn": "Salbutamol Emad",
@@ -140,7 +146,8 @@
       "photo": 7,
       "status": "existing_published",
       "notes": "family:salbutamol-emad-120",
-      "source": null
+      "source": null,
+      "catalogKey": "family:salbutamol-emad-120"
     },
     {
       "nameEn": "Salbutamol Exir",
