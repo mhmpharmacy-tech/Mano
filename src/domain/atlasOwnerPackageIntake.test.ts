@@ -14,7 +14,7 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 157);
+  assert.equal(ledger.entries.length, 162);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
@@ -70,6 +70,12 @@ test('approved identity-only rows are unique, traceable and available in exactly
           'pack:darou-afshan-pedia-ad-plus-k',
         ].includes(row.key));
         assert.equal(receipt.publicationScope, 'owner_approved_visual_only');
+      } else if (['pack:norm-life-mct-oil-250', 'pack:simorgh-mct-oil-120', 'pack:bildex-raha-250', 'pack:children-advalgin-abidi-120'].includes(row.key)) {
+        assert.equal(row.photo.rights, 'owner_supplied');
+        assert.equal(receipt.imageRightsStatus, 'owner_supplied');
+        assert.equal(receipt.publicationScope, 'visual_identification_only');
+        assert.equal(receipt.clinicalApprovalGranted, false);
+        assert.equal(receipt.imageReceiptSha256, row.photo.originalSha256);
       } else if (row.key === 'pack:vitarol-kharazmi-d3-30' && row.photo.rights === 'owner_supplied') {
         // Preserve the newer, already-on-main Vitarol receipt without reclassifying the rights.
         assert.equal(receipt.imageRightsStatus, 'owner_supplied');
@@ -492,8 +498,8 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 149);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 148);
+  assert.equal(atlasOwnerPackageEntries.length, 154);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 153);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -855,7 +861,6 @@ test('nine priority derivatives retain their registered hashes and 1600 square l
     assert.equal(((bits >>> 14) & 0x3fff) + 1, 1600, key);
   }
 });
-
 
 test('shelf additions retain distinct original files and identity-only photos', () => {
   for (const slug of [
