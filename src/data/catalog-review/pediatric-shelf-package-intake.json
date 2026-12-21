@@ -368,6 +368,26 @@
         "sourceImageUrl": "https://pastadelcapitano.it/media/cache/35/31/35318becb78d92bbf4bbeb2c995eb3fb.jpg",
         "rights": "manufacturer_published_source"
       }
+    },
+    {
+      "key": "pack:capitano-junior-soft-mint-75",
+      "group": "oral_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "خمیردندان کودک پاستا دل کاپیتانو جونیور نعنا ملایم ۶+",
+      "nameEn": "Pasta del Capitano Junior Toothpaste +6 Years Soft Mint",
+      "brand": "Pasta del Capitano",
+      "form": "خمیردندان",
+      "pack": "۷۵ میلی‌لیتر",
+      "market": "foreign",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://pastadelcapitano.it/en/baby-junior",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-capitano-junior-soft-mint-75.webp",
+        "sha256": "64bc2e9d797532f160ba58d4bfc61a60256cc91050025881ed8be47211c92c71",
+        "originalSha256": "ed3f9171dcba5106cb771f474cab780913ece587e1e669f625e206fb5389e7e2",
+        "sourceImageUrl": "https://pastadelcapitano.it/media/cache/09/3d/093d552bd0c481828d6f95f1a21029a3.jpg",
+        "rights": "manufacturer_published_source"
+      }
     }
   ]
 }
