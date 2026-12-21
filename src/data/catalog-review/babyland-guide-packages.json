@@ -656,6 +656,31 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "iranianRetailPackVerified": false
+    },
+    {
+      "key": "pack:babyland-guide-245",
+      "code": "245",
+      "nameFa": "شیردوش دستی",
+      "nameEn": "Breast Pump",
+      "group": "care_device",
+      "form": "شیردوش",
+      "brand": "بیبی‌لند",
+      "photoPath": "/assets/images/products/babyland-guide-245.webp",
+      "sha256": "6413ef25b0382d9c815211f4016c0aff98f54e3e99b7ac23d460d9a5e9453a13",
+      "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-retail-assets/originals/245-original.jpg",
+      "originalSha256": "9e97642c8e98e992bf4c102696a8ff7e59beb2b693bc4e0d9b59f805c5851f5f",
+      "sourceUrl": "https://mosbatesabz.com/product/baby-land-breast-pump-code-245/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2021/03/Baby-Land-Breast-Pump-Code-245-qermez.jpg",
+      "sourceKind": "retailer_photograph",
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "visualLimitation": "کد ۲۴۵ روی بسته مرجع خواناست. کد بسته قفسه تأیید نشده است."
     }
   ]
 }

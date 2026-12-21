@@ -9,8 +9,17 @@ const registry = JSON.parse(readFileSync('src/data/catalog-review/20261221-shelf
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 
 test('shelf follow-up preserves sources and distinguishes missing imagery', () => {
-  assert.equal(registry.items.length, 2);
-  assert.equal(registry.visuals.length, 1);
+  const itemKeys = registry.items.map((row: { key: string }) => row.key);
+  const visualKeys = registry.visuals.map((row: { productKey: string }) => row.productKey);
+  assert.equal(new Set(itemKeys).size, itemKeys.length);
+  assert.equal(new Set(visualKeys).size, visualKeys.length);
+  assert.deepEqual([...visualKeys].sort(), registry.items.filter((row: { photo?: unknown }) => row.photo)
+    .map((row: { key: string }) => row.key).sort());
+  assert.ok(registry.items.find((row: { key: string }) => row.key === 'pack:shelf-peponen-zardband-30')?.photo);
+  assert.ok(registry.items.find((row: { key: string }) => row.key === 'pack:shelf-firooz-nappy-liners-50')?.photo);
+  const unresolved = registry.items.find((row: { key: string }) => row.key === 'pack:shelf-mucolin-toliddaru-8-tablet');
+  assert.ok(unresolved);
+  assert.ok(!unresolved.photo);
   for (const excluded of registry.excludedFromPediatricIntake) {
     assert.equal(findActiveAtlasProduct(excluded.key), undefined);
     assert.equal(atlasProductPhotoState(excluded.key).kind, 'missing');
