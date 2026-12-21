@@ -17,7 +17,7 @@ test('shelf identities are searchable identification-only records', () => {
   }
 });
 test('shelf photographs retain original bytes, normalized geometry and provenance', () => {
-  assert.equal(provenance.entries.length, 7);
+  assert.equal(provenance.entries.length, 8);
   for (const receipt of provenance.entries) {
     const row = atlasShelfPackageEntries.find(p => p.key === receipt.key);
     assert.ok(row?.photo);
@@ -32,4 +32,11 @@ test('shelf photographs retain original bytes, normalized geometry and provenanc
     assert.equal((display.readUInt32LE(21) >>> 14) & 0x3fff, 1599);
     assert.equal(receipt.clinicalApproval, false);
   }
+});
+test('owner photograph is pinned to the matching package and original bytes', () => {
+  const row = atlasShelfPackageEntries.find(p => p.key === 'pack:ibugun-rougin-120');
+  assert.ok(row?.photo);
+  assert.ok(isAtlasOwnerPackageEntry(row));
+  assert.equal(isAtlasOwnerPackageEntry({ ...row, key: 'pack:other-product' }), false);
+  assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...row.photo, originalSha256: '0'.repeat(64) } }), false);
 });
