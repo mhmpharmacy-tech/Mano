@@ -246,10 +246,10 @@
       },
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره برگ پیچک (عشقه) + عسل + ویتامین C + زینک",
         "form": "شربت",
         "strength": null,
-        "pack": null,
+        "pack": "150 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -389,7 +389,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "آویشن + ختمی + برگ عشقه + زنجبیل + عسل",
         "form": "شربت",
         "strength": null,
         "pack": "120 میلی‌لیتر",
@@ -417,7 +417,7 @@
       },
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره آویشن (استانداردشده بر حسب تیمول و کارواکرول)",
         "form": "شربت",
         "strength": null,
         "pack": "60 میلی‌لیتر",
@@ -440,7 +440,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره آویشن شیرازی (Zataria multiflora؛ استانداردشده بر حسب تیمول و کارواکرول)",
         "form": "شربت",
         "strength": null,
         "pack": "120 میلی‌لیتر",
@@ -463,7 +463,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره ریشه پلارگونیوم سیدوئیدز",
         "form": "قطره",
         "strength": null,
         "pack": "30 میلی‌لیتر",
@@ -486,8 +486,8 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
-        "form": null,
+        "active": "مولتی‌ویتامین و مواد معدنی + ال-لیزین + بیوفلاونوئیدهای مرکبات",
+        "form": "سوسپانسیون خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
@@ -509,7 +509,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "اسانس اکالیپتوس + اسانس آویشن + منتول",
         "form": "پماد",
         "strength": null,
         "pack": "30 گرم",
@@ -583,7 +583,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره برگ عشقه + بیوفلاونوئیدهای مرکبات + ویتامین‌های D3، E، C، B12 + سلنیوم + منگنز",
         "form": "شربت",
         "strength": null,
         "pack": "200 میلی‌لیتر",
@@ -2454,7 +2454,7 @@
       },
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره ریشه کاسنی + شنبلیله + ژل رویال + اینولین + زینک + منگنز + ویتامین‌های C، D3 و گروه B",
         "form": "شربت",
         "strength": null,
         "pack": "150 میلی‌لیتر",
@@ -2510,10 +2510,10 @@
       },
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره ریشه کاسنی + تخم شنبلیله + ژل رویال + اینولین + زینک + منگنز + ویتامین‌های C، D3، بیوتین و گروه B",
         "form": "شربت",
         "strength": null,
-        "pack": null,
+        "pack": "150 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -2533,9 +2533,9 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "ال-آرژینین",
         "form": "شربت",
-        "strength": null,
+        "strength": "250 mg / 5 mL",
         "pack": "150 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
@@ -2561,10 +2561,10 @@
       },
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "ال-آرژینین + کلسیم لیپوزومال + فسفر + زینک + ید + ویتامین‌های D3، K2 و گروه B",
         "form": "شربت",
         "strength": null,
-        "pack": null,
+        "pack": "150 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -2640,7 +2640,7 @@
       },
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "بیکربنات سدیم + اسانس شوید + اسانس زیره سیاه + ساکاروز",
         "form": "محلول خوراکی",
         "strength": null,
         "pack": "145 میلی‌لیتر",
@@ -3807,7 +3807,7 @@
       "reportedIdentity": {
         "active": "آهن لیپوزومال",
         "form": "قطره خوراکی",
-        "strength": null,
+        "strength": "15 mg / 1 mL",
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
@@ -3835,7 +3835,7 @@
       "reportedIdentity": {
         "active": "آهن لیپوزومال",
         "form": "قطره خوراکی",
-        "strength": null,
+        "strength": "7 mg / 1 mL",
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
@@ -4133,7 +4133,7 @@
       "reportedIdentity": {
         "active": "ویتامین D3",
         "form": "قطره خوراکی",
-        "strength": null,
+        "strength": "1000 IU / mL",
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
@@ -10097,7 +10097,7 @@
       "reportedIdentity": {
         "active": "ویتامین D3",
         "form": "پاستیل",
-        "strength": null,
+        "strength": "600 IU / gummy",
         "pack": "60 عدد",
         "manufacturer": "بنیان سلامت کسری",
         "authorizationHolder": null
@@ -10455,7 +10455,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "عصاره خشک ریشه پلارگونیوم سیدوئیدز",
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
@@ -10504,7 +10504,7 @@
         "active": "عصاره آویشن باغی",
         "form": "شربت خوراکی",
         "strength": null,
-        "pack": null,
+        "pack": "140 میلی‌لیتر",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -10825,7 +10825,7 @@
       "reportedIdentity": {
         "active": "آهن میکروکپسوله (گزارش سازنده)",
         "form": "قطره خوراکی",
-        "strength": null,
+        "strength": "15 mg / 1 mL",
         "pack": "30 میلی‌لیتر",
         "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
         "authorizationHolder": null
