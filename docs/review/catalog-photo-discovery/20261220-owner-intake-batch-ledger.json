@@ -1835,7 +1835,12 @@
       "holdReason": "Exact clean package image pending; market reference only.",
       "evidenceUrl": "https://besmark.ir/product/mother-and-child/personal-accessories/nasal-aspirator/%D9%BE%D9%88%D8%A2%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C-%D8%A7%D9%81-%D8%AA%DB%8C-%D8%A7%DB%8C-%DA%A9%D9%88/",
       "imageReceiptSha256": null,
-      "clinicalApprovalGranted": false
+      "clinicalApprovalGranted": false,
+      "priorPhotoReference": {
+        "sourceUrl": "https://dkstatics-public.digikala.com/digikala-products/113411983.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90",
+        "originalSha256": "f2b7ed46eea3153d5a2890a5b42b508258e83aae6b267e6032d383febaa47831",
+        "sourceOriginalPath": "docs/review/care-packshot-originals/20261220-retail-recovery/fteco-nasal-aspirator.jpg"
+      }
     },
     {
       "candidate": "Babyland Kids Toothbrush 379",

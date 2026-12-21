@@ -604,6 +604,7 @@ test('additional retail images retain original sources and identity scope', () =
 test('last held hygiene and device photos retain their exact sources', () => {
   const nasal = atlasOwnerPackageEntries.find(item => item.key === 'pack:fteco-nasal-aspirator')!;
   assert.equal(nasal.photo, null);
+  assert.equal(nasal.market, 'unspecified');
   assert.equal(atlasProductPhotoState(nasal.key).kind, 'missing');
 });
 
@@ -838,4 +839,19 @@ test('Rejoy R202S visual reference binds to the clean approved blister file', ()
   assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
   const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-rejoy/rejoy-reborn-toothbrush-202.jpg', import.meta.url));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo?.originalSha256);
+});
+
+test('nine priority derivatives retain their registered hashes and 1600 square lossless WebP canvas', () => {
+  const keys = ["pack:healthimin-zinc-gluconate-120","pack:pelaroka-kids-120","pack:fteco-pediatric-spacer","pack:babyland-kids-toothbrush-379","pack:rejoy-reborn-toothbrush-202","pack:misswake-labubu-mouthwash-blue","pack:misswake-labubu-mouthwash-pink","pack:prodentine-kids-icecream-70","pack:frice-kids-gel"];
+  for (const key of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    assert.ok(row.photo, key);
+    const bytes = readFileSync(new URL('../../public' + row.photo.path, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo.sha256, key);
+    assert.equal(bytes.toString('ascii', 12, 16), 'VP8L', key);
+    assert.equal(bytes[20], 0x2f, key);
+    const bits = bytes.readUInt32LE(21);
+    assert.equal((bits & 0x3fff) + 1, 1600, key);
+    assert.equal(((bits >>> 14) & 0x3fff) + 1, 1600, key);
+  }
 });

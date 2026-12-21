@@ -922,6 +922,105 @@
       "iranianRetailPackVerified": false,
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
+    },
+    {
+      "productKey": "family:phenolglycerin-kimiagar-10",
+      "path": "/assets/images/regional-pack-references/5d046ddaa5a38e7f704a8605340006b1666a63fc452e3850bf18374276c441bc.webp",
+      "sha256": "5d046ddaa5a38e7f704a8605340006b1666a63fc452e3850bf18374276c441bc",
+      "sourcePage": "https://microderem.ir/قطره-گلیسیرین-فنیکه-کیمیاگر-10-میلی-گرم/",
+      "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/6d38822b5dceeb817a0fe23da1c4e30825e93c05_1692200389.jpg",
+      "sourceOriginal": "docs/review/source-originals/20261221-phenol/52c8e9af84d94425d1a5ba034c563fc22d84a111789ba34f10b45a3bd44dc7e6.jpg",
+      "sourceSha256": "52c8e9af84d94425d1a5ba034c563fc22d84a111789ba34f10b45a3bd44dc7e6",
+      "sourceDimensions": [
+        600,
+        600
+      ],
+      "sourceMaskPolygon": [
+        [
+          172,
+          94
+        ],
+        [
+          251,
+          73
+        ],
+        [
+          351,
+          78
+        ],
+        [
+          351,
+          180
+        ],
+        [
+          371,
+          158
+        ],
+        [
+          398,
+          159
+        ],
+        [
+          420,
+          237
+        ],
+        [
+          431,
+          285
+        ],
+        [
+          447,
+          340
+        ],
+        [
+          453,
+          501
+        ],
+        [
+          445,
+          522
+        ],
+        [
+          413,
+          532
+        ],
+        [
+          366,
+          530
+        ],
+        [
+          340,
+          517
+        ],
+        [
+          334,
+          500
+        ],
+        [
+          247,
+          504
+        ],
+        [
+          172,
+          476
+        ]
+      ],
+      "sourceName": "گلیسیرین فنیکه کیمیاگر طوس، ۱۰ میلی‌لیتر؛ غلظت از عکس تأیید نشده",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "فنل + گلیسرین",
+        "form": "محلول قطره گوشی",
+        "strength": "6.4 g / 93.6 g",
+        "pack": "10 میلی‌لیتر"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
     }
   ]
 }

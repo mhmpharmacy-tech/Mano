@@ -1,3 +1,4 @@
+import manufacturerRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
 import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import regionalPhotos from '../data/catalog-review/atlas-regional-photo-references.json';
@@ -128,6 +129,28 @@ if (regionalPhotos.schemaVersion === 1 && regionalPhotos.scope === 'regional_pho
   }
 }
 
+// Manufacturer artwork is a family reference with its own provenance. It never
+// establishes an exact local package, verified label or clinical equivalence.
+if (manufacturerRenders.schemaVersion === 1 &&
+    manufacturerRenders.scope === 'manufacturer_pack_render_family_reference_only') {
+  for (const row of manufacturerRenders.entries) {
+    const product = products.get(row.productKey);
+    const identity = product?.reportedIdentity;
+    if (!product || product.group !== 'medicine' || photos.has(row.productKey) ||
+        row.imageOrigin !== 'manufacturer_pack_render' || row.visualReviewed !== true ||
+        row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        row.iranianRetailPackVerified !== false || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/manufacturer-pack-renders/' + row.sha256 + '.webp' ||
+        !(['active','form','strength','pack'] as const).every(field => identity?.[field] === row.expectedIdentity[field])) continue;
+    photos.set(row.productKey, {representative:true, visual:{
+      productKey:row.productKey, name:row.sourceName, sourceName:row.sourceName,
+      path:row.path, sha256:row.sha256, visualKind:'package_reference',
+      imageOrigin:'manufacturer_pack_render', clinicalApprovalGranted:false,
+      labelTextVerified:false, limitation:row.limitation
+    }});
+  }
+}
+
 export function findPublicAtlasProduct(key: string) {
   const visual = photos.get(key);
   const product = products.get(key);
@@ -204,7 +227,7 @@ function approvedFamilyReference(key: string) {
 export function atlasProductPhotoState(key: string) {
   const entry = findPublicAtlasProduct(key);
   // A validated same-identity reference takes precedence over a legacy family pin.
-  if (!entry || (entry.representative && !entry.visual.regionalPhotographicReference)) {
+  if (!entry || (entry.representative && !entry.visual.regionalPhotographicReference && entry.visual.imageOrigin !== 'manufacturer_pack_render')) {
     const family = familyVisualReference(key) ?? approvedFamilyReference(key);
     if (family) return {kind:'available', entry:family} as const;
   }
