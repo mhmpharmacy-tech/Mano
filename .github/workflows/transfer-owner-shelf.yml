@@ -1,3 +1,4 @@
+# Recheck transfer with reviewed fixed test expectations.
 name: Transfer reviewed shelf images
 on:
   push:
