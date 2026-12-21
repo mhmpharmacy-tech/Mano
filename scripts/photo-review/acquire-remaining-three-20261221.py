@@ -64,6 +64,6 @@ def run(out):
         results.append(result)
         time.sleep(1)
     (out / "report.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("Candidate originals:", sum(r["status"] == "candidate_unreviewed" for r in results))
+    print(json.dumps(results, ensure_ascii=False))
 if __name__ == "__main__":
     run(Path(sys.argv[1]).resolve())
