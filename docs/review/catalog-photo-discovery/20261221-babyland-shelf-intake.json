@@ -883,7 +883,8 @@
             "reason": "Two-tip nasal aspirator listing; shelf identity unverified."
           }
         ],
-        "note": "No candidate assigned to shelf image. A readable front label or matching packaging photograph is needed."
+        "note": "No candidate assigned to shelf image. A readable front label or matching packaging photograph is needed.",
+        "candidateAssetManifest": "docs/review/catalog-photo-discovery/20261221-nasal-candidate/manifest.json"
       },
       "photoApproved": false,
       "clinicalApproved": false
