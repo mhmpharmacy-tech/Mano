@@ -493,7 +493,7 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
   assert.equal(atlasOwnerPackageEntries.length, 135);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 135);
+  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 134);
   for (const entry of atlasOwnerPackageEntries) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -628,19 +628,11 @@ test('further retail images retain their original listing and source files', () 
 });
 
 
-test('last held hygiene and device photos retain their exact sources', () => {
-  for (const slug of ['fteco-nasal-aspirator']) {
-    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
-    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
-    assert.equal(row.sourceUrl, receipt.evidenceUrl);
-    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
-    assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
-    assert.equal(receipt.clinicalApprovalGranted, false);
-    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
-    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
-  }
+test('the aspirator record must not claim an exact package photo', () => {
   const nasal = atlasOwnerPackageEntries.find(item => item.key === 'pack:fteco-nasal-aspirator')!;
-  assert.equal(isAtlasOwnerPackageEntry({ ...nasal, photo: { ...nasal.photo!, originalSha256: '0'.repeat(64) } }), false);
+  assert.equal(nasal.photo, null);
+  assert.equal(nasal.market, 'unspecified');
+  assert.equal(atlasProductPhotoState(nasal.key).kind, 'missing');
 });
 
 

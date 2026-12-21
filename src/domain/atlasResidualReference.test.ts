@@ -171,3 +171,27 @@ test('Folimax uses its own labeled photographic reference',()=>{
   assert.equal(atlasResidualReference(key),undefined);
   assert.equal(photo.visual.clinicalApprovalGranted,false);
 });
+
+
+test('FTECO aspirator is a disclosed device-only reference, not an exact or gallery photo', async()=>{
+  const key='pack:fteco-nasal-aspirator';
+  const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/20261221-fteco-aspirator-device-reference.json',import.meta.url),'utf8'));
+  const ref=atlasResidualReference(key);
+  assert.equal(ref?.kind,'device_only');
+  assert.equal(ref?.caption,'نمای دستگاه؛ شمارهٔ مدل در عکس قابل تأیید نیست.');
+  assert.equal(ref?.sourceUrl,manifest.sourceListingUrl);
+  assert.equal(ref?.path,manifest.displayPath);
+  assert.equal(manifest.exactPackagingVerified,false);
+  assert.equal(manifest.photoShowsModelNumber,false);
+  assert.equal(manifest.clinicalApprovalGranted,false);
+  assert.equal(findPublicAtlasProduct(key),undefined);
+  const {atlasProductPhotoState,findLensLabelCandidates}=await import('./publicAtlasProduct.ts');
+  assert.equal(atlasProductPhotoState(key).kind,'missing');
+  assert.ok(!findLensLabelCandidates('FTECO Nasal Aspirator').candidates.some(x=>x.product.key===key));
+  assert.notEqual(atlasResidualReference('pack:fteco-pediatric-spacer')?.kind,'device_only');
+  const bytes=readFileSync(new URL('../..'+ '/public'+ref!.path,import.meta.url));
+  const original=readFileSync(new URL('../..'+'/'+manifest.sourceOriginalPath,import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.displaySha256);
+  assert.equal(createHash('sha256').update(original).digest('hex'),manifest.sourceSha256);
+  assert.equal(bytes.toString('ascii',12,16),'VP8L');
+});

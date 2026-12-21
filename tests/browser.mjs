@@ -1240,6 +1240,29 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     assert.equal(await search.evaluate(element => element === document.activeElement), true);
     assert.equal(await catalog.locator("ul > li").count(), 1);
     assert.match(await status.textContent(), /۱ نتیجه در همهٔ دسته‌ها/);
+
+    await search.fill("FTECO Nasal Aspirator");
+    const aspirator = catalog.locator('[data-atlas-product-link="pack:fteco-nasal-aspirator"]');
+    await aspirator.waitFor();
+    assert.equal(await catalog.locator('img[src*="device-detail-references"]').count(), 0);
+    assert.equal(await catalog.locator('img[src*="mano-intake-fteco-nasal-aspirator"]').count(), 0);
+    await aspirator.click();
+    const device = page.getByTestId("atlas-product-detail");
+    const caption = device.getByTestId("atlas-device-photo-caption");
+    await caption.waitFor();
+    assert.match(await caption.textContent(), /شمارهٔ مدل در عکس قابل تأیید نیست/);
+    const deviceImage = device.locator('img[src*="device-detail-references/fteco-nasal-aspirator.webp"]');
+    await deviceImage.scrollIntoViewIfNeeded();
+    await page.waitForFunction(
+      () => {
+        const img = document.querySelector('[data-testid="atlas-product-detail"] img[src*="device-detail-references/fteco-nasal-aspirator.webp"]');
+        return img instanceof HTMLImageElement && img.complete && img.naturalWidth === 1600;
+      },
+      undefined,
+      { timeout: 12_000 }
+    );
+    assert.equal(await deviceImage.count(), 1);
+    await assertNoPageOverflow(page, "320px FTECO aspirator detail at 200% text size");
   } finally {
     await context.close();
   }

@@ -1,3 +1,4 @@
+import aspiratorDevice from '../data/catalog-review/20261221-fteco-aspirator-device-reference.json';
 import flixotideTurkey from '../data/catalog-review/20261220-flixotide-turkey-reference.json';
 import adultPack from '../data/catalog-review/20261220-owner-authorized-daroupakhsh-acetaminophen-325-photo.json';
 import iramox from '../data/catalog-review/20261220-iramox-250-export-reference.json';
@@ -5,7 +6,7 @@ import regional from '../data/catalog-review/atlas-regional-pack-references.json
 import representatives from '../data/catalog-review/family-representative-visuals.json';
 import { atlasProductPhotoState, findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
-type ResidualReference = {kind:'related_form'|'related_strength'|'same_form_strength_other_brand'|'unavailable'|'recall_only'|'general_only'|'regional_pack'|'adult_pack'|'reviewed_alternate';path:string;title:string;warning:string;noticeUrl?:string;iranNoticeUrl?:string};
+type ResidualReference = {kind:'related_form'|'related_strength'|'same_form_strength_other_brand'|'unavailable'|'recall_only'|'general_only'|'regional_pack'|'adult_pack'|'reviewed_alternate'|'device_only';path:string;title:string;warning:string;noticeUrl?:string;iranNoticeUrl?:string;caption?:string;sourceUrl?:string};
 const triamcinolone: ResidualReference = {
   kind:'same_form_strength_other_brand',
   path:'/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp',
@@ -67,6 +68,17 @@ const reviewedAlternateKeys = new Set([
 export function atlasResidualReference(key:string):ResidualReference|undefined {
   const product=findActiveAtlasProduct(key);
   if(!product)return undefined;
+  if(key==='pack:fteco-nasal-aspirator' && key===aspiratorDevice.productKey &&
+    product.packageIdentificationOnly===true && !findPublicAtlasProduct(key) &&
+    aspiratorDevice.displayScope==='atlas_detail_device_only' &&
+    aspiratorDevice.ownerReuseAttestedForExactOriginalOnly===true &&
+    aspiratorDevice.photoShowsModelNumber===false && aspiratorDevice.exactPackagingVerified===false &&
+    aspiratorDevice.labelTextVerified===false && aspiratorDevice.clinicalApprovalGranted===false) {
+    return {kind:'device_only',path:aspiratorDevice.displayPath,
+      title:'پوآر بینی FTECO · نمای دستگاه',
+      warning:'فروشنده این مورد را مدل ۱۲۰۰ معرفی کرده؛ جعبه و شمارهٔ مدل در عکس دیده نمی‌شوند.',
+      caption:aspiratorDevice.captionFa,sourceUrl:aspiratorDevice.sourceListingUrl};
+  }
   const state=atlasProductPhotoState(key);
   if(state.kind==='available' && state.entry.familyIdentityReference)return undefined;
   if(findPublicAtlasProduct(key)?.visual.regionalPhotographicReference)return undefined;
@@ -140,6 +152,7 @@ export function atlasResidualReference(key:string):ResidualReference|undefined {
 export function atlasResidualSearchNotice(key:string):string|undefined {
   const reference=atlasResidualReference(key);
   switch(reference?.kind){
+    case 'device_only':return 'نمای دستگاه در صفحه اختصاصی؛ شمارهٔ مدل در عکس قابل تأیید نیست.';
     case 'reviewed_alternate':return 'مرجع تصویری بستهٔ متفاوت در صفحه اختصاصی؛ مشخصات محصول انتخابی را جداگانه بررسی کنید.';
     case 'general_only':return 'مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست.';
     case 'same_form_strength_other_brand':return 'تصویر نماینده هم‌شکل و هم‌غلظت از برند دیگر؛ عکس دقیق این فرآورده نیست.';
