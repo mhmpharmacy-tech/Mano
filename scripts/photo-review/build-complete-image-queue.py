@@ -213,9 +213,6 @@ def build(root=ROOT):
     # Explicitly pinned, owner-supplied references without a canonical product.
     # Verify their bytes and approval flags, but never count them as product coverage.
     unassigned_pins={
-        ("docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/manifest.json", "amiphen-amin-15-source.jpeg"): "7bf0e1f673369a9485a2f77eed9011b4ed23bb5a02ea26bc3008a5a5f4053689",
-        ("docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/manifest.json", "acetaminophen-daroupakhsh-drops-15-source.webp"): "5c8840c097bf786e1361c485ce540ad7d9224bb51d5d8386214eda12e8f806f6",
-        ("docs/review/packshots/20261221-three-source-candidates/manifest.json", "rougin-ibuprofen-registry-candidate.png"): "f7ee0452dc4b0a635e27c359b7c8f0d9c8546720ad957284d88a8d558723fe40",
         # Atlas-only shelf sources, not assigned to the legacy canonical catalog.
         ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "laxaplus-barij-120.jpg"): "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
         ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "recolic-knowtechphar-120.png"): "3fff05feb836ff9f0020a78f194b96701f3ee38e22c74cbaa45d220baa523e3e",
@@ -235,7 +232,19 @@ def build(root=ROOT):
         ("docs/review/packshots/20261215-owner-cetadin-eight-originals/manifest.json", "liposic-gel.webp"): "dddaa7ac9ff3570a1edfaa5ba46d0132ec51fecf382f58a59fd617d17f8cf628",
     }
     for mf in sorted((root/"docs/review/packshots").glob("*/manifest.json")):
-        for r in read(mf)["entries"]:
+        entries=read(mf)["entries"]
+        if mf.parent.name=="20261221-pediatric-acetaminophen-reconstructions":
+            for r in entries:
+                require(r.get("origin")=="reference_reconstruction" and r.get("clinicalApproval") is False and r.get("labelTextVerified") is False,"invalid Atlas reconstruction scope")
+                for field in ("source","generated","display"):
+                    relative=Path(r[field])
+                    expected_parent=Path("public/assets/images/products") if field=="display" else mf.parent.relative_to(root)
+                    require(relative.parent==expected_parent,"Atlas reconstruction evidence path mismatch")
+                    path=root/relative
+                    require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==r[field+"Sha256"],"Atlas reconstruction evidence checksum mismatch")
+            # Public Atlas pin validation owns display routing, not legacy archive coverage.
+            continue
+        for r in entries:
             key=r["productKey"]
             require(Path(r["file"]).name==r["file"],"archive path mismatch")
             if key is None:
