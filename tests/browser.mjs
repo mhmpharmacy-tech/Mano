@@ -1303,27 +1303,26 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const sameSource = safePaths.get(candidate.path);
     const matchDerivative = url => url.pathname === candidate.path;
     let failures = 0;
-    const abortDerivative = async route => { failures++; await route.abort(); };
-    await page.route(matchDerivative, abortDerivative);
+    const freshContext = await browser.newContext({ locale: "fa-IR", viewport: { width: 800, height: 900 } });
+    const freshPage = await freshContext.newPage();
     try {
-      const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
-      const thumbnail = targetRow.locator("img");
-      // Request the displayed derivative again with routing active.
-      const failedRequest = page.waitForEvent("requestfailed", { predicate: request => new URL(request.url()).pathname === candidate.path });
-      await thumbnail.evaluate(async (image, paths) => {
-        image.loading = "eager";
-        image.src = paths.source;
-        await image.decode();
-        image.src = paths.derivative;
-      }, { source: sameSource, derivative: candidate.path });
-      await failedRequest;
+      await freshPage.route(matchDerivative, async route => { failures++; await route.abort(); });
+      await freshPage.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+      const freshCatalog = freshPage.getByTestId("published-product-photos").getByTestId("atlas-catalog-results");
+      await freshCatalog.waitFor();
+      if ((await freshCatalog.getAttribute("open")) === null) await freshCatalog.locator("summary").click();
+      for (let index = 0; index < candidatePage; index++) {
+        await freshCatalog.getByRole("button", { name: "بعدی", exact: true }).click();
+      }
+      const targetRow = freshCatalog.locator("ul > li").filter({ has: freshPage.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
+      await targetRow.locator("img").evaluate(image => { image.loading = "eager"; image.scrollIntoView(); });
       const recovered = targetRow.locator(`img[src=${JSON.stringify(sameSource)}]`);
       await recovered.waitFor({ state: "attached" });
       await recovered.evaluate(image => image.decode());
       assert.ok(failures > 0, "A real derivative request must have been intercepted");
       assert.equal(await targetRow.locator("img").count(), 1, "The row must keep a single image");
     } finally {
-      await page.unroute(matchDerivative, abortDerivative);
+      await freshContext.close();
     }
 
   } finally {
