@@ -10,7 +10,7 @@
       "src/data/catalog-review/owner-intake-package-references.json",
       "docs/review/catalog-photo-discovery/20261220-owner-intake-batch-ledger.json"
     ],
-    "note": "Generic guide cards exist for Babyland bottles and pacifiers. No exact model-code match confirmed in these catalogs for the candidates below. Search all runtime and review records before adding; codes and identity require verification."
+    "note": "No exact code match found in checked web catalog, owner intake and batch ledger. Brand guide article-number matches are recorded separately from visual verification. Generic guide IDs are related only; exact variant and Android parity still require review."
   },
   "clinicalApprovalGranted": false,
   "photoApproved": false,
@@ -20,105 +20,313 @@
       "type": "Silicone Nipple",
       "modelCode": "266",
       "photo": 2,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=25"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=25",
+        "page": 25,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Silicone Nipple",
       "modelCode": "499",
       "photo": 2,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=26"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=26",
+        "page": 26,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Silicone Nipple",
       "modelCode": "501",
       "photo": 2,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=25"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=25",
+        "page": 25,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Spoon & Fork Set",
       "modelCode": "218",
       "photo": 3,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "url": "https://ebneyamin.ir/Store/bibiland-spoon-and-fork-set-code-218/",
+        "title": "ست قاشق و چنگال بی بی لند کد 218 - داروخانه شبانه روزی ابن یمین",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "Baby Spoon Set",
       "modelCode": "219",
       "photo": 3,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "Heat Sensitive Baby Spoon",
       "modelCode": "428",
       "photo": 3,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=47"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=47",
+        "page": 47,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Baby Bottle PP",
       "modelCode": "408",
       "photo": 3,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=40"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=40",
+        "page": 40,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Baby Bottle PP",
       "modelCode": "407",
       "photo": 3,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "url": "https://darumika.com/product/%D8%B4%DB%8C%D8%B4%D9%87-%D8%B4%DB%8C%D8%B1-%D8%AF%D8%B3%D8%AA%D9%87-%D8%AF%D8%A7%D8%B1-%D8%A2%D9%86%D8%AA%DB%8C-%DA%A9%D9%88%D9%84%DB%8C%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-%DA%A9%D8%AF/",
+        "title": "شیشه شیر دسته دار آنتی کولیک بیبی لند کد 407 حجم 300 میلی لیتر (Babyland Anti colic Orthodontic Wide Neck Nipple 300ml) - 62235900",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "Medicine Nurser 15 mL",
       "modelCode": "382",
       "photo": 4,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=46"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=46",
+        "page": 46,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Silicone Toothbrush and Massager",
       "modelCode": "288",
       "photo": 4,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=29"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=29",
+        "page": 29,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Silicone Pacifier",
       "modelCode": "387",
       "photo": 5,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "url": "https://www.ninisalamat.com/product/%D9%BE%D8%B3%D8%AA%D8%A7%D9%86%DA%A9-%D8%A7%D9%84%D9%86%D8%A7-0-6-%D9%85%D8%A7%D9%87-%D8%A7%D8%B1%D8%AA%D9%88%D8%AF%D9%86%D8%B3%D9%8A-%DA%A9%D8%AF-387-%D8%A8%D9%8A%D8%A8%D9%8A-%D9%84%D9%86%D8%AF-baby/",
+        "title": "پستانک النا 0-6 ماه ارتودنسي کد 387 بيبي لند Baby Land - نی نی سلامت",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "Silicone Pacifier",
       "modelCode": "392",
       "photo": 5,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=19"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=19",
+        "page": 19,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Pacifier Holder",
       "modelCode": "516",
       "photo": 6,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=24"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=24",
+        "page": 24,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "UltraSoft Nipple Touch Pacifier",
       "modelCode": "212",
       "photo": 6,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "url": "https://ebneyamin.ir/Store/%D9%BE%D8%B3%D8%AA%D8%A7%D9%86%DA%A9-%D8%B3%D9%86%D8%B3%DB%8C%D8%AA%D9%88-%D8%A8%D8%A7%D8%AF%D8%A7%D9%85%DB%8C-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-0-%D8%AA%D8%A7-6-%D9%85%D8%A7%D9%87-%DA%A9/",
+        "title": "پستانک سنسیتو بادامی بیبی لند 0 تا 6 ماه کد 212 - داروخانه شبانه روزی ابن یمین",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "UltraSoft Nipple Touch Pacifier",
       "modelCode": "213",
       "photo": 6,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "url": "https://ebneyamin.ir/Store/%D9%BE%D8%B3%D8%AA%D8%A7%D9%86%DA%A9-%D8%B3%D9%86%D8%B3%DB%8C%D8%AA%DB%8C%D9%88-%D8%A8%D8%A7%D8%AF%D8%A7%D9%85%DB%8C-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-6-%D8%AA%D8%A7-18-%D9%85%D8%A7%D9%87/",
+        "title": "پستانک سنسیتیو بادامی بیبی لند 6 تا 18 ماه کد 213 - داروخانه شبانه روزی ابن یمین",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
@@ -126,7 +334,23 @@
       "modelCode": "480",
       "photo": 6,
       "status": "needs_exact_record_check",
-      "note": "Partially visible; confirm code and variant against source."
+      "note": "Partially visible; confirm code and variant against source.",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=20"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=20",
+        "page": 20,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
@@ -134,7 +358,23 @@
       "modelCode": "481",
       "photo": 6,
       "status": "needs_exact_record_check",
-      "note": "Partially visible; confirm code and variant against source."
+      "note": "Partially visible; confirm code and variant against source.",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=22"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=22",
+        "page": 22,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
@@ -142,70 +382,191 @@
       "modelCode": "415",
       "photo": 5,
       "status": "needs_exact_record_check",
-      "note": "Code visible on partly obscured package; type needs verification."
+      "note": "Code visible on partly obscured package; type needs verification.",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "Baby Bottle Option+",
       "modelCode": "509",
       "photo": 9,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "url": "https://mer30daru.com/product/18044/baby-land-anti-colic-baby-bottle-150ml/",
+        "title": "شیشه شیر بی بی لند برای کودکان زیر 6 ماه کد 509 - مرسی دارو",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "Baby Bottle Option+",
       "modelCode": "476",
       "photo": 9,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=43"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=43",
+        "page": 43,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Baby Bottle Option+",
       "modelCode": "477",
       "photo": 9,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "url": "https://mer30daru.com/product/12436/baby-land-baby-bottle-code-477/",
+        "title": "شیشه شیر ضد کولیک بی بی لند کد 477 - مرسی دارو",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "Colic-Ez Baby Bottle",
       "modelCode": "201",
       "photo": 10,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "Colic-Ez Baby Bottle",
       "modelCode": "202",
       "photo": 10,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "url": "https://ebneyamin.ir/Store/%D8%B4%DB%8C%D8%B4%D9%87-%D8%B4%DB%8C%D8%B1-%D8%B6%D8%AF-%DA%A9%D9%88%D9%84%DB%8C%DA%A9-%D8%AF%D9%87%D8%A7%D9%86%D9%87-%D8%B9%D8%B1%DB%8C%D8%B6-%D8%B3%D8%B1%DA%AF%D8%B1%D8%AF-%D8%A8%DB%8C%D8%A8%DB%8C/",
+        "title": "شیشه شیر ضد کولیک دهانه عریض سرگرد بیبی لند کد 202 (300 میلی لیتر) - داروخانه شبانه روزی ابن یمین",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "Baby Bottle PP 240 mL",
       "modelCode": "305",
       "photo": 10,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "url": "https://ebneyamin.ir/Store/%D8%B4%DB%8C%D8%B4%D9%87-%D8%B4%DB%8C%D8%B1-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-6-%D8%AA%D8%A7-18-%D9%85%D8%A7%D9%87-%DA%A9%D8%AF-305-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-240-%D9%85%DB%8C%D9%84/",
+        "title": "خرید شیشه شیر مناسب 6 تا 18 ماه کد 305 بیبی لند ابن یمین",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
       "type": "Baby Bottle Option+",
       "modelCode": "510",
       "photo": 9,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=42"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=42",
+        "page": 42,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Baby Bottle PP 150 mL",
       "modelCode": "356",
       "photo": 7,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=40"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=40",
+        "page": 40,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      }
     },
     {
       "brand": "Babyland",
       "type": "Baby Bottle PP 150 mL",
       "modelCode": "360",
       "photo": 7,
-      "status": "needs_exact_record_check"
+      "status": "needs_exact_record_check",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "url": "https://ebneyamin.ir/Store/%D8%B4%DB%8C%D8%B4%D9%87-%D8%B4%DB%8C%D8%B1-%DA%A9%D9%88%D8%AF%DA%A9-360-%D8%A8%DB%8C-%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-0-%D8%AA%D8%A7-6-%D9%85%D8%A7%D9%87%D9%87-150/",
+        "title": "خرید شیشه شیر کودک مناسب 0 تا 6 ماهه بیبی لند ابن یمین",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Babyland",
@@ -213,7 +574,16 @@
       "photo": 7,
       "modelCode": null,
       "status": "needs_exact_record_check",
-      "note": "Model not readable"
+      "note": "Model not readable",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Wee Care",
@@ -221,7 +591,16 @@
       "photo": 3,
       "modelCode": null,
       "status": "needs_exact_record_check",
-      "note": "6+ months label"
+      "note": "6+ months label",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Wee Care",
@@ -229,7 +608,16 @@
       "photo": 3,
       "modelCode": null,
       "status": "needs_exact_record_check",
-      "note": "12+ months label"
+      "note": "12+ months label",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Wee Care",
@@ -237,7 +625,16 @@
       "photo": 6,
       "modelCode": null,
       "status": "needs_exact_record_check",
-      "note": "Model not readable"
+      "note": "Model not readable",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Firooz",
@@ -245,7 +642,16 @@
       "photo": 7,
       "modelCode": null,
       "status": "needs_exact_record_check",
-      "note": "Model not readable"
+      "note": "Model not readable",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Firooz",
@@ -253,7 +659,16 @@
       "photo": 8,
       "modelCode": null,
       "status": "needs_exact_record_check",
-      "note": "Model not readable"
+      "note": "Model not readable",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     },
     {
       "brand": "Unconfirmed",
@@ -261,7 +676,16 @@
       "photo": 8,
       "modelCode": null,
       "status": "needs_exact_record_check",
-      "note": "Brand and model require verification"
+      "note": "Brand and model require verification",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
     }
   ],
   "unresolved": [
@@ -288,5 +712,11 @@
     "Do not infer clinical approval from package identification.",
     "Apply MANO image SOP only to verified product identity.",
     "No runtime publication or merge in this branch."
-  ]
+  ],
+  "reviewSummary": {
+    "total": 34,
+    "brandGuideCodeMatches": 14,
+    "retailerOnly": 10,
+    "unresolved": 10
+  }
 }
