@@ -7,7 +7,6 @@ import { findPublicAtlasProduct, atlasProductPhotoState } from './publicAtlasPro
 
 test('active residual products retain distinct limitations without becoming ordinary product images',()=>{
   for(const [key,kind] of [
-    ['family:trimizan-behvazan-oint-15','same_form_strength_other_brand'],
     ['family:alfamino-400-recall-review','recall_only'],
     ['family:vitabiotics-feroglobin-plus-liquid-200','general_only'],
   ] as const){
@@ -25,14 +24,25 @@ test('removed Mahhakim 60 mL liquid has no Atlas image, search notice or detail 
   assert.equal(findPublicAtlasProduct(key),undefined);
 });
 
-test('Trimizan retains a labeled other-brand reference and no ordinary product image',()=>{
+test('Trimizan has its own source-backed visual reference without clinical or label approval',()=>{
   const key='family:trimizan-behvazan-oint-15';
-  const ref=atlasResidualReference(key);
-  assert.equal(ref?.kind,'same_form_strength_other_brand');
-  assert.equal(ref?.path,'/assets/images/related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp');
-  assert.match(ref?.warning??'',/تصویر دقیق ایران دارو یا تریمیزان بهوزان نیست/);
-  assert.match(ref?.warning??'',/برای جایگزینی یا تعیین مصرف استفاده نشود/);
-  assert.equal(findPublicAtlasProduct(key),undefined);
+  const photo=findPublicAtlasProduct(key);
+  assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
+  assert.equal(photo.visual.clinicalApprovalGranted,false);
+  assert.equal(photo.visual.labelTextVerified,false);
+  assert.equal(atlasResidualReference(key),undefined);
+  const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/atlas-regional-photo-references.json',import.meta.url),'utf8'));
+  const row=manifest.entries.find((r:{productKey:string})=>r.productKey===key);
+  assert.ok(row);
+  assert.equal(row.expectedIdentity.pack,'15 گرم');
+  assert.equal(row.expectedIdentity.strength,'0.1%');
+  assert.equal(row.iranianRetailPackVerified,false);
+  assert.equal(photo.visual.path,row.path);
+  const source=readFileSync(new URL('../../'+row.sourceOriginal,import.meta.url));
+  const display=readFileSync(new URL('../../public'+row.path,import.meta.url));
+  assert.equal(createHash('sha256').update(source).digest('hex'),row.sourceSha256);
+  assert.equal(createHash('sha256').update(display).digest('hex'),row.sha256);
+  assert.equal(display.toString('ascii',12,16),'VP8L');
 });
 
 test('Iran Darou has its own public ointment reference; no label or clinical approval',()=>{
@@ -122,7 +132,6 @@ test('Cosar 250 export photo stays a labeled detail reference with intact proven
 test('detail-only photo references have explicit search notices without exact-photo promotion',()=>{
   const cases=[
     ['family:vitabiotics-feroglobin-plus-liquid-200',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
-    ['family:trimizan-behvazan-oint-15',/برند دیگر.*عکس دقیق/],
     ['family:alfamino-400-recall-review',/فراخوان.*تأیید ایمنی/],
     ['family:pulmicort-cobel-neb-05',/منطقه‌ای.*ایران تأیید نشده/],
     ['family:acetaminophen-daroupakhsh-rectal-325',/بزرگسالان.*راهنمای مصرف کودک نیست/],
