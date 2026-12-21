@@ -261,6 +261,72 @@
         "rights": "owner_supplied"
       },
       "strengthReferenceFa": null
+    },
+    {
+      "key": "pack:dilice-4-lotion-60",
+      "group": "medicine",
+      "subcategory": "topical",
+      "nameFa": "لوسیون ضد شپش دایلیس ۴٪",
+      "nameEn": "Dilice Dimethicone 4% topical lotion 60 mL",
+      "brand": "دایلیس",
+      "form": "لوسیون",
+      "pack": "۶۰ میلی‌لیتر",
+      "ingredients": "دایمتیکون ۴٪",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://ebneyamin.ir/Store/dilice-dimethicone-4-60ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-dilice-4-lotion-60.webp",
+        "sha256": "334a7287989dffd909781cef95c281c41afae97546c8202e1a62bba047740f9f",
+        "originalSha256": "768548fdf194da4ec1c978b56b4b562113eff2ecf110814e851a3c9886bfffa8",
+        "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2026/11/Dilice-4-Anti-Lice-Lotion.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      },
+      "strengthReferenceFa": "دایمتیکون ۴٪"
+    },
+    {
+      "key": "pack:nixetrin-1-shampoo-60",
+      "group": "medicine",
+      "subcategory": "topical",
+      "nameFa": "شامپو نیکسترین ۱٪ همراه شانه",
+      "nameEn": "Nixetrin Permethrin 1% shampoo + fine comb 60 mL",
+      "brand": "نیکسترین",
+      "form": "شامپو",
+      "pack": "۶۰ میلی‌لیتر",
+      "ingredients": "پرمترین ۱٪",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nixetrin-1-shampoo-60.webp",
+        "sha256": "90aaf7fa2587af595f8e313ecdd073c26278bb185ff37fe099fed1abcdae2385",
+        "originalSha256": "738456de1668e797924beb01b95a7df4a84f8b13a60024936c53d0e6ea45b88b",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gilaranco-Nixetrin-1-Permethrin-Shampoo-60-ml.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      },
+      "strengthReferenceFa": "پرمترین ۱٪"
+    },
+    {
+      "key": "pack:laminin-baby-cleanser-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "کرم ژل پاک‌کننده کودک لامینین",
+      "nameEn": "Laminin Creamy cleanser for babies 200 mL",
+      "brand": "لامنین",
+      "form": "کرم ژل",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://ebneyamin.ir/Store/laminin-liquid-syndet-for-babies-200-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-laminin-baby-cleanser-200.webp",
+        "sha256": "89e6a1eba4b51a43e4077712d90ee49d865a79bbb2db00d8ec1e2a23ff3623a1",
+        "originalSha256": "ebd239f05ba4c0d4a23cbffacb749ba113fd899cba9ec25c8a8d3f2ecb92186f",
+        "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2026/07/Laminin-Liquid-Syndet-For-Babies-200-ml-1.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      },
+      "strengthReferenceFa": null
     }
   ]
 }

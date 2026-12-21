@@ -889,7 +889,13 @@ test('pediatric market identities retain pinned public visuals without clinical 
   assert.equal(new Set(marketVisuals.entries.map(entry => entry.productKey)).size, marketVisuals.entries.length);
   assert.deepEqual(marketVisuals.entries.map(entry => entry.productKey).sort(), marketIdentities.items.filter(row => row.photo).map(row => row.key).sort());
   for (const key of ["pack:salbutamol-exir-120","pack:salbutamol-alborz-120","pack:salbutamol-raha-120","pack:lorextadin-kharazmi-120","pack:firooz-glycerin-soap-100","pack:wee-care-honey-argan-200","pack:babyland-vitamin-e-200","pack:babyland-wheat-germ-200","pack:firooz-oil-vitamin-e-200","pack:firooz-oil-aloe-200","pack:firooz-oil-lavender-200","pack:baby-first-detangling-150"]) assert.ok(marketIdentities.items.some(row => row.key === key), key);
-  for (const key of ["pack:dilice-4-lotion-60","pack:nixetrin-1-shampoo-60","pack:laminin-baby-cleanser-200"]) assert.ok(!marketIdentities.items.some(row => row.key === key), 'held incomplete crop: ' + key);
+  for (const key of ["pack:dilice-4-lotion-60","pack:nixetrin-1-shampoo-60","pack:laminin-baby-cleanser-200"]) {
+    const row = marketIdentities.items.find(item => item.key === key);
+    assert.ok(row?.photo, key);
+    assert.equal(row.evidenceType, 'market_and_reviewed_pack');
+    assert.equal(row.photo.rights, 'owner_attested_exact_retail_file');
+    assert.equal(marketVisuals.entries.find(entry => entry.productKey === key)?.rightsStatus, 'owner_attested_reuse; independent_rights_not_verified');
+  }
   for (const row of marketIdentities.items) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     const product = findActiveAtlasProduct(row.key);
