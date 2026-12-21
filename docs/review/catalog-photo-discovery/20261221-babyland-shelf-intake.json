@@ -813,17 +813,20 @@
       "type": "Cloth Diaper Cover",
       "photo": 8,
       "modelCode": null,
-      "status": "needs_exact_record_check",
+      "status": "representative_reference_published",
       "note": "Model not readable",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "needs_exact_source"
+        "status": "retailer_photograph_reference",
+        "url": "https://mm7kala.ir/p/2910/محافظ-کهنه-کودک-فیروز-مدل-nappy-liners-بسته-50-عددی",
+        "sourceImageUrl": "https://mm7kala.ir/img/p/30/4834930.webp"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:shelf-firooz-nappy-liners-50"
     },
     {
       "brand": "Unconfirmed",
@@ -874,7 +877,7 @@
     "retailerOnly": 10,
     "unresolved": 10,
     "normalizedReviewAssets": 16,
-    "publishedPackageReferences": 27,
-    "pendingPackageReferences": 7
+    "publishedPackageReferences": 28,
+    "pendingPackageReferences": 6
   }
 }

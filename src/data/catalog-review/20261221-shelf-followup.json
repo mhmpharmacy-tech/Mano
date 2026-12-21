@@ -40,6 +40,27 @@
       "sourceUrl": "https://pillix.ir/medicine/med-9ifg",
       "photo": null,
       "strengthReferenceFa": "۸ میلی‌گرم"
+    },
+    {
+      "key": "pack:shelf-firooz-nappy-liners-50",
+      "group": "diaper_care",
+      "subcategory": "other",
+      "nameFa": "محافظ کهنه کودک فیروز",
+      "nameEn": "Firooz Nappy Liners",
+      "brand": "فیروز",
+      "form": "محافظ کهنه",
+      "pack": "۵۰ عددی",
+      "ingredients": "نامشخص",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mm7kala.ir/p/2910/محافظ-کهنه-کودک-فیروز-مدل-nappy-liners-بسته-50-عددی",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-firooz-nappy-liners-50.webp",
+        "sha256": "725967373f094792f980a7f360a945008579ff818c7cdfbf35fd2bb0735220ba",
+        "originalSha256": "cb77f49f28200dc6dc37795fee4db1a807f2cf55a2edac369cb21bff1d5c378c",
+        "sourceImageUrl": "https://mm7kala.ir/img/p/30/4834930.webp",
+        "rights": "retailer_published_source"
+      }
     }
   ],
   "visuals": [
@@ -56,6 +77,20 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "نمای بطری محصول؛ جعبه در تصویر نیست."
+    },
+    {
+      "productKey": "pack:shelf-firooz-nappy-liners-50",
+      "sourcePage": "https://mm7kala.ir/p/2910/محافظ-کهنه-کودک-فیروز-مدل-nappy-liners-بسته-50-عددی",
+      "sourceImageUrl": "https://mm7kala.ir/img/p/30/4834930.webp",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/firooz-nappy.webp",
+      "originalSha256": "cb77f49f28200dc6dc37795fee4db1a807f2cf55a2edac369cb21bff1d5c378c",
+      "displayPath": "/assets/images/products/mano-intake-shelf-firooz-nappy-liners-50.webp",
+      "displaySha256": "725967373f094792f980a7f360a945008579ff818c7cdfbf35fd2bb0735220ba",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "بسته ۵۰ عددی مرجع فروشگاهی با طرح متفاوت از عکس قفسه؛ تعداد بسته قفسه تأیید نشده است."
     }
   ],
   "excludedFromPediatricIntake": [
