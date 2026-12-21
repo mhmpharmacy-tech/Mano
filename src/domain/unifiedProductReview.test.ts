@@ -391,8 +391,8 @@ test('clinical review gaps separate absent references from missing reported stre
  const unlinked=search('','all','all','all','clinical_unlinked');
  const missing=search('','all','all','all','linked_missing_strength');
  assert.equal(unlinked.length,84);
- assert.equal(missing.length,69);
- assert.equal(search('','supplement','all','all','linked_missing_strength').length,63);
+ assert.equal(missing.length,65);
+ assert.equal(search('','supplement','all','all','linked_missing_strength').length,59);
  assert.equal(search('','cough','all','all','linked_missing_strength').length,6);
  assert.equal(search('','medicine','all','all','linked_missing_strength').length,0);
  const missingKeys=new Set(missing.map(p=>p.key));

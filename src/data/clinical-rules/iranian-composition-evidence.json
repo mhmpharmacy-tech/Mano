@@ -973,6 +973,1938 @@
       "note": "هر ۱ میلی‌لیتر حاوی ۱ میلی‌گرم ملاتونین گزارش شده است (منبع بالای ۳ سال ذکر کرده). مصرف در کودکان فقط با تشخیص و نظر پزشک اطفال انجام شود.",
       "retrievedOn": "2026-12-21",
       "labelVerified": false
+    },
+    {
+      "productKey": "base:healthaid-argitall",
+      "ingredients": [
+        "ال-آرژینین — 500 mg / 6 mL"
+      ],
+      "reportedStrength": "500 mg / 6 mL",
+      "pack": "250 mL",
+      "sources": [
+        "https://darunex.com/product/argital-health-aid-syrup/",
+        "https://digionlinepharmacy.com/product/argitall-liquid/",
+        "https://darukade.com/"
+      ],
+      "note": "فاقد الکل و رنگ مصنوعی؛ در منابع ایرانی برای کودکان بالای ۴ سال گزارش شده است. پیش از مصرف در کودک بررسی برچسب فارسی و نظر پزشک لازم است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:kinder-l-arginine-plus",
+      "ingredients": [
+        "ال-آرژینین — 200 mg / 5 mL",
+        "ویتامین A — 240 mcg / 5 mL",
+        "ویتامین B2 (ریبوفلاوین) — 1.4 mg / 5 mL",
+        "ویتامین D3، کلسیم، فسفر، زینک و ید (مقدار دقیق نیازمند تطبیق برچسب فارسی)"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://www.ramin24.com/products/77530",
+        "https://darukade.com/"
+      ],
+      "note": "شربت چندجزئی رشد و اشتها؛ مقدار دقیق برخی ریزمغذی‌ها در برچسب جعبه فارسی باید کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:pediabest-appetite",
+      "ingredients": [
+        "عصاره ریشه کاسنی — 400 mg / 10 mL",
+        "عصاره شنبلیله — 100 mg / 10 mL",
+        "ژل رویال — 80 mg / 10 mL",
+        "اینولین — 50 mg / 10 mL",
+        "زینک (بیس‌گلیسینات) — 10 mg / 10 mL",
+        "منگنز — 2 mg / 10 mL",
+        "ویتامین‌های C، B1، B3، B6، B12 و D3 (مقدار هر ویتامین نیازمند تطبیق برچسب)"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://sabads.com/product/pedia-best-appetite/",
+        "https://digidaroo.org/",
+        "https://darukade.com/"
+      ],
+      "note": "طعم سیب؛ به دلیل وجود ژل رویال و فرآورده‌های زنبور عسل، خطر حساسیت و منع مصرف در شیرخواران زیر ۱ سال باید جدی گرفته شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:kidssi-appetite",
+      "ingredients": [
+        "عصاره ریشه کاسنی — 400 mg / 10 mL",
+        "عصاره تخم شنبلیله — 100 mg / 10 mL",
+        "ژل رویال — 80 mg / 10 mL",
+        "اینولین — 50 mg / 10 mL",
+        "ویتامین C — 20 mg / 10 mL",
+        "ویتامین B3 — 16 mg / 10 mL",
+        "زینک — 10 mg / 10 mL",
+        "ویتامین‌های B1، B6، B12، بیوتین، منگنز و D3 (مقدار دقیق نیازمند تطبیق برچسب)"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://digionlinepharmacy.com/product/kidssi-appetite/",
+        "https://darukade.com/"
+      ],
+      "note": "طعم سیب؛ حاوی ژل رویال (فرآورده زنبور عسل) با هشدار آلرژی و منع مصرف در زیر ۱ سال.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:argibest-nutribest",
+      "ingredients": [
+        "ال-آرژینین — 250 mg / 5 mL"
+      ],
+      "reportedStrength": "250 mg / 5 mL",
+      "pack": "150 mL",
+      "sources": [
+        "https://sabads.com/product/nutri-best-argi-best-syrup/",
+        "https://darukade.com/"
+      ],
+      "note": "شربت طعم پرتقال، فاقد نگهدارنده، گزارش‌شده برای بالای ۳ سال؛ با قرص ۱۰۰۰ میلی‌گرمی همنام اشتباه نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:pediabest-arginine",
+      "ingredients": [
+        "ال-آرژینین (هیدروکلراید)",
+        "کلسیم لیپوزومال و فسفر (تری‌کلسیم فسفات)",
+        "ویتامین D3، ویتامین K2، زینک، ید و ویتامین‌های گروه B"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%DB%8C%D9%86%DB%8C%D9%86-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "شربت طعم پرتقال؛ مقدار دقیق میلی‌گرم در هر ۵ میلی‌لیتر نیازمند تطبیق با جدول تغذیه‌ای جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:pelargin-kids",
+      "ingredients": [
+        "عصاره استاندارد ریشه پلارگونیوم سیدوئیدز — 227.5 mg / 100 mL (حدود 11.37 mg / 5 mL؛ حداقل 300 mcg اومکالین در 100 mL)",
+        "عسل — 20 g / 100 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "120 mL",
+      "sources": [
+        "https://sabads.com/product/pars-gita-darou-pelargin-kids-syrup-120-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "هشدار ایمنی: حاوی عسل است و مصرف آن در شیرخواران زیر ۱ سال ممنوع است (خطر بوتولیسم نوزادی).",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:pediabest-cough",
+      "ingredients": [
+        "عصاره برگ پیچک (عشقه / Hedera helix)",
+        "عسل",
+        "ویتامین C",
+        "زینک (روی)"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://hivaj.com/product/pediabest-cough-syrup/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "طعم پرتقال؛ مقادیر دقیق کمی نیازمند تطبیق جعبه است. هشدار ایمنی: حاوی عسل است و برای شیرخواران زیر ۱ سال ممنوع است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:zingavish-artiman",
+      "ingredients": [
+        "عصاره آویشن",
+        "عصاره گل ختمی",
+        "عصاره برگ عشقه (پیچک)",
+        "عصاره زنجبیل",
+        "عسل"
+      ],
+      "reportedStrength": null,
+      "pack": "120 mL",
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+        "https://darukade.com/",
+        "https://darooyab.ir/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "مقادیر دقیق عصاره‌ها نیازمند تطبیق جعبه است. هشدار ایمنی: حاوی عسل است و برای شیرخواران زیر ۱ سال ممنوع است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:tussiyan-kids-goldaru",
+      "ingredients": [
+        "عصاره آویشن (استانداردشده بر حسب تیمول و کارواکرول)"
+      ],
+      "reportedStrength": null,
+      "pack": "60 mL",
+      "sources": [
+        "https://sabads.com/product/goldaru-children-tussian-cough/",
+        "https://mosbatesabz.com/",
+        "https://darukade.com/"
+      ],
+      "note": "غلظت دقیق تیمول/کارواکرول در برچسب سازنده گل‌دارو باید پیش از بررسی سنی کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:bronchotidi-toliddaru",
+      "ingredients": [
+        "عصاره آویشن شیرازی (Zataria multiflora؛ استانداردشده بر حسب تیمول و کارواکرول)"
+      ],
+      "reportedStrength": null,
+      "pack": "120 mL",
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+        "https://darukade.com/"
+      ],
+      "note": "غلظت دقیق ماده مؤثره و محدودیت سنی روی بروشور رسمی تولیددارو باید بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:pelargin-drops",
+      "ingredients": [
+        "عصاره ریشه پلارگونیوم سیدوئیدز — 136.5 mg / 30 mL"
+      ],
+      "reportedStrength": "136.5 mg / 30 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+        "https://darukade.com/",
+        "https://digidaroo.org/"
+      ],
+      "note": "فرم قطره با شربت پلارژین کیدز متفاوت است و دوزاژ آن نباید جایگزین یا جابه‌جا شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:asmavit-vitabiotics",
+      "ingredients": [
+        "ویتامین‌های A، D3، E، C و گروه B",
+        "آهن، زینک، منیزیم، منگنز و سلنیوم",
+        "ال-لیزین",
+        "بیوفلاونوئیدهای مرکبات"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+        "https://darukade.com/"
+      ],
+      "note": "سوسپانسیون مکمل تقویتی؛ جایگزین درمان دارویی آسم نیست و گزارش تعارض برند/ترکیب در ممیزی داخلی باید مدنظر باشد.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:bb-cold-goldaru",
+      "ingredients": [
+        "اسانس اکالیپتوس (Eucalyptus essential oil)",
+        "اسانس آویشن (Thyme essential oil)",
+        "منتول (Menthol)"
+      ],
+      "reportedStrength": null,
+      "pack": "28 g (تعارض با نام کاتالوگ: 30 گرم)",
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+        "https://darukade.com/"
+      ],
+      "note": "پماد موضعی؛ نباید بلعیده شود و نزدیک سوراخ‌های بینی یا چشم کودکان کم‌سن استفاده نشود. تعارض وزن بسته (۲۸ گرم در منابع گل‌دارو در برابر ۳۰ گرم در کاتالوگ) نیازمند تطبیق تیوب است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:ivoramy-kids-ahura",
+      "ingredients": [
+        "عصاره خشک برگ عشقه (Hedera helix؛ استانداردشده بر حسب ساپونین‌ها)"
+      ],
+      "reportedStrength": null,
+      "pack": "60 mL",
+      "sources": [
+        "https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "مقدار دقیق میلی‌گرم در هر ۵ میلی‌لیتر در بروشور بسته اهورا دارو باید کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:pedi-cough-dineh",
+      "ingredients": [
+        "عصاره آویشن باغی (Thymus vulgaris)",
+        "عصاره برگ عشقه (Hedera helix)",
+        "عصاره گل/ریشه ختمی"
+      ],
+      "reportedStrength": null,
+      "pack": "60 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%B1%D9%81%D9%87-%DA%AF%DB%8C%D8%A7%D9%87%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%BE%D8%AF%DB%8C-%DA%A9%D8%A7%D9%81-%D8%AF%DB%8C%D9%86%D9%87-60-%D9%85%DB%8C%D9%84/",
+        "https://darukade.com/"
+      ],
+      "note": "مقادیر دقیق کمی عصاره‌ها نیازمند تطبیق با بروشور دینه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:respovit-vitane",
+      "ingredients": [
+        "ویتامین‌های D3، E، C و B12",
+        "سلنیوم و منگنز",
+        "عصاره برگ عشقه (Hedera helix)",
+        "بیوفلاونوئیدهای مرکبات"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/",
+        "https://darukade.com/"
+      ],
+      "note": "مکمل کمکی تنفسی و ایمنی؛ جایگزین درمان دارویی سرفه مزمن یا آسم نیست.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:behestan-prospan-cherry-100",
+      "ingredients": [
+        "عصاره خشک برگ عشقه (Hedera helix؛ استانداردشده بر حسب هدراکوزید C) — 35 mg / 5 mL"
+      ],
+      "reportedStrength": "35 mg / 5 mL",
+      "pack": "100 mL",
+      "sources": [
+        "https://mer30daru.com/product/115833/behestan-behdasht-prospan-cough-syrup/",
+        "https://darukade.com/"
+      ],
+      "note": "شربت طعم گیلاس؛ با محلول حاوی منتول اشتباه نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:behestan-prospan-menthol-100",
+      "ingredients": [
+        "عصاره خشک برگ عشقه (Hedera helix) — 35 mg / 5 mL",
+        "منتول (طعم و ترکیب معطر)"
+      ],
+      "reportedStrength": "35 mg / 5 mL (عصاره برگ عشقه)",
+      "pack": "100 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/behestan-behdasht-prospan-liquid-100-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "هشدار ایمنی: به دلیل وجود منتول، محدودیت سنی روی برچسب فارسی حتماً پیش از مصرف کودک بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:aras-co-night-60",
+      "ingredients": [
+        "عصاره آویشن",
+        "عصاره گل ختمی",
+        "عصاره برگ عشقه (پیچک)",
+        "عصاره بابونه آلمانی",
+        "عسل"
+      ],
+      "reportedStrength": null,
+      "pack": "60 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/",
+        "https://darukade.com/"
+      ],
+      "note": "فاقد الکل و گلوتن. هشدار ایمنی: حاوی عسل است و مصرف آن در شیرخواران زیر ۱ سال ممنوع است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:artiman-thyme-120",
+      "ingredients": [
+        "عصاره آویشن شیرازی (Zataria multiflora) ۱۵٪ — استانداردشده با 1.1 mg تیمول / 5 mL",
+        "عسل، عصاره انجیر و شکر قهوه‌ای"
+      ],
+      "reportedStrength": "1.1 mg تیمول / 5 mL",
+      "pack": "120 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%A2%D9%88%DB%8C%D8%B4%D9%86-120%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86-%D8%B4/",
+        "https://darukade.com/"
+      ],
+      "note": "هشدار ایمنی: حاوی عسل است و مصرف آن در شیرخواران زیر ۱ سال ممنوع است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:sina-icough-kids-60",
+      "ingredients": [
+        "عصاره خشک برگ عشقه (Hedera helix)؛ فاقد الکل"
+      ],
+      "reportedStrength": null,
+      "pack": "60 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C-%DA%A9%D8%A7%D9%81-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darukade.com/"
+      ],
+      "note": "مقدار دقیق میلی‌گرم در هر ۵ میلی‌لیتر نیازمند تطبیق با برچسب بسته است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:dineh-avipact-120",
+      "ingredients": [
+        "عصاره مایع سرشاخه‌های گلدار آویشن باغی (Thymus vulgaris L.)"
+      ],
+      "reportedStrength": null,
+      "pack": "120 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D9%88%DB%8C-%D9%BE%DA%A9%D8%AA-%D8%AF%DB%8C%D9%86%D9%87-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darukade.com/"
+      ],
+      "note": "درصد تیمول و محتوای احتمالی الکل/ساکارز در برچسب سازنده دینه کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:peliom-behshad",
+      "ingredients": [
+        "عصاره خشک ریشه پلارگونیوم سیدوئیدز"
+      ],
+      "reportedStrength": null,
+      "pack": "120 mL (یا نسخه 200 mL؛ نیازمند تطبیق بسته)",
+      "sources": [
+        "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/",
+        "https://darukade.com/"
+      ],
+      "note": "تعارض حجم بسته (۱۲۰ یا ۲۰۰ میلی‌لیتر) در بازار ایران گزارش شده است؛ با پلیوم پلاس (دارای برگ پیچک) اشتباه نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "ingredients": [
+        "عصاره ریشه پلارگونیوم سیدوئیدز",
+        "عصاره برگ پیچک (عشقه / Hedera helix)"
+      ],
+      "reportedStrength": null,
+      "pack": "120 mL",
+      "sources": [
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "ترکیب دوگیاهی متفاوت از شربت پلیوم ساده؛ مقادیر دقیق روی جعبه بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "ingredients": [
+        "عصاره هیدروالکلی آویشن باغی (Thymus vulgaris؛ استانداردشده بر حسب تیمول)"
+      ],
+      "reportedStrength": null,
+      "pack": "140 mL",
+      "sources": [
+        "https://irteb.com/herbal/THYMEX.htm",
+        "https://darukade.com/"
+      ],
+      "note": "هشدار ایمنی: پایه عصاره هیدروالکلی است؛ درصد الکل باقیمانده و حداقل سن مجاز روی بروشور بسته باید بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "ingredients": [
+        "عصاره هیدروالکلی آویشن باغی (Thymus vulgaris)",
+        "عسل"
+      ],
+      "reportedStrength": null,
+      "pack": "140 mL",
+      "sources": [
+        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "هشدار ایمنی دوگانه: حاوی عسل (ممنوع در زیر ۱ سال) و عصاره هیدروالکلی (نیازمند بررسی محتوای الکل و سن مجاز روی برچسب).",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:multi-sanostol",
+      "ingredients": [
+        "ویتامین A — 1200 IU / 5 mL",
+        "ویتامین C — 100 mg / 5 mL",
+        "ویتامین E — 14 IU / 5 mL",
+        "ویتامین D3 — 800 IU / 5 mL",
+        "ویتامین B1 — 0.8 mg / 5 mL",
+        "ویتامین B2 — 0.8 mg / 5 mL",
+        "نیاسین — 5 mg / 5 mL",
+        "ویتامین B5 — 2 mg / 5 mL",
+        "ویتامین B6 — 0.4 mg / 5 mL",
+        "فولیک اسید — 150 mcg / 5 mL",
+        "ویتامین B12 — 5 mcg / 5 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "155 mL",
+      "sources": [
+        "https://darunex.com/product/sunstol-simple-syrup/",
+        "https://digionlinepharmacy.com/product/multi-sanostol/",
+        "https://www.davacenter.com/product/rougine-syrup-200ml/"
+      ],
+      "note": "پنل کمی از مرجع کارتن ایرانی ثبت‌شده در فایل شواهد پایه؛ با نسخه‌های حاوی آهن یا زینک اشتباه نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:sanostol-plus-zinc",
+      "ingredients": [
+        "ویتامین A — 1000 IU / 5 mL",
+        "ویتامین C — 50 mg / 5 mL",
+        "ویتامین E — 1.5 IU / 5 mL",
+        "ویتامین D3 — 400 IU / 5 mL",
+        "ویتامین B1 — 0.8 mg / 5 mL",
+        "ویتامین B2 — 0.8 mg / 5 mL",
+        "نیاسین — 5 mg / 5 mL",
+        "ویتامین B5 — 2 mg / 5 mL",
+        "ویتامین B6 — 0.4 mg / 5 mL",
+        "فولیک اسید — 150 mcg / 5 mL",
+        "ویتامین B12 — 0.5 mcg / 5 mL",
+        "روی — 5 mg / 5 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "155 mL",
+      "sources": [
+        "https://sabads.com/product/sanostol-multi-vitamin-plus-zinc-syrup-155ml/",
+        "https://ebneyamin.ir/Store/multi-sanostol-plus-zinc-syrup-155-ml/"
+      ],
+      "note": "پنل کمی از مرجع کارتن ایرانی (حاوی روی ۵ میلی‌گرم در ۵ میلی‌لیتر و ویتامین B12 معادل ۰.۵ میکروگرم).",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:vivakids-multivitamin-liquid",
+      "ingredients": [
+        "مولتی‌ویتامین",
+        "مواد معدنی",
+        "عصاره دانه انگور"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://vitapharmed.ch/en-gb/node/6661",
+        "https://digionlinepharmacy.com/product/multivitamin-liquid/",
+        "https://darunex.com/product/vivakids-multivitamin-syrup/",
+        "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/"
+      ],
+      "note": "مولتی‌ویتامین و مواد معدنی مایع ویواکیدز همراه عصاره دانه انگور؛ جدول کمی دقیق نیازمند تطبیق با جعبه فارسی است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:bsk-liposofer",
+      "ingredients": [
+        "آهن لیپوزومال — 7 mg/mL"
+      ],
+      "reportedStrength": "7 mg/mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://bsk.ir/products/قطره-لیپوزوفر/",
+        "https://darukade.com/"
+      ],
+      "note": "نسخه معمولی ۷ میلی‌گرم در میلی‌لیتر (قرمز)؛ با نسخه فورت ۱۴ میلی‌گرم در میلی‌لیتر (آبی) جابه‌جا نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:abidi-ferro-fort-children",
+      "ingredients": [
+        "آهن لیپوزومال — 15 mg/mL"
+      ],
+      "reportedStrength": "15 mg/mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D8%B1%D9%88%D9%81%D9%88%D8%B1%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B9%D8%A8%DB%8C%D8%AF%DB%8C-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/",
+        "https://abidipharma.com/new-children-ferro-fort-iron-drop/"
+      ],
+      "note": "آهن لیپوزومال کودکان عبیدی ۱۵ میلی‌گرم در هر میلی‌لیتر؛ تطبیق دوز با پزشک ضروری است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:eurhovital-zinc-plus",
+      "ingredients": [
+        "روی",
+        "ویتامین C",
+        "ویتامین‌های گروه B"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/",
+        "https://hakimanteb.com/products/شربت-زینک-پلاس/",
+        "https://ebneyamin.ir/Store/eurho-vital-zink-plus-juice-200-ml/"
+      ],
+      "note": "شربت زینک پلاس یوروویتال؛ مقادیر دقیق هر ۵ میلی‌لیتر باید از روی برچسب فارسی تطبیق داده شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:vivakids-ad-drops",
+      "ingredients": [
+        "ویتامین A — 1500 IU/mL",
+        "ویتامین D — 400 IU/mL"
+      ],
+      "reportedStrength": "A 1500 IU + D 400 IU / mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://vitapharmed.ch/en-gb/products/vitamin-ad-drop-0",
+        "https://sabads.com/product/viva-kids-vitamin-a-d/",
+        "https://mer30daru.com/product-category/nutrition-supplements/vitamins/vitamin-a/"
+      ],
+      "note": "قطره AD ویواکیدز؛ در صورت مصرف همزمان با مولتی‌ویتامین، تجمیع دوز روزانه ویتامین‌های A و D بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:dayonix-kidssi-ad",
+      "ingredients": [
+        "ویتامین A",
+        "ویتامین D"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://dayonixpharma.com/dayonix-kidssi-vitamin-a-d/",
+        "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C-%D8%A2%D8%AF-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-2/"
+      ],
+      "note": "قطره AD کیدزی دایونیکس؛ مقدار دقیق IU در هر میلی‌لیتر نیازمند تطبیق با برچسب فارسی است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:biogaia-drops",
+      "ingredients": [
+        "Limosilactobacillus reuteri DSM 17938"
+      ],
+      "reportedStrength": null,
+      "pack": "5 mL",
+      "sources": [
+        "https://www.biogaia.com/products/protectis-baby-drops",
+        "https://nidomarket.com/product/biogaia-protectis-drops/",
+        "https://uk.biogaia.com/pages/compare-our-products",
+        "https://ca.biogaia.com/products/protectis-baby-drops"
+      ],
+      "note": "پروبیوتیک سویه Limosilactobacillus reuteri DSM 17938؛ دمای نگهداری و تاریخ دورریز پس از بازشدن از روی جعبه کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:eurhovital-omega3-plus",
+      "ingredients": [
+        "EPA",
+        "DHA",
+        "ویتامین A",
+        "ویتامین D",
+        "ویتامین E"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
+        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
+        "https://hivaj.com/product/eurho-vital-omega-3-plus-syrup/"
+      ],
+      "note": "شربت امگا ۳ پلاس یوروویتال (با نسخه Omega-3 Max اشتباه نشود)؛ مقادیر کمی EPA/DHA نیازمند تطبیق برچسب فارسی است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:eurhovital-osteo-juice",
+      "ingredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
+        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
+        "https://genesabz.com/product/14916/eurovital-osteojuice"
+      ],
+      "note": "شربت کلسیم استئو جویس یوروویتال؛ مقادیر دقیق هر ۵/۱۰ میلی‌لیتر باید از روی جعبه کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "base:vitalogic-osteo-wellchild",
+      "ingredients": [
+        "کلسیم",
+        "منیزیم",
+        "روی",
+        "ویتامین D3"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://digionlinepharmacy.com/product/osteo-wellchild-syrup/",
+        "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/",
+        "https://vitalogicpharma.ir/wellchild/osteo-wellchild/"
+      ],
+      "note": "شربت استئو ول چایلد ویتالوجیک؛ جدول کمی دقیق باید از روی جعبه فارسی تطبیق داده شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:pediabest-multivitamin",
+      "ingredients": [
+        "ویتامین‌های A، D، E، C و گروه B (مناسب کودکان بالای ۲ سال؛ طعم پرتقال)"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://sabads.com/product/pedia-best-multivitamin/",
+        "https://darukade.com/"
+      ],
+      "note": "فاقد گلوتن و الکل؛ مقدار دقیق هر ویتامین در هر ۵ میلی‌لیتر نیازمند تطبیق با جدول روی جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:zadiron-30",
+      "ingredients": [
+        "آهن لیپوزومال (فریک پیروفسفات) — 15 mg / 1 mL",
+        "زینک (گلوکونات) — 5 mg / 1 mL",
+        "ویتامین A — 1500 IU (450 mcg) / 1 mL",
+        "ویتامین D — 400 IU (10 mcg) / 1 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://digionlinepharmacy.com/product/zadiron/",
+        "https://darukade.com/"
+      ],
+      "note": "قطره چندجزئی برای بالای ۶ ماه؛ در صورت مصرف همزمان با قطره A+D یا مولتی‌ویتامین، تجمیع دوز A و D کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vivakids-ferosis-drops-30",
+      "ingredients": [
+        "آهن لیپوزومال (فریک دی‌فسفات) — 10 mg / 1 mL",
+        "فولیک اسید (ویتامین B9)",
+        "ویتامین B12",
+        "ویتامین C (گزارش‌شده در برخی منابع فروشگاهی؛ نیازمند تطبیق جعبه)"
+      ],
+      "reportedStrength": "10 mg / 1 mL (آهن)",
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/vita-ferosis-drop-30ml/",
+        "https://darukade.com/",
+        "https://digidaroo.org/"
+      ],
+      "note": "طعم توت سیاه، فاقد گلوتن و لاکتوز؛ مقادیر دقیق ویتامین‌ها و حضور ویتامین C روی جعبه فارسی کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:kimazi-lipiferr-drops-30",
+      "ingredients": [
+        "آهن نانولیپوزومال — 7 mg / 1 mL",
+        "فولیک اسید (ویتامین B9) — 80 mcg / 1 mL",
+        "ویتامین B12 — 1 mcg / 1 mL"
+      ],
+      "reportedStrength": "7 mg / 1 mL (آهن)",
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-30-ml/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "ساخت کیمیا کالای رازی، طعم شیر، فاقد گلوتن.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:hihealth-felip-fort-30",
+      "ingredients": [
+        "آهن لیپوزومال (فریک پیروفسفات) — 15 mg / 1 mL"
+      ],
+      "reportedStrength": "15 mg / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%81%D9%88%D8%B1%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darukade.com/",
+        "https://digidaroo.org/"
+      ],
+      "note": "طعم شیر و وانیل؛ دوز بالاتر نسبت به فلیپ معمولی (۷ میلی‌گرم در میلی‌لیتر) — جابه‌جا نشوند.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:hihealth-felip-30",
+      "ingredients": [
+        "آهن لیپوزومال (فریک پیروفسفات) — 7 mg / 1 mL"
+      ],
+      "reportedStrength": "7 mg / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darukade.com/",
+        "https://digidaroo.org/"
+      ],
+      "note": "طعم شیر؛ دوز پایین‌تر نسبت به فلیپ فورت (۱۵ میلی‌گرم در میلی‌لیتر) — جابه‌جا نشوند.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:shayegan-quatrekids-zinc-30",
+      "ingredients": [
+        "زینک (روی)",
+        "متیل فولات (فرم فعال فولات)",
+        "ویتامین C"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/folate-zinc-vit-c-drop-quatrekids-30ml/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "مقادیر دقیق میلی‌گرم/میکروگرم در هر ۱ میلی‌لیتر نیازمند تطبیق با برچسب جعبه شایگان است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:simorgh-ferrosomal-30",
+      "ingredients": [
+        "آهن لیپوزومال (فریک پیروفسفات) — عرضه‌شده در نسخه‌های 7، 11 و 15 mg/mL"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/ferrosomal-drop-30ml/",
+        "https://darukade.com/",
+        "https://digidaroo.org/"
+      ],
+      "note": "تعارض/تنوع دوز: برند سیمرغ داروی عطار نسخه‌های ۷، ۱۱، ۱۵ و A+D دارد؛ غلظت دقیق روی بطری پیش از دوزدهی الزامی است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitabiotics-wellbaby-iron-30",
+      "ingredients": [
+        "آهن لیپوزومال — 7.5 mg / 1 mL"
+      ],
+      "reportedStrength": "7.5 mg / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%D9%84-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-%DB%B3%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "https://darukade.com/"
+      ],
+      "note": "با شربت ول کید آهن لیپوزومال ۲۰۰ میلی‌لیتری (۱۵ mg / 5 mL) اشتباه نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:pediabest-multivitamin-drops-30",
+      "ingredients": [
+        "۱۱ ویتامین شامل A، D، C، E و گروه B (فاقد آهن؛ طعم پرتقال)"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/pedia-best-multi-vitamin-drop-30ml/",
+        "https://darukade.com/"
+      ],
+      "note": "مناسب شیرخواران و زیر ۲ سال؛ فاقد آهن، الکل و گلوتن. مقادیر کمی در هر ۱ میلی‌لیتر نیازمند تطبیق جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-drops-30",
+      "ingredients": [
+        "آهن — 15 mg (در دوز استاندارد سازنده)",
+        "اسید فولیک — 500 mcg",
+        "ویتامین B12 — 2 mcg"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/vitaglobin-drop-vitane/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "طعم انبه، فاقد گلوتن و سویا؛ حجم مرجع هر وعده (۱ میلی‌لیتر یا کمتر) روی برچسب جعبه بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:bsk-adzofer-30",
+      "ingredients": [
+        "آهن لیپوزومال",
+        "زینک (روی) — 5 mg / 1 mL",
+        "ویتامین A",
+        "ویتامین D3"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/a-d-vitamin-zinc-drop-30-ml-adzofer/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "قطره چندجزئی برای بالای ۶ ماه؛ مقدار دقیق آهن و ویتامین‌های A و D3 در هر میلی‌لیتر روی جعبه کنترل شود تا تداخل تجمعی رخ ندهد.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:apovital-multivitamin-tropfen-30",
+      "ingredients": [
+        "۱۳ ویتامین شامل A، D3، E، K، C و گروه B (B1، B2، B3، B5، B6، B7/B8، B9، B12)"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/apovital-multivitamin-drops-30ml/",
+        "https://darukade.com/"
+      ],
+      "note": "تحت لیسانس آلمان؛ جدول کمی هر ۱ میلی‌لیتر و وجود ویتامین K نیازمند تطبیق جعبه فارسی است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:eadeh-sunactin-forte-30",
+      "ingredients": [
+        "آهن المنتال میکروانکپسوله (فریک پیروفسفات) — 15 mg / 1 mL"
+      ],
+      "reportedStrength": "15 mg / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/eadeh-forte-drop-30ml/",
+        "https://darukade.com/"
+      ],
+      "note": "طعم بلوبری؛ فاقد گلوتن، الکل، قند و لاکتوز.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitane-kids-plus-drops-30",
+      "ingredients": [
+        "ویتامین A — 1500 IU / 1 mL",
+        "ویتامین D3 — 400 IU / 1 mL",
+        "ویتامین C — 35 mg / 1 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/vitane-kids-drops-30ml/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "مکمل A+D+C؛ در صورت مصرف همزمان با مولتی‌ویتامین دیگر، دوز تجمعی A و D بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:pediabest-d3-30",
+      "ingredients": [
+        "ویتامین D3 — 1000 IU / 1 mL"
+      ],
+      "reportedStrength": "1000 IU / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/pedia-best-vitamin-d3-drop-30-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "دوز ۱۰۰۰ واحدی در هر میلی‌لیتر؛ با قطره‌های ۴۰۰ واحدی اشتباه نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitabiotics-ultra-d3-30",
+      "ingredients": [
+        "ویتامین D3 — 1000 IU / 1 mL"
+      ],
+      "reportedStrength": "1000 IU / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/vitabiotics-d3-drops-30ml/",
+        "https://darukade.com/"
+      ],
+      "note": "تطبیق حجم هر سروینگ (۱ میلی‌لیتر در برابر قطره) از روی سرنگ/برچسب بسته الزامی است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:bsk-kid3-15",
+      "ingredients": [
+        "ویتامین D3 — 400 IU / 1 mL"
+      ],
+      "reportedStrength": "400 IU / 1 mL",
+      "pack": "15 mL",
+      "sources": [
+        "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3/",
+        "https://darukade.com/"
+      ],
+      "note": "نسخه معمولی ۴۰۰ واحدی در هر میلی‌لیتر؛ با نسخه فورت (۱۲۰۰۰ واحدی کل بطری) اشتباه نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:bsk-kid3-fort-15",
+      "ingredients": [
+        "ویتامین D3 — گزارش‌شده به‌صورت 12000 IU در کل بطری 15 mL (معادل 800 IU/mL) یا 400 IU/drop"
+      ],
+      "reportedStrength": null,
+      "pack": "15 mL",
+      "sources": [
+        "https://bsk.ir/products/%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA/",
+        "https://darukade.com/"
+      ],
+      "note": "تعارض برچسب/گزارش فروشگاهی: واحد دوز (در هر قطره در برابر هر میلی‌لیتر) باید پیش از مصرف حتماً از روی بطری فیزیکی بررسی شود تا خطر بیش‌مصرفی ویتامین D رخ ندهد.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitane-d-trol-30",
+      "ingredients": [
+        "ویتامین D3 — 400 IU / 1 mL"
+      ],
+      "reportedStrength": "400 IU / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/vitane-d-trol-oral-drops-30-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "دوز استاندارد ۴۰۰ واحد در میلی‌لیتر.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitane-immusense-30",
+      "ingredients": [
+        "ویتامین‌های A، D3، B1، E",
+        "ال-آرژینین و کولین (طبق برخی منابع فروشگاهی)",
+        "مواد معدنی (زینک، کروم و سلنیوم نیازمند تطبیق با برچسب)"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/immusense-drop-vitane/",
+        "https://darukade.com/"
+      ],
+      "note": "تفاوت جزئی فهرست ترکیبات در منابع فروشگاهی؛ جدول رسمی روی جعبه فارسی ملاک است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:alhavi-zitokid-15",
+      "ingredients": [
+        "ویتامین A — 1500 IU / 1 mL",
+        "ویتامین D3 — 400 IU / 1 mL",
+        "ویتامین E — 5 IU / 1 mL",
+        "ویتامین C — 35 mg / 1 mL",
+        "ویتامین‌های گروه B: B1 0.5 mg، B2 0.6 mg، B3 8 mg، B6 0.4 mg، B12 1.5 mcg / 1 mL",
+        "زینک گلوکونات — 20.9 mg / 1 mL (وزن ملح؛ معادل حدود 3 mg روی المنتال نیازمند تطبیق)"
+      ],
+      "reportedStrength": null,
+      "pack": "15 mL",
+      "sources": [
+        "https://www.davacenter.com/product/alhavi-zitokid-drop-15ml/",
+        "https://darukade.com/"
+      ],
+      "note": "طعم لیمو؛ میزان زینک المنتال در برابر ملح گلوکونات باید از روی جعبه بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:pediabest-zinc-plus-multi-150",
+      "ingredients": [
+        "زینک (روی)",
+        "ویتامین‌های A، D3، E، C",
+        "ویتامین‌های گروه B (B1، B2، B3، B5، B6، B9، B12)"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://www.davacenter.com/product/pedia-best-zinc-plus-multi-150-ml/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "طعم لیمو، فاقد گلوتن و الکل، گزارش‌شده برای کودکان بالای ۲ سال؛ مقادیر کمی نیازمند تطبیق جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitane-multi-iron-zinc-30",
+      "ingredients": [
+        "ویتامین A و D3",
+        "ویتامین‌های گروه B و نیاسینامید",
+        "آهن (فروس گلوکونات)",
+        "زینک (گلوکونات)"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/vitane-iron-drops-30ml/",
+        "https://darukade.com/"
+      ],
+      "note": "طعم پرتقال؛ مقادیر دقیق آهن المنتال، زینک و ویتامین‌ها در هر میلی‌لیتر نیازمند تطبیق با برچسب فارسی است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:magnum-immumax-200",
+      "ingredients": [
+        "ویتامین‌های D3، C، بتاکاروتن و گروه B (B1، B3، B5، B6، B7، B12)",
+        "زینک، آهن، سلنیوم، منگنز، مس، منیزیم، ید و کروم"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://www.ramin24.com/products/87599",
+        "https://darukade.com/"
+      ],
+      "note": "شربت مولتی‌ویتامین/مینرال ایمنی؛ مقادیر دقیق هر وعده روی جعبه کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitalogic-immune-wellchild-200",
+      "ingredients": [
+        "ویتامین‌ها و مواد معدنی کامل",
+        "بتاکاروتن طبیعی",
+        "ال-کارنیتین",
+        "کولین"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86-%D9%88%D9%84-%DA%86%D8%A7%DB%8C%D9%84%D8%AF-%D9%88%DB%8C%D8%AA%D8%A7%D9%84%D8%A7%D8%AC%DB%8C%DA%A9-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "فاقد گلوتن، لاکتوز، شکر و رنگ مصنوعی؛ جدول کمی دقیق نیازمند تطبیق جعبه فارسی است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "ingredients": [
+        "آهن لیپوزومال — 15 mg / 5 mL",
+        "اسید فولیک (B9) — 500 mcg / 5 mL",
+        "ویتامین B12 — 2 mcg / 5 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%D9%84-%DA%A9%DB%8C%D8%AF-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-200-%D9%85%DB%8C/",
+        "https://darukade.com/",
+        "https://digidaroo.org/"
+      ],
+      "note": "طعم وانیل، فاقد لاکتوز و مخمر؛ گزارش‌شده برای کودکان ۲ تا ۱۲ سال. با قطره آهن ول بیبی ۳۰ میلی‌لیتری اشتباه نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:farabiotic-ramnoflor-drops-5",
+      "ingredients": [
+        "Lactobacillus rhamnosus (سلول فعال لیوفیلیزه) — 5 × 10^10 (۵۰ میلیارد) / 10 قطره"
+      ],
+      "reportedStrength": "50 میلیارد سلول فعال / 10 قطره",
+      "pack": "5 mL",
+      "sources": [
+        "https://farabiotic.com/fa_ir/ramnoflor/",
+        "https://darukade.com/"
+      ],
+      "note": "فاقد گلوتن، لاکتوز و پروتئین شیر؛ شرایط نگهداری یخچالی و عمر پس از بازشدن روی جعبه کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:farabiotic-ramnoflor-sachet-10",
+      "ingredients": [
+        "Lacticaseibacillus rhamnosus (LGG) — 1.5 × 10^10 (۱۵ میلیارد) سلول فعال / ساشه 1.5 g"
+      ],
+      "reportedStrength": "15 میلیارد سلول فعال / ساشه",
+      "pack": "10 ساشه",
+      "sources": [
+        "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D8%A7%D9%85%D9%86%D9%88%D9%81%D9%84%D9%88%D8%B1/",
+        "https://darukade.com/"
+      ],
+      "note": "گزارش‌شده برای کودکان بالای ۲ سال و بزرگسالان؛ در منابع سازنده ۷۵۵ میلی‌گرم مخلوط باکتری ذکر شده است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:farabiotic-atoflor-drops-5",
+      "ingredients": [
+        "Lactobacillus rhamnosus + Bifidobacterium lactis — مجموع 1 × 10^9 (۱ میلیارد) سلول فعال / 5 قطره"
+      ],
+      "reportedStrength": "1 میلیارد سلول فعال مجموع / 5 قطره",
+      "pack": "5 mL",
+      "sources": [
+        "https://farabiotic.com/fa_ir/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9/atoflor-drops/",
+        "https://darooyab.ir/"
+      ],
+      "note": "شناسه سویه دقیق هر باکتری و شرایط نگهداری روی برچسب فارسی کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:farabiotic-sabular-sachet-10",
+      "ingredients": [
+        "Saccharomyces boulardii (مخمر لیوفیلیزه) — 250 mg / ساشه 1 g"
+      ],
+      "reportedStrength": "250 mg / ساشه",
+      "pack": "10 ساشه",
+      "sources": [
+        "https://ebneyamin.ir/Store/farabiotic-sabular-250-mg-10-sachets/",
+        "https://darukade.com/"
+      ],
+      "note": "پروبیوتیک مخمری؛ مقدار CFU روی جعبه فارسی بررسی شود. فاصله زمانی با داروهای ضدقارچ خوراکی رعایت شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:farabiotic-reuteflor-sachet-10",
+      "ingredients": [
+        "Lactobacillus reuteri — حدود 8 × 10^8 CFU (۸۰۰ میلیون) / ساشه 1 g (گزارش فروشگاهی)"
+      ],
+      "reportedStrength": "800 میلیون CFU / ساشه (نیازمند تطبیق)",
+      "pack": "10 ساشه",
+      "sources": [
+        "https://ebneyamin.ir/Store/farabiotic-reuteflor-300-mg-sachets-10-pack/",
+        "https://darooyab.ir/"
+      ],
+      "note": "تفاوت مقدار/وزن گزارش‌شده بین منابع فروشگاهی (۳۰۰ میلی‌گرم در URL در برابر ساشه ۱ گرمی) نیازمند تطبیق بسته است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:arta-baby-synbiotic-30",
+      "ingredients": [
+        "Bifidobacterium lactis BB-12 — حدود 1.5 × 10^9 CFU / ساشه 1 g",
+        "فروکتوالیگوساکارید (FOS؛ پری‌بیوتیک) — 500 mg / ساشه",
+        "ویتامین D3 (مقدار دقیق نیازمند تطبیق)"
+      ],
+      "reportedStrength": null,
+      "pack": "30 ساشه",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/",
+        "https://darukade.com/"
+      ],
+      "note": "سین‌بیوتیک؛ تعارض/ابهام محدوده سنی در ممیزی داخلی (تا ۱۲ سال یا نوزادان) روی برچسب فارسی کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:zist-bbcare-15",
+      "ingredients": [
+        "سین‌بیوتیک: سویه‌های لاکتوباسیل و بیفیدوباکتریوم (شامل Bifidobacterium lactis) + پری‌بیوتیک"
+      ],
+      "reportedStrength": null,
+      "pack": "15 mL",
+      "sources": [
+        "https://www.davacenter.com/product/zist-takhmir-bbcare-drop-15ml/",
+        "https://darooyab.ir/"
+      ],
+      "note": "شناسه دقیق سویه‌ها و CFU در هر دوز باید از روی جعبه زیست تخمیر تأیید شود؛ فاصله ۲ ساعته با آنتی‌بیوتیک رعایت شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:zist-wellgut-d3-15",
+      "ingredients": [
+        "پروبیوتیک (LGG و Bifidobacterium lactis در منابع فروشگاهی؛ در برخی دیگر L. reuteri)",
+        "ویتامین D3"
+      ],
+      "reportedStrength": null,
+      "pack": "15 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/zist-takhmir-wellgut-d3-drop-15ml/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "تعارض گونه پروبیوتیک گزارش‌شده بین منابع (LGG/B. lactis در برابر L. reuteri) و مقدار دقیق ویتامین D3 نیازمند تطبیق با جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:zist-wellgut-one-15",
+      "ingredients": [
+        "Lactobacillus reuteri",
+        "ترکیبات گیاهی تسکین‌دهنده لثه (فاقد قند و گلوتن)"
+      ],
+      "reportedStrength": null,
+      "pack": "15 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/",
+        "https://darooyab.ir/"
+      ],
+      "note": "هشدار فرم/راه مصرف: قطره موضعی دهانی مخصوص لثه و دوران دندان درآوردن است؛ نباید با قطره گوارشی کولیک جابه‌جا شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:zist-wellgut-eczema-30",
+      "ingredients": [
+        "Lactobacillus casei",
+        "Bifidobacterium longum",
+        "Bifidobacterium lactis",
+        "اینولین (پری‌بیوتیک)"
+      ],
+      "reportedStrength": null,
+      "pack": "30 ساشه",
+      "sources": [
+        "https://ebneyamin.ir/Store/prozist-wellgut-eczema-30-sachet/",
+        "https://darukade.com/"
+      ],
+      "note": "گزارش‌شده برای کودکان بالای ۶ ماه؛ فاقد قند و گلوتن. مقدار CFU دقیق نیازمند تطبیق با جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:zist-wellgut-gum-gut-30",
+      "ingredients": [
+        "Lactobacillus rhamnosus GG (LGG)"
+      ],
+      "reportedStrength": null,
+      "pack": "30 قرص جویدنی",
+      "sources": [
+        "https://ebneyamin.ir/Store/zist-takhmir-prozist-well-gut-gum-and-gut-30-tabs/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "قرص جویدنی سلامت دهان و گوارش؛ گزارش‌شده برای ۳ تا ۱۲ سال، فاقد قند و لاکتوز. مقدار CFU دقیق نیازمند تطبیق جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:zist-wellgut-multi-kids-30",
+      "ingredients": [
+        "Lactobacillus rhamnosus GG (LGG)",
+        "ویتامین‌های A، C، D، E، B5، B6، B7، B9، B12",
+        "زینک و ید"
+      ],
+      "reportedStrength": null,
+      "pack": "30 قرص جویدنی",
+      "sources": [
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-multi-kids-30-tabs/",
+        "https://darukade.com/"
+      ],
+      "note": "طعم ملون، فاقد قند، گلوتن و لاکتوز؛ گزارش‌شده برای کودکان ۳ تا ۱۲ سال. مقادیر دقیق کمی نیازمند تطبیق جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:eurhovital-calcikid-200",
+      "ingredients": [
+        "کلسیم — 250 mg / 10 mL",
+        "ویتامین D3 — 10 mcg / 10 mL",
+        "ویتامین K2 — 25 mcg / 10 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/eurhovital-calcikid-juice-calcium-d3-k2-200ml/",
+        "https://darukade.com/"
+      ],
+      "note": "بررسی وجود ویتامین K2 در صورت مصرف داروهای ضدانعقاد.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:alltone-albone-150",
+      "ingredients": [
+        "کلسیم (سیترات) — 500 mg / 10 mL (گزارش فروشگاهی)",
+        "منیزیم",
+        "زینک",
+        "ویتامین D3",
+        "ویتامین K2 (در برخی نسخه‌های جدیدتر)"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D9%85-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85-%D8%B1%D9%88%DB%8C-%D8%A2%D9%84%D8%A8%D9%88%D9%86-%D8%A2%D9%84%D8%AA%D9%88%D9%86-150-%D9%85%DB%8C%D9%84/",
+        "https://darukade.com/",
+        "https://darooyab.ir/"
+      ],
+      "note": "مقدار کلسیم المنتال در برابر ملح سیترات و وجود یا نبود ویتامین K2 روی برچسب بسته کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitane-calcisure-200",
+      "ingredients": [
+        "کلسیم",
+        "منیزیم",
+        "زینک",
+        "ویتامین D3"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/vitane-calcisure-oral-liquid-%DB%B2%DB%B0%DB%B0-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "طعم پرتقال، فاقد گلوتن و لاکتوز؛ مقدار دقیق کلسیم در هر ۵ میلی‌لیتر نیازمند تطبیق با جدول روی جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vanda-bonizom-plus-150",
+      "ingredients": [
+        "کلسیم سوکرولیپوزومال",
+        "منیزیم",
+        "زینک",
+        "ویتامین D3"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%D9%86%DB%8C%DB%8C%D8%B2%D9%88%D9%85-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AD%D8%A7%D9%88%DB%8C-%DA%A9%D9%84%D8%B3%DB%8C%D9%88%D9%85%D8%8C%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C/",
+        "https://darukade.com/"
+      ],
+      "note": "سوسپانسیون خوراکی؛ مقدار دقیق میلی‌گرم در هر ۵/۱۰ میلی‌لیتر نیازمند تطبیق با جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:kharazmi-calcicare-200",
+      "ingredients": [
+        "کلسیم",
+        "منیزیم",
+        "زینک (روی)",
+        "ویتامین D3"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/calcicare-oral-suspension-200-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "رکورد نمایشی مشترک با base:kharazmi-calcicare (جدا از هویت بالینی مستقل)؛ مقادیر کمی در هر ۵ میلی‌لیتر روی جعبه بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:arian-calcipower-300",
+      "ingredients": [
+        "کلسیم (کربنات)",
+        "منیزیم (دریایی)",
+        "زینک (روی)",
+        "ویتامین D3"
+      ],
+      "reportedStrength": null,
+      "pack": "300 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/calci-power-syrup-300-ml/",
+        "https://darukade.com/",
+        "https://darooyab.ir/"
+      ],
+      "note": "طعم کارامل، فاقد قند، لاکتوز و گلوتن؛ مقادیر دقیق در هر وعده روی جعبه کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:kasra-vitargin-200",
+      "ingredients": [
+        "ال-آرژینین — 500 mg / 5 mL",
+        "ال-لیزین — 100 mg / 5 mL",
+        "زینک — 5 mg / 5 mL",
+        "ویتامین‌های A، D3، B1، B3، B6 و B12 (مقدار هر ویتامین نیازمند تطبیق جعبه)"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%DA%98%DB%8C%D9%86-%D8%A8%D9%86%DB%8C%D8%A7%D9%86-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%A9%D8%B3%D8%B1%DB%8C-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/",
+        "https://darukade.com/",
+        "https://darooyab.ir/"
+      ],
+      "note": "طعم آناناس، فاقد گلوتن و الکل؛ گزارش‌شده برای کودکان بالای ۳ سال.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:apovital-calcium-saft-150",
+      "ingredients": [
+        "کلسیم",
+        "منیزیم",
+        "زینک",
+        "ویتامین D3"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://www.davacenter.com/product/calcium-saft-syrup-apovital/",
+        "https://darukade.com/"
+      ],
+      "note": "طعم پرتقال؛ مقادیر دقیق میلی‌گرم و حجم بطری (۱۵۰ در برابر ۲۰۰ میلی‌لیتر در بازار) روی جعبه کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:coral-calcium-d-citrate-180",
+      "ingredients": [
+        "کلسیم سیترات",
+        "ویتامین D3",
+        "مواد معدنی جانبی (در صورت وجود در فرمول مرجانی)"
+      ],
+      "reportedStrength": null,
+      "pack": "180 mL",
+      "sources": [
+        "https://www.davacenter.com/product/calcium-d-citrat-syrup-coralcitrat-1000mg/",
+        "https://darukade.com/",
+        "https://darooyab.ir/"
+      ],
+      "note": "طعم بلوبری، فاقد قند و لاکتوز؛ مقدار دقیق کلسیم المنتال در هر سروینگ باید از روی برچسب جعبه خوانده شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:abian-liquo-up-250",
+      "ingredients": [
+        "ال-آرژینین — 500 mg / 5 mL",
+        "ال-لیزین",
+        "ویتامین‌های A، D3، E، C و گروه B (B1، B2، B3، B5، B6، B9، B12)",
+        "زینک، سلنیوم، کروم و فسفر"
+      ],
+      "reportedStrength": null,
+      "pack": "250 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%84%DB%8C%DA%A9%D9%88-%D8%A2%D9%BE-%D8%A7%D8%A8%DB%8C%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-250-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+        "https://darukade.com/",
+        "https://digidaroo.org/"
+      ],
+      "note": "طعم پرتقال، فاقد قند و گلوتن؛ گزارش‌شده برای بالای ۳ سال.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitamediq-tallfactor-240",
+      "ingredients": [
+        "ال-آرژینین — 250 mg / 3 mL (معادل حدود 416 mg / 5 mL)"
+      ],
+      "reportedStrength": "250 mg / 3 mL",
+      "pack": "240 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/vitamediq-tallfactor-syrap-%DB%B2%DB%B4%DB%B0-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "طعم توت‌فرنگی؛ مکمل تک‌جزء ال-آرژینین (مولتی‌ویتامین کامل نیست).",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:buddy-baby-arginine-multi-200",
+      "ingredients": [
+        "ال-آرژینین هیدروکلراید — 200 mg / 5 mL",
+        "کلسیم — 120 mg / 5 mL",
+        "فسفر — 124 mg / 5 mL",
+        "زینک — 3 mg / 5 mL",
+        "ید — 70 mcg / 5 mL",
+        "ویتامین A — 340 IU / 5 mL",
+        "ویتامین D3 — 400 IU / 5 mL",
+        "ویتامین B2 — 0.8 mg / 5 mL",
+        "ویتامین K2 — 25 mcg / 5 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/l-arginine-plus-multivitamin-minerals-buddy-baby-syrup/",
+        "https://darukade.com/"
+      ],
+      "note": "مقادیر دقیق بر اساس برگه مشخصات فارسی داروخانه‌های ایرانی؛ پیش از استفاده در کودک تجمیع ویتامین D بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:eurhovital-argi-plus-200",
+      "ingredients": [
+        "ال-آرژینین",
+        "کلسیم",
+        "فسفر",
+        "زینک",
+        "ید",
+        "ویتامین‌های A، B2، D3 و K2"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/eurhovital-argi-plus-syrup-200-ml/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "مقادیر کمی دقیق در هر ۵ یا ۱۰ میلی‌لیتر نیازمند تطبیق با جدول فارسی جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:smartymax-arginine-lysine-150",
+      "ingredients": [
+        "ال-آرژینین — 500 mg / 5 mL",
+        "ال-لیزین — 200 mg / 5 mL",
+        "ویتامین D — 600 IU / 5 mL",
+        "ویتامین B1 — 0.7 mg / 5 mL",
+        "ویتامین B2 — 0.8 mg / 5 mL",
+        "ویتامین B6 — 0.8 mg / 5 mL",
+        "سایر ویتامین‌های گروه B (B3، B5، B9، B12) و زینک"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%84-%D8%A2%D8%B1%DA%98%D9%86%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-%D9%84%DB%8C%D8%B2%DB%8C%D9%86-%D8%A7%D8%B3%D9%85%D8%A7%D8%B1%D8%AA%DB%8C-%D9%85%DA%A9%D8%B3-150/",
+        "https://darukade.com/"
+      ],
+      "note": "طراحی‌شده برای رشد و اشتها؛ در صورت مصرف همزمان با قطره D3، دوز تجمعی ویتامین D کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:meyer-kidicare-200",
+      "ingredients": [
+        "ویتامین‌های A، D3، E، C و گروه B",
+        "آهن",
+        "زینک",
+        "منیزیم",
+        "ال-لیزین"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://www.davacenter.com/product/meyer-kidicare-syrup-200ml/",
+        "https://darukade.com/"
+      ],
+      "note": "طعم پرتقال؛ جدول کمی دقیق هر ۵ میلی‌لیتر باید از روی جعبه فارسی تطبیق داده شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:supplex-multivitamin-mineral-300",
+      "ingredients": [
+        "ویتامین A — 1500 IU",
+        "ویتامین D3 — 300 IU",
+        "ویتامین E — 7 mg",
+        "ویتامین C — 40 mg",
+        "ویتامین‌های گروه B: B1 0.5 mg، B2 0.5 mg، B3 6 mg، B6 1 mg، B9 0.15 mg، B12 1 mcg",
+        "آهن (گلوکونات) — 10 mg",
+        "زینک (گلوکونات) — 5 mg",
+        "مس — 200 mcg؛ سلنیوم — 20 mcg"
+      ],
+      "reportedStrength": null,
+      "pack": "300 mL",
+      "sources": [
+        "https://www.davacenter.com/product/supplex-syrup-300ml/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "شربت طعم پرتقال (با قرص ۶۰ عددی بزرگسالان همنام اشتباه نشود!)؛ مقادیر فوق بر اساس واحد مصرفی ۵ میلی‌لیتر گزارش شده‌اند و نیازمند تطبیق جعبه هستند.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:apovital-omega3-150",
+      "ingredients": [
+        "امگا ۳ کل — 1200 mg / 5 mL",
+        "EPA — 450 mg / 5 mL",
+        "DHA — 590 mg / 5 mL",
+        "ویتامین A — 250 mcg / 5 mL",
+        "ویتامین D — 10 mcg / 5 mL",
+        "ویتامین E — 10 mg / 5 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/apovital-omega3-syrup-150ml/",
+        "https://darukade.com/"
+      ],
+      "note": "در صورت مصرف همزمان با قطره A+D یا مولتی‌ویتامین، تجمیع دوز A و D بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:bioformula-megakid-200",
+      "ingredients": [
+        "امگا ۳ کل — 1200 mg / 5 mL",
+        "EPA — 450 mg / 5 mL",
+        "DHA — 590 mg / 5 mL",
+        "ویتامین‌های A، D و E (مقدار دقیق نیازمند تطبیق جعبه)"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/bioformula-megakid-omega-3-200ml/",
+        "https://darukade.com/"
+      ],
+      "note": "مقدار ویتامین‌های محلول در چربی A، D و E باید از روی جعبه فارسی تأیید شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:dana-omega3-plus-kids-100",
+      "ingredients": [
+        "EPA — 9 mg / کپسول",
+        "DHA — 6 mg / کپسول",
+        "ویتامین A — 800 IU",
+        "ویتامین D3 — 400 IU",
+        "ویتامین E — 30 IU"
+      ],
+      "reportedStrength": null,
+      "pack": "100 کپسول",
+      "sources": [
+        "https://ebneyamin.ir/Store/%DA%A9%D9%BE%D8%B3%D9%88%D9%84-%D8%A7%D9%85%DA%AF%D8%A73-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A8%D8%B1%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%88-%D9%86%D9%88%D8%AC%D9%88%D8%A7%D9%86%D8%A7%D9%86/",
+        "https://darukade.com/"
+      ],
+      "note": "گزارش فروشگاهی؛ فرم کپسول در کودکان کم‌سن دارای خطر خفگی است و مقادیر پایین EPA/DHA نسبت به دوز ویتامین‌ها نیازمند تطبیق جعبه است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:eurhovital-omega3-max-200",
+      "ingredients": [
+        "امگا ۳ کل — 2880 mg / 10 mL",
+        "EPA — 1240 mg / 10 mL",
+        "DHA — 1090 mg / 10 mL",
+        "ویتامین A — 833 IU / 10 mL",
+        "ویتامین D — 400 IU / 10 mL",
+        "ویتامین E — 10 mg / 10 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/eurho-vital-omega-3-max-200-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "غلظت بالا (نسخه Max)؛ با شربت ساده Omega-3 Plus یوروویتال جابه‌جا نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitabiotics-ultra-omega-d-250",
+      "ingredients": [
+        "EPA — 736 mg / 5 mL",
+        "DHA — 460 mg / 5 mL",
+        "ویتامین D3 و ویتامین E (مقدار دقیق نیازمند تطبیق)"
+      ],
+      "reportedStrength": null,
+      "pack": "250 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/vitabiotics-ultra-omega-%DB%B3-with-vitamin-d-%DB%B2%DB%B5%DB%B0-ml/",
+        "https://darukade.com/"
+      ],
+      "note": "دوز رایج کودکان ۵ تا ۱۲ سال نصف دوز بزرگسال (۲.۵ میلی‌لیتر) گزارش شده است؛ برچسب فارسی ملاک است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:nova-liposomag-omega3-120",
+      "ingredients": [
+        "امگا ۳ لیپوزومال — گزارش تعارض: کل 1000 mg/5 mL در برابر EPA 75 mg + DHA 50 mg / 5 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "120 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D8%A7%D9%85%DA%AF%D8%A7-3-1000-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88/",
+        "https://darukade.com/"
+      ],
+      "note": "تعارض/تفاوت گزارش بین منابع فروشگاهی (مجموع روغن ماهی در برابر مقدار خالص EPA/DHA)؛ جدول روی جعبه فارسی بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:bsk-klevikids-30",
+      "ingredients": [
+        "DHA — 40 mg / 1 mL",
+        "ویتامین A، ویتامین D3 و ویتامین E (مقادیر دقیق نیازمند تطبیق)"
+      ],
+      "reportedStrength": "DHA 40 mg / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://bsk.ir/products/%DA%A9%D9%84%D9%88%DB%8C-%DA%A9%DB%8C%D8%AF%D8%B2/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "در صورت مصرف همزمان با مولتی‌ویتامین یا A+D، تجمیع ویتامین‌های محلول در چربی کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:bsk-dear-bear-multi-60",
+      "ingredients": [
+        "پاستیل جویدنی ویتامین‌های A، D3، E و گروه B (B1، B3، B6، B7، B9، B12)"
+      ],
+      "reportedStrength": null,
+      "pack": "60 عدد پاستیل",
+      "sources": [
+        "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1/",
+        "https://darukade.com/"
+      ],
+      "note": "مناسب کودکان بالای ۳ سال (خطر بلع/خفگی در کودکان زیر ۳ سال)؛ مقادیر هر پاستیل روی قوطی کنترل شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:bsk-dear-bear-d3-60",
+      "ingredients": [
+        "ویتامین D3 (کوله کلسیفرول) — 600 IU / پاستیل"
+      ],
+      "reportedStrength": "600 IU / پاستیل",
+      "pack": "60 عدد پاستیل",
+      "sources": [
+        "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%AE%D8%B1%D8%B3%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-d3/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "پایه پکتین گیاهی، طعم میوه تابستانی، مناسب بالای ۳ سال؛ در صورت مصرف همزمان با مولتی‌ویتامین، تجمیع ویتامین D بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "ingredients": [
+        "آهن لیپوزومال — 14 mg / 1 mL"
+      ],
+      "reportedStrength": "14 mg / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "قوطی آبی، طعم تافی؛ با لیپوزوفر معمولی قرمز (۷ میلی‌گرم در میلی‌لیتر) اشتباه نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vivakids-multivitamin-drops-30",
+      "ingredients": [
+        "ویتامین A — 1500 IU (450 mcg) / 1 mL",
+        "ویتامین D3 — 400 IU (10 mcg) / 1 mL",
+        "ویتامین C — 30 mg / 1 mL",
+        "ویتامین E — 6 mg / 1 mL",
+        "ویتامین B1 0.3 mg، B2 0.3 mg، B3 2 mg، B5 1.5 mg، B6 0.2 mg / 1 mL",
+        "ویتامین B9 (فولیک اسید) 60 mcg، بیوتین 5 mcg، B12 0.4 mcg / 1 mL"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://www.davacenter.com/product/viva-multivitamin-drops-30ml/",
+        "https://darukade.com/",
+        "https://digidaroo.org/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "طعم پرتقال، فاقد گلوتن و لاکتوز؛ فاقد آهن.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "ingredients": [
+        "آهن لیپوزومال — 7 mg / 1 mL",
+        "ویتامین D3 — 100 IU / 1 mL"
+      ],
+      "reportedStrength": "7 mg / 1 mL (آهن)",
+      "pack": "30 mL",
+      "sources": [
+        "https://medicib.com/product/2644/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "نسخه معمولی ۷ میلی‌گرم در میلی‌لیتر؛ با آیروفیکس فورت (۱۵ میلی‌گرم در میلی‌لیتر) و شربت آیروفیکس (۲۰ میلی‌گرم) جابه‌جا نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "ingredients": [
+        "کلستروم گاوی (آغوز) — 200 mg / ساشه 2 g",
+        "ال-لایزین مونوهیدروکلراید — 200 mg / ساشه 2 g"
+      ],
+      "reportedStrength": null,
+      "pack": "30 ساشه 2 گرمی",
+      "sources": [
+        "https://digionlinepharmacy.com/product/sam-health-2/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "طعم شکلاتی؛ به دلیل منشأ لبنی/گاوی، در کودکان با آلرژی به پروتئین شیر گاو (CMPA) احتیاط و منع مصرف بررسی شود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "ingredients": [
+        "آهن لیپوزومال — 20 mg / وعده استاندارد",
+        "ویتامین B6 — 3 mg",
+        "ویتامین B12 — 2.5 mcg"
+      ],
+      "reportedStrength": null,
+      "pack": "150 mL",
+      "sources": [
+        "https://medicib.com/product/2645/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3",
+        "https://darukade.com/"
+      ],
+      "note": "طعم توت‌فرنگی؛ حجم دقیق هر وعده (۵ یا ۱۰ میلی‌لیتر) باید از روی جعبه فارسی بررسی شود تا خطر بیش‌مصرفی آهن رخ ندهد.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-tonic-200",
+      "ingredients": [
+        "آهن",
+        "ویتامین‌های گروه B (B1، B2، B3، B5، B6، B9، B12)",
+        "ویتامین C",
+        "زینک، مس و منگنز",
+        "ال-لیزین"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://ebneyamin.ir/Store/vitane-pharma-vitaglobine-liquid-tonic-200-ml/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "طعم پرتقال، فاقد گلوتن، لاکتوز و الکل؛ جدول کمی دقیق نیازمند تطبیق با برچسب فارسی است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "ingredients": [
+        "آهن (فروس سیترات)",
+        "زینک و مس",
+        "اسید فولیک (B9) و ویتامین‌های B6 و B12",
+        "عصاره مالت و عسل"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://digionlinepharmacy.com/product/feroglobin-b12-syrup/",
+        "https://darukade.com/",
+        "https://mosbatesabz.com/"
+      ],
+      "note": "هشدار ایمنی: حاوی عسل است و مصرف آن در شیرخواران زیر ۱ سال ممنوع است. با نسخه Feroglobin Plus (دارای کلسیم و لیزین) اشتباه نشود.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
+    },
+    {
+      "productKey": "family:dayonix-irofix-forte-drops-30",
+      "ingredients": [
+        "آهن لیپوزومال/میکروکپسوله — 15 mg / 1 mL"
+      ],
+      "reportedStrength": "15 mg / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/",
+        "https://darukade.com/"
+      ],
+      "note": "همراه با سرنگ مدرج؛ با آیروفیکس معمولی (۷ میلی‌گرم در میلی‌لیتر) اشتباه نشود. تصویر اختصاصی بسته هنوز تأیید نشده است.",
+      "labelVerified": false,
+      "retrievedOn": "2026-12-21"
     }
   ]
 }
