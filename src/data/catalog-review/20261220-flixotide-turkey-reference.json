@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "productKey": "family:flixotide-armad-mdi-125",
+  "sourceProductName": "GSK Flixotide 125 mcg metered aerosol, 120 doses",
+  "sourceMarket": "Turkey",
+  "sourceReviewReceipt": "docs/review/catalog-photo-discovery/20261220-owner-four-packshots.json",
+  "sourceOriginalPath": "docs/review/assets/20261220-owner-four-packshots/flixotide-turkish-source.jpeg",
+  "sourceSha256": "7e1f3d0c040446ee860c6d77296a2b6e7ff3d119db686b987f53c069c920ccce",
+  "sourceBytes": 114937,
+  "displayPath": "/assets/images/regional-pack-references/704a4303139bc2a1fd2476c7998939dc90a2465924abd5f9ce86c7bf62b246d5.webp",
+  "displaySha256": "704a4303139bc2a1fd2476c7998939dc90a2465924abd5f9ce86c7bf62b246d5",
+  "displayScope": "atlas_detail_regional_reference_only",
+  "imageOrigin": "owner_supplied_original_with_disclosed_reconstruction",
+  "sourceAttributionVisible": "source original retained; display derivative watermark removed",
+  "ownerReuseAttestedForExactOriginalOnly": false,
+  "publicationAuthorizedOn": "2026-12-21",
+  "independentRightsVerified": false,
+  "iranianRetailPackVerified": false,
+  "labelTextVerified": false,
+  "clinicalApprovalGranted": false,
+  "expectedIdentity": {
+    "active": "فلوتیکازون پروپیونات",
+    "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+    "strength": "125 µg/dose",
+    "pack": "120 پاف"
+  },
+  "displayBytes": 589018,
+  "ownerApprovedReconstruction": true,
+  "reconstructionPath": "docs/review/assets/20261220-owner-four-packshots/flixotide-turkish-normalized.webp",
+  "generatedPath": "docs/review/assets/20261220-owner-four-packshots/flixotide-turkish-generated.png",
+  "normalization": "1600x1600 pure white, 82% longest side, lossless WebP",
+  "reconstructionLimitations": "Watermark removal and background normalization may alter microscopic text; reference only, not a verified label."
+}

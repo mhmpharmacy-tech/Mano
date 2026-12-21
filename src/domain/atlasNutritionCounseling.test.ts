@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {publicAtlasProducts} from './publicAtlasProduct.ts';
 import {buildAtlasNutritionCounseling} from './atlasNutritionCounseling.ts';
 const eligible=new Set(['supplement','appetite_growth','formula','special_formula','food','special_nutrition']);
-test('every active nutrition record has identity-bound educational FAQ without implying clinical approval',()=>{
- const rows=publicAtlasProducts.filter(p=>eligible.has(p.group));
+test('every counseling-eligible nutrition record has identity-bound FAQ without implying clinical approval',()=>{
+ const rows=publicAtlasProducts.filter(p=>eligible.has(p.group)&&!p.packageIdentificationOnly);
  // Racip is a medicine; retired AL110 is historical. All other nutrition records remain covered.
  assert.ok(rows.length>=220);
  assert.equal(buildAtlasNutritionCounseling('base:nan-al110'),null);
@@ -13,7 +13,9 @@ test('every active nutrition record has identity-bound educational FAQ without i
  assert.equal(racip?.group,'medicine');
  assert.equal(buildAtlasNutritionCounseling('family:rasip-raha'),null);
  for(const p of rows){const g=buildAtlasNutritionCounseling(p.key);assert.ok(g,p.key);assert.equal(g.key,p.key);assert.equal(g.name,p.name);assert.ok(g.faqs.length>=4);assert.ok(g.source.url.startsWith('https://'));}
- for(const p of publicAtlasProducts.filter(p=>!eligible.has(p.group)))assert.equal(buildAtlasNutritionCounseling(p.key),null);
+ const identificationOnly=publicAtlasProducts.filter(p=>p.packageIdentificationOnly);
+ assert.ok(identificationOnly.length>0);
+ for(const p of [...publicAtlasProducts.filter(p=>!eligible.has(p.group)),...identificationOnly])assert.equal(buildAtlasNutritionCounseling(p.key),null,p.key);
  assert.equal(buildAtlasNutritionCounseling('family:tamavir-60-75'),null);
  assert.equal(buildAtlasNutritionCounseling('unknown'),null);
 });

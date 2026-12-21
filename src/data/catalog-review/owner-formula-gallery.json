@@ -51,6 +51,22 @@
       "limitation": "تطابق با برچسب و عرضه جاری ایران تأیید نشده است. برای انتخاب مرحله یا تغذیه کودک به برچسب و نظر متخصص رجوع کنید."
     },
     {
+      "productKey": "reference:bebevit-1-400g",
+      "name": "ببی‌ویت ۱، ۴۰۰ گرم",
+      "sourceName": "ببی‌ویت ۱، ۴۰۰ گرم",
+      "category": "formula",
+      "path": "/assets/images/family-representatives/aa6bea6491d2f7ff285c0a6258ea055860f3994161d2528219d71a502e65ed26.webp",
+      "sha256": "aa6bea6491d2f7ff285c0a6258ea055860f3994161d2528219d71a502e65ed26",
+      "sourceArchive": "docs/review/assets/bebevit-1-400g/source-highres.jpg",
+      "imageOrigin": "retailer_photograph",
+      "visualKind": "family_representative",
+      "displayScope": "general_reference",
+      "ownerVisualApproved": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تطابق با برچسب وارداتی و عرضهٔ جاری ایران تأیید نشده است. برای انتخاب مرحله و تغذیهٔ کودک به برچسب همان قوطی و نظر متخصص رجوع کنید."
+    },
+    {
       "productKey": "reference:bebevit-2-400g",
       "name": "ببی‌ویت ۲، ۴۰۰ گرم",
       "sourceName": "ببی‌ویت ۲، ۴۰۰ گرم",

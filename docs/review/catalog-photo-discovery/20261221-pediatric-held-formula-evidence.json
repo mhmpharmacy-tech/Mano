@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "private_source_review_only",
+  "reviewDate": "2026-12-21",
+  "clinicalApprovalGranted": false,
+  "productionChanges": false,
+  "entries": [
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "source": "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
+      "sourceType": "manufacturer_catalog",
+      "finding": "Fefol Kids lists 7 mg and 14 mg variants with overlapping flavors, 15 ml. Flavor alone cannot establish strength. The page does not specify the denominator for these figures.",
+      "disposition": "hold_pending_exact_pack_label"
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "source": "https://www.eurho-vital.com/produkte/eurho-vital-kinder-multivitamintropfen/",
+      "sourceType": "manufacturer_catalog",
+      "finding": "German drops 30 ml list vitamin K 11.25 µg per ml. Separate syrup 200 ml has a different composition and denominator. Iranian package equivalence remains unverified.",
+      "relatedSource": "https://www.eurho-vital.com/produkte/eurho-vital-kinder-multivitaminsaft/",
+      "disposition": "hold_pending_iranian_label"
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "source": "https://www.sanostol.de/produkte/sanostol-plus-eisen/",
+      "sourceType": "manufacturer_catalog",
+      "finding": "German Sanostol plus Eisen lists 3.3 mg iron per 10 ml. This does not resolve the Iranian pack discrepancy.",
+      "disposition": "hold_pending_iranian_label"
+    }
+  ]
+}

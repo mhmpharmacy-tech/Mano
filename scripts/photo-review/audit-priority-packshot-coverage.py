@@ -44,6 +44,19 @@ def report(root=ROOT):
     for manifest_path in sorted((review/"packshots").glob("*/manifest.json")):
         m = read(manifest_path)
         require(m["schemaVersion"] == 1, "unsupported source manifest")
+        if manifest_path.parent.name == "20261221-pediatric-acetaminophen-reconstructions":
+            # These are separately published illustrations, not approved original
+            # photographs. Verify each layer without counting it as an original.
+            for r in m["entries"]:
+                require(r.get("origin") == "reference_reconstruction"
+                        and r.get("clinicalApproval") is False
+                        and r.get("labelTextVerified") is False, "invalid reconstruction scope")
+                for field in ("source", "generated", "display"):
+                    relative = Path(r[field])
+                    expected = Path("public/assets/images/products") if field == "display" else manifest_path.parent.relative_to(root)
+                    require(relative.parent == expected, "reconstruction path mismatch")
+                    verified_bytes(root / relative, {"sha256": r[field + "Sha256"]})
+            continue
         for r in m["entries"]:
             key = r["productKey"]
             if key not in rows:

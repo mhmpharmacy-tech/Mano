@@ -26,10 +26,17 @@ test('owner-approved references remain representative and preserve independent s
     assert.match(row.path, /family-representatives\/[a-f0-9]{64}\.webp$/);
     const state = atlasProductPhotoState(key);
     assert.equal(state.kind, 'available');
-    if (state.kind === 'available') assert.equal(state.entry.representative, true);
+    if (state.kind === 'available') assert.equal(state.entry.representative, key !== 'family:dex-debet-alhavi-120');
+    if (state.kind === 'available' && key === 'family:dex-debet-alhavi-120') {
+      assert.equal(state.entry.visual.visualKind, 'manufacturer_visual');
+      assert.equal(state.entry.visual.labelTextVerified, false);
+      assert.equal(state.entry.visual.clinicalApprovalGranted, false);
+      assert.equal(state.entry.visual.path, '/assets/images/published-products/98d950db4769fd376f44a3ab576c9910003b3196edfd5528c87e58e8dff25d67.jpg');
+    }
   }
   const pico = registry.entries.find(row => row.productKey === 'family:picodrop-nona-15');
   assert.ok(pico);
   assert.match(pico.limitation, /۳۰ میلی‌لیتری.*۱۵ میلی‌لیتر/);
-  assert.equal(atlasProductPhotoState('family:pulmicort-cobel-neb-025').kind, 'different-strength');
+  const pulmicort=atlasProductPhotoState('family:pulmicort-cobel-neb-025');
+  assert.ok(pulmicort.kind==='available' && pulmicort.entry.visual.regionalPhotographicReference);
 });

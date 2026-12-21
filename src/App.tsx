@@ -21,6 +21,7 @@ const DevicesScreen = React.lazy(() => import('./screens/DevicesScreen.tsx').the
 const AskPharmacistScreen = React.lazy(() => import('./screens/AskPharmacistScreen.tsx').then((module) => ({ default: module.AskPharmacistScreen })));
 const PharmacistPortalScreen = React.lazy(() => import('./screens/PharmacistPortalScreen.tsx').then((module) => ({ default: module.PharmacistPortalScreen })));
 const CareCardsScreen = React.lazy(() => import('./screens/CareCardsScreen.tsx').then((module) => ({ default: module.CareCardsScreen })));
+const ClinicalVisitSheetScreen = React.lazy(() => import('./screens/ClinicalVisitSheetScreen.tsx').then((module) => ({ default: module.ClinicalVisitSheetScreen })));
 const LabsScreen = React.lazy(() => import('./screens/LabsScreen.tsx').then((module) => ({ default: module.LabsScreen })));
 const MyChildScreen = React.lazy(() => import('./screens/MyChildScreen.tsx').then((module) => ({ default: module.MyChildScreen })));
 
@@ -87,6 +88,8 @@ const RouteView: React.FC = () => {
       return <PharmacistPortalScreen />;
     case 'care-cards':
       return <CareCardsScreen />;
+    case 'visit-sheet':
+      return <ClinicalVisitSheetScreen />;
     case 'labs':
       return <LabsScreen />;
     case 'my-child':
@@ -96,7 +99,7 @@ const RouteView: React.FC = () => {
 
 const RouteLoadingSkeleton: React.FC = () => (
   <div role="status" aria-live="polite" className="space-y-5 py-2">
-    <span className="sr-only">در حال بازکردن بخش…</span>
+    <p className="text-sm font-bold text-[var(--mano-ink)]">در حال بازکردن بخش…</p>
     <div className="mano-skeleton h-28 w-full rounded-[24px]" />
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <div className="mano-skeleton h-40 w-full rounded-[20px]" />
@@ -106,8 +109,45 @@ const RouteLoadingSkeleton: React.FC = () => (
   </div>
 );
 
+// A rejected lazy import (for example after a deploy removes an old chunk)
+// or a render failure must not unmount the entire MANO interface.
+class RouteErrorBoundary extends React.Component<{
+  children: React.ReactNode;
+  onHome?: () => void;
+}, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <section data-testid="route-load-error" className="mano-sheet space-y-4 p-5 sm:p-6" aria-labelledby="route-load-error-title">
+        <div role="alert" className="space-y-2">
+          <h1 id="route-load-error-title" className="text-lg font-extrabold text-[var(--mano-ink)]">این بخش باز نشد</h1>
+          <p className="text-sm leading-7 text-[var(--mano-muted)]">ممکن است اتصال اینترنت قطع شده باشد یا نسخه جدید مانو منتشر شده باشد. برای بارگیری مجدد همین صفحه، دوباره تلاش کنید.</p>
+          <p className="text-sm font-bold text-[var(--mano-ink)]">در صورت نیاز به ارزیابی فوری کودک، منتظر بارگذاری سایت نمانید.</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <button type="button" data-testid="route-load-retry" onClick={() => window.location.reload()} className="mano-btn-primary">
+            بارگذاری مجدد صفحه
+          </button>
+          {this.props.onHome && (
+            <button type="button" data-testid="route-load-home" onClick={this.props.onHome} className="mano-btn-outline">
+              بازگشت به خانه
+            </button>
+          )}
+        </div>
+        <p className="text-xs leading-6 text-[var(--mano-muted)]">با بارگذاری مجدد، اطلاعات ذخیره‌شده حذف نمی‌شود؛ ممکن است تغییرات ذخیره‌نشده از دست بروند.</p>
+      </section>
+    );
+  }
+}
+
 const AppContent: React.FC = () => {
-  const { dataGeneration, route } = useMano();
+  const { dataGeneration, route, navigate } = useMano();
   const previousGeneration = React.useRef(dataGeneration);
   React.useLayoutEffect(() => {
     if (previousGeneration.current !== dataGeneration) {
@@ -121,11 +161,13 @@ const AppContent: React.FC = () => {
       : ('loginEntry' in route && route.loginEntry ? route.name+':'+route.loginEntry : route.name);
   return (
     <AppShell key={dataGeneration}>
-      <React.Suspense fallback={<RouteLoadingSkeleton />}>
-        <div key={routeTransitionKey} className="mano-screen-enter">
-          <RouteView />
-        </div>
-      </React.Suspense>
+      <RouteErrorBoundary key={routeTransitionKey} onHome={route.name === 'home' ? undefined : () => navigate({ name: 'home' })}>
+        <React.Suspense fallback={<RouteLoadingSkeleton />}>
+          <div className="mano-screen-enter">
+            <RouteView />
+          </div>
+        </React.Suspense>
+      </RouteErrorBoundary>
     </AppShell>
   );
 };

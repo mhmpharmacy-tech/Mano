@@ -1,4 +1,6 @@
 import {
+  WHO_HEAD_CIRCUMFERENCE_BOYS,
+  WHO_HEAD_CIRCUMFERENCE_GIRLS,
   WHO_HEIGHT_BOYS,
   WHO_HEIGHT_GIRLS,
   WHO_LENGTH_BOYS,
@@ -8,7 +10,7 @@ import {
   type WhoLmsPoint,
 } from './whoReferenceData.ts';
 
-export type GrowthMetricId = 'weight_for_age' | 'height_for_age';
+export type GrowthMetricId = 'weight_for_age' | 'height_for_age' | 'head_circumference_for_age';
 export type ChildSexId = 'boy' | 'girl';
 
 export interface GrowthMetricConfig {
@@ -18,6 +20,7 @@ export interface GrowthMetricConfig {
   unitFa: string;
   minValid: number;
   maxValid: number;
+  maxAgeMonths: number;
 }
 
 export const GROWTH_METRICS: Record<GrowthMetricId, GrowthMetricConfig> = {
@@ -28,6 +31,7 @@ export const GROWTH_METRICS: Record<GrowthMetricId, GrowthMetricConfig> = {
     unitFa: 'kg',
     minValid: 1.0,
     maxValid: 40.0,
+    maxAgeMonths: 60,
   },
   height_for_age: {
     id: 'height_for_age',
@@ -36,6 +40,16 @@ export const GROWTH_METRICS: Record<GrowthMetricId, GrowthMetricConfig> = {
     unitFa: 'cm',
     minValid: 35.0,
     maxValid: 140.0,
+    maxAgeMonths: 60,
+  },
+  head_circumference_for_age: {
+    id: 'head_circumference_for_age',
+    labelFa: 'دور سر نسبت به سن',
+    shortLabelFa: 'دور سر (cm)',
+    unitFa: 'cm',
+    minValid: 28.0,
+    maxValid: 56.0,
+    maxAgeMonths: 24,
   },
 };
 
@@ -84,6 +98,9 @@ export function lmsTableFor(metricId: GrowthMetricId, sex: ChildSexId): WhoLmsPo
   if (metricId === 'weight_for_age') {
     return sex === 'boy' ? WHO_WEIGHT_BOYS : WHO_WEIGHT_GIRLS;
   }
+  if (metricId === 'head_circumference_for_age') {
+    return sex === 'boy' ? WHO_HEAD_CIRCUMFERENCE_BOYS : WHO_HEAD_CIRCUMFERENCE_GIRLS;
+  }
   return sex === 'boy' ? HEIGHT_BOYS_LMS : HEIGHT_GIRLS_LMS;
 }
 
@@ -92,8 +109,9 @@ export function interpolateLms(
   sex: ChildSexId,
   ageMonths: number,
 ): WhoLmsPoint {
-  if (!Number.isFinite(ageMonths) || ageMonths < 0 || ageMonths > 60) {
-    throw new Error('Age must be finite and within 0–60 months');
+  const maxAge = GROWTH_METRICS[metricId].maxAgeMonths;
+  if (!Number.isFinite(ageMonths) || ageMonths < 0 || ageMonths > maxAge) {
+    throw new Error(`Age must be finite and within 0–${maxAge} months`);
   }
   // Never interpolate across the 0.7 cm switch from supine length to standing height at 24 months
   const table =
@@ -161,9 +179,10 @@ export function buildWhoCurves(
   if (!Number.isFinite(minMonth) || !Number.isFinite(maxMonth) || minMonth > maxMonth) {
     throw new Error('Curve bounds must be finite and ordered');
   }
+  const metricMaxAge = GROWTH_METRICS[metricId].maxAgeMonths;
   const ages: number[] = [];
-  let cur = Math.min(60, Math.max(0, minMonth));
-  const end = Math.min(60, Math.max(cur, maxMonth));
+  let cur = Math.min(metricMaxAge, Math.max(0, minMonth));
+  const end = Math.min(metricMaxAge, Math.max(cur, maxMonth));
   while (cur < end) {
     ages.push(cur);
     cur += stepMonths;
@@ -197,7 +216,7 @@ export function evaluateWhoGrowth(
   measuredValue: number,
 ): WhoGrowthAssessment | null {
   const metric = GROWTH_METRICS[metricId];
-  if (!Number.isFinite(ageMonths) || ageMonths < 0 || ageMonths > 60) return null;
+  if (!Number.isFinite(ageMonths) || ageMonths < 0 || ageMonths > metric.maxAgeMonths) return null;
   if (
     !Number.isFinite(measuredValue) ||
     measuredValue < metric.minValid ||
@@ -219,10 +238,12 @@ export function evaluateWhoGrowth(
   let guidanceFa: string;
   let needsPediatricReview = false;
 
+  const isHeadCirc = metricId === 'head_circumference_for_age';
   if (percentile < 3.0) {
     bandLabelFa = 'زیر صدک ۳ (P3)';
-    guidanceFa =
-      'این عدد پایین‌تر از صدک ۳ جدول WHO است. یک اندازه‌گیری به تنهایی تشخیص محسوب نمی‌شود؛ روند وزن‌گیری/قد در نوبت‌های قبلی را با پزشک اطفال یا مراقب سلامت بررسی کنید.';
+    guidanceFa = isHeadCirc
+      ? 'این اندازه پایین‌تر از صدک ۳ دور سر WHO است. یک اندازه‌گیری تکی تشخیص نیست؛ روند اندازه‌گیری‌های قبلی، اندازه سر والدین و معاینه را با پزشک اطفال بررسی کنید.'
+      : 'این عدد پایین‌تر از صدک ۳ جدول WHO است. یک اندازه‌گیری به تنهایی تشخیص محسوب نمی‌شود؛ روند وزن‌گیری/قد در نوبت‌های قبلی را با پزشک اطفال یا مراقب سلامت بررسی کنید.';
     needsPediatricReview = true;
   } else if (percentile < 15.0) {
     bandLabelFa = 'بازه صدک ۳ تا ۱۵ (P3–P15)';
@@ -231,15 +252,17 @@ export function evaluateWhoGrowth(
   } else if (percentile <= 85.0) {
     bandLabelFa = 'محدوده میانی استاندارد (P15–P85)';
     guidanceFa =
-      'نقطه بین خطوط صدک ۱۵ و ۸۵ است. این نتیجه سلامت رشد را تأیید نمی‌کند؛ افت روند یا نگرانی والد حتی در این بازه نیاز به بررسی دارد.';
+      'نقطه بین خطوط صدک ۱۵ و ۸۵ است. این نتیجه سلامت رشد را تأیید نمی‌کند؛ افت یا جهش ناگهانی روند حتی در این بازه نیاز به بررسی پزشک دارد.';
   } else if (percentile <= 97.0) {
     bandLabelFa = 'بازه صدک ۸۵ تا ۹۷ (P85–P97)';
-    guidanceFa =
-      'این اندازه‌گیری بین خطوط صدک ۸۵ و ۹۷ است؛ به‌تنهایی نشانهٔ سلامت یا بیماری نیست. وزن نسبت به سن برای تشخیص چاقی کافی نیست.';
+    guidanceFa = isHeadCirc
+      ? 'این اندازه دور سر بین صدک ۸۵ و ۹۷ است؛ به‌تنهایی نشانه مشکل نیست و باید در کنار روند نوبت‌های قبلی بررسی شود.'
+      : 'این اندازه‌گیری بین خطوط صدک ۸۵ و ۹۷ است؛ به‌تنهایی نشانهٔ سلامت یا بیماری نیست. وزن نسبت به سن برای تشخیص چاقی کافی نیست.';
   } else {
     bandLabelFa = 'بالای صدک ۹۷ (P97)';
-    guidanceFa =
-      'این مقدار بالاتر از صدک ۹۷ جدول مرجع WHO است. برای بررسی دقیق روند رشد و تغذیه با پزشک اطفال مشورت کنید.';
+    guidanceFa = isHeadCirc
+      ? 'این مقدار بالاتر از صدک ۹۷ دور سر WHO است. اندازه‌گیری مجدد با متر غیرکشسان و بررسی روند توسط پزشک اطفال توصیه می‌شود.'
+      : 'این مقدار بالاتر از صدک ۹۷ جدول مرجع WHO است. برای بررسی دقیق روند رشد و تغذیه با پزشک اطفال مشورت کنید.';
     needsPediatricReview = true;
   }
 

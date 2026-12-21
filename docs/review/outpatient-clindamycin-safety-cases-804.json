@@ -1,0 +1,73 @@
+{
+  "status": "REVIEW_ONLY",
+  "runtimeEnabled": false,
+  "clinicalApproved": false,
+  "iranLabelVerified": false,
+  "drug": "clindamycin",
+  "source": "https://www.medicines.org.uk/emc/product/102409/smpc",
+  "sourceSections": [
+    "4.1",
+    "4.3",
+    "4.4"
+  ],
+  "reviewed": "2026-12-20",
+  "route": "oral",
+  "proposedCases": [
+    {
+      "id": "CLIN-01",
+      "input": "severe persistent or bloody diarrhea during or after treatment",
+      "expected": "urgent assessment without waiting for routine review",
+      "ageMonths": 65,
+      "facts": [
+        "course:after",
+        "stool:bloody"
+      ],
+      "expectedCodes": [
+        "COLITIS"
+      ],
+      "urgentAssessmentReview": true
+    },
+    {
+      "id": "CLIN-02",
+      "input": "known lincomycin hypersensitivity",
+      "expected": "contraindication review; block routine recommendation",
+      "ageMonths": 66,
+      "facts": [
+        "allergy:lincomycin"
+      ],
+      "expectedCodes": [
+        "LINCOSAMIDE_ALLERGY"
+      ],
+      "urgentAssessmentReview": false
+    },
+    {
+      "id": "CLIN-03",
+      "input": "severe rash with systemic symptoms",
+      "expected": "urgent assessment without waiting for routine review",
+      "ageMonths": 60,
+      "facts": [
+        "rash:severe",
+        "symptoms:systemic"
+      ],
+      "expectedCodes": [
+        "SYSTEMIC_RASH"
+      ],
+      "urgentAssessmentReview": true
+    },
+    {
+      "id": "CLIN-04",
+      "input": "unknown oral formulation or concentration",
+      "expected": "no dose calculation",
+      "ageMonths": 63,
+      "facts": [
+        "strength:unknown"
+      ],
+      "expectedCodes": [
+        "UNVERIFIED_PRODUCT"
+      ],
+      "urgentAssessmentReview": false
+    }
+  ],
+  "referenceScope": "UK oral solution. Serious infections only. Check allergy, severe skin reactions and diarrhoea even after treatment.",
+  "doseCalculationEligible": false
+}

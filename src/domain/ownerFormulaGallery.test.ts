@@ -6,8 +6,8 @@ import gallery from '../data/catalog-review/owner-formula-gallery.json';
 import { findActiveAtlasProduct } from './publicAtlasProduct.ts';
 
 test('approved formula references remain gallery-only with intact provenance and lossless images', () => {
-  assert.equal(gallery.entries.length, 10);
-  assert.equal(new Set(gallery.entries.map(row => row.productKey)).size, 10);
+  assert.equal(gallery.entries.length, 11);
+  assert.equal(new Set(gallery.entries.map(row => row.productKey)).size, 11);
   for (const row of gallery.entries) {
     assert.equal(row.ownerVisualApproved, true);
     assert.equal(row.clinicalApprovalGranted, false);

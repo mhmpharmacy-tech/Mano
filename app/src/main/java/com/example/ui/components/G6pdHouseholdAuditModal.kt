@@ -647,23 +647,17 @@ fun G6pdHouseholdAuditModal(
               G6pdActiveShieldEngine.ACUTE_HEMOLYSIS_RED_FLAGS_FA.forEach { flag ->
                 Text(text = "• $flag", style = MaterialTheme.typography.bodySmall, color = colors.ink)
               }
-              Button(
-                onClick = {
-                  val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:115"))
-                  runCatching { context.startActivity(intent) }
-                },
-                colors = ButtonDefaults.buttonColors(
-                  containerColor = colors.coral.accent,
-                  contentColor = MaterialTheme.colorScheme.onError,
-                ),
+              Surface(
+                color = colors.coral.accent,
                 shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("g6pd_household_call_115_btn"),
+                modifier = Modifier.fillMaxWidth().testTag("g6pd_household_er_referral_banner"),
               ) {
-                Icon(Icons.Rounded.Call, contentDescription = null, modifier = Modifier.size(18.dp))
                 Text(
-                  text = "تماس فوری با اورژانس ۱۱۵",
+                  text = "در مشاهده این علائم، بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید.",
+                  style = MaterialTheme.typography.labelLarge,
                   fontWeight = FontWeight.ExtraBold,
-                  modifier = Modifier.padding(start = 6.dp),
+                  color = MaterialTheme.colorScheme.onError,
+                  modifier = Modifier.padding(12.dp),
                 )
               }
             }

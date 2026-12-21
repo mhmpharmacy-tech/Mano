@@ -90,6 +90,60 @@ data class PharmacistMedicationReferenceBundleNative(
 )
 
 object MedicationClinicalBridge {
+  // Only the bundled review book is accepted. No treatment or dose is released.
+  fun reviewOutpatientExposure(
+    assets: android.content.res.AssetManager,
+    drug: String,
+    ageMonths: Int?,
+    facts: Collection<String>,
+  ): OutpatientReview {
+    val book = runCatching {
+      assets.open("outpatient-review.json").bufferedReader().use {
+        Json.decodeFromString(OutpatientBook.serializer(), it.readText())
+      }.also {
+        require(it.status == "REVIEW_ONLY" && !it.doseCalculationEligible &&
+          it.rules.size == 52 && it.drugs.toSet().size == 18)
+      }
+    }.getOrNull() ?: return OutpatientReview(listOf("REVIEW_UNAVAILABLE"), "UNAVAILABLE")
+    val age = ageMonths?.takeIf { it in 0..215 }
+    val codes = sortedSetOf<String>()
+    if (age == null) codes.add("AGE_UNKNOWN")
+    if (drug !in book.drugs) codes.add("UNKNOWN_DRUG")
+    var urgent = false
+    for (rule in book.rules) {
+      if (rule.drug != "*" && rule.drug != drug) continue
+      val limit = rule.underMonths
+      if (limit != null && (age == null || age >= limit)) continue
+      if (!rule.all.all { it in facts } || rule.any?.none { it in facts } == true) continue
+      codes.add(rule.code)
+      if (rule.urgent) urgent = true
+    }
+    return OutpatientReview(codes.toList(), if (urgent) "URGENT" else "HOLD")
+  }
+
+  data class OutpatientReview(val codes: List<String>, val disposition: String) {
+    val doseCalculationEligible: Boolean get() = false
+    val clinicalApproved: Boolean get() = false
+  }
+
+  @Serializable
+  private data class OutpatientBook(
+    val status: String,
+    val doseCalculationEligible: Boolean,
+    val drugs: List<String>,
+    val rules: List<OutpatientRule>,
+  )
+
+  @Serializable
+  private data class OutpatientRule(
+    val drug: String,
+    val code: String,
+    val all: List<String> = emptyList(),
+    val any: List<String>? = null,
+    val underMonths: Int? = null,
+    val urgent: Boolean = false,
+  )
+
   private val json = Json { ignoreUnknownKeys = true }
   private val validTiers = setOf("INFO", "CAUTION", "CRITICAL")
   private val validSeverities = setOf("info", "caution", "danger")

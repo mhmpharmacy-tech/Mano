@@ -13,6 +13,7 @@ enum class GrowthMetric(
   val unitFa: String,
   val minValid: Double,
   val maxValid: Double,
+  val maxAgeMonths: Double = 60.0,
 ) {
   WEIGHT_FOR_AGE(
     id = "weight_for_age",
@@ -21,6 +22,7 @@ enum class GrowthMetric(
     unitFa = "kg",
     minValid = 1.0,
     maxValid = 40.0,
+    maxAgeMonths = 60.0,
   ),
   HEIGHT_FOR_AGE(
     id = "height_for_age",
@@ -29,6 +31,16 @@ enum class GrowthMetric(
     unitFa = "cm",
     minValid = 35.0,
     maxValid = 140.0,
+    maxAgeMonths = 60.0,
+  ),
+  HEAD_CIRCUMFERENCE_FOR_AGE(
+    id = "head_circumference_for_age",
+    labelFa = "دور سر نسبت به سن",
+    shortLabelFa = "دور سر (cm)",
+    unitFa = "cm",
+    minValid = 28.0,
+    maxValid = 56.0,
+    maxAgeMonths = 24.0,
   ),
 }
 
@@ -92,10 +104,14 @@ object WhoGrowthStandardsEngine {
     when (metric) {
       GrowthMetric.WEIGHT_FOR_AGE -> if (sex == ChildSex.BOY) weightBoysLms else weightGirlsLms
       GrowthMetric.HEIGHT_FOR_AGE -> if (sex == ChildSex.BOY) heightBoysLms else heightGirlsLms
+      GrowthMetric.HEAD_CIRCUMFERENCE_FOR_AGE ->
+        if (sex == ChildSex.BOY) WhoReferenceData.headCircumferenceBoys else WhoReferenceData.headCircumferenceGirls
     }
 
   fun interpolateLms(metric: GrowthMetric, sex: ChildSex, ageMonths: Double): WhoLmsPoint {
-    require(ageMonths.isFinite() && ageMonths in 0.0..60.0) { "Age must be finite and within 0–60 months" }
+    require(ageMonths.isFinite() && ageMonths in 0.0..metric.maxAgeMonths) {
+      "Age must be finite and within 0–${metric.maxAgeMonths.toInt()} months"
+    }
     val clampedAge = ageMonths
     // Do not interpolate across the 0.7 cm change from length to standing height at 24 months.
     val table = if (metric == GrowthMetric.HEIGHT_FOR_AGE && ageMonths < 24.0) {
@@ -156,9 +172,10 @@ object WhoGrowthStandardsEngine {
   ): WhoPercentileCurves {
     require(stepMonths.isFinite() && stepMonths >= 0.05) { "Curve step must be finite and at least 0.05 months" }
     require(minMonth.isFinite() && maxMonth.isFinite() && minMonth <= maxMonth)
+    val maxAge = metric.maxAgeMonths
     val ages = mutableListOf<Double>()
-    var cur = minMonth.coerceIn(0.0, 60.0)
-    val end = maxMonth.coerceIn(cur, 60.0)
+    var cur = minMonth.coerceIn(0.0, maxAge)
+    val end = maxMonth.coerceIn(cur, maxAge)
     while (cur < end) {
       ages += cur
       cur += stepMonths
@@ -196,7 +213,7 @@ object WhoGrowthStandardsEngine {
     ageMonths: Double,
     measuredValue: Double,
   ): WhoGrowthAssessment? {
-    if (!ageMonths.isFinite() || ageMonths < 0.0 || ageMonths > 60.0) return null
+    if (!ageMonths.isFinite() || ageMonths < 0.0 || ageMonths > metric.maxAgeMonths) return null
     if (!measuredValue.isFinite() || measuredValue < metric.minValid || measuredValue > metric.maxValid) return null
 
     val lms = interpolateLms(metric, sex, ageMonths)
@@ -208,12 +225,17 @@ object WhoGrowthStandardsEngine {
     val p85 = valueForZ(lms, Z_P85)
     val p97 = valueForZ(lms, Z_P97)
 
+    val isHeadCirc = metric == GrowthMetric.HEAD_CIRCUMFERENCE_FOR_AGE
     val (bandFa, guidanceFa, needsReview) =
       when {
         percentile < 3.0 ->
           Triple(
             "زیر صدک ۳ (P3)",
-            "این عدد پایین‌تر از صدک ۳ جدول WHO است. یک اندازه‌گیری به تنهایی تشخیص محسوب نمی‌شود؛ روند وزن‌گیری/قد در نوبت‌های قبلی را با پزشک اطفال یا مراقب سلامت بررسی کنید.",
+            if (isHeadCirc) {
+              "این اندازه پایین‌تر از صدک ۳ دور سر WHO است. یک اندازه‌گیری تکی تشخیص نیست؛ روند نوبت‌های قبلی را با پزشک اطفال بررسی کنید."
+            } else {
+              "این عدد پایین‌تر از صدک ۳ جدول WHO است. یک اندازه‌گیری به تنهایی تشخیص محسوب نمی‌شود؛ روند وزن‌گیری/قد در نوبت‌های قبلی را با پزشک اطفال یا مراقب سلامت بررسی کنید."
+            },
             true,
           )
         percentile < 15.0 ->
@@ -225,19 +247,27 @@ object WhoGrowthStandardsEngine {
         percentile <= 85.0 ->
           Triple(
             "محدوده میانی استاندارد (P15–P85)",
-            "نقطه بین خطوط صدک ۱۵ و ۸۵ است. این نتیجه سلامت رشد را تأیید نمی‌کند؛ افت روند یا نگرانی والد حتی در این بازه نیاز به بررسی دارد.",
+            "نقطه بین خطوط صدک ۱۵ و ۸۵ است. این نتیجه سلامت رشد را تأیید نمی‌کند؛ افت یا جهش ناگهانی روند حتی در این بازه نیاز به بررسی دارد.",
             false,
           )
         percentile <= 97.0 ->
           Triple(
             "بازه صدک ۸۵ تا ۹۷ (P85–P97)",
-            "این اندازه‌گیری بین خطوط صدک ۸۵ و ۹۷ است؛ به‌تنهایی نشانهٔ سلامت یا بیماری نیست. وزن نسبت به سن برای تشخیص چاقی کافی نیست.",
+            if (isHeadCirc) {
+              "این اندازه دور سر بین صدک ۸۵ و ۹۷ است؛ به‌تنهایی نشانه مشکل نیست و باید در کنار روند نوبت‌های قبلی بررسی شود."
+            } else {
+              "این اندازه‌گیری بین خطوط صدک ۸۵ و ۹۷ است؛ به‌تنهایی نشانهٔ سلامت یا بیماری نیست. وزن نسبت به سن برای تشخیص چاقی کافی نیست."
+            },
             false,
           )
         else ->
           Triple(
             "بالای صدک ۹۷ (P97)",
-            "این مقدار بالاتر از صدک ۹۷ جدول مرجع WHO است. برای بررسی دقیق روند رشد و تغذیه با پزشک اطفال مشورت کنید.",
+            if (isHeadCirc) {
+              "این مقدار بالاتر از صدک ۹۷ دور سر WHO است. اندازه‌گیری مجدد با متر غیرکشسان و بررسی روند توسط پزشک اطفال توصیه می‌شود."
+            } else {
+              "این مقدار بالاتر از صدک ۹۷ جدول مرجع WHO است. برای بررسی دقیق روند رشد و تغذیه با پزشک اطفال مشورت کنید."
+            },
             true,
           )
       }

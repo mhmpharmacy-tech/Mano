@@ -227,16 +227,10 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "ownerVisualApproved": true,
-      "limitation": "نمای بسته ۲۵۰ میکروگرم است، نه بسته ۵۰ میکروگرم؛ این دو قدرت قابل جایگزینی خودسرانه نیستند. اصل تصویر با زمینه آبی داخل قاب سفید نمایش داده می‌شود. برند فلیکسوتاید ۱۲۵ میکروگرم نیز فقط به‌صورت نام زیر همین تصویر معرفی می‌شود؛ هر سه قدرت ۵۰، ۱۲۵ و ۲۵۰ مجزا هستند و دوز از روی تصویر تعیین نمی‌شود.",
+      "limitation": "نمای بستهٔ فلوتیزوکس جابر ۲۵۰ میکروگرم است، نه بستهٔ ۵۰ میکروگرم. فلیکسوتاید ۱۲۵ عکس مستقل از بستهٔ خارجی در صفحهٔ اختصاصی دارد؛ هیچ‌یک برای تعیین دوز استفاده نمی‌شود.",
       "sourceEvidence": [
         "https://pillix.ir/medicine/med-bv3b",
         "https://www.darooha.com/brands/flutizox-50-mcg-1dose"
-      ],
-      "representedProductKeys": [
-        "family:flixotide-armad-mdi-125"
-      ],
-      "otherBrandNames": [
-        "فلیکسوتاید ۱۲۵ میکروگرم در هر پاف"
       ]
     },
     {
@@ -274,36 +268,39 @@
       "productKey": "family:alltone-folimax-30",
       "name": "فولیمکس آلتون — قطره اسید فولیک",
       "category": "supplement",
-      "path": "/assets/images/family-representatives/3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95.webp",
-      "sha256": "3df25610b97cf93001fa31f6240e50279c713d4b00cd285eae5f3e1659c5cd95",
+      "path": "/assets/images/family-representatives/afb399c407735b6bc5016305953691a0276c7dc4d93bdaacb39c67ef702748fc.webp",
+      "sha256": "afb399c407735b6bc5016305953691a0276c7dc4d93bdaacb39c67ef702748fc",
       "visualKind": "family_representative",
       "sourceProductKey": "family:alltone-folimax-30",
-      "sourceName": "Folimax 30 mL — بسته اصلی",
-      "sourceArchive": "docs/review/packshots/20261215-owner-selected-ten/01-alltone-folimax-30.webp",
+      "sourceName": "Alltone Folimax 30 mL — تصویر واقعی جعبه بازار ایران",
+      "sourceArchive": "docs/review/packshots/20261220-owner-authorized-residual-photos/folimax-30.webp",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": true,
+      "ownerVisualApproved": false,
       "displayScope": "general_reference",
       "ownerGeneralGalleryAuthorized": true,
-      "limitation": "مرجع عمومی؛ روی بسته کاربرد پیش از بارداری، بارداری و شیردهی ذکر شده است. کاربرد و غلظت برای کودک تأیید نشده؛ این تصویر توصیه مصرف نیست."
+      "limitation": "مرجع عمومی؛ روی بسته کاربرد پیش از بارداری، بارداری و شیردهی ذکر شده است. کاربرد و غلظت برای کودک تأیید نشده؛ این تصویر توصیه مصرف نیست.",
+      "visualApprovalBasis": "owner_reuse_attested_ai_visual_review",
+      "sourcePage": "https://darunex.com/product/folimax-alton-folic-acid-drops/"
     },
     {
       "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
       "name": "فروگلوبین لیکوئید پلاس ویتابیوتیکس",
       "category": "supplement",
-      "path": "/assets/images/family-representatives/e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f.webp",
-      "sha256": "e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f",
+      "path": "/assets/images/family-representatives/51cfc87aa08415b74c6c82e6faef035b7d75f9ae07e4b8c0cd54ea8c975ea8ba.webp",
+      "sha256": "51cfc87aa08415b74c6c82e6faef035b7d75f9ae07e4b8c0cd54ea8c975ea8ba",
       "visualKind": "family_representative",
       "sourceProductKey": "family:vitabiotics-feroglobin-plus-liquid-200",
-      "sourceName": "Feroglobin Liquid Plus — بسته مرجع بازار",
-      "sourceArchive": "docs/review/packshots/20261206-batch10/feroglobin-plus-front.webp",
+      "sourceName": "Feroglobin Liquid Plus 200 mL — تصویر واقعی جعبه و بطری",
+      "sourceArchive": "docs/review/packshots/20261220-owner-authorized-residual-photos/feroglobin-plus-200.webp",
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
-      "ownerVisualApproved": true,
+      "ownerVisualApproved": false,
       "displayScope": "general_reference",
       "ownerGeneralGalleryAuthorized": true,
-      "visualApprovalBasis": "owner_general_gallery_reviewed_reference",
-      "limitation": "مرجع عمومی؛ مناسب بودن برای کودک تأیید نشده و مرجع سازنده بریتانیا آن را برای کودکان مناسب نمی‌داند. بدون توصیه دوز یا مصرف."
+      "visualApprovalBasis": "owner_reuse_attested_ai_visual_review",
+      "limitation": "مرجع عمومی؛ مناسب بودن برای کودک تأیید نشده و مرجع سازنده بریتانیا آن را برای کودکان مناسب نمی‌داند. بدون توصیه دوز یا مصرف.",
+      "sourcePage": "https://genesabz.com/product/956/vitabiotics-ferroglobin-plus"
     },
     {
       "productKey": "family:loratadine-tehranchemie-60",
@@ -455,23 +452,6 @@
         "آموکسی‌سیلین کوثر 250 mg/5 mL"
       ],
       "limitation": "تنها نماینده دیداری شکل پودر سوسپانسیون است. تصویر متعلق به فاراموکس بی‌دی 200 mg/5 mL است؛ بسته و غلظت برند کوثر متفاوت است. از این تصویر برای انتخاب قدرت، دوز یا جایگزینی استفاده نشود."
-    },
-    {
-      "productKey": "family:coamoxiclav-tehranchemie-125",
-      "name": "نماینده تصویری آموکسی‌سیلین/کلاوولانات پودر سوسپانسیون خوراکی — چند برند",
-      "category": "medicine",
-      "path": "/assets/images/published-products/56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e.webp",
-      "sha256": "56561cf33e7041b93f7d28b5cbcd2cc31da0119af97d3779eb4dd2db76dac39e",
-      "visualKind": "family_representative",
-      "sourceProductKey": "family:clavicillin-kowsar",
-      "sourceName": "کلاویسیلین کوثر — آموکسی‌سیلین/کلاوولانات 400 mg + 57 mg/5 mL (بسته مرجع موجود)",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "ownerVisualApproved": true,
-      "otherBrandNames": [
-        "کوآموکسی‌کلاو تهران شیمی 125 mg + 31.25 mg/5 mL"
-      ],
-      "limitation": "تصویر فقط مرجع ظاهری خانواده آموکسی‌سیلین/کلاوولانات است. غلظت 400+57 روی بسته مرجع با محصول تهران شیمی 125+31.25 متفاوت است؛ استنباط دوز یا هم‌ارزی دارویی ممنوع است."
     },
     {
       "productKey": "family:dextromethorphan-exir-60",
@@ -864,19 +844,16 @@
       "visualApprovalBasis": "owner_approved_reference_based_reconstruction",
       "representedProductKeys": [
         "family:cephalexin-jaber-125",
-        "family:cephalexin-jaber-250",
         "family:cephalexin-loghman-125",
-        "family:cephalexin-loghman-250",
-        "family:cephalexin-kowsar-125",
-        "family:cephalexin-kowsar-250"
+        "family:cephalexin-kowsar-125"
       ],
       "otherBrandNames": [
         "سفال-ایکس دانا ۱۲۵",
-        "کفالکس جابر ۱۲۵ و ۲۵۰",
-        "سفالکسین لقمان ۱۲۵ و ۲۵۰",
-        "سفالکسین کوثر ۱۲۵ و ۲۵۰"
+        "کفالکس جابر ۱۲۵؛ بستهٔ ۲۵۰ جابر جداگانه با برچسب بازسازی منتشر شده است",
+        "سفالکسین لقمان ۱۲۵؛ بستهٔ ۲۵۰ لقمان جداگانه منتشر شده است",
+        "سفالکسین کوثر ۱۲۵؛ بستهٔ ۲۵۰ کوثر جداگانه منتشر شده است"
       ],
-      "limitation": "تصویر بازسازی‌شده بسته تهران‌شیمی ۱۲۵، صرفاً نماینده خانواده سوسپانسیون خوراکی؛ ۲۵۰ mg/5 mL و سایر برندها فقط به صورت متن. تصویر برای تعیین غلظت یا دوز و تأیید متن برچسب نیست."
+      "limitation": "تصویر بازسازی‌شده بسته تهران‌شیمی ۱۲۵ صرفاً نماینده خانواده سوسپانسیون خوراکی است؛ عکس بازسازی‌شدهٔ جداگانه کفالکس جابر ۲۵۰ ثبت شده و سایر ۲۵۰ها فقط به صورت متن هستند. تصویر برای تعیین غلظت یا دوز و تأیید متن برچسب نیست."
     },
     {
       "productKey": "family:acetaminophen-pharmachemi-rectal-125",
@@ -893,14 +870,12 @@
       "ownerVisualApproved": true,
       "visualApprovalBasis": "owner_approved_source_resized",
       "representedProductKeys": [
-        "family:acetaminophen-pharmachemi-rectal-325",
         "family:acetaminophen-daroupakhsh-rectal-325"
       ],
       "otherBrandNames": [
-        "استامینوفن فارماشیمی ۳۲۵",
         "استامینوفن داروپخش ۳۲۵"
       ],
-      "limitation": "تصویر مرجع شیاف ۱۲۵ میلی‌گرم است؛ ۳۲۵ میلی‌گرم فقط به‌عنوان غلظت دیگر در متن نمایش می‌یابد. انتخاب مقدار مصرف یا تشخیص غلظت از تصویر مجاز نیست."
+      "limitation": "تصویر مرجع شیاف ۱۲۵ میلی‌گرم است؛ تصویر بازسازی‌شدهٔ جدا برای ۳۲۵ فارماشیمی ثبت شده و داروپخش ۳۲۵ همچنان فقط در متن این گروه است. تصویر برای تعیین غلظت یا دوز و تأیید متن برچسب نیست."
     },
     {
       "productKey": "family:simethicone-amin",

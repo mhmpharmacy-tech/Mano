@@ -62,14 +62,10 @@ FAMILY_GALLERY_ALIAS_PINS = {
     "family:dicolic-kharazmi": "family:simethicone-amin",
     "family:dicolic-gut-kharazmi": "family:simethicone-amin",
     "family:salinal-sehat": "family:simethicone-amin",
-    "family:acetaminophen-pharmachemi-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
     "family:acetaminophen-daroupakhsh-rectal-325": "family:acetaminophen-pharmachemi-rectal-125",
     "family:cephalexin-jaber-125": "family:cephalexin-dana-125",
-    "family:cephalexin-jaber-250": "family:cephalexin-dana-125",
     "family:cephalexin-loghman-125": "family:cephalexin-dana-125",
-    "family:cephalexin-loghman-250": "family:cephalexin-dana-125",
     "family:cephalexin-kowsar-125": "family:cephalexin-dana-125",
-    "family:cephalexin-kowsar-250": "family:cephalexin-dana-125",
     "family:azithromycin-toliddaru": "family:zimexir-exir",
     "family:azithromycin-farabi": "family:zimexir-exir",
     "family:domperidone-nona-100": "family:domperidone-sinapishgam-120",
@@ -83,7 +79,6 @@ FAMILY_GALLERY_ALIAS_PINS = {
     "family:pulmicort-cobel-neb-025": "family:pulmicort-cobel-neb-05",
     "family:loratadine-nixada-60": "family:loratadine-tehranchemie-60",
     "family:salbutamol-kharazmi-120": "family:salbutamol-daroupakhsh-120",
-    "family:flixotide-armad-mdi-125": "family:flutizox-jaber-mdi-50",
 }
 
 def family_gallery_aliases(representatives, canonical_by_key, published):
@@ -113,20 +108,45 @@ def family_gallery_aliases(representatives, canonical_by_key, published):
 # Existing special gallery cards are not exact-product coverage.
 SPECIAL_GALLERY_REFERENCES = {
     frozenset({"family:triamcinolone-irandarou-oint-15", "family:trimizan-behvazan-oint-15"}):
-        ("related_form_reference", "related-form-references/0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8.webp"),
-    frozenset({"family:oseltamivir-mahhakim-60"}):
-        ("related_strength_reference", "related-form-references/77b4be483e9ce3f8efaefe38ac4ef098c7c18b573debc9d1e56aa71aab383ad7.webp"),
+        ("same_form_strength_other_brand_reference", "related-form-references/007ca249f76315547d4d3e9e3a51e73928106838bbcb7b1dea0861ee40948f86.webp"),
     frozenset({"family:alfamino-400-recall-review"}):
         ("recall_identification_only", "recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png"),
 }
+
+# Public-only retirement mirrors the Atlas resolver. Clinical inventory remains intact.
+PUBLIC_ATLAS_RETIRED_KEYS = frozenset({"family:oseltamivir-mahhakim-60"})
+
+def regional_gallery_keys(entries, canonical_by_key, public_root):
+    """Accept only the same representative identities and verified bytes as the Atlas."""
+    result = set()
+    for entry in entries:
+        key = entry.get("productKey")
+        identity = (canonical_by_key.get(key) or {}).get("reportedIdentity") or {}
+        digest = entry.get("sha256", "")
+        if (not identity or entry.get("visualReviewed") is not True
+            or entry.get("clinicalApprovalGranted") is not False
+            or entry.get("labelTextVerified") is not False
+            or entry.get("iranianRetailPackVerified") is not False
+            or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)
+            or entry.get("path") != "/assets/images/regional-pack-references/" + digest + ".webp"
+            or not all(identity.get(k) == (entry.get("expectedIdentity") or {}).get(k)
+                       and identity.get(k) is not None for k in ("active", "form", "strength", "pack"))):
+            continue
+        asset = public_root / entry["path"].lstrip("/")
+        require(asset.is_file() and hashlib.sha256(asset.read_bytes()).hexdigest() == digest,
+                "regional gallery asset mismatch: " + key)
+        result.add(key)
+    return result
 
 def residual_gallery_status(row, verified_special_keys):
     if not row["activeReviewKeys"]:
         return None
     if any(row.get(k) for k in ("activePublishedVisualKeys", "activePublishedVisualAliases",
-                               "activeFamilyRepresentativeKeys", "activeFamilyRepresentativeAliases")):
+                               "activeFamilyRepresentativeKeys", "activeFamilyRepresentativeAliases", "activeRegionalRepresentativeKeys")):
         return None
     keys = frozenset(row["activeReviewKeys"])
+    if keys <= PUBLIC_ATLAS_RETIRED_KEYS:
+        return "retired_from_public_atlas"
     if keys == frozenset(row.get("activeGeneralReferenceKeys", [])):
         return "general_reference_only"
     if keys in verified_special_keys and keys in SPECIAL_GALLERY_REFERENCES:
@@ -190,9 +210,18 @@ def build(root=ROOT):
             dest.add(key)
     archives=defaultdict(list)
     unassigned_archives=[]
+    seen_unassigned_pins=set()
     # Explicitly pinned, owner-supplied references without a canonical product.
     # Verify their bytes and approval flags, but never count them as product coverage.
     unassigned_pins={
+        # Atlas-only shelf sources, not assigned to the legacy canonical catalog.
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "laxaplus-barij-120.jpg"): "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "recolic-knowtechphar-120.png"): "3fff05feb836ff9f0020a78f194b96701f3ee38e22c74cbaa45d220baa523e3e",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "topvit-kharazmi-15.webp"): "a3ffa31d6f3b96dbe1deca07c0d63346b446dab9f54aecc7c809a1246501c198",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "coughstop-barij-60.jpg"): "242381c79363b3050ba4da1ee6cbc126112ac161b874862630a4e7357c8d76e8",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "neoneaster-aras-15.jpg"): "6417ac996b19abbd486e1b6d90d384808c4173d18363d9811fb475b25112e083",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "bili-cut-150-15.webp"): "60111fac8b401fe47ad2d88f342b2ef9637629596540e7c0fb88eb6db9d1d287",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "farmentin-bd-farabi-457.jpg"): "450537926e5e4047262d90cad37cd8fc821d5596316f44f6fb633e4d5185b34b",
         ("docs/review/packshots/20261215-owner-emad-tamavir/manifest.json", "triamcinolone-emad-cream.webp"): "0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8",
         ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "phenolglycerin.webp"): "b157789d29cf2af714e84db70f564a977e5c1ef9f8891abcc1fea78003443a27",
         ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "lusidamin-120.webp"): "72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b",
@@ -204,12 +233,25 @@ def build(root=ROOT):
         ("docs/review/packshots/20261215-owner-cetadin-eight-originals/manifest.json", "liposic-gel.webp"): "dddaa7ac9ff3570a1edfaa5ba46d0132ec51fecf382f58a59fd617d17f8cf628",
     }
     for mf in sorted((root/"docs/review/packshots").glob("*/manifest.json")):
-        for r in read(mf)["entries"]:
+        entries=read(mf)["entries"]
+        if mf.parent.name=="20261221-pediatric-acetaminophen-reconstructions":
+            for r in entries:
+                require(r.get("origin")=="reference_reconstruction" and r.get("clinicalApproval") is False and r.get("labelTextVerified") is False,"invalid Atlas reconstruction scope")
+                for field in ("source","generated","display"):
+                    relative=Path(r[field])
+                    expected_parent=Path("public/assets/images/products") if field=="display" else mf.parent.relative_to(root)
+                    require(relative.parent==expected_parent,"Atlas reconstruction evidence path mismatch")
+                    path=root/relative
+                    require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==r[field+"Sha256"],"Atlas reconstruction evidence checksum mismatch")
+            # Public Atlas pin validation owns display routing, not legacy archive coverage.
+            continue
+        for r in entries:
             key=r["productKey"]
             require(Path(r["file"]).name==r["file"],"archive path mismatch")
             if key is None:
                 pin=(str(mf.relative_to(root)),r["file"])
-                require(unassigned_pins.get(pin)==r["sha256"],"unassigned archive not explicitly pinned")
+                require(pin not in seen_unassigned_pins and unassigned_pins.get(pin)==r["sha256"],"unassigned archive not explicitly pinned")
+                seen_unassigned_pins.add(pin)
             else:
                 require(key in by_key,"archive identity mismatch")
             require(all(r.get(k) is False for k in ("photoApproved","clinicalApproved","labelVerified","runtimeImported")),"archive cannot claim approval")
@@ -219,7 +261,7 @@ def build(root=ROOT):
                 unassigned_archives.append(str(path.relative_to(root)))
             else:
                 archives[key].append(str(path.relative_to(root)))
-    require(len(unassigned_archives)==len(unassigned_pins) and len(set(unassigned_archives))==len(unassigned_pins),"unassigned archive inventory mismatch")
+    require(seen_unassigned_pins==set(unassigned_pins),"unassigned archive inventory mismatch")
     # Explicit allowlist of historical private evidence. Never infer approval or current
     # byte availability from a report, even when the historical hash is known.
     private_reports=defaultdict(list)
@@ -345,7 +387,9 @@ def build(root=ROOT):
         general_reviewed=(key=="family:vitabiotics-feroglobin-plus-liquid-200" and v["sha256"]=="e2ac7bf0f2bbe3117240163c6c7dc1c01255a5849fa372b05091efb04d7a0c8f" and v.get("visualApprovalBasis")=="owner_general_gallery_reviewed_reference" and v["ownerVisualApproved"] is False)
         recovered_pins={"family:arta-baby-synbiotic-30":"07332d4fef84baf468aef3ecf57c3f02a98bb5ec12272e27ba11ea248afe24a4","family:asmavit-vitabiotics":"f245184fbd9785d35e6b0caae9d8624da07a1043bf9e45f77dc39e8eec97c416","family:thymex-plus-irandarouk-140":"1e41681a24eaf620b94ad6cbd01157faa6b661b4ff1afe7974f074ea5bc74758","family:fluticomax-nasal-200":"0c769e0744ee62fee1ddaa9c34701fef17591220a1c186218406c3bc7a31a8c3","family:clobiotic-sina-10":"c40370bf7c5f736cb5d5773e96f0111b94ed054ebd9339cf9fd8e4b2b4a76b2f","family:stadin-d-raha-200":"0e1adb64fa1bba858b46ef3ef6922921d709233ecf5e24551ad03cbb981ca988","family:pulmicort-cobel-neb-05":"12bc9b336b117f96ed403def21c2ea8727cf856ababa7863cc0e9430689b2e31","family:mometasone-irandarou-cream-15":"16e7a5a0984bd43a23cdb2bbfe5a9394ac9e245c6318d66ff55e962109c91a55","family:phenolglycerin-hannan-10":"c65950b7b5ce4ca3ba1e71255f51deef1477e5905d801170c5495c4b25ba728b","family:bb-cold-goldaru":"ae6fc68a7cc0fc0b6a2351dea99408f63ca16ce2fa1ff3604c595462dc227826","family:clotrimazole-hydrocortisone-tolid-15":"77f2469a211009d4967d05ca9d93263d5a3813ec96ec654f5c5594d491d326ef"}
         recovered_reviewed=(recovered_pins.get(key)==v["sha256"] and v.get("visualApprovalBasis")=="owner_matrix_recovered_reference" and v["ownerVisualApproved"] is False)
-        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and (v["ownerVisualApproved"] is True or reviewed_alternate or general_reviewed or recovered_reviewed),"invalid gallery approval")
+        replacement_pins={"family:alltone-folimax-30":"afb399c407735b6bc5016305953691a0276c7dc4d93bdaacb39c67ef702748fc","family:vitabiotics-feroglobin-plus-liquid-200":"51cfc87aa08415b74c6c82e6faef035b7d75f9ae07e4b8c0cd54ea8c975ea8ba"}
+        replacement_reviewed=(general_only and replacement_pins.get(key)==v["sha256"] and v.get("visualApprovalBasis")=="owner_reuse_attested_ai_visual_review" and v["ownerVisualApproved"] is False)
+        require(v["clinicalApprovalGranted"] is False and v["labelTextVerified"] is False and (v["ownerVisualApproved"] is True or reviewed_alternate or general_reviewed or recovered_reviewed or replacement_reviewed),"invalid gallery approval")
         path=v["path"]
         require(path.startswith("/assets/images/") and ".." not in path.split("/"),"invalid gallery path")
         asset=root/"public"/path.lstrip("/")
@@ -363,11 +407,19 @@ def build(root=ROOT):
     for row in rows:
         row["activeFamilyRepresentativeKeys"]=[k for k in row["activeReviewKeys"] if k in representatives and representatives[k].get("displayScope")!="general_reference"]
         row["activeGeneralReferenceKeys"]=[k for k in row["activeReviewKeys"] if k in representatives and representatives[k].get("displayScope")=="general_reference"]
+    regional_manifest = read(review / "atlas-regional-photo-references.json")
+    require(regional_manifest["scope"] == "regional_photographic_representative_only", "invalid regional gallery scope")
+    regional_keys = regional_gallery_keys(regional_manifest["entries"], by_key, root / "public")
+    for row in rows:
+        row["activeRegionalRepresentativeKeys"] = [k for k in row["activeReviewKeys"] if k in regional_keys]
+        row["activePublicRetiredKeys"] = [k for k in row["activeReviewKeys"] if k in PUBLIC_ATLAS_RETIRED_KEYS]
+    publication_coverage["regionalRepresentativeActiveUnits"] = sum(bool(r["activeRegionalRepresentativeKeys"]) for r in active_rows)
+    publication_coverage["publicRetiredActiveUnits"] = sum(bool(r["activePublicRetiredKeys"]) for r in active_rows)
     publication_coverage["familyRepresentativeProducts"]=sum(v.get("displayScope")!="general_reference" for v in representatives.values())
     publication_coverage["generalReferenceProducts"]=sum(v.get("displayScope")=="general_reference" for v in representatives.values())
     publication_coverage["familyRepresentativeActiveUnits"]=sum(bool(r["activeFamilyRepresentativeKeys"]) for r in active_rows)
     publication_coverage["familyBrandAliasProducts"]=len(family_aliases)
-    publication_coverage["combinedGalleryActiveUnits"]=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"] or r["activeFamilyRepresentativeKeys"] or r["activeFamilyRepresentativeAliases"]) for r in active_rows)
+    publication_coverage["combinedGalleryActiveUnits"]=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"] or r["activeFamilyRepresentativeKeys"] or r["activeFamilyRepresentativeAliases"] or r["activeRegionalRepresentativeKeys"]) for r in active_rows)
     publication_coverage["remainingAfterGalleryReferences"]=len(active_rows)-publication_coverage["combinedGalleryActiveUnits"]
     gallery_source=(root/"src/components/PublicProductPhotos.tsx").read_text(encoding="utf-8")
     verified_special_keys=set()

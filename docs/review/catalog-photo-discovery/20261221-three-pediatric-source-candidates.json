@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "private_source_review_only",
+  "retrievedOn": "2026-12-21",
+  "items": [
+    {
+      "productKey": "pack:ibugun-rougin-120",
+      "identityPage": "https://pillix.ir/medicine/med-1sl9",
+      "unfetchedGalleryUrls": [
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=8da11605-e91f-409c-ac9f-d1e4e63018c3",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=dd3164c3-bde5-4584-a98d-2f8c196243d9",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=0aafc21a-557f-46de-a67a-389478996d5e"
+      ],
+      "status": "low_resolution_candidate_hold",
+      "productionDisplayAllowed": false,
+      "clinicalApproval": false,
+      "candidate": {
+        "sourcePage": "https://boroshor.ir/drug/ibuprofen/",
+        "sourceImage": "https://boroshor.ir/assets/registry/42435.png",
+        "original": "docs/review/packshots/20261221-three-source-candidates/rougin-ibuprofen-registry-candidate.png",
+        "sha256": "f7ee0452dc4b0a635e27c359b7c8f0d9c8546720ad957284d88a8d558723fe40",
+        "width": 80,
+        "height": 80,
+        "reportedManufacturer": "داروسازی روژین",
+        "reportedStrength": "100 mg/5 mL",
+        "limitation": "طرح تخت ۸۰ پیکسلی؛ نام تجاری و حجم از تصویر قابل تأیید نیست. رکورد منبع نام عمومی ایبوپروفن دارد."
+      }
+    },
+    {
+      "productKey": "pack:velotyl-kharazmi-15",
+      "identityPage": "https://pillix.ir/medicine/med-eww8",
+      "unfetchedGalleryUrls": [
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=b0174a9d-2ee2-4b63-9b7f-cb6d6b621198",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=d7db1407-f577-4f2a-ac3f-87c5d968fe7f",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=43b545c6-93d9-4bd5-89f6-9b495d42ff46",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=5d87bbef-254f-4832-b8c2-d50d8fc12f0e"
+      ],
+      "status": "identity_review_required",
+      "productionDisplayAllowed": false,
+      "clinicalApproval": false,
+      "limitation": "نشانی‌های گالری پیلیکس به IRC اشاره دارند؛ دریافت تصویر از میزبان IRC ناموفق بود و محتوای تصویر تأیید نشده است."
+    },
+    {
+      "productKey": "pack:acetaminophen-daroupakhsh-drops-15",
+      "identityPage": "https://pillix.ir/medicine/med-o31h",
+      "unfetchedGalleryUrls": [
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=f44007e1-d77c-45cc-879c-20599e4ececf",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=7965152b-cac6-4f16-af31-47fc572a81d4",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=37084e1d-9708-4ee5-b8be-6cc5b3aa6d65",
+        "https://irc.fda.gov.ir/AttachmentApi/LoadAttachment?id=9286fcf3-df82-4991-b724-d1dca490866d"
+      ],
+      "status": "identity_review_required",
+      "productionDisplayAllowed": false,
+      "clinicalApproval": false,
+      "limitation": "نشانی‌های گالری پیلیکس به IRC اشاره دارند؛ دریافت تصویر از میزبان IRC ناموفق بود و محتوای تصویر تأیید نشده است."
+    }
+  ]
+}

@@ -12,5 +12,6 @@ test('a pinned product reference does not inherit the obsolete photo badge', () 
   assert.equal(current?.visual.clinicalApprovalGranted, false);
   const component = readFileSync(new URL('../components/IranianProductVariantsSection.tsx', import.meta.url), 'utf8');
   assert.match(component, /const publishedReference = supplementPublishedVisualFor\(variant.id\);/);
-  assert.match(component, /!publishedReference && <span\s+data-testid=\{\x60variant-provenance-/);
+  assert.match(component, /const hasOwnerPhoto = ownerSupplementCardPackshotsFor\(variant.id\)\.some\(photo => photo.primary\);/);
+  assert.match(component, /!publishedReference && !hasOwnerPhoto && <span\s+data-testid=\{\x60variant-provenance-/);
 });

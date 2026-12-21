@@ -55,15 +55,25 @@ class VisualAliasesTest(unittest.TestCase):
         entries[key] = {}
         self.assertEqual(queue.published_visual_aliases(entries, {key}), {})
 
+    def test_regional_reference_is_not_an_exact_photo(self):
+        key = "family:test"
+        row = {"activeReviewKeys": [key]}
+        self.assertEqual(queue.residual_gallery_status(row, set()), "unresolved")
+        self.assertIsNone(queue.residual_gallery_status({**row, "activeRegionalRepresentativeKeys": [key]}, set()))
+        self.assertEqual(queue.regional_gallery_keys([{"productKey": key}], {key: {}}, Path(".")), set())
+
     def test_residual_references_do_not_inflate_coverage(self):
         keys=frozenset({"family:oseltamivir-mahhakim-60"})
         row={"activeReviewKeys":list(keys)}
-        self.assertEqual(queue.residual_gallery_status(row,set()),"unresolved")
-        self.assertEqual(queue.residual_gallery_status(row,{keys}),"related_strength_reference")
+        self.assertEqual(queue.residual_gallery_status(row,set()),"retired_from_public_atlas")
+        self.assertEqual(queue.residual_gallery_status(row,{keys}),"retired_from_public_atlas")
         self.assertEqual(queue.residual_gallery_status({**row,"activePublishedVisualKeys":list(keys)},{keys}),None)
         self.assertEqual(queue.residual_gallery_status({**row,"activeReviewKeys":[]},{keys}),None)
-        self.assertEqual(queue.residual_gallery_status({**row,"activeGeneralReferenceKeys":list(keys)},set()),"general_reference_only")
+        general={"activeReviewKeys":["family:general"],"activeGeneralReferenceKeys":["family:general"]}
+        self.assertEqual(queue.residual_gallery_status(general,set()),"general_reference_only")
         self.assertEqual(queue.residual_gallery_status({**row,"activeReviewKeys":[*keys,"other"]},{keys}),"unresolved")
+        ointment=frozenset({"family:triamcinolone-irandarou-oint-15","family:trimizan-behvazan-oint-15"})
+        self.assertEqual(queue.residual_gallery_status({"activeReviewKeys":list(ointment)},{ointment}),"same_form_strength_other_brand_reference")
 
 if __name__ == "__main__":
     unittest.main()

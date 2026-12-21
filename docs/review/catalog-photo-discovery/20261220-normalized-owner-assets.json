@@ -1,0 +1,55 @@
+{
+  "scope": "review_only",
+  "canvas": [
+    1600,
+    1600
+  ],
+  "entries": [
+    {
+      "filename": "IMG_6398.jpeg",
+      "name": "biofant-baby-15",
+      "asset": "docs/review/care-packshots/owner-biofant-baby-15.webp",
+      "sha256": "209881a0586dc6655cd135dee65041bd2ebbba1a33727186db3c8887d284d179",
+      "clinicalApproved": false,
+      "publication": "review_only"
+    },
+    {
+      "filename": "IMG_6401.jpeg",
+      "name": "bio-sleep-melatonin-180",
+      "asset": "docs/review/care-packshots/owner-bio-sleep-melatonin-180.webp",
+      "sha256": "5689b674f19278ebb72333e4cd1ed0bf8b34f9f2c294b5fa79897ac44d7c6d29",
+      "clinicalApproved": false,
+      "publication": "review_only"
+    },
+    {
+      "filename": "IMG_6405.jpeg",
+      "name": "vita-khosh-arginine-200",
+      "asset": "docs/review/care-packshots/owner-vita-khosh-arginine-200.webp",
+      "sha256": "8069bdffbad8fd14444b0bce5d162719f29ad25b50b20307c6b85f33fc9ba30f",
+      "clinicalApproved": false,
+      "publication": "review_only"
+    },
+    {
+      "filename": "IMG_6407.webp",
+      "name": "pediamond-three-amino",
+      "asset": "docs/review/care-packshots/owner-pediamond-three-amino.webp",
+      "sha256": "a622d70139fafa070ec76524a559edaf9dc6955e124c52d82f95e9a3cc73cac7",
+      "clinicalApproved": false,
+      "publication": "review_only"
+    },
+    {
+      "filename": "IMG_6408.webp",
+      "name": "arginine-chocolate-180",
+      "asset": "docs/review/care-packshots/owner-arginine-chocolate-180.webp",
+      "sha256": "d742c1bb45f1332cbb6d795217e667357397b1a0059b6f0f43f5f2c068092224",
+      "clinicalApproved": false,
+      "publication": "review_only"
+    }
+  ],
+  "remaining": [
+    "IMG_6400.jpeg and IMG_6403.jpeg contain visible source marks",
+    "IMG_6404.jpeg contains visible source marks",
+    "IMG_6402.jpeg and IMG_6406.jpeg unavailable for direct inspection"
+  ],
+  "note": "No family publishing or dosing approval. Preserve source files and verify rights and label before release."
+}
