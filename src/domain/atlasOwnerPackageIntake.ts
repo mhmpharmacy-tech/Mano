@@ -43,10 +43,10 @@ function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
       && row.photo.originalSha256 === 'c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1'
       && row.photo.sha256 === '41416d9c8c5c070c8eeb63ce4bc60b373a29802c89ae25e5f157f42ffb5b43fd';
   }
-  const ownerPin = (pediatricOwnerPins as Record<string, { original: string; display: string; sourcePage: string }>)[row.key];
+  const ownerPin = (pediatricOwnerPins as Record<string, { original: string; display: string; sourcePage: string; rights?: string }>)[row.key];
   if (ownerPin && row.photo) {
     return row.evidenceType === 'owner_supplied' && row.market === 'iran-pack'
-      && row.photo.rights === 'owner_supplied_original' && !row.photo.sourceImageUrl
+      && row.photo.rights === (ownerPin.rights ?? 'owner_supplied_original') && !row.photo.sourceImageUrl
       && row.sourceUrl === ownerPin.sourcePage && row.photo.originalSha256 === ownerPin.original
       && row.photo.sha256 === ownerPin.display;
   }

@@ -13,5 +13,17 @@
     "original": "261917a580110ffe8c821c32b4b5bec0902ae4541373a8045b6c674b2c208e83",
     "display": "bce63483731cf4366e2b8686e166de07315f2ce476e91d7114fdee5bf9b8aef2",
     "sourcePage": "https://pillix.ir/medicine/med-o1tz"
+  },
+  "pack:amiphen-amin-15": {
+    "original": "b235ab87d3186ea0e01cc9da7d803c2ce612b220f9b356322b30f327c1eddba6",
+    "display": "9b8f43ca108cf3b78d148cb36d6443a2089223a1de2e9a12dde28ad6e0d0dff3",
+    "sourcePage": "https://pillix.ir/medicine/med-jt6g",
+    "rights": "owner_authorized_reference_reconstruction"
+  },
+  "pack:acetaminophen-daroupakhsh-drops-15": {
+    "original": "dfcf60d27c8edfaed8a8f0df7da06dfc3c3d727d2c20e22f18c9d0328e552890",
+    "display": "1a1c38d115e4d24b8ad87bca571a2c7287157656707dc31ae247e0d8769a2b8a",
+    "sourcePage": "https://dppharma.com/products/detail/acetaminophen-oral-15mg/",
+    "rights": "owner_authorized_reference_reconstruction"
   }
 }

@@ -213,6 +213,30 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "فایل ارسالی مالک؛ تصویر رندر بسته است. نشانی صرفاً مرجع هویت است. تصویر جایگزین تأیید برچسب یا بالینی نیست."
+    },
+    {
+      "key": "pack:amiphen-amin-15",
+      "sourcePage": "https://pillix.ir/medicine/med-jt6g",
+      "original": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/amiphen-amin-15-generated.png",
+      "originalSha256": "b235ab87d3186ea0e01cc9da7d803c2ce612b220f9b356322b30f327c1eddba6",
+      "display": "public/assets/images/products/mano-intake-amiphen-amin-15.webp",
+      "displaySha256": "9b8f43ca108cf3b78d148cb36d6443a2089223a1de2e9a12dde28ad6e0d0dff3",
+      "origin": "owner_authorized_reference_reconstruction",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "بازسازی تصویری از مرجع ارسالی مالک؛ ریزنوشته‌ها و جزئیات گرافیکی ممکن است تفاوت داشته باشند. اصل مرجع در manifest بازسازی محفوظ است؛ متن برچسب تأیید نشده است."
+    },
+    {
+      "key": "pack:acetaminophen-daroupakhsh-drops-15",
+      "sourcePage": "https://dppharma.com/products/detail/acetaminophen-oral-15mg/",
+      "original": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/acetaminophen-daroupakhsh-drops-15-generated.png",
+      "originalSha256": "dfcf60d27c8edfaed8a8f0df7da06dfc3c3d727d2c20e22f18c9d0328e552890",
+      "display": "public/assets/images/products/mano-intake-acetaminophen-daroupakhsh-drops-15.webp",
+      "displaySha256": "1a1c38d115e4d24b8ad87bca571a2c7287157656707dc31ae247e0d8769a2b8a",
+      "origin": "owner_authorized_reference_reconstruction",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "بازسازی تصویری از مرجع ارسالی مالک؛ ریزنوشته‌ها و جزئیات گرافیکی ممکن است تفاوت داشته باشند. اصل مرجع در manifest بازسازی محفوظ است؛ متن برچسب تأیید نشده است."
     }
   ]
 }
