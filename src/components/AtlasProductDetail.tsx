@@ -1,7 +1,7 @@
 import ownerSidePanel from '../data/catalog-review/folimax-owner-side-panel.json';
 import fefolLabel from '../data/catalog-review/fefol-kids-immunity-label-reference.json';
 import ownerDecisions from '../data/catalog-review/owner-product-reference-decisions-20261221.json';
-import iranCompositionEvidence from '../data/catalog-review/20261221-iranian-composition-evidence.json';
+import iranCompositionEvidence from '../data/clinical-rules/iranian-composition-evidence.json';
 import thymexReconstruction from '../data/catalog-review/thymex-public-reconstruction.json';
 import proFlorReconstruction from '../data/catalog-review/proflor-public-reconstruction.json';
 import { atlasPediatricSafetyNote } from '../domain/atlasPediatricSafetyNotes.ts';
@@ -84,11 +84,27 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       </details>}
       {iranCompositionEvidence.entries.filter(row=>row.productKey===productKey).map(row=>
         <details key={row.productKey} className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" data-testid="iran-composition-evidence">
-          <summary className="cursor-pointer font-bold">ترکیبات گزارش‌شده بسته ایرانی</summary>
+          <summary className="min-h-[44px] cursor-pointer py-1 font-bold">ترکیبات گزارش‌شده بسته ایرانی</summary>
+          {(row.reportedStrength || row.pack) && (
+            <dl className="grid gap-2 sm:grid-cols-2">
+              {row.reportedStrength && (
+                <div className="rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-2">
+                  <dt className="text-xs text-[var(--mano-muted)]">غلظت گزارش‌شده</dt>
+                  <dd dir="ltr" className="text-start text-sm font-bold tabular-nums">{row.reportedStrength}</dd>
+                </div>
+              )}
+              {row.pack && (
+                <div className="rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-2">
+                  <dt className="text-xs text-[var(--mano-muted)]">حجم / بسته گزارش‌شده</dt>
+                  <dd dir="auto" className="text-start text-sm font-bold tabular-nums">{row.pack}</dd>
+                </div>
+              )}
+            </dl>
+          )}
           <p className="text-sm leading-7">{row.note}</p>
-          <ul className="list-disc space-y-1 pr-5 text-sm">{row.ingredients.map((ingredient,index)=><li key={index}>{ingredient}</li>)}</ul>
-          <p className="text-xs">اطلاعات منبع برای شناسایی است. تأیید بالینی و تأیید کامل برچسب انجام نشده است.</p>
-          <div className="flex flex-wrap gap-3">{row.sources.map((url,index)=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-xs underline">منبع {index+1}</a>)}</div>
+          <ul className="list-disc space-y-1 pr-5 text-sm tabular-nums">{row.ingredients.map((ingredient,index)=><li key={index}>{ingredient}</li>)}</ul>
+          <p className="text-xs text-[var(--mano-muted)]">اطلاعات منبع برای شناسایی است. تأیید بالینی و تأیید کامل برچسب انجام نشده است.{row.retrievedOn ? ` (تاریخ بررسی: ${row.retrievedOn})` : ''}</p>
+          <div className="flex flex-wrap gap-3">{row.sources.map((url,index)=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-xs underline">منبع {index+1}</a>)}</div>
         </details>)}
       {productKey===ownerSidePanel.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="folimax-owner-side-panel">
         <summary className="cursor-pointer font-bold">عکس نمای جانبی بسته ارسالی</summary>
