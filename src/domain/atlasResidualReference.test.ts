@@ -158,7 +158,7 @@ test('reviewed alternate images remain separate from selected-product identity',
   const keys = [
     'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
     'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
-    'family:picolaxin-behsa-15', 'family:dextromethorphan-exir-60',
+    'family:picolaxin-behsa-15',
     'family:famotidine-shayegan',
   ];
   const {atlasProductPhotoState, findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
@@ -216,4 +216,12 @@ test('FTECO aspirator is a disclosed device-only reference, not an exact or gall
   assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.displaySha256);
   assert.equal(createHash('sha256').update(original).digest('hex'),manifest.sourceSha256);
   assert.equal(bytes.toString('ascii',12,16),'VP8L');
+});
+
+test('Exir dextromethorphan 120 mL is labeled for the 60 mL selection',()=>{
+  const photo=findPublicAtlasProduct('family:dextromethorphan-exir-60');
+  assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
+  assert.match(photo.visual.limitation??'',/۱۲۰.*۶۰/);
+  assert.equal(photo.visual.clinicalApprovalGranted,false);
+  assert.equal(atlasResidualReference('family:dextromethorphan-exir-60'),undefined);
 });
