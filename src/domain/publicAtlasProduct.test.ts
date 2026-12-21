@@ -41,10 +41,10 @@ test('owner-authorized Daana photos show only the exact selected package', () =>
   assert.equal(jaber?.visual.clinicalApprovalGranted, false);
   assert.equal(atlasProductPhotoState('family:cephalexin-jaber-250').kind, 'available');
 });
-test('excluded products never appear in the unified catalog or consultation draft',()=>{
+test('public identity exceptions do not imply an approved photo',()=>{
   assert.equal(findPublicAtlasProduct('family:tamavir-60-75'),undefined);
-  assert.equal(atlasQuestionDraft('atlas:family:tamavir-60-75'),'');
-  assert.ok(!publicAtlasProducts.some(p=>p.key==='family:tamavir-60-75'));
+  assert.ok(atlasQuestionDraft('atlas:family:tamavir-60-75').includes('تاماویر'));
+  assert.ok(publicAtlasProducts.some(p=>p.key==='family:tamavir-60-75'));
   assert.ok(searchPublicAtlasProducts('').some(p=>p.key==='family:cephalexin-dana-250'));
 });
 test('explicit duplicate package alias stays visual-only',()=>{
@@ -60,7 +60,7 @@ test('text-only active products support direct detail and consultation without c
   assert.equal(findActiveAtlasProduct(product.key)?.name,product.name);
   assert.equal(findPublicAtlasProduct(product.key),undefined);
   assert.ok(atlasQuestionDraft('atlas:'+product.key).includes(product.name.slice(0,100)));
-  assert.equal(findActiveAtlasProduct('family:tamavir-60-75'),undefined);
+  assert.equal(findActiveAtlasProduct('family:tamavir-60-75')?.reportedIdentity?.strength,'60 mg/5 mL');
 });
 
 test('a different-strength medicine is discoverable by name but cannot display the alternate pack', () => {
@@ -120,7 +120,8 @@ test('local Lens preserves direct catalog reference and compares literal identit
   assert.ok(c);
   assert.equal(c.referenceKind,'appearance_reference');
   assert.equal(c.rows.find(x=>x.key==='strength')?.status,'different_text');
-  for(const query of ['', '250','تاماویر'])assert.equal(findLensLabelCandidates(query).total,0);
+  for(const query of ['', '250'])assert.equal(findLensLabelCandidates(query).total,0);
+  assert.equal(findLensLabelCandidates('تاماویر').candidates[0]?.referenceKind,'none');
 });
 test('local Lens leaves unentered identity unknown and does not infer a photo from another strength',()=>{
   const c=findLensLabelCandidates('پالمیکورت').candidates.find(x=>x.product.key==='family:pulmicort-cobel-neb-025');
