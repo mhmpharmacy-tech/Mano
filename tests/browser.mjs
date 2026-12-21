@@ -1142,6 +1142,14 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const search = section.getByRole("searchbox", { name: "جست‌وجوی محصول", exact: true });
     const notice = section.getByTestId("atlas-retired-search");
     const catalog = section.getByTestId("atlas-catalog-results");
+    // No query: opening the catalog shows a registered product image on the first page.
+    if (!(await catalog.getAttribute("open"))) await catalog.locator("summary").click();
+    const ordinaryRow = catalog.locator("ul > li").filter({ hasText: "مرجع تصویری عمومی" })
+      .filter({ hasNotText: "فقط شناسایی بسته" }).filter({ has: page.locator("img") }).first();
+    const browsePhoto = ordinaryRow.locator("img");
+    await browsePhoto.scrollIntoViewIfNeeded();
+    await browsePhoto.evaluate(image => image.decode());
+    assert.equal(await search.inputValue(), "");
     for (const q of ["NAN AL 110", "نان ال ۱۱۰"]) {
       await search.fill(q);
       await notice.waitFor();
