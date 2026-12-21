@@ -55,7 +55,8 @@ class ManoSuspensionsAndEmergencyTest {
         childBirthDateEpochMs = null,
         timelineSnapshot = FeverDoseTimelineEngine.buildSnapshot(emptyList(), emptyList(), emptyList(), emptyList()),
       )
-    assertTrue(summary.contains("۱۱۵"))
+    assertTrue(!summary.contains("۱۱۵"))
+    assertTrue(summary.contains("اورژانس"))
     assertTrue(summary.contains("آراد"))
   }
 
@@ -99,7 +100,7 @@ class ManoSuspensionsAndEmergencyTest {
     }
 
     composeTestRule.onNodeWithTag("offline_emergency_dialog").assertIsDisplayed()
-    composeTestRule.onNodeWithTag("emergency_dial_115_btn").assertIsDisplayed()
+    composeTestRule.onNodeWithTag("emergency_er_referral_banner").assertIsDisplayed()
     composeTestRule.onNodeWithTag("emergency_copy_child_summary_btn").assertIsDisplayed()
     composeTestRule.onNodeWithTag("emergency_child_summary_box").assertIsDisplayed()
     composeTestRule.onNodeWithTag("emergency_protocol_emg_infant_fever_seizure").assertIsDisplayed()

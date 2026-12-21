@@ -143,7 +143,7 @@ object PediatricOrsEngine {
         tier = DehydrationSeverityTier.SEVERE_RED_FLAG,
         planCode = "ER_URGENT",
         headlineFa = "علائم خطر کم‌آبی شدید — ارجاع فوری به اورژانس",
-        badgeFa = "اورژانس فوری (۱۱۵)",
+        badgeFa = "اورژانس فوری",
         summaryFa =
           "بر اساس علائم ثبت‌شده، کودک ممکن است در معرض کم‌آبی شدید یا نیازمند مایع‌درمانی وریدی باشد. درمان خانگی را ادامه ندهید و بدون معطلی به اورژانس مراجعه کنید.",
         fourHourMinMl = null,
@@ -152,7 +152,7 @@ object PediatricOrsEngine {
         perEpisodeReplacementFa = "مایع‌درمانی خانگی کافی نیست؛ ارزیابی فوری پزشک اورژانس لازم است.",
         orsPreparationWarningFa = ORS_PREP_WARNING_FA,
         actionBulletsFa = listOf(
-          "همین الان به نزدیک‌ترین اورژانس اطفال مراجعه کنید یا با ۱۱۵ تماس بگیرید.",
+          "همین الان به نزدیک‌ترین اورژانس اطفال مراجعه کنید .",
           "در صورت بی‌حالی شدید یا ناتوانی در بلع، از خوراندن اجباری مایعات خودداری کنید (خطر آسپیراسیون).",
           "ساعت آخرین ادرار، تعداد نوبت استفراغ/اسهال و داروهای مصرفی ۲۴ ساعت اخیر را به پزشک گزارش دهید.",
         ),
@@ -252,9 +252,9 @@ object PediatricOrsEngine {
 
   fun saveToPreferences(context: Context, assessment: PediatricOrsAssessment) {
     context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-      .edit()
-      .putString(PREFS_KEY, serialize(assessment))
-      .apply()
+.edit()
+.putString(PREFS_KEY, serialize(assessment))
+.apply()
   }
 
   fun loadLatestFromPreferences(
@@ -292,11 +292,11 @@ fun PediatricOrsTrackerCard(
 
   val parsedWeight = remember(weightInput) {
     val clean = weightInput
-      .map { ch -> if (ch in '۰'..'۹') ('0' + (ch - '۰')) else ch }
-      .joinToString("")
-      .replace('٫', '.')
-      .replace(',', '.')
-      .trim()
+.map { ch -> if (ch in '۰'..'۹') ('0' + (ch - '۰')) else ch }
+.joinToString("")
+.replace('٫', '.')
+.replace(',', '.')
+.trim()
     clean.toDoubleOrNull()
   }
 
@@ -439,14 +439,14 @@ fun PediatricOrsTrackerCard(
             shape = RoundedCornerShape(12.dp),
             border = BorderStroke(1.dp, signBorder),
             modifier = Modifier
-              .fillMaxWidth()
-              .heightIn(min = 48.dp)
-              .clip(RoundedCornerShape(12.dp))
-              .clickable {
+.fillMaxWidth()
+.heightIn(min = 48.dp)
+.clip(RoundedCornerShape(12.dp))
+.clickable {
                 savedToday = false
                 if (checked) selectedSigns.remove(opt.id) else selectedSigns.add(opt.id)
               }
-              .testTag("ors_sign_${opt.id}"),
+.testTag("ors_sign_${opt.id}"),
           ) {
             Row(
               modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
@@ -561,23 +561,17 @@ fun PediatricOrsTrackerCard(
           }
 
           if (assessment.tier == DehydrationSeverityTier.SEVERE_RED_FLAG) {
-            Button(
-              onClick = {
-                val dialIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:115"))
-                runCatching { context.startActivity(dialIntent) }
-              },
-              colors = ButtonDefaults.buttonColors(
-                containerColor = colors.coral.accent,
-                contentColor = MaterialTheme.colorScheme.onError,
-              ),
+            Surface(
+              color = colors.coral.accent,
               shape = RoundedCornerShape(12.dp),
-              modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("ors_call_115_btn"),
+              modifier = Modifier.fillMaxWidth().testTag("ors_er_referral_banner"),
             ) {
-              Icon(Icons.Rounded.Call, contentDescription = null, modifier = Modifier.size(18.dp))
               Text(
-                text = "تماس فوری با اورژانس ۱۱۵",
+                text = "هشدار فوری: بلافاصله کودک را به نزدیک‌ترین مرکز اورژانس اطفال برسانید.",
+                style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.ExtraBold,
-                modifier = Modifier.padding(start = 6.dp),
+                color = MaterialTheme.colorScheme.onError,
+                modifier = Modifier.padding(12.dp),
               )
             }
           }
@@ -622,10 +616,10 @@ private fun OrsChip(
     shape = RoundedCornerShape(10.dp),
     border = BorderStroke(1.dp, if (selected) colors.cyan.accent else manoBorderColor()),
     modifier = Modifier
-      .heightIn(min = 48.dp)
-      .clip(RoundedCornerShape(10.dp))
-      .clickable(onClick = onClick)
-      .testTag(testTag),
+.heightIn(min = 48.dp)
+.clip(RoundedCornerShape(10.dp))
+.clickable(onClick = onClick)
+.testTag(testTag),
   ) {
     Box(
       contentAlignment = Alignment.Center,

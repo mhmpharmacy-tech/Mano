@@ -7,7 +7,7 @@ describe('Hash routes', () => {
     const destinations: AppRoute['name'][] = [
       'home', 'product-atlas', 'symptoms', 'fever-dose', 'syrup-scanner', 'vaccines', 'growth',
       'nutrition', 'treatment-plan', 'medicines', 'topics', 'faq',
-      'supplements-hygiene', 'skin', 'devices', 'ask-pharmacist', 'care-cards', 'labs', 'my-child',
+      'supplements-hygiene', 'skin', 'devices', 'ask-pharmacist', 'care-cards', 'visit-sheet', 'labs', 'my-child',
     ];
     for (const name of destinations) {
       const hash = `#/${name}`;

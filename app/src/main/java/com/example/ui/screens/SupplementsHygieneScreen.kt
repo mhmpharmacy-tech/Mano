@@ -633,6 +633,7 @@ fun SupplementsHygieneScreen(
   onNavigateNutrition: () -> Unit,
   childProfile: ChildProfileDemo? = null,
   childBirthDateEpochMs: Long? = null,
+  onNavigateMedicationAcademy: (String) -> Unit = {},
 ) {
   val spacing = ManoTheme.spacing
   var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -968,6 +969,45 @@ fun SupplementsHygieneScreen(
                   label = { Text(topic.labelFa, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) },
                   modifier = Modifier.minimumInteractiveComponentSize().testTag("hyg_topic_chip_${topic.id}"),
                 )
+              }
+            }
+          }
+
+          Surface(
+            color = ManoTheme.colors.packshotStage,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, manoBorderColor()),
+            modifier = Modifier.fillMaxWidth().testTag("supplements_academy_quick_links"),
+          ) {
+            Column(
+              modifier = Modifier.padding(10.dp),
+              verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              Text(
+                text = "آموزش تعاملی مصرف (چک‌لیست، زمان‌سنج و تاریخ دورریزی):",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = MaterialTheme.colorScheme.primary,
+              )
+              FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+              ) {
+                listOf(
+                  "inhaler_spacer" to "اسپری تنفسی و دمیار",
+                  "nasal_spray" to "اسپری بینی",
+                  "antibiotic_suspension" to "تهیه سوسپانسیون",
+                  "eye_drops" to "قطره چشمی",
+                  "ear_drops" to "قطره گوشی",
+                  "multivitamin_drops" to "مولتی‌ویتامین (جدا از زینک)",
+                ).forEach { (id, label) ->
+                  FilterChip(
+                    selected = false,
+                    onClick = { onNavigateMedicationAcademy(id) },
+                    label = { Text(label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) },
+                    modifier = Modifier.minimumInteractiveComponentSize().testTag("quick_academy_link_$id"),
+                  )
+                }
               }
             }
           }

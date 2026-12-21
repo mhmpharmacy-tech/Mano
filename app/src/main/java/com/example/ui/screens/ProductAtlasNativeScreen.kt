@@ -129,7 +129,14 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
 }
 
 @Composable
-fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, onCareCards: () -> Unit, onAskAboutProduct: (String) -> Unit) {
+fun ProductAtlasNativeScreen(
+    onBack: () -> Unit,
+    onAskPharmacist: () -> Unit,
+    onCareCards: () -> Unit,
+    onAskAboutProduct: (String) -> Unit,
+    childAgeMonths: Int? = null,
+    onOpenChildProfile: () -> Unit = {},
+) {
     val assets = LocalContext.current.assets
     val data by produceState<AtlasData?>(null, assets) {
         value = withContext(Dispatchers.IO) {
@@ -138,6 +145,7 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
     }
     var query by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("") }
+    var matchChildAge by remember { mutableStateOf(false) }
     var expanded by remember { mutableStateOf(false) }
     var selected by remember { mutableStateOf<List<String>>(emptyList()) }
     var compareOpen by remember { mutableStateOf(false) }
@@ -145,8 +153,11 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
     val picked = selected.mapNotNull { key -> data?.rows?.find { it.key == key } }
     val detail = data?.rows?.find { it.key == detailKey }
     val lookup = remember(data, query) { atlasLookup(query, data?.retiredNan == true) }
-    val results = remember(data, query, category, lookup) {
-        data?.search(query, category, lookup).orEmpty()
+    val results = remember(data, query, category, lookup, matchChildAge, childAgeMonths) {
+        data?.search(query, category, lookup).orEmpty().filter { row ->
+            !matchChildAge || childAgeMonths == null ||
+                com.example.domain.util.HomePriorityEngine.matchesConservativeAtlasAgeCue(row.searchText, childAgeMonths)
+        }
     }
     if (compareOpen && picked.size == 2) {
         AtlasCompareDialog(picked[0], picked[1], data?.registry, onClose = { compareOpen = false })
@@ -170,15 +181,38 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
                 label = { Text("نام، برند یا غلظت") }, singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("native_atlas_search")
             )
-            Box {
-                OutlinedButton(onClick = { expanded = true }) { Text(categoryLabels[category] ?: category) }
-                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                    categoryLabels.forEach { (key, label) ->
-                        DropdownMenuItem(text = { Text(label) }, onClick = { category = key; expanded = false })
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box {
+                    OutlinedButton(onClick = { expanded = true }) { Text(categoryLabels[category] ?: category) }
+                    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                        categoryLabels.forEach { (key, label) ->
+                            DropdownMenuItem(text = { Text(label) }, onClick = { category = key; expanded = false })
+                        }
                     }
                 }
+                FilterChip(
+                    selected = matchChildAge,
+                    onClick = { matchChildAge = !matchChildAge },
+                    label = {
+                        val suffix = childAgeMonths?.let { " (${com.example.domain.util.PersianNormalizer.toPersianDigits(it.toString())} ماه)" }.orEmpty()
+                        Text("متناسب با سن کودک من$suffix")
+                    },
+                    modifier = Modifier.minimumInteractiveComponentSize().testTag("native_atlas_match_child_age_chip"),
+                )
             }
-            TextButton(onClick = { query = ""; category = "" }) { Text("پاک کردن فیلتر") }
+            if (matchChildAge) {
+                if (childAgeMonths == null) {
+                    TextButton(onClick = onOpenChildProfile) {
+                        Text("برای فیلتر دقیق، ابتدا سن کودک را در پرونده ثبت کنید.")
+                    }
+                } else {
+                    Text(
+                        "فیلتر مروری فقط بر پایه برچسب‌های سنی صریح روی نام/مرحله محصول است؛ تأیید ایمنی بالینی نیست.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+            TextButton(onClick = { query = ""; category = ""; matchChildAge = false }) { Text("پاک کردن فیلتر") }
             if (lookup == AtlasLookup.RETIRED_NAN) {
                 Text(
                     "این محصول در فهرست فعال اطلس نیست. اطلس محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهد.",

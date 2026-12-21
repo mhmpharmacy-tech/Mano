@@ -192,7 +192,7 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
               className="mano-btn-danger text-xs font-extrabold"
             >
               <AlertOctagon aria-hidden="true" className="h-4 w-4 shrink-0" />
-              <span>راهنمای فوری بحران و ۱۱۵</span>
+              <span>راهنمای فوری بحران</span>
             </button>
           }
         />
@@ -411,13 +411,14 @@ export const SymptomNavigatorScreen: React.FC<{ initialFlowId?: string }> = ({ i
             >
               {evaluation.outcome === 'URGENT_EMERGENCY' ? (
                 <div className="flex flex-wrap gap-2 pt-2">
-                  <a
-                    href="tel:115"
+                  <button
+                    type="button"
+                    onClick={() => setEmergencyOpen(true)}
                     className="mano-btn-danger text-xs"
                   >
-                    <PhoneCall className="h-4 w-4 shrink-0" />
-                    <span>تماس فوری با اورژانس ۱۱۵</span>
-                  </a>
+                    <AlertOctagon className="h-4 w-4 shrink-0" />
+                    <span>مراجعه فوری به نزدیک‌ترین مرکز اورژانس (راهنمای بحران)</span>
+                  </button>
                 </div>
               ) : null}
             </SeverityAlert>

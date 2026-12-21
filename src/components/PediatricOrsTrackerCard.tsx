@@ -293,13 +293,9 @@ export const PediatricOrsTrackerCard: React.FC<{ embedded?: boolean }> = ({ embe
             <span>{assessment.headlineFa}</span>
           </div>
           {assessment.tier === 'SEVERE_RED_FLAG' ? (
-            <a
-              href="tel:115"
-              className="mano-btn-danger text-xs font-extrabold"
-            >
-              <PhoneCall className="h-4 w-4" />
-              <span>تماس فوری ۱۱۵</span>
-            </a>
+            <span className="inline-flex items-center rounded-full bg-[var(--mano-danger-solid)] px-3 py-1 text-xs font-extrabold text-[var(--mano-on-danger)]">
+              مراجعه فوری به اورژانس اطفال
+            </span>
           ) : null}
         </div>
 

@@ -45,7 +45,7 @@ internal fun PrivateCareReviewScreen(destination: PrivateCareDestination, atlasP
     PrivateCareLink(destination, atlasProductKey)
     Text("این سه بخش فقط از حساب مستقل استفاده می‌کنند؛ فرم محلی یا ورود گوگل در این مسیر در دسترس نیست.", style = MaterialTheme.typography.bodySmall)
     if (destination == PrivateCareDestination.DESK) {
-      Text("برای وضعیت فوری به اورژانس ۱۱۵ مراجعه کنید. این مسیر برای پرسش غیرفوری است.")
+      Text("برای وضعیت فوری به اورژانس اطفال مراجعه کنید. این مسیر برای پرسش غیرفوری است.")
     }
   }
 }

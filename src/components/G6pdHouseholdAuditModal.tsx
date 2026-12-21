@@ -456,7 +456,7 @@ export const G6pdHouseholdAuditModal: React.FC<G6pdHouseholdAuditModalProps> = (
             </div>
           </div>
 
-          {/* 5. Acute Hemolysis Red Flags + Direct 115 Call */}
+          {/* 5. Acute Hemolysis Red Flags + Emergency Department Referral */}
           <div
             data-testid="g6pd-household-red-flags"
             className="space-y-2 rounded-[14px] border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/75 p-4"
@@ -466,14 +466,12 @@ export const G6pdHouseholdAuditModal: React.FC<G6pdHouseholdAuditModalProps> = (
                 <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>علائم خطر حمله همولیز حاد پس از تماس با محرک خانگی</span>
               </div>
-              <a
-                href="tel:115"
-                data-testid="g6pd-household-call-115-btn"
-                className="mano-btn-danger min-h-[44px] text-xs font-extrabold"
+              <span
+                data-testid="g6pd-household-er-referral-badge"
+                className="inline-flex items-center rounded-full bg-[var(--mano-danger-solid)] px-3 py-1 text-xs font-extrabold text-[var(--mano-on-danger)]"
               >
-                <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>تماس فوری ۱۱۵</span>
-              </a>
+                مراجعه فوری به مرکز اورژانس
+              </span>
             </div>
             <ul className="list-disc space-y-1 pr-5 text-xs leading-6 text-[var(--mano-ink)]">
               {ACUTE_HEMOLYSIS_RED_FLAGS_FA.map((flag, idx) => (

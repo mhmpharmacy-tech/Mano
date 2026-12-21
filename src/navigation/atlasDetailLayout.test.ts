@@ -42,3 +42,15 @@ test('product disclosures preserve visible identity and use accessible native co
   assert.match(facts, /\{warnings.length>0/);
   for (const tone of ['identity','composition','guidance']) assert.ok(facts.includes('tone="'+tone+'"'));
 });
+
+test('mismatched and adult-identification references require disclosure scoped to the current product', () => {
+  const source = readFileSync(new URL('../components/AtlasProductDetail.tsx', import.meta.url), 'utf8');
+  assert.match(source, /<div id=\{panelId\} hidden=\{!open\}>\{open\?children:null\}<\/div>/);
+  assert.match(source, /aria-expanded=\{open\} aria-controls=\{panelId\}/);
+  const warning=source.indexOf('{residual.warning}');
+  const disclosure=source.indexOf("residual.kind==='related_form'||residual.kind==='related_strength'||adultPack?<DifferentPackageDisclosure key={productKey} adultPack={adultPack}>");
+  assert.match(source, /const adultPack=residual\?\.kind==='adult_pack'/);
+  assert.match(source, /!regionalPack&&!adultPack&&photo\.kind==='different-strength'/);
+  const recall=source.indexOf('{residual.noticeUrl',disclosure);
+  assert.ok(warning>=0 && warning<disclosure && disclosure<recall);
+});

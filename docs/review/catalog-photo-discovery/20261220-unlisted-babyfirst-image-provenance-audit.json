@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "auditedOn": "2026-12-20",
+  "blockerScript": "scripts/validate-published-product-photos.mjs",
+  "failingAssertion": "AssertionError [ERR_ASSERTION]: Unlisted public image (line 724)",
+  "unlistedPublicFile": "public/assets/images/published-products/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
+  "sha256": "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194",
+  "byteLength": 10996,
+  "matchedArchiveCopy": {
+    "path": "docs/review/source-originals/20261219-unregistered-main-image/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
+    "sha256": "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194",
+    "byteLength": 10996,
+    "exactByteMatch": true
+  },
+  "catalogProvenance": {
+    "productKey": "family:seagull-babyfirst-moisture-100",
+    "displayTitle": "کرم مرطوب کننده کودک بیبی فرست — 100 میلی‌لیتر",
+    "sourceManifest": "src/data/catalog-review/published-v16-source.json",
+    "origin": "v16_selected_private_reference",
+    "dimensions": [600, 600],
+    "supersededBy": {
+      "manifest": "docs/review/catalog-photo-discovery/20261218-babyfirst-official-source-rights-hold.json",
+      "publishedPath": "/assets/images/published-products/95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73.jpg",
+      "normalizedDisplayPath": "/assets/images/normalized-display/95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73.webp",
+      "sha256": "95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73",
+      "manufacturerPage": "https://www.akhavilab.com/fa/product/549.html"
+    }
+  },
+  "actionTaken": "MOVED_TO_RETIRED_PUBLIC_ARCHIVE",
+  "archivedPath": "docs/review/packshots/20261220-retired-unlisted-babyfirst/a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194.webp",
+  "ownerDecisionRequired": "None — resolved by owner-approved move to retired-public archive."
+}

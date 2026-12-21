@@ -59,7 +59,7 @@ object ManoDomainLinks {
     val cleanId = pharmacyId.trim()
     if (!isValidPublicPharmacyId(cleanId)) return null
     val label = displayNameFa.trim().ifBlank { "داروخانه منتخب" }
-    return "دعوت‌نامه گفت‌وگو با داروساز در مانو کید ($label):\n${pharmacyInvitationUrl(cleanId)}\n\nتوجه: در موارد فوری به اورژانس ۱۱۵ مراجعه کنید."
+    return "دعوت‌نامه گفت‌وگو با داروساز در مانو کید ($label):\n${pharmacyInvitationUrl(cleanId)}\n\nتوجه: در موارد فوری به اورژانس اطفال مراجعه کنید."
   }
 
   fun buildAssetLinksJson(
@@ -68,10 +68,10 @@ object ManoDomainLinks {
     includeReleasePlaceholder: Boolean = false,
   ): String {
     val prints = sha256Fingerprints
-      .map { it.trim().uppercase() }
-      .filter { it.isNotEmpty() }
-      .distinct()
-      .let { list ->
+.map { it.trim().uppercase() }
+.filter { it.isNotEmpty() }
+.distinct()
+.let { list ->
         if (list.isEmpty()) {
           listOf("REPLACE_WITH_PLAY_APP_SIGNING_SHA256_FINGERPRINT")
         } else if (includeReleasePlaceholder && list.none { it.contains("PLAY_APP_SIGNING") }) {
@@ -225,7 +225,7 @@ object PharmacyInvitationPolicy {
   ): String? {
     val cleanId = preferredPharmacyId?.trim()?.takeIf { it.isNotEmpty() } ?: return null
     return acceptingPharmacies
-      .firstOrNull { it.pharmacyId == cleanId && it.acceptingCases }
+.firstOrNull { it.pharmacyId == cleanId && it.acceptingCases }
       ?.pharmacyId
   }
 
