@@ -14,7 +14,7 @@ function makeProfile(overrides: Partial<ChildProfile> = {}): ChildProfile {
   return {
     id: 'c1',
     aliasFa: 'آراد',
-    ageBand: 'toddler',
+    ageBand: 'TODDLER_1_3Y',
     ageMonthsExact: 18,
     sex: 'boy',
     birthDateOrAgeFa: '۱۸ ماه',

@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   CheckCircle2,
   Home,
-  PhoneCall,
   RotateCcw,
   Search,
   ShieldCheck,

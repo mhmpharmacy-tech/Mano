@@ -112,7 +112,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
 
       <div className="w-full overflow-x-auto">
         <svg
-          dir="ltr"
+          direction="ltr"
           viewBox={`0 0 ${width} ${height}`}
           className="w-full min-w-[440px]"
           role="img"

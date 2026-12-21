@@ -69,11 +69,11 @@ export function evaluateHomeCarePriority(
 }
 
 export function ageBandFromExactMonths(ageMonths: number): AgeBandId {
-  if (ageMonths < 3) return 'newborn';
-  if (ageMonths < 12) return 'infant';
-  if (ageMonths < 36) return 'toddler';
-  if (ageMonths < 72) return 'preschool';
-  return 'school';
+  if (ageMonths < 3) return 'NEWBORN';
+  if (ageMonths < 12) return 'INFANT_3_12M';
+  if (ageMonths < 36) return 'TODDLER_1_3Y';
+  if (ageMonths < 72) return 'PRESCHOOL_3_6Y';
+  return 'SCHOOL_6_12Y';
 }
 
 /**
