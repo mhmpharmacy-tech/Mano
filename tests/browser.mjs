@@ -1280,6 +1280,10 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const safePaths = new Map(registry.entries
       .filter(row => row.displayAllowed && row.sourceFlags?.length === 0 && row.sourcePath !== row.displayPath)
       .map(row => [row.displayPath, row.sourcePath]));
+    // The first unfiltered page may contain no normalized derivatives. Search
+    // a known registered product before exercising the separate fallback.
+    await search.fill("SiderAL");
+    await catalog.locator('[data-atlas-product-link="variant:var_iron_sideral"]').waitFor();
     const rendered = await catalog.locator('ul > li').evaluateAll(rows => rows.map(row => ({
       key: row.querySelector('[data-atlas-product-link]')?.getAttribute('data-atlas-product-link'),
       path: row.querySelector('img')?.getAttribute('src'),
@@ -1294,6 +1298,8 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     try {
       await page.reload({ waitUntil: "domcontentloaded" });
       if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
+      await search.fill("SiderAL");
+      await catalog.locator('[data-atlas-product-link="variant:var_iron_sideral"]').waitFor();
       const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
       const thumbnail = targetRow.locator("img");
       await thumbnail.scrollIntoViewIfNeeded();
