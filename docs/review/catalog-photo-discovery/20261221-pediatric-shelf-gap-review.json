@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "de1756f3eb00c6126b9f4810c4c10a75d5257ffa",
+  "scope": "Owner shelf photos 1–10, 2026-12-21",
+  "runtimePublication": false,
+  "clinicalApprovalGranted": false,
+  "photoPolicy": "Retain source; 1600x1600 pure white, centered 82%, lossless WebP. No label alteration. Review original and identity before publication.",
+  "limitations": "Comparison against main unified catalog, published photos, intake and selected archives. Partial labels require verification. Candidate gaps are not confirmed licensed SKUs. User shelf photos are not clean packshots.",
+  "rows": [
+    {
+      "photo": 1,
+      "nameFa": "کاف استاپ باریج ۶۰ میلی‌لیتر",
+      "status": "staged_catalog_review",
+      "relatedKey": null,
+      "notes": "رکورد دقیق برند در کاتالوگ فعال پیدا نشد. رکورد در ورودی بررسی مستقل آماده شد؛ تأیید بالینی یا انتشار عکس انجام نشده است.",
+      "sourcePage": "https://ebneyamin.ir/Store/barij-essence-coughstop-syrup-60-ml/",
+      "archive": null,
+      "proposedKey": "family:coughstop-barij-60",
+      "atlasKey": "pack:coughstop-barij-60",
+      "atlasScope": "package_identification_only",
+      "photoStatus": "retailer_reference_normalized"
+    },
+    {
+      "photo": 1,
+      "nameFa": "لاکساپلاس باریج ۱۲۰ میلی‌لیتر",
+      "status": "staged_catalog_review",
+      "relatedKey": null,
+      "notes": "رکورد دقیق برند در کاتالوگ فعال پیدا نشد. رکورد در ورودی بررسی مستقل آماده شد؛ تأیید بالینی یا انتشار عکس انجام نشده است.",
+      "sourcePage": "https://www.ramin24.com/products/56333",
+      "archive": null,
+      "proposedKey": "family:laxaplus-barij-120",
+      "atlasKey": "pack:laxaplus-barij-120",
+      "atlasScope": "package_identification_only",
+      "photoStatus": "retailer_reference_normalized"
+    },
+    {
+      "photo": 1,
+      "nameFa": "تیمکس پلاس ایران داروک ۱۴۰ میلی‌لیتر",
+      "status": "existing_review",
+      "relatedKey": "family:thymex-plus-irandarouk-140",
+      "notes": "رکورد موجود؛ تصویر نماینده در رجیستری. تطبیق بسته انجام شود.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 1,
+      "nameFa": "دومپریدون ۱۰ میلی‌گرم قرص ۱۰۰ عددی",
+      "status": "identity_hold",
+      "relatedKey": null,
+      "notes": "سازنده روی تصویر خوانا نیست؛ با سوسپانسیون‌های دومپریدون یکی نشود.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 2,
+      "nameFa": "شربت مولتی‌ویتامین ۱۲۰ میلی‌لیتر",
+      "status": "identity_hold",
+      "relatedKey": null,
+      "notes": "نام سازنده روی تصویر شبیه MAH IRAN DARU است؛ عکس پشت بسته یا شناسه لازم است.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 3,
+      "nameFa": "ایبوگان روژین سوسپانسیون ۱۰۰ mg/5 mL، ۱۲۰ mL",
+      "status": "staged_catalog_review",
+      "relatedKey": null,
+      "notes": "رکورد ایبوپروفن داروپخش جایگزین این برند نیست. رکورد در ورودی بررسی مستقل آماده شد؛ تأیید بالینی یا انتشار عکس انجام نشده است.",
+      "sourcePage": "https://pillix.ir/medicine/med-1sl9",
+      "archive": null,
+      "proposedKey": "family:ibugun-rougin-120",
+      "atlasKey": "pack:ibugun-rougin-120",
+      "atlasScope": "package_identification_only",
+      "photoStatus": "missing"
+    },
+    {
+      "photo": 4,
+      "nameFa": "فارمنتین BD فارابی ۴۰۰+۵۷ mg/5 mL، ۱۰۰ mL",
+      "status": "staged_catalog_review",
+      "relatedKey": null,
+      "notes": "در آرشیو بررسی آنتی‌بیوتیک موجود است؛ رکورد فعال دقیق پیدا نشد. رکورد در ورودی بررسی مستقل آماده شد؛ تأیید بالینی یا انتشار عکس انجام نشده است.",
+      "sourcePage": "https://www.beytoote.com/health/dictionary-drug/formentin03-syrup.html",
+      "archive": "docs/review/antibiotic-suspension-catalog-candidates-20261205.json",
+      "proposedKey": "family:farmentin-bd-farabi-457",
+      "atlasKey": "pack:farmentin-bd-farabi-457",
+      "atlasScope": "package_identification_only",
+      "photoStatus": "retailer_reference_normalized"
+    },
+    {
+      "photo": 4,
+      "nameFa": "رکولیک نوتک فار شربت ۱۲۰ میلی‌لیتر",
+      "status": "staged_catalog_review",
+      "relatedKey": null,
+      "notes": "نام و سازنده مطابق نمای بسته؛ ترکیبات و تصویر مستقل بررسی شود. رکورد در ورودی بررسی مستقل آماده شد؛ تأیید بالینی یا انتشار عکس انجام نشده است.",
+      "sourcePage": "https://asamdaroo.com/product/know-tech-phar-recolic-syrup-120-ml/",
+      "archive": null,
+      "proposedKey": "family:recolic-knowtechphar-120",
+      "atlasKey": "pack:recolic-knowtechphar-120",
+      "atlasScope": "package_identification_only",
+      "photoStatus": "retailer_reference_normalized"
+    },
+    {
+      "photo": 4,
+      "nameFa": "ستادین جی",
+      "status": "existing_review",
+      "relatedKey": "family:stadin-g-raha-200",
+      "notes": "فقط بخشی از بسته دیده می‌شود؛ تطبیق قطعی با رکورد موجود نیازمند تصویر کامل است.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 5,
+      "nameFa": "ولوتیل خوارزمی قطره ۱۰۰ mg/mL، ۱۵ mL",
+      "status": "staged_catalog_review",
+      "relatedKey": null,
+      "notes": "روی جعبه ارسالی Oral Suspension درج شده و پیلیکس رکورد سوسپانسیون ۱۰۰ mg/mL دارد. فهرست شرکت خوارزمی در نسخه ۲۰۲۴ هر دو شکل قطره را ذکر می‌کند. تصویر مستقل هنوز یافت نشده است. رکورد فعال شربت ۱۲۰ mg/5mL با این قطره یکی نشود.",
+      "sourcePage": "https://pillix.ir/medicine/med-eww8",
+      "archive": "docs/review/acetaminophen-drop-formulation-candidates-20261205.json",
+      "proposedKey": "family:velotyl-kharazmi-15",
+      "atlasKey": "pack:velotyl-kharazmi-15",
+      "atlasScope": "package_identification_only",
+      "photoStatus": "missing",
+      "identityReference": "https://ticaret.gov.tr/data/620ccbd713b87642c457ec20/Iranain%20Pharmaceutical2024%20%20ompanies%20DIrectory_240308_082255.pdf#page=25"
+    },
+    {
+      "photo": 5,
+      "nameFa": "نیستاتین پودر تهیه سوسپانسیون ۱۰۰۰۰۰ IU/mL، حجم نهایی ۱۲ mL",
+      "status": "identity_hold",
+      "relatedKey": "family:nystatin-emad",
+      "notes": "نام سازنده در تصویر مشخص نیست؛ تطبیق با عماد یا کیمازی بدون شناسه قطعی نیست.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 6,
+      "nameFa": "ویتامین D3 اپتیموم بهستان ۱۰۰۰ IU/mL، ۳۰ mL",
+      "status": "existing_review",
+      "relatedKey": "pack:optimum-vitamin-d3-30",
+      "notes": "در فهرست ورودی مالک ثبت شده؛ وضعیت اتصال به کاتالوگ فعال بررسی شود.",
+      "sourcePage": "https://www.marketban.com/product/8000027638462",
+      "archive": "src/data/catalog-review/owner-intake-package-references.json"
+    },
+    {
+      "photo": 6,
+      "nameFa": "کید۳ BSK قطره ۱۵ میلی‌لیتر",
+      "status": "existing_catalog",
+      "relatedKey": "family:bsk-kid3-15",
+      "notes": "رکورد و تصویر ثبت شده.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 6,
+      "nameFa": "کید۳ فورت BSK قطره ۱۵ میلی‌لیتر",
+      "status": "existing_catalog",
+      "relatedKey": "family:bsk-kid3-fort-15",
+      "notes": "رکورد موجود؛ ۱۲۰۰۰ IU/mL روی بسته با متن منبع سازنده تعارض دارد. برای دوزینگ تأیید نشود.",
+      "sourcePage": "https://bsk.ir/products/کید3-فورت/",
+      "archive": null
+    },
+    {
+      "photo": 6,
+      "nameFa": "ویتوکید یا ویتوکید؟ بسته نارنجی پایین تصویر",
+      "status": "identity_hold",
+      "relatedKey": "base:alhavi-vitokid",
+      "notes": "نام بسته ناقص است؛ رکورد ویـتوکید الحاوی موجود است اما هویت این بسته قطعی نیست.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 6,
+      "nameFa": "فلیپ های هلث",
+      "status": "existing_catalog",
+      "relatedKey": "family:hihealth-felip-30",
+      "notes": "نام پایین تصویر دیده می‌شود؛ فلیپ فورت رکورد جدا دارد. حجم از تصویر خوانا نیست.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 7,
+      "nameFa": "تاپ‌ویت قطره مولتی‌ویتامین",
+      "status": "staged_catalog_review",
+      "relatedKey": null,
+      "notes": "منبع ۱۵ mL گزارش می‌کند؛ حجم روی تصویر شبیه ۳۰ است، حجم نیازمند تأیید است. رکورد در ورودی بررسی مستقل آماده شد؛ تأیید بالینی یا انتشار عکس انجام نشده است.",
+      "sourcePage": "https://darunet.com/product/kharazmi-top-vit-multivitamin-drops/",
+      "archive": null,
+      "proposedKey": "family:topvit-kharazmi-15",
+      "atlasKey": "pack:topvit-kharazmi-15",
+      "atlasScope": "package_identification_only",
+      "photoStatus": "retailer_reference_normalized"
+    },
+    {
+      "photo": 7,
+      "nameFa": "پلامید گات متوکلوپرامید ۴ mg/mL، ۱۵ mL",
+      "status": "existing_catalog",
+      "relatedKey": "family:plamid-gut-kharazmi-15",
+      "notes": "رکورد و تصویر موجود.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 8,
+      "nameFa": "نئوناستر ارس قطره مانیتول ۳۰۰ mg/mL، ۱۵ mL",
+      "status": "staged_catalog_review",
+      "relatedKey": null,
+      "notes": "رکورد فعال دقیق پیدا نشد؛ تصویر آرشیوی صرفاً برای بررسی است. رکورد در ورودی بررسی مستقل آماده شد؛ تأیید بالینی یا انتشار عکس انجام نشده است.",
+      "sourcePage": "https://ebneyamin.ir/Store/aras-neoneaster-oral-suspension-15-ml/",
+      "archive": "docs/review/catalog-photo-discovery/20261220-residual-source-review/r07.webp",
+      "archiveSha256": "c526024ca92ccf4b961f83f00e350422d270f7d08fe4ba4e5fef24b09270ff10",
+      "proposedKey": "family:neoneaster-aras-15",
+      "atlasKey": "pack:neoneaster-aras-15",
+      "atlasScope": "package_identification_only",
+      "photoStatus": "retailer_reference_normalized"
+    },
+    {
+      "photo": 8,
+      "nameFa": "کلوی کیدز BSK قطره ۳۰ mL",
+      "status": "existing_catalog",
+      "relatedKey": "family:bsk-klevikids-30",
+      "notes": "رکورد و تصویر موجود.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 8,
+      "nameFa": "کولیف BSK سوسپانسیون ۳۰ mL",
+      "status": "existing_catalog",
+      "relatedKey": "family:bsk-colief-30",
+      "notes": "روی جعبه سوسپانسیون نوشته شده؛ فرم ثبت‌شده قطره است، نیازمند بررسی تطبیق فرم.",
+      "sourcePage": null,
+      "archive": null
+    },
+    {
+      "photo": 8,
+      "nameFa": "بیلی کات مانیتول ۱۵۰ mg/mL، ۱۵ mL",
+      "status": "staged_catalog_review",
+      "relatedKey": null,
+      "notes": "رکورد فعال دقیق پیدا نشد؛ آرشیو تصویر در انتظار بررسی. رکورد در ورودی بررسی مستقل آماده شد؛ تأیید بالینی یا انتشار عکس انجام نشده است.",
+      "sourcePage": "https://www.daruland.shop/products/d-33350",
+      "archive": "docs/review/catalog-photo-discovery/20261220-residual-source-review/r55.webp",
+      "archiveExpectedSha256": "a4553ba9dcc60f6d37463c07e6faa90837b6cba80961c99fe00bf49fc36fce64",
+      "archiveSha256": "0a217c07c56c47453a271a27976c0b8f535b98d7495f437feaceb77660d30762",
+      "archiveUsable": false,
+      "proposedKey": "family:bili-cut-150-15",
+      "atlasKey": "pack:bili-cut-150-15",
+      "atlasScope": "package_identification_only",
+      "photoStatus": "retailer_reference_normalized"
+    },
+    {
+      "photo": 9,
+      "nameFa": "پیکودراپ نونا دارو پارس ۷٫۵ mg/mL، ۳۰ mL",
+      "status": "existing_review",
+      "relatedKey": "family:picodrop-nona-15",
+      "notes": "رکورد فعال ۱۵ mL است. بسته ۳۰ mL به عنوان گونه مستقل بررسی شود.",
+      "sourcePage": "https://shafacenter.com/product/drops-pyk-and-drap-nan-and-dar-and-pars-30-ml/",
+      "archive": null
+    },
+    {
+      "photo": 10,
+      "nameFa": "ملداکس خوارزمی ملاتونین و B6، ۳۰ mL",
+      "status": "existing_catalog",
+      "relatedKey": "base:kharazmi-meldox",
+      "notes": "نام انگلیسی روی تصویر Meledax خوانده می‌شود؛ تطبیق برند و بسته بررسی شود.",
+      "sourcePage": "https://ebneyamin.ir/Store/قطره-ملداکس-ملاتونین-و-ویتامین-b6-خوارزم/",
+      "archive": null
+    },
+    {
+      "photo": 10,
+      "nameFa": "استامینوفن داروپخش قطره ۱۰۰ mg/mL، ۱۵ mL",
+      "status": "staged_catalog_review",
+      "relatedKey": null,
+      "notes": "سازنده محلول خوراکی ۱۰۰ mg/mL و ۱۵ mL را فهرست کرده است. تصویر صفحه رسمی نماد عمومی قطره است و عکس بسته محسوب نمی‌شود. تصویر مستقل هنوز لازم است.",
+      "sourcePage": "https://dppharma.com/products/detail/acetaminophen-oral-15mg/",
+      "archive": null,
+      "proposedKey": "family:acetaminophen-daroupakhsh-drops-15",
+      "atlasKey": "pack:acetaminophen-daroupakhsh-drops-15",
+      "atlasScope": "package_identification_only",
+      "photoStatus": "missing"
+    }
+  ]
+}
