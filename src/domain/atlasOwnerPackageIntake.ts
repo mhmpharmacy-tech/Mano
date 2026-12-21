@@ -1,3 +1,4 @@
+import pediatricOwnerPins from '../data/catalog-review/20261221-pediatric-owner-image-pins.json';
 import intake from '../data/catalog-review/owner-intake-package-references.json';
 import shelfIntake from '../data/catalog-review/pediatric-shelf-package-intake.json';
 import shelfProvenance from '../../docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json';
@@ -41,6 +42,13 @@ function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
       && row.photo?.rights === 'owner_supplied_image' && !row.photo.sourceImageUrl
       && row.photo.originalSha256 === 'c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1'
       && row.photo.sha256 === '41416d9c8c5c070c8eeb63ce4bc60b373a29802c89ae25e5f157f42ffb5b43fd';
+  }
+  const ownerPin = (pediatricOwnerPins as Record<string, { original: string; display: string; sourcePage: string }>)[row.key];
+  if (ownerPin && row.photo) {
+    return row.evidenceType === 'owner_supplied' && row.market === 'iran-pack'
+      && row.photo.rights === 'owner_supplied_original' && !row.photo.sourceImageUrl
+      && row.sourceUrl === ownerPin.sourcePage && row.photo.originalSha256 === ownerPin.original
+      && row.photo.sha256 === ownerPin.display;
   }
   if (row.key === 'pack:ibugun-rougin-120' && row.photo || row.photo?.rights === 'owner_supplied_original') {
     return row.evidenceType === 'owner_supplied' && row.key === 'pack:ibugun-rougin-120'
