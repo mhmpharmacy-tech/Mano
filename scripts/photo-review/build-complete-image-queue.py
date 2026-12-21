@@ -210,6 +210,7 @@ def build(root=ROOT):
             dest.add(key)
     archives=defaultdict(list)
     unassigned_archives=[]
+    seen_unassigned_pins=set()
     # Explicitly pinned, owner-supplied references without a canonical product.
     # Verify their bytes and approval flags, but never count them as product coverage.
     unassigned_pins={
@@ -255,7 +256,8 @@ def build(root=ROOT):
             require(Path(r["file"]).name==r["file"],"archive path mismatch")
             if key is None:
                 pin=(str(mf.relative_to(root)),r["file"])
-                require(unassigned_pins.get(pin)==r["sha256"],"unassigned archive not explicitly pinned")
+                require(pin not in seen_unassigned_pins and unassigned_pins.get(pin)==r["sha256"],"unassigned archive not explicitly pinned")
+                seen_unassigned_pins.add(pin)
             else:
                 require(key in by_key,"archive identity mismatch")
             require(all(r.get(k) is False for k in ("photoApproved","clinicalApproved","labelVerified","runtimeImported")),"archive cannot claim approval")
@@ -265,7 +267,7 @@ def build(root=ROOT):
                 unassigned_archives.append(str(path.relative_to(root)))
             else:
                 archives[key].append(str(path.relative_to(root)))
-    require(len(unassigned_archives)==len(unassigned_pins) and len(set(unassigned_archives))==len(unassigned_pins),"unassigned archive inventory mismatch")
+    require(seen_unassigned_pins==set(unassigned_pins),"unassigned archive inventory mismatch")
     # Explicit allowlist of historical private evidence. Never infer approval or current
     # byte availability from a report, even when the historical hash is known.
     private_reports=defaultdict(list)
