@@ -1,4 +1,4 @@
-name: Review owner shelf image candidates
+name: Normalize owner shelf visual references
 on:
   push:
     branches:
@@ -8,23 +8,26 @@ on:
 permissions:
   contents: write
 jobs:
-  candidates:
+  normalize:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - run: python -m pip install Pillow
-      - run: python scripts/photo-review/download-owner-shelf-candidates.py
-      - name: Save review candidates to branch
+      - run: python scripts/photo-review/normalize-owner-shelf-candidates.py
+      - run: npm ci
+      - run: npx tsx --test src/domain/atlasOwnerPackageIntake.test.ts
+      - name: Save normalized visual references
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/review/owner-shelf-candidates-20261221
+          git add public/assets/images/products/mano-intake-*.webp src/data/catalog-review/owner-intake-package-references.json docs/review/catalog-photo-discovery/20261220-owner-intake-batch-ledger.json docs/review/catalog-photo-discovery/20261221-owner-photos-gap-queue.json docs/review/owner-shelf-candidates-20261221/normalized-receipts.json
           if ! git diff --cached --quiet; then
-            git commit -m "Save owner shelf source image candidates for review"
+            git commit -m "Attach normalized shelf visuals to identity references"
             git push origin HEAD:refs/heads/catalog/owner-photos-gap-20261221
           fi
-
-# Retry alternate source pages after network failures.
