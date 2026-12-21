@@ -1265,6 +1265,15 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     );
     assert.equal(await deviceImage.count(), 1);
     await assertNoPageOverflow(page, "320px FTECO aspirator detail at 200% text size");
+    // A failed normalized derivative recovers only this product's registered source.
+    const supramilHash = '006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7';
+    await page.route('**/normalized-display/'+supramilHash+'.webp',route=>route.abort());
+    await openRoute(page,'product-atlas/'+encodeURIComponent('base:supramil-2'),'atlas-product-detail');
+    const restoredImage = detail.locator('img[src="/assets/images/published-products/'+supramilHash+'.jpg"]');
+    await restoredImage.waitFor();
+    await restoredImage.scrollIntoViewIfNeeded();
+    await page.waitForFunction(hash=>document.querySelector('img[src="/assets/images/published-products/'+hash+'.jpg"]')?.naturalWidth>0,supramilHash);
+
   } finally {
     await context.close();
   }
