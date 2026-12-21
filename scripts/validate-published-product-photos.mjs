@@ -199,7 +199,7 @@ for (const p of registry.entries) {
   assert(!keys.has(p.productKey) && !hashes.has(p.sha256), 'Duplicate published photo');
   keys.add(p.productKey); hashes.add(p.sha256);
   assert.equal(p.clinicalApprovalGranted, false);
-  assert.equal(p.publicationAuthorizedOn, (p.productKey === triamKey || p.sourceManifest === '20261220-pharmachemi-325-owner-approved-reconstruction.json' || p.sourceManifest === '20261220-jaber-250-owner-approved-reconstruction.json' || p.sourceManifest === '20261220-owner-four-packshots.json') ? '2026-12-20' : (p.sourceManifest === emadManifest || p.sourceManifest === dexManifest) ? '2026-12-19' : p.sourceManifest === daanaManifest ? '2026-12-18' : ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-nine-original-references.json','20261215-owner-cetadin-eight-references.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
+  assert.equal(p.publicationAuthorizedOn, (p.sourceManifest === '20261221-flubaan-30-photo.json') ? '2026-12-21' : (p.productKey === triamKey || p.sourceManifest === '20261220-pharmachemi-325-owner-approved-reconstruction.json' || p.sourceManifest === '20261220-jaber-250-owner-approved-reconstruction.json' || p.sourceManifest === '20261220-owner-four-packshots.json') ? '2026-12-20' : (p.sourceManifest === emadManifest || p.sourceManifest === dexManifest) ? '2026-12-19' : p.sourceManifest === daanaManifest ? '2026-12-18' : ['20261215-owner-approved-three-reconstructions.json','20261215-owner-approved-nutribiscuit-reconstruction.json','owner-approved-biomil-2-20261215.json','20261215-owner-approved-irofix-reconstruction.json','20261215-owner-approved-pepti-prenan-reconstructions.json','20261215-owner-approved-bebelac-cerelac-reconstructions.json','20261215-owner-approved-irox-original.json','20261215-owner-approved-salbutrex-reference.json','20261215-owner-nine-original-references.json','20261215-owner-cetadin-eight-references.json','20261215-owner-approved-two-market-reference-photos.json'].includes(p.sourceManifest) ? '2026-12-15' : ['v112-owner-approved-reconstructions.json', 'v127-owner-approved-reconstructions.json', 'v128-owner-approved-reconstructions.json', 'v130-owner-approved-package-reference.json'].includes(p.sourceManifest) ? '2026-12-14' : '2026-12-13');
   assert(!scope.excludedKeys.includes(p.productKey));
   if (p.sourceManifest === '20261215-owner-approved-two-market-reference-photos.json') {
     assert(conflictKeys.has(p.productKey), 'Keep underlying identity conflict active');
@@ -220,6 +220,25 @@ for (const p of registry.entries) {
     assert.equal(e.webPath, p.path); assert.equal(e.sha256, p.sha256);
     assert.equal(e.displayNameFa, p.name);
     assert.equal(p.visualKind, 'photographic_reference');
+  } else if (p.sourceManifest === '20261221-flubaan-30-photo.json') {
+    const m = read('docs/review/catalog-photo-discovery/20261221-flubaan-30-photo.json');
+    const c = catalog.items.find(c => c.key === p.productKey);
+    assert.equal(p.productKey, 'family:flubaan-tehrandaru-30');
+    assert(c && c.sourceStatus !== 'conflict');
+    assert.equal(c.reportedIdentity.strength, '30 mg');
+    assert.equal(c.reportedIdentity.form, 'کپسول خوراکی');
+    assert.equal(c.reportedIdentity.manufacturer, 'داروسازی تهران دارو');
+    assert.equal(p.name, c.name); assert.equal(p.category, c.group);
+    assert.equal(p.visualKind, 'photographic_reference');
+    assert.equal(p.labelTextVerified, false);
+    assert.equal(p.sourcePage, m.sourcePage);
+    assert.equal(m.sourceSha256, '1c1031b93cb416133c14aca1aadc93c1277851c3da37db1542a7f42ab096b888');
+    assert.equal(createHash('sha256').update(readFileSync(resolve(root,m.sourceOriginal))).digest('hex'),m.sourceSha256);
+    assert.equal(m.displaySha256,p.sha256); assert.equal(m.displayPath,p.path);
+    for(const k of ['clinicalApprovalGranted','labelTextVerified','independentThirdPartyRightsVerified','iranianRetailPackVerified']) assert.equal(m[k],false);
+    assert.equal(bytes.toString('ascii',12,16),'VP8L');
+    const dimensions=bytes.readUInt32LE(21);
+    assert.deepEqual([1+(dimensions&0x3fff),1+((dimensions>>>14)&0x3fff)],[1600,1600]);
   } else if (p.sourceManifest === '20261220-owner-four-packshots.json') {
     const m = read('docs/review/catalog-photo-discovery/20261220-owner-four-packshots.json');
     const e = m.entries.find(e => e.productKey === p.productKey);

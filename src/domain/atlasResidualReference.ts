@@ -67,6 +67,7 @@ const reviewedAlternateKeys = new Set([
 export function atlasResidualReference(key:string):ResidualReference|undefined {
   const product=findActiveAtlasProduct(key);
   if(!product)return undefined;
+  if(findPublicAtlasProduct(key)?.visual.regionalPhotographicReference)return undefined;
   if(key===adultPack.productKey&&adultPack.publicationScope==='atlas_detail_identification_only'&&
     adultPack.identityConflictRetained===true&&adultPack.clinicalApprovalGranted===false&&adultPack.labelTextVerified===false&&
     product.reportedIdentity?.strength===adultPack.sourceStrength&&product.reportedIdentity?.form==='شیاف مقعدی'&&

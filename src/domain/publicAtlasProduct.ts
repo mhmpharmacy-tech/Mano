@@ -1,5 +1,6 @@
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
 import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import regionalPhotos from '../data/catalog-review/atlas-regional-photo-references.json';
 import familyVisualCrosswalk from '../data/catalog-review/atlas-family-visual-crosswalk.json';
 import published from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
@@ -11,7 +12,7 @@ import { createPackageSearchMatcher, normalizePackageSearch } from './packagePho
 import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from './atlasComparison.ts';
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
-type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean };
+type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean; regionalPhotographicReference?: true };
 export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null; packageIdentificationOnly?: boolean };
 type Entry = { visual: Visual; representative: boolean; familyIdentityReference?: true };
 const NAN_LF_KEY = 'family:nan-expertpro-lf';
@@ -105,6 +106,26 @@ for (const [key,product] of products) {
   if (origin !== 'base' && origin !== 'family') continue;
   const visual = publishedPackageVisualFor(origin,parts.join(':'));
   if (visual) photos.set(key,{visual:{...visual,category:product.group},representative:visual.productKey !== key});
+}
+
+// Regional photos are explicitly representative. Never promote them to exact
+// Iranian-market package or clinical approval.
+if (regionalPhotos.schemaVersion === 1 && regionalPhotos.scope === 'regional_photographic_representative_only') {
+  for (const row of regionalPhotos.entries) {
+    const product = products.get(row.productKey);
+    const identity = product?.reportedIdentity;
+    if (!product || photos.has(row.productKey) || row.visualReviewed !== true ||
+        row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        row.iranianRetailPackVerified !== false || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+        !(['active','form','strength','pack'] as const).every(field => identity?.[field] === row.expectedIdentity[field])) continue;
+    photos.set(row.productKey, {representative:true, visual:{
+      productKey:row.productKey, sourceProductKey:row.productKey, name:row.sourceName,
+      sourceName:row.sourceName, path:row.path, visualKind:'photographic_reference', regionalPhotographicReference:true,
+      clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:'عکس بسته مرجع خارجی؛ بسته بازار ایران و متن برچسب مستقل تأیید نشده است.'
+    }});
+  }
 }
 
 export function findPublicAtlasProduct(key: string) {

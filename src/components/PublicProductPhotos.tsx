@@ -141,7 +141,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         const identification=atlasResidualReference(product.key);
         const identificationPath=identification && ['regional_pack','adult_pack','same_form_strength_other_brand','recall_only','general_only','reviewed_alternate'].includes(identification.kind) ? identification.path : undefined;
         const entry=!residualNotice&&photo.kind==='available'?photo.entry:undefined;
-        const thumbnail = (isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && ['reviewed_alternate','same_form_strength_other_brand'].includes(identification.kind) ? identificationPath : undefined;
+        const thumbnail = (isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || entry.visual.regionalPhotographicReference || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && ['reviewed_alternate','same_form_strength_other_brand'].includes(identification.kind) ? identificationPath : undefined;
         return <li key={product.key} className="min-w-0 break-words rounded-xl border border-[var(--mano-border)] p-3 text-sm">
           <div className={thumbnail ? 'grid grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-3' : ''}>
           {thumbnail && <AtlasResultThumbnail key={thumbnail} path={thumbnail}/>}

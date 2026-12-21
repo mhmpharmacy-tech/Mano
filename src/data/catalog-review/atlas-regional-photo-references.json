@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "scope": "regional_photographic_representative_only",
+  "entries": [
+    {
+      "productKey": "family:flixotide-armad-mdi-125",
+      "path": "/assets/images/regional-pack-references/a03d15c10c94e5124f07d17b8729004e72e830cfae5c35312856673856211eaa.webp",
+      "sha256": "a03d15c10c94e5124f07d17b8729004e72e830cfae5c35312856673856211eaa",
+      "sourcePage": "https://daroomaroo.com/%D9%81%D9%84%DB%8C%DA%A9%D8%B3%D9%88%D8%AA%D8%A7%DB%8C%D8%AF-fluticasone/",
+      "sourceImageUrl": "https://daroomaroo.com/wp-content/uploads/2022/01/d981d984db8cdaa9d8b3d988d8aad8a7db8cd8af-fluticasone_61f43c3b50900-e1686034624987.jpeg",
+      "sourceOriginal": "docs/review/source-originals/20261221-flixotide/f6f70550cfa83c2f3751e4bd712f8322c1e4411e4111bd6dd1787e63bb9ff3e5.jpg",
+      "sourceSha256": "f6f70550cfa83c2f3751e4bd712f8322c1e4411e4111bd6dd1787e63bb9ff3e5",
+      "sourceDimensions": [
+        600,
+        549
+      ],
+      "sourceMaskPolygon": [
+        [
+          130,
+          141
+        ],
+        [
+          141,
+          108
+        ],
+        [
+          320,
+          106
+        ],
+        [
+          323,
+          257
+        ],
+        [
+          348,
+          253
+        ],
+        [
+          362,
+          260
+        ],
+        [
+          370,
+          284
+        ],
+        [
+          405,
+          398
+        ],
+        [
+          424,
+          418
+        ],
+        [
+          459,
+          430
+        ],
+        [
+          477,
+          446
+        ],
+        [
+          487,
+          479
+        ],
+        [
+          480,
+          498
+        ],
+        [
+          443,
+          514
+        ],
+        [
+          398,
+          511
+        ],
+        [
+          365,
+          493
+        ],
+        [
+          341,
+          466
+        ],
+        [
+          322,
+          453
+        ],
+        [
+          132,
+          455
+        ]
+      ],
+      "sourceName": "Flixotide Evohaler 125 µg، ۱۲۰ پاف؛ بسته مرجع خارجی",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "فلوتیکازون پروپیونات",
+        "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "strength": "125 µg/dose",
+        "pack": "120 پاف"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    }
+  ]
+}
