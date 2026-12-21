@@ -1,3 +1,4 @@
+import proFlorReconstruction from '../data/catalog-review/proflor-public-reconstruction.json';
 import { atlasPediatricSafetyNote } from '../domain/atlasPediatricSafetyNotes.ts';
 import { AtlasDisclosure } from './AtlasDisclosure.tsx';
 import { AtlasIntakePackageFacts } from './AtlasIntakePackageFacts.tsx';
@@ -82,6 +83,13 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       {failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر در دسترس نیست</p>:<a href={entry.visual.path} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(entry.visual.path)} decoding="async" alt={productKey==='pack:fteco-pediatric-spacer'?'نمای دمیار اطفال و ماسک':('مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name))} className="block h-full w-full object-contain" onError={()=>setFailed(true)}/></a>}
       {(entry.representative||entry.visual.sourceName)&&<p className="text-xs">بسته مرجع: {entry.visual.sourceName??entry.visual.name}</p>}
       {entry.visual.limitation&&<p className="text-xs leading-6">{entry.visual.limitation}</p>}
+      {productKey===proFlorReconstruction.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="proflor-reconstruction">
+        <summary className="cursor-pointer font-bold">نمای بازسازی‌شده جلوی بسته</summary>
+        <figure className="space-y-2 pt-3">
+          <img src={proFlorReconstruction.path} alt="بازسازی تصویری نمای جلوی پرفلور پویا" loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
+          <figcaption className="text-sm leading-7">بازسازی تصویری برای شناسایی ظاهری؛ جزئیات ممکن است با بسته واقعی متفاوت باشد. متن برچسب، بارکد و مصرف بالینی تأیید نشده‌اند.</figcaption>
+        </figure>
+      </details>}
       {entry.visual.otherBrandNames?.length?<p className="text-sm">نام‌های مرتبط (فقط برای شناسایی؛ معادل‌بودن تأیید نشده): {entry.visual.otherBrandNames.join('، ')}</p>:null}
       </>:residual?<section className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-residual-reference">
         <h2 className="font-bold">{residual.title}</h2>
