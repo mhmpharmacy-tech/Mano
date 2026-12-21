@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-21",
+  "scope": "owner_photo_intake_visual_only",
+  "clinicalApprovalGranted": false,
+  "normalizationComplete": false,
+  "notesFa": "خوانش اولیه از تصاویر چندمحصولی؛ تطبیق بسته و منبع و بررسی تکرار پیش از انتشار لازم است.",
+  "photos": [
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6621(1).webp",
+      "candidates": [
+        {
+          "labelRead": "شیلاجیت ۲۵۰ میلی‌گرم، ۳۰ کپسول (خوانش اولیه)",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://mosbatesabz.com/product/pooyesh-darman-rata-shilajit-caps/",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6620.webp",
+      "candidates": [
+        {
+          "labelRead": "Frice liquid gel toothpaste watermelon 2 in 1",
+          "possibleExistingKeys": [
+            "pack:frice-kids-gel"
+          ],
+          "status": "identity_and_pack_review",
+          "matchNote": "طعم هندوانه در تصویر و طعم کولا در سابقه؛ تطبیق قطعی نیست.",
+          "sourceLead": "https://www.ramin24.com/products/87253",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6619.webp",
+      "candidates": [
+        {
+          "labelRead": "Karen EnteraMeal Standard vanilla 1000 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6618.webp",
+      "candidates": [
+        {
+          "labelRead": "EuRho Vital Vitamin C 500 DIREKT 14 sachets",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://www.ramin24.com/products/88486",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6617(1).webp",
+      "candidates": [
+        {
+          "labelRead": "Pasta del Capitano Baby strawberry +3 75 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://achomstore.ir/products/pasta-del-capitano-baby-captain-strawberry-toothpaste-75ml",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
+        },
+        {
+          "labelRead": "Pasta del Capitano Junior soft mint +6 75 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://darooshafa.com/product/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-6-%D9%BE%D8%A7%D8%B3%D8%AA%D8%A7-%D8%AF%D9%84-%DA%A9%D8%A7%D9%BE%DB%8C%D8%AA%D8%A7%D9%86%D9%88/",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
+        },
+        {
+          "labelRead": "Misswake Total 12 Xylitol",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6616.webp",
+      "candidates": [
+        {
+          "labelRead": "Avival Pepazym 15 mL",
+          "possibleExistingKeys": [
+            "pack:avival-pepazym-15"
+          ],
+          "status": "source_photo_required",
+          "sourceLead": "https://ebneyamin.ir/Store/pepazym-lactase-drops-4500-fcc-15-ml/"
+        },
+        {
+          "labelRead": "Alltone AnD Vitamins Infants 30 mL",
+          "possibleExistingKeys": [
+            "pack:alltone-and-infants-30"
+          ],
+          "status": "existing_reference_retained",
+          "mainReference": {
+            "key": "pack:alltone-and-infants-30",
+            "asset": "/assets/images/products/mano-intake-alltone-and-infants-30.webp",
+            "baseline": "6ea87fea230b284730a46e13914ec333985b72c7",
+            "scope": "visual_reference_only"
+          }
+        },
+        {
+          "labelRead": "EuRho Vital MultiVit Eisen & Zink 30 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://www.ramin24.com/products/77407",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
+        },
+        {
+          "labelRead": "Adokid A+D",
+          "possibleExistingKeys": [
+            "base:alhavi-adokid"
+          ],
+          "status": "existing_family_reference_review",
+          "sourceLead": "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/",
+          "mainReference": {
+            "key": "base:alhavi-adokid",
+            "asset": "/assets/images/published-products/9c5baa395a2c9f5bf7f24308d7a29c215b20cd89eefddc50ac22dc3241203304.webp",
+            "sourcePage": "https://darunex.com/product/drops-of-adokide-vitamin-a-d/",
+            "scope": "family_visual_reference_only",
+            "noteFa": "پیش از تطبیق بسته یا غلظت، تصویر جدید جایگزین نشود."
+          }
+        },
+        {
+          "labelRead": "Folimax 30 mL",
+          "possibleExistingKeys": [],
+          "status": "existing_review_reference_only",
+          "mainReference": {
+            "key": "family:alltone-folimax-30",
+            "sourceManifest": "docs/review/packshots/20261215-owner-approved-folimax/manifest.json",
+            "runtimeApproved": false
+          }
+        },
+        {
+          "labelRead": "Parakid acetaminophen drops",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://pillix.ir/medicine/med-96n1",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
+        },
+        {
+          "labelRead": "Ayorami cough syrup",
+          "possibleExistingKeys": [
+            "family:ivoramy-kids-ahura"
+          ],
+          "status": "existing_family_reference_review",
+          "mainReference": {
+            "key": "family:ivoramy-kids-ahura",
+            "asset": "/assets/images/published-products/10ac179fee7ff30b83f2606506e11a5c5865c66dce9f13c8baafeb7ed762ad17.png",
+            "sourcePage": null,
+            "scope": "family_visual_reference_only",
+            "noteFa": "پیش از تطبیق بسته یا غلظت، تصویر جدید جایگزین نشود."
+          }
+        },
+        {
+          "labelRead": "Ketocheat MCT Oil",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Pedia Best cough",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6615(1).webp",
+      "candidates": [
+        {
+          "labelRead": "VitoKid Multivitamin oral drops (حجم نیازمند تطبیق)",
+          "possibleExistingKeys": [
+            "base:alhavi-vitokid"
+          ],
+          "status": "existing_family_reference_review",
+          "sourceLead": "https://ebneyamin.ir/Store/zahravi-vito-kid-multivitamin-drop-15ml/",
+          "mainReference": {
+            "key": "base:alhavi-vitokid",
+            "asset": "/assets/images/published-products/9207c7a8e43d37c957d7c58ed43d71dbad2c11bae8e10f2654b71d5ccbb6ff87.webp",
+            "sourcePage": "https://sabads.com/product/alhavi-vitokid/",
+            "scope": "family_visual_reference_only",
+            "noteFa": "پیش از تطبیق بسته یا غلظت، تصویر جدید جایگزین نشود."
+          }
+        },
+        {
+          "labelRead": "Qualifol drops 30 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://www.davacenter.com/product/dr-gil-qualiful-drop-30-ml/",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
+        },
+        {
+          "labelRead": "AMS PediaWell D-800 drops 30 mL",
+          "possibleExistingKeys": [
+            "pack:ams-pediawell-d800-30"
+          ],
+          "status": "existing_intake_reference",
+          "mainReference": {
+            "key": "pack:ams-pediawell-d800-30",
+            "asset": "/assets/images/products/mano-intake-ams-pediawell-d800-30.webp"
+          }
+        },
+        {
+          "labelRead": "Lipiferr oral drops 30 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6614.webp",
+      "candidates": [
+        {
+          "labelRead": "VivaKids Ferosis Liposomal Liquid 200 mL",
+          "possibleExistingKeys": [
+            "base:vivakids-ferosis-liposomal"
+          ],
+          "status": "existing_family_reference_review",
+          "mainReference": {
+            "key": "base:vivakids-ferosis-liposomal",
+            "asset": "/assets/images/published-products/246f78af592ec7bfcb4374082108da6016eecbb8d4919c8fa90495adbef7e4ec.webp",
+            "sourcePage": "https://darunet.com/product/%D9%81%D8%B1%D9%88%D8%B3%DB%8C%D8%B3-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%DA%A9%D9%88%D8%A6%DB%8C%D8%AF-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/",
+            "scope": "family_visual_reference_only",
+            "noteFa": "پیش از تطبیق بسته یا غلظت، تصویر جدید جایگزین نشود."
+          }
+        },
+        {
+          "labelRead": "Simosed Herbal Sleep Syrup",
+          "possibleExistingKeys": [
+            "pack:simosed-sleep-120"
+          ],
+          "status": "existing_reference_retained",
+          "mainReference": {
+            "key": "pack:simosed-sleep-120",
+            "asset": "/assets/images/products/mano-intake-simosed-sleep-120.webp",
+            "baseline": "6ea87fea230b284730a46e13914ec333985b72c7",
+            "scope": "visual_reference_only"
+          }
+        },
+        {
+          "labelRead": "Ginkgoviton syrup 200 mL",
+          "possibleExistingKeys": [],
+          "status": "manufacturer_and_label_review"
+        },
+        {
+          "labelRead": "Bebewink Defense Strawberry 150 mL",
+          "possibleExistingKeys": [
+            "pack:bebewink-defense-strawberry-150"
+          ],
+          "status": "existing_reference_retained",
+          "mainReference": {
+            "key": "pack:bebewink-defense-strawberry-150",
+            "asset": "/assets/images/products/mano-intake-bebewink-defense-strawberry-150.webp",
+            "baseline": "6ea87fea230b284730a46e13914ec333985b72c7",
+            "scope": "visual_reference_only"
+          }
+        },
+        {
+          "labelRead": "Milkazyme lactase",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Simadex (نام نیازمند بررسی)",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6613(1).webp",
+      "candidates": [
+        {
+          "labelRead": "Pedia Best Vitamin D3 30 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Suprabion Ultra-D 1000 IU",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Pedia Best A+D 30 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Kid3 BSK",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Klevikids",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "SunActin Forte",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        }
+      ]
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6612(1).webp",
+      "candidates": [
+        {
+          "labelRead": "Broncold syrup 200 mL",
+          "possibleExistingKeys": [],
+          "status": "identity_and_pack_review"
+        },
+        {
+          "labelRead": "Zofa Asali syrup 120 mL",
+          "possibleExistingKeys": [],
+          "status": "source_photo_required",
+          "sourceLead": "https://www.mofidteb.com/product/1584"
+        },
+        {
+          "labelRead": "Zingavish syrup 120 mL",
+          "possibleExistingKeys": [
+            "family:zingavish-artiman"
+          ],
+          "status": "existing_reference_retained",
+          "mainReference": {
+            "key": "family:zingavish-artiman",
+            "asset": "/assets/images/published-products/2cee5d54dc08e886262fd3f6da3f6b20cdd7e1d7c711f35985d3a8c72c56480b.webp",
+            "baseline": "6ea87fea230b284730a46e13914ec333985b72c7",
+            "scope": "visual_reference_only"
+          }
+        },
+        {
+          "labelRead": "Peliom Plus syrup 120 mL",
+          "possibleExistingKeys": [
+            "family:peliom-behshad"
+          ],
+          "status": "variant_review_required",
+          "matchNote": "پلیوم پلاس را با پلیوم معمولی یکی نکنید."
+        }
+      ]
+    }
+  ],
+  "sourceLeads": [
+    {
+      "label": "Pasta del Capitano Junior +6",
+      "url": "https://darooshafa.com/product/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-6-%D9%BE%D8%A7%D8%B3%D8%AA%D8%A7-%D8%AF%D9%84-%DA%A9%D8%A7%D9%BE%DB%8C%D8%AA%D8%A7%D9%86%D9%88/",
+      "scope": "retailer_name_match_only"
+    },
+    {
+      "label": "EuRho Vital Vitamin C 500 DIREKT",
+      "url": "https://www.ramin24.com/products/88486",
+      "scope": "retailer_name_and_count_match_only"
+    }
+  ],
+  "mainReconciliationNoteFa": "تصاویر موجود در main برای موارد تطبیق‌یافته حفظ شدند. بازسازی تکراری از شاخه حذف شد؛ تأیید بالینی صادر نشده است."
+}
