@@ -366,10 +366,10 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "آهن لیپوزومال",
         "form": "قطره",
         "strength": null,
-        "pack": null,
+        "pack": "30 mL",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -2120,7 +2120,7 @@
         "active": "نیستاتین",
         "form": "پودر تهیه سوسپانسیون خوراکی",
         "strength": "100000 IU/mL",
-        "pack": null,
+        "pack": "12 mL",
         "manufacturer": "داروسازی جابرابن حیان",
         "authorizationHolder": "داروسازی جابرابن حیان"
       }
@@ -3426,7 +3426,7 @@
         "active": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید",
         "form": "قطره خوراکی",
         "strength": null,
-        "pack": null,
+        "pack": "30 mL",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -6490,7 +6490,7 @@
         "active": "سیپروفلوکساسین + دگزامتازون",
         "form": "سوسپانسیون قطره گوشی",
         "strength": "0.3% + 0.1%",
-        "pack": null,
+        "pack": "10 mL",
         "manufacturer": "لابراتوارهای سینا دارو",
         "authorizationHolder": "لابراتوارهای سینا دارو"
       }
@@ -7397,7 +7397,7 @@
         "active": "مبندازول",
         "form": "قرص جویدنی خوراکی",
         "strength": "100 mg",
-        "pack": null,
+        "pack": "120 عددی (۱۰ بلیستر ۱۲ عددی؛ نیازمند تطبیق بسته)",
         "manufacturer": null,
         "authorizationHolder": "داروسازی مداوا"
       }
@@ -10550,7 +10550,7 @@
         "active": "اس امپرازول (بصورت منیزیم)",
         "form": "گرانول انتریک کوتد خوراکی",
         "strength": "5 mg",
-        "pack": null,
+        "pack": "28 ساشه",
         "manufacturer": "کیهان دارو شیمی",
         "authorizationHolder": "کیمیاکالای رازی"
       }
@@ -10573,7 +10573,7 @@
         "active": "اس امپرازول (بصورت منیزیم)",
         "form": "گرانول انتریک کوتد خوراکی",
         "strength": "10 mg",
-        "pack": null,
+        "pack": "28 ساشه",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -10685,7 +10685,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "آهن المنتال (فریک گلیسینات) + مولتی‌ویتامین + زینک",
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
@@ -10777,7 +10777,7 @@
       "photoReference": null,
       "drugGroup": null,
       "reportedIdentity": {
-        "active": null,
+        "active": "آهن + زینک + مس + ویتامین‌های B و C و D3 + عصاره‌های گیاهی",
         "form": "مایع خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
