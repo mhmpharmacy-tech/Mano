@@ -1,3 +1,4 @@
+import fefolLabel from '../data/catalog-review/fefol-kids-immunity-label-reference.json';
 import proFlorReconstruction from '../data/catalog-review/proflor-public-reconstruction.json';
 import { atlasPediatricSafetyNote } from '../domain/atlasPediatricSafetyNotes.ts';
 import { AtlasDisclosure } from './AtlasDisclosure.tsx';
@@ -119,6 +120,13 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
       </section>
       </div>
+      {productKey===fefolLabel.productKey&&<section data-testid="fefol-label-reference" className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3">
+        <h2 className="font-bold">ترکیبات روی برچسب ففول کیدز پلاس ایمیونیتی</h2>
+        <p className="text-sm leading-7">شربت بدون طعم، {fefolLabel.pack} · مقادیر به ازای {fefolLabel.serving}</p>
+        <dl className="grid gap-2 sm:grid-cols-2">{fefolLabel.items.map(item=><div key={item.name} className="flex flex-wrap justify-between gap-2 rounded-lg border border-[var(--mano-border)] p-2"><dt>{item.name}</dt><dd dir="auto" className="font-semibold">{item.amount}</dd></div>)}</dl>
+        <p className="text-xs leading-6">رونویسی تصویر برچسب ارائه‌شده؛ تأیید مستقل بالینی انجام نشده است. بارکد <bdi>{fefolLabel.gtin}</bdi></p>
+        <a className="inline-flex min-h-[44px] items-center underline" href={fefolLabel.sourcePage} target="_blank" rel="noopener noreferrer">صفحه سازنده</a>
+      </section>}
       {packageReference&&<AtlasIntakePackageFacts productKey={productKey} />}
       {packageReference&&<section data-testid="atlas-package-identification-source" className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">منبع و حدود این صفحه</h2>
