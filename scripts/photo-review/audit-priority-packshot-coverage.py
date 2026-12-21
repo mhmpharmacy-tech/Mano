@@ -1,3 +1,4 @@
+from archive_manifest import archive_entries
 """Report actual priority-packshot coverage from repository bytes, not old status labels."""
 import hashlib
 import json
@@ -44,7 +45,7 @@ def report(root=ROOT):
     for manifest_path in sorted((review/"packshots").glob("*/manifest.json")):
         m = read(manifest_path)
         require(m["schemaVersion"] == 1, "unsupported source manifest")
-        for r in m["entries"]:
+        for r in archive_entries(manifest_path):
             key = r["productKey"]
             if key not in rows:
                 continue

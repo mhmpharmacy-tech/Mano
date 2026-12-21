@@ -1,3 +1,4 @@
+from archive_manifest import archive_entries
 """One queue for the entire MANO catalog. Source links are not approvals."""
 import argparse, hashlib, json
 from collections import defaultdict, Counter
@@ -232,7 +233,7 @@ def build(root=ROOT):
         ("docs/review/packshots/20261215-owner-cetadin-eight-originals/manifest.json", "liposic-gel.webp"): "dddaa7ac9ff3570a1edfaa5ba46d0132ec51fecf382f58a59fd617d17f8cf628",
     }
     for mf in sorted((root/"docs/review/packshots").glob("*/manifest.json")):
-        for r in read(mf)["entries"]:
+        for r in archive_entries(mf):
             key=r["productKey"]
             require(Path(r["file"]).name==r["file"],"archive path mismatch")
             if key is None:

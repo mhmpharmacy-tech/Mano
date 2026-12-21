@@ -1,3 +1,4 @@
+from archive_manifest import archive_entries
 #!/usr/bin/env python3
 """Check real or synthetic review-only asset bytes in web build files and data URLs."""
 import argparse
@@ -20,7 +21,7 @@ def verify(mode, require_fixtures=False):
     for name, field in manifests:
         records.extend((name, e.get('id', '?'), e['sha256']) for e in json.loads((root / name).read_text())[field])
     for path in Path('docs/review/packshots').glob('*/manifest.json'):
-        records.extend((str(path), e.get('productKey', '?'), e['sha256']) for e in json.loads(path.read_text())['entries'])
+        records.extend((str(path), e.get('productKey', '?'), e['sha256']) for e in archive_entries(path))
     hashes = [record[2] for record in records]
     if require_fixtures and len(hashes) < 2:
         raise ValueError('Synthetic test requires at least two review-only assets')
