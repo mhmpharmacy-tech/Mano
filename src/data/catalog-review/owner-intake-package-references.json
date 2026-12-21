@@ -3170,6 +3170,90 @@
         "originalSha256": "3b1a95e8fb97259729929414ae4ebc44cbfb90c80f99c24a243b9756fe3a1632",
         "rights": "owner_supplied"
       }
+    },
+    {
+      "key": "pack:ardene-baby-moisturizing-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم مرطوب‌کننده کودک آردن",
+      "nameEn": "Ardene Baby Moisturizing Cream",
+      "brand": "آردن",
+      "form": "کرم",
+      "pack": "۷۵ گرم",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://ebneyamin.ir/Store/ardene-baby-moisturizing-cream-75-g/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ardene-baby-moisturizing-75.webp",
+        "sha256": "d19038445b4d3ec5ff174a0b716b00127e28c86be7c1ee36a5e57d01f25fc9e9",
+        "originalSha256": "0ab0f212cbb01f0f0179786e216694307e70f1a4c1fd9e47229e34ca528396df",
+        "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2024/07/1623201561202681011.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:firooz-baby-body-lavender-300",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو بدن کودک فیروز اسطوخودوس",
+      "nameEn": "Firooz Baby Body Shampoo Lavender",
+      "brand": "فیروز",
+      "form": "شامپو بدن",
+      "pack": "۳۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/firooz-baby-body-shampoo-with-lavender/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-firooz-baby-body-lavender-300.webp",
+        "sha256": "e6074f39b3a66f980ab4008d46d0d139edaf5dff185afe2e6342512b70479c94",
+        "originalSha256": "ba8d7009fdb8cbdfe02312cd4017816afd968f3477cc54df7cc08a9d5ed1aab4",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Firooz-Baby-Body-Shampoo-With-Lavender-300-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:gmp-prodigest-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کپسول پرودایجست گسترش میلاد فارمد",
+      "nameEn": "ProDigest",
+      "brand": "گسترش میلاد فارمد",
+      "form": "کپسول خوراکی",
+      "pack": "۳۰ عدد",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-gmp-prodigest-30.webp",
+        "sha256": "184faeb8e6a385c2ec72322992e237f285e4080b9ee71fa66121f1aae359d848",
+        "originalSha256": "43e90eeab97afa97e684401002a05ec65ea405e0f096089036cdfd5a6bedbbb7",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Prodigest-Pouya-30-Caps.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:ardene-healing-soothing-50",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم التیام‌بخش آردن",
+      "nameEn": "Ardene Healing & Soothing Cream",
+      "brand": "آردن",
+      "form": "کرم",
+      "pack": "۵۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/ardene-healing-and-soothing-cream-50-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ardene-healing-soothing-50.webp",
+        "sha256": "c8323e17466a0b1673b52f628505aeb42a5ce63cd9f992de672f456e7200f52c",
+        "originalSha256": "f78bf18498b4430a2f08083c9d950569e7521eb20f70f08e4f554671fb0a1e97",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/07/Ardene-Healing-And-Soothing-Cream-50ml.jpg",
+        "rights": "retailer_published_source"
+      }
     }
   ]
 }
