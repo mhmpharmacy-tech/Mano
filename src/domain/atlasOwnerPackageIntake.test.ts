@@ -904,7 +904,8 @@ test('pediatric market identities retain pinned public visuals without clinical 
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key));
     assert.equal(atlasProductPhotoState(row.key).kind, 'available');
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key));
-    if (!row.photo) { assert.equal(row.key, 'pack:salbutamol-alborz-120'); continue; }
+    assert.ok(row.photo, row.key);
+    if (!row.photo) throw new Error(row.key);
     const visual = marketVisuals.entries.find(entry => entry.productKey === row.key)!;
     assert.equal(visual.clinicalApprovalGranted, false);
     assert.equal(visual.labelTextVerified, false);
@@ -954,4 +955,14 @@ test('ProFlor uses the manufacturer package render without clinical or label app
   assert.ok(receipt.sourceOriginalPath);
   const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath, import.meta.url));
   assert.equal(createHash('sha256').update(original).digest('hex'), row.photo?.originalSha256);
+});
+
+test('owner-supplied Alborz salbutamol retains its original and visual-only provenance', () => {
+  const row = marketIdentities.items.find(item => item.key === 'pack:salbutamol-alborz-120');
+  const visual = marketVisuals.entries.find(item => item.productKey === row?.key);
+  assert.ok(row?.photo && visual);
+  assert.equal(row.evidenceType, 'owner_supplied');
+  assert.equal(visual.imageOrigin, 'owner_supplied_photograph');
+  assert.equal(visual.originalSha256, '3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8');
+  assert.equal(visual.clinicalApprovalGranted, false);
 });
