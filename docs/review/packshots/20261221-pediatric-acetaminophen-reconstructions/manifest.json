@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "key": "pack:amiphen-amin-15",
+      "source": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/amiphen-amin-15-source.jpeg",
+      "sourceSha256": "7bf0e1f673369a9485a2f77eed9011b4ed23bb5a02ea26bc3008a5a5f4053689",
+      "generated": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/amiphen-amin-15-generated.png",
+      "generatedSha256": "b235ab87d3186ea0e01cc9da7d803c2ce612b220f9b356322b30f327c1eddba6",
+      "origin": "reference_reconstruction",
+      "status": "review_only",
+      "limitation": "نوشته‌های ریز بازسازی با اصل تطبیق نشده‌اند؛ انتشار خودکار مجاز نیست.",
+      "clinicalApproval": false
+    },
+    {
+      "key": "pack:acetaminophen-daroupakhsh-drops-15",
+      "source": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/acetaminophen-daroupakhsh-drops-15-source.webp",
+      "sourceSha256": "5c8840c097bf786e1361c485ce540ad7d9224bb51d5d8386214eda12e8f806f6",
+      "generated": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/acetaminophen-daroupakhsh-drops-15-generated.png",
+      "generatedSha256": "dfcf60d27c8edfaed8a8f0df7da06dfc3c3d727d2c20e22f18c9d0328e552890",
+      "origin": "reference_reconstruction",
+      "status": "review_only",
+      "limitation": "نوشته‌های ریز بازسازی با اصل تطبیق نشده‌اند؛ انتشار خودکار مجاز نیست.",
+      "clinicalApproval": false
+    }
+  ]
+}
