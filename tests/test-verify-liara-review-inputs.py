@@ -1,6 +1,7 @@
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import tempfile
+import json
 import unittest
 from unittest.mock import patch
 
@@ -47,6 +48,27 @@ class PackageParity(unittest.TestCase):
             for name in ("20261215-owner-selected-ten", "20261215-owner-nine-originals", "20261215-owner-cetadin-eight-originals"):
                 write(f"docs/review/packshots/{name}/manifest.json", '{"entries":[]}')
             self.assertIn(f"{archive}/manifest.json", gate.inventory(root))
+
+    def test_pins_flubaan_original_and_rejects_substitution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def write(rel, data):
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(data, encoding="utf-8")
+            manifest = "docs/review/catalog-photo-discovery/20261221-flubaan-30-photo.json"
+            expected = "docs/review/source-originals/20261221-flubaan/1c1031b93cb416133c14aca1aadc93c1277851c3da37db1542a7f42ab096b888.webp"
+            write("src/data/catalog-review/published-product-photos.json", '{"entries":[]}')
+            write("scripts/validate-published-product-photos.mjs", f'const proof = "{manifest}";')
+            for name in ("20261215-owner-selected-ten", "20261215-owner-nine-originals", "20261215-owner-cetadin-eight-originals"):
+                write(f"docs/review/packshots/{name}/manifest.json", '{"entries":[]}')
+            write(manifest, json.dumps({"sourceOriginal": expected}))
+            self.assertIn(expected, gate.inventory(root))
+            for unsafe in ("../outside.webp", expected.replace("1c1031", "ac1031")):
+                with self.subTest(unsafe=unsafe):
+                    write(manifest, json.dumps({"sourceOriginal": unsafe}))
+                    with self.assertRaisesRegex(ValueError, "Unexpected sourceOriginal"):
+                        gate.inventory(root)
 
     def test_reject_escape(self):
         for rel in ("../proof.json", "/outside", "a\\b"):
