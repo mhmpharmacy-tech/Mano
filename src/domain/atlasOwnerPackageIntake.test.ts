@@ -29,13 +29,7 @@ test('approved identity-only rows are unique, traceable and available in exactly
     assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key), row.key);
     assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key), row.key);
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
-    if (row.key === 'pack:fteco-nasal-aspirator') {
-      // Preserve the historic AB12 photo receipt without treating it as the active package.
-      assert.equal(receipt.priorIdentityEvidenceUrl, row.sourceUrl);
-      assert.equal(row.photo, null);
-    } else {
-      assert.equal(receipt.evidenceUrl, row.sourceUrl);
-    }
+    assert.equal(receipt.evidenceUrl, row.sourceUrl);
     const review = ownerRows.get(row.key);
     if (row.evidenceType === 'owner_supplied' && review) {
       assert.equal(review.clinicalApproved, false);
@@ -589,24 +583,10 @@ test('recovered hygiene manufacturer photos retain their originals and source re
 });
 
 
-test('retailer recovery photos preserve source files and exact identity scope', () => {
-  for (const slug of ['healthimin-zinc-gluconate-120', 'pelaroka-kids-120', 'prodentine-kids-icecream-70']) {
-    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
-    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
-    assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
-    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
-    assert.equal(row.photo!.originalSha256, receipt.imageReceiptSha256);
-    assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
-    assert.equal(receipt.clinicalApprovalGranted, false);
-    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
-    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
-    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...row.photo!, sourceImageUrl: 'https://other.invalid/photo.jpg' } }), false);
-  }
-});
 
 
 test('additional retail images retain original sources and identity scope', () => {
-  for (const slug of ['babyland-cleansing-water-200', 'fteco-pediatric-spacer', 'frice-kids-gel']) {
+  for (const slug of ['babyland-cleansing-water-200']) {
     const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
     const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
     assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
@@ -619,22 +599,9 @@ test('additional retail images retain original sources and identity scope', () =
 });
 
 
-test('further retail images retain their original listing and source files', () => {
-  for (const slug of ['babyland-kids-toothbrush-379', 'misswake-labubu-mouthwash-blue', 'misswake-labubu-mouthwash-pink']) {
-    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
-    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
-    assert.equal(row.sourceUrl, receipt.evidenceUrl);
-    assert.ok(receipt.priorIdentityEvidenceUrl);
-    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
-    assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
-    assert.equal(receipt.clinicalApprovalGranted, false);
-    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
-    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
-  }
-});
 
 
-test('the aspirator record must not claim an exact package photo', () => {
+test('last held hygiene and device photos retain their exact sources', () => {
   const nasal = atlasOwnerPackageEntries.find(item => item.key === 'pack:fteco-nasal-aspirator')!;
   assert.equal(nasal.photo, null);
   assert.equal(nasal.market, 'unspecified');
@@ -642,14 +609,6 @@ test('the aspirator record must not claim an exact package photo', () => {
 });
 
 
-test('Rejoy Reborn 202 retains its exact retail photo', () => {
-  const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:rejoy-reborn-toothbrush-202')!;
-  const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
-  assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
-  assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
-  const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
-  assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
-});
 
 test('hygiene approved photos keep variant identity, file receipts and clinical boundaries', () => {
   const cases = [
@@ -764,4 +723,135 @@ test('residual photo batch retains originals and separates unresolved identity',
     assert.ok(atlasOwnerPackageEntries.some(item => item.key === key));
   }
   assert.equal(ledger.entries.find(item => item.candidate.startsWith('L-Arginine chocolate'))?.decision, 'hold');
+});
+
+test('both approved Iranian priority syrups bind to exact retail originals and identity only', () => {
+  const cases = [
+  [
+    "healthimin-zinc-gluconate-120",
+    "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup.jpg",
+    "261acd8eb675530fd1a469f60328bbef3df979447ff8624ef0f76bc1b412959a"
+  ],
+  [
+    "pelaroka-kids-120",
+    "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-l.jpg",
+    "874715a268c173f025282bd10e1640379a28ed51eaedcd9ba2e8c8051ae8da3d"
+  ]
+] as const;
+  for (const [slug, url, hash] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.pack, '۱۲۰ میلی‌لیتر');
+    assert.equal(row.photo?.sourceImageUrl, url);
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-syrups/' + slug + '.jpg', import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+  }
+});
+
+test('approved device and oral-care files remain bound to their exact separate identities', () => {
+  const cases = [
+  [
+    "fteco-pediatric-spacer",
+    "webp",
+    "https://mosbatesabz.com/wp-content/uploads/2019/08/F.T.E-co.Pediatric-Damyar-With-Pediatric-Mask.jpg-600x600.webp",
+    "4e2e79e7bc2cb1badb57eff837d5e315a0162fbb1662701d14793609b1c17725"
+  ],
+  [
+    "babyland-kids-toothbrush-379",
+    "webp",
+    "https://mosbatesabz.com/wp-content/uploads/2020/11/Kids-Toothbrush-Baby-Land....jpg.webp",
+    "079eb3e5b6e2f7fd3ec063ee178cdf2a1fb2de622a5e04a5856f9bfe40e45146"
+  ],
+  [
+    "prodentine-kids-icecream-70",
+    "png",
+    "https://www.technolife.com/image/color_image_TLP-167691_0a60c257_1e14f4a5-80da-4c1d-8b0b-7a4a9fe69b4e.png",
+    "8dce45faedebb21e54a2730be9d921d25654a8928f68b43f676540757188bfb5"
+  ]
+] as const;
+  for (const [slug, ext, url, hash] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.photo?.sourceImageUrl, url);
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-device-oral/' + slug + '.' + ext, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+  }
+});
+
+test('three Ramin24 images preserve exact colors and do not infer the Frice pack size', () => {
+  const cases = [
+  [
+    "misswake-labubu-mouthwash-blue",
+    "webp",
+    "https://www.ramin24.com/storage/media/2026/11/7e45a46b-911d-4dcd-870e-e8acbd9af36d.webp",
+    "fabb4f6a04176cdf425dac68e25f955561cd674559b142c3d78551ea865729de"
+  ],
+  [
+    "misswake-labubu-mouthwash-pink",
+    "webp",
+    "https://www.ramin24.com/storage/media/2026/11/88f8190d-3c6b-46e8-893b-a8027cebcffa.webp",
+    "2e00b7879f8712f22e0413f2ca28e206f921826169e7681d32715f90d22b9960"
+  ],
+  [
+    "frice-kids-gel",
+    "webp",
+    "https://www.ramin24.com/storage/media/transfer-rosheh/6c8e8330-363a-416f-8215-cb37eba3eb47.webp",
+    "df5d43139bff5ad2fb4cd447ed78f76d72cb10b1beb7015a226363fcb3b9e9b5"
+  ]
+] as const;
+  for (const [slug, ext, url, hash] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.photo?.sourceImageUrl, url);
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    if (slug === 'frice-kids-gel') assert.equal(row.pack, 'نامشخص');
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-ramin-oral/' + slug + '.' + ext, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+  }
+});
+
+test('Rejoy R202S visual reference binds to the clean approved blister file', () => {
+  const key = 'pack:rejoy-reborn-toothbrush-202';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  assert.equal(row.photo?.sourceImageUrl, 'https://bazaarshiraz.ir/wp-content/uploads/2026/10/e443efddb5f2273f50b6603767ebb9d7a550c7e0_1734951263-1.jpg');
+  assert.equal(row.photo?.originalSha256, '41b5d64b56d9c3e0ce23aac776f91277b5fe2c3367e0eb0eee0d0b999553c458');
+  assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+  assert.equal(receipt.clinicalApprovalGranted, false);
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-rejoy/rejoy-reborn-toothbrush-202.jpg', import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo?.originalSha256);
+});
+
+test('nine priority derivatives retain their registered hashes and 1600 square lossless WebP canvas', () => {
+  const keys = ["pack:healthimin-zinc-gluconate-120","pack:pelaroka-kids-120","pack:fteco-pediatric-spacer","pack:babyland-kids-toothbrush-379","pack:rejoy-reborn-toothbrush-202","pack:misswake-labubu-mouthwash-blue","pack:misswake-labubu-mouthwash-pink","pack:prodentine-kids-icecream-70","pack:frice-kids-gel"];
+  for (const key of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    assert.ok(row.photo, key);
+    const bytes = readFileSync(new URL('../../public' + row.photo.path, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo.sha256, key);
+    assert.equal(bytes.toString('ascii', 12, 16), 'VP8L', key);
+    assert.equal(bytes[20], 0x2f, key);
+    const bits = bytes.readUInt32LE(21);
+    assert.equal((bits & 0x3fff) + 1, 1600, key);
+    assert.equal(((bits >>> 14) & 0x3fff) + 1, 1600, key);
+  }
 });

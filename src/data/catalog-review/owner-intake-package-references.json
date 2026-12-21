@@ -2175,14 +2175,14 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/healthimin-zinc-gluconate-syrup-120-ml/",
       "photo": {
         "path": "/assets/images/products/mano-intake-healthimin-zinc-gluconate-120.webp",
-        "sha256": "646dff70f6a72157d51b6799d9b5e96bfa079c2044545579ea27fd80106e539c",
-        "originalSha256": "b1fa46a4b10521b66946bba90670e7934d04be984a22c0827c6ac3dd53f255b4",
-        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup-120-Ml.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "23d7e19726dd047cea99bec01224972307edfa26d6058f55f47333a7b8130dfe",
+        "originalSha256": "261acd8eb675530fd1a469f60328bbef3df979447ff8624ef0f76bc1b412959a",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup.jpg",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2196,14 +2196,14 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/",
       "photo": {
         "path": "/assets/images/products/mano-intake-pelaroka-kids-120.webp",
-        "sha256": "16c901bb7d1a64bd26212e22e7e2329d288a30b775a5510496bd76240f56e506",
-        "originalSha256": "29aa2733d3173ce2603ac5e6d4032143b123870a3ebb984ab02ce6e06494d251",
-        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-120-ml.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "92face6a56f61cc1f09891f93474f37a160caaf65adb6b427681095e56f98856",
+        "originalSha256": "874715a268c173f025282bd10e1640379a28ed51eaedcd9ba2e8c8051ae8da3d",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-l.jpg",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2236,14 +2236,14 @@
       "pack": "یک عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://mer30daru.com/product/98011/fteco-aerosol-spacer-device/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/f-t-e-co-pediatric-damyar-with-pediatric-mask/",
       "photo": {
         "path": "/assets/images/products/mano-intake-fteco-pediatric-spacer.webp",
-        "sha256": "03c9db4239e20505ce524c0e2dd4e0b520310b44a39357f85c5f05382a56386a",
-        "originalSha256": "5e2ceeae7d9dfa89cd2aa18d76de9a73ffe1a7462f946e95b1caf475f8bd5c5b",
-        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2023/08/Mer30daru-fteco-aerosol-spacer-device.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "fdae4e3871b82e751b7049abafcca2962a434517c4d493057cc9208af2a22b8a",
+        "originalSha256": "4e2e79e7bc2cb1badb57eff837d5e315a0162fbb1662701d14793609b1c17725",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/08/F.T.E-co.Pediatric-Damyar-With-Pediatric-Mask.jpg-600x600.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2272,14 +2272,14 @@
       "pack": "یک عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://mer30daru.com/product/111596/babyland-soft-toothbrush/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/baby-land-kids-toothbrush-code-379-3-5-years/",
       "photo": {
         "path": "/assets/images/products/mano-intake-babyland-kids-toothbrush-379.webp",
-        "sha256": "2ce13c072d619fba7425620d5eeb5463f0ef15307f521cb3fdcb00a922ec7398",
-        "originalSha256": "03b7fc0630502dc5e7aaf9cd6bc84c9fa98ddfae5e7d5a1778b6ea95801c8a86",
-        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2023/10/Mer30daru-babyland-soft-toothbrush.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "610340b6f0d79dedbc8cedb12f3f5508a235f8aa4d0f922a20129112fef19476",
+        "originalSha256": "079eb3e5b6e2f7fd3ec063ee178cdf2a1fb2de622a5e04a5856f9bfe40e45146",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2020/11/Kids-Toothbrush-Baby-Land....jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2293,14 +2293,14 @@
       "pack": "یک عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://darooshafa.com/product/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B1%DB%8C-%D8%A8%D9%88%D8%B1%D9%86-%D8%AE%DB%8C%D9%84%DB%8C-%D9%86%D8%B1%D9%85-202-%D8%B1%DB%8C%D8%AC%D9%88%DB%8C/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://bazaarshiraz.ir/product/مسواک-کودک-ریجوی-مدل-reborn-با-برس-فوق-نرم/",
       "photo": {
         "path": "/assets/images/products/mano-intake-rejoy-reborn-toothbrush-202.webp",
-        "sha256": "733a6950b5fa610afac1844cc8a340c91339a42b7ec0207090dfcbee5c59d268",
-        "originalSha256": "cb4375278fdbdbc0916c5ec08f21cfd6d41ac90c3c6ca24ea5347a6be648e3c2",
-        "sourceImageUrl": "https://darooshafa.com/wp-content/uploads/2026/06/Rejoy-Reborn-Extra-Soft-Kids-2-Years-R202S-Toothbrush.webp",
-        "rights": "retailer_published_source"
+        "sha256": "f39dee6ce558a6aecbfc365265feea22f12097174fa5b0f9de79a3957d7c7489",
+        "originalSha256": "41b5d64b56d9c3e0ce23aac776f91277b5fe2c3367e0eb0eee0d0b999553c458",
+        "sourceImageUrl": "https://bazaarshiraz.ir/wp-content/uploads/2026/10/e443efddb5f2273f50b6603767ebb9d7a550c7e0_1734951263-1.jpg",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2333,14 +2333,14 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://poosteman.com/product/دهانشویه-کودک-لبوبو-آبی-میسویک/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/83048",
       "photo": {
         "path": "/assets/images/products/mano-intake-misswake-labubu-mouthwash-blue.webp",
-        "sha256": "4d29b52ac91979979848c1751fd0d5382a50b39ab0c59faa776aabcccb6aab50",
-        "originalSha256": "742deb66a309a60a5e2d6cfd9bace649f368e6e32da6d808bc46e91fee371dc1",
-        "sourceImageUrl": "https://poosteman.com/wp-content/uploads/2025/08/دهانشویه-کودک-لبوبو-آبی-میسویک.webp",
-        "rights": "retailer_published_source"
+        "sha256": "28041bcddb9d53cf146d507cd7d7ce03120d9e1f20790b359d77fe2e957bea07",
+        "originalSha256": "fabb4f6a04176cdf425dac68e25f955561cd674559b142c3d78551ea865729de",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/7e45a46b-911d-4dcd-870e-e8acbd9af36d.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2354,14 +2354,14 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://poosteman.com/product/دهانشویه-کودک-لبوبو-صورتی-میسویک/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/83049",
       "photo": {
         "path": "/assets/images/products/mano-intake-misswake-labubu-mouthwash-pink.webp",
-        "sha256": "40b3c798c509c0d42b81533ccede26e99656e840c63e7f530cd92f77934039d6",
-        "originalSha256": "f75b06a4b4e75e0a703057fb777c8ec2a0fe3dec8263f402857966548c16d11e",
-        "sourceImageUrl": "https://poosteman.com/wp-content/uploads/2025/08/دهانشویه-کودک-لبوبو-صورتی-میسویک.webp",
-        "rights": "retailer_published_source"
+        "sha256": "80f0e8ede0f58c9fb49b60bf3f175a7b8c5f2d50816a65dc3fb4f0e7ce1fc5f4",
+        "originalSha256": "2e00b7879f8712f22e0413f2ca28e206f921826169e7681d32715f90d22b9960",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/88f8190d-3c6b-46e8-893b-a8027cebcffa.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2375,14 +2375,14 @@
       "pack": "۷۰ گرم",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
       "photo": {
         "path": "/assets/images/products/mano-intake-prodentine-kids-icecream-70.webp",
-        "sha256": "80bb5ff511e36a94800941415a28f59bd1f7e1297f859cd81cbf32634e9b699e",
+        "sha256": "37440168f13f4027cf3d192a6ae34950ea85a90ad64768a93ce50ec5b103a442",
         "originalSha256": "8dce45faedebb21e54a2730be9d921d25654a8928f68b43f676540757188bfb5",
         "sourceImageUrl": "https://www.technolife.com/image/color_image_TLP-167691_0a60c257_1e14f4a5-80da-4c1d-8b0b-7a4a9fe69b4e.png",
-        "rights": "retailer_published_source"
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2396,14 +2396,14 @@
       "pack": "نامشخص",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://mer30daru.com/product/3517/frice-cola-kids-gel-toothpaste/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/87255",
       "photo": {
         "path": "/assets/images/products/mano-intake-frice-kids-gel.webp",
-        "sha256": "746f51cfe5526db77635c128da95319ce03fe995cbd914f0b214f69d69121b11",
-        "originalSha256": "6312fd78d7dc77c23b8b16d125f796a49602c3a37caa7798232fa01abfcc0c5d",
-        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2020/08/Mer30daru_خمیر-دندان-ژله-ای-کودک-فریس-با-طعم-کولا-2.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "255ec9955210a6e965f7cd4e4c90d1998fa405f6c8819a154e00a61a2097dc5b",
+        "originalSha256": "df5d43139bff5ad2fb4cd447ed78f76d72cb10b1beb7015a226363fcb3b9e9b5",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/transfer-rosheh/6c8e8330-363a-416f-8215-cb37eba3eb47.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
