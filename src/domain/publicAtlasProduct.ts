@@ -74,7 +74,7 @@ if (babylandGuide.schemaVersion === 1 && babylandGuide.scope === 'package_identi
     photos.set(row.key, {representative:true, visual:{productKey:row.key, name, category:row.group,
       path:row.photoPath, sha256:row.sha256, visualKind:'photographic_reference',
       clinicalApprovalGranted:false, labelTextVerified:false,
-      limitation:'تصویر مرجع همین کد از کاتالوگ یا داروخانه است. تطابق بسته موجود در بازار ایران و تأیید بالینی مستقل بررسی نشده است.'}});
+      limitation:('visualLimitation' in row && typeof row.visualLimitation === 'string') ? row.visualLimitation : 'تصویر مرجع همین کد از کاتالوگ یا داروخانه است. تطابق بسته موجود در بازار ایران و تأیید بالینی مستقل بررسی نشده است.'}});
   }
 }
 

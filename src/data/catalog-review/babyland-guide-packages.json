@@ -411,6 +411,31 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "iranianRetailPackVerified": false
+    },
+    {
+      "key": "pack:babyland-guide-305",
+      "code": "305",
+      "nameFa": "شیشه‌شیر ۲۴۰ میلی‌لیتر",
+      "nameEn": "Baby Bottle 240 mL",
+      "group": "feeding_device",
+      "form": "شیشه‌شیر",
+      "brand": "بیبی‌لند",
+      "photoPath": "/assets/images/products/babyland-guide-305.webp",
+      "sha256": "6f42d0768c8f4c5284a8fd87b537102c3319c3946b8257bc8b8171673c4b0f2d",
+      "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-retail-originals/305-original.webp",
+      "originalSha256": "083ee12fa7f8c558b9d4884ea5e80fb4ac600d57d78d77630bd605c85c0bc051",
+      "sourceUrl": "https://ebneyamin.ir/Store/%D8%B4%DB%8C%D8%B4%D9%87-%D8%B4%DB%8C%D8%B1-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-6-%D8%AA%D8%A7-18-%D9%85%D8%A7%D9%87-%DA%A9%D8%AF-305-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-240-%D9%85%DB%8C%D9%84/",
+      "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/04/%D8%B4%DB%8C%D8%B4%D9%87-%D8%B4%DB%8C%D8%B1-%D8%A7%D8%B1%D8%AA%D9%88%D8%AF%D9%86%D8%B3%DB%8C-%D8%A8%DB%8C-%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-305%DA%A9%D8%AF-1.webp",
+      "sourceKind": "retailer_photograph",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "visualReviewed": true,
+      "visualLimitation": "عکس نماینده بطری بدون جعبه از صفحه فروش کد ۳۰۵ است. کد روی بطری دیده نمی‌شود و رنگ ممکن است متفاوت باشد.",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false
     }
   ]
 }
