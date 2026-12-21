@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import crosswalk from '../data/catalog-review/atlas-family-visual-crosswalk.json';
+import regional from '../data/catalog-review/atlas-regional-photo-references.json';
 import { atlasProductPhotoState, findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
 
@@ -16,7 +17,11 @@ test('family references retain exact identity evidence and existing source bytes
     const target = findActiveAtlasProduct(row.targetKey);
     const source = findPublicAtlasProduct(row.sourceKey);
     assert.equal(target?.group, 'medicine', row.targetKey);
-    assert.ok(source && !source.representative && !source.visual.identityConflictReferenceOnly, row.sourceKey);
+    assert.ok(source && (!source.representative || source.visual.regionalPhotographicReference) && !source.visual.identityConflictReferenceOnly, row.sourceKey);
+    if (source.representative) {
+      const evidence = regional.entries.find(item => item.productKey === row.sourceKey);
+      assert.ok(evidence?.visualReviewed && evidence.sha256 === row.sourceSha256 && evidence.path === row.sourcePath, row.sourceKey);
+    }
     assert.equal(source.visual.path, row.sourcePath);
     for (const [i, field] of (['active','form','strength'] as const).entries()) {
       assert.ok(atlasVisualIdentityText(row.identity[i]), row.targetKey);

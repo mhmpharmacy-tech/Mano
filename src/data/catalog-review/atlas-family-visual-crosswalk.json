@@ -1048,6 +1048,105 @@
         "شربت خوراکی",
         "2 mg/5 mL"
       ]
+    },
+    {
+      "targetKey": "family:volotil-kharazmi",
+      "sourceKey": "family:minophen-minoo",
+      "sourcePath": "/assets/images/regional-pack-references/c06c5794ef2d56bf8fc80694a4d844ab75ac30da1fd56efa4ee88c571928ebc6.webp",
+      "sourceSha256": "c06c5794ef2d56bf8fc80694a4d844ab75ac30da1fd56efa4ee88c571928ebc6",
+      "identity": [
+        "استامینوفن",
+        "محلول خوراکی",
+        "120 mg/5mL"
+      ]
+    },
+    {
+      "targetKey": "family:acetaminophen-shafa",
+      "sourceKey": "family:minophen-minoo",
+      "sourcePath": "/assets/images/regional-pack-references/c06c5794ef2d56bf8fc80694a4d844ab75ac30da1fd56efa4ee88c571928ebc6.webp",
+      "sourceSha256": "c06c5794ef2d56bf8fc80694a4d844ab75ac30da1fd56efa4ee88c571928ebc6",
+      "identity": [
+        "استامینوفن",
+        "محلول خوراکی",
+        "120 mg/5mL"
+      ]
+    },
+    {
+      "targetKey": "family:amoxicillin-farabi",
+      "sourceKey": "family:amoxicillin-loghman",
+      "sourcePath": "/assets/images/regional-pack-references/1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8.webp",
+      "sourceSha256": "1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8",
+      "identity": [
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "250 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:afamox-afachemi",
+      "sourceKey": "family:amoxicillin-loghman",
+      "sourcePath": "/assets/images/regional-pack-references/1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8.webp",
+      "sourceSha256": "1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8",
+      "identity": [
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "250 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:amoxil-jaber",
+      "sourceKey": "family:amoxicillin-loghman",
+      "sourcePath": "/assets/images/regional-pack-references/1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8.webp",
+      "sourceSha256": "1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8",
+      "identity": [
+        "آموکسی‌سیلین",
+        "پودر تهیه سوسپانسیون خوراکی",
+        "250 mg/5 mL"
+      ]
+    },
+    {
+      "targetKey": "family:dimetin-toliddaru",
+      "sourceKey": "family:dicolic-gut-kharazmi",
+      "sourcePath": "/assets/images/regional-pack-references/81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901.webp",
+      "sourceSha256": "81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901",
+      "identity": [
+        "سایمتیکون",
+        "سوسپانسیون قطره خوراکی",
+        "40 mg/mL"
+      ]
+    },
+    {
+      "targetKey": "family:dimetimax-shahrdaru",
+      "sourceKey": "family:dicolic-gut-kharazmi",
+      "sourcePath": "/assets/images/regional-pack-references/81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901.webp",
+      "sourceSha256": "81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901",
+      "identity": [
+        "سایمتیکون",
+        "سوسپانسیون قطره خوراکی",
+        "40 mg/mL"
+      ]
+    },
+    {
+      "targetKey": "family:dicolic-kharazmi",
+      "sourceKey": "family:dicolic-gut-kharazmi",
+      "sourcePath": "/assets/images/regional-pack-references/81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901.webp",
+      "sourceSha256": "81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901",
+      "identity": [
+        "سایمتیکون",
+        "سوسپانسیون قطره خوراکی",
+        "40 mg/mL"
+      ]
+    },
+    {
+      "targetKey": "family:salinal-sehat",
+      "sourceKey": "family:dicolic-gut-kharazmi",
+      "sourcePath": "/assets/images/regional-pack-references/81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901.webp",
+      "sourceSha256": "81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901",
+      "identity": [
+        "سایمتیکون",
+        "سوسپانسیون قطره خوراکی",
+        "40 mg/mL"
+      ]
     }
   ]
 }

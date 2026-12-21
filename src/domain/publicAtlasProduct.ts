@@ -154,7 +154,7 @@ function familyVisualReference(key: string) {
   const source = row ? products.get(row.sourceKey) : undefined;
   const sourceEntry = row ? photos.get(row.sourceKey) : undefined;
   if (!row || !target || !source || !sourceEntry || target.group !== 'medicine' || source.group !== 'medicine' ||
-      target.packageIdentificationOnly || source.packageIdentificationOnly || sourceEntry.representative ||
+      target.packageIdentificationOnly || source.packageIdentificationOnly || (sourceEntry.representative && !sourceEntry.visual.regionalPhotographicReference) ||
       sourceEntry.visual.identityConflictReferenceOnly || sourceEntry.visual.clinicalApprovalGranted !== false ||
       sourceEntry.visual.path !== row.sourcePath || !/^[a-f0-9]{64}$/.test(row.sourceSha256) ||
       !row.sourcePath.endsWith('/' + row.sourceSha256 + '.webp') && !row.sourcePath.endsWith('/' + row.sourceSha256 + '.png') &&
@@ -168,7 +168,7 @@ function familyVisualReference(key: string) {
   })) return undefined;
   return {key, product:target, representative:true as const, familyIdentityReference:true as const,
     visual:{...sourceEntry.visual, sourceProductKey:source.key, sourceName:sourceEntry.visual.name,
-      limitation:'تصویر نماینده از بستهٔ مرجع با ماده، شکل و غلظت ثبت‌شده یکسان؛ اصالت بسته و معادل‌بودن بالینی تأیید نشده است.'}};
+      limitation:sourceEntry.visual.regionalPhotographicReference ? 'تصویر نماینده خانواده محصول از برند مرجع؛ بسته بازار ایران و معادل‌بودن بالینی تأیید نشده است.' : 'تصویر نماینده از بستهٔ مرجع با ماده، شکل و غلظت ثبت‌شده یکسان؛ اصالت بسته و معادل‌بودن بالینی تأیید نشده است.'}};
 }
 export function atlasProductPhotoState(key: string) {
   const entry = findPublicAtlasProduct(key);
