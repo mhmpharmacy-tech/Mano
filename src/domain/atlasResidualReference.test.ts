@@ -24,20 +24,25 @@ test('removed Mahhakim 60 mL liquid has no Atlas image, search notice or detail 
   assert.equal(findPublicAtlasProduct(key),undefined);
 });
 
-test('Trimizan uses its own photographic reference without clinical approval',()=>{
+test('Trimizan has its own source-backed visual reference without clinical or label approval',()=>{
   const key='family:trimizan-behvazan-oint-15';
   const photo=findPublicAtlasProduct(key);
   assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
   assert.equal(photo.visual.clinicalApprovalGranted,false);
   assert.equal(photo.visual.labelTextVerified,false);
   assert.equal(atlasResidualReference(key),undefined);
-});
-
-test('Exir dextromethorphan 120 mL is explicitly labeled for the 60 mL selection',()=>{
-  const photo=findPublicAtlasProduct('family:dextromethorphan-exir-60');
-  assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
-  assert.match(photo.visual.limitation??'',/۱۲۰.*۶۰/);
-  assert.equal(photo.visual.clinicalApprovalGranted,false);
+  const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/atlas-regional-photo-references.json',import.meta.url),'utf8'));
+  const row=manifest.entries.find((r:{productKey:string})=>r.productKey===key);
+  assert.ok(row);
+  assert.equal(row.expectedIdentity.pack,'15 گرم');
+  assert.equal(row.expectedIdentity.strength,'0.1%');
+  assert.equal(row.iranianRetailPackVerified,false);
+  assert.equal(photo.visual.path,row.path);
+  const source=readFileSync(new URL('../../'+row.sourceOriginal,import.meta.url));
+  const display=readFileSync(new URL('../../public'+row.path,import.meta.url));
+  assert.equal(createHash('sha256').update(source).digest('hex'),row.sourceSha256);
+  assert.equal(createHash('sha256').update(display).digest('hex'),row.sha256);
+  assert.equal(display.toString('ascii',12,16),'VP8L');
 });
 
 test('Iran Darou has its own public ointment reference; no label or clinical approval',()=>{
@@ -153,7 +158,7 @@ test('reviewed alternate images remain separate from selected-product identity',
   const keys = [
     'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
     'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
-    'family:picolaxin-behsa-15',
+    'family:picolaxin-behsa-15', 'family:dextromethorphan-exir-60',
     'family:famotidine-shayegan',
   ];
   const {atlasProductPhotoState, findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
@@ -188,4 +193,27 @@ test('identification thumbnails retain explicit regional and adult restrictions'
   }
   assert.equal(atlasDisplayableIdentificationReference('family:alfamino-400-recall-review'),undefined);
   assert.equal(atlasDisplayableIdentificationReference('family:amorax-dana'),undefined);
+});
+
+test('FTECO aspirator is a disclosed device-only reference, not an exact or gallery photo', async()=>{
+  const key='pack:fteco-nasal-aspirator';
+  const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/20261221-fteco-aspirator-device-reference.json',import.meta.url),'utf8'));
+  const ref=atlasResidualReference(key);
+  assert.equal(ref?.kind,'device_only');
+  assert.equal(ref?.caption,'نمای دستگاه؛ شمارهٔ مدل در عکس قابل تأیید نیست.');
+  assert.equal(ref?.sourceUrl,manifest.sourceListingUrl);
+  assert.equal(ref?.path,manifest.displayPath);
+  assert.equal(manifest.exactPackagingVerified,false);
+  assert.equal(manifest.photoShowsModelNumber,false);
+  assert.equal(manifest.clinicalApprovalGranted,false);
+  assert.equal(findPublicAtlasProduct(key),undefined);
+  const {atlasProductPhotoState,findLensLabelCandidates}=await import('./publicAtlasProduct.ts');
+  assert.equal(atlasProductPhotoState(key).kind,'missing');
+  assert.ok(!findLensLabelCandidates('FTECO Nasal Aspirator').candidates.some(x=>x.product.key===key));
+  assert.notEqual(atlasResidualReference('pack:fteco-pediatric-spacer')?.kind,'device_only');
+  const bytes=readFileSync(new URL('../..'+ '/public'+ref!.path,import.meta.url));
+  const original=readFileSync(new URL('../..'+'/'+manifest.sourceOriginalPath,import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.displaySha256);
+  assert.equal(createHash('sha256').update(original).digest('hex'),manifest.sourceSha256);
+  assert.equal(bytes.toString('ascii',12,16),'VP8L');
 });

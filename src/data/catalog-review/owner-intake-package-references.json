@@ -2256,16 +2256,10 @@
       "form": "پوآر بینی",
       "pack": "یک عدد",
       "ingredients": null,
-      "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%BE%D9%88%D8%A7%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C/pid_7615640/%D9%BE%D9%88%D8%A7%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C-%D9%86%D9%88%D8%B2%D8%A7%D8%AF-%D8%A7%D9%81-%D8%AA%DB%8C-%D8%A7%DB%8C-%DA%A9%D9%88-%DA%A9%D8%AF-AB12/",
-      "photo": {
-        "path": "/assets/images/products/mano-intake-fteco-nasal-aspirator.webp",
-        "sha256": "7c70c11f3f1d311bb64b4357e3b83d2f5d3b9b67097bd4be8778af1657d3cd2c",
-        "originalSha256": "f2b7ed46eea3153d5a2890a5b42b508258e83aae6b267e6032d383febaa47831",
-        "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/113411983.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90",
-        "rights": "retailer_published_source"
-      }
+      "market": "unspecified",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://besmark.ir/product/mother-and-child/personal-accessories/nasal-aspirator/%D9%BE%D9%88%D8%A2%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C-%D8%A7%D9%81-%D8%AA%DB%8C-%D8%A7%DB%8C-%DA%A9%D9%88/",
+      "photo": null
     },
     {
       "key": "pack:babyland-kids-toothbrush-379",
