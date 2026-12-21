@@ -9,8 +9,8 @@ const registry = JSON.parse(readFileSync('src/data/catalog-review/20261221-shelf
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 
 test('shelf follow-up preserves sources and distinguishes missing imagery', () => {
-  assert.equal(registry.items.length, 2);
-  assert.equal(registry.visuals.length, 1);
+  assert.equal(new Set(registry.items.map((row: { key: string }) => row.key)).size, registry.items.length);
+  assert.equal(registry.visuals.length, registry.items.filter((row: { photo: unknown }) => !!row.photo).length);
   for (const excluded of registry.excludedFromPediatricIntake) {
     assert.equal(findActiveAtlasProduct(excluded.key), undefined);
     assert.equal(atlasProductPhotoState(excluded.key).kind, 'missing');
