@@ -1,3 +1,4 @@
+import ownerSidePanel from '../data/catalog-review/folimax-owner-side-panel.json';
 import fefolLabel from '../data/catalog-review/fefol-kids-immunity-label-reference.json';
 import ownerDecisions from '../data/catalog-review/owner-product-reference-decisions-20261221.json';
 import iranCompositionEvidence from '../data/catalog-review/20261221-iranian-composition-evidence.json';
@@ -89,6 +90,13 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
           <p className="text-xs">اطلاعات منبع برای شناسایی است. تأیید بالینی و تأیید کامل برچسب انجام نشده است.</p>
           <div className="flex flex-wrap gap-3">{row.sources.map((url,index)=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className="text-xs underline">منبع {index+1}</a>)}</div>
         </details>)}
+      {productKey===ownerSidePanel.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="folimax-owner-side-panel">
+        <summary className="cursor-pointer font-bold">عکس نمای جانبی بسته ارسالی</summary>
+        <figure className="space-y-2 pt-3">
+          <img src={ownerSidePanel.path} alt="نمای جانبی بسته فولیمکس آلتون" loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
+          <figcaption className="text-sm leading-7">{ownerSidePanel.observedComposition}. این تصویر نمای جانبی است. کاربرد سنی و دوز مصرف از این تصویر تأیید نشده‌اند.</figcaption>
+        </figure>
+      </details>}
       <nav aria-label="دسترسی به بخش‌های محصول" className="mano-product-steps">
         {([['atlas-package','۱ · ظاهر بسته'],['atlas-identity','۲ · مشخصات'],['atlas-actions','۳ · اقدام بعدی'],['atlas-education','۴ · آموزش']] as const).map(([target,label]) =>
           <button key={target} type="button" onClick={() => { const section = document.getElementById(target); section?.focus({ preventScroll: true }); section?.scrollIntoView({ block: 'start', behavior: 'instant' }); }}>{label}</button>)}

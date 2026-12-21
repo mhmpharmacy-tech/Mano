@@ -91,22 +91,9 @@
     {
       "productKey": "base:sanostol-plus-iron",
       "ingredients": [
-        "ویتامین A — 1200 IU / 5 mL",
-        "ویتامین C — 50 mg / 5 mL",
-        "ویتامین E — 9 IU / 5 mL",
-        "ویتامین D3 — 400 IU / 5 mL",
-        "ویتامین B1 — 0.8 mg / 5 mL",
-        "ویتامین B2 — 0.8 mg / 5 mL",
-        "نیاسین — 5 mg / 5 mL",
-        "ویتامین B5 — 2 mg / 5 mL",
-        "ویتامین B6 — 0.4 mg / 5 mL",
-        "کلسیم (از گلوکونات) — 5 mg / 5 mL",
-        "کلسیم (از فسفولاکتات) — 2.3 mg / 5 mL",
-        "فولیک اسید — 150 mcg / 5 mL",
-        "ویتامین B12 — 5 mcg / 5 mL",
-        "آهن — 10 mg / 5 mL"
+        "مولتی‌ویتامین و آهن؛ مقدار آهن نیازمند تطبیق برچسب است"
       ],
-      "reportedStrength": "آهن 10 mg / 5 mL",
+      "reportedStrength": null,
       "pack": "155 mL",
       "sources": [
         "https://mer30daru.com/product/110444/sanostol-multi-vitamin-with-iron-syrup-155ml/",
