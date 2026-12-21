@@ -12,7 +12,7 @@ test('ProFlor supplemental reconstruction is bound to the exact product and is i
   assert.equal(reference.clinicalApprovalGranted, false);
   assert.equal(reference.labelTextVerified, false);
   assert.equal(reference.scope, 'front_panel_only');
-  assert.equal(reference.path, '/assets/images/published-products/' + reference.sha256 + '.webp');
+  assert.equal(reference.path, '/assets/images/reference-reconstructions/' + reference.sha256 + '.webp');
   const bytes = readFileSync(new URL('../../public' + reference.path, import.meta.url));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), reference.sha256);
 });
