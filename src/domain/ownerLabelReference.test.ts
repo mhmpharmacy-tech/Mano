@@ -27,3 +27,11 @@ test('Tamavir concentration and Alfamino recall remain separate identities',()=>
   assert.equal(alfamino.clinicalApproved,false);
   assert.match(alfamino.name,/فراخوان/);
 });
+
+const scope=JSON.parse(readFileSync(new URL('../data/clinical-rules/owner-catalog-scope-v71.json',import.meta.url),'utf8'));
+test('owner-confirmed Tamavir is visible for identification without clinical approval',()=>{
+  assert.ok(!scope.excludedKeys.includes('family:tamavir-60-75'));
+  const row=catalog.items.find((p:{key:string})=>p.key==='family:tamavir-60-75');
+  assert.equal(row.clinicalApproved,false);
+  assert.equal(row.labelVerified,false);
+});
