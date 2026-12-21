@@ -1143,7 +1143,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const notice = section.getByTestId("atlas-retired-search");
     const catalog = section.getByTestId("atlas-catalog-results");
     // No query: opening the catalog shows a registered product image on the first page.
-    if (!(await catalog.getAttribute("open"))) await catalog.locator("summary").click();
+    if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
     const ordinaryRow = catalog.locator("ul > li").filter({ hasText: "مرجع تصویری عمومی" })
       .filter({ hasNotText: "فقط شناسایی بسته" }).filter({ has: page.locator("img") }).first();
     const browsePhoto = ordinaryRow.locator("img");
