@@ -2,14 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { atlasResidualReference, atlasResidualSearchNotice } from './atlasResidualReference.ts';
-import { findPublicAtlasProduct } from './publicAtlasProduct.ts';
+import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from './atlasResidualReference.ts';
+import { findPublicAtlasProduct, atlasProductPhotoState } from './publicAtlasProduct.ts';
 
 test('active residual products retain distinct limitations without becoming ordinary product images',()=>{
   for(const [key,kind] of [
     ['family:trimizan-behvazan-oint-15','same_form_strength_other_brand'],
     ['family:alfamino-400-recall-review','recall_only'],
-    ['family:alltone-folimax-30','general_only'],
     ['family:vitabiotics-feroglobin-plus-liquid-200','general_only'],
   ] as const){
     assert.equal(atlasResidualReference(key)?.kind,kind);
@@ -61,6 +60,13 @@ test('each Pulmicort concentration uses only its own clearly labeled regional de
   assert.equal(manifest.iranianPackVerified,false);
   const paths=new Set<string>();
   for (const [index,key] of keys.entries()){
+    if(index===0){
+      const photo=atlasProductPhotoState(key);
+      assert.ok(photo.kind==='available' && photo.entry.visual.regionalPhotographicReference);
+      assert.equal(atlasResidualReference(key),undefined);
+      paths.add(photo.entry.visual.path);
+      continue;
+    }
     const reference=atlasResidualReference(key);
     assert.ok(reference);
     assert.equal(reference.kind,'regional_pack');
@@ -73,7 +79,9 @@ test('each Pulmicort concentration uses only its own clearly labeled regional de
     paths.add(reference.path);
   }
   assert.equal(paths.size,2);
-  assert.equal(atlasProductPhotoState(keys[0]).kind,'different-strength');
+  const lower=atlasProductPhotoState(keys[0]);
+  assert.ok(lower.kind==='available' && lower.entry.visual.regionalPhotographicReference);
+  assert.equal(atlasResidualReference(keys[0]),undefined);
 });
 
 test('Darou Pakhsh 325 adult pack is detail identification only, preserving ordinary safety holds', async()=>{
@@ -113,11 +121,9 @@ test('Cosar 250 export photo stays a labeled detail reference with intact proven
 
 test('detail-only photo references have explicit search notices without exact-photo promotion',()=>{
   const cases=[
-    ['family:alltone-folimax-30',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
     ['family:vitabiotics-feroglobin-plus-liquid-200',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
     ['family:trimizan-behvazan-oint-15',/برند دیگر.*عکس دقیق/],
     ['family:alfamino-400-recall-review',/فراخوان.*تأیید ایمنی/],
-    ['family:pulmicort-cobel-neb-025',/منطقه‌ای.*ایران تأیید نشده/],
     ['family:pulmicort-cobel-neb-05',/منطقه‌ای.*ایران تأیید نشده/],
     ['family:acetaminophen-daroupakhsh-rectal-325',/بزرگسالان.*راهنمای مصرف کودک نیست/],
   ] as const;
@@ -126,23 +132,58 @@ test('detail-only photo references have explicit search notices without exact-ph
   assert.equal(atlasResidualSearchNotice('unknown'),undefined);
 });
 
-test('Flixotide is a disclosed Turkish normalized detail reference',()=>{
+test('Flixotide now uses a labeled regional photographic reference',()=>{
   const key='family:flixotide-armad-mdi-125';
   const manifest=JSON.parse(readFileSync(new URL('../data/catalog-review/20261220-flixotide-turkey-reference.json',import.meta.url),'utf8'));
-  const reference=atlasResidualReference(key);
-  assert.equal(reference?.kind,'regional_pack');
-  assert.match(reference?.title??'',/۱۲۵.*۱۲۰.*ترکیه/);
-  assert.match(reference?.warning??'',/نمونهٔ خارجی.*بازار ایران تأیید نشده.*واترمارک.*اصل عکس/);
   assert.equal(manifest.ownerApprovedReconstruction,true);
   assert.equal(manifest.iranianRetailPackVerified,false);
   assert.equal(manifest.clinicalApprovalGranted,false);
-  const bytes=readFileSync(new URL('../..'+'/public'+reference!.path,import.meta.url));
-  assert.equal(bytes.length,manifest.displayBytes);
-  assert.equal(bytes.toString('ascii',12,16),'VP8L');
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.displaySha256);
-  assert.notEqual(manifest.displaySha256,manifest.sourceSha256);
-  assert.notEqual(atlasResidualReference('family:flutizox-jaber-mdi-50')?.path,reference?.path);
-  assert.equal(findPublicAtlasProduct(key)?.visual.path===reference?.path,false);
+  assert.equal(atlasResidualReference(key),undefined);
+  const photo=findPublicAtlasProduct(key);
+  assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
+  assert.match(photo.visual.limitation??'',/بازار ایران/);
+  assert.notEqual(photo.visual.path,manifest.displayPath);
+});
+
+test('reviewed alternate images remain separate from selected-product identity', async () => {
+  const keys = [
+    'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
+    'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
+    'family:picolaxin-behsa-15', 'family:dextromethorphan-exir-60',
+    'family:famotidine-shayegan',
+  ];
+  const {atlasProductPhotoState, findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
+  for(const key of keys){
+    const ref=atlasResidualReference(key);
+    assert.equal(ref?.kind,'reviewed_alternate',key);
+    assert.match(ref!.warning,/بستهٔ مرجع متفاوت/);
+    assert.equal(atlasProductPhotoState(key).kind,'missing');
+    const bytes=readFileSync(new URL('../..'+'/public'+ref!.path,import.meta.url));
+    assert.ok(bytes.length>100);
+    assert.ok(findActiveAtlasProduct(key));
+  }
+});
+
+test('Folimax uses its own labeled photographic reference',()=>{
+  const key='family:alltone-folimax-30';
+  const photo=findPublicAtlasProduct(key);
+  assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(photo.visual.clinicalApprovalGranted,false);
+});
+
+test('identification thumbnails retain explicit regional and adult restrictions',()=>{
+  for(const [key,kind,warning] of [
+    ['family:amoxicillin-kowsar','regional_pack',/صادراتی.*ایران تأیید نشده/],
+    ['family:acetaminophen-daroupakhsh-rectal-325','adult_pack',/راهنمای مصرف کودک نیست/],
+  ] as const){
+    const ref=atlasDisplayableIdentificationReference(key);
+    assert.equal(ref?.kind,kind);
+    assert.match(ref?.warning??'',warning);
+    assert.equal(atlasProductPhotoState(key).kind,'different-strength');
+  }
+  assert.equal(atlasDisplayableIdentificationReference('family:alfamino-400-recall-review'),undefined);
+  assert.equal(atlasDisplayableIdentificationReference('family:amorax-dana'),undefined);
 });
 
 test('FTECO aspirator is a disclosed device-only reference, not an exact or gallery photo', async()=>{

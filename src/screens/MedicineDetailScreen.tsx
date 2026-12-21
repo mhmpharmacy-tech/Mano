@@ -20,6 +20,7 @@ import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { PharmacistMedicationReferenceTab } from '../components/PharmacistMedicationReferenceTab.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
+import { AtlasDisclosure } from '../components/AtlasDisclosure.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 
 function safetyTierBadgeClasses(tier: MedicationSafetyTier): string {
@@ -262,10 +263,9 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
               <p className="text-xs font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">
                 {med.ageMinimumNoteFa}
               </p>
-              <div className="pt-2 text-xs text-[var(--mano-muted)]">
-                <span className="font-bold">شرایط نگهداری: </span>
-                {med.storageAndShelfLifeFa}
-              </div>
+              <AtlasDisclosure title="شرایط نگهداری" tone="source">
+                <p className="text-sm leading-6">{med.storageAndShelfLifeFa}</p>
+              </AtlasDisclosure>
             </section>
 
             <section className="mano-sheet-section space-y-2.5">
@@ -277,9 +277,9 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
                   <li key={i}>{f}</li>
                 ))}
               </ul>
-              <p className="rounded-xl bg-[var(--mano-surface-soft)] p-3 text-xs leading-5">
-                {med.measurementGuidanceFa}
-              </p>
+              <AtlasDisclosure title="راهنمای اندازه‌گیری" tone="guidance">
+                <p className="text-sm leading-6">{med.measurementGuidanceFa}</p>
+              </AtlasDisclosure>
             </section>
           </div>
 

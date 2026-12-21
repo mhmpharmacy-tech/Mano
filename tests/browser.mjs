@@ -222,19 +222,19 @@ async function verifyIronProductDesign(browser) {
     await search.fill('zzzznonexistent');
     assert.equal(await names.getByRole('status').isVisible(), true);
     await search.fill('');
-    const firstName = names.getByTestId('iron-compare-left');
-    const secondName = names.getByTestId('iron-compare-right');
-    await firstName.selectOption('var_iron_ferrofort');
+    const firstChoice = names.getByTestId('visual-compare-left-var_iron_ferrofort');
+    const duplicate = names.getByTestId('visual-compare-right-var_iron_ferrofort');
+    await firstChoice.click();
     assert.equal(await result.count(), 0, 'One selected product does not start a comparison');
-    await page.waitForFunction(() => document.querySelector('[data-testid=iron-compare-right] option[value=var_iron_ferrofort]')?.disabled === true);
-    await secondName.selectOption('var_iron_sideral');
+    assert.equal(await duplicate.isDisabled(), true);
+    await names.getByTestId('visual-compare-right-var_iron_sideral').click();
     await result.waitFor();
     assert.match(await result.innerText(), /مقدار ترکیبات فقط در صفحه/);
     await assertNoPageOverflow(page, '320px iron comparison');
     await page.setViewportSize({ width: 1024, height: 900 });
     await assertNoPageOverflow(page, '1024px iron comparison');
     assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
-    console.log('Iron product details and name-first comparison passed at mobile and desktop widths.');
+    console.log('Iron product details and image-first comparison passed at mobile and desktop widths.');
   } finally {
     await context.close();
   }
@@ -1167,8 +1167,13 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       await catalog.locator('[data-atlas-product-link="'+key+'"]').waitFor();
       const result = catalog.locator("ul > li");
       assert.equal(await result.count(), 1);
-      assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست/);
-      assert.equal(await result.locator("img").count(), 0, "Restricted reference must remain detail-only");
+      if (key === "family:alltone-folimax-30") {
+        assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /تصویر نماینده؛ عکس دقیق این فرآورده نیست/);
+        assert.equal(await result.locator("img").count(), 1, "Folimax has a labeled photographic reference");
+      } else {
+        assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست/);
+        assert.equal(await result.locator("img").count(), 0, "Restricted reference must remain detail-only");
+      }
     }
     await search.fill("استامینوفن فارماشیمی");
     const resultFor = (key) => catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="'+key+'"]') });
@@ -1184,6 +1189,8 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const daroupakhsh325 = resultFor("family:acetaminophen-daroupakhsh-rectal-325");
     await daroupakhsh325.waitFor();
     assert.equal(await daroupakhsh325.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
+    assert.equal(await daroupakhsh325.locator('img[src*="atlas-identification-only"]').count(), 1);
+    assert.match(await daroupakhsh325.textContent(), /راهنمای مصرف کودک نیست/);
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     const status = section.getByTestId("atlas-search-status");
@@ -1240,6 +1247,7 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const aspirator = catalog.locator('[data-atlas-product-link="pack:fteco-nasal-aspirator"]');
     await aspirator.waitFor();
     assert.equal(await catalog.locator('img[src*="device-detail-references"]').count(), 0);
+    assert.equal(await catalog.locator('img[src*="mano-intake-fteco-nasal-aspirator"]').count(), 0);
     await aspirator.click();
     const device = page.getByTestId("atlas-product-detail");
     const caption = device.getByTestId("atlas-device-photo-caption");

@@ -1,4 +1,7 @@
+import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
 import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import regionalPhotos from '../data/catalog-review/atlas-regional-photo-references.json';
+import familyVisualCrosswalk from '../data/catalog-review/atlas-family-visual-crosswalk.json';
 import published from '../data/catalog-review/published-product-photos.json';
 import ownerVisual from '../data/catalog-review/owner-visual-reference-three.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
@@ -9,9 +12,9 @@ import { createPackageSearchMatcher, normalizePackageSearch } from './packagePho
 import { compareAtlasField, compareAtlasIdentities, type AtlasIdentity } from './atlasComparison.ts';
 import { readIdentityConflictKeys } from './identityConflictGate.ts';
 
-type Visual = { productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean };
+type Visual = { sha256?: string; productKey: string; sourceProductKey?: string; name: string; path: string; category?: string; visualKind?: string; displayScope?: string; sourceName?: string; limitation?: string; otherBrandNames?: string[]; representedProductKeys?: string[]; clinicalApprovalGranted?: boolean; labelTextVerified?: boolean; identityConflictReferenceOnly?: boolean; imageOrigin?: string; ownerVisualApproved?: boolean; regionalPhotographicReference?: true };
 export type AtlasProduct = { key: string; name: string; group: string; company?: string | null; sourceStatus?: string; reportedIdentity?: AtlasIdentity | null; packageIdentificationOnly?: boolean };
-type Entry = { visual: Visual; representative: boolean };
+type Entry = { visual: Visual; representative: boolean; familyIdentityReference?: true };
 const NAN_LF_KEY = 'family:nan-expertpro-lf';
 export function atlasVisibleProductName(key: string, name: string) {
   return key === NAN_LF_KEY ? name.replace(/\s*—\s*مستقل از AL\s*110\s*$/i, '') : name;
@@ -105,6 +108,26 @@ for (const [key,product] of products) {
   if (visual) photos.set(key,{visual:{...visual,category:product.group},representative:visual.productKey !== key});
 }
 
+// Regional photos are explicitly representative. Never promote them to exact
+// Iranian-market package or clinical approval.
+if (regionalPhotos.schemaVersion === 1 && regionalPhotos.scope === 'regional_photographic_representative_only') {
+  for (const row of regionalPhotos.entries) {
+    const product = products.get(row.productKey);
+    const identity = product?.reportedIdentity;
+    if (!product || (photos.has(row.productKey) && !photos.get(row.productKey)?.representative) || row.visualReviewed !== true ||
+        row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        row.iranianRetailPackVerified !== false || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
+        !(['active','form','strength','pack'] as const).every(field => identity?.[field] === row.expectedIdentity[field])) continue;
+    photos.set(row.productKey, {representative:true, visual:{
+      productKey:row.productKey, sourceProductKey:row.productKey, name:row.sourceName,
+      sourceName:row.sourceName, path:row.path, visualKind:'photographic_reference', regionalPhotographicReference:true,
+      clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:'عکس مرجع شناسایی؛ تطابق دقیق بسته بازار ایران و متن برچسب مستقل تأیید نشده است.'
+    }});
+  }
+}
+
 export function findPublicAtlasProduct(key: string) {
   const visual = photos.get(key);
   const product = products.get(key);
@@ -122,9 +145,70 @@ function sameMedicineBrand(a: AtlasProduct | undefined, b: AtlasProduct | undefi
     compareAtlasField(a.reportedIdentity?.[field], b.reportedIdentity?.[field]) === 'same_text');
   return makerMatches && brandMatches && identityMatches;
 }
+// A separately reviewed display relation. It never changes exact-package or clinical identity.
+function familyVisualReference(key: string) {
+  if (familyVisualCrosswalk.schemaVersion !== 1 || familyVisualCrosswalk.scope !== 'family_visual_reference_only' ||
+      familyVisualCrosswalk.clinicalApprovalGranted !== false || familyVisualCrosswalk.labelTextVerified !== false) return undefined;
+  const row = familyVisualCrosswalk.entries.find(item => item.targetKey === key);
+  const target = products.get(key);
+  const source = row ? products.get(row.sourceKey) : undefined;
+  const sourceEntry = row ? photos.get(row.sourceKey) : undefined;
+  if (!row || !target || !source || !sourceEntry || target.group !== 'medicine' || source.group !== 'medicine' ||
+      target.packageIdentificationOnly || source.packageIdentificationOnly || (sourceEntry.representative && !sourceEntry.visual.regionalPhotographicReference) ||
+      sourceEntry.visual.identityConflictReferenceOnly || sourceEntry.visual.clinicalApprovalGranted !== false ||
+      sourceEntry.visual.path !== row.sourcePath || !/^[a-f0-9]{64}$/.test(row.sourceSha256) ||
+      !row.sourcePath.endsWith('/' + row.sourceSha256 + '.webp') && !row.sourcePath.endsWith('/' + row.sourceSha256 + '.png') &&
+      !row.sourcePath.endsWith('/' + row.sourceSha256 + '.jpg')) return undefined;
+  const fields = ['active','form','strength'] as const;
+  if (row.identity.length !== fields.length || !fields.every((field,i) => {
+    const expected = row.identity[i];
+    const identity = atlasVisualIdentityText(expected);
+    return !!identity && atlasVisualIdentityText(target.reportedIdentity?.[field]) === identity &&
+      atlasVisualIdentityText(source.reportedIdentity?.[field]) === identity;
+  })) return undefined;
+  return {key, product:target, representative:true as const, familyIdentityReference:true as const,
+    visual:{...sourceEntry.visual, sourceProductKey:source.key, sourceName:sourceEntry.visual.name,
+      limitation:sourceEntry.visual.regionalPhotographicReference ? 'تصویر نماینده خانواده محصول از برند مرجع؛ بسته بازار ایران و معادل‌بودن بالینی تأیید نشده است.' : 'تصویر نماینده از بستهٔ مرجع با ماده، شکل و غلظت ثبت‌شده یکسان؛ اصالت بسته و معادل‌بودن بالینی تأیید نشده است.'}};
+}
+// Additional reviewed source assets for matching family identities only.
+const additionalFamilySources: Record<string, string> = {
+  'family:motilomid-omid-100': 'family:domperidone-sinapishgam-120',
+  'family:astalin-rayan-neb-2p5': 'family:salbutamol-ghazi-neb-2p5',
+  'family:betamethasone-behsa-cream-15': 'family:betamethasone-aburaihan-cream-15',
+  'family:pimoderm-tehranchemie-cream-15': 'family:exidel-aburaihan-cream-30',
+  'family:pimoderm-tehranchemie-cream-30': 'family:exidel-aburaihan-cream-30',
+};
+// Owner-approved family mappings remain separate from exact-package validation.
+function approvedFamilyReference(key: string) {
+  const target = products.get(key);
+  if (!target || target.group !== 'medicine' || target.packageIdentificationOnly) return undefined;
+  for (const visual of representatives.entries as Visual[]) {
+    if ((!visual.representedProductKeys?.includes(key) && additionalFamilySources[key] !== visual.productKey) || visual.visualKind !== 'family_representative' ||
+        visual.ownerVisualApproved !== true || visual.clinicalApprovalGranted !== false ||
+        visual.labelTextVerified !== false || visual.identityConflictReferenceOnly || !visual.sourceName || /جویدنی بودن.*تأیید نشده/.test(visual.limitation ?? '') ||
+        !visual.sha256 || !/^[a-f0-9]{64}$/.test(visual.sha256) ||
+        visual.path !== '/assets/images/family-representatives/' + visual.sha256 + '.webp') continue;
+    const source = products.get(visual.sourceProductKey ?? visual.productKey) ?? products.get(visual.productKey);
+    if (!source || source.group !== 'medicine' || source.packageIdentificationOnly) continue;
+    const fields = ['active', 'form', 'strength'] as const;
+    if (!fields.every(field => {
+      const expected = atlasVisualIdentityText(target.reportedIdentity?.[field]);
+      return !!expected && expected === atlasVisualIdentityText(source.reportedIdentity?.[field]);
+    })) continue;
+    return {key, product:target, representative:true as const, familyIdentityReference:true as const,
+      visual:{...visual, sourceProductKey:visual.sourceProductKey ?? source.key,
+        limitation:'تصویر نماینده از برند مرجع است؛ عکس دقیق این فرآورده نیست. ' + (visual.limitation ?? 'تأیید بالینی نشده است.')}};
+  }
+  return undefined;
+}
 export function atlasProductPhotoState(key: string) {
   const entry = findPublicAtlasProduct(key);
-  if (!entry) return { kind: 'missing' } as const;
+  // A validated same-identity reference takes precedence over a legacy family pin.
+  if (!entry || (entry.representative && !entry.visual.regionalPhotographicReference)) {
+    const family = familyVisualReference(key) ?? approvedFamilyReference(key);
+    if (family) return {kind:'available', entry:family} as const;
+  }
+  if (!entry) return {kind:'missing'} as const;
   if (entry.representative && entry.product.group === 'medicine') {
     const target = normalizePackageSearch(entry.product.reportedIdentity?.strength ?? '').replace(/\s/g, '');
     const sourceKey = entry.visual.sourceProductKey ?? entry.visual.productKey;

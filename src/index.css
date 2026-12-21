@@ -898,3 +898,24 @@ details[open] > *:not(summary) {
   .mano-toolbox-trigger > div:last-child > span { padding: 4px 8px; }
   .mano-toolbox-trigger > div:last-child > span:last-child { width: 32px; height: 32px; padding: 0; }
 }
+
+/* Product navigation and disclosures */
+.mano-product-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: .5rem;
+}
+.mano-product-steps button {
+  text-align: start;
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border: 1px solid var(--mano-primary-border);
+  border-radius: .75rem;
+  background: var(--mano-primary-soft);
+  color: var(--mano-primary);
+  font-weight: 700;
+}
+.mano-product-steps button:focus-visible {
+  outline: 2px solid var(--mano-primary);
+  outline-offset: 2px;
+}

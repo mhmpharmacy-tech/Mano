@@ -3982,6 +3982,20 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "بازسازی از تصویر واقعی بسته و بطری لقمان ۲۵۰ با حذف واترمارک؛ نوشته‌های پوشیده‌شدهٔ برچسب مستقلاً تأیید نشده‌اند. برای تعیین دوز استفاده نشود."
+    },
+    {
+      "productKey": "family:flubaan-tehrandaru-30",
+      "name": "فلو بان — اسلتامیویر (به صورت فسفات) کپسول خوراکی 30 mg، 10 کپسول",
+      "category": "medicine",
+      "path": "/assets/images/published-products/d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c.webp",
+      "sha256": "d4f89660089e09ac8cc9b2d69431cb13901e33402c863dd80ba41b889e16591c",
+      "visualKind": "photographic_reference",
+      "sourcePage": "https://daroomaroo.com/product/oseltamivir-30mg-cap/",
+      "sourceManifest": "20261221-flubaan-30-photo.json",
+      "publicationAuthorizedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "مرجع ظاهری از داروخانه؛ اصالت و متن برچسب مستقل تأیید نشده است."
     }
   ]
 }
