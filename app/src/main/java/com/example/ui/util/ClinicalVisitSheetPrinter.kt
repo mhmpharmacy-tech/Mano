@@ -264,6 +264,10 @@ object ClinicalVisitSheetPrinter {
       }
     drawSectionBox("داروهای فعلی، برنامه درمانی و بطری‌های اسکن‌شده", medSectionLines)
 
+    if (sheet.growthSummaryLinesFa.isNotEmpty()) {
+      drawSectionBox("روند رشد و دور سر اخیر", sheet.growthSummaryLinesFa.map { "• $it" })
+    }
+
     if (sheet.labSummaryLinesFa.isNotEmpty()) {
       drawSectionBox("خلاصه آزمایش‌های ثبت‌شده", sheet.labSummaryLinesFa.map { "• $it" })
     }

@@ -23,7 +23,7 @@ export const SYMPTOM_FLOWS: SymptomFlow[] = [
       {
         id: 'lips',
         labelFa: 'کبودی یا خاکستری شدن لب‌ها و زبان',
-        detailFa: 'تغییر رنگ لب یا زبان اورژانس فوری (۱۱۵) محسوب می‌شود.',
+        detailFa: 'تغییر رنگ لب یا زبان اورژانس فوری محسوب می‌شود.',
         isImmediateEmergency: true,
       },
       {
@@ -35,7 +35,7 @@ export const SYMPTOM_FLOWS: SymptomFlow[] = [
       {
         id: 'seizure',
         labelFa: 'تشنج یا لرزش غیرقابل کنترل بدن',
-        detailFa: 'در بروز تشنج، کودک را به پهلو بخوابانید و با اورژانس ۱۱۵ تماس بگیرید.',
+        detailFa: 'در بروز تشنج، کودک را به پهلو بخوابانید و با اورژانس اطفال تماس بگیرید.',
         isImmediateEmergency: true,
       },
       {
@@ -157,7 +157,7 @@ export const SYMPTOM_FLOWS: SymptomFlow[] = [
       {
         id: 'cyanosis',
         labelFa: 'تغییر رنگ لب‌ها یا صورت به آبی/خاکستری',
-        detailFa: 'کبودی علامت افت اکسیژن و اورژانس ۱۱۵ است.',
+        detailFa: 'کبودی علامت افت اکسیژن و اورژانس اطفال است.',
         isImmediateEmergency: true,
       },
       {
@@ -315,7 +315,7 @@ export const SYMPTOM_FLOWS: SymptomFlow[] = [
       {
         id: 'cyanosis',
         labelFa: 'لب یا زبان آبی یا خاکستری شده است',
-        detailFa: 'اورژانس فوری ۱۱۵.',
+        detailFa: 'اورژانس فوری.',
         isImmediateEmergency: true,
       },
       {
@@ -371,7 +371,7 @@ export const SYMPTOM_FLOWS: SymptomFlow[] = [
       {
         id: 'cyanosis',
         labelFa: 'کبودی لب‌ها یا زبان',
-        detailFa: 'اورژانس ۱۱۵.',
+        detailFa: 'اورژانس اطفال.',
         isImmediateEmergency: true,
       },
       {
@@ -494,7 +494,7 @@ export const SYMPTOM_FLOWS: SymptomFlow[] = [
       {
         id: 'lethargy',
         labelFa: 'کودک به‌سختی بیدار می‌شود یا پاسخ معمول نمی‌دهد',
-        detailFa: 'اورژانس ۱۱۵.',
+        detailFa: 'اورژانس اطفال.',
         isImmediateEmergency: true,
       },
       {
@@ -619,13 +619,13 @@ export const SYMPTOM_FLOWS: SymptomFlow[] = [
       {
         id: 'rash_glass_nonblanch',
         labelFa: 'دانه‌های قرمز یا بنفش زیرپوستی که زیر فشار لیوان شیشه‌ای محو نمی‌شوند (تست لیوان مثبت)',
-        detailFa: 'می‌تواند نشانه عفونت شدید خونی یا مننژیت باشد؛ مراجعه فوری به اورژانس ۱۱۵.',
+        detailFa: 'می‌تواند نشانه عفونت شدید خونی یا مننژیت باشد؛ مراجعه فوری به نزدیک‌ترین مرکز اورژانس.',
         isImmediateEmergency: true,
       },
       {
         id: 'rash_anaphylaxis',
         labelFa: 'کهیر همراه با تورم لب، زبان یا پلک، خس‌خس سینه، گرفتگی صدا یا تنگی نفس',
-        detailFa: 'نشانه واکنش حساسیتی شدید (آنافیلاکسی)؛ بلافاصله با اورژانس ۱۱۵ تماس بگیرید.',
+        detailFa: 'نشانه واکنش حساسیتی شدید (آنافیلاکسی)؛ بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید.',
         isImmediateEmergency: true,
       },
       {

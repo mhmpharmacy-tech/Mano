@@ -1142,6 +1142,14 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const search = section.getByRole("searchbox", { name: "جست‌وجوی محصول", exact: true });
     const notice = section.getByTestId("atlas-retired-search");
     const catalog = section.getByTestId("atlas-catalog-results");
+    // No query: opening the catalog shows a registered product image on the first page.
+    if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
+    const ordinaryRow = catalog.locator("ul > li").filter({ hasText: "مرجع تصویری عمومی" })
+      .filter({ hasNotText: "فقط شناسایی بسته" }).filter({ has: page.locator("img") }).first();
+    const browsePhoto = ordinaryRow.locator("img");
+    await browsePhoto.scrollIntoViewIfNeeded();
+    await browsePhoto.evaluate(image => image.decode());
+    assert.equal(await search.inputValue(), "");
     for (const q of ["NAN AL 110", "نان ال ۱۱۰"]) {
       await search.fill(q);
       await notice.waitFor();
@@ -1285,6 +1293,38 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     } finally {
       await page.unroute(matchesDerivative,failDerivative);
     }
+    // Use a pack actually rendered by the current catalog, rather than a stale hard-coded binding.
+    await page.goto(`${origin}/?autostart=1#/product-atlas`, { waitUntil: "networkidle" });
+    if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
+    await search.fill("reset");
+    await search.fill("");
+    const resetCatalog = section.getByRole("button", { name: "پاک‌کردن فیلتر", exact: true });
+    if (await resetCatalog.isEnabled()) await resetCatalog.click();
+    const registry = JSON.parse(await readFile(new URL("../src/data/catalog-review/normalized-display-photos.json", import.meta.url), "utf8"));
+    const safePaths = new Map(registry.entries
+      .filter(row => row.displayAllowed && row.sourceFlags?.length === 0 && row.sourcePath !== row.displayPath)
+      .map(row => [row.displayPath, row.sourcePath]));
+    const nextPage = catalog.getByRole("button", { name: "بعدی", exact: true });
+    const findDerivative = async () => {
+      const rows = await catalog.locator("ul > li").evaluateAll(elements => elements.map(row => ({
+        key: row.querySelector("[data-atlas-product-link]")?.getAttribute("data-atlas-product-link"),
+        path: row.querySelector("img")?.getAttribute("src"),
+      })));
+      return rows.find(row => row.key && safePaths.has(row.path));
+    };
+    let candidate = await findDerivative();
+    let candidatePage = 0;
+    while (!candidate && await nextPage.count() && await nextPage.isEnabled()) {
+      await nextPage.click();
+      candidatePage++;
+      candidate = await findDerivative();
+    }
+    assert.ok(candidate, "The unfiltered catalog must render a clean registered derivative");
+    const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
+    const thumbnail = targetRow.locator(`img[src=${JSON.stringify(candidate.path)}]`);
+    await thumbnail.evaluate(async image => { image.loading = "eager"; await image.decode(); });
+    assert.equal(await thumbnail.evaluate(image => image.naturalWidth), 1600);
+    assert.equal(await targetRow.locator("img").count(), 1, "The row must keep a single image");
 
   } finally {
     await context.close();

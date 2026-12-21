@@ -141,7 +141,13 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         const identification=atlasResidualReference(product.key);
         const identificationPath=identification && ['regional_pack','adult_pack','same_form_strength_other_brand','recall_only','general_only','reviewed_alternate'].includes(identification.kind) ? identification.path : undefined;
         const entry=!residualNotice&&photo.kind==='available'?photo.entry:undefined;
-        const thumbnail = (isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || entry.visual.regionalPhotographicReference || entry.visual.imageOrigin === 'manufacturer_pack_render' || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && atlasDisplayableIdentificationReference(product.key) ? identificationPath : undefined;
+        // An expanded browse list can show the same product's photo without a query.
+        // Special identification references retain the existing search/detail rules.
+        const browsePackshot = atlasMode && !query.trim() && entry && !entry.representative &&
+          entry.visual.productKey === product.key && !entry.visual.identityConflictReferenceOnly &&
+          !entry.visual.regionalPhotographicReference && entry.visual.imageOrigin !== 'manufacturer_pack_render'
+          ? entry.visual.path : undefined;
+        const thumbnail = browsePackshot ?? ((isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || entry.visual.regionalPhotographicReference || entry.visual.imageOrigin === 'manufacturer_pack_render' || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && atlasDisplayableIdentificationReference(product.key) ? identificationPath : undefined);
         return <li key={product.key} className="min-w-0 break-words rounded-xl border border-[var(--mano-border)] p-3 text-sm">
           <div className={thumbnail ? 'flex flex-wrap items-start gap-3' : ''}>
           {thumbnail && <div className="w-14 shrink-0"><AtlasResultThumbnail key={thumbnail} path={thumbnail}/></div>}

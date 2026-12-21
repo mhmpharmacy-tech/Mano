@@ -130,8 +130,8 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     prefs.childProfile.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
   val childG6pdStatus: StateFlow<ChildG6pdStatus> =
     prefs.childG6pdStatusId
-      .map { ChildG6pdStatus.fromId(it) }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ChildG6pdStatus.UNKNOWN)
+.map { ChildG6pdStatus.fromId(it) }
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ChildG6pdStatus.UNKNOWN)
   val localFeverLogs: StateFlow<List<TimelineTempPoint>> =
     prefs.localFeverLogs.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
   val localDoseLogs: StateFlow<List<TimelineDosePoint>> =
@@ -146,14 +146,14 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     prefs.savedNutritionPlans.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
   val childHeightCm: StateFlow<String> =
     prefs.childHeightCm
-      .map { h ->
+.map { h ->
         when {
           h == null || h <= 0.0 -> ""
           h % 1.0 == 0.0 -> h.toInt().toString()
           else -> h.toString()
         }
       }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
+.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
   val checkedMedSafetyIds: StateFlow<Set<String>> =
     prefs.checkedMedSafetyIds.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
   val childBirthDateEpochMs: StateFlow<Long?> =
@@ -186,7 +186,14 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
 
   fun growthHistory(uid: String?): Flow<List<GrowthMeasurement>> = prefs.growthHistory(uid)
 
-  fun saveGrowthMeasurement(uid: String?, weightKg: Double?, heightCm: Double?) {
+  fun saveGrowthMeasurement(
+    uid: String?,
+    weightKg: Double?,
+    heightCm: Double?,
+    headCircumferenceCm: Double? = null,
+    ageMonthsAtMeasurement: Double? = null,
+    sexId: String? = null,
+  ) {
     viewModelScope.launch {
       prefs.addGrowthMeasurement(
         uid = uid,
@@ -194,12 +201,22 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
           id = "gm_${UUID.randomUUID().toString().take(8)}",
           weightKg = weightKg ?: 0.0,
           heightCm = heightCm,
+          headCircumferenceCm = headCircumferenceCm,
+          ageMonthsAtMeasurement = ageMonthsAtMeasurement,
+          sexId = sexId,
         ),
       )
       if (heightCm != null && heightCm > 0.0) {
         prefs.setChildHeightCm(heightCm)
       }
       showToast("اندازه‌گیری جدید با تاریخ ثبت شد.")
+    }
+  }
+
+  fun deleteGrowthMeasurement(uid: String?, id: String) {
+    viewModelScope.launch {
+      prefs.deleteGrowthMeasurement(uid = uid, id = id)
+      showToast("اندازه‌گیری از سابقه حذف شد.")
     }
   }
 
@@ -393,11 +410,11 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
   fun scheduleCareReminder(preset: CareReminderPreset, careCardTitleFa: String) {
     viewModelScope.launch {
       CareReminderScheduler.schedule(getApplication(), preset, careCardTitleFa)
-        .onSuccess { record ->
+.onSuccess { record ->
           prefs.upsertScheduledCareReminder(record)
           showToast("${preset.labelFa} تنظیم شد.")
         }
-        .onFailure {
+.onFailure {
           showToast("زمان‌بندی یادآور در این دستگاه انجام نشد.")
         }
     }
@@ -712,7 +729,7 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
       _uiState.update {
         it.copy(
           askPharmacist = form.copy(
-            validationErrorFa = "در صورت وجود علائم فوری (تب نوزاد زیر ۳ ماه، تنگی نفس، تشنج یا بی‌حالی شدید)، فوراً با ۱۱۵ تماس بگیرید؛ ثبت پرسش غیرفوری متوقف شد.",
+            validationErrorFa = "در صورت وجود علائم فوری (تب نوزاد زیر ۳ ماه، تنگی نفس، تشنج یا بی‌حالی شدید)، بلافاصله به نزدیک‌ترین مرکز اورژانس مراجعه کنید؛ ثبت پرسش غیرفوری متوقف شد.",
           ),
         )
       }
@@ -726,7 +743,7 @@ class ManoViewModel(application: Application) : AndroidViewModel(application) {
     }
     val summary =
       listOfNotNull(form.referral?.summaryFa, form.questionText.trim().takeIf { it.isNotEmpty() })
-        .joinToString(" | ")
+.joinToString(" | ")
     if (summary.length < 8) {
       _uiState.update {
         it.copy(askPharmacist = form.copy(validationErrorFa = "لطفاً شرح پرسش را حداقل در یک جمله کامل (حداقل ۸ کاراکتر) بنویسید."))

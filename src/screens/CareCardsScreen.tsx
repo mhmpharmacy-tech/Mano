@@ -214,7 +214,21 @@ const LegacyCareCardsScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      <div className="mano-sheet-section mano-sheet-band-info">
+      <div className="mano-sheet-section mano-sheet-band-info space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-bold text-[var(--mano-ink)]">
+            برای تهیه برگه کامل A4 شامل فاویسم، حساسیت‌ها، تب/دارو، رشد WHO، آزمایش‌ها و یادداشت‌ها:
+          </div>
+          <button
+            type="button"
+            data-testid="care-cards-open-visit-sheet-btn"
+            onClick={() => navigate({ name: 'visit-sheet' })}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-extrabold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
+          >
+            <Printer className="h-4 w-4 shrink-0" />
+            <span>باز کردن برگه ویزیت و PDF جامع</span>
+          </button>
+        </div>
         <PharmacyClinicSummaryCard embedded />
       </div>
 

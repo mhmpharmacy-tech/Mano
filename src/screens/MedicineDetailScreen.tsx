@@ -22,6 +22,7 @@ import { PharmacistMedicationReferenceTab } from '../components/PharmacistMedica
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { AtlasDisclosure } from '../components/AtlasDisclosure.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
+import { MedicationUseEducation } from '../components/MedicationUseEducation.tsx';
 
 function safetyTierBadgeClasses(tier: MedicationSafetyTier): string {
   switch (tier) {
@@ -179,7 +180,7 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
         <>
           {med.photoPath ? (
             <section className="mano-sheet-section mano-sheet-band-sage grid grid-cols-1 items-center gap-5 sm:grid-cols-12">
-              <div className="overflow-hidden rounded-2xl bg-[var(--mano-surface)] sm:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[var(--mano-border)] bg-white p-2 sm:col-span-5">
                 {!imageFailed ? (
                   <img
                     src={med.photoPath}
@@ -188,10 +189,10 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
                     decoding="async"
                     onError={() => setImageFailed(true)}
                     data-testid={`med-detail-photo-${med.slug}`}
-                    className="aspect-[4/3] w-full object-cover"
+                    className="aspect-square w-full object-contain"
                   />
                 ) : (
-                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 p-4 text-center text-xs text-[var(--mano-muted)]">
+                  <div className="flex aspect-square w-full flex-col items-center justify-center gap-1.5 p-4 text-center text-xs text-[var(--mano-muted)]">
                     <Stethoscope className="h-6 w-6 shrink-0 text-[var(--mano-primary)]" />
                     <span>تصویر نمونه در دسترس نیست؛ به نام ژنریک روی بطری بسنده کنید.</span>
                   </div>
@@ -319,6 +320,10 @@ const MedicineDetailContent: React.FC<{ slug: string }> = ({ slug }) => {
               </button>
             </div>
           ) : null}
+
+          <div className="mano-sheet-section">
+            <MedicationUseEducation />
+          </div>
 
           <SourceBadge embedded sourceIds={med.sourceIds} />
         </>

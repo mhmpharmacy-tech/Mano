@@ -20,7 +20,21 @@ def verify(mode, require_fixtures=False):
     for name, field in manifests:
         records.extend((name, e.get('id', '?'), e['sha256']) for e in json.loads((root / name).read_text())[field])
     for path in Path('docs/review/packshots').glob('*/manifest.json'):
-        records.extend((str(path), e.get('productKey', '?'), e['sha256']) for e in json.loads(path.read_text())['entries'])
+        entries = json.loads(path.read_text())['entries']
+        if path.parent.name == '20261221-pediatric-acetaminophen-reconstructions':
+            # Keep both originals and generated review copies out of production;
+            # the lossy/lossless public derivative is a separate pinned asset.
+            for e in entries:
+                if e.get('origin') != 'reference_reconstruction' or e.get('labelTextVerified') is not False or e.get('clinicalApproval') is not False:
+                    raise ValueError('Unexpected Atlas reconstruction provenance')
+                for field in ('source', 'generated'):
+                    digest = e[field + 'Sha256']
+                    original = Path(e[field])
+                    if original.parent != path.parent or not re.fullmatch(r'[a-f0-9]{64}', digest) or hashlib.sha256(original.read_bytes()).hexdigest() != digest:
+                        raise ValueError('Atlas reconstruction evidence hash mismatch')
+                    records.append((str(path), e['key'], digest))
+            continue
+        records.extend((str(path), e.get('productKey', '?'), e['sha256']) for e in entries)
     hashes = [record[2] for record in records]
     if require_fixtures and len(hashes) < 2:
         raise ValueError('Synthetic test requires at least two review-only assets')
@@ -66,6 +80,23 @@ def verify(mode, require_fixtures=False):
         if e.get('clinicalApprovalGranted') is not False or e.get('labelTextVerified') is not False:
             raise ValueError('Gallery reference scope changed')
         gallery_paths.setdefault(digest, set()).add('dist' + path)
+
+    # Thymex is an explicitly authorized supplemental reconstruction. Allow only
+    # its pinned public path, while retaining the original archive restrictions.
+    thymex = json.loads((root / 'thymex-public-reconstruction.json').read_text())
+    authorization = json.loads((root / '20261221-reconstruction-authorization.json').read_text())
+    matches = [e for e in authorization['entries'] if e['productKey'] == thymex['productKey']]
+    digest, path = thymex['sha256'], thymex['path']
+    if (len(matches) != 1 or matches[0].get('disposition') != 'supplemental_visual'
+            or matches[0].get('ownerVisualApproved') is not True
+            or thymex.get('clinicalApprovalGranted') is not False
+            or thymex.get('labelTextVerified') is not False
+            or thymex.get('visualKind') != 'reference_reconstruction'
+            or path != f'/assets/images/reference-reconstructions/{digest}.webp'
+            or not re.fullmatch(r'[a-f0-9]{64}', digest)
+            or hashlib.sha256(Path('public' + path).read_bytes()).hexdigest() != digest):
+        raise ValueError('Invalid Thymex supplemental reference')
+    gallery_paths.setdefault(digest, set()).add('dist' + path)
 
     # Recall-only reference with the original scope and byte checks intact.
     archive = Path('docs/review/packshots/20261215-alfamino-recall-identification')

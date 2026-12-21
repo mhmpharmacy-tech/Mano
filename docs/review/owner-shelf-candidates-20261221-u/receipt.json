@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "nameFa": "سوپرابیون اولترا-د",
+  "strength": "1000 IU per 1 mL as read",
+  "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6613(1).webp",
+  "originalSha256": "ba449d6931a90f05bcf7b0874cd6a0a9490306f91df37fecef7b35987fa99d92",
+  "derivativePath": "docs/review/owner-shelf-candidates-20261221-u/suprabion-ultra-d-1000-reconstruction.webp",
+  "derivativeSha256": "4535686cde680f01c0f5f256d40a1f7cd2d7cf4eac73cdfa17ed9baa7d36762a",
+  "origin": "ai_reconstruction_from_owner_photo",
+  "width": 1600,
+  "height": 1600,
+  "format": "lossless_webp",
+  "background": "#FFFFFF",
+  "longEdgeApproxFraction": 0.817,
+  "status": "visual_review_required",
+  "clinicalApprovalGranted": false,
+  "runtimePublished": false
+}

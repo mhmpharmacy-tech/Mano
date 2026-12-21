@@ -718,65 +718,80 @@
       "type": "Breast Pump",
       "photo": 7,
       "modelCode": null,
-      "status": "needs_exact_record_check",
+      "status": "representative_reference_published",
       "note": "Model not readable",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "needs_exact_source"
+        "status": "retailer_photograph_reference",
+        "url": "https://mosbatesabz.com/product/baby-land-breast-pump-code-245/",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2021/03/Baby-Land-Breast-Pump-Code-245-qermez.jpg"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-245"
     },
     {
       "brand": "Wee Care",
       "type": "Orthodontic Pacifier with Holder 2-in-1",
       "photo": 3,
       "modelCode": null,
-      "status": "needs_exact_record_check",
+      "status": "representative_reference_published",
       "note": "6+ months label",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "needs_exact_source"
+        "status": "retailer_photograph_reference",
+        "url": "https://www.ramin24.com/products/78491",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/74466236-9796-4d06-a784-2aac1a95cd84.webp"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:shelf-wee-care-p110-pacifier-holder",
+      "publishedOriginalPath": "docs/review/source-originals/20261221-shelf-followup/pacifier-wee-original.webp",
+      "publishedAssetPath": "/assets/images/products/mano-intake-shelf-wee-care-p110-pacifier-holder.webp"
     },
     {
       "brand": "Wee Care",
       "type": "Spoon and Fork",
       "photo": 3,
       "modelCode": null,
-      "status": "needs_exact_record_check",
+      "status": "representative_reference_published",
       "note": "12+ months label",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "needs_exact_source"
+        "status": "retailer_photograph_reference",
+        "url": "https://www.ramin24.com/products/78704",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/3d16a452-f51a-4f7d-bafe-3d14d5238247.webp"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:shelf-wee-care-u201-spoon-fork",
+      "publishedOriginalPath": "docs/review/source-originals/20261221-shelf-followup/spoon-wee-original.webp",
+      "publishedAssetPath": "/assets/images/products/mano-intake-shelf-wee-care-u201-spoon-fork.webp"
     },
     {
       "brand": "Wee Care",
       "type": "Scissors & Nail File Set",
       "photo": 6,
       "modelCode": null,
-      "status": "needs_exact_record_check",
+      "status": "representative_reference_published",
       "note": "Model not readable",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "needs_exact_source"
+        "status": "retailer_photograph_reference",
+        "url": "https://mosbatesabz.com/product/wee-care-nail-clipper-offers-code-807/",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2020/09/Wee-Care-Nail-Clipper-Offers-Code-807.jpg"
       },
       "photoApproved": false,
       "clinicalApproved": false,
@@ -784,21 +799,26 @@
         "name": "Wee Care A807",
         "url": "https://www.davacenter.com/product/%D8%B3%D8%AA-%D9%82%DB%8C%DA%86%DB%8C-%D9%88-%D8%B3%D9%88%D9%87%D8%A7%D9%86-%D9%88%DB%8C-%DA%A9%D8%B1-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%D8%AF-a807/",
         "note": "Listing describes A807; exact match to the photographed set remains unverified."
-      }
+      },
+      "publishedKey": "pack:shelf-wee-care-807-scissors-nail-file",
+      "publishedOriginalPath": "docs/review/source-originals/20261221-shelf-followup/scissors-wee-original.jpg",
+      "publishedAssetPath": "/assets/images/products/mano-intake-shelf-wee-care-807-scissors-nail-file.webp"
     },
     {
       "brand": "Firooz",
       "type": "Breast Pump",
       "photo": 7,
       "modelCode": null,
-      "status": "needs_exact_record_check",
+      "status": "representative_reference_published",
       "note": "Model not readable",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "needs_exact_source"
+        "status": "retailer_photograph_reference",
+        "url": "https://mosbatesabz.com/product/firooz-breast-pump-lilium-model/",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Firooz-Breast-Pump-Lilium-Model.jpg.webp"
       },
       "photoApproved": false,
       "clinicalApproved": false,
@@ -806,41 +826,54 @@
         "name": "Firooz Lilium",
         "url": "https://mm7kala.ir/p/14328/%D8%B4%DB%8C%D8%B1%D8%AF%D9%88%D8%B4-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%D9%85%D8%AF%D9%84-lilium",
         "note": "Listing image shows an unbranded pump; the shelf carton does not identify a model."
-      }
+      },
+      "publishedKey": "pack:shelf-firooz-lilium-breast-pump",
+      "publishedOriginalPath": "docs/review/source-originals/20261221-shelf-followup/pump-wee-original.webp",
+      "publishedAssetPath": "/assets/images/products/mano-intake-shelf-firooz-lilium-breast-pump.webp"
     },
     {
       "brand": "Firooz",
       "type": "Cloth Diaper Cover",
       "photo": 8,
       "modelCode": null,
-      "status": "needs_exact_record_check",
+      "status": "representative_reference_published",
       "note": "Model not readable",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "needs_exact_source"
+        "status": "retailer_photograph_reference",
+        "url": "https://mm7kala.ir/p/2910/محافظ-کهنه-کودک-فیروز-مدل-nappy-liners-بسته-50-عددی",
+        "sourceImageUrl": "https://mm7kala.ir/img/p/30/4834930.webp"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:shelf-firooz-nappy-liners-50"
     },
     {
-      "brand": "Unconfirmed",
+      "brand": "Firooz",
       "type": "Nasal Cleaner",
       "photo": 8,
       "modelCode": null,
-      "status": "needs_exact_record_check",
-      "note": "Brand and model require verification",
+      "status": "package_reference_published",
+      "note": "Brand and product confirmed from user-supplied front-of-pack photograph; no model code visible.",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "needs_exact_source"
+        "status": "owner_supplied_matching_package",
+        "url": "https://mosbatesabz.com/product/firooz-nasal-aspirator/",
+        "sourceReference": "User-supplied IMG_6599.webp",
+        "originalPath": "docs/review/source-originals/20261221-shelf-followup/firooz-nasal-owner.webp",
+        "displayPath": "/assets/images/products/mano-intake-shelf-firooz-nasal-cleaner.webp",
+        "originalSha256": "c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1",
+        "displaySha256": "41416d9c8c5c070c8eeb63ce4bc60b373a29802c89ae25e5f157f42ffb5b43fd"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:shelf-firooz-nasal-cleaner"
     }
   ],
   "unresolved": [
@@ -874,7 +907,7 @@
     "retailerOnly": 10,
     "unresolved": 10,
     "normalizedReviewAssets": 16,
-    "publishedPackageReferences": 27,
-    "pendingPackageReferences": 7
+    "publishedPackageReferences": 34,
+    "pendingPackageReferences": 0
   }
 }

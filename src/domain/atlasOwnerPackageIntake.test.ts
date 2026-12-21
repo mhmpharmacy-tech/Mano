@@ -16,7 +16,7 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 165);
+  assert.equal(ledger.entries.length, 170);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
   assert.equal(atlasOwnerPackageEntries.length, intake.items.length + marketIdentities.items.length);
@@ -500,8 +500,8 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(intake.items.length, 157);
-  assert.equal(intake.items.filter(item => item.photo).length, 156);
+  assert.equal(intake.items.length, 162);
+  assert.equal(intake.items.filter(item => item.photo).length, 161);
   for (const entry of intake.items) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
@@ -885,7 +885,17 @@ test('shelf additions retain distinct original files and identity-only photos', 
 test('pediatric market identities retain pinned public visuals without clinical approval', () => {
   assert.equal(marketIdentities.clinicalApprovalGranted, false);
   assert.equal(marketIdentities.labelTextVerified, false);
-  assert.equal(marketIdentities.items.length, 5);
+  assert.equal(new Set(marketIdentities.items.map(row => row.key)).size, marketIdentities.items.length);
+  assert.equal(new Set(marketVisuals.entries.map(entry => entry.productKey)).size, marketVisuals.entries.length);
+  assert.deepEqual(marketVisuals.entries.map(entry => entry.productKey).sort(), marketIdentities.items.filter(row => row.photo).map(row => row.key).sort());
+  for (const key of ["pack:salbutamol-exir-120","pack:salbutamol-alborz-120","pack:salbutamol-raha-120","pack:lorextadin-kharazmi-120","pack:firooz-glycerin-soap-100","pack:wee-care-honey-argan-200","pack:babyland-vitamin-e-200","pack:babyland-wheat-germ-200","pack:firooz-oil-vitamin-e-200","pack:firooz-oil-aloe-200","pack:firooz-oil-lavender-200","pack:baby-first-detangling-150"]) assert.ok(marketIdentities.items.some(row => row.key === key), key);
+  for (const key of ["pack:dilice-4-lotion-60","pack:nixetrin-1-shampoo-60","pack:laminin-baby-cleanser-200"]) {
+    const row = marketIdentities.items.find(item => item.key === key);
+    assert.ok(row?.photo, key);
+    assert.equal(row.evidenceType, 'market_and_reviewed_pack');
+    assert.equal(row.photo.rights, 'owner_attested_exact_retail_file');
+    assert.equal(marketVisuals.entries.find(entry => entry.productKey === key)?.rightsStatus, 'owner_attested_reuse; independent_rights_not_verified');
+  }
   for (const row of marketIdentities.items) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     const product = findActiveAtlasProduct(row.key);
@@ -907,4 +917,51 @@ test('pediatric market identities retain pinned public visuals without clinical 
     assert.equal((display.readUInt32LE(21) >>> 14) & 0x3fff, 1599);
   }
   assert.equal(atlasProductPhotoState('pack:bildex-raha-250').kind, 'available');
+});
+
+test('recovered shelf photos bind four distinct retailer originals', () => {
+  const keys = [
+    'pack:ardene-baby-moisturizing-75', 'pack:firooz-baby-body-lavender-300',
+    'pack:gmp-prodigest-30', 'pack:ardene-healing-soothing-50',
+  ];
+  for (const key of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(receipt.imageSourceUrl, row.photo?.sourceImageUrl);
+    assert.ok(receipt.sourceOriginalPath);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo?.originalSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
+
+});
+
+
+test('ProFlor uses the manufacturer package render without clinical or label approval', () => {
+  const key = 'pack:gmp-proflor-pouya-10';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  const state = atlasProductPhotoState(key);
+  assert.equal(row.evidenceType, 'manufacturer');
+  assert.equal(receipt.imageOrigin, 'manufacturer_pack_render');
+  assert.equal(receipt.clinicalApprovalGranted, false);
+  assert.equal(receipt.labelTextVerified, false);
+  assert.equal(state.kind, 'available');
+  if (state.kind !== 'available') return;
+  assert.equal(state.entry.visual.imageOrigin, 'manufacturer_pack_render');
+  assert.ok(receipt.sourceOriginalPath);
+  const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath, import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'), row.photo?.originalSha256);
+});
+
+test('owner-supplied Alborz salbutamol retains its original and visual-only provenance', () => {
+  const row = marketIdentities.items.find(item => item.key === 'pack:salbutamol-alborz-120');
+  const visual = marketVisuals.entries.find(item => item.productKey === row?.key);
+  assert.ok(row?.photo && visual);
+  assert.equal(row.evidenceType, 'owner_supplied');
+  assert.equal(visual.imageOrigin, 'owner_supplied_photograph');
+  assert.equal(visual.originalSha256, '3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8');
+  assert.equal(visual.clinicalApprovalGranted, false);
 });

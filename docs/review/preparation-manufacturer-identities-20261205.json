@@ -74,7 +74,7 @@
       "reportedManufacturer": "داروسازی جابرابن حیان",
       "reportedAuthorizationHolder": "داروسازی جابرابن حیان",
       "reportedStrength": "100000 IU/mL",
-      "reportedPack": null,
+      "reportedPack": "12 mL",
       "reportedLicenseExpiryPersian": "1407/06/11",
       "directPageRetrieved": true,
       "physicalLabelVerified": false,
@@ -90,7 +90,7 @@
   "limitations": [
     "Secondary registry reports are not regulatory authorization, exact packaging, or stock confirmation. Kowsar source reports an expired historical date; Afamox date is not verified current authorization.",
     "Famotidine record has no license expiry; manufacturer and holder differ. Retail Famokid listing does not establish exact equivalence or storage.",
-    "Nystat Jaber direct registry does not establish bottle volume or storage. Both gallery attachments inaccessible; keep pack unknown.",
+    "Nystat Jaber reportedPack reconciled from null to 12 mL on 2026-12-21 after verifying jaber-pharma.com (100,000 IU/mL, 12 mL powder for oral suspension) to match unified-product-review.json, family-care-intake.json, and iranian-composition-evidence.json. Storage and physical label remain unverified.",
     "Emad nystatin indexed source med-au83 not directly retrievable; leave structured manufacturer fields unchanged in this batch.",
     "No post-preparation storage instruction established; retain existing storage gaps. No dosage or approval changes."
   ]

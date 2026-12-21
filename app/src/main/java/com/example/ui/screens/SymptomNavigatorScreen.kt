@@ -172,7 +172,7 @@ fun SymptomNavigatorScreen(
         }
         item {
           ManoButton(
-            text = "راهنمای فوری بحران آفلاین و ۱۱۵ (تشنج، خفگی، تنگی نفس)",
+            text = "راهنمای فوری بحران آفلاین (تشنج، خفگی، تنگی نفس)",
             onClick = { showEmergencyDialog = true },
             variant = ManoButtonVariant.Destructive,
             leadingIcon = Icons.Rounded.WarningAmber,
@@ -254,10 +254,10 @@ fun SymptomNavigatorScreen(
                       contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                       modifier =
                         Modifier
-                          .fillMaxWidth()
-                          .aspectRatio(4f / 3f)
-                          .clip(RoundedCornerShape(14.dp))
-                          .testTag("symptom_guide_image_${currentFlow.id}"),
+.fillMaxWidth()
+.aspectRatio(4f / 3f)
+.clip(RoundedCornerShape(14.dp))
+.testTag("symptom_guide_image_${currentFlow.id}"),
                     )
                     Text(
                       text = currentFlow.guideImageCaptionFa ?: currentFlow.subtitleFa,
@@ -387,10 +387,10 @@ fun SymptomNavigatorScreen(
                     border = if (checked) BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.55f)) else null,
                     modifier =
                       Modifier
-                        .fillMaxWidth()
-                        .clickable { onToggleRedFlag(flag.id) }
-                        .minimumInteractiveComponentSize()
-                        .testTag("red_flag_${flag.id}"),
+.fillMaxWidth()
+.clickable { onToggleRedFlag(flag.id) }
+.minimumInteractiveComponentSize()
+.testTag("red_flag_${flag.id}"),
                   ) {
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(10.dp)) {
                       Checkbox(checked = checked, onCheckedChange = { onToggleRedFlag(flag.id) })
@@ -629,10 +629,10 @@ private fun GeminiPediatricianSafetyChecklistCard(
         Box(
           modifier =
             Modifier
-              .width(4.dp)
-              .height(26.dp)
-              .clip(RoundedCornerShape(50))
-              .background(sageAccent)
+.width(4.dp)
+.height(26.dp)
+.clip(RoundedCornerShape(50))
+.background(sageAccent)
         )
         Column {
           Text(text = "چک‌لیست هوشمند ویزیت کودک", style = MaterialTheme.typography.labelLarge, color = sageAccent)
@@ -727,7 +727,7 @@ private fun GeminiPediatricianSafetyChecklistCard(
           ) {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
               Text(
-                text = "۱. علائم خطر فوری (مراجعه بلافاصله به اورژانس ۱۱۵):",
+                text = "۱. علائم خطر فوری (مراجعه بلافاصله به نزدیک‌ترین مرکز اورژانس):",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = dangerAccent,
@@ -739,10 +739,10 @@ private fun GeminiPediatricianSafetyChecklistCard(
                   verticalAlignment = Alignment.CenterVertically,
                   modifier =
                     Modifier
-                      .fillMaxWidth()
-                      .clickable { onToggleCheckItem(itemKey) }
-                      .minimumInteractiveComponentSize()
-                      .testTag("safety_checklist_er_item_$idx"),
+.fillMaxWidth()
+.clickable { onToggleCheckItem(itemKey) }
+.minimumInteractiveComponentSize()
+.testTag("safety_checklist_er_item_$idx"),
                 ) {
                   Checkbox(checked = isChecked, onCheckedChange = { onToggleCheckItem(itemKey) })
                   Spacer(Modifier.width(6.dp))
@@ -773,10 +773,10 @@ private fun GeminiPediatricianSafetyChecklistCard(
                   verticalAlignment = Alignment.CenterVertically,
                   modifier =
                     Modifier
-                      .fillMaxWidth()
-                      .clickable { onToggleCheckItem(itemKey) }
-                      .minimumInteractiveComponentSize()
-                      .testTag("safety_checklist_sameday_item_$idx"),
+.fillMaxWidth()
+.clickable { onToggleCheckItem(itemKey) }
+.minimumInteractiveComponentSize()
+.testTag("safety_checklist_sameday_item_$idx"),
                 ) {
                   Checkbox(checked = isChecked, onCheckedChange = { onToggleCheckItem(itemKey) })
                   Spacer(Modifier.width(6.dp))
@@ -807,10 +807,10 @@ private fun GeminiPediatricianSafetyChecklistCard(
                   verticalAlignment = Alignment.CenterVertically,
                   modifier =
                     Modifier
-                      .fillMaxWidth()
-                      .clickable { onToggleCheckItem(itemKey) }
-                      .minimumInteractiveComponentSize()
-                      .testTag("safety_checklist_home_item_$idx"),
+.fillMaxWidth()
+.clickable { onToggleCheckItem(itemKey) }
+.minimumInteractiveComponentSize()
+.testTag("safety_checklist_home_item_$idx"),
                 ) {
                   Checkbox(checked = isChecked, onCheckedChange = { onToggleCheckItem(itemKey) })
                   Spacer(Modifier.width(6.dp))

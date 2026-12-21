@@ -23,39 +23,37 @@ const REGISTRY_ASSETS: readonly CentralRegistryAsset[] =
 
 function getDosageVisualStyle(dosageFormFa: string) {
   const normalized = dosageFormFa.trim();
+  const neutralContainer =
+    'border-[var(--mano-border)] bg-white text-[var(--mano-ink)] dark:bg-[var(--mano-surface-soft)]';
   if (normalized.includes('قطره')) {
     return {
       Icon: Droplets,
-      shortForm: 'قطره خوراکی',
-      containerClass:
-        'border-[var(--mano-info-border)] bg-gradient-to-b from-[var(--mano-info-soft)] to-[var(--mano-surface)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]',
-      chipClass: 'bg-[var(--mano-info)]/12 text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]',
+      shortForm: 'قطره',
+      containerClass: neutralContainer,
+      chipClass: 'bg-[var(--mano-info-soft)] text-[var(--mano-info-ink)] dark:text-[var(--mano-info)]',
     };
   }
   if (normalized.includes('شربت') || normalized.includes('سوسپانسیون') || normalized.includes('محلول')) {
     return {
       Icon: FlaskConical,
       shortForm: 'شربت / سوسپانسیون',
-      containerClass:
-        'border-[var(--mano-primary-border)] bg-gradient-to-b from-[var(--mano-primary-soft)] to-[var(--mano-surface)] text-[var(--mano-primary)]',
-      chipClass: 'bg-[var(--mano-primary)]/12 text-[var(--mano-primary)]',
+      containerClass: neutralContainer,
+      chipClass: 'bg-[var(--mano-primary-soft)] text-[var(--mano-primary)]',
     };
   }
   if (normalized.includes('ساشه') || normalized.includes('پودر') || normalized.includes('قوطی')) {
     return {
       Icon: Package,
       shortForm: 'پودر / ساشه',
-      containerClass:
-        'border-[var(--mano-gold-border)] bg-gradient-to-b from-[var(--mano-gold-soft)] to-[var(--mano-surface)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]',
-      chipClass: 'bg-[var(--mano-gold)]/12 text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]',
+      containerClass: neutralContainer,
+      chipClass: 'bg-[var(--mano-gold-soft)] text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]',
     };
   }
   return {
     Icon: Sparkles,
     shortForm: normalized || 'فرآورده مراقبتی',
-    containerClass:
-      'border-[var(--mano-plum-border)] bg-gradient-to-b from-[var(--mano-plum-soft)] to-[var(--mano-surface)] text-[var(--mano-plum)]',
-    chipClass: 'bg-[var(--mano-plum)]/12 text-[var(--mano-plum)]',
+    containerClass: neutralContainer,
+    chipClass: 'bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]',
   };
 }
 
@@ -80,8 +78,8 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
       /^[a-f0-9]{64}$/.test(published.sha256) &&
       failedPath !== published.path) {
     return <figure className="w-28 max-w-[36%] shrink-0">
-      <a href={published.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهده تصویر بزرگ ${variant.nameFa} (پنجره جدید)`} data-testid="product-photo-published">
-        <img src={normalizedPackshotPath(published.path,published.sha256)} alt={published.name} width={1600} height={1600} loading="lazy" decoding="async" onError={()=>setFailedPath(published.path)} className="aspect-square w-full rounded-[18px] bg-white object-contain" />
+      <a href={published.path} target="_blank" rel="noopener noreferrer" aria-label={`مشاهده تصویر بزرگ ${variant.nameFa} (پنجره جدید)`} data-testid="product-photo-published" className="block rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]">
+        <img src={normalizedPackshotPath(published.path,published.sha256)} alt={published.name} width={1600} height={1600} loading="lazy" decoding="async" onError={()=>setFailedPath(published.path)} className="mano-product-photo aspect-square w-full object-contain" />
       </a>
       <figcaption className="mt-1 text-xs leading-5">{reference?.caption ?? publishedPackageVisualCaption(published as PublishedPackageVisual)} · تصویر تأیید بالینی نیست.</figcaption>
     </figure>;
@@ -113,21 +111,21 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
     const Icon = visual.Icon;
     return (
       <div
-        className={`mano-product-photo flex min-h-24 w-28 max-w-[36%] shrink-0 flex-col items-center justify-between gap-1.5 rounded-[18px] border p-2.5 text-center ${visual.containerClass}`}
+        className={`mano-product-photo flex aspect-square w-28 max-w-[36%] shrink-0 flex-col items-center justify-between gap-1.5 rounded-[16px] border p-2.5 text-center ${visual.containerClass}`}
         data-testid="product-photo-unavailable"
       >
-        <span className={`inline-flex max-w-full truncate rounded-full px-2 py-0.5 text-xs font-bold ${visual.chipClass}`}>
+        <span className={`inline-flex max-w-full truncate rounded-full px-2 py-0.5 text-[11px] font-bold ${visual.chipClass}`}>
           {variant.brandMakerFa}
         </span>
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/80 dark:bg-[var(--mano-overlay)]/50">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-primary)]">
           <Icon aria-hidden="true" className="h-4.5 w-4.5" />
         </span>
-        <span className="text-xs font-bold leading-4 opacity-90">
+        <span className="text-[11px] font-bold leading-4 text-[var(--mano-muted)]">
           {watermarkFlagged
-            ? 'تصویر بسته ثبت نشده — برچسب را بررسی کنید'
+            ? 'تصویر ثبت نشده'
             : review?.status === 'requires-exact-variant'
-              ? 'ظاهر بسته وابسته به برند است'
-              : 'نشان راهنمای محصول'}
+              ? 'وابسته به برند'
+              : 'نشان راهنما'}
         </span>
       </div>
     );
@@ -147,13 +145,13 @@ export function VerifiedProductPhoto({ variant }: { variant: IranianPharmacyProd
         alt={variant.nameFa}
         loading="lazy"
         decoding="async"
-        width={640}
-        height={480}
+        width={1600}
+        height={1600}
         onError={() => setFailedPath(variant.photoPath)}
-        className="mano-product-photo aspect-[4/3] w-full object-contain"
+        className="mano-product-photo aspect-square w-full object-contain"
       />
-      <span aria-hidden="true" className="absolute bottom-1 end-1 rounded-full bg-white/90 p-1 text-[var(--mano-primary)]">
-        <ZoomIn className="h-4 w-4" />
+      <span aria-hidden="true" className="absolute bottom-1.5 end-1.5 rounded-full border border-[var(--mano-border)] bg-white/95 p-1 text-[var(--mano-primary)]">
+        <ZoomIn className="h-3.5 w-3.5" />
       </span>
     </a>
   );

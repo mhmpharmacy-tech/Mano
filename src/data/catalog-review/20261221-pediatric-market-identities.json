@@ -37,10 +37,17 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": "سالبوتامول به صورت سولفات",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://www.daroosazi.com/drug-brands/salbutamol-alborzdarou-2mg-5ml-120ml-syrup/",
-      "photo": null,
-      "strengthReferenceFa": "۲ میلی‌گرم در ۵ میلی‌لیتر"
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261221-pediatric-market/salbutamol-alborz-owner.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-salbutamol-alborz-120.webp",
+        "sha256": "ba2f301ac6d100c472bb795f99fe8e1097d1eb12321301aa704659b98ffd33cc",
+        "originalSha256": "3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261221-pediatric-market/salbutamol-alborz-owner.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": "۲ میلی‌گرم در ۵ میلی‌لیتر",
+      "marketReferenceUrl": "https://www.daroosazi.com/drug-brands/salbutamol-alborzdarou-2mg-5ml-120ml-syrup/"
     },
     {
       "key": "pack:salbutamol-raha-120",
@@ -105,6 +112,226 @@
         "originalSha256": "ea99936760361014bb573d21d6e48119519540038a7054fe5a0e4390f2d2c3b8",
         "sourceImageUrl": "https://www.ninisalamat.com/wp-content/uploads/2018/12/ca606a6b922b3138a09ea4a71159b364.png",
         "rights": "retailer_published_source"
+      },
+      "strengthReferenceFa": null
+    },
+    {
+      "key": "pack:wee-care-honey-argan-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "لوسیون کودک وی‌کر عسل و آرگان",
+      "nameEn": "Wee Care Baby lotion honey extract & argan oil 200 mL",
+      "brand": "وی‌کر",
+      "form": "لوسیون",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6536.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-wee-care-honey-argan-200.webp",
+        "sha256": "ea7c8f245f37ae51bec754f7f2c69850faf2df1d2d04052cd2cf1b88e6a46904",
+        "originalSha256": "39af9481b8335321f69c621a05f6adb2b4b4a0aa3b738c5f28a321d01c5cfbbc",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6536.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": null
+    },
+    {
+      "key": "pack:babyland-vitamin-e-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو نرم‌کننده کودک بیبی‌لند ویتامین E",
+      "nameEn": "Babyland Baby shampoo Vitamin E 200 mL",
+      "brand": "بیبی‌لند",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6536.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-vitamin-e-200.webp",
+        "sha256": "d5883aa0542d9caf3227863ea4a66eb0c073d1d3377f3d63c8e0473958001af7",
+        "originalSha256": "39af9481b8335321f69c621a05f6adb2b4b4a0aa3b738c5f28a321d01c5cfbbc",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6536.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": null
+    },
+    {
+      "key": "pack:babyland-wheat-germ-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو کودک بیبی‌لند جوانه گندم",
+      "nameEn": "Babyland Baby shampoo Wheat Germ 200 mL",
+      "brand": "بیبی‌لند",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6536.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-babyland-wheat-germ-200.webp",
+        "sha256": "fbda7368eab9e0f53e50018ed41aac91475fbd72eeebdc3de0b5269a8192f4d5",
+        "originalSha256": "39af9481b8335321f69c621a05f6adb2b4b4a0aa3b738c5f28a321d01c5cfbbc",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6536.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": null
+    },
+    {
+      "key": "pack:firooz-oil-vitamin-e-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "روغن بدن کودک فیروز ویتامین E",
+      "nameEn": "Firooz Baby body oil Vitamin E 200 mL",
+      "brand": "فیروز",
+      "form": "روغن بدن",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6535.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-firooz-oil-vitamin-e-200.webp",
+        "sha256": "4217ca4474f69ff829e73f3f97bc35c52ded1ce1005d33e06c72d4e50e86e30f",
+        "originalSha256": "581e3de9a69a7f8f9eed6b86dd28be254191e2ba5d477b2f98a2e02f732b4c6b",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6535.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": null
+    },
+    {
+      "key": "pack:firooz-oil-aloe-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "روغن بدن کودک فیروز آلوئه‌ورا",
+      "nameEn": "Firooz Baby body oil Aloe Vera 200 mL",
+      "brand": "فیروز",
+      "form": "روغن بدن",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6535.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-firooz-oil-aloe-200.webp",
+        "sha256": "f5e8d562e36b9e0a791875b8c4b8580394bad63ccc3617962bb79dd8a63c2e93",
+        "originalSha256": "581e3de9a69a7f8f9eed6b86dd28be254191e2ba5d477b2f98a2e02f732b4c6b",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6535.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": null
+    },
+    {
+      "key": "pack:firooz-oil-lavender-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "روغن بدن کودک فیروز اسطوخودوس",
+      "nameEn": "Firooz Baby body oil Lavender 200 mL",
+      "brand": "فیروز",
+      "form": "روغن بدن",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6535.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-firooz-oil-lavender-200.webp",
+        "sha256": "0ffd3111c8feeef0dde35e97cb210b96f3e034e46594d382cdd468ca18f59bf3",
+        "originalSha256": "581e3de9a69a7f8f9eed6b86dd28be254191e2ba5d477b2f98a2e02f732b4c6b",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6535.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": null
+    },
+    {
+      "key": "pack:baby-first-detangling-150",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "اسپری گره‌بازکن موی کودک بیبی فرست",
+      "nameEn": "Baby First Kids detangling spray 150 mL",
+      "brand": "بیبی فرست",
+      "form": "اسپری",
+      "pack": "۱۵۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6531.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-baby-first-detangling-150.webp",
+        "sha256": "843c0f576562003a6b7bb66a30abce3067b50814accf60fee940b3073c72f245",
+        "originalSha256": "8fe5309706d1762084c3b12f9598587d143e762285b9c1341beabd876c8abebb",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6531.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": null
+    },
+    {
+      "key": "pack:dilice-4-lotion-60",
+      "group": "medicine",
+      "subcategory": "topical",
+      "nameFa": "لوسیون ضد شپش دایلیس ۴٪",
+      "nameEn": "Dilice Dimethicone 4% topical lotion 60 mL",
+      "brand": "دایلیس",
+      "form": "لوسیون",
+      "pack": "۶۰ میلی‌لیتر",
+      "ingredients": "دایمتیکون ۴٪",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://ebneyamin.ir/Store/dilice-dimethicone-4-60ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-dilice-4-lotion-60.webp",
+        "sha256": "334a7287989dffd909781cef95c281c41afae97546c8202e1a62bba047740f9f",
+        "originalSha256": "768548fdf194da4ec1c978b56b4b562113eff2ecf110814e851a3c9886bfffa8",
+        "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2026/11/Dilice-4-Anti-Lice-Lotion.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      },
+      "strengthReferenceFa": "دایمتیکون ۴٪"
+    },
+    {
+      "key": "pack:nixetrin-1-shampoo-60",
+      "group": "medicine",
+      "subcategory": "topical",
+      "nameFa": "شامپو نیکسترین ۱٪ همراه شانه",
+      "nameEn": "Nixetrin Permethrin 1% shampoo + fine comb 60 mL",
+      "brand": "نیکسترین",
+      "form": "شامپو",
+      "pack": "۶۰ میلی‌لیتر",
+      "ingredients": "پرمترین ۱٪",
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-nixetrin-1-shampoo-60.webp",
+        "sha256": "90aaf7fa2587af595f8e313ecdd073c26278bb185ff37fe099fed1abcdae2385",
+        "originalSha256": "738456de1668e797924beb01b95a7df4a84f8b13a60024936c53d0e6ea45b88b",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gilaranco-Nixetrin-1-Permethrin-Shampoo-60-ml.jpg",
+        "rights": "owner_attested_exact_retail_file"
+      },
+      "strengthReferenceFa": "پرمترین ۱٪"
+    },
+    {
+      "key": "pack:laminin-baby-cleanser-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "کرم ژل پاک‌کننده کودک لامینین",
+      "nameEn": "Laminin Creamy cleanser for babies 200 mL",
+      "brand": "لامنین",
+      "form": "کرم ژل",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://ebneyamin.ir/Store/laminin-liquid-syndet-for-babies-200-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-laminin-baby-cleanser-200.webp",
+        "sha256": "89e6a1eba4b51a43e4077712d90ee49d865a79bbb2db00d8ec1e2a23ff3623a1",
+        "originalSha256": "ebd239f05ba4c0d4a23cbffacb749ba113fd899cba9ec25c8a8d3f2ecb92186f",
+        "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2026/07/Laminin-Liquid-Syndet-For-Babies-200-ml-1.jpg",
+        "rights": "owner_attested_exact_retail_file"
       },
       "strengthReferenceFa": null
     }
