@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "scope": "review_only_shelf_intake",
+  "checkedOn": "2026-12-21",
+  "comparison": {
+    "base": "main",
+    "sources": [
+      "src/data/iranianPediatricHygieneExtended.ts",
+      "src/data/supplementsHygiene.ts",
+      "src/data/catalog-review/owner-intake-package-references.json",
+      "docs/review/catalog-photo-discovery/20261220-owner-intake-batch-ledger.json"
+    ],
+    "note": "Generic guide cards exist for Babyland bottles and pacifiers. No exact model-code match confirmed in these catalogs for the candidates below. Search all runtime and review records before adding; codes and identity require verification."
+  },
+  "clinicalApprovalGranted": false,
+  "photoApproved": false,
+  "items": [
+    {
+      "brand": "Babyland",
+      "type": "Silicone Nipple",
+      "modelCode": "266",
+      "photo": 2,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Silicone Nipple",
+      "modelCode": "499",
+      "photo": 2,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Silicone Nipple",
+      "modelCode": "501",
+      "photo": 2,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Spoon & Fork Set",
+      "modelCode": "218",
+      "photo": 3,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Spoon Set",
+      "modelCode": "219",
+      "photo": 3,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Heat Sensitive Baby Spoon",
+      "modelCode": "428",
+      "photo": 3,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle PP",
+      "modelCode": "408",
+      "photo": 3,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle PP",
+      "modelCode": "407",
+      "photo": 3,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Medicine Nurser 15 mL",
+      "modelCode": "382",
+      "photo": 4,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Silicone Toothbrush and Massager",
+      "modelCode": "288",
+      "photo": 4,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Silicone Pacifier",
+      "modelCode": "387",
+      "photo": 5,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Silicone Pacifier",
+      "modelCode": "392",
+      "photo": 5,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Pacifier Holder",
+      "modelCode": "516",
+      "photo": 6,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "UltraSoft Nipple Touch Pacifier",
+      "modelCode": "212",
+      "photo": 6,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "UltraSoft Nipple Touch Pacifier",
+      "modelCode": "213",
+      "photo": 6,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Luminescent Pacifier",
+      "modelCode": "480",
+      "photo": 6,
+      "status": "needs_exact_record_check",
+      "note": "Partially visible; confirm code and variant against source."
+    },
+    {
+      "brand": "Babyland",
+      "type": "Luminescent Pacifier",
+      "modelCode": "481",
+      "photo": 6,
+      "status": "needs_exact_record_check",
+      "note": "Partially visible; confirm code and variant against source."
+    },
+    {
+      "brand": "Babyland",
+      "type": "Pacifier",
+      "modelCode": "415",
+      "photo": 5,
+      "status": "needs_exact_record_check",
+      "note": "Code visible on partly obscured package; type needs verification."
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle Option+",
+      "modelCode": "509",
+      "photo": 9,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle Option+",
+      "modelCode": "476",
+      "photo": 9,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle Option+",
+      "modelCode": "477",
+      "photo": 9,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Colic-Ez Baby Bottle",
+      "modelCode": "201",
+      "photo": 10,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Colic-Ez Baby Bottle",
+      "modelCode": "202",
+      "photo": 10,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle PP 240 mL",
+      "modelCode": "305",
+      "photo": 10,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle Option+",
+      "modelCode": "510",
+      "photo": 9,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle PP 150 mL",
+      "modelCode": "356",
+      "photo": 7,
+      "status": "needs_exact_record_check"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle PP 150 mL",
+      "modelCode": "360",
+      "photo": 7,
+      "status": "needs_exact_record_check"
+    }
+  ],
+  "unresolved": [
+    {
+      "photo": 1,
+      "description": "KidiLact Zinc and KidiLact visible; existing probiotic IDs var_prob_kidilact_zinc and var_prob_kidilact_sachet require exact pack check."
+    },
+    {
+      "photo": 1,
+      "description": "Other probiotic and injection packages partially obscured; identity not confirmed."
+    },
+    {
+      "photo": 3,
+      "description": "Code 276 partially visible; product identity unclear."
+    },
+    {
+      "photo": 8,
+      "description": "Other nasal cleaners and Panberes package require clearer label."
+    }
+  ],
+  "rules": [
+    "Preserve original owner photos and source provenance.",
+    "Verify code, size, age label and material before creating exact records.",
+    "Do not infer clinical approval from package identification.",
+    "Apply MANO image SOP only to verified product identity.",
+    "No runtime publication or merge in this branch."
+  ]
+}
