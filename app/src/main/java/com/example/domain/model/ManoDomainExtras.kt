@@ -41,6 +41,9 @@ data class GrowthMeasurement(
   val weightKg: Double,
   val heightCm: Double? = null,
   val recordedAtMs: Long = System.currentTimeMillis(),
+  val headCircumferenceCm: Double? = null,
+  val ageMonthsAtMeasurement: Double? = null,
+  val sexId: String? = null,
 ) {
   fun summaryFa(): String {
     val parts = mutableListOf<String>()
@@ -51,6 +54,14 @@ data class GrowthMeasurement(
     if (heightCm != null && heightCm > 0.0) {
       val h = FeverDoseTimelineEngine.formatDecimalFa(heightCm.toFloat())
       parts.add("قد $h سانتی‌متر")
+    }
+    if (headCircumferenceCm != null && headCircumferenceCm > 0.0) {
+      val hc = FeverDoseTimelineEngine.formatDecimalFa(headCircumferenceCm.toFloat())
+      parts.add("دور سر $hc سانتی‌متر")
+    }
+    if (ageMonthsAtMeasurement != null && ageMonthsAtMeasurement >= 0.0) {
+      val a = FeverDoseTimelineEngine.formatDecimalFa(ageMonthsAtMeasurement.toFloat())
+      parts.add("سن $a ماه")
     }
     return parts.joinToString(" • ").ifBlank { "اندازه‌گیری ثبت‌شده" }
   }

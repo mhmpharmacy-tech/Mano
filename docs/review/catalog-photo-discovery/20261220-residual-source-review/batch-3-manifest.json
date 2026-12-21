@@ -1,0 +1,103 @@
+{
+  "scope": "review_only",
+  "runtimePublication": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "id": "r55",
+      "nameFa": "قطره بیلی‌کات مانیتول ۱۵ میلی‌لیتر",
+      "sourcePage": "https://ebneyamin.ir/Store/%D9%85%D8%A7%D9%86%DB%8C%D8%AA%D9%88%D9%84-150%D9%85%DB%8C%D9%84%DB%8C%DA%AF%D8%B1%D9%85-%D9%85%DB%8C%D9%84%DB%8C%D9%84%DB%8C%D8%AA%D8%B1-15%D9%85%DB%8C%D9%84%DB%8C%D9%84%DB%8C%D8%AA%D8%B1-%D8%A8/",
+      "sourceImage": "https://ebneyamin.ir/wp-content/uploads/2026/06/1224383335020262111.webp",
+      "originalSha256": "4b2f6016f45cd965a73f4c78e424e052b8428c332ee5e4fe7210bbd75da530d1",
+      "outputSha256": "a4553ba9dcc60f6d37463c07e6faa90837b6cba80961c99fe00bf49fc36fce64",
+      "outputFile": "r55.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        900,
+        900
+      ],
+      "crop": [
+        29,
+        15,
+        872,
+        886
+      ],
+      "gitBlob": "10a5873f154b213966cbc2779cda6c4371d1426f"
+    },
+    {
+      "id": "r61",
+      "nameFa": "دهان‌شویه دنتال پلاک میسویک ۴۰۰ میلی‌لیتر",
+      "sourcePage": "https://darooshafa.com/product/%D8%AF%D9%87%D8%A7%D9%86%D8%B4%D9%88%DB%8C%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D9%87%D8%A7%DB%8C-%D8%AF%D8%A7%D8%B1%D8%A7%DB%8C-%D8%AC%D8%B1%D9%85/",
+      "sourceImage": "https://darooshafa.com/wp-content/uploads/2025/11/سس.png",
+      "originalSha256": "31eed517725690784b868b9cf672ca49a3d2ebddf23534834f302f877af6bddf",
+      "outputSha256": "83fc6f45a0d2539ab1a05dcc21f7e5ad4d018a254c323b780c4bfbfbe6f2d358",
+      "outputFile": "r61.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1052,
+        1208
+      ],
+      "crop": [
+        395,
+        133,
+        684,
+        971
+      ],
+      "gitBlob": "49242addc9fe0dab2aec2580985c9558729b71ba"
+    },
+    {
+      "id": "r68",
+      "nameFa": "کرم محافظ پای کودک ایروکس زینک اکساید ۱۰٪",
+      "sourcePage": "https://www.ramin24.com/products/83085",
+      "sourceImage": "https://www.ramin24.com/storage/media/2026/09/9127d4aa-9a58-4827-a437-cd91fd3f3fb4.webp",
+      "originalSha256": "81399c84821939965797bae2e08d0ef06bf77949befb833c1a75e4914e15780d",
+      "outputSha256": "b82704bfef05aed727987542af49bdb47a6142fb4e65741baca3b3e33836a06c",
+      "outputFile": "r68.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        720,
+        720
+      ],
+      "crop": [
+        124,
+        4,
+        583,
+        711
+      ],
+      "gitBlob": "b3bc17d7e3999a94d9c0452674b50dafd727aea4"
+    },
+    {
+      "id": "r70",
+      "nameFa": "شامپو سر و بدن کودک هیدرودرم دو در یک",
+      "sourcePage": "https://mer30daru.com/product/4047/hydroderm-hair-body-shampoo/",
+      "sourceImage": "https://mer30daru.com/wp-content/uploads/2020/09/Mer30daru_شامپو-2-در-1-کودک-هیدرودرم-2.jpg",
+      "originalSha256": "a3f95b6eebd6d74330758964a419260b04a5bc7cb77e31a55c43c93d86bbe109",
+      "outputSha256": "9f346f0b8f10e3f10a56abf70266de18fa07726f3ca0e31743203e3ebc693f5d",
+      "outputFile": "r70.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1020,
+        1020
+      ],
+      "crop": [
+        354,
+        85,
+        645,
+        931
+      ],
+      "gitBlob": "6a060f0f7a5ddfbd8118372475d95ccaa89b5106"
+    }
+  ]
+}

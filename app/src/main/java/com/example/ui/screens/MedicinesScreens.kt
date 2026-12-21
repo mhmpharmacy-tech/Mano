@@ -1158,6 +1158,7 @@ fun MedicineDetailScreen(
   currentUser: FirebaseUser? = null,
   staffAccess: StaffAccessStatus = StaffAccessStatus(),
   onOpenPharmacistPortal: () -> Unit = onNavigateAskPharmacist,
+  onNavigateMedicationAcademy: (String) -> Unit = {},
 ) {
   if (medication == null) {
     Box(modifier = Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
@@ -1536,6 +1537,37 @@ fun MedicineDetailScreen(
               items = medication.lockedDoseRule.blockingReasonsFa,
               bulletColor = cautionAccent,
             )
+          }
+        }
+      }
+
+      item {
+        SectionCard(modifier = Modifier.testTag("medicine_detail_academy_card")) {
+          Text("آموزش تعاملی نحوه مصرف دارو", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+          Text(
+            text = "چک‌لیست مرحله‌به‌مرحله، زمان‌سنج و محاسبه تاریخ دورریزی متناسب با شکل دارویی را انتخاب کنید.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+          FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+          ) {
+            listOf(
+              "inhaler_spacer" to "اسپری تنفسی و دمیار",
+              "nasal_spray" to "اسپری بینی",
+              "antibiotic_suspension" to "سوسپانسیون",
+              "eye_drops" to "قطره چشمی",
+              "ear_drops" to "قطره گوشی",
+              "oral_syringe_dropper" to "سرنگ و قطره‌چکان",
+            ).forEach { (id, label) ->
+              FilterChip(
+                selected = false,
+                onClick = { onNavigateMedicationAcademy(id) },
+                label = { Text(label, style = MaterialTheme.typography.labelSmall) },
+                modifier = Modifier.minimumInteractiveComponentSize().testTag("med_detail_academy_$id"),
+              )
+            }
           }
         }
       }

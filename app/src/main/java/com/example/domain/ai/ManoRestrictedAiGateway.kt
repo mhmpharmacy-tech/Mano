@@ -64,7 +64,7 @@ class ManoRestrictedAiGateway(
         usedFallback = true,
         modelId = "deterministic-triage-engine",
         rejectionReasonCode = "URGENT_EMERGENCY_BYPASS",
-        userNoticeFa = "به دلیل وجود نشانه فوری، هوش مصنوعی دور زده شد و راهنمای قطعی اورژانس ۱۱۵ نمایش داده شد.",
+        userNoticeFa = "به دلیل وجود نشانه فوری، هوش مصنوعی دور زده شد و راهنمای قطعی اورژانس اطفال نمایش داده شد.",
       )
     }
 
@@ -81,6 +81,16 @@ class ManoRestrictedAiGateway(
       appendLine(AiPolicyAndGuardrails.wrapUntrustedBlock("co_selected_symptoms", rawUserStrings))
     }
 
+    val checklistAllowedSourceIds =
+      request.primaryFlow.sources.map { it.id }.toSet().ifEmpty { config.approvedSourceIds }
+    val checklistContextText = listOfNotNull(
+      request.temperatureCelsius?.toString(),
+      request.durationHours?.toString(),
+      request.ageMonthsExact?.toString(),
+      request.ageBand?.labelFa,
+      rawUserStrings,
+    ).joinToString(" ")
+
     return executeGuarded(
       responsibility = AiResponsibility.EXPLAIN_DETERMINISTIC_OUTPUT,
       taskSchema = AiTaskSchema.SAFETY_CHECKLIST,
@@ -90,7 +100,11 @@ class ManoRestrictedAiGateway(
       userPrompt = prompt,
       jpegImageBytes = null,
       validate = { rawJson ->
-        AiSemanticValidator.validateSafetyChecklist(rawJson, config.approvedSourceIds)
+        AiSemanticValidator.validateSafetyChecklist(
+          rawText = rawJson,
+          approvedSourceIds = checklistAllowedSourceIds,
+          allowedContextText = checklistContextText,
+        )
       },
       fallbackProvider = { _ -> AiOfflineFallbacks.safetyChecklistFallback(request) },
     )
@@ -100,13 +114,20 @@ class ManoRestrictedAiGateway(
     request: DocumentedQaRequest,
   ): AiGatewayResponse<DocumentedQaAiJson> {
     val modelId = request.modelId.trim()
+    val faqSourceIds =
+      request.relatedFaqs.map { it.source.id }.filter { it in config.approvedSourceIds }.toSet()
+    val allowedQaSourceIds = if (faqSourceIds.isNotEmpty()) faqSourceIds else config.approvedSourceIds
     val approvedSnippets =
       request.relatedFaqs.take(4).joinToString("\n") { faq ->
         "- [${faq.source.id}] Q: ${faq.questionFa} | Summary: ${faq.summaryFa}"
       }
+    val qaContextText =
+      (request.relatedFaqs.take(4).flatMap { listOf(it.questionFa, it.summaryFa) + it.whatToDoFa + it.whenToSeeDoctorFa } +
+        listOf(request.questionFa)).joinToString(" ")
+
     val prompt = buildString {
       appendLine("Task: Simplify only reviewed educational content listed below. Do NOT diagnose or prescribe.")
-      appendLine("Allowed citedSourceIds: ${config.approvedSourceIds.joinToString(", ")}")
+      appendLine("Allowed citedSourceIds: ${allowedQaSourceIds.joinToString(", ")}")
       appendLine("AgeBand: ${request.ageBand?.labelFa ?: "GENERAL"}")
       appendLine("Reviewed Reference Content:")
       appendLine(approvedSnippets.ifBlank { "- [aap_fever] Always consult a clinician for red flags." })
@@ -122,7 +143,11 @@ class ManoRestrictedAiGateway(
       userPrompt = prompt,
       jpegImageBytes = null,
       validate = { rawJson ->
-        AiSemanticValidator.validateDocumentedQa(rawJson, config.approvedSourceIds)
+        AiSemanticValidator.validateDocumentedQa(
+          rawText = rawJson,
+          approvedSourceIds = allowedQaSourceIds,
+          allowedContextText = qaContextText,
+        )
       },
       fallbackProvider = { _ -> AiOfflineFallbacks.documentedQaFallback(request) },
     )
@@ -146,6 +171,18 @@ class ManoRestrictedAiGateway(
       appendLine(AiPolicyAndGuardrails.wrapUntrustedBlock("parent_note", request.parentNoteFa))
     }
 
+    val sourceInputText = listOfNotNull(
+      request.weightKgText,
+      request.allergiesFa,
+      request.currentMedsFa,
+      request.symptomSummaryFa,
+      request.parentNoteFa,
+      request.temperatureCelsius?.toString(),
+      request.timelineSnapshot.doseCount24h.toString(),
+      request.timelineSnapshot.peakTemp24h?.toString(),
+      "24",
+    ).joinToString(" ")
+
     return executeGuarded(
       responsibility = AiResponsibility.PREPARE_CLINICAL_DRAFT,
       taskSchema = AiTaskSchema.VISIT_DRAFT,
@@ -155,7 +192,13 @@ class ManoRestrictedAiGateway(
       userPrompt = prompt,
       jpegImageBytes = null,
       validate = { rawJson ->
-        when (val res = AiSemanticValidator.validateVisitDraft(rawJson, config.approvedSourceIds)) {
+        when (
+          val res = AiSemanticValidator.validateVisitDraft(
+            rawText = rawJson,
+            approvedSourceIds = config.approvedSourceIds,
+            sourceInputText = sourceInputText,
+          )
+        ) {
           is SemanticValidationResult.Invalid -> res
           is SemanticValidationResult.Valid -> {
             val v = res.value
@@ -232,26 +275,26 @@ class ManoRestrictedAiGateway(
     request: SyrupLabelOcrRequest,
   ): AiGatewayResponse<SyrupLabelAiJson> {
     val modelId = request.modelId.trim()
-    if (request.jpegBytes == null || request.jpegBytes.isEmpty()) {
-      val missingNotice = "تصویر برچسب ارسال نشد؛ مقادیر را به‌صورت دستی ثبت و بررسی کنید."
-      val fallback = AiOfflineFallbacks.syrupOcrFallback(missingNotice)
+    val imageCheck = AiPolicyAndGuardrails.validateUntrustedImageBytes(request.jpegBytes)
+    if (imageCheck is InputPolicyCheckResult.Blocked) {
+      val fallback = AiOfflineFallbacks.syrupOcrFallback(imageCheck.userMessageFa)
       recordAudit(
         responsibility = AiResponsibility.EXTRACT_MEDICATION_LABEL,
         modelId = modelId,
-        outcome = AiGatewayOutcome.REJECTED_SEMANTIC_VALIDATION,
+        outcome = imageCheck.outcome,
         verificationState = AiVerificationState.SAFE_OFFLINE_FALLBACK,
         promptCharCount = 0,
         attemptsUsed = 0,
-        reasonCode = "MISSING_IMAGE_BYTES",
+        reasonCode = imageCheck.reasonCode,
       )
       return AiGatewayResponse(
         data = fallback,
-        outcome = AiGatewayOutcome.REJECTED_SEMANTIC_VALIDATION,
+        outcome = imageCheck.outcome,
         verificationState = AiVerificationState.SAFE_OFFLINE_FALLBACK,
         usedFallback = true,
         modelId = modelId,
-        rejectionReasonCode = "MISSING_IMAGE_BYTES",
-        userNoticeFa = missingNotice,
+        rejectionReasonCode = imageCheck.reasonCode,
+        userNoticeFa = imageCheck.userMessageFa,
       )
     }
 

@@ -61,18 +61,18 @@ data class OfflineEmergencyProtocol(
 
 object OfflineEmergencyGuideCatalog {
   const val BANNER_FA =
-    "این راهنما کاملاً آفلاین است و به اینترنت یا هوش مصنوعی وابسته نیست. در خطر فوری، پیش از هر اقدامی با ۱۱۵ تماس بگیرید."
+    "این راهنما کاملاً آفلاین است و به اینترنت یا هوش مصنوعی وابسته نیست. در خطر فوری، بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال یا بیمارستان مراجعه کنید."
 
   val protocols: List<OfflineEmergencyProtocol> = listOf(
     OfflineEmergencyProtocol(
       id = "emg_infant_fever_seizure",
       titleFa = "تب نوزاد زیر ۳ ماه یا تشنج ناشی از تب",
       subtitleFa = "تب ≥ ۳۸°C در نوزاد زیر ۳ ماه یا لرزش/قفل شدن اندام و برگشتن چشم‌ها",
-      badgeFa = "اورژانس فوری · ۱۱۵",
+      badgeFa = "اورژانس فوری",
       isCritical = true,
       immediateDoFa = listOf(
         "کودک را با احتیاط به پهلو بخوابانید و اطراف سر او را از اجسام سخت خالی کنید.",
-        "ساعت شروع تشنج را نگاه کنید؛ اگر بیش از ۵ دقیقه طول کشید یا تنفس مختل شد فوراً با ۱۱۵ تماس بگیرید.",
+        "ساعت شروع تشنج را نگاه کنید؛ اگر بیش از ۵ دقیقه طول کشید یا تنفس مختل شد بلافاصله به نزدیک‌ترین مرکز اورژانس مراجعه کنید.",
         "در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا بالاتر، بدون تأخیر به اورژانس مراجعه کنید.",
       ),
       neverDoFa = listOf(
@@ -85,10 +85,10 @@ object OfflineEmergencyGuideCatalog {
       id = "emg_breathing",
       titleFa = "تنگی نفس شدید، خرخر یا کبودی لب‌ها",
       subtitleFa = "تنفس خیلی تند، فرورفتن بین دنده‌ها/گودی گلو، ناله تنفسی یا کبودی دور لب",
-      badgeFa = "اورژانس فوری · ۱۱۵",
+      badgeFa = "اورژانس فوری",
       isCritical = true,
       immediateDoFa = listOf(
-        "فوراً با اورژانس ۱۱۵ تماس بگیرید یا کودک را به نزدیک‌ترین مرکز اورژانس برسانید.",
+        "کودک را فوراً به نزدیک‌ترین مرکز اورژانس اطفال یا بیمارستان برسانید.",
         "کودک را آرام نگه دارید و اجازه دهید در وضعیت نشسته یا بغل عمودی بماند.",
         "لباس‌های تنگ دور گردن و قفسه سینه را باز کنید و سن/حساسیت را اطلاع دهید.",
       ),
@@ -104,9 +104,9 @@ object OfflineEmergencyGuideCatalog {
       badgeFa = "اقدام ثانیه‌ای · زیر ۱ سال / بالای ۱ سال",
       isCritical = true,
       immediateDoFa = listOf(
-        "اگر کودک سرفه محکم و صدادار می‌کند: مانع سرفه نشوید، در کنار او بمانید و در صورت تشدید با ۱۱۵ تماس بگیرید.",
-        "شیرخوار زیر ۱ سال (ناتوان در سرفه): روی ساعد با سر پایین‌تر از تنه، ۵ ضربه بین دو کتف و ۵ فشار با دو انگشت در مرکز قفسه سینه؛ تکرار تا خروج جسم یا رسیدن ۱۱۵.",
-        "کودک بالای ۱ سال (هوشیار و ناتوان در سرفه): ۵ ضربه بین دو کتف و ۵ فشار شکمی (مانور هایملیخ) بالای ناف؛ در بی‌هوشی تماس فوری با ۱۱۵ و احیا.",
+        "اگر کودک سرفه محکم و صدادار می‌کند: مانع سرفه نشوید، در کنار او بمانید و در صورت تشدید فوراً به نزدیک‌ترین مرکز اورژانس مراجعه کنید.",
+        "شیرخوار زیر ۱ سال (ناتوان در سرفه): روی ساعد با سر پایین‌تر از تنه، ۵ ضربه بین دو کتف و ۵ فشار با دو انگشت در مرکز قفسه سینه؛ تکرار تا خروج جسم یا رسیدن به تیم اورژانس.",
+        "کودک بالای ۱ سال (هوشیار و ناتوان در سرفه): ۵ ضربه بین دو کتف و ۵ فشار شکمی (مانور هایملیخ) بالای ناف؛ در بی‌هوشی شروع فوری احیا و رساندن به اورژانس.",
       ),
       neverDoFa = listOf(
         "هرگز بدون دیدن واضح جسم، با انگشت به‌صورت کور داخل حلق کودک نگردید.",
@@ -120,13 +120,13 @@ object OfflineEmergencyGuideCatalog {
       badgeFa = "اورژانس فوری · همراه داشتن قوطی دارو",
       isCritical = false,
       immediateDoFa = listOf(
-        "قوطی یا بسته باقی‌مانده دارو/ماده خورده‌شده را همراه داشته باشید تا نام و غلظت به ۱۱۵ نشان داده شود.",
-        "زمان تقریبی مصرف، وزن کودک و مقدار کم‌شده از شیشه را یادداشت کنید و فوراً با ۱۱۵ تماس بگیرید.",
+        "قوطی یا بسته باقی‌مانده دارو/ماده خورده‌شده را همراه داشته باشید تا نام و غلظت به تیم اورژانس نشان داده شود.",
+        "زمان تقریبی مصرف، وزن کودک و مقدار کم‌شده از شیشه را یادداشت کنید و بلافاصله به نزدیک‌ترین مرکز اورژانس مراجعه کنید.",
         "در بی‌حالی شدید، چشم گودافتاده، گریه بدون اشک یا خیس نشدن پوشک بالای ۶ ساعت، مراجعه فوری لازم است.",
       ),
       neverDoFa = listOf(
         "در مسمومیت با مواد شوینده یا داروها، کودک را به زور وادار به استفراغ نکنید.",
-        "پیش از دستور اورژانس یا مرکز مسمومیت، شیر، ماست یا روغن به کودک نخورانید.",
+        "پیش از دستور پزشک اورژانس یا مرکز مسمومیت، شیر، ماست یا روغن به کودک نخورانید.",
       ),
     ),
   )
@@ -143,7 +143,7 @@ object OfflineEmergencyGuideCatalog {
         timelineSnapshot = timelineSnapshot,
       )
     return buildList {
-      add("خلاصه فوری کودک برای اورژانس ۱۱۵ / پزشک (مانو کید)")
+      add("خلاصه فوری کودک برای مرکز اورژانس / پزشک (مانو کید)")
       add("کودک: ${summary.childAliasFa} • سن: ${summary.ageLabelFa} • وزن: ${summary.weightLabelFa}")
       add("حساسیت دارویی: ${summary.allergiesFa}")
       add("داروهای فعلی: ${summary.currentMedsFa}")
@@ -273,32 +273,26 @@ fun OfflineEmergencyDialog(
           }
         }
 
-        // 2. Immediate 115 Dial + Copy Summary Buttons
+        // 2. Emergency Department Referral Banner + Copy Summary Button
         item {
-          Row(
+          Column(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
           ) {
-            ManoButton(
-              text = "تماس فوری ۱۱۵",
-              onClick = {
-                val dialResult =
-                  runCatching {
-                    val intent =
-                      Intent(Intent.ACTION_DIAL, Uri.parse("tel:115")).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                      }
-                    context.startActivity(intent)
-                  }
-                if (dialResult.isFailure) {
-                  onShowFeedback("شماره‌گیر گوشی در دسترس نیست؛ مستقیماً با ۱۱۵ تماس بگیرید.")
-                }
-              },
-              variant = ManoButtonVariant.Destructive,
-              leadingIcon = Icons.Rounded.Call,
-              modifier = Modifier.weight(1f),
-              testTag = "emergency_dial_115_btn",
-            )
+            Surface(
+              color = colors.coral.container,
+              shape = RoundedCornerShape(12.dp),
+              border = BorderStroke(1.dp, colors.coral.border),
+              modifier = Modifier.fillMaxWidth().testTag("emergency_er_referral_banner"),
+            ) {
+              Text(
+                text = "در علائم خطر فوری، بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال یا بیمارستان مراجعه کنید.",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.ExtraBold,
+                color = colors.coral.accentInk,
+                modifier = Modifier.padding(12.dp),
+              )
+            }
 
             ManoButton(
               text = if (copied) "کپی شد!" else "کپی مشخصات کودک",
@@ -312,13 +306,13 @@ fun OfflineEmergencyDialog(
                   )
                 copied = ok
                 onShowFeedback(
-                  if (ok) "مشخصات فوری کودک برای اعلام به ۱۱۵ کپی شد."
+                  if (ok) "مشخصات فوری کودک برای ارائه به پزشک یا مرکز اورژانس کپی شد."
                   else "امکان کپی خودکار نبود؛ خلاصه روی صفحه قابل مشاهده است."
                 )
               },
               variant = ManoButtonVariant.Outlined,
               leadingIcon = if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
-              modifier = Modifier.weight(1f),
+              fullWidth = true,
               testTag = "emergency_copy_child_summary_btn",
             )
           }
@@ -334,7 +328,7 @@ fun OfflineEmergencyDialog(
           ) {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
               Text(
-                text = "خلاصه آماده برای خواندن پشت تلفن با ۱۱۵:",
+                text = "خلاصه آماده برای ارائه به پزشک یا مرکز اورژانس:",
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.ExtraBold,
                 color = colors.sky.accentInk,

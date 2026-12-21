@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "scope": "visual source review only",
+  "runtimePublication": false,
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "id": "r01",
+      "nameFa": "قطره مولتی‌ویتامین مسترویت شهر دارو",
+      "sourcePage": "https://mer30daru.com/product/15927/shahr-darou-mester-vit-multi-vitamin-syrup/",
+      "sourceImage": "https://mer30daru.com/wp-content/uploads/2021/10/Mer30daru_shahr-darou-mester-vit-multi-vitamin-syrup-60-ml.jpg",
+      "originalSha256": "29c2ea78df4bf5df7b7e0575023a3302343c0e2dd5e6c3811764d0967a8ad767",
+      "outputSha256": "1d162b66123b56a53accacda20326d1e1f6f3e01e3f74a59d483e255b94e6a37",
+      "outputFile": "r01.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1046,
+        1046
+      ],
+      "crop": [
+        244,
+        131,
+        847,
+        971
+      ],
+      "gitBlob": "14a52aa1290f399eb98a1af10aa113c15333dfb3"
+    },
+    {
+      "id": "r03",
+      "nameFa": "شربت اهورا اسلیپ",
+      "sourcePage": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_23775473/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%87%D9%88%D8%B1%D8%A7-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A7%D9%87%D9%88%D8%B1%D8%A7-%D8%AF%D8%A7%D8%B1%D9%88-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+      "sourceImage": "https://dkstatics-public.digikala.com/digikala-products/a6d14caef45a736c5698e94deaf308c14bc94790_1627475629.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90",
+      "originalSha256": "30412dc1a997bc61e3fa05d6c54e9bacb111ec99af46d678299e10c2e5864c44",
+      "outputSha256": "64e6f0d94e12beeb2ad58a185ce5b47a88d00d6ad3c519b657a156832426f10a",
+      "outputFile": "r03.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        800,
+        800
+      ],
+      "crop": [
+        179,
+        74,
+        612,
+        736
+      ],
+      "gitBlob": "dc3cc0831edf65afcec3ef95d0a5dcd969fd6b0f"
+    },
+    {
+      "id": "r06",
+      "nameFa": "شربت زینک گلوکونات هلثی‌مین",
+      "sourcePage": "https://mosbatesabz.com/product/healthimin-zinc-gluconate-syrup/",
+      "sourceImage": "https://mosbatesabz.com/wp-content/uploads/2023/03/Healthimin-Zinc-Gluconate-Syrup-120-Ml.jpg",
+      "originalSha256": "a933947b94a563020c225bd26650646a0142596a27882bba5480a2dc8e02c545",
+      "outputSha256": "1ab56646734d8da9980f93d66f753be1071808c4c5529473419d1f02fcd65202",
+      "outputFile": "r06.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "crop": [
+        331,
+        85,
+        693,
+        942
+      ],
+      "gitBlob": "a0c2c5e11f8871c796ccae030d396a75bc3787b0"
+    },
+    {
+      "id": "r07",
+      "nameFa": "قطره نئو نیستر",
+      "sourcePage": "https://ebneyamin.ir/Store/aras-neoneaster-oral-suspension-15-ml/",
+      "sourceImage": "https://ebneyamin.ir/wp-content/uploads/2025/04/Aras-Neoneaster-Oral-Suspension.jpg",
+      "originalSha256": "a2edd0b4b9262166d7326c7a2d7c0e3bded51b0e0f28b123daa36a5d1fcbe6fa",
+      "outputSha256": "c526024ca92ccf4b961f83f00e350422d270f7d08fe4ba4e5fef24b09270ff10",
+      "outputFile": "r07.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "crop": [
+        114,
+        64,
+        905,
+        936
+      ],
+      "gitBlob": "0689b699d25eaab3097ea84e1bbc953b2918e1ed"
+    },
+    {
+      "id": "r11",
+      "nameFa": "اسپری آلرگل گل‌دارو",
+      "sourcePage": "https://asamdaroo.com/product/gol-darou-allergol-nasal-spray-20-ml/",
+      "sourceImage": "https://asamdaroo.com/wp-content/uploads/2024/10/Gol-Darou-Allergol-Nasal-Spray-20.jpg",
+      "originalSha256": "90bf75a1400d48dc25d3dd4c1f9492372fb1e1ce57333d1d16b6a3fb3e6f8b80",
+      "outputSha256": "77a2508ae6b965b8848666aabc26c9c48a9e24e9d9b3c3353f3c22101691c567",
+      "outputFile": "r11.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "crop": [
+        385,
+        80,
+        634,
+        940
+      ],
+      "gitBlob": "e5ac1cedd1bd93dbbfc9c6fd32b13866ad9d4a54"
+    },
+    {
+      "id": "r12",
+      "nameFa": "اسپری نازوفیت",
+      "sourcePage": "https://www.medicib.com/product/130/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D9%86%D8%A7%D8%B2%D9%88%D9%81%DB%8C%D8%AA",
+      "sourceImage": "https://www.medicib.com/storage/legacy/medicib/product/goldaru-nasophyt-nasal-spray.jpg",
+      "originalSha256": "93b71436dde328002cff58e64afbe78977fbd8e28c55119ccdf311c9beae8a4e",
+      "outputSha256": "2860ab20fb4f88fcc5fb37a98f870ea4b7fe25dfd078687101ba11e969e6da53",
+      "outputFile": "r12.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        800,
+        500
+      ],
+      "crop": [
+        259,
+        51,
+        538,
+        447
+      ],
+      "gitBlob": "e862cec499bf2efbecfe91d33a97fe7b2e4921c8"
+    },
+    {
+      "id": "r13",
+      "nameFa": "اسپری سزانوز رها",
+      "sourcePage": "https://ebneyamin.ir/Store/raha-sesanose-nasal-spray-15-ml/",
+      "sourceImage": "https://ebneyamin.ir/wp-content/uploads/2025/09/Raha-Sesanose-Nasal-Spray.jpg",
+      "originalSha256": "fc9f7b34533244a2348e35994e817ba9740c8c058f0fc6b34b5a4c82e3997403",
+      "outputSha256": "f5db0b7dfaa7886d4775219d117ec75451bfb39bf431d572278f86bcfd8863d2",
+      "outputFile": "r13.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "crop": [
+        307,
+        85,
+        725,
+        932
+      ],
+      "gitBlob": "dc242004bde5ebe43a328c83356b358bf6cdc7b5"
+    },
+    {
+      "id": "r17",
+      "nameFa": "شامپو کودک فورتیفایینگ سریتا",
+      "sourcePage": "https://mer30daru.com/product/15125/cerita-fortifying-shampoo-200ml/",
+      "sourceImage": "https://mer30daru.com/wp-content/uploads/2021/10/Mer30daru-cerita-fortifying-shampoo-for-kids.jpg",
+      "originalSha256": "09e6aaa9ec032b2cdea0571e83323e252aad2ec8775fa143f16751e685538b78",
+      "outputSha256": "4561ea2801ad7e9a6f6e3d2f5cefc7ba13561d964cb8b9bb4b93799ede11d19d",
+      "outputFile": "r17.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1050,
+        1050
+      ],
+      "crop": [
+        293,
+        81,
+        735,
+        1023
+      ],
+      "gitBlob": "a6b8e0cff28ac0a32c63a3e3d184c29fa5a6674b"
+    },
+    {
+      "id": "r19",
+      "nameFa": "دهانشویه کودک لبوبو میسویک",
+      "sourcePage": "https://mosbatesabz.com/product/misswake-labubu-kids-mouthwash/",
+      "sourceImage": "https://mosbatesabz.com/wp-content/uploads/2025/07/Misswake-Labubu-kids-Mouthwash-200-ml.webp",
+      "originalSha256": "88106aca6bfb855c027415a7197770cafe6f98c57c47d1e79b6836284fe6a47e",
+      "outputSha256": "603ee46fd609ca5cd2635e04f3f71cb0ea72cb72f9b7eb42274ab3500347db2d",
+      "outputFile": "r19.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1024,
+        1024
+      ],
+      "crop": [
+        382,
+        81,
+        643,
+        945
+      ],
+      "gitBlob": "78be67fb9b5b4d7a081d3cbf5589d085db560f8d"
+    },
+    {
+      "id": "r20",
+      "nameFa": "آب پاک‌کننده بیبی‌لند",
+      "sourcePage": "https://mer30daru.com/product/509669/babyland-cleansing-water/",
+      "sourceImage": "https://mer30daru.com/wp-content/uploads/2025/11/Mer30daru-babyland-cleansing-water.jpg",
+      "originalSha256": "e68e7702be9205000c12a4a7bae0ff78c94a3a840a1db9468a041cdc2b86f6d2",
+      "outputSha256": "7860bcc3d1533466cd7c761920ca310fc5dc65207dd27a372a3bce52da32e3d2",
+      "outputFile": "r20.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1045,
+        1045
+      ],
+      "crop": [
+        365,
+        50,
+        716,
+        968
+      ],
+      "gitBlob": "5970047db960c9cf6e205c1b11613d284e1d3e82"
+    },
+    {
+      "id": "r22",
+      "nameFa": "خمیردندان ژله‌ای فریس",
+      "sourcePage": "https://mer30daru.com/product/3517/frice-cola-kids-gel-toothpaste/",
+      "sourceImage": "https://mer30daru.com/wp-content/uploads/2020/08/Mer30daru_خمیر-دندان-ژله-ای-کودک-فریس-با-طعم-کولا-2.jpg",
+      "originalSha256": "6312fd78d7dc77c23b8b16d125f796a49602c3a37caa7798232fa01abfcc0c5d",
+      "outputSha256": "40c5e07e3a07fa979529e9df6202e65b59bd22ad9f3e05732f75de9b74d7db58",
+      "outputFile": "r22.webp",
+      "originType": "source_photograph_normalized",
+      "rightsStatus": "third_party_rights_unverified",
+      "status": "review_only",
+      "clinicalApprovalGranted": false,
+      "sourceSize": [
+        1040,
+        1040
+      ],
+      "crop": [
+        395,
+        98,
+        660,
+        861
+      ],
+      "gitBlob": "33310374cf2e1608fd92e3ca9101fbae250598e7"
+    }
+  ],
+  "limitations": [
+    "Source rights remain unverified.",
+    "Package photos require final identity and visual approval. Bottle and carton presentation can differ.",
+    "No clinical information was inferred from photographs."
+  ]
+}

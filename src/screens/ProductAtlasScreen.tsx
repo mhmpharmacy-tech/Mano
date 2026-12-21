@@ -11,6 +11,20 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
   const { navigate } = useMano();
   const [snapshot, remember] = useState<AtlasBrowseState | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const compareRef = useRef<HTMLDivElement>(null);
+  const goToAtlasStep = (step: 'search'|'categories'|'compare') => {
+    const target = step==='compare' ? compareRef.current
+      : listRef.current?.querySelector<HTMLElement>(step==='search' ? 'input[type="search"]' : '[data-testid="atlas-quick-categories"]');
+    if (!target) return;
+    if (step==='compare') {
+      const disclosure=target.querySelector('details');
+      if (disclosure) disclosure.open=true;
+    }
+    const focusTarget=step==='compare' ? target.querySelector<HTMLElement>('summary')
+      : step==='categories' ? target.querySelector<HTMLElement>('button') : target;
+    focusTarget?.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:'instant'});
+  };
   const previousProduct = useRef<string | null>(null);
   useLayoutEffect(() => {
     if (productKey) {
@@ -38,9 +52,26 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
       testId="atlas-catalog-hero"
       onBackHome={() => navigate({ name: 'home' })}
     />
+    <nav aria-label="مسیر دسترسی به محصولات" className="grid grid-cols-3 gap-2">
+      {([
+        ['search','جست‌وجو','نام یا غلظت'],
+        ['categories','دسته‌ها','مرور تصویری'],
+        ['compare','مقایسه','انتخاب دو بسته'],
+      ] as const).map(([step,title,hint],index)=><button key={step} type="button" onClick={()=>goToAtlasStep(step)}
+        className={'min-w-0 rounded-xl border p-2 text-start focus-visible:outline-2 focus-visible:outline-offset-2 '+[
+          'border-teal-200 bg-teal-50 text-teal-950 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-100',
+          'border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-800 dark:bg-sky-950 dark:text-sky-100',
+          'border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-800 dark:bg-indigo-950 dark:text-indigo-100',
+        ][index]}>
+        <span className="block text-xs">{(index+1).toLocaleString('fa-IR')}</span>
+        <span className="block text-sm font-bold">{title}</span>
+        <span className="block text-xs leading-5">{hint}</span>
+      </button>)}
+    </nav>
     <AtlasBrowseSession.Provider value={{snapshot, remember}}>
-      <PublicProductPhotos atlasMode afterSearch={<><LensLabelLookup /><AtlasCompare /></>} />
+      <PublicProductPhotos atlasMode afterSearch={<LensLabelLookup />} />
     </AtlasBrowseSession.Provider>
+    <div ref={compareRef} className="scroll-mt-4"><AtlasCompare /></div>
     <section className="space-y-2 rounded-2xl border border-[var(--mano-border)] p-4">
       <h2 className="font-bold">برای تطبیق با دستور مصرف نیاز به کمک دارید؟</h2>
       <div className="flex flex-wrap gap-2">
@@ -51,3 +82,4 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
     </section>
   </div>;
 }
+

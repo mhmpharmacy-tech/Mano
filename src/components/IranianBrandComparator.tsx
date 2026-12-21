@@ -84,14 +84,13 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
   const normalizeName = (value: string) => value.normalize('NFKC').toLowerCase()
     .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\s\u200c-]+/g, '');
   const searchTerm = normalizeName(ironSearch);
-  const ironOptions = explicitIronSelection
-    ? activeCategory.variants.filter(variant =>
-      normalizeName(`${variant.nameFa} ${variant.brandMakerFa} ${variant.dosageFormFa} ${variant.searchAliases}`).includes(searchTerm))
-    : [];
+  const ironOptions = activeCategory.variants.filter(variant =>
+      normalizeName(`${variant.nameFa} ${variant.brandMakerFa} ${variant.dosageFormFa} ${variant.searchAliases}`).includes(searchTerm));
 
 
   const handleCategoryChange = (catId: string) => {
     setActiveCategoryId(catId);
+    setIronSearch('');
     const nextCat = IRANIAN_COMPARE_CATEGORIES.find((c) => c.id === catId);
     if (nextCat && nextCat.variants.length >= 2) {
       setLeftId(nextCat.variants[0].id);
@@ -154,104 +153,41 @@ export const IranianBrandComparator: React.FC<IranianBrandComparatorProps> = ({
         </div>
       ) : null}
 
-      {/* Brand Selectors */}
-      {explicitIronSelection ? (
-        <fieldset className="min-w-0 space-y-3 rounded-2xl border border-[var(--mano-border)] p-3" data-testid="iron-name-picker">
-          <legend className="px-2 text-sm font-bold text-[var(--mano-ink)]">دو محصول را با نام انتخاب کنید</legend>
-          <label className="block space-y-1">
-            <span className="block text-xs font-bold">جست‌وجوی نام یا شکل محصول</span>
-            <input type="search" value={ironSearch} onChange={event => setIronSearch(event.currentTarget.value)}
-              data-testid="iron-compare-search" className="mano-input min-h-[44px] w-full min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]" />
-          </label>
-          {ironOptions.length === 0 ? <p role="status" className="text-sm">محصولی با این نام پیدا نشد.</p> : null}
-          <div className="grid gap-3 sm:grid-cols-2">
-            {([
-              { label: 'محصول اول', id: 'left', selected: ironLeft, other: ironRight, setSelected: setIronLeft },
-              { label: 'محصول دوم', id: 'right', selected: ironRight, other: ironLeft, setSelected: setIronRight },
-            ]).map(({ label, id, selected, other, setSelected }) => (
-              <label key={id} className="block min-w-0 space-y-1">
-                <span className="block text-xs font-bold">{label}</span>
-                <select value={selected} onChange={event => setSelected(event.currentTarget.value)}
-                  data-testid={`iron-compare-${id}`} className="mano-input block min-h-[44px] w-full min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]">
-                  <option value="">انتخاب محصول</option>
-                  {activeCategory.variants.filter(variant => variant.id === selected || ironOptions.includes(variant)).map(variant =>
-                    <option key={variant.id} value={variant.id} disabled={variant.id === other}>{variant.nameFa}</option>)}
-                </select>
-              </label>
-            ))}
-          </div>
-          {!showResults ? <p className="text-sm text-[var(--mano-muted)]">نتیجه پس از انتخاب دو محصول متفاوت نمایش داده می‌شود.</p> : null}
-        </fieldset>
-      ) : (
-      <div className={embedded ? 'mano-split-grid border-y border-[var(--mano-hairline)]' : 'grid grid-cols-1 gap-3 md:grid-cols-2'}>
-        <div className={embedded ? 'space-y-1.5 py-3 lg:pl-4' : 'space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]'}>
-          <div className="text-xs font-extrabold text-[var(--mano-primary)]">
-            انتخاب برند اول (ستون راست):
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {activeCategory.variants.map((v) => {
-              const selected = v.id === leftVariant.id;
-              return (
-                <button
-                  key={v.id}
-                  type="button"
-                  data-testid={`compare-left-${v.id}`}
-                  aria-pressed={selected}
-                  onClick={() => {
-                    setLeftId(v.id);
-                    if (rightVariant.id === v.id) {
-                      const alt = activeCategory.variants.find((item) => item.id !== v.id);
-                      if (alt) setRightId(alt.id);
-                    }
-                  }}
-                  className={`min-h-[44px] rounded-full border px-2.5 text-xs font-bold transition-colors ${
-                    selected
-                      ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
-                      : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
-                  }`}
-                >
-                  {v.nameFa.split(' (')[0]}
-                </button>
-              );
-            })}
-          </div>
+      {/* Select packages visually. The photo and its identity remain together. */}
+      <fieldset className="min-w-0 space-y-3 rounded-2xl border border-[var(--mano-border)] p-3" data-testid={explicitIronSelection ? 'iron-name-picker' : 'visual-brand-picker'}>
+        <legend className="px-2 text-sm font-bold text-[var(--mano-ink)]">انتخاب دو محصول</legend>
+        <label className="block space-y-1">
+          <span className="block text-xs font-bold">جست‌وجوی نام یا شکل محصول</span>
+          <input type="search" value={ironSearch} onChange={event => setIronSearch(event.currentTarget.value)}
+            data-testid="iron-compare-search" className="mano-input min-h-[44px] w-full min-w-0 rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-3 text-sm focus-visible:outline-2 focus-visible:outline-[var(--mano-primary)]" />
+        </label>
+        <p role="status" className="text-xs text-[var(--mano-muted)]">{ironOptions.length === 0 ? 'محصولی با این نام پیدا نشد.' : ironOptions.length.toLocaleString('fa-IR') + ' محصول'}</p>
+        <div className="grid gap-3 md:grid-cols-2">
+          {([
+            { label: 'محصول اول', id: 'left', selected: explicitIronSelection ? ironLeft : leftVariant.id, other: explicitIronSelection ? ironRight : rightVariant.id, setSelected: explicitIronSelection ? setIronLeft : setLeftId },
+            { label: 'محصول دوم', id: 'right', selected: explicitIronSelection ? ironRight : rightVariant.id, other: explicitIronSelection ? ironLeft : leftVariant.id, setSelected: explicitIronSelection ? setIronRight : setRightId },
+          ]).map(({ label, id, selected, other, setSelected }) => (
+            <section key={id} aria-label={label} className="min-w-0 space-y-2">
+              <h3 className="text-xs font-bold text-[var(--mano-primary)]">{label}</h3>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {ironOptions.map(variant => (
+                  <div key={variant.id} className={'relative min-w-0 rounded-xl border p-2 '+(selected === variant.id ? 'border-[var(--mano-primary)] bg-[var(--mano-primary-soft)]' : 'border-[var(--mano-border)] bg-[var(--mano-surface)]')}>
+                    <div aria-hidden="true" inert className="[&>figure]:w-full [&>figure]:max-w-full [&>div]:w-full [&>div]:max-w-full [&>a]:w-full [&>a]:max-w-full pointer-events-none">
+                      <VerifiedProductPhoto variant={variant}/>
+                    </div>
+                    <span className="mt-1 block break-words text-xs font-bold leading-5">{variant.nameFa}</span>
+                    <span className="block break-words text-xs text-[var(--mano-muted)]">{variant.dosageFormFa}</span>
+                    <button type="button" aria-label={label+'، '+variant.nameFa} aria-pressed={selected === variant.id} disabled={variant.id === other}
+                      onClick={() => setSelected(variant.id)} data-testid={`visual-compare-${id}-${variant.id}`}
+                      className="absolute inset-0 min-h-[44px] rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)] disabled:cursor-not-allowed disabled:opacity-40"/>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
-
-        <div className={embedded ? 'space-y-1.5 py-3 lg:pr-4' : 'space-y-1.5 rounded-[14px] border border-[var(--mano-border)] bg-[var(--mano-bg)] p-3 dark:bg-[var(--mano-surface-soft)]'}>
-          <div className="text-xs font-extrabold text-[var(--mano-info)]">
-            انتخاب برند دوم (ستون چپ):
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {activeCategory.variants.map((v) => {
-              const selected = v.id === rightVariant.id;
-              return (
-                <button
-                  key={v.id}
-                  type="button"
-                  data-testid={`compare-right-${v.id}`}
-                  aria-pressed={selected}
-                  onClick={() => {
-                    setRightId(v.id);
-                    if (leftVariant.id === v.id) {
-                      const alt = activeCategory.variants.find((item) => item.id !== v.id);
-                      if (alt) setLeftId(alt.id);
-                    }
-                  }}
-                  className={`min-h-[44px] rounded-full border px-2.5 text-xs font-bold transition-colors ${
-                    selected
-                      ? 'border-[var(--mano-info)] bg-[var(--mano-info)] text-[var(--mano-on-primary)]'
-                      : 'border-[var(--mano-border)] bg-[var(--mano-surface)] text-[var(--mano-ink)]'
-                  }`}
-                >
-                  {v.nameFa.split(' (')[0]}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      )}
+        {!showResults && <p className="text-sm text-[var(--mano-muted)]">نتیجه پس از انتخاب دو محصول متفاوت نمایش داده می‌شود.</p>}
+      </fieldset>
 
       {showResults ? <>
       <p className="border-s-2 border-[var(--mano-primary-border)] ps-3 text-xs leading-6 text-[var(--mano-muted)]" data-testid="compare-serving-basis-note">

@@ -1,0 +1,65 @@
+{
+  "scope": "Verified visually from locally materialized files",
+  "clinicalApproval": false,
+  "publication": "pending complete label and asset review",
+  "supersedes": "Previous filename mapping was incorrect",
+  "records": [
+    {
+      "filename": "IMG_6398.jpeg",
+      "name": "Biofant Baby",
+      "pack": "15 mL",
+      "label": "Probiotic & Prebiotic Drops"
+    },
+    {
+      "filename": "IMG_6400.jpeg",
+      "name": "Bio-Basics Children",
+      "pack": "30 chewable tablets",
+      "label": "Multivitamin and multimineral"
+    },
+    {
+      "filename": "IMG_6401.jpeg",
+      "name": "Bio Sleep Melatonin",
+      "pack": "180 mL",
+      "label": "2 mg/5 mL syrup"
+    },
+    {
+      "filename": "IMG_6403.jpeg",
+      "name": "BioFormula Vitamin A+D3",
+      "pack": "15 mL",
+      "label": "1500 IU A + 400 IU D3 as printed; basis unverified"
+    },
+    {
+      "filename": "IMG_6404.jpeg",
+      "name": "BioproSyn",
+      "pack": null,
+      "label": "Liposomal Iron Drops"
+    },
+    {
+      "filename": "IMG_6405.jpeg",
+      "name": "Vita Khosh L-Arginine",
+      "pack": "200 mL",
+      "label": "Low resolution; identity visible"
+    },
+    {
+      "filename": "IMG_6407.webp",
+      "name": "PediAmond",
+      "pack": "",
+      "label": "3 Amino Complex: L-ornithine, L-arginine, L-lysine"
+    },
+    {
+      "filename": "IMG_6408.webp",
+      "name": "L-Arginine Chocolate",
+      "pack": "180 mL",
+      "label": "500 mg/6 mL as printed"
+    }
+  ],
+  "unverifiedFiles": [
+    "IMG_6402.jpeg",
+    "IMG_6406.jpeg"
+  ],
+  "corrections": [
+    "Do not map Bio Sleep to Royal Sleep",
+    "Do not map chocolate arginine to Vita Khosh",
+    "Do not infer doses from front labels"
+  ]
+}

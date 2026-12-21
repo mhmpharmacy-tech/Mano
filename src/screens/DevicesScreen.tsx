@@ -8,6 +8,7 @@ import { InteractiveOralSyringeLabCard, InteractiveThermometerLabCard } from '..
 import { ProductComparisonSection } from '../components/ProductComparisonSection.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
+import { MedicationUseAcademyPanel } from '../components/MedicationUseAcademyPanel.tsx';
 
 export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideId}) => {
   const { navigate } = useMano();
@@ -18,14 +19,17 @@ export const DevicesScreen: React.FC<{initialGuideId?:string}> = ({initialGuideI
   return (
     <div className="mano-sheet" data-testid="devices-screen">
       <ManoPageHeader
-        eyebrowFa="آزمایشگاه تجهیزات خانگی"
-        titleFa="تجهیزات پایش و مراقبت خانگی کودک"
-        descriptionFa="اصول علمی استفاده از دماسنج دیجیتال، سرنگ خوراکی، اسپیسر، نبولایزر، بخور سرد و ترازوی رشد"
+        eyebrowFa="آموزش مصرف دارو و تجهیزات"
+        titleFa="آموزش تعاملی مصرف دارو و تجهیزات خانگی کودک"
+        descriptionFa="اسپری تنفسی و بینی، سوسپانسیون آنتی‌بیوتیک، قطره چشمی و گوشی، مولتی‌ویتامین، سرنگ مدرج و دماسنج دیجیتال"
         accentTone="sky"
         variant="sheet"
         className="mano-page-intro"
         onBackHome={() => navigate({ name: 'home' })}
       />
+
+      {/* Interactive Medication Use Academy (Checklists, Timers & Discard-Date Trackers) */}
+      <MedicationUseAcademyPanel initialGuideId={initialGuideId} />
 
       {/* Intro Banner */}
       <section className="mano-sheet-section mano-sheet-band-sage grid grid-cols-1 items-center gap-5 md:grid-cols-3">

@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import packRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
 import ownerCatalogScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import unifiedCatalog from '../data/clinical-rules/unified-product-review.json';
 import test from 'node:test';
@@ -38,10 +41,10 @@ test('owner-authorized Daana photos show only the exact selected package', () =>
   assert.equal(jaber?.visual.clinicalApprovalGranted, false);
   assert.equal(atlasProductPhotoState('family:cephalexin-jaber-250').kind, 'available');
 });
-test('excluded products never appear in the unified catalog or consultation draft',()=>{
+test('public identity exceptions do not imply an approved photo',()=>{
   assert.equal(findPublicAtlasProduct('family:tamavir-60-75'),undefined);
-  assert.equal(atlasQuestionDraft('atlas:family:tamavir-60-75'),'');
-  assert.ok(!publicAtlasProducts.some(p=>p.key==='family:tamavir-60-75'));
+  assert.ok(atlasQuestionDraft('atlas:family:tamavir-60-75').includes('تاماویر'));
+  assert.ok(publicAtlasProducts.some(p=>p.key==='family:tamavir-60-75'));
   assert.ok(searchPublicAtlasProducts('').some(p=>p.key==='family:cephalexin-dana-250'));
 });
 test('explicit duplicate package alias stays visual-only',()=>{
@@ -57,15 +60,11 @@ test('text-only active products support direct detail and consultation without c
   assert.equal(findActiveAtlasProduct(product.key)?.name,product.name);
   assert.equal(findPublicAtlasProduct(product.key),undefined);
   assert.ok(atlasQuestionDraft('atlas:'+product.key).includes(product.name.slice(0,100)));
-  assert.equal(findActiveAtlasProduct('family:tamavir-60-75'),undefined);
+  assert.equal(findActiveAtlasProduct('family:tamavir-60-75')?.reportedIdentity?.strength,'60 mg/5 mL');
 });
 
 test('a different-strength medicine is discoverable by name but cannot display the alternate pack', () => {
   const targets = [
-    'family:pulmicort-cobel-neb-025',
-    'family:flixotide-armad-mdi-125',
-    'family:cephalexin-loghman-250',
-    'family:cephalexin-kowsar-250',
     'family:acetaminophen-daroupakhsh-rectal-325',
   ];
   for (const key of targets) {
@@ -73,15 +72,18 @@ test('a different-strength medicine is discoverable by name but cannot display t
     assert.ok(findPublicAtlasProduct(key)?.representative, key);
     assert.deepEqual(atlasProductPhotoState(key), { kind: 'different-strength' }, key);
   }
-  for (const key of ['family:pulmicort-cobel-neb-05', 'base:kharazmi-adsol']) {
+  for (const key of ['family:pulmicort-cobel-neb-05', 'family:cephalexin-loghman-250', 'family:cephalexin-kowsar-250', 'family:coamoxiclav-tehranchemie-125', 'base:kharazmi-adsol']) {
     assert.equal(atlasProductPhotoState(key).kind, 'available', key);
   }
 });
 
-test('medicine representatives cannot borrow another manufacturer or an unverified source', () => {
-  for (const key of ['family:cephalexin-jaber-125', 'family:loratadine-tehranchemie-60', 'family:minophen-minoo']) {
-    assert.notEqual(atlasProductPhotoState(key).kind, 'available', key);
-  }
+test('only explicitly approved same-identity family mappings may show another manufacturer', () => {
+  const cephalexin = atlasProductPhotoState('family:cephalexin-jaber-125');
+  assert.ok(cephalexin.kind === 'available' && cephalexin.entry.familyIdentityReference && cephalexin.entry.representative);
+  assert.match(cephalexin.entry.visual.sourceName ?? '', /بازسازی/);
+  assert.notEqual(atlasProductPhotoState('family:loratadine-tehranchemie-60').kind, 'available');
+  const flixotide=atlasProductPhotoState('family:flixotide-armad-mdi-125');
+  assert.ok(flixotide.kind==='available' && flixotide.entry.representative && flixotide.entry.visual.regionalPhotographicReference);
   assert.equal(atlasProductPhotoState('family:bromhexine-kharazmi-120').kind, 'available');
 });
 
@@ -95,7 +97,9 @@ test('Atlas filters Pulmicort by its written strength without changing photo pol
   assert.deepEqual(searchPublicAtlasProducts('pulmicort 25'), []);
   assert.deepEqual(searchPublicAtlasProducts('pulmicort 0.25 mg/2 mL'), []);
   assert.deepEqual(searchPublicAtlasProducts('pulmicort 0.25', 'supplement'), []);
-  assert.deepEqual(atlasProductPhotoState(lower), { kind: 'different-strength' });
+  const photo=atlasProductPhotoState(lower);
+  assert.ok(photo.kind==='available' && photo.entry.visual.regionalPhotographicReference);
+  assert.equal(photo.entry.product.reportedIdentity?.strength,'0.25 mg/mL');
 });
 
 test('a written 250 mg/5 mL query does not inherit strength from a different pack', () => {
@@ -116,12 +120,13 @@ test('local Lens preserves direct catalog reference and compares literal identit
   assert.ok(c);
   assert.equal(c.referenceKind,'appearance_reference');
   assert.equal(c.rows.find(x=>x.key==='strength')?.status,'different_text');
-  for(const query of ['', '250','تاماویر'])assert.equal(findLensLabelCandidates(query).total,0);
+  for(const query of ['', '250'])assert.equal(findLensLabelCandidates(query).total,0);
+  assert.equal(findLensLabelCandidates('تاماویر').candidates[0]?.referenceKind,'none');
 });
 test('local Lens leaves unentered identity unknown and does not infer a photo from another strength',()=>{
   const c=findLensLabelCandidates('پالمیکورت').candidates.find(x=>x.product.key==='family:pulmicort-cobel-neb-025');
   assert.ok(c);
-  assert.equal(c.referenceKind,'different_strength');
+  assert.equal(c.referenceKind,'representative');
   assert.ok(c.rows.every(x=>x.status==='unknown'));
 });
 
@@ -132,9 +137,13 @@ test('local Lens leaves unentered identity unknown and does not infer a photo fr
   assert.equal(findPublicAtlasProduct(old), undefined);
   assert.equal(atlasQuestionDraft('atlas:'+old), '');
   assert.ok(!publicAtlasProducts.some(p => p.key === old));
+  assert.doesNotMatch(findActiveAtlasProduct(current)?.name ?? '', /AL\s*110/i);
   const state = atlasProductPhotoState(current);
   assert.equal(state.kind, 'available');
-  if (state.kind === 'available') assert.equal(state.entry.visual.productKey, current);
+  if (state.kind === 'available') {
+    assert.equal(state.entry.visual.productKey, current);
+    assert.doesNotMatch(state.entry.visual.name, /AL\s*110/i);
+  }
 });
 
 test('retired NAN AL110 searches do not list NAN LF as a replacement', () => {
@@ -194,4 +203,46 @@ test('owner-authorized 325 mg Pharma Chemie illustration does not spill into Dar
   assert.equal(image.entry.visual.labelTextVerified,false);
   assert.equal(image.entry.product.reportedIdentity?.strength,'325 mg');
   assert.equal(atlasProductPhotoState('family:acetaminophen-daroupakhsh-rectal-325').kind,'different-strength');
+});
+
+test('reviewed regional family photos retain their actual source brand and nonclinical scope', () => {
+  for (const [key, source] of [
+    ['family:budecort-koushan-neb-05', /Budecort/],
+    ['family:albendazole-cipla-400', /Bendex-400/],
+    ['family:kingazole-rayan-400', /Bendex-400/],
+  ] as const) {
+    const photo = atlasProductPhotoState(key);
+    assert.ok(photo.kind === 'available' && photo.entry.representative);
+    assert.ok(photo.entry.visual.regionalPhotographicReference);
+    assert.match(photo.entry.visual.sourceName ?? '', source);
+    assert.equal(photo.entry.visual.clinicalApprovalGranted, false);
+    assert.equal(photo.entry.visual.labelTextVerified, false);
+  }
+  const cipro = atlasProductPhotoState('family:ciprofloxacin-dana-unitdose-05');
+  assert.ok(cipro.kind === 'available' && cipro.entry.representative);
+  assert.equal(cipro.entry.visual.imageOrigin, 'manufacturer_pack_render');
+  assert.equal(cipro.entry.visual.clinicalApprovalGranted, false);
+  assert.match(cipro.entry.visual.limitation ?? '', /۰٫۲۵.*۰٫۵/);
+  const phen = atlasProductPhotoState('family:phenolglycerin-kimiagar-10');
+  assert.ok(phen.kind === 'available' && phen.entry.visual.regionalPhotographicReference);
+  assert.equal(phen.entry.visual.labelTextVerified, false);
+});
+
+test('manufacturer pack artwork retains its original and lossless display hashes', () => {
+  for (const row of packRenders.entries) {
+    for (const [path, expected] of [['../../public'+row.path,row.sha256],['../../'+row.sourceOriginal,row.sourceSha256]]) {
+      const bytes=readFileSync(new URL(path,import.meta.url));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);
+    }
+    assert.equal(row.imageOrigin,'manufacturer_pack_render');
+    assert.equal(row.clinicalApprovalGranted,false);
+  }
+});
+
+
+test('Persian package spelling variants find the corresponding intake records', () => {
+  assert.deepEqual(searchPublicAtlasProducts('کولدا ماریس').map(p => p.key).sort(),
+    ['pack:colda-maris-plus-20', 'pack:colda-maris-pro-20']);
+  assert.ok(searchPublicAtlasProducts('ایویکیدز').some(p => p.key === 'pack:eviderm-evikids-head-body-200'));
+  assert.ok(searchPublicAtlasProducts('ساپو زینک').some(p => p.key === 'pack:saponine-sapo-zinc-200'));
 });

@@ -55,7 +55,7 @@ class ProductAtlasNativeSearchTest {
         }
         assertFalse(searchNativeAtlasKeys("NAN AL 110 400 g") { files.getValue(it) }.contains(lf))
         assertEquals(listOf("family:pulmicort-cobel-neb-025"), searchNativeAtlasKeys("Pulmicort") { files.getValue(it) })
-        assertEquals("شیرخشک NAN Expertpro LF بدون لاکتوز — مستقل از AL 110", resolveNativeAtlasName(lf) { files.getValue(it) })
+        assertEquals("شیرخشک NAN Expertpro LF بدون لاکتوز", resolveNativeAtlasName(lf) { files.getValue(it) })
     }
 
     @Test fun catalogLookupIncludesTextOnlyAndExcludesRemovedProducts() {

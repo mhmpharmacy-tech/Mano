@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "baselineMain": "9be36347f5e81e54812d7749b1a1e4df40d0550e",
+  "scope": "shelf_intake_review",
+  "existing": [
+    "family:dentikid-barij",
+    "family:bb-cold-goldaru",
+    "pack:dineh-gripe-water-120"
+  ],
+  "publishedVisualReferences": [
+    "pack:shelf-behnitis",
+    "pack:shelf-anti-reflux-b",
+    "pack:shelf-persica",
+    "pack:shelf-althadin",
+    "pack:shelf-myrtex",
+    "pack:shelf-melissan",
+    "pack:shelf-babysed",
+    "pack:shelf-senagol",
+    "pack:shelf-nonapick",
+    "pack:shelf-laxaricin",
+    "pack:shelf-plantagel"
+  ],
+  "pending": [
+    {
+      "name": "Mucolin 8",
+      "reason": "قطر و شکل و سازنده بسته نارنجی خوانا نیست؛ محلول ۴ میلی‌گرم موجود معادل نیست."
+    },
+    {
+      "name": "Peponen",
+      "reason": "بسته در حاشیه است و بازسازی موجود نشان سازنده را دقیق حفظ نکرد."
+    },
+    {
+      "name": "Urtica ZB",
+      "reason": "نمای کامل بسته و نشان سازنده نیازمند تطبیق است."
+    },
+    {
+      "name": "Vitagnus",
+      "reason": "فقط ضلع جعبه خواناست."
+    },
+    {
+      "name": "Shirafza",
+      "reason": "بسته در پایین تصویر ناقص است."
+    }
+  ],
+  "clinicalApprovalGranted": false
+}

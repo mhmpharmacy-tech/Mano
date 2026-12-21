@@ -146,7 +146,7 @@ private fun buildEducationalSampleCareCard(): CareCardDto =
     doseAmount = "مطابق توصیه داروساز/وزن کودک",
     frequency = "در صورت نیاز، با فاصله حداقل ۴ تا ۶ ساعت",
     duration = "حداکثر ۴۸ تا ۷۲ ساعت تا ویزیت پزشک",
-    precautions = "در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا بیشتر، بی‌حالی شدید، تنگی نفس یا تشنج فوراً با اورژانس ۱۱۵ تماس بگیرید.",
+    precautions = "در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا بیشتر، بی‌حالی شدید، تنگی نفس یا تشنج بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید.",
     pharmacyNameFa = "نمونه آموزشی شبکه داروخانه‌های مانو",
     version = 1,
     shareToken = "SAMPLE-MANO-LOOP",
@@ -241,8 +241,8 @@ private fun CareCardsContent(
       val result = FirebaseFunctions.getInstance("us-central1").getHttpsCallable(name).call(args).await().data
       val parsed =
         (result as? List<*>).orEmpty()
-          .filterIsInstance<Map<*, *>>()
-          .mapNotNull { row ->
+.filterIsInstance<Map<*, *>>()
+.mapNotNull { row ->
             val pharmacyId = (row["pharmacyId"] as? String)?.trim().orEmpty()
             val caseId = (row["caseId"] as? String)?.trim().orEmpty()
             if (pharmacyId.isBlank() || caseId.isBlank()) return@mapNotNull null
@@ -292,10 +292,10 @@ private fun CareCardsContent(
             Box(
               modifier =
                 Modifier
-                  .size(62.dp)
-                  .clip(CircleShape)
-                  .background(if (isDark) colors.elevated else SoftSage)
-                  .border(1.2.dp, forestAccent.copy(alpha = 0.35f), CircleShape),
+.size(62.dp)
+.clip(CircleShape)
+.background(if (isDark) colors.elevated else SoftSage)
+.border(1.2.dp, forestAccent.copy(alpha = 0.35f), CircleShape),
               contentAlignment = Alignment.Center,
             ) {
               Image(
@@ -797,7 +797,7 @@ private fun CareCardPresentation(
       // Critical Red Precautions Box
       val precautionText =
         card.precautions.ifBlank {
-          "در صورت بروز علائم هشدار (تنگی نفس، بی‌حالی شدید، تشنج یا تب ۳۸ درجه در نوزاد زیر ۳ ماه) بلافاصله با اورژانس ۱۱۵ تماس بگیرید."
+          "در صورت بروز علائم هشدار (تنگی نفس، بی‌حالی شدید، تشنج یا تب ۳۸ درجه در نوزاد زیر ۳ ماه) بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید."
         }
       Surface(
         color = manoTintedSurface(DangerSurface, DarkCoral, lightAlpha = 0.92f, darkAlpha = 0.16f),

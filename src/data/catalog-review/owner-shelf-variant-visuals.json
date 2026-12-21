@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "variantId": "hyg_hydroderm_wash",
+      "path": "/assets/images/shelf-reference-reconstructions/7a498d7be954e2e913fc5147a4548e6d3b9a9704515d55df256a5b42f6552d8c.webp",
+      "sha256": "7a498d7be954e2e913fc5147a4548e6d3b9a9704515d55df256a5b42f6552d8c",
+      "visualKind": "reference_reconstruction",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "originalPath": "docs/review/source-originals/20261221-kid-shelf/IMG_6531.webp",
+      "originalSha256": "8fe5309706d1762084c3b12f9598587d143e762285b9c1341beabd876c8abebb"
+    }
+  ]
+}

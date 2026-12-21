@@ -29,8 +29,10 @@ import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.Medication
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.QrCodeScanner
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -56,9 +58,16 @@ import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.parseActualDoseTimeMs
 import com.example.domain.util.isRecordedDoseAmountValid
 import com.example.domain.util.FeverDoseTimelineSnapshot
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.ui.draw.clip
+import com.example.domain.util.DoseCountdownFamily
+import com.example.domain.util.DoseCountdownState
+import com.example.domain.util.FeverDoseCountdownEngine
 import com.example.domain.util.LiquidDoseVisualizerEngine
 import com.example.domain.util.LiquidFormulationId
 import com.example.domain.util.PersianNormalizer
+import kotlinx.coroutines.delay
 import com.example.ui.components.AlertSeverity
 import com.example.ui.components.ManoButton
 import com.example.ui.components.ManoButtonVariant
@@ -128,6 +137,16 @@ fun FeverDoseCalculatorScreen(
     }
 
   var labelConfirmed by remember(childProfile, childBirthDateEpochMs, selectedFormulation, ageMonthsText, weightKgText) { mutableStateOf(false) }
+  var nowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
+  LaunchedEffect(Unit) {
+    while (true) {
+      delay(1_000L)
+      nowMs = System.currentTimeMillis()
+    }
+  }
+  val countdown = remember(selectedFormulation, timelineSnapshot, nowMs) {
+    FeverDoseCountdownEngine.evaluate(selectedFormulation, timelineSnapshot, nowMs)
+  }
   val tealAccent = manoSemanticAccent(DeepTeal, DarkPrimary)
   val haptic = LocalHapticFeedback.current
 
@@ -242,6 +261,120 @@ fun FeverDoseCalculatorScreen(
               modifier = Modifier.weight(1f),
               testTag = "dose_calc_ask_pharmacist_btn",
             )
+          }
+        }
+      }
+
+      item {
+        val colors = ManoTheme.colors
+        val isUrgentCountdown =
+          countdown.state == DoseCountdownState.WAITING ||
+            countdown.state == DoseCountdownState.CAP_REACHED ||
+            countdown.state == DoseCountdownState.OVERLAP_REVIEW
+        val containerColor = when {
+          isUrgentCountdown -> colors.coral.container.copy(alpha = if (colors.isDark) 0.45f else 0.7f)
+          countdown.state == DoseCountdownState.ELAPSED -> colors.olive.container.copy(alpha = if (colors.isDark) 0.42f else 0.65f)
+          else -> colors.sage.container.copy(alpha = if (colors.isDark) 0.3f else 0.45f)
+        }
+        val borderColor = when {
+          isUrgentCountdown -> colors.coral.border
+          countdown.state == DoseCountdownState.ELAPSED -> colors.olive.border
+          else -> colors.sage.border
+        }
+        val accentInk = when {
+          isUrgentCountdown -> colors.coral.accentInk
+          countdown.state == DoseCountdownState.ELAPSED -> colors.olive.accentInk
+          else -> colors.sage.accentInk
+        }
+
+        Surface(
+          color = containerColor,
+          shape = ManoComponentDefaults.CardShape,
+          border = BorderStroke(1.dp, borderColor),
+          modifier = Modifier.fillMaxWidth().testTag("dose_countdown_card"),
+        ) {
+          Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                  Icon(Icons.Rounded.Schedule, contentDescription = null, tint = accentInk, modifier = Modifier.size(16.dp))
+                  Text(
+                    text = "شمارشگر زنده فاصله دوز (${countdown.familyLabelFa})",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = accentInk,
+                  )
+                }
+                Text(
+                  text = countdown.headlineFa,
+                  style = MaterialTheme.typography.titleSmall,
+                  fontWeight = FontWeight.ExtraBold,
+                  color = colors.ink,
+                )
+                Text(
+                  text = countdown.sublineFa,
+                  style = MaterialTheme.typography.bodySmall,
+                  color = colors.muted,
+                )
+                countdown.lastDoseLabelFa?.let { label ->
+                  Text(
+                    text = "آخرین نوبت ثبت‌شده: $label · ${PersianNormalizer.toPersianDigits(countdown.dosesLast24h.toString())} از ${PersianNormalizer.toPersianDigits(countdown.maxDoses24h.toString())} نوبت",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.ink,
+                  )
+                }
+              }
+              if (countdown.family != DoseCountdownFamily.OTHER) {
+                Spacer(Modifier.width(8.dp))
+                Surface(
+                  color = manoCardSurface(),
+                  shape = RoundedCornerShape(14.dp),
+                  border = BorderStroke(1.dp, borderColor),
+                  modifier = Modifier.testTag("dose_countdown_timer"),
+                ) {
+                  Column(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                  ) {
+                    Text(
+                      text = if (countdown.remainingMs > 0L) countdown.countdownHhMmSsFa else countdown.countdownHhMmFa,
+                      style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
+                      fontWeight = FontWeight.ExtraBold,
+                      color = accentInk,
+                    )
+                    Text(
+                      text = if (countdown.state == DoseCountdownState.WAITING) "تا پایان فاصله"
+                      else "فاصله ${PersianNormalizer.toPersianDigits(countdown.minIntervalHours.toString())} ساعته",
+                      style = MaterialTheme.typography.labelSmall,
+                      color = colors.muted,
+                    )
+                  }
+                }
+              }
+            }
+
+            if (countdown.family != DoseCountdownFamily.OTHER && countdown.dosesLast24h > 0) {
+              LinearProgressIndicator(
+                progress = { countdown.elapsedFraction.coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(6.dp)),
+                color = if (isUrgentCountdown) colors.coral.accent else colors.olive.accent,
+                trackColor = manoBorderColor().copy(alpha = 0.5f),
+              )
+            }
+
+            countdown.crossFormulationWarningFa?.let { warning ->
+              SeverityAlert(
+                severity = AlertSeverity.DANGER,
+                title = "هشدار تداخل فرم یا غلظت دارو",
+                body = warning,
+                modifier = Modifier.testTag("dose_cross_formulation_warning"),
+              )
+            }
           }
         }
       }

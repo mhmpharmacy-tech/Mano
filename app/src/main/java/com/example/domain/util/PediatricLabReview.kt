@@ -110,7 +110,7 @@ object PediatricLabReview {
       PediatricLabRedFlagSpec(
         id = "dehydration_or_breathing_distress",
         labelFa = "خواب‌آلودگی شدید، تنگی نفس، تشنج یا ناتوانی در نوشیدن مایعات",
-        urgentAdviceFa = "معطل پاسخ آزمایش نمانید؛ بلافاصله با اورژانس ۱۱۵ تماس بگیرید یا به اورژانس مراجعه کنید.",
+        urgentAdviceFa = "معطل پاسخ آزمایش نمانید؛ بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید.",
       ),
     )
 
@@ -319,7 +319,7 @@ object PediatricLabReview {
           evaluations = evaluations,
           activeRedFlags = activeRedFlags,
           urgency = LabReviewUrgency.URGENT_PHYSICIAN_OR_115,
-          headlineFa = "هشدار فوری: نیازمند ارزیابی سریع پزشک یا تماس با ۱۱۵",
+          headlineFa = "هشدار فوری: نیازمند ارزیابی سریع پزشک یا مراجعه فوری به مرکز اورژانس",
           actionGuidanceFa =
             "دست‌کم یک نشانه هشدار انتخاب شده است. هرگز به اتکای نتیجه آزمایش مراجعه اورژانسی را به تعویق نیندازید و برگه آزمایش را همراه خود به پزشک یا اورژانس ببرید.",
           nonDiagnosticDisclaimerFa = NON_DIAGNOSTIC_DISCLAIMER_FA,
