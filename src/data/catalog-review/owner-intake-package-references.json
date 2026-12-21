@@ -2731,9 +2731,15 @@
       "pack": "۷۵ گرم",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://www.davacenter.com/product/ardene-baby-moisturizing-cream-75g/",
-      "photo": null
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://ebneyamin.ir/Store/ardene-baby-moisturizing-cream-75-g/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ardene-baby-moisturizing-75.webp",
+        "sha256": "a5bfa3b3e8a3b69f20fa7e9b2b08d751b6b1b62de705115857a094c4c5951f31",
+        "originalSha256": "0ab0f212cbb01f0f0179786e216694307e70f1a4c1fd9e47229e34ca528396df",
+        "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2024/07/1623201561202681011.webp",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:firooz-baby-body-lavender-300",
@@ -2746,9 +2752,15 @@
       "pack": "۳۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/firooz-baby-body-shampoo-with-lavender/",
-      "photo": null
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/firooz-baby-body-shampoo-with-lavender/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-firooz-baby-body-lavender-300.webp",
+        "sha256": "b5dada249da6038e50577288b3e1b473fb08b5ac267df4ee347706e18419914b",
+        "originalSha256": "6939c00a42c968233deb818680e7e2a7915d84d9454f16b291d0f917ed2a39ad",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Firooz-Baby-Body-Shampoo-With-Lavender-300-ml.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:gmp-prodigest-30",
@@ -2761,9 +2773,15 @@
       "pack": "۳۰ عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://daroozhi.com/product/کپسول-پرودایجست-گسترش-میلاد-فارمد-30-عدد/",
-      "photo": null
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-gmp-prodigest-30.webp",
+        "sha256": "8cab9a97e7634a360c7d138c488b19ae6467cb61d9fbcb9b7deb14c023a63a4b",
+        "originalSha256": "af80d31ff3fe202c0ef7b4306e66e095ec591362d620d419076f8d8974e94383",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Prodigest-Pouya-30-Caps.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:gmp-proflor-pouya-10",
@@ -2776,9 +2794,15 @@
       "pack": "۱۰ عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "retailer_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-gmp-proflor-pouya-10.webp",
+        "sha256": "7c28fbf9f4a64b5e99f1d374a358004d99425a6959c2c8603b92b219565acbcd",
+        "originalSha256": "614644abfb8ddcdac01f114b45aa55a1353753afd06dff91cc245c726fd478f2",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Proflor-Pouya-Caps.jpg",
+        "rights": "retailer_published_source"
+      }
     },
     {
       "key": "pack:ardene-healing-soothing-50",
@@ -2791,9 +2815,15 @@
       "pack": "۵۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://ebneyamin.ir/Store/ardene-healing-and-soothing-cream-50-ml/",
-      "photo": null
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/ardene-healing-and-soothing-cream-50-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ardene-healing-soothing-50.webp",
+        "sha256": "544f3be50167370e3f1baab0880aef27e4c2ecf5c3ab57cb9d8f07b8fa66f47f",
+        "originalSha256": "3a51f7a0da71e2b7808286a916854e3733a374c0ee0858ee3d722a3098175e65",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/07/Ardene-Healing-And-Soothing-Cream-50ml.jpg",
+        "rights": "retailer_published_source"
+      }
     }
   ]
 }

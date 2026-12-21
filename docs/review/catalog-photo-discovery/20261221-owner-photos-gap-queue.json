@@ -32,21 +32,23 @@
       "photo": 2,
       "nameEn": "Ardene Baby Moisturizing Cream",
       "nameFa": "کرم مرطوب‌کننده کودک آردن",
-      "status": "market_reference_added",
+      "status": "visual_reference_added",
       "related": null,
-      "notes": "۷۵ گرم روی تصویر؛ رکورد مستقل دقیق احراز نشد؛ تصویر اختصاصی هنوز ثبت نشده",
+      "notes": "تصویر منبع بررسی و استاندارد شد؛ تأیید بالینی صادر نشده است.",
       "catalogKey": "pack:ardene-baby-moisturizing-75",
-      "sourceUrl": "https://www.davacenter.com/product/ardene-baby-moisturizing-cream-75g/"
+      "sourceUrl": "https://ebneyamin.ir/Store/ardene-baby-moisturizing-cream-75-g/",
+      "photoPath": "/assets/images/products/mano-intake-ardene-baby-moisturizing-75.webp"
     },
     {
       "photo": 3,
       "nameEn": "Firooz Baby Body Shampoo Lavender",
       "nameFa": "شامپو بدن کودک فیروز اسطوخودوس",
-      "status": "market_reference_added",
+      "status": "visual_reference_added",
       "related": "hyg_firooz_shampoo",
-      "notes": "۳۰۰ میلی‌لیتر؛ مدل بدن اسطوخودوس از شامپو بچه عمومی تفکیک شود؛ تصویر اختصاصی هنوز ثبت نشده",
+      "notes": "تصویر منبع بررسی و استاندارد شد؛ تأیید بالینی صادر نشده است.",
       "catalogKey": "pack:firooz-baby-body-lavender-300",
-      "sourceUrl": "https://ebneyamin.ir/Store/firooz-baby-body-shampoo-with-lavender/"
+      "sourceUrl": "https://asamdaroo.com/product/firooz-baby-body-shampoo-with-lavender/",
+      "photoPath": "/assets/images/products/mano-intake-firooz-baby-body-lavender-300.webp"
     },
     {
       "photo": 4,
@@ -84,21 +86,23 @@
       "photo": 6,
       "nameEn": "ProDigest",
       "nameFa": "پرودایجست گسترش میلاد فارمد",
-      "status": "market_reference_added",
+      "status": "visual_reference_added",
       "related": null,
-      "notes": "پروبیوتیک؛ ۳۰ روی بسته به نظر می‌رسد؛ فرم و تعداد تأیید شود؛ تصویر اختصاصی هنوز ثبت نشده",
+      "notes": "تصویر منبع بررسی و استاندارد شد؛ تأیید بالینی صادر نشده است.",
       "catalogKey": "pack:gmp-prodigest-30",
-      "sourceUrl": "https://daroozhi.com/product/کپسول-پرودایجست-گسترش-میلاد-فارمد-30-عدد/"
+      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
+      "photoPath": "/assets/images/products/mano-intake-gmp-prodigest-30.webp"
     },
     {
       "photo": 6,
       "nameEn": "ProFlor Pouya",
       "nameFa": "پروفلور پویا",
-      "status": "market_reference_added",
+      "status": "visual_reference_added",
       "related": null,
-      "notes": "فقط بخشی از بسته خواناست؛ هویت و سازنده بررسی شود؛ تصویر اختصاصی هنوز ثبت نشده",
+      "notes": "تصویر منبع بررسی و استاندارد شد؛ تأیید بالینی صادر نشده است.",
       "catalogKey": "pack:gmp-proflor-pouya-10",
-      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/"
+      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/",
+      "photoPath": "/assets/images/products/mano-intake-gmp-proflor-pouya-10.webp"
     },
     {
       "photo": 7,
@@ -136,11 +140,12 @@
       "photo": 9,
       "nameEn": "Ardene Healing & Soothing Cream",
       "nameFa": "کرم التیام‌بخش آردن",
-      "status": "market_reference_added",
+      "status": "visual_reference_added",
       "related": "hyg_ardene_diaper",
-      "notes": "زینک اکساید ۱۵٪، روغن ماهی، آلوئه ورا و ویتامین A؛ از کرم پای کودک تفکیک شود؛ تصویر اختصاصی هنوز ثبت نشده",
+      "notes": "تصویر منبع بررسی و استاندارد شد؛ تأیید بالینی صادر نشده است.",
       "catalogKey": "pack:ardene-healing-soothing-50",
-      "sourceUrl": "https://ebneyamin.ir/Store/ardene-healing-and-soothing-cream-50-ml/"
+      "sourceUrl": "https://asamdaroo.com/product/ardene-healing-and-soothing-cream-50-ml/",
+      "photoPath": "/assets/images/products/mano-intake-ardene-healing-soothing-50.webp"
     }
   ],
   "excludedFromPediatricScope": [
