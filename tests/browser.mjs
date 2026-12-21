@@ -1167,8 +1167,13 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       await catalog.locator('[data-atlas-product-link="'+key+'"]').waitFor();
       const result = catalog.locator("ul > li");
       assert.equal(await result.count(), 1);
-      assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست/);
-      assert.equal(await result.locator("img").count(), 0, "Restricted reference must remain detail-only");
+      if (key === "family:alltone-folimax-30") {
+        assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /تصویر نماینده؛ عکس دقیق این فرآورده نیست/);
+        assert.equal(await result.locator("img").count(), 1, "Folimax has a labeled photographic reference");
+      } else {
+        assert.match(await result.getByTestId("atlas-result-photo-status").textContent(), /مرجع تصویری عمومی در صفحه اختصاصی؛ توصیه مصرف کودک نیست/);
+        assert.equal(await result.locator("img").count(), 0, "Restricted reference must remain detail-only");
+      }
     }
     await search.fill("استامینوفن فارماشیمی");
     const resultFor = (key) => catalog.locator("ul > li").filter({ has: page.locator('[data-atlas-product-link="'+key+'"]') });

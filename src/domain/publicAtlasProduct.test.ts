@@ -62,7 +62,6 @@ test('text-only active products support direct detail and consultation without c
 
 test('a different-strength medicine is discoverable by name but cannot display the alternate pack', () => {
   const targets = [
-    'family:pulmicort-cobel-neb-025',
     'family:acetaminophen-daroupakhsh-rectal-325',
   ];
   for (const key of targets) {
@@ -76,7 +75,7 @@ test('a different-strength medicine is discoverable by name but cannot display t
 });
 
 test('medicine representatives cannot borrow another manufacturer or an unverified source', () => {
-  for (const key of ['family:cephalexin-jaber-125', 'family:loratadine-tehranchemie-60', 'family:minophen-minoo']) {
+  for (const key of ['family:cephalexin-jaber-125', 'family:loratadine-tehranchemie-60']) {
     assert.notEqual(atlasProductPhotoState(key).kind, 'available', key);
   }
   const flixotide=atlasProductPhotoState('family:flixotide-armad-mdi-125');
@@ -94,7 +93,9 @@ test('Atlas filters Pulmicort by its written strength without changing photo pol
   assert.deepEqual(searchPublicAtlasProducts('pulmicort 25'), []);
   assert.deepEqual(searchPublicAtlasProducts('pulmicort 0.25 mg/2 mL'), []);
   assert.deepEqual(searchPublicAtlasProducts('pulmicort 0.25', 'supplement'), []);
-  assert.deepEqual(atlasProductPhotoState(lower), { kind: 'different-strength' });
+  const photo=atlasProductPhotoState(lower);
+  assert.ok(photo.kind==='available' && photo.entry.visual.regionalPhotographicReference);
+  assert.equal(photo.entry.product.reportedIdentity?.strength,'0.25 mg/mL');
 });
 
 test('a written 250 mg/5 mL query does not inherit strength from a different pack', () => {
@@ -120,7 +121,7 @@ test('local Lens preserves direct catalog reference and compares literal identit
 test('local Lens leaves unentered identity unknown and does not infer a photo from another strength',()=>{
   const c=findLensLabelCandidates('پالمیکورت').candidates.find(x=>x.product.key==='family:pulmicort-cobel-neb-025');
   assert.ok(c);
-  assert.equal(c.referenceKind,'different_strength');
+  assert.equal(c.referenceKind,'representative');
   assert.ok(c.rows.every(x=>x.status==='unknown'));
 });
 

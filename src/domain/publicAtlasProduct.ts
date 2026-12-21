@@ -114,7 +114,7 @@ if (regionalPhotos.schemaVersion === 1 && regionalPhotos.scope === 'regional_pho
   for (const row of regionalPhotos.entries) {
     const product = products.get(row.productKey);
     const identity = product?.reportedIdentity;
-    if (!product || photos.has(row.productKey) || row.visualReviewed !== true ||
+    if (!product || (photos.has(row.productKey) && !photos.get(row.productKey)?.representative) || row.visualReviewed !== true ||
         row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
         row.iranianRetailPackVerified !== false || !/^[a-f0-9]{64}$/.test(row.sha256) ||
         row.path !== '/assets/images/regional-pack-references/' + row.sha256 + '.webp' ||
@@ -123,7 +123,7 @@ if (regionalPhotos.schemaVersion === 1 && regionalPhotos.scope === 'regional_pho
       productKey:row.productKey, sourceProductKey:row.productKey, name:row.sourceName,
       sourceName:row.sourceName, path:row.path, visualKind:'photographic_reference', regionalPhotographicReference:true,
       clinicalApprovalGranted:false, labelTextVerified:false,
-      limitation:'عکس بسته مرجع خارجی؛ بسته بازار ایران و متن برچسب مستقل تأیید نشده است.'
+      limitation:'عکس مرجع شناسایی؛ تطابق دقیق بسته بازار ایران و متن برچسب مستقل تأیید نشده است.'
     }});
   }
 }
@@ -173,7 +173,7 @@ function familyVisualReference(key: string) {
 export function atlasProductPhotoState(key: string) {
   const entry = findPublicAtlasProduct(key);
   // A validated same-identity reference takes precedence over a legacy family pin.
-  if (!entry || entry.representative) {
+  if (!entry || (entry.representative && !entry.visual.regionalPhotographicReference)) {
     const family = familyVisualReference(key);
     if (family) return {kind:'available', entry:family} as const;
   }
