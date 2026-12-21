@@ -62,38 +62,6 @@
       "rightsStatus": "owner_attested_reuse; independent_rights_not_verified"
     },
     {
-      "productKey": "pack:dilice-4-lotion-60",
-      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6537.webp",
-      "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6537.webp",
-      "originalPath": "docs/review/source-originals/20261221-kid-shelf/IMG_6537.webp",
-      "originalSha256": "2d9d80cbf7a50586f9433472c747bab47f5551386469de22fc880a0c3fa2980f",
-      "displayPath": "/assets/images/products/mano-intake-dilice-4-lotion-60.webp",
-      "displaySha256": "790d4aca2494458613d26ac2b4c5120293790b289134ef5ff8ffa57a2503faee",
-      "imageOrigin": "owner_shelf_photo_crop",
-      "retrievedOn": "2026-12-21",
-      "visualOwnerDecision": "approved_for_visual_identification",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "rightsStatus": "owner_supplied; independent_rights_not_verified",
-      "marketReferenceUrl": "https://ebneyamin.ir/Store/dilice-dimethicone-4-60ml/"
-    },
-    {
-      "productKey": "pack:nixetrin-1-shampoo-60",
-      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6537.webp",
-      "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6537.webp",
-      "originalPath": "docs/review/source-originals/20261221-kid-shelf/IMG_6537.webp",
-      "originalSha256": "2d9d80cbf7a50586f9433472c747bab47f5551386469de22fc880a0c3fa2980f",
-      "displayPath": "/assets/images/products/mano-intake-nixetrin-1-shampoo-60.webp",
-      "displaySha256": "1329b6a07206c410d28ef55b5fd940bfb8691e5235af7d56ac201ac8111db173",
-      "imageOrigin": "owner_shelf_photo_crop",
-      "retrievedOn": "2026-12-21",
-      "visualOwnerDecision": "approved_for_visual_identification",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "rightsStatus": "owner_supplied; independent_rights_not_verified",
-      "marketReferenceUrl": "https://mosbatesabz.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/"
-    },
-    {
       "productKey": "pack:wee-care-honey-argan-200",
       "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6536.webp",
       "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6536.webp",
@@ -204,22 +172,6 @@
       "labelTextVerified": false,
       "rightsStatus": "owner_supplied; independent_rights_not_verified",
       "marketReferenceUrl": "https://www.ramin24.com/products/84610"
-    },
-    {
-      "productKey": "pack:laminin-baby-cleanser-200",
-      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6531.webp",
-      "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6531.webp",
-      "originalPath": "docs/review/source-originals/20261221-kid-shelf/IMG_6531.webp",
-      "originalSha256": "8fe5309706d1762084c3b12f9598587d143e762285b9c1341beabd876c8abebb",
-      "displayPath": "/assets/images/products/mano-intake-laminin-baby-cleanser-200.webp",
-      "displaySha256": "7cf32eeac72848a6fe5af16fae603db8b7d69122a5616ae4a83aff403ba53e67",
-      "imageOrigin": "owner_shelf_photo_crop",
-      "retrievedOn": "2026-12-21",
-      "visualOwnerDecision": "approved_for_visual_identification",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "rightsStatus": "owner_supplied; independent_rights_not_verified",
-      "marketReferenceUrl": "https://ebneyamin.ir/Store/laminin-liquid-syndet-for-babies-200-ml/"
     }
   ]
 }

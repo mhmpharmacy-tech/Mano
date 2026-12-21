@@ -109,50 +109,6 @@
       "strengthReferenceFa": null
     },
     {
-      "key": "pack:dilice-4-lotion-60",
-      "group": "medicine",
-      "subcategory": "topical",
-      "nameFa": "لوسیون ضد شپش دایلیس ۴٪",
-      "nameEn": "Dilice Dimethicone 4% topical lotion 60 mL",
-      "brand": "دایلیس",
-      "form": "لوسیون",
-      "pack": "۶۰ میلی‌لیتر",
-      "ingredients": "دایمتیکون ۴٪",
-      "market": "iran-pack",
-      "evidenceType": "owner_supplied",
-      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6537.webp",
-      "photo": {
-        "path": "/assets/images/products/mano-intake-dilice-4-lotion-60.webp",
-        "sha256": "790d4aca2494458613d26ac2b4c5120293790b289134ef5ff8ffa57a2503faee",
-        "originalSha256": "2d9d80cbf7a50586f9433472c747bab47f5551386469de22fc880a0c3fa2980f",
-        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6537.webp",
-        "rights": "owner_supplied"
-      },
-      "strengthReferenceFa": "دایمتیکون ۴٪"
-    },
-    {
-      "key": "pack:nixetrin-1-shampoo-60",
-      "group": "medicine",
-      "subcategory": "topical",
-      "nameFa": "شامپو نیکسترین ۱٪ همراه شانه",
-      "nameEn": "Nixetrin Permethrin 1% shampoo + fine comb 60 mL",
-      "brand": "نیکسترین",
-      "form": "شامپو",
-      "pack": "۶۰ میلی‌لیتر",
-      "ingredients": "پرمترین ۱٪",
-      "market": "iran-pack",
-      "evidenceType": "owner_supplied",
-      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6537.webp",
-      "photo": {
-        "path": "/assets/images/products/mano-intake-nixetrin-1-shampoo-60.webp",
-        "sha256": "1329b6a07206c410d28ef55b5fd940bfb8691e5235af7d56ac201ac8111db173",
-        "originalSha256": "2d9d80cbf7a50586f9433472c747bab47f5551386469de22fc880a0c3fa2980f",
-        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6537.webp",
-        "rights": "owner_supplied"
-      },
-      "strengthReferenceFa": "پرمترین ۱٪"
-    },
-    {
       "key": "pack:wee-care-honey-argan-200",
       "group": "skin_care",
       "subcategory": "other",
@@ -300,28 +256,6 @@
       "photo": {
         "path": "/assets/images/products/mano-intake-baby-first-detangling-150.webp",
         "sha256": "843c0f576562003a6b7bb66a30abce3067b50814accf60fee940b3073c72f245",
-        "originalSha256": "8fe5309706d1762084c3b12f9598587d143e762285b9c1341beabd876c8abebb",
-        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6531.webp",
-        "rights": "owner_supplied"
-      },
-      "strengthReferenceFa": null
-    },
-    {
-      "key": "pack:laminin-baby-cleanser-200",
-      "group": "baby_cleanser",
-      "subcategory": "other",
-      "nameFa": "کرم ژل پاک‌کننده کودک لامینین",
-      "nameEn": "Laminin Creamy cleanser for babies 200 mL",
-      "brand": "لامنین",
-      "form": "کرم ژل",
-      "pack": "۲۰۰ میلی‌لیتر",
-      "ingredients": null,
-      "market": "iran-pack",
-      "evidenceType": "owner_supplied",
-      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6531.webp",
-      "photo": {
-        "path": "/assets/images/products/mano-intake-laminin-baby-cleanser-200.webp",
-        "sha256": "7cf32eeac72848a6fe5af16fae603db8b7d69122a5616ae4a83aff403ba53e67",
         "originalSha256": "8fe5309706d1762084c3b12f9598587d143e762285b9c1341beabd876c8abebb",
         "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6531.webp",
         "rights": "owner_supplied"
