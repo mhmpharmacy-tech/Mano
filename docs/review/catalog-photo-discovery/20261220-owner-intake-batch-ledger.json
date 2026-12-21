@@ -2587,6 +2587,58 @@
       "publicationScope": "visual_identification_only",
       "sourceFileSha256BeforeMetadataRemoval": "3a51f7a0da71e2b7808286a916854e3733a374c0ee0858ee3d722a3098175e65",
       "sourceMetadataTreatment": "EXIF, XMP, IPTC and comments removed; decoded RGB pixels unchanged. Source page retained."
+    },
+    {
+      "candidate": "ProFlor Pouya 10 capsules",
+      "proposedSection": "supplement",
+      "imageReceiptSha256": "c2cfab99713577a88ed2750c76392481b120c905d89c23d28ca285a03dc6bce5",
+      "imageDerivativeSha256": "20d773e139a95b0778266a7ece4636b4d13da9e0e75a494d0da0209b6a662e9c",
+      "catalogKey": "pack:gmp-proflor-pouya-10",
+      "decision": "identity_page_with_photo",
+      "holdReason": null,
+      "evidenceUrl": "https://gmp-co.ir/%da%a9%d9%be%d8%b3%d9%88%d9%84-%d9%be%d8%b1%d9%88%d9%81%d9%84%d9%88%d8%b1/",
+      "imageSourceUrl": "https://gmp-co.ir/wp-content/uploads/2021/05/pro-flor-pouya.jpg",
+      "sourceOriginalPath": "docs/review/source-originals/20261221-proflor-manufacturer/pro-flor-pouya-sanitized.jpg",
+      "sourceFileSha256BeforeMetadataRemoval": "407d32929698ce31013efcaf36cf5e884ed7e2c8e8deece883f7448ce9a60e35",
+      "sourceMetadataTreatment": "EXIF and XMP removed without changing decoded pixels.",
+      "imageRightsStatus": "manufacturer_published_source",
+      "imageOrigin": "manufacturer_pack_render",
+      "publicationScope": "visual_identification_only",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "retrievedOn": "2026-12-21",
+      "sourceDimensions": [
+        400,
+        350
+      ],
+      "sourceMaskPolygon": [
+        [
+          123,
+          49
+        ],
+        [
+          141,
+          32
+        ],
+        [
+          278,
+          36
+        ],
+        [
+          278,
+          315
+        ],
+        [
+          142,
+          320
+        ],
+        [
+          123,
+          311
+        ]
+      ],
+      "identityReview": "طرح بسته از سایت سازنده؛ بسته فعلی بازار ایران و متن برچسب مستقل تأیید نشده است."
     }
   ],
   "ownerDirectedCatalogUse": true,
