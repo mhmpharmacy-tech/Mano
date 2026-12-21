@@ -475,6 +475,26 @@
       "publicationAuthorizedOn": "2026-12-22",
       "evidenceScope": "visual_identification_only",
       "sourceType": "shelf_reference_reconstruction"
+    },
+    {
+      "key": "pack:shelf-firooz-baby-cream-protective-100",
+      "nameFa": "کرم محافظت‌کننده و نرم‌کننده کودک فیروز",
+      "nameEn": "Firooz Baby Cream Protective & Soothing",
+      "brand": "فیروز",
+      "group": "skin_care",
+      "form": "کرم",
+      "pack": "۱۰۰ میلی‌لیتر",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261222-owner-shelf/IMG_6532%281%29.webp",
+      "originalPath": "docs/review/source-originals/20261222-owner-shelf/IMG_6532(1).webp",
+      "originalSha256": "9e967a8c90e5c467b124fdced42fa28f75f58a5d26a23e8e986ec5632944bd18",
+      "sha256": "338914ded073e319505b7c00079f1cd4908e6caadad1ae2b499efe837122bf98",
+      "path": "/assets/images/shelf-reference-reconstructions/338914ded073e319505b7c00079f1cd4908e6caadad1ae2b499efe837122bf98.webp",
+      "visualKind": "reference_reconstruction",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "publicationAuthorizedOn": "2026-12-22",
+      "evidenceScope": "visual_identification_only",
+      "sourceType": "shelf_reference_reconstruction"
     }
   ]
 }
