@@ -2,11 +2,11 @@ import {
   AGE_BANDS,
   type ChildProfile,
   type GrowthMeasurementEntry,
-  type PediatricTreatmentPlan,
   type SavedLabReviewRecord,
   type SavedSyrupScan,
   type SavedVisitDraft,
 } from './models.ts';
+import type { PediatricTreatmentPlan } from './treatmentPlan.ts';
 import type { FeverDoseTimelineSnapshot } from './feverDoseTimelineEngine.ts';
 import { formatHourMinute, formatTempC } from './feverDoseTimelineEngine.ts';
 import { resolveClinicalAge } from './clinicalAge.ts';
@@ -187,7 +187,7 @@ export function buildClinicalVisitSheet(input: {
       : profile.birthDateOrAgeFa?.trim()
         ? toPersianDigits(profile.birthDateOrAgeFa.trim())
         : ageBandMeta
-          ? `${ageBandMeta.labelFa} (${ageBandMeta.rangeFa})`
+          ? `${ageBandMeta.labelFa} (${ageBandMeta.rangeMonthsText})`
           : 'نامشخص — نیازمند بررسی';
 
   // ManoStore prepends new measurements at index 0 (newest-first).
@@ -279,7 +279,7 @@ export function buildClinicalVisitSheet(input: {
   const latestTemp = timelineSnapshot.tempPoints.slice(-1)[0] ?? null;
   const isUnder3m =
     (ageRes.status === 'known' && ageRes.ageMonths !== null && ageRes.ageMonths < 3) ||
-    (ageRes.status !== 'known' && profile.ageBand === 'newborn');
+    (ageRes.status !== 'known' && profile.ageBand === 'NEWBORN');
   let activeRedFlagTitleFa: string | null = null;
   let activeRedFlagBodyFa: string | null = null;
   if (latestTemp && isUnder3m && latestTemp.tempCelsius >= 38.0) {
@@ -316,7 +316,7 @@ export function buildClinicalVisitSheet(input: {
   const currentMedsFa = profile.currentMedsFa?.trim() || 'ثبت نشده (پیش از تجویز استعلام شود)';
 
   const treatmentPlanLinesFa = (input.treatmentPlan?.medications ?? []).map(
-    (m) => `${m.nameWithStrengthFa} — ${m.doseAmountFa} (${m.frequencyLabelFa})`,
+    (m) => `${m.nameWithStrengthFa} — ${m.doseAmountFa} (${m.scheduleLabelFa})`,
   );
 
   const growthSummaryLinesFa = growthList

@@ -100,7 +100,7 @@ export const ClinicalVisitSheetScreen: React.FC = () => {
     <div className="mano-sheet" data-testid="clinical-visit-sheet-screen">
       <ManoPageHeader
         variant="sheet"
-        accentTone="teal"
+        accentTone="sky"
         eyebrowFa="پرونده خلاصه ویزیت · A4 RTL"
         titleFa="برگه یکپارچه ویزیت پزشک و داروساز"
         descriptionFa="تجمیع خودکار هشدارهای ایمنی، خط زمانی تب و دارو، رشد WHO، اسکن شربت، آزمایش‌ها و یادداشت‌های شما در یک برگه آماده چاپ و PDF."

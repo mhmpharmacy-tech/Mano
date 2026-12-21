@@ -90,11 +90,6 @@ const GuideTimerRow: React.FC<{
   const [running, setRunning] = useState(false);
 
   useEffect(() => {
-    setRemaining(timer.seconds);
-    setRunning(false);
-  }, [timer.id, timer.seconds]);
-
-  useEffect(() => {
     if (!running) return undefined;
     const handle = window.setInterval(() => {
       setRemaining((prev) => {
@@ -451,12 +446,14 @@ export const MedicationUseAcademyPanel: React.FC<{
   );
   const [checklists, setChecklists] = useState<Record<string, boolean[]>>(() => loadAcademyChecklists());
 
-  useEffect(() => {
+  const [previousInitialGuideId, setPreviousInitialGuideId] = useState(initialGuideId);
+  if (initialGuideId !== previousInitialGuideId) {
+    setPreviousInitialGuideId(initialGuideId);
     if (initialGuideId) {
       setSelectedId(mapInitialGuideToAcademyId(initialGuideId));
       setGroupFilter('all');
     }
-  }, [initialGuideId]);
+  }
 
   useEffect(() => {
     saveAcademyChecklists(checklists);
@@ -665,7 +662,7 @@ export const MedicationUseAcademyPanel: React.FC<{
             </h4>
             <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
               {activeGuide.timers.map((timer) => (
-                <GuideTimerRow key={timer.id} timer={timer} />
+                <GuideTimerRow key={`${timer.id}:${timer.seconds}`} timer={timer} />
               ))}
             </div>
           </div>

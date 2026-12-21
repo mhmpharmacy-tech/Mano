@@ -3,7 +3,6 @@ import {
   AlertOctagon,
   Calculator,
   Loader2,
-  PhoneCall,
   Pill,
   Sparkles,
   Stethoscope,

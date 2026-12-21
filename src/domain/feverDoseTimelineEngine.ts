@@ -1,9 +1,10 @@
 import type {
   AlertSeverity,
   ChildProfile,
-  TimelineDosePoint,
   TimelineTempPoint,
 } from './models.ts';
+import type { TimelineDosePoint } from './models.ts';
+export type { TimelineDosePoint } from './models.ts';
 import { clinicalRuleReviewStatus } from './clinicalRuleReview.ts';
 import { resolveClinicalAge, shouldShowFeverAlert } from './clinicalAge.ts';
 import { toAsciiDigits } from './persianNormalizer.ts';

@@ -96,6 +96,7 @@ export const HARMONIC_FAMILIES: Record<HarmonicFamilyKey, HarmonicFamilyTokens> 
 };
 
 const FEATURE_FAMILY_MAP: Record<FeatureId, HarmonicFamilyKey> = {
+  'visit-sheet': 'emerald',
   symptoms: 'coral',
   'fever-dose': 'emerald',
   'syrup-scanner': 'lagoon',
