@@ -153,6 +153,26 @@ def residual_gallery_status(row, verified_special_keys):
         return SPECIAL_GALLERY_REFERENCES[keys][0]
     return "unresolved"
 
+def verify_atlas_reconstruction(root, mf, r, atlas):
+        key = r.get("key")
+        photo = (atlas.get(key) or {}).get("photo") or {}
+        require("productKey" not in r and bool(photo), "invalid reconstruction identity")
+        require(r.get("clinicalApproval") is False and r.get("labelTextVerified") is False
+            and r.get("publicationAuthorizedBy") == "owner"
+            and r.get("status") == "published_as_reference_illustration", "invalid reconstruction scope")
+        require(r.get("display") == "public" + photo["path"]
+            and r.get("displaySha256") == photo["sha256"]
+            and r.get("generatedSha256") == photo["originalSha256"]
+            and photo.get("rights") == "owner_authorized_reference_reconstruction", "reconstruction mapping mismatch")
+        for field, digest, parent in (("source", "sourceSha256", mf.parent),
+                ("generated", "generatedSha256", mf.parent),
+                ("display", "displaySha256", root/"public/assets/images")):
+            name = r.get(field)
+            require(isinstance(name, str) and not Path(name).is_absolute(), "invalid reconstruction path")
+            path = (root/name).resolve()
+            require(path.is_relative_to(parent.resolve()) and path.is_file(), "invalid reconstruction file")
+            require(hashlib.sha256(path.read_bytes()).hexdigest() == r.get(digest), "reconstruction checksum mismatch")
+
 def build(root=ROOT):
     data=root/"src/data"
     review=data/"catalog-review"
@@ -233,6 +253,11 @@ def build(root=ROOT):
     }
     for mf in sorted((root/"docs/review/packshots").glob("*/manifest.json")):
         for r in read(mf)["entries"]:
+            # Atlas-only reconstructions do not count as legacy catalog photos.
+            if r.get("origin") == "reference_reconstruction":
+                atlas = {item["key"]: item for item in read(review/"pediatric-shelf-package-intake.json")["items"]}
+                verify_atlas_reconstruction(root, mf, r, atlas)
+                continue
             key=r["productKey"]
             require(Path(r["file"]).name==r["file"],"archive path mismatch")
             if key is None:

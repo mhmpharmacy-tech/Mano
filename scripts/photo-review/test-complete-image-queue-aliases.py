@@ -75,5 +75,18 @@ class VisualAliasesTest(unittest.TestCase):
         ointment=frozenset({"family:triamcinolone-irandarou-oint-15","family:trimizan-behvazan-oint-15"})
         self.assertEqual(queue.residual_gallery_status({"activeReviewKeys":list(ointment)},{ointment}),"same_form_strength_other_brand_reference")
 
+class AtlasReconstructionTest(unittest.TestCase):
+    def test_atlas_only_reconstructions_are_verified_without_legacy_identity(self):
+        root = Path(__file__).resolve().parents[2]
+        mf = root / "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/manifest.json"
+        atlas = {r["key"]: r for r in queue.read(root / "src/data/catalog-review/pediatric-shelf-package-intake.json")["items"]}
+        for row in queue.read(mf)["entries"]:
+            queue.verify_atlas_reconstruction(root, mf, row, atlas)
+            for field, value in (("clinicalApproval", True), ("displaySha256", "0"*64),
+                                 ("source", "../outside.webp"), ("key", "pack:unknown")):
+                with self.subTest(key=row["key"], field=field):
+                    with self.assertRaises(ValueError):
+                        queue.verify_atlas_reconstruction(root, mf, {**row, field: value}, atlas)
+
 if __name__ == "__main__":
     unittest.main()
