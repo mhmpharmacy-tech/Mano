@@ -77,7 +77,8 @@
           "possibleExistingKeys": [
             "pack:avival-pepazym-15"
           ],
-          "status": "identity_and_pack_review"
+          "status": "source_photo_required",
+          "sourceLead": "https://ebneyamin.ir/Store/pepazym-lactase-drops-4500-fcc-15-ml/"
         },
         {
           "labelRead": "Alltone AnD Vitamins Infants 30 mL",
@@ -94,7 +95,8 @@
         {
           "labelRead": "Adokid A+D",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "variant_and_manufacturer_review",
+          "sourceLead": "https://www.davacenter.com/product/alhavi-adokid-ad-drop-15ml/"
         },
         {
           "labelRead": "Folimax 30 mL",
@@ -127,11 +129,10 @@
       "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6615(1).webp",
       "candidates": [
         {
-          "labelRead": "Alhavi VitoKid Multivitamin 30 mL",
-          "possibleExistingKeys": [
-            "pack:vitokid-alhavi-multivitamin-30"
-          ],
-          "status": "identity_and_pack_review"
+          "labelRead": "VitoKid Multivitamin oral drops (حجم نیازمند تطبیق)",
+          "possibleExistingKeys": [],
+          "status": "variant_and_manufacturer_review",
+          "sourceLead": "https://ebneyamin.ir/Store/zahravi-vito-kid-multivitamin-drop-15ml/"
         },
         {
           "labelRead": "Qualifol drops 30 mL",
@@ -170,7 +171,7 @@
         {
           "labelRead": "Ginkgoviton syrup 200 mL",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "manufacturer_and_label_review"
         },
         {
           "labelRead": "Bebewink Defense Strawberry 150 mL",
@@ -237,7 +238,8 @@
         {
           "labelRead": "Zofa Asali syrup 120 mL",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "source_photo_required",
+          "sourceLead": "https://www.mofidteb.com/product/1584"
         },
         {
           "labelRead": "Zingavish syrup 120 mL",
