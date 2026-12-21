@@ -1,6 +1,10 @@
+import shelfFollowup from '../data/catalog-review/20261221-shelf-followup.json';
+import shelfReconstructions from '../data/catalog-review/shelf-reference-reconstructions.json';
+import babylandGuide from '../data/catalog-review/babyland-guide-packages.json';
 import manufacturerRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
+import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
-import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import { atlasOwnerPackageEntries, atlasOwnerPackageEntry, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import regionalPhotos from '../data/catalog-review/atlas-regional-photo-references.json';
 import familyVisualCrosswalk from '../data/catalog-review/atlas-family-visual-crosswalk.json';
 import published from '../data/catalog-review/published-product-photos.json';
@@ -33,11 +37,89 @@ for (const row of atlasOwnerPackageEntries) {
     packageIdentificationOnly: true,
     reportedIdentity: { active: row.ingredients, form: row.form, pack: row.pack, strength: null },
   });
+  const marketVisual = marketVisuals.entries.find(entry => entry.productKey === row.key);
   if (row.photo) photos.set(row.key, { visual: {
     productKey: row.key, name, category: row.group, path: row.photo.path,
-    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: 'photographic_reference',
+    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: marketVisual?.imageOrigin === 'manufacturer_pack_render' ? 'manufacturer_pack_render' : 'photographic_reference',
+    imageOrigin: marketVisual?.imageOrigin,
     limitation: row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
+}
+
+// Reuse the already approved Alborz syrup reference. Its source is explicitly
+// pinned; it is displayed as a visual reference, never as label verification.
+const alborzReference = representatives.entries.find(visual =>
+  visual.sourceProductKey === 'unassigned:salbutamol-alborz-120'
+  && visual.sha256 === '3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8');
+const alborzKey = 'pack:salbutamol-alborz-120';
+if (alborzReference && products.has(alborzKey)) {
+  photos.set(alborzKey, { representative: true, visual: {
+    ...alborzReference, productKey: alborzKey, sourceProductKey: alborzKey,
+    limitation: 'تصویر نماینده شربت البرز دارو؛ متن برچسب و اطلاعات بالینی جداگانه بررسی شوند.',
+  } });
+}
+
+// Article-number references are searchable for package identification only.
+if (babylandGuide.schemaVersion === 1 && babylandGuide.scope === 'package_identification_only' &&
+    babylandGuide.clinicalApprovalGranted === false && babylandGuide.labelTextVerified === false) {
+  for (const row of babylandGuide.entries) {
+    if (products.has(row.key) || excluded.has(row.key) || !row.visualReviewed ||
+        row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        !/^[0-9]{3}$/.test(row.code) || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.photoPath !== '/assets/images/products/babyland-guide-' + row.code + '.webp') continue;
+    const faCode = row.code.replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+    const name = row.nameFa + ' بیبی‌لند (Babyland) — کد ' + faCode + ' / ' + row.code;
+    products.set(row.key, {key:row.key, name, group:row.group, company:row.brand,
+      sourceStatus:row.sourceKind, packageIdentificationOnly:true,
+      reportedIdentity:{form:row.form, pack:'کد ' + row.code, strength:null}});
+    photos.set(row.key, {representative:true, visual:{productKey:row.key, name, category:row.group,
+      path:row.photoPath, sha256:row.sha256, visualKind:'photographic_reference',
+      clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:('visualLimitation' in row && typeof row.visualLimitation === 'string') ? row.visualLimitation : 'تصویر مرجع همین کد از کاتالوگ یا داروخانه است. تطابق بسته موجود در بازار ایران و تأیید بالینی مستقل بررسی نشده است.'}});
+  }
+}
+
+// Retail product photographs are retained as identification references only.
+if (shelfFollowup.schemaVersion === 1 && shelfFollowup.scope === 'package_identification_only' &&
+    shelfFollowup.clinicalApprovalGranted === false && shelfFollowup.labelTextVerified === false &&
+    shelfFollowup.items.every(isAtlasOwnerPackageEntry)) {
+  for (const row of shelfFollowup.items) {
+    if (products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key)) continue;
+    const name = row.nameFa + ' (' + row.nameEn + ') — ' + row.form + '، ' + row.pack;
+    products.set(row.key, {key:row.key, name, group:row.group, company:row.brand,
+      sourceStatus:row.evidenceType, packageIdentificationOnly:true,
+      reportedIdentity:{active:row.ingredients, form:row.form, pack:row.pack,
+        strength:'strengthReferenceFa' in row ? row.strengthReferenceFa : null}});
+    const visual = shelfFollowup.visuals.find(v => v.productKey === row.key);
+    if (!row.photo || !visual || visual.clinicalApprovalGranted !== false || visual.labelTextVerified !== false ||
+        visual.sourcePage !== row.sourceUrl || visual.sourceImageUrl !== row.photo.sourceImageUrl ||
+        visual.displayPath !== row.photo.path || visual.displaySha256 !== row.photo.sha256 ||
+        visual.originalSha256 !== row.photo.originalSha256) continue;
+    photos.set(row.key, {representative: /نمای بطری/.test(visual.limitation), visual:{
+      productKey:row.key, name, category:row.group, path:row.photo.path, sha256:row.photo.sha256,
+      visualKind:'photographic_reference', clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:visual.limitation + ' متن برچسب و مصرف بالینی مستقلاً تأیید نشده است.'
+    }});
+  }
+}
+
+// Shelf-derived reconstructions are visual references only. Never treat them as verified labels.
+if (shelfReconstructions.schemaVersion === 1 && shelfReconstructions.scope === 'shelf_reference_reconstruction_only') {
+  for (const row of shelfReconstructions.items) {
+    if (products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key) ||
+        !/^pack:shelf-[a-z0-9-]+$/.test(row.key) || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/shelf-reference-reconstructions/' + row.sha256 + '.webp' ||
+        row.visualKind !== 'reference_reconstruction' || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false || row.evidenceScope !== 'visual_identification_only') continue;
+    const name = row.nameFa + ' (' + row.nameEn + ') — ' + row.form + '، ' + row.pack + ' (بازسازی تصویری)';
+    products.set(row.key, {key:row.key, name, group:row.group, company:row.brand,
+      sourceStatus:'reference_reconstruction', packageIdentificationOnly:true,
+      reportedIdentity:{form:row.form, pack:row.pack}});
+    photos.set(row.key, {representative:false, visual:{productKey:row.key, name, category:row.group,
+      path:row.path, sha256:row.sha256, visualKind:'reference_reconstruction',
+      clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:'بازسازی تصویری از عکس قفسه؛ برای تأیید متن برچسب یا مصرف بالینی معتبر نیست.'}});
+  }
 }
 
 const directKeys = new Set(published.entries.map(v=>v.productKey));
@@ -266,6 +348,13 @@ export function atlasSearchableName(key: string, name: string): string {
   if (key !== NAN_LF_KEY) return name;
   return [atlasVisibleProductName(key,name), NAN_LF_SEARCH_ALIASES].join(' ');
 }
+// Alternate Persian spellings used for package-name lookup only.
+const packageSearchAliases: Record<string, string> = {
+  'pack:colda-maris-pro-20': 'کولدا ماریس کولداماریس کلدا ماریس',
+  'pack:colda-maris-plus-20': 'کولدا ماریس کولداماریس کلدا ماریس',
+  'pack:eviderm-evikids-head-body-200': 'ایویکیدز ایوی کیدز اوی کیدز',
+  'pack:saponine-sapo-zinc-200': 'ساپو زینک ساپوزینک',
+};
 export function searchPublicAtlasProducts(query: string, category?: string) {
   if (isRetiredAtlasPackageSearch(query)) return [];
   if (!query.trim()) return publicAtlasProducts.filter(product => !category || product.group === category);
@@ -276,8 +365,8 @@ export function searchPublicAtlasProducts(query: string, category?: string) {
     if (exactNanLf) return product.key === NAN_LF_KEY;
     const identity = product.reportedIdentity;
     // Keep typed quantities on this catalog record, never on a family photo alias.
-    const fields = [identity?.strength, identity?.pack].filter((value): value is string => !!value?.trim());
-    const searchText = [atlasSearchableName(product.key, product.name), product.key.replace(/[:_0-9-]/g, ' '),
+    const fields = [identity?.strength, identity?.pack, ...(product.packageIdentificationOnly ? [product.name] : [])].filter((value): value is string => !!value?.trim());
+    const searchText = [atlasSearchableName(product.key, product.name), packageSearchAliases[product.key] ?? '', product.key.replace(/[:_0-9-]/g, ' '),
       ...Object.values(identity ?? {}).filter(Boolean)].join(' ');
     return matches(searchText, fields.length ? fields : [product.name]);
   });
@@ -309,3 +398,4 @@ export function findLensLabelCandidates(nameOrBrand:string,observed:AtlasIdentit
    return {product,rows,conflict,referenceKind} as const;
  })};
 }
+

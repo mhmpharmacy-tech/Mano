@@ -1,0 +1,880 @@
+{
+  "schemaVersion": 1,
+  "scope": "review_only_shelf_intake",
+  "checkedOn": "2026-12-21",
+  "comparison": {
+    "base": "main",
+    "sources": [
+      "src/data/iranianPediatricHygieneExtended.ts",
+      "src/data/supplementsHygiene.ts",
+      "src/data/catalog-review/owner-intake-package-references.json",
+      "docs/review/catalog-photo-discovery/20261220-owner-intake-batch-ledger.json"
+    ],
+    "note": "No exact code match found in checked web catalog, owner intake and batch ledger. Brand guide article-number matches are recorded separately from visual verification. Generic guide IDs are related only; exact variant and Android parity still require review."
+  },
+  "clinicalApprovalGranted": false,
+  "photoApproved": false,
+  "items": [
+    {
+      "brand": "Babyland",
+      "type": "Silicone Nipple",
+      "modelCode": "266",
+      "photo": 2,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=25"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=25",
+        "page": 25,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/266.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/266-original.png",
+        "sha256": "4b44a0fb5f3671fed995e9e5aa026a52085dd1a7ba8839fe7b2a3bb83fd797b6",
+        "originalSha256": "c8a36a0367ec0b265615110616093c63a3f4fb4d790450033d6b050e52d29e1f",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-266"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Silicone Nipple",
+      "modelCode": "499",
+      "photo": 2,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=26"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=26",
+        "page": 26,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/499.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/499-original.png",
+        "sha256": "46cc9ecfb81a5a1537d620919d767b75a433a7edc23b983e6a8315a63268820a",
+        "originalSha256": "0f57d20b4f773289f185b22ac9f5faf6061f27460635ade58271eb8031f3bae3",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-499"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Silicone Nipple",
+      "modelCode": "501",
+      "photo": 2,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=25"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=25",
+        "page": 25,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/501.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/501-original.png",
+        "sha256": "892465dfc6348e05facec25ce5119f07e87bf6983d1a678392fd9a3d00d6406d",
+        "originalSha256": "313cbad8271d25de6855705188fc9ada846fcfb94f5b332bf8ee15c831682d2e",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-501"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Spoon & Fork Set",
+      "modelCode": "218",
+      "photo": 3,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "url": "https://ebneyamin.ir/Store/bibiland-spoon-and-fork-set-code-218/",
+        "title": "ست قاشق و چنگال بی بی لند کد 218 - داروخانه شبانه روزی ابن یمین",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-218",
+      "reviewAsset": {
+        "path": "/assets/images/products/babyland-guide-218.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-retail-originals/218-original.webp",
+        "sha256": "ab288a6dd35695b8056ac0a35e54d1ef3f5c27d684d6f49ad06992dd05d51f3a",
+        "originalSha256": "d02bf6b2b25cee183955587b6fe883a0f2c57bfe28db1f8907e22d4a4b04573c",
+        "publication": "package_identification_only"
+      }
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Spoon Set",
+      "modelCode": "219",
+      "photo": 3,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "retailer_photograph_reference",
+        "url": "https://nariix.com/خرید/قاشق-چنگال-ظروف-کودک-نوزاد/pid_106543375/قاشق-کودک-بیبی-لند-مدل حرارتی-کد-219-مجموعه-2-عددی/",
+        "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/b95c9eae8adf145cea48b770c32a0c6157207c98_1741156978.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-219"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Heat Sensitive Baby Spoon",
+      "modelCode": "428",
+      "photo": 3,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=47"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=47",
+        "page": 47,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/428.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/428-original.png",
+        "sha256": "868a6046dc15ec2637fdb434ac2200380f12ff6583c4a89513756ae92430dff8",
+        "originalSha256": "0bb67a0d38cb05c49513c27a8c3b08f2d7382fa4efb1fce053ec40ddaf9ce80c",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-428"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle PP",
+      "modelCode": "408",
+      "photo": 3,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=40"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=40",
+        "page": 40,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/408.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/408-original.png",
+        "sha256": "fd13098f8bbf2df58711c896f16c07eaa4b4758c67796db4e348707153f24fe4",
+        "originalSha256": "f8dee6e2485a7e54495cdfe3976b3fca885313771635b5c7669b7750f698d8ac",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-408"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle PP",
+      "modelCode": "407",
+      "photo": 3,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "url": "https://darumika.com/product/%D8%B4%DB%8C%D8%B4%D9%87-%D8%B4%DB%8C%D8%B1-%D8%AF%D8%B3%D8%AA%D9%87-%D8%AF%D8%A7%D8%B1-%D8%A2%D9%86%D8%AA%DB%8C-%DA%A9%D9%88%D9%84%DB%8C%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-%DA%A9%D8%AF/",
+        "title": "شیشه شیر دسته دار آنتی کولیک بیبی لند کد 407 حجم 300 میلی لیتر (Babyland Anti colic Orthodontic Wide Neck Nipple 300ml) - 62235900",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-407"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Medicine Nurser 15 mL",
+      "modelCode": "382",
+      "photo": 4,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=46"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=46",
+        "page": 46,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/382.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/382-original.png",
+        "sha256": "910a286dae457e52cb116def07200a6046dbb886cf1c756a4522756c945df370",
+        "originalSha256": "b01282ad62c8dd2d955eeea066ed8459dcdf778b31c47999c40620c46f4d0803",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-382"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Silicone Toothbrush and Massager",
+      "modelCode": "288",
+      "photo": 4,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=29"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=29",
+        "page": 29,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/288.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/288-original.png",
+        "sha256": "3a17d860f506f9617a028c8e773a4eb244d184cd6d9c0e64fba5f7d3ec151ddc",
+        "originalSha256": "9c599b6216511ad50f8b241e4d747c91fbed4e3b0a9ecfb0992e997402e13839",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-288"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Silicone Pacifier",
+      "modelCode": "387",
+      "photo": 5,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "url": "https://www.ninisalamat.com/product/%D9%BE%D8%B3%D8%AA%D8%A7%D9%86%DA%A9-%D8%A7%D9%84%D9%86%D8%A7-0-6-%D9%85%D8%A7%D9%87-%D8%A7%D8%B1%D8%AA%D9%88%D8%AF%D9%86%D8%B3%D9%8A-%DA%A9%D8%AF-387-%D8%A8%D9%8A%D8%A8%D9%8A-%D9%84%D9%86%D8%AF-baby/",
+        "title": "پستانک النا 0-6 ماه ارتودنسي کد 387 بيبي لند Baby Land - نی نی سلامت",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-387"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Silicone Pacifier",
+      "modelCode": "392",
+      "photo": 5,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=19"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=19",
+        "page": 19,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/392.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/392-original.png",
+        "sha256": "f33e90e4021b266ddf0a5d97fbadac9207c795a9e9fb163f132dfde9e7528f07",
+        "originalSha256": "2ff6ff6d924bc442125389dc3b78e3e0a886373757d7852c383db837d3531242",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-392"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Pacifier Holder",
+      "modelCode": "516",
+      "photo": 6,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=24"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=24",
+        "page": 24,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/516.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/516-original.png",
+        "sha256": "5a2d0749db620693806300999f87ba7f18d738f1e6880f29acb3c485ac70cfc9",
+        "originalSha256": "b2a0c6a78b483e4f08876aad94ea55c997855eba290ffa5feb2937aa064bb9a5",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-516"
+    },
+    {
+      "brand": "Babyland",
+      "type": "UltraSoft Nipple Touch Pacifier",
+      "modelCode": "212",
+      "photo": 6,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "status": "retailer_photograph_reference",
+        "url": "https://mosbatesabz.com/product/babyland-ultra-soft-nipple-touch-code-212/",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2025/08/Babyland-Ultra-Soft-Nipple-Touch-Code-212-Bluo.webp"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-212"
+    },
+    {
+      "brand": "Babyland",
+      "type": "UltraSoft Nipple Touch Pacifier",
+      "modelCode": "213",
+      "photo": 6,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "status": "retailer_photograph_reference",
+        "url": "https://mosbatesabz.com/product/baby-land-code-213-nipple-touch/",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2025/08/Baby-Land-Code-213-Nipple-Touch-blue.webp"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-213"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Luminescent Pacifier",
+      "modelCode": "480",
+      "photo": 6,
+      "status": "package_reference_published",
+      "note": "Partially visible; confirm code and variant against source.",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=20"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=20",
+        "page": 20,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/480.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/480-original.png",
+        "sha256": "7f9d44b5f3cc62e8bbaf780fc274efaf52195f65f0405316ae53b39b7cb1812b",
+        "originalSha256": "476015a78eaf6acfd6722c16765d7969f1ec7477cb078e43a12ec8c62889f560",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-480"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Luminescent Pacifier",
+      "modelCode": "481",
+      "photo": 6,
+      "status": "package_reference_published",
+      "note": "Partially visible; confirm code and variant against source.",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=22"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=22",
+        "page": 22,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/481.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/481-original.png",
+        "sha256": "63fba7b985f05a7c1f266d168a3485d02cc1abf78a7006131ae5753f63891b3a",
+        "originalSha256": "6be764d68cd239d6d49dc28d320b1693e62e9c72e6a69ef46fcca4202f11cfce",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-481"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Pacifier",
+      "modelCode": "415",
+      "photo": 5,
+      "status": "package_reference_published",
+      "note": "Code visible on partly obscured package; type needs verification.",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_pacifier"
+      },
+      "sourceReview": {
+        "status": "retailer_photograph_reference",
+        "url": "https://mm7blog.ir/best-seller-pacifier-and-accessories",
+        "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/593e39e799fe6afa4a7022cad524869fca7850bb_1741157304.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/format,webp/quality,q_90"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-415"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle Option+",
+      "modelCode": "509",
+      "photo": 9,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "retailer_photograph_reference",
+        "url": "https://ninitatyshop.ir/product/شیشه-شیر-بی-بی-لند-509/",
+        "sourceImageUrl": "https://ninitatyshop.ir/wp-content/uploads/2026/07/Mer30daru-baby-land-anti-colic-baby-bottle-150ml.jpg-2-e1766398208437-600x776.webp"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-509"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle Option+",
+      "modelCode": "476",
+      "photo": 9,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=43"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=43",
+        "page": 43,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/476.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/476-original.png",
+        "sha256": "8ce8bf1a39fdd8de28d2d30d1e573ec4de255e65cc634caeeaa6be8ca01493b9",
+        "originalSha256": "c5d1e0cc7177855f350ad180e1cb26f50683159d334aae7437bd8d8689480a97",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-476"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle Option+",
+      "modelCode": "477",
+      "photo": 9,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "retailer_photograph_reference",
+        "url": "https://nariix.com/خرید/شیشه-شیر-سرلاک-داروخوری/pid_11652545/شیشه-شیر-بیبی-لند-مدل-477-ظرفیت-240-میلی-لیتر/",
+        "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/119894797.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-477"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Colic-Ez Baby Bottle",
+      "modelCode": "201",
+      "photo": 10,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "retailer_photograph_reference",
+        "url": "https://gallerykohan.com/product/شیشه-شیر-بیبی-لند-مدل-201-حجم-240-میل/",
+        "sourceImageUrl": "https://gallerykohan.com/wp-content/uploads/2025/08/MyVitamins-Daily-Multivitamin-1ص2ثضیثسیط.jpg"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-201"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Colic-Ez Baby Bottle",
+      "modelCode": "202",
+      "photo": 10,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "retailer_photograph_reference",
+        "url": "https://nariix.com/خرید/شیشه-شیر-سرلاک-داروخوری/pid_72361301/شیشه-شیر-بیبی-لند-مدل-202-حجم-300-میلی-لیتر/",
+        "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/b901c860a32dafa596a89c89dcf9c977babe8e06_1714569085.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-202"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle PP 240 mL",
+      "modelCode": "305",
+      "photo": 10,
+      "status": "representative_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "url": "https://ebneyamin.ir/Store/%D8%B4%DB%8C%D8%B4%D9%87-%D8%B4%DB%8C%D8%B1-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-6-%D8%AA%D8%A7-18-%D9%85%D8%A7%D9%87-%DA%A9%D8%AF-305-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D9%86%D8%AF-240-%D9%85%DB%8C%D9%84/",
+        "title": "خرید شیشه شیر مناسب 6 تا 18 ماه کد 305 بیبی لند ابن یمین",
+        "status": "retailer_listing_identity_only"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-305",
+      "reviewAsset": {
+        "path": "/assets/images/products/babyland-guide-305.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-retail-originals/305-original.webp",
+        "sha256": "6f42d0768c8f4c5284a8fd87b537102c3319c3946b8257bc8b8171673c4b0f2d",
+        "originalSha256": "083ee12fa7f8c558b9d4884ea5e80fb4ac600d57d78d77630bd605c85c0bc051",
+        "publication": "representative_only"
+      }
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle Option+",
+      "modelCode": "510",
+      "photo": 9,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=42"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=42",
+        "page": 42,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/510.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/510-original.png",
+        "sha256": "99398c701e627c9770c6f6e2fccfc37d2a79f1b541a3212f4c3252f8980efd59",
+        "originalSha256": "e5d35840231ca7d5f2a99ea784a776321f37b6761cb6071fd6e619e0b8e6579a",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-510"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle PP 150 mL",
+      "modelCode": "356",
+      "photo": 7,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "brand_guide_code_found",
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=40"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "brandGuide": {
+        "url": "https://shekofa.com/productGuide/BABYLAND.pdf#page=40",
+        "page": 40,
+        "match": "article_number_in_brand_guide",
+        "visualIdentityVerified": false
+      },
+      "reviewAsset": {
+        "path": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/normalized/356.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-guide-assets/originals/356-original.png",
+        "sha256": "92a46674649dc733ec4526230ece29d23b52f51b247a3218aed478ecd0c67335",
+        "originalSha256": "e85f943486f2036898df9dc88d918edae5c0165a22404295c6c602e0122da889",
+        "publication": "review_only"
+      },
+      "publishedKey": "pack:babyland-guide-356"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Baby Bottle PP 150 mL",
+      "modelCode": "360",
+      "photo": 7,
+      "status": "package_reference_published",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": "hyg_babyland_anticolic_bottle"
+      },
+      "sourceReview": {
+        "status": "retailer_photograph_reference",
+        "url": "https://nariix.com/خرید/شیشه-شیر-سرلاک-داروخوری/pid_274241/شیشه-شیر-بیبی-لند-مدل-360-ظرفیت-150-میلی-لیتر/",
+        "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/733440.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-360"
+    },
+    {
+      "brand": "Babyland",
+      "type": "Breast Pump",
+      "photo": 7,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "Model not readable",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
+    },
+    {
+      "brand": "Wee Care",
+      "type": "Orthodontic Pacifier with Holder 2-in-1",
+      "photo": 3,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "6+ months label",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
+    },
+    {
+      "brand": "Wee Care",
+      "type": "Spoon and Fork",
+      "photo": 3,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "12+ months label",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
+    },
+    {
+      "brand": "Wee Care",
+      "type": "Scissors & Nail File Set",
+      "photo": 6,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "Model not readable",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "candidateReference": {
+        "name": "Wee Care A807",
+        "url": "https://www.davacenter.com/product/%D8%B3%D8%AA-%D9%82%DB%8C%DA%86%DB%8C-%D9%88-%D8%B3%D9%88%D9%87%D8%A7%D9%86-%D9%88%DB%8C-%DA%A9%D8%B1-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%D8%AF-a807/",
+        "note": "Listing describes A807; exact match to the photographed set remains unverified."
+      }
+    },
+    {
+      "brand": "Firooz",
+      "type": "Breast Pump",
+      "photo": 7,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "Model not readable",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false,
+      "candidateReference": {
+        "name": "Firooz Lilium",
+        "url": "https://mm7kala.ir/p/14328/%D8%B4%DB%8C%D8%B1%D8%AF%D9%88%D8%B4-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%D9%85%D8%AF%D9%84-lilium",
+        "note": "Listing image shows an unbranded pump; the shelf carton does not identify a model."
+      }
+    },
+    {
+      "brand": "Firooz",
+      "type": "Cloth Diaper Cover",
+      "photo": 8,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "Model not readable",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
+    },
+    {
+      "brand": "Unconfirmed",
+      "type": "Nasal Cleaner",
+      "photo": 8,
+      "modelCode": null,
+      "status": "needs_exact_record_check",
+      "note": "Brand and model require verification",
+      "catalogComparison": {
+        "exactModelFoundInCheckedCatalogs": false,
+        "genericGuideId": null
+      },
+      "sourceReview": {
+        "status": "needs_exact_source"
+      },
+      "photoApproved": false,
+      "clinicalApproved": false
+    }
+  ],
+  "unresolved": [
+    {
+      "photo": 1,
+      "description": "KidiLact Zinc and KidiLact visible; existing probiotic IDs var_prob_kidilact_zinc and var_prob_kidilact_sachet require exact pack check."
+    },
+    {
+      "photo": 1,
+      "description": "Other probiotic and injection packages partially obscured; identity not confirmed."
+    },
+    {
+      "photo": 3,
+      "description": "Code 276 partially visible; product identity unclear."
+    },
+    {
+      "photo": 8,
+      "description": "Other nasal cleaners and Panberes package require clearer label."
+    }
+  ],
+  "rules": [
+    "Preserve original owner photos and source provenance.",
+    "Verify code, size, age label and material before creating exact records.",
+    "Do not infer clinical approval from package identification.",
+    "Apply MANO image SOP only to verified product identity.",
+    "No runtime publication or merge in this branch."
+  ],
+  "reviewSummary": {
+    "total": 34,
+    "brandGuideCodeMatches": 14,
+    "retailerOnly": 10,
+    "unresolved": 10,
+    "normalizedReviewAssets": 16,
+    "publishedPackageReferences": 27,
+    "pendingPackageReferences": 7
+  }
+}

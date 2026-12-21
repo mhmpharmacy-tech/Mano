@@ -1,4 +1,6 @@
 import intake from '../data/catalog-review/owner-intake-package-references.json';
+import marketIdentities from '../data/catalog-review/20261221-pediatric-market-identities.json';
+import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { ATLAS_CATEGORIES } from './atlasBrowseTaxonomy.ts';
 
 const validEvidence = new Set(['manufacturer', 'maker_and_pack', 'market_reference', 'market_and_reviewed_pack', 'market_and_reviewed_foreign_pack', 'market_and_reviewed_pinned_cdn_pack', 'retailer_and_reviewed_pack', 'owner_supplied']);
@@ -79,10 +81,24 @@ export function isAtlasOwnerPackageEntry(row: OwnerPackageValidationInput): bool
       && row.photo.path === '/assets/images/products/mano-intake-' + productSlug + '.webp'
       && hex.test(row.photo.sha256) && hex.test(row.photo.originalSha256)));
 }
+// Public market identities and separately pinned visual evidence remain clinical-review independent.
+const marketRows = marketIdentities.schemaVersion === 1
+  && marketIdentities.scope === 'package_identification_only'
+  && marketIdentities.clinicalApprovalGranted === false && marketIdentities.labelTextVerified === false
+  && marketIdentities.items.every(row => {
+    const visual = marketVisuals.entries.find(entry => entry.productKey === row.key);
+    return isAtlasOwnerPackageEntry(row) && (row.photo === null
+      ? row.evidenceType === 'market_reference' && !visual
+      : !!visual && visual.clinicalApprovalGranted === false && visual.labelTextVerified === false
+        && visual.displayPath === row.photo.path && visual.displaySha256 === row.photo.sha256
+        && visual.originalSha256 === row.photo.originalSha256 && visual.sourcePage === row.sourceUrl
+        && visual.sourceImageUrl === row.photo.sourceImageUrl);
+  }) ? marketIdentities.items : [];
+const allRows = [...intake.items, ...marketRows];
 export const atlasOwnerPackageEntries = intake.schemaVersion === 1
   && intake.scope === 'package_identification_only'
   && intake.clinicalApprovalGranted === false && intake.labelTextVerified === false
-  && intake.items.every(isAtlasOwnerPackageEntry)
-  && new Set(intake.items.map(row => row.key)).size === intake.items.length ? intake.items : [];
+  && allRows.every(isAtlasOwnerPackageEntry)
+  && new Set(allRows.map(row => row.key)).size === allRows.length ? allRows : [];
 const byKey = new Map(atlasOwnerPackageEntries.map(row => [row.key, row]));
 export function atlasOwnerPackageEntry(key: string) { return byKey.get(key); }

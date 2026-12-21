@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "scope": "package_identification_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "items": [
+    {
+      "key": "pack:shelf-peponen-zardband-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "پپونن",
+      "nameEn": "Peponen",
+      "brand": "زردبند",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "روغن دانه کدو طبی",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/zardband-peponen-pumpkin-seed-oil-herbal-oral-drop-30-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-peponen-zardband-30.webp",
+        "sha256": "703a949e38a1dd2c63e96e0b9a962fc4053f745209b14a7e6b050a87ab83db5c",
+        "originalSha256": "e08eb9a3830c97ec33560634686803e6ac3c7fa12fa903286b31e67f835282ee",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zardband-Peponen-Pumpkin-Seed-Oil-Herbal-Oral-Drop-30-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-mucolin-toliddaru-8-tablet",
+      "group": "medicine",
+      "subcategory": "respiratory",
+      "nameFa": "موکولین تولید دارو",
+      "nameEn": "Mucolin",
+      "brand": "تولید دارو",
+      "form": "قرص خوراکی",
+      "pack": "تعداد بسته نامشخص",
+      "ingredients": "برم‌هگزین هیدروکلراید",
+      "market": "iran-pack",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://pillix.ir/medicine/med-9ifg",
+      "photo": null,
+      "strengthReferenceFa": "۸ میلی‌گرم"
+    }
+  ],
+  "visuals": [
+    {
+      "productKey": "pack:shelf-peponen-zardband-30",
+      "sourcePage": "https://asamdaroo.com/product/zardband-peponen-pumpkin-seed-oil-herbal-oral-drop-30-ml/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zardband-Peponen-Pumpkin-Seed-Oil-Herbal-Oral-Drop-30-ml.jpg",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/peponen.jpg",
+      "originalSha256": "e08eb9a3830c97ec33560634686803e6ac3c7fa12fa903286b31e67f835282ee",
+      "displayPath": "/assets/images/products/mano-intake-shelf-peponen-zardband-30.webp",
+      "displaySha256": "703a949e38a1dd2c63e96e0b9a962fc4053f745209b14a7e6b050a87ab83db5c",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "نمای بطری محصول؛ جعبه در تصویر نیست."
+    }
+  ],
+  "excludedFromPediatricIntake": [
+    {
+      "key": "pack:shelf-urtica-zb-250",
+      "reason": "owner_excluded_non_pediatric"
+    },
+    {
+      "key": "pack:shelf-vitagnus-pursina-30",
+      "reason": "owner_excluded_non_pediatric"
+    },
+    {
+      "key": "pack:shelf-shirafza-goldaru-30",
+      "reason": "owner_excluded_non_pediatric"
+    }
+  ]
+}

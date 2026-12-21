@@ -1265,14 +1265,26 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     );
     assert.equal(await deviceImage.count(), 1);
     await assertNoPageOverflow(page, "320px FTECO aspirator detail at 200% text size");
-    // A failed normalized derivative recovers only this product's registered source.
+    // Bring the lazy photo into view before waiting for its recovery at 200%.
     const supramilHash = '006856c8bf13fa4454e33ce5b065f8862672de7ec07800a8f32c34b79e4c4cc7';
-    await page.route('**/normalized-display/'+supramilHash+'.webp',route=>route.abort());
-    await openRoute(page,'product-atlas/'+encodeURIComponent('base:supramil-2'),'atlas-product-detail');
-    const restoredImage = detail.locator('img[src="/assets/images/published-products/'+supramilHash+'.jpg"]');
-    await restoredImage.waitFor();
-    await restoredImage.scrollIntoViewIfNeeded();
-    await page.waitForFunction(hash=>document.querySelector('img[src="/assets/images/published-products/'+hash+'.jpg"]')?.naturalWidth>0,supramilHash);
+    const source = '/assets/images/published-products/'+supramilHash+'.jpg';
+    const derivative = '/assets/images/normalized-display/'+supramilHash+'.webp';
+    const matchesDerivative = url => url.pathname === derivative;
+    let intercepted = 0;
+    const failDerivative = async route => { intercepted++; await route.abort(); };
+    await page.route(matchesDerivative, failDerivative);
+    try {
+      await openRoute(page,'product-atlas/'+encodeURIComponent('base:supramil-2'),'atlas-product-detail');
+      const packageLink = detail.locator('a[href="'+source+'"]');
+      await packageLink.scrollIntoViewIfNeeded();
+      await page.waitForFunction(src => {
+        const image = document.querySelector('img[src="'+src+'"]');
+        return image?.complete && image.naturalWidth > 0;
+      },source,{timeout:12_000});
+      assert.equal(intercepted,1,'the normalized Supramil asset must fail exactly once');
+    } finally {
+      await page.unroute(matchesDerivative,failDerivative);
+    }
 
   } finally {
     await context.close();
