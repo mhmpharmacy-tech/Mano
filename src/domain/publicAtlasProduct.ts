@@ -1,3 +1,4 @@
+import babylandGuide from '../data/catalog-review/babyland-guide-packages.json';
 import manufacturerRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
 import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
@@ -38,6 +39,26 @@ for (const row of atlasOwnerPackageEntries) {
     clinicalApprovalGranted: false, labelTextVerified: false, visualKind: 'photographic_reference',
     limitation: row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
+}
+
+// Article-number references are searchable for package identification only.
+if (babylandGuide.schemaVersion === 1 && babylandGuide.scope === 'package_identification_only' &&
+    babylandGuide.clinicalApprovalGranted === false && babylandGuide.labelTextVerified === false) {
+  for (const row of babylandGuide.entries) {
+    if (products.has(row.key) || excluded.has(row.key) || !row.visualReviewed ||
+        row.clinicalApprovalGranted !== false || row.labelTextVerified !== false ||
+        !/^[0-9]{3}$/.test(row.code) || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.photoPath !== '/assets/images/products/babyland-guide-' + row.code + '.webp') continue;
+    const faCode = row.code.replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+    const name = row.nameFa + ' بیبی‌لند (Babyland) — کد ' + faCode + ' / ' + row.code;
+    products.set(row.key, {key:row.key, name, group:row.group, company:row.brand,
+      sourceStatus:row.sourceKind, packageIdentificationOnly:true,
+      reportedIdentity:{form:row.form, pack:'کد ' + row.code, strength:null}});
+    photos.set(row.key, {representative:true, visual:{productKey:row.key, name, category:row.group,
+      path:row.photoPath, sha256:row.sha256, visualKind:'photographic_reference',
+      clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:'تصویر مرجع همین کد از کاتالوگ یا داروخانه است. تطابق بسته موجود در بازار ایران و تأیید بالینی مستقل بررسی نشده است.'}});
+  }
 }
 
 const directKeys = new Set(published.entries.map(v=>v.productKey));
