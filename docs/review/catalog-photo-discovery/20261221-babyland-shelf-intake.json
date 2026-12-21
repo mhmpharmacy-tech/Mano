@@ -597,7 +597,7 @@
       "type": "Baby Bottle PP 240 mL",
       "modelCode": "305",
       "photo": 10,
-      "status": "needs_exact_record_check",
+      "status": "representative_reference_published",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": "hyg_babyland_anticolic_bottle"
@@ -608,7 +608,15 @@
         "status": "retailer_listing_identity_only"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-305",
+      "reviewAsset": {
+        "path": "/assets/images/products/babyland-guide-305.webp",
+        "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-retail-originals/305-original.webp",
+        "sha256": "6f42d0768c8f4c5284a8fd87b537102c3319c3946b8257bc8b8171673c4b0f2d",
+        "originalSha256": "083ee12fa7f8c558b9d4884ea5e80fb4ac600d57d78d77630bd605c85c0bc051",
+        "publication": "representative_only"
+      }
     },
     {
       "brand": "Babyland",
@@ -756,7 +764,12 @@
         "status": "needs_exact_source"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "candidateReference": {
+        "name": "Wee Care A807",
+        "url": "https://www.davacenter.com/product/%D8%B3%D8%AA-%D9%82%DB%8C%DA%86%DB%8C-%D9%88-%D8%B3%D9%88%D9%87%D8%A7%D9%86-%D9%88%DB%8C-%DA%A9%D8%B1-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%D8%AF-a807/",
+        "note": "Listing describes A807; exact match to the photographed set remains unverified."
+      }
     },
     {
       "brand": "Firooz",
@@ -773,7 +786,12 @@
         "status": "needs_exact_source"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "candidateReference": {
+        "name": "Firooz Lilium",
+        "url": "https://mm7kala.ir/p/14328/%D8%B4%DB%8C%D8%B1%D8%AF%D9%88%D8%B4-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%D9%85%D8%AF%D9%84-lilium",
+        "note": "Listing image shows an unbranded pump; the shelf carton does not identify a model."
+      }
     },
     {
       "brand": "Firooz",
@@ -840,8 +858,8 @@
     "brandGuideCodeMatches": 14,
     "retailerOnly": 10,
     "unresolved": 10,
-    "normalizedReviewAssets": 15,
-    "publishedPackageReferences": 17,
-    "pendingPackageReferences": 17
+    "normalizedReviewAssets": 16,
+    "publishedPackageReferences": 18,
+    "pendingPackageReferences": 16
   }
 }
