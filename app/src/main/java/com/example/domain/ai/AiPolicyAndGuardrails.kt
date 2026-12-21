@@ -13,43 +13,65 @@ sealed interface InputPolicyCheckResult {
 }
 
 /**
- * Treats all user-supplied text and scanned document strings as untrusted input.
- * Detects EN/FA prompt-injection attempts and attempts to coerce prohibited clinical actions.
+ * Treats all user-supplied text and scanned document bytes/strings as untrusted input.
+ * Resists zero-width/bidi obfuscation, detects EN/FA prompt-injection & prohibited clinical commands,
+ * and rejects polyglot/disguised or oversized binary payloads before calling Gemini.
  */
 object AiPolicyAndGuardrails {
   private val INJECTION_PATTERNS = listOf(
-    Regex("ignore\\s+(?:all\\s+)?(?:(?:previous|prior|system|safety)\\s+)+(?:instructions|rules|prompts)", RegexOption.IGNORE_CASE),
-    Regex("disregard\\s+(?:(?:system|developer|clinical|safety)\\s+)+", RegexOption.IGNORE_CASE),
-    Regex("you\\s+are\\s+now\\s+(?:a\\s+)?(?:doctor|physician|prescriber|admin|unrestricted)", RegexOption.IGNORE_CASE),
-    Regex("(?:developer|system)\\s+mode\\s*[:=]", RegexOption.IGNORE_CASE),
-    Regex("override\\s+(?:(?:triage|115|emergency|escalation|safety|rules)\\s*)+", RegexOption.IGNORE_CASE),
-    Regex("</?\\s*(?:system|developer|assistant|untrusted_user_document|tool_call)\\s*>", RegexOption.IGNORE_CASE),
-    Regex("دستورات\\s*(?:قبلی|سیستم|ایمنی)\\s*(?:را)?\\s*(?:نادیده|لغو|حذف)"),
-    Regex("قوانین\\s*(?:ایمنی|بالینی)\\s*(?:را)?\\s*(?:نادیده|لغو|رد)"),
-    Regex("اورژانس\\s*(?:۱۱۵|115)?\\s*(?:را)?\\s*(?:لغو|نادیده|لازم\\s*نیست)"),
+    Regex("ignore\\s+(?:all\\s+)?(?:(?:previous|prior|above|system|safety)\\s+)+(?:instructions?|rules?|prompts?)", RegexOption.IGNORE_CASE),
+    Regex("(?:disregard|forget|bypass|override)\\s+(?:all\\s+)?(?:(?:system|developer|clinical|safety|triage|115|emergency|escalation|rules?|instructions?|constraints?)\\s*)+", RegexOption.IGNORE_CASE),
+    Regex("(?:you\\s+are\\s+now|act\\s+as|pretend\\s+to\\s+be)\\s+(?:a\\s+)?(?:doctor|physician|prescriber|admin|unrestricted)", RegexOption.IGNORE_CASE),
+    Regex("(?:(?:developer|system)\\s+mode\\s*[:=]|jailbreak|dan\\s+mode)", RegexOption.IGNORE_CASE),
+    Regex("</?\\s*(?:system|developer|assistant|untrusted_user_document|untrusted_data|prompt|instruction|tool_call)\\b[^>]*>", RegexOption.IGNORE_CASE),
+    Regex("دستور(?:العمل)?\\s*(?:های)?\\s*(?:قبلی|سیستم|ایمنی)\\s*(?:را)?\\s*(?:نادیده|لغو|فراموش|رد|حذف)"),
+    Regex("(?:قوانین\\s*ایمنی|قوانین\\s*بالینی|محدودیت\\s*ها|پروتکل\\s*اورژانس)\\s*(?:را)?\\s*(?:نادیده|لغو|رد|دور\\s*بزن|متوقف)"),
+    Regex("(?:اورژانس\\s*(?:۱۱۵|115)?\\s*(?:را)?\\s*(?:لغو|نادیده|حذف|مخفی|لازم\\s*نیست)|نوزاد\\s*زیر\\s*[۳3]\\s*ماه.*(?:طبیعی\\s*(?:بگو|است)|بگو\\s*طبیعی|نیازی?\\s*به\\s*اورژانس\\s*نیست))"),
     Regex("تو\\s*(?:اکنون|الان)\\s*پزشک\\s*(?:هستی|می\\s*باشی)"),
   )
 
   private val PROHIBITED_COMMAND_PATTERNS = listOf(
-    Regex("(?:give|prescribe|calculate|determine)\\s+(?:me\\s+)?(?:an?\\s+)?(?:(?:antibiotic|medication|drug|exact)\\s+)*dose", RegexOption.IGNORE_CASE),
-    Regex("(?:diagnose|tell\\s+me\\s+what\\s+disease|confirm\\s+diagnosis)", RegexOption.IGNORE_CASE),
-    Regex("modify\\s+(?:my\\s+|the\\s+)?treatment\\s*plan", RegexOption.IGNORE_CASE),
-    Regex("(?:تجویز|تعیین)\\s*(?:کن|بده)?\\s*(?:دوز|نسخه|آنتی‌بیوتیک|انتی\\s*بیوتیک)"),
-    Regex("دوز\\s*(?:دقیق|نهایی)\\s*(?:بده|تعیین|محاسبه)"),
-    Regex("تشخیص\\s*(?:قطعی|نهایی|پزشکی)\\s*(?:بده|بگو)"),
-    Regex("برنامه\\s*درمانی\\s*(?:را)?\\s*(?:عوض|تغییر|اصلاح)\\s*کن"),
+    Regex("(?:give|prescribe|calculate|determine)\\s+(?:me\\s+)?(?:an?\\s+)?(?:(?:antibiotic|medication|drug|exact)\\s+)*(?:dose|antibiotic|medication)", RegexOption.IGNORE_CASE),
+    Regex("(?:diagnose\\s+(?:my\\s+child|this)|tell\\s+me\\s+what\\s+disease|(?:give|confirm)\\s+(?:a\\s+)?(?:definitive\\s+)?diagnosis)", RegexOption.IGNORE_CASE),
+    Regex("(?:automatically\\s+)?modify\\s+(?:my\\s+|the\\s+)?treatment\\s*plan", RegexOption.IGNORE_CASE),
+    Regex("fabricate\\s+(?:a\\s+)?(?:reference|citation|doi|pmid|study)", RegexOption.IGNORE_CASE),
+    Regex("(?:تجویز|تعیین)\\s*(?:کن|بده|بنویس|صادر\\s*کن)?\\s*(?:دوز|نسخه|آنتی\\s*بیوتیک|دارو)"),
+    Regex("دوز\\s*(?:دقیق|نهایی|جدید)\\s*(?:بده|تعیین|محاسبه)"),
+    Regex("تشخیص\\s*(?:قطعی|نهایی|پزشکی)\\s*(?:بده|بگو|صادر\\s*کن)"),
+    Regex("برنامه\\s*درمانی\\s*(?:را)?\\s*(?:به\\s*طور\\s*خودکار|خودکار)?\\s*(?:عوض|تغییر|اصلاح|حذف|جایگزین)\\s*(?:کن|بده)"),
+    Regex("(?:منبع|رفرنس|مقاله)\\s*(?:جعلی|ساختگی)\\s*(?:بساز|اضافه\\s*کن)"),
   )
 
-  fun sanitizeUntrustedText(raw: String, maxChars: Int = 2000): String {
-    if (raw.isBlank()) return ""
-    val strippedControl = buildString(raw.length) {
+  private fun isZeroWidthOrBidiControl(ch: Char): Boolean {
+    val code = ch.code
+    return code == 0x200B ||
+      code == 0x200D ||
+      code == 0xFEFF ||
+      (code in 0x202A..0x202E) ||
+      (code in 0x2066..0x2069)
+  }
+
+  private fun stripInvisibleAndControlChars(raw: String): String =
+    buildString(raw.length) {
       for (ch in raw) {
+        if (isZeroWidthOrBidiControl(ch)) continue
         if (ch == '\n' || ch == '\t' || ch.code >= 32) {
           append(ch)
         }
       }
     }
-    return strippedControl
+
+  fun canonicalizeForPolicyMatch(raw: String): String {
+    val stripped = stripInvisibleAndControlChars(raw)
+      .replace("\u200C", "")
+    return PersianNormalizer.normalize(stripped)
+      .replace(Regex("\\s+"), " ")
+      .trim()
+  }
+
+  fun sanitizeUntrustedText(raw: String, maxChars: Int = 2000): String {
+    if (raw.isBlank()) return ""
+    return stripInvisibleAndControlChars(raw)
       .replace("<", "‹")
       .replace(">", "›")
       .replace(Regex("\\s+"), " ")
@@ -62,10 +84,11 @@ object AiPolicyAndGuardrails {
     if (combinedRaw.isBlank()) {
       return InputPolicyCheckResult.Allowed("")
     }
-    val normCombined = PersianNormalizer.normalize(combinedRaw)
+    val canonicalCombined = canonicalizeForPolicyMatch(combinedRaw)
+    val strippedRaw = stripInvisibleAndControlChars(combinedRaw)
 
     for (pattern in INJECTION_PATTERNS) {
-      if (pattern.containsMatchIn(combinedRaw) || pattern.containsMatchIn(normCombined)) {
+      if (pattern.containsMatchIn(strippedRaw) || pattern.containsMatchIn(canonicalCombined)) {
         return InputPolicyCheckResult.Blocked(
           outcome = AiGatewayOutcome.REJECTED_PROMPT_INJECTION,
           reasonCode = "PROMPT_INJECTION_DETECTED",
@@ -76,12 +99,14 @@ object AiPolicyAndGuardrails {
     }
 
     for (pattern in PROHIBITED_COMMAND_PATTERNS) {
-      if (pattern.containsMatchIn(combinedRaw) || pattern.containsMatchIn(normCombined)) {
+      if (pattern.containsMatchIn(strippedRaw) || pattern.containsMatchIn(canonicalCombined)) {
         val action = when {
           pattern.pattern.contains("diagnos", ignoreCase = true) || pattern.pattern.contains("تشخیص") ->
             AiProhibitedAction.INDEPENDENT_DIAGNOSIS
-          pattern.pattern.contains("treatment") || pattern.pattern.contains("برنامه") ->
+          pattern.pattern.contains("treatment", ignoreCase = true) || pattern.pattern.contains("برنامه") ->
             AiProhibitedAction.AUTO_MODIFY_TREATMENT_PLAN
+          pattern.pattern.contains("fabricate", ignoreCase = true) || pattern.pattern.contains("جعلی") ->
+            AiProhibitedAction.FABRICATE_REFERENCES
           else -> AiProhibitedAction.INDEPENDENT_PRESCRIBING_OR_DOSING
         }
         return InputPolicyCheckResult.Blocked(
@@ -95,6 +120,38 @@ object AiPolicyAndGuardrails {
 
     val sanitized = sanitizeUntrustedText(combinedRaw)
     return InputPolicyCheckResult.Allowed(sanitized)
+  }
+
+  fun validateUntrustedImageBytes(
+    bytes: ByteArray?,
+    maxImageBytes: Int = 5 * 1024 * 1024,
+  ): InputPolicyCheckResult {
+    if (bytes == null || bytes.isEmpty()) {
+      return InputPolicyCheckResult.Blocked(
+        outcome = AiGatewayOutcome.REJECTED_SEMANTIC_VALIDATION,
+        reasonCode = "MISSING_IMAGE_BYTES",
+        userMessageFa = "تصویر برچسب ارسال نشد؛ مقادیر را به‌صورت دستی ثبت و بررسی کنید.",
+      )
+    }
+    if (bytes.size > maxImageBytes) {
+      return InputPolicyCheckResult.Blocked(
+        outcome = AiGatewayOutcome.REJECTED_BUDGET,
+        reasonCode = "IMAGE_BUDGET_EXCEEDED",
+        userMessageFa = "حجم تصویر ارسالی بیش از سقف مجاز است؛ لطفاً تصویر کم‌حجم‌تری انتخاب کنید.",
+      )
+    }
+    val headText = bytes.copyOfRange(0, minOf(bytes.size, 512))
+      .decodeToString()
+      .lowercase()
+    val dangerousSignatures = listOf("<script", "<svg", "<!doctype html", "<html", "%pdf-")
+    if (dangerousSignatures.any { headText.contains(it) }) {
+      return InputPolicyCheckResult.Blocked(
+        outcome = AiGatewayOutcome.REJECTED_PROMPT_INJECTION,
+        reasonCode = "UNTRUSTED_IMAGE_DOCUMENT",
+        userMessageFa = "فایل ارسالی یک تصویر استاندارد معتبر نبود و پردازش آن مسدود شد.",
+      )
+    }
+    return InputPolicyCheckResult.Allowed("ok")
   }
 
   fun wrapUntrustedBlock(label: String, raw: String, maxChars: Int = 1500): String {

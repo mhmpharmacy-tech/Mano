@@ -1,4 +1,9 @@
+import pediatricOwnerPins from '../data/catalog-review/20261221-pediatric-owner-image-pins.json';
 import intake from '../data/catalog-review/owner-intake-package-references.json';
+import shelfIntake from '../data/catalog-review/pediatric-shelf-package-intake.json';
+import shelfProvenance from '../../docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json';
+import marketIdentities from '../data/catalog-review/20261221-pediatric-market-identities.json';
+import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { ATLAS_CATEGORIES } from './atlasBrowseTaxonomy.ts';
 
 const validEvidence = new Set(['manufacturer', 'maker_and_pack', 'market_reference', 'market_and_reviewed_pack', 'market_and_reviewed_foreign_pack', 'market_and_reviewed_pinned_cdn_pack', 'retailer_and_reviewed_pack', 'owner_supplied']);
@@ -30,10 +35,37 @@ const pinnedRetailCdnPhotos = new Map<string, { listing: string; image: string; 
 ]);
 
 function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
+  // The owner-supplied Firooz package is pinned to its original and display bytes.
+  if (row.key === 'pack:shelf-firooz-nasal-cleaner' || row.photo?.rights === 'owner_supplied_image') {
+    return row.key === 'pack:shelf-firooz-nasal-cleaner' && row.evidenceType === 'owner_supplied'
+      && row.market === 'iran-pack' && row.sourceUrl === 'https://mosbatesabz.com/product/firooz-nasal-aspirator/'
+      && row.photo?.rights === 'owner_supplied_image' && !row.photo.sourceImageUrl
+      && row.photo.originalSha256 === 'c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1'
+      && row.photo.sha256 === '41416d9c8c5c070c8eeb63ce4bc60b373a29802c89ae25e5f157f42ffb5b43fd';
+  }
+  const ownerPin = (pediatricOwnerPins as Record<string, { original: string; display: string; sourcePage: string; rights?: string }>)[row.key];
+  if (ownerPin && row.photo) {
+    return row.evidenceType === 'owner_supplied' && row.market === 'iran-pack'
+      && row.photo.rights === (ownerPin.rights ?? 'owner_supplied_original') && !row.photo.sourceImageUrl
+      && row.sourceUrl === ownerPin.sourcePage && row.photo.originalSha256 === ownerPin.original
+      && row.photo.sha256 === ownerPin.display;
+  }
+  if (row.key === 'pack:ibugun-rougin-120' && row.photo || row.photo?.rights === 'owner_supplied_original') {
+    return row.evidenceType === 'owner_supplied' && row.key === 'pack:ibugun-rougin-120'
+      && row.market === 'iran-pack' && row.sourceUrl === 'https://pillix.ir/medicine/med-1sl9'
+      && row.photo?.rights === 'owner_supplied_original' && !row.photo.sourceImageUrl
+      && row.photo.originalSha256 === '61ca827f5b1148ec3a9bb6c077960834bc56c546d27902436ef3465ea9dfda6d'
+      && row.photo.sha256 === '9a4435692b4fbfe19d7fe8784bcdd2c42f16106983f982cbbb3218da76408a89';
+  }
   // The model-unverified aspirator is a separate detail-only reference.
   if (row.key === 'pack:fteco-nasal-aspirator' && row.photo) return false;
   if (row.evidenceType === 'retailer_and_reviewed_pack') {
     if (row.market !== 'iran-pack' || row.photo?.rights !== 'retailer_published_source' || !row.photo.sourceImageUrl) return false;
+    // Exact pinned Daruland listing and original receipt for the Bili Cut package.
+    if (row.key === 'pack:bili-cut-150-15'
+      && row.sourceUrl === 'https://www.daruland.shop/products/d-33350'
+      && row.photo.sourceImageUrl === 'https://api.daruland.shop/storage/products/d66129f9b63c4c2ebcc3ce66560a8910.webp'
+      && row.photo.originalSha256 === '60111fac8b401fe47ad2d88f342b2ef9637629596540e7c0fb88eb6db9d1d287') return true;
     try {
       const listing = new URL(row.sourceUrl);
       const image = new URL(row.photo.sourceImageUrl);
@@ -79,10 +111,42 @@ export function isAtlasOwnerPackageEntry(row: OwnerPackageValidationInput): bool
       && row.photo.path === '/assets/images/products/mano-intake-' + productSlug + '.webp'
       && hex.test(row.photo.sha256) && hex.test(row.photo.originalSha256)));
 }
+// Public market identities and separately pinned visual evidence remain clinical-review independent.
+const marketRows = marketIdentities.schemaVersion === 1
+  && marketIdentities.scope === 'package_identification_only'
+  && marketIdentities.clinicalApprovalGranted === false && marketIdentities.labelTextVerified === false
+  && marketIdentities.items.every(row => {
+    const visual = marketVisuals.entries.find(entry => entry.productKey === row.key);
+    return isAtlasOwnerPackageEntry(row) && (row.photo === null
+      ? row.evidenceType === 'market_reference' && !visual
+      : !!visual && visual.clinicalApprovalGranted === false && visual.labelTextVerified === false
+        && visual.displayPath === row.photo.path && visual.displaySha256 === row.photo.sha256
+        && visual.originalSha256 === row.photo.originalSha256 && visual.sourcePage === row.sourceUrl
+        && visual.sourceImageUrl === row.photo.sourceImageUrl);
+  }) ? marketIdentities.items : [];
+const allRows = [...intake.items, ...marketRows];
 export const atlasOwnerPackageEntries = intake.schemaVersion === 1
   && intake.scope === 'package_identification_only'
   && intake.clinicalApprovalGranted === false && intake.labelTextVerified === false
-  && intake.items.every(isAtlasOwnerPackageEntry)
-  && new Set(intake.items.map(row => row.key)).size === intake.items.length ? intake.items : [];
-const byKey = new Map(atlasOwnerPackageEntries.map(row => [row.key, row]));
+  && allRows.every(isAtlasOwnerPackageEntry)
+  && new Set(allRows.map(row => row.key)).size === allRows.length ? allRows : [];
+// Shelf evidence is independent of the market and owner ledgers.
+export const atlasShelfPackageEntries = shelfIntake.schemaVersion === 1
+  && shelfIntake.scope === 'package_identification_only'
+  && shelfIntake.clinicalApprovalGranted === false && shelfIntake.labelTextVerified === false
+  && shelfIntake.items.every(row => {
+    if (!isAtlasOwnerPackageEntry(row)) return false;
+    const receipt = shelfProvenance.entries.find(entry => entry.key === row.key);
+    return row.photo === null ? row.evidenceType === 'market_reference' && !receipt
+      : !!receipt && receipt.clinicalApproval === false && receipt.ownerVisualApproval === false
+        && receipt.display === 'public' + row.photo.path
+        && receipt.displaySha256 === row.photo.sha256 && receipt.originalSha256 === row.photo.originalSha256
+        && receipt.sourcePage === row.sourceUrl && receipt.sourceImage === row.photo.sourceImageUrl;
+  })
+  && new Set(shelfIntake.items.map(row => row.key)).size === shelfIntake.items.length
+  && shelfIntake.items.every(row => !atlasOwnerPackageEntries.some(old => old.key === row.key))
+  ? shelfIntake.items : [];
+export const atlasBrowsablePackageEntries = [...atlasOwnerPackageEntries, ...atlasShelfPackageEntries];
+const byKey = new Map(atlasBrowsablePackageEntries.map(row => [row.key, row]));
 export function atlasOwnerPackageEntry(key: string) { return byKey.get(key); }
+

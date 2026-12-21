@@ -1393,7 +1393,7 @@
       "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6408.webp",
       "photo": {
         "path": "/assets/images/products/mano-intake-arginine-chocolate-180.webp",
-        "sha256": "cb2391e11783c56dcea62f07426238a3dede578024dcee2c2d34a7340910b8c8",
+        "sha256": "d742c1bb45f1332cbb6d795217e667357397b1a0059b6f0f43f5f2c068092224",
         "originalSha256": "602c20296e53b16d89b813e44fcf0328ebbe10b9cfc09eec463147b5b6cab236",
         "rights": "owner_attested_exact_file"
       }
@@ -2175,14 +2175,14 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/healthimin-zinc-gluconate-syrup-120-ml/",
       "photo": {
         "path": "/assets/images/products/mano-intake-healthimin-zinc-gluconate-120.webp",
-        "sha256": "646dff70f6a72157d51b6799d9b5e96bfa079c2044545579ea27fd80106e539c",
-        "originalSha256": "b1fa46a4b10521b66946bba90670e7934d04be984a22c0827c6ac3dd53f255b4",
-        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup-120-Ml.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "23d7e19726dd047cea99bec01224972307edfa26d6058f55f47333a7b8130dfe",
+        "originalSha256": "261acd8eb675530fd1a469f60328bbef3df979447ff8624ef0f76bc1b412959a",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup.jpg",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2196,14 +2196,14 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/",
       "photo": {
         "path": "/assets/images/products/mano-intake-pelaroka-kids-120.webp",
-        "sha256": "16c901bb7d1a64bd26212e22e7e2329d288a30b775a5510496bd76240f56e506",
-        "originalSha256": "29aa2733d3173ce2603ac5e6d4032143b123870a3ebb984ab02ce6e06494d251",
-        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-120-ml.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "92face6a56f61cc1f09891f93474f37a160caaf65adb6b427681095e56f98856",
+        "originalSha256": "874715a268c173f025282bd10e1640379a28ed51eaedcd9ba2e8c8051ae8da3d",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-l.jpg",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2236,14 +2236,14 @@
       "pack": "یک عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://mer30daru.com/product/98011/fteco-aerosol-spacer-device/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/f-t-e-co-pediatric-damyar-with-pediatric-mask/",
       "photo": {
         "path": "/assets/images/products/mano-intake-fteco-pediatric-spacer.webp",
-        "sha256": "03c9db4239e20505ce524c0e2dd4e0b520310b44a39357f85c5f05382a56386a",
-        "originalSha256": "5e2ceeae7d9dfa89cd2aa18d76de9a73ffe1a7462f946e95b1caf475f8bd5c5b",
-        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2023/08/Mer30daru-fteco-aerosol-spacer-device.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "fdae4e3871b82e751b7049abafcca2962a434517c4d493057cc9208af2a22b8a",
+        "originalSha256": "4e2e79e7bc2cb1badb57eff837d5e315a0162fbb1662701d14793609b1c17725",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/08/F.T.E-co.Pediatric-Damyar-With-Pediatric-Mask.jpg-600x600.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2272,14 +2272,14 @@
       "pack": "یک عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://mer30daru.com/product/111596/babyland-soft-toothbrush/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/baby-land-kids-toothbrush-code-379-3-5-years/",
       "photo": {
         "path": "/assets/images/products/mano-intake-babyland-kids-toothbrush-379.webp",
-        "sha256": "2ce13c072d619fba7425620d5eeb5463f0ef15307f521cb3fdcb00a922ec7398",
-        "originalSha256": "03b7fc0630502dc5e7aaf9cd6bc84c9fa98ddfae5e7d5a1778b6ea95801c8a86",
-        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2023/10/Mer30daru-babyland-soft-toothbrush.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "610340b6f0d79dedbc8cedb12f3f5508a235f8aa4d0f922a20129112fef19476",
+        "originalSha256": "079eb3e5b6e2f7fd3ec063ee178cdf2a1fb2de622a5e04a5856f9bfe40e45146",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2020/11/Kids-Toothbrush-Baby-Land....jpg.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2293,14 +2293,14 @@
       "pack": "یک عدد",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://darooshafa.com/product/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B1%DB%8C-%D8%A8%D9%88%D8%B1%D9%86-%D8%AE%DB%8C%D9%84%DB%8C-%D9%86%D8%B1%D9%85-202-%D8%B1%DB%8C%D8%AC%D9%88%DB%8C/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://bazaarshiraz.ir/product/مسواک-کودک-ریجوی-مدل-reborn-با-برس-فوق-نرم/",
       "photo": {
         "path": "/assets/images/products/mano-intake-rejoy-reborn-toothbrush-202.webp",
-        "sha256": "733a6950b5fa610afac1844cc8a340c91339a42b7ec0207090dfcbee5c59d268",
-        "originalSha256": "cb4375278fdbdbc0916c5ec08f21cfd6d41ac90c3c6ca24ea5347a6be648e3c2",
-        "sourceImageUrl": "https://darooshafa.com/wp-content/uploads/2026/06/Rejoy-Reborn-Extra-Soft-Kids-2-Years-R202S-Toothbrush.webp",
-        "rights": "retailer_published_source"
+        "sha256": "f39dee6ce558a6aecbfc365265feea22f12097174fa5b0f9de79a3957d7c7489",
+        "originalSha256": "41b5d64b56d9c3e0ce23aac776f91277b5fe2c3367e0eb0eee0d0b999553c458",
+        "sourceImageUrl": "https://bazaarshiraz.ir/wp-content/uploads/2026/10/e443efddb5f2273f50b6603767ebb9d7a550c7e0_1734951263-1.jpg",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2333,14 +2333,14 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://poosteman.com/product/دهانشویه-کودک-لبوبو-آبی-میسویک/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/83048",
       "photo": {
         "path": "/assets/images/products/mano-intake-misswake-labubu-mouthwash-blue.webp",
-        "sha256": "4d29b52ac91979979848c1751fd0d5382a50b39ab0c59faa776aabcccb6aab50",
-        "originalSha256": "742deb66a309a60a5e2d6cfd9bace649f368e6e32da6d808bc46e91fee371dc1",
-        "sourceImageUrl": "https://poosteman.com/wp-content/uploads/2025/08/دهانشویه-کودک-لبوبو-آبی-میسویک.webp",
-        "rights": "retailer_published_source"
+        "sha256": "28041bcddb9d53cf146d507cd7d7ce03120d9e1f20790b359d77fe2e957bea07",
+        "originalSha256": "fabb4f6a04176cdf425dac68e25f955561cd674559b142c3d78551ea865729de",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/7e45a46b-911d-4dcd-870e-e8acbd9af36d.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2354,14 +2354,14 @@
       "pack": "۲۰۰ میلی‌لیتر",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://poosteman.com/product/دهانشویه-کودک-لبوبو-صورتی-میسویک/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/83049",
       "photo": {
         "path": "/assets/images/products/mano-intake-misswake-labubu-mouthwash-pink.webp",
-        "sha256": "40b3c798c509c0d42b81533ccede26e99656e840c63e7f530cd92f77934039d6",
-        "originalSha256": "f75b06a4b4e75e0a703057fb777c8ec2a0fe3dec8263f402857966548c16d11e",
-        "sourceImageUrl": "https://poosteman.com/wp-content/uploads/2025/08/دهانشویه-کودک-لبوبو-صورتی-میسویک.webp",
-        "rights": "retailer_published_source"
+        "sha256": "80f0e8ede0f58c9fb49b60bf3f175a7b8c5f2d50816a65dc3fb4f0e7ce1fc5f4",
+        "originalSha256": "2e00b7879f8712f22e0413f2ca28e206f921826169e7681d32715f90d22b9960",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/88f8190d-3c6b-46e8-893b-a8027cebcffa.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2375,14 +2375,14 @@
       "pack": "۷۰ گرم",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
+      "evidenceType": "market_and_reviewed_pack",
       "sourceUrl": "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
       "photo": {
         "path": "/assets/images/products/mano-intake-prodentine-kids-icecream-70.webp",
-        "sha256": "80bb5ff511e36a94800941415a28f59bd1f7e1297f859cd81cbf32634e9b699e",
+        "sha256": "37440168f13f4027cf3d192a6ae34950ea85a90ad64768a93ce50ec5b103a442",
         "originalSha256": "8dce45faedebb21e54a2730be9d921d25654a8928f68b43f676540757188bfb5",
         "sourceImageUrl": "https://www.technolife.com/image/color_image_TLP-167691_0a60c257_1e14f4a5-80da-4c1d-8b0b-7a4a9fe69b4e.png",
-        "rights": "retailer_published_source"
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2396,14 +2396,14 @@
       "pack": "نامشخص",
       "ingredients": null,
       "market": "iran-pack",
-      "evidenceType": "retailer_and_reviewed_pack",
-      "sourceUrl": "https://mer30daru.com/product/3517/frice-cola-kids-gel-toothpaste/",
+      "evidenceType": "market_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/87255",
       "photo": {
         "path": "/assets/images/products/mano-intake-frice-kids-gel.webp",
-        "sha256": "746f51cfe5526db77635c128da95319ce03fe995cbd914f0b214f69d69121b11",
-        "originalSha256": "6312fd78d7dc77c23b8b16d125f796a49602c3a37caa7798232fa01abfcc0c5d",
-        "sourceImageUrl": "https://mer30daru.com/wp-content/uploads/2020/08/Mer30daru_خمیر-دندان-ژله-ای-کودک-فریس-با-طعم-کولا-2.jpg",
-        "rights": "retailer_published_source"
+        "sha256": "255ec9955210a6e965f7cd4e4c90d1998fa405f6c8819a154e00a61a2097dc5b",
+        "originalSha256": "df5d43139bff5ad2fb4cd447ed78f76d72cb10b1beb7015a226363fcb3b9e9b5",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/transfer-rosheh/6c8e8330-363a-416f-8215-cb37eba3eb47.webp",
+        "rights": "owner_attested_exact_retail_file"
       }
     },
     {
@@ -2718,6 +2718,563 @@
         "originalSha256": "9249b5a71a20b99758d4b67786351a9a2fde64ac7db0e122bf21117671abee58",
         "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Simorgh-Darou-Attar-Attentalin-Syrup-120-ml.jpg",
         "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:norm-life-mct-oil-250",
+      "group": "special_nutrition",
+      "subcategory": "other",
+      "nameFa": "روغن ام سی تی نورم لایف",
+      "nameEn": "Norm Life MCT Oil",
+      "brand": "نورم لایف",
+      "form": "روغن خوراکی",
+      "pack": "۲۵۰ میلی‌لیتر",
+      "ingredients": "Medium-chain triglycerides",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6525.jpeg",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-norm-life-mct-oil-250.webp",
+        "sha256": "49f0de280c73e74dc3cb100f1c1933e8f648acb77b11807880b2d919d9a60651",
+        "originalSha256": "fb95e41c7443245069587f9c5484749e914604c672435e7e93252f0fbfef4802",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:simorgh-mct-oil-120",
+      "group": "special_nutrition",
+      "subcategory": "other",
+      "nameFa": "روغن ام سی تی سیمرغ داروی عطار",
+      "nameEn": "MCT Oil SDA",
+      "brand": "سیمرغ داروی عطار",
+      "form": "مایع خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "Medium-chain triglycerides",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6524.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-simorgh-mct-oil-120.webp",
+        "sha256": "c3b0276d1c0795a2eaff9633674ea2df83854999de5e89bea844a84f31551e94",
+        "originalSha256": "a9a5012b8ead1d634c94c734a7743d6457c6cded464ef3470e3de667043d6f38",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:bildex-raha-250",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "بایلدکس رها",
+      "nameEn": "Bildex",
+      "brand": "داروسازی رها",
+      "form": "سوسپانسیون خوراکی ۲۵۰ mg/5 mL",
+      "pack": "۲۵۰ میلی‌لیتر",
+      "ingredients": "Ursodeoxycholic acid",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6520.png",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bildex-raha-250.webp",
+        "sha256": "2f4b787a2b765c7dd5775405979e4a9aa4bda22561b7b4d05a9375061e338699",
+        "originalSha256": "4098105df5cbefd3fb90430698e31c3d3609406986847676cb09eaf650faa19c",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:joyfast-ofogh-120",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "جوی فست افق تولید دارو",
+      "nameEn": "JOYFAST",
+      "brand": "افق تولید دارو پارس",
+      "form": "سوسپانسیون خوراکی ۳۰ mg/5 mL",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "Fexofenadine hydrochloride",
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://ofoghdarou.com/medical/allergy/joyfast/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-joyfast-ofogh-120.webp",
+        "sha256": "26f4a8ce3dd2070df8f0d22889af9521a83da14156859fd905adba2a1e246ee1",
+        "originalSha256": "ad3e9b2d031e609dd0540ad26420d930745510274b78d2d7a5b3e82c342e7a32"
+      }
+    },
+    {
+      "key": "pack:children-advalgin-abidi-120",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "ادوالژین کودکان",
+      "nameEn": "Children Advalgin",
+      "brand": "دکتر عبیدی",
+      "form": "سوسپانسیون خوراکی ۱۰۰ mg/5 mL",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "Ibuprofen",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/catalog/owner-shelf-mct-pediatric-20261221/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6514.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-children-advalgin-abidi-120.webp",
+        "sha256": "f5ada9caf2114e3c0017131d42bbc1911a9ae846a8e783241abcf4f0da3ab953",
+        "originalSha256": "0c4e1abf79b825e2fbdf1fed526da0ea7d787d16851306fdd276971d0e0becbf",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:colda-maris-pro-20",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "اسپری بینی کلداماریس پرو",
+      "nameEn": "Colda Maris Pro Nasal Spray",
+      "brand": "سیگما فارم",
+      "form": "اسپری بینی",
+      "pack": "۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/colda-maris-prophylactic/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-colda-maris-pro-20.webp",
+        "sha256": "a59c873e45dccdb9ab07255589572d6a3b480bd49bb2e03440fe3d966f4415ae",
+        "originalSha256": "dfa3e5db46a548ce263b2fc70ab6a636f888074caffa3d91a40a68dd45be888e",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2025/12/اسپری-بینی-پروفیلاکتیک-کلداماریس-1.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:sivand-calendula-vitamin-e-baby-soap",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "صابون کودک کالاندولا و ویتامین E سیوند",
+      "nameEn": "Sivand Calendula Vitamin E Baby Soap",
+      "brand": "سیوند",
+      "form": "صابون",
+      "pack": "یک قالب",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darooshafa.com/product/%D8%B5%D8%A7%D8%A8%D9%88%D9%86-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A7%DB%8C-%DA%A9%D8%A7%D9%84%D8%A7%D9%86%D8%AF%D9%88%D9%84%D8%A7-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B3%DB%8C%D9%88%D9%86%D8%AF/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-sivand-calendula-vitamin-e-baby-soap.webp",
+        "sha256": "5ad0b22eb82058ce09761afe0f4fdefd981e45439df24d73825158d6263d9859",
+        "originalSha256": "7f973db5d1de42d976720e9aa76815b37de3c1f4897a5fb98757f1ac40f3bc8b",
+        "sourceImageUrl": "https://darooshafa.com/wp-content/uploads/2026/05/Sivand-Calendula-Vitamin-E-Wheat-Germ-Oil-Baby-Soap-1.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:saponine-sapo-zinc-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "شامپو ساپو زینک ساپونین",
+      "nameEn": "Saponine Sapo-Zinc Shampoo",
+      "brand": "ساپونین",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://daroozhi.com/product/saponine-sapo-zinc-shampoo/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-saponine-sapo-zinc-200.webp",
+        "sha256": "ab92164732aa3517241009ca454853488c6e05585fa5d863c8105f8add63ef59",
+        "originalSha256": "a1c9c44e637dac4540e1b4e0525be25cc6f38f68aea6824a8b74ff468453190c",
+        "sourceImageUrl": "https://daroozhi.com/wp-content/uploads/2026/04/d8b4d8a7d985d9bed988-d8b3d8a7d9bed988-d8b2db8cd986daa9-d8b3d8a7d9bed988d986db8cd986-200-d985db8cd984db8c-d984db8cd8aad8b1.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-5-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم کراتوزوم اوره ۵٪ فیس دوکس",
+      "nameEn": "FaceDoux Keratosome Urea 5%",
+      "brand": "فیس دوکس",
+      "form": "کرم",
+      "pack": "۷۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/face-doux-urea-5-keratosome-moisturizing/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-keratosome-urea-5-75.webp",
+        "sha256": "6f5143610157de94e25686205252fe6b1a973d960ec247491d3a499aa43da718",
+        "originalSha256": "6730fd37c4698b10e7fb0a09b49d29500d841b83e0f33c81f27f8dd7d6834408",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/01/Face-Doux-Urea-5-Keratosome-Moisturizing-Cream-75-ml.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-10-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم کراتوزوم اوره ۱۰٪ فیس دوکس",
+      "nameEn": "FaceDoux Keratosome Urea 10%",
+      "brand": "فیس دوکس",
+      "form": "کرم",
+      "pack": "۷۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/face-doux-urea-10-keratosome-moisturizing/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-keratosome-urea-10-75.webp",
+        "sha256": "2401c4d87902f59edc433edc909b51b7058706a64007151817ad1f3833f902d9",
+        "originalSha256": "b7f60de69f8495d66ea6efc2b9745d5af85f04b0009e1b9e5a8f3524bd8cee4d",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/01/Face-Doux-Urea-10-Keratosome-Moisturizing-Cream-75-ml.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-keratosome-urea-15-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم کراتوزوم اوره ۱۵٪ فیس دوکس",
+      "nameEn": "FaceDoux Keratosome Urea 15%",
+      "brand": "فیس دوکس",
+      "form": "کرم",
+      "pack": "۷۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/face-doux-urea-15-keratosome-moisturizing/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-keratosome-urea-15-75.webp",
+        "sha256": "14aa3629987a3591c01c74a4f909998457217cb04139adce2ebd7011ebfc7c16",
+        "originalSha256": "2a421928d467b978668338816efe22e419675b42704a404017779ec559d0ad15",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2026/01/Face-Doux-Urea-15-Keratosome-Moisturizing-Cream-75-ml.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:eviderm-evikids-head-body-200",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو سر و بدن کودک اویکیدز اویدرم",
+      "nameEn": "Eviderm Evikids Head and Body Shampoo",
+      "brand": "اویدرم",
+      "form": "شامپو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/eviderm-evikids-head-and-body-baby-shampoo/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-eviderm-evikids-head-body-200.webp",
+        "sha256": "57c058c41ee1a88af599d55f068320253e834de5f164d587a8c67d03add3e972",
+        "originalSha256": "2d87d406b81c22f754809a63f0c6c9df0d4ed4278ca02e4ee622cf4cb2f1aae3",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2023/07/Eviderm-Evikids-Head-And-Body-Baby-Shampoo-200-Ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-hydrasome-face-wash-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "ژل شستشوی صورت هیدرازوم فیس دوکس",
+      "nameEn": "FaceDoux Hydrasome Face Wash Gel",
+      "brand": "فیس دوکس",
+      "form": "ژل شستشو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://beautikadeh.com/shop/personal-care-products/face-doux-hydrasome-cleansing-gel/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-hydrasome-face-wash-200.webp",
+        "sha256": "6b298d7c75f5ec63da5d902bf575f4eff0494ff70c7e75fdcc23bb6705c17d77",
+        "originalSha256": "fe4f9e941473ce8ed36abd55766559f8b015ea69480cacb52789a00c691b1a31",
+        "sourceImageUrl": "https://beautikadeh.com/wp-content/uploads/2026/08/1-facedoux-hydrasomec-face-wash-gel-copy.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-pigmasome-face-wash-200",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "ژل شستشوی صورت پیگمازوم فیس دوکس",
+      "nameEn": "FaceDoux Pigmasome Face Wash Gel",
+      "brand": "فیس دوکس",
+      "form": "ژل شستشو",
+      "pack": "۲۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://beautikadeh.com/shop/personal-care-products/%DA%98%D9%84-%D8%B4%D8%B3%D8%AA%D8%B4%D9%88-%D8%B6%D8%AF-%D9%84%DA%A9-%D9%BE%DB%8C%DA%AF%D9%85%D8%A7%D8%B2%D9%88%D9%85-%D9%81%DB%8C%D8%B3-%D8%AF%D9%88%DA%A9%D8%B3/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-pigmasome-face-wash-200.webp",
+        "sha256": "0f4f4d20303a14855ceb5ffac05242f7ca4b43e285dbb44276331280d42ae9f0",
+        "originalSha256": "bacc1399dfc950e8201a726e6451fca756139de7101d984815f6ffddb57a0cbf",
+        "sourceImageUrl": "https://beautikadeh.com/wp-content/uploads/2026/07/1-facedoux-igmasome-facewash-gel.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-hydrasome-micellar-water",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "میسلار واتر هیدرازوم فیس دوکس",
+      "nameEn": "FaceDoux Hydrasome Micellar Cleansing Water",
+      "brand": "فیس دوکس",
+      "form": "میسلار واتر",
+      "pack": "حجم نیازمند بررسی",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://digionlinepharmacy.com/product/hydrasome-micellar-cleansing-water/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-hydrasome-micellar-water.webp",
+        "sha256": "87361f463236d3973ba35d46f142c6e72923cd68ae6b8387f2ffd144369cf2a3",
+        "originalSha256": "359029a716a474f2b7964ddcba7fb7b11ff757e9ccb79063b2e01c07371b3391",
+        "sourceImageUrl": "https://digionlinepharmacy.com/wp-content/uploads/2025/10/محلول-پاک-کننده-آرایش-هیدرازوم.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:facedoux-hydrasome-hand-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم دست هیدرازوم فیس دوکس",
+      "nameEn": "FaceDoux Hydrasome Hand Cream",
+      "brand": "فیس دوکس",
+      "form": "کرم دست",
+      "pack": "۷۵ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/facedoux-hydrasome-hand-cream-75-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-facedoux-hydrasome-hand-75.webp",
+        "sha256": "a8784553a9d32223d3d0fc637767952386ea4ceb25148efa6bb04004e96a7efe",
+        "originalSha256": "763e1126776411af8dc7505d1e2f56d3717659df761354db8ef0f8905e053e2b",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/04/0024277_0.jpeg.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:colda-maris-plus-20",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "اسپری بینی کلداماریس پلاس",
+      "nameEn": "Colda Maris Plus Nasal Spray",
+      "brand": "سیگما فارم",
+      "form": "اسپری بینی",
+      "pack": "۲۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "foreign",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://coldamaris.at/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-colda-maris-plus-20.webp",
+        "sha256": "75f037be0e83e376bd549bb855666f03fb523b59f508d1d0a6f5cd6b681f845f",
+        "originalSha256": "a1e93734188955781a808ea736849120e7eb0a303ee88dc752a6bde2370088b0",
+        "sourceImageUrl": "https://coldamaris.at/wp-content/uploads/sites/10/2022/08/coldamaris-plus-1.png",
+        "rights": "manufacturer_published_source"
+      }
+    },
+    {
+      "key": "pack:flutizox-jaber-mdi-125-120",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "فلوتیزوکس ۱۲۵ جابر ابن حیان",
+      "nameEn": "Flutizox 125 mcg/dose Jaber",
+      "brand": "جابر ابن حیان",
+      "form": "اسپری استنشاقی",
+      "pack": "۱۲۰ پاف",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/flutizox-jaber-mdi-125-120-scene.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-flutizox-jaber-mdi-125-120.webp",
+        "sha256": "54d74ffa18581b3f7305798a04a6f43a044fd11f75d8bed8f6bc475db7c76bfa",
+        "originalSha256": "3da71fef6fc3e37d7fd9214adf16e782da67877f54661edf26c354700c6979c8",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:salmex-sina-mdi-25-200",
+      "group": "medicine",
+      "subcategory": "other",
+      "nameFa": "سالمکس سینادارو ۲۵ میکروگرم در دوز",
+      "nameEn": "Salmex 25 mcg/dose Sina Darou",
+      "brand": "سینادارو",
+      "form": "اسپری استنشاقی",
+      "pack": "۲۰۰ پاف",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-salmex-sina-mdi-25-200.webp",
+        "sha256": "2d7b0910158018965f4f50fc3c9bebfdeb05959d931af0c467490c3935a2ae63",
+        "originalSha256": "0b89f8a6f67fa2447bc70b61c2d0d45af41119766e8a3e84dcd9831728adad65",
+        "rights": "owner_attested_exact_file"
+      }
+    },
+    {
+      "key": "pack:pepsomid-omid-50",
+      "group": "medicine",
+      "subcategory": "oral",
+      "nameFa": "پپسومید",
+      "nameEn": "PEPSOMID",
+      "brand": "داروئی امید بهبود",
+      "form": "پودر برای تهیه سوسپانسیون خوراکی ۴۰ mg/5 mL",
+      "pack": "۵۰ میلی‌لیتر",
+      "ingredients": "Famotidine",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-pepsomid-omid-50.webp",
+        "sha256": "9100df80802bd2feceab25c05ccd5d61d8faaed15f14eb17dbfa51eb3fe76cee",
+        "originalSha256": "835ddd44cf873d880b6a0d22e7773ccb458ddef146b3c6aa155e5647ea420eb5",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:hydroxyzine-alborz-120",
+      "group": "medicine",
+      "subcategory": "oral",
+      "nameFa": "هیدروکسی‌زین البرز دارو",
+      "nameEn": "Hydroxyzine Alborz Darou",
+      "brand": "البرز دارو",
+      "form": "شربت خوراکی ۱۰ mg/5 mL",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "Hydroxyzine hydrochloride",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6527.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-hydroxyzine-alborz-120.webp",
+        "sha256": "baa21b830de4a1584f07d88ff39d714150c457956fe3cf407ff596cb5640a1d1",
+        "originalSha256": "835ddd44cf873d880b6a0d22e7773ccb458ddef146b3c6aa155e5647ea420eb5",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:kidizol-ddp-90",
+      "group": "medicine",
+      "subcategory": "oral",
+      "nameFa": "کیدیزول دارودرمان پارس",
+      "nameEn": "Kidizol Darou Darman Pars",
+      "brand": "دارودرمان پارس",
+      "form": "پودر و حلال برای تهیه سوسپانسیون خوراکی",
+      "pack": "۹۰ میلی‌لیتر حلال و یک ساشه",
+      "ingredients": "Omeprazole",
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf/IMG_6513.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-kidizol-ddp-90.webp",
+        "sha256": "7f376398ff11aed9431698d8954f378290d5a8c0040850261642826151d6d396",
+        "originalSha256": "3b1a95e8fb97259729929414ae4ebc44cbfb90c80f99c24a243b9756fe3a1632",
+        "rights": "owner_supplied"
+      }
+    },
+    {
+      "key": "pack:ardene-baby-moisturizing-75",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم مرطوب‌کننده کودک آردن",
+      "nameEn": "Ardene Baby Moisturizing Cream",
+      "brand": "آردن",
+      "form": "کرم",
+      "pack": "۷۵ گرم",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://ebneyamin.ir/Store/ardene-baby-moisturizing-cream-75-g/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ardene-baby-moisturizing-75.webp",
+        "sha256": "d19038445b4d3ec5ff174a0b716b00127e28c86be7c1ee36a5e57d01f25fc9e9",
+        "originalSha256": "0ab0f212cbb01f0f0179786e216694307e70f1a4c1fd9e47229e34ca528396df",
+        "sourceImageUrl": "https://ebneyamin.ir/wp-content/uploads/2024/07/1623201561202681011.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:firooz-baby-body-lavender-300",
+      "group": "baby_cleanser",
+      "subcategory": "other",
+      "nameFa": "شامپو بدن کودک فیروز اسطوخودوس",
+      "nameEn": "Firooz Baby Body Shampoo Lavender",
+      "brand": "فیروز",
+      "form": "شامپو بدن",
+      "pack": "۳۰۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/firooz-baby-body-shampoo-with-lavender/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-firooz-baby-body-lavender-300.webp",
+        "sha256": "e6074f39b3a66f980ab4008d46d0d139edaf5dff185afe2e6342512b70479c94",
+        "originalSha256": "ba8d7009fdb8cbdfe02312cd4017816afd968f3477cc54df7cc08a9d5ed1aab4",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Firooz-Baby-Body-Shampoo-With-Lavender-300-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:gmp-prodigest-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کپسول پرودایجست گسترش میلاد فارمد",
+      "nameEn": "ProDigest",
+      "brand": "گسترش میلاد فارمد",
+      "form": "کپسول خوراکی",
+      "pack": "۳۰ عدد",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-gmp-prodigest-30.webp",
+        "sha256": "184faeb8e6a385c2ec72322992e237f285e4080b9ee71fa66121f1aae359d848",
+        "originalSha256": "43e90eeab97afa97e684401002a05ec65ea405e0f096089036cdfd5a6bedbbb7",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Prodigest-Pouya-30-Caps.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:ardene-healing-soothing-50",
+      "group": "skin_care",
+      "subcategory": "other",
+      "nameFa": "کرم التیام‌بخش آردن",
+      "nameEn": "Ardene Healing & Soothing Cream",
+      "brand": "آردن",
+      "form": "کرم",
+      "pack": "۵۰ میلی‌لیتر",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/ardene-healing-and-soothing-cream-50-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ardene-healing-soothing-50.webp",
+        "sha256": "c8323e17466a0b1673b52f628505aeb42a5ce63cd9f992de672f456e7200f52c",
+        "originalSha256": "f78bf18498b4430a2f08083c9d950569e7521eb20f70f08e4f554671fb0a1e97",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/07/Ardene-Healing-And-Soothing-Cream-50ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:gmp-proflor-pouya-10",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "کپسول پروفلور پویا",
+      "nameEn": "ProFlor Pouya",
+      "brand": "گسترش میلاد فارمد",
+      "form": "کپسول خوراکی",
+      "pack": "۱۰ عدد",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://gmp-co.ir/%da%a9%d9%be%d8%b3%d9%88%d9%84-%d9%be%d8%b1%d9%88%d9%81%d9%84%d9%88%d8%b1/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-gmp-proflor-pouya-10.webp",
+        "sha256": "20d773e139a95b0778266a7ece4636b4d13da9e0e75a494d0da0209b6a662e9c",
+        "originalSha256": "c2cfab99713577a88ed2750c76392481b120c905d89c23d28ca285a03dc6bce5",
+        "sourceImageUrl": "https://gmp-co.ir/wp-content/uploads/2021/05/pro-flor-pouya.jpg",
+        "rights": "manufacturer_published_source",
+        "imageOrigin": "manufacturer_pack_render"
       }
     }
   ]

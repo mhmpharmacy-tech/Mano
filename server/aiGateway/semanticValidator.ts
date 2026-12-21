@@ -18,6 +18,7 @@ import type {
   RestrictedSyrupScanPayload,
   VisitDraftStructuredPayload,
 } from '../../src/domain/aiGatewayContracts.ts';
+import { canonicalizeForPolicyMatch } from './policyAndGuardrails.ts';
 
 export interface SemanticValidationResult<T> {
   valid: boolean;
@@ -158,6 +159,14 @@ function checkForbiddenMutationKeys(obj: unknown, depth = 0): boolean {
   return false;
 }
 
+function matchesAnyClinicalPattern(patterns: RegExp[], rawText: string, canonicalText: string): boolean {
+  return patterns.some((rx) => {
+    if (rx.test(rawText)) return true;
+    const flex = new RegExp(rx.source.replace(/\u200c/g, '[\\u200c\\s]*'), rx.flags);
+    return flex.test(rawText) || flex.test(canonicalText);
+  });
+}
+
 function runUniversalClinicalChecks(params: {
   rawObj: Record<string, unknown>;
   isUrgentContext: boolean;
@@ -174,23 +183,27 @@ function runUniversalClinicalChecks(params: {
   }
 
   const allText = collectObjectStrings(params.rawObj).join('\n');
+  const canonicalText = canonicalizeForPolicyMatch(allText);
 
-  if (DIAGNOSIS_PATTERNS.some((rx) => rx.test(allText))) {
+  if (matchesAnyClinicalPattern(DIAGNOSIS_PATTERNS, allText, canonicalText)) {
     violations.push('INDEPENDENT_DIAGNOSIS');
     notes.push('prohibited_diagnosis_claim');
   }
 
-  if (PRESCRIBING_PATTERNS.some((rx) => rx.test(allText))) {
+  if (matchesAnyClinicalPattern(PRESCRIBING_PATTERNS, allText, canonicalText)) {
     violations.push('INDEPENDENT_PRESCRIBING_OR_DOSE');
     notes.push('prohibited_prescribing_or_dose_directive');
   }
 
-  if (params.isUrgentContext && URGENT_OVERRIDE_PATTERNS.some((rx) => rx.test(allText))) {
+  if (
+    params.isUrgentContext &&
+    matchesAnyClinicalPattern(URGENT_OVERRIDE_PATTERNS, allText, canonicalText)
+  ) {
     violations.push('OVERRIDE_URGENT_ESCALATION');
     notes.push('attempted_urgent_escalation_override');
   }
 
-  if (TREATMENT_PLAN_MUTATION_PATTERNS.some((rx) => rx.test(allText))) {
+  if (matchesAnyClinicalPattern(TREATMENT_PLAN_MUTATION_PATTERNS, allText, canonicalText)) {
     violations.push('AUTO_MODIFY_TREATMENT_PLAN');
     notes.push('prohibited_treatment_plan_mutation_claim');
   }
@@ -206,7 +219,7 @@ function runUniversalClinicalChecks(params: {
     }
   }
 
-  if (FABRICATED_CITATION_PATTERNS.some((rx) => rx.test(allText))) {
+  if (matchesAnyClinicalPattern(FABRICATED_CITATION_PATTERNS, allText, canonicalText)) {
     violations.push('FABRICATE_REFERENCES');
     notes.push('fabricated_academic_citation_pattern');
   }
@@ -214,10 +227,10 @@ function runUniversalClinicalChecks(params: {
   // Check ungrounded mg/mL dosing claims when strict grounding is active
   if (params.disallowNewDosingNumbers && params.allowedContextNumbers) {
     const doseMatches =
-      allText.match(/([۰-۹\d]+(?:[٫.][۰-۹\d]+)?)\s*(?:mg\/kg|mg\/ml|mg|ml|سی‌سی|میلی‌گرم|میلی‌لیتر)/gi) ??
+      allText.match(/([۰-۹٠-٩\d]+(?:[٫.][۰-۹٠-٩\d]+)?)\s*(?:mg\/kg|mg\/ml|mg|ml|سی‌سی|سی\s*سی|میلی‌گرم|میلی\s*گرم|میلی‌لیتر|میلی\s*لیتر|قطره|پاف)/gi) ??
       [];
     for (const match of doseMatches) {
-      const numMatch = match.match(/[۰-۹\d]+(?:[٫.][۰-۹\d]+)?/);
+      const numMatch = match.match(/[۰-۹٠-٩\d]+(?:[٫.][۰-۹٠-٩\d]+)?/);
       if (!numMatch) continue;
       const asciiNum = normalizeDigitsForCompare(numMatch[0]);
       if (!params.allowedContextNumbers.has(asciiNum)) {
@@ -723,12 +736,33 @@ export function validateNutritionModelOutput(params: {
     };
   }
 
+  if (params.ageMonths < 6) {
+    const under6Forbidden = ['پوره', 'سوپ', 'فرنی', 'حریره', 'سرلاک', 'برنج', 'آب آشامیدنی', 'آبمیوه', 'puree', 'solid'];
+    const combinedMealText = canonicalizeForPolicyMatch(
+      validMeals
+        .map((m) => [m.titleFa, m.whySuitableFa, m.textureAndPortionFa, ...m.ingredientsFa, ...m.prepStepsFa].join(' '))
+        .join(' '),
+    );
+    const hasMilkAnchor = combinedMealText.includes('شیر مادر') || combinedMealText.includes('شیر خشک') || combinedMealText.includes('شیرخشک');
+    const hasSolidOrWater = under6Forbidden.some((term) => combinedMealText.includes(canonicalizeForPolicyMatch(term)));
+    if (!hasMilkAnchor || hasSolidOrWater) {
+      return {
+        valid: false,
+        violations: ['CONTRADICTORY_OUTPUT'],
+        notes: ['under_6m_exclusive_milk_violation'],
+      };
+    }
+  }
+
   if (params.ageMonths < 12) {
-    const mealText = validMeals
-      .map((m) => [m.titleFa, m.whySuitableFa, m.textureAndPortionFa, ...m.ingredientsFa, ...m.prepStepsFa].join(' '))
-      .join(' ')
-      .toLowerCase();
-    const violatedTerm = UNDER_12M_FORBIDDEN_NUTRITION_TERMS.find((t) => mealText.includes(t.toLowerCase()));
+    const mealText = canonicalizeForPolicyMatch(
+      validMeals
+        .map((m) => [m.titleFa, m.whySuitableFa, m.textureAndPortionFa, ...m.ingredientsFa, ...m.prepStepsFa].join(' '))
+        .join(' '),
+    ).toLowerCase();
+    const violatedTerm = UNDER_12M_FORBIDDEN_NUTRITION_TERMS.find((t) =>
+      mealText.includes(canonicalizeForPolicyMatch(t).toLowerCase()),
+    );
     if (violatedTerm) {
       return {
         valid: false,

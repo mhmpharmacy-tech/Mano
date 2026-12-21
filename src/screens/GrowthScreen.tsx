@@ -78,11 +78,11 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
       notify('لطفاً روش صحیح اندازه‌گیری قد (خوابیده زیر ۲ سال / ایستاده بالای ۲ سال) را تأیید کنید.', 'danger');
       return;
     }
-    if (parsedAge === null || parsedAge < 0 || parsedAge > 60) {
-      notify('سن باید بین ۰ تا ۶۰ ماه باشد.', 'danger');
+    const cfg = GROWTH_METRICS[metricId];
+    if (parsedAge === null || parsedAge < 0 || parsedAge > cfg.maxAgeMonths) {
+      notify(`سن برای ${cfg.labelFa} باید بین ۰ تا ${toPersianDigits(cfg.maxAgeMonths)} ماه باشد.`, 'danger');
       return;
     }
-    const cfg = GROWTH_METRICS[metricId];
     if (parsedVal === null || parsedVal < cfg.minValid || parsedVal > cfg.maxValid) {
       notify(`مقدار ${cfg.labelFa} باید بین ${cfg.minValid} تا ${cfg.maxValid} ${cfg.unitFa} باشد.`, 'danger');
       return;
@@ -110,15 +110,53 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
       return;
     }
     const sexLabel = selectedSex === 'boy' ? 'پسر' : selectedSex === 'girl' ? 'دختر' : 'انتخاب‌نشده';
-    const growthRows = growthMeasurements.map((entry, idx) => [
-      toPersianDigits(idx + 1),
-      entry.metricId === 'weight_for_age' ? 'وزن برای سن' : 'قد برای سن',
-      `${toPersianDigits(entry.ageMonths)} ماه`,
-      `${toPersianDigits(entry.measuredValue)} ${entry.metricId === 'weight_for_age' ? 'kg' : 'cm'}`,
-      `Z: ${toPersianDigits(entry.zScore.toFixed(2))} · صدک ${toPersianDigits(Math.round(entry.percentile))}`,
-      entry.bandLabelFa,
-      entry.recordedAtLabelFa || '—',
-    ]);
+    // growthMeasurements is stored newest-first; sort chronologically ascending to compute deltas.
+    const indexed = growthMeasurements.map((entry, originalIndex) => ({ entry, originalIndex }));
+    const chronological = [...indexed].sort(
+      (a, b) => a.entry.ageMonths - b.entry.ageMonths || b.originalIndex - a.originalIndex,
+    );
+    const lastByMetric = new Map<string, number>();
+    const deltaById = new Map<string, string>();
+    for (const { entry } of chronological) {
+      const unit = entry.metricId === 'weight_for_age' ? 'kg' : 'cm';
+      const prev = lastByMetric.get(entry.metricId);
+      if (prev === undefined) {
+        deltaById.set(entry.id, '—');
+      } else {
+        const diff = entry.measuredValue - prev;
+        if (Math.abs(diff) < 0.005) {
+          deltaById.set(entry.id, 'بدون تغییر');
+        } else {
+          const sign = diff > 0 ? '+' : '-';
+          deltaById.set(entry.id, `\u200E${sign}${toPersianDigits(Math.abs(diff).toFixed(1))} ${unit}\u200E`);
+        }
+      }
+      lastByMetric.set(entry.metricId, entry.measuredValue);
+    }
+
+    const latestWeight = growthMeasurements.find((g) => g.metricId === 'weight_for_age');
+    const latestHeight = growthMeasurements.find((g) => g.metricId === 'height_for_age');
+    const latestHeadCirc = growthMeasurements.find(
+      (g) => g.metricId === 'head_circumference_for_age',
+    );
+
+    const growthRows = growthMeasurements.map((entry, idx) => {
+      const unit = entry.metricId === 'weight_for_age' ? 'kg' : 'cm';
+      return [
+        toPersianDigits(idx + 1),
+        entry.metricId === 'weight_for_age'
+          ? 'وزن برای سن'
+          : entry.metricId === 'head_circumference_for_age'
+            ? 'دور سر برای سن'
+            : 'قد برای سن',
+        `${toPersianDigits(entry.ageMonths)} ماه`,
+        `\u200E${toPersianDigits(entry.measuredValue)} ${unit}\u200E`,
+        deltaById.get(entry.id) ?? '—',
+        `\u200EZ: ${toPersianDigits(entry.zScore.toFixed(2))}\u200E · صدک ${toPersianDigits(Math.round(entry.percentile))}`,
+        entry.bandLabelFa,
+        entry.recordedAtLabelFa || '—',
+      ];
+    });
     const milestoneRows = checkedMs.map((ms, idx) => [
       toPersianDigits(idx + 1),
       ms.ageRangeLabelFa,
@@ -138,6 +176,18 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
           valueFa: profileAge.ageMonths !== null ? `${toPersianDigits(profileAge.ageMonths)} ماه` : 'ثبت‌نشده',
         },
         {
+          labelFa: 'آخرین وزن ثبت‌شده',
+          valueFa: latestWeight ? `\u200E${toPersianDigits(latestWeight.measuredValue)} kg\u200E` : 'ثبت‌نشده',
+        },
+        {
+          labelFa: 'آخرین قد ثبت‌شده',
+          valueFa: latestHeight ? `\u200E${toPersianDigits(latestHeight.measuredValue)} cm\u200E` : 'ثبت‌نشده',
+        },
+        {
+          labelFa: 'آخرین دور سر ثبت‌شده (۰–۲۴ ماه)',
+          valueFa: latestHeadCirc ? `\u200E${toPersianDigits(latestHeadCirc.measuredValue)} cm\u200E` : 'ثبت‌نشده',
+        },
+        {
           labelFa: 'مهارت‌های رشدی علامت‌گذاری‌شده',
           valueFa: `${toPersianDigits(checkedMs.length)} از ${toPersianDigits(DEVELOPMENTAL_MILESTONES.length)} مورد`,
         },
@@ -146,12 +196,12 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
         ...(growthRows.length > 0
           ? [
               {
-                headingFa: 'جدول تاریخچه اندازه‌گیری‌های رشد',
-                captionFa: 'مقادیر Z-Score و صدک تقریب آموزشی بر اساس جداول ماهانه WHO (۰ تا ۶۰ ماه) هستند.',
-                columnsFa: ['ردیف', 'شاخص', 'سن', 'مقدار', 'Z-Score / صدک', 'تفسیر آموزشی', 'زمان ثبت'],
+                headingFa: 'جدول تاریخچه اندازه‌گیری‌های رشد (جدیدترین تا قدیمی‌ترین)',
+                captionFa: 'مقادیر Z-Score و صدک تقریب آموزشی بر اساس جداول ماهانه WHO (وزن و قد ۰–۶۰ ماه، دور سر ۰–۲۴ ماه) هستند.',
+                columnsFa: ['ردیف', 'شاخص', 'سن', 'مقدار', 'تغییر نسبت به ثبت قبلی', 'Z-Score / صدک', 'تفسیر آموزشی', 'زمان ثبت'],
                 rowsFa: growthRows,
                 boldColumns: [1, 3],
-                centerColumns: [0, 2, 3, 4],
+                centerColumns: [0, 2, 3, 4, 5],
               },
             ]
           : []),
@@ -172,7 +222,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
           ? [
               {
                 headingFa: 'جدول اندازه‌گیری‌های رشد',
-                linesFa: ['هنوز اندازه‌گیری وزن یا قدی ثبت نشده است.'],
+                linesFa: ['هنوز اندازه‌گیری وزن، قد یا دور سری ثبت نشده است.'],
                 tone: 'info',
               },
             ]
@@ -288,7 +338,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
 
               <div>
                 <div className="text-xs font-bold text-[var(--mano-ink)]">۲. شاخص اندازه‌گیری</div>
-                <div className="mt-2 flex gap-2">
+                <div className="mt-2 flex flex-wrap gap-2">
                   <button
                     type="button"
                     aria-pressed={metricId === 'weight_for_age'}
@@ -297,13 +347,13 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                       setMetricId('weight_for_age');
                       setHeightMethodConfirmed(false);
                     }}
-                    className={`min-h-[48px] min-w-0 flex-1 rounded-xl border px-2 text-sm font-bold ${
+                    className={`min-h-[48px] min-w-[96px] flex-1 rounded-xl border px-2 text-xs font-bold ${
                       metricId === 'weight_for_age'
                         ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
                     }`}
                   >
-                    وزن برای سن (kg)
+                    وزن (kg)
                   </button>
                   <button
                     type="button"
@@ -313,13 +363,30 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                       setMetricId('height_for_age');
                       setHeightMethodConfirmed(false);
                     }}
-                    className={`min-h-[48px] min-w-0 flex-1 rounded-xl border px-2 text-sm font-bold ${
+                    className={`min-h-[48px] min-w-[96px] flex-1 rounded-xl border px-2 text-xs font-bold ${
                       metricId === 'height_for_age'
                         ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
                         : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
                     }`}
                   >
-                    قد برای سن (cm)
+                    قد (cm)
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="growth-metric-head-circumference"
+                    aria-pressed={metricId === 'head_circumference_for_age'}
+                    onClick={() => {
+                      if (metricId !== 'head_circumference_for_age') setMeasuredValueText('');
+                      setMetricId('head_circumference_for_age');
+                      setHeightMethodConfirmed(false);
+                    }}
+                    className={`min-h-[48px] min-w-[96px] flex-1 rounded-xl border px-2 text-xs font-bold ${
+                      metricId === 'head_circumference_for_age'
+                        ? 'border-[var(--mano-info)] bg-[var(--mano-info-soft)] text-[var(--mano-info)]'
+                        : 'border-[var(--mano-border)] bg-[var(--mano-surface-soft)] text-[var(--mano-muted)]'
+                    }`}
+                  >
+                    دور سر (cm)
                   </button>
                 </div>
               </div>
@@ -328,7 +395,7 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <label htmlFor="growth-age-input" className="block text-xs font-bold">
-                  سن کودک (۰ تا ۶۰ ماه)
+                  سن کودک (۰ تا {toPersianDigits(GROWTH_METRICS[metricId].maxAgeMonths)} ماه)
                 </label>
                 <input
                   id="growth-age-input"
@@ -338,13 +405,17 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                   inputMode="decimal"
                   value={ageMonthsText}
                   onChange={(e) => { setAgeMonthsText(e.target.value); setHeightMethodConfirmed(false); }}
-                  placeholder="مثلاً 12"
+                  placeholder={metricId === 'head_circumference_for_age' ? 'مثلاً 6' : 'مثلاً 12'}
                   className="mano-input mt-1.5 tabular-nums"
                 />
               </div>
               <div>
                 <label htmlFor="growth-value-input" className="block text-xs font-bold">
-                  {metricId === 'weight_for_age' ? 'وزن (کیلوگرم)' : 'قد (سانتی‌متر)'}
+                  {metricId === 'weight_for_age'
+                    ? 'وزن (کیلوگرم)'
+                    : metricId === 'head_circumference_for_age'
+                      ? 'دور سر (سانتی‌متر)'
+                      : 'قد (سانتی‌متر)'}
                 </label>
                 <input
                   id="growth-value-input"
@@ -354,7 +425,13 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                   inputMode="decimal"
                   value={measuredValueText}
                   onChange={(e) => { setMeasuredValueText(e.target.value); setHeightMethodConfirmed(false); }}
-                  placeholder={metricId === 'weight_for_age' ? 'مثلاً 9.5' : 'مثلاً 75.5'}
+                  placeholder={
+                    metricId === 'weight_for_age'
+                      ? 'مثلاً 9.5'
+                      : metricId === 'head_circumference_for_age'
+                        ? 'مثلاً 43.3'
+                        : 'مثلاً 75.5'
+                  }
                   className="mano-input mt-1.5 tabular-nums"
                 />
               </div>
@@ -383,6 +460,10 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
                   تأیید می‌کنم که قد کودک زیر ۲۴ ماه به‌صورت خوابیده (طول بدن) و از ۲۴ ماهگی به‌صورت ایستاده بدون کفش اندازه گرفته شده است (تفاوت ۰٫۷ سانتی‌متر استاندارد WHO).
                 </span>
               </label>
+            ) : metricId === 'head_circumference_for_age' ? (
+              <div className="rounded-2xl border border-[var(--mano-info)]/30 bg-[var(--mano-info-soft)]/50 p-3 text-xs leading-6 text-[var(--mano-ink)]">
+                نمودار دور سر WHO ویژه بازه <strong>۰ تا ۲۴ ماه</strong> است. از متر غیرکشسان روی برجسته‌ترین بخش پشت سر و بالای ابروها استفاده کنید و روند چندنوبته را با پزشک اطفال بسنجید.
+              </div>
             ) : null}
           </form>
 
@@ -440,20 +521,31 @@ const GrowthScreenForProfile: React.FC<{ initialTab: 'chart' | 'milestones' }> =
             </div>
             {growthMeasurements.length === 0 ? (
               <p className="text-xs text-[var(--mano-muted)]">
-                هنوز اندازه‌گیری ثبت نشده است. با فرم بالا اولین وزن یا قد کودک را ثبت کنید تا روند رشد شکل بگیرد.
+                هنوز اندازه‌گیری ثبت نشده است. با فرم بالا اولین وزن، قد یا دور سر کودک را ثبت کنید تا روند رشد شکل بگیرد.
               </p>
             ) : (
               <ul className="divide-y divide-[var(--mano-hairline)]">
                 {growthMeasurements.map((entry) => (
                   <li key={entry.id} className="flex items-center justify-between gap-2 py-2.5 text-xs">
-                    <div>
+                    <div className="min-w-0 text-start">
                       <span className="font-bold">
-                        {entry.metricId === 'weight_for_age' ? 'وزن' : 'قد'} ·{' '}
-                        {toPersianDigits(entry.measuredValue)} {entry.metricId === 'weight_for_age' ? 'kg' : 'cm'}
+                        {entry.metricId === 'weight_for_age'
+                          ? 'وزن'
+                          : entry.metricId === 'head_circumference_for_age'
+                            ? 'دور سر'
+                            : 'قد'}{' '}
+                        ·{' '}
+                        <span dir="ltr" className="inline-block tabular-nums">
+                          {toPersianDigits(entry.measuredValue)} {entry.metricId === 'weight_for_age' ? 'kg' : 'cm'}
+                        </span>
                       </span>
                       <span className="mx-1.5 text-[var(--mano-muted)]">·</span>
-                      <span className="text-[var(--mano-muted)]">
-                        سن {toPersianDigits(entry.ageMonths)} ماه · {entry.bandLabelFa}
+                      <span className="tabular-nums text-[var(--mano-muted)]">
+                        سن {toPersianDigits(entry.ageMonths)} ماه ·{' '}
+                        <span dir="ltr" className="inline-block tabular-nums">
+                          Z: {toPersianDigits(entry.zScore.toFixed(2))}
+                        </span>{' '}
+                        · {entry.bandLabelFa}
                       </span>
                     </div>
                     <button

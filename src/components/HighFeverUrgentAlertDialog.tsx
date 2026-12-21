@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { PhoneCall, ShieldAlert, Stethoscope, Calculator } from 'lucide-react';
+import { ShieldAlert, Stethoscope, Calculator } from 'lucide-react';
 import { useMano } from '../state/ManoStore.tsx';
 import { formatTempC } from '../domain/feverDoseTimelineEngine.ts';
 import { resolveClinicalAge } from '../domain/clinicalAge.ts';
@@ -53,30 +53,22 @@ export const HighFeverUrgentAlertDialog: React.FC = () => {
             <p className="font-bold">سن کودک تأیید نشده یا با تاریخ تولد ناسازگار است. تب ۳۸ درجه یا بیشتر می‌تواند در شیرخوار زیر ۳ ماه نیازمند ارزیابی فوری باشد؛ برای معاینه حضوری با پزشک یا اورژانس تماس بگیرید و خودسرانه دارو ندهید.</p>
           ) : (
             <p>
-              این عدد تب همراه با حال عمومی کودک مهم است. اگر کودک دچار تنگی نفس، کبودی لب‌ها، تشنج، بی‌حالی شدید یا راش محونشونده است، فوراً با اورژانس ۱۱۵ تماس بگیرید یا مراجعه حضوری داشته باشید.
+              این عدد تب همراه با حال عمومی کودک مهم است. اگر کودک دچار تنگی نفس، کبودی لب‌ها، تشنج، بی‌حالی شدید یا راش محونشونده است، بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید.
             </p>
           )}
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <a
-            href="tel:115"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--mano-danger-solid)] px-4 text-sm font-bold text-[var(--mano-on-danger)] hover:bg-[var(--mano-danger-solid-hover)]"
-          >
-            <PhoneCall className="h-4 w-4" />
-            <span>تماس با اورژانس ۱۱۵</span>
-          </a>
-
           <button
             type="button"
             onClick={() => {
               dismissHighFeverAlert();
               navigate({ name: 'symptoms', initialFlowId: 'fever' });
             }}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[var(--mano-primary)] px-4 text-sm font-bold text-[var(--mano-primary)] hover:bg-[var(--mano-primary-soft)]"
+            className="sm:col-span-2 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)] px-4 text-sm font-bold text-[var(--mano-danger-ink)] hover:bg-[var(--mano-danger-soft)]/80"
           >
             <Stethoscope className="h-4 w-4" />
-            <span>بررسی علائم خطر تب</span>
+            <span>بررسی علائم خطر تب و مراجعه به اورژانس</span>
           </button>
 
           {!isYoungInfant && !ageUnconfirmed ? (

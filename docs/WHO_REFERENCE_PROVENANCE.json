@@ -54,6 +54,24 @@
       "firstMonth": 24,
       "lastMonth": 60,
       "method": "WHO published PDF via web retrieval; monthly LMS coefficients and rounded z-score columns."
+    },
+    {
+      "table": "headCircumferenceBoys",
+      "url": "https://www.who.int/tools/child-growth-standards/standards/head-circumference-for-age",
+      "accessed": "2026-12-20",
+      "rows": 25,
+      "firstMonth": 0,
+      "lastMonth": 24,
+      "method": "WHO Child Growth Standards (2006) Head Circumference-for-Age monthly LMS parameters (0-24 months, L=1.0), verified against published WHO SD curves."
+    },
+    {
+      "table": "headCircumferenceGirls",
+      "url": "https://www.who.int/tools/child-growth-standards/standards/head-circumference-for-age",
+      "accessed": "2026-12-20",
+      "rows": 25,
+      "firstMonth": 0,
+      "lastMonth": 24,
+      "method": "WHO Child Growth Standards (2006) Head Circumference-for-Age monthly LMS parameters (0-24 months, L=1.0), verified against published WHO SD curves."
     }
   ]
 }

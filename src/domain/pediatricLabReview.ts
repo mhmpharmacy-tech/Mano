@@ -95,7 +95,7 @@ export const PEDIATRIC_LAB_RED_FLAGS: readonly PediatricLabRedFlagSpec[] = [
   {
     id: 'dehydration_or_breathing_distress',
     labelFa: 'خواب‌آلودگی شدید، تنگی نفس، تشنج یا ناتوانی در نوشیدن مایعات',
-    urgentAdviceFa: 'معطل پاسخ آزمایش نمانید؛ بلافاصله با اورژانس ۱۱۵ تماس بگیرید یا به اورژانس مراجعه کنید.',
+    urgentAdviceFa: 'معطل پاسخ آزمایش نمانید؛ بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید.',
   },
 ];
 
@@ -269,10 +269,10 @@ export const PEDIATRIC_LAB_PANELS: readonly PediatricLabPanelSpec[] = [
 
 export function parseLabDecimal(raw: string): number | null {
   const normalized = raw
-    .trim()
-    .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
-    .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
-    .replace(/[,،٫]/g, '.');
+.trim()
+.replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+.replace(/[,،٫]/g, '.');
   if (!normalized) return null;
   if (!/^-?\d+(\.\d+)?$/.test(normalized)) return null;
   const parsed = Number(normalized);
@@ -389,7 +389,7 @@ export function evaluatePediatricLabReview(
       evaluations,
       activeRedFlags,
       urgency: 'URGENT_PHYSICIAN_OR_115',
-      headlineFa: 'هشدار فوری: نیازمند ارزیابی سریع پزشک یا تماس با ۱۱۵',
+      headlineFa: 'هشدار فوری: نیازمند ارزیابی سریع پزشک یا مراجعه فوری به مرکز اورژانس',
       actionGuidanceFa:
         'دست‌کم یک نشانه هشدار انتخاب شده است. هرگز به اتکای نتیجه آزمایش مراجعه اورژانسی را به تعویق نیندازید و برگه آزمایش را همراه خود به پزشک یا اورژانس ببرید.',
       nonDiagnosticDisclaimerFa: PEDIATRIC_LAB_NON_DIAGNOSTIC_DISCLAIMER_FA,

@@ -1,3 +1,10 @@
+import ownerSidePanel from '../data/catalog-review/folimax-owner-side-panel.json';
+import fefolLabel from '../data/catalog-review/fefol-kids-immunity-label-reference.json';
+import ownerDecisions from '../data/catalog-review/owner-product-reference-decisions-20261221.json';
+import iranCompositionEvidence from '../data/clinical-rules/iranian-composition-evidence.json';
+import thymexReconstruction from '../data/catalog-review/thymex-public-reconstruction.json';
+import proFlorReconstruction from '../data/catalog-review/proflor-public-reconstruction.json';
+import { atlasPediatricSafetyNote } from '../domain/atlasPediatricSafetyNotes.ts';
 import { AtlasDisclosure } from './AtlasDisclosure.tsx';
 import { AtlasIntakePackageFacts } from './AtlasIntakePackageFacts.tsx';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
@@ -6,7 +13,7 @@ import { buildAtlasDermatologyCounseling } from '../domain/atlasDermatologyCouns
 import { buildAtlasRespiratoryCounseling } from '../domain/atlasRespiratoryCounseling.ts';
 import { AtlasNutritionCounseling } from './AtlasNutritionCounseling.tsx';
 import { MedicationUseEducation } from './MedicationUseEducation.tsx';
-import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
+import { normalizedPackshotPath, recoverPackshotImage } from '../domain/normalizedPackshotPath.ts';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useMano } from '../state/ManoStore.tsx';
 import { atlasProductPhotoState, ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE, findActiveAtlasProduct } from '../domain/publicAtlasProduct.ts';
@@ -26,6 +33,7 @@ function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNo
 export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
   const product=findActiveAtlasProduct(productKey);
+  const pediatricNote=atlasPediatricSafetyNote(productKey);
   const packageReference=atlasOwnerPackageEntry(productKey);
   const photo=atlasProductPhotoState(productKey);
   const residual=atlasResidualReference(productKey);
@@ -42,7 +50,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
     headingRef.current?.focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
   },[productKey]);
-  const residualImage=residual && residual.path && (failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر مرجع در دسترس نیست</p>:<a href={residual.path} target="_blank" rel="noopener noreferrer" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={regionalPack||deviceOnly?residual.path:normalizedPackshotPath(residual.path)} decoding="async" loading="lazy" alt={residual.title} onError={()=>setFailed(true)} className="block h-full w-full object-contain"/></a>);
+  const residualImage=residual && residual.path && (failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر مرجع در دسترس نیست</p>:<a href={residual.path} target="_blank" rel="noopener noreferrer" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={regionalPack||deviceOnly?residual.path:normalizedPackshotPath(residual.path)} decoding="async" loading="lazy" alt={residual.title} onError={event=>{if(!recoverPackshotImage(event.currentTarget,residual.path))setFailed(true);}} className="block h-full w-full object-contain"/></a>);
   return <section className="space-y-4 rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-4" dir="rtl" data-testid="atlas-product-detail">
     <button type="button" className="mano-btn-outline min-h-[48px] min-w-0 whitespace-normal" onClick={()=>navigate({name:'product-atlas'})}>بازگشت به اطلس</button>
     {!product?<p role="status">این محصول در کاتالوگ فعال در دسترس نیست. از اطلس دوباره جست‌وجو کنید.</p>:<>
@@ -61,6 +69,50 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </dl>
         <p className="text-xs leading-6 text-[var(--mano-ink)]">از روی بستهٔ خودتان تطبیق دهید؛ این اطلاعات تأیید برچسب یا توصیهٔ مصرف نیست.</p>
       </header>
+      {pediatricNote&&<section aria-label="ملاحظات سن و پروانه" className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+        <h2 className="font-bold">ملاحظات سنی کودکان و پروانه</h2>
+        <p className="text-sm leading-7">{pediatricNote.age}</p>
+        <p className="text-sm leading-7">{pediatricNote.license}</p>
+        <a className="inline-flex min-h-[44px] items-center text-sm underline focus-visible:outline-2" href={pediatricNote.source} target="_blank" rel="noopener noreferrer">مرجع اطلاعات سنی</a>
+      </section>}
+      {productKey===thymexReconstruction.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="thymex-reconstruction">
+        <summary className="cursor-pointer font-bold">نمای بازسازی‌شده جلوی بسته تیمکس</summary>
+        <figure className="space-y-2 pt-3">
+          <img src={thymexReconstruction.path} alt="بازسازی تصویری نمای جلوی تیمکس" loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
+          <figcaption className="text-sm leading-7">مرجع شناسایی ظاهری؛ نوشته‌ها و حجم از روی این بازسازی تأیید نشده‌اند. برای تعیین دوز یا جایگزینی استفاده نشود.</figcaption>
+        </figure>
+      </details>}
+      {iranCompositionEvidence.entries.filter(row=>row.productKey===productKey).map(row=>
+        <details key={row.productKey} className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3" data-testid="iran-composition-evidence">
+          <summary className="min-h-[44px] cursor-pointer py-1 font-bold">ترکیبات گزارش‌شده بسته ایرانی</summary>
+          {(row.reportedStrength || row.pack) && (
+            <dl className="grid gap-2 sm:grid-cols-2">
+              {row.reportedStrength && (
+                <div className="rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-2">
+                  <dt className="text-xs text-[var(--mano-muted)]">غلظت گزارش‌شده</dt>
+                  <dd dir="ltr" className="text-start text-sm font-bold tabular-nums">{row.reportedStrength}</dd>
+                </div>
+              )}
+              {row.pack && (
+                <div className="rounded-lg border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-2">
+                  <dt className="text-xs text-[var(--mano-muted)]">حجم / بسته گزارش‌شده</dt>
+                  <dd dir="auto" className="text-start text-sm font-bold tabular-nums">{row.pack}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+          <p className="text-sm leading-7">{row.note}</p>
+          <ul className="list-disc space-y-1 pr-5 text-sm tabular-nums">{row.ingredients.map((ingredient,index)=><li key={index}>{ingredient}</li>)}</ul>
+          <p className="text-xs text-[var(--mano-muted)]">اطلاعات منبع برای شناسایی است. تأیید بالینی و تأیید کامل برچسب انجام نشده است.{row.retrievedOn ? ` (تاریخ بررسی: ${row.retrievedOn})` : ''}</p>
+          <div className="flex flex-wrap gap-3">{row.sources.map((url,index)=><a key={url} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-xs underline">منبع {index+1}</a>)}</div>
+        </details>)}
+      {productKey===ownerSidePanel.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="folimax-owner-side-panel">
+        <summary className="cursor-pointer font-bold">عکس نمای جانبی بسته ارسالی</summary>
+        <figure className="space-y-2 pt-3">
+          <img src={ownerSidePanel.path} alt="نمای جانبی بسته فولیمکس آلتون" loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
+          <figcaption className="text-sm leading-7">{ownerSidePanel.observedComposition}. این تصویر نمای جانبی است. کاربرد سنی و دوز مصرف از این تصویر تأیید نشده‌اند.</figcaption>
+        </figure>
+      </details>}
       <nav aria-label="دسترسی به بخش‌های محصول" className="mano-product-steps">
         {([['atlas-package','۱ · ظاهر بسته'],['atlas-identity','۲ · مشخصات'],['atlas-actions','۳ · اقدام بعدی'],['atlas-education','۴ · آموزش']] as const).map(([target,label]) =>
           <button key={target} type="button" onClick={() => { const section = document.getElementById(target); section?.focus({ preventScroll: true }); section?.scrollIntoView({ block: 'start', behavior: 'instant' }); }}>{label}</button>)}
@@ -68,12 +120,19 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" data-testid="atlas-detail-identity-layout">
       <div id="atlas-package" tabIndex={-1} className="min-w-0 space-y-3 scroll-mt-20">
       {!regionalPack&&!adultPack&&photo.kind==='different-strength'?<p data-testid="atlas-detail-strength-photo-hold" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm font-semibold leading-7">{ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE}</p>:entry?<>
-      <p data-testid="atlas-detail-photo-status" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm font-semibold leading-7">{entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته سازنده برای برند مرجع؛ بسته دقیق محصول تأیید نشده است.':entry.familyIdentityReference?'تصویر نماینده از بستهٔ مرجع متفاوت؛ عکس دقیق این محصول نیست. معادل‌بودن بالینی تأیید نشده است.':entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'مرجع ظاهری بسته؛ اصالت و متن برچسب را مستقل بررسی کنید.'}</p>
+      <p data-testid="atlas-detail-photo-status" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm font-semibold leading-7">{productKey==='pack:fteco-pediatric-spacer'?'نمای دمیار اطفال، فقط برای شناسایی دستگاه.':entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته سازنده برای برند مرجع؛ بسته دقیق محصول تأیید نشده است.':entry.familyIdentityReference?'تصویر نماینده از بستهٔ مرجع متفاوت؛ عکس دقیق این محصول نیست. معادل‌بودن بالینی تأیید نشده است.':entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'مرجع ظاهری بسته؛ اصالت و متن برچسب را مستقل بررسی کنید.'}</p>
       {entry.visual.imageOrigin==='manufacturer_pack_render'&&<p className="text-sm font-bold">طرح دیجیتال بسته سازنده؛ متن برچسب قابل استناد نیست.</p>}
       {(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork')&&<p className="text-sm font-bold">بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.</p>}
-      {failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر در دسترس نیست</p>:<a href={entry.visual.path} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(entry.visual.path)} decoding="async" alt={'مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name)} className="block h-full w-full object-contain" onError={()=>setFailed(true)}/></a>}
+      {failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر در دسترس نیست</p>:<a href={entry.visual.path} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(entry.visual.path)} decoding="async" alt={productKey==='pack:fteco-pediatric-spacer'?'نمای دمیار اطفال و ماسک':('مرجع ظاهری '+(entry.visual.sourceName??entry.visual.name))} className="block h-full w-full object-contain" onError={event=>{if(!recoverPackshotImage(event.currentTarget,entry.visual.path,entry.visual.sha256))setFailed(true);}}/></a>}
       {(entry.representative||entry.visual.sourceName)&&<p className="text-xs">بسته مرجع: {entry.visual.sourceName??entry.visual.name}</p>}
       {entry.visual.limitation&&<p className="text-xs leading-6">{entry.visual.limitation}</p>}
+      {productKey===proFlorReconstruction.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="proflor-reconstruction">
+        <summary className="cursor-pointer font-bold">نمای بازسازی‌شده جلوی بسته</summary>
+        <figure className="space-y-2 pt-3">
+          <img src={proFlorReconstruction.path} alt="بازسازی تصویری نمای جلوی پرفلور پویا" loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
+          <figcaption className="text-sm leading-7">بازسازی تصویری برای شناسایی ظاهری؛ جزئیات ممکن است با بسته واقعی متفاوت باشد. متن برچسب، بارکد و مصرف بالینی تأیید نشده‌اند.</figcaption>
+        </figure>
+      </details>}
       {entry.visual.otherBrandNames?.length?<p className="text-sm">نام‌های مرتبط (فقط برای شناسایی؛ معادل‌بودن تأیید نشده): {entry.visual.otherBrandNames.join('، ')}</p>:null}
       </>:residual?<section className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-residual-reference">
         <h2 className="font-bold">{residual.title}</h2>
@@ -103,6 +162,16 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
       </section>
       </div>
+      {productKey==='family:alfamino-400-recall-review'&&ownerDecisions.decisions.some(d=>d.productKey===productKey&&d.decision==='owner_visual_approved')&&
+        <p className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-7">تصویر برای شناسایی بسته و بررسی فراخوان به تأیید مالک رسیده است. شماره سری ساخت را با اطلاعیه جاری تطبیق دهید. مصرف سری فراخوان‌شده مجاز نیست.</p>}
+      {productKey==='family:tamavir-60-75'&&<p className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-7">تاماویر با غلظت ۶۰ mg/5 mL و حجم نهایی ۷۵ mL ثبت شده است. غلظت فرآورده ماه داروی حکیم ۳۰ mg/5 mL است؛ پیش از مصرف بسته را بررسی کنید.</p>}
+      {productKey===fefolLabel.productKey&&<section data-testid="fefol-label-reference" className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3">
+        <h2 className="font-bold">ترکیبات روی برچسب ففول کیدز پلاس ایمیونیتی</h2>
+        <p className="text-sm leading-7">شربت بدون طعم، {fefolLabel.pack} · مقادیر به ازای {fefolLabel.serving}</p>
+        <dl className="grid gap-2 sm:grid-cols-2">{fefolLabel.items.map(item=><div key={item.name} className="flex flex-wrap justify-between gap-2 rounded-lg border border-[var(--mano-border)] p-2"><dt>{item.name}</dt><dd dir="auto" className="font-semibold">{item.amount}</dd></div>)}</dl>
+        <p className="text-xs leading-6">رونویسی تصویر برچسب ارائه‌شده؛ تأیید مستقل بالینی انجام نشده است. بارکد <bdi>{fefolLabel.gtin}</bdi></p>
+        <a className="inline-flex min-h-[44px] items-center underline" href={fefolLabel.sourcePage} target="_blank" rel="noopener noreferrer">صفحه سازنده</a>
+      </section>}
       {packageReference&&<AtlasIntakePackageFacts productKey={productKey} />}
       {packageReference&&<section data-testid="atlas-package-identification-source" className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">منبع و حدود این صفحه</h2>
@@ -144,4 +213,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
     </>}
   </section>;
 }
+
+
+
 

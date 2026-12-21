@@ -260,5 +260,63 @@ internal object WhoReferenceData {
     WhoLmsPoint(59.0, 1.0, 108.8948, 0.04334),
     WhoLmsPoint(60.0, 1.0, 109.4233, 0.04347),
   )
+
+  /** Official WHO 2006 Head Circumference-for-Age monthly LMS coefficients (0–24 months, boys). */
+  val headCircumferenceBoys = listOf(
+    WhoLmsPoint(0.0, 1.0, 34.4618, 0.03686),
+    WhoLmsPoint(1.0, 1.0, 37.2759, 0.03133),
+    WhoLmsPoint(2.0, 1.0, 39.1285, 0.02997),
+    WhoLmsPoint(3.0, 1.0, 40.5135, 0.02918),
+    WhoLmsPoint(4.0, 1.0, 41.6317, 0.02868),
+    WhoLmsPoint(5.0, 1.0, 42.5576, 0.02837),
+    WhoLmsPoint(6.0, 1.0, 43.3306, 0.02817),
+    WhoLmsPoint(7.0, 1.0, 43.9803, 0.02804),
+    WhoLmsPoint(8.0, 1.0, 44.53, 0.02796),
+    WhoLmsPoint(9.0, 1.0, 44.9998, 0.02792),
+    WhoLmsPoint(10.0, 1.0, 45.4051, 0.0279),
+    WhoLmsPoint(11.0, 1.0, 45.7573, 0.02789),
+    WhoLmsPoint(12.0, 1.0, 46.0661, 0.02789),
+    WhoLmsPoint(13.0, 1.0, 46.3395, 0.02789),
+    WhoLmsPoint(14.0, 1.0, 46.5844, 0.02791),
+    WhoLmsPoint(15.0, 1.0, 46.806, 0.02792),
+    WhoLmsPoint(16.0, 1.0, 47.0088, 0.02795),
+    WhoLmsPoint(17.0, 1.0, 47.1962, 0.02797),
+    WhoLmsPoint(18.0, 1.0, 47.3711, 0.028),
+    WhoLmsPoint(19.0, 1.0, 47.5357, 0.02803),
+    WhoLmsPoint(20.0, 1.0, 47.6919, 0.02806),
+    WhoLmsPoint(21.0, 1.0, 47.8408, 0.0281),
+    WhoLmsPoint(22.0, 1.0, 47.9833, 0.02813),
+    WhoLmsPoint(23.0, 1.0, 48.1201, 0.02817),
+    WhoLmsPoint(24.0, 1.0, 48.2515, 0.02821),
+  )
+
+  /** Official WHO 2006 Head Circumference-for-Age monthly LMS coefficients (0–24 months, girls). */
+  val headCircumferenceGirls = listOf(
+    WhoLmsPoint(0.0, 1.0, 33.8787, 0.03496),
+    WhoLmsPoint(1.0, 1.0, 36.5463, 0.0321),
+    WhoLmsPoint(2.0, 1.0, 38.2521, 0.03168),
+    WhoLmsPoint(3.0, 1.0, 39.5328, 0.0314),
+    WhoLmsPoint(4.0, 1.0, 40.5817, 0.03119),
+    WhoLmsPoint(5.0, 1.0, 41.459, 0.03102),
+    WhoLmsPoint(6.0, 1.0, 42.1995, 0.03087),
+    WhoLmsPoint(7.0, 1.0, 42.829, 0.03075),
+    WhoLmsPoint(8.0, 1.0, 43.3671, 0.03063),
+    WhoLmsPoint(9.0, 1.0, 43.83, 0.03053),
+    WhoLmsPoint(10.0, 1.0, 44.2319, 0.03044),
+    WhoLmsPoint(11.0, 1.0, 44.5844, 0.03035),
+    WhoLmsPoint(12.0, 1.0, 44.8965, 0.03027),
+    WhoLmsPoint(13.0, 1.0, 45.1752, 0.03019),
+    WhoLmsPoint(14.0, 1.0, 45.4265, 0.03012),
+    WhoLmsPoint(15.0, 1.0, 45.6551, 0.03006),
+    WhoLmsPoint(16.0, 1.0, 45.865, 0.02999),
+    WhoLmsPoint(17.0, 1.0, 46.0598, 0.02993),
+    WhoLmsPoint(18.0, 1.0, 46.2424, 0.02987),
+    WhoLmsPoint(19.0, 1.0, 46.4152, 0.02982),
+    WhoLmsPoint(20.0, 1.0, 46.5801, 0.02977),
+    WhoLmsPoint(21.0, 1.0, 46.7384, 0.02972),
+    WhoLmsPoint(22.0, 1.0, 46.8913, 0.02967),
+    WhoLmsPoint(23.0, 1.0, 47.0393, 0.02962),
+    WhoLmsPoint(24.0, 1.0, 47.1822, 0.02957),
+  )
 }
 

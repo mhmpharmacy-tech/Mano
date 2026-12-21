@@ -93,6 +93,8 @@ import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.PreviousCare
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.FeverDoseTimelineSnapshot
+import com.example.domain.util.HomePriorityEngine
+import com.example.domain.util.PersianNormalizer
 import com.example.domain.util.formatRecordedMassFa
 import com.example.domain.util.formatRecordedWeightMassFa
 import com.example.ui.components.CatalogCategoryIcon
@@ -395,6 +397,64 @@ fun ManoCareHomeScreen(
         )
       }
 
+      // Dynamic Active Fever / Dose Window Priority Strip
+      item {
+        val homePriority = remember(timelineSnapshot) { HomePriorityEngine.evaluate(timelineSnapshot) }
+        if (homePriority.isActiveFeverMode) {
+          val colors = ManoTheme.colors
+          Surface(
+            color = colors.coral.container.copy(alpha = if (isDark) 0.48f else 0.78f),
+            shape = RoundedCornerShape(18.dp),
+            border = BorderStroke(1.dp, colors.coral.border),
+            modifier = Modifier
+              .fillMaxWidth()
+              .widthIn(max = contentMaxWidth)
+              .padding(horizontal = 16.dp, vertical = 10.dp)
+              .testTag("home_active_fever_priority"),
+          ) {
+            Column(
+              modifier = Modifier.padding(14.dp),
+              verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+              Surface(
+                color = colors.coral.accent,
+                shape = RoundedCornerShape(999.dp),
+              ) {
+                Text(
+                  text = homePriority.badgeFa,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = FontWeight.ExtraBold,
+                  color = Color.White,
+                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                )
+              }
+              Text(
+                text = homePriority.reasonFa,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.ink,
+              )
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                ManoButton(
+                  text = "شمارشگر و دوز تب‌بر",
+                  onClick = onFeverCalculator,
+                  variant = ManoButtonVariant.Primary,
+                  modifier = Modifier.weight(1f).testTag("home_priority_dose_btn"),
+                )
+                ManoButton(
+                  text = "علائم خطر تب",
+                  onClick = onCheckSymptoms,
+                  variant = ManoButtonVariant.Outlined,
+                  modifier = Modifier.weight(1f).testTag("home_priority_symptoms_btn"),
+                )
+              }
+            }
+          }
+        }
+      }
+
       if (onOpenProductAtlas != null) {
         item {
           ManoButton(
@@ -481,7 +541,7 @@ fun ManoCareHomeScreen(
                 }
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                   Text(
-                    text = "علائم خطر و اورژانس ۱۱۵",
+                    text = "علائم خطر و راهنمای اورژانس",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = colors.ink,
@@ -494,7 +554,7 @@ fun ManoCareHomeScreen(
                 }
               }
               ManoButton(
-                text = "راهنمای علائم خطر و تماس ۱۱۵",
+                text = "راهنمای علائم خطر و اقدام فوری",
                 onClick = { showEmergencyDialog = true },
                 variant = ManoButtonVariant.Outlined,
                 fullWidth = true,

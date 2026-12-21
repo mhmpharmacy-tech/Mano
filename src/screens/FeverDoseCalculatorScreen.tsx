@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { CheckSquare, ClipboardCopy, Minus, Plus, Save, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { CheckSquare, ClipboardCopy, Clock, Minus, Plus, Save, ShieldCheck } from 'lucide-react';
 import {
   LIQUID_FORMULATION_LIST,
   evaluateLiquidDose,
@@ -19,6 +19,7 @@ import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { FeverDoseTimelineCard } from '../components/FeverDoseTimelineCard.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import { evaluateDoseCountdown } from '../domain/feverDoseCountdown.ts';
 
 export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string }> = ({ prefillFormulationId }) => {
   const { childProfile, vaccineBirthDateEpochMs } = useMano();
@@ -36,7 +37,12 @@ export const FeverDoseCalculatorScreen: React.FC<{ prefillFormulationId?: string
 const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }> = ({
   prefillFormulationId,
 }) => {
-  const { childProfile, vaccineBirthDateEpochMs, addDoseLog, navigate, notify } = useMano();
+  const { childProfile, vaccineBirthDateEpochMs, doseLogs, addDoseLog, navigate, notify } = useMano();
+  const [countdownNowMs, setCountdownNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setCountdownNowMs(Date.now()), 1_000);
+    return () => window.clearInterval(id);
+  }, []);
   const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
   const profileAgeBlocked = profileAge.status === 'conflict' || profileAge.status === 'invalid';
 
@@ -83,6 +89,10 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
   const result = useMemo(
     () => evaluateLiquidDose(formulation, profileAgeBlocked ? null : ageMonths, weightKg),
     [formulation, ageMonths, weightKg, profileAgeBlocked],
+  );
+  const countdown = useMemo(
+    () => evaluateDoseCountdown(formulation.id, formulation.titleFa, doseLogs, countdownNowMs),
+    [formulation.id, formulation.titleFa, doseLogs, countdownNowMs],
   );
 
   const inputKey = JSON.stringify([formulation.id, ageMonths, weightKg]);
@@ -178,6 +188,71 @@ const FeverDoseCalculatorForProfile: React.FC<{ prefillFormulationId?: string }>
             );
           })}
         </div>
+      </section>
+
+      {/* Live Next-Dose Interval Countdown & Cross-Formulation Overlap Guard */}
+      <section
+        data-testid="dose-countdown-card"
+        className={`mano-sheet-section space-y-3 border-y ${
+          countdown.state === 'waiting' || countdown.state === 'cap_reached' || countdown.state === 'overlap_review'
+            ? 'border-[var(--mano-danger-border)] bg-[var(--mano-danger-soft)]/55'
+            : countdown.state === 'elapsed'
+              ? 'border-[var(--mano-success-border)] bg-[var(--mano-success-soft)]/45'
+              : 'border-[var(--mano-hairline)] bg-[var(--mano-surface-soft)]/50'
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0 flex-1 space-y-1">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--mano-primary)]">
+              <Clock className="h-4 w-4 shrink-0" />
+              <span>شمارشگر زنده فاصله نوبت بعدی ({countdown.familyLabelFa})</span>
+            </div>
+            <div className="font-display-fa text-sm font-extrabold text-[var(--mano-ink)]">
+              {countdown.headlineFa}
+            </div>
+            <p className="text-xs leading-6 text-[var(--mano-muted)]">{countdown.sublineFa}</p>
+            {countdown.lastDoseLabelFa ? (
+              <p className="text-xs font-semibold text-[var(--mano-ink)]">
+                آخرین نوبت ثبت‌شده: {countdown.lastDoseLabelFa} · {toPersianDigits(String(countdown.dosesLast24h))} از{' '}
+                {toPersianDigits(String(countdown.maxDoses24h))} نوبت در ۲۴ ساعت
+              </p>
+            ) : null}
+          </div>
+          {countdown.family !== 'other' ? (
+            <div
+              dir="ltr"
+              data-testid="dose-countdown-timer"
+              className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] px-4 py-2 text-center"
+            >
+              <div className="font-display-fa text-2xl font-extrabold tabular-nums text-[var(--mano-ink)]">
+                {countdown.remainingMs > 0 ? countdown.countdownHhMmSsFa : countdown.countdownHhMmFa}
+              </div>
+              <div className="text-[11px] font-bold text-[var(--mano-muted)]">
+                {countdown.state === 'waiting' ? 'تا پایان فاصله' : countdown.minIntervalHours > 0 ? `فاصله ${toPersianDigits(String(countdown.minIntervalHours))} ساعته` : 'ثبت نشده'}
+              </div>
+            </div>
+          ) : null}
+        </div>
+        {countdown.family !== 'other' && countdown.dosesLast24h > 0 ? (
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--mano-border)]/60">
+            <div
+              className={`h-full rounded-full transition-all duration-500 ${
+                countdown.state === 'waiting' || countdown.state === 'cap_reached' || countdown.state === 'overlap_review'
+                  ? 'bg-[var(--mano-danger)]'
+                  : 'bg-[var(--mano-success)]'
+              }`}
+              style={{ width: `${Math.round(countdown.elapsedFraction * 100)}%` }}
+            />
+          </div>
+        ) : null}
+        {countdown.crossFormulationWarningFa ? (
+          <SeverityAlert
+            severity="danger"
+            title="هشدار تداخل فرم یا غلظت دارو"
+            body={countdown.crossFormulationWarningFa}
+            testId="dose-cross-formulation-warning"
+          />
+        ) : null}
       </section>
 
       {/* Step 2: Age & Weight Inputs */}

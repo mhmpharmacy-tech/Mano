@@ -516,10 +516,10 @@ details[open] > *:not(summary) {
 /* Pharmacy catalog: restrained MANO palette. The actual photo and printed label stay untouched. */
 .mano-product-photo {
   object-fit: contain;
-  padding: .2rem;
-  background: transparent;
-  border: 0;
-  border-radius: 10px;
+  padding: 0.375rem;
+  background: #ffffff;
+  border: 1px solid var(--mano-border);
+  border-radius: 16px;
 }
 /* The underlying packaging pixels are never recolored or masked. */
 .mano-flow-page { isolation: isolate; }

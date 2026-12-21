@@ -1021,6 +1021,225 @@
       "iranianRetailPackVerified": false,
       "clinicalApprovalGranted": false,
       "labelTextVerified": false
+    },
+    {
+      "productKey": "family:trimizan-behvazan-oint-15",
+      "path": "/assets/images/regional-pack-references/6740675053050dbd9bc16dcc4600a88ce2192d18433301ae760fc7955551c0ae.webp",
+      "sha256": "6740675053050dbd9bc16dcc4600a88ce2192d18433301ae760fc7955551c0ae",
+      "sourcePage": "https://www.darooyab.ir/B-9391167946736529/TRIMIZAN-0-1-15-gr-Topical-Ointment",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/2d7f03a1-4e82-4e87-919c-9a9672e332a5_TO-Trimizan-FA.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/6d98d6660a6aaa86f004b886b2c5c14872f1bbcf4215b3364a6c6f0416c4cb0e.webp",
+      "sourceSha256": "6d98d6660a6aaa86f004b886b2c5c14872f1bbcf4215b3364a6c6f0416c4cb0e",
+      "sourceDimensions": [
+        547,
+        802
+      ],
+      "sourceMaskPolygon": [
+        [
+          38,
+          70
+        ],
+        [
+          233,
+          70
+        ],
+        [
+          224,
+          182
+        ],
+        [
+          238,
+          175
+        ],
+        [
+          255,
+          39
+        ],
+        [
+          277,
+          29
+        ],
+        [
+          511,
+          36
+        ],
+        [
+          512,
+          762
+        ],
+        [
+          354,
+          774
+        ],
+        [
+          258,
+          770
+        ],
+        [
+          254,
+          696
+        ],
+        [
+          199,
+          696
+        ],
+        [
+          174,
+          710
+        ],
+        [
+          174,
+          768
+        ],
+        [
+          108,
+          770
+        ],
+        [
+          102,
+          705
+        ],
+        [
+          73,
+          691
+        ],
+        [
+          39,
+          110
+        ]
+      ],
+      "sourceName": "پماد تریمیزان بهوزان ۰٫۱٪، ۱۵ گرم · تصویر مرجع",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "تریامسینولون استوناید",
+        "form": "پماد موضعی",
+        "strength": "0.1%",
+        "pack": "15 گرم"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:dextromethorphan-exir-60",
+      "path": "/assets/images/regional-pack-references/53217664afa499a2b7a0b98e94ce74f9ee5679d2ca98e57bf793eaef655b34ae.webp",
+      "sha256": "53217664afa499a2b7a0b98e94ce74f9ee5679d2ca98e57bf793eaef655b34ae",
+      "sourcePage": "https://www.darooyab.ir/B-1856674819871571/DEXTROMETHORPHAN-EXIR-15MG-5ML-120ML-SYRUP",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/dbf45924-e640-429b-bf9d-105b487d3250_Dextromethorphan%20.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/4968e33511e4d30b4814066e252f1cbb3dfa5f6d45c368d59061e3b1ca761ec3.webp",
+      "sourceSha256": "4968e33511e4d30b4814066e252f1cbb3dfa5f6d45c368d59061e3b1ca761ec3",
+      "sourceDimensions": [
+        296,
+        583
+      ],
+      "sourceMaskPolygon": [
+        [
+          69,
+          22
+        ],
+        [
+          219,
+          19
+        ],
+        [
+          228,
+          36
+        ],
+        [
+          226,
+          100
+        ],
+        [
+          210,
+          110
+        ],
+        [
+          228,
+          151
+        ],
+        [
+          251,
+          192
+        ],
+        [
+          258,
+          234
+        ],
+        [
+          260,
+          486
+        ],
+        [
+          250,
+          535
+        ],
+        [
+          228,
+          561
+        ],
+        [
+          191,
+          574
+        ],
+        [
+          100,
+          573
+        ],
+        [
+          63,
+          557
+        ],
+        [
+          39,
+          526
+        ],
+        [
+          28,
+          480
+        ],
+        [
+          26,
+          231
+        ],
+        [
+          36,
+          184
+        ],
+        [
+          61,
+          139
+        ],
+        [
+          81,
+          109
+        ],
+        [
+          69,
+          96
+        ]
+      ],
+      "sourceName": "شربت دکسترومتورفان اکسیر ۱۵ mg/5 mL، بطری ۱۲۰ میلی‌لیتر · تصویر نماینده",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "دکسترومتورفان هیدروبروماید",
+        "form": "شربت خوراکی",
+        "strength": "15 mg/5 mL",
+        "pack": "60 میلی‌لیتر"
+      },
+      "limitation": "تصویر نماینده شربت اکسیر ۱۲۰ میلی‌لیتر است. حجم محصول انتخابی ۶۰ میلی‌لیتر است؛ مشخصات را از بسته واقعی بررسی کنید.",
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
     }
   ]
 }

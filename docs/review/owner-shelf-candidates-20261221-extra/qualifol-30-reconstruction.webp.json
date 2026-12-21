@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "Qualifol 30 mL",
+  "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6615(1).webp",
+  "originalSha256": "f145e9967b11cabbe0d585de3bc97348d721a9fafd47493de8b224a1e1a189d5",
+  "derivativePath": "docs/review/owner-shelf-candidates-20261221-extra/qualifol-30-reconstruction.webp",
+  "derivativeSha256": "a293f47d6add18a2c23659cdca9bc1dca13e19b6a64b2e0d989c60b182b5e6a7",
+  "origin": "ai_reconstruction_from_owner_photo",
+  "width": 1600,
+  "height": 1600,
+  "format": "lossless_webp",
+  "background": "#FFFFFF",
+  "longEdgeApproxFraction": 0.814,
+  "status": "visual_review_required",
+  "clinicalApprovalGranted": false,
+  "runtimePublished": false
+}
