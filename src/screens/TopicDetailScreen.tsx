@@ -106,27 +106,25 @@ export const TopicDetailScreen: React.FC<{ slug: string }> = ({ slug }) => {
       </div>
 
       <div className="mano-sheet-section">
-        <div className="mano-editorial-open !border-t-0 !py-0 divide-y divide-[var(--mano-hairline)]">
+        <div className="grid gap-3 md:grid-cols-2" aria-label="بخش‌های مطلب">
           {article.sections.map((sec, idx) => (
-            <section
-              key={idx}
-              className="space-y-2.5 py-5 first:pt-1 last:pb-1"
-            >
-              <h2 className="font-display-fa text-base font-extrabold text-[var(--mano-primary)]">
-                {sec.headingFa}
-              </h2>
-              <p className="text-sm leading-7 text-[var(--mano-ink)]">{sec.bodyFa}</p>
-              {sec.bulletsFa && sec.bulletsFa.length > 0 ? (
-                <ul className="list-disc space-y-1.5 pr-5 text-sm leading-6 text-[var(--mano-ink)]">
-                  {sec.bulletsFa.map((b, bIdx) => (
-                    <li key={bIdx}>{b}</li>
-                  ))}
-                </ul>
-              ) : null}
-              {sec.warningBoxFa ? (
-                <SeverityAlert severity="caution" title="هشدار ایمنی" body={sec.warningBoxFa} />
-              ) : null}
-            </section>
+            <div key={idx} className="min-w-0 space-y-2">
+              <DisclosureSection
+                titleFa={sec.headingFa}
+                badgeFa={toPersianDigits(idx + 1)}
+                tone={(['sage', 'info', 'plum', 'warm'] as const)[idx % 4]}
+                defaultOpen={idx === 0}
+                variant="standalone"
+              >
+                <p className="text-sm leading-7 text-[var(--mano-ink)]">{sec.bodyFa}</p>
+                {sec.bulletsFa?.length ? (
+                  <ul className="list-disc space-y-1.5 ps-5 text-sm leading-6 text-[var(--mano-ink)]">
+                    {sec.bulletsFa.map((b, bIdx) => <li key={bIdx}>{b}</li>)}
+                  </ul>
+                ) : null}
+              </DisclosureSection>
+              {sec.warningBoxFa ? <SeverityAlert severity="caution" title="هشدار ایمنی" body={sec.warningBoxFa} /> : null}
+            </div>
           ))}
         </div>
       </div>

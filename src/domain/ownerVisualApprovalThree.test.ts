@@ -37,5 +37,6 @@ test('owner-approved references remain representative and preserve independent s
   const pico = registry.entries.find(row => row.productKey === 'family:picodrop-nona-15');
   assert.ok(pico);
   assert.match(pico.limitation, /۳۰ میلی‌لیتری.*۱۵ میلی‌لیتر/);
-  assert.equal(atlasProductPhotoState('family:pulmicort-cobel-neb-025').kind, 'different-strength');
+  const pulmicort=atlasProductPhotoState('family:pulmicort-cobel-neb-025');
+  assert.ok(pulmicort.kind==='available' && pulmicort.entry.visual.regionalPhotographicReference);
 });

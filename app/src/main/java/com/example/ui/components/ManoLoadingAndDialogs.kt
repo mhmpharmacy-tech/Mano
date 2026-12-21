@@ -144,18 +144,19 @@ fun HighFeverUrgentAlertDialog(
           style = MaterialTheme.typography.bodyMedium,
         )
         if (alert.isNewbornEmergency) {
-          ManoButton(
-            text = "تماس فوری با اورژانس ۱۱۵",
-            onClick = {
-              runCatching {
-                context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:115")))
-              }
-            },
-            variant = ManoButtonVariant.Destructive,
-            fullWidth = true,
-            leadingIcon = Icons.Rounded.Call,
-            testTag = "high_fever_call_115_btn",
-          )
+          Surface(
+            color = dangerAccent,
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth().testTag("high_fever_er_referral_banner"),
+          ) {
+            Text(
+              text = "بلافاصله نوزاد را به نزدیک‌ترین مرکز اورژانس اطفال یا بیمارستان برسانید.",
+              style = MaterialTheme.typography.labelLarge,
+              fontWeight = FontWeight.ExtraBold,
+              color = MaterialTheme.colorScheme.onError,
+              modifier = Modifier.padding(12.dp),
+            )
+          }
         }
         if (canRequestSystemNotifications) {
           ManoButton(

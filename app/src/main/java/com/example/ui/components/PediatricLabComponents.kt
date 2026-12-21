@@ -160,8 +160,8 @@ fun InteractiveOralSyringeLabCard(
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     modifier =
       modifier
-        .fillMaxWidth()
-        .testTag("interactive_syringe_lab_card"),
+.fillMaxWidth()
+.testTag("interactive_syringe_lab_card"),
   ) {
     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
       Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -326,9 +326,9 @@ fun InteractiveOralSyringeLabCard(
             Canvas(
               modifier =
                 Modifier
-                  .fillMaxWidth()
-                  .height(106.dp)
-                  .testTag("syringe_visual_canvas")
+.fillMaxWidth()
+.height(106.dp)
+.testTag("syringe_visual_canvas")
             ) {
               val w = size.width
               val h = size.height
@@ -568,7 +568,7 @@ fun InteractiveThermometerLabCard(
       statusTint = dangerAccent
       statusBg = manoTintedSurface(DangerSurface, DarkCoral, lightAlpha = 1f, darkAlpha = 0.16f)
       statusTitle = "هشدار اورژانسی در نوزاد زیر ۳ ماه (تب ≥ ۳۸.۰°C)"
-      statusDetail = "در نوزاد زیر ۳ ماه، تب ۳۸.۰ درجه یا بالاتر نیازمند ارزیابی فوری پزشکی و اورژانس ۱۱۵ بدون تأخیر و بدون تب‌بر خانگی خودسرانه است."
+      statusDetail = "در نوزاد زیر ۳ ماه، تب ۳۸.۰ درجه یا بالاتر نیازمند ارزیابی فوری پزشکی و اورژانس اطفال بدون تأخیر و بدون تب‌بر خانگی خودسرانه است."
     }
     tempCelsius >= 39.5f -> {
       statusTint = dangerAccent
@@ -609,8 +609,8 @@ fun InteractiveThermometerLabCard(
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     modifier =
       modifier
-        .fillMaxWidth()
-        .testTag("interactive_thermometer_lab_card"),
+.fillMaxWidth()
+.testTag("interactive_thermometer_lab_card"),
   ) {
     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
       Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {

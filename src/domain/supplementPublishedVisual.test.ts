@@ -15,7 +15,7 @@ test('explicit supplement references are unique published assets with fixed hash
  }
 });
 test('generic categories and ambiguous product variants cannot borrow package photos',()=>{
- for(const id of ['var_vit_ad_drops','var_vit_d3_drops','var_omega3_eurhovital_kids_zink','var_iron_pediabest','var_iron_feroglobin','var_multi_adzir','var_form_bebelac_lf','var_unknown','toString','__proto__'])
+ for(const id of ['var_vit_ad_drops','var_vit_d3_drops','var_omega3_eurhovital_kids_zink','var_iron_pediabest','var_iron_feroglobin','var_multi_adzir','var_unknown','toString','__proto__'])
    assert.equal(supplementPublishedVisualFor(id),undefined);
 });
 

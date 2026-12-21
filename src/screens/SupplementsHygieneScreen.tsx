@@ -494,6 +494,31 @@ export const SupplementsHygieneScreen: React.FC<{
               ) : null}
             </div>
           ) : null}
+
+          <div
+            data-testid="supplements-academy-quick-links"
+            className="flex flex-wrap items-center gap-1.5 border-t border-[var(--mano-hairline)] pt-2.5"
+          >
+            <span className="ml-1 text-xs font-extrabold text-[var(--mano-primary)]">آموزش تعاملی مصرف:</span>
+            {([
+              { id: 'inhaler_spacer', label: 'اسپری تنفسی و دمیار' },
+              { id: 'nasal_spray', label: 'اسپری بینی' },
+              { id: 'antibiotic_suspension', label: 'تهیه سوسپانسیون' },
+              { id: 'eye_drops', label: 'قطره چشمی' },
+              { id: 'ear_drops', label: 'قطره گوشی' },
+              { id: 'multivitamin_drops', label: 'مولتی‌ویتامین (جدا از زینک)' },
+            ] as const).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                data-testid={`quick-academy-link-${item.id}`}
+                onClick={() => navigate({ name: 'devices', initialGuideId: item.id })}
+                className="inline-flex min-h-[44px] items-center rounded-[12px] border border-[var(--mano-primary-border)] bg-white px-3 text-xs font-bold text-[var(--mano-primary)] transition hover:bg-[var(--mano-primary-soft)] dark:bg-[var(--mano-surface-soft)]"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </section>
 
         {/* Quick Showcase of Most Popular Child Supplements + Instant Brand Comparison */}
@@ -576,11 +601,7 @@ export const SupplementsHygieneScreen: React.FC<{
                         <img
                           src={guide.photoPath}
                           alt={guide.titleFa}
-                          className={
-                            guide.tab === 'supplements'
-                              ? 'h-16 w-16 shrink-0 rounded-[18px] border border-[var(--mano-border)] object-cover shadow-sm sm:h-20 sm:w-20'
-                              : 'mano-product-photo aspect-[4/3] w-16 shrink-0 object-contain sm:w-20'
-                          }
+                          className="mano-product-photo aspect-square h-16 w-16 shrink-0 object-contain sm:h-20 sm:w-20"
                         />
                       ) : null}
                       <div className="min-w-0 flex-1 space-y-1.5">

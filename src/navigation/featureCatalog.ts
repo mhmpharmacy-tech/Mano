@@ -149,6 +149,14 @@ export const FEATURES: FeatureCatalog = {
     group: 'tracking',
     availability: 'local',
   },
+  'visit-sheet': {
+    labelFa: 'برگه ویزیت و PDF جامع',
+    descriptionFa: 'تجمیع هشدارها، خط زمانی تب/دارو، رشد، اسکن و آزمایش در یک PDF',
+    route: { name: 'visit-sheet' },
+    iconKey: 'FileText',
+    group: 'tracking',
+    availability: 'local',
+  },
   labs: {
     labelFa: 'بررسی آزمایش کودک',
     descriptionFa: 'مقایسه ساختاریافته با بازه مرجع آزمایشگاه بدون تشخیص خودکار',
@@ -183,7 +191,7 @@ export const FEATURE_GROUPS: readonly FeatureGroup[] = [
   {
     id: 'tracking',
     titleFa: 'ثبت و پیگیری',
-    featureIds: ['growth', 'vaccines', 'treatment-plan', 'care-cards', 'labs'],
+    featureIds: ['growth', 'vaccines', 'treatment-plan', 'care-cards', 'visit-sheet', 'labs'],
   },
   {
     id: 'learn',
@@ -204,5 +212,5 @@ export const HOME_TOOL_FEATURE_IDS: readonly FeatureId[] = [
 ];
 
 export const HOME_SECONDARY_FEATURE_IDS: readonly FeatureId[] = [
-  'nutrition', 'supplements-hygiene', 'skin', 'devices', 'topics', 'ask-pharmacist', 'care-cards', 'labs',
+  'nutrition', 'supplements-hygiene', 'skin', 'devices', 'topics', 'ask-pharmacist', 'care-cards', 'visit-sheet', 'labs',
 ];

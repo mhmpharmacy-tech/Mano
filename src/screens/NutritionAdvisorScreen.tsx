@@ -1,3 +1,4 @@
+import { AtlasDisclosure } from '../components/AtlasDisclosure.tsx';
 import { PublicProductPhotos } from '../components/PublicProductPhotos.tsx';
 import {ComplementaryFoodGuide} from '../components/FamilyCareIntake.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -388,18 +389,14 @@ export const NutritionAdvisorScreen: React.FC = () => {
                   <span className="font-bold">بافت و اندازه سهم: </span>
                   {meal.textureAndPortionFa}
                 </div>
-                <div className="text-xs">
-                  <div className="font-bold">مواد لازم:</div>
-                  <p className="text-[var(--mano-muted)]">{meal.ingredientsFa.join('، ')}</p>
-                </div>
-                <div className="text-xs">
-                  <div className="font-bold">روش تهیه:</div>
-                  <ul className="list-disc pr-5 text-[var(--mano-ink)]">
-                    {meal.prepStepsFa.map((s, sIdx) => (
-                      <li key={sIdx}>{s}</li>
-                    ))}
-                  </ul>
-                </div>
+                <AtlasDisclosure tone="composition" title="مواد لازم">
+                  <p className="text-xs text-[var(--mano-muted)]">{meal.ingredientsFa.join('، ')}</p>
+                </AtlasDisclosure>
+                <AtlasDisclosure tone="guidance" title="روش تهیه">
+                  <ol className="list-decimal pr-5 text-xs leading-6 text-[var(--mano-ink)]">
+                    {meal.prepStepsFa.map((step, index) => <li key={index}>{step}</li>)}
+                  </ol>
+                </AtlasDisclosure>
                 {meal.safetyAvoidListFa.length > 0 ? (
                   <div className="text-xs text-[var(--mano-danger)]">
                     <span className="font-bold">موارد منع ایمنی: </span>

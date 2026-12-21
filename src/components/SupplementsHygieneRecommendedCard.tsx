@@ -134,7 +134,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
                 <img
                   src={product.photoPath}
                   alt={product.titleFa}
-                  className="mano-product-photo aspect-[4/3] w-16 shrink-0 object-contain"
+                  className="mano-product-photo aspect-square w-16 shrink-0 object-contain"
                 />
               ) : (
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-[var(--mano-surface-soft)] text-[var(--mano-primary)]">
@@ -204,7 +204,7 @@ export const SupplementsHygieneRecommendedCard: React.FC<SupplementsHygieneRecom
               <img
                 src={selectedProduct.photoPath}
                 alt={selectedProduct.titleFa}
-                className="mano-product-photo h-32 w-full object-contain"
+                className="mano-product-photo h-36 w-full object-contain"
               />
             ) : null}
 

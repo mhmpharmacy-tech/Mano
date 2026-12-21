@@ -48,6 +48,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.minimumInteractiveComponentSize
+import com.example.notifications.BottleDiscardReminderScheduler
 import com.example.ui.theme.ManoTheme
 import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoCardSurface
@@ -433,6 +439,17 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
   val evaluations = remember(bottles.toList(), nowMs) {
     bottles.map { SuspensionDiscardTrackerEngine.evaluate(it, nowMs) }
   }
+  var hasNotifPermission by remember(context) {
+    mutableStateOf(BottleDiscardReminderScheduler.hasNotificationPermission(context))
+  }
+  val notifPermissionLauncher =
+    rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+      hasNotifPermission = granted
+      BottleDiscardReminderScheduler.syncSuspensions(context, bottles.toList())
+    }
+  val activeReminderCount = remember(bottles.toList(), nowMs) {
+    BottleDiscardReminderScheduler.buildSuspensionPlan(bottles.toList(), nowMs).size
+  }
 
   Surface(
     color = colors.background,
@@ -493,6 +510,29 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
       }
 
       if (evaluations.isNotEmpty()) {
+        Surface(
+          onClick = {
+            if (!hasNotifPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+              notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+          },
+          color = if (hasNotifPermission) colors.olive.container.copy(alpha = 0.65f) else colors.gold.container,
+          shape = RoundedCornerShape(12.dp),
+          border = BorderStroke(1.dp, if (hasNotifPermission) colors.olive.border else colors.gold.border),
+          modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize().testTag("suspension_reminder_status"),
+        ) {
+          Text(
+            text = when {
+              !hasNotifPermission -> "برای دریافت اعلان ۱ روز قبل و روز دورریزی سوسپانسیون، مجوز اعلان را فعال کنید."
+              activeReminderCount > 0 -> "اعلان یادآور دورریزی فعال است (${SuspensionDiscardTrackerEngine.toPersianDigits(activeReminderCount.toString())} نوبت زمان‌بندی‌شده)."
+              else -> "سوسپانسیون ثبت‌شده تاریخ آینده‌ای برای ارسال اعلان ندارد."
+            },
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = if (hasNotifPermission) colors.olive.accentInk else colors.gold.accentInk,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+          )
+        }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
           evaluations.forEach { eval ->
             val accentColor = when (eval.status) {
@@ -628,6 +668,7 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
                     onClick = {
                       bottles.removeAll { it.id == eval.bottle.id }
                       SuspensionDiscardTrackerEngine.saveToPreferences(context, bottles.toList())
+                      BottleDiscardReminderScheduler.syncSuspensions(context, bottles.toList())
                     },
                     testTag = "delete_tracked_suspension_${eval.bottle.id}",
                   )
@@ -800,6 +841,10 @@ fun SuspensionDiscardTrackerCard(modifier: Modifier = Modifier) {
                 if (created != null) {
                   bottles.add(0, created)
                   SuspensionDiscardTrackerEngine.saveToPreferences(context, bottles.toList())
+                  BottleDiscardReminderScheduler.syncSuspensions(context, bottles.toList())
+                  if (!hasNotifPermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                  }
                   customDrugName = ""
                   selectedDrug = ""
                   daysAgo = -1

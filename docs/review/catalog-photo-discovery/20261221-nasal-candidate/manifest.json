@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "scope": "candidate_review_only",
+  "candidateBrand": "Firooz",
+  "sourcePage": "https://mosbatesabz.com/product/firooz-nasal-aspirator/",
+  "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2023/02/Firooz-Nasal-Aspirator.jpg",
+  "originalPath": "docs/review/catalog-photo-discovery/20261221-nasal-candidate/firooz-original.jpg",
+  "originalSha256": "ddafaae4211c489ab323a7056dbb7e75b2f9c630ce84ee934205bd12be686ed5",
+  "normalizedPath": "docs/review/catalog-photo-discovery/20261221-nasal-candidate/firooz-candidate.webp",
+  "normalizedSha256": "a44bdcce51e4236d4288420c57f1c8e5aaaf1799fee01b177181c4ea72fbe471",
+  "sourceSize": [
+    1024,
+    1024
+  ],
+  "canvas": [
+    1600,
+    1600
+  ],
+  "productLongestSide": 1312,
+  "visualKind": "retailer_photograph",
+  "shelfIdentityVerified": false,
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "publication": "review_only",
+  "limitation": "Source shows the device alone. The shelf box and brand cannot be matched."
+}

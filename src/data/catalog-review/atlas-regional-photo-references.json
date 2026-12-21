@@ -1,0 +1,1245 @@
+{
+  "schemaVersion": 1,
+  "scope": "regional_photographic_representative_only",
+  "entries": [
+    {
+      "productKey": "family:flixotide-armad-mdi-125",
+      "path": "/assets/images/regional-pack-references/a03d15c10c94e5124f07d17b8729004e72e830cfae5c35312856673856211eaa.webp",
+      "sha256": "a03d15c10c94e5124f07d17b8729004e72e830cfae5c35312856673856211eaa",
+      "sourcePage": "https://daroomaroo.com/%D9%81%D9%84%DB%8C%DA%A9%D8%B3%D9%88%D8%AA%D8%A7%DB%8C%D8%AF-fluticasone/",
+      "sourceImageUrl": "https://daroomaroo.com/wp-content/uploads/2022/01/d981d984db8cdaa9d8b3d988d8aad8a7db8cd8af-fluticasone_61f43c3b50900-e1686034624987.jpeg",
+      "sourceOriginal": "docs/review/source-originals/20261221-flixotide/f6f70550cfa83c2f3751e4bd712f8322c1e4411e4111bd6dd1787e63bb9ff3e5.jpg",
+      "sourceSha256": "f6f70550cfa83c2f3751e4bd712f8322c1e4411e4111bd6dd1787e63bb9ff3e5",
+      "sourceDimensions": [
+        600,
+        549
+      ],
+      "sourceMaskPolygon": [
+        [
+          130,
+          141
+        ],
+        [
+          141,
+          108
+        ],
+        [
+          320,
+          106
+        ],
+        [
+          323,
+          257
+        ],
+        [
+          348,
+          253
+        ],
+        [
+          362,
+          260
+        ],
+        [
+          370,
+          284
+        ],
+        [
+          405,
+          398
+        ],
+        [
+          424,
+          418
+        ],
+        [
+          459,
+          430
+        ],
+        [
+          477,
+          446
+        ],
+        [
+          487,
+          479
+        ],
+        [
+          480,
+          498
+        ],
+        [
+          443,
+          514
+        ],
+        [
+          398,
+          511
+        ],
+        [
+          365,
+          493
+        ],
+        [
+          341,
+          466
+        ],
+        [
+          322,
+          453
+        ],
+        [
+          132,
+          455
+        ]
+      ],
+      "sourceName": "Flixotide Evohaler 125 µg، ۱۲۰ پاف؛ بسته مرجع خارجی",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "فلوتیکازون پروپیونات",
+        "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "strength": "125 µg/dose",
+        "pack": "120 پاف"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:minophen-minoo",
+      "path": "/assets/images/regional-pack-references/c06c5794ef2d56bf8fc80694a4d844ab75ac30da1fd56efa4ee88c571928ebc6.webp",
+      "sha256": "c06c5794ef2d56bf8fc80694a4d844ab75ac30da1fd56efa4ee88c571928ebc6",
+      "sourcePage": "https://www.darooyab.ir/B-1228066801/ACETAMINOPHEN-MINOO-60ML-SYRUP",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/3b37995d-1bab-46a2-b7c1-15c64f9596b0_minofen syp.jpg",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/31594d0ac24d24ec95bbb093b98e006d40aab9dd0bd9f3a79c85a3819952c584.jpg",
+      "sourceSha256": "31594d0ac24d24ec95bbb093b98e006d40aab9dd0bd9f3a79c85a3819952c584",
+      "sourceDimensions": [
+        203,
+        329
+      ],
+      "sourceName": "مینوفن مینو · تصویر مرجع",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "استامینوفن",
+        "form": "محلول خوراکی",
+        "strength": "120 mg/5mL",
+        "pack": "60 میلی‌لیتر"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "sourceMaskPolygon": [
+        [
+          62,
+          30
+        ],
+        [
+          132,
+          29
+        ],
+        [
+          139,
+          46
+        ],
+        [
+          137,
+          82
+        ],
+        [
+          149,
+          99
+        ],
+        [
+          160,
+          127
+        ],
+        [
+          159,
+          261
+        ],
+        [
+          147,
+          286
+        ],
+        [
+          121,
+          294
+        ],
+        [
+          67,
+          293
+        ],
+        [
+          48,
+          284
+        ],
+        [
+          42,
+          259
+        ],
+        [
+          43,
+          130
+        ],
+        [
+          53,
+          103
+        ],
+        [
+          66,
+          83
+        ]
+      ]
+    },
+    {
+      "productKey": "family:amoxicillin-loghman",
+      "path": "/assets/images/regional-pack-references/1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8.webp",
+      "sha256": "1a7b0779e6d68652a6e0163e8fa8b4a1baacf6845e4a26296c13b6e7e8a6ddf8",
+      "sourcePage": "https://www.darooyab.ir/B-1228111679/AMOXICILLIN-LOGHMAN-250MG-5ML-100ML-POW-SUSP",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/71b296dd-51b5-4dc7-b015-063d2cf0b619_amoxi250 syp.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/74241d4b8f8d477a3406fff15e451c1eca38744dc8ebdbc763ade09f7c81b6ac.webp",
+      "sourceSha256": "74241d4b8f8d477a3406fff15e451c1eca38744dc8ebdbc763ade09f7c81b6ac",
+      "sourceDimensions": [
+        379,
+        765
+      ],
+      "sourceName": "آموکسی‌سیلین لقمان ۲۵۰ · تصویر مرجع",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "آموکسی‌سیلین",
+        "form": "پودر تهیه سوسپانسیون خوراکی",
+        "strength": "250 mg/5 mL",
+        "pack": "100 میلی‌لیتر"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:dicolic-gut-kharazmi",
+      "path": "/assets/images/regional-pack-references/81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901.webp",
+      "sha256": "81ea5f63179d60778bd945a8fa20eca99203f74355b32fb9c2559a7dc7e38901",
+      "sourcePage": "https://www.darooyab.ir/B-6395754863535476/DICOLICGUT-40MG-ML-ORAL-DROP",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/85d23d3f-b0c2-440b-815f-de24f5c0e11e_dicolicgut.jpg",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/d5130db4242d588ee5272e61320c01dc8833e748f859ab2d81c022d65c622b9c.jpg",
+      "sourceSha256": "d5130db4242d588ee5272e61320c01dc8833e748f859ab2d81c022d65c622b9c",
+      "sourceDimensions": [
+        457,
+        493
+      ],
+      "sourceName": "دای کولیک گات خوارزمی · تصویر مرجع",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "سایمتیکون",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "40 mg/mL",
+        "pack": "30 میلی‌لیتر"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "sourceMaskPolygon": [
+        [
+          25,
+          447
+        ],
+        [
+          25,
+          245
+        ],
+        [
+          38,
+          220
+        ],
+        [
+          52,
+          197
+        ],
+        [
+          55,
+          91
+        ],
+        [
+          65,
+          78
+        ],
+        [
+          97,
+          78
+        ],
+        [
+          105,
+          94
+        ],
+        [
+          109,
+          192
+        ],
+        [
+          135,
+          218
+        ],
+        [
+          158,
+          243
+        ],
+        [
+          162,
+          448
+        ],
+        [
+          179,
+          452
+        ],
+        [
+          180,
+          42
+        ],
+        [
+          190,
+          32
+        ],
+        [
+          387,
+          25
+        ],
+        [
+          433,
+          37
+        ],
+        [
+          437,
+          448
+        ],
+        [
+          397,
+          467
+        ],
+        [
+          184,
+          471
+        ],
+        [
+          162,
+          455
+        ],
+        [
+          145,
+          469
+        ],
+        [
+          43,
+          469
+        ]
+      ]
+    },
+    {
+      "productKey": "family:pulmicort-cobel-neb-025",
+      "path": "/assets/images/regional-pack-references/b6a97216f88272e2c3bf1a0221bc10c33364ed15c41faddccdab966d9a0925be.webp",
+      "sha256": "b6a97216f88272e2c3bf1a0221bc10c33364ed15c41faddccdab966d9a0925be",
+      "sourcePage": "https://www.darooyab.ir/B-1228088902/PULMICORT-Inhaler-0-25-mg-ml(Nebulizer-Suspension)",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/f116cd69-4db2-497c-ad78-34269f6a8917_pulmicort_sachet25.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/0c02889afe58c3fa63f0239ee68971d507218339037fc935c284b63d2f6831bd.webp",
+      "sourceSha256": "0c02889afe58c3fa63f0239ee68971d507218339037fc935c284b63d2f6831bd",
+      "sourceDimensions": [
+        959,
+        437
+      ],
+      "sourceName": "Pulmicort 0.25 mg/mL · بسته مرجع خارجی",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "بودزوناید",
+        "form": "سوسپانسیون استنشاقی نبولایزر",
+        "strength": "0.25 mg/mL",
+        "pack": "2 میلی‌لیتر در واحد"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "sourceMaskPolygon": [
+        [
+          25,
+          120
+        ],
+        [
+          391,
+          18
+        ],
+        [
+          513,
+          52
+        ],
+        [
+          513,
+          184
+        ],
+        [
+          151,
+          323
+        ],
+        [
+          27,
+          265
+        ]
+      ]
+    },
+    {
+      "productKey": "family:apo-fluticasone-osveh-nasal-120",
+      "path": "/assets/images/regional-pack-references/4349bb734d7fc009e5d0dc060eed7a949b9d0f272ad6ae0c7c7fc9e79ecac8ef.webp",
+      "sha256": "4349bb734d7fc009e5d0dc060eed7a949b9d0f272ad6ae0c7c7fc9e79ecac8ef",
+      "sourcePage": "https://www.darooyab.ir/B-1228166556/APO-FLUTICASONE-Inhaler-50-mcg-dose,Nasal",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/6f007cd6-ddb6-49f4-8420-cd5f2a778246_Apo-Fluticasone.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/2924d2de7feea306ce5ce568d213047e0264db14263b7bef1ba437f9f902223c.webp",
+      "sourceSha256": "2924d2de7feea306ce5ce568d213047e0264db14263b7bef1ba437f9f902223c",
+      "sourceDimensions": [
+        512,
+        512
+      ],
+      "sourceName": "APO-Fluticasone 50 µg · بسته مرجع خارجی",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "فلوتیکازون پروپیونات",
+        "form": "اسپری بینی",
+        "strength": "50 µg/puff",
+        "pack": "120 پاف"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "sourceMaskPolygon": [
+        [
+          125,
+          451
+        ],
+        [
+          125,
+          253
+        ],
+        [
+          141,
+          228
+        ],
+        [
+          149,
+          111
+        ],
+        [
+          165,
+          98
+        ],
+        [
+          189,
+          101
+        ],
+        [
+          193,
+          221
+        ],
+        [
+          222,
+          244
+        ],
+        [
+          225,
+          24
+        ],
+        [
+          369,
+          19
+        ],
+        [
+          369,
+          456
+        ],
+        [
+          242,
+          458
+        ],
+        [
+          234,
+          473
+        ],
+        [
+          215,
+          482
+        ],
+        [
+          147,
+          481
+        ]
+      ]
+    },
+    {
+      "productKey": "family:seroflo-koushan-mdi-25-125",
+      "path": "/assets/images/regional-pack-references/e9b2bbed5be20d20c80e64869408a7694564c175d6aaeb38a8bfc4eb3b4acce2.webp",
+      "sha256": "e9b2bbed5be20d20c80e64869408a7694564c175d6aaeb38a8bfc4eb3b4acce2",
+      "sourcePage": "https://www.darooyab.ir/B-1228139260/SEROFLO-Inhaler-25-125-mcg",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/935e0367-c060-404c-ab4f-d962d0684221_seroflo.jpg",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/fc2f060e01f903bd1fe18a8dffc46ff0f9d45e1ef72fb114f541abd658141add.jpg",
+      "sourceSha256": "fc2f060e01f903bd1fe18a8dffc46ff0f9d45e1ef72fb114f541abd658141add",
+      "sourceDimensions": [
+        360,
+        569
+      ],
+      "sourceName": "Seroflo 25/125 · بسته مرجع خارجی",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
+        "form": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "strength": "25 µg + 125 µg/dose",
+        "pack": "120 دوز"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "sourceMaskPolygon": [
+        [
+          22,
+          18
+        ],
+        [
+          335,
+          18
+        ],
+        [
+          335,
+          542
+        ],
+        [
+          22,
+          542
+        ]
+      ]
+    },
+    {
+      "productKey": "family:betamethasone-behsa-oint-15",
+      "path": "/assets/images/regional-pack-references/1704721df75998c00728b1c77ab0eaaf3cad024f87b079f12841aaf0190fa2d4.webp",
+      "sha256": "1704721df75998c00728b1c77ab0eaaf3cad024f87b079f12841aaf0190fa2d4",
+      "sourcePage": "https://www.darooyab.ir/B-1228106507/BETAMETHASONE-BEHSA-0-1-15G-OINT",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/4e057295-9b46-4094-b39c-fc65c9e78a11_bethametha.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/14372bf0482f03ba87d26861fd648f234ff09ce0677b233e9ed569ed993a1bf8.webp",
+      "sourceSha256": "14372bf0482f03ba87d26861fd648f234ff09ce0677b233e9ed569ed993a1bf8",
+      "sourceDimensions": [
+        1001,
+        400
+      ],
+      "sourceName": "بتامتازون بهسا ۰٫۱٪ · تصویر مرجع",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "بتامتازون والرات",
+        "form": "پماد موضعی",
+        "strength": "0.1%",
+        "pack": "15 گرم"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "sourceMaskPolygon": [
+        [
+          47,
+          97
+        ],
+        [
+          820,
+          56
+        ],
+        [
+          946,
+          75
+        ],
+        [
+          946,
+          288
+        ],
+        [
+          161,
+          352
+        ],
+        [
+          48,
+          329
+        ]
+      ]
+    },
+    {
+      "productKey": "family:tamiflu-rojin-30",
+      "path": "/assets/images/regional-pack-references/4ce249dc0d908187cc1da22a9169dcbda07beed5d888e2f66a6c579a2bd69271.webp",
+      "sha256": "4ce249dc0d908187cc1da22a9169dcbda07beed5d888e2f66a6c579a2bd69271",
+      "sourcePage": "https://www.darooyab.ir/B-1228177477/TAMIFLU-Capsule-30-mg",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/1568acfa-59af-42f1-8957-5efae6296687_Tamiflu30.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/eac61069499c31523b6e119dc5c25cbea4c1901b9d6c756aa91da9c564bce98d.webp",
+      "sourceSha256": "eac61069499c31523b6e119dc5c25cbea4c1901b9d6c756aa91da9c564bce98d",
+      "sourceDimensions": [
+        400,
+        316
+      ],
+      "sourceName": "Tamiflu 30 mg · بسته مرجع خارجی",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "اسلتامیویر (به صورت فسفات)",
+        "form": "کپسول خوراکی",
+        "strength": "30 mg",
+        "pack": "10 کپسول"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "sourceMaskPolygon": [
+        [
+          9,
+          65
+        ],
+        [
+          353,
+          7
+        ],
+        [
+          391,
+          20
+        ],
+        [
+          391,
+          245
+        ],
+        [
+          39,
+          302
+        ],
+        [
+          10,
+          282
+        ]
+      ]
+    },
+    {
+      "productKey": "family:alltone-folimax-30",
+      "path": "/assets/images/regional-pack-references/c8e74592474e0510976e6873d75bb586cc86f2cdb8817d2eab4c05dfd3aab89b.webp",
+      "sha256": "c8e74592474e0510976e6873d75bb586cc86f2cdb8817d2eab4c05dfd3aab89b",
+      "sourcePage": "https://darunet.com/?attachment_id=159102",
+      "sourceImageUrl": "https://darunet.com/wp-content/uploads/2025/12/قطره-فولیمکس-آلتون.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darunet/9593dddb8afc3305e05d3973cc777a3bec0c07a2e8da25aac8483cebaa740bb0.webp",
+      "sourceSha256": "9593dddb8afc3305e05d3973cc777a3bec0c07a2e8da25aac8483cebaa740bb0",
+      "sourceDimensions": [
+        1000,
+        1000
+      ],
+      "sourceMaskPolygon": [
+        [
+          75,
+          933
+        ],
+        [
+          75,
+          520
+        ],
+        [
+          86,
+          485
+        ],
+        [
+          116,
+          464
+        ],
+        [
+          119,
+          285
+        ],
+        [
+          292,
+          280
+        ],
+        [
+          297,
+          427
+        ],
+        [
+          281,
+          452
+        ],
+        [
+          307,
+          466
+        ],
+        [
+          303,
+          39
+        ],
+        [
+          719,
+          17
+        ],
+        [
+          897,
+          40
+        ],
+        [
+          898,
+          926
+        ],
+        [
+          830,
+          971
+        ],
+        [
+          346,
+          972
+        ],
+        [
+          300,
+          957
+        ],
+        [
+          279,
+          975
+        ],
+        [
+          110,
+          977
+        ]
+      ],
+      "sourceName": "فولیمکس آلتون ۳۰ میلی‌لیتر · تصویر مرجع",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:budecort-koushan-neb-05",
+      "path": "/assets/images/regional-pack-references/66fb0291d6a66a55570544f97bc33066d891d7eea0359dc73b872c7c4e1e99fe.webp",
+      "sha256": "66fb0291d6a66a55570544f97bc33066d891d7eea0359dc73b872c7c4e1e99fe",
+      "sourcePage": "https://frankrosspharmacy.com/budecort-respules-1-mg-2-ml?varientId=2207",
+      "sourceImageUrl": "https://emami-production-2.s3.amazonaws.com/variant_images/files/000/001/992/normal_webp/DSC_8128.webp?1649930440",
+      "sourceOriginal": "docs/review/source-originals/20261221-budecort/85a81f84ad8f60d5ea3aded73bd10d7f2f987bda64b4717b04879e11de3ffaaa.webp",
+      "sourceSha256": "85a81f84ad8f60d5ea3aded73bd10d7f2f987bda64b4717b04879e11de3ffaaa",
+      "sourceDimensions": [
+        480,
+        480
+      ],
+      "sourceMaskPolygon": [
+        [
+          49,
+          35
+        ],
+        [
+          271,
+          21
+        ],
+        [
+          439,
+          28
+        ],
+        [
+          439,
+          442
+        ],
+        [
+          142,
+          458
+        ],
+        [
+          50,
+          431
+        ]
+      ],
+      "sourceName": "Budecort Respules 1 mg/2 mL، Cipla، ۴۰ واحد · بسته مرجع خارجی",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "بودزوناید",
+        "form": "سوسپانسیون استنشاقی نبولایزر",
+        "strength": "0.5 mg/mL",
+        "pack": "2 میلی‌لیتر در واحد؛ 40 واحد در جعبه"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:albendazole-cipla-400",
+      "path": "/assets/images/regional-pack-references/468df73cce94b2d58660ccaf296b17ba54b4167fd16ba83d1f0ea2dd74fbc285.webp",
+      "sha256": "468df73cce94b2d58660ccaf296b17ba54b4167fd16ba83d1f0ea2dd74fbc285",
+      "sourcePage": "https://www.apollopharmacy.in/medicine/bendex-400mg-chewable-tablet-1-s",
+      "sourceImageUrl": "https://images.apollo247.in/pub/media/catalog/product/B/E/BEN0106_2_1.jpg?tr=q-80",
+      "sourceOriginal": "docs/review/source-originals/20261221-residual/7341528a4b7776ab570812b4e3a3198a2552d3e5c23eee45ff4e1898a2caafce.jpg",
+      "sourceSha256": "7341528a4b7776ab570812b4e3a3198a2552d3e5c23eee45ff4e1898a2caafce",
+      "sourceDimensions": [
+        3000,
+        3000
+      ],
+      "sourceMaskPolygon": [
+        [
+          102,
+          770
+        ],
+        [
+          2895,
+          770
+        ],
+        [
+          2912,
+          1102
+        ],
+        [
+          2912,
+          2224
+        ],
+        [
+          87,
+          2224
+        ],
+        [
+          87,
+          1102
+        ]
+      ],
+      "sourceName": "Bendex-400 Cipla، آلبندازول ۴۰۰ mg؛ بسته مرجع برند دیگر",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "آلبندازول",
+        "form": "قرص جویدنی خوراکی",
+        "strength": "400 mg",
+        "pack": "100 قرص در بطری"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:kingazole-rayan-400",
+      "path": "/assets/images/regional-pack-references/468df73cce94b2d58660ccaf296b17ba54b4167fd16ba83d1f0ea2dd74fbc285.webp",
+      "sha256": "468df73cce94b2d58660ccaf296b17ba54b4167fd16ba83d1f0ea2dd74fbc285",
+      "sourcePage": "https://www.apollopharmacy.in/medicine/bendex-400mg-chewable-tablet-1-s",
+      "sourceImageUrl": "https://images.apollo247.in/pub/media/catalog/product/B/E/BEN0106_2_1.jpg?tr=q-80",
+      "sourceOriginal": "docs/review/source-originals/20261221-residual/7341528a4b7776ab570812b4e3a3198a2552d3e5c23eee45ff4e1898a2caafce.jpg",
+      "sourceSha256": "7341528a4b7776ab570812b4e3a3198a2552d3e5c23eee45ff4e1898a2caafce",
+      "sourceDimensions": [
+        3000,
+        3000
+      ],
+      "sourceMaskPolygon": [
+        [
+          102,
+          770
+        ],
+        [
+          2895,
+          770
+        ],
+        [
+          2912,
+          1102
+        ],
+        [
+          2912,
+          2224
+        ],
+        [
+          87,
+          2224
+        ],
+        [
+          87,
+          1102
+        ]
+      ],
+      "sourceName": "Bendex-400 Cipla، آلبندازول ۴۰۰ mg؛ بسته مرجع برند دیگر",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "آلبندازول",
+        "form": "قرص جویدنی خوراکی",
+        "strength": "400 mg",
+        "pack": "100 قرص در 10 بلیستر"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:phenolglycerin-kimiagar-10",
+      "path": "/assets/images/regional-pack-references/5d046ddaa5a38e7f704a8605340006b1666a63fc452e3850bf18374276c441bc.webp",
+      "sha256": "5d046ddaa5a38e7f704a8605340006b1666a63fc452e3850bf18374276c441bc",
+      "sourcePage": "https://microderem.ir/قطره-گلیسیرین-فنیکه-کیمیاگر-10-میلی-گرم/",
+      "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/6d38822b5dceeb817a0fe23da1c4e30825e93c05_1692200389.jpg",
+      "sourceOriginal": "docs/review/source-originals/20261221-phenol/52c8e9af84d94425d1a5ba034c563fc22d84a111789ba34f10b45a3bd44dc7e6.jpg",
+      "sourceSha256": "52c8e9af84d94425d1a5ba034c563fc22d84a111789ba34f10b45a3bd44dc7e6",
+      "sourceDimensions": [
+        600,
+        600
+      ],
+      "sourceMaskPolygon": [
+        [
+          172,
+          94
+        ],
+        [
+          251,
+          73
+        ],
+        [
+          351,
+          78
+        ],
+        [
+          351,
+          180
+        ],
+        [
+          371,
+          158
+        ],
+        [
+          398,
+          159
+        ],
+        [
+          420,
+          237
+        ],
+        [
+          431,
+          285
+        ],
+        [
+          447,
+          340
+        ],
+        [
+          453,
+          501
+        ],
+        [
+          445,
+          522
+        ],
+        [
+          413,
+          532
+        ],
+        [
+          366,
+          530
+        ],
+        [
+          340,
+          517
+        ],
+        [
+          334,
+          500
+        ],
+        [
+          247,
+          504
+        ],
+        [
+          172,
+          476
+        ]
+      ],
+      "sourceName": "گلیسیرین فنیکه کیمیاگر طوس، ۱۰ میلی‌لیتر؛ غلظت از عکس تأیید نشده",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "فنل + گلیسرین",
+        "form": "محلول قطره گوشی",
+        "strength": "6.4 g / 93.6 g",
+        "pack": "10 میلی‌لیتر"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:trimizan-behvazan-oint-15",
+      "path": "/assets/images/regional-pack-references/6740675053050dbd9bc16dcc4600a88ce2192d18433301ae760fc7955551c0ae.webp",
+      "sha256": "6740675053050dbd9bc16dcc4600a88ce2192d18433301ae760fc7955551c0ae",
+      "sourcePage": "https://www.darooyab.ir/B-9391167946736529/TRIMIZAN-0-1-15-gr-Topical-Ointment",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/2d7f03a1-4e82-4e87-919c-9a9672e332a5_TO-Trimizan-FA.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/6d98d6660a6aaa86f004b886b2c5c14872f1bbcf4215b3364a6c6f0416c4cb0e.webp",
+      "sourceSha256": "6d98d6660a6aaa86f004b886b2c5c14872f1bbcf4215b3364a6c6f0416c4cb0e",
+      "sourceDimensions": [
+        547,
+        802
+      ],
+      "sourceMaskPolygon": [
+        [
+          38,
+          70
+        ],
+        [
+          233,
+          70
+        ],
+        [
+          224,
+          182
+        ],
+        [
+          238,
+          175
+        ],
+        [
+          255,
+          39
+        ],
+        [
+          277,
+          29
+        ],
+        [
+          511,
+          36
+        ],
+        [
+          512,
+          762
+        ],
+        [
+          354,
+          774
+        ],
+        [
+          258,
+          770
+        ],
+        [
+          254,
+          696
+        ],
+        [
+          199,
+          696
+        ],
+        [
+          174,
+          710
+        ],
+        [
+          174,
+          768
+        ],
+        [
+          108,
+          770
+        ],
+        [
+          102,
+          705
+        ],
+        [
+          73,
+          691
+        ],
+        [
+          39,
+          110
+        ]
+      ],
+      "sourceName": "پماد تریمیزان بهوزان ۰٫۱٪، ۱۵ گرم · تصویر مرجع",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "تریامسینولون استوناید",
+        "form": "پماد موضعی",
+        "strength": "0.1%",
+        "pack": "15 گرم"
+      },
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "productKey": "family:dextromethorphan-exir-60",
+      "path": "/assets/images/regional-pack-references/53217664afa499a2b7a0b98e94ce74f9ee5679d2ca98e57bf793eaef655b34ae.webp",
+      "sha256": "53217664afa499a2b7a0b98e94ce74f9ee5679d2ca98e57bf793eaef655b34ae",
+      "sourcePage": "https://www.darooyab.ir/B-1856674819871571/DEXTROMETHORPHAN-EXIR-15MG-5ML-120ML-SYRUP",
+      "sourceImageUrl": "https://www.darooyab.ir/Content/BrandMultimedia/image/dbf45924-e640-429b-bf9d-105b487d3250_Dextromethorphan%20.webp",
+      "sourceOriginal": "docs/review/source-originals/20261221-darooyab/4968e33511e4d30b4814066e252f1cbb3dfa5f6d45c368d59061e3b1ca761ec3.webp",
+      "sourceSha256": "4968e33511e4d30b4814066e252f1cbb3dfa5f6d45c368d59061e3b1ca761ec3",
+      "sourceDimensions": [
+        296,
+        583
+      ],
+      "sourceMaskPolygon": [
+        [
+          69,
+          22
+        ],
+        [
+          219,
+          19
+        ],
+        [
+          228,
+          36
+        ],
+        [
+          226,
+          100
+        ],
+        [
+          210,
+          110
+        ],
+        [
+          228,
+          151
+        ],
+        [
+          251,
+          192
+        ],
+        [
+          258,
+          234
+        ],
+        [
+          260,
+          486
+        ],
+        [
+          250,
+          535
+        ],
+        [
+          228,
+          561
+        ],
+        [
+          191,
+          574
+        ],
+        [
+          100,
+          573
+        ],
+        [
+          63,
+          557
+        ],
+        [
+          39,
+          526
+        ],
+        [
+          28,
+          480
+        ],
+        [
+          26,
+          231
+        ],
+        [
+          36,
+          184
+        ],
+        [
+          61,
+          139
+        ],
+        [
+          81,
+          109
+        ],
+        [
+          69,
+          96
+        ]
+      ],
+      "sourceName": "شربت دکسترومتورفان اکسیر ۱۵ mg/5 mL، بطری ۱۲۰ میلی‌لیتر · تصویر نماینده",
+      "origin": "retailer_photographic_reference",
+      "retrievedOn": "2026-12-21",
+      "expectedIdentity": {
+        "active": "دکسترومتورفان هیدروبروماید",
+        "form": "شربت خوراکی",
+        "strength": "15 mg/5 mL",
+        "pack": "60 میلی‌لیتر"
+      },
+      "limitation": "تصویر نماینده شربت اکسیر ۱۲۰ میلی‌لیتر است. حجم محصول انتخابی ۶۰ میلی‌لیتر است؛ مشخصات را از بسته واقعی بررسی کنید.",
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "ownerVisualApproved": false,
+      "independentThirdPartyRightsVerified": false,
+      "iranianRetailPackVerified": false,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    }
+  ]
+}

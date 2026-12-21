@@ -47,7 +47,7 @@ const ConsultationForm: React.FC = () => {
   };
 
   return <div className="space-y-4">
-    <p className="text-xs leading-6">این بخش برای پرسش غیرفوری است و زمان پاسخ تضمین‌شده‌ای ندارد. در تنگی نفس، تشنج، کبودی یا کاهش هوشیاری، منتظر پاسخ آنلاین نمانید و با <a className="font-bold underline" href="tel:115">۱۱۵</a> تماس بگیرید. اطلاعات زیر مستقل از یادداشت‌های محلی وارد می‌شوند.</p>
+    <p className="text-xs leading-6">این بخش برای پرسش غیرفوری است و زمان پاسخ تضمین‌شده‌ای ندارد. در تنگی نفس، تشنج، کبودی یا کاهش هوشیاری، منتظر پاسخ آنلاین نمانید و بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید. اطلاعات زیر مستقل از یادداشت‌های محلی وارد می‌شوند.</p>
     <div className="flex flex-wrap gap-2">
       <button type="button" className={buttonClass} disabled={busy} onClick={() => void perform(async () => {
         const rows = parseAcceptingPharmacies(await controller.call<unknown>('listAcceptingPharmacies', {}, { clinical: true }));
@@ -79,7 +79,7 @@ const ConsultationForm: React.FC = () => {
       {issued && <div role={issued.decision.outcome === 'NONURGENT' ? 'status' : 'alert'} className="space-y-2 rounded-2xl border border-[var(--mano-danger-border)] p-3 text-xs leading-6">
         <p className="font-bold">{issued.decision.titleFa}</p><p>{issued.decision.summaryFa}</p>
         {issued.decision.emergencyActionsFa.map((action, index) => <p key={index}>{action}</p>)}
-        {issued.decision.outcome !== 'NONURGENT' && <a href="tel:115" className="inline-flex min-h-[44px] items-center font-bold underline">تماس با اورژانس ۱۱۵ در وضعیت فوری</a>}
+        {issued.decision.outcome !== 'NONURGENT' && <p className="inline-flex min-h-[44px] items-center font-bold text-[var(--mano-danger)]">در وضعیت فوری، بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید.</p>}
         {issued.decision.outcome === 'NONURGENT' && issued.decision.eligibleForNonUrgentConsultation && <button type="button" className={buttonClass} disabled={busy || !consent} onClick={() => void perform(async () => {
           const currentPass = issued; setIssued(null);
           const result = await submitConsentedCase(controller, controller.transport, buildOnlineTriageInput(draft), currentPass, consent, pharmacy, category);

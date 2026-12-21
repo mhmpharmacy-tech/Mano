@@ -82,7 +82,8 @@ test('OFFLINE_EMERGENCY_PROTOCOLS provides 4 deterministic offline protocols and
     timelineSnapshot: snapshot,
   });
 
-  assert.ok(text.includes('۱۱۵'));
+  assert.ok(!text.includes('۱۱۵'));
+  assert.ok(text.includes('اورژانس'));
   assert.ok(text.includes('آراد'));
   assert.ok(text.includes('۹٫۵') || text.includes('۹.۵') || text.includes('9.5'));
 });

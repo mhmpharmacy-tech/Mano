@@ -6,6 +6,8 @@ import { atlasOwnerPackageEntries, isAtlasOwnerPackageEntry } from './atlasOwner
 import { atlasProductPhotoState, findActiveAtlasProduct, findLensLabelCandidates, searchPublicAtlasProducts } from './publicAtlasProduct.ts';
 import ledger from '../../docs/review/catalog-photo-discovery/20261220-owner-intake-batch-ledger.json';
 import intake from '../data/catalog-review/owner-intake-package-references.json';
+import marketIdentities from '../data/catalog-review/20261221-pediatric-market-identities.json';
+import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import ownerOriginals from '../../docs/review/catalog-photo-discovery/20261220-owner-original-provenance.json';
 import ownerDerivatives from '../../docs/review/catalog-photo-discovery/20261220-normalized-owner-assets.json';
 
@@ -14,15 +16,15 @@ const ownerSources = new Map(ownerOriginals.originals.map(x => [x.filename, x]))
 
 
 test('approved identity-only rows are unique, traceable and available in exactly their Atlas category', () => {
-  assert.equal(ledger.entries.length, 143);
+  assert.equal(ledger.entries.length, 170);
   assert.equal(ledger.clinicalApprovalGranted, false);
   assert.equal(intake.labelTextVerified, false);
-  assert.equal(atlasOwnerPackageEntries.length, intake.items.length);
+  assert.equal(atlasOwnerPackageEntries.length, intake.items.length + marketIdentities.items.length);
   const originalKeys = ledger.entries.flatMap(x => x.catalogKey ? [x.catalogKey] : []);
   assert.equal(new Set(originalKeys).size, originalKeys.length);
-  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size, atlasOwnerPackageEntries.length);
-  assert.deepEqual(new Set(originalKeys), new Set(atlasOwnerPackageEntries.map(row => row.key)));
-  for (const row of atlasOwnerPackageEntries) {
+  assert.equal(new Set([...originalKeys, ...ownerRows.keys()]).size, intake.items.length);
+  assert.deepEqual(new Set(originalKeys), new Set(intake.items.map(row => row.key)));
+  for (const row of intake.items) {
     assert.ok(isAtlasOwnerPackageEntry(row));
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
     assert.equal(findActiveAtlasProduct(row.key)?.reportedIdentity?.strength, null);
@@ -70,6 +72,12 @@ test('approved identity-only rows are unique, traceable and available in exactly
           'pack:darou-afshan-pedia-ad-plus-k',
         ].includes(row.key));
         assert.equal(receipt.publicationScope, 'owner_approved_visual_only');
+      } else if (['pack:norm-life-mct-oil-250', 'pack:simorgh-mct-oil-120', 'pack:bildex-raha-250', 'pack:children-advalgin-abidi-120', 'pack:pepsomid-omid-50', 'pack:hydroxyzine-alborz-120', 'pack:kidizol-ddp-90'].includes(row.key)) {
+        assert.equal(row.photo.rights, 'owner_supplied');
+        assert.equal(receipt.imageRightsStatus, 'owner_supplied');
+        assert.equal(receipt.publicationScope, 'visual_identification_only');
+        assert.equal(receipt.clinicalApprovalGranted, false);
+        assert.equal(receipt.imageReceiptSha256, row.photo.originalSha256);
       } else if (row.key === 'pack:vitarol-kharazmi-d3-30' && row.photo.rights === 'owner_supplied') {
         // Preserve the newer, already-on-main Vitarol receipt without reclassifying the rights.
         assert.equal(receipt.imageRightsStatus, 'owner_supplied');
@@ -81,14 +89,14 @@ test('approved identity-only rows are unique, traceable and available in exactly
       }
     }
   }
-  assert.ok(!searchPublicAtlasProducts('IroVit Lipo Forte').some(p => p.packageIdentificationOnly));
+  assert.ok(searchPublicAtlasProducts('IroVit Lipo Forte').some(p => p.key === 'pack:vitane-irovit-lipo-forte-30' && p.packageIdentificationOnly));
   assert.ok(!searchPublicAtlasProducts('Wellkid Multi-Vitamin Liquid', 'colic_support').some(p => p.packageIdentificationOnly));
   assert.ok(!searchPublicAtlasProducts('Wellbaby Multi-Vitamin Liquid').some(p => p.key.includes('wellkid-')));
 });
 
 test('photo files are key-bound lossless WebP references, and held rows have no public asset', () => {
   const sums = new Set<string>();
-  for (const row of atlasOwnerPackageEntries) {
+  for (const row of intake.items) {
     const state = atlasProductPhotoState(row.key);
     if (!row.photo) { assert.equal(state.kind, 'missing'); continue; }
     assert.equal(state.kind, 'available');
@@ -492,9 +500,9 @@ test('the final two exact photos are tied to their specific cross-host source re
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...photo, rights: 'owner_attested_exact_retail_file' } }), false);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, evidenceType: 'maker_and_pack' }), false);
   }
-  assert.equal(atlasOwnerPackageEntries.length, 129);
-  assert.equal(atlasOwnerPackageEntries.filter(item => item.photo).length, 105);
-  for (const entry of atlasOwnerPackageEntries) {
+  assert.equal(intake.items.length, 162);
+  assert.equal(intake.items.filter(item => item.photo).length, 161);
+  for (const entry of intake.items) {
     assert.equal(atlasProductPhotoState(entry.key).kind, entry.photo ? 'available' : 'missing', entry.key);
   }
 });
@@ -559,4 +567,401 @@ test('new owner scene crops retain originals and distinct visual identities', ()
     assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo!.originalSha256);
     assert.equal(atlasProductPhotoState(row.key).kind, 'available');
   }
+});
+
+
+test('recovered hygiene manufacturer photos retain their originals and source receipts', () => {
+  const sources = [
+    ['irox-baby-shampoo', 'iroxcare.com'],
+    ['irox-baby-moisturizer-50', 'iroxcare.com'],
+    ['cinere-baby-moisturizer-75', 'cinere.ir'],
+  ] as const;
+  for (const [slug, host] of sources) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.evidenceType, 'manufacturer');
+    assert.equal(new URL(row.sourceUrl).hostname, host);
+    assert.equal(new URL(receipt.imageSourceUrl!).hostname, host);
+    assert.equal(receipt.imageRightsStatus, 'manufacturer_published_source');
+    assert.equal(receipt.imageDerivativeSha256, row.photo!.sha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    const bytes = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo!.originalSha256);
+  }
+});
+
+
+
+
+test('additional retail images retain original sources and identity scope', () => {
+  for (const slug of ['babyland-cleansing-water-200']) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+    assert.equal(row.photo!.sha256, receipt.imageDerivativeSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+  }
+});
+
+
+
+
+test('last held hygiene and device photos retain their exact sources', () => {
+  const nasal = atlasOwnerPackageEntries.find(item => item.key === 'pack:fteco-nasal-aspirator')!;
+  assert.equal(nasal.photo, null);
+  assert.equal(nasal.market, 'unspecified');
+  assert.equal(atlasProductPhotoState(nasal.key).kind, 'missing');
+});
+
+
+
+test('hygiene approved photos keep variant identity, file receipts and clinical boundaries', () => {
+  const cases = [
+  [
+    "irox-kids-anti-dandruff-200",
+    "03f9338a8d0801bc889f4ee8bed939f48f6e12c6e29450be8356c55d7eecec1c",
+    "https://iranavandfar.com/wp-content/uploads/2020/11/Irox-Body-Anti-Dandruff-Shampoo.png",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/irox-kids-anti-dandruff-200.png",
+    "owner_attested_exact_manufacturer_file"
+  ],
+  [
+    "irox-creamy-baby-body-wash",
+    "604e776039a4c1e32c9f47757c5bada22aaaf9141d9097d4fb4ae67dab07da0c",
+    "https://ninisalam.com/wp-content/uploads/2020/09/شامپو-بدن-بچه-کرمی-ایروکس.jpg",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/irox-creamy-baby-body-wash.jpg",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "cerita-kids-fortifying-200",
+    "51d7ec3b88d68a1939d1ad0789c2bc59dbfaf9d394c2ff21401441f57ce5f9a4",
+    "https://hivaj.com/wp-content/uploads/2025/04/13365609-9d24-45be-a673-88b9dd21dbb6.webp?mano=1",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/cerita-kids-fortifying-200.webp",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "cerita-kids-anti-dandruff-200",
+    "bb0f22255679edc63f6b1715d41430740d850f96349763b4773bbd60d2289954",
+    "https://asamdaroo.com/wp-content/uploads/2024/07/Cerita-Anti-Dandruff-For-Kids-Shampoo-200-ml-600x600.jpg",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/cerita-kids-anti-dandruff-200.jpg",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "babyland-aloe-shampoo-200",
+    "311f2383c65e8be64ceab5d9587f2e69b923738cb217238cfb5fa91da07d9daf",
+    "https://shekofa.com/productGuide/EN/Babyland.pdf#page=3",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/babyland-aloe-shampoo-200.jpg",
+    "owner_attested_exact_manufacturer_file"
+  ],
+  [
+    "babyland-lavender-shampoo-200",
+    "0fb0552ade286ade1a4378ef6c2a08ff04a89d702ce4a4a1d52e880e7518b0ef",
+    "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Hypoallergenic-Lavender-Extract-Shampoo-200-Ml.jpg.webp",
+    "docs/review/care-packshot-originals/20261220-retail-recovery/babyland-lavender-shampoo-200.webp",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "babyland-detangling-200",
+    "dc8f9fad14b3f1d757a7ce14a8585b35b75963616c69d46aa960ddd16b538e05",
+    "https://shekofa.com/productGuide/EN/Babyland.pdf#page=6",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/babyland-detangling-200.jpg",
+    "owner_attested_exact_manufacturer_file"
+  ],
+  [
+    "nini-love-kids-body-lotion-200",
+    "6cea8d01ed967de77a55a4bcb1fb574fdd8fae305cb4cd45c1cc6213922972e9",
+    "https://shirazbaby.ir/wp-content/uploads/2026/07/nini-love-loction.webp",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/nini-love-kids-body-lotion-200.webp",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "nini-love-hair-body-foam-150",
+    "f28ca0eaedfe7de4c27bfab4c7967c06e61311b82b1c4a29f2dd7c677cee0a5d",
+    "https://shirazbaby.ir/wp-content/uploads/2026/07/nini-love-2in-1.webp",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/nini-love-hair-body-foam-150.webp",
+    "owner_attested_exact_retail_file"
+  ],
+  [
+    "hydroderm-cradle-cap-30",
+    "f88a82a5891ec3a1ad3843ae24629b90b41c1e98877a4ccd03e02040b2fa83c9",
+    "https://mosbatesabz.com/wp-content/uploads/2022/06/hydroderm-cradle-cap-cream-1.jpg",
+    "docs/review/care-packshot-originals/20261221-hygiene-owner-approved/hydroderm-cradle-cap-30.jpg",
+    "owner_attested_exact_retail_file"
+  ]
+] as const;
+  for (const [slug, hash, sourceUrl, archive, rights] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.sourceImageUrl, sourceUrl);
+    assert.equal(row.photo?.rights, rights);
+    assert.equal(receipt.imageDerivativeSha256, row.photo?.sha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    const bytes = readFileSync(new URL('../../' + archive, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+  }
+  assert.equal(atlasOwnerPackageEntries.find(item => item.key === 'pack:babyland-aloe-shampoo-200')?.pack, '۲۰۰ میلی‌لیتر');
+  assert.notEqual(atlasOwnerPackageEntries.find(item => item.key === 'pack:babyland-aloe-shampoo-200')?.photo?.originalSha256, 'a5eb780617d83b8cfb8f425607fc4dd09056df05b982b49bfe7cd7eae6c87ff1');
+});
+
+
+test('residual photo batch retains originals and separates unresolved identity', () => {
+  const keys = [
+    'vivakids-lacinfant-baby-15', 'vitabiotics-immunace-liquid-200',
+    'baby-and-dad-royal-sleep-30', 'vitane-irovit-lipo-forte-30',
+    'alltone-allbone-liquid-200', 'simorgh-attentalin-120',
+  ];
+  for (const slug of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.ok(row.photo && receipt.sourceOriginalPath);
+    assert.equal(receipt.evidenceUrl, row.sourceUrl);
+    assert.equal(receipt.imageDerivativeSha256, row.photo.sha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo.originalSha256);
+    assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
+  }
+  for (const key of ['pack:biofant-baby-15', 'pack:vita-khosh-arginine-200']) {
+    assert.ok(atlasOwnerPackageEntries.some(item => item.key === key));
+  }
+  assert.equal(ledger.entries.find(item => item.candidate.startsWith('L-Arginine chocolate'))?.decision, 'hold');
+});
+
+test('both approved Iranian priority syrups bind to exact retail originals and identity only', () => {
+  const cases = [
+  [
+    "healthimin-zinc-gluconate-120",
+    "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup.jpg",
+    "261acd8eb675530fd1a469f60328bbef3df979447ff8624ef0f76bc1b412959a"
+  ],
+  [
+    "pelaroka-kids-120",
+    "https://asamdaroo.com/wp-content/uploads/2024/06/Pharan-Shimi-Pelaroka-Kids-Syrup-l.jpg",
+    "874715a268c173f025282bd10e1640379a28ed51eaedcd9ba2e8c8051ae8da3d"
+  ]
+] as const;
+  for (const [slug, url, hash] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.pack, '۱۲۰ میلی‌لیتر');
+    assert.equal(row.photo?.sourceImageUrl, url);
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-syrups/' + slug + '.jpg', import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+  }
+});
+
+test('approved device and oral-care files remain bound to their exact separate identities', () => {
+  const cases = [
+  [
+    "fteco-pediatric-spacer",
+    "webp",
+    "https://mosbatesabz.com/wp-content/uploads/2019/08/F.T.E-co.Pediatric-Damyar-With-Pediatric-Mask.jpg-600x600.webp",
+    "4e2e79e7bc2cb1badb57eff837d5e315a0162fbb1662701d14793609b1c17725"
+  ],
+  [
+    "babyland-kids-toothbrush-379",
+    "webp",
+    "https://mosbatesabz.com/wp-content/uploads/2020/11/Kids-Toothbrush-Baby-Land....jpg.webp",
+    "079eb3e5b6e2f7fd3ec063ee178cdf2a1fb2de622a5e04a5856f9bfe40e45146"
+  ],
+  [
+    "prodentine-kids-icecream-70",
+    "png",
+    "https://www.technolife.com/image/color_image_TLP-167691_0a60c257_1e14f4a5-80da-4c1d-8b0b-7a4a9fe69b4e.png",
+    "8dce45faedebb21e54a2730be9d921d25654a8928f68b43f676540757188bfb5"
+  ]
+] as const;
+  for (const [slug, ext, url, hash] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.photo?.sourceImageUrl, url);
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-device-oral/' + slug + '.' + ext, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+  }
+});
+
+test('three Ramin24 images preserve exact colors and do not infer the Frice pack size', () => {
+  const cases = [
+  [
+    "misswake-labubu-mouthwash-blue",
+    "webp",
+    "https://www.ramin24.com/storage/media/2026/11/7e45a46b-911d-4dcd-870e-e8acbd9af36d.webp",
+    "fabb4f6a04176cdf425dac68e25f955561cd674559b142c3d78551ea865729de"
+  ],
+  [
+    "misswake-labubu-mouthwash-pink",
+    "webp",
+    "https://www.ramin24.com/storage/media/2026/11/88f8190d-3c6b-46e8-893b-a8027cebcffa.webp",
+    "2e00b7879f8712f22e0413f2ca28e206f921826169e7681d32715f90d22b9960"
+  ],
+  [
+    "frice-kids-gel",
+    "webp",
+    "https://www.ramin24.com/storage/media/transfer-rosheh/6c8e8330-363a-416f-8215-cb37eba3eb47.webp",
+    "df5d43139bff5ad2fb4cd447ed78f76d72cb10b1beb7015a226363fcb3b9e9b5"
+  ]
+] as const;
+  for (const [slug, ext, url, hash] of cases) {
+    const key = 'pack:' + slug;
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.photo?.sourceImageUrl, url);
+    assert.equal(row.photo?.originalSha256, hash);
+    assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+    if (slug === 'frice-kids-gel') assert.equal(row.pack, 'نامشخص');
+    const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-ramin-oral/' + slug + '.' + ext, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+  }
+});
+
+test('Rejoy R202S visual reference binds to the clean approved blister file', () => {
+  const key = 'pack:rejoy-reborn-toothbrush-202';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  assert.equal(row.photo?.sourceImageUrl, 'https://bazaarshiraz.ir/wp-content/uploads/2026/10/e443efddb5f2273f50b6603767ebb9d7a550c7e0_1734951263-1.jpg');
+  assert.equal(row.photo?.originalSha256, '41b5d64b56d9c3e0ce23aac776f91277b5fe2c3367e0eb0eee0d0b999553c458');
+  assert.equal(row.photo?.rights, 'owner_attested_exact_retail_file');
+  assert.equal(receipt.clinicalApprovalGranted, false);
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
+  assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  const bytes = readFileSync(new URL('../../docs/review/care-packshot-originals/20261221-priority-rejoy/rejoy-reborn-toothbrush-202.jpg', import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo?.originalSha256);
+});
+
+test('nine priority derivatives retain their registered hashes and 1600 square lossless WebP canvas', () => {
+  const keys = ["pack:healthimin-zinc-gluconate-120","pack:pelaroka-kids-120","pack:fteco-pediatric-spacer","pack:babyland-kids-toothbrush-379","pack:rejoy-reborn-toothbrush-202","pack:misswake-labubu-mouthwash-blue","pack:misswake-labubu-mouthwash-pink","pack:prodentine-kids-icecream-70","pack:frice-kids-gel"];
+  for (const key of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    assert.ok(row.photo, key);
+    const bytes = readFileSync(new URL('../../public' + row.photo.path, import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), row.photo.sha256, key);
+    assert.equal(bytes.toString('ascii', 12, 16), 'VP8L', key);
+    assert.equal(bytes[20], 0x2f, key);
+    const bits = bytes.readUInt32LE(21);
+    assert.equal((bits & 0x3fff) + 1, 1600, key);
+    assert.equal(((bits >>> 14) & 0x3fff) + 1, 1600, key);
+  }
+});
+
+test('shelf additions retain distinct original files and identity-only photos', () => {
+  for (const slug of [
+    'colda-maris-pro-20', 'sivand-calendula-vitamin-e-baby-soap',
+    'saponine-sapo-zinc-200', 'facedoux-keratosome-urea-5-75',
+    'facedoux-keratosome-urea-10-75', 'facedoux-keratosome-urea-15-75',
+    'eviderm-evikids-head-body-200',
+  ]) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === 'pack:' + slug)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === row.key)!;
+    assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+    assert.equal(row.photo!.sourceImageUrl, receipt.imageSourceUrl);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath!, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo!.originalSha256);
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+  }
+});
+
+test('pediatric market identities retain pinned public visuals without clinical approval', () => {
+  assert.equal(marketIdentities.clinicalApprovalGranted, false);
+  assert.equal(marketIdentities.labelTextVerified, false);
+  assert.equal(new Set(marketIdentities.items.map(row => row.key)).size, marketIdentities.items.length);
+  assert.equal(new Set(marketVisuals.entries.map(entry => entry.productKey)).size, marketVisuals.entries.length);
+  assert.deepEqual(marketVisuals.entries.map(entry => entry.productKey).sort(), marketIdentities.items.filter(row => row.photo).map(row => row.key).sort());
+  for (const key of ["pack:salbutamol-exir-120","pack:salbutamol-alborz-120","pack:salbutamol-raha-120","pack:lorextadin-kharazmi-120","pack:firooz-glycerin-soap-100","pack:wee-care-honey-argan-200","pack:babyland-vitamin-e-200","pack:babyland-wheat-germ-200","pack:firooz-oil-vitamin-e-200","pack:firooz-oil-aloe-200","pack:firooz-oil-lavender-200","pack:baby-first-detangling-150"]) assert.ok(marketIdentities.items.some(row => row.key === key), key);
+  for (const key of ["pack:dilice-4-lotion-60","pack:nixetrin-1-shampoo-60","pack:laminin-baby-cleanser-200"]) {
+    const row = marketIdentities.items.find(item => item.key === key);
+    assert.ok(row?.photo, key);
+    assert.equal(row.evidenceType, 'market_and_reviewed_pack');
+    assert.equal(row.photo.rights, 'owner_attested_exact_retail_file');
+    assert.equal(marketVisuals.entries.find(entry => entry.productKey === key)?.rightsStatus, 'owner_attested_reuse; independent_rights_not_verified');
+  }
+  for (const row of marketIdentities.items) {
+    assert.ok(isAtlasOwnerPackageEntry(row), row.key);
+    const product = findActiveAtlasProduct(row.key);
+    assert.equal(product?.packageIdentificationOnly, true);
+    assert.equal(product?.reportedIdentity?.strength, null);
+    assert.ok(searchPublicAtlasProducts(row.nameEn, row.group).some(p => p.key === row.key));
+    assert.equal(atlasProductPhotoState(row.key).kind, 'available');
+    assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key));
+    if (!row.photo) { assert.equal(row.key, 'pack:salbutamol-alborz-120'); continue; }
+    const visual = marketVisuals.entries.find(entry => entry.productKey === row.key)!;
+    assert.equal(visual.clinicalApprovalGranted, false);
+    assert.equal(visual.labelTextVerified, false);
+    const original = readFileSync(new URL('../../' + visual.originalPath, import.meta.url));
+    const display = readFileSync(new URL('../../public' + row.photo.path, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), visual.originalSha256);
+    assert.equal(createHash('sha256').update(display).digest('hex'), visual.displaySha256);
+    assert.equal(display.subarray(8, 16).toString(), 'WEBPVP8L');
+    assert.equal(display.readUInt32LE(21) & 0x3fff, 1599);
+    assert.equal((display.readUInt32LE(21) >>> 14) & 0x3fff, 1599);
+  }
+  assert.equal(atlasProductPhotoState('pack:bildex-raha-250').kind, 'available');
+});
+
+test('recovered shelf photos bind four distinct retailer originals', () => {
+  const keys = [
+    'pack:ardene-baby-moisturizing-75', 'pack:firooz-baby-body-lavender-300',
+    'pack:gmp-prodigest-30', 'pack:ardene-healing-soothing-50',
+  ];
+  for (const key of keys) {
+    const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+    const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+    assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+    assert.equal(receipt.clinicalApprovalGranted, false);
+    assert.equal(receipt.imageSourceUrl, row.photo?.sourceImageUrl);
+    assert.ok(receipt.sourceOriginalPath);
+    const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath, import.meta.url));
+    assert.equal(createHash('sha256').update(original).digest('hex'), row.photo?.originalSha256);
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+  }
+
+});
+
+
+test('ProFlor uses the manufacturer package render without clinical or label approval', () => {
+  const key = 'pack:gmp-proflor-pouya-10';
+  const row = atlasOwnerPackageEntries.find(item => item.key === key)!;
+  const receipt = ledger.entries.find(item => item.catalogKey === key)!;
+  const state = atlasProductPhotoState(key);
+  assert.equal(row.evidenceType, 'manufacturer');
+  assert.equal(receipt.imageOrigin, 'manufacturer_pack_render');
+  assert.equal(receipt.clinicalApprovalGranted, false);
+  assert.equal(receipt.labelTextVerified, false);
+  assert.equal(state.kind, 'available');
+  if (state.kind !== 'available') return;
+  assert.equal(state.entry.visual.imageOrigin, 'manufacturer_pack_render');
+  assert.ok(receipt.sourceOriginalPath);
+  const original = readFileSync(new URL('../../' + receipt.sourceOriginalPath, import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'), row.photo?.originalSha256);
+});
+
+test('owner-supplied Alborz salbutamol retains its original and visual-only provenance', () => {
+  const row = marketIdentities.items.find(item => item.key === 'pack:salbutamol-alborz-120');
+  const visual = marketVisuals.entries.find(item => item.productKey === row?.key);
+  assert.ok(row?.photo && visual);
+  assert.equal(row.evidenceType, 'owner_supplied');
+  assert.equal(visual.imageOrigin, 'owner_supplied_photograph');
+  assert.equal(visual.originalSha256, '3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8');
+  assert.equal(visual.clinicalApprovalGranted, false);
 });
