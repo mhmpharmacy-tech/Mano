@@ -35,6 +35,14 @@ const pinnedRetailCdnPhotos = new Map<string, { listing: string; image: string; 
 ]);
 
 function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
+  // The owner-supplied Firooz package is pinned to its original and display bytes.
+  if (row.key === 'pack:shelf-firooz-nasal-cleaner' || row.photo?.rights === 'owner_supplied_image') {
+    return row.key === 'pack:shelf-firooz-nasal-cleaner' && row.evidenceType === 'owner_supplied'
+      && row.market === 'iran-pack' && row.sourceUrl === 'https://mosbatesabz.com/product/firooz-nasal-aspirator/'
+      && row.photo?.rights === 'owner_supplied_image' && !row.photo.sourceImageUrl
+      && row.photo.originalSha256 === 'c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1'
+      && row.photo.sha256 === '41416d9c8c5c070c8eeb63ce4bc60b373a29802c89ae25e5f157f42ffb5b43fd';
+  }
   const ownerPin = (pediatricOwnerPins as Record<string, { original: string; display: string; sourcePage: string }>)[row.key];
   if (ownerPin && row.photo) {
     return row.evidenceType === 'owner_supplied' && row.market === 'iran-pack'
@@ -141,3 +149,4 @@ export const atlasShelfPackageEntries = shelfIntake.schemaVersion === 1
 export const atlasBrowsablePackageEntries = [...atlasOwnerPackageEntries, ...atlasShelfPackageEntries];
 const byKey = new Map(atlasBrowsablePackageEntries.map(row => [row.key, row]));
 export function atlasOwnerPackageEntry(key: string) { return byKey.get(key); }
+
