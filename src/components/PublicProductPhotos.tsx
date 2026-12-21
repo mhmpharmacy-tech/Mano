@@ -1,6 +1,6 @@
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
 import { normalizedPackshotPath } from '../domain/normalizedPackshotPath.ts';
-import { atlasResidualReference, atlasResidualSearchNotice } from '../domain/atlasResidualReference.ts';
+import { atlasResidualReference, atlasResidualSearchNotice, atlasDisplayableIdentificationReference } from '../domain/atlasResidualReference.ts';
 import { useContext, useEffect, useId, useState, type ReactNode } from 'react';
 import { AtlasBrowseSession } from './atlasBrowseSession.ts';
 import { ManoFeatureGlyph } from './ManoFeatureGlyph.tsx';
@@ -141,7 +141,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         const identification=atlasResidualReference(product.key);
         const identificationPath=identification && ['regional_pack','adult_pack','same_form_strength_other_brand','recall_only','general_only','reviewed_alternate'].includes(identification.kind) ? identification.path : undefined;
         const entry=!residualNotice&&photo.kind==='available'?photo.entry:undefined;
-        const thumbnail = (isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || entry.visual.regionalPhotographicReference || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && ['reviewed_alternate','same_form_strength_other_brand'].includes(identification.kind) ? identificationPath : undefined;
+        const thumbnail = (isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || entry.visual.regionalPhotographicReference || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && atlasDisplayableIdentificationReference(product.key) ? identificationPath : undefined;
         return <li key={product.key} className="min-w-0 break-words rounded-xl border border-[var(--mano-border)] p-3 text-sm">
           <div className={thumbnail ? 'flex flex-wrap items-start gap-3' : ''}>
           {thumbnail && <div className="w-14 shrink-0"><AtlasResultThumbnail key={thumbnail} path={thumbnail}/></div>}

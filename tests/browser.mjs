@@ -1189,6 +1189,8 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const daroupakhsh325 = resultFor("family:acetaminophen-daroupakhsh-rectal-325");
     await daroupakhsh325.waitFor();
     assert.equal(await daroupakhsh325.locator('img[src*="6408f6f6359f61c2"]').count(), 0);
+    assert.equal(await daroupakhsh325.locator('img[src*="atlas-identification-only"]').count(), 1);
+    assert.match(await daroupakhsh325.textContent(), /راهنمای مصرف کودک نیست/);
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     const status = section.getByTestId("atlas-search-status");
