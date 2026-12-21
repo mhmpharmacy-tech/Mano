@@ -31,3 +31,5 @@ jobs:
             git commit -m "Attach normalized shelf visuals to identity references"
             git push origin HEAD:refs/heads/catalog/owner-photos-gap-20261221
           fi
+
+# Recheck the updated photo inventory count.
