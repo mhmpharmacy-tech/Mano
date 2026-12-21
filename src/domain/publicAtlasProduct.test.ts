@@ -79,7 +79,8 @@ test('medicine representatives cannot borrow another manufacturer or an unverifi
   for (const key of ['family:cephalexin-jaber-125', 'family:loratadine-tehranchemie-60', 'family:minophen-minoo']) {
     assert.notEqual(atlasProductPhotoState(key).kind, 'available', key);
   }
-  assert.deepEqual(atlasProductPhotoState('family:flixotide-armad-mdi-125'), { kind: 'missing' });
+  const flixotide=atlasProductPhotoState('family:flixotide-armad-mdi-125');
+  assert.ok(flixotide.kind==='available' && flixotide.entry.representative && flixotide.entry.visual.regionalPhotographicReference);
   assert.equal(atlasProductPhotoState('family:bromhexine-kharazmi-120').kind, 'available');
 });
 
