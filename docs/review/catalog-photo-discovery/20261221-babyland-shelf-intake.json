@@ -852,42 +852,28 @@
       "publishedKey": "pack:shelf-firooz-nappy-liners-50"
     },
     {
-      "brand": "Unconfirmed",
+      "brand": "Firooz",
       "type": "Nasal Cleaner",
       "photo": 8,
       "modelCode": null,
-      "status": "needs_exact_record_check",
-      "note": "Brand and model require verification",
+      "status": "package_reference_published",
+      "note": "Brand and product confirmed from user-supplied front-of-pack photograph; no model code visible.",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "candidate_sources_reviewed_identity_unconfirmed",
-        "candidates": [
-          {
-            "brand": "Firooz",
-            "url": "https://mosbatesabz.com/product/firooz-nasal-aspirator/",
-            "reason": "Manual bulb matches general device type; source image lacks matching shelf packaging."
-          },
-          {
-            "brand": "Wee Care",
-            "modelCode": "903",
-            "url": "https://digionlinepharmacy.com/product/پوار-بینی-وی-کر-کد-903/",
-            "reason": "Silicone nasal aspirator listing; shelf brand and model unverified."
-          },
-          {
-            "brand": "Babyland",
-            "modelCode": "223",
-            "url": "https://mosbatesabz.com/product-category/mother-and-child/baby-equipment/silicone-nasal-aspirator/",
-            "reason": "Two-tip nasal aspirator listing; shelf identity unverified."
-          }
-        ],
-        "note": "No candidate assigned to shelf image. A readable front label or matching packaging photograph is needed.",
-        "candidateAssetManifest": "docs/review/catalog-photo-discovery/20261221-nasal-candidate/manifest.json"
+        "status": "owner_supplied_matching_package",
+        "url": "https://mosbatesabz.com/product/firooz-nasal-aspirator/",
+        "sourceReference": "User-supplied IMG_6599.webp",
+        "originalPath": "docs/review/source-originals/20261221-shelf-followup/firooz-nasal-owner.webp",
+        "displayPath": "/assets/images/products/mano-intake-shelf-firooz-nasal-cleaner.webp",
+        "originalSha256": "c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1",
+        "displaySha256": "41416d9c8c5c070c8eeb63ce4bc60b373a29802c89ae25e5f157f42ffb5b43fd"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:shelf-firooz-nasal-cleaner"
     }
   ],
   "unresolved": [
@@ -921,7 +907,7 @@
     "retailerOnly": 10,
     "unresolved": 10,
     "normalizedReviewAssets": 16,
-    "publishedPackageReferences": 33,
-    "pendingPackageReferences": 1
+    "publishedPackageReferences": 34,
+    "pendingPackageReferences": 0
   }
 }
