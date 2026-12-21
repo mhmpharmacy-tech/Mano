@@ -213,6 +213,8 @@ def build(root=ROOT):
     # Explicitly pinned, owner-supplied references without a canonical product.
     # Verify their bytes and approval flags, but never count them as product coverage.
     unassigned_pins={
+        ("docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/manifest.json", "amiphen-amin-15-source.jpeg"): "7bf0e1f673369a9485a2f77eed9011b4ed23bb5a02ea26bc3008a5a5f4053689",
+        ("docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/manifest.json", "acetaminophen-daroupakhsh-drops-15-source.webp"): "5c8840c097bf786e1361c485ce540ad7d9224bb51d5d8386214eda12e8f806f6",
         ("docs/review/packshots/20261221-three-source-candidates/manifest.json", "rougin-ibuprofen-registry-candidate.png"): "f7ee0452dc4b0a635e27c359b7c8f0d9c8546720ad957284d88a8d558723fe40",
         # Atlas-only shelf sources, not assigned to the legacy canonical catalog.
         ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "laxaplus-barij-120.jpg"): "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
