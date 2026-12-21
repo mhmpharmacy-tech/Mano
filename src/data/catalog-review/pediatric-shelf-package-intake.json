@@ -115,13 +115,18 @@
       "nameFa": "قطره ولوتیل خوارزمی ۱۰۰ میلی‌گرم در میلی‌لیتر",
       "nameEn": "Velotyl",
       "brand": "خوارزمی",
-      "form": "قطره خوراکی سوسپانسیون؛ مطابق نوشته تصویر ارسالی",
+      "form": "قطره خوراکی",
       "pack": "۱۵ میلی‌لیتر",
       "ingredients": "استامینوفن",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://pillix.ir/medicine/med-eww8",
-      "photo": null
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://pillix.ir/medicine/med-o1tz",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-velotyl-kharazmi-15.webp",
+        "sha256": "bce63483731cf4366e2b8686e166de07315f2ce476e91d7114fdee5bf9b8aef2",
+        "originalSha256": "261917a580110ffe8c821c32b4b5bec0902ae4541373a8045b6c674b2c208e83",
+        "rights": "owner_supplied_original"
+      }
     },
     {
       "key": "pack:topvit-kharazmi-15",
@@ -193,13 +198,78 @@
       "nameFa": "قطره استامینوفن داروپخش ۱۰۰ میلی‌گرم در میلی‌لیتر",
       "nameEn": "Acetaminophen",
       "brand": "داروپخش",
-      "form": "قطره خوراکی؛ محلول در منبع",
+      "form": "قطره خوراکی",
       "pack": "۱۵ میلی‌لیتر",
       "ingredients": "استامینوفن",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://dppharma.com/products/detail/acetaminophen-oral-15mg/",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-acetaminophen-daroupakhsh-drops-15.webp",
+        "sha256": "1a1c38d115e4d24b8ad87bca571a2c7287157656707dc31ae247e0d8769a2b8a",
+        "originalSha256": "dfcf60d27c8edfaed8a8f0df7da06dfc3c3d727d2c20e22f18c9d0328e552890",
+        "rights": "owner_authorized_reference_reconstruction"
+      }
+    },
+    {
+      "key": "pack:behsa-acetaminophen-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره استامینوفن بهسا ۱۰۰ میلی‌گرم در میلی‌لیتر",
+      "nameEn": "Acetaminophen Behsa",
+      "brand": "بهسا",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "استامینوفن",
+      "market": "iran-pack",
+      "sourceUrl": "https://pillix.ir/medicine/med-u8dd",
+      "evidenceType": "owner_supplied",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-behsa-acetaminophen-15.webp",
+        "sha256": "b551065a0a93d210d5b868440d77528c0ff9af2a3f5fe88993c0f10fa53a152d",
+        "originalSha256": "da05d4e8b8aaa0bd724319ebcf42d0d3ae3567ecd6f42959b41ca1e730d22540",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:tylanol-kimidarou-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره تایلانول کیمیدارو ۱۰۰ میلی‌گرم در میلی‌لیتر",
+      "nameEn": "Tylanol",
+      "brand": "کیمیدارو",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "استامینوفن",
+      "market": "iran-pack",
+      "sourceUrl": "https://pillix.ir/medicine/med-8uol",
+      "evidenceType": "owner_supplied",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-tylanol-kimidarou-15.webp",
+        "sha256": "65d9600c2dea96ecac694911249c835eadf0f70422f664a9589bd63768e02235",
+        "originalSha256": "3bf74f4b25c5e8fa98d51fca04b6a9ac8cd423d931057b8e9314066650246afa",
+        "rights": "owner_supplied_original"
+      }
+    },
+    {
+      "key": "pack:amiphen-amin-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره آمیفن ۱۰۰ میلی‌گرم در میلی‌لیتر",
+      "nameEn": "Amiphen",
+      "brand": "امین",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "استامینوفن",
+      "market": "iran-pack",
+      "sourceUrl": "https://pillix.ir/medicine/med-jt6g",
+      "evidenceType": "owner_supplied",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-amiphen-amin-15.webp",
+        "sha256": "9b8f43ca108cf3b78d148cb36d6443a2089223a1de2e9a12dde28ad6e0d0dff3",
+        "originalSha256": "b235ab87d3186ea0e01cc9da7d803c2ce612b220f9b356322b30f327c1eddba6",
+        "rights": "owner_authorized_reference_reconstruction"
+      }
     }
   ]
 }

@@ -145,6 +145,26 @@
         "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2020/09/Wee-Care-Nail-Clipper-Offers-Code-807.jpg",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:shelf-firooz-nasal-cleaner",
+      "group": "care_device",
+      "subcategory": "other",
+      "nameFa": "بینی‌پاک‌کن فیروز",
+      "nameEn": "Firooz Nasal Cleaner",
+      "brand": "فیروز",
+      "form": "پوآر بینی دستی",
+      "pack": "تعداد بسته نامشخص",
+      "ingredients": null,
+      "market": "iran-pack",
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://mosbatesabz.com/product/firooz-nasal-aspirator/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-firooz-nasal-cleaner.webp",
+        "sha256": "41416d9c8c5c070c8eeb63ce4bc60b373a29802c89ae25e5f157f42ffb5b43fd",
+        "originalSha256": "c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1",
+        "rights": "owner_supplied_image"
+      }
     }
   ],
   "visuals": [
@@ -231,6 +251,20 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "عکس نماینده از صفحه فروش؛ کد و طرح دقیق بسته قفسه تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-firooz-nasal-cleaner",
+      "sourcePage": "https://mosbatesabz.com/product/firooz-nasal-aspirator/",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/firooz-nasal-owner.webp",
+      "originalSha256": "c900faeea7f7537a3bd56909a0eca38e658aed633686b0af08ca1745a44cc3c1",
+      "displayPath": "/assets/images/products/mano-intake-shelf-firooz-nasal-cleaner.webp",
+      "displaySha256": "41416d9c8c5c070c8eeb63ce4bc60b373a29802c89ae25e5f157f42ffb5b43fd",
+      "imageOrigin": "owner_supplied_photograph",
+      "sourceReference": "User-supplied IMG_6599.webp",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "تصویر بسته ارسالی کاربر؛ متن برچسب و مشخصات بالینی مستقلاً تأیید نشده است."
     }
   ],
   "excludedFromPediatricIntake": [
