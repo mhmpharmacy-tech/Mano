@@ -34,6 +34,13 @@ const pinnedRetailCdnPhotos = new Map<string, { listing: string; image: string; 
 ]);
 
 function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
+  if (row.key === 'pack:ibugun-rougin-120' && row.photo || row.photo?.rights === 'owner_supplied_original') {
+    return row.evidenceType === 'owner_supplied' && row.key === 'pack:ibugun-rougin-120'
+      && row.market === 'iran-pack' && row.sourceUrl === 'https://pillix.ir/medicine/med-1sl9'
+      && row.photo?.rights === 'owner_supplied_original' && !row.photo.sourceImageUrl
+      && row.photo.originalSha256 === '61ca827f5b1148ec3a9bb6c077960834bc56c546d27902436ef3465ea9dfda6d'
+      && row.photo.sha256 === '9a4435692b4fbfe19d7fe8784bcdd2c42f16106983f982cbbb3218da76408a89';
+  }
   // The model-unverified aspirator is a separate detail-only reference.
   if (row.key === 'pack:fteco-nasal-aspirator' && row.photo) return false;
   if (row.evidenceType === 'retailer_and_reviewed_pack') {

@@ -159,6 +159,24 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "تصویر رندر بسته منتشرشده؛ پس‌زمینه بیرون جعبه سفید شده است. تصویر اصلی حفظ شده است."
+    },
+    {
+      "key": "pack:ibugun-rougin-120",
+      "sourcePage": "https://pillix.ir/medicine/med-1sl9",
+      "original": "docs/review/packshots/20261221-pediatric-shelf-originals/ibugun-rougin-120.jpeg",
+      "originalSha256": "61ca827f5b1148ec3a9bb6c077960834bc56c546d27902436ef3465ea9dfda6d",
+      "display": "public/assets/images/products/mano-intake-ibugun-rougin-120.webp",
+      "displaySha256": "9a4435692b4fbfe19d7fe8784bcdd2c42f16106983f982cbbb3218da76408a89",
+      "origin": "owner_supplied_photograph_normalized",
+      "crop": [
+        17,
+        17,
+        367,
+        358
+      ],
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "عکس ارسالی مالک پروژه از جعبه و بطری ایبوگان روژین؛ صفحه مرجع برای هویت محصول است. نوشته تبلیغاتی خارج از بسته حذف شد. تأیید بالینی و برچسب انجام نشده است."
     }
   ]
 }

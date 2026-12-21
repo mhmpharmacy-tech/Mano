@@ -57,9 +57,14 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": "ایبوپروفن",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
+      "evidenceType": "owner_supplied",
       "sourceUrl": "https://pillix.ir/medicine/med-1sl9",
-      "photo": null
+      "photo": {
+        "path": "/assets/images/products/mano-intake-ibugun-rougin-120.webp",
+        "sha256": "9a4435692b4fbfe19d7fe8784bcdd2c42f16106983f982cbbb3218da76408a89",
+        "originalSha256": "61ca827f5b1148ec3a9bb6c077960834bc56c546d27902436ef3465ea9dfda6d",
+        "rights": "owner_supplied_original"
+      }
     },
     {
       "key": "pack:farmentin-bd-farabi-457",
