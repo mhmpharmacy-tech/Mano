@@ -213,6 +213,7 @@ def build(root=ROOT):
     # Explicitly pinned, owner-supplied references without a canonical product.
     # Verify their bytes and approval flags, but never count them as product coverage.
     unassigned_pins={
+        ("docs/review/packshots/20261221-three-source-candidates/manifest.json", "rougin-ibuprofen-registry-candidate.png"): "f7ee0452dc4b0a635e27c359b7c8f0d9c8546720ad957284d88a8d558723fe40",
         # Atlas-only shelf sources, not assigned to the legacy canonical catalog.
         ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "laxaplus-barij-120.jpg"): "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
         ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "recolic-knowtechphar-120.png"): "3fff05feb836ff9f0020a78f194b96701f3ee38e22c74cbaa45d220baa523e3e",
