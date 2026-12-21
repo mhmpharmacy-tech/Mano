@@ -1,3 +1,4 @@
+import shelfReconstructions from '../data/catalog-review/shelf-reference-reconstructions.json';
 import babylandGuide from '../data/catalog-review/babyland-guide-packages.json';
 import manufacturerRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
@@ -58,6 +59,25 @@ if (babylandGuide.schemaVersion === 1 && babylandGuide.scope === 'package_identi
       path:row.photoPath, sha256:row.sha256, visualKind:'photographic_reference',
       clinicalApprovalGranted:false, labelTextVerified:false,
       limitation:'تصویر مرجع همین کد از کاتالوگ یا داروخانه است. تطابق بسته موجود در بازار ایران و تأیید بالینی مستقل بررسی نشده است.'}});
+  }
+}
+
+// Shelf-derived reconstructions are visual references only. Never treat them as verified labels.
+if (shelfReconstructions.schemaVersion === 1 && shelfReconstructions.scope === 'shelf_reference_reconstruction_only') {
+  for (const row of shelfReconstructions.items) {
+    if (products.has(row.key) || excluded.has(row.key) || retiredFromPublicAtlas.has(row.key) ||
+        !/^pack:shelf-[a-z0-9-]+$/.test(row.key) || !/^[a-f0-9]{64}$/.test(row.sha256) ||
+        row.path !== '/assets/images/shelf-reference-reconstructions/' + row.sha256 + '.webp' ||
+        row.visualKind !== 'reference_reconstruction' || row.clinicalApprovalGranted !== false ||
+        row.labelTextVerified !== false || row.evidenceScope !== 'visual_identification_only') continue;
+    const name = row.nameFa + ' (' + row.nameEn + ') — ' + row.form + '، ' + row.pack + ' (بازسازی تصویری)';
+    products.set(row.key, {key:row.key, name, group:row.group, company:row.brand,
+      sourceStatus:'reference_reconstruction', packageIdentificationOnly:true,
+      reportedIdentity:{form:row.form, pack:row.pack}});
+    photos.set(row.key, {representative:false, visual:{productKey:row.key, name, category:row.group,
+      path:row.path, sha256:row.sha256, visualKind:'reference_reconstruction',
+      clinicalApprovalGranted:false, labelTextVerified:false,
+      limitation:'بازسازی تصویری از عکس قفسه؛ برای تأیید متن برچسب یا مصرف بالینی معتبر نیست.'}});
   }
 }
 
