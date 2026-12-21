@@ -2185,30 +2185,6 @@
       "ownerPhotoNumber": 6
     },
     {
-      "candidate": "ProVage",
-      "proposedSection": "supplement",
-      "imageReceiptSha256": null,
-      "catalogKey": "pack:gmp-provage-10",
-      "decision": "market_reference_only",
-      "holdReason": "Exact pack image and label require review",
-      "evidenceUrl": "https://digionlinepharmacy.com/product/provage/",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "ownerPhotoNumber": 6
-    },
-    {
-      "candidate": "BioFem",
-      "proposedSection": "supplement",
-      "imageReceiptSha256": null,
-      "catalogKey": "pack:takgene-biofem-30",
-      "decision": "market_reference_only",
-      "holdReason": "Exact pack image and label require review",
-      "evidenceUrl": "https://mosbatesabz.com/product/takgene-pharma-bio-fem-capsules/",
-      "clinicalApprovalGranted": false,
-      "labelTextVerified": false,
-      "ownerPhotoNumber": 7
-    },
-    {
       "candidate": "Ardene Healing & Soothing Cream",
       "proposedSection": "skin_care",
       "imageReceiptSha256": null,
