@@ -4,7 +4,8 @@ import babylandGuide from '../data/catalog-review/babyland-guide-packages.json';
 import manufacturerRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
 import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
-import { atlasOwnerPackageEntries, atlasOwnerPackageEntry, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import shelfProvenance from '../../docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json';
+import { atlasBrowsablePackageEntries, atlasOwnerPackageEntry, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import regionalPhotos from '../data/catalog-review/atlas-regional-photo-references.json';
 import familyVisualCrosswalk from '../data/catalog-review/atlas-family-visual-crosswalk.json';
 import published from '../data/catalog-review/published-product-photos.json';
@@ -29,7 +30,7 @@ const excluded = new Set<string>(scope.excludedKeys);
 const retiredFromPublicAtlas = new Set<string>(['family:oseltamivir-mahhakim-60']);
 const products = new Map((catalog.items as AtlasProduct[]).filter(p=>!excluded.has(p.key)&&!retiredFromPublicAtlas.has(p.key)).map(p=>[p.key,p.key === NAN_LF_KEY ? {...p, name: atlasVisibleProductName(p.key,p.name)} : p]));
 const photos = new Map<string, Entry>();
-for (const row of atlasOwnerPackageEntries) {
+for (const row of atlasBrowsablePackageEntries) {
   if (products.has(row.key) || excluded.has(row.key)) continue;
   const name = row.nameFa + ' (' + row.nameEn + ') — ' + row.pack;
   products.set(row.key, {
@@ -38,11 +39,15 @@ for (const row of atlasOwnerPackageEntries) {
     reportedIdentity: { active: row.ingredients, form: row.form, pack: row.pack, strength: null },
   });
   const marketVisual = marketVisuals.entries.find(entry => entry.productKey === row.key);
+  const shelfVisual = shelfProvenance.entries.find(entry => entry.key === row.key);
+  const manufacturerRender = row.key === 'pack:gmp-proflor-pouya-10' && row.evidenceType === 'manufacturer'
+    && row.photo && 'imageOrigin' in row.photo && row.photo.imageOrigin === 'manufacturer_pack_render'
+    && row.photo.rights === 'manufacturer_published_source';
   if (row.photo) photos.set(row.key, { visual: {
     productKey: row.key, name, category: row.group, path: row.photo.path,
-    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: marketVisual?.imageOrigin === 'manufacturer_pack_render' ? 'manufacturer_pack_render' : 'photographic_reference',
-    imageOrigin: marketVisual?.imageOrigin,
-    limitation: row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
+    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: manufacturerRender || marketVisual?.imageOrigin === 'manufacturer_pack_render' ? 'manufacturer_pack_render' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'reference_reconstruction' : 'photographic_reference',
+    imageOrigin: manufacturerRender ? 'manufacturer_pack_render' : shelfVisual?.origin ?? marketVisual?.imageOrigin,
+    limitation: manufacturerRender ? 'طرح بسته از سایت سازنده؛ تطابق با بسته فعلی بازار ایران و متن برچسب تأیید نشده است.' : shelfVisual?.origin === 'published_pack_render_normalized' ? 'رندر مرجع بسته؛ برای تأیید متن برچسب معتبر نیست.' : row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
 }
 

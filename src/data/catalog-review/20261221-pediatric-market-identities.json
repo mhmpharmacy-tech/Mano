@@ -37,10 +37,17 @@
       "pack": "۱۲۰ میلی‌لیتر",
       "ingredients": "سالبوتامول به صورت سولفات",
       "market": "iran-pack",
-      "evidenceType": "market_reference",
-      "sourceUrl": "https://www.daroosazi.com/drug-brands/salbutamol-alborzdarou-2mg-5ml-120ml-syrup/",
-      "photo": null,
-      "strengthReferenceFa": "۲ میلی‌گرم در ۵ میلی‌لیتر"
+      "evidenceType": "owner_supplied",
+      "sourceUrl": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261221-pediatric-market/salbutamol-alborz-owner.webp",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-salbutamol-alborz-120.webp",
+        "sha256": "ba2f301ac6d100c472bb795f99fe8e1097d1eb12321301aa704659b98ffd33cc",
+        "originalSha256": "3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8",
+        "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261221-pediatric-market/salbutamol-alborz-owner.webp",
+        "rights": "owner_supplied"
+      },
+      "strengthReferenceFa": "۲ میلی‌گرم در ۵ میلی‌لیتر",
+      "marketReferenceUrl": "https://www.daroosazi.com/drug-brands/salbutamol-alborzdarou-2mg-5ml-120ml-syrup/"
     },
     {
       "key": "pack:salbutamol-raha-120",

@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { atlasShelfPackageEntries, isAtlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
+import { atlasProductPhotoState, findActiveAtlasProduct, findLensLabelCandidates } from './publicAtlasProduct.ts';
+import provenance from '../../docs/review/catalog-photo-discovery/20261221-pediatric-shelf-photo-provenance.json';
+
+const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
+test('shelf identities are searchable identification-only records', () => {
+  assert.equal(atlasShelfPackageEntries.length, 10);
+  for (const row of atlasShelfPackageEntries) {
+    assert.ok(isAtlasOwnerPackageEntry(row), row.key);
+    assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
+    assert.ok(!findLensLabelCandidates(row.nameEn).candidates.some(p => p.product.key === row.key));
+    assert.equal(atlasProductPhotoState(row.key).kind, row.photo ? 'available' : 'missing');
+  }
+});
+test('shelf photographs retain original bytes, normalized geometry and provenance', () => {
+  assert.equal(provenance.entries.length, 7);
+  for (const receipt of provenance.entries) {
+    const row = atlasShelfPackageEntries.find(p => p.key === receipt.key);
+    assert.ok(row?.photo);
+    const original = readFileSync(new URL('../../' + receipt.original, import.meta.url));
+    const display = readFileSync(new URL('../../' + receipt.display, import.meta.url));
+    assert.equal(hash(original), receipt.originalSha256);
+    assert.equal(hash(display), receipt.displaySha256);
+    assert.equal(row.photo.originalSha256, receipt.originalSha256);
+    assert.equal(row.photo.sha256, receipt.displaySha256);
+    assert.equal(display.subarray(8, 16).toString(), 'WEBPVP8L');
+    assert.equal(display.readUInt32LE(21) & 0x3fff, 1599);
+    assert.equal((display.readUInt32LE(21) >>> 14) & 0x3fff, 1599);
+    assert.equal(receipt.clinicalApproval, false);
+  }
+});

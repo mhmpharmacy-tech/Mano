@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "scope": "package_identification_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "items": [
+    {
+      "key": "pack:coughstop-barij-60",
+      "group": "cough",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت کاف استاپ باریج ۶۰ میلی‌لیتر",
+      "nameEn": "Coughstop",
+      "brand": "باریج اسانس",
+      "form": "شربت خوراکی",
+      "pack": "۶۰ میلی‌لیتر",
+      "ingredients": "آویشن + عشقه",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/30131",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-coughstop-barij-60.webp",
+        "sha256": "379e65059a3adbec6112d9402579280d4aea0493ef2b93b8512f2453cca856bb",
+        "originalSha256": "242381c79363b3050ba4da1ee6cbc126112ac161b874862630a4e7357c8d76e8",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2025/07/Barij-Essence-Coughstop-Syrup-60-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:laxaplus-barij-120",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت لاکساپلاس باریج ۱۲۰ میلی‌لیتر",
+      "nameEn": "LaxaPlus",
+      "brand": "باریج اسانس",
+      "form": "شربت خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "نیازمند تطبیق برچسب",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/56333",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-laxaplus-barij-120.webp",
+        "sha256": "fb6d1e77e45e37d3917b9e0fa07735563b2cf80953dffb123ccc48929f6dde7b",
+        "originalSha256": "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2025/07/Barij-Essence-Laxa-Plus-Syrup-120-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:ibugun-rougin-120",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "سوسپانسیون ایبوگان روژین ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر",
+      "nameEn": "Ibugun",
+      "brand": "روژین",
+      "form": "سوسپانسیون خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "ایبوپروفن",
+      "market": "iran-pack",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://pillix.ir/medicine/med-1sl9",
+      "photo": null
+    },
+    {
+      "key": "pack:farmentin-bd-farabi-457",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "فارمنتین BD فارابی ۴۵۷، ۱۰۰ میلی‌لیتر",
+      "nameEn": "Farmentin BD",
+      "brand": "فارابی",
+      "form": "پودر تهیه سوسپانسیون خوراکی",
+      "pack": "۱۰۰ میلی‌لیتر",
+      "ingredients": "آموکسی‌سیلین + اسید کلاوولانیک",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.beytoote.com/health/dictionary-drug/formentin03-syrup.html",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-farmentin-bd-farabi-457.webp",
+        "sha256": "0bb1ad62040bf7cd3c6799b7a102c69fac11a8d2fb90d143f75e73ac6c5a3f0d",
+        "originalSha256": "450537926e5e4047262d90cad37cd8fc821d5596316f44f6fb633e4d5185b34b",
+        "sourceImageUrl": "https://www.beytoote.com/images/stories/health/formentin-syrup03-2.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:recolic-knowtechphar-120",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "شربت رکولیک نوتک فار ۱۲۰ میلی‌لیتر",
+      "nameEn": "Recolic",
+      "brand": "نوتک فار",
+      "form": "شربت خوراکی",
+      "pack": "۱۲۰ میلی‌لیتر",
+      "ingredients": "نیازمند تطبیق برچسب",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/know-tech-phar-recolic-syrup-120-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-recolic-knowtechphar-120.webp",
+        "sha256": "22fe34a6ab733aea651aa286fedfc0ad2547dce488e3c230599f19f988c4c22e",
+        "originalSha256": "3fff05feb836ff9f0020a78f194b96701f3ee38e22c74cbaa45d220baa523e3e",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/0028470_0.png",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:velotyl-kharazmi-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره ولوتیل خوارزمی ۱۰۰ میلی‌گرم در میلی‌لیتر",
+      "nameEn": "Velotyl",
+      "brand": "خوارزمی",
+      "form": "قطره خوراکی سوسپانسیون؛ مطابق نوشته تصویر ارسالی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "استامینوفن",
+      "market": "iran-pack",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://pillix.ir/medicine/med-eww8",
+      "photo": null
+    },
+    {
+      "key": "pack:topvit-kharazmi-15",
+      "group": "supplement",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره مولتی‌ویتامین تاپ‌ویت خوارزمی",
+      "nameEn": "Topvit",
+      "brand": "خوارزمی",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر در منبع؛ حجم تصویر نامشخص",
+      "ingredients": "مولتی‌ویتامین",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darunet.com/product/kharazmi-top-vit-multivitamin-drops/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-topvit-kharazmi-15.webp",
+        "sha256": "a1e7bf462b71648190634052bab8176d8844f55ae97ddb2caa6a51e60e4699e9",
+        "originalSha256": "a3ffa31d6f3b96dbe1deca07c0d63346b446dab9f54aecc7c809a1246501c198",
+        "sourceImageUrl": "https://darunet.com/wp-content/uploads/2026/08/قطره-مولتی-ویتامین-تاپ-ویت-خوارزمی-3.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:neoneaster-aras-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره نئوناستر ارس ۱۵ میلی‌لیتر",
+      "nameEn": "Neo Neaster",
+      "brand": "ارس",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "مانیتول",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/aras-neoneaster-oral-suspension-15-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-neoneaster-aras-15.webp",
+        "sha256": "3a817bb026fd3a46bbbf689f5ccdd43499a57a2e374a32063f8e4c0c012825fa",
+        "originalSha256": "6417ac996b19abbd486e1b6d90d384808c4173d18363d9811fb475b25112e083",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Aras-Neoneaster-Oral-Suspension-15-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:bili-cut-150-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره بیلی کات مانیتول ۱۵ میلی‌لیتر",
+      "nameEn": "Bili Cut",
+      "brand": "رز فارمد پارسیان",
+      "form": "قطره خوراکی",
+      "pack": "۱۵ میلی‌لیتر در منبع",
+      "ingredients": "مانیتول",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.daruland.shop/products/d-33350",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-bili-cut-150-15.webp",
+        "sha256": "83f4d1e140ef2dd0fe0897877c7b28bfe096218a83b2bd2d6c7cfc07a0b24f9b",
+        "originalSha256": "60111fac8b401fe47ad2d88f342b2ef9637629596540e7c0fb88eb6db9d1d287",
+        "sourceImageUrl": "https://api.daruland.shop/storage/products/d66129f9b63c4c2ebcc3ce66560a8910.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:acetaminophen-daroupakhsh-drops-15",
+      "group": "medicine",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "قطره استامینوفن داروپخش ۱۰۰ میلی‌گرم در میلی‌لیتر",
+      "nameEn": "Acetaminophen",
+      "brand": "داروپخش",
+      "form": "قطره خوراکی؛ محلول در منبع",
+      "pack": "۱۵ میلی‌لیتر",
+      "ingredients": "استامینوفن",
+      "market": "iran-pack",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://dppharma.com/products/detail/acetaminophen-oral-15mg/",
+      "photo": null
+    }
+  ]
+}

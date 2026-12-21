@@ -129,10 +129,12 @@
       "photo": 6,
       "nameEn": "ProFlor Pouya",
       "nameFa": "پروفلور پویا",
-      "status": "identity_hold",
+      "status": "manufacturer_reference_added",
       "related": null,
-      "notes": "تصویر منبع دارای برچسب پوشاننده متن است؛ منبع بدون برچسب لازم است.",
-      "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/"
+      "notes": "طرح بسته از سایت سازنده برای شناسایی بصری؛ تطابق بسته جاری ایران تأیید نشده است.",
+      "sourceUrl": "https://gmp-co.ir/%da%a9%d9%be%d8%b3%d9%88%d9%84-%d9%be%d8%b1%d9%88%d9%81%d9%84%d9%88%d8%b1/",
+      "catalogKey": "pack:gmp-proflor-pouya-10",
+      "photoPath": "/assets/images/products/mano-intake-gmp-proflor-pouya-10.webp"
     },
     {
       "photo": 9,
