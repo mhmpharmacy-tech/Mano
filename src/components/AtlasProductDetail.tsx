@@ -1,5 +1,6 @@
-import ownerDecisions from '../data/catalog-review/owner-product-reference-decisions-20261221.json';
 import fefolLabel from '../data/catalog-review/fefol-kids-immunity-label-reference.json';
+import ownerDecisions from '../data/catalog-review/owner-product-reference-decisions-20261221.json';
+import thymexReconstruction from '../data/catalog-review/thymex-public-reconstruction.json';
 import proFlorReconstruction from '../data/catalog-review/proflor-public-reconstruction.json';
 import { atlasPediatricSafetyNote } from '../domain/atlasPediatricSafetyNotes.ts';
 import { AtlasDisclosure } from './AtlasDisclosure.tsx';
@@ -72,6 +73,13 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         <p className="text-sm leading-7">{pediatricNote.license}</p>
         <a className="inline-flex min-h-[44px] items-center text-sm underline focus-visible:outline-2" href={pediatricNote.source} target="_blank" rel="noopener noreferrer">مرجع اطلاعات سنی</a>
       </section>}
+      {productKey===thymexReconstruction.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="thymex-reconstruction">
+        <summary className="cursor-pointer font-bold">نمای بازسازی‌شده جلوی بسته تیمکس</summary>
+        <figure className="space-y-2 pt-3">
+          <img src={thymexReconstruction.path} alt="بازسازی تصویری نمای جلوی تیمکس" loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
+          <figcaption className="text-sm leading-7">مرجع شناسایی ظاهری؛ نوشته‌ها و حجم از روی این بازسازی تأیید نشده‌اند. برای تعیین دوز یا جایگزینی استفاده نشود.</figcaption>
+        </figure>
+      </details>}
       <nav aria-label="دسترسی به بخش‌های محصول" className="mano-product-steps">
         {([['atlas-package','۱ · ظاهر بسته'],['atlas-identity','۲ · مشخصات'],['atlas-actions','۳ · اقدام بعدی'],['atlas-education','۴ · آموزش']] as const).map(([target,label]) =>
           <button key={target} type="button" onClick={() => { const section = document.getElementById(target); section?.focus({ preventScroll: true }); section?.scrollIntoView({ block: 'start', behavior: 'instant' }); }}>{label}</button>)}
