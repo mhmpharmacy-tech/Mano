@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "name": "Bebewink Defense Strawberry 150 mL",
+  "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6614.webp",
+  "originalSha256": "895ed8465bb3698e9b922e63d190cec1d286a4ec3e433195bc57859bbd526350",
+  "derivativePath": "docs/review/owner-shelf-candidates-20261221-extra/bebewink-defense-150-reconstruction.webp",
+  "derivativeSha256": "c3daaeddaa8f2787dc37e5f31f8b7dff59d2f417743b0962c07cf955c8f43706",
+  "origin": "ai_reconstruction_from_owner_photo",
+  "width": 1600,
+  "height": 1600,
+  "format": "lossless_webp",
+  "background": "#FFFFFF",
+  "longEdgeApproxFraction": 0.82,
+  "status": "visual_review_required",
+  "clinicalApprovalGranted": false,
+  "runtimePublished": false
+}
