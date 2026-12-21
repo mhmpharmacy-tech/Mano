@@ -113,13 +113,40 @@ SPECIAL_GALLERY_REFERENCES = {
         ("recall_identification_only", "recall-identification/98949203c53868c78513516335ceaef4c15f526a511d40ba7fd845f1d0cd92ae.png"),
 }
 
+# Public-only retirement mirrors the Atlas resolver. Clinical inventory remains intact.
+PUBLIC_ATLAS_RETIRED_KEYS = frozenset({"family:oseltamivir-mahhakim-60"})
+
+def regional_gallery_keys(entries, canonical_by_key, public_root):
+    """Accept only the same representative identities and verified bytes as the Atlas."""
+    result = set()
+    for entry in entries:
+        key = entry.get("productKey")
+        identity = (canonical_by_key.get(key) or {}).get("reportedIdentity") or {}
+        digest = entry.get("sha256", "")
+        if (not identity or entry.get("visualReviewed") is not True
+            or entry.get("clinicalApprovalGranted") is not False
+            or entry.get("labelTextVerified") is not False
+            or entry.get("iranianRetailPackVerified") is not False
+            or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest)
+            or entry.get("path") != "/assets/images/regional-pack-references/" + digest + ".webp"
+            or not all(identity.get(k) == (entry.get("expectedIdentity") or {}).get(k)
+                       and identity.get(k) is not None for k in ("active", "form", "strength", "pack"))):
+            continue
+        asset = public_root / entry["path"].lstrip("/")
+        require(asset.is_file() and hashlib.sha256(asset.read_bytes()).hexdigest() == digest,
+                "regional gallery asset mismatch: " + key)
+        result.add(key)
+    return result
+
 def residual_gallery_status(row, verified_special_keys):
     if not row["activeReviewKeys"]:
         return None
     if any(row.get(k) for k in ("activePublishedVisualKeys", "activePublishedVisualAliases",
-                               "activeFamilyRepresentativeKeys", "activeFamilyRepresentativeAliases")):
+                               "activeFamilyRepresentativeKeys", "activeFamilyRepresentativeAliases", "activeRegionalRepresentativeKeys")):
         return None
     keys = frozenset(row["activeReviewKeys"])
+    if keys <= PUBLIC_ATLAS_RETIRED_KEYS:
+        return "retired_from_public_atlas"
     if keys == frozenset(row.get("activeGeneralReferenceKeys", [])):
         return "general_reference_only"
     if keys in verified_special_keys and keys in SPECIAL_GALLERY_REFERENCES:
@@ -358,11 +385,19 @@ def build(root=ROOT):
     for row in rows:
         row["activeFamilyRepresentativeKeys"]=[k for k in row["activeReviewKeys"] if k in representatives and representatives[k].get("displayScope")!="general_reference"]
         row["activeGeneralReferenceKeys"]=[k for k in row["activeReviewKeys"] if k in representatives and representatives[k].get("displayScope")=="general_reference"]
+    regional_manifest = read(review / "atlas-regional-photo-references.json")
+    require(regional_manifest["scope"] == "regional_photographic_representative_only", "invalid regional gallery scope")
+    regional_keys = regional_gallery_keys(regional_manifest["entries"], by_key, root / "public")
+    for row in rows:
+        row["activeRegionalRepresentativeKeys"] = [k for k in row["activeReviewKeys"] if k in regional_keys]
+        row["activePublicRetiredKeys"] = [k for k in row["activeReviewKeys"] if k in PUBLIC_ATLAS_RETIRED_KEYS]
+    publication_coverage["regionalRepresentativeActiveUnits"] = sum(bool(r["activeRegionalRepresentativeKeys"]) for r in active_rows)
+    publication_coverage["publicRetiredActiveUnits"] = sum(bool(r["activePublicRetiredKeys"]) for r in active_rows)
     publication_coverage["familyRepresentativeProducts"]=sum(v.get("displayScope")!="general_reference" for v in representatives.values())
     publication_coverage["generalReferenceProducts"]=sum(v.get("displayScope")=="general_reference" for v in representatives.values())
     publication_coverage["familyRepresentativeActiveUnits"]=sum(bool(r["activeFamilyRepresentativeKeys"]) for r in active_rows)
     publication_coverage["familyBrandAliasProducts"]=len(family_aliases)
-    publication_coverage["combinedGalleryActiveUnits"]=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"] or r["activeFamilyRepresentativeKeys"] or r["activeFamilyRepresentativeAliases"]) for r in active_rows)
+    publication_coverage["combinedGalleryActiveUnits"]=sum(bool(r["activePublishedVisualKeys"] or r["activePublishedVisualAliases"] or r["activeFamilyRepresentativeKeys"] or r["activeFamilyRepresentativeAliases"] or r["activeRegionalRepresentativeKeys"]) for r in active_rows)
     publication_coverage["remainingAfterGalleryReferences"]=len(active_rows)-publication_coverage["combinedGalleryActiveUnits"]
     gallery_source=(root/"src/components/PublicProductPhotos.tsx").read_text(encoding="utf-8")
     verified_special_keys=set()
