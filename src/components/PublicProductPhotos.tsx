@@ -143,12 +143,12 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
         const entry=!residualNotice&&photo.kind==='available'?photo.entry:undefined;
         const thumbnail = (isIdentificationSearch || product.packageIdentificationOnly) && entry && (entry.familyIdentityReference || entry.visual.regionalPhotographicReference || !entry.representative) && !entry.visual.identityConflictReferenceOnly ? entry.visual.path : (isIdentificationSearch || product.packageIdentificationOnly) && identification && ['reviewed_alternate','same_form_strength_other_brand'].includes(identification.kind) ? identificationPath : undefined;
         return <li key={product.key} className="min-w-0 break-words rounded-xl border border-[var(--mano-border)] p-3 text-sm">
-          <div className={thumbnail ? 'grid grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-3' : ''}>
-          {thumbnail && <AtlasResultThumbnail key={thumbnail} path={thumbnail}/>}
-          <div className="min-w-0 space-y-2">
+          <div className={thumbnail ? 'flex flex-wrap items-start gap-3' : ''}>
+          {thumbnail && <div className="w-14 shrink-0"><AtlasResultThumbnail key={thumbnail} path={thumbnail}/></div>}
+          <div className={thumbnail ? 'min-w-0 flex-1 basis-[12rem] space-y-2' : 'min-w-0 space-y-2'}>
           <p className="font-bold">{product.name}</p>{product.packageIdentificationOnly && <span className="text-xs">فقط شناسایی بسته</span>}
           <div className="flex flex-wrap gap-2 text-xs">
-            {product.reportedIdentity?.strength&&<span data-testid="atlas-result-strength" className="rounded-md bg-[var(--mano-primary-soft)] px-2 py-1 font-extrabold tabular-nums text-[var(--mano-primary)]" dir="auto">{product.reportedIdentity.strength}</span>}
+            {product.reportedIdentity?.strength&&<span data-testid="atlas-result-strength" className="min-w-0 max-w-full [overflow-wrap:anywhere] rounded-md bg-[var(--mano-primary-soft)] px-2 py-1 font-extrabold tabular-nums text-[var(--mano-primary)]" dir="auto">{product.reportedIdentity.strength}</span>}
             {product.reportedIdentity?.form&&<span className="break-words rounded-md border border-[var(--mano-border)] px-2 py-1">{product.reportedIdentity.form}</span>}
           </div>
           <p className="text-xs" data-testid="atlas-result-photo-status">{entry?(entry.familyIdentityReference?'نماینده از بستهٔ مرجع: '+entry.visual.sourceName+'؛ عکس دقیق این محصول نیست.':entry.representative?'تصویر نماینده؛ عکس دقیق این فرآورده نیست.':entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork'?'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.':'مرجع تصویری عمومی'):photo.kind==='different-strength'?([ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE,residualNotice].filter(Boolean).join(' ')):residualNotice??'مرجع تصویری عمومی ثبت نشده است.'}</p>{thumbnail && identificationPath && thumbnail===identificationPath && <p className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs font-semibold text-amber-950 dark:bg-amber-950 dark:text-amber-100">{identification?.warning}</p>}<AtlasDetailLink productKey={product.key}/>
