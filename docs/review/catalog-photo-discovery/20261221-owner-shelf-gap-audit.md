@@ -30,3 +30,11 @@ Scope: ten owner-supplied shelf photos. This is a review queue, not a clinical a
 | Salmex Sina Darou | salmeterol 25 mcg/dose, 200 puffs | No matching indexed brand found; verify catalog |
 
 Other cropped neighboring packs cannot be reliably identified. Check archive and open PR overlap before adding any product. Preserve distinct strengths, brands, routes and package sizes in recognition inventory. Locate clean authorized original images, retain source and hashes, normalize per MANO SOP, and keep clinical approval separate. No image bytes have been imported in this audit.
+
+## Follow-up
+
+Added 12 package-identification records and 1600px lossless derivatives on this branch: Colda Maris Pro and Plus, Sivand baby soap, Sapo-Zinc, three Keratosome strengths, Evikids, Hydrasome wash/hand/micellar and Pigmasome wash. Colda Maris Plus uses the foreign manufacturer pack; the Iranian pack is unverified. Micellar volume remains unverified. All records are visual identification only.
+
+Flutizox 125 (120 puffs) and Salmex 25 (200 doses) have directory evidence but no independently verified clean matching photo acquired. Keep these pending. Sources: https://www.daroosazi.com/drug-brands/flutizox-125mcg-dose-inhaler/ and https://www.daroosazi.com/drug-brands/salmex-25mcg-dose-200dose-inhaler/ .
+
+Seroflo 25/125 already has a regional reference on main. The photographed brand/manufacturer and exact pack should be checked against the existing reference before replacement. Cerita variants already have intake records. No merge or deployment performed. Focused intake tests passed 37/37 locally.
