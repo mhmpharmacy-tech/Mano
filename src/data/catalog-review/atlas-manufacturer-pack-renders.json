@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "scope": "manufacturer_pack_render_family_reference_only",
+  "entries": [
+    {
+      "productKey": "family:ciprofloxacin-dana-unitdose-05",
+      "expectedIdentity": {
+        "active": "سیپروفلوکساسین (به صورت هیدروکلراید)",
+        "form": "محلول قطره چشمی",
+        "strength": "0.3%",
+        "pack": "20 ویال یک‌بار مصرف؛ 0.5 میلی‌لیتر در واحد"
+      },
+      "path": "/assets/images/manufacturer-pack-renders/6cdd87174c8b69d428164f8f20e41c68d552f197a046fd8520661b62f289025c.webp",
+      "sha256": "6cdd87174c8b69d428164f8f20e41c68d552f197a046fd8520661b62f289025c",
+      "sourcePage": "https://svt.com/en/portfolio-item/cetraflux/",
+      "identitySource": "https://cima.aemps.es/cima/dochtml/ft/76474/FichaTecnica_76474.html",
+      "sourceImageUrl": "https://svt.com/wp-content/uploads/2025/09/CETRAFLUX-ES-PT-3-MG-1.png",
+      "sourceOriginal": "docs/review/source-originals/20261221-cetraflux/c48c505b1284843a4dd851a116e680feec9d4bc20fdca293767160089c08888a.png",
+      "sourceSha256": "c48c505b1284843a4dd851a116e680feec9d4bc20fdca293767160089c08888a",
+      "sourceDimensions": [
+        1310,
+        800
+      ],
+      "sourceMaskPolygon": [
+        [
+          603,
+          322
+        ],
+        [
+          687,
+          292
+        ],
+        [
+          1071,
+          280
+        ],
+        [
+          1077,
+          660
+        ],
+        [
+          697,
+          692
+        ],
+        [
+          602,
+          653
+        ]
+      ],
+      "sourceName": "نمای دیجیتال Cetraflux 3 mg/mL، Salvat؛ ۴۰ تک‌دوز ۰٫۲۵ mL",
+      "limitation": "طرح بسته سازنده برای برند مرجع است. حجم تک‌دوز مرجع ۰٫۲۵ mL و حجم ثبت‌شده دانا ۰٫۵ mL است. بسته دقیق دانا و متن برچسب تأیید نشده‌اند.",
+      "imageOrigin": "manufacturer_pack_render",
+      "visualReviewed": true,
+      "ownerReuseAttested": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false
+    }
+  ]
+}
