@@ -139,16 +139,19 @@
       "type": "Baby Spoon Set",
       "modelCode": "219",
       "photo": 3,
-      "status": "needs_exact_record_check",
+      "status": "package_reference_published",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": null
       },
       "sourceReview": {
-        "status": "needs_exact_source"
+        "status": "retailer_photograph_reference",
+        "url": "https://nariix.com/خرید/قاشق-چنگال-ظروف-کودک-نوزاد/pid_106543375/قاشق-کودک-بیبی-لند-مدل حرارتی-کد-219-مجموعه-2-عددی/",
+        "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/b95c9eae8adf145cea48b770c32a0c6157207c98_1741156978.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-219"
     },
     {
       "brand": "Babyland",
@@ -501,18 +504,19 @@
       "type": "Baby Bottle Option+",
       "modelCode": "509",
       "photo": 9,
-      "status": "needs_exact_record_check",
+      "status": "package_reference_published",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": "hyg_babyland_anticolic_bottle"
       },
       "sourceReview": {
-        "url": "https://mer30daru.com/product/18044/baby-land-anti-colic-baby-bottle-150ml/",
-        "title": "شیشه شیر بی بی لند برای کودکان زیر 6 ماه کد 509 - مرسی دارو",
-        "status": "retailer_listing_identity_only"
+        "status": "retailer_photograph_reference",
+        "url": "https://ninitatyshop.ir/product/شیشه-شیر-بی-بی-لند-509/",
+        "sourceImageUrl": "https://ninitatyshop.ir/wp-content/uploads/2026/07/Mer30daru-baby-land-anti-colic-baby-bottle-150ml.jpg-2-e1766398208437-600x776.webp"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-509"
     },
     {
       "brand": "Babyland",
@@ -550,18 +554,19 @@
       "type": "Baby Bottle Option+",
       "modelCode": "477",
       "photo": 9,
-      "status": "needs_exact_record_check",
+      "status": "package_reference_published",
       "catalogComparison": {
         "exactModelFoundInCheckedCatalogs": false,
         "genericGuideId": "hyg_babyland_anticolic_bottle"
       },
       "sourceReview": {
-        "url": "https://mer30daru.com/product/12436/baby-land-baby-bottle-code-477/",
-        "title": "شیشه شیر ضد کولیک بی بی لند کد 477 - مرسی دارو",
-        "status": "retailer_listing_identity_only"
+        "status": "retailer_photograph_reference",
+        "url": "https://nariix.com/خرید/شیشه-شیر-سرلاک-داروخوری/pid_11652545/شیشه-شیر-بیبی-لند-مدل-477-ظرفیت-240-میلی-لیتر/",
+        "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/119894797.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90"
       },
       "photoApproved": false,
-      "clinicalApproved": false
+      "clinicalApproved": false,
+      "publishedKey": "pack:babyland-guide-477"
     },
     {
       "brand": "Babyland",
@@ -869,7 +874,7 @@
     "retailerOnly": 10,
     "unresolved": 10,
     "normalizedReviewAssets": 16,
-    "publishedPackageReferences": 24,
-    "pendingPackageReferences": 10
+    "publishedPackageReferences": 27,
+    "pendingPackageReferences": 7
   }
 }

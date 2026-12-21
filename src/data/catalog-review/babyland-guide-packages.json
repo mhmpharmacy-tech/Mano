@@ -583,6 +583,79 @@
       "labelTextVerified": false,
       "iranianRetailPackVerified": false,
       "visualLimitation": "عکس نماینده از صفحه فروش محصول است. کد روی خود بطری خوانا نیست و بسته‌بندی تصویر قفسه تأیید نشده است."
+    },
+    {
+      "key": "pack:babyland-guide-219",
+      "code": "219",
+      "nameFa": "ست قاشق حرارتی",
+      "nameEn": "Baby Spoon Set",
+      "group": "feeding_device",
+      "form": "قاشق کودک",
+      "brand": "بیبی‌لند",
+      "photoPath": "/assets/images/products/babyland-guide-219.webp",
+      "sha256": "78b585102b4d06c41985bf894ed436967ff049542eef29ad6b452cf37f3e4d8f",
+      "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-retail-assets/originals/219-original.jpg",
+      "originalSha256": "24de8b0fab90d3efc80a1685bd9fd1bf81da0a38d05386f018018ac86b228e59",
+      "sourceUrl": "https://nariix.com/خرید/قاشق-چنگال-ظروف-کودک-نوزاد/pid_106543375/قاشق-کودک-بیبی-لند-مدل حرارتی-کد-219-مجموعه-2-عددی/",
+      "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/b95c9eae8adf145cea48b770c32a0c6157207c98_1741156978.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90",
+      "sourceKind": "retailer_photograph",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false
+    },
+    {
+      "key": "pack:babyland-guide-477",
+      "code": "477",
+      "nameFa": "شیشه شیر آپشن پلاس ۲۴۰ میلی‌لیتر",
+      "nameEn": "Option Plus Baby Bottle 240 mL",
+      "group": "feeding_device",
+      "form": "شیشه شیر",
+      "brand": "بیبی‌لند",
+      "photoPath": "/assets/images/products/babyland-guide-477.webp",
+      "sha256": "d1bcc5fc39586608be3fcd914cda3148cbf0381823dc1e41a8210dc6ad0a1923",
+      "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-retail-assets/originals/477-original.jpg",
+      "originalSha256": "38a2bf6c5b594cb16aeeb0661d8da28cfdc30e7c6b896f848199db298a73497c",
+      "sourceUrl": "https://nariix.com/خرید/شیشه-شیر-سرلاک-داروخوری/pid_11652545/شیشه-شیر-بیبی-لند-مدل-477-ظرفیت-240-میلی-لیتر/",
+      "sourceImageUrl": "https://dkstatics-public.digikala.com/digikala-products/119894797.jpg?x-oss-process=image/resize,m_lfit,h_800,w_800/quality,q_90",
+      "sourceKind": "retailer_photograph",
+      "sourceSize": [
+        604,
+        604
+      ],
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false,
+      "visualLimitation": "عکس نماینده از صفحه فروش محصول است. کد روی خود بطری خوانا نیست و بسته‌بندی تصویر قفسه تأیید نشده است."
+    },
+    {
+      "key": "pack:babyland-guide-509",
+      "code": "509",
+      "nameFa": "شیشه شیر آپشن پلاس",
+      "nameEn": "Option Plus Baby Bottle",
+      "group": "feeding_device",
+      "form": "شیشه شیر",
+      "brand": "بیبی‌لند",
+      "photoPath": "/assets/images/products/babyland-guide-509.webp",
+      "sha256": "5da94b54229db8ffe5446f8d3c6fa73f676ec950e6f60df885c398dd208c09cf",
+      "originalPath": "docs/review/catalog-photo-discovery/20261221-babyland-retail-assets/originals/509-original.webp",
+      "originalSha256": "dc5499a1f97418b47abc47ee9f38dda8736d52ae6192b2508d36e02a1d18b547",
+      "sourceUrl": "https://ninitatyshop.ir/product/شیشه-شیر-بی-بی-لند-509/",
+      "sourceImageUrl": "https://ninitatyshop.ir/wp-content/uploads/2026/07/Mer30daru-baby-land-anti-colic-baby-bottle-150ml.jpg-2-e1766398208437-600x776.webp",
+      "sourceKind": "retailer_photograph",
+      "sourceSize": [
+        812,
+        1050
+      ],
+      "visualReviewed": true,
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "iranianRetailPackVerified": false
     }
   ]
 }
