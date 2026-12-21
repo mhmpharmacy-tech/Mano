@@ -323,6 +323,13 @@ export function atlasSearchableName(key: string, name: string): string {
   if (key !== NAN_LF_KEY) return name;
   return [atlasVisibleProductName(key,name), NAN_LF_SEARCH_ALIASES].join(' ');
 }
+// Alternate Persian spellings used for package-name lookup only.
+const packageSearchAliases: Record<string, string> = {
+  'pack:colda-maris-pro-20': 'کولدا ماریس کولداماریس کلدا ماریس',
+  'pack:colda-maris-plus-20': 'کولدا ماریس کولداماریس کلدا ماریس',
+  'pack:eviderm-evikids-head-body-200': 'ایویکیدز ایوی کیدز اوی کیدز',
+  'pack:saponine-sapo-zinc-200': 'ساپو زینک ساپوزینک',
+};
 export function searchPublicAtlasProducts(query: string, category?: string) {
   if (isRetiredAtlasPackageSearch(query)) return [];
   if (!query.trim()) return publicAtlasProducts.filter(product => !category || product.group === category);
@@ -334,7 +341,7 @@ export function searchPublicAtlasProducts(query: string, category?: string) {
     const identity = product.reportedIdentity;
     // Keep typed quantities on this catalog record, never on a family photo alias.
     const fields = [identity?.strength, identity?.pack, ...(product.packageIdentificationOnly ? [product.name] : [])].filter((value): value is string => !!value?.trim());
-    const searchText = [atlasSearchableName(product.key, product.name), product.key.replace(/[:_0-9-]/g, ' '),
+    const searchText = [atlasSearchableName(product.key, product.name), packageSearchAliases[product.key] ?? '', product.key.replace(/[:_0-9-]/g, ' '),
       ...Object.values(identity ?? {}).filter(Boolean)].join(' ');
     return matches(searchText, fields.length ? fields : [product.name]);
   });

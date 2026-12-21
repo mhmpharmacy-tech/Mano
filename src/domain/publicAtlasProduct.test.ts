@@ -237,3 +237,11 @@ test('manufacturer pack artwork retains its original and lossless display hashes
     assert.equal(row.clinicalApprovalGranted,false);
   }
 });
+
+
+test('Persian package spelling variants find the corresponding intake records', () => {
+  assert.deepEqual(searchPublicAtlasProducts('کولدا ماریس').map(p => p.key).sort(),
+    ['pack:colda-maris-plus-20', 'pack:colda-maris-pro-20']);
+  assert.ok(searchPublicAtlasProducts('ایویکیدز').some(p => p.key === 'pack:eviderm-evikids-head-body-200'));
+  assert.ok(searchPublicAtlasProducts('ساپو زینک').some(p => p.key === 'pack:saponine-sapo-zinc-200'));
+});
