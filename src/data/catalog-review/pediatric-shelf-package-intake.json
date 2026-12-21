@@ -347,6 +347,27 @@
         "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Eurhovital-Multivit-Eisen-And-Zink-Drop.jpg",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:capitano-baby-strawberry-75",
+      "group": "oral_care",
+      "subcategory": "pediatric_shelf",
+      "nameFa": "خمیردندان کودک پاستا دل کاپیتانو توت‌فرنگی ۳+",
+      "nameEn": "Pasta del Capitano Baby Toothpaste +3 Years Strawberry",
+      "brand": "Pasta del Capitano",
+      "form": "خمیردندان ژلی",
+      "pack": "۷۵ میلی‌لیتر",
+      "market": "foreign",
+      "evidenceType": "manufacturer",
+      "sourceUrl": "https://pastadelcapitano.it/en/baby-junior",
+      "marketReferenceUrl": "https://achomstore.ir/products/pasta-del-capitano-baby-captain-strawberry-toothpaste-75ml",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-capitano-baby-strawberry-75.webp",
+        "sha256": "1de154f033b97bd91bfa2cbeec6a85db6ee31f1691a54ca4debb09ab430b22d6",
+        "originalSha256": "086493353097ed8ddb56d61f19fbc28117750f8c66862f157c26f5501c423a90",
+        "sourceImageUrl": "https://pastadelcapitano.it/media/cache/35/31/35318becb78d92bbf4bbeb2c995eb3fb.jpg",
+        "rights": "manufacturer_published_source"
+      }
     }
   ]
 }

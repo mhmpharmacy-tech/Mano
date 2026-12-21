@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 17);
+  assert.equal(atlasShelfPackageEntries.length, 18);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -17,7 +17,7 @@ test('shelf identities are searchable identification-only records', () => {
   }
 });
 test('shelf photographs retain original bytes, normalized geometry and provenance', () => {
-  assert.equal(provenance.entries.length, 17);
+  assert.equal(provenance.entries.length, 18);
   for (const receipt of provenance.entries) {
     const row = atlasShelfPackageEntries.find(p => p.key === receipt.key);
     assert.ok(row?.photo);
@@ -81,5 +81,15 @@ test('EuRho Vital MultiVit Eisen Zink is a distinct visual-only package', () => 
   assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
   assert.equal(atlasProductPhotoState(key).kind, 'available');
   assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
+  assert.equal(provenance.entries.find(p => p.key === key)?.clinicalApproval, false);
+});
+
+test('Capitano strawberry manufacturer visual remains a foreign package reference', () => {
+  const key = 'pack:capitano-baby-strawberry-75';
+  const row = atlasShelfPackageEntries.find(p => p.key === key);
+  assert.ok(row?.photo);
+  assert.equal(row.market, 'foreign');
+  assert.equal(row.photo.rights, 'manufacturer_published_source');
+  assert.equal(atlasProductPhotoState(key).kind, 'available');
   assert.equal(provenance.entries.find(p => p.key === key)?.clinicalApproval, false);
 });
