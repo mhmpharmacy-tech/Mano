@@ -317,6 +317,19 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "تصویر مرجع سازنده برای بسته ۷۵ میلی‌لیتر توت‌فرنگی ۳+؛ تطابق بسته وارداتی ایران و متن برچسب مستقل تأیید نشده است."
+    },
+    {
+      "key": "pack:capitano-junior-soft-mint-75",
+      "sourcePage": "https://pastadelcapitano.it/en/baby-junior",
+      "sourceImage": "https://pastadelcapitano.it/media/cache/09/3d/093d552bd0c481828d6f95f1a21029a3.jpg",
+      "original": "docs/review/care-packshot-originals/20261222-capitano-junior-soft-mint/original.jpg",
+      "originalSha256": "ed3f9171dcba5106cb771f474cab780913ece587e1e669f625e206fb5389e7e2",
+      "display": "public/assets/images/products/mano-intake-capitano-junior-soft-mint-75.webp",
+      "displaySha256": "64bc2e9d797532f160ba58d4bfc61a60256cc91050025881ed8be47211c92c71",
+      "origin": "manufacturer_pack_render",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "تصویر مرجع سازنده برای بسته ۷۵ میلی‌لیتر نعنا ملایم ۶+؛ تطابق بسته وارداتی ایران و متن برچسب مستقل تأیید نشده است."
     }
   ]
 }
