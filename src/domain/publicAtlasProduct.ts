@@ -1,5 +1,6 @@
 import babylandGuide from '../data/catalog-review/babyland-guide-packages.json';
 import manufacturerRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
+import marketVisuals from '../data/catalog-review/20261221-pediatric-market-visual-provenance.json';
 import { atlasVisualIdentityText } from './atlasVisualIdentity.ts';
 import { atlasOwnerPackageEntries, atlasOwnerPackageEntry } from './atlasOwnerPackageIntake.ts';
 import regionalPhotos from '../data/catalog-review/atlas-regional-photo-references.json';
@@ -34,11 +35,26 @@ for (const row of atlasOwnerPackageEntries) {
     packageIdentificationOnly: true,
     reportedIdentity: { active: row.ingredients, form: row.form, pack: row.pack, strength: null },
   });
+  const marketVisual = marketVisuals.entries.find(entry => entry.productKey === row.key);
   if (row.photo) photos.set(row.key, { visual: {
     productKey: row.key, name, category: row.group, path: row.photo.path,
-    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: 'photographic_reference',
+    clinicalApprovalGranted: false, labelTextVerified: false, visualKind: marketVisual?.imageOrigin === 'manufacturer_pack_render' ? 'manufacturer_pack_render' : 'photographic_reference',
+    imageOrigin: marketVisual?.imageOrigin,
     limitation: row.key === 'pack:fteco-pediatric-spacer' ? 'نمای دمیار و ماسک؛ جعبه در تصویر نیست.' : row.market === 'foreign' ? 'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است.' : 'فقط برای شناسایی ظاهر همین بسته.',
   }, representative: false });
+}
+
+// Reuse the already approved Alborz syrup reference. Its source is explicitly
+// pinned; it is displayed as a visual reference, never as label verification.
+const alborzReference = representatives.entries.find(visual =>
+  visual.sourceProductKey === 'unassigned:salbutamol-alborz-120'
+  && visual.sha256 === '3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8');
+const alborzKey = 'pack:salbutamol-alborz-120';
+if (alborzReference && products.has(alborzKey)) {
+  photos.set(alborzKey, { representative: true, visual: {
+    ...alborzReference, productKey: alborzKey, sourceProductKey: alborzKey,
+    limitation: 'تصویر نماینده شربت البرز دارو؛ متن برچسب و اطلاعات بالینی جداگانه بررسی شوند.',
+  } });
 }
 
 // Article-number references are searchable for package identification only.
