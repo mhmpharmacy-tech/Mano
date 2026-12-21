@@ -8,7 +8,7 @@ import provenance from '../../docs/review/catalog-photo-discovery/20261221-pedia
 
 const hash = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 test('shelf identities are searchable identification-only records', () => {
-  assert.equal(atlasShelfPackageEntries.length, 12);
+  assert.equal(atlasShelfPackageEntries.length, 13);
   for (const row of atlasShelfPackageEntries) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     assert.equal(findActiveAtlasProduct(row.key)?.packageIdentificationOnly, true);
@@ -17,7 +17,7 @@ test('shelf identities are searchable identification-only records', () => {
   }
 });
 test('shelf photographs retain original bytes, normalized geometry and provenance', () => {
-  assert.equal(provenance.entries.length, 11);
+  assert.equal(provenance.entries.length, 13);
   for (const receipt of provenance.entries) {
     const row = atlasShelfPackageEntries.find(p => p.key === receipt.key);
     assert.ok(row?.photo);
@@ -49,5 +49,16 @@ test('three owner-supplied package renders are pinned and remain nonclinical', (
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
     assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...row.photo, sha256: '0'.repeat(64) } }), false);
     assert.equal(provenance.entries.find(p => p.key === key)?.origin, 'published_pack_render_normalized');
+  }
+});
+
+test('acetaminophen reconstructions are visible as unverified illustrations', () => {
+  for (const key of ['pack:amiphen-amin-15', 'pack:acetaminophen-daroupakhsh-drops-15']) {
+    const row = atlasShelfPackageEntries.find(p => p.key === key);
+    assert.ok(row?.photo);
+    assert.ok(isAtlasOwnerPackageEntry(row));
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
+    assert.equal(provenance.entries.find(p => p.key === key)?.origin, 'owner_authorized_reference_reconstruction');
+    assert.equal(isAtlasOwnerPackageEntry({ ...row, photo: { ...row.photo, rights: 'owner_supplied_original' } }), false);
   }
 });

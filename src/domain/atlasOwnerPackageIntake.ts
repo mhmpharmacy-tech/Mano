@@ -35,10 +35,10 @@ const pinnedRetailCdnPhotos = new Map<string, { listing: string; image: string; 
 ]);
 
 function matchesReviewedRetailPhoto(row: OwnerPackageValidationInput): boolean {
-  const ownerPin = (pediatricOwnerPins as Record<string, { original: string; display: string; sourcePage: string }>)[row.key];
+  const ownerPin = (pediatricOwnerPins as Record<string, { original: string; display: string; sourcePage: string; rights?: string }>)[row.key];
   if (ownerPin && row.photo) {
     return row.evidenceType === 'owner_supplied' && row.market === 'iran-pack'
-      && row.photo.rights === 'owner_supplied_original' && !row.photo.sourceImageUrl
+      && row.photo.rights === (ownerPin.rights ?? 'owner_supplied_original') && !row.photo.sourceImageUrl
       && row.sourceUrl === ownerPin.sourcePage && row.photo.originalSha256 === ownerPin.original
       && row.photo.sha256 === ownerPin.display;
   }

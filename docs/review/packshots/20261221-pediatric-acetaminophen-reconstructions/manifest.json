@@ -8,9 +8,13 @@
       "generated": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/amiphen-amin-15-generated.png",
       "generatedSha256": "b235ab87d3186ea0e01cc9da7d803c2ce612b220f9b356322b30f327c1eddba6",
       "origin": "reference_reconstruction",
-      "status": "review_only",
+      "status": "published_as_reference_illustration",
       "limitation": "نوشته‌های ریز بازسازی با اصل تطبیق نشده‌اند؛ انتشار خودکار مجاز نیست.",
-      "clinicalApproval": false
+      "clinicalApproval": false,
+      "display": "public/assets/images/products/mano-intake-amiphen-amin-15.webp",
+      "displaySha256": "9b8f43ca108cf3b78d148cb36d6443a2089223a1de2e9a12dde28ad6e0d0dff3",
+      "publicationAuthorizedBy": "owner",
+      "labelTextVerified": false
     },
     {
       "key": "pack:acetaminophen-daroupakhsh-drops-15",
@@ -19,9 +23,13 @@
       "generated": "docs/review/packshots/20261221-pediatric-acetaminophen-reconstructions/acetaminophen-daroupakhsh-drops-15-generated.png",
       "generatedSha256": "dfcf60d27c8edfaed8a8f0df7da06dfc3c3d727d2c20e22f18c9d0328e552890",
       "origin": "reference_reconstruction",
-      "status": "review_only",
+      "status": "published_as_reference_illustration",
       "limitation": "نوشته‌های ریز بازسازی با اصل تطبیق نشده‌اند؛ انتشار خودکار مجاز نیست.",
-      "clinicalApproval": false
+      "clinicalApproval": false,
+      "display": "public/assets/images/products/mano-intake-acetaminophen-daroupakhsh-drops-15.webp",
+      "displaySha256": "1a1c38d115e4d24b8ad87bca571a2c7287157656707dc31ae247e0d8769a2b8a",
+      "publicationAuthorizedBy": "owner",
+      "labelTextVerified": false
     }
   ]
 }
