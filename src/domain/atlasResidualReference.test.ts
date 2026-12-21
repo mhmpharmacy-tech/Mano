@@ -9,7 +9,6 @@ test('active residual products retain distinct limitations without becoming ordi
   for(const [key,kind] of [
     ['family:trimizan-behvazan-oint-15','same_form_strength_other_brand'],
     ['family:alfamino-400-recall-review','recall_only'],
-    ['family:alltone-folimax-30','general_only'],
     ['family:vitabiotics-feroglobin-plus-liquid-200','general_only'],
   ] as const){
     assert.equal(atlasResidualReference(key)?.kind,kind);
@@ -122,7 +121,6 @@ test('Cosar 250 export photo stays a labeled detail reference with intact proven
 
 test('detail-only photo references have explicit search notices without exact-photo promotion',()=>{
   const cases=[
-    ['family:alltone-folimax-30',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
     ['family:vitabiotics-feroglobin-plus-liquid-200',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
     ['family:trimizan-behvazan-oint-15',/برند دیگر.*عکس دقیق/],
     ['family:alfamino-400-recall-review',/فراخوان.*تأیید ایمنی/],
@@ -164,4 +162,12 @@ test('reviewed alternate images remain separate from selected-product identity',
     assert.ok(bytes.length>100);
     assert.ok(findActiveAtlasProduct(key));
   }
+});
+
+test('Folimax uses its own labeled photographic reference',()=>{
+  const key='family:alltone-folimax-30';
+  const photo=findPublicAtlasProduct(key);
+  assert.ok(photo?.representative && photo.visual.regionalPhotographicReference);
+  assert.equal(atlasResidualReference(key),undefined);
+  assert.equal(photo.visual.clinicalApprovalGranted,false);
 });
