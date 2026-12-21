@@ -61,6 +61,13 @@ test('each Pulmicort concentration uses only its own clearly labeled regional de
   assert.equal(manifest.iranianPackVerified,false);
   const paths=new Set<string>();
   for (const [index,key] of keys.entries()){
+    if(index===0){
+      const photo=atlasProductPhotoState(key);
+      assert.ok(photo.kind==='available' && photo.entry.visual.regionalPhotographicReference);
+      assert.equal(atlasResidualReference(key),undefined);
+      paths.add(photo.entry.visual.path);
+      continue;
+    }
     const reference=atlasResidualReference(key);
     assert.ok(reference);
     assert.equal(reference.kind,'regional_pack');
@@ -73,7 +80,9 @@ test('each Pulmicort concentration uses only its own clearly labeled regional de
     paths.add(reference.path);
   }
   assert.equal(paths.size,2);
-  assert.equal(atlasProductPhotoState(keys[0]).kind,'different-strength');
+  const lower=atlasProductPhotoState(keys[0]);
+  assert.ok(lower.kind==='available' && lower.entry.visual.regionalPhotographicReference);
+  assert.equal(atlasResidualReference(keys[0]),undefined);
 });
 
 test('Darou Pakhsh 325 adult pack is detail identification only, preserving ordinary safety holds', async()=>{
@@ -117,7 +126,6 @@ test('detail-only photo references have explicit search notices without exact-ph
     ['family:vitabiotics-feroglobin-plus-liquid-200',/مرجع تصویری عمومی.*توصیه مصرف کودک نیست/],
     ['family:trimizan-behvazan-oint-15',/برند دیگر.*عکس دقیق/],
     ['family:alfamino-400-recall-review',/فراخوان.*تأیید ایمنی/],
-    ['family:pulmicort-cobel-neb-025',/منطقه‌ای.*ایران تأیید نشده/],
     ['family:pulmicort-cobel-neb-05',/منطقه‌ای.*ایران تأیید نشده/],
     ['family:acetaminophen-daroupakhsh-rectal-325',/بزرگسالان.*راهنمای مصرف کودک نیست/],
   ] as const;
@@ -144,7 +152,7 @@ test('reviewed alternate images remain separate from selected-product identity',
     'family:flutizox-jaber-mdi-50', 'family:loratadine-tehranchemie-60',
     'family:salbutamol-daroupakhsh-120', 'family:carbomer-sina-gel-10',
     'family:picolaxin-behsa-15', 'family:dextromethorphan-exir-60',
-    'family:famotidine-shayegan', 'family:minophen-minoo',
+    'family:famotidine-shayegan',
   ];
   const {atlasProductPhotoState, findActiveAtlasProduct}=await import('./publicAtlasProduct.ts');
   for(const key of keys){
