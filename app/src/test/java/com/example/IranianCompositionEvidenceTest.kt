@@ -21,7 +21,7 @@ class IranianCompositionEvidenceTest {
     ).first { it.isFile }
     val parsed = parseCompositionEvidence(file.readText(Charsets.UTF_8))
 
-    assertTrue("Expected at least 172 entries, got ${parsed.size}", parsed.size >= 172)
+    assertTrue("Expected at least 174 entries, got ${parsed.size}", parsed.size >= 174)
     val nystat = requireNotNull(parsed["family:nystat-jaber"])
     assertEquals("12 mL", nystat.pack)
     assertEquals("100000 IU/mL", nystat.reportedStrength)
@@ -48,6 +48,39 @@ class IranianCompositionEvidenceTest {
 
     val supplex = requireNotNull(parsed["family:supplex-multivitamin-mineral-300"])
     assertEquals("300 mL", supplex.pack)
+
+    val pediabestCough = requireNotNull(parsed["family:pediabest-cough"])
+    assertEquals("35 mg عصاره برگ پیچک / 5 mL", pediabestCough.reportedStrength)
+    assertEquals("150 mL", pediabestCough.pack)
+
+    val tussiyan = requireNotNull(parsed["family:tussiyan-kids-goldaru"])
+    assertEquals("0.7–0.9 mg تیمول / 5 mL", tussiyan.reportedStrength)
+
+    val peliomPlus = requireNotNull(parsed["family:peliom-plus-behshad-120"])
+    assertTrue(peliomPlus.ingredients.any { it.contains("90 mg / 5 mL") })
+    assertTrue(peliomPlus.ingredients.any { it.contains("35 mg / 5 mL") })
+
+    val thymex = requireNotNull(parsed["family:thymex-irandarouk"])
+    assertEquals("1.1 mg تیمول / 5 mL", thymex.reportedStrength)
+
+    val osteoQuinone = requireNotNull(parsed["base:osteo-quinone-syrup"])
+    assertEquals("300 mL", osteoQuinone.pack)
+    assertTrue(osteoQuinone.note?.contains("وارفارین") == true)
+
+    val irofixSyrup = requireNotNull(parsed["family:dayonix-irofix-syrup-150"])
+    assertTrue(irofixSyrup.ingredients.any { it.contains("20 mg / 5 mL") })
+
+    val pediabestSleep = requireNotNull(parsed["base:pediabest-sleep"])
+    assertTrue(pediabestSleep.ingredients.any { it.contains("1 mg / 10 mL") })
+    assertTrue(pediabestSleep.ingredients.any { it.contains("250 mg / 10 mL") })
+
+    val gripe = requireNotNull(parsed["family:gripe-mixture-nurse-harveyse"])
+    assertEquals("145 mL", gripe.pack)
+    assertTrue(gripe.note?.contains("زیر ۱ ماه") == true)
+
+    val bskColief = requireNotNull(parsed["family:bsk-colief-30"])
+    assertEquals("30 mL", bskColief.pack)
+    assertEquals("سایمتیکون 40 mg / 1 mL", bskColief.reportedStrength)
 
     val bbCold = requireNotNull(parsed["family:bb-cold-goldaru"])
     assertTrue("bb-cold-goldaru must flag 28 vs 30 g conflict", bbCold.pack?.contains("تعارض") == true)
