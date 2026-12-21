@@ -177,6 +177,42 @@
       "ownerVisualApproval": false,
       "clinicalApproval": false,
       "notes": "عکس ارسالی مالک پروژه از جعبه و بطری ایبوگان روژین؛ صفحه مرجع برای هویت محصول است. نوشته تبلیغاتی خارج از بسته حذف شد. تأیید بالینی و برچسب انجام نشده است."
+    },
+    {
+      "key": "pack:behsa-acetaminophen-15",
+      "sourcePage": "https://pillix.ir/medicine/med-u8dd",
+      "original": "docs/review/packshots/20261221-pediatric-owner-acetaminophen/IMG_6598.webp",
+      "originalSha256": "da05d4e8b8aaa0bd724319ebcf42d0d3ae3567ecd6f42959b41ca1e730d22540",
+      "display": "public/assets/images/products/mano-intake-behsa-acetaminophen-15.webp",
+      "displaySha256": "b551065a0a93d210d5b868440d77528c0ff9af2a3f5fe88993c0f10fa53a152d",
+      "origin": "published_pack_render_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "فایل ارسالی مالک؛ تصویر رندر بسته است. نشانی صرفاً مرجع هویت است. تصویر جایگزین تأیید برچسب یا بالینی نیست."
+    },
+    {
+      "key": "pack:tylanol-kimidarou-15",
+      "sourcePage": "https://pillix.ir/medicine/med-8uol",
+      "original": "docs/review/packshots/20261221-pediatric-owner-acetaminophen/IMG_6596.png",
+      "originalSha256": "3bf74f4b25c5e8fa98d51fca04b6a9ac8cd423d931057b8e9314066650246afa",
+      "display": "public/assets/images/products/mano-intake-tylanol-kimidarou-15.webp",
+      "displaySha256": "65d9600c2dea96ecac694911249c835eadf0f70422f664a9589bd63768e02235",
+      "origin": "published_pack_render_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "فایل ارسالی مالک؛ تصویر رندر بسته است. نشانی صرفاً مرجع هویت است. تصویر جایگزین تأیید برچسب یا بالینی نیست."
+    },
+    {
+      "key": "pack:velotyl-kharazmi-15",
+      "sourcePage": "https://pillix.ir/medicine/med-o1tz",
+      "original": "docs/review/packshots/20261221-pediatric-owner-acetaminophen/IMG_6593.jpeg",
+      "originalSha256": "261917a580110ffe8c821c32b4b5bec0902ae4541373a8045b6c674b2c208e83",
+      "display": "public/assets/images/products/mano-intake-velotyl-kharazmi-15.webp",
+      "displaySha256": "bce63483731cf4366e2b8686e166de07315f2ce476e91d7114fdee5bf9b8aef2",
+      "origin": "published_pack_render_normalized",
+      "ownerVisualApproval": false,
+      "clinicalApproval": false,
+      "notes": "فایل ارسالی مالک؛ تصویر رندر بسته است. نشانی صرفاً مرجع هویت است. تصویر جایگزین تأیید برچسب یا بالینی نیست."
     }
   ]
 }
