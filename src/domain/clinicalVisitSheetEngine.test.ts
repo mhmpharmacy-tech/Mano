@@ -138,10 +138,10 @@ test('visit sheet picks newest growth and head circumference from newest-first a
     nowMs: NOW,
   });
 
-  assert.ok(sheet.weightDisplayFa.includes('۹.۸'));
-  assert.ok(sheet.headCircumferenceDisplayFa.includes('۴۶.۱'));
+  assert.ok(sheet.weightDisplayFa.includes('۹٫۸'));
+  assert.ok(sheet.headCircumferenceDisplayFa.includes('۴۶٫۱'));
   assert.equal(sheet.growthSummaryLinesFa.length, 3);
   assert.ok(sheet.growthSummaryLinesFa[0].includes('دور سر'));
-  assert.ok(sheet.plainTextFa.includes('۴۶.۱'));
+  assert.ok(sheet.plainTextFa.includes('۴۶٫۱'));
 });
 
