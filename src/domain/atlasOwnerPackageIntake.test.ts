@@ -885,7 +885,7 @@ test('shelf additions retain distinct original files and identity-only photos', 
 test('pediatric market identities retain pinned public visuals without clinical approval', () => {
   assert.equal(marketIdentities.clinicalApprovalGranted, false);
   assert.equal(marketIdentities.labelTextVerified, false);
-  assert.equal(marketIdentities.items.length, 5);
+  assert.equal(marketIdentities.items.length, 15);
   for (const row of marketIdentities.items) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     const product = findActiveAtlasProduct(row.key);
