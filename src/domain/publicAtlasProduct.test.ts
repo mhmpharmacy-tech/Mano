@@ -74,10 +74,11 @@ test('a different-strength medicine is discoverable by name but cannot display t
   }
 });
 
-test('medicine representatives cannot borrow another manufacturer or an unverified source', () => {
-  for (const key of ['family:cephalexin-jaber-125', 'family:loratadine-tehranchemie-60']) {
-    assert.notEqual(atlasProductPhotoState(key).kind, 'available', key);
-  }
+test('only explicitly approved same-identity family mappings may show another manufacturer', () => {
+  const cephalexin = atlasProductPhotoState('family:cephalexin-jaber-125');
+  assert.ok(cephalexin.kind === 'available' && cephalexin.entry.familyIdentityReference && cephalexin.entry.representative);
+  assert.match(cephalexin.entry.visual.sourceName ?? '', /بازسازی/);
+  assert.notEqual(atlasProductPhotoState('family:loratadine-tehranchemie-60').kind, 'available');
   const flixotide=atlasProductPhotoState('family:flixotide-armad-mdi-125');
   assert.ok(flixotide.kind==='available' && flixotide.entry.representative && flixotide.entry.visual.regionalPhotographicReference);
   assert.equal(atlasProductPhotoState('family:bromhexine-kharazmi-120').kind, 'available');

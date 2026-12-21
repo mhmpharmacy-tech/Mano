@@ -3,7 +3,7 @@ import adultPack from '../data/catalog-review/20261220-owner-authorized-daroupak
 import iramox from '../data/catalog-review/20261220-iramox-250-export-reference.json';
 import regional from '../data/catalog-review/atlas-regional-pack-references.json';
 import representatives from '../data/catalog-review/family-representative-visuals.json';
-import { findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
+import { atlasProductPhotoState, findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasProduct.ts';
 
 type ResidualReference = {kind:'related_form'|'related_strength'|'same_form_strength_other_brand'|'unavailable'|'recall_only'|'general_only'|'regional_pack'|'adult_pack'|'reviewed_alternate';path:string;title:string;warning:string;noticeUrl?:string;iranNoticeUrl?:string};
 const triamcinolone: ResidualReference = {
@@ -67,6 +67,8 @@ const reviewedAlternateKeys = new Set([
 export function atlasResidualReference(key:string):ResidualReference|undefined {
   const product=findActiveAtlasProduct(key);
   if(!product)return undefined;
+  const state=atlasProductPhotoState(key);
+  if(state.kind==='available' && state.entry.familyIdentityReference)return undefined;
   if(findPublicAtlasProduct(key)?.visual.regionalPhotographicReference)return undefined;
   if(key===adultPack.productKey&&adultPack.publicationScope==='atlas_detail_identification_only'&&
     adultPack.identityConflictRetained===true&&adultPack.clinicalApprovalGranted===false&&adultPack.labelTextVerified===false&&

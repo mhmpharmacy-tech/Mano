@@ -3,12 +3,18 @@ import assert from 'node:assert/strict';
 import { atlasResidualReference } from './atlasResidualReference.ts';
 import { atlasProductPhotoState } from './publicAtlasProduct.ts';
 
-test('other strengths are detail-only and explicitly labeled',()=>{
-  for(const key of ['family:amorax-dana','family:cephalexin-jaber-125','family:cephalexin-loghman-125','family:cephalexin-kowsar-125']){
-    const ref=atlasResidualReference(key);
-    assert.equal(ref?.kind,'related_strength',key);
-    assert.match(ref?.warning??'',/غلظت متفاوت/);
-    assert.notEqual(atlasProductPhotoState(key).kind,'available',key);
+test('other strengths remain detail-only unless a separately verified same-strength family image exists',()=>{
+  const amorax='family:amorax-dana';
+  const ref=atlasResidualReference(amorax);
+  assert.equal(ref?.kind,'related_strength');
+  assert.match(ref?.warning??'',/غلظت متفاوت/);
+  assert.notEqual(atlasProductPhotoState(amorax).kind,'available');
+  for(const key of ['family:cephalexin-jaber-125','family:cephalexin-loghman-125','family:cephalexin-kowsar-125']){
+    const state=atlasProductPhotoState(key);
+    assert.ok(state.kind==='available' && state.entry.familyIdentityReference && state.entry.representative,key);
+    assert.equal(state.entry.product.reportedIdentity?.strength,'125 mg/5 mL');
+    assert.match(state.entry.visual.sourceName??'',/۱۲۵/);
+    assert.equal(atlasResidualReference(key),undefined);
   }
   assert.equal(atlasResidualReference('family:cephalexin-jaber-250'),undefined);
 });
