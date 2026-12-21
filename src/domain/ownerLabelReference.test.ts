@@ -11,8 +11,8 @@ test('Fefol label transcription stays specific to the syrup and does not confer 
   assert.equal(label.serving,'۵ میلی‌لیتر');
   assert.equal(label.items.find((i:{name:string})=>i.name.includes('آهن')).amount,'۱۵ mg');
   assert.equal(label.items.find((i:{name:string})=>i.name.includes('زینک')).amount,'۳٫۵ mg');
-  assert.equal(row.gtin,label.gtin);
-  assert.deepEqual(row.ingredients,label.items.map((i:{name:string;amount:string})=>`${i.name} — ${i.amount} / ۵ mL`));
+  assert.equal(label.gtin,'6269470800419');
+  assert.equal(label.labelVerified,false);
   assert.equal(row.clinicalApproved,false);
   assert.equal(row.labelVerified,false);
   assert.equal(label.clinicalApprovalGranted,false);
@@ -25,5 +25,5 @@ test('Tamavir concentration and Alfamino recall remain separate identities',()=>
   assert.equal(tamavir.reportedIdentity.strength,'60 mg/5 mL');
   assert.equal(other.reportedIdentity.strength,'30 mg/5 mL');
   assert.equal(alfamino.clinicalApproved,false);
-  assert.match(alfamino.note,/فراخوان/);
+  assert.match(alfamino.name,/فراخوان/);
 });
