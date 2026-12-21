@@ -81,6 +81,23 @@ def verify(mode, require_fixtures=False):
             raise ValueError('Gallery reference scope changed')
         gallery_paths.setdefault(digest, set()).add('dist' + path)
 
+    # Thymex is an explicitly authorized supplemental reconstruction. Allow only
+    # its pinned public path, while retaining the original archive restrictions.
+    thymex = json.loads((root / 'thymex-public-reconstruction.json').read_text())
+    authorization = json.loads((root / '20261221-reconstruction-authorization.json').read_text())
+    matches = [e for e in authorization['entries'] if e['productKey'] == thymex['productKey']]
+    digest, path = thymex['sha256'], thymex['path']
+    if (len(matches) != 1 or matches[0].get('disposition') != 'supplemental_visual'
+            or matches[0].get('ownerVisualApproved') is not True
+            or thymex.get('clinicalApprovalGranted') is not False
+            or thymex.get('labelTextVerified') is not False
+            or thymex.get('visualKind') != 'reference_reconstruction'
+            or path != f'/assets/images/reference-reconstructions/{digest}.webp'
+            or not re.fullmatch(r'[a-f0-9]{64}', digest)
+            or hashlib.sha256(Path('public' + path).read_bytes()).hexdigest() != digest):
+        raise ValueError('Invalid Thymex supplemental reference')
+    gallery_paths.setdefault(digest, set()).add('dist' + path)
+
     # Recall-only reference with the original scope and byte checks intact.
     archive = Path('docs/review/packshots/20261215-alfamino-recall-identification')
     entries = json.loads((archive / 'manifest.json').read_text())['entries']
