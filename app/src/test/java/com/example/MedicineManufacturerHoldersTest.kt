@@ -86,6 +86,6 @@ class MedicineManufacturerHoldersTest {
         val meds = rows.filter { it.getString("group") == "medicine" }
         assertEquals(252, meds.size)
         assertEquals(232, meds.count { !it.getJSONObject("reportedIdentity").isNull("manufacturer") })
-        assertEquals(299, rows.count { it.optJSONObject("reportedIdentity")?.isNull("manufacturer") != false })
+        assertEquals(216, rows.count { it.optJSONObject("reportedIdentity")?.isNull("manufacturer") != false })
     }
 }

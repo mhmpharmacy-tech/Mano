@@ -119,8 +119,8 @@
         "form": "شربت خوراکی",
         "strength": "آهن 10 mg / 5 mL",
         "pack": "155 mL",
-        "manufacturer": null,
-        "authorizationHolder": "Rougine Pharmed Co."
+        "manufacturer": "داروسازی روژین",
+        "authorizationHolder": "شرکت روژین فارمد"
       }
     },
     {
@@ -168,7 +168,7 @@
         "form": "شربت خوراکی",
         "strength": "روی 5 mg / 5 mL",
         "pack": "155 mL",
-        "manufacturer": null,
+        "manufacturer": "داروسازی روژین",
         "authorizationHolder": "شرکت روژین فارمد"
       }
     },
@@ -447,8 +447,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": "بنیان سلامت کسری"
       }
     },
     {
@@ -548,8 +548,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "کیمیا کالای رازی",
+        "authorizationHolder": "کیمیا کالای رازی"
       }
     },
     {
@@ -625,8 +625,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "15 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "افق تولید دارو پارس",
+        "authorizationHolder": "افق تولید دارو پارس"
       }
     },
     {
@@ -726,8 +726,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "200 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "هگمتان داروی غرب",
+        "authorizationHolder": "حکیمان طب کار"
       }
     },
     {
@@ -1199,7 +1199,7 @@
         "strength": null,
         "pack": "30 mL",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "امید دارو سلامت"
       }
     },
     {
@@ -1366,8 +1366,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "5 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "BioGaia AB",
+        "authorizationHolder": "BioGaia AB"
       }
     },
     {
@@ -1542,8 +1542,8 @@
         "form": "ساشه خوراکی",
         "strength": null,
         "pack": null,
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "پردیس رشد مهرگان",
+        "authorizationHolder": "پردیس رشد مهرگان"
       }
     },
     {
@@ -1614,8 +1614,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "200 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "هگمتان داروی غرب",
+        "authorizationHolder": "حکیمان طب کار"
       }
     },
     {
@@ -1822,8 +1822,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "200 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "هگمتان داروی غرب",
+        "authorizationHolder": "حکیمان طب کار"
       }
     },
     {
@@ -1898,8 +1898,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "200 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "ویتا آریا",
+        "authorizationHolder": "ویتالوجیک"
       }
     },
     {
@@ -3388,8 +3388,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "پارس گیتا دارو",
+        "authorizationHolder": "پارس گیتا دارو"
       }
     },
     {
@@ -3422,8 +3422,8 @@
         "form": "شربت",
         "strength": null,
         "pack": "150 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "کیان سلامت پایدار"
       }
     },
     {
@@ -3592,8 +3592,8 @@
         "form": "قطره",
         "strength": null,
         "pack": "30 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "کیان سلامت پایدار"
       }
     },
     {
@@ -3626,8 +3626,8 @@
         "form": "شربت",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی گلچای",
+        "authorizationHolder": "سلامت گستر آرتیمان"
       }
     },
     {
@@ -3660,8 +3660,8 @@
         "form": "شربت",
         "strength": null,
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "گل دارو",
+        "authorizationHolder": "گل دارو"
       }
     },
     {
@@ -3694,8 +3694,8 @@
         "form": "شربت",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی تولید دارو",
+        "authorizationHolder": "داروسازی تولید دارو"
       }
     },
     {
@@ -3728,8 +3728,8 @@
         "form": "قطره",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "پارس گیتا دارو",
+        "authorizationHolder": "پارس گیتا دارو"
       }
     },
     {
@@ -3763,7 +3763,7 @@
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "ویتا آریا"
       }
     },
     {
@@ -3796,8 +3796,8 @@
         "form": "پماد",
         "strength": null,
         "pack": "30 گرم",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "گل دارو",
+        "authorizationHolder": "گل دارو"
       }
     },
     {
@@ -3830,8 +3830,8 @@
         "form": "شربت",
         "strength": null,
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "اهورادارو",
+        "authorizationHolder": "اهورادارو"
       }
     },
     {
@@ -3864,8 +3864,8 @@
         "form": "شربت",
         "strength": null,
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "مجتمع صنایع دینه ایران",
+        "authorizationHolder": "مجتمع صنایع دینه ایران"
       }
     },
     {
@@ -3898,8 +3898,8 @@
         "form": "شربت",
         "strength": null,
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی امین",
+        "authorizationHolder": "دارو درمان سپهر"
       }
     },
     {
@@ -6716,8 +6716,8 @@
         "form": "شربت",
         "strength": null,
         "pack": "150 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "کیان سلامت پایدار"
       }
     },
     {
@@ -7804,8 +7804,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "هگمتان داروی غرب",
+        "authorizationHolder": "حکیمان طب کار"
       }
     },
     {
@@ -7838,8 +7838,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 mL",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": "بنیان سلامت کسری"
       }
     },
     {
@@ -8280,8 +8280,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "کیمیا کالای رازی",
+        "authorizationHolder": "کیمیا کالای رازی"
       }
     },
     {
@@ -8314,8 +8314,8 @@
         "form": "قطره خوراکی",
         "strength": "15 mg / 1 mL",
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "دارو سلامت فارمد",
+        "authorizationHolder": "دارو سلامت فارمد"
       }
     },
     {
@@ -8348,8 +8348,8 @@
         "form": "قطره خوراکی",
         "strength": "7 mg / 1 mL",
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "دارو سلامت فارمد",
+        "authorizationHolder": "دارو سلامت فارمد"
       }
     },
     {
@@ -8382,8 +8382,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "دارو افشان شایگان",
+        "authorizationHolder": "دارو افشان شایگان"
       }
     },
     {
@@ -8416,8 +8416,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "سیمرغ داروی عطار",
+        "authorizationHolder": "سیمرغ داروی عطار"
       }
     },
     {
@@ -8484,8 +8484,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "کیان سلامت پایدار"
       }
     },
     {
@@ -8519,7 +8519,7 @@
         "strength": null,
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "دارو درمان سپهر"
       }
     },
     {
@@ -8552,8 +8552,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": "بنیان سلامت کسری"
       }
     },
     {
@@ -8586,8 +8586,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "هگمتان داروی غرب",
+        "authorizationHolder": "سمر طب درمان"
       }
     },
     {
@@ -8620,8 +8620,8 @@
         "form": "قطره خوراکی",
         "strength": "15 mg/mL",
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "ایده‌داروی پارس",
+        "authorizationHolder": "ایده دارو طب"
       }
     },
     {
@@ -8654,8 +8654,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی امین",
+        "authorizationHolder": "دارو درمان سپهر"
       }
     },
     {
@@ -8723,7 +8723,7 @@
         "strength": "1000 IU / mL",
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "ویتا آریا"
       }
     },
     {
@@ -8825,7 +8825,7 @@
         "strength": "400 IU/mL",
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "دارو درمان سپهر"
       }
     },
     {
@@ -8858,8 +8858,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی امین",
+        "authorizationHolder": "دارو درمان سپهر"
       }
     },
     {
@@ -8892,8 +8892,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "15 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی الحاوی",
+        "authorizationHolder": "داروسازی الحاوی"
       }
     },
     {
@@ -8926,8 +8926,8 @@
         "form": "شربت",
         "strength": null,
         "pack": "150 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "الحاوی",
+        "authorizationHolder": "کیان سلامت پایدار"
       }
     },
     {
@@ -8961,7 +8961,7 @@
         "strength": null,
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "دارو درمان سپهر"
       }
     },
     {
@@ -14026,8 +14026,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "ویتا آریا",
+        "authorizationHolder": "ویتالوجیک"
       }
     },
     {
@@ -14061,7 +14061,7 @@
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "ویتا آریا"
       }
     },
     {
@@ -14196,8 +14196,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "Engelhard Arzneimittel",
+        "authorizationHolder": "بهستان بهداشت"
       }
     },
     {
@@ -14230,8 +14230,8 @@
         "form": "محلول خوراکی",
         "strength": null,
         "pack": "100 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "Engelhard Arzneimittel",
+        "authorizationHolder": "بهستان بهداشت"
       }
     },
     {
@@ -15114,8 +15114,8 @@
         "form": "قطره خوراکی",
         "strength": "50 میلیارد سلول فعال / 10 قطره",
         "pack": "5 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "فرا دارو فن‌آور مهر",
+        "authorizationHolder": "فرا دارو فن‌آور مهر"
       }
     },
     {
@@ -15148,8 +15148,8 @@
         "form": "ساشه خوراکی",
         "strength": null,
         "pack": "10 ساشه",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "فرا دارو فن‌آور مهر",
+        "authorizationHolder": "فرا دارو فن‌آور مهر"
       }
     },
     {
@@ -15182,8 +15182,8 @@
         "form": "قطره خوراکی",
         "strength": "1 میلیارد سلول فعال مجموع / 5 قطره",
         "pack": "5 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "فرا دارو فن‌آور مهر",
+        "authorizationHolder": "فرا دارو فن‌آور مهر"
       }
     },
     {
@@ -15216,8 +15216,8 @@
         "form": "ساشه خوراکی",
         "strength": "250 mg/sachet؛ CFU نیازمند تطبیق",
         "pack": "10 ساشه",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "فرا دارو فن‌آور مهر",
+        "authorizationHolder": "فرا دارو فن‌آور مهر"
       }
     },
     {
@@ -15250,8 +15250,8 @@
         "form": "ساشه خوراکی",
         "strength": null,
         "pack": "10 ساشه",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "فرا دارو فن‌آور مهر",
+        "authorizationHolder": "فرا دارو فن‌آور مهر"
       }
     },
     {
@@ -15284,8 +15284,8 @@
         "form": "ساشه خوراکی",
         "strength": null,
         "pack": "30 ساشه",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بهیان طب آرتا",
+        "authorizationHolder": "بهیان طب آرتا"
       }
     },
     {
@@ -15318,8 +15318,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "15 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "زیست تخمیر",
+        "authorizationHolder": "زیست تخمیر"
       }
     },
     {
@@ -15352,8 +15352,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "15 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "زیست تخمیر",
+        "authorizationHolder": "زیست تخمیر"
       }
     },
     {
@@ -15386,8 +15386,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "15 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "زیست تخمیر",
+        "authorizationHolder": "زیست تخمیر"
       }
     },
     {
@@ -15420,8 +15420,8 @@
         "form": "ساشه خوراکی",
         "strength": null,
         "pack": "30 ساشه",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "زیست تخمیر",
+        "authorizationHolder": "زیست تخمیر"
       }
     },
     {
@@ -15454,8 +15454,8 @@
         "form": "قرص جویدنی",
         "strength": null,
         "pack": "30 قرص",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "زیست تخمیر",
+        "authorizationHolder": "زیست تخمیر"
       }
     },
     {
@@ -15488,8 +15488,8 @@
         "form": "قرص جویدنی",
         "strength": null,
         "pack": "30 قرص",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "زیست تخمیر",
+        "authorizationHolder": "زیست تخمیر"
       }
     },
     {
@@ -15522,8 +15522,8 @@
         "form": "شربت خوراکی",
         "strength": "کلسیم 250 mg؛ D3 10 µg؛ K2 25 µg / 10 mL",
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "هگمتان داروی غرب",
+        "authorizationHolder": "حکیمان طب کار"
       }
     },
     {
@@ -15556,8 +15556,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "150 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "پارس گیتا دارو",
+        "authorizationHolder": "آلتون"
       }
     },
     {
@@ -15591,7 +15591,7 @@
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "دارو درمان سپهر"
       }
     },
     {
@@ -15624,8 +15624,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "150 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "وندا فارمد",
+        "authorizationHolder": "وندا فارمد"
       }
     },
     {
@@ -15660,8 +15660,8 @@
         "form": "سوسپانسیون خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی خوارزمی",
+        "authorizationHolder": "داروسازی خوارزمی"
       }
     },
     {
@@ -15694,8 +15694,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "300 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "آرین سلامت سینا",
+        "authorizationHolder": "آرین سلامت سینا"
       }
     },
     {
@@ -15728,8 +15728,8 @@
         "form": "شربت خوراکی",
         "strength": "امگا ۳ کل 1200 mg؛ EPA 450 mg؛ DHA 590 mg؛ A 250 µg؛ D 10 µg؛ E 10 mg / 5 mL",
         "pack": "150 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "هگمتان داروی غرب",
+        "authorizationHolder": "سمر طب درمان"
       }
     },
     {
@@ -15762,8 +15762,8 @@
         "form": "شربت خوراکی",
         "strength": "امگا ۳ کل 1200 mg؛ EPA 450 mg؛ DHA 590 mg / 5 mL؛ مقدار ویتامین‌ها نیازمند تطبیق",
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "افق تولید دارو پارس",
+        "authorizationHolder": "افق تولید دارو پارس"
       }
     },
     {
@@ -15830,8 +15830,8 @@
         "form": "شربت خوراکی",
         "strength": "امگا ۳ کل 2880 mg؛ EPA 1240 mg؛ DHA 1090 mg؛ A 833 IU؛ D 400 IU؛ E 10 mg / 10 mL",
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "هگمتان داروی غرب",
+        "authorizationHolder": "حکیمان طب کار"
       }
     },
     {
@@ -15865,7 +15865,7 @@
         "strength": null,
         "pack": "250 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "ویتا آریا"
       }
     },
     {
@@ -15898,8 +15898,8 @@
         "form": "شربت خوراکی",
         "strength": "امگا ۳ کل 1000 mg / 5 mL؛ مقدار تفکیکی EPA و DHA نامشخص",
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "جهان فارمد آریا",
+        "authorizationHolder": "جهان فارمد آریا"
       }
     },
     {
@@ -15932,8 +15932,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": "بنیان سلامت کسری"
       }
     },
     {
@@ -15966,8 +15966,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "150 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "هگمتان داروی غرب",
+        "authorizationHolder": "سمر طب درمان"
       }
     },
     {
@@ -16000,8 +16000,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "180 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "Coral LLC",
+        "authorizationHolder": "گروه دارویی یاسین"
       }
     },
     {
@@ -16034,8 +16034,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "250 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "ابیان فارمد",
+        "authorizationHolder": "ابیان فارمد"
       }
     },
     {
@@ -16068,8 +16068,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "240 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی کوثر",
+        "authorizationHolder": "ویتامدیک"
       }
     },
     {
@@ -16102,8 +16102,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "تریتا داروی آرتا",
+        "authorizationHolder": "تریتا داروی آرتا"
       }
     },
     {
@@ -16136,8 +16136,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "هگمتان داروی غرب",
+        "authorizationHolder": "حکیمان طب کار"
       }
     },
     {
@@ -16171,7 +16171,7 @@
         "strength": null,
         "pack": "150 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "روشا زیست پارسین"
       }
     },
     {
@@ -16204,8 +16204,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "200 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بهامین فرابر پارس",
+        "authorizationHolder": "ویتا آریا"
       }
     },
     {
@@ -16238,8 +16238,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "300 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "خرمشهر دارو",
+        "authorizationHolder": "خرمشهر دارو"
       }
     },
     {
@@ -16782,8 +16782,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی آرام پیشداد ارس‌آزما",
+        "authorizationHolder": "داروسازی آرام پیشداد ارس‌آزما"
       }
     },
     {
@@ -16816,8 +16816,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "داروسازی گلچای",
+        "authorizationHolder": "سلامت گستر آرتیمان"
       }
     },
     {
@@ -16850,8 +16850,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "60 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "سینا پیشگام دارو نوین",
+        "authorizationHolder": "سینا پیشگام دارو نوین"
       }
     },
     {
@@ -16884,8 +16884,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "مجتمع صنایع دینه ایران",
+        "authorizationHolder": "مجتمع صنایع دینه ایران"
       }
     },
     {
@@ -17598,8 +17598,8 @@
         "form": "قطره سوسپانسیون خوراکی",
         "strength": "14 mg/mL",
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": "بنیان سلامت کسری"
       }
     },
     {
@@ -17700,8 +17700,8 @@
         "form": "قطره خوراکی",
         "strength": null,
         "pack": "30 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "پارس گیتا دارو",
+        "authorizationHolder": "آلتون"
       }
     },
     {
@@ -17735,7 +17735,7 @@
         "strength": null,
         "pack": "30 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "امید دارو سلامت"
       }
     },
     {
@@ -17768,8 +17768,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بهشاد دارو",
+        "authorizationHolder": "بهشاد دارو"
       }
     },
     {
@@ -17802,8 +17802,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "بهشاد دارو",
+        "authorizationHolder": "بهشاد دارو"
       }
     },
     {
@@ -17836,8 +17836,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "140 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "ایران داروک",
+        "authorizationHolder": "ایران داروک"
       }
     },
     {
@@ -17870,8 +17870,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "140 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "ایران داروک",
+        "authorizationHolder": "ایران داروک"
       }
     },
     {
@@ -18074,8 +18074,8 @@
         "form": "پودر ساشه خوراکی",
         "strength": null,
         "pack": "30 ساشه 2 گرمی",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "برسام فارمد البرز",
+        "authorizationHolder": "برسام فارمد البرز"
       }
     },
     {
@@ -18108,8 +18108,8 @@
         "form": "شربت خوراکی",
         "strength": null,
         "pack": "120 میلی‌لیتر",
-        "manufacturer": null,
-        "authorizationHolder": null
+        "manufacturer": "افق تولید دارو پارس",
+        "authorizationHolder": "افق تولید دارو پارس"
       }
     },
     {
@@ -18143,7 +18143,7 @@
         "strength": null,
         "pack": "150 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "امید دارو سلامت"
       }
     },
     {
@@ -18177,7 +18177,7 @@
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "دارو درمان سپهر"
       }
     },
     {
@@ -18211,7 +18211,7 @@
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "ویتا آریا"
       }
     },
     {
@@ -18245,7 +18245,7 @@
         "strength": null,
         "pack": "200 میلی‌لیتر",
         "manufacturer": null,
-        "authorizationHolder": null
+        "authorizationHolder": "ویتا آریا"
       }
     },
     {
