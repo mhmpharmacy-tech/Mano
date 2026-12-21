@@ -98,13 +98,14 @@
         "آهن — 10 mg / 5 mL"
       ],
       "sources": [
+        "https://mer30daru.com/product/110444/sanostol-multi-vitamin-with-iron-syrup-155ml/",
         "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
         "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
         "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
       ],
       "sourceStatus": "manufacturer_reference",
       "photoReference": null,
-      "note": "رونویسی جدول جعبه ایرانی ۱۵۵ میلی‌لیتری؛ مقادیر به ازای ۵ میلی‌لیتر شربت هستند. آهن و دو ردیف کلسیم با مقدار نمک‌هایشان جدا ثبت شده‌اند.",
+      "note": "رکورد قبلی بسته ۱۵۵ میلی‌لیتری آهن ۱۰ mg/5 mL را گزارش کرده است. تصویر جایگزین احتمالاً ۵ mg/5 mL نشان می‌دهد؛ منبع جدید مقدار آهن را روشن نمی‌کند. تا تطبیق برچسب، قدرت قطعی تعیین نشود.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -223,17 +224,16 @@
       "company": null,
       "pack": "200 mL",
       "ingredients": [
-        "مولتی‌ویتامین",
-        "روی"
+        "ویتامین‌های A، C، D، E و گروه B؛ روی (گزارش منابع)"
       ],
       "sources": [
-        "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/",
         "https://sabads.com/product/eurho-vital-kinder-multivitaminsaft/",
-        "https://darunet.com/product/شربت-کیندر-مولتی-ویتامین-یوروویتال-۲۰/"
+        "https://darunet.com/product/شربت-کیندر-مولتی-ویتامین-یوروویتال-۲۰/",
+        "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/"
       ],
       "sourceStatus": "conflict",
       "photoReference": null,
-      "note": "مرجع عرضه‌کننده در پاسخ 2025-09-30 وجود ویتامین K را خطای چاپی دانسته، در حالی که یک فروشگاه K را در ترکیبات ذکر کرده است. K و مقدار ترکیبات تا تطبیق برچسب و نسخه محصول نامشخص؛ تولیدکننده دقیق نامعلوم.",
+      "note": "منابع ایرانی ویتامین‌ها و روی را گزارش می‌کنند. وجود ویتامین K در منابع متعارض است. مقادیر به نسخه و مبنای جدول بسته وابسته‌اند.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -243,7 +243,9 @@
       "photoApproved": false,
       "stock": "unknown",
       "duplicateCandidates": [],
-      "reportedIdentity": null
+      "reportedIdentity": {
+        "strength": null
+      }
     },
     {
       "key": "base:eurhovital-baby-juice",
@@ -493,9 +495,10 @@
       "company": null,
       "pack": "30 mL",
       "ingredients": [
-        "آهن پیروفسفات میکروکپسوله — غلظت متعارض (۱۰ یا ۱۵ mg/mL گزارش منابع؛ تأیید نشده)"
+        "آهن پیروفسفات میکروکپسوله — 10 mg / 1 mL (گزارش منابع ایرانی؛ نیازمند تطبیق بسته)"
       ],
       "sources": [
+        "https://darunet.com/product/eurho-vital-ferrokids-drops/",
         "https://hakimanteb.com/products/فرو-كيدز/",
         "https://hivaj.com/product/eurho-vital-ferrokids-drops-30-ml/",
         "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
@@ -503,7 +506,7 @@
       ],
       "sourceStatus": "conflict",
       "photoReference": null,
-      "note": "صفحه فارسی عرضه‌کننده آهن پیروفسفات میکروکپسوله ۱۰ میلی‌گرم در هر میلی‌لیتر و صفحه انگلیسی همان شرکت آهن ۱۵ میلی‌گرم در هر میلی‌لیتر گزارش می‌کند. نسخه و تاریخ فرمول، مبنای آهن عنصری و برچسب واقعی نامشخص است. هیچ‌یک از دو مقدار برای دوز یا محاسبه خودکار تأیید نشده است.",
+      "note": "دارونت و صفحه فارسی عرضه‌کننده ۱۰ میلی‌گرم در میلی‌لیتر گزارش می‌کنند. گزارش ۱۵ میلی‌گرمی صفحه انگلیسی عرضه‌کننده همچنان نیازمند تطبیق نسخه و آهن عنصری است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -513,7 +516,9 @@
       "photoApproved": false,
       "stock": "unknown",
       "duplicateCandidates": [],
-      "reportedIdentity": null
+      "reportedIdentity": {
+        "strength": null
+      }
     },
     {
       "key": "base:kimiakala-lipiferr-forte",
@@ -599,18 +604,20 @@
       "company": null,
       "pack": "15 mL",
       "ingredients": [
-        "آهن لیپوزومال"
+        "آهن لیپوزومال — 7 mg / 1 mL (بسته مشاهده‌شده)"
       ],
       "sources": [
+        "https://ofoghdarou.com/supplements/fefol/fefolkids-liposomal-iron-drops/",
+        "https://fefolfamily.com/fefol-kids/",
+        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/",
         "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
         "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
         "https://fefolfamily.com/",
-        "https://darunet.com/product/interpharm-fefol-kids-drops/",
-        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/"
+        "https://darunet.com/product/interpharm-fefol-kids-drops/"
       ],
       "sourceStatus": "manufacturer_reference",
       "photoReference": null,
-      "note": "در تصویر گروهی، رنگ جعبه‌ها نشان‌دهنده طعم‌هاست. جدول جعبه ارسالی: آهن لیپوزومال ۷ میلی‌گرم در هر ۱ میلی‌لیتر، ۱۵ وعده در بسته. برند برای دو قدرت ۷ و ۱۴ میلی‌گرم طعم‌های مشترک دارد. طعم‌های مدل ۷ میلی‌گرمی: وانیل، توت‌فرنگی، بدون طعم، بستنی، پشمک، پرتقال و شکلات. مقدار آهن هر بسته از جدول همان بسته خوانده شود.",
+      "note": "جدول بسته ایرانی ۱۵ میلی‌لیتری ۷ میلی‌گرم آهن در هر میلی‌لیتر و ۱۵ وعده را نشان می‌دهد. نسخه ۱۴ میلی‌گرمی جداست؛ مبنای حجمی آن تأیید نشده و طعم تعیین‌کننده قدرت نیست.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -623,7 +630,7 @@
       "reportedIdentity": {
         "active": "آهن لیپوزومال",
         "form": "قطره خوراکی",
-        "strength": null,
+        "strength": "7 mg / 1 mL (بسته مشاهده‌شده)",
         "pack": "15 mL",
         "manufacturer": null,
         "authorizationHolder": null
@@ -1762,18 +1769,21 @@
       "company": null,
       "pack": "200 mL",
       "ingredients": [
-        "کلسیم",
-        "منیزیم",
-        "روی",
-        "ویتامین D3"
+        "کلسیم — 500 mg / 10 mL",
+        "منیزیم — 150 mg / 10 mL",
+        "روی — 6 mg / 10 mL",
+        "ویتامین D3 — 400 IU (10 mcg) / 10 mL"
       ],
       "sources": [
+        "https://daroocheh.com/Product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+        "https://daru365.com/product/استئوکر-ویتابیوتیکس-شربت-200-میلی-لیتر/",
+        "https://salamdaro.ir/product/شربت-استئوکر-ویتابیوتیکس/",
         "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
         "https://drahmadipharmacy.com/product/sharbat-osteocare-vitabiotics-200-ml/"
       ],
       "sourceStatus": "retail_reference",
       "photoReference": null,
-      "note": "تولید البرز دارو به سفارش ویتا آریا طبق فروشگاه دوم؛ سازنده واقعی و مقادیر ترکیبات نیازمند تطبیق. IRC، موجودی، برچسب و تأیید بالینی نامشخص.",
+      "note": "جدول منابع ایرانی برای شربت ۲۰۰ میلی‌لیتری مقادیر فوق را گزارش می‌کند. فرمول بریتانیا متفاوت است. تطبیق دقیق تصویر و برچسب همین نسخه برای استفاده بالینی باقی است.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -1783,7 +1793,9 @@
       "photoApproved": false,
       "stock": "unknown",
       "duplicateCandidates": [],
-      "reportedIdentity": null
+      "reportedIdentity": {
+        "strength": "کلسیم 500 mg / 10 mL"
+      }
     },
     {
       "key": "base:eurhovital-osteo-juice",
@@ -14820,14 +14832,20 @@
       "group": "special_nutrition",
       "sourceCategory": "special_nutrition",
       "company": "نوتریشیا",
-      "pack": null,
-      "ingredients": [],
+      "pack": "200 g",
+      "ingredients": [
+        "مالتودکسترین",
+        "پروتئین وی و کازئین هیدرولیزشده",
+        "املاح کلسیم، منیزیم، سدیم و پتاسیم",
+        "ویتامین‌ها و عناصر کم‌مقدار (طبق منبع ایرانی)"
+      ],
       "sources": [
+        "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
         "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
-      "note": null,
+      "note": "ترکیبات کیفی و بسته ۲۰۰ گرمی از فهرست دارومارو گزارش شده‌اند. جدول دارای ستون‌های پودر و مخلوط با شیر مادر است. تطبیق جدول با بسته واقعی بازار ایران و اختلاف چربی با نسخه اتریشی هنوز تأیید نشده؛ اعداد برای محاسبه تغذیه فعال نشوند.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -14841,7 +14859,7 @@
         "active": null,
         "form": "پودر",
         "strength": null,
-        "pack": null,
+        "pack": "200 g",
         "manufacturer": null,
         "authorizationHolder": null
       }
@@ -17678,14 +17696,17 @@
       "group": "supplement",
       "sourceCategory": "supplement",
       "company": "آلتون",
-      "pack": null,
-      "ingredients": [],
+      "pack": "30 mL",
+      "ingredients": [
+        "اسید فولیک (ویتامین B9) — 400 mcg / 1 mL"
+      ],
       "sources": [
+        "https://darunet.com/product/alltone-folimax/",
         "https://sabads.com/product/alltone-asid-folic-folimax-drop/"
       ],
       "sourceStatus": "market_reference",
       "photoReference": null,
-      "note": null,
+      "note": "تصویر بسته ارسالی IMG_6602.jpeg، اسید فولیک ۴۰۰ میکروگرم در هر میلی‌لیتر و طعم لیمو را نشان می‌دهد. بسته ۳۰ میلی‌لیتری در دارونت گزارش شده است. دارنده پروانه روی تصویر پارس گیتا دارو است. تأیید ترکیب همین بسته محدود است و توصیه سنی مستقل تأیید نشده.",
       "drugGroup": null,
       "identityStatus": "needs_exact_irc_match",
       "irc": null,
@@ -17698,8 +17719,8 @@
       "reportedIdentity": {
         "active": "فولیک اسید",
         "form": "قطره خوراکی",
-        "strength": null,
-        "pack": "30 میلی‌لیتر",
+        "strength": "400 mcg / 1 mL",
+        "pack": "30 mL",
         "manufacturer": null,
         "authorizationHolder": null
       }
