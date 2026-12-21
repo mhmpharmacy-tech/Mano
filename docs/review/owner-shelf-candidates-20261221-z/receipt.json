@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "nameFa": "شربت زینگاویش",
+  "pack": "120 mL",
+  "originalPath": "docs/review/care-packshot-originals/20261221-owner-6612-6621/IMG_6612(1).webp",
+  "originalSha256": "a25366155d1499bfa99e9c32428a88afe51cbeef75e8276bcbaf063618543915",
+  "derivativePath": "docs/review/owner-shelf-candidates-20261221-z/zingavish-syrup-120-reconstruction.webp",
+  "derivativeSha256": "d08f2e278e8baf5ff25dabd05b9003d35854c7ce367aea634fd52ad055d883fe",
+  "origin": "ai_reconstruction_from_owner_photo",
+  "width": 1600,
+  "height": 1600,
+  "format": "lossless_webp",
+  "background": "#FFFFFF",
+  "longEdgeApproxFraction": 0.816,
+  "status": "visual_review_required",
+  "clinicalApprovalGranted": false,
+  "runtimePublished": false,
+  "notesFa": "پیش از انتشار، نوشته‌ها و اجزای طرح با بسته اصلی تطبیق داده شوند."
+}
