@@ -61,6 +61,90 @@
         "sourceImageUrl": "https://mm7kala.ir/img/p/30/4834930.webp",
         "rights": "retailer_published_source"
       }
+    },
+    {
+      "key": "pack:shelf-firooz-lilium-breast-pump",
+      "group": "care_device",
+      "subcategory": "other",
+      "nameFa": "شیردوش لیلیوم فیروز",
+      "nameEn": "Firooz Lilium Breast Pump",
+      "brand": "Firooz",
+      "form": "شیردوش",
+      "pack": "بسته تک‌محصولی",
+      "ingredients": "نامشخص",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/firooz-breast-pump-lilium-model/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-firooz-lilium-breast-pump.webp",
+        "sha256": "d9bb288a3d7c5f6b92775c89f815af3b7f4260674705cbef25d84317b381ecdb",
+        "originalSha256": "430ca22d508a8ff32a24c4193b07e047916e8054261de964ddb2ec4c4342c934",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Firooz-Breast-Pump-Lilium-Model.jpg.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-wee-care-u201-spoon-fork",
+      "group": "feeding_device",
+      "subcategory": "other",
+      "nameFa": "ست قاشق و چنگال وی‌کر",
+      "nameEn": "Wee Care Spoon and Fork U201",
+      "brand": "Wee Care",
+      "form": "قاشق و چنگال",
+      "pack": "بسته تک‌محصولی",
+      "ingredients": "نامشخص",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/78704",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-wee-care-u201-spoon-fork.webp",
+        "sha256": "9959da65fb28b6270d1a4fb942b7aeabceaf7b68a6885ada37499602896c81a9",
+        "originalSha256": "9c9811e039e47fd7893729ea41e4448f9969be9b54bdbeecdad4bbf9eb451b56",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/3d16a452-f51a-4f7d-bafe-3d14d5238247.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-wee-care-p110-pacifier-holder",
+      "group": "oral_care",
+      "subcategory": "other",
+      "nameFa": "پستانک ارتودنسی همراه بند وی‌کر",
+      "nameEn": "Wee Care P110 Pacifier with Holder",
+      "brand": "Wee Care",
+      "form": "پستانک و بند",
+      "pack": "بسته تک‌محصولی",
+      "ingredients": "نامشخص",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://www.ramin24.com/products/78491",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-wee-care-p110-pacifier-holder.webp",
+        "sha256": "f3f35a8d2eda094be9244ede809a8970b579cbedceb8c20c94673074e0a3da03",
+        "originalSha256": "334f5094c6d88ee835e32a296b58b9bb4dda9f224ea4b054330b047306830d53",
+        "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/74466236-9796-4d06-a784-2aac1a95cd84.webp",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-wee-care-807-scissors-nail-file",
+      "group": "care_device",
+      "subcategory": "other",
+      "nameFa": "ست قیچی و سوهان وی‌کر",
+      "nameEn": "Wee Care Scissors and Nail File 807",
+      "brand": "Wee Care",
+      "form": "ست قیچی و سوهان",
+      "pack": "بسته تک‌محصولی",
+      "ingredients": "نامشخص",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://mosbatesabz.com/product/wee-care-nail-clipper-offers-code-807/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-wee-care-807-scissors-nail-file.webp",
+        "sha256": "791db9bec57bca98c1e2ada69effa36cfac23d5540c972aa03a3315e93a40785",
+        "originalSha256": "4c54871bd0980028aef818d4cb90952cb44ea070c211878287651ad38e281d49",
+        "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2020/09/Wee-Care-Nail-Clipper-Offers-Code-807.jpg",
+        "rights": "retailer_published_source"
+      }
     }
   ],
   "visuals": [
@@ -91,6 +175,62 @@
       "clinicalApprovalGranted": false,
       "labelTextVerified": false,
       "limitation": "بسته ۵۰ عددی مرجع فروشگاهی با طرح متفاوت از عکس قفسه؛ تعداد بسته قفسه تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-firooz-lilium-breast-pump",
+      "sourcePage": "https://mosbatesabz.com/product/firooz-breast-pump-lilium-model/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2019/01/Firooz-Breast-Pump-Lilium-Model.jpg.webp",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/pump-wee-original.webp",
+      "originalSha256": "430ca22d508a8ff32a24c4193b07e047916e8054261de964ddb2ec4c4342c934",
+      "displayPath": "/assets/images/products/mano-intake-shelf-firooz-lilium-breast-pump.webp",
+      "displaySha256": "d9bb288a3d7c5f6b92775c89f815af3b7f4260674705cbef25d84317b381ecdb",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "عکس نماینده از صفحه فروش؛ کد و طرح دقیق بسته قفسه تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-wee-care-u201-spoon-fork",
+      "sourcePage": "https://www.ramin24.com/products/78704",
+      "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/3d16a452-f51a-4f7d-bafe-3d14d5238247.webp",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/spoon-wee-original.webp",
+      "originalSha256": "9c9811e039e47fd7893729ea41e4448f9969be9b54bdbeecdad4bbf9eb451b56",
+      "displayPath": "/assets/images/products/mano-intake-shelf-wee-care-u201-spoon-fork.webp",
+      "displaySha256": "9959da65fb28b6270d1a4fb942b7aeabceaf7b68a6885ada37499602896c81a9",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "عکس نماینده از صفحه فروش؛ کد و طرح دقیق بسته قفسه تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-wee-care-p110-pacifier-holder",
+      "sourcePage": "https://www.ramin24.com/products/78491",
+      "sourceImageUrl": "https://www.ramin24.com/storage/media/2026/11/74466236-9796-4d06-a784-2aac1a95cd84.webp",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/pacifier-wee-original.webp",
+      "originalSha256": "334f5094c6d88ee835e32a296b58b9bb4dda9f224ea4b054330b047306830d53",
+      "displayPath": "/assets/images/products/mano-intake-shelf-wee-care-p110-pacifier-holder.webp",
+      "displaySha256": "f3f35a8d2eda094be9244ede809a8970b579cbedceb8c20c94673074e0a3da03",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "عکس نماینده از صفحه فروش؛ کد و طرح دقیق بسته قفسه تأیید نشده است."
+    },
+    {
+      "productKey": "pack:shelf-wee-care-807-scissors-nail-file",
+      "sourcePage": "https://mosbatesabz.com/product/wee-care-nail-clipper-offers-code-807/",
+      "sourceImageUrl": "https://mosbatesabz.com/wp-content/uploads/2020/09/Wee-Care-Nail-Clipper-Offers-Code-807.jpg",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/scissors-wee-original.jpg",
+      "originalSha256": "4c54871bd0980028aef818d4cb90952cb44ea070c211878287651ad38e281d49",
+      "displayPath": "/assets/images/products/mano-intake-shelf-wee-care-807-scissors-nail-file.webp",
+      "displaySha256": "791db9bec57bca98c1e2ada69effa36cfac23d5540c972aa03a3315e93a40785",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "عکس نماینده از صفحه فروش؛ کد و طرح دقیق بسته قفسه تأیید نشده است."
     }
   ],
   "excludedFromPediatricIntake": [
