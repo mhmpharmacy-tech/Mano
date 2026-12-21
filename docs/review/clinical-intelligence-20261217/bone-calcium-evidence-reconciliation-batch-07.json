@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "efb47a460cd32848a97048a899a8947ebad7b790",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "13 exact active catalog records, not necessarily 13 unique physical SKUs. 12 with external source observations, one archival-only. All quantities are reported and not authorized local label values. No automatic runtime, product deduplication, dosing or clinical approval. Growth products already in #643/#644 excluded from duplicate product audit.",
+  "sourceRegister": {
+    "NMA": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719314/",
+      "access": "indexed abstract; full text appraisal pending",
+      "year": 2026
+    },
+    "COCHRANE": {
+      "url": "https://www.cochrane.org/evidence/CD005119_calcium-improving-bone-mineral-density-children",
+      "access": "indexed review summary",
+      "year": 2006
+    },
+    "CA": {
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-Healthprofessional/",
+      "access": "indexed professional fact sheet"
+    },
+    "MG": {
+      "url": "https://ods.od.nih.gov/factsheets/magnesium-HealthProfessional/",
+      "access": "indexed professional fact sheet"
+    },
+    "K": {
+      "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+      "access": "indexed professional fact sheet"
+    },
+    "ARG": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13031728/",
+      "access": "prior PR #643 and #644 source record; not independently reappraised here",
+      "year": 2026
+    },
+    "PES": {
+      "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+      "access": "prior PR #644 evidence; not independently reappraised here"
+    },
+    "UK": {
+      "url": "https://www.vitabiotics.com/products/osteocare-liquid",
+      "access": "direct manufacturer HTML composition, 2x5 mL"
+    },
+    "PACK": {
+      "url": "https://github.com/mhmpharmacy-tech/Mano/pull/271",
+      "access": "merged PR diff; archived label observations not independently re-inspected"
+    },
+    "OSTEO": {
+      "url": "https://hakimanteb.com/products/شربت-استئو-جویس-osteojuice-2/comment-page-1/",
+      "access": "indexed manufacturer description; opened HTML, table unavailable"
+    },
+    "OSTEO2": {
+      "url": "https://digionlinepharmacy.com/product/osteo-juice/",
+      "access": "indexed retailer, serving heading"
+    },
+    "OSTEO3": {
+      "url": "https://asamdaroo.com/product/eurho-vital-osteo-juice-200-ml/",
+      "access": "indexed retailer, ingredient list"
+    },
+    "WELL": {
+      "url": "https://vitalogicpharma.ir/wellchild/osteo-wellchild/",
+      "access": "direct manufacturer HTML table lines 109–114"
+    },
+    "CALCI": {
+      "url": "https://asamdaroo.com/product/calcicare-oral-suspension-200-ml/",
+      "access": "indexed retailer, daily serving heading"
+    },
+    "CALCI2": {
+      "url": "https://rx1.ir/product/شربت-کلسی-کر-مکمل-کلسیم،-منیزیم،-زینک-و/",
+      "access": "indexed retailer identity only"
+    },
+    "KID": {
+      "url": "https://hakimanteb.com/en/products/calcikid-juice-2/",
+      "access": "direct manufacturer HTML lines 24–29"
+    },
+    "KID2": {
+      "url": "https://asamdaroo.com/product/eurhovital-clacikid-juice-200-ml/",
+      "access": "direct retailer table lines 215–225"
+    },
+    "ALB": {
+      "url": "https://daroubank.com/product/آلبن-آلتون/",
+      "access": "direct retailer HTML table lines 135–140"
+    },
+    "SURE": {
+      "url": "https://ebneyamin.ir/Store/vitane-calcisure-oral-liquid-%DB%B2%DB%B0%DB%B0-ml/",
+      "access": "direct retailer HTML table lines 559–564"
+    },
+    "SURE2": {
+      "url": "https://asamdaroo.com/product/vitane-calcisure-oral-liquid-200-ml/",
+      "access": "indexed retailer description"
+    },
+    "BON": {
+      "url": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%D9%86%DB%8C%DB%8C%D8%B2%D9%88%D9%85-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AD%D8%A7%D9%88%DB%8C-%DA%A9%D9%84%D8%B3%DB%8C%D9%88%D9%85%D8%8C%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C/",
+      "access": "indexed retailer description; quantitative table not established"
+    },
+    "POWER": {
+      "url": "https://digionlinepharmacy.com/product/calci-power-syrup/",
+      "access": "direct retailer table lines 55–60, serving denominator absent in excerpt"
+    },
+    "POWER2": {
+      "url": "https://asamdaroo.com/product/arian-salamat-sina-calcipower-syrup-300-ml/",
+      "access": "indexed retailer"
+    },
+    "APO": {
+      "url": "https://digionlinepharmacy.com/product/calciumsaft/",
+      "access": "direct retailer table lines 79–84"
+    },
+    "CORAL": {
+      "url": "https://www.davacenter.com/product/calcium-d-citrat-syrup-coralcitrat-1000mg/",
+      "access": "direct retailer, composition explicitly missing"
+    }
+  },
+  "claims": [
+    {
+      "id": "NMA26",
+      "sources": [
+        "NMA"
+      ],
+      "fa": "مرور شبکه‌ای ۲۰۲۶، ۱۶ RCT و حدود ۲۱۰۰ کودک/نوجوان سالم: تفاوت رشد قد ماهانه ۰٫۰۴۴۱ cm (95% CI −0.0114 تا 0.0996) معنی‌دار نبود؛ تغییر وزن نیز معنی‌دار نبود. افزایش کوچک BMD ناحیه‌ای با ناهمگنی و اهمیت بالینی نامشخص؛ شواهد شکستگی یا قد نهایی نیست.",
+      "limits": "abstract only; no independent GRADE or full text appraisal"
+    },
+    {
+      "id": "BMD06",
+      "sources": [
+        "COCHRANE"
+      ],
+      "fa": "مرور قدیمی کاکرین شواهد محدود برای استفاده عمومی کلسیم در کودکان سالم گزارش کرد؛ افزایش BMD لزوماً کاهش شکستگی یا افزایش قد نیست."
+    },
+    {
+      "id": "CA_FORM",
+      "sources": [
+        "CA"
+      ],
+      "fa": "کلسیم سیترات وابستگی کمتری به اسید معده دارد؛ جذب کربنات معمولاً همراه غذا بهتر است. فرم شیمیایی و مقدار المنتال جدا ثبت شود؛ این تفاوت به معنی برتری بالینی همه برندهای سیترات یا نیاز همه کودکان نیست."
+    },
+    {
+      "id": "MG_FORM",
+      "sources": [
+        "MG"
+      ],
+      "fa": "شواهد زیست‌فراهمی برخی نمک‌های محلول منیزیم نسبت به اکسید/سولفات بهتر است؛ نتایج جذب به معنی افزایش رشد یا برتری محصول ترکیبی نیست. UL منیزیم در مرجع آمریکا مربوط به مکمل/داروست نه کل غذا؛ اختلال کلیه و تداخلات بررسی شوند."
+    },
+    {
+      "id": "K2",
+      "sources": [
+        "K"
+      ],
+      "fa": "K در پروتئین‌های مرتبط با استخوان و انعقاد نقش دارد؛ وجود K2 اثبات پیشگیری از شکستگی یا افزایش قد در کودک سالم نیست. در مصرف آنتاگونیست ویتامین K مانند وارفارین ثبات دریافت و نظر تیم درمان ضروری است."
+    },
+    {
+      "id": "GROWTH_SCOPE",
+      "sources": [
+        "ARG",
+        "PES"
+      ],
+      "fa": "شواهد آرژینین قبلاً در #643/#644 محدود به کوتاهی قد ایدیوپاتیک پیش‌بلوغ و سرعت رشد، نه قد نهایی یا کودکان سالم ثبت شده‌اند. این نوبت بازخوانی مستقل مطالعه انجام نشده؛ ارزیابی روند رشد به جای وعده افزایش قد حفظ شود."
+    }
+  ],
+  "rows": [
+    {
+      "key": "base:vitabiotics-osteocare",
+      "name": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_calcium_vitamin_dk_bone"
+      ],
+      "observation": {
+        "sources": [
+          "UK",
+          "PACK"
+        ],
+        "status": "P0_MARKET_FORMULA_CONFLICT",
+        "fa": "جدول رسمی فعلی بریتانیا ۳۰۰ mg کلسیم، ۱۵۰ mg منیزیم، ۶ mg زینک و ۴۰۰ IU D3 در ۱۰ mL گزارش می‌کند. پرونده ادغام‌شده #271 برای یک بسته تصویربرداری‌شده ایرانی ۵۰۰ mg کلسیم با همان مخرج ثبت کرده است. تصاویر این نوبت دوباره بررسی نشده‌اند؛ نسخه بازار و تاریخ برچسب باید مستقل بمانند. هیچ عددی به قدرت فعال منتقل نشود.",
+        "faq": "آیا استئوکر ایران و انگلستان همیشه ترکیب یکسان دارند؟ خیر، جدول همان بسته تعیین‌کننده است."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:eurhovital-osteo-juice",
+      "name": "شربت استئو جویس یوروویتال",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + روی + ویتامین D",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "eurhovital-osteo-juice-oral-review"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "OSTEO",
+          "OSTEO2",
+          "OSTEO3"
+        ],
+        "status": "SOURCE_LEAD",
+        "fa": "سازنده بسته پرتقالی ۲۰۰ mL را معرفی می‌کند؛ فروشنده مخرج ۷٫۵ mL و دیگری کلسیم کربنات، هیدروکسید منیزیم، گلوکونات روی و D3 را گزارش می‌کند. مقدار المنتال و جدول بسته جاری احراز نشده. با CalciKid یکی نیست."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:kharazmi-calcicare",
+      "name": "شربت کلسی کر خوارزمی",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_calcium_vitamin_dk_bone"
+      ],
+      "observation": {
+        "sources": [
+          "CALCI",
+          "CALCI2"
+        ],
+        "status": "DUPLICATE_CANDIDATE_ONLY",
+        "fa": "منابع ۲۰۰ mL سوسپانسیون کلسیم، منیزیم، زینک و D3 گزارش می‌کنند؛ احتمال ارتباط با family:kharazmi-calcicare-200 هست ولی بدون هویت مستقل و تطبیق کلید ادغام یا حذف نشود. عنوان وعده روزانه بدون حجم، غلظت معتبر نیست."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:vitalogic-osteo-wellchild",
+      "name": "شربت استئو ول چایلد ویتالوجیک",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-2"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "WELL"
+        ],
+        "status": "MANUFACTURER_TABLE",
+        "fa": "جدول رسمی در ۲×۵ mL مقدار کلسیم ۵۰۰ mg، منیزیم ۱۵۰ mg، زینک ۶ mg و D3 ۱۰ µg گزارش می‌کند. نسبت به ترکیبات بسته و مقدار المنتال نیاز به تطبیق دارد؛ از تشابه اعداد، یکسان بودن با استئوکر استنتاج نشود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_calcium_vitamin_dk_bone"
+      ],
+      "observation": {
+        "sources": [
+          "PACK"
+        ],
+        "status": "EXISTING_ARCHIVE_ONLY",
+        "fa": "پرونده #271 برای یک بسته تصویربرداری‌شده ۱۲۵ mg کلسیم، ۲۰۰ IU D3 و ۲۲٫۵ µg K2 در ۵ mL ثبت کرده؛ این بررسی صرفاً بازخوانی سند قبلی است. تصویر اصلی دوباره بررسی نشده و تعارض عمومی رفع نشده است."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:eurhovital-calcikid-200",
+      "name": "کلسی کید جویس یوروویتال — 200 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "کلسیم + ویتامین D3 + ویتامین K2",
+        "form": "شربت خوراکی",
+        "strength": "کلسیم 250 mg؛ D3 10 µg؛ K2 25 µg / 10 mL",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-1"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "KID",
+          "KID2"
+        ],
+        "status": "P0_VITAMIN_FORM_CONFLICT",
+        "fa": "صفحه رسمی انگلیسی D2 و K2 را ذکر می‌کند ولی جدول و فهرست مواد فروشنده ایرانی D3 (کوله‌کلسیفرول)، ۲۵۰ mg کلسیم، ۱۰ µg D3 و ۲۵ µg K2 در ۱۰ mL را گزارش می‌کند. نوع D در نسخه واقعی و نوع K2 تأیید شود. تغییر D3 به D2 یا برعکس ممنوع تا رفع اختلاف.",
+        "faq": "آیا کلسی‌کید D2 یا D3 دارد؟ منابع متفاوت‌اند؛ برچسب جاری لازم است."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:alltone-albone-150",
+      "name": "آلبون آلتون — 150 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-2"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "ALB"
+        ],
+        "status": "P0_DENOMINATOR_REVIEW",
+        "fa": "فروشنده بالای جدول «در هر ۵ mL» و ستون «مقدار روزانه» نوشته و کلسیم ۵۰۰ mg، منیزیم ۱۵۰ mg، زینک ۶ mg و D3 ۴۰۰ IU گزارش می‌کند. مخرج و مبنای المنتال به شکل مستقل تأیید نشده؛ نرمال‌سازی خودکار ممنوع."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:vitane-calcisure-200",
+      "name": "کلسی شور ویتان — 200 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "محلول خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-3"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "SURE",
+          "SURE2"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "جدول فروشنده در ۵ mL کلسیم ۲۵۰، منیزیم ۷۵، زینک ۲ mg و D3 ۲۰۰ IU گزارش می‌کند؛ شکل نمک و برچسب جاری تأیید نشده؛ با کلسی‌کر خوارزمی یا نام مشابه ویتان ادغام نشود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:vanda-bonizom-plus-150",
+      "name": "بنییزوم پلاس وندا فارمد — 150 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-2"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "BON"
+        ],
+        "status": "IDENTITY_ONLY",
+        "fa": "فروشنده بسته ۱۵۰ mL و کلسیم، منیزیم، زینک و D را گزارش کرده؛ مقدار دقیق و شکل نمک به دست نیامد. از هموزوم پلاس (آهن) جدا؛ فناوری جذب یا افزایش قد تأیید نشده."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:kharazmi-calcicare-200",
+      "name": "کلسی کر خوارزمی — 200 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "سوسپانسیون خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-4"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "CALCI",
+          "CALCI2"
+        ],
+        "status": "DUPLICATE_CANDIDATE_ONLY",
+        "fa": "همان منابع گزارش بسته ۲۰۰ mL و چهار ریزمغذی را دارند. کلید پایه جدا تا بررسی تطبیق؛ دوبار شمردن محصول در محاسبه دریافت ممنوع. مقدار کمی از عنوان وعده نامعلوم استنتاج نشود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:arian-calcipower-300",
+      "name": "کلسی پاور آرین سلامت سینا — 300 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "کلسیم + ویتامین D3؛ سایر مواد معدنی نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "300 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-5"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "POWER",
+          "POWER2"
+        ],
+        "status": "P0_DENOMINATOR_REVIEW",
+        "fa": "فروشنده جدول کلسیم ۲۰۰ mg، منیزیم ۱۵۰ mg، زینک ۱۰ mg و D3 ۲۵۰ IU دارد اما مخرج حجمی در جدول بازخوانی‌شده روشن نیست. حضور Mg و Zn نیازمند تطبیق با بسته واقعی؛ از قرص/کپسول کلسی پاور داده منتقل نشود."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:apovital-calcium-saft-150",
+      "name": "کلسیم سافت آپوویتال — 150 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-6"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "APO"
+        ],
+        "status": "RETAIL_LEAD",
+        "fa": "جدول در ۷٫۵ mL مقدار کلسیم ۳۷۵ mg، منیزیم ۷۵ mg، زینک ۶٫۸ mg و D ۱٫۹ µg گزارش کرده؛ تأیید مقدار المنتال و نوع D لازم است. مخرج با محصولات ۵ یا ۱۰ mL متفاوت است."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:coral-calcium-d-citrate-180",
+      "name": "کلسیم سیترات و ویتامین D کورال ال ال سی — 180 میلی‌لیتر",
+      "reportedIdentity": {
+        "active": "کلسیم سیترات + ویتامین D؛ مقدار کلسیم عنصری نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "180 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-7"
+      ],
+      "existingDossierIds": [],
+      "observation": {
+        "sources": [
+          "CORAL"
+        ],
+        "status": "IDENTITY_ONLY",
+        "fa": "بسته ۱۸۰ mL و نام کلسیم سیترات+D در منبع مشاهده شد ولی بخش ترکیبات خالی است؛ عدد ۱۰۰۰ در URL مبنای قدرت نیست. جرم نمک، مقدار المنتال، نوع D و حداقل سن از برچسب بررسی شوند."
+      },
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "proposedTests": [
+    "UK and Iran Osteocare calcium discrepancy remains blocked",
+    "CalciKid D2/D3 conflict remains blocked",
+    "5/7.5/10 mL denominators not mixed",
+    "unknown calcium salt or elemental basis blocks normalization",
+    "two Calcicare keys not counted as two products without confirmation",
+    "CalciPower tablet not mapped to syrup",
+    "Bonizom not mapped to Hemosom iron",
+    "K2 interaction with vitamin K antagonists retained",
+    "no claim of height increase from BMD",
+    "unknown quantity never zero"
+  ],
+  "testsExecuted": [
+    "13 unique active catalog keys",
+    "all referenced source IDs exist",
+    "all approval and publication flags false"
+  ]
+}

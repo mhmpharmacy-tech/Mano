@@ -11,6 +11,14 @@ const TONE_SUMMARY_MAP: Record<DisclosureTone, string> = {
   plum: 'bg-[var(--mano-plum-soft)]/50 hover:bg-[var(--mano-plum-soft)]/85',
 };
 
+const TONE_BODY_MAP: Record<DisclosureTone, string> = {
+  default: '',
+  sage: 'bg-[var(--mano-band-sage)]/25',
+  warm: 'bg-[var(--mano-band-warm)]/25',
+  info: 'bg-[var(--mano-info-soft)]/20',
+  plum: 'bg-[var(--mano-plum-soft)]/20',
+};
+
 interface DisclosureSectionProps {
   titleFa: string;
   subtitleFa?: string;
@@ -93,7 +101,7 @@ export const DisclosureSection: React.FC<DisclosureSectionProps> = ({
         className="mano-disclosure-collapse"
       >
         <div className="mano-disclosure-collapse-inner">
-          <div className={`mano-disclosure-content border-t border-[var(--mano-hairline)] px-4 py-4 sm:px-6 sm:py-5 ${bodyClassName}`}>
+          <div className={`mano-disclosure-content border-t border-[var(--mano-hairline)] px-4 py-4 sm:px-6 sm:py-5 ${TONE_BODY_MAP[tone]} ${bodyClassName}`}>
             {children}
           </div>
         </div>

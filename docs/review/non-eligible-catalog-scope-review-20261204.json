@@ -5,14 +5,14 @@
   "purpose": "Category-specific clinical governance, conflict reconciliation, lactose-free formula reconciliation, Iranian storage boundary tracking, and specialized pediatric age-restriction audit for records outside the medicine/supplement/cough ingredient-linkage scope. Review-only; zero clinical approvals, zero verified labels, zero executable doses.",
   "counts": {
     "totalCatalog": 550,
-    "ingredientLinkageEligible": 410,
+    "ingredientLinkageEligible": 411,
     "ingredientLinkageCompleted": 327,
-    "ingredientLinkagePending": 83,
-    "nonEligibleReviewed": 140,
+    "ingredientLinkagePending": 84,
+    "nonEligibleReviewed": 139,
     "legacySpecialtyFormulasInStandardGroup": 7,
     "nonEligibleSourceConflicts": 1,
     "byGroup": {
-      "appetite_growth": 7,
+      "appetite_growth": 6,
       "skin_care": 18,
       "formula": 29,
       "special_formula": 21,
@@ -26,7 +26,7 @@
       "special_nutrition": 2
     },
     "byGovernanceTrack": {
-      "UNVERIFIED_PEDIATRIC_SYMPTOM_OR_GROWTH_CLAIM": 13,
+      "UNVERIFIED_PEDIATRIC_SYMPTOM_OR_GROWTH_CLAIM": 12,
       "PEDIATRIC_TOPICAL_COSMETIC_AND_HYGIENE": 50,
       "INFANT_FORMULA_STANDARD_IDENTITY_ONLY": 22,
       "SPECIALTY_FORMULA_PHYSICIAN_SUPERVISED": 28,
@@ -673,17 +673,6 @@
     },
     {
       "productKey": "family:pediabest-appetite",
-      "group": "appetite_growth",
-      "sourceStatus": "market_reference",
-      "governanceTrack": "UNVERIFIED_PEDIATRIC_SYMPTOM_OR_GROWTH_CLAIM",
-      "ageRestrictionReviewGate": "GROWTH_AND_APPETITE_CLAIM_UNVERIFIED_AGE_GATE",
-      "legacyGroupNeedsSpecialtyReclassification": false,
-      "clinicalApproved": false,
-      "labelVerified": false,
-      "dose": null
-    },
-    {
-      "productKey": "family:rasip-raha",
       "group": "appetite_growth",
       "sourceStatus": "market_reference",
       "governanceTrack": "UNVERIFIED_PEDIATRIC_SYMPTOM_OR_GROWTH_CLAIM",
@@ -1697,5 +1686,14 @@
     "clinicalApproved": false,
     "labelVerified": false,
     "dose": null
+  },
+  "racipReclassification20261217": {
+    "productKey": "family:rasip-raha",
+    "priorGroup": "appetite_growth",
+    "currentGroup": "medicine",
+    "labelVerified": false,
+    "clinicalApproved": false,
+    "dose": null,
+    "source": "https://pillix.ir/medicine/med-uari"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "product": "Bebevit 3 400 g",
+  "canonicalProductKey": "darooyab-bebevit-3",
+  "sourcePage": "https://www.iyikapsul.com.tr/urun/bebevit-bebek-devam-sutu-400-gr-12-18-ay-no-3",
+  "sourceImage": "https://www.iyikapsul.com.tr/idea/on/85/myassets/products/223/bebevit-3.jpg?revision=1763372271",
+  "retrievedDate": "2026-12-19",
+  "sourceDimensions": [
+    1512,
+    1512
+  ],
+  "sourceFile": "source.jpg",
+  "derivative": "normalized-candidate.webp",
+  "sourceSha256": "495ca9cdec3049a0ffc82725be4d0aa42632efb9fa0a0f8f45903e9259d9be26",
+  "normalizedSha256": "5e3edb9b65377702eb63f10f20a2a68459c764c27df865cee7f1d8b0032ef2d6",
+  "imageOrigin": "retailer_packshot",
+  "reconstruction": false,
+  "transform": "Cropped package bounds with 5 px margin, aspect preserved, centered on 1600x1600 pure white RGB canvas, 82% long side, lossless WebP.",
+  "status": "published_gallery_reference",
+  "ownerVisualDecision": "approved_for_gallery_only",
+  "rightsStatus": "not_reviewed",
+  "note": "Turkish retailer stage and pack size match. Iranian import label has not been independently verified.",
+  "ownerDecisionDate": "2026-12-19",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "publicationScope": "standalone_visual_reference"
+}

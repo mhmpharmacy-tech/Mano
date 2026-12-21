@@ -1,0 +1,155 @@
+{
+  "scope": "package_identification_only",
+  "checkedOn": "2026-12-20",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "rights": "owner_attested_exact_file",
+  "items": [
+    {
+      "originalPath": "docs/review/care-packshot-originals/IMG_6427.jpeg",
+      "originalSha256": "a096205a8f3defc64cf8bcc81e4547fe51c505f7b02a890002eec1043be3bd0e",
+      "originalSize": [
+        447,
+        447
+      ],
+      "nameFa": "ویتوکید مولتی‌ویتامین الحاوی",
+      "sourceUrl": "https://sabads.com/product/alhavi-vitokid/",
+      "decision": "replaced_with_authorized_clean_source",
+      "notes": "بطری ۳۰ میلی‌لیتری بدون جعبه؛ منبع تصویر مستقل از تصویر قبلی است.",
+      "catalogKey": "pack:vitokid-alhavi-multivitamin-30",
+      "normalizedSha256": "76b3aee339ca97761c4f0b7696a4a02ddaeaddd57658b9c14c04fefb33eb2154",
+      "replacementSourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zahravi-Vito-kid-Multivitamin-Drop2.jpg",
+      "replacementOriginalSha256": "14de8a017f1b1fb179e9af464c50fa15cba982726f733df2f191ba402798b57a",
+      "replacementOriginalPath": "docs/review/care-packshot-originals/authorized-asamdaroo-vitokid-30.jpg",
+      "replacementRights": "owner_attested_exact_retail_file"
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/IMG_6428.webp",
+      "originalSha256": "e012207d70699d8e462ac96caf989d979bd5a3f24c4332bd84d647589fc3a96c",
+      "originalSize": [
+        200,
+        200
+      ],
+      "nameFa": "ویتارول خوارزمی D3",
+      "sourceUrl": "https://darunet.com/product/kharazmi-vitarol/",
+      "decision": "identity_photo_added",
+      "catalogKey": "pack:vitarol-kharazmi-d3-30",
+      "normalizedSha256": "8e67ad1e3cd1ea6ac7c915e59254c73fc3e81312de987138e817363fb50db954",
+      "notes": "اصل ۲۰۰ پیکسل؛ جزئیات برچسب قابل تأیید نیست."
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/IMG_6429.jpeg",
+      "originalSha256": "18d504995e9a5769bb20e27eac401b53dd5db7fd5f9e8ef7f4bd5223615ff2f5",
+      "originalSize": [
+        447,
+        447
+      ],
+      "nameFa": "کلسیم ساپلکس",
+      "sourceUrl": "https://darunet.com/product/شربت-کلسیم-ساپلکس/",
+      "decision": "replaced_with_authorized_clean_source",
+      "notes": "جعبه و بطری ۳۰۰ میلی‌لیتری؛ منبع کم‌وضوح است و بزرگ‌نمایی جزئیات تازه ایجاد نمی‌کند.",
+      "catalogKey": "pack:supplex-calcium-300",
+      "normalizedSha256": "44b518818092634f2498c6c1bb2d2f60a3f2863f16f7fdfe2f380829eb63622e",
+      "replacementSourceImageUrl": "https://witalife.com/wp-content/uploads/2023/08/14265421625202171112.jpg",
+      "replacementOriginalSha256": "4c762c7578ec1f63ed5c9c5b9924ac6ce1d389214753c4978ad584707b3a2256",
+      "replacementOriginalPath": "docs/review/care-packshot-originals/authorized-witalife-supplex-calcium-300.jpg",
+      "replacementRights": "owner_attested_exact_retail_file"
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/IMG_6430.jpeg",
+      "originalSha256": "acadf6795a7a979895d7112865dc659acfd5ac91dfc78368e3fd7587040a713d",
+      "originalSize": [
+        447,
+        447
+      ],
+      "nameFa": "کلسی‌کر",
+      "sourceUrl": "https://darooshafa.com/product/شربت-200-میل-کلسی-کر/",
+      "decision": "existing_family:kharazmi-calcicare-200_keep_existing_visual",
+      "notes": "نام شرکت و نسخه دقیق از تصویر جلو قطعی نیست؛ با کلسی‌کر خوارزمی مقایسه شود."
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/IMG_6431.jpeg",
+      "originalSha256": "f38006364a38c0b2bf4e3e831fdc4dbcf8ffbc5178861d585ca4a6e195f06f78",
+      "originalSize": [
+        447,
+        447
+      ],
+      "nameFa": "نیو کلسیم سافت آپوویتال",
+      "sourceUrl": "https://hivaj.com/product/apovital-new-calcium-soft-syrup/",
+      "decision": "identity_photo_added",
+      "catalogKey": "pack:apovital-new-calciumsoft-200",
+      "normalizedSha256": "b2d3074219bbbefad0005c3d7c2ef1a941e467e12ab52b3e73993cc8053a8f1c",
+      "notes": "با کلسیم سافت ۱۵۰ میلی‌لیتر یکسان فرض نشود."
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/IMG_6432.webp",
+      "originalSha256": "84f9a1769ea711374b1afb488fb215375bfbc6c3cefffb5b27756371695aa0b2",
+      "originalSize": [
+        1000,
+        1000
+      ],
+      "nameFa": "کلسی‌جوی لیکوئید ویواکیدز",
+      "sourceUrl": "https://mosbatesabz.com/product/vivakids-calcijoy-liquid/",
+      "decision": "identity_photo_added",
+      "catalogKey": "pack:vivakids-calcijoy-200",
+      "normalizedSha256": "c34a039d13820a022f25a05405590672aa19d92b3d9bbba606eec2932a7b71ba",
+      "notes": "برچسب جلو خواناست؛ ترکیب عددی و دستور مصرف بررسی نشده."
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/IMG_6433.jpeg",
+      "originalSha256": "46422d72467eabd64693e45a33686a8dfe5db67d8ca1b59a02c8abdbcd2e6ab0",
+      "originalSize": [
+        554,
+        554
+      ],
+      "nameFa": "کلسیم خوارزمی",
+      "sourceUrl": "https://darunet.com/product/kharazmi-calcium-syrup/",
+      "decision": "identity_photo_added",
+      "catalogKey": "pack:kharazmi-calcium-200",
+      "normalizedSha256": "45ccbc62531f2eccc76628fde3c442e10a13f1679eb217f536004755b736ff4c",
+      "notes": "جعبه بدون بطری؛ با کلسی‌کر متفاوت است."
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/IMG_6434.jpeg",
+      "originalSha256": "de35789f2f98d849296feb356ba8344d7302c1fa56864714c12c6c9460265702",
+      "originalSize": [
+        447,
+        447
+      ],
+      "nameFa": "نورا کلسی پلاس",
+      "sourceUrl": "https://witalife.com/product/نورا-کلسی-پلاس/",
+      "decision": "identity_photo_added",
+      "catalogKey": "pack:nora-calci-plus",
+      "normalizedSha256": "78beda40743f868a589b9e1b70810584e546ed37a379c6e36c5e52589de2a3be",
+      "notes": "حجم باید با پشت بسته تأیید شود؛ الگوی پس‌زمینه در اصل وجود دارد."
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/IMG_6435.jpeg",
+      "originalSha256": "fd30fbbd708f7c97d7e90e42b1b2654c2147b0183904ecc79c5e75aa3604b21d",
+      "originalSize": [
+        447,
+        447
+      ],
+      "nameFa": "ژله رویال پلاس مولتی‌ویتامین یوروویتال",
+      "sourceUrl": "https://www.eurho-vital.com/produkte/eurho-vital-gelee-royal-multivitamin/",
+      "decision": "identity_photo_added",
+      "catalogKey": "pack:eurho-vital-gelee-royal-plus-200",
+      "normalizedSha256": "3f84172d86bc0a36a63002d1a77fd43e50bbd9949dbadfdc42f46a3a0101118b",
+      "notes": "نام از تطبیق با منبع سازنده شناسایی شد؛ نسخه بازار ایران نیازمند تطبیق است."
+    },
+    {
+      "originalPath": "docs/review/care-packshot-originals/IMG_6436.webp",
+      "originalSha256": "07d0c2be9481e746ebb6ced3ec86de9fb879d21cbcc0829c98176d7da06ab547",
+      "originalSize": [
+        450,
+        450
+      ],
+      "nameFa": "کلسیترا سوپرابیون",
+      "sourceUrl": "https://darunet.com/product/suprabion-calcitra-syrup/",
+      "decision": "identity_photo_added",
+      "catalogKey": "pack:suprabion-calcitra-200",
+      "normalizedSha256": "94228959bfdbd61f471af37f63190a67d8459a686d36b55c15debb829d3dcca0",
+      "notes": "غلظت‌ها از نمای جلو تأیید نشده‌اند."
+    }
+  ]
+}

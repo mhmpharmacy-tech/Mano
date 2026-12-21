@@ -115,6 +115,16 @@ const LegacyCareCardsScreen: React.FC = () => {
   };
 
   const handlePrintCard = (card: CareCardEntry) => {
+    const tableRows = card.summaryLinesFa
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const colonIdx = line.indexOf(':');
+        if (colonIdx > 0 && colonIdx < 36) {
+          return [line.slice(0, colonIdx).trim(), line.slice(colonIdx + 1).trim()];
+        }
+        return ['جزئیات ثبت‌شده', line];
+      });
     const ok = openSafePrintableClinicalSheet({
       titleFa: card.titleFa,
       subtitleFa: card.subtitleFa,
@@ -122,12 +132,26 @@ const LegacyCareCardsScreen: React.FC = () => {
       // The saved summary already contains the child's identity at card creation.
       // Never add the currently selected child's identity to a historical card.
       generatedAtFa: card.createdAtLabelFa,
-      sections: [
-        {
-          headingFa: 'اقلام و خلاصه کارت مراقبت',
-          linesFa: card.summaryLinesFa,
-        },
+      metaPairs: [
+        { labelFa: 'نوع کارت', valueFa: card.badgeFa },
+        { labelFa: 'تاریخ تنظیم', valueFa: card.createdAtLabelFa },
       ],
+      tables:
+        tableRows.length > 0
+          ? [
+              {
+                headingFa: 'اقلام و خلاصه کارت مراقبت کودک',
+                captionFa: 'چاپ استاندارد راست‌چین A4 جهت ارائه به پزشک، داروساز یا مراقب دوم',
+                columnsFa: ['عنوان', 'مقدار / توضیح ثبت‌شده'],
+                rowsFa: tableRows,
+                boldColumns: [0],
+              },
+            ]
+          : [],
+      sections:
+        tableRows.length === 0
+          ? [{ headingFa: 'اقلام و خلاصه کارت مراقبت', linesFa: card.summaryLinesFa }]
+          : [],
       disclaimerFa: card.footerNoteFa,
     });
     if (!ok) {
@@ -190,11 +214,25 @@ const LegacyCareCardsScreen: React.FC = () => {
         onBackHome={() => navigate({ name: 'home' })}
       />
 
-      <div className="mano-sheet-section mano-sheet-band-info">
+      <div className="mano-sheet-section mano-sheet-band-info space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-bold text-[var(--mano-ink)]">
+            برای تهیه برگه کامل A4 شامل فاویسم، حساسیت‌ها، تب/دارو، رشد WHO، آزمایش‌ها و یادداشت‌ها:
+          </div>
+          <button
+            type="button"
+            data-testid="care-cards-open-visit-sheet-btn"
+            onClick={() => navigate({ name: 'visit-sheet' })}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--mano-primary)] px-4 text-xs font-extrabold text-[var(--mano-on-primary)] hover:bg-[var(--mano-primary-hover)]"
+          >
+            <Printer className="h-4 w-4 shrink-0" />
+            <span>باز کردن برگه ویزیت و PDF جامع</span>
+          </button>
+        </div>
         <PharmacyClinicSummaryCard embedded />
       </div>
 
-      <div className="mano-sheet-section no-print"><MedicationUseEducation newTab /></div>
+      <p className="mano-sheet-section text-sm leading-7 text-[var(--mano-muted)]" data-testid="local-care-summary-notice">این کارت‌ها خلاصه اطلاعات ثبت‌شده در همین دستگاه هستند؛ دستور صادرشده یا تأییدشده داروساز نیستند.</p>
 
       {/* Connected 2-column hairline layout on tablets & desktop */}
       <div className="mano-split-grid">
@@ -244,6 +282,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                 <button
                   key={opt.id}
                   type="button"
+                  aria-pressed={cardType === opt.id}
                   onClick={() => setCardType(opt.id)}
                   className={`mano-tactile min-h-[48px] rounded-xl border px-3.5 text-xs font-bold ${
                     cardType === opt.id
@@ -340,7 +379,7 @@ const LegacyCareCardsScreen: React.FC = () => {
                           className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-[var(--mano-info)] bg-[var(--mano-info-soft)] px-3 text-xs font-bold text-[var(--mano-info-ink)] hover:bg-[var(--mano-info-soft-hover)]"
                         >
                           <Printer className="h-4 w-4 shrink-0" />
-                          <span>چاپ / PDF</span>
+                          <span>خروجی PDF استاندارد</span>
                         </button>
                         <button
                           type="button"
@@ -413,7 +452,8 @@ const LegacyCareCardsScreen: React.FC = () => {
                             titleFa: 'سابقه پیگیری منزل کودک',
                             subtitleFa: rec.careCardTitleFa,
                             badgeFa: rec.headlineFa,
-                            childSummaryFa: `کودک: ${childProfile.aliasFa}`,
+                            // The persisted handoff retains the identity at the time of follow-up.
+                            // Never attach the currently selected child's identity to a historical report.
                             generatedAtFa: rec.createdAtLabelFa,
                             sections: [
                               {
@@ -444,6 +484,12 @@ const LegacyCareCardsScreen: React.FC = () => {
             )}
           </DisclosureSection>
         </div>
+      </div>
+      <div className="mano-sheet-section no-print">
+        <details className="rounded-xl border border-[var(--mano-border)]" data-testid="care-general-education">
+          <summary className="min-h-[48px] cursor-pointer p-3 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2">راهنمای عمومی مصرف دارو</summary>
+          <MedicationUseEducation newTab />
+        </details>
       </div>
     </div>
   );

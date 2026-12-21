@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-22",
+  "scope": "visual_identification_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "added": [
+    {
+      "key": "pack:shelf-eurho-zinkplus-for-teens-60",
+      "originalPath": "docs/review/source-originals/20261222-shelf-6609/IMG_6608(1).webp",
+      "originalSha256": "f3d13680219e50b96f20bfa0b4cb68596033364b3e37a1b4b5501bc183166612",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/52ed6733bb1f7f96edaf2bcaff966f4a10a03d4b47787b22572e3c6fe1d8adc6.webp",
+      "displaySha256": "52ed6733bb1f7f96edaf2bcaff966f4a10a03d4b47787b22572e3c6fe1d8adc6",
+      "sourcePage": "https://ebneyamin.ir/Store/eurho-vital-zinc-plus-for-teens-60-softgels/",
+      "derivation": "photographic_crop_white_background",
+      "crop": [
+        123,
+        484,
+        807,
+        1534
+      ],
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "key": "pack:shelf-my-eczo-pharma-urea-5-75",
+      "originalPath": "docs/review/source-originals/20261222-shelf-6609/IMG_6605(2).webp",
+      "originalSha256": "e7e3ceabde453db488bbc209a8dc5b8245825efd26eae54ef185c9c49332316b",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/a10f0b5d08bb25612499600e6e73128b98a576ef46be42c74415aa3f79e05145.webp",
+      "displaySha256": "a10f0b5d08bb25612499600e6e73128b98a576ef46be42c74415aa3f79e05145",
+      "sourcePage": "https://www.ramin24.com/products/84852",
+      "derivation": "photographic_crop_white_background",
+      "crop": [
+        407,
+        407,
+        751,
+        1293
+      ],
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    },
+    {
+      "key": "pack:shelf-dermangeline-baby-fusion-water-spf40-50",
+      "originalPath": "docs/review/source-originals/20261222-shelf-6609/IMG_6606(1).webp",
+      "originalSha256": "2108b79063b2f88b0cd901d79e1befb54dbab17e5c8bf180efe02d74f8efb9cb",
+      "displayPath": "/assets/images/shelf-reference-reconstructions/0a8a22fa2f1945ad2ad6564fd6d63371dbc2b7b5da13db57863b2eccc147d17d.webp",
+      "displaySha256": "0a8a22fa2f1945ad2ad6564fd6d63371dbc2b7b5da13db57863b2eccc147d17d",
+      "sourcePage": "https://ebneyamin.ir/Store/dermangeline-spf40-baby-fusion-water-sunscreen-cream-50-ml/",
+      "derivation": "photographic_crop_white_background",
+      "crop": [
+        302,
+        311,
+        1004,
+        1405
+      ],
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false
+    }
+  ],
+  "originals": [
+    {
+      "file": "IMG_6605(2).webp",
+      "path": "docs/review/source-originals/20261222-shelf-6609/IMG_6605(2).webp",
+      "sha256": "e7e3ceabde453db488bbc209a8dc5b8245825efd26eae54ef185c9c49332316b",
+      "matchedKeys": [
+        "pack:shelf-my-eczo-pharma-urea-5-75"
+      ]
+    },
+    {
+      "file": "IMG_6609(3).webp",
+      "path": "docs/review/source-originals/20261222-shelf-6609/IMG_6609(3).webp",
+      "sha256": "d4d75aad872e65576f22482d3eb80a4b6d4642a142b0e928f39dcd0b27ef514a",
+      "matchedKeys": [
+        "pack:eurho-vital-multiplus-kids-60"
+      ]
+    },
+    {
+      "file": "IMG_6608(1).webp",
+      "path": "docs/review/source-originals/20261222-shelf-6609/IMG_6608(1).webp",
+      "sha256": "f3d13680219e50b96f20bfa0b4cb68596033364b3e37a1b4b5501bc183166612",
+      "matchedKeys": [
+        "pack:shelf-eurho-zinkplus-for-teens-60"
+      ]
+    },
+    {
+      "file": "IMG_6606(1).webp",
+      "path": "docs/review/source-originals/20261222-shelf-6609/IMG_6606(1).webp",
+      "sha256": "2108b79063b2f88b0cd901d79e1befb54dbab17e5c8bf180efe02d74f8efb9cb",
+      "matchedKeys": [
+        "pack:shelf-dermangeline-baby-fusion-water-spf40-50"
+      ]
+    },
+    {
+      "file": "IMG_6577(1).webp",
+      "path": "docs/review/source-originals/20261222-shelf-6609/IMG_6577(1).webp",
+      "sha256": "d266d693f84f73f9832de4cfe1f9ebfcde7253d19deea290664a7c09bffaa552",
+      "matchedKeys": [
+        "pack:hydroderm-cradle-cap-30"
+      ]
+    },
+    {
+      "file": "IMG_6583(1).webp",
+      "path": "docs/review/source-originals/20261222-shelf-6609/IMG_6583(1).webp",
+      "sha256": "3bd69139615881184607d5814a69b07faf32edfbe64e0e105090155ef76aaffa",
+      "matchedKeys": [
+        "pack:sivand-calendula-vitamin-e-baby-soap"
+      ]
+    },
+    {
+      "file": "IMG_6569(1).webp",
+      "path": "docs/review/source-originals/20261222-shelf-6609/IMG_6569(1).webp",
+      "sha256": "94bfd4f43348925de0f4b4e2b41dc0ba011072050cb621a9b039841828e4f72b",
+      "matchedKeys": [
+        "base:takgene-biokid"
+      ]
+    },
+    {
+      "file": "IMG_6563(1).webp",
+      "path": "docs/review/source-originals/20261222-shelf-6609/IMG_6563(1).webp",
+      "sha256": "1bc0a51f79723fba1cd6c39d6d7479dff1d0dd70999a9ef8a4e764531624d17c",
+      "matchedKeys": [
+        "pack:shelf-persica"
+      ]
+    },
+    {
+      "file": "IMG_6560(1).webp",
+      "path": "docs/review/source-originals/20261222-shelf-6609/IMG_6560(1).webp",
+      "sha256": "ecc044e6427a6216d5870f6820a68e8988c1fa2d0169c7308a682dbe220fd2f8",
+      "matchedKeys": [
+        "pack:shelf-myrtex"
+      ]
+    },
+    {
+      "file": "IMG_6558(2).webp",
+      "path": "docs/review/source-originals/20261222-shelf-6609/IMG_6558(2).webp",
+      "sha256": "4875d106ac690b5d615184904bfa48639c0ab413fc0ef701d3031223fa6a353a",
+      "matchedKeys": [
+        "pack:shelf-babysed",
+        "family:bb-cold-goldaru",
+        "pack:shelf-senagol"
+      ]
+    }
+  ],
+  "notes": [
+    "Existing assets retained for matching products. BB Cold uses the existing family representative; pack size is not established by this shelf photo.",
+    "New derivatives are isolated photographs; the existing reconstruction display category marks them as unverified visual aids. Adjacent cropped packages were not identified."
+  ]
+}

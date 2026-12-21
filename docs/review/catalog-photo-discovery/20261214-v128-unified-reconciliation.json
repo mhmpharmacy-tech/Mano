@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "scope": "V128 unified remaining image-group reconciliation",
+  "baselineRemainingGroups": 99,
+  "baselineProductRecords": 182,
+  "reviewOnly": true,
+  "sourcePullRequests": [
+    {
+      "number": 345,
+      "scope": "FerroFort quarantine; low-resolution candidate not label-verified",
+      "decision": "keep-blocked"
+    },
+    {
+      "number": 354,
+      "scope": "Eight pinned public-source packshot candidates",
+      "decision": "reconcile-against-current-main-before-import"
+    },
+    {
+      "number": 356,
+      "scope": "33 held groups candidate recovery",
+      "decision": "review-only-no-auto-approval"
+    },
+    {
+      "number": 359,
+      "scope": "27 held groups alternate sources",
+      "decision": "review-only-no-auto-approval"
+    }
+  ],
+  "rules": {
+    "doNotBlockOnPr408": true,
+    "doNotAutoApproveCandidateImages": true,
+    "verifyExactIranianPackaging": true,
+    "verifyStrengthFormManufacturer": true,
+    "doNotRemoveSafetyTests": true,
+    "doNotClaimCoverageIncreaseWithoutMergedMappings": true
+  },
+  "nextAction": "Compare candidate product keys and hashes against current main mappings, then import only verified nonduplicate assets."
+}

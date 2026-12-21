@@ -4,11 +4,18 @@ import { ALL_ARTICLES } from '../data/contentRepository.ts';
 import { scoreMatch, toPersianDigits } from '../domain/persianNormalizer.ts';
 import { useMano } from '../state/ManoStore.tsx';
 import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
+import { resolveClinicalAge } from '../domain/clinicalAge.ts';
+import { ageBandFromExactMonths } from '../domain/homePriority.ts';
 
 export const TopicsScreen: React.FC = () => {
-  const { navigate } = useMano();
+  const { navigate, childProfile, vaccineBirthDateEpochMs } = useMano();
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('همه');
+  const [matchChildAge, setMatchChildAge] = useState(false);
+
+  const profileAge = resolveClinicalAge(childProfile, vaccineBirthDateEpochMs);
+  const childAgeMonths = profileAge.status === 'known' ? profileAge.ageMonths : null;
+  const childAgeBand = childAgeMonths !== null ? ageBandFromExactMonths(childAgeMonths) : null;
 
   const categories = useMemo(
     () => ['همه', ...Array.from(new Set(ALL_ARTICLES.map((a) => a.categoryFa)))],
@@ -18,12 +25,13 @@ export const TopicsScreen: React.FC = () => {
   const visible = useMemo(() => {
     return ALL_ARTICLES.filter((a) => {
       const catOk = selectedCategory === 'همه' || a.categoryFa === selectedCategory;
+      const ageOk = !matchChildAge || childAgeBand === null || a.ageBands.includes(childAgeBand);
       const queryOk =
         !query.trim() ||
         scoreMatch(query, [a.titleFa, a.subtitleFa, a.categoryFa, ...a.keyTakeawaysFa]) > 0;
-      return catOk && queryOk;
+      return catOk && ageOk && queryOk;
     });
-  }, [query, selectedCategory]);
+  }, [query, selectedCategory, matchChildAge, childAgeBand]);
 
   return (
     <div className="mano-sheet" data-testid="topics-screen">
@@ -66,6 +74,31 @@ export const TopicsScreen: React.FC = () => {
             placeholder="جست‌وجو در مقالات..."
             className="mano-input pr-9 pl-3 text-xs"
           />
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-testid="topics-match-child-age-chip"
+            aria-pressed={matchChildAge}
+            onClick={() => setMatchChildAge((v) => !v)}
+            className={`min-h-[44px] rounded-full border px-3.5 text-xs font-extrabold transition-colors ${
+              matchChildAge
+                ? 'border-[var(--mano-primary)] bg-[var(--mano-primary)] text-[var(--mano-on-primary)]'
+                : 'border-[var(--mano-primary-border)] bg-[var(--mano-surface)] text-[var(--mano-primary)]'
+            }`}
+          >
+            متناسب با سن کودک من
+            {childAgeMonths !== null ? ` (${toPersianDigits(String(childAgeMonths))} ماه)` : ''}
+          </button>
+          {matchChildAge && childAgeBand === null ? (
+            <button
+              type="button"
+              onClick={() => navigate({ name: 'my-child' })}
+              className="min-h-[44px] text-xs font-bold text-[var(--mano-primary)] underline"
+            >
+              برای فیلتر دقیق، سن کودک را در پرونده ثبت کنید
+            </button>
+          ) : null}
         </div>
       </div>
 

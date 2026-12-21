@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  GROWTH_METRICS,
   buildWhoCurves,
   type ChildSexId,
   type GrowthMetricId,
@@ -23,10 +24,11 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
   historyPoints,
   embedded = false,
 }) => {
+  const maxAge = GROWTH_METRICS[metricId].maxAgeMonths;
   // Separate supine length and standing height so no line or band bridges the method change.
   const segments = metricId === 'height_for_age'
     ? [buildWhoCurves(metricId, sex, 0, 23.999999, 2), buildWhoCurves(metricId, sex, 24, 60, 2)]
-    : [buildWhoCurves(metricId, sex, 0, 60, 2)];
+    : [buildWhoCurves(metricId, sex, 0, maxAge, metricId === 'head_circumference_for_age' ? 1 : 2)];
 
   const width = 620;
   const height = 280;
@@ -37,17 +39,19 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
   const plotW = width - padLeft - padRight;
   const plotH = height - padTop - padBottom;
 
+  const matchingHistory = historyPoints
+    .filter((h) => h.metricId === metricId && h.sex === sex && h.ageMonths >= 0 && h.ageMonths <= maxAge)
+    .sort((a, b) => a.ageMonths - b.ageMonths);
+
   const allVals = segments.flatMap(curves => [...curves.p3, ...curves.p97]);
   if (assessment) allVals.push(assessment.measuredValue);
-  historyPoints
-    .filter((h) => h.metricId === metricId && h.sex === sex)
-    .forEach((h) => allVals.push(h.measuredValue));
+  matchingHistory.forEach((h) => allVals.push(h.measuredValue));
 
   const minVal = Math.floor(Math.min(...allVals) * 0.92);
   const maxVal = Math.ceil(Math.max(...allVals) * 1.05);
   const valRange = Math.max(1, maxVal - minVal);
 
-  const xForMonth = (m: number) => padLeft + (m / 60) * plotW;
+  const xForMonth = (m: number) => padLeft + (m / maxAge) * plotW;
   const yForVal = (v: number) => padTop + plotH - ((v - minVal) / valRange) * plotH;
 
   const buildPath = (curves: ReturnType<typeof buildWhoCurves>, arr: number[]) =>
@@ -70,9 +74,24 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
   ].join(' ');
 
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => minVal + t * valRange);
-  const xMonthsTicks = [0, 12, 24, 36, 48, 60];
+  const xMonthsTicks = metricId === 'head_circumference_for_age'
+    ? [0, 6, 12, 18, 24]
+    : [0, 12, 24, 36, 48, 60];
 
-  const matchingHistory = historyPoints.filter((h) => h.metricId === metricId && h.sex === sex);
+  const trendSegments = metricId === 'height_for_age'
+    ? [
+        matchingHistory.filter((h) => h.ageMonths < 24),
+        matchingHistory.filter((h) => h.ageMonths >= 24),
+      ].filter((seg) => seg.length >= 2)
+    : matchingHistory.length >= 2
+      ? [matchingHistory]
+      : [];
+
+  const metricTitleFa = metricId === 'weight_for_age'
+    ? 'وزن برای سن'
+    : metricId === 'head_circumference_for_age'
+      ? 'دور سر برای سن (۰ تا ۲۴ ماه)'
+      : 'قد برای سن';
 
   return (
     <div
@@ -82,7 +101,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="font-display-fa text-sm font-bold text-[var(--mano-ink)]">
-            منحنی استاندارد سازمان جهانی بهداشت (WHO) — {metricId === 'weight_for_age' ? 'وزن برای سن' : 'قد برای سن'} (
+            منحنی استاندارد سازمان جهانی بهداشت (WHO) — {metricTitleFa} (
             {sex === 'boy' ? 'پسر' : 'دختر'})
           </h3>
           <p className="text-xs text-[var(--mano-muted)]">
@@ -93,6 +112,7 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
 
       <div className="w-full overflow-x-auto">
         <svg
+          direction="ltr"
           viewBox={`0 0 ${width} ${height}`}
           className="w-full min-w-[440px]"
           role="img"
@@ -188,16 +208,33 @@ export const WhoGrowthChartCard: React.FC<WhoGrowthChartCardProps> = ({
             </text>
           ))}
 
+          {/* Chronological Trend Polyline */}
+          {trendSegments.map((seg, sIdx) => (
+            <polyline
+              key={`trend-${sIdx}`}
+              data-testid="who-growth-trend-line"
+              fill="none"
+              points={seg.map((pt) => `${xForMonth(pt.ageMonths).toFixed(1)},${yForVal(pt.measuredValue).toFixed(1)}`).join(' ')}
+              className="stroke-[var(--mano-info)]"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          ))}
+
           {/* Saved History Points */}
           {matchingHistory.map((pt) => (
-            <circle
-              key={pt.id}
-              cx={xForMonth(pt.ageMonths)}
-              cy={yForVal(pt.measuredValue)}
-              r="4.5"
-              className="fill-[var(--mano-info)] stroke-[var(--mano-surface)]"
-              strokeWidth="1.5"
-            />
+            <g key={pt.id}>
+              <circle
+                cx={xForMonth(pt.ageMonths)}
+                cy={yForVal(pt.measuredValue)}
+                r="4.5"
+                className="fill-[var(--mano-info)] stroke-[var(--mano-surface)]"
+                strokeWidth="1.5"
+              >
+                <title>{`${toPersianDigits(pt.ageMonths)} ماه — ${toPersianDigits(pt.measuredValue)} ${GROWTH_METRICS[metricId].unitFa}`}</title>
+              </circle>
+            </g>
           ))}
 
           {/* Active Assessment Point */}

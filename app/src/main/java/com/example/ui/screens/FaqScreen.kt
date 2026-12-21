@@ -164,7 +164,7 @@ fun FaqScreen(
             severity = AlertSeverity.DANGER,
             title = "یادآوری فوری ایمنی بالینی",
             body =
-              "این جست‌وجو شامل موضوع پرخطر است. در تب نوزاد زیر ۳ ماه (≥ ۳۸ درجه)، تنگی نفس، تشنج یا بی‌حالی شدید بلافاصله به اورژانس ۱۱۵ مراجعه کنید.",
+              "این جست‌وجو شامل موضوع پرخطر است. در تب نوزاد زیر ۳ ماه (≥ ۳۸ درجه)، تنگی نفس، تشنج یا بی‌حالی شدید بلافاصله به اورژانس اطفال مراجعه کنید.",
             showCautionMascot = true,
             actionLabel = "بررسی گام‌به‌گام علائم خطر",
             onAction = onNavigateSymptoms,
@@ -198,10 +198,10 @@ fun FaqScreen(
               Box(
                 modifier =
                   Modifier
-                    .width(4.dp)
-                    .height(26.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(sageAccent)
+.width(4.dp)
+.height(26.dp)
+.clip(RoundedCornerShape(50))
+.background(sageAccent)
               )
               Column {
                 LtrText(text = "MANO Evidence Assistant", color = sageAccent)
@@ -432,13 +432,13 @@ fun FaqScreen(
             colors = CardDefaults.cardColors(containerColor = if (expanded) MaterialTheme.colorScheme.surface else ManoTheme.colors.elevated),
             modifier =
               Modifier
-                .fillMaxWidth()
-                .manoSmoothEntrance(
+.fillMaxWidth()
+.manoSmoothEntrance(
                   staggerIndex = index.coerceAtMost(6),
                   distanceDp = 12.dp,
                   entranceKey = selectedCategory ?: "ALL",
                 )
-                .testTag("faq_card_${faq.id}"),
+.testTag("faq_card_${faq.id}"),
           ) {
             Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
               Row(

@@ -1,0 +1,258 @@
+{
+  "date": "2026-12-17",
+  "main": "3d18dea200f749efc49d757df8dbc333d785d90b",
+  "scope": "search-result topic discovery, not search-query logs or customer interviews; no measured demand or clinical approval",
+  "sources": {
+    "ironFAQ": {
+      "url": "https://www.kapd.ir/faq/",
+      "kind": "professional FAQ; question signal only",
+      "date": "2026-12-17"
+    },
+    "ironRetail": {
+      "url": "https://ebneyamin.ir/Store/pedia-best-iron-drop-30-ml/",
+      "kind": "retailer FAQ; not clinical authority or verified formulation",
+      "date": "2026-12-17"
+    },
+    "ironDoctor": {
+      "url": "https://drhosseyni.com/iron-supplement-duration-for-babies/",
+      "kind": "professional article; question signal, not independent evidence review",
+      "date": "2026-12-17"
+    },
+    "zincArticle": {
+      "url": "https://www.darmankade.com/blog/zinc-sulfate-syrup/",
+      "kind": "educational competitor article; topic signal",
+      "date": "2026-12-17"
+    },
+    "zincRetail": {
+      "url": "https://www.davacenter.com/product/eurho-vital-zink-plus-juice-200-ml/",
+      "kind": "retailer; topic signal only",
+      "date": "2026-12-17"
+    },
+    "zincAge": {
+      "url": "https://digionlinepharmacy.com/product/eurho-vital-zink-plus/",
+      "kind": "retailer; age claim requires local exact label",
+      "date": "2026-12-17"
+    },
+    "formulaCatalog": {
+      "url": "https://daroosanj.com/formula/nan",
+      "kind": "third-party product list, not authority on age/indication/price",
+      "date": "2026-12-17"
+    },
+    "formulaArticle": {
+      "url": "https://ramakdairy.com/blog/infant-formula-for-digestive-problems/",
+      "kind": "commercial educational article; topic signal, not clinical advice",
+      "date": "2026-12-17"
+    },
+    "probioticRetail": {
+      "url": "https://digionlinepharmacy.com/product/pedilact/",
+      "kind": "retailer; topic signal only",
+      "date": "2026-12-17"
+    },
+    "probioticMaker": {
+      "url": "https://artabiotic.com/products/artabiotic-baby-drops/",
+      "kind": "manufacturer page; identity lead, not efficacy approval",
+      "date": "2026-12-17"
+    }
+  },
+  "rows": [
+    {
+      "id": "IRON-01",
+      "questionFa": "آیا قطره آهن باعث تغییر رنگ یا پوسیدگی دندان می‌شود؟",
+      "cluster": "iron",
+      "signal": "FAQ",
+      "sourceIds": [
+        "ironFAQ",
+        "ironRetail",
+        "ironDoctor"
+      ],
+      "reviewGate": "distinguish staining from dental diagnosis; independent clinical review",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "IRON-02",
+      "questionFa": "آیا قطره آهن کودک باعث یبوست می‌شود؟",
+      "cluster": "iron",
+      "signal": "FAQ",
+      "sourceIds": [
+        "ironRetail",
+        "ironDoctor"
+      ],
+      "reviewGate": "formulation-specific tolerability, no stop/change recommendation",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "IRON-03",
+      "questionFa": "تا چه زمانی قطره آهن کودک ادامه دارد؟",
+      "cluster": "iron",
+      "signal": "FAQ",
+      "sourceIds": [
+        "ironDoctor"
+      ],
+      "reviewGate": "Iran national policy, preventive vs therapeutic use, no individual dosing",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "IRON-04",
+      "questionFa": "آیا قطره آهن را می‌توان همراه شیر خشک داد؟",
+      "cluster": "iron",
+      "signal": "FAQ",
+      "sourceIds": [
+        "ironRetail"
+      ],
+      "reviewGate": "exact label and feeding context; do not generalize spacing",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "ZINC-01",
+      "questionFa": "تفاوت زینک سولفات و زینک پلاس چیست؟",
+      "cluster": "zinc",
+      "signal": "comparison",
+      "sourceIds": [
+        "zincArticle",
+        "zincRetail"
+      ],
+      "reviewGate": "elemental zinc per unit, added nutrients, avoid equivalence",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "ZINC-02",
+      "questionFa": "شربت زینک پلاس از چه سنی کاربرد دارد؟",
+      "cluster": "zinc",
+      "signal": "FAQ",
+      "sourceIds": [
+        "zincAge"
+      ],
+      "reviewGate": "each exact Iranian formulation and label; no inferred age",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "ZINC-03",
+      "questionFa": "ترکیبات و مقدار روی در شربت زینک پلاس چگونه مقایسه می‌شود؟",
+      "cluster": "zinc",
+      "signal": "derived comparison",
+      "sourceIds": [
+        "zincRetail",
+        "zincArticle"
+      ],
+      "reviewGate": "elemental versus compound amount; no invented dose",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "FORM-01",
+      "questionFa": "تفاوت شیر خشک AR و Comfort چیست؟",
+      "cluster": "formula",
+      "signal": "derived comparison",
+      "sourceIds": [
+        "formulaCatalog",
+        "formulaArticle"
+      ],
+      "reviewGate": "exact formula class/label, independent guideline and regulatory review",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "FORM-02",
+      "questionFa": "تفاوت شیر خشک HA و LF چیست؟",
+      "cluster": "formula",
+      "signal": "derived comparison",
+      "sourceIds": [
+        "formulaCatalog"
+      ],
+      "reviewGate": "distinguish protein and carbohydrate, no individual selection",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "FORM-03",
+      "questionFa": "تفاوت مراحل شیر خشک نان ۱، ۲ و ۳ چیست؟",
+      "cluster": "formula",
+      "signal": "derived comparison",
+      "sourceIds": [
+        "formulaCatalog"
+      ],
+      "reviewGate": "exact current Iranian stage labels; infant feeding promotion review; no sales or ranking",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "PRO-01",
+      "questionFa": "سویه‌های قطره‌های پروبیوتیک کودک چه تفاوتی دارند؟",
+      "cluster": "probiotic",
+      "signal": "derived comparison",
+      "sourceIds": [
+        "probioticMaker",
+        "probioticRetail"
+      ],
+      "reviewGate": "exact strain, CFU, label and indication-specific evidence",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    },
+    {
+      "id": "PRO-02",
+      "questionFa": "آیا قطره پروبیوتیک باید در یخچال نگهداری شود؟",
+      "cluster": "probiotic",
+      "signal": "derived FAQ",
+      "sourceIds": [
+        "probioticRetail"
+      ],
+      "reviewGate": "manufacturer verified storage, unopened/opened distinction",
+      "status": "research_only",
+      "clinicalApproved": false,
+      "publish": false,
+      "searchVolume": null,
+      "reviewer": null,
+      "canonicalUrl": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "productKey": "family:acetaminophen-pharmachemi-rectal-325",
+  "origin": "generated_reference_reconstruction",
+  "status": "review_candidate_only",
+  "sourceReferencePath": "/assets/images/family-representatives/e444bfc17f6c6ec5f87aedf12f79bed62ddb07fa7360ec97e7485fd44b7b6ae2.webp",
+  "sourceReferenceSha256": "e444bfc17f6c6ec5f87aedf12f79bed62ddb07fa7360ec97e7485fd44b7b6ae2",
+  "identitySource": "https://pillix.ir/medicine/med-eopu",
+  "identityScope": "325 mg rectal suppository by Pharma Chemie, five units; identity cross-check only, Pillix is not an image source",
+  "generatedOriginal": "generated-original.png",
+  "generatedOriginalSha256": "fc078f1c08691c3f62a1b6550746bf2cb86741e240df8f726b171fd705147d4c",
+  "derivative": "normalized-candidate.webp",
+  "derivativeSha256": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706",
+  "normalization": "1600x1600 pure white, longest box side 1312 px, lossless WebP",
+  "limitations": "Generated from the existing 125 mg visual. The exact 325 mg Iranian retail packaging, full logo wording and graphic consistency are not independently verified. An initial draft incorrectly said ten units and was discarded; this revision says five. Not photographic recognition ground truth or verified label.",
+  "ownerVisualApproved": false,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "publicationAllowed": false,
+  "originalFile": "generated-original.png",
+  "originalSha256": "fc078f1c08691c3f62a1b6550746bf2cb86741e240df8f726b171fd705147d4c",
+  "normalizedFile": "normalized-candidate.webp",
+  "normalizedSha256": "6408f6f6359f61c2e8b32caf2c6fad278cbfc63f65f6bb3066aaeb33ce3c8706"
+}

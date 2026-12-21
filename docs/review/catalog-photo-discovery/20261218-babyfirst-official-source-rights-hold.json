@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "scope": "review-only; no source or derived image bytes committed",
+  "observedMain": "c0a443b3f8bdd783dae598d0ec7f90fe0c1bad97",
+  "productKey": "family:seagull-babyfirst-moisture-100",
+  "product": "Baby First Baby Moisturizing Cream, 100 mL",
+  "manufacturer": "Dr. Akhavi Laboratory",
+  "manufacturerProductPage": "https://www.akhavilab.com/fa/product/549.html",
+  "manufacturerOriginalURL": "https://www.akhavilab.com/upload/product/1696233266.jpg",
+  "original": {
+    "width": 3507,
+    "height": 3507,
+    "sha256": "95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73",
+    "format": "JPEG",
+    "watermarkObserved": false,
+    "foregroundLongSidePx": 2183
+  },
+  "currentMain": {
+    "sourceSha256": "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194",
+    "width": 600,
+    "height": 600,
+    "foregroundLongSidePx": 508,
+    "sourceFlag": "inspect_low_resolution"
+  },
+  "privateReviewDerivative": {
+    "width": 1600,
+    "height": 1600,
+    "format": "lossless WebP VP8L",
+    "mode": "RGB",
+    "whiteCorners": true,
+    "foregroundBBox": [
+      581,
+      144,
+      1019,
+      1456
+    ],
+    "foregroundLongSidePx": 1312,
+    "sha256": "717bcdce57be6145f0d267810e769efe68b4f103eb9aa02bc5affc24f062ba9f",
+    "publicationAllowed": true
+  },
+  "identity": "Visually compared with current MANO package: Baby First moisturizer 100 mL, purple cat, prebiotic mark; not the urea cream or a lotion.",
+  "rights": "Manufacturer reserves rights; owner explicitly directs use of image from Persian manufacturer page. No independent license represented.",
+  "manufacturerContactPage": "https://www.akhavilab.com/fa/contact.html",
+  "manufacturerEmail": "info@akhavilab.com",
+  "release": "Owner directed publication using manufacturer's Persian product page; image identity visually reviewed, no clinical approval.",
+  "reviewer": "AI visual and machine screening; no human clinical approval",
+  "publication": {
+    "sourcePath": "/assets/images/published-products/95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73.jpg",
+    "displayPath": "/assets/images/normalized-display/95e31b88c667b808b7ca79a5e089dadbe84d7da8eaf84a4ad1e75380627cfe73.webp",
+    "pendingCI": true
+  }
+}

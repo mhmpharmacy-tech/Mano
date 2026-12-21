@@ -1,0 +1,4209 @@
+{
+  "schemaVersion": 1,
+  "mode": "internal_review_only_nonruntime",
+  "date": "2026-12-17",
+  "baseMain": "667c6e130e4bc16c99c01f26752192f776d5f46d",
+  "policy": "Claim-class mapping is a review candidate only; identity and source claims not independently confirmed for each brand. Existing profiles preserved. No dose, publication, or approval. All source access types explicitly recorded.",
+  "sourceRegister": {
+    "ironAAP": {
+      "url": "https://publications.aap.org/pediatrics/article/158/1/e2026077414/207901/Prevention-Screening-Diagnosis-and-Treatment-of",
+      "date": "2026-06-22",
+      "access": "indexed HTML treatment excerpts; full page inaccessible",
+      "section": "Oral iron treatment and follow-up"
+    },
+    "ironODS": {
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "access": "indexed excerpts",
+      "section": "Health risks from excessive iron; recommended intakes"
+    },
+    "D": {
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "access": "indexed excerpts",
+      "section": "Health Risks from Excessive Vitamin D; UL"
+    },
+    "A": {
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "access": "indexed excerpts",
+      "section": "Preformed vitamin A vs carotenoids; excess"
+    },
+    "Z": {
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "access": "indexed excerpts",
+      "section": "Intakes and deficiency"
+    },
+    "Cu": {
+      "url": "https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/",
+      "access": "indexed excerpts",
+      "section": "Zinc interaction"
+    },
+    "C": {
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "access": "indexed excerpts",
+      "section": "Calcium and bone"
+    },
+    "O": {
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "access": "indexed excerpts",
+      "section": "EPA/DHA and forms"
+    },
+    "multi": {
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx",
+      "access": "indexed excerpts",
+      "section": "Healthy children and immunity"
+    },
+    "pro": {
+      "url": "https://www.espghan.org/dam/jcr%3A299e3330-b1b6-4940-aa72-786501bffff1/2023_Probiotics_ESPGHAN.pdf",
+      "date": "2023",
+      "access": "indexed recommendation excerpts only; full article not inspected",
+      "section": "AAD, acute gastroenteritis"
+    },
+    "aga": {
+      "url": "https://gastro.org/clinical-guidance/role-of-probiotics-in-the-management-of-gastrointestinal-disorders/",
+      "date": "2020",
+      "access": "indexed topic and recommendation draft; final wording needs full verification",
+      "section": "Acute infectious gastroenteritis"
+    },
+    "fda": {
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-raises-concerns-about-probiotic-products-sold-for-use-in-hospitalized-preterm-infants",
+      "date": "2023",
+      "access": "indexed excerpts",
+      "section": "Invasive disease risk in preterm infants"
+    },
+    "arg": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+      "doi": "10.1177/30502225261433767",
+      "date": "2026-03-26",
+      "access": "abstract directly opened and reviewed",
+      "section": "Results and conclusion; low quality studies; final adult height not established"
+    },
+    "pes": {
+      "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+      "access": "indexed excerpts",
+      "section": "Referral criteria"
+    },
+    "weight": {
+      "url": "https://publications.aap.org/pediatrics/article/157/4/e2025075764/206901/Clinical-Practice-Guideline-for-Diagnosis-and",
+      "date": "2026",
+      "access": "indexed excerpts",
+      "section": "Initial assessment and nutritional support"
+    }
+  },
+  "claimClasses": {
+    "iron": {
+      "refs": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "benefit": "پیشگیری یا اصلاح کمبود آهن بسته به سن، رژیم و ارزیابی بالینی؛ درمان کم‌خونی با مکمل‌یاری روتین یکسان نیست.",
+      "limit": "AAP 2026 سولفات آهن را برای درمان اولیه IDA در کودکان خردسال توصیه می‌کند؛ برتری عمومی فرم لیپوزومال یا میکروکپسوله ثابت نشده است. بلع اتفاقی آهن خطرناک است.",
+      "faq": [
+        "آیا آهن گران‌تر الزاماً بهتر است؟ خیر؛ شواهد، آهن عنصری، تحمل و هدف درمان مهم‌اند.",
+        "آیا دو قطره آهن را می‌توان همزمان داد؟ بدون بررسی مجموع آهن خیر."
+      ],
+      "verify": "آهن المنتال، شکل شیمیایی، مقدار در mL/serving، سن، دستور و ترکیبات همراه"
+    },
+    "vitamin_ad": {
+      "refs": [
+        "A",
+        "D",
+        "multi"
+      ],
+      "benefit": "پیشگیری یا اصلاح دریافت ناکافی A و D مطابق سن و برنامه ملی یا ارزیابی حرفه‌ای.",
+      "limit": "دوز پیشگیری، UL و دوز درمانی متفاوت‌اند؛ مجموع دریافت A پیش‌ساخته و D از چند محصول بررسی شود.",
+      "faq": [
+        "آیا همراه مولتی‌ویتامین قابل مصرف است؟ پس از بررسی هم‌پوشانی.",
+        "آیا قطره و میلی‌لیتر یکسان است؟ خیر؛ غلظت و قطره‌چکان همان بسته مهم است."
+      ],
+      "verify": "شکل A، IU یا mcg RAE، D3، مقدار هر قطره/میلی‌لیتر و برنامه ملی"
+    },
+    "d3": {
+      "refs": [
+        "D",
+        "multi"
+      ],
+      "benefit": "تأمین نیاز ویتامین D یا درمان کمبود با برنامه مناسب سن.",
+      "limit": "غلظت‌های متفاوت قابل جایگزینی حجمی نیستند؛ مصرف اضافی می‌تواند هیپرکلسمی ایجاد کند.",
+      "faq": [
+        "آیا نسخه فورت همان حجم نسخه معمولی را دارد؟ خیر؛ باید غلظت بررسی شود."
+      ],
+      "verify": "IU/mL و IU/drop، حجم قطره، غلظت واقعی و ترکیبات همراه"
+    },
+    "probiotic": {
+      "refs": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "benefit": "کاربرد بالقوه وابسته به سویه، اندیکاسیون و جمعیت است؛ شواهد برخی سویه‌ها برای پیشگیری از اسهال مرتبط با آنتی‌بیوتیک متفاوت است.",
+      "limit": "ESPGHAN و AGA در گاستروانتریت حاد یکسان توصیه نمی‌کنند؛ جایگزین ORS نیست؛ نوزاد نارس یا کودک پرخطر نیازمند ارزیابی تخصصی است.",
+      "faq": [
+        "آیا تعداد بیشتر باکتری بهتر است؟ خیر؛ سویه و اندیکاسیون مهم است.",
+        "آیا همه پروبیوتیک‌ها برای اسهال یکسان‌اند؟ خیر."
+      ],
+      "verify": "شناسه سویه، CFU معتبر تا انقضا، نگهداری، سن و تطابق اندیکاسیون"
+    },
+    "arginine": {
+      "refs": [
+        "arg",
+        "pes"
+      ],
+      "benefit": "شواهد محدود درباره سرعت رشد در کودکان پیش از بلوغ با کوتاهی قد ایدیوپاتیک؛ نه اثبات افزایش قد نهایی.",
+      "limit": "مرور نظام‌مند 2026 مطالعات کم‌کیفیت یافت؛ اثر ترکیبی کوچک و در تحلیل ۱۲ ماهه معنادار نبود. به کودکان سالم یا برند خاص تعمیم داده نشود.",
+      "faq": [
+        "آیا قد نهایی را افزایش می‌دهد؟ شواهد کافی نداریم.",
+        "آیا جایگزین بررسی غدد است؟ خیر."
+      ],
+      "verify": "ال‌آرژینین، مقدار هر وعده، اجزای همراه و سن؛ روند رشد و ارزیابی علت"
+    },
+    "appetite": {
+      "refs": [
+        "weight",
+        "pes",
+        "multi"
+      ],
+      "benefit": "در صورت وجود نیاز تغذیه‌ای مشخص، بر اساس علت بدغذایی یا اختلال رشد بررسی شود.",
+      "limit": "بدغذایی به تنهایی اندیکاسیون شربت اشتها نیست؛ شواهد محصول و ترکیب هنوز تأیید نشده.",
+      "faq": [
+        "آیا هر کودک کم‌اشتها نیاز به مکمل دارد؟ خیر؛ ابتدا الگوی تغذیه و رشد بررسی شود."
+      ],
+      "verify": "ترکیبات و مقادیر، سن، شواهد اختصاصی، روند رشد"
+    },
+    "zinc": {
+      "refs": [
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "benefit": "اصلاح دریافت ناکافی روی و کاربردهای مشخص بالینی مطابق راهنما.",
+      "limit": "مصرف اضافی روی می‌تواند جذب مس را مختل کند؛ ادعای تقویت ایمنی عمومی ثابت نیست.",
+      "faq": [
+        "آیا زینک ۵ و ۱۰ یکسان مصرف می‌شوند؟ خیر؛ مقدار روی عنصری و مخرج باید بررسی شود."
+      ],
+      "verify": "روی عنصری در هر mL، فرم نمک و ترکیبات همراه"
+    },
+    "bone": {
+      "refs": [
+        "C",
+        "D",
+        "pes"
+      ],
+      "benefit": "تأمین نیاز کلسیم و سایر ریزمغذی‌ها در صورت دریافت ناکافی.",
+      "limit": "تأمین نیاز استخوان با افزایش قد نهایی فراتر از ظرفیت رشد یکسان نیست.",
+      "faq": [
+        "آیا کلسیم موجب افزایش قطعی قد می‌شود؟ خیر؛ رشد به عوامل متعدد وابسته است."
+      ],
+      "verify": "کلسیم المنتال، D، K، منیزیم و روی؛ دریافت غذایی"
+    },
+    "multi": {
+      "refs": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "benefit": "در رژیم ناکافی یا نیاز اختصاصی، مکمل هدفمند ممکن است مفید باشد.",
+      "limit": "در کودک سالم با تغذیه کافی، مصرف بیشتر از نیاز ضرورت ندارد؛ ادعای پیشگیری عمومی از بیماری جدی ثابت نشده.",
+      "faq": [
+        "آیا مولتی‌ویتامین باعث تقویت قطعی ایمنی می‌شود؟ شواهد کافی برای چنین ادعای عمومی وجود ندارد."
+      ],
+      "verify": "جدول کامل، مقادیر A/D/آهن/روی، سن و هم‌پوشانی"
+    },
+    "omega": {
+      "refs": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "benefit": "تأمین اسیدهای چرب مورد نیاز در صورت نیاز تغذیه‌ای.",
+      "limit": "مقدار روغن ماهی با EPA+DHA یکسان نیست؛ ادعای عمومی افزایش هوش یا قد برای برند ثابت نیست.",
+      "faq": [
+        "آیا ۱۰۰۰ mg روغن ماهی یعنی ۱۰۰۰ mg EPA+DHA؟ خیر."
+      ],
+      "verify": "EPA، DHA، فرم، آلرژن ماهی، A/D/E همراه"
+    }
+  },
+  "rows": [
+    {
+      "key": "base:multi-sanostol",
+      "name": "شربت مولتی سانستول (ساده)",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "155 mL",
+        "manufacturer": "شرکت داروسازی روژین",
+        "authorizationHolder": "شرکت داروسازی روژین"
+      },
+      "existingProfileIds": [
+        "sanostol-multivitamin-carton-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:sanostol-plus-iron",
+      "name": "شربت مولتی ویتامین سانستول پلاس آهن",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین + کلسیم + آهن",
+        "form": "شربت خوراکی",
+        "strength": "آهن 10 mg / 5 mL",
+        "pack": "155 mL",
+        "manufacturer": null,
+        "authorizationHolder": "Rougine Pharmed Co."
+      },
+      "existingProfileIds": [
+        "sanostol-iron-carton-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron",
+        "multi"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS",
+        "multi",
+        "A",
+        "D",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:sanostol-plus-zinc",
+      "name": "شربت مولتی ویتامین سانستول پلاس زینک",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین + روی",
+        "form": "شربت خوراکی",
+        "strength": "روی 5 mg / 5 mL",
+        "pack": "155 mL",
+        "manufacturer": null,
+        "authorizationHolder": "شرکت روژین فارمد"
+      },
+      "existingProfileIds": [
+        "sanostol-zinc-carton-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "multi"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "A",
+        "D",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:vivakids-multivitamin-liquid",
+      "name": "لیکوئید مولتی ویتامین ویواکیدز",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین + مواد معدنی + عصاره انگور",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-vivakids-multivitamin-mineral-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eurhovital-kinder-multivitamin",
+      "name": "شربت کیندر مولتی ویتامین یوروویتال",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_multivitamin_general_zinc"
+      ],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eurhovital-baby-juice",
+      "name": "قطره مولتی ویتامین بیبی جویس یوروویتال",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_multivitamin_general_zinc"
+      ],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:alhavi-vitokid",
+      "name": "قطره مولتی ویتامین ویتوکید الحاوی",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_multivitamin_general_zinc"
+      ],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:meyer-mim-drops",
+      "name": "قطره میم مایر، مولتی‌ویتامین و مینرال حاوی آهن (۳۰ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_multivitamin_general_zinc"
+      ],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:meyer-mim-syrup",
+      "name": "شربت مولتی ویتامین میم اورنج میر",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_multivitamin_general_zinc"
+      ],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:sandrous-multivitamin-zinc",
+      "name": "شربت مولتی ویتامین پلاس زینک سندروس",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_multivitamin_general_zinc"
+      ],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:bsk-liposofer",
+      "name": "قطره آهن لیپوزوفر بنیان سلامت کسری",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:pharmanutra-sideral-gocce",
+      "name": "قطره آهن سیدرال گوچه فارمانوترا (۳۰ میلی‌لیتر همراه ساشه)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_iron_drops_and_liposomal"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [
+        "نسخه بطری و ساشه محلی از نسخه‌های دیگر جدا؛ دستور آماده‌سازی نیازمند تطبیق."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eurhovital-ferrokids",
+      "name": "قطره آهن فروکیدز یوروویتال",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_iron_drops_and_liposomal"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:kimiakala-lipiferr-forte",
+      "name": "قطره آهن لیپیفر فورت کیمیا کالای رازی",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-2"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:abidi-ferro-fort-children",
+      "name": "قطره آهن فروفورت کودکان عبیدی",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": "داروسازی دکتر عبیدی",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:intrapharm-fefol-kids",
+      "name": "قطره آهن ففول کیدز اینترافارم",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [
+        "تعارض ۷ و ۱۴ میلی‌گرم با مخرج نامشخص؛ عدد قابل اجرا ثبت نشود."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:freshmorning-lipoferrous",
+      "name": "قطره آهن لیپوفروس فرش مورنینگ",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_iron_drops_and_liposomal"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:vivakids-ferosis-liposomal",
+      "name": "شربت آهن فروسیس لیپوزومال ویوا کیدز",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_iron_drops_and_liposomal"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eurhovital-zinc-plus",
+      "name": "شربت زینک پلاس یوروویتال",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "روی + ویتامین C + ویتامین‌های گروه B",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "eurhovital-zinc-plus-oral-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:vivakids-zinc-plus",
+      "name": "شربت زینک پلاس ویوا کیدز (۲۰۰ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "claimClassIds": [
+        "zinc"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:alhavi-neo-zinc",
+      "name": "شربت نئوزینک الحاوی",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "claimClassIds": [
+        "zinc"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:alborzdarou-zinc-sulfate",
+      "name": "شربت زینک سولفات البرز دارو (۱۲۰ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "claimClassIds": [
+        "zinc"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:razak-zinc-sulfate-5",
+      "name": "شربت زینک سولفات ۵ میلی‌گرم رازک",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "claimClassIds": [
+        "zinc"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:razak-zinc-sulfate-10",
+      "name": "شربت زینک سولفات ۱۰ میلی‌گرم رازک",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "claimClassIds": [
+        "zinc"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:abyan-liqo-zinc",
+      "name": "شربت لیکو زینک ابیان فارمد",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "claimClassIds": [
+        "zinc"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:hihealth-zinc-sulfate-drops",
+      "name": "قطره زینک سولفات ۳۰ میلی‌لیتر های هلث",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_zinc_liquid"
+      ],
+      "claimClassIds": [
+        "zinc"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:alhavi-adokid",
+      "name": "قطره ویتامین آ د آدوکید الحاوی",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "claimClassIds": [
+        "vitamin_ad"
+      ],
+      "sourceIds": [
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eurhovital-ad-drops",
+      "name": "قطره خوراکی ویتامین آ د یوروویتال (۳۰ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "claimClassIds": [
+        "vitamin_ad"
+      ],
+      "sourceIds": [
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:vivakids-ad-drops",
+      "name": "قطره ویتامین آ د ویوا کیدز (۳۰ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین A + ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-vitamin-ad-drops-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "vitamin_ad"
+      ],
+      "sourceIds": [
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:pediabest-ad-drops",
+      "name": "قطره ویتامین آ د پدیابست",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "claimClassIds": [
+        "vitamin_ad"
+      ],
+      "sourceIds": [
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:hihealth-camvit-ad",
+      "name": "قطره ویتامین آ د کامویت های هلث",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "claimClassIds": [
+        "vitamin_ad"
+      ],
+      "sourceIds": [
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:hegmatan-ad-drops",
+      "name": "قطره ویتامین آ د هگمتان داروی غرب (۳۰ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "claimClassIds": [
+        "vitamin_ad"
+      ],
+      "sourceIds": [
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:kharazmi-adsol",
+      "name": "قطره ویتامین آ د آدسول خوارزمی (۳۰ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_vitamin_ad_drops"
+      ],
+      "claimClassIds": [
+        "vitamin_ad"
+      ],
+      "sourceIds": [
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:dayonix-kidssi-ad",
+      "name": "قطره ویتامین آ د کیدزی دایونیکس فارما",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین A + ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-vitamin-ad-drops-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "vitamin_ad"
+      ],
+      "sourceIds": [
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:zisttakhmir-pedilact",
+      "name": "قطره پروبیوتیک پدی لاکت زیست تخمیر (۱۵ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:zisttakhmir-kidilact",
+      "name": "ساشه پروبیوتیک کیدی لاکت زیست تخمیر (۱۵ عددی)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:zisttakhmir-kidilact-zinc",
+      "name": "ساشه کیدی لاکت زینک زیست تخمیر (۱۵ عددی)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:zisttakhmir-kidiguard",
+      "name": "ساشه پروبیوتیک کیدی گارد زیست تخمیر",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:biogaia-drops",
+      "name": "قطره پروبیوتیک بیوگایا پروتکتیس بیبی (۵ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "Limosilactobacillus reuteri DSM 17938",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "5 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "biogaia-protectis-dsm17938-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [
+        "DSM 17938 گزارش شده؛ CFU و نسخه بازار ایران نیازمند تطبیق."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:takgene-biolact",
+      "name": "قطره پروبیوتیک بایو لاکت تک ژن فارما (۱۵ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:takgene-biokid",
+      "name": "پودر پروبیوتیک بایوکید تک ژن فارما",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:gmp-prokid-drops",
+      "name": "قطره پروبیوتیک پروکید پویا گسترش میلاد فارمد (۱۵ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [
+        "سیگنال تاریخی فراخوان سری ساخت در مستندات قبلی؛ وضعیت فعلی بررسی نشده."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:gmp-prokid-sachet",
+      "name": "ساشه پروبیوتیک پروکید گسترش میلاد فارمد",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [
+        "سیگنال تاریخی فراخوان سری ساخت در مستندات قبلی؛ وضعیت فعلی بررسی نشده."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:gmp-protect-pouya",
+      "name": "قطره پروبیوتیک پروتکت پویا گسترش میلاد فارمد",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:parsilact-kidiflora",
+      "name": "ساشه پروبیوتیک کیدی فلورا پارسی لاکت",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "Limosilactobacillus reuteri (شناسه سویه نامشخص)",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-reuteri-unidentified-strain-sachet"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [
+        "گونه reuteri به معنی DSM 17938 نیست."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:yomogi-capsule",
+      "name": "کپسول پروبیوتیک یوموگی آیریانیک",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_probiotics_synbiotics"
+      ],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eurhovital-omega3-plus",
+      "name": "شربت امگا ۳ پلاس ۲۰۰ میلی‌لیتر یوروویتال",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "روغن ماهی (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "eurhovital-omega3-plus-oral-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eurhovital-omega3-zinc-kids",
+      "name": "شربت امگا ۳ پلاس زینک کیدز یوروویتال",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_omega3_zinc_kids"
+      ],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:sanostol-omega3",
+      "name": "شربت سانستول امگا ۳",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_omega3_sanostol"
+      ],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:pediabest-omega3",
+      "name": "شربت امگا ۳ پدیابست (طعم لیمو)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_omega3_pediabest_lemon"
+      ],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eternivit-omega3",
+      "name": "شربت امگا ۳ اترنیویت",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_omega3_eternivit_orange"
+      ],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "name": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_calcium_vitamin_dk_bone"
+      ],
+      "claimClassIds": [
+        "bone"
+      ],
+      "sourceIds": [
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:eurhovital-osteo-juice",
+      "name": "شربت استئو جویس یوروویتال",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + روی + ویتامین D",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "eurhovital-osteo-juice-oral-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "bone"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:kharazmi-calcicare",
+      "name": "شربت کلسی کر خوارزمی",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_calcium_vitamin_dk_bone"
+      ],
+      "claimClassIds": [
+        "bone"
+      ],
+      "sourceIds": [
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:vitalogic-osteo-wellchild",
+      "name": "شربت استئو ول چایلد ویتالوجیک",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-2"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "bone"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_calcium_vitamin_dk_bone"
+      ],
+      "claimClassIds": [
+        "bone"
+      ],
+      "sourceIds": [
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:healthaid-argitall",
+      "name": "شربت آرژیتال هلث اید (ال-آرژنین)",
+      "group": "appetite_growth",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "arginine"
+      ],
+      "sourceIds": [
+        "arg",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:kinder-l-arginine-plus",
+      "name": "شربت ال آرژنین پلاس کیندر",
+      "group": "appetite_growth",
+      "reportedIdentity": null,
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "arginine"
+      ],
+      "sourceIds": [
+        "arg",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-iron",
+      "name": "قطره آهن پدیابست",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "pediatric_iron_drops_and_liposomal"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-appetite",
+      "name": "شربت پدیابست اپتایت ۱۵۰ میلی‌لیتر",
+      "group": "appetite_growth",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "appetite"
+      ],
+      "sourceIds": [
+        "weight",
+        "pes",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:rasip-raha",
+      "name": "شربت راسیپ ۲۰۰ میلی‌لیتر",
+      "group": "appetite_growth",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "appetite"
+      ],
+      "sourceIds": [
+        "weight",
+        "pes",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:kidssi-appetite",
+      "name": "شربت کیدزی اپتایت",
+      "group": "appetite_growth",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "appetite"
+      ],
+      "sourceIds": [
+        "weight",
+        "pes",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:argibest-nutribest",
+      "name": "شربت آرژی بست ۱۵۰ میلی‌لیتر",
+      "group": "appetite_growth",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "arginine"
+      ],
+      "sourceIds": [
+        "arg",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-arginine",
+      "name": "شربت ال آرژینین پدیابست؛ حجم بسته نیازمند تطبیق",
+      "group": "appetite_growth",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "arginine"
+      ],
+      "sourceIds": [
+        "arg",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-multivitamin",
+      "name": "شربت مولتی ویتامین پدیابست ۱۵۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین",
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-pediabest-multivitamin-syrup-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:zadiron-30",
+      "name": "قطره خوراکی زادیرون ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن + روی + ویتامین A + ویتامین D",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "zadiron-iron-zinc-ad-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron",
+        "vitamin_ad",
+        "zinc"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS",
+        "A",
+        "D",
+        "multi",
+        "Z",
+        "Cu"
+      ],
+      "productSpecificHoldsFa": [
+        "تعارض IU و mcg در مستندات قبلی؛ مقدار نامعلوم."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:liposofer-multi",
+      "name": "قطره لیپوزوفر مولتی",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین A + D3 + E + B1 + B2 + B3 + B6 + B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-multivitamin-drops-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron",
+        "multi"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS",
+        "multi",
+        "A",
+        "D",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vivakids-ferosis-drops-30",
+      "name": "قطره فروسیس ویواکیدز — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن + فولیک اسید + ویتامین C + B12",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:kimazi-lipiferr-drops-30",
+      "name": "قطره لیپیفر کیمازی — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-2"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:hihealth-felip-fort-30",
+      "name": "قطره فلیپ فورت های هلث — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:hihealth-felip-30",
+      "name": "قطره فلیپ های هلث — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:shayegan-quatrekids-zinc-30",
+      "name": "قطره کواترکیدز زینک — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "فولات + روی + ویتامین C",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-immune-nutrients-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "multi"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "A",
+        "D",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:simorgh-ferrosomal-30",
+      "name": "قطره فروزومال سیمرغ داروی عطار — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-wellbaby-iron-30",
+      "name": "قطره آهن ول بیبی ویتابیوتیکس — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": "7.5 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "ویتابیوتیکس فارمد",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-multivitamin-drops-30",
+      "name": "قطره مولتی ویتامین پدیابست — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-vitaglobin-drops-30",
+      "name": "قطره ویتاگلوبین ویتان — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین B12 + فولیک اسید",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-4"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-adzofer-30",
+      "name": "قطره آدزوفر بنیان سلامت کسری — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین A + ویتامین D + روی + آهن لیپوزومال",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-immune-nutrients-2"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron",
+        "vitamin_ad",
+        "zinc",
+        "multi"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS",
+        "A",
+        "D",
+        "multi",
+        "Z",
+        "Cu"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:apovital-multivitamin-tropfen-30",
+      "name": "قطره مولتی ویتامین تروفن آپوویتال — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:eadeh-sunactin-forte-30",
+      "name": "قطره سان اکتین فورت ایده دارو طب — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن میکروکپسوله",
+        "form": "قطره خوراکی",
+        "strength": "15 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-5"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-kids-plus-drops-30",
+      "name": "قطره کیدز پلاس ویتان — 30 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین A + ویتامین D + ویتامین C",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-immune-nutrients-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "vitamin_ad",
+        "multi"
+      ],
+      "sourceIds": [
+        "A",
+        "D",
+        "multi",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-d3-30",
+      "name": "قطره ویتامین D3 پدیابست — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "1000 IU/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "کیان سلامت پایدار",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "d3"
+      ],
+      "sourceIds": [
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-ultra-d3-30",
+      "name": "قطره اولترا ویتامین D3 ویتابیوتیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "d3"
+      ],
+      "sourceIds": [
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-kid3-15",
+      "name": "قطره کید۳ BSK — ۱۵ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/mL",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "d3"
+      ],
+      "sourceIds": [
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-kid3-fort-15",
+      "name": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت بر حسب میلی‌لیتر نیازمند رفع تعارض",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/drop",
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "d3"
+      ],
+      "sourceIds": [
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [
+        "تعارض غلظت فورت؛ محاسبه ممنوع تا تأیید بسته."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-d-trol-30",
+      "name": "قطره دی ترول ویتان — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": "400 IU/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "d3"
+      ],
+      "sourceIds": [
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-immusense-30",
+      "name": "قطره ایمیوسنس ویتان — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین A + D3 + ویتامین‌های گروه B + روی + کروم + سلنیوم",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-immune-nutrients-4"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "multi"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "A",
+        "D",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:alhavi-zitokid-15",
+      "name": "قطره زیتوکید الحاوی — ۱۵ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین + روی",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-2"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "multi"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "A",
+        "D",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:pediabest-zinc-plus-multi-150",
+      "name": "شربت زینک پلاس مولتی پدیابست — ۱۵۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "روی + مولتی‌ویتامین",
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "multi"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "A",
+        "D",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-multi-iron-zinc-30",
+      "name": "قطره مولتی‌ویتامین آهن و زینک ویتان — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین + آهن + روی",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-4"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron",
+        "zinc",
+        "multi"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS",
+        "Z",
+        "Cu",
+        "multi",
+        "A",
+        "D"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:magnum-immumax-200",
+      "name": "شربت ایمیومکس مگنوم ویتامینز ۲۰۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": "داروسازی افق دارو",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-5"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitalogic-immune-wellchild-200",
+      "name": "شربت ایمیون ول چایلد ویتالوجیک ۲۰۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-5"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "name": "شربت ول کید آهن لیپوزومال ویتابیوتیکس ۲۰۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + فولیک اسید + ویتامین B12",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-iron-6"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-drops-5",
+      "name": "قطره رامنوفلور فرابیوتیک — 5 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "Lactobacillus rhamnosus؛ شناسه سویه نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": "50 میلیارد سلول فعال / 10 قطره",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [
+        "نسخه قطره و ساشه جدا؛ LGG فقط پس از تطبیق شناسه سویه."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:farabiotic-ramnoflor-sachet-10",
+      "name": "ساشه رامنوفلور فرابیوتیک — 10 ساشه",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "Lacticaseibacillus rhamnosus (LGG گزارش‌شده)؛ مقدار CFU نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "10 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-2"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [
+        "نسخه قطره و ساشه جدا؛ LGG فقط پس از تطبیق شناسه سویه."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:farabiotic-atoflor-drops-5",
+      "name": "قطره آتوفلور فرابیوتیک — 5 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "Lactobacillus rhamnosus + Bifidobacterium lactis؛ شناسه سویه نامشخص",
+        "form": "قطره خوراکی",
+        "strength": "1 میلیارد سلول فعال مجموع / 5 قطره",
+        "pack": "5 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:farabiotic-sabular-sachet-10",
+      "name": "ساشه سابولار فرابیوتیک — 10 ساشه",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "Saccharomyces boulardii؛ شناسه سویه نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": "250 mg/sachet؛ CFU نیازمند تطبیق",
+        "pack": "10 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-4"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:farabiotic-reuteflor-sachet-10",
+      "name": "ساشه روتفلور فرابیوتیک — 10 ساشه",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "Lactobacillus reuteri؛ تفاوت فرمول‌های گزارش‌شده نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "10 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-5"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [
+        "گونه reuteri به معنی DSM 17938 نیست."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:arta-baby-synbiotic-30",
+      "name": "آرتا بیوتیک بی بی سین‌بیوتیک — 30 ساشه",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "Bifidobacterium lactis BB-12 + FOS",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-6"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:zist-bbcare-15",
+      "name": "بی بی کر زیست تخمیر — 15 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "پروبیوتیک + پری‌بیوتیک؛ سویه‌ها و مقادیر نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-7"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:zist-wellgut-d3-15",
+      "name": "ول گات D3 زیست تخمیر — 15 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "Lactobacillus reuteri + vitamin D3؛ مقدار و شناسه سویه نیازمند تطبیق",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-8"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:zist-wellgut-one-15",
+      "name": "ول گات وان زیست تخمیر — 15 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "پروبیوتیک؛ گونه، سویه، CFU و وجود پری‌بیوتیک تأیید نشده",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "15 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-9"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:zist-wellgut-eczema-30",
+      "name": "ول گات اگزما پروزیست — 30 ساشه",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "سه نوع پروبیوتیک + اینولین؛ شناسه سویه‌ها نیازمند تطبیق",
+        "form": "ساشه خوراکی",
+        "strength": null,
+        "pack": "30 ساشه",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-10"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:zist-wellgut-gum-gut-30",
+      "name": "ول گات گام و گات پروزیست — 30 قرص",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "پروبیوتیک؛ ترکیب کامل نیازمند تطبیق",
+        "form": "قرص جویدنی",
+        "strength": null,
+        "pack": "30 قرص",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-11"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:zist-wellgut-multi-kids-30",
+      "name": "ول گات مولتی کیدز — 30 قرص",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق",
+        "form": "قرص جویدنی",
+        "strength": null,
+        "pack": "30 قرص",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-probiotic-12"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "probiotic"
+      ],
+      "sourceIds": [
+        "pro",
+        "aga",
+        "fda"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:eurhovital-calcikid-200",
+      "name": "کلسی کید جویس یوروویتال — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + ویتامین D3 + ویتامین K2",
+        "form": "شربت خوراکی",
+        "strength": "کلسیم 250 mg؛ D3 10 µg؛ K2 25 µg / 10 mL",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "bone"
+      ],
+      "sourceIds": [
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:alltone-albone-150",
+      "name": "آلبون آلتون — 150 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-2"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "bone"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-calcisure-200",
+      "name": "کلسی شور ویتان — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "محلول خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "bone"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vanda-bonizom-plus-150",
+      "name": "بنییزوم پلاس وندا فارمد — 150 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-2"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "bone"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:kharazmi-calcicare-200",
+      "name": "کلسی کر خوارزمی — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "سوسپانسیون خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-4"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "bone"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:arian-calcipower-300",
+      "name": "کلسی پاور آرین سلامت سینا — 300 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + ویتامین D3؛ سایر مواد معدنی نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "300 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-5"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "bone"
+      ],
+      "sourceIds": [
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:apovital-omega3-150",
+      "name": "امگا ۳ آپوویتال — 150 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "شربت خوراکی",
+        "strength": "امگا ۳ کل 1200 mg؛ EPA 450 mg؛ DHA 590 mg؛ A 250 µg؛ D 10 µg؛ E 10 mg / 5 mL",
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-omega-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bioformula-megakid-200",
+      "name": "مگاکید امگا ۳ بایو فرمولا — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "شربت خوراکی",
+        "strength": "امگا ۳ کل 1200 mg؛ EPA 450 mg؛ DHA 590 mg / 5 mL؛ مقدار ویتامین‌ها نیازمند تطبیق",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-omega-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:dana-omega3-plus-kids-100",
+      "name": "امگا ۳ پلاس کودکان و نوجوانان دانا — 100 کپسول",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "کپسول خوراکی",
+        "strength": "EPA 9 mg؛ DHA 6 mg؛ A 800 IU؛ D3 400 IU؛ E 30 IU / کپسول (گزارش فروشگاهی؛ نیازمند تطبیق)",
+        "pack": "100 کپسول",
+        "manufacturer": "داروسازی دانا",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-omega-2"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:eurhovital-omega3-max-200",
+      "name": "امگا ۳ مکس یوروویتال — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
+        "form": "شربت خوراکی",
+        "strength": "امگا ۳ کل 2880 mg؛ EPA 1240 mg؛ DHA 1090 mg؛ A 833 IU؛ D 400 IU؛ E 10 mg / 10 mL",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-omega-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-ultra-omega-d-250",
+      "name": "اولترا امگا ۳ همراه ویتامین D ویتابیوتیکس — 250 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "EPA + DHA + ویتامین D و E",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-omega-extra-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:nova-liposomag-omega3-120",
+      "name": "لیپوزومگ امگا ۳ نوا هلث — 120 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "امگا ۳ لیپوزومال؛ EPA و DHA",
+        "form": "شربت خوراکی",
+        "strength": "امگا ۳ کل 1000 mg / 5 mL؛ مقدار تفکیکی EPA و DHA نامشخص",
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-omega-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:kasra-vitargin-200",
+      "name": "ویتارژین بنیان سلامت کسری — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال-آرژینین + لیزین + زینک + ویتامین‌های A، D3 و گروه B",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-1"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "arginine",
+        "zinc"
+      ],
+      "sourceIds": [
+        "arg",
+        "pes",
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:apovital-calcium-saft-150",
+      "name": "کلسیم سافت آپوویتال — 150 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-6"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "zinc",
+        "bone"
+      ],
+      "sourceIds": [
+        "Z",
+        "Cu",
+        "multi",
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:coral-calcium-d-citrate-180",
+      "name": "کلسیم سیترات و ویتامین D کورال ال ال سی — 180 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم سیترات + ویتامین D؛ مقدار کلسیم عنصری نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "180 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-bone-7"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "bone"
+      ],
+      "sourceIds": [
+        "C",
+        "D",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:abian-liquo-up-250",
+      "name": "لیکو آپ ابیان فارمد — 250 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال آرژینین + ویتامین‌ها و مواد معدنی؛ ترکیب کمی نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-2"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "arginine"
+      ],
+      "sourceIds": [
+        "arg",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitamediq-tallfactor-240",
+      "name": "تالفکتور ویتامدیک — 240 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال آرژینین؛ ترکیب کامل و مقدار نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "240 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-3"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "arginine"
+      ],
+      "sourceIds": [
+        "arg",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:buddy-baby-arginine-multi-200",
+      "name": "آرژینین پلاس مولتی ویتامین و مینرال بادی بیبی — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال آرژینین + ویتامین‌ها + مواد معدنی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-4"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "arginine"
+      ],
+      "sourceIds": [
+        "arg",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:eurhovital-argi-plus-200",
+      "name": "آرژی پلاس یوروویتال — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال آرژینین + کلسیم + فسفر + زینک + ید + ویتامین‌های A، B2، D3 و K",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-5"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "arginine",
+        "zinc"
+      ],
+      "sourceIds": [
+        "arg",
+        "pes",
+        "Z",
+        "Cu",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:smartymax-arginine-lysine-150",
+      "name": "ال آرژینین پلاس لیزین اسمارتی مکس — 150 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال آرژینین + ال لیزین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-amino-growth-6"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "arginine"
+      ],
+      "sourceIds": [
+        "arg",
+        "pes"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:meyer-kidicare-200",
+      "name": "کیدی کر مایر — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین + آهن + روی + منیزیم؛ مقادیر نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-6"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "iron",
+        "zinc",
+        "multi"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS",
+        "Z",
+        "Cu",
+        "multi",
+        "A",
+        "D"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:supplex-multivitamin-mineral-300",
+      "name": "مولتی ویتامین و مینرال ساپلکس — 300 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین و مواد معدنی؛ جدول کامل نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "300 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multi-7"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-klevikids-30",
+      "name": "قطره کلوی کیدز — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "DHA + ویتامین A + D3 + E",
+        "form": "قطره خوراکی",
+        "strength": "DHA 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-dha-ade-drops-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "omega"
+      ],
+      "sourceIds": [
+        "O",
+        "A",
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-dear-bear-multi-60",
+      "name": "پاستیل خرسی مولتی‌ویتامین دیر بیر — ۶۰ عدد",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین‌های D3، A، E، B1، B3، B6، B9، B7 و B12",
+        "form": "پاستیل",
+        "strength": null,
+        "pack": "60 عدد",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-multivitamin-gummy-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-dear-bear-d3-60",
+      "name": "پاستیل خرسی ویتامین D3 دیر بیر — ۶۰ عدد",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ویتامین D3",
+        "form": "پاستیل",
+        "strength": null,
+        "pack": "60 عدد",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [
+        "supplement-d3-gummy-review"
+      ],
+      "existingDossierIds": [],
+      "claimClassIds": [
+        "d3"
+      ],
+      "sourceIds": [
+        "D",
+        "multi"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:bsk-liposofer-forte-30",
+      "name": "قطره لیپوزوفر فورت BSK — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال",
+        "form": "قطره سوسپانسیون خوراکی",
+        "strength": "14 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_liposofer_forte_review"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vivakids-multivitamin-drops-30",
+      "name": "قطره مولتی‌ویتامین ویواکیدز — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "مولتی‌ویتامین",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_vivakids_multi_review"
+      ],
+      "claimClassIds": [
+        "multi"
+      ],
+      "sourceIds": [
+        "multi",
+        "A",
+        "D",
+        "ironODS",
+        "Z"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:dayonix-irofix-drops-30",
+      "name": "قطره آیروفیکس معمولی دایونیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین D3",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_irofix_drops_iron_d3_review"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:dayonix-irofix-syrup-150",
+      "name": "شربت آیروفیکس دایونیکس — ۱۵۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن لیپوزومال + ویتامین‌های گروه B؛ ترکیب کامل نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_irofix_syrup_review"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitane-vitaglobin-tonic-200",
+      "name": "تونیک ویتاگلوبین ویتان — ۲۰۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی؛ ترکیب کامل نیازمند تطبیق",
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_vitaglobin_tonic_review"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "name": "شربت فروگلوبین B12 ویتابیوتیکس — ۲۰۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن + ویتامین‌ها و مواد معدنی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_feroglobin_liquid_b12_review"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "name": "فروگلوبین Liquid Plus ویتابیوتیکس — ۲۰۰ میلی‌لیتر؛ مرجع بریتانیا برای کودک مناسب نمی‌داند",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": null,
+        "form": "مایع خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_feroglobin_liquid_plus_review"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [
+        "محدودیت سنی نسخه بریتانیا در کاتالوگ ثبت شده؛ مصرف کودک تأیید نشود."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:dayonix-irofix-forte-drops-30",
+      "name": "قطره آیروفیکس فورت دایونیکس — ۳۰ میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "آهن میکروکپسوله (گزارش سازنده)",
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "امید دارو سلامت (گزارش داروخانه)",
+        "authorizationHolder": null
+      },
+      "existingProfileIds": [],
+      "existingDossierIds": [
+        "iran_irofix_forte_iron_review"
+      ],
+      "claimClassIds": [
+        "iron"
+      ],
+      "sourceIds": [
+        "ironAAP",
+        "ironODS"
+      ],
+      "productSpecificHoldsFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    }
+  ],
+  "omitted": [
+    {
+      "key": "base:pediabest-sleep",
+      "name": "شربت پدیابست اسلیپ (۱۵۰ میلی‌لیتر)",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required"
+    },
+    {
+      "key": "base:arsham-baby-sleep",
+      "name": "شربت گیاهی بی بی اسلیپ آرشام دارو (۱۲۰ میلی‌لیتر)",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required"
+    },
+    {
+      "key": "base:kharazmi-meldox",
+      "name": "قطره ملداکس (ملاتونین و ویتامین B6) خوارزمی (۳۰ میلی‌لیتر)",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required"
+    },
+    {
+      "key": "base:amivital-melatonin-25",
+      "name": "قطره ملاتونین ۲.۵ میلی‌گرم امی ویتال",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required"
+    },
+    {
+      "key": "base:vitaviva-melatonight",
+      "name": "قطره ملاتونایت ۱ میلی‌گرم ویتاویوا (۳۰ میلی‌لیتر)",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required"
+    },
+    {
+      "key": "family:alltone-folimax-30",
+      "name": "قطره فولیمکس آلتون — ۳۰ میلی‌لیتر",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required"
+    },
+    {
+      "key": "family:sam-health-colostrum-lysine-30",
+      "name": "ساشه کلستروم + ال‌لایزین سام هلس — ۳۰ عدد، طعم شکلاتی گزارش شده",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required"
+    },
+    {
+      "key": "family:fefol-kids-immunity-120",
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required"
+    }
+  ],
+  "counts": {
+    "scope": 145,
+    "mapped": 137,
+    "omitted": 8,
+    "byClass": {
+      "iron": 31,
+      "vitamin_ad": 11,
+      "d3": 6,
+      "probiotic": 24,
+      "arginine": 10,
+      "appetite": 3,
+      "zinc": 26,
+      "bone": 13,
+      "multi": 27,
+      "omega": 12
+    }
+  }
+}

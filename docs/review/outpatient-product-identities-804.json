@@ -1,0 +1,886 @@
+{
+  "issue": 804,
+  "reviewedOn": "2026-12-20",
+  "status": "REVIEW_ONLY",
+  "runtimeEnabled": false,
+  "clinicalApproved": false,
+  "doseCalculationEligible": false,
+  "iranLabelVerified": false,
+  "currentAvailabilityVerified": false,
+  "scope": "Pediatric outpatient identity review. Product evidence only. A source may be historical, incomplete, imported or duplicated. Strength is a reported product attribute. No prescribing, equivalence, display or supply authorization.",
+  "entries": [
+    {
+      "drug": "clindamycin",
+      "nameFa": "کلیندامایسین",
+      "aliases": [
+        "Dalacin",
+        "Dalacin C",
+        "دالاسین",
+        "دالاسین سی"
+      ],
+      "noteFa": "ثبت تاریخی بهستان شاهد موجودی امروز نیست. برای فرآوردهٔ پالمیتات پیش از آماده‌سازی، شکل و برچسب همان بسته را ببینید.",
+      "groups": [
+        {
+          "kind": "local_lead",
+          "route": "oral",
+          "form": "suspension",
+          "reportedStrength": "75 mg/5 mL",
+          "pack": "80 mL",
+          "components": [
+            "clindamycin as palmitate hydrochloride"
+          ],
+          "records": [
+            {
+              "name": "دالاسین",
+              "listedCompany": "بهستان دارو",
+              "source": "https://pillix.ir/medicine/med-2d43",
+              "manufacturer": "Pfizer",
+              "listedLicenseDateSolarHijri": "1396/06/31"
+            },
+            {
+              "name": "کلیندامایسین",
+              "listedCompany": "فوریتهای سینا آرات گستر",
+              "source": "https://pillix.ir/medicine/med-e241"
+            },
+            {
+              "name": "دالاسین سی",
+              "listedCompany": "فوریتهای سینا آرات گستر",
+              "source": "https://pillix.ir/medicine/med-goid"
+            },
+            {
+              "name": "دالاسین سی",
+              "listedCompany": "صنایع غذایی سپاکو ایرانیان",
+              "source": "https://pillix.ir/medicine/med-beew"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "source": "https://pillix.ir/medicine/med-2au6",
+          "listedCompany": "نوین دارو پژوه ایرانیان",
+          "reason": "MASS_UNIT_CONFLICT",
+          "nameField": "DALACIN C 75G/5ML",
+          "genericField": "75 mg/5 mL",
+          "decision": "HOLD_NO_STRENGTH_MATCH",
+          "allowImport": false,
+          "disposition": "Reject gram title. Do not repair by conversion or transfer a comparator strength.",
+          "comparator": "https://www.pfizermedical.com/cleocin-pediatric/description"
+        },
+        {
+          "source": "https://pillix.ir/medicine/med-clha",
+          "listedCompany": "صنایع غذایی سپاکو ایرانیان",
+          "reason": "SYRUP_NAME_SUSPENSION_FORM",
+          "decision": "HOLD_NO_FORM_MATCH",
+          "allowImport": false,
+          "disposition": "Exclude from matching. Preserve both descriptions pending exact leaflet.",
+          "comparator": "https://www.pfizermedical.com/cleocin-pediatric/description"
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://pillix.ir/medicine/med-2d43",
+        "finding": "Dalacin 75 mg/5 mL 80 mL historical",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    },
+    {
+      "drug": "beclomethasone",
+      "nameFa": "بکلومتازون",
+      "aliases": [
+        "beclometasone",
+        "beclex",
+        "بکلکس"
+      ],
+      "noteFa": "نازل بینی، اینهالر ریوی و تعداد پاف‌ها را جدا نگه دارید. مشخصات دستگاه باید از بسته احراز شود.",
+      "groups": [
+        {
+          "kind": "local_lead",
+          "route": "nasal",
+          "form": "spray",
+          "reportedStrength": "50 mcg/actuation",
+          "pack": "200 actuations",
+          "records": [
+            {
+              "name": "بکلومتازون",
+              "listedCompany": "داروسازی جابرابن حیان",
+              "source": "https://pillix.ir/medicine/med-tgdu"
+            },
+            {
+              "name": "بکلونازال",
+              "listedCompany": "اکسیر مد پارس",
+              "source": "https://pillix.ir/medicine/med-attz"
+            }
+          ],
+          "components": [
+            "beclomethasone dipropionate"
+          ]
+        },
+        {
+          "kind": "local_lead",
+          "route": "nasal",
+          "form": "spray",
+          "reportedStrength": "50 mcg/actuation",
+          "pack": "150 actuations",
+          "records": [
+            {
+              "name": "بکلیت اکواناز",
+              "listedCompany": "اهران تجارت",
+              "source": "https://pillix.ir/medicine/med-4e8o"
+            }
+          ],
+          "components": [
+            "beclomethasone dipropionate"
+          ]
+        },
+        {
+          "kind": "local_lead",
+          "route": "inhaled",
+          "form": "inhaler",
+          "reportedStrength": "50 mcg/actuation",
+          "pack": "200 actuations",
+          "records": [
+            {
+              "name": "بکلکس",
+              "listedCompany": "لابراتوارهای سینا دارو",
+              "source": "https://pillix.ir/medicine/med-sb8e"
+            },
+            {
+              "name": "بکلومیت",
+              "listedCompany": "نوآوران فخر دارو",
+              "source": "https://pillix.ir/medicine/med-scqm"
+            }
+          ],
+          "components": [
+            "beclomethasone dipropionate"
+          ]
+        },
+        {
+          "kind": "local_lead",
+          "route": "inhaled",
+          "form": "inhaler",
+          "reportedStrength": "100 mcg/actuation",
+          "pack": "200 actuations",
+          "records": [
+            {
+              "name": "مای بکلو",
+              "listedCompany": "بهسام آرا دارو",
+              "source": "https://pillix.ir/medicine/med-zhhs"
+            },
+            {
+              "name": "فوشال",
+              "listedCompany": "تدبیر کالای جم",
+              "source": "https://pillix.ir/medicine/med-ypix"
+            }
+          ],
+          "components": [
+            "beclomethasone dipropionate"
+          ]
+        },
+        {
+          "kind": "local_lead",
+          "route": "inhaled",
+          "form": "inhaler",
+          "reportedStrength": "250 mcg/actuation",
+          "pack": "200 actuations",
+          "records": [
+            {
+              "name": "بکلکس",
+              "listedCompany": "سینا دارو",
+              "source": "https://www.daroosazi.com/drug-brands/beclex-250mcg-dose-200dose-inhaler/"
+            }
+          ],
+          "components": [
+            "beclomethasone dipropionate"
+          ]
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://pillix.ir/medicine/med-guf5",
+        "finding": "Beclam nasal 50 mcg 200 actuations",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    },
+    {
+      "drug": "bisacodyl",
+      "nameFa": "بیزاکودیل",
+      "aliases": [
+        "بیساکودیل"
+      ],
+      "noteFa": "شیاف با قرص روکش‌روده‌ای هم‌قدرت متفاوت است. برای هریک سابقه و دستور جدا لازم است.",
+      "groups": [
+        {
+          "kind": "local_lead",
+          "route": "oral",
+          "form": "enteric tablet",
+          "reportedStrength": "5 mg",
+          "pack": null,
+          "records": [
+            {
+              "name": "بیزاکودیل",
+              "listedCompany": "داروسازی تولید دارو",
+              "source": "https://pillix.ir/medicine/med-w4pq"
+            },
+            {
+              "name": "زاکودیل",
+              "listedCompany": "داروسازی آنی درمان",
+              "source": "https://pillix.ir/medicine/med-cjje"
+            },
+            {
+              "name": "بیزاکودیل",
+              "listedCompany": "سبحان دارو",
+              "source": "https://pillix.ir/medicine/med-g44y"
+            },
+            {
+              "name": "وسکولاکس",
+              "listedCompany": "پارس بهروزان جم",
+              "source": "https://pillix.ir/medicine/med-wljy"
+            }
+          ]
+        },
+        {
+          "kind": "local_lead",
+          "route": "rectal",
+          "form": "suppository",
+          "reportedStrength": "5 mg",
+          "pack": null,
+          "records": [
+            {
+              "name": "بیزاکودیل",
+              "listedCompany": "داروسازی تولید دارو",
+              "source": "https://pillix.ir/medicine/med-ucs8"
+            }
+          ]
+        },
+        {
+          "kind": "local_lead",
+          "route": "rectal",
+          "form": "suppository",
+          "reportedStrength": "10 mg",
+          "pack": null,
+          "records": [
+            {
+              "name": "بیزاکودیل",
+              "listedCompany": "فارماشیمی",
+              "source": "https://pillix.ir/medicine/med-k8vt"
+            },
+            {
+              "name": "بیزاکودیل",
+              "listedCompany": "ایران آوندفر",
+              "source": "https://iranavandfarpharma.com/product/شیاف-رکتال-بیزاکودیل-10/",
+              "sourceType": "manufacturer"
+            }
+          ]
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://www.daroosazi.com/drug-brands/bisacodyl-najo-5-mg-supp/",
+        "finding": "Najo rectal 5 mg",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    },
+    {
+      "drug": "dimenhydrinate",
+      "nameFa": "دیمن‌هیدرینات",
+      "aliases": [
+        "دیمن هیدرینات",
+        "تراولین"
+      ],
+      "noteFa": "مدخل‌های قرص گواه وجود شربت نیستند. ردیف متعارض صفحهٔ ۸۰ برای انتساب عارضه کنار گذاشته شد.",
+      "groups": [
+        {
+          "kind": "local_lead",
+          "route": "oral",
+          "form": "tablet",
+          "reportedStrength": "50 mg",
+          "pack": null,
+          "records": [
+            {
+              "name": "دیمن هیدرینات",
+              "listedCompany": "داروسازی امین",
+              "source": "https://pillix.ir/medicine/med-o38q"
+            },
+            {
+              "name": "دیمن هیدرینات",
+              "listedCompany": "داروسازی امین",
+              "source": "https://pillix.ir/medicine/med-bhrr"
+            },
+            {
+              "name": "دیمن هیدرینات-عبیدی",
+              "listedCompany": "داروسازی دکتر عبیدی",
+              "source": "https://pillix.ir/medicine/med-f3z5"
+            },
+            {
+              "name": "تراولین",
+              "listedCompany": "دارو سازی تهران دارو",
+              "source": "https://pillix.ir/medicine/med-aobt"
+            },
+            {
+              "name": "دیمن هیدرینات",
+              "listedCompany": "داروسازی جالینوس",
+              "source": "https://pillix.ir/medicine/med-c8dl"
+            },
+            {
+              "name": "دیمن هیدرینات",
+              "listedCompany": "دارو سازی تهران دارو",
+              "source": "https://pillix.ir/medicine/med-my04"
+            }
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "source": "ADR inventory p.80",
+          "reason": "BILINGUAL_IDENTITY_CONFLICT",
+          "nameField": "Dimenhydrinate",
+          "otherField": "دیفن هیدرامین",
+          "decision": "HOLD_NO_ADR_IMPORT",
+          "allowImport": false,
+          "disposition": "Reject this ADR row for both drugs. Never use the Persian field as an alias.",
+          "comparator": "https://pillix.ir/medicine/med-bhrr"
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://pillix.ir/medicine/med-bhrr",
+        "finding": "Amin oral tablet 50 mg",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    },
+    {
+      "drug": "diclofenac",
+      "nameFa": "دیکلوفناک",
+      "aliases": [
+        "دیکلوفناک سدیم",
+        "آفیکلوناک"
+      ],
+      "noteFa": "این قدرت‌ها فقط برای تشخیص خطای انتخاب‌اند. از آن‌ها مناسب بودن برای کودک یا مصرف تب‌بری استنباط نشود.",
+      "groups": [
+        {
+          "kind": "strength_guard",
+          "route": "rectal",
+          "form": "suppository",
+          "reportedStrength": "50 mg",
+          "pack": null,
+          "records": [
+            {
+              "name": "دیکلوفناک",
+              "listedCompany": "کارخانجات دارو پخش",
+              "source": "https://pillix.ir/medicine/med-yuj6"
+            },
+            {
+              "name": "دیکلوفناک",
+              "listedCompany": "فارماشیمی",
+              "source": "https://pillix.ir/medicine/med-1d2g"
+            },
+            {
+              "name": "آفیکلوناک",
+              "listedCompany": "ایران آوندفر",
+              "source": "https://iranavandfarpharma.com/product/شیاف-رکتال-آفیکلوناک-50/",
+              "sourceType": "manufacturer"
+            }
+          ],
+          "components": [
+            "diclofenac sodium"
+          ]
+        },
+        {
+          "kind": "strength_guard",
+          "route": "rectal",
+          "form": "suppository",
+          "reportedStrength": "100 mg",
+          "pack": null,
+          "records": [
+            {
+              "name": "دیکلوفناک",
+              "listedCompany": "داروسازی تولید دارو",
+              "source": "https://pillix.ir/medicine/med-6h1u"
+            },
+            {
+              "name": "دیکلوفناک",
+              "listedCompany": "داروسازی ابوریحان",
+              "source": "https://pillix.ir/medicine/med-rnfw"
+            },
+            {
+              "name": "دیکلوفناک",
+              "listedCompany": "فارماشیمی",
+              "source": "https://pillix.ir/medicine/med-eva6"
+            },
+            {
+              "name": "دیکلوفناک-بهوزان",
+              "listedCompany": "دارو سازی بهوزان",
+              "source": "https://pillix.ir/medicine/med-j0ge"
+            }
+          ],
+          "components": [
+            "diclofenac sodium"
+          ]
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://pillix.ir/medicine/med-yuj6",
+        "finding": "Darou Pakhsh rectal 50 mg: guard only",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    },
+    {
+      "drug": "aluminum-hydroxide",
+      "nameFa": "آلومینیوم هیدروکساید",
+      "aliases": [
+        "aluminium hydroxide",
+        "هیدروکسید آلومینیوم",
+        "آلومینیوم ام جی",
+        "آلومینیوم ام جی اس"
+      ],
+      "noteFa": "آلومینیوم ام‌جی و ام‌جی‌اس را با هم یا با آلومینیوم هیدروکساید تک‌ماده‌ای تطبیق ندهید. ترتیب اعداد مطابق ترتیب مواد است.",
+      "groups": [
+        {
+          "kind": "combination_guard",
+          "route": "oral",
+          "form": "suspension",
+          "reportedStrength": "(225 mg + 200 mg)/5 mL",
+          "pack": "240 mL",
+          "components": [
+            "aluminum hydroxide",
+            "magnesium hydroxide"
+          ],
+          "records": [
+            {
+              "name": "آلومینیوم ام جی",
+              "listedCompany": "دارو سازی سها",
+              "source": "https://pillix.ir/medicine/med-gpd0"
+            },
+            {
+              "name": "آلومینیوم ام جی",
+              "listedCompany": "پور سینا",
+              "source": "https://pillix.ir/medicine/med-tuez"
+            },
+            {
+              "name": "آدی ژل",
+              "listedCompany": "البرز دارو",
+              "source": "https://pillix.ir/medicine/med-cl39"
+            }
+          ]
+        },
+        {
+          "kind": "combination_guard",
+          "route": "oral",
+          "form": "suspension",
+          "reportedStrength": "(225 mg + 200 mg + 25 mg)/5 mL",
+          "pack": "240 mL",
+          "components": [
+            "aluminum hydroxide",
+            "magnesium hydroxide",
+            "simethicone"
+          ],
+          "records": [
+            {
+              "name": "آلومینیم ام جی اس",
+              "listedCompany": "لابراتوار های دنیای بهداشت",
+              "source": "https://pillix.ir/medicine/med-j767"
+            },
+            {
+              "name": "آلومینیوم ام جی اس",
+              "listedCompany": "پور سینا",
+              "source": "https://pillix.ir/medicine/med-ocsu"
+            },
+            {
+              "name": "آلومینیوم ام جی اس",
+              "listedCompany": "البرز دارو",
+              "source": "https://pillix.ir/medicine/med-lxhf"
+            },
+            {
+              "name": "آلومینیوم ام جی اس مینو",
+              "listedCompany": "داروئی ارایشی وبهداشتی مینو",
+              "source": "https://pillix.ir/medicine/med-xqmi"
+            },
+            {
+              "name": "آلومینیوم ام جی اس",
+              "listedCompany": "داروسازی روژین",
+              "source": "https://pillix.ir/medicine/med-5yri"
+            },
+            {
+              "name": "آلومینیوم ام جی اس شفا",
+              "listedCompany": "لابراتوار داروسازی و بهداشتی شفا",
+              "source": "https://pillix.ir/medicine/med-tc77"
+            },
+            {
+              "name": "آلومینیوم ام جی اس",
+              "listedCompany": "دارو سازی سها",
+              "source": "https://pillix.ir/medicine/med-owsk"
+            }
+          ]
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://pillix.ir/medicine/med-cl39",
+        "finding": "Alborz oral 225 + 200 mg/5 mL 240 mL: two components",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    },
+    {
+      "drug": "clarithromycin",
+      "nameFa": "کلاریترومایسین",
+      "aliases": [
+        "claricin",
+        "klacid",
+        "کلاریسین",
+        "کلاسید"
+      ],
+      "noteFa": "غلظت و حجم نهایی بطری دو مشخصهٔ مستقل هستند. حجم نهایی بطری مقدار آب لازم برای آماده‌سازی نیست.",
+      "groups": [
+        {
+          "kind": "local_lead",
+          "route": "oral",
+          "form": "powder for suspension",
+          "reportedStrength": "125 mg/5 mL",
+          "pack": "60 mL",
+          "records": [
+            {
+              "name": "کلاریسین",
+              "listedCompany": "داروسازی تهران شیمی",
+              "source": "https://pillix.ir/medicine/med-vct0",
+              "archive": "five-antibiotic-groups-and-coamoxiclav-candidates-20261205.json"
+            }
+          ]
+        },
+        {
+          "kind": "local_lead",
+          "route": "oral",
+          "form": "powder for suspension",
+          "reportedStrength": "125 mg/5 mL",
+          "pack": "100 mL",
+          "records": [
+            {
+              "name": "کلاریترومایسین",
+              "listedCompany": "تولید مواد داروئی درسا دارو",
+              "source": "https://pillix.ir/medicine/med-nj27"
+            },
+            {
+              "name": "کلاریترومایسین ساندوز",
+              "listedCompany": "بهستان دارو",
+              "source": "https://pillix.ir/medicine/med-azbx"
+            }
+          ]
+        },
+        {
+          "kind": "local_lead",
+          "route": "oral",
+          "form": "powder for suspension",
+          "reportedStrength": "250 mg/5 mL",
+          "pack": "60 mL",
+          "records": [
+            {
+              "name": "کلاریترومایسین",
+              "listedCompany": "تولید مواد داروئی درسا دارو",
+              "source": "https://pillix.ir/medicine/med-3jua",
+              "archive": "five-antibiotic-groups-and-coamoxiclav-candidates-20261205.json"
+            },
+            {
+              "name": "کلاسید",
+              "listedCompany": "بهستان دارو",
+              "source": "https://pillix.ir/medicine/med-yum3"
+            }
+          ]
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://daroomaroo.com/product/%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3%DB%8C%D9%88%D9%86-%DA%A9%D9%84%D8%A7%D8%B1%DB%8C%D8%AA%D8%B1%D9%88%D9%85%D8%A7%DB%8C%D8%B3%DB%8C%D9%86-%D8%AF%D8%B1%D8%B3%D8%A7-125%D9%85%DB%8C%D9%84%DB%8C/",
+        "finding": "Dorsa 125 mg/5 mL 100 mL listing",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    },
+    {
+      "drug": "fluconazole",
+      "nameFa": "فلوکونازول",
+      "aliases": [
+        "Diflucan",
+        "دیفلوکان"
+      ],
+      "noteFa": "برای فهرست عمومی، برند و سازندهٔ بستهٔ ایران احراز نشده است. رکورد بریتانیا فقط مرجع جداگانه است.",
+      "groups": [
+        {
+          "kind": "unresolved_listing",
+          "route": "oral",
+          "form": "suspension",
+          "reportedStrength": "200 mg/5 mL",
+          "pack": null,
+          "records": [
+            {
+              "name": "Fluconazole",
+              "listedCompany": null,
+              "source": "https://daroomaroo.com/product/fluconazole-200mg-5ml-suspension/"
+            }
+          ]
+        },
+        {
+          "kind": "foreign_reference",
+          "route": "oral",
+          "form": "powder for suspension",
+          "reportedStrength": "40 mg/mL",
+          "pack": null,
+          "records": [
+            {
+              "name": "Diflucan",
+              "listedCompany": null,
+              "source": "https://www.medicines.org.uk/emc/product/5144/smpc",
+              "sourceType": "UK_SmPC"
+            }
+          ]
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://daroomaroo.com/product/fluconazole-200mg-5ml-suspension/",
+        "finding": "200 mg/5 mL generic only: pack unknown",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    },
+    {
+      "drug": "miconazole",
+      "nameFa": "میکونازول",
+      "aliases": [
+        "Daktarin",
+        "داکتارین"
+      ],
+      "noteFa": "ژل دهانی با کرم پوستی حتی با نام تجاری مشابه قابل جایگزینی نیست. هویت ژل ایرانی احراز نشده است.",
+      "groups": [
+        {
+          "kind": "foreign_reference",
+          "route": "oral",
+          "form": "oral gel",
+          "reportedStrength": "20 mg/g",
+          "pack": null,
+          "records": [
+            {
+              "name": "Daktarin",
+              "listedCompany": null,
+              "source": "https://www.medicines.org.uk/emc/product/14746/smpc",
+              "sourceType": "UK_SmPC"
+            }
+          ]
+        },
+        {
+          "kind": "route_guard",
+          "route": "cutaneous",
+          "form": "cream",
+          "reportedStrength": "2%",
+          "pack": "30 g",
+          "components": [
+            "miconazole nitrate"
+          ],
+          "records": [
+            {
+              "name": "داکتارین",
+              "listedCompany": "پویش دارو گستر برتر فارس",
+              "source": "https://pillix.ir/medicine/med-1ddl"
+            },
+            {
+              "name": "داکتارین",
+              "listedCompany": "سلامت پرمون امین",
+              "source": "https://pillix.ir/medicine/med-6w2x"
+            },
+            {
+              "name": "میکونازان",
+              "listedCompany": "دارو سازی بهوزان",
+              "source": "https://pillix.ir/medicine/med-8kpu"
+            },
+            {
+              "name": "میکونازول نیترات",
+              "listedCompany": "دارو سازی بهوزان",
+              "source": "https://pillix.ir/medicine/med-61ec"
+            },
+            {
+              "name": "میکونازول-بهوزان",
+              "listedCompany": "دارو سازی بهوزان",
+              "source": "https://pillix.ir/medicine/med-npps"
+            },
+            {
+              "name": "مایکونازول",
+              "listedCompany": "تامین آوا سلامت",
+              "source": "https://pillix.ir/medicine/med-rt9v"
+            },
+            {
+              "name": "مایکونازول",
+              "listedCompany": "بهار نگین توسعه",
+              "source": "https://pillix.ir/medicine/med-2n9m"
+            },
+            {
+              "name": "مایکونازول",
+              "listedCompany": "سلامت پرمون امین",
+              "source": "https://pillix.ir/medicine/med-mz16"
+            },
+            {
+              "name": "مایکونازول مدیفارم",
+              "listedCompany": "کیش مدیفارم",
+              "source": "https://pillix.ir/medicine/med-yr66"
+            }
+          ]
+        },
+        {
+          "kind": "route_guard",
+          "route": "cutaneous",
+          "form": "cream",
+          "reportedStrength": "2%",
+          "pack": "40 g",
+          "components": [
+            "miconazole nitrate"
+          ],
+          "records": [
+            {
+              "name": "داکتارین",
+              "listedCompany": "رضا دارو پارس",
+              "source": "https://pillix.ir/medicine/med-ffwo"
+            }
+          ]
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://pillix.ir/medicine/med-1ddl",
+        "finding": "Daktarin 2% cream 30 g: reject for oral gel",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    },
+    {
+      "drug": "hydroxyzine",
+      "nameFa": "هیدروکسی‌زین",
+      "aliases": [
+        "hydroxyzine HCl",
+        "هیدروکسی زین",
+        "تدازین",
+        "Tedazin"
+      ],
+      "noteFa": "شناسه‌های متفاوت برای یک شرکت ممکن است به یک بسته برگردند. شربت را از قرص جدا بررسی کنید.",
+      "groups": [
+        {
+          "kind": "local_lead",
+          "route": "oral",
+          "form": "syrup",
+          "reportedStrength": "10 mg/5 mL",
+          "pack": "120 mL",
+          "components": [
+            "hydroxyzine hydrochloride"
+          ],
+          "records": [
+            {
+              "name": "تدازین",
+              "listedCompany": "دارو سازی تهران دارو",
+              "source": "https://pillix.ir/medicine/med-pk15",
+              "archive": "gi-antiemetic-antihistamine-antifungal-candidates-20261205.json"
+            },
+            {
+              "name": "هیدروکسی زین-اکسیر",
+              "listedCompany": "داروسازی اکسیر",
+              "source": "https://pillix.ir/medicine/med-rbj9"
+            },
+            {
+              "name": "هیدروکسی زین-خوارزمی",
+              "listedCompany": "داروسازی خوارزمی",
+              "source": "https://pillix.ir/medicine/med-4whk",
+              "archive": "gi-antiemetic-antihistamine-antifungal-candidates-20261205.json"
+            },
+            {
+              "name": "هیدروکسی زین",
+              "listedCompany": "کارخانجات دارو پخش",
+              "source": "https://pillix.ir/medicine/med-fi70"
+            },
+            {
+              "name": "هیستازد",
+              "listedCompany": "داروسازی تهران شیمی",
+              "source": "https://pillix.ir/medicine/med-x447"
+            },
+            {
+              "name": "هیدروکسی زین-خوارزمی",
+              "listedCompany": "داروسازی خوارزمی",
+              "source": "https://pillix.ir/medicine/med-ar5c"
+            },
+            {
+              "name": "هیدروکسی زین",
+              "listedCompany": "پور سینا",
+              "source": "https://pillix.ir/medicine/med-yfm0"
+            },
+            {
+              "name": "هیدروکسی زین-عماد",
+              "listedCompany": "عماد درمان پارس",
+              "source": "https://pillix.ir/medicine/med-dudj",
+              "archive": "gi-antiemetic-antihistamine-antifungal-candidates-20261205.json"
+            },
+            {
+              "name": "هیدروکسی زین",
+              "listedCompany": "پور سینا",
+              "source": "https://pillix.ir/medicine/med-j8v0"
+            },
+            {
+              "name": "هیدروکسی زین",
+              "listedCompany": "پورسینا",
+              "source": "https://pillix.ir/medicine/med-ufnm",
+              "archive": "gi-antiemetic-antihistamine-antifungal-candidates-20261205.json",
+              "sourceType": "archive_only"
+            }
+          ]
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://pillix.ir/medicine/med-rbj9",
+        "finding": "Exir syrup 10 mg/5 mL 120 mL",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    },
+    {
+      "drug": "terbutaline",
+      "nameFa": "تربوتالین",
+      "aliases": [
+        "Bricanyl",
+        "بریکانیل"
+      ],
+      "noteFa": "رکورد قرص خوراکی هویت دستگاه استنشاقی را مشخص نمی‌کند. نمونهٔ استنشاقی فقط مرجع خارجی است.",
+      "groups": [
+        {
+          "kind": "route_guard",
+          "route": "oral",
+          "form": "tablet",
+          "reportedStrength": "5 mg",
+          "pack": null,
+          "components": [
+            "terbutaline sulfate"
+          ],
+          "records": [
+            {
+              "name": "بریکانیل",
+              "listedCompany": "بازرگانی سها کیش",
+              "source": "https://pillix.ir/medicine/med-0khg"
+            }
+          ]
+        },
+        {
+          "kind": "foreign_reference",
+          "route": "inhaled",
+          "form": "inhalation powder",
+          "reportedStrength": "0.5 mg/dose",
+          "pack": null,
+          "records": [
+            {
+              "name": "Bricanyl Turbohaler",
+              "listedCompany": null,
+              "source": "https://www.medicines.org.uk/emc/product/869/smpc",
+              "sourceType": "UK_SmPC"
+            }
+          ]
+        }
+      ],
+      "listingReview": {
+        "date": "2026-12-20",
+        "source": "https://www.daroosazi.com/drug-brands/terbutaline-ih-5mg-tab/",
+        "finding": "IH 5 mg tablet: reject for inhalation",
+        "decision": "HOLD_NO_VERIFIED_CARTON"
+      }
+    }
+  ]
+}

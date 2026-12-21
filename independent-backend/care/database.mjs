@@ -57,6 +57,8 @@ export async function verifyDatabase(pool) {
       AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='child_profile_revisions' AND column_name='exact_age_months' AND data_type='integer')
       AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='child_profile_revisions' AND column_name='past_history_status' AND data_type='text')
       AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mano_care' AND table_name='child_profile_revisions' AND column_name='past_medical_history' AND data_type='text')
+      AND has_column_privilege(current_user,'mano_care.followup_records','share_consent_version','INSERT')
+      AND NOT has_column_privilege(current_user,'mano_care.followup_records','created_at','INSERT')
       AND has_column_privilege(current_user,'mano_care.child_profile_revisions','allergies','INSERT')
       AND has_column_privilege(current_user,'mano_care.child_profile_revisions','exact_age_months','INSERT')
       AND has_column_privilege(current_user,'mano_care.child_profile_revisions','past_history_status','INSERT')

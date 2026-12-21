@@ -1,5 +1,5 @@
 import type { FormulaSubFilter } from './catalogIntakeReview.ts';
-import { ageBandFromMonths, resolveClinicalAge } from './clinicalAge.ts';
+import { resolveClinicalAge } from './clinicalAge.ts';
 import type { AgeBandId, ChildProfile } from './models.ts';
 import { toPersianDigits } from './persianNormalizer.ts';
 
@@ -177,12 +177,28 @@ export function evaluateVariantAgeSuitability(
     };
   }
 
-  if (ageBandFromMonths(ageMonths) !== null) {
-    return {
-      status: 'suitable',
-      badgeFa: 'متناسب با محدوده سنی پرونده کودک (برچسب را چک کنید)',
-    };
+  const cereals = ['var_food_cerelac_rice','var_food_cerelac_almond','var_food_truevital_rice_milk','var_food_cerelac_wheat_honey'];
+  if (variantId === 'var_food_cerelac_wheat_honey' && ageMonths < 12) {
+    return { status:'avoid_under_12m', badgeFa:'زیر ۱۲ ماه: فرآورده حاوی عسل مجاز نیست' };
   }
-
+  if (cereals.includes(variantId) && ageMonths < 6) {
+    return {status:'caution',badgeFa:'زیر ۶ ماه: غذای کمکی برای مصرف معمول مناسب نیست؛ با پزشک بررسی شود'};
+  }
+  if (['var_food_gainup_pediatric','var_food_pediasure_complete'].includes(variantId) && ageMonths < 12) {
+    return {status:'avoid_under_12m',badgeFa:'زیر یک سال: این مکمل غذایی جایگزین شیر شیرخوار نیست'};
+  }
+  if (variantId === 'var_food_gainup_pediatric' && ageMonths < 24) {
+    return {status:'caution',badgeFa:'زیر ۲ سال: تنها پس از ارزیابی پزشک و بررسی برچسب'};
+  }
+  if (['var_form_bebelac_ar','var_form_nan_ha_1','var_form_bebelac_lf'].includes(variantId)) {
+    return {status:'caution',badgeFa:'فرآورده تخصصی: انتخاب فقط با نظر پزشک و تطبیق برچسب'};
+  }
+  if (['var_form_aptamil_1','var_form_nan_optipro_1','var_form_biomil_plus_1'].includes(variantId) && ageMonths >= 6) {
+    return {status:'caution',badgeFa:'مرحله ۱: محدوده سنی روی بسته و برنامه تغذیه را بررسی کنید؛ تغییر خودسرانه ندهید'};
+  }
+  if (['var_form_aptamil_2','var_form_supramil_2'].includes(variantId) && (ageMonths < 6 || ageMonths >= 12)) {
+    return {status:'caution',badgeFa:'مرحله ۲: سن خارج از محدوده ثبت‌شده است؛ برچسب و نظر پزشک را بررسی کنید'};
+  }
+  // An absent rule is not evidence that the actual product is safe or appropriate.
   return null;
 }

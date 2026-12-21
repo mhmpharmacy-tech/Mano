@@ -37,7 +37,7 @@ import kotlinx.coroutines.withTimeout
  * cooperative cancellation errors transparently.
  */
 class FirebaseAiLogicGatewayTransport : AiGatewayTransport {
-  private val modelCache = ConcurrentHashMap<Pair<String, AiTaskSchema>, GenerativeModel>()
+  private val modelCache = ConcurrentHashMap<Triple<String, AiTaskSchema, Int>, GenerativeModel>()
 
   private fun thinkingLevelFor(modelId: String): ThinkingLevel =
     when (modelId.trim()) {
@@ -50,7 +50,7 @@ class FirebaseAiLogicGatewayTransport : AiGatewayTransport {
     taskSchema: AiTaskSchema,
     systemInstructionText: String,
   ): GenerativeModel {
-    val key = modelId to taskSchema
+    val key = Triple(modelId, taskSchema, systemInstructionText.hashCode())
     return modelCache.getOrPut(key) {
       val level = thinkingLevelFor(modelId)
       val config =
@@ -103,8 +103,12 @@ class FirebaseAiLogicGatewayTransport : AiGatewayTransport {
       }
     val buffer = StringBuilder()
     model.generateContentStream(inputContent).collect { chunk ->
+      currentCoroutineContext().ensureActive()
       val delta = chunk.text
       if (!delta.isNullOrEmpty()) {
+        if (buffer.length + delta.length > MAX_STREAMED_RESPONSE_CHARS) {
+          throw IllegalStateException("Streamed AI JSON output exceeded safety character cap")
+        }
         buffer.append(delta)
       }
     }
@@ -243,6 +247,7 @@ class FirebaseAiLogicGatewayTransport : AiGatewayTransport {
   companion object {
     private const val TAG = "ManoAiLogicTransport"
     private const val DEFAULT_MAX_OUTPUT_TOKENS = 4096
+    private const val MAX_STREAMED_RESPONSE_CHARS = 32_768
     private const val PRIMARY_TIMEOUT_MS = 25_000L
     private const val FALLBACK_TIMEOUT_MS = 35_000L
 

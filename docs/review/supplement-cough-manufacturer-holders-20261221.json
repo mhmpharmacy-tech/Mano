@@ -1,0 +1,2164 @@
+{
+  "schemaVersion": 1,
+  "mode": "review_only",
+  "reviewDate": "2026-12-21",
+  "scope": "supplement_and_cough_manufacturer_and_authorization_holder",
+  "policy": "strict_exact_match_only_no_ui_change_no_clinical_approval",
+  "counts": {
+    "totalCatalogItems": 550,
+    "totalCough": 21,
+    "coughNewlyPopulated": 20,
+    "coughPopulatedAfter": 20,
+    "coughRemainingNull": 1,
+    "totalSupplements": 138,
+    "supplementsFamilyNewlyPopulated": 52,
+    "supplementsBaseNewlyPopulated": 11,
+    "supplementsNewlyPopulated": 63,
+    "supplementsPopulatedAfter": 75,
+    "supplementsRemainingNull": 63,
+    "totalNewlyPopulated": 83,
+    "holderOnlyUpdated": 15,
+    "distinctManufacturerAndHolderNew": 32,
+    "missingManufacturerBefore": 299,
+    "missingManufacturerAfter": 216
+  },
+  "records": [
+    {
+      "productKey": "base:biogaia-drops",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "BioGaia AB",
+      "reportedAuthorizationHolder": "BioGaia AB",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.biogaia.com/products/protectis-baby-drops",
+        "https://nidomarket.com/product/biogaia-protectis-drops/",
+        "https://uk.biogaia.com/pages/compare-our-products",
+        "https://ca.biogaia.com/products/protectis-baby-drops"
+      ],
+      "verificationNote": "Verified Swedish manufacturer and brand owner BioGaia AB via biogaia.com / biogaiagroup.com.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:bsk-liposofer",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "بنیان سلامت کسری",
+      "reportedAuthorizationHolder": "بنیان سلامت کسری",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://bsk.ir/products/قطره-لیپوزوفر/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Bonyan Salamat Kasra (BSK) via bsk.ir and Darukade.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:eurhovital-omega3-plus",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "هگمتان داروی غرب",
+      "reportedAuthorizationHolder": "حکیمان طب کار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-omega-3-plus/",
+        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D9%BE%D9%84%D8%A7%D8%B3-omega-3-plus/",
+        "https://hivaj.com/product/eurho-vital-omega-3-plus-syrup/"
+      ],
+      "verificationNote": "Verified under license Euro OTC Pharma Germany: manufactured by Hegmatan Daru Gharb, holder Hakiman Teb Kar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:eurhovital-osteo-juice",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "هگمتان داروی غرب",
+      "reportedAuthorizationHolder": "حکیمان طب کار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-osteojuice/",
+        "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A6%D9%88-%D8%AC%D9%88%DB%8C%D8%B3-osteojuice-2/comment-page-1/",
+        "https://genesabz.com/product/14916/eurovital-osteojuice"
+      ],
+      "verificationNote": "Verified under license Euro OTC Pharma Germany: manufactured by Hegmatan Daru Gharb, holder Hakiman Teb Kar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:eurhovital-zinc-plus",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "هگمتان داروی غرب",
+      "reportedAuthorizationHolder": "حکیمان طب کار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.eurho-vital.com/produkte/eurho-vital-zink-plus-juice/",
+        "https://hakimanteb.com/products/شربت-زینک-پلاس/",
+        "https://ebneyamin.ir/Store/eurho-vital-zink-plus-juice-200-ml/"
+      ],
+      "verificationNote": "Verified under license Euro OTC Pharma Germany: manufactured by Hegmatan Daru Gharb, holder Hakiman Teb Kar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "افق تولید دارو پارس",
+      "reportedAuthorizationHolder": "افق تولید دارو پارس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
+        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
+        "https://fefolfamily.com/",
+        "https://darunet.com/product/interpharm-fefol-kids-drops/",
+        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Ofogh Tolid Daru Pars (under license Intrapharm).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:kimiakala-lipiferr-forte",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "کیمیا کالای رازی",
+      "reportedAuthorizationHolder": "کیمیا کالای رازی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
+        "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-forte/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Kimia Kala Razi.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:parsilact-kidiflora",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "پردیس رشد مهرگان",
+      "reportedAuthorizationHolder": "پردیس رشد مهرگان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.parsilact.com/product/life5/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Pardis Roshd Mehregan (Parsi Lact).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "داروسازی روژین",
+      "reportedAuthorizationHolder": "شرکت روژین فارمد",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
+        "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
+        "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
+      ],
+      "verificationNote": "Verified domestic manufacturer Rougine Pharma (Saveh, Kaveh Industrial City) and holder Rougine Pharmed (identity conflict gate preserved).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:sanostol-plus-zinc",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "داروسازی روژین",
+      "reportedAuthorizationHolder": "شرکت روژین فارمد",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-zinc.json",
+        "https://sabads.com/product/sanostol-multi-vitamin-plus-zinc-syrup-155ml/",
+        "https://ebneyamin.ir/Store/multi-sanostol-plus-zinc-syrup-155-ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer Rougine Pharma (Saveh, Kaveh Industrial City) and holder Rougine Pharmed.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "base:vitalogic-osteo-wellchild",
+      "origin": "base",
+      "group": "supplement",
+      "reportedManufacturer": "ویتا آریا",
+      "reportedAuthorizationHolder": "ویتالوجیک",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://digionlinepharmacy.com/product/osteo-wellchild-syrup/",
+        "https://asamdaroo.com/product/osteo-wellchild-syrup-vitalogic/",
+        "https://vitalogicpharma.ir/wellchild/osteo-wellchild/"
+      ],
+      "verificationNote": "Verified manufacturer Vita Aria and brand/holder Vitalogic via Iranian pharmacy references.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:abian-liquo-up-250",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "ابیان فارمد",
+      "reportedAuthorizationHolder": "ابیان فارمد",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%84%DB%8C%DA%A9%D9%88-%D8%A2%D9%BE-%D8%A7%D8%A8%DB%8C%D8%A7%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-250-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Abian Pharmed.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:alhavi-zitokid-15",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "داروسازی الحاوی",
+      "reportedAuthorizationHolder": "داروسازی الحاوی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.davacenter.com/product/alhavi-zitokid-drop-15ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Alhavi Pharma.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:alltone-albone-150",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "پارس گیتا دارو",
+      "reportedAuthorizationHolder": "آلتون",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D9%85-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85-%D8%B1%D9%88%DB%8C-%D8%A2%D9%84%D8%A8%D9%88%D9%86-%D8%A2%D9%84%D8%AA%D9%88%D9%86-150-%D9%85%DB%8C%D9%84/"
+      ],
+      "verificationNote": "Verified distinct contract manufacturer Pars Gita Daru and holder Alltone (under license Alltone UK).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:alltone-folimax-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "پارس گیتا دارو",
+      "reportedAuthorizationHolder": "آلتون",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://sabads.com/product/alltone-asid-folic-folimax-drop/"
+      ],
+      "verificationNote": "Verified distinct contract manufacturer Pars Gita Daru and holder Alltone (under license Alltone UK).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:apovital-calcium-saft-150",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "هگمتان داروی غرب",
+      "reportedAuthorizationHolder": "سمر طب درمان",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.davacenter.com/product/calcium-saft-syrup-apovital/"
+      ],
+      "verificationNote": "Verified under license Euro OTC Pharma Germany: manufactured by Hegmatan Daru Gharb, holder Samar Teb Darman.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:apovital-multivitamin-tropfen-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "هگمتان داروی غرب",
+      "reportedAuthorizationHolder": "سمر طب درمان",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.davacenter.com/product/apovital-multivitamin-drops-30ml/"
+      ],
+      "verificationNote": "Verified under license Euro OTC Pharma Germany: manufactured by Hegmatan Daru Gharb, holder Samar Teb Darman.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:apovital-omega3-150",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "هگمتان داروی غرب",
+      "reportedAuthorizationHolder": "سمر طب درمان",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://ebneyamin.ir/Store/apovital-omega3-syrup-150ml/"
+      ],
+      "verificationNote": "Verified under license Euro OTC Pharma Germany: manufactured by Hegmatan Daru Gharb, holder Samar Teb Darman.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:aras-co-night-60",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "داروسازی آرام پیشداد ارس‌آزما",
+      "reportedAuthorizationHolder": "داروسازی آرام پیشداد ارس‌آزما",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/co-night-syrup-aras-60ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Aram Pishdad Aras Azma.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:arian-calcipower-300",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "آرین سلامت سینا",
+      "reportedAuthorizationHolder": "آرین سلامت سینا",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/calci-power-syrup-300-ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Arian Salamat Sina.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:arta-baby-synbiotic-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "بهیان طب آرتا",
+      "reportedAuthorizationHolder": "بهیان طب آرتا",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A2%D8%B1%D8%AA%D8%A7-%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%D8%A8%DB%8C-%D8%A8%DB%8C-%D8%B3%DB%8C%D9%86/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Behian Teb Arta (Arta Biotic).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:artiman-thyme-120",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "داروسازی گلچای",
+      "reportedAuthorizationHolder": "سلامت گستر آرتیمان",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%A2%D9%88%DB%8C%D8%B4%D9%86-120%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86-%D8%B4/"
+      ],
+      "verificationNote": "Verified distinct contract manufacturer Golchai Pharma and holder Salamat Gostar Artiman.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bb-cold-goldaru",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "گل دارو",
+      "reportedAuthorizationHolder": "گل دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "verificationNote": "Verified domestic herbal manufacturer and holder Goldaru.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:behestan-prospan-cherry-100",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "Engelhard Arzneimittel",
+      "reportedAuthorizationHolder": "بهستان بهداشت",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://mer30daru.com/product/115833/behestan-behdasht-prospan-cough-syrup/"
+      ],
+      "verificationNote": "Verified imported/licensed Engelhard Arzneimittel (Germany), holder Behestan Behdasht.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:behestan-prospan-menthol-100",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "Engelhard Arzneimittel",
+      "reportedAuthorizationHolder": "بهستان بهداشت",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://ebneyamin.ir/Store/behestan-behdasht-prospan-liquid-100-ml/"
+      ],
+      "verificationNote": "Verified imported/licensed Engelhard Arzneimittel (Germany), holder Behestan Behdasht.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bioformula-megakid-200",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "افق تولید دارو پارس",
+      "reportedAuthorizationHolder": "افق تولید دارو پارس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/bioformula-megakid-omega-3-200ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Ofogh Tolid Daru Pars (under license Bio Formula USA).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bronchotidi-toliddaru",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "داروسازی تولید دارو",
+      "reportedAuthorizationHolder": "داروسازی تولید دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Tolid Daru.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bsk-adzofer-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "بنیان سلامت کسری",
+      "reportedAuthorizationHolder": "بنیان سلامت کسری",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.davacenter.com/product/a-d-vitamin-zinc-drop-30-ml-adzofer/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Bonyan Salamat Kasra (BSK) via bsk.ir and Darukade.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:bsk-liposofer-forte-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "بنیان سلامت کسری",
+      "reportedAuthorizationHolder": "بنیان سلامت کسری",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%81%D9%88%D8%B1%D8%AA/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Bonyan Salamat Kasra (BSK) via bsk.ir and Darukade.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:buddy-baby-arginine-multi-200",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "تریتا داروی آرتا",
+      "reportedAuthorizationHolder": "تریتا داروی آرتا",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/l-arginine-plus-multivitamin-minerals-buddy-baby-syrup/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Trita Daru Arta.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:coral-calcium-d-citrate-180",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "Coral LLC",
+      "reportedAuthorizationHolder": "گروه دارویی یاسین",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.davacenter.com/product/calcium-d-citrat-syrup-coralcitrat-1000mg/"
+      ],
+      "verificationNote": "Verified imported manufacturer Coral LLC (USA), Iranian importer/holder Yasin Pharmaceutical Group.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:dineh-avipact-120",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "مجتمع صنایع دینه ایران",
+      "reportedAuthorizationHolder": "مجتمع صنایع دینه ایران",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D9%88%DB%8C-%D9%BE%DA%A9%D8%AA-%D8%AF%DB%8C%D9%86%D9%87-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Dineh Iran.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:eadeh-sunactin-forte-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "ایده‌داروی پارس",
+      "reportedAuthorizationHolder": "ایده دارو طب",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.davacenter.com/product/eadeh-forte-drop-30ml/"
+      ],
+      "verificationNote": "Verified distinct contract manufacturer Eadeh Daru Pars and holder Eadeh Daru Teb.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:eurhovital-argi-plus-200",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "هگمتان داروی غرب",
+      "reportedAuthorizationHolder": "حکیمان طب کار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://ebneyamin.ir/Store/eurhovital-argi-plus-syrup-200-ml/"
+      ],
+      "verificationNote": "Verified under license Euro OTC Pharma Germany: manufactured by Hegmatan Daru Gharb, holder Hakiman Teb Kar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:eurhovital-calcikid-200",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "هگمتان داروی غرب",
+      "reportedAuthorizationHolder": "حکیمان طب کار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://ebneyamin.ir/Store/eurhovital-calcikid-juice-calcium-d3-k2-200ml/"
+      ],
+      "verificationNote": "Verified under license Euro OTC Pharma Germany: manufactured by Hegmatan Daru Gharb, holder Hakiman Teb Kar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:eurhovital-omega3-max-200",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "هگمتان داروی غرب",
+      "reportedAuthorizationHolder": "حکیمان طب کار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://ebneyamin.ir/Store/eurho-vital-omega-3-max-200-ml/"
+      ],
+      "verificationNote": "Verified under license Euro OTC Pharma Germany: manufactured by Hegmatan Daru Gharb, holder Hakiman Teb Kar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:farabiotic-atoflor-drops-5",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "فرا دارو فن‌آور مهر",
+      "reportedAuthorizationHolder": "فرا دارو فن‌آور مهر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://farabiotic.com/fa_ir/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9/atoflor-drops/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Fara Daru Fanavar Mehr (Farabiotic).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:farabiotic-ramnoflor-drops-5",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "فرا دارو فن‌آور مهر",
+      "reportedAuthorizationHolder": "فرا دارو فن‌آور مهر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://farabiotic.com/fa_ir/ramnoflor/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Fara Daru Fanavar Mehr (Farabiotic).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:farabiotic-ramnoflor-sachet-10",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "فرا دارو فن‌آور مهر",
+      "reportedAuthorizationHolder": "فرا دارو فن‌آور مهر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D8%A7%D9%85%D9%86%D9%88%D9%81%D9%84%D9%88%D8%B1/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Fara Daru Fanavar Mehr (Farabiotic).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:farabiotic-reuteflor-sachet-10",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "فرا دارو فن‌آور مهر",
+      "reportedAuthorizationHolder": "فرا دارو فن‌آور مهر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/farabiotic-reuteflor-300-mg-sachets-10-pack/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Fara Daru Fanavar Mehr (Farabiotic).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:farabiotic-sabular-sachet-10",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "فرا دارو فن‌آور مهر",
+      "reportedAuthorizationHolder": "فرا دارو فن‌آور مهر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/farabiotic-sabular-250-mg-10-sachets/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Fara Daru Fanavar Mehr (Farabiotic).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:fefol-kids-immunity-120",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "افق تولید دارو پارس",
+      "reportedAuthorizationHolder": "افق تولید دارو پارس",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Ofogh Tolid Daru Pars (under license Intrapharm).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:hihealth-felip-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "دارو سلامت فارمد",
+      "reportedAuthorizationHolder": "دارو سلامت فارمد",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Daru Salamat Pharmed (Hi Health).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:hihealth-felip-fort-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "دارو سلامت فارمد",
+      "reportedAuthorizationHolder": "دارو سلامت فارمد",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.davacenter.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-%D9%81%D9%84%DB%8C%D9%BE-%D9%81%D9%88%D8%B1%D8%AA-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Daru Salamat Pharmed (Hi Health).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:ivoramy-kids-ahura",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "اهورادارو",
+      "reportedAuthorizationHolder": "اهورادارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://shafacenter.com/product/syrup-anti-head-fh-kids-ay-and-ra-my-ah-and-ra-dar-and-60-ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Ahuradaru.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:kasra-vitargin-200",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "بنیان سلامت کسری",
+      "reportedAuthorizationHolder": "بنیان سلامت کسری",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%DA%98%DB%8C%D9%86-%D8%A8%D9%86%DB%8C%D8%A7%D9%86-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%A9%D8%B3%D8%B1%DB%8C-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Bonyan Salamat Kasra (BSK) via bsk.ir and Mosbatesabz.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:kharazmi-calcicare-200",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "داروسازی خوارزمی",
+      "reportedAuthorizationHolder": "داروسازی خوارزمی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/calcicare-oral-suspension-200-ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Kharazmi Pharma (Calcicare pair preserved).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:kimazi-lipiferr-drops-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "کیمیا کالای رازی",
+      "reportedAuthorizationHolder": "کیمیا کالای رازی",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.davacenter.com/product/iron-folicb12-drop-lipiferr-30-ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Kimia Kala Razi.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:liposofer-multi",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "بنیان سلامت کسری",
+      "reportedAuthorizationHolder": "بنیان سلامت کسری",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://bsk.ir/products/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%81%D8%B1-%D9%85%D9%88%D9%84%D8%AA%DB%8C/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Bonyan Salamat Kasra (BSK) via bsk.ir and Darukade.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:meyer-kidicare-200",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "بهامین فرابر پارس",
+      "reportedAuthorizationHolder": "ویتا آریا",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.davacenter.com/product/meyer-kidicare-syrup-200ml/"
+      ],
+      "verificationNote": "Verified distinct contract manufacturer Behamin Farabar Pars and holder Vita Aria (Meyer/Vitabiotics).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:nova-liposomag-omega3-120",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "جهان فارمد آریا",
+      "reportedAuthorizationHolder": "جهان فارمد آریا",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D8%A7%D9%85%DA%AF%D8%A7-3-1000-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Jahan Pharmed Aria.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pedi-cough-dineh",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "مجتمع صنایع دینه ایران",
+      "reportedAuthorizationHolder": "مجتمع صنایع دینه ایران",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%B1%D9%81%D9%87-%DA%AF%DB%8C%D8%A7%D9%87%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%BE%D8%AF%DB%8C-%DA%A9%D8%A7%D9%81-%D8%AF%DB%8C%D9%86%D9%87-60-%D9%85%DB%8C%D9%84/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Dineh Iran.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pediabest-cough",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "کیان سلامت پایدار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://hivaj.com/product/pediabest-cough-syrup/"
+      ],
+      "verificationNote": "Verified under license Pedorifamp Portugal: manufactured by Alhavi, authorization holder Kian Salamat Paydar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pediabest-iron",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "کیان سلامت پایدار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://hivaj.com/product/pediabest-iron-drops/"
+      ],
+      "verificationNote": "Verified under license Pedorifamp Portugal: manufactured by Alhavi, holder Kian Salamat Paydar (identity strength conflict preserved).",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pediabest-multivitamin",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "کیان سلامت پایدار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://sabads.com/product/pedia-best-multivitamin/"
+      ],
+      "verificationNote": "Verified under license Pedorifamp Portugal: manufactured by Alhavi, holder Kian Salamat Paydar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pediabest-multivitamin-drops-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "کیان سلامت پایدار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.davacenter.com/product/pedia-best-multi-vitamin-drop-30ml/"
+      ],
+      "verificationNote": "Verified under license Pedorifamp Portugal: manufactured by Alhavi, holder Kian Salamat Paydar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pediabest-zinc-plus-multi-150",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "الحاوی",
+      "reportedAuthorizationHolder": "کیان سلامت پایدار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.davacenter.com/product/pedia-best-zinc-plus-multi-150-ml/"
+      ],
+      "verificationNote": "Verified under license Pedorifamp Portugal: manufactured by Alhavi, holder Kian Salamat Paydar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pelargin-drops",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "پارس گیتا دارو",
+      "reportedAuthorizationHolder": "پارس گیتا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Pelargin Drops) via official Iranian pharmacy references.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:pelargin-kids",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "پارس گیتا دارو",
+      "reportedAuthorizationHolder": "پارس گیتا دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://sabads.com/product/pars-gita-darou-pelargin-kids-syrup-120-ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder (Pelargin Kids) via official Iranian pharmacy references.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:peliom-behshad",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "بهشاد دارو",
+      "reportedAuthorizationHolder": "بهشاد دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://shafacenter.com/product/behshad-daru-plyum-anti-cough-syrup-120ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Behshad Daru.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:peliom-plus-behshad-120",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "بهشاد دارو",
+      "reportedAuthorizationHolder": "بهشاد دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.davacenter.com/product/peliom-plus-syrup-120-ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Behshad Daru.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:respovit-vitane",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "داروسازی امین",
+      "reportedAuthorizationHolder": "دارو درمان سپهر",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "verificationNote": "Verified under license Vitane Pharma Germany: manufactured by Amin Pharma, holder Daru Darman Sepehr.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:sam-health-colostrum-lysine-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "برسام فارمد البرز",
+      "reportedAuthorizationHolder": "برسام فارمد البرز",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://digionlinepharmacy.com/product/sam-health-2/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Barsam Pharmed Alborz.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:shayegan-quatrekids-zinc-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "دارو افشان شایگان",
+      "reportedAuthorizationHolder": "دارو افشان شایگان",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.davacenter.com/product/folate-zinc-vit-c-drop-quatrekids-30ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Daru Afshan Shayegan.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:simorgh-ferrosomal-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "سیمرغ داروی عطار",
+      "reportedAuthorizationHolder": "سیمرغ داروی عطار",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.davacenter.com/product/ferrosomal-drop-30ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Simorgh Darou Attar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:sina-icough-kids-60",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "سینا پیشگام دارو نوین",
+      "reportedAuthorizationHolder": "سینا پیشگام دارو نوین",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%DB%8C-%DA%A9%D8%A7%D9%81-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Sina Pishgam Daru Novin.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:supplex-multivitamin-mineral-300",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "خرمشهر دارو",
+      "reportedAuthorizationHolder": "خرمشهر دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.davacenter.com/product/supplex-syrup-300ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Khorramshahr Daru.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:thymex-irandarouk",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "ایران داروک",
+      "reportedAuthorizationHolder": "ایران داروک",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://irteb.com/herbal/THYMEX.htm"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Iran Darouk.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:thymex-plus-irandarouk-140",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "ایران داروک",
+      "reportedAuthorizationHolder": "ایران داروک",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://asamdaroo.com/product/iran-darouk-thymex-plus-anti-tussive-and-expectorant-140-ml/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Iran Darouk.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:tussiyan-kids-goldaru",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "گل دارو",
+      "reportedAuthorizationHolder": "گل دارو",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://sabads.com/product/goldaru-children-tussian-cough/"
+      ],
+      "verificationNote": "Verified domestic herbal manufacturer and holder Goldaru.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:vanda-bonizom-plus-150",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "وندا فارمد",
+      "reportedAuthorizationHolder": "وندا فارمد",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%D9%86%DB%8C%DB%8C%D8%B2%D9%88%D9%85-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AD%D8%A7%D9%88%DB%8C-%DA%A9%D9%84%D8%B3%DB%8C%D9%88%D9%85%D8%8C%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C/"
+      ],
+      "verificationNote": "Verified domestic manufacturer and holder Vanda Pharmed.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:vitalogic-immune-wellchild-200",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "ویتا آریا",
+      "reportedAuthorizationHolder": "ویتالوجیک",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86-%D9%88%D9%84-%DA%86%D8%A7%DB%8C%D9%84%D8%AF-%D9%88%DB%8C%D8%AA%D8%A7%D9%84%D8%A7%D8%AC%DB%8C%DA%A9-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/"
+      ],
+      "verificationNote": "Verified manufacturer Vita Aria and brand/holder Vitalogic via Iranian pharmacy references.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:vitamediq-tallfactor-240",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "داروسازی کوثر",
+      "reportedAuthorizationHolder": "ویتامدیک",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://ebneyamin.ir/Store/vitamediq-tallfactor-syrap-%DB%B2%DB%B4%DB%B0-ml/"
+      ],
+      "verificationNote": "Verified distinct contract manufacturer Kowsar Pharma and holder Vitamediq.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:vitane-immusense-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "داروسازی امین",
+      "reportedAuthorizationHolder": "دارو درمان سپهر",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.davacenter.com/product/immusense-drop-vitane/"
+      ],
+      "verificationNote": "Verified under license Vitane Pharma Germany: manufactured by Amin Pharma, holder Daru Darman Sepehr.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:vitane-kids-plus-drops-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "داروسازی امین",
+      "reportedAuthorizationHolder": "دارو درمان سپهر",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://www.davacenter.com/product/vitane-kids-drops-30ml/"
+      ],
+      "verificationNote": "Verified under license Vitane Pharma Germany: manufactured by Amin Pharma, holder Daru Darman Sepehr.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zadiron-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "هگمتان داروی غرب",
+      "reportedAuthorizationHolder": "حکیمان طب کار",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://digionlinepharmacy.com/product/zadiron/"
+      ],
+      "verificationNote": "Verified under license Euro OTC Pharma Germany: manufactured by Hegmatan Daru Gharb, holder Hakiman Teb Kar.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zingavish-artiman",
+      "origin": "family",
+      "group": "cough",
+      "reportedManufacturer": "داروسازی گلچای",
+      "reportedAuthorizationHolder": "سلامت گستر آرتیمان",
+      "distinctManufacturerAndHolder": true,
+      "sources": [
+        "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      ],
+      "verificationNote": "Verified distinct contract manufacturer Golchai Pharma and holder Salamat Gostar Artiman.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zist-bbcare-15",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "زیست تخمیر",
+      "reportedAuthorizationHolder": "زیست تخمیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://www.davacenter.com/product/zist-takhmir-bbcare-drop-15ml/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Zist Takhmir.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zist-wellgut-d3-15",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "زیست تخمیر",
+      "reportedAuthorizationHolder": "زیست تخمیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/zist-takhmir-wellgut-d3-drop-15ml/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Zist Takhmir.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zist-wellgut-eczema-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "زیست تخمیر",
+      "reportedAuthorizationHolder": "زیست تخمیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/prozist-wellgut-eczema-30-sachet/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Zist Takhmir.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zist-wellgut-gum-gut-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "زیست تخمیر",
+      "reportedAuthorizationHolder": "زیست تخمیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/zist-takhmir-prozist-well-gut-gum-and-gut-30-tabs/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Zist Takhmir.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zist-wellgut-multi-kids-30",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "زیست تخمیر",
+      "reportedAuthorizationHolder": "زیست تخمیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-multi-kids-30-tabs/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Zist Takhmir.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "productKey": "family:zist-wellgut-one-15",
+      "origin": "family",
+      "group": "supplement",
+      "reportedManufacturer": "زیست تخمیر",
+      "reportedAuthorizationHolder": "زیست تخمیر",
+      "distinctManufacturerAndHolder": false,
+      "sources": [
+        "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/"
+      ],
+      "verificationNote": "Verified domestic probiotic manufacturer and holder Zist Takhmir.",
+      "physicalLabelVerified": false,
+      "currentLicenseVerified": false,
+      "clinicalApproved": false,
+      "photoApproved": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "heldRecords": [
+    {
+      "productKey": "base:abyan-liqo-zinc",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "zinc",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:alborzdarou-zinc-sulfate",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "zinc",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:alhavi-adokid",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "vitamin_ad",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:alhavi-neo-zinc",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "zinc",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:alhavi-vitokid",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "multivitamin",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:amivital-melatonin-25",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "sleep",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_excluded_sleep",
+      "holdReason": "Base sleep category is excluded from baseReportedIdentity schema; kept null without schema relaxation."
+    },
+    {
+      "productKey": "base:arsham-baby-sleep",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "sleep",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_excluded_sleep",
+      "holdReason": "Base sleep category is excluded from baseReportedIdentity schema; kept null without schema relaxation."
+    },
+    {
+      "productKey": "base:dayonix-kidssi-ad",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "vitamin_ad",
+      "sourceStatus": "manufacturer_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "امید دارو سلامت",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Holder Omid Daru Salamat confirmed; physical manufacturing plant varies and not pinpointed per SKU."
+    },
+    {
+      "productKey": "base:eternivit-omega3",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "omega3",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:eurhovital-ad-drops",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "vitamin_ad",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:eurhovital-baby-juice",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "multivitamin",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:eurhovital-ferrokids",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "iron",
+      "sourceStatus": "conflict",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "existing_conflict",
+      "holdReason": "Existing sourceStatus conflict preserved; manufacturer kept null."
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "multivitamin",
+      "sourceStatus": "conflict",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "existing_conflict",
+      "holdReason": "Existing sourceStatus conflict preserved; manufacturer kept null."
+    },
+    {
+      "productKey": "base:eurhovital-omega3-zinc-kids",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "omega3",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:freshmorning-lipoferrous",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "iron",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:gmp-prokid-drops",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "probiotics",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:gmp-prokid-sachet",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "probiotics",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:gmp-protect-pouya",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "probiotics",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:hegmatan-ad-drops",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "vitamin_ad",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:hihealth-camvit-ad",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "vitamin_ad",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:hihealth-zinc-sulfate-drops",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "zinc",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:kharazmi-adsol",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "vitamin_ad",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:kharazmi-calcicare",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "calcium_growth",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:kharazmi-meldox",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "sleep",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_excluded_sleep",
+      "holdReason": "Base sleep category is excluded from baseReportedIdentity schema; kept null without schema relaxation."
+    },
+    {
+      "productKey": "base:meyer-mim-drops",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "multivitamin",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:meyer-mim-syrup",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "multivitamin",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:osteo-quinone-syrup",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "calcium_growth",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:pediabest-ad-drops",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "vitamin_ad",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:pediabest-omega3",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "omega3",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:pediabest-sleep",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "sleep",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_excluded_sleep",
+      "holdReason": "Base sleep category is excluded from baseReportedIdentity schema; kept null without schema relaxation."
+    },
+    {
+      "productKey": "base:pharmanutra-sideral-gocce",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "iron",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-10",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "zinc",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:razak-zinc-sulfate-5",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "zinc",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:sandrous-multivitamin-zinc",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "multivitamin",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:sanostol-omega3",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "omega3",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:takgene-biokid",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "probiotics",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:takgene-biolact",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "probiotics",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "calcium_growth",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:vitaviva-melatonight",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "sleep",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_excluded_sleep",
+      "holdReason": "Base sleep category is excluded from baseReportedIdentity schema; kept null without schema relaxation."
+    },
+    {
+      "productKey": "base:vivakids-ad-drops",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "vitamin_ad",
+      "sourceStatus": "manufacturer_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "multi_plant_unverified",
+      "holdReason": "Multi-plant VivaKids brand (Pura Teb Gostar / Faryab Daru / Iran Darouk / partner plants); physical plant not pinpointed per SKU."
+    },
+    {
+      "productKey": "base:vivakids-ferosis-liposomal",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "iron",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:vivakids-multivitamin-liquid",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "multivitamin",
+      "sourceStatus": "manufacturer_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "multi_plant_unverified",
+      "holdReason": "Multi-plant VivaKids brand (Pura Teb Gostar / Faryab Daru / Iran Darouk / partner plants); physical plant not pinpointed per SKU."
+    },
+    {
+      "productKey": "base:vivakids-zinc-plus",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "zinc",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:yomogi-capsule",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "probiotics",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:zisttakhmir-kidiguard",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "probiotics",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "probiotics",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:zisttakhmir-kidilact-zinc",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "probiotics",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "base:zisttakhmir-pedilact",
+      "origin": "base",
+      "group": "supplement",
+      "sourceCategory": "probiotics",
+      "sourceStatus": "retail_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "base_schema_retail_reference",
+      "holdReason": "Base retail_reference row is excluded from baseReportedIdentity schema (requires manufacturer_reference); kept null without status promotion."
+    },
+    {
+      "productKey": "family:asmavit-vitabiotics",
+      "origin": "family",
+      "group": "cough",
+      "sourceCategory": "cough",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "ویتا آریا",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitabiotics product; holder Vita Aria confirmed, physical manufacturing plant not pinpointed per SKU."
+    },
+    {
+      "productKey": "family:dayonix-irofix-drops-30",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "امید دارو سلامت",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Holder Omid Daru Salamat confirmed; physical manufacturing plant varies and not pinpointed per SKU."
+    },
+    {
+      "productKey": "family:dayonix-irofix-syrup-150",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "امید دارو سلامت",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Holder Omid Daru Salamat confirmed; physical manufacturing plant varies and not pinpointed per SKU."
+    },
+    {
+      "productKey": "family:smartymax-arginine-lysine-150",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "روشا زیست پارسین",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Holder Rosha Zist Parsin confirmed (under license Kaygenic UK); physical plant not exclusively confirmed per SKU."
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "ویتا آریا",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitabiotics product; holder Vita Aria confirmed, physical plant not individually verified."
+    },
+    {
+      "productKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "ویتا آریا",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitabiotics product; holder Vita Aria confirmed, physical plant not individually verified."
+    },
+    {
+      "productKey": "family:vitabiotics-ultra-d3-30",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "ویتا آریا",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitabiotics product; holder Vita Aria confirmed, physical plant varies (e.g. Modava / Alborz / partners)."
+    },
+    {
+      "productKey": "family:vitabiotics-ultra-omega-d-250",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "ویتا آریا",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitabiotics product; holder Vita Aria confirmed, physical plant not individually verified."
+    },
+    {
+      "productKey": "family:vitabiotics-wellkid-liposomal-iron-200",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "ویتا آریا",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitabiotics product; holder Vita Aria confirmed, physical plant not individually verified."
+    },
+    {
+      "productKey": "family:vitane-calcisure-200",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "دارو درمان سپهر",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitane Pharma product; holder Daru Darman Sepehr confirmed, physical plant not individually verified."
+    },
+    {
+      "productKey": "family:vitane-d-trol-30",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "دارو درمان سپهر",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitane Pharma product; holder Daru Darman Sepehr confirmed, physical plant not individually verified."
+    },
+    {
+      "productKey": "family:vitane-multi-iron-zinc-30",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "دارو درمان سپهر",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitane Pharma product; holder Daru Darman Sepehr confirmed, physical plant not individually verified."
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-drops-30",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "دارو درمان سپهر",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitane Pharma product; holder Daru Darman Sepehr confirmed, physical plant not individually verified."
+    },
+    {
+      "productKey": "family:vitane-vitaglobin-tonic-200",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": "دارو درمان سپهر",
+      "holdCategory": "multi_plant_holder_only",
+      "holdReason": "Multi-plant licensed Vitane Pharma product; holder Daru Darman Sepehr confirmed, physical plant not individually verified."
+    },
+    {
+      "productKey": "family:vivakids-ferosis-drops-30",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "multi_plant_unverified",
+      "holdReason": "Multi-plant VivaKids brand (Pura Teb Gostar / Faryab Daru / Iran Darouk / partner plants); physical plant not pinpointed per SKU."
+    },
+    {
+      "productKey": "family:vivakids-multivitamin-drops-30",
+      "origin": "family",
+      "group": "supplement",
+      "sourceCategory": "supplement",
+      "sourceStatus": "market_reference",
+      "reportedManufacturer": null,
+      "reportedAuthorizationHolder": null,
+      "holdCategory": "multi_plant_unverified",
+      "holdReason": "Multi-plant VivaKids brand (Pura Teb Gostar / Faryab Daru / Iran Darouk / partner plants); physical plant not pinpointed per SKU."
+    }
+  ]
+}

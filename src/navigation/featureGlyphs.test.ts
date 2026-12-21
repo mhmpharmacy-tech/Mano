@@ -107,10 +107,10 @@ test('editorial finish preserves original brand assets and clinical actions', ()
   const minimumHeight = toolButton[1].match(/min-h-\[(\d+)px\]/);
   assert.ok(minimumHeight && Number(minimumHeight[1]) >= 62, 'Preserve at least the previous 62px touch target');
   assert.match(home, /home-cta-symptoms/);
-  assert.match(home, /اتصال اینترنت دستگاه برقرار است/);
-  assert.doesNotMatch(home, /آماده‌باش اورژانس ۲۴ ساعته|پاسخگویی سریع ۱۱۵/);
+  assert.doesNotMatch(home, /data-testid="hero-emergency-status"/);
+  assert.doesNotMatch(home, /آماده‌باش اورژانس ۲۴ ساعته|پاسخگویی سریع ۱۱۵|تماس فوری ۱۱۵/);
+  assert.doesNotMatch(home, /data-testid="hero-quick-call-115-btn"|href="tel:115"/);
   assert.match(home, /data-testid="hero-quick-emergency-btn"/);
-  assert.match(home, /href="tel:115"/);
   assert.match(home, /data-testid="home-continue-care"/);
   assert.match(home, /home-cta-fever-dose/);
   assert.match(home, /home-child-profile-btn/);

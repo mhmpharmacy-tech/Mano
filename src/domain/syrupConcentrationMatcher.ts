@@ -84,9 +84,8 @@ export function defaultDenominatorMl(formulation: LiquidFormulation): number {
 }
 
 export function formatConcentrationDisplay(mgAmount: number, perMlAmount: number): string {
-  const mgStr = mgAmount % 1 === 0 ? String(mgAmount.toFixed(0)) : mgAmount.toFixed(1);
-  const mlStr = perMlAmount % 1 === 0 ? String(perMlAmount.toFixed(0)) : perMlAmount.toFixed(1);
-  return `${mgStr} mg / ${mlStr} mL`;
+  if (!Number.isFinite(mgAmount) || !Number.isFinite(perMlAmount) || mgAmount <= 0 || perMlAmount <= 0) return 'نامشخص';
+  return `${mgAmount} mg / ${perMlAmount} mL`;
 }
 
 export function reconcileEditableSyrup(params: {
@@ -151,16 +150,16 @@ export function reconcileEditableSyrup(params: {
     (ingredientKey === 'ACETAMINOPHEN' && computedMgPerMl >= 80)
   ) {
     mixUpWarningFa =
-      'هشدار تداخل غلظت قطره و شربت: این بطری غلظت بسیار بالا (~۱۰۰ mg/mL) دارد که حدود ۴ برابر شربت ۱۲۰/۵ است! فقط با قطره‌چکان یا سرنگ کوچک ۱ تا ۳ mL استفاده کنید.';
+      'هشدار تفاوت غلظت قطره و شربت: حجم مصرف یک فرآورده را به فرآورده دیگر تعمیم ندهید. غلظت دقیق و وسیله اندازه‌گیری همان محصول را با داروساز بررسی کنید.';
   } else if (matchedFormulation?.key === 'ACETAMINOPHEN_SYRUP_160_5') {
     mixUpWarningFa =
-      'توجه به غلظت دوگانه: این بطری ۱۶۰ mg / 5 mL است (غلیظ‌تر از شربت متداول ۱۲۰/۵)؛ حجم سرنگ دقیقاً بر پایه ۱۶۰/۵ تنظیم می‌شود.';
+      'غلظت فرآورده‌های استامینوفن ممکن است متفاوت باشد؛ عدد و واحد روی بسته را بررسی کنید و حجم مصرف فرآورده‌ای دیگر را به آن تعمیم ندهید.';
   } else if (!matchedFormulation || !isPediatricFeverOrAllergyLiquid) {
     mixUpWarningFa =
       'ماده مؤثره، شکل دارویی یا غلظت با فهرست کالیبره مانو تطابق قطعی ندارد؛ محاسبه و پرکردن خودکار سرنگ مسدود است. برچسب را بررسی و با داروساز مشورت کنید.';
   } else if (dosageForm === 'SUSPENSION') {
     mixUpWarningFa =
-      'سوسپانسیون خوراکی: پیش از کشیدن دارو با سرنگ، بطری را حداقل ۲۰ ثانیه کامل تکان دهید.';
+      'سوسپانسیون خوراکی: شیوه و مدت تکان دادن را از برچسب همان فرآورده یا داروساز بررسی کنید.';
   }
 
   let warningSeverity: AlertSeverity = 'success';

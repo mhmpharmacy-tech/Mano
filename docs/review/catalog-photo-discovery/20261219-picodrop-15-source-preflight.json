@@ -1,0 +1,14 @@
+{
+  "productKey": "family:picodrop-nona-15",
+  "baseMain": "2dcdc63d14973b89f1b01869d0b2c85d71aa4c17",
+  "productPage": "https://daroomaroo.com/product/قطره-پیکودراپ-7-5-میلی-گرم-میلی-لیتر-15-میلی/",
+  "observedGalleryUrl": "https://daroomaroo.com/wp-content/uploads/2026/07/no-images.jpg",
+  "result": "placeholder_rejected",
+  "otherCandidate": {
+    "pullRequest": 751,
+    "packMl": 30,
+    "eligibleForExact15Ml": false
+  },
+  "requiredEvidence": "A readable photograph of the Iranian Nona 15 mL pack with volume and strength visible.",
+  "publishAllowed": false
+}

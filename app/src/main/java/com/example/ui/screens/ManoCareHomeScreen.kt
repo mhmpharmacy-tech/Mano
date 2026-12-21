@@ -1,19 +1,8 @@
 package com.example.ui.screens
 
-import android.content.Context
-import android.content.Intent
-import android.net.ConnectivityManager
-import android.net.Network
-import android.net.NetworkCapabilities
-import android.net.Uri
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -58,7 +47,6 @@ import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.LocalPharmacy
 import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.Medication
-import androidx.compose.material.icons.rounded.Phone
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Search
@@ -79,7 +67,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -94,11 +81,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -109,6 +93,8 @@ import com.example.domain.model.ChildProfileDemo
 import com.example.domain.model.PreviousCare
 import com.example.domain.util.FeverDoseTimelineEngine
 import com.example.domain.util.FeverDoseTimelineSnapshot
+import com.example.domain.util.HomePriorityEngine
+import com.example.domain.util.PersianNormalizer
 import com.example.domain.util.formatRecordedMassFa
 import com.example.domain.util.formatRecordedWeightMassFa
 import com.example.ui.components.CatalogCategoryIcon
@@ -411,6 +397,64 @@ fun ManoCareHomeScreen(
         )
       }
 
+      // Dynamic Active Fever / Dose Window Priority Strip
+      item {
+        val homePriority = remember(timelineSnapshot) { HomePriorityEngine.evaluate(timelineSnapshot) }
+        if (homePriority.isActiveFeverMode) {
+          val colors = ManoTheme.colors
+          Surface(
+            color = colors.coral.container.copy(alpha = if (isDark) 0.48f else 0.78f),
+            shape = RoundedCornerShape(18.dp),
+            border = BorderStroke(1.dp, colors.coral.border),
+            modifier = Modifier
+              .fillMaxWidth()
+              .widthIn(max = contentMaxWidth)
+              .padding(horizontal = 16.dp, vertical = 10.dp)
+              .testTag("home_active_fever_priority"),
+          ) {
+            Column(
+              modifier = Modifier.padding(14.dp),
+              verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+              Surface(
+                color = colors.coral.accent,
+                shape = RoundedCornerShape(999.dp),
+              ) {
+                Text(
+                  text = homePriority.badgeFa,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = FontWeight.ExtraBold,
+                  color = Color.White,
+                  modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                )
+              }
+              Text(
+                text = homePriority.reasonFa,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.ink,
+              )
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+              ) {
+                ManoButton(
+                  text = "شمارشگر و دوز تب‌بر",
+                  onClick = onFeverCalculator,
+                  variant = ManoButtonVariant.Primary,
+                  modifier = Modifier.weight(1f).testTag("home_priority_dose_btn"),
+                )
+                ManoButton(
+                  text = "علائم خطر تب",
+                  onClick = onCheckSymptoms,
+                  variant = ManoButtonVariant.Outlined,
+                  modifier = Modifier.weight(1f).testTag("home_priority_symptoms_btn"),
+                )
+              }
+            }
+          }
+        }
+      }
+
       if (onOpenProductAtlas != null) {
         item {
           ManoButton(
@@ -497,7 +541,7 @@ fun ManoCareHomeScreen(
                 }
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                   Text(
-                    text = "علائم خطر و اورژانس ۱۱۵",
+                    text = "علائم خطر و راهنمای اورژانس",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = colors.ink,
@@ -510,7 +554,7 @@ fun ManoCareHomeScreen(
                 }
               }
               ManoButton(
-                text = "راهنمای علائم خطر و تماس ۱۱۵",
+                text = "راهنمای علائم خطر و اقدام فوری",
                 onClick = { showEmergencyDialog = true },
                 variant = ManoButtonVariant.Outlined,
                 fullWidth = true,
@@ -707,7 +751,6 @@ private fun BespokeIllustratedHeroBanner(
   val colors = ManoTheme.colors
   val primaryText = if (isDark) colors.heroOnDark else colors.ink
   val secondaryText = if (isDark) colors.heroOnDarkMuted else colors.muted
-  val isOnline = rememberIsNetworkOnline()
 
   Column(
     modifier = Modifier.fillMaxWidth().testTag("home_hero_card"),
@@ -812,10 +855,6 @@ private fun BespokeIllustratedHeroBanner(
                   lineHeight = 28.sp,
                   letterSpacing = 0.sp,
                   color = primaryText.copy(alpha = if (isDark) 0.94f else 0.92f),
-                )
-                HeroEmergencyStatusBadge(
-                  isDark = isDark,
-                  isOnline = isOnline,
                 )
                 HeroQuickActionStrip(
                   isDark = isDark,
@@ -945,11 +984,6 @@ private fun BespokeIllustratedHeroBanner(
                 color = primaryText.copy(alpha = if (isDark) 0.94f else 0.92f),
               )
 
-              HeroEmergencyStatusBadge(
-                isDark = isDark,
-                isOnline = isOnline,
-              )
-
               HeroQuickActionStrip(
                 isDark = isDark,
                 onOpenEmergencyGuide = onOpenEmergencyGuide,
@@ -1056,233 +1090,6 @@ private fun HeroIntroSoftGlassCard(
   }
 }
 
-@Composable
-private fun rememberIsNetworkOnline(): Boolean {
-  val context = LocalContext.current
-
-  fun queryCurrentOnline(): Boolean =
-    runCatching {
-      val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
-      val activeNetwork = cm?.activeNetwork ?: return@runCatching false
-      val caps = cm.getNetworkCapabilities(activeNetwork) ?: return@runCatching false
-      caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-    }.getOrDefault(true)
-
-  var isOnline by remember { mutableStateOf(queryCurrentOnline()) }
-
-  DisposableEffect(context) {
-    val cm =
-      runCatching {
-        context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
-      }.getOrNull()
-
-    val callback =
-      object : ConnectivityManager.NetworkCallback() {
-        override fun onAvailable(network: Network) {
-          isOnline = true
-        }
-
-        override fun onLost(network: Network) {
-          isOnline = queryCurrentOnline()
-        }
-
-        override fun onCapabilitiesChanged(
-          network: Network,
-          networkCapabilities: NetworkCapabilities,
-        ) {
-          isOnline = networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-        }
-      }
-
-    val registered =
-      if (cm != null) {
-        runCatching {
-          cm.registerDefaultNetworkCallback(callback)
-          true
-        }.getOrDefault(false)
-      } else {
-        false
-      }
-
-    onDispose {
-      if (registered && cm != null) {
-        runCatching { cm.unregisterNetworkCallback(callback) }
-      }
-    }
-  }
-
-  return isOnline
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun HeroEmergencyStatusBadge(
-  isDark: Boolean,
-  isOnline: Boolean,
-  modifier: Modifier = Modifier,
-) {
-  val colors = ManoTheme.colors
-  val containerColor =
-    if (isOnline) {
-      if (isDark) colors.heroGlass.copy(alpha = 0.22f) else colors.sage.container.copy(alpha = 0.72f)
-    } else {
-      if (isDark) colors.gold.container.copy(alpha = 0.24f) else colors.gold.container.copy(alpha = 0.85f)
-    }
-  val borderColor =
-    if (isOnline) {
-      if (isDark) colors.heroGlow.copy(alpha = 0.36f) else colors.sage.border.copy(alpha = 0.85f)
-    } else {
-      if (isDark) colors.gold.border.copy(alpha = 0.50f) else colors.gold.border.copy(alpha = 0.90f)
-    }
-  val dotColor =
-    if (isOnline) {
-      if (isDark) colors.heroGlow else colors.sage.accent
-    } else {
-      colors.gold.accent
-    }
-  val labelColor =
-    if (isOnline) {
-      if (isDark) colors.heroOnDark else colors.sage.accentInk
-    } else {
-      if (isDark) colors.heroOnDark else colors.gold.accentInk
-    }
-  val pillBg =
-    if (isOnline) {
-      if (isDark) colors.heroGlass.copy(alpha = 0.26f) else colors.card.copy(alpha = 0.88f)
-    } else {
-      if (isDark) colors.gold.container.copy(alpha = 0.30f) else colors.card.copy(alpha = 0.88f)
-    }
-  val pillBorder =
-    if (isOnline) {
-      if (isDark) colors.heroGlow.copy(alpha = 0.32f) else colors.sage.border.copy(alpha = 0.75f)
-    } else {
-      colors.gold.border.copy(alpha = 0.80f)
-    }
-  val pillTextColor =
-    if (isOnline) {
-      if (isDark) colors.heroGlow else colors.sage.accentInk
-    } else {
-      if (isDark) colors.heroOnDark else colors.gold.accentInk
-    }
-
-  val infiniteTransition = rememberInfiniteTransition(label = "hero_emergency_pulse")
-  val pulseScale by
-    infiniteTransition.animateFloat(
-      initialValue = 1f,
-      targetValue = 2.15f,
-      animationSpec = infiniteRepeatable(
-        animation = tween(durationMillis = 1800),
-        repeatMode = RepeatMode.Restart,
-      ),
-      label = "hero_pulse_scale",
-    )
-  val pulseAlpha by
-    infiniteTransition.animateFloat(
-      initialValue = 0.55f,
-      targetValue = 0f,
-      animationSpec = infiniteRepeatable(
-        animation = tween(durationMillis = 1800),
-        repeatMode = RepeatMode.Restart,
-      ),
-      label = "hero_pulse_alpha",
-    )
-
-  val statusLabel =
-    if (isOnline) {
-      "آماده‌باش اورژانس ۲۴ ساعته · آنلاین"
-    } else {
-      "حالت آفلاین · راهنمای اورژانس و ۱۱۵ آماده است"
-    }
-  val statusPill =
-    if (isOnline) {
-      "۱۱۵ و راهنما آماده"
-    } else {
-      "دسترسی آفلاین فعال"
-    }
-
-  Surface(
-    shape = RoundedCornerShape(14.dp),
-    color = containerColor,
-    border = BorderStroke(1.dp, borderColor),
-    modifier =
-      modifier
-        .fillMaxWidth()
-        .testTag("hero_emergency_status")
-        .semantics(mergeDescendants = true) {
-          liveRegion = LiveRegionMode.Polite
-        },
-  ) {
-    FlowRow(
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-      horizontalArrangement = Arrangement.SpaceBetween,
-      verticalArrangement = Arrangement.spacedBy(6.dp),
-      itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-      Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        Box(
-          modifier = Modifier.size(16.dp),
-          contentAlignment = Alignment.Center,
-        ) {
-          if (isOnline) {
-            Box(
-              modifier =
-                Modifier
-                  .size(8.dp)
-                  .graphicsLayer {
-                    scaleX = pulseScale
-                    scaleY = pulseScale
-                    alpha = pulseAlpha
-                  }
-                  .clip(CircleShape)
-                  .background(dotColor),
-            )
-          }
-          Box(
-            modifier =
-              Modifier
-                .size(8.dp)
-                .clip(CircleShape)
-                .background(dotColor),
-          )
-        }
-        Text(
-          text = statusLabel,
-          style = MaterialTheme.typography.labelMedium,
-          fontSize = 12.5.sp,
-          fontWeight = FontWeight.SemiBold,
-          lineHeight = 20.sp,
-          letterSpacing = 0.sp,
-          color = labelColor,
-          maxLines = 2,
-          overflow = TextOverflow.Ellipsis,
-        )
-      }
-
-      Surface(
-        shape = RoundedCornerShape(999.dp),
-        color = pillBg,
-        border = BorderStroke(1.dp, pillBorder),
-      ) {
-        Text(
-          text = statusPill,
-          style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
-          fontSize = 11.sp,
-          fontWeight = FontWeight.Bold,
-          lineHeight = 16.sp,
-          letterSpacing = 0.sp,
-          color = pillTextColor,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-          modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-        )
-      }
-    }
-  }
-}
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HeroQuickActionStrip(
@@ -1292,16 +1099,6 @@ private fun HeroQuickActionStrip(
   modifier: Modifier = Modifier,
 ) {
   val colors = ManoTheme.colors
-  val context = LocalContext.current
-  val dial115: () -> Unit = {
-    runCatching {
-      context.startActivity(
-        Intent(Intent.ACTION_DIAL, Uri.parse("tel:115")).apply {
-          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-      )
-    }
-  }
 
   BoxWithConstraints(
     modifier = modifier.fillMaxWidth().padding(top = 4.dp),
@@ -1326,19 +1123,6 @@ private fun HeroQuickActionStrip(
             onClick = onOpenEmergencyGuide,
           )
           HeroQuickPillButton(
-            label = "تماس فوری ۱۱۵",
-            icon = Icons.Rounded.Phone,
-            iconContentDescription = "تماس فوری با اورژانس ۱۱۵",
-            containerColor = colors.coral.accent,
-            borderColor = colors.coral.accent,
-            contentColor = if (isDark) colors.heroDeepStart else colors.onPrimary,
-            iconTint = if (isDark) colors.heroDeepStart else colors.onPrimary,
-            fontWeight = FontWeight.ExtraBold,
-            tabularNumerals = true,
-            tag = "hero_quick_call_115_btn",
-            onClick = dial115,
-          )
-          HeroQuickPillButton(
             label = "مشاوره دارویی",
             icon = Icons.Rounded.LocalPharmacy,
             iconContentDescription = "مشاوره دارویی با داروساز",
@@ -1355,44 +1139,24 @@ private fun HeroQuickActionStrip(
       }
 
       maxWidth >= 280.dp -> {
-        Column(
-          modifier = Modifier.fillMaxWidth(),
-          verticalArrangement = Arrangement.spacedBy(10.dp),
+        Row(
+          modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+          horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-          Row(
-            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-          ) {
-            HeroQuickPillButton(
-              label = "راهنمای اورژانس",
-              icon = Icons.Rounded.HealthAndSafety,
-              iconContentDescription = "راهنمای فوری اورژانس",
-              containerColor = colors.coral.container,
-              borderColor = colors.coral.border,
-              contentColor = colors.coral.accentInk,
-              iconTint = colors.coral.accent,
-              fontWeight = FontWeight.Bold,
-              tag = "hero_quick_emergency_btn",
-              fillWidth = true,
-              onClick = onOpenEmergencyGuide,
-              modifier = Modifier.weight(1.08f).fillMaxHeight(),
-            )
-            HeroQuickPillButton(
-              label = "تماس فوری ۱۱۵",
-              icon = Icons.Rounded.Phone,
-              iconContentDescription = "تماس فوری با اورژانس ۱۱۵",
-              containerColor = colors.coral.accent,
-              borderColor = colors.coral.accent,
-              contentColor = if (isDark) colors.heroDeepStart else colors.onPrimary,
-              iconTint = if (isDark) colors.heroDeepStart else colors.onPrimary,
-              fontWeight = FontWeight.ExtraBold,
-              tabularNumerals = true,
-              tag = "hero_quick_call_115_btn",
-              fillWidth = true,
-              onClick = dial115,
-              modifier = Modifier.weight(1f).fillMaxHeight(),
-            )
-          }
+          HeroQuickPillButton(
+            label = "راهنمای اورژانس",
+            icon = Icons.Rounded.HealthAndSafety,
+            iconContentDescription = "راهنمای فوری اورژانس",
+            containerColor = colors.coral.container,
+            borderColor = colors.coral.border,
+            contentColor = colors.coral.accentInk,
+            iconTint = colors.coral.accent,
+            fontWeight = FontWeight.Bold,
+            tag = "hero_quick_emergency_btn",
+            fillWidth = true,
+            onClick = onOpenEmergencyGuide,
+            modifier = Modifier.weight(1f).fillMaxHeight(),
+          )
           HeroQuickPillButton(
             label = "مشاوره دارویی",
             icon = Icons.Rounded.LocalPharmacy,
@@ -1406,7 +1170,7 @@ private fun HeroQuickActionStrip(
             fillWidth = true,
             tag = "hero_quick_pharmacist_btn",
             onClick = onAskPharmacist,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.weight(1f).fillMaxHeight(),
           )
         }
       }
@@ -1428,21 +1192,6 @@ private fun HeroQuickActionStrip(
             fillWidth = true,
             tag = "hero_quick_emergency_btn",
             onClick = onOpenEmergencyGuide,
-            modifier = Modifier.fillMaxWidth(),
-          )
-          HeroQuickPillButton(
-            label = "تماس فوری ۱۱۵",
-            icon = Icons.Rounded.Phone,
-            iconContentDescription = "تماس فوری با اورژانس ۱۱۵",
-            containerColor = colors.coral.accent,
-            borderColor = colors.coral.accent,
-            contentColor = if (isDark) colors.heroDeepStart else colors.onPrimary,
-            iconTint = if (isDark) colors.heroDeepStart else colors.onPrimary,
-            fontWeight = FontWeight.ExtraBold,
-            tabularNumerals = true,
-            fillWidth = true,
-            tag = "hero_quick_call_115_btn",
-            onClick = dial115,
             modifier = Modifier.fillMaxWidth(),
           )
           HeroQuickPillButton(

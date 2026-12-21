@@ -1,0 +1,36 @@
+name: MANO branch retirement read-only preflight
+on:
+  pull_request:
+    paths:
+      - 'scripts/governance/retire-audited-branches.py'
+      - 'docs/governance/rg015-retirement-candidates.json'
+      - '.github/workflows/mano-branch-retirement-preflight.yml'
+      - '.github/workflows/mano-guarded-branch-retirement.yml'
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+  deployments: read
+jobs:
+  preview:
+    if: github.repository == 'mhmpharmacy-tech/Mano' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate script and live read-only plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile scripts/governance/retire-audited-branches.py
+          python3 scripts/governance/retire-audited-branches.py --plan-only
+      - name: Preserve eligibility report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mano-retirement-read-only-plan
+          path: retirement-plan.json
+          if-no-files-found: warn
+          retention-days: 14

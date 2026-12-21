@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "mode": "internal_review_only_nonruntime",
+  "date": "2026-12-17",
+  "baseMain": "667c6e130e4bc16c99c01f26752192f776d5f46d",
+  "complements": "supplement-evidence-batch-02.json",
+  "sourceRegister": {
+    "melatonin": {
+      "url": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know",
+      "access": "indexed excerpts",
+      "section": "Children and long-term safety"
+    },
+    "cdc": {
+      "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7309a5.htm",
+      "access": "indexed full HTML excerpt including methods/results",
+      "date": "2024-03-07",
+      "section": "Investigations and Outcomes; US surveillance"
+    },
+    "sleepAAP": {
+      "url": "https://www.healthychildren.org/English/healthy-living/sleep/Pages/Melatonin-and-Childrens-Sleep.aspx",
+      "access": "indexed excerpts",
+      "section": "Sleep routine and pediatric evaluation"
+    },
+    "melissa": {
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/melissae-folium",
+      "access": "indexed excerpts",
+      "section": "HMPC traditional use and age"
+    },
+    "passiflora": {
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+      "access": "indexed excerpts",
+      "section": "HMPC traditional use and age"
+    },
+    "folate": {
+      "url": "https://ods.od.nih.gov/factsheets/folate-HealthProfessional/",
+      "access": "indexed excerpts",
+      "section": "Folate/B12 deficiency and assessment"
+    },
+    "colostrum": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40150801/",
+      "access": "indexed abstract excerpt; outcome and full text pending",
+      "section": "Pediatric gut health review"
+    },
+    "colostrumRCT": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37630816/",
+      "access": "indexed abstract excerpt; full text pending",
+      "section": "Preschool URTI trial"
+    },
+    "immunity": {
+      "url": "https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Do-Kids-Really-Need-Vitamins-or-Supplements-to-Stay-Healthy-and-Boost-Immunity.aspx",
+      "access": "indexed excerpts",
+      "section": "General immunity claims"
+    }
+  },
+  "rows": [
+    {
+      "key": "base:pediabest-sleep",
+      "name": "شربت پدیابست اسلیپ (۱۵۰ میلی‌لیتر)",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required",
+      "sourceIds": [
+        "sleepAAP",
+        "melatonin",
+        "melissa",
+        "passiflora"
+      ],
+      "benefitFa": "بررسی علت اختلال خواب و اصلاح روتین؛ در صورت اثبات ترکیب، ارزیابی تخصصی کاربرد احتمالی.",
+      "limitFa": "ترکیب و سن محلی نامشخص؛ اگر حاوی ملاتونین است ایمنی بلندمدت نامشخص؛ EMA برای فرآورده‌های مشخص بادرنجبویه و گل ساعتی استفاده بالای ۱۲ سال را ذکر می‌کند، نه تأیید این شربت.",
+      "faqFa": "آیا گیاهی بودن یعنی برای شیرخوار بی‌خطر است؟ خیر.",
+      "holdFa": "جدول ترکیبات، گونه گیاهی، عصاره، سن، و وجود ملاتونین را تطبیق دهید.",
+      "reviewStatus": "targeted_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:arsham-baby-sleep",
+      "name": "شربت گیاهی بی بی اسلیپ آرشام دارو (۱۲۰ میلی‌لیتر)",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required",
+      "sourceIds": [
+        "sleepAAP",
+        "melatonin",
+        "melissa",
+        "passiflora"
+      ],
+      "benefitFa": "بررسی علت اختلال خواب و اصلاح روتین؛ در صورت اثبات ترکیب، ارزیابی تخصصی کاربرد احتمالی.",
+      "limitFa": "ترکیب و سن محلی نامشخص؛ اگر حاوی ملاتونین است ایمنی بلندمدت نامشخص؛ EMA برای فرآورده‌های مشخص بادرنجبویه و گل ساعتی استفاده بالای ۱۲ سال را ذکر می‌کند، نه تأیید این شربت.",
+      "faqFa": "آیا گیاهی بودن یعنی برای شیرخوار بی‌خطر است؟ خیر.",
+      "holdFa": "جدول ترکیبات، گونه گیاهی، عصاره، سن، و وجود ملاتونین را تطبیق دهید.",
+      "reviewStatus": "targeted_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:kharazmi-meldox",
+      "name": "قطره ملداکس (ملاتونین و ویتامین B6) خوارزمی (۳۰ میلی‌لیتر)",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required",
+      "sourceIds": [
+        "melatonin",
+        "cdc",
+        "sleepAAP"
+      ],
+      "benefitFa": "ملاتونین ممکن است در برخی اختلالات خواب پس از ارزیابی علت و برنامه رفتاری کاربرد داشته باشد.",
+      "limitFa": "ایمنی بلندمدت در کودکان مشخص نیست؛ خطر بلع اتفاقی؛ هیچ دوز عمومی از غلظت گزارش‌شده استخراج نشود.",
+      "faqFa": "آیا برای هر شب و هر کودک مناسب است؟ خیر.",
+      "holdFa": "غلظت بر حسب mL یا قطره، ترکیبات همراه، سن و اندیکاسیون را بررسی کنید.",
+      "reviewStatus": "targeted_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:amivital-melatonin-25",
+      "name": "قطره ملاتونین ۲.۵ میلی‌گرم امی ویتال",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required",
+      "sourceIds": [
+        "melatonin",
+        "cdc",
+        "sleepAAP"
+      ],
+      "benefitFa": "ملاتونین ممکن است در برخی اختلالات خواب پس از ارزیابی علت و برنامه رفتاری کاربرد داشته باشد.",
+      "limitFa": "ایمنی بلندمدت در کودکان مشخص نیست؛ خطر بلع اتفاقی؛ هیچ دوز عمومی از غلظت گزارش‌شده استخراج نشود.",
+      "faqFa": "آیا برای هر شب و هر کودک مناسب است؟ خیر.",
+      "holdFa": "غلظت بر حسب mL یا قطره، ترکیبات همراه، سن و اندیکاسیون را بررسی کنید.",
+      "reviewStatus": "targeted_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "base:vitaviva-melatonight",
+      "name": "قطره ملاتونایت ۱ میلی‌گرم ویتاویوا (۳۰ میلی‌لیتر)",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required",
+      "sourceIds": [
+        "melatonin",
+        "cdc",
+        "sleepAAP"
+      ],
+      "benefitFa": "ملاتونین ممکن است در برخی اختلالات خواب پس از ارزیابی علت و برنامه رفتاری کاربرد داشته باشد.",
+      "limitFa": "ایمنی بلندمدت در کودکان مشخص نیست؛ خطر بلع اتفاقی؛ هیچ دوز عمومی از غلظت گزارش‌شده استخراج نشود.",
+      "faqFa": "آیا برای هر شب و هر کودک مناسب است؟ خیر.",
+      "holdFa": "غلظت بر حسب mL یا قطره، ترکیبات همراه، سن و اندیکاسیون را بررسی کنید.",
+      "reviewStatus": "targeted_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:alltone-folimax-30",
+      "name": "قطره فولیمکس آلتون — ۳۰ میلی‌لیتر",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required",
+      "sourceIds": [
+        "folate"
+      ],
+      "benefitFa": "تأمین فولات در صورت نیاز یا کمبود مشخص.",
+      "limitFa": "کم‌خونی مگالوبلاستیک ممکن است از کمبود B12 نیز باشد؛ علت باید بررسی شود.",
+      "faqFa": "آیا فولیک اسید درمان همه کم‌خونی‌هاست؟ خیر.",
+      "holdFa": "فرم و مقدار فولات و سن و علت مصرف.",
+      "reviewStatus": "targeted_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:sam-health-colostrum-lysine-30",
+      "name": "ساشه کلستروم + ال‌لایزین سام هلس — ۳۰ عدد، طعم شکلاتی گزارش شده",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required",
+      "sourceIds": [
+        "colostrum",
+        "colostrumRCT",
+        "immunity"
+      ],
+      "benefitFa": "مطالعاتی درباره کلستروم گاوی در سلامت گوارش و عفونت تنفسی کودکان وجود دارد؛ بررسی نتایج و تطابق فرمول لازم است.",
+      "limitFa": "مطالعات کلستروم به‌تنهایی اثربخشی ترکیب کلستروم و لیزین این برند یا افزایش قد و تقویت عمومی ایمنی را ثابت نمی‌کنند.",
+      "faqFa": "آیا برای کودک دارای آلرژی پروتئین شیر گاو مناسب است؟ بدون بررسی ترکیب و نظر متخصص مصرف نشود.",
+      "holdFa": "منبع پروتئین گاوی، آلرژن، مقدار کلستروم و لیزین، سن.",
+      "reviewStatus": "targeted_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    },
+    {
+      "key": "family:fefol-kids-immunity-120",
+      "name": "شربت ففول کیدز پلاس ایمیونیتی — ۱۲۰ میلی‌لیتر؛ ترکیب آهن نیازمند تطبیق",
+      "reason": "No selected claim class or exact identity ambiguous; separate review required",
+      "sourceIds": [
+        "immunity"
+      ],
+      "benefitFa": "کاربرد فقط پس از تعیین ترکیبات و نیاز تغذیه‌ای قابل بررسی است.",
+      "limitFa": "نام Fefol یا Immunity وجود آهن، مقدار آن یا اثربخشی بالینی را اثبات نمی‌کند؛ هیچ ادعای تقویت ایمنی تأیید نشود.",
+      "faqFa": "آیا همان قطره آهن ففول است؟ خیر، هویت و ترکیب مستقل بررسی شود.",
+      "holdFa": "ترکیب کامل، مقدار آهن در صورت وجود، سن و شواهد اختصاصی.",
+      "reviewStatus": "targeted_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false
+    }
+  ],
+  "policy": "Eight previously omitted products now have targeted review notes; no brand-specific claim, dose, label approval or publication authorized."
+}

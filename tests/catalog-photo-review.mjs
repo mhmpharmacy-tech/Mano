@@ -140,8 +140,8 @@ try {
       const otherGuide = textGuideDesk.getByTestId('nonmedicine-text-guide-toggle');
       await otherGuide.click();
       assert.equal(await otherGuide.getAttribute('aria-pressed'), 'true');
-      assert.match(await textGuideDesk.getByTestId('text-guide-scope-note').textContent(), /۴۹ رکورد/);
-      assert.match(await textGuideDesk.getByRole('status').last().textContent(), /۴۹ نتیجه/);
+      assert.match(await textGuideDesk.getByTestId('text-guide-scope-note').textContent(), /۴۸ رکورد/);
+      assert.match(await textGuideDesk.getByRole('status').last().textContent(), /۴۸ نتیجه/);
       assert.equal(await textGuideDesk.getByRole('button', { name: 'نمای فشرده همه دسته‌ها', exact: true }).isDisabled(), true);
       const guideSearch = textGuideDesk.getByPlaceholder('نام، ترکیب، غلظت، شرکت');
       await guideSearch.fill('biogaia-drops');
@@ -257,7 +257,47 @@ try {
       const evidenceByKey = new Map();
       const preservedRoot='docs/review/packshots';
       for(const folder of (await readdir(preservedRoot,{withFileTypes:true})).filter(d=>d.isDirectory()).map(d=>d.name).sort()){
-        const manifest=JSON.parse(await readFile(preservedRoot+'/'+folder+'/manifest.json','utf8'));
+        const folderPath=preservedRoot+'/'+folder;
+        const verifyBytes=async (path, expected) => {
+          assert.match(expected,/^[a-f0-9]{64}$/,'Missing evidence hash for '+path);
+          assert.equal(createHash('sha256').update(await readFile(path)).digest('hex'),expected,'Evidence checksum mismatch '+path);
+        };
+        // These directories have dedicated provenance records, not legacy viewer manifests.
+        // Verify their source bytes without treating them as archived viewer entries.
+        if(folder==='20261221-three-source-candidates'){
+          const evidence=JSON.parse(await readFile('docs/review/catalog-photo-discovery/20261221-three-pediatric-source-candidates.json','utf8'));
+          assert.equal(evidence.scope,'private_source_review_only');
+          const candidates=evidence.items.filter(row=>row.candidate);
+          assert.ok(candidates.length>0);
+          assert.deepEqual((await readdir(folderPath)).sort(),candidates.map(row=>row.candidate.original.slice(folderPath.length+1)).sort());
+          for(const row of candidates){
+            assert.equal(row.productionDisplayAllowed,false);
+            assert.equal(row.clinicalApproval,false);
+            await verifyBytes(row.candidate.original,row.candidate.sha256);
+          }
+          continue;
+        }
+        if(folder==='20261221-pediatric-owner-acetaminophen'){
+          const pins=JSON.parse(await readFile('src/data/catalog-review/20261221-pediatric-owner-image-pins.json','utf8'));
+          const expected=['pack:behsa-acetaminophen-15','pack:tylanol-kimidarou-15','pack:velotyl-kharazmi-15'].map(key=>pins[key].original).sort();
+          const actual=await Promise.all((await readdir(folderPath)).map(async file=>createHash('sha256').update(await readFile(folderPath+'/'+file)).digest('hex')));
+          assert.deepEqual(actual.sort(),expected,'Owner originals must match their Atlas pins');
+          continue;
+        }
+        const manifest=JSON.parse(await readFile(folderPath+'/manifest.json','utf8'));
+        if(folder==='20261221-pediatric-acetaminophen-reconstructions'){
+          assert.ok(manifest.entries.length>0);
+          for(const row of manifest.entries){
+            assert.equal(row.origin,'reference_reconstruction');
+            assert.equal(row.clinicalApproval,false);
+            assert.equal(row.labelTextVerified,false);
+            for(const field of ['source','generated','display']){
+              assert.ok(row[field].startsWith(field==='display'?'public/assets/images/products/':folderPath+'/'));
+              await verifyBytes(row[field],row[field+'Sha256']);
+            }
+          }
+          continue;
+        }
         for(const row of manifest.entries){
           assert.equal(row.photoApproved,false);
           assert.equal(row.labelVerified,false);

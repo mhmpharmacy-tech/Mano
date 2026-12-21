@@ -11,6 +11,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.components.PublishedNativePackagePhoto
@@ -19,6 +22,8 @@ import com.example.ui.components.PublishedNativeVisual
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import androidx.compose.ui.platform.LocalUriHandler
+import com.example.ui.components.publicNativePackageName
 import java.text.Normalizer
 import java.util.Locale
 
@@ -69,10 +74,84 @@ private val categoryLabels = linkedMapOf(
     "sun_care" to "ضدآفتاب", "oral_care" to "دهان و دندان",
     "colic_support" to "کولیک", "special_nutrition" to "تغذیه تخصصی"
 )
-private data class AtlasRow(val key: String, val name: String, val category: String, val active: String, val form: String, val strength: String, val pack: String, val manufacturer: String) {
-    val searchText: String get() = listOf(name, key.replace(Regex("[:_0-9-]"), " "), active, form, strength, pack, manufacturer).joinToString(" ")
+private const val RETIRED_NAN_AL110 = "base:nan-al110"
+private const val ACTIVE_NAN_LF = "family:nan-expertpro-lf"
+private val atlasNameSeparators = Regex("[\\s\\-‐‑–]")
+private val retiredNanAl110Names = Regex("(?:(?:شیرخشک)?(?:نان|nan))?(?:al|ال)110(?:نستله|nestle)?")
+private val exactNanLfNames = Regex("(?:nan(?:expertpro)?lf|نان(?:اکسپرتپرو)?(?:lf|الاف))")
+private val nanLfComparisonSuffix = Regex("\\s*—\\s*مستقل از AL\\s*110\\s*$", RegexOption.IGNORE_CASE)
+
+private enum class AtlasLookup { GENERAL, RETIRED_NAN, EXACT_NAN_LF }
+private fun atlasLookup(query: String, retiredNan: Boolean): AtlasLookup {
+    val compact = normalizeAtlasSearch(query).replace(atlasNameSeparators, "")
+    return when {
+        retiredNan && retiredNanAl110Names.matches(compact) -> AtlasLookup.RETIRED_NAN
+        exactNanLfNames.matches(compact) -> AtlasLookup.EXACT_NAN_LF
+        else -> AtlasLookup.GENERAL
+    }
 }
-private data class AtlasData(val registry: JSONObject, val rows: List<AtlasRow>)
+
+private data class AtlasRow(val key: String, val name: String, val category: String, val active: String, val form: String, val strength: String, val pack: String, val manufacturer: String) {
+    // Keep the caution visible on cards without indexing the retired name as an alias.
+    val searchText: String get() {
+        val searchableName = if (key == ACTIVE_NAN_LF) name.replace(nanLfComparisonSuffix, "") + " نان ال اف NAN LF" else name
+        return listOf(searchableName, key.replace(Regex("[:_0-9-]"), " "), active, form, strength, pack, manufacturer).joinToString(" ")
+    }
+}
+internal data class IranianCompositionEvidence(
+    val productKey: String,
+    val ingredients: List<String>,
+    val reportedStrength: String?,
+    val pack: String?,
+    val sources: List<String>,
+    val note: String,
+    val retrievedOn: String?,
+)
+
+internal fun parseCompositionEvidence(raw: String): Map<String, IranianCompositionEvidence> {
+    val root = JSONObject(raw)
+    if (root.optInt("schemaVersion") != 1 || root.optBoolean("clinicalApprovalGranted", true)) return emptyMap()
+    val entries = root.optJSONArray("entries") ?: return emptyMap()
+    val result = linkedMapOf<String, IranianCompositionEvidence>()
+    for (i in 0 until entries.length()) {
+        val obj = entries.optJSONObject(i) ?: continue
+        if (obj.optBoolean("labelVerified", true)) continue
+        val key = obj.optString("productKey").takeIf { it.isNotBlank() } ?: continue
+        val ingArr = obj.optJSONArray("ingredients") ?: continue
+        val ingredients = (0 until ingArr.length()).mapNotNull { ingArr.optString(it).takeIf(String::isNotBlank) }
+        val srcArr = obj.optJSONArray("sources")
+        val sources = if (srcArr == null) emptyList() else (0 until srcArr.length())
+            .mapNotNull { srcArr.optString(it).takeIf { u -> u.startsWith("https://") } }
+        result[key] = IranianCompositionEvidence(
+            productKey = key,
+            ingredients = ingredients,
+            reportedStrength = if (obj.isNull("reportedStrength")) null else obj.optString("reportedStrength").takeIf(String::isNotBlank),
+            pack = if (obj.isNull("pack")) null else obj.optString("pack").takeIf(String::isNotBlank),
+            sources = sources,
+            note = obj.optString("note"),
+            retrievedOn = if (obj.isNull("retrievedOn")) null else obj.optString("retrievedOn").takeIf(String::isNotBlank),
+        )
+    }
+    return result
+}
+
+private data class AtlasData(
+    val registry: JSONObject,
+    val rows: List<AtlasRow>,
+    val retiredNan: Boolean,
+    val compositionByKey: Map<String, IranianCompositionEvidence> = emptyMap(),
+) {
+    fun search(query: String, category: String, lookup: AtlasLookup = atlasLookup(query, retiredNan)): List<AtlasRow> {
+        if (lookup == AtlasLookup.RETIRED_NAN) return emptyList()
+        return rows.filter {
+            (category.isEmpty() || it.category == category) &&
+                (if (lookup == AtlasLookup.EXACT_NAN_LF) it.key == ACTIVE_NAN_LF else matchesAtlasSearch(it.searchText, query))
+        }
+    }
+}
+
+internal fun searchNativeAtlasKeys(query: String, category: String = "", read: (String) -> String): List<String> =
+    loadAtlasData(read).search(query, category).map { it.key }
 
 private fun loadAtlasData(read: (String) -> String): AtlasData {
     val registry = JSONObject(read("published-package-visuals/registry.json"))
@@ -83,17 +162,26 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
     val excluded = (0 until exclusions.length()).map { exclusions.getString(it) }.toSet()
     val rows = byKey.values.mapNotNull { product ->
         val key = product.optString("key")
-        val name = product.optString("name")
+        val name = publicNativePackageName(key, product.optString("name"))
         if (key in excluded || name.isBlank() || !(key.startsWith("base:") || key.startsWith("family:"))) return@mapNotNull null
         val identity = product.optJSONObject("reportedIdentity")
         fun field(name: String): String = if (identity == null || identity.isNull(name)) "" else identity.optString(name)
         AtlasRow(key, name, product.optString("group"), field("active"), field("form"), field("strength"), field("pack"), field("manufacturer"))
     }.sortedBy { it.name }
-    return AtlasData(registry, rows)
+    val compositionByKey = runCatching { parseCompositionEvidence(read("iranian-composition-evidence.json")) }
+        .getOrDefault(emptyMap())
+    return AtlasData(registry, rows, RETIRED_NAN_AL110 in excluded, compositionByKey)
 }
 
 @Composable
-fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, onCareCards: () -> Unit, onAskAboutProduct: (String) -> Unit) {
+fun ProductAtlasNativeScreen(
+    onBack: () -> Unit,
+    onAskPharmacist: () -> Unit,
+    onCareCards: () -> Unit,
+    onAskAboutProduct: (String) -> Unit,
+    childAgeMonths: Int? = null,
+    onOpenChildProfile: () -> Unit = {},
+) {
     val assets = LocalContext.current.assets
     val data by produceState<AtlasData?>(null, assets) {
         value = withContext(Dispatchers.IO) {
@@ -102,20 +190,25 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
     }
     var query by remember { mutableStateOf("") }
     var category by remember { mutableStateOf("") }
+    var matchChildAge by remember { mutableStateOf(false) }
     var expanded by remember { mutableStateOf(false) }
     var selected by remember { mutableStateOf<List<String>>(emptyList()) }
     var compareOpen by remember { mutableStateOf(false) }
     var detailKey by remember { mutableStateOf<String?>(null) }
     val picked = selected.mapNotNull { key -> data?.rows?.find { it.key == key } }
     val detail = data?.rows?.find { it.key == detailKey }
-    val results = remember(data, query, category) {
-        data?.rows.orEmpty().filter { (category.isEmpty() || it.category == category) && matchesAtlasSearch(it.searchText, query) }
+    val lookup = remember(data, query) { atlasLookup(query, data?.retiredNan == true) }
+    val results = remember(data, query, category, lookup, matchChildAge, childAgeMonths) {
+        data?.search(query, category, lookup).orEmpty().filter { row ->
+            !matchChildAge || childAgeMonths == null ||
+                com.example.domain.util.HomePriorityEngine.matchesConservativeAtlasAgeCue(row.searchText, childAgeMonths)
+        }
     }
     if (compareOpen && picked.size == 2) {
         AtlasCompareDialog(picked[0], picked[1], data?.registry, onClose = { compareOpen = false })
     }
     if (detail != null) {
-        AtlasDetailDialog(detail, data?.registry, onClose = { detailKey = null }, onAskPharmacist = { detailKey = null; onAskAboutProduct(detail.key) }, onCareCards = { detailKey = null; onCareCards() })
+        AtlasDetailDialog(detail, data?.registry, data?.compositionByKey?.get(detail.key), onClose = { detailKey = null }, onAskPharmacist = { detailKey = null; onAskAboutProduct(detail.key) }, onCareCards = { detailKey = null; onCareCards() })
     }
     LazyColumn(
         modifier = Modifier.fillMaxSize().testTag("native_product_atlas"),
@@ -133,16 +226,46 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
                 label = { Text("نام، برند یا غلظت") }, singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("native_atlas_search")
             )
-            Box {
-                OutlinedButton(onClick = { expanded = true }) { Text(categoryLabels[category] ?: category) }
-                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                    categoryLabels.forEach { (key, label) ->
-                        DropdownMenuItem(text = { Text(label) }, onClick = { category = key; expanded = false })
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box {
+                    OutlinedButton(onClick = { expanded = true }) { Text(categoryLabels[category] ?: category) }
+                    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                        categoryLabels.forEach { (key, label) ->
+                            DropdownMenuItem(text = { Text(label) }, onClick = { category = key; expanded = false })
+                        }
                     }
                 }
+                FilterChip(
+                    selected = matchChildAge,
+                    onClick = { matchChildAge = !matchChildAge },
+                    label = {
+                        val suffix = childAgeMonths?.let { " (${com.example.domain.util.PersianNormalizer.toPersianDigits(it.toString())} ماه)" }.orEmpty()
+                        Text("متناسب با سن کودک من$suffix")
+                    },
+                    modifier = Modifier.minimumInteractiveComponentSize().testTag("native_atlas_match_child_age_chip"),
+                )
             }
-            TextButton(onClick = { query = ""; category = "" }) { Text("پاک کردن فیلتر") }
-            Text(if (data == null) "فهرست عمومی هنوز در دسترس نیست." else "${results.size} محصول در کاتالوگ مرور")
+            if (matchChildAge) {
+                if (childAgeMonths == null) {
+                    TextButton(onClick = onOpenChildProfile) {
+                        Text("برای فیلتر دقیق، ابتدا سن کودک را در پرونده ثبت کنید.")
+                    }
+                } else {
+                    Text(
+                        "فیلتر مروری فقط بر پایه برچسب‌های سنی صریح روی نام/مرحله محصول است؛ تأیید ایمنی بالینی نیست.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+            TextButton(onClick = { query = ""; category = ""; matchChildAge = false }) { Text("پاک کردن فیلتر") }
+            if (lookup == AtlasLookup.RETIRED_NAN) {
+                Text(
+                    "این محصول در فهرست فعال اطلس نیست. اطلس محصول دیگری را به‌عنوان جایگزین نشان نمی‌دهد.",
+                    modifier = Modifier.testTag("native_atlas_retired_search").semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            } else {
+                Text(if (data == null) "فهرست عمومی هنوز در دسترس نیست." else "${results.size} محصول در کاتالوگ مرور")
+            }
             Text("برای مقایسه، دو محصول را انتخاب کنید؛ انتخاب‌ها هنگام تغییر فیلتر باقی می‌مانند.", style = MaterialTheme.typography.bodySmall)
             picked.forEach { Text(it.name, style = MaterialTheme.typography.bodySmall) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -177,6 +300,13 @@ fun ProductAtlasNativeScreen(onBack: () -> Unit, onAskPharmacist: () -> Unit, on
                     }
                     listOf("ترکیب" to row.active, "شکل" to row.form, "حجم" to row.pack, "شرکت" to row.manufacturer).forEach { (label, value) ->
                         if (value.isNotBlank()) Text("$label: $value", style = MaterialTheme.typography.bodySmall)
+                    }
+                    if (data?.compositionByKey?.containsKey(row.key) == true) {
+                        Text(
+                            "ترکیبات گزارش‌شده بسته ایرانی در دسترس است (تأیید برچسب نیست)",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
                     }
                     Text("نام و غلظت روی بسته واقعی را مستقل بررسی کنید.", style = MaterialTheme.typography.bodySmall)
                     OutlinedButton(onClick = { detailKey = row.key }, modifier = Modifier.fillMaxWidth()) { Text("مشخصات محصول") }
@@ -221,8 +351,17 @@ private fun AtlasCompareDialog(a: AtlasRow, b: AtlasRow, registry: JSONObject?, 
 }
 
 @Composable
-private fun AtlasDetailDialog(row: AtlasRow, registry: JSONObject?, onClose: () -> Unit, onAskPharmacist: () -> Unit, onCareCards: () -> Unit) {
+private fun AtlasDetailDialog(
+    row: AtlasRow,
+    registry: JSONObject?,
+    composition: IranianCompositionEvidence?,
+    onClose: () -> Unit,
+    onAskPharmacist: () -> Unit,
+    onCareCards: () -> Unit,
+) {
     val assets = LocalContext.current.assets
+    val uriHandler = LocalUriHandler.current
+    var compositionExpanded by remember(row.key) { mutableStateOf(false) }
     val visual by produceState<PublishedNativeVisual?>(null, row.key, registry) {
         value = withContext(Dispatchers.IO) {
             registry?.let { readAtlasVisual(it, row.key) { path -> assets.open(path).use { input -> input.readBytes() } } }
@@ -242,6 +381,48 @@ private fun AtlasDetailDialog(row: AtlasRow, registry: JSONObject?, onClose: () 
                 row.fields().forEach { (label, value) ->
                     Text(label, style = MaterialTheme.typography.labelMedium)
                     Text(value.ifBlank { "نامشخص" }, fontWeight = FontWeight.Bold)
+                }
+                if (composition != null) {
+                    HorizontalDivider()
+                    OutlinedButton(
+                        onClick = { compositionExpanded = !compositionExpanded },
+                        modifier = Modifier.fillMaxWidth().testTag("native_atlas_composition_toggle"),
+                    ) {
+                        Text(if (compositionExpanded) "پنهان‌کردن ترکیبات گزارش‌شده بسته ایرانی" else "مشاهده ترکیبات گزارش‌شده بسته ایرانی")
+                    }
+                    if (compositionExpanded) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            composition.reportedStrength?.let {
+                                Text("غلظت گزارش‌شده: $it", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
+                            }
+                            composition.pack?.let {
+                                Text("حجم / بسته گزارش‌شده: $it", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
+                            }
+                            if (composition.note.isNotBlank()) {
+                                Text(composition.note, style = MaterialTheme.typography.bodySmall)
+                            }
+                            composition.ingredients.forEach { ingredient ->
+                                Text("• $ingredient", style = MaterialTheme.typography.bodySmall)
+                            }
+                            Text(
+                                "اطلاعات منبع برای شناسایی است. تأیید بالینی و تأیید کامل برچسب انجام نشده است." +
+                                    (composition.retrievedOn?.let { " (تاریخ بررسی: $it)" } ?: ""),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            composition.sources.forEachIndexed { index, url ->
+                                TextButton(
+                                    onClick = { runCatching { uriHandler.openUri(url) } },
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text("مشاهده منبع ${index + 1}")
+                                }
+                            }
+                        }
+                    }
                 }
                 Text("تصویر و اطلاعات کاتالوگ مجوز مصرف یا جایگزینی نیستند.", style = MaterialTheme.typography.bodySmall)
                 OutlinedButton(onClick = onAskPharmacist, modifier = Modifier.fillMaxWidth()) { Text("پرسش از داروساز") }

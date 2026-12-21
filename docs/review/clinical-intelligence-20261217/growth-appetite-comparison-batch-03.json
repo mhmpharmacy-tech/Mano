@@ -1,0 +1,1849 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "4245dab504c09cd27a89538f28896f48d9ad6800",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "No actual product efficacy ranking, dose or publication. Scope includes all appetite_growth and calcium/zinc base groups and linked amino-growth/bone profiles; not every multivitamin containing zinc. Foreign formulations kept separate. Priority safety correction is a candidate, not a runtime change.",
+  "sourceRegister": {
+    "arg": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+      "access": "indexed abstract reviewed",
+      "year": 2026
+    },
+    "argFull": {
+      "url": "https://journals.sagepub.com/doi/full/10.1177/30502225261433767",
+      "access": "indexed certainty assessment, not full article",
+      "year": 2026
+    },
+    "pes": {
+      "url": "https://pedsendo.org/clinical-resource/child-with-suspected-short-stature/",
+      "access": "indexed referral criteria"
+    },
+    "zinc": {
+      "url": "https://www.cochrane.org/evidence/CD009384_gei-6-geyuezhi-12",
+      "access": "retrieved height result, SMD 0.12 (0.09–0.14), 74 studies, 20720 children",
+      "year": 2023
+    },
+    "odsZ": {
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "access": "retrieved intake and assessment sections"
+    },
+    "odsCa": {
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "access": "indexed excerpts"
+    },
+    "weight": {
+      "url": "https://www.aap.org/en/patient-care/clinical-practice-guidelines-for-diagnosis-and-management-of-faltering-weight/",
+      "access": "AAP overview retrieved",
+      "year": 2026
+    },
+    "weightKAS": {
+      "url": "https://publications.aap.org/pediatrics/article/157/4/e2025075764/206901/Clinical-Practice-Guideline-for-Diagnosis-and",
+      "access": "indexed KAS 4 and 6",
+      "year": 2026
+    },
+    "cypro": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30825493/",
+      "access": "abstract reviewed; heterogeneous populations and sedation",
+      "year": 2019
+    },
+    "cypro2026": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42083352/",
+      "access": "indexed abstract; short follow-up, no brand matching",
+      "year": 2026
+    },
+    "daily": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=50b3abc0-d86a-e8f5-e063-6394a90ad25e",
+      "access": "indexed US label warnings and adverse effects; not Iranian approval"
+    }
+  },
+  "claimClasses": {
+    "arginine": {
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "claimFa": "در کودکان پیش‌ازبلوغ با کوتاهی قد ایدیوپاتیک، مرور ۲۰۲۶ اثر کوچک سرعت رشد ۰٫۵۹ سانتی‌متر در سال (فاصله اطمینان ۰٫۱۹ تا ۱٫۰۰) گزارش کرده؛ تحلیل ۱۲ ماهه به تنهایی معنادار نبود و قطعیت شواهد بسیار پایین است.",
+      "limitFa": "افزایش قد نهایی، اثر در کودک سالم و برتری برند ثابت نشده. تحریک هورمون رشد معادل نتیجه بالینی نیست.",
+      "faqFa": "آیا افزایش قد را تضمین می‌کند؟ خیر؛ روند رشد و علت کوتاهی قد بررسی شود."
+    },
+    "zinc": {
+      "sourceIds": [
+        "zinc",
+        "odsZ"
+      ],
+      "claimFa": "روی برای رشد طبیعی ضروری است. مرور کاکرین ۲۰۲۳ در کودکان ۶ ماه تا ۱۲ سال اثر کوچک بر افزایش قد با قطعیت متوسط نشان داده است.",
+      "limitFa": "بهبود قطعی قد در کودکان با دریافت کافی یا برتری برند اثبات نشده؛ دریافت اضافی و مبنای نمک در برابر روی عنصری بررسی شود.",
+      "faqFa": "آیا عدد ۱۰ میلی‌گرم روی بسته همیشه مقدار روی عنصری است؟ خیر؛ جدول و شکل شیمیایی بررسی شود."
+    },
+    "bone": {
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "claimFa": "کلسیم و ریزمغذی‌های همراه برای سلامت استخوان در صورت دریافت ناکافی کاربرد دارند.",
+      "limitFa": "سلامت و تراکم استخوان با افزایش قد نهایی یکسان نیست؛ نسبت کلسیم عنصری، ویتامین D و مبنای حجم اهمیت دارد.",
+      "faqFa": "آیا قوی‌ترین شربت کلسیم بیشترین افزایش قد را ایجاد می‌کند؟ شواهد چنین ادعایی را تأیید نمی‌کنند."
+    },
+    "appetite": {
+      "sourceIds": [
+        "weight",
+        "weightKAS"
+      ],
+      "claimFa": "راهنمای مشترک ۲۰۲۶ AAP/NASPGHAN در اختلال وزن‌گیری بر ارزیابی و افزایش انرژی دریافتی و درمان مشکل تغذیه‌ای مستند تأکید می‌کند.",
+      "limitFa": "شربت اشتها جایگزین بررسی علت کم‌اشتهایی، رشد و مداخلات تغذیه‌ای نیست. اثر بالینی فرمول گیاهی به صورت اختصاصی تأیید نشده.",
+      "faqFa": "آیا هر کودک بدغذا به اشتها آور نیاز دارد؟ خیر."
+    },
+    "drug": {
+      "sourceIds": [
+        "cypro",
+        "cypro2026",
+        "daily",
+        "weight"
+      ],
+      "claimFa": "سیپروهپتادین آنتی‌هیستامین نسل اول با اثر ضدسروتونینی است؛ مطالعات در برخی جمعیت‌های کم‌وزن سود نشان داده‌اند اما خواب‌آلودگی و عوارض دیگر اهمیت دارند.",
+      "limitFa": "کاربرد انتخابی تحت نظر پزشک؛ نه مکمل ساده و نه تجویز خودکار. مجوز ایران و سن از بروشور دقیق بررسی شود.",
+      "faqFa": "آیا راسیپ همان شربت ویتامینی اشتها است؟ خیر، منابع ایرانی ماده دارویی سیپروهپتادین را گزارش می‌کنند."
+    }
+  },
+  "rows": [
+    {
+      "key": "base:eurhovital-zinc-plus",
+      "name": "شربت زینک پلاس یوروویتال",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "روی + ویتامین C + ویتامین‌های گروه B",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "zinc",
+      "sourceIds": [
+        "zinc",
+        "odsZ"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental zinc vs salt and exact denominator; no inferred dose.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:vivakids-zinc-plus",
+      "name": "شربت زینک پلاس ویوا کیدز (۲۰۰ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "claimClass": "zinc",
+      "sourceIds": [
+        "zinc",
+        "odsZ"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://ebneyamin.ir/Store/vivakids-zinc-plus-liquid-200-ml/",
+          "entries": [
+            {
+              "component": "zinc",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "choline",
+              "valueText": "50 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "کولین"
+            },
+            {
+              "component": "c",
+              "valueText": "30 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "b1",
+              "valueText": "0.5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b2",
+              "valueText": "0.6 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "b3",
+              "valueText": "6 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B3"
+            },
+            {
+              "component": "b5",
+              "valueText": "2 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B5"
+            },
+            {
+              "component": "b6",
+              "valueText": "0.5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "b12",
+              "valueText": "1 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "folicAcid",
+              "valueText": "150 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "biotin",
+              "valueText": "10 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "بیوتین"
+            }
+          ]
+        },
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://mer30daru.com/product/382014/vivakids-zinc-plus-liquid-200ml/",
+          "entries": [
+            {
+              "component": "zinc",
+              "valueText": "5 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "choline",
+              "valueText": "50 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "کولین"
+            },
+            {
+              "component": "c",
+              "valueText": "30 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "b1",
+              "valueText": "0.5 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b2",
+              "valueText": "0.6 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "b3",
+              "valueText": "6 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B3"
+            },
+            {
+              "component": "b5",
+              "valueText": "2 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B5"
+            },
+            {
+              "component": "b6",
+              "valueText": "0.5 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "b12",
+              "valueText": "1 mcg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "folicAcid",
+              "valueText": "150 mcg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "biotin",
+              "valueText": "10 mcg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "بیوتین"
+            }
+          ]
+        }
+      ],
+      "freshObservations": [],
+      "hold": "Verify elemental zinc vs salt and exact denominator; no inferred dose.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:alhavi-neo-zinc",
+      "name": "شربت نئوزینک الحاوی",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "claimClass": "zinc",
+      "sourceIds": [
+        "zinc",
+        "odsZ"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental zinc vs salt and exact denominator; no inferred dose.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:alborzdarou-zinc-sulfate",
+      "name": "شربت زینک سولفات البرز دارو (۱۲۰ میلی‌لیتر)",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "claimClass": "zinc",
+      "sourceIds": [
+        "zinc",
+        "odsZ"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental zinc vs salt and exact denominator; no inferred dose.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:razak-zinc-sulfate-5",
+      "name": "شربت زینک سولفات ۵ میلی‌گرم رازک",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "claimClass": "zinc",
+      "sourceIds": [
+        "zinc",
+        "odsZ"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%A7%D8%B2%DA%A9-%DB%B5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+          "entries": [
+            {
+              "component": "elemental zinc",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "روی عنصری"
+            }
+          ]
+        },
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://multikade.ir/product/%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA-5-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85/",
+          "entries": [
+            {
+              "component": "zinc, basis unspecified",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "روی (مبنای مقدار نامشخص)"
+            }
+          ]
+        }
+      ],
+      "freshObservations": [],
+      "hold": "Verify elemental zinc vs salt and exact denominator; no inferred dose.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:razak-zinc-sulfate-10",
+      "name": "شربت زینک سولفات ۱۰ میلی‌گرم رازک",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "claimClass": "zinc",
+      "sourceIds": [
+        "zinc",
+        "odsZ"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://daroomaroo.com/product/zinc-sulphate-10mg-5ml-syrup/",
+          "entries": [
+            {
+              "component": "elemental zinc",
+              "valueText": "مقدار نامشخص",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "روی عنصری"
+            },
+            {
+              "component": "nominal strength, chemical basis unspecified",
+              "valueText": "10 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "قدرت اسمی (مبنای شیمیایی نامشخص)"
+            }
+          ]
+        },
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://dr-koja.ir/drug/%D8%B2%DB%8C%D9%86%DA%A9-3456",
+          "entries": [
+            {
+              "component": "elemental zinc",
+              "valueText": "مقدار نامشخص",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "روی عنصری"
+            },
+            {
+              "component": "nominal strength, chemical basis unspecified",
+              "valueText": "10 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "قدرت اسمی (مبنای شیمیایی نامشخص)"
+            }
+          ]
+        },
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://myrivan.com/product/968136/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B2%DB%8C%D9%86%DA%A9-10-%D9%85%DB%8C%D9%84%DB%8C-%DA%AF%D8%B1%D9%85-%D8%B1%D8%A7%D8%B2%DA%A9-%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%B1%D9%88%DB%8C-%D9%85%D9%88%D8%B1%D8%AF-%D9%86%DB%8C%D8%A7%D8%B2-%D8%A8%D8%AF%D9%86-120ml",
+          "entries": [
+            {
+              "component": "nominal strength, chemical basis unspecified",
+              "valueText": "10 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "قدرت اسمی (مبنای شیمیایی نامشخص)"
+            }
+          ]
+        }
+      ],
+      "freshObservations": [],
+      "hold": "Verify elemental zinc vs salt and exact denominator; no inferred dose.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:abyan-liqo-zinc",
+      "name": "شربت لیکو زینک ابیان فارمد",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "claimClass": "zinc",
+      "sourceIds": [
+        "zinc",
+        "odsZ"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://fereshtesafaei.com/product/abian-pharmed-liqo-zinc-syrup",
+          "entries": [
+            {
+              "component": "zinc",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "a",
+              "valueText": "1000 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "d",
+              "valueText": "400 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین D"
+            },
+            {
+              "component": "e",
+              "valueText": "5 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "c",
+              "valueText": "40 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "b1",
+              "valueText": "0.6 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b2",
+              "valueText": "0.6 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "b3",
+              "valueText": "7 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B3"
+            },
+            {
+              "component": "b5",
+              "valueText": "2 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B5"
+            },
+            {
+              "component": "b6",
+              "valueText": "0.7 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "b12",
+              "valueText": "1.8 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "folicAcid",
+              "valueText": "150 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "biotin",
+              "valueText": "25 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "بیوتین"
+            }
+          ]
+        },
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://ebneyamin.ir/Store/abian-pharmed-liqo-zinc-syrup-250-ml/",
+          "entries": [
+            {
+              "component": "zinc",
+              "valueText": "5 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "a",
+              "valueText": "1000 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین A"
+            },
+            {
+              "component": "d",
+              "valueText": "400 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین D"
+            },
+            {
+              "component": "e",
+              "valueText": "5 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین E"
+            },
+            {
+              "component": "c",
+              "valueText": "40 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین C"
+            },
+            {
+              "component": "b1",
+              "valueText": "0.6 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B1"
+            },
+            {
+              "component": "b2",
+              "valueText": "0.6 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B2"
+            },
+            {
+              "component": "b3",
+              "valueText": "7 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B3"
+            },
+            {
+              "component": "b5",
+              "valueText": "2 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B5"
+            },
+            {
+              "component": "b6",
+              "valueText": "0.7 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B6"
+            },
+            {
+              "component": "b12",
+              "valueText": "1.8 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین B12"
+            },
+            {
+              "component": "folicAcid",
+              "valueText": "150 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "فولیک اسید"
+            },
+            {
+              "component": "biotin",
+              "valueText": "25 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "بیوتین"
+            }
+          ]
+        }
+      ],
+      "freshObservations": [],
+      "hold": "Verify elemental zinc vs salt and exact denominator; no inferred dose.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:hihealth-zinc-sulfate-drops",
+      "name": "قطره زینک سولفات ۳۰ میلی‌لیتر های هلث",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "claimClass": "zinc",
+      "sourceIds": [
+        "zinc",
+        "odsZ"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental zinc vs salt and exact denominator; no inferred dose.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:vitabiotics-osteocare",
+      "name": "شربت استئوکر ۲۰۰ میلی‌لیتر ویتابیوتیکس",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+          "entries": [
+            {
+              "component": "calcium",
+              "valueText": "500 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "کلسیم"
+            },
+            {
+              "component": "magnesium",
+              "valueText": "150 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "منیزیم"
+            },
+            {
+              "component": "zinc",
+              "valueText": "6 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "vitaminD3",
+              "valueText": "10 mcg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "vitaminD3",
+              "valueText": "400 IU",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            }
+          ]
+        },
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://darumika.com/product/استئوکر-200-میلی-لیتری/",
+          "entries": [
+            {
+              "component": "calcium",
+              "valueText": "500 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "کلسیم"
+            },
+            {
+              "component": "magnesium",
+              "valueText": "150 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "منیزیم"
+            },
+            {
+              "component": "zinc",
+              "valueText": "6 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "vitaminD3",
+              "valueText": "10 mcg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "vitaminD3",
+              "valueText": "400 IU",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            }
+          ]
+        }
+      ],
+      "freshObservations": [
+        {
+          "url": "https://www.vitabiotics.com/products/osteocare-liquid",
+          "access": "UK manufacturer HTML lines 1165–1196",
+          "quantities": [
+            [
+              "calcium",
+              "300 mg",
+              "10 mL"
+            ],
+            [
+              "magnesium",
+              "150 mg",
+              "10 mL"
+            ],
+            [
+              "zinc",
+              "6 mg",
+              "10 mL"
+            ],
+            [
+              "vitamin D3",
+              "10 mcg (400 IU)",
+              "10 mL"
+            ]
+          ],
+          "notes": "Foreign current formulation differs from Iranian retail reports 500 mg Ca/10 mL. UK text also says not suitable for children; verify exact local presentation, do not transfer age or composition."
+        }
+      ],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source. UK 300 mg vs Iranian retail 500 mg per 10 mL; market difference unresolved.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:eurhovital-osteo-juice",
+      "name": "شربت استئو جویس یوروویتال",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + روی + ویتامین D",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:kharazmi-calcicare",
+      "name": "شربت کلسی کر خوارزمی",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://darumika.com/product/شربت-کلسی-کر/",
+          "entries": [
+            {
+              "component": "calcium",
+              "valueText": "500 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "کلسیم"
+            },
+            {
+              "component": "magnesium",
+              "valueText": "150 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "منیزیم"
+            },
+            {
+              "component": "zinc",
+              "valueText": "4 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "vitaminD",
+              "valueText": "مقدار نامشخص",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین D"
+            }
+          ]
+        },
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://darooshafa.com/product/شربت-200-میل-کلسی-کر/",
+          "entries": [
+            {
+              "component": "calcium",
+              "valueText": "250 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "کلسیم"
+            },
+            {
+              "component": "magnesium",
+              "valueText": "75 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "منیزیم"
+            },
+            {
+              "component": "zinc",
+              "valueText": "2 mg",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "vitaminD",
+              "valueText": "200 IU",
+              "basisText": "مبنای مقدار نامشخص",
+              "detail": null,
+              "componentFa": "ویتامین D"
+            }
+          ]
+        }
+      ],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source. Existing candidate duplicate keys and discrepant calcium amount/basis: do not merge or normalize.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:vitalogic-osteo-wellchild",
+      "name": "شربت استئو ول چایلد ویتالوجیک",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 mL",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://vitalogicpharma.ir/wellchild/osteo-wellchild/",
+          "entries": [
+            {
+              "component": "calcium",
+              "valueText": "500 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "کلسیم"
+            },
+            {
+              "component": "magnesium",
+              "valueText": "150 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "منیزیم"
+            },
+            {
+              "component": "zinc",
+              "valueText": "6 mg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "روی"
+            },
+            {
+              "component": "vitaminD3",
+              "valueText": "10 mcg",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "vitaminD3",
+              "valueText": "400 IU",
+              "basisText": "10 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            }
+          ]
+        }
+      ],
+      "freshObservations": [
+        {
+          "url": "https://vitalogicpharma.ir/wellchild/osteo-wellchild/",
+          "access": "Iranian brand HTML lines 109–114",
+          "quantities": [
+            [
+              "calcium",
+              "500 mg",
+              "10 mL"
+            ],
+            [
+              "magnesium",
+              "150 mg",
+              "10 mL"
+            ],
+            [
+              "zinc",
+              "6 mg",
+              "10 mL"
+            ],
+            [
+              "vitamin D3",
+              "10 mcg (400 IU)",
+              "10 mL"
+            ]
+          ],
+          "notes": "Source confirms existing reported table only, not new independent label approval."
+        }
+      ],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:osteo-quinone-syrup",
+      "name": "شربت استئوکینون آرین سلامت سینا",
+      "group": "supplement",
+      "reportedIdentity": null,
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [
+        {
+          "scope": "source_reported_not_verified",
+          "sourceUrl": "https://darunet.com/product/شربت-استئوکینون/",
+          "entries": [
+            {
+              "component": "calcium",
+              "valueText": "125 mg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "کلسیم"
+            },
+            {
+              "component": "vitaminD3",
+              "valueText": "200 IU",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین D3"
+            },
+            {
+              "component": "vitaminK2_7",
+              "valueText": "22.5 mcg",
+              "basisText": "5 mL",
+              "detail": null,
+              "componentFa": "ویتامین K2 (MK-7)"
+            }
+          ]
+        }
+      ],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:healthaid-argitall",
+      "name": "شربت آرژیتال هلث اید (ال-آرژنین)",
+      "group": "appetite_growth",
+      "reportedIdentity": null,
+      "claimClass": "arginine",
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Do not claim final adult height or brand efficacy; verify quantities and overlapping A/D/zinc.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:kinder-l-arginine-plus",
+      "name": "شربت ال آرژنین پلاس کیندر",
+      "group": "appetite_growth",
+      "reportedIdentity": null,
+      "claimClass": "arginine",
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Do not claim final adult height or brand efficacy; verify quantities and overlapping A/D/zinc.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:pediabest-appetite",
+      "name": "شربت پدیابست اپتایت ۱۵۰ میلی‌لیتر",
+      "group": "appetite_growth",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "appetite",
+      "sourceIds": [
+        "weight",
+        "weightKAS"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [
+        {
+          "url": "https://www.pediabest.com/appetite/",
+          "access": "international manufacturer HTML lines 44–95",
+          "quantities": [],
+          "notes": "Source reports age +2, refrigeration after opening and use within 30 days; local package must match."
+        },
+        {
+          "url": "https://asamdaroo.com/product/pedia-best-appetite-syrup-150-ml/",
+          "access": "retailer indexed ingredients",
+          "quantities": [],
+          "notes": "Chicory, fenugreek, royal jelly, inulin, vitamins and minerals reported; bee product allergy and nutrient overlap check."
+        }
+      ],
+      "hold": "Verify full composition, allergy, feeding history, growth trajectory.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:rasip-raha",
+      "name": "شربت راسیپ ۲۰۰ میلی‌لیتر",
+      "group": "appetite_growth",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "drug",
+      "sourceIds": [
+        "cypro",
+        "cypro2026",
+        "daily",
+        "weight"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [
+        {
+          "url": "https://pillix.ir/medicine/med-uari",
+          "access": "Iranian drug registry index",
+          "quantities": [
+            [
+              "cyproheptadine HCl",
+              "2 mg",
+              "5 mL"
+            ]
+          ],
+          "notes": "Drug identity reported; priority reclassification from appetite_growth."
+        },
+        {
+          "url": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B1%D8%A7%D8%B3%DB%8C%D9%BE-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%87%D9%BE%D8%AA%D8%A7%D8%AF%DB%8C%D9%86-%D8%B1%D9%87%D8%A7-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA/",
+          "access": "retailer indexed table",
+          "quantities": [
+            [
+              "cyproheptadine HCl",
+              "2 mg",
+              "5 mL"
+            ],
+            [
+              "levocarnitine",
+              "122.3 mg",
+              "5 mL"
+            ],
+            [
+              "lysine HCl",
+              "120 mg",
+              "5 mL"
+            ],
+            [
+              "B1",
+              "0.5 mg",
+              "5 mL"
+            ],
+            [
+              "B6",
+              "1 mg",
+              "5 mL"
+            ],
+            [
+              "B12",
+              "25 mcg",
+              "5 mL"
+            ]
+          ],
+          "notes": "Exact leaflet required; separate drug from supplements."
+        },
+        {
+          "url": "https://digionlinepharmacy.com/product/raha-racip-syrup-200-ml/",
+          "access": "retailer HTML inconsistent narrative",
+          "quantities": [],
+          "notes": "Conflicting wording histamine vs cyproheptadine, unsafe age/dose text not transferred."
+        }
+      ],
+      "hold": "P0: drug identity and category correction candidate; restrict family supplement suitability and prevent automated dose; verify Iranian leaflet and update canonical data together.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:kidssi-appetite",
+      "name": "شربت کیدزی اپتایت",
+      "group": "appetite_growth",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "appetite",
+      "sourceIds": [
+        "weight",
+        "weightKAS"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [
+        {
+          "url": "https://prodaru.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%DB%8C%D8%AF%D8%B2%DB%8C-%D8%A7%D9%BE%D8%AA%D8%A7%DB%8C%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-150-%D9%85%DB%8C%D9%84/",
+          "access": "retailer HTML lines 359–374",
+          "quantities": [
+            [
+              "chicory extract",
+              "400 mg",
+              "daily serving, volume unspecified"
+            ],
+            [
+              "fenugreek extract",
+              "100 mg",
+              "daily serving, volume unspecified"
+            ],
+            [
+              "royal jelly",
+              "80 mg",
+              "daily serving, volume unspecified"
+            ],
+            [
+              "zinc",
+              "10 mg",
+              "daily serving, volume unspecified"
+            ]
+          ],
+          "notes": "No conversion to mL, verify local label and allergens."
+        }
+      ],
+      "hold": "Verify full composition, allergy, feeding history, growth trajectory.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:argibest-nutribest",
+      "name": "شربت آرژی بست ۱۵۰ میلی‌لیتر",
+      "group": "appetite_growth",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "arginine",
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Do not claim final adult height or brand efficacy; verify quantities and overlapping A/D/zinc.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:pediabest-arginine",
+      "name": "شربت ال آرژینین پدیابست؛ حجم بسته نیازمند تطبیق",
+      "group": "appetite_growth",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "arginine",
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Do not claim final adult height or brand efficacy; verify quantities and overlapping A/D/zinc.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:eurhovital-calcikid-200",
+      "name": "کلسی کید جویس یوروویتال — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + ویتامین D3 + ویتامین K2",
+        "form": "شربت خوراکی",
+        "strength": "کلسیم 250 mg؛ D3 10 µg؛ K2 25 µg / 10 mL",
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:alltone-albone-150",
+      "name": "آلبون آلتون — 150 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:vitane-calcisure-200",
+      "name": "کلسی شور ویتان — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "محلول خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:vanda-bonizom-plus-150",
+      "name": "بنییزوم پلاس وندا فارمد — 150 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:kharazmi-calcicare-200",
+      "name": "کلسی کر خوارزمی — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D3",
+        "form": "سوسپانسیون خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source. Existing candidate duplicate keys and discrepant calcium amount/basis: do not merge or normalize.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:arian-calcipower-300",
+      "name": "کلسی پاور آرین سلامت سینا — 300 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + ویتامین D3؛ سایر مواد معدنی نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "300 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:kasra-vitargin-200",
+      "name": "ویتارژین بنیان سلامت کسری — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال-آرژینین + لیزین + زینک + ویتامین‌های A، D3 و گروه B",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "arginine",
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [
+        {
+          "url": "https://bsk.ir/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%DA%98%DB%8C%D9%86/",
+          "access": "manufacturer HTML table, lines 154–166",
+          "quantities": [
+            [
+              "L-arginine",
+              "500 mg",
+              "5 mL"
+            ],
+            [
+              "lysine",
+              "100 mg",
+              "5 mL"
+            ],
+            [
+              "vitamin A",
+              "600 IU",
+              "5 mL"
+            ],
+            [
+              "vitamin D3",
+              "600 IU",
+              "5 mL"
+            ],
+            [
+              "zinc gluconate",
+              "5 mg",
+              "5 mL"
+            ],
+            [
+              "B1",
+              "1 mg",
+              "5 mL"
+            ],
+            [
+              "B3",
+              "5 mg",
+              "5 mL"
+            ],
+            [
+              "B6",
+              "2 mg",
+              "5 mL"
+            ],
+            [
+              "B12",
+              "1.2 mcg",
+              "5 mL"
+            ]
+          ],
+          "notes": "Zinc gluconate wording is not verified elemental zinc; separate marketing claims from evidence."
+        }
+      ],
+      "hold": "Do not claim final adult height or brand efficacy; verify quantities and overlapping A/D/zinc.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:apovital-calcium-saft-150",
+      "name": "کلسیم سافت آپوویتال — 150 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم + منیزیم + زینک + ویتامین D",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:coral-calcium-d-citrate-180",
+      "name": "کلسیم سیترات و ویتامین D کورال ال ال سی — 180 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "کلسیم سیترات + ویتامین D؛ مقدار کلسیم عنصری نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "180 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "bone",
+      "sourceIds": [
+        "odsCa",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Verify elemental calcium, actual serving and D/K/Zn; no concentration normalization from uncertain source.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:abian-liquo-up-250",
+      "name": "لیکو آپ ابیان فارمد — 250 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال آرژینین + ویتامین‌ها و مواد معدنی؛ ترکیب کمی نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "arginine",
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [
+        {
+          "url": "https://asamdaroo.com/product/abian-pharmed-liqo-up-250-ml/",
+          "access": "retailer HTML lines 144–162",
+          "quantities": [
+            [
+              "L-arginine",
+              "500 mg",
+              "5 mL"
+            ],
+            [
+              "L-lysine",
+              "200 mg",
+              "5 mL"
+            ],
+            [
+              "vitamin A",
+              "1200 IU",
+              "5 mL"
+            ],
+            [
+              "vitamin D3",
+              "600 IU",
+              "5 mL"
+            ],
+            [
+              "zinc",
+              "5 mg",
+              "5 mL"
+            ],
+            [
+              "phosphorus",
+              "110 mg",
+              "5 mL"
+            ]
+          ],
+          "notes": "Retail table, not physical label. Not equivalent to Vitargin."
+        }
+      ],
+      "hold": "Do not claim final adult height or brand efficacy; verify quantities and overlapping A/D/zinc.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:vitamediq-tallfactor-240",
+      "name": "تالفکتور ویتامدیک — 240 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال آرژینین؛ ترکیب کامل و مقدار نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "240 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "arginine",
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Do not claim final adult height or brand efficacy; verify quantities and overlapping A/D/zinc.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:buddy-baby-arginine-multi-200",
+      "name": "آرژینین پلاس مولتی ویتامین و مینرال بادی بیبی — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال آرژینین + ویتامین‌ها + مواد معدنی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "arginine",
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Do not claim final adult height or brand efficacy; verify quantities and overlapping A/D/zinc.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:eurhovital-argi-plus-200",
+      "name": "آرژی پلاس یوروویتال — 200 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال آرژینین + کلسیم + فسفر + زینک + ید + ویتامین‌های A، B2، D3 و K",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "arginine",
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [
+        {
+          "url": "https://hakimanteb.com/products/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%B1%DA%98%DB%8C%D9%BE%D9%84%D8%A7%D8%B3/",
+          "access": "local brand website HTML",
+          "quantities": [],
+          "notes": "Arginine, zinc, calcium, phosphorus, iodine and A/D/B2/K2 reported; quantitative table not found in retrieved text."
+        }
+      ],
+      "hold": "Do not claim final adult height or brand efficacy; verify quantities and overlapping A/D/zinc.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:smartymax-arginine-lysine-150",
+      "name": "ال آرژینین پلاس لیزین اسمارتی مکس — 150 میلی‌لیتر",
+      "group": "supplement",
+      "reportedIdentity": {
+        "active": "ال آرژینین + ال لیزین",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClass": "arginine",
+      "sourceIds": [
+        "arg",
+        "argFull",
+        "pes"
+      ],
+      "existingQuantitativeObservations": [],
+      "freshObservations": [],
+      "hold": "Do not claim final adult height or brand efficacy; verify quantities and overlapping A/D/zinc.",
+      "reviewStatus": "review_only",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ],
+  "priorityIdentityIssue": {
+    "key": "family:rasip-raha",
+    "severity": "P0",
+    "reportedActive": "cyproheptadine hydrochloride",
+    "reportedStrength": "2 mg/5 mL",
+    "currentGroup": "appetite_growth",
+    "proposedGroup": "medicine",
+    "action": "Verify local leaflet, reconcile canonical source and all role-specific views, block supplement recommendation; independent clinical review before release."
+  }
+}

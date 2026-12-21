@@ -1,4 +1,4 @@
-"""Single pass over all 80 active MANO private-library gaps.
+"""Single pass over the active subset of MANO’s historical private-gap targets.
 Metadata only. No approval, runtime import, remote binary download or public image upload.
 """
 import argparse
@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "docs/review/catalog-photo-discovery"
+OWNER_SCOPE = ROOT / "src/data/clinical-rules/owner-catalog-scope-v71.json"
 TARGETS = REPORTS / "20261212-active-private-gap-targets.json"
 spec = importlib.util.spec_from_file_location("discovery", Path(__file__).with_name("discover-catalog-image-links.py"))
 discovery = importlib.util.module_from_spec(spec)
@@ -60,18 +61,46 @@ def source_evidence():
                     and not discovery.PLACEHOLDER.search(urlparse(direct).path) else None})
     return out
 
-def plan(queue, targets):
+RETIRED_TARGETS = {
+    "family:tobradex-reza-5": "tobradexOwnerDecision",
+    "base:nan-al110": "nanAl110OwnerDecision",
+}
+RETIRED_REASON = "owner_excluded_no_active_group"
+
+
+def active_targets(queue, targets, scope):
     keys = targets["groupRepresentativeKeys"]
     assert len(keys) == targets["expectedGroups"] == len(set(keys)) == 80
     by_key = {}
     for unit in queue["units"]:
-        active = set(unit["activeReviewKeys"])
         for member in unit["members"]:
-            if member["key"] in active:
-                assert member["key"] not in by_key
-                by_key[member["key"]] = unit
-    assert all(key in by_key for key in keys), "target is absent or owner-excluded"
-    assert len({tuple(by_key[k]["group"]) for k in keys}) == 80, "duplicate image groups"
+            key = member["key"]
+            assert key not in by_key, "duplicate catalog membership"
+            by_key[key] = unit
+    missing = [key for key in keys if key not in by_key or key not in by_key[key]["activeReviewKeys"]]
+    assert set(missing) == set(RETIRED_TARGETS), f"unexpected inactive targets: {missing}"
+    for key, decision_key in RETIRED_TARGETS.items():
+        unit = by_key.get(key)
+        assert unit is not None, "excluded source record must still exist"
+        decision = scope[decision_key]
+        assert decision["productKey"] == key
+        assert decision["decision"] == "exclude_from_active_catalog_and_image_acquisition"
+        assert decision["clinicalSourceRecordRetained"] is True
+        assert key in scope["excludedKeys"]
+        assert key in unit["ownerExcludedKeys"] and not unit["activeReviewKeys"]
+    nan_decision = scope[RETIRED_TARGETS["base:nan-al110"]]
+    kept = "family:nan-expertpro-lf"
+    assert nan_decision["retainedProductKey"] == kept
+    assert nan_decision["clinicalEquivalenceEstablished"] is False
+    assert kept not in scope["excludedKeys"]
+    assert kept in by_key and kept in by_key[kept]["activeReviewKeys"]
+    active_keys = [key for key in keys if key not in RETIRED_TARGETS]
+    assert len({tuple(by_key[k]["group"]) for k in active_keys}) == len(active_keys), "duplicate image groups"
+    return active_keys, by_key
+
+
+def plan(queue, targets, scope):
+    keys, by_key = active_targets(queue, targets, scope)
     evidence = source_evidence()
     result = []
     for key in keys:
@@ -113,7 +142,7 @@ def plan(queue, targets):
                            recallGatePreserved=recall, activeStatus=unit.get("activeStatus"),
                            photoApproved=False, labelVerified=False, clinicalApproved=False,
                            productionDisplayAllowed=False, runtimeImported=False))
-    assert len(result) == 80
+    assert len(result) == len(keys)
     return result
 
 def discover_one(row):
@@ -138,15 +167,19 @@ def main():
     p.add_argument("--offset", type=int, default=0)
     p.add_argument("--limit", type=int, default=80)
     a=p.parse_args()
-    assert 0 <= a.offset < 80 and 1 <= a.limit <= 80
-    rows=plan(load(a.queue), load(TARGETS))[a.offset:a.offset+a.limit]
+    targets = load(TARGETS)
+    active_rows = plan(load(a.queue), targets, load(OWNER_SCOPE))
+    assert 0 <= a.offset < len(active_rows) and 1 <= a.limit <= targets["expectedGroups"]
+    rows = active_rows[a.offset:a.offset+a.limit]
     if not a.plan_only:
         # Two workers bound requests; no redirects, max page size and request timeout
         # enforced by the existing discovery fetch implementation.
         with ThreadPoolExecutor(max_workers=2) as pool:
             rows=list(pool.map(discover_one, rows))
     report=dict(schemaVersion=1, mode="metadata_only", planOnly=a.plan_only, offset=a.offset,
-                expectedTotal=80, coveredGroups=len(rows), bytesAcquired=0, newPhotoApprovals=0,
+                historicalTargetTotal=targets["expectedGroups"], expectedTotal=len(active_rows),
+                excludedTargets=[dict(targetKey=k, reason=RETIRED_REASON) for k in RETIRED_TARGETS],
+                coveredGroups=len(rows), bytesAcquired=0, newPhotoApprovals=0,
                 groupsWithCandidateLinks=sum(r.get("outcome")=="metadata_candidate" for r in rows),
                 rows=rows)
     a.out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

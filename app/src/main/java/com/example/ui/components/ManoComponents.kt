@@ -950,7 +950,7 @@ fun MedicineCard(
               shape = RoundedCornerShape(16.dp),
               border = BorderStroke(0.9.dp, colors.border.copy(alpha = if (isDark) 0.55f else 0.72f)),
               shadowElevation = if (isDark) 2.dp else 1.dp,
-              modifier = Modifier.size(width = 82.dp, height = 66.dp),
+              modifier = Modifier.size(76.dp),
             ) {
               Image(
                 painter = painterResource(id = medication.photoResId),

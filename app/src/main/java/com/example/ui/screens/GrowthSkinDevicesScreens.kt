@@ -25,10 +25,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ShowChart
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.MonitorWeight
+import androidx.compose.material.icons.rounded.PictureAsPdf
+import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.Vaccines
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -44,12 +48,15 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.KeyboardType
 import com.example.domain.model.GrowthMeasurement
 import com.example.domain.util.ClinicalNumberInput
+import com.example.domain.util.GrowthMetric
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.example.ui.util.ManoDoctorPdfExporter
 import com.example.R
 import com.example.data.ManoSourcesAndClinicalSeed
 import com.example.domain.model.AgeBand
@@ -63,6 +70,7 @@ import com.example.ui.components.AlertSeverity
 import com.example.ui.components.ClinicalBulletList
 import com.example.ui.components.ClinicalNote
 import com.example.ui.components.InteractiveOralSyringeLabCard
+import com.example.ui.components.MedicationUseAcademySection
 import com.example.ui.components.InteractiveThermometerLabCard
 import com.example.ui.components.LtrText
 import com.example.ui.components.ManoBannerFrame
@@ -104,21 +112,28 @@ fun GrowthScreen(
   onOpenNutritionAdvisor: () -> Unit = {},
   openHistory: Boolean = false,
   history: List<GrowthMeasurement> = emptyList(),
-  onSaveMeasurement: suspend (Double?, Double?) -> Unit,
+  onSaveMeasurement: suspend (Double?, Double?, Double?, Double?, String?) -> Unit,
+  onDeleteMeasurement: (String) -> Unit = {},
   vaccineProgressSummaryFa: String = "",
   onOpenVaccinesSchedule: () -> Unit = {},
   onOpenSafeSleepArticle: () -> Unit = {},
+  onShowFeedback: (String) -> Unit = {},
 ) {
+  val context = LocalContext.current
   var showHistory by rememberSaveable { mutableStateOf(openHistory) }
   var weight by rememberSaveable { mutableStateOf("") }
   var height by rememberSaveable { mutableStateOf("") }
+  var headCirc by rememberSaveable { mutableStateOf("") }
   var saving by remember { mutableStateOf(false) }
   var saveMessage by rememberSaveable { mutableStateOf<String?>(null) }
+  var exportMessage by rememberSaveable { mutableStateOf<String?>(null) }
   val scope = rememberCoroutineScope()
   val kg = ClinicalNumberInput.decimal(weight)
   val cm = ClinicalNumberInput.decimal(height)
+  val hcCm = ClinicalNumberInput.decimal(headCirc)
   val invalidWeight = weight.isNotBlank() && (kg == null || kg <= 0)
   val invalidHeight = height.isNotBlank() && (cm == null || cm <= 0)
+  val invalidHeadCirc = headCirc.isNotBlank() && (hcCm == null || hcCm !in 28.0..56.0)
   val newestFirst = remember(history) { history.sortedByDescending { it.recordedAtMs } }
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     LazyColumn(
@@ -142,12 +157,12 @@ fun GrowthScreen(
             ManoFramedIllustration(R.drawable.mano_orbit_calm, "مانو کید و پایش رشد کودک", width = 48.dp, aspectRatio = 1f)
             Text("ثبت وزن و قد امروز", modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
           }
-          Text("وزن، قد یا هر دو را از روی اندازه‌گیری امروز وارد کنید.", style = MaterialTheme.typography.bodySmall)
+          Text("وزن، قد، دور سر (۰ تا ۲۴ ماه) یا ترکیبی از آن‌ها را از روی اندازه‌گیری امروز وارد کنید.", style = MaterialTheme.typography.bodySmall)
           Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ManoInput(
               value = weight,
               onValueChange = { weight = it; saveMessage = null },
-              label = "وزن (کیلوگرم)",
+              label = "وزن (kg)",
               enabled = !saving,
               forceLtrValue = true,
               errorText = if (invalidWeight) "باید عدد مثبت باشد." else null,
@@ -158,7 +173,7 @@ fun GrowthScreen(
             ManoInput(
               value = height,
               onValueChange = { height = it; saveMessage = null },
-              label = "قد (سانتی‌متر)",
+              label = "قد (cm)",
               enabled = !saving,
               forceLtrValue = true,
               errorText = if (invalidHeight) "باید عدد مثبت باشد." else null,
@@ -167,6 +182,17 @@ fun GrowthScreen(
               testTag = "growth_new_height",
             )
           }
+          ManoInput(
+            value = headCirc,
+            onValueChange = { headCirc = it; saveMessage = null },
+            label = "دور سر اختیاری (cm، ۰ تا ۲۴ ماه)",
+            enabled = !saving,
+            forceLtrValue = true,
+            errorText = if (invalidHeadCirc) "مقدار دور سر باید بین ۲۸ تا ۵۶ سانتی‌متر باشد." else null,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            modifier = Modifier.fillMaxWidth(),
+            testTag = "growth_new_head_circ",
+          )
           ManoButton(
             text = if (saving) "در حال ذخیره..." else "ذخیره اندازه روی این دستگاه",
             onClick = {
@@ -174,9 +200,10 @@ fun GrowthScreen(
                 saving = true
                 scope.launch {
                   try {
-                    onSaveMeasurement(kg, cm)
+                    onSaveMeasurement(kg, cm, hcCm, null, null)
                     weight = ""
                     height = ""
+                    headCirc = ""
                     showHistory = true
                     saveMessage = "اندازه امروز ذخیره شد."
                   } catch (e: java.io.IOException) {
@@ -188,14 +215,14 @@ fun GrowthScreen(
               }
             },
             variant = ManoButtonVariant.Primary,
-            enabled = !saving && !invalidWeight && !invalidHeight && (kg != null || cm != null),
+            enabled = !saving && !invalidWeight && !invalidHeight && !invalidHeadCirc && (kg != null || cm != null || hcCm != null),
             loading = saving,
             fullWidth = true,
             testTag = "growth_save_measurement",
           )
           saveMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
           ManoButton(
-            text = if (showHistory) "بستن سابقه اندازه‌ها" else "دیدن روند وزن و قد",
+            text = if (showHistory) "بستن سابقه اندازه‌ها" else "دیدن روند وزن، قد و دور سر",
             onClick = { showHistory = !showHistory },
             variant = ManoButtonVariant.Outlined,
             testTag = "growth_toggle_history",
@@ -204,11 +231,108 @@ fun GrowthScreen(
       }
       if (showHistory) {
         if (history.isEmpty()) item { Text("هنوز اندازه‌ای در این دفتر ثبت نشده است.") }
-        items(newestFirst) { measurement ->
-          Column(modifier = Modifier.fillMaxWidth().testTag("growth_history_row"), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text(remember(measurement.recordedAtMs) { measurementTimeFa(measurement.recordedAtMs) }, style = MaterialTheme.typography.labelLarge)
-            Text(remember(measurement) { measurement.summaryFa() })
+        items(newestFirst, key = { it.id }) { measurement ->
+          Row(
+            modifier = Modifier.fillMaxWidth().testTag("growth_history_row"),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+              Text(remember(measurement.recordedAtMs) { measurementTimeFa(measurement.recordedAtMs) }, style = MaterialTheme.typography.labelLarge)
+              Text(remember(measurement) { measurement.summaryFa() }, style = MaterialTheme.typography.bodySmall)
+            }
+            IconButton(
+              onClick = { onDeleteMeasurement(measurement.id) },
+              modifier = Modifier.testTag("growth_delete_${measurement.id}"),
+            ) {
+              Icon(
+                imageVector = Icons.Rounded.DeleteOutline,
+                contentDescription = "حذف این اندازه‌گیری",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
           }
+        }
+      }
+
+      item {
+        val canExportGrowthPdf = history.isNotEmpty() || milestones.any { it.id in checkedMilestoneIds }
+        SectionCard(modifier = Modifier.testTag("growth_pdf_export_card")) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+          ) {
+            Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+              Text("خروجی PDF استاندارد جدول رشد", style = MaterialTheme.typography.titleMedium)
+              Text(
+                text =
+                  if (canExportGrowthPdf) {
+                    "گزارش راست‌چین A4 شامل جدول وزن، قد و دور سر، روند تغییرات و مهارت‌های رشدی ثبت‌شده جهت ارائه به پزشک."
+                  } else {
+                    "ابتدا حداقل یک اندازه وزن/قد/دور سر یا مهارت رشدی ثبت کنید تا فایل PDF برای پزشک ساخته شود."
+                  },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+          }
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            ManoButton(
+              text = "دریافت / اشتراک PDF",
+              onClick = {
+                val res =
+                  ManoDoctorPdfExporter.exportAndShareGrowthTablePdf(
+                    context = context,
+                    childProfile = childProfile,
+                    selectedAgeBand = selectedAgeBand,
+                    history = history,
+                    milestones = milestones,
+                    checkedMilestoneIds = checkedMilestoneIds,
+                  )
+                val msg =
+                  if (res.isSuccess) "فایل PDF جدول رشد آماده اشتراک‌گذاری شد."
+                  else "امکان ساخت یا اشتراک‌گذاری PDF در این دستگاه فراهم نشد."
+                exportMessage = msg
+                onShowFeedback(msg)
+              },
+              enabled = canExportGrowthPdf,
+              variant = ManoButtonVariant.Primary,
+              leadingIcon = Icons.Rounded.PictureAsPdf,
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+              modifier = Modifier.weight(1.15f),
+              testTag = "growth_export_pdf_btn",
+            )
+            ManoButton(
+              text = "چاپ A4",
+              onClick = {
+                val ok =
+                  ManoDoctorPdfExporter.printGrowthTablePdf(
+                    context = context,
+                    childProfile = childProfile,
+                    selectedAgeBand = selectedAgeBand,
+                    history = history,
+                    milestones = milestones,
+                    checkedMilestoneIds = checkedMilestoneIds,
+                  )
+                val msg =
+                  if (ok) "صفحه چاپ و ذخیره PDF باز شد."
+                  else "سرویس چاپ در این دستگاه در دسترس نیست."
+                exportMessage = msg
+                onShowFeedback(msg)
+              },
+              enabled = canExportGrowthPdf,
+              variant = ManoButtonVariant.Secondary,
+              leadingIcon = Icons.Rounded.Print,
+              contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+              modifier = Modifier.weight(0.85f),
+              testTag = "growth_print_pdf_btn",
+            )
+          }
+          exportMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary) }
         }
       }
 
@@ -257,7 +381,21 @@ fun GrowthScreen(
       }
 
       item {
-        NativeWhoGrowthChartCard()
+        NativeWhoGrowthChartCard(
+          history = history,
+          onSaveTrendPoint = { metric, sex, ageMonths, value ->
+            scope.launch {
+              onSaveMeasurement(
+                if (metric == GrowthMetric.WEIGHT_FOR_AGE) value else null,
+                if (metric == GrowthMetric.HEIGHT_FOR_AGE) value else null,
+                if (metric == GrowthMetric.HEAD_CIRCUMFERENCE_FOR_AGE) value else null,
+                ageMonths,
+                sex.id,
+              )
+              showHistory = true
+            }
+          },
+        )
       }
 
       item {
@@ -336,10 +474,10 @@ fun GrowthScreen(
           border = BorderStroke(1.dp, if (checked) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f) else manoBorderColor()),
           modifier =
             Modifier
-              .fillMaxWidth()
-              .clickable { onToggleMilestone(item.id) }
-              .minimumInteractiveComponentSize()
-              .testTag("milestone_item_${item.id}"),
+.fillMaxWidth()
+.clickable { onToggleMilestone(item.id) }
+.minimumInteractiveComponentSize()
+.testTag("milestone_item_${item.id}"),
         ) {
           Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -393,7 +531,7 @@ fun SkinScreen(
             "لیوان شیشه‌ای شفاف را به آرامی روی لکه پوستی فشار دهید.",
             "لکه‌های بنفش یا قرمز تیره که با فشار لیوان محو نمی‌شوند نشانه اورژانسی‌اند.",
           ),
-          redFlagNoteFa = "در صورت محو نشدن لکه یا همراهی با تب بالا و بی‌حالی فوراً با ۱۱۵ تماس بگیرید.",
+          redFlagNoteFa = "در صورت محو نشدن لکه یا همراهی با تب بالا و بی‌حالی بلافاصله به نزدیک‌ترین مرکز اورژانس مراجعه کنید.",
         ),
         PediatricSkinVisualGuide(
           id = "eczema",
@@ -498,9 +636,9 @@ fun SkinScreen(
             contentScale = androidx.compose.ui.layout.ContentScale.Crop,
             modifier =
               Modifier
-                .fillMaxWidth()
-                .aspectRatio(4f / 3f)
-                .clip(ManoComponentDefaults.CardShape),
+.fillMaxWidth()
+.aspectRatio(4f / 3f)
+.clip(ManoComponentDefaults.CardShape),
           )
           Row(
             modifier = Modifier.fillMaxWidth(),
@@ -582,6 +720,7 @@ fun DevicesScreen(
   onOpen3DWithDose: (Float) -> Unit = {},
   onNavigateAskPharmacist: (String) -> Unit = {},
   onNavigateSupplementsHygiene: () -> Unit = {},
+  initialAcademyGuideId: String? = null,
 ) {
   Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
     LazyColumn(
@@ -599,15 +738,19 @@ fun DevicesScreen(
           Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ManoPoseAvatar(pose = MascotPose.EXPLAIN, size = 64.dp)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-              Text("وسایل مراقبت از کودک و ابزارهای آموزشی", style = MaterialTheme.typography.headlineSmall)
+              Text("آموزش تعاملی مصرف دارو و تجهیزات خانگی", style = MaterialTheme.typography.headlineSmall)
               Text(
-                text = "سرنگ مدرج تعاملی (سن و وزن) و مقیاس دماسنج دیجیتال، به همراه راهنمای ایمن نبولایزر، اسپیسر و دستگاه بخور.",
+                text = "اسپری تنفسی و بینی، سوسپانسیون آنتی‌بیوتیک، قطره چشمی و گوشی، مولتی‌ویتامین، سرنگ مدرج و دماسنج دیجیتال.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
             }
           }
         }
+      }
+
+      item {
+        MedicationUseAcademySection(initialGuideId = initialAcademyGuideId)
       }
 
       item {

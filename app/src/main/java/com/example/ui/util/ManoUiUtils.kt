@@ -19,10 +19,13 @@ import android.print.PrintAttributes
 import android.print.PrintManager
 import android.text.Layout
 import android.text.StaticLayout
+import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import android.view.HapticFeedbackConstants
 import android.view.View
 import androidx.core.content.FileProvider
+import androidx.core.content.res.ResourcesCompat
+import com.example.R
 import com.example.data.ManoHapticIntensity
 import com.example.domain.model.ChildProfileDemo
 import com.example.domain.util.FeverDoseTimelineSnapshot
@@ -202,7 +205,7 @@ object PharmacyQrCard {
         canvas.drawBitmap(qr, 147.5f, 170f, null)
       }
       canvas.drawText(invitationUrl, 297.5f, 510f, bodyPaint)
-      canvas.drawText("این کارت صرفاً معرفی ارتباط با داروخانه است و جایگزین اورژانس ۱۱۵ نیست.", 297.5f, 560f, bodyPaint)
+      canvas.drawText("این کارت صرفاً معرفی ارتباط با داروخانه است و جایگزین اورژانس اطفال نیست.", 297.5f, 560f, bodyPaint)
       doc.finishPage(page)
 
       val outDir = VisitDraftPdfHelper.visitPdfDirectory(context)
@@ -274,8 +277,8 @@ object VisitDraftPdfHelper {
     val dir = visitPdfDirectory(context)
     val safeName =
       File(requestedName).name
-        .replace(Regex("[^a-zA-Z0-9._-]"), "_")
-        .ifBlank { "mano_document_${System.currentTimeMillis()}.pdf" }
+.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+.ifBlank { "mano_document_${System.currentTimeMillis()}.pdf" }
     val candidate = File(dir, if (safeName.endsWith(".pdf", ignoreCase = true)) safeName else "$safeName.pdf")
     require(candidate.canonicalPath.startsWith("${dir.canonicalPath}${File.separator}")) {
       "Invalid PDF output path"
@@ -359,9 +362,9 @@ object VisitDraftPdfHelper {
 
       val layout =
         StaticLayout.Builder.obtain(fullContent, 0, fullContent.length, bodyPaint, usableWidth)
-          .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-          .setLineSpacing(4f, 1.25f)
-          .build()
+.setAlignment(Layout.Alignment.ALIGN_NORMAL)
+.setLineSpacing(4f, 1.25f)
+.build()
 
       var lineIdx = 0
       var pageNumber = 0
@@ -456,9 +459,9 @@ object VisitDraftPdfHelper {
               }
               val info =
                 android.print.PrintDocumentInfo.Builder(cached.fileName)
-                  .setContentType(android.print.PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
-                  .setPageCount(cached.pageCount)
-                  .build()
+.setContentType(android.print.PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
+.setPageCount(cached.pageCount)
+.build()
               callback.onLayoutFinished(info, true)
             }
 
@@ -512,27 +515,49 @@ object ClinicalReportPdfHelper {
       val usableWidth = pageWidth - (margin * 2)
       val doc = targetFactory()
 
+      val regularFont =
+        runCatching { ResourcesCompat.getFont(context, R.font.vazirmatn) }.getOrNull() ?: Typeface.DEFAULT
+      val boldFont =
+        runCatching { ResourcesCompat.getFont(context, R.font.vazirmatn_bold) }.getOrNull()
+          ?: Typeface.create(regularFont, Typeface.BOLD)
+
       val titlePaint =
         TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-          color = AndroidColor.rgb(15, 92, 88)
-          textSize = 17f
-          typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+          color = AndroidColor.WHITE
+          textSize = 14.5f
+          typeface = boldFont
         }
       val metaPaint =
         TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-          color = AndroidColor.rgb(71, 98, 96)
-          textSize = 11.5f
+          color = AndroidColor.WHITE
+          alpha = 230
+          textSize = 9.0f
+          typeface = regularFont
         }
       val bodyPaint =
         TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
           color = AndroidColor.rgb(18, 43, 42)
-          textSize = 12.5f
+          textSize = 10.5f
+          typeface = regularFont
         }
       val footerPaint =
         TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-          color = AndroidColor.rgb(138, 60, 26)
-          textSize = 10.5f
+          color = AndroidColor.rgb(71, 98, 96)
+          textSize = 8.2f
+          typeface = regularFont
         }
+      val bannerPaint =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+          color = AndroidColor.rgb(15, 92, 88)
+        }
+
+      fun makeRtl(text: String, paint: TextPaint, widthPx: Int): StaticLayout =
+        StaticLayout.Builder.obtain(text, 0, text.length, paint, widthPx.coerceAtLeast(40))
+.setAlignment(Layout.Alignment.ALIGN_NORMAL)
+.setTextDirection(TextDirectionHeuristics.RTL)
+.setLineSpacing(3.5f, 1.15f)
+.setIncludePad(false)
+.build()
 
       val fullContent =
         buildString {
@@ -548,11 +573,7 @@ object ClinicalReportPdfHelper {
           }
         }
 
-      val layout =
-        StaticLayout.Builder.obtain(fullContent, 0, fullContent.length, bodyPaint, usableWidth)
-          .setAlignment(Layout.Alignment.ALIGN_NORMAL)
-          .setLineSpacing(4f, 1.25f)
-          .build()
+      val layout = makeRtl(fullContent, bodyPaint, usableWidth)
 
       val ts = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
       var lineIdx = 0
@@ -561,19 +582,35 @@ object ClinicalReportPdfHelper {
         while (lineIdx < layout.lineCount) {
           pageNumber += 1
           val canvas: Canvas = doc.startPage(pageWidth, pageHeight, pageNumber)
+          canvas.drawColor(AndroidColor.WHITE)
           var y = margin.toFloat()
           if (pageNumber == 1) {
-            canvas.drawText(titleFa.ifBlank { "گزارش مراقبت مانو کید" }, margin.toFloat(), y + 16f, titlePaint)
-            y += 26f
+            val titleText = titleFa.ifBlank { "گزارش مراقبت مانو کید" }
             val metaLine = buildString {
               append("MANO Kid")
               if (badgeFa.isNotBlank()) append(" • ").append(badgeFa)
               append(" • ").append(ts)
             }
-            canvas.drawText(metaLine, margin.toFloat(), y + 10f, metaPaint)
-            y += 22f
+            val titleLayout = makeRtl(titleText, titlePaint, usableWidth - 24)
+            val metaLayout = makeRtl(metaLine, metaPaint, usableWidth - 24)
+            val bannerH = titleLayout.height + metaLayout.height + 22f
+            canvas.drawRoundRect(
+              android.graphics.RectF(margin.toFloat(), y, (pageWidth - margin).toFloat(), y + bannerH),
+              10f,
+              10f,
+              bannerPaint,
+            )
+            canvas.save()
+            canvas.translate(margin + 12f, y + 10f)
+            titleLayout.draw(canvas)
+            canvas.restore()
+            canvas.save()
+            canvas.translate(margin + 12f, y + 14f + titleLayout.height)
+            metaLayout.draw(canvas)
+            canvas.restore()
+            y += bannerH + 14f
           }
-          val maxY = pageHeight - margin - 18
+          val maxY = pageHeight - margin - 26
           while (lineIdx < layout.lineCount) {
             val lineTop = layout.getLineTop(lineIdx)
             val lineBottom = layout.getLineBottom(lineIdx)
@@ -582,11 +619,19 @@ object ClinicalReportPdfHelper {
             val start = layout.getLineStart(lineIdx)
             val end = layout.getLineEnd(lineIdx)
             val lineText = fullContent.substring(start, end).trimEnd('\n', '\r')
-            canvas.drawText(lineText, margin.toFloat(), y + bodyPaint.textSize, bodyPaint)
-            y += lineHeight
+            val lineLayout = makeRtl(lineText, bodyPaint, usableWidth)
+            canvas.save()
+            canvas.translate(margin.toFloat(), y)
+            lineLayout.draw(canvas)
+            canvas.restore()
+            y += lineLayout.height.toFloat().coerceAtLeast(lineHeight)
             lineIdx += 1
           }
-          canvas.drawText("صفحه $pageNumber • غیرتشخیصی", margin.toFloat(), (pageHeight - margin + 6).toFloat(), footerPaint)
+          val footerLayout = makeRtl("صفحه ${PersianNormalizer.toPersianDigits(pageNumber.toString())} • مانو کید (غیرتشخیصی)", footerPaint, usableWidth)
+          canvas.save()
+          canvas.translate(margin.toFloat(), (pageHeight - margin - 6).toFloat())
+          footerLayout.draw(canvas)
+          canvas.restore()
           doc.finishPage()
         }
 

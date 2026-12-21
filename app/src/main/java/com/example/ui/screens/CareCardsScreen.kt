@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.PictureAsPdf
+import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.VerifiedUser
@@ -111,6 +112,7 @@ import com.example.ui.theme.manoBorderColor
 import com.example.ui.theme.manoSemanticAccent
 import com.example.ui.theme.manoTintedSurface
 import com.example.ui.util.ClinicalReportPdfHelper
+import com.example.ui.util.ManoDoctorPdfExporter
 import com.example.ui.util.ManoLinkShareHelper
 import com.example.ui.util.PharmacyQrCard
 import com.google.firebase.auth.FirebaseAuth
@@ -144,7 +146,7 @@ private fun buildEducationalSampleCareCard(): CareCardDto =
     doseAmount = "مطابق توصیه داروساز/وزن کودک",
     frequency = "در صورت نیاز، با فاصله حداقل ۴ تا ۶ ساعت",
     duration = "حداکثر ۴۸ تا ۷۲ ساعت تا ویزیت پزشک",
-    precautions = "در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا بیشتر، بی‌حالی شدید، تنگی نفس یا تشنج فوراً با اورژانس ۱۱۵ تماس بگیرید.",
+    precautions = "در نوزاد زیر ۳ ماه با تب ۳۸ درجه یا بیشتر، بی‌حالی شدید، تنگی نفس یا تشنج بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید.",
     pharmacyNameFa = "نمونه آموزشی شبکه داروخانه‌های مانو",
     version = 1,
     shareToken = "SAMPLE-MANO-LOOP",
@@ -239,8 +241,8 @@ private fun CareCardsContent(
       val result = FirebaseFunctions.getInstance("us-central1").getHttpsCallable(name).call(args).await().data
       val parsed =
         (result as? List<*>).orEmpty()
-          .filterIsInstance<Map<*, *>>()
-          .mapNotNull { row ->
+.filterIsInstance<Map<*, *>>()
+.mapNotNull { row ->
             val pharmacyId = (row["pharmacyId"] as? String)?.trim().orEmpty()
             val caseId = (row["caseId"] as? String)?.trim().orEmpty()
             if (pharmacyId.isBlank() || caseId.isBlank()) return@mapNotNull null
@@ -290,10 +292,10 @@ private fun CareCardsContent(
             Box(
               modifier =
                 Modifier
-                  .size(62.dp)
-                  .clip(CircleShape)
-                  .background(if (isDark) colors.elevated else SoftSage)
-                  .border(1.2.dp, forestAccent.copy(alpha = 0.35f), CircleShape),
+.size(62.dp)
+.clip(CircleShape)
+.background(if (isDark) colors.elevated else SoftSage)
+.border(1.2.dp, forestAccent.copy(alpha = 0.35f), CircleShape),
               contentAlignment = Alignment.Center,
             ) {
               Image(
@@ -795,7 +797,7 @@ private fun CareCardPresentation(
       // Critical Red Precautions Box
       val precautionText =
         card.precautions.ifBlank {
-          "در صورت بروز علائم هشدار (تنگی نفس، بی‌حالی شدید، تشنج یا تب ۳۸ درجه در نوزاد زیر ۳ ماه) بلافاصله با اورژانس ۱۱۵ تماس بگیرید."
+          "در صورت بروز علائم هشدار (تنگی نفس، بی‌حالی شدید، تشنج یا تب ۳۸ درجه در نوزاد زیر ۳ ماه) بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید."
         }
       Surface(
         color = manoTintedSurface(DangerSurface, DarkCoral, lightAlpha = 0.92f, darkAlpha = 0.16f),
@@ -847,45 +849,35 @@ private fun CareCardPresentation(
             modifier = Modifier.weight(1f),
           )
         }
-        ManoButton(
-          text = "خروجی PDF آماده چاپ کارت مراقبت",
-          onClick = {
-            val body =
-              buildString {
-                appendLine("کودک: ${card.child}")
-                appendLine("فرآورده: ${card.medicine} (${card.strength})")
-                if (card.dosageForm.isNotBlank()) appendLine("شکل دارویی: ${card.dosageForm}")
-                if (card.route.isNotBlank()) appendLine("روش مصرف: ${card.route}")
-                if (card.doseAmount.isNotBlank()) appendLine("مقدار هر نوبت: ${card.doseAmount}")
-                if (card.frequency.isNotBlank()) appendLine("فاصله تکرار: ${card.frequency}")
-                if (card.duration.isNotBlank()) appendLine("مدت دوره: ${card.duration}")
-                appendLine()
-                appendLine("دستور مصرف و مراقبت روزانه:")
-                appendLine(card.instructions)
-                appendLine()
-                appendLine("موعد پیگیری: ${card.followUp}")
-                if (card.precautions.isNotBlank()) {
-                  appendLine()
-                  appendLine("هشدارهای ایمنی:")
-                  appendLine(card.precautions)
-                }
-              }
-            val res =
-              ClinicalReportPdfHelper.generateAndSharePdf(
-                context = context,
-                filePrefix = "mano_care_card",
-                titleFa = if (card.isEducationalSample) "نمونه آموزشی کارت مراقبت مانو" else "کارت مراقبت مانو کید — ${card.medicine}",
-                subtitleFa = "نسخه ${card.version}${card.pharmacyNameFa.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()}",
-                badgeFa = if (card.isEducationalSample) "نمونه آموزشی" else "تأییدشده توسط داروساز",
-                bodyTextFa = body,
-              )
-            if (res.isFailure) onShowFeedback("امکان ساخت یا اشتراک‌گذاری PDF در این دستگاه فراهم نشد.")
-          },
-          variant = ManoButtonVariant.Secondary,
-          leadingIcon = Icons.Rounded.PictureAsPdf,
-          fullWidth = true,
-          testTag = "care_card_pdf_btn",
-        )
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+          ManoButton(
+            text = "خروجی PDF استاندارد",
+            onClick = {
+              val res = ManoDoctorPdfExporter.exportAndShareCareCardPdf(context, card)
+              if (res.isFailure) onShowFeedback("امکان ساخت یا اشتراک‌گذاری PDF در این دستگاه فراهم نشد.")
+            },
+            variant = ManoButtonVariant.Primary,
+            leadingIcon = Icons.Rounded.PictureAsPdf,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1.15f),
+            testTag = "care_card_pdf_btn",
+          )
+          ManoButton(
+            text = "چاپ A4",
+            onClick = {
+              val ok = ManoDoctorPdfExporter.printCareCardPdf(context, card)
+              if (!ok) onShowFeedback("سرویس چاپ یا ذخیره PDF در این دستگاه در دسترس نیست.")
+            },
+            variant = ManoButtonVariant.Secondary,
+            leadingIcon = Icons.Rounded.Print,
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.weight(0.85f),
+            testTag = "care_card_print_btn",
+          )
+        }
         if (showQrSharePreview) {
           val qrUrl = "${ManoDomainLinks.homeUrl()}/care-card/${card.shareToken}"
           val qrBitmap = remember(qrUrl) { PharmacyQrCard.createQrBitmap(qrUrl) }

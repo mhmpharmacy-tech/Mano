@@ -1,4 +1,4 @@
-import {pushRuntimeOptions} from './push-subscription.mjs';
+import {careRuntimeOptions} from './runtime-options.mjs';
 import { prepareConsultationNotifications } from './consultation-notifications.mjs';
 import http from 'node:http';
 import { isIP } from 'node:net';
@@ -61,7 +61,7 @@ export async function prepareLiaraReview(env=process.env){
     const familyAuth=await prepareFamilyAuth(pool,env);
     const staffAuth=await prepareStaffAuth(pool,env);
     const notifications=await prepareConsultationNotifications(pool,env);
-    const handler=createLiaraReviewHandler(pool,site,dist,peers,familyAuth,staffAuth,notifications,{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true',...pushRuntimeOptions(env)});
+    const handler=createLiaraReviewHandler(pool,site,dist,peers,familyAuth,staffAuth,notifications,careRuntimeOptions(env));
     const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);
     timer.unref();
     return {handler,databaseTls:status.databaseTls,close:async()=>{clearInterval(timer);notifications?.close();await pool.end();}};
@@ -81,7 +81,7 @@ export async function startLiaraReview(env=process.env){
     const familyAuth=await prepareFamilyAuth(pool,env);
     const staffAuth=await prepareStaffAuth(pool,env);
     const notifications=await prepareConsultationNotifications(pool,env);
-    server=createLiaraReviewServer(pool,site,dist,peers,familyAuth,staffAuth,notifications,{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true',...pushRuntimeOptions(env)});
+    server=createLiaraReviewServer(pool,site,dist,peers,familyAuth,staffAuth,notifications,careRuntimeOptions(env));
     server.listen(port,'0.0.0.0');
     await once(server,'listening');
     console.log(JSON.stringify({careReview:true,databaseTls:status.databaseTls,port}));

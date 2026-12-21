@@ -1,0 +1,134 @@
+{
+  "scope": "review-only source recovery and deduplication evidence",
+  "date_tehran": "2026-12-18",
+  "repository": "mhmpharmacy-tech/Mano",
+  "observed_main": "48c90333e1ddbd0f265f117a8101db7060893f0d",
+  "issue": 698,
+  "files": [
+    {
+      "file": "babyfirst.jpg",
+      "group": "Baby First moisturizing cream 100mL",
+      "page_url": "https://www.davacenter.com/product/seagull-baby-first-moisturizing-cream-100ml/",
+      "download_url": "https://www.davacenter.com/wp-content/uploads/2022/10/Seagull-Herbal-Hydrating-Cream-100-ml-1-1.jpg",
+      "type": "photo",
+      "dimensions": [
+        600,
+        600
+      ],
+      "mode": "RGB",
+      "sha256": "917e8b805c8eac4214cdb8940d10acbebcc09a7ae41f2c6242c9dd16dd3f7d11",
+      "bytes": 34030,
+      "disposition": "Same resolution and nearly identical pixels; MAE 0.704/255, no demonstrated upgrade.",
+      "redistribution_rights": "not verified",
+      "current_comparison_sha256": "a535284ceba0609cf133655c5065b998b68fddc6988d433fc29267f595ed5194",
+      "source_bytes_in_repo": false,
+      "publication_allowed": false,
+      "runtime_imported": false,
+      "SOP_result": "not eligible for promotion"
+    },
+    {
+      "file": "tacril-01.webp",
+      "group": "Tacril 0.1% 30g",
+      "page_url": "https://ebneyamin.ir/Store/tacril-tacrolimus-01-30g/",
+      "download_url": "https://ebneyamin.ir/wp-content/uploads/2026/09/274d44c3e351f3703aef958c68d35e56eeeb62a4_1719054474.webp",
+      "type": "photo",
+      "dimensions": [
+        800,
+        800
+      ],
+      "mode": "RGB",
+      "sha256": "d53b5d7a2d996a04f1f6572b2fed45cda3356889939024119c58b9ab4b3693e3",
+      "bytes": 8036,
+      "disposition": "Byte-identical to existing original; provenance only.",
+      "redistribution_rights": "not verified",
+      "source_bytes_in_repo": false,
+      "publication_allowed": false,
+      "runtime_imported": false,
+      "SOP_result": "not eligible for promotion"
+    },
+    {
+      "file": "tacril-003.jpg",
+      "group": "Tacril 0.03% 30g",
+      "page_url": "https://ebneyamin.ir/Store/tacril-003-30g/",
+      "download_url": "https://ebneyamin.ir/wp-content/uploads/2026/09/6b3bfe257becfc225cf76ca82a916670c32e3d09_1719054700.jpg",
+      "type": "photo",
+      "dimensions": [
+        800,
+        800
+      ],
+      "mode": "RGB",
+      "sha256": "02547b366b5f6cf2b5bf10daf3d7dfd1baad734d07c8bcce2d6a108968f5bfa8",
+      "bytes": 34432,
+      "disposition": "Pixel-identical to existing lossless WebP (RGB over white; MAE 0); provenance only.",
+      "redistribution_rights": "not verified",
+      "current_comparison_sha256": "b3521cfccb3ceaf9d0c3f264796ed2a23a3174873f42587311b0e05ddff04b30",
+      "source_bytes_in_repo": false,
+      "publication_allowed": false,
+      "runtime_imported": false,
+      "SOP_result": "not eligible for promotion"
+    },
+    {
+      "file": "clomazol-1.webp",
+      "group": "Tehran Chemie Clomazol clotrimazole cream 1% 15g",
+      "page_url": "https://daroosanj.com/drug/clotrimazole/clomazol",
+      "download_url": "https://daroosanj.com/uploads/drugs/5003699759564307/1-16208db1-7746-4577-a887-118abed957a7.webp",
+      "type": "label_artwork",
+      "dimensions": [
+        560,
+        800
+      ],
+      "mode": "RGB",
+      "sha256": "b4a507d0d4dc22f49695bb1824f2abe062690894b9c9f0d4d59791b946632987",
+      "bytes": 16728,
+      "disposition": "Grayscale label drawing, dated 95/01/24; not a product photograph. Page says ointment; artwork says cream. Do not change approved Emad representative.",
+      "redistribution_rights": "not verified",
+      "source_bytes_in_repo": false,
+      "publication_allowed": false,
+      "runtime_imported": false,
+      "SOP_result": "not eligible for promotion"
+    },
+    {
+      "file": "clomazol-2.webp",
+      "group": "Tehran Chemie Clomazol clotrimazole cream 1% 15g",
+      "page_url": "https://daroosanj.com/drug/clotrimazole/clomazol",
+      "download_url": "https://daroosanj.com/uploads/drugs/5003699759564307/2-76edd436-7057-44b1-b7e2-0bb81f749185.webp",
+      "type": "carton_artwork",
+      "dimensions": [
+        648,
+        800
+      ],
+      "mode": "RGB",
+      "sha256": "fff31189a63bc47b641b43e8daaca523fb08d09d80c142297ba9c19942fd2572",
+      "bytes": 41850,
+      "disposition": "Red/gold carton dieline dated 95/06/23; not a product photograph. Page says ointment; artwork says cream. Do not change approved Emad representative.",
+      "redistribution_rights": "not verified",
+      "source_bytes_in_repo": false,
+      "publication_allowed": false,
+      "runtime_imported": false,
+      "SOP_result": "not eligible for promotion"
+    }
+  ],
+  "group_disposition": {
+    "Advikid 100mg/5mL 120mL": "Gallery broken; original not recovered.",
+    "Tacril 0.03% 30g": "Same pixels; raw JPEG provenance recovered.",
+    "Tacril 0.1% 30g": "Byte-identical original recovered.",
+    "Clotrimazole 1% 15g": "Two Tehran Chemie artwork files, no packshot upgrade; Emad representative preserved.",
+    "Hydrocortisone acetate 1% 15g": "No reliable new photo recovered; Emad representative preserved.",
+    "Bebelac HA 400g": "No verified higher-resolution exact-stage packshot; source access denied.",
+    "Baby First moisturizing cream 100mL": "Original JPEG recovered, same resolution; no demonstrated upgrade."
+  },
+  "release": "Metadata-only. Source originals held privately; filenames are archive names, not repository paths. No public image rights verified; no runtime/catalog/clinical data change. Keep seven groups open for genuinely higher-quality exact packshots. Do not retry failed attachments or promote artwork as product photographs.",
+  "schemaVersion": 1,
+  "baseMain": "41e81b667b8a980467ede269b665b225bb2f9ed6",
+  "publicationAllowed": false,
+  "runtimeImported": false,
+  "clinicalApproved": false,
+  "labelVerified": false,
+  "sourceBytesPublished": false,
+  "groupCount": 7,
+  "sourceFilesRecovered": 5,
+  "newPublicImages": 0,
+  "SOPCompliantNewAssets": 0,
+  "reviewIssue": "https://github.com/mhmpharmacy-tech/Mano/issues/698#issuecomment-7839322370",
+  "archiveSHA256": "d5b46a3595f07819c76655a4847f705e32f8bab3fcceb6cd79b0bce2ae9f6847"
+}

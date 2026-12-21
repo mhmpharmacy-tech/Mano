@@ -5,6 +5,7 @@ import { ManoPageHeader } from '../components/ManoPageHeader.tsx';
 import { SeverityAlert } from '../components/SeverityAlert.tsx';
 import { SourceBadge } from '../components/SourceBadge.tsx';
 import { ProductComparisonSection } from '../components/ProductComparisonSection.tsx';
+import { AtlasDisclosure } from '../components/AtlasDisclosure.tsx';
 import { DisclosureSection } from '../components/DisclosureSection.tsx';
 
 interface SkinGuideCard {
@@ -31,7 +32,7 @@ const PEDIATRIC_SKIN_GUIDES: SkinGuideCard[] = [
       'لکه‌های بنفش یا قرمز تیره که با فشار لیوان محو نمی‌شوند (پتشی/پورپورا) علامت هشدار اورژانسی‌اند.',
     ],
     homeCareFa: 'در بثورات بدون تب و حال عمومی خوب، پوست را خنک و با لباس نخی گشاد نگه دارید و بدون نسخه داروی موضعی نزنید.',
-    whenToSeeDoctorFa: 'اگر لکه با لیوان کم‌رنگ نشد یا همراه تب، بی‌حالی، سفتی گردن یا تورم لب بود، فوراً با ۱۱۵ یا اورژانس تماس بگیرید.',
+    whenToSeeDoctorFa: 'اگر لکه با لیوان کم‌رنگ نشد یا همراه تب، بی‌حالی، سفتی گردن یا تورم لب بود، بلافاصله به نزدیک‌ترین مرکز اورژانس اطفال مراجعه کنید.',
     symptomFlowId: 'skin_rash',
   },
   {
@@ -175,10 +176,9 @@ export const SkinScreen: React.FC = () => {
                       <li key={sIdx}>{sign}</li>
                     ))}
                   </ul>
-                  <div className="border-t border-[var(--mano-hairline)] pt-2.5 text-xs leading-5 text-[var(--mano-ink)]">
-                    <span className="font-bold text-[var(--mano-primary)]">مراقبت حمایتی: </span>
-                    {item.homeCareFa}
-                  </div>
+                  <AtlasDisclosure tone="guidance" title="مراقبت حمایتی">
+                    <p className="text-xs leading-6">{item.homeCareFa}</p>
+                  </AtlasDisclosure>
                   <div className="rounded-xl bg-[var(--mano-danger-soft)]/70 px-3 py-2.5 text-xs leading-5 text-[var(--mano-danger-ink)] dark:text-[var(--mano-danger)]">
                     <span className="font-bold">زمان مراجعه پزشکی: </span>
                     {item.whenToSeeDoctorFa}

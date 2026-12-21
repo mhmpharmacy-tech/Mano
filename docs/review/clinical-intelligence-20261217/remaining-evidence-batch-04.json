@@ -1,0 +1,2897 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "baseMain": "809c36fdfa6672fc4f09569c7b85b12367329ac9",
+  "mode": "internal_review_only_nonruntime",
+  "policy": "Review candidates, not validated brand claims; class mappings may be inferred from reported categories or names only as review hypotheses. No label, clinical approval, publication or dosing. Source access recorded; not all full texts read.",
+  "sourceRegister": {
+    "who": {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK596423/",
+      "accessAndSection": "WHO 2023 recommendations; retrieved excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "food": {
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+      "accessAndSection": "CDC 2026 honey and added sugar; retrieved excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "choke": {
+      "url": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/choking-hazards.html",
+      "accessAndSection": "CDC March 11 2026, preparation and food hazards; HTML retrieved",
+      "accessDate": "2026-12-17"
+    },
+    "rice": {
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/help-protect-children-environmental-contaminants-healthy-food-choices-your-baby-aged-6-12-months",
+      "accessAndSection": "FDA 2026 grain diversity; retrieved excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "toddler": {
+      "url": "https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2023-064050/194469/Older-Infant-Young-Child-Formulas",
+      "accessAndSection": "AAP 2023 recommendations; retrieved excerpts",
+      "accessDate": "2026-12-17"
+    },
+    "ivy": {
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/hederae-helicis-folium",
+      "accessAndSection": "EMA public summary; retrieved age restriction excerpt",
+      "accessDate": "2026-12-17"
+    },
+    "pelOld": {
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/pelargonii-radix",
+      "accessAndSection": "EMA older public summary, 6 years; retrieved HTML; supersession check required",
+      "accessDate": "2026-12-17"
+    },
+    "pelNew": {
+      "url": "https://www.ema.europa.eu/system/files/documents/herbal-monograph/pelargonii-radix-mo_en.pdf",
+      "accessAndSection": "EMA/HMPC/648100/2022 final revision 2, 29 May 2024, sections 4.2 and 4.4, pages 5–6 visually inspected; extract-specific traditional use",
+      "accessDate": "2026-12-17"
+    },
+    "thyme": {
+      "url": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+      "accessAndSection": "EMA botanical identity Thymus vulgaris/zygis; retrieved HTML; no age extrapolation",
+      "accessDate": "2026-12-17"
+    },
+    "cold": {
+      "url": "https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds",
+      "accessAndSection": "FDA HTML symptomatic care, red flags and combination risks",
+      "accessDate": "2026-12-17"
+    },
+    "rub": {
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/chest-lungs/Pages/cough-and-cold-survival-kit-top-symptom-relief-essentials-for-families.aspx",
+      "accessAndSection": "AAP HTML honey, mentholated rub and age restrictions",
+      "accessDate": "2026-12-17"
+    },
+    "colic": {
+      "url": "https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic",
+      "accessAndSection": "Cochrane 2016 key results and conclusions retrieved",
+      "accessDate": "2026-12-17"
+    },
+    "teeth": {
+      "url": "https://www.fda.gov/consumers/consumer-updates/safely-soothing-teething-pain-infants-and-children",
+      "accessAndSection": "FDA HTML benzocaine/lidocaine risk",
+      "accessDate": "2026-12-17"
+    },
+    "fluoride": {
+      "url": "https://www.ada.org/resources/ada-library/oral-health-topics/toothpastes",
+      "accessAndSection": "ADA 2026 retrieved excerpt; amount and supervision",
+      "accessDate": "2026-12-17"
+    },
+    "diaper": {
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Diaper-Rash.aspx",
+      "accessAndSection": "AAP retrieved excerpt; irritant vs yeast, cleansing",
+      "accessDate": "2026-12-17"
+    },
+    "eczema": {
+      "url": "https://www.aad.org/public/diseases/eczema/childhood/triggers/friendly-products",
+      "accessAndSection": "AAD retrieved excerpt; fragrance-free products, mild cleanser and sunscreen",
+      "accessDate": "2026-12-17"
+    },
+    "sun": {
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Baby-Sunburn-Prevention.aspx",
+      "accessAndSection": "AAP retrieved HTML mineral creams preferred in babies; spray cautions",
+      "accessDate": "2026-12-17"
+    },
+    "sun2": {
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Sun-Safety.aspx?lv=true",
+      "accessAndSection": "AAP retrieved excerpt, small areas under 6 months only if shade/clothing unavailable",
+      "accessDate": "2026-12-17"
+    },
+    "cradle": {
+      "url": "https://www.aad.org/public/everyday-care/hair-scalp-care/scalp/treat-cradle-cap",
+      "accessAndSection": "AAD 2022 HTML, gentle removal and referral",
+      "accessDate": "2026-12-17"
+    }
+  },
+  "claimClasses": {
+    "food": {
+      "refs": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "benefit": "غذای کمکی متناسب با رشد و توانایی خوردن، معمولاً از حدود ۶ ماهگی؛ در کنار شیر و رژیم متنوع.",
+      "limit": "نام محصول اثبات سن، قند، آهن یا ارزش تغذیه‌ای نیست؛ بافت و آلرژن‌ها بررسی شوند.",
+      "faq": "آیا غذای آماده جایگزین تنوع غذایی است؟ خیر.",
+      "verify": "سن، جدول تغذیه‌ای، آهن، قند افزوده، آلرژن شیر/گندم/مغزها، بافت و آماده‌سازی"
+    },
+    "honey": {
+      "refs": [
+        "food",
+        "rub"
+      ],
+      "benefit": "عسل در برخی کودکان بالای یک سال ممکن است سرفه را تسکین دهد؛ در غذای کودک ضرورت تغذیه‌ای ندارد.",
+      "limit": "در زیر ۱۲ ماه عسل و غذای حاوی آن ممنوع است؛ خطر بوتولیسم.",
+      "faq": "آیا مقدار کم عسل زیر یک سال بی‌خطر است؟ خیر.",
+      "verify": "وجود واقعی عسل و سن؛ هیچ ادعای ایمنی از نام یا تصویر"
+    },
+    "rice": {
+      "refs": [
+        "rice"
+      ],
+      "benefit": "غله برنج می‌تواند یکی از گزینه‌های غذای کمکی باشد.",
+      "limit": "تنوع غلات توصیه می‌شود؛ هیچ نتیجه آزمایش آلاینده برای برند ایرانی ادعا نشده است.",
+      "faq": "آیا برنج باید تنها غله باشد؟ خیر.",
+      "verify": "ترکیب، غنی‌سازی و داده آزمون رسمی در صورت دسترسی"
+    },
+    "toddler": {
+      "refs": [
+        "toddler"
+      ],
+      "benefit": "ممکن است در نیاز تغذیه‌ای خاص بررسی شود.",
+      "limit": "برای اغلب کودکان سالم با رژیم متنوع ضروری نیست و جایگزین فرمول شیرخوار نیست.",
+      "faq": "آیا شیر رشد برای همه لازم است؟ خیر.",
+      "verify": "سن، ترکیب، قند، انرژی و وضعیت FSMP یا مکمل"
+    },
+    "cough": {
+      "refs": [
+        "cold"
+      ],
+      "benefit": "تسکین احتمالی علائم بر اساس ترکیب و سن؛ بیشتر سرماخوردگی‌ها خودمحدودشونده‌اند.",
+      "limit": "اثر بر طول بیماری یا درمان آسم ثابت نشده؛ تنگی نفس یا بدترشدن علائم نیاز به ارزیابی دارد.",
+      "faq": "آیا هر شربت سرفه برای هر کودک مناسب است؟ خیر.",
+      "verify": "عصاره/ماده، غلظت، حداقل سن، حلال، عسل، هم‌پوشانی و کاربرد"
+    },
+    "ivy": {
+      "refs": [
+        "ivy"
+      ],
+      "benefit": "عصاره مشخص عشقه برای خلط‌آوری در سرفه خلط‌دار بررسی شده است.",
+      "limit": "EMA مصرف داروهای عشقه زیر ۲ سال را ممنوع می‌داند؛ تعمیم به ترکیبات چندگیاهی یا مجوز ایران خودکار نیست.",
+      "faq": "آیا تمام عصاره‌های عشقه یکسان‌اند؟ خیر.",
+      "verify": "گونه، DER، حلال، غلظت، برچسب و سن"
+    },
+    "pel": {
+      "refs": [
+        "pelOld",
+        "pelNew"
+      ],
+      "benefit": "کاربرد سنتی عصاره‌های مشخص ریشه پلارگونیوم برای تسکین سرماخوردگی.",
+      "limit": "خلاصه قدیمی سن ۶ سال را ذکر می‌کند؛ بازنگری رسمی ۲۰۲۴ گروه ۳ تا ۵ سال را برای فرآورده‌های تعریف‌شده مایع پوشش می‌دهد و زیر ۳ سال توصیه نمی‌کند. گزارش آسیب کبدی وجود دارد. هیچ حد سنی یا دوزی برای برند محلی از این سند منتقل نشود.",
+      "faq": "آیا همه شربت‌های پلارگونیوم از ۳ سال قابل مصرف‌اند؟ خیر؛ عصاره و برچسب باید تطبیق داده شوند.",
+      "verify": "گونه، DER، حلال، اتانول، عصاره، ترکیبات همراه، سن و هشدار کبدی"
+    },
+    "thyme": {
+      "refs": [
+        "thyme"
+      ],
+      "benefit": "کاربرد سنتی فرآورده‌های مشخص آویشن در سرفه.",
+      "limit": "آویشن شیرازی Zataria با Thymus vulgaris/zygis یکی نیست؛ شواهد و سن قابل انتقال نیست.",
+      "faq": "آیا تمام آویشن‌ها مشابه‌اند؟ خیر.",
+      "verify": "گونه گیاهی، DER، حلال، سن و ترکیبات"
+    },
+    "rub": {
+      "refs": [
+        "rub"
+      ],
+      "benefit": "برخی پمادهای منتول‌دار برای تسکین علامتی در کودکان مناسب سن بررسی می‌شوند.",
+      "limit": "AAP برای پماد منتول‌دار زیر دو سال توصیه نمی‌کند؛ خطر کافور در بلع، عدم استعمال نزدیک بینی و صورت؛ ترکیب BB Cold نامعلوم.",
+      "faq": "آیا پماد روی بینی شیرخوار مناسب است؟ خیر.",
+      "verify": "کافور، منتول، اکالیپتوس، سن، مسیر مصرف"
+    },
+    "colic": {
+      "refs": [
+        "colic"
+      ],
+      "benefit": "بررسی علت گریه و روش‌های حمایتی؛ شواهد ترکیبات گیاهی محدود است.",
+      "limit": "کاکرین برتری سایمتیکون بر دارونما برای درد کولیک نشان نداد؛ شواهد گیاهی ناکافی برای توصیه روتین است.",
+      "faq": "آیا قطره ضدنفخ حتماً کولیک را درمان می‌کند؟ خیر.",
+      "verify": "ترکیب دقیق، سایمتیکون/دایمتیکون/لاکتاز، سن و علائم هشدار"
+    },
+    "teeth": {
+      "refs": [
+        "teeth"
+      ],
+      "benefit": "ماساژ ملایم لثه و دندان‌گیر مناسب گزینه‌های غیردارویی هستند.",
+      "limit": "FDA مصرف بنزوکائین و لیدوکائین برای درد رویش دندان را به دلیل خطر جدی و منفعت کم توصیه نمی‌کند؛ ترکیب این برند هنوز تأیید نشده.",
+      "faq": "آیا همه ژل‌های دندان بی‌خطرند؟ خیر.",
+      "verify": "ماده بی‌حس‌کننده، سالیسیلات، عصاره، سن و برچسب"
+    },
+    "oral": {
+      "refs": [
+        "fluoride"
+      ],
+      "benefit": "خمیردندان فلورایددار در مقدار مناسب سن و با نظارت والد به پیشگیری پوسیدگی کمک می‌کند.",
+      "limit": "ADA از اولین دندان تا زیر ۳ سال مقدار در حد دانه برنج و ۳ تا ۶ سال در حد نخود را توصیه می‌کند؛ وجود فلوراید در این برند از طعم قابل استنباط نیست.",
+      "faq": "آیا خمیردندان بدون فلوراید همان اثربخشی دارد؟ شواهد پیشگیری یکسان نیست.",
+      "verify": "فلوراید ppm، سن، قابلیت بلع و ترکیبات"
+    },
+    "diaper": {
+      "refs": [
+        "diaper"
+      ],
+      "benefit": "کرم محافظ می‌تواند تماس پوست با رطوبت و محرک‌ها را کاهش دهد.",
+      "limit": "درماتیت قارچی، باکتریایی یا شدید نیاز به تشخیص جدا دارد؛ درصد بالاتر زینک به‌تنهایی اثبات برتری نیست.",
+      "faq": "آیا کرم محافظ همه سوختگی‌های پوشک را درمان می‌کند؟ خیر.",
+      "verify": "زینک، پترولاتوم، عطر، ترکیبات حساسیت‌زا و سن"
+    },
+    "moisture": {
+      "refs": [
+        "eczema"
+      ],
+      "benefit": "مرطوب‌کننده ملایم و بدون عطر در مراقبت پوست خشک/آتوپیک کاربرد دارد.",
+      "limit": "محصول دارای عصاره یا رایحه لزوماً مناسب پوست آتوپیک نیست؛ درمان عفونت یا اگزمای شدید نیست.",
+      "faq": "آیا گیاهی بودن یعنی ضدحساسیت؟ خیر.",
+      "verify": "عطر، نگهدارنده، اوره، ترکیبات و محل مصرف"
+    },
+    "cleanser": {
+      "refs": [
+        "eczema"
+      ],
+      "benefit": "پاک‌کننده ملایم بدون عطر برای پوست حساس مناسب‌تر است.",
+      "limit": "شامپو با نام Sweet Sleep درمان اختلال خواب نیست؛ شوینده یا رایحه ممکن است تحریک ایجاد کند.",
+      "faq": "آیا کف بیشتر یعنی پاک‌کنندگی بهتر برای نوزاد؟ خیر.",
+      "verify": "سورفکتانت، عطر، pH گزارش‌شده، سن و تماس چشم"
+    },
+    "sun": {
+      "refs": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "benefit": "محافظت وسیع UVA/UVB با پوشش و سایه؛ برای کودک بالای ۶ ماه ضدآفتاب متناسب با پوست.",
+      "limit": "زیر ۶ ماه اولویت سایه و پوشش؛ در صورت نبود آن‌ها AAP استفاده محدود روی نقاط کوچک را مطرح می‌کند. اسپری برای نوزاد انتخاب ترجیحی نیست؛ SPF به تنهایی اثبات پوشش UVA نیست.",
+      "faq": "آیا اسپری ضدآفتاب برای نوزاد بهتر است؟ خیر.",
+      "verify": "SPF، broad spectrum، فیلتر، مقاومت آب، شکل اسپری، سن"
+    },
+    "cradle": {
+      "refs": [
+        "cradle"
+      ],
+      "benefit": "شست‌وشوی ملایم و نرم‌کردن پوسته‌های کف سر در موارد خفیف.",
+      "limit": "پوسته را با زور جدا نکنید؛ انتشار شدید، درد، بوی غیرعادی یا ریزش مو نیاز به ارزیابی دارد.",
+      "faq": "آیا باید پوسته‌ها را خراشید؟ خیر.",
+      "verify": "ترکیبات کرم، سن، محل و نحوه استفاده"
+    }
+  },
+  "counts": {
+    "active": 537,
+    "previous": 435,
+    "remaining": 102,
+    "union": 537,
+    "byGroup": {
+      "skin_care": 18,
+      "food": 25,
+      "cough": 21,
+      "colic_support": 4,
+      "teething": 2,
+      "oral_care": 5,
+      "diaper_care": 7,
+      "baby_cleanser": 12,
+      "sun_care": 8
+    }
+  },
+  "rows": [
+    {
+      "key": "base:irox-nappy-cream-10",
+      "name": "کرم محافظ پای بچه ایروکس ۱۰٪ زینک اکساید (۱۰۰ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:irox-nappy-cream-20",
+      "name": "کرم پیش‌محافظ پای بچه ایروکس ۲۰٪ زینک اکساید (۹۰ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:firooz-nappy-cream-calendula",
+      "name": "کرم محافظ پای کودک حاوی عصاره کالاندولا فیروز",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:mustela-vitamin-barrier-123",
+      "name": "کرم محافظ پای کودک موستلا ویتامین بریر 1-2-3 (۵۰ میلی‌لیتر)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:sudocrem-125g",
+      "name": "کرم ترمیم‌کننده و سوختگی پای نوزاد سودوکرم (۱۲۵ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:irox-sweet-sleep-hair-body",
+      "name": "شامپو سر و بدن بچه سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:irox-sweet-sleep-shampoo",
+      "name": "شامپو موی کودک سوییت اسلیپ ایروکس (۲۰۰ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:irox-baby-body-lotion",
+      "name": "لوسیون بدن بچه ایروکس (۱۰۰ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "moisture"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:firooz-baby-lotion",
+      "name": "لوسیون بچه فیروز",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "moisture"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:firooz-baby-moisturizing-cream",
+      "name": "کرم مرطوب‌کننده صورت و بدن کودک فیروز (۷۵ گرم)",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "moisture"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:seagull-kids-sunscreen-spf30",
+      "name": "کرم ضد آفتاب کودکان SPF30 سی گل",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "sun"
+      ],
+      "sourceIds": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "base:seagull-kids-sunscreen-spray-spf50",
+      "name": "اسپری ضد آفتاب صورت و بدن کودکان SPF50 سی گل",
+      "group": "skin_care",
+      "reportedIdentity": null,
+      "claimClassIds": [
+        "sun"
+      ],
+      "sourceIds": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-milk",
+      "name": "سرلاک گندم و شیر",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-apple-milk",
+      "name": "سرلاک گندم و سیب به همراه شیر ۴۰۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-rice-milk",
+      "name": "سرلاک فرنی برنج همراه شیر ۴۰۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food",
+        "rice"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke",
+        "rice"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-date-milk",
+      "name": "سرلاک گندم و خرما همراه شیر ۴۰۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:tru-vital-rice-milk",
+      "name": "تروویتال سرآل برنج به همراه شیر",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food",
+        "rice"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke",
+        "rice"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:trulac-wheat-milk",
+      "name": "ترولاک گندم و شیر",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:pelargin-kids",
+      "name": "شربت پلارژین کیدز ۱۲۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره ریشه پلارگونیوم + عسل",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "pel",
+        "honey"
+      ],
+      "sourceIds": [
+        "cold",
+        "pelOld",
+        "pelNew",
+        "food",
+        "rub"
+      ],
+      "productSpecificNotesFa": [
+        "طبقه پلارگونیوم فقط فرضیه بررسی بر پایه نام/هویت گزارش‌شده است؛ بازنگری ۲۰۲۴ منبع قبلی را از نظر سن نیازمند اصلاح می‌کند."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:pediabest-cough",
+      "name": "شربت کاف پدیابست",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough"
+      ],
+      "sourceIds": [
+        "cold"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:zingavish-artiman",
+      "name": "شربت زینگاویش ۱۲۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough"
+      ],
+      "sourceIds": [
+        "cold"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:tussiyan-kids-goldaru",
+      "name": "شربت توسیان اطفال ۶۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough"
+      ],
+      "sourceIds": [
+        "cold"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bronchotidi-toliddaru",
+      "name": "شربت برونکوتیدی ۱۲۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough"
+      ],
+      "sourceIds": [
+        "cold"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:pelargin-drops",
+      "name": "قطره پلارژین ۳۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "pel"
+      ],
+      "sourceIds": [
+        "cold",
+        "pelOld",
+        "pelNew"
+      ],
+      "productSpecificNotesFa": [
+        "طبقه پلارگونیوم فقط فرضیه بررسی بر پایه نام/هویت گزارش‌شده است؛ بازنگری ۲۰۲۴ منبع قبلی را از نظر سن نیازمند اصلاح می‌کند."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:asmavit-vitabiotics",
+      "name": "سوسپانسیون آسماویت ۲۰۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough"
+      ],
+      "sourceIds": [
+        "cold"
+      ],
+      "productSpecificNotesFa": [
+        "هویت مکمل/دارو و ترکیبات نیازمند تطبیق؛ جایگزین درمان آسم نیست."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bb-cold-goldaru",
+      "name": "پماد ب ب کلد ۳۰ گرم",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": "پماد",
+        "strength": null,
+        "pack": "30 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "rub"
+      ],
+      "sourceIds": [
+        "cold",
+        "rub"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ivoramy-kids-ahura",
+      "name": "شربت آیورامی کودکان ۶۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره خشک برگ عشقه",
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "ivy"
+      ],
+      "sourceIds": [
+        "cold",
+        "ivy"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:pedi-cough-dineh",
+      "name": "شربت پدی کاف ۶۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره آویشن + عشقه + ختمی",
+        "form": "شربت",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "ivy",
+        "thyme"
+      ],
+      "sourceIds": [
+        "cold",
+        "ivy",
+        "thyme"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:respovit-vitane",
+      "name": "شربت رسپوویت ۲۰۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough"
+      ],
+      "sourceIds": [
+        "cold"
+      ],
+      "productSpecificNotesFa": [
+        "هویت مکمل/دارو و ترکیبات نیازمند تطبیق؛ جایگزین درمان آسم نیست."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-fruit-milk",
+      "name": "سرلاک گندم و میوه همراه شیر ۴۰۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-honey-milk",
+      "name": "سرلاک گندم و عسل با شیر ۴۰۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food",
+        "honey"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke",
+        "rub"
+      ],
+      "productSpecificNotesFa": [
+        "وجود عسل از نام گزارش‌شده؛ برچسب واقعی تأیید شود."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-banana-milk",
+      "name": "سرلاک گندم و موز با شیر ۴۰۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-multigrain-fruit",
+      "name": "سرلاک چند غله چند میوه همراه شیر ۴۰۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-almond-puree",
+      "name": "سرلاک حریره بادام (پوره بادام؛ وزن و نوع بسته نیازمند تطبیق)",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food",
+        "rice"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke",
+        "rice"
+      ],
+      "productSpecificNotesFa": [
+        "بافت، قطعات و آلرژن‌ها به‌طور ویژه بررسی شوند."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-nutribiscuit",
+      "name": "نوتری بیسکوئیت سرلاک ۸۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "80 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [
+        "بافت، قطعات و آلرژن‌ها به‌طور ویژه بررسی شوند."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:colicez-vitane",
+      "name": "قطره کولیکز ۳۰ میلی‌لیتر",
+      "group": "colic_support",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "colic"
+      ],
+      "sourceIds": [
+        "colic"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:gripe-mixture-nurse-harveyse",
+      "name": "محلول خوراکی گریپ میکسچر ۱۴۵ میلی‌لیتر",
+      "group": "colic_support",
+      "reportedIdentity": {
+        "active": null,
+        "form": "محلول خوراکی",
+        "strength": null,
+        "pack": "145 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "colic"
+      ],
+      "sourceIds": [
+        "colic"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:dentikid-barij",
+      "name": "ژل دنتی کید ۵ گرم",
+      "group": "teething",
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل",
+        "strength": null,
+        "pack": "5 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "teeth"
+      ],
+      "sourceIds": [
+        "teeth"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:adt-baby-vanilla",
+      "name": "ژل دهانی بچه ای دی تی وانیل ۱۵ گرم",
+      "group": "teething",
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل",
+        "strength": null,
+        "pack": "15 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "teeth"
+      ],
+      "sourceIds": [
+        "teeth"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:vione-bubblegum-60",
+      "name": "خمیردندان کودک وی وان طعم آدامس ۶۰ گرم",
+      "group": "oral_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "60 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "oral"
+      ],
+      "sourceIds": [
+        "fluoride"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:misswake-kitty-50",
+      "name": "خمیردندان کودک میسویک مدل کیتی ۵۰ میلی‌لیتر",
+      "group": "oral_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "oral"
+      ],
+      "sourceIds": [
+        "fluoride"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:misswake-labubu-50",
+      "name": "خمیردندان کودک میسویک مدل لبوبو ۵۰ میلی‌لیتر",
+      "group": "oral_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "خمیردندان",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "oral"
+      ],
+      "sourceIds": [
+        "fluoride"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:firooz-zinc-10-50",
+      "name": "کرم زینک اکساید ۱۰٪ فیروز ۵۰ گرم",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "50 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ardene-nappy",
+      "name": "کرم محافظ پای کودک آردن؛ حجم نیازمند تطبیق",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:proderma-cicavest",
+      "name": "کرم محافظ پای اطفال سیکاوست",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-nappy",
+      "name": "کرم سوختگی پای کودک بیبی فرست سی‌گل",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-nappy-3in1",
+      "name": "کرم محافظ پای کودک ماتیلدا ۳ در ۱",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:eczacin-atopy-control-50",
+      "name": "کرم اگزاسین آتوپی کنترل کودک ۵۰ میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "moisture"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-atopic-200",
+      "name": "کرم مرطوب‌کننده آتوپیک کودک ماتیلدا ۲۰۰ میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "moisture"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-cradle-cap-50",
+      "name": "کرم رفع پوسته و چربی کف سر کودک ماتیلدا ۵۰ میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cradle"
+      ],
+      "sourceIds": [
+        "cradle"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-atopic-cleanser",
+      "name": "پاک‌کننده کرمی ماتیلدا مدل آتوپیک",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-gentle-shampoo",
+      "name": "شامپو ملایم کودک ماتیلدا",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:babyline-hair-body-shampoo",
+      "name": "شامپو ملایم بیبی لاین سر و بدن کودک",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:my-kids-roll-spf50plus",
+      "name": "رول ضد آفتاب کودک مای SPF50+",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "sun"
+      ],
+      "sourceIds": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:matilda-kids-roll-spf50plus",
+      "name": "لوسیون رولی ضد آفتاب کودک ماتیلدا SPF50+",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "لوسیون",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "sun"
+      ],
+      "sourceIds": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:hydroderm-kids-spf30",
+      "name": "کرم ضد آفتاب کودک هیدرودرم SPF30",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "sun"
+      ],
+      "sourceIds": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:sunsafe-kids-spf30",
+      "name": "کرم ضد آفتاب سان سیف کیدز SPF30",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "کرم",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "sun"
+      ],
+      "sourceIds": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-rice-135",
+      "name": "فرنی برنج ماجان کاله ۱۳۵ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food",
+        "rice"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke",
+        "rice"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-grains-date",
+      "name": "پوره چندغله با خرما ماجان",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:firooz-soap-aloe",
+      "name": "صابون بچه حاوی عصاره آلوئه ورا",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "صابون",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:firooz-shampoo-tropical",
+      "name": "شامپو ویتامینه کودک با رایحه میوه‌های استوایی",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:firooz-soap-blueberry",
+      "name": "صابون ویتامینه کودک فیروز با رایحه بلوبری",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "صابون",
+        "strength": null,
+        "pack": "75 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-wheat-honey-135",
+      "name": "فرنی گندم و عسل ماجان کاله ۱۳۵ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": null,
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food",
+        "honey"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke",
+        "rub"
+      ],
+      "productSpecificNotesFa": [
+        "وجود عسل از نام گزارش‌شده؛ برچسب واقعی تأیید شود."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-wheat-135",
+      "name": "فرنی گندم ماجان کاله ۱۳۵ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": "غذای کمکی گندم؛ ترکیب کامل نیازمند برچسب",
+        "form": "فرنی",
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-almond-135",
+      "name": "حریره بادام ماجان کاله ۱۳۵ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": "شیر + بادام + برنج؛ آلرژن‌های شیر و بادام نیازمند تطبیق برچسب",
+        "form": "حریره",
+        "strength": null,
+        "pack": "135 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food",
+        "rice"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke",
+        "rice"
+      ],
+      "productSpecificNotesFa": [
+        "بافت، قطعات و آلرژن‌ها به‌طور ویژه بررسی شوند."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:majan-kid-350",
+      "name": "پودر شیر ماجان کید ۳۵۰ گرم — شیر کودکان در حال رشد، نه شیرخشک نوزاد",
+      "group": "food",
+      "reportedIdentity": {
+        "active": "پودر شیر، ریزمغذی‌ها و پروبیوتیک‌های گزارش‌شده",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "350 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "toddler"
+      ],
+      "sourceIds": [
+        "toddler"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:behestan-prospan-cherry-100",
+      "name": "شربت پروسپان بهستان بهداشت طعم گیلاس ۱۰۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره خشک برگ عشقه",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "ivy"
+      ],
+      "sourceIds": [
+        "cold",
+        "ivy"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:behestan-prospan-menthol-100",
+      "name": "محلول پروسپان منتول بهستان بهداشت ۱۰۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره خشک برگ عشقه؛ طعم منتول",
+        "form": "محلول خوراکی",
+        "strength": null,
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "ivy"
+      ],
+      "sourceIds": [
+        "cold",
+        "ivy"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:truvital-3-400",
+      "name": "تروویتال ۳ — ۴۰۰ گرم؛ پودر شیر کودکان در حال رشد",
+      "group": "food",
+      "reportedIdentity": {
+        "active": "پودر شیر کودکان در حال رشد؛ مرحله ۳",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "toddler"
+      ],
+      "sourceIds": [
+        "toddler"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bebjunior-400",
+      "name": "ببجونیور — ۴۰۰ گرم؛ پودر شیر کودکان در حال رشد",
+      "group": "food",
+      "reportedIdentity": {
+        "active": "پودر شیر غنی‌شده کودکان در حال رشد؛ نه شیرخشک نوزاد",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "toddler"
+      ],
+      "sourceIds": [
+        "toddler"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:supramil-3-400",
+      "name": "سوپرامیل ۳ — ۴۰۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": "شیر کودکان در حال رشد؛ DHA و AA گزارش‌شده",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "toddler"
+      ],
+      "sourceIds": [
+        "toddler"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:aptakid-pronutra-3plus-400",
+      "name": "آپتاکید پرونوترا بالای ۳ سال — ۴۰۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": "پودر شیر کودکان در حال رشد؛ ترکیب کمی نیازمند تطبیق",
+        "form": "پودر شیر کودکان در حال رشد",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "toddler"
+      ],
+      "sourceIds": [
+        "toddler"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:biomil-plus-junior-400",
+      "name": "بیومیل پلاس جونیور — ۴۰۰ گرم؛ شیر کودکان در حال رشد",
+      "group": "food",
+      "reportedIdentity": {
+        "active": "پودر شیر کودکان در حال رشد؛ ترکیب دقیق نیازمند برچسب",
+        "form": "پودر",
+        "strength": null,
+        "pack": "400 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "toddler"
+      ],
+      "sourceIds": [
+        "toddler"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:kidowit-junior-vitap-500",
+      "name": "پودر جونیور کیدوویت ویتاپی — ۵۰۰ گرم",
+      "group": "food",
+      "reportedIdentity": {
+        "active": "پودر مکمل غذایی؛ جدول مواد مغذی نیازمند تطبیق",
+        "form": "پودر",
+        "strength": null,
+        "pack": "500 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "toddler"
+      ],
+      "sourceIds": [
+        "toddler"
+      ],
+      "productSpecificNotesFa": [
+        "مکمل غذایی گزارش‌شده؛ شیر رشد یا غذای کامل فرض نشود."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:hydroderm-diaper-75",
+      "name": "کرم سوختگی پای کودک هیدرودرم — 75 میلی‌لیتر",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": "ترکیب دقیق نیازمند برچسب",
+        "form": "کرم موضعی",
+        "strength": null,
+        "pack": "75 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-nappy-lotion-125",
+      "name": "لوسیون محافظ پای کودک بیبی فرست — 125 میلی‌لیتر",
+      "group": "diaper_care",
+      "reportedIdentity": {
+        "active": "بیولین، روغن آفتابگردان، بادام شیرین، زیتون، بابونه",
+        "form": "لوسیون موضعی",
+        "strength": null,
+        "pack": "125 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "diaper"
+      ],
+      "sourceIds": [
+        "diaper"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-moisture-100",
+      "name": "کرم مرطوب کننده کودک بیبی فرست — 100 میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": "روغن بادام شیرین و نارگیل؛ ترکیب کامل نامشخص",
+        "form": "کرم موضعی",
+        "strength": null,
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "moisture"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-urea-6-100",
+      "name": "کرم نرم کننده کودک بیبی فرست اوره و اوسرین — 100 میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": "اوره، سرامید، گلیسیرین؛ ترکیب کامل نیازمند برچسب",
+        "form": "کرم موضعی",
+        "strength": "اوره 6% گزارش‌شده",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "moisture"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [
+        "درصد اوره و تحمل روی پوست ملتهب/ترک‌خورده نیازمند تطبیق."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-moisture-lotion-200",
+      "name": "لوسیون مرطوب کننده گیاهی کودک بیبی فرست — 200 میلی‌لیتر",
+      "group": "skin_care",
+      "reportedIdentity": {
+        "active": "روغن جوجوبا، کالاندولا، گلیسیرین و سایر ترکیبات؛ تطبیق برچسب لازم",
+        "form": "لوسیون موضعی",
+        "strength": null,
+        "pack": "200 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "moisture"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:lovesea-kids-hairbody-pink-300",
+      "name": "شامپو سر و بدن کودک لاوسی دخترانه — 300 میلی‌لیتر",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو سر و بدن",
+        "strength": null,
+        "pack": "300 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:stemcell-kids-hairbody-250",
+      "name": "شامپو سر و بدن کودک استم سل — 250 میلی‌لیتر",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو سر و بدن",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:elvina-baby-hairbody-250",
+      "name": "شامپو سر و بدن کودک الوینا — 250 میلی‌لیتر",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شامپو سر و بدن",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:seagull-babyfirst-shampoo-250g",
+      "name": "شامپو بچه بیبی فرست — 250 گرم",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": "اینولین، گلیسیرین و ترکیبات شوینده؛ فهرست کامل نیازمند برچسب",
+        "form": "شامپو",
+        "strength": null,
+        "pack": "250 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:adra-baby-gel-250",
+      "name": "شامپو بدن بچه آدرا — 250 میلی‌لیتر",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شوینده بدن",
+        "strength": null,
+        "pack": "250 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:medipain-baby-syndet-100",
+      "name": "پن پوست حساس کودکان مدیپن — 100 گرم",
+      "group": "baby_cleanser",
+      "reportedIdentity": {
+        "active": null,
+        "form": "پن غیرصابونی",
+        "strength": null,
+        "pack": "100 گرم",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cleanser"
+      ],
+      "sourceIds": [
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:ardene-solaris-newgen-kids-100",
+      "name": "ضدآفتاب میلک نیوژن کودک آردن سولاریس — 100 میلی‌لیتر",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": "فیلترها نیازمند تطبیق برچسب",
+        "form": "لوسیون ضدآفتاب",
+        "strength": "SPF50+",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "sun"
+      ],
+      "sourceIds": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:hydroderm-baby-sun-spray-100",
+      "name": "اسپری ضدآفتاب کودک هیدرودرم — 100 میلی‌لیتر",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": "فیلترها نیازمند تطبیق برچسب",
+        "form": "اسپری ضدآفتاب",
+        "strength": "SPF30",
+        "pack": "100 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "sun"
+      ],
+      "sourceIds": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:babyskin-kids-sun-35-50",
+      "name": "کرم ضدآفتاب کودک بیبی اسکین — 50 میلی‌لیتر",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": "فیلترها نیازمند تطبیق برچسب",
+        "form": "کرم ضدآفتاب",
+        "strength": "SPF35",
+        "pack": "50 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "sun"
+      ],
+      "sourceIds": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:elvina-kids-sun-spray-150",
+      "name": "اسپری ضدآفتاب کودک الوینا — 150 میلی‌لیتر",
+      "group": "sun_care",
+      "reportedIdentity": {
+        "active": "فیلترها نیازمند تطبیق برچسب",
+        "form": "اسپری ضدآفتاب",
+        "strength": "SPF50+",
+        "pack": "150 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "sun"
+      ],
+      "sourceIds": [
+        "sun",
+        "sun2",
+        "eczema"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:aras-co-night-60",
+      "name": "شربت کو نایت ارس — 60 میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "آویشن + گل ختمی + بابونه آلمانی + عسل؛ مقادیر و مشخصات عصاره نیازمند تطبیق",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "thyme",
+        "honey"
+      ],
+      "sourceIds": [
+        "cold",
+        "thyme",
+        "food",
+        "rub"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:artiman-thyme-120",
+      "name": "شربت آویشن سلامت گستر آرتیمان — 120 میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره آویشن شیرازی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "thyme"
+      ],
+      "sourceIds": [
+        "cold",
+        "thyme"
+      ],
+      "productSpecificNotesFa": [
+        "آویشن شیرازی را با آویشن باغی یکسان نکنید."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:sina-icough-kids-60",
+      "name": "شربت آی کاف کودکان — 60 میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره خشک برگ عشقه",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "60 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "ivy"
+      ],
+      "sourceIds": [
+        "cold",
+        "ivy"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:dineh-avipact-120",
+      "name": "شربت آوی پکت دینه — 120 میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره مایع سرشاخه‌های گلدار آویشن",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "thyme"
+      ],
+      "sourceIds": [
+        "cold",
+        "thyme"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:bsk-colief-30",
+      "name": "کولیف بی‌اس‌کی — قطره خوراکی ۳۰ میلی‌لیتر",
+      "group": "colic_support",
+      "reportedIdentity": {
+        "active": "سایمتیکون + روغن شوید + روغن رازیانه",
+        "form": "سوسپانسیون قطره خوراکی",
+        "strength": "سایمتیکون 40 mg/mL",
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": "بنیان سلامت کسری",
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "colic"
+      ],
+      "sourceIds": [
+        "colic"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:pediabest-colic-mint-30",
+      "name": "قطره کولیک پدیابست با طعم نعنا — ۳۰ میلی‌لیتر",
+      "group": "colic_support",
+      "reportedIdentity": {
+        "active": null,
+        "form": "قطره خوراکی",
+        "strength": null,
+        "pack": "30 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "colic"
+      ],
+      "sourceIds": [
+        "colic"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:irox-kids-dental-strawberry",
+      "name": "ژل دندان بچه ایروکس — توت‌فرنگی",
+      "group": "oral_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل دندان",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "oral"
+      ],
+      "sourceIds": [
+        "fluoride"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:irox-kids-dental-banana",
+      "name": "ژل دندان بچه ایروکس — موز",
+      "group": "oral_care",
+      "reportedIdentity": {
+        "active": null,
+        "form": "ژل دندان",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "oral"
+      ],
+      "sourceIds": [
+        "fluoride"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:cerelac-wheat-date-pieces",
+      "name": "سرلاک گندم و تکه‌های خرما",
+      "group": "food",
+      "reportedIdentity": {
+        "active": null,
+        "form": "غذای غله‌ای کودک",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "food"
+      ],
+      "sourceIds": [
+        "who",
+        "food",
+        "choke"
+      ],
+      "productSpecificNotesFa": [
+        "بافت، قطعات و آلرژن‌ها به‌طور ویژه بررسی شوند."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:peliom-behshad",
+      "name": "شربت پلیوم بهشاد دارو",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": null,
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "pel"
+      ],
+      "sourceIds": [
+        "cold",
+        "pelOld",
+        "pelNew"
+      ],
+      "productSpecificNotesFa": [
+        "طبقه پلارگونیوم فقط فرضیه بررسی بر پایه نام/هویت گزارش‌شده است؛ بازنگری ۲۰۲۴ منبع قبلی را از نظر سن نیازمند اصلاح می‌کند."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:peliom-plus-behshad-120",
+      "name": "شربت پلیوم پلاس بهشاد دارو — ۱۲۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره ریشه پلارگونیوم سیدوئیدز + عصاره برگ پیچک",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "120 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "ivy",
+        "pel"
+      ],
+      "sourceIds": [
+        "cold",
+        "ivy",
+        "pelOld",
+        "pelNew"
+      ],
+      "productSpecificNotesFa": [
+        "طبقه پلارگونیوم فقط فرضیه بررسی بر پایه نام/هویت گزارش‌شده است؛ بازنگری ۲۰۲۴ منبع قبلی را از نظر سن نیازمند اصلاح می‌کند."
+      ],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:thymex-irandarouk",
+      "name": "شربت تیمکس ایران داروک — حجم بسته نیازمند تطبیق",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره آویشن باغی",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": null,
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "thyme"
+      ],
+      "sourceIds": [
+        "cold",
+        "thyme"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "key": "family:thymex-plus-irandarouk-140",
+      "name": "شربت تیمکس پلاس ایران داروک — ۱۴۰ میلی‌لیتر",
+      "group": "cough",
+      "reportedIdentity": {
+        "active": "عصاره آویشن باغی + عسل",
+        "form": "شربت خوراکی",
+        "strength": null,
+        "pack": "140 میلی‌لیتر",
+        "manufacturer": null,
+        "authorizationHolder": null
+      },
+      "claimClassIds": [
+        "cough",
+        "thyme",
+        "honey"
+      ],
+      "sourceIds": [
+        "cold",
+        "thyme",
+        "food",
+        "rub"
+      ],
+      "productSpecificNotesFa": [],
+      "reviewStatus": "class_evidence_screened_local_product_pending",
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

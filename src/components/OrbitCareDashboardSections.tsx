@@ -98,7 +98,7 @@ export const OrbitCareSidebarCard: React.FC<OrbitCareSidebarProps> = ({
     },
     {
       id: 'pharmacist',
-      labelFa: 'مشاوره با دکتر داروساز',
+      labelFa: 'مشاوره با داروساز',
       iconKey: 'NotebookPen',
       familyKey: 'iris',
       onClick: () => onNavigate({ name: 'ask-pharmacist' }),
@@ -231,7 +231,7 @@ export const OrbitCareHeroTrustStrip: React.FC = () => (
     <span aria-hidden="true" className="hidden h-3.5 w-px bg-[var(--mano-border)] sm:inline-block dark:bg-white/25" />
     <span className="inline-flex items-center gap-1.5 pr-2.5">
       <Zap aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--mano-primary)] dark:text-[var(--mano-hero-halo)]" />
-      <span>پاسخ سریع و مستند</span>
+      <span>راهنمای آموزشی</span>
     </span>
   </div>
 );
@@ -442,7 +442,7 @@ export const OrbitCareThreeStatusCards: React.FC<OrbitCareThreeStatusCardsProps>
           >
             <span className="flex items-center gap-2">
               <AlertOctagon aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />
-              <span>علائم خطر و تماس فوری ۱۱۵</span>
+              <span>علائم خطر و راهنمای اورژانس</span>
             </span>
             <ChevronLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
           </button>

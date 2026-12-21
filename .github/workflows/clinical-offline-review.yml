@@ -1,0 +1,39 @@
+name: MANO clinical offline review
+on:
+  pull_request:
+    paths:
+      - 'scripts/clinical-*.mjs'
+      - 'docs/review/clinical-intelligence-20261217/**'
+      - 'src/data/clinical-rules/unified-product-review.json'
+      - 'src/data/clinical-rules/owner-catalog-scope-v71.json'
+      - 'src/data/clinical-rules/catalog-storage-brand-review.json'
+      - '.github/workflows/clinical-offline-review.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/clinical-*.mjs'
+      - 'docs/review/clinical-intelligence-20261217/**'
+      - 'src/data/clinical-rules/unified-product-review.json'
+      - 'src/data/clinical-rules/owner-catalog-scope-v71.json'
+      - 'src/data/clinical-rules/catalog-storage-brand-review.json'
+      - '.github/workflows/clinical-offline-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/clinical-intelligence-review.test.mjs scripts/clinical-review-dashboard.test.mjs
+      - run: node scripts/clinical-evidence-index.mjs --check
+      - run: node scripts/clinical-conflict-triage.mjs --check
+      - run: node scripts/clinical-evidence-grading.mjs --check
+      - run: node scripts/clinical-review-dashboard.mjs --check
+      - run: node scripts/clinical-precision-comparison.mjs --check
+      - run: node scripts/clinical-personalization-review.mjs --check
+      - run: node scripts/clinical-release-boundary.mjs --check

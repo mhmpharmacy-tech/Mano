@@ -105,8 +105,18 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal((await request(site,s,'current-reminders')).status,403);
     const expected=(await admin.query("SELECT ((issued_at AT TIME ZONE 'Asia/Tehran')::date+2)::text AS due FROM mano_care.cards WHERE case_id=$1",[caseId])).rows[0].due;
     assert.deepEqual(familyView.card.followupSchedule,{dueDate:expected,status:'upcoming'});
-    const early={id:randomUUID(),childId,caseId,symptomTrend:'improving',adherence:'as_directed',actionLevel:'continue_home_monitoring',noteText:'Synthetic early report'};
+    const early={id:randomUUID(),childId,caseId,symptomTrend:'improving',adherence:'as_directed',actionLevel:'continue_home_monitoring',noteText:'Synthetic early report',shareConsent:'followup-share-v1'};
     assert.equal((await request(site,f,'followups',early)).status,200);
+    const consentRow=(await admin.query('SELECT share_consent_version,created_at FROM mano_care.followup_records WHERE id=$1',[early.id])).rows[0];
+    assert.equal(consentRow.share_consent_version,'followup-share-v1');
+    assert.ok(consentRow.created_at);
+    assert.equal((await request(site,f,'followups',early)).status,200);
+    assert.equal((await admin.query('SELECT id FROM mano_care.followup_records WHERE id=$1',[early.id])).rowCount,1);
+    const privateReport={...early,id:randomUUID(),caseId:null};
+    delete privateReport.shareConsent;
+    assert.equal((await request(site,f,'followups',privateReport)).status,200);
+    assert.equal((await admin.query('SELECT share_consent_version FROM mano_care.followup_records WHERE id=$1',[privateReport.id])).rows[0].share_consent_version,null);
+    assert.equal((await request(site,s,'workspace')).data.followups.some(r=>r.id===privateReport.id),false);
     const receipt={followupId:early.id,confirmed:true};
     assert.equal((await request(site,f,'followup-receipt',receipt)).status,403);
     assert.equal((await request(site,o,'followup-receipt',receipt)).status,409);
@@ -132,6 +142,7 @@ export async function testMultiCardIssuance(admin,pool,defaultSite,env){
     assert.equal(afterReceipt.followups.find(r=>r.id===early.id)?.reply?.messageId,reply.id);
     assert.equal(afterReceipt.followups.find(r=>r.id===early.id)?.reply?.text,reply.text);
     assert.ok(afterReceipt.followups.find(r=>r.id===early.id)?.acknowledgedAt);
+    assert.equal(afterReceipt.followups.find(r=>r.id===early.id)?.shareConsentVersion,'followup-share-v1');
     assert.equal(Object.hasOwn(afterReceipt.followups.find(r=>r.id===early.id),'reviewer_id'),false);
     assert.equal((await request(site,o,'workspace')).data.followups.some(r=>r.id===early.id),false);
     assert.equal((await request(site,f,'workspace')).data.cases.find(c=>c.id===caseId).card.followupSchedule.status,'upcoming');

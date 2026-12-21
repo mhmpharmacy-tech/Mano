@@ -16,7 +16,8 @@
     "family:iprasal-sina-neb-2p5",
     "family:janonide-desonide-oint-15",
     "family:tamavir-60-75",
-    "family:tobradex-reza-5"
+    "family:tobradex-reza-5",
+    "base:nan-al110"
   ],
   "displayNames": {
     "family:ciplex-sina-5": "سیپروفلوکساسین — قطره چشمی 0.3%، 5 میلی‌لیتر",
@@ -761,6 +762,14 @@
     "date": "2026-12-15",
     "decision": "exclude_from_active_catalog_and_image_acquisition",
     "clinicalSourceRecordRetained": true
+  },
+  "nanAl110OwnerDecision": {
+    "productKey": "base:nan-al110",
+    "date": "2026-12-19",
+    "decision": "exclude_from_active_catalog_and_image_acquisition",
+    "retainedProductKey": "family:nan-expertpro-lf",
+    "clinicalSourceRecordRetained": true,
+    "clinicalEquivalenceEstablished": false
   },
   "cephalexinVisualGrouping": {
     "date": "2026-12-15",

@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "baseMain": "742c52a9886642960ef9b0822e9956fa3bf18fb9",
+  "mode": "PROFESSIONAL_REVIEW_ONLY",
+  "policy": "Exact reported ingredient/form profile mapping only. Foreign labels are reference anchors, not Iranian product verification. No family runtime, dose, automatic rule, clinical approval, or therapeutic equivalence. Numeric IV PK is context only and must never be treated as topical PK.",
+  "remainingReviewFa": "شروع اثر بالینی، دوز، حداکثر، تعدیل کلیوی/کبدی، بارداری/شیردهی و مصرف خارج از برچسب صرفاً پس از تطبیق بروشور دقیق ایرانی و بازبینی مستقل تکمیل شود. تصویربرداری بسته یا تطابق داروییِ گزارش‌شده جایگزین تأیید بالینی نیست.",
+  "sourceRegister": [
+    {
+      "id": "nys",
+      "title": "DailyMed Nystatin Oral Suspension USP",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=591b010a-1197-4f55-b110-08139cb88f15",
+      "sections": "Clinical Pharmacology; Indications; Precautions",
+      "scope": "US ready-made oral suspension, not Iranian powder",
+      "accessedOn": "2026-12-18",
+      "verification": "direct label section or indexed extract; exact Iranian label and independent pharmacist review pending"
+    },
+    {
+      "id": "cloc",
+      "title": "Canesten Cream SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/1282/smpc",
+      "sections": "5.1–5.2",
+      "scope": "UK skin cream",
+      "accessedOn": "2026-12-18",
+      "verification": "direct label section or indexed extract; exact Iranian label and independent pharmacist review pending"
+    },
+    {
+      "id": "clos",
+      "title": "Canesten Solution SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/2209/smpc",
+      "sections": "4.1–4.4; 5.2",
+      "scope": "UK skin solution; route indications do not transfer to local product",
+      "accessedOn": "2026-12-18",
+      "verification": "direct label section or indexed extract; exact Iranian label and independent pharmacist review pending"
+    },
+    {
+      "id": "mup",
+      "title": "DailyMed Mupirocin Ointment USP",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a822d44d-c651-406c-a2b9-aa8fbe8f89ce",
+      "sections": "5.5–5.8; 12.1, 12.3, 12.4",
+      "scope": "US PEG ointment; IV adult PK values only",
+      "accessedOn": "2026-12-18",
+      "verification": "direct label section or indexed extract; exact Iranian label and independent pharmacist review pending"
+    },
+    {
+      "id": "hyd",
+      "title": "DailyMed Hydrocortisone Acetate Cream",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=57c6aadb-fa88-044f-e063-6394a90a3db8",
+      "sections": "Clinical pharmacology; Pediatric use",
+      "scope": "US acetate cream",
+      "accessedOn": "2026-12-18",
+      "verification": "direct label section or indexed extract; exact Iranian label and independent pharmacist review pending"
+    },
+    {
+      "id": "hydo",
+      "title": "Hydrocortisone Ointment 1% SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/13104/smpc",
+      "sections": "5.1–5.2",
+      "scope": "UK hydrocortisone ointment; different active salt/formulation may apply",
+      "accessedOn": "2026-12-18",
+      "verification": "direct label section or indexed extract; exact Iranian label and independent pharmacist review pending"
+    },
+    {
+      "id": "cloh",
+      "title": "Canesten HC Cream (with acetate) SmPC",
+      "url": "https://www.medicines.org.uk/emc/product/6970/smpc",
+      "sections": "4.3–4.4; 5.2",
+      "scope": "UK combination cream",
+      "accessedOn": "2026-12-18",
+      "verification": "direct label section or indexed extract; exact Iranian label and independent pharmacist review pending"
+    },
+    {
+      "id": "clob",
+      "title": "DailyMed Clotrimazole and Betamethasone Dipropionate Cream",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=196e24fc-3315-4366-ad40-51b7ea54b211",
+      "sections": "1; 5.1–5.3; 8.4",
+      "scope": "US combination cream; age/use restriction not Iranian authorization",
+      "accessedOn": "2026-12-18",
+      "verification": "direct label section or indexed extract; exact Iranian label and independent pharmacist review pending"
+    }
+  ],
+  "rows": [
+    {
+      "id": "nystatin-oral-powder",
+      "active": "نیستاتین",
+      "forms": [
+        "پودر تهیه سوسپانسیون خوراکی"
+      ],
+      "productKeys": [
+        "family:nystat-jaber",
+        "family:nystatin-emad",
+        "family:nystatin-kimazi"
+      ],
+      "mechanismFa": "پلی‌ان ضدقارچ؛ اتصال به استرول غشای کاندیدای حساس و برهم‌زدن نفوذپذیری غشا.",
+      "pkFa": "جذب گوارشی اندک و دفع عمدتاً بدون تغییر در مدفوع؛ در اختلال کلیوی در برخی موارد غلظت پلاسمایی قابل‌توجه گزارش شده است.",
+      "halfLife": null,
+      "halfLifeReason": "No verified systemic half-life for Iranian reconstituted oral suspension; local action is not a plasma PK estimate.",
+      "safetyFa": "مرجع بین‌المللی برای کاندیدیاز دهانی است، نه عفونت قارچی سیستمیک. شکل آمادهٔ آمریکایی با پودر ایرانی یکسان نیست؛ حجم آب، غلظت نهایی و نگهداری به بروشور محلی وابسته است.",
+      "refs": [
+        "nys"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "clotrimazole-skin",
+      "active": "کلوتریمازول",
+      "forms": [
+        "کرم موضعی",
+        "محلول موضعی"
+      ],
+      "productKeys": [
+        "family:clotrimazole-tehranchemie-cream-15",
+        "family:clotrimazole-parsdaru-cream-15",
+        "family:clotrimazole-pakdaru-sol-20"
+      ],
+      "mechanismFa": "آزول موضعی؛ مهار سنتز ارگوسترول و آسیب به ساختار و کارکرد غشای قارچ.",
+      "pkFa": "به‌گزارش SmPC کرم و محلول، مواجهه سیستمیک پس از استعمال پوستی محدود است. نتیجه به مسیر پوستی مربوط است، نه مصرف دهانی یا واژینال.",
+      "halfLife": null,
+      "halfLifeReason": "No validated pediatric cutaneous elimination half-life; low systemic exposure does not establish a clinical onset.",
+      "safetyFa": "کرم و محلول از نظر حامل و کاربرد یکسان فرض نشوند. کاربرد احتمالی محلول مرجع برای گوش به محصول ایرانی منتقل نمی‌شود؛ نشانه‌ها و مسیر دقیق باید ارزیابی شود.",
+      "refs": [
+        "cloc",
+        "clos"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "mupirocin-skin",
+      "active": "موپیروسین",
+      "forms": [
+        "پماد موضعی"
+      ],
+      "productKeys": [
+        "family:afirocin-oint-15",
+        "family:mupirocin-daroupakhsh-oint-15",
+        "family:mupirocin-najo-oint-15"
+      ],
+      "mechanismFa": "آنتی‌بیوتیک موضعی؛ مهار برگشت‌پذیر و اختصاصی ایزولوسیل tRNA سنتتاز باکتری و در نتیجه کاهش ساخت پروتئین.",
+      "pkFa": "در مطالعه پماد روی پوست سالم مردان، جذب سیستمیک قابل اندازه‌گیری نبود. موپیروسین پس از مواجهه سیستمیک سریعاً به مونیک اسید غیرفعال تبدیل شده و متابولیت عمدتاً کلیوی دفع می‌شود.",
+      "halfLife": null,
+      "halfLifeReason": "IV adult reference values are not pediatric topical half-lives.",
+      "referenceOnlySystemicHalfLife": [
+        {
+          "analyte": "mupirocin",
+          "value": "20–40 min",
+          "route": "IV",
+          "population": "7 healthy adult male subjects",
+          "ref": "mup"
+        },
+        {
+          "analyte": "monic acid",
+          "value": "30–80 min",
+          "route": "IV parent administration",
+          "population": "7 healthy adult male subjects",
+          "ref": "mup"
+        }
+      ],
+      "safetyFa": "پماد پوستی با فرم بینی یا چشمی قابل جایگزینی نیست. در پایه PEG، جذب زیاد حامل از پوست آسیب‌دیده خصوصاً با اختلال متوسط یا شدید کلیه مسئله ایمنی است؛ حامل ایرانی باید تأیید شود. مصرف طولانی خطر رشد میکروب‌های غیرحساس را دارد.",
+      "refs": [
+        "mup"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "hydrocortisone-skin",
+      "active": "هیدروکورتیزون استات",
+      "forms": [
+        "کرم موضعی",
+        "پماد موضعی"
+      ],
+      "productKeys": [
+        "family:hydrocortisone-irandarou-cream-15",
+        "family:hydrocortisone-toliddaru-cream-15",
+        "family:dermid-pouber-cream-15",
+        "family:hydrocortisone-jaber-oint-15",
+        "family:hydrocortisone-irandarou-oint-15",
+        "family:hydrocortisone-kharazmi-oint-15"
+      ],
+      "mechanismFa": "کورتیکواستروئید موضعی با اثر ضدالتهاب و ضدخارش.",
+      "pkFa": "جذب پوستی تابع حامل، محل، سلامت سد پوست و پوشش بسته است؛ التهاب و آسیب سد پوست جذب را افزایش می‌دهند. بخش جذب‌شده مسیرهای متابولیک کورتیکواستروئید سیستمیک را طی می‌کند.",
+      "halfLife": null,
+      "halfLifeReason": "No product/form-specific topical pediatric half-life; hydrocortisone base ointment reference is not acetate equivalence.",
+      "safetyFa": "در کودک نسبت سطح پوست به وزن بیشتر است؛ خطر سرکوب محور HPA با مواجهه زیاد یا طولانی مطرح است. کرم و پماد، نمک و پایه را جدا نگه دارید؛ پوشک و پانسمان بسته می‌توانند جذب را افزایش دهند.",
+      "refs": [
+        "hyd",
+        "hydo",
+        "cloh"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "clotrimazole-hydrocortisone-skin",
+      "active": "کلوتریمازول + هیدروکورتیزون استات",
+      "forms": [
+        "کرم موضعی"
+      ],
+      "productKeys": [
+        "family:clotrimazole-hydrocortisone-tolid-15"
+      ],
+      "mechanismFa": "دو جزء مستقل: کلوتریمازول ضدقارچ با مهار ارگوسترول و هیدروکورتیزون ضدالتهاب؛ رفع علامت معادل پاک‌سازی عفونت نیست.",
+      "pkFa": "در کرم ترکیبی مرجع جذب کلوتریمازول کم است؛ جذب پوستی هیدروکورتیزون با پوست آسیب‌دیده، سطح مصرف، محل و پوشش بسته تغییر می‌کند.",
+      "halfLife": null,
+      "halfLifeReason": "No aggregate half-life; separate component kinetics and exact local vehicle pending.",
+      "safetyFa": "SmPC مرجع مصرف زیر پوشش بسته مانند پوشک و سطح گسترده یا درمان طولانی را محدود می‌کند؛ در کودک خطر جذب سیستمیک و سرکوب آدرنال بیشتر است. فرآورده ترکیبی جایگزین خودکار ضدقارچ خالص نیست.",
+      "refs": [
+        "cloh",
+        "cloc"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    },
+    {
+      "id": "clotrimazole-betamethasone-skin",
+      "active": "کلوتریمازول + بتامتازون دی‌پروپیونات",
+      "forms": [
+        "کرم موضعی"
+      ],
+      "productKeys": [
+        "family:clotrimazole-betamethasone-caspian-15"
+      ],
+      "mechanismFa": "ترکیب آزول ضدقارچ با کورتیکواستروئید؛ مکانیسم‌ها و مخاطرات دو جزء مستقل‌اند.",
+      "pkFa": "جذب و آثار سیستمیک جزء کورتیکواستروئید به قدرت استروئید، وسعت، مدت، سد پوست و پوشش بسته وابسته است؛ خطر سرکوب HPA قابل توجه است.",
+      "halfLife": null,
+      "halfLifeReason": "No aggregate half-life or verified Iranian pediatric cutaneous half-life.",
+      "safetyFa": "در برچسب آمریکایی این ترکیب برای موارد مشخص تینه‌آ در ۱۷ سال به بالا ثبت شده و برای درماتیت پوشکی توصیه نمی‌شود. مطالعات باز نوجوانان سرکوب آدرنال نشان داده‌اند؛ مجوز و سن مصرف ایران باید جداگانه بررسی شود. با ترکیب هیدروکورتیزون یکی نیست.",
+      "refs": [
+        "clob",
+        "cloc"
+      ],
+      "adultDose": null,
+      "pediatricDose": null,
+      "maxDose": null,
+      "clinicalOnset": null,
+      "renalAdjustment": null,
+      "hepaticAdjustment": null,
+      "offLabelEvidence": null,
+      "pregnancyLactation": null,
+      "dose": null,
+      "labelVerified": false,
+      "clinicalApproved": false,
+      "publishAllowed": false,
+      "doseCalculationEligible": false
+    }
+  ]
+}

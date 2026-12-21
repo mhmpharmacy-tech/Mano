@@ -1,4 +1,5 @@
-import { validatePushSubscription,sealPushSubscription,validPushPublicKey,pushRuntimeOptions } from './push-subscription.mjs';
+import { validatePushSubscription,sealPushSubscription,validPushPublicKey } from './push-subscription.mjs';
+import {careRuntimeOptions} from './runtime-options.mjs';
 import { currentCareReminderCount } from './current-care-reminders.mjs';
 import { validateMultiMedicineDraft } from './multi-medicine-draft.mjs';
 import { prepareConsultationNotifications } from './consultation-notifications.mjs';
@@ -267,7 +268,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   const pool=connectDatabase(env.MANO_CARE_DATABASE_URL,env.MANO_CARE_DB_CA_FILE);
   await verifyDatabase(pool);
   const notifications=await prepareConsultationNotifications(pool,env);
-  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),notifications,{multiCardIssuanceEnabled:env.MANO_CARE_MULTI_CARD_ENABLED==='true',...pushRuntimeOptions(env)});
+  const app=careApp(pool,site,fileURLToPath(new URL('../../dist/',import.meta.url)),await prepareFamilyAuth(pool,env),await prepareStaffAuth(pool,env),notifications,careRuntimeOptions(env));
   const server=https.createServer({key:readFileSync(env.MANO_CARE_TLS_KEY_FILE),cert:readFileSync(env.MANO_CARE_TLS_CERT_FILE)},app);
   server.listen(Number(env.MANO_CARE_PORT||site.port||443),'127.0.0.1');
   const timer=setInterval(()=>pool.query('SELECT mano_care.prune_expired()').catch(()=>console.error('Pruning unavailable')),60000);

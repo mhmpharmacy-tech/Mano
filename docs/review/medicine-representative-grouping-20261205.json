@@ -18,8 +18,8 @@
     "separateConflictAndSpecialVariantRecords": true
   },
   "counts": {
-    "medicineRecords": 251,
-    "groups": 100,
+    "medicineRecords": 252,
+    "groups": 101,
     "unresolved": 0,
     "multiRecordGroups": 61,
     "multiBrandGroups": 60,
@@ -271,6 +271,16 @@
       "records": [
         "family:saline-ani-spray-09",
         "family:rhinop-spray-09"
+      ],
+      "verifiedBrandKeys": [],
+      "representativePhotoKey": null
+    },
+    {
+      "active": "سیپروهپتادین هیدروکلراید (ترکیبات همراه نیازمند تطبیق)",
+      "form": "محلول خوراکی",
+      "strength": "2 mg/5 mL",
+      "records": [
+        "family:rasip-raha"
       ],
       "verifiedBrandKeys": [],
       "representativePhotoKey": null
@@ -1178,5 +1188,6 @@
       "representativePhotoKey": null
     }
   ],
-  "unresolved": []
+  "unresolved": [],
+  "racipReclassificationNote": "2026-12-17: reported identity only; no equivalence or approval."
 }
