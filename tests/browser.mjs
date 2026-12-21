@@ -1280,16 +1280,22 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const safePaths = new Map(registry.entries
       .filter(row => row.displayAllowed && row.sourceFlags?.length === 0 && row.sourcePath !== row.displayPath)
       .map(row => [row.displayPath, row.sourcePath]));
-    // The first unfiltered page may contain no normalized derivatives. Search
-    // a known registered product before exercising the separate fallback.
-    await search.fill("SiderAL");
-    await catalog.locator('[data-atlas-product-link="variant:var_iron_sideral"]').waitFor();
-    const rendered = await catalog.locator('ul > li').evaluateAll(rows => rows.map(row => ({
-      key: row.querySelector('[data-atlas-product-link]')?.getAttribute('data-atlas-product-link'),
-      path: row.querySelector('img')?.getAttribute('src'),
-    })));
-    const candidate = rendered.find(row => row.key && safePaths.has(row.path));
-    assert.ok(candidate, "The unfiltered catalog must render at least one clean registered derivative");
+    const nextPage = catalog.getByRole("button", { name: "بعدی", exact: true });
+    const findDerivative = async () => {
+      const rows = await catalog.locator("ul > li").evaluateAll(elements => elements.map(row => ({
+        key: row.querySelector("[data-atlas-product-link]")?.getAttribute("data-atlas-product-link"),
+        path: row.querySelector("img")?.getAttribute("src"),
+      })));
+      return rows.find(row => row.key && safePaths.has(row.path));
+    };
+    let candidate = await findDerivative();
+    let candidatePage = 0;
+    while (!candidate && await nextPage.count() && await nextPage.isEnabled()) {
+      await nextPage.click();
+      candidatePage++;
+      candidate = await findDerivative();
+    }
+    assert.ok(candidate, "The unfiltered catalog must render a clean registered derivative");
     const sameSource = safePaths.get(candidate.path);
     const matchDerivative = url => url.pathname === candidate.path;
     let failures = 0;
@@ -1298,8 +1304,9 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     try {
       await page.reload({ waitUntil: "domcontentloaded" });
       if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
-      await search.fill("SiderAL");
-      await catalog.locator('[data-atlas-product-link="variant:var_iron_sideral"]').waitFor();
+      for (let index = 0; index < candidatePage; index++) {
+        await catalog.getByRole("button", { name: "بعدی", exact: true }).click();
+      }
       const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
       const thumbnail = targetRow.locator("img");
       await thumbnail.scrollIntoViewIfNeeded();
