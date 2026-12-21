@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "scope": "package_identification_only",
+  "clinicalApprovalGranted": false,
+  "labelTextVerified": false,
+  "items": [
+    {
+      "key": "pack:shelf-peponen-zardband-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "پپونن",
+      "nameEn": "Peponen",
+      "brand": "زردبند",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "روغن دانه کدو طبی",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/zardband-peponen-pumpkin-seed-oil-herbal-oral-drop-30-ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-peponen-zardband-30.webp",
+        "sha256": "703a949e38a1dd2c63e96e0b9a962fc4053f745209b14a7e6b050a87ab83db5c",
+        "originalSha256": "e08eb9a3830c97ec33560634686803e6ac3c7fa12fa903286b31e67f835282ee",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zardband-Peponen-Pumpkin-Seed-Oil-Herbal-Oral-Drop-30-ml.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-urtica-zb-250",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "عصاره اورتیکا",
+      "nameEn": "Urtica ZB",
+      "brand": "زردبند",
+      "form": "محلول خوراکی",
+      "pack": "۲۵۰ میلی‌لیتر",
+      "ingredients": "عصاره گزنه",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://darukala.ir/%D9%85%D8%AD%D9%84%D9%88%D9%84-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%B9%D8%B5%D8%A7%D8%B1%D9%87-%D8%A7%D9%88%D8%B1%D8%AA%DB%8C%DA%A9%D8%A7-%D8%B2%D8%B1%D8%AF%D8%A8%D9%86%D8%AF-%D8%B9%D8%B5%D8%A7%D8%B1%D9%87-%DA%AF%D8%B2%D9%86%D9%87-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%AF%D9%81%D8%B9-%D8%B3%D9%86%DA%AF-%DA%A9%D9%84%DB%8C%D9%87-%D9%88-%D9%85%D8%B4%DA%A9%D9%84%D8%A7%D8%AA-%D9%85%D8%AC%D8%A7%D8%B1%DB%8C-%D8%A7%D8%AF%D8%B1%D8%A7%D8%B1%DB%8C",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-urtica-zb-250.webp",
+        "sha256": "19ad3130f0e17531dd595b1826cd4aaf0ff34fc6cdfbeaab46bceaa965021669",
+        "originalSha256": "92d0e931a80c7ebf5c32847c5afa8717d600a375dba39612380101e8787abd2c",
+        "sourceImageUrl": "https://darukala.ir/image/Brands/Zardband/Urtica%20ZB/-%D8%A7%D9%88%D8%B1%D8%AA%DB%8C%DA%A9%D8%A7-%D8%B2%D8%B1%D8%AF%D8%A8%D9%86%D8%AF.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-vitagnus-pursina-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "ویتاگنوس",
+      "nameEn": "Vitagnus",
+      "brand": "پورسینا",
+      "form": "قرص روکش‌دار",
+      "pack": "۳۰ عدد",
+      "ingredients": "عصاره میوه ویتکس",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/pursina-vitagnus-30-tabs/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-vitagnus-pursina-30.webp",
+        "sha256": "4e2ae7f8c41eb6fb33be0a9c072caf340f7dfa49980a18be63e6eadcee770a55",
+        "originalSha256": "66419f715e8200902aaa901893ef4a4ae42c65f3591693ea6eb108d28d487582",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/PurSina-Vitagnus-30-Tabs-2.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-shirafza-goldaru-30",
+      "group": "supplement",
+      "subcategory": "other",
+      "nameFa": "شیرافزا",
+      "nameEn": "Shirafza",
+      "brand": "گل دارو",
+      "form": "قطره خوراکی",
+      "pack": "۳۰ میلی‌لیتر",
+      "ingredients": "عصاره رازیانه، شوید، زیره سبز و شنبلیله",
+      "market": "iran-pack",
+      "evidenceType": "retailer_and_reviewed_pack",
+      "sourceUrl": "https://asamdaroo.com/product/goldaru-shirafza-herbal-drop-30ml/",
+      "photo": {
+        "path": "/assets/images/products/mano-intake-shelf-shirafza-goldaru-30.webp",
+        "sha256": "7c49d9dac1b0339e860b07a8560f9f8951af486ff5e6dc604c8d74f43f925eea",
+        "originalSha256": "d16c3ce45822bcf0fcd259f161311f8355eb3eac18d49d1fc03a8b3c542e45a0",
+        "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Goldaru-Shirafza-Herbal-Drop-30ml-1.jpg",
+        "rights": "retailer_published_source"
+      }
+    },
+    {
+      "key": "pack:shelf-mucolin-toliddaru-8-tablet",
+      "group": "medicine",
+      "subcategory": "respiratory",
+      "nameFa": "موکولین تولید دارو",
+      "nameEn": "Mucolin",
+      "brand": "تولید دارو",
+      "form": "قرص خوراکی",
+      "pack": "تعداد بسته نامشخص",
+      "ingredients": "برم‌هگزین هیدروکلراید",
+      "market": "iran-pack",
+      "evidenceType": "market_reference",
+      "sourceUrl": "https://pillix.ir/medicine/med-9ifg",
+      "photo": null,
+      "strengthReferenceFa": "۸ میلی‌گرم"
+    }
+  ],
+  "visuals": [
+    {
+      "productKey": "pack:shelf-peponen-zardband-30",
+      "sourcePage": "https://asamdaroo.com/product/zardband-peponen-pumpkin-seed-oil-herbal-oral-drop-30-ml/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/Zardband-Peponen-Pumpkin-Seed-Oil-Herbal-Oral-Drop-30-ml.jpg",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/peponen.jpg",
+      "originalSha256": "e08eb9a3830c97ec33560634686803e6ac3c7fa12fa903286b31e67f835282ee",
+      "displayPath": "/assets/images/products/mano-intake-shelf-peponen-zardband-30.webp",
+      "displaySha256": "703a949e38a1dd2c63e96e0b9a962fc4053f745209b14a7e6b050a87ab83db5c",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "نمای بطری محصول؛ جعبه در تصویر نیست."
+    },
+    {
+      "productKey": "pack:shelf-urtica-zb-250",
+      "sourcePage": "https://darukala.ir/%D9%85%D8%AD%D9%84%D9%88%D9%84-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%B9%D8%B5%D8%A7%D8%B1%D9%87-%D8%A7%D9%88%D8%B1%D8%AA%DB%8C%DA%A9%D8%A7-%D8%B2%D8%B1%D8%AF%D8%A8%D9%86%D8%AF-%D8%B9%D8%B5%D8%A7%D8%B1%D9%87-%DA%AF%D8%B2%D9%86%D9%87-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%AF%D9%81%D8%B9-%D8%B3%D9%86%DA%AF-%DA%A9%D9%84%DB%8C%D9%87-%D9%88-%D9%85%D8%B4%DA%A9%D9%84%D8%A7%D8%AA-%D9%85%D8%AC%D8%A7%D8%B1%DB%8C-%D8%A7%D8%AF%D8%B1%D8%A7%D8%B1%DB%8C",
+      "sourceImageUrl": "https://darukala.ir/image/Brands/Zardband/Urtica%20ZB/-%D8%A7%D9%88%D8%B1%D8%AA%DB%8C%DA%A9%D8%A7-%D8%B2%D8%B1%D8%AF%D8%A8%D9%86%D8%AF.jpg",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/urtica.jpg",
+      "originalSha256": "92d0e931a80c7ebf5c32847c5afa8717d600a375dba39612380101e8787abd2c",
+      "displayPath": "/assets/images/products/mano-intake-shelf-urtica-zb-250.webp",
+      "displaySha256": "19ad3130f0e17531dd595b1826cd4aaf0ff34fc6cdfbeaab46bceaa965021669",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "نمای مرجع جعبه و بطری."
+    },
+    {
+      "productKey": "pack:shelf-vitagnus-pursina-30",
+      "sourcePage": "https://asamdaroo.com/product/pursina-vitagnus-30-tabs/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/06/PurSina-Vitagnus-30-Tabs-2.jpg",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/vitagnus.jpg",
+      "originalSha256": "66419f715e8200902aaa901893ef4a4ae42c65f3591693ea6eb108d28d487582",
+      "displayPath": "/assets/images/products/mano-intake-shelf-vitagnus-pursina-30.webp",
+      "displaySha256": "4e2ae7f8c41eb6fb33be0a9c072caf340f7dfa49980a18be63e6eadcee770a55",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "نمای مرجع قرص ۳۰ عددی."
+    },
+    {
+      "productKey": "pack:shelf-shirafza-goldaru-30",
+      "sourcePage": "https://asamdaroo.com/product/goldaru-shirafza-herbal-drop-30ml/",
+      "sourceImageUrl": "https://asamdaroo.com/wp-content/uploads/2024/10/Goldaru-Shirafza-Herbal-Drop-30ml-1.jpg",
+      "originalPath": "docs/review/source-originals/20261221-shelf-followup/shirafza.jpg",
+      "originalSha256": "d16c3ce45822bcf0fcd259f161311f8355eb3eac18d49d1fc03a8b3c542e45a0",
+      "displayPath": "/assets/images/products/mano-intake-shelf-shirafza-goldaru-30.webp",
+      "displaySha256": "7c49d9dac1b0339e860b07a8560f9f8951af486ff5e6dc604c8d74f43f925eea",
+      "imageOrigin": "retailer_product_image",
+      "retrievedOn": "2026-12-21",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "limitation": "نمای بطری محصول؛ جعبه در تصویر نیست."
+    }
+  ]
+}
+
