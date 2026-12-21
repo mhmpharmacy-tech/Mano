@@ -1,3 +1,4 @@
+import ownerDecisions from '../data/catalog-review/owner-product-reference-decisions-20261221.json';
 import fefolLabel from '../data/catalog-review/fefol-kids-immunity-label-reference.json';
 import proFlorReconstruction from '../data/catalog-review/proflor-public-reconstruction.json';
 import { atlasPediatricSafetyNote } from '../domain/atlasPediatricSafetyNotes.ts';
@@ -120,6 +121,9 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       <p className="text-xs leading-6">این صفحه توصیه مصرف، تأیید موجودی یا مجوز جایگزینی نیست. نام و غلظت بسته واقعی را با داروساز بررسی کنید.</p>
       </section>
       </div>
+      {productKey==='family:alfamino-400-recall-review'&&ownerDecisions.decisions.some(d=>d.productKey===productKey&&d.decision==='owner_visual_approved')&&
+        <p className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-7">تصویر برای شناسایی بسته و بررسی فراخوان به تأیید مالک رسیده است. شماره سری ساخت را با اطلاعیه جاری تطبیق دهید. مصرف سری فراخوان‌شده مجاز نیست.</p>}
+      {productKey==='family:tamavir-60-75'&&<p className="rounded-xl border border-[var(--mano-border)] p-3 text-sm leading-7">تاماویر با غلظت ۶۰ mg/5 mL و حجم نهایی ۷۵ mL ثبت شده است. غلظت فرآورده ماه داروی حکیم ۳۰ mg/5 mL است؛ پیش از مصرف بسته را بررسی کنید.</p>}
       {productKey===fefolLabel.productKey&&<section data-testid="fefol-label-reference" className="space-y-3 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">ترکیبات روی برچسب ففول کیدز پلاس ایمیونیتی</h2>
         <p className="text-sm leading-7">شربت بدون طعم، {fefolLabel.pack} · مقادیر به ازای {fefolLabel.serving}</p>
