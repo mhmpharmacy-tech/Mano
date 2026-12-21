@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "scope": "reported_package_evidence_only",
+  "clinicalApprovalGranted": false,
+  "entries": [
+    {
+      "productKey": "family:alltone-folimax-30",
+      "ingredients": [
+        "اسید فولیک (ویتامین B9) — 400 mcg / 1 mL"
+      ],
+      "reportedStrength": "400 mcg / 1 mL",
+      "pack": "30 mL",
+      "sources": [
+        "https://darunet.com/product/alltone-folimax/",
+        "https://sabads.com/product/alltone-asid-folic-folimax-drop/"
+      ],
+      "note": "تصویر بسته ارسالی IMG_6602.jpeg، اسید فولیک ۴۰۰ میکروگرم در هر میلی‌لیتر و طعم لیمو را نشان می‌دهد. بسته ۳۰ میلی‌لیتری در دارونت گزارش شده است. دارنده پروانه روی تصویر پارس گیتا دارو است. تأیید ترکیب همین بسته محدود است و توصیه سنی مستقل تأیید نشده.",
+      "labelVerified": false
+    },
+    {
+      "productKey": "base:vitabiotics-osteocare",
+      "ingredients": [
+        "کلسیم — 500 mg / 10 mL",
+        "منیزیم — 150 mg / 10 mL",
+        "روی — 6 mg / 10 mL",
+        "ویتامین D3 — 400 IU (10 mcg) / 10 mL"
+      ],
+      "reportedStrength": "کلسیم 500 mg / 10 mL",
+      "pack": "200 mL",
+      "sources": [
+        "https://daroocheh.com/Product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+        "https://daru365.com/product/استئوکر-ویتابیوتیکس-شربت-200-میلی-لیتر/",
+        "https://salamdaro.ir/product/شربت-استئوکر-ویتابیوتیکس/",
+        "https://asamdaroo.com/product/vitabiotics-osteocare-orginal-liquid-200-ml/",
+        "https://drahmadipharmacy.com/product/sharbat-osteocare-vitabiotics-200-ml/"
+      ],
+      "note": "جدول منابع ایرانی برای شربت ۲۰۰ میلی‌لیتری مقادیر فوق را گزارش می‌کند. فرمول بریتانیا متفاوت است. تطبیق دقیق تصویر و برچسب همین نسخه برای استفاده بالینی باقی است.",
+      "labelVerified": false
+    },
+    {
+      "productKey": "base:intrapharm-fefol-kids",
+      "ingredients": [
+        "آهن لیپوزومال — 7 mg / 1 mL (بسته مشاهده‌شده)"
+      ],
+      "reportedStrength": "7 mg / 1 mL (بسته مشاهده‌شده)",
+      "pack": "15 mL",
+      "sources": [
+        "https://ofoghdarou.com/supplements/fefol/fefolkids-liposomal-iron-drops/",
+        "https://fefolfamily.com/fefol-kids/",
+        "https://asamdaroo.com/product/interpharm-fefol-kids-drops/",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d78ee59dfb611982b459ffe47ff765c208eb5796/docs/review/iran-cartons-20261203/intrapharm-fefol-kids.json",
+        "https://fefolfamily.com/products/ففول-کیدز-قطره-آهن/",
+        "https://fefolfamily.com/",
+        "https://darunet.com/product/interpharm-fefol-kids-drops/"
+      ],
+      "note": "جدول بسته ایرانی ۱۵ میلی‌لیتری ۷ میلی‌گرم آهن در هر میلی‌لیتر و ۱۵ وعده را نشان می‌دهد. نسخه ۱۴ میلی‌گرمی جداست؛ مبنای حجمی آن تأیید نشده و طعم تعیین‌کننده قدرت نیست.",
+      "labelVerified": false
+    },
+    {
+      "productKey": "base:eurhovital-ferrokids",
+      "ingredients": [
+        "آهن پیروفسفات میکروکپسوله — 10 mg / 1 mL (گزارش منابع ایرانی؛ نیازمند تطبیق بسته)"
+      ],
+      "reportedStrength": null,
+      "pack": "30 mL",
+      "sources": [
+        "https://darunet.com/product/eurho-vital-ferrokids-drops/",
+        "https://hakimanteb.com/products/فرو-كيدز/",
+        "https://hivaj.com/product/eurho-vital-ferrokids-drops-30-ml/",
+        "https://hakimanteb.com/products/%D9%81%D8%B1%D9%88-%D9%83%D9%8A%D8%AF%D8%B2/",
+        "https://hakimanteb.com/en/products/ferrokids-drops/"
+      ],
+      "note": "دارونت و صفحه فارسی عرضه‌کننده ۱۰ میلی‌گرم در میلی‌لیتر گزارش می‌کنند. گزارش ۱۵ میلی‌گرمی صفحه انگلیسی عرضه‌کننده همچنان نیازمند تطبیق نسخه و آهن عنصری است.",
+      "labelVerified": false
+    },
+    {
+      "productKey": "base:eurhovital-kinder-multivitamin",
+      "ingredients": [
+        "ویتامین‌های A، C، D، E و گروه B؛ روی (گزارش منابع)"
+      ],
+      "reportedStrength": null,
+      "pack": "200 mL",
+      "sources": [
+        "https://sabads.com/product/eurho-vital-kinder-multivitaminsaft/",
+        "https://darunet.com/product/شربت-کیندر-مولتی-ویتامین-یوروویتال-۲۰/",
+        "https://hakimanteb.com/products/شربت-کیندر-مولتی-ویتامین-new-kinder-multivitaminsaft/"
+      ],
+      "note": "منابع ایرانی ویتامین‌ها و روی را گزارش می‌کنند. وجود ویتامین K در منابع متعارض است. مقادیر به نسخه و مبنای جدول بسته وابسته‌اند.",
+      "labelVerified": false
+    },
+    {
+      "productKey": "base:sanostol-plus-iron",
+      "ingredients": [
+        "ویتامین A — 1200 IU / 5 mL",
+        "ویتامین C — 50 mg / 5 mL",
+        "ویتامین E — 9 IU / 5 mL",
+        "ویتامین D3 — 400 IU / 5 mL",
+        "ویتامین B1 — 0.8 mg / 5 mL",
+        "ویتامین B2 — 0.8 mg / 5 mL",
+        "نیاسین — 5 mg / 5 mL",
+        "ویتامین B5 — 2 mg / 5 mL",
+        "ویتامین B6 — 0.4 mg / 5 mL",
+        "کلسیم (از گلوکونات) — 5 mg / 5 mL",
+        "کلسیم (از فسفولاکتات) — 2.3 mg / 5 mL",
+        "فولیک اسید — 150 mcg / 5 mL",
+        "ویتامین B12 — 5 mcg / 5 mL",
+        "آهن — 10 mg / 5 mL"
+      ],
+      "reportedStrength": "آهن 10 mg / 5 mL",
+      "pack": "155 mL",
+      "sources": [
+        "https://mer30daru.com/product/110444/sanostol-multi-vitamin-with-iron-syrup-155ml/",
+        "https://github.com/mhmpharmacy-tech/Mano/blob/d5e5738d83e864f33adaa41eed860303a71b83f4/docs/review/iran-cartons-20261203/sanostol-plus-iron.json",
+        "https://sabads.com/product/sanostol-multi-vitamin-iron-plus-syrup-155ml/",
+        "https://digionlinepharmacy.com/product/multi-sanostol-with-iron/"
+      ],
+      "note": "رکورد قبلی بسته ۱۵۵ میلی‌لیتری آهن ۱۰ mg/5 mL را گزارش کرده است. تصویر جایگزین احتمالاً ۵ mg/5 mL نشان می‌دهد؛ منبع جدید مقدار آهن را روشن نمی‌کند. تا تطبیق برچسب، قدرت قطعی تعیین نشود.",
+      "labelVerified": false
+    },
+    {
+      "productKey": "family:aptamil-fms",
+      "ingredients": [
+        "مالتودکسترین",
+        "پروتئین وی و کازئین هیدرولیزشده",
+        "املاح کلسیم، منیزیم، سدیم و پتاسیم",
+        "ویتامین‌ها و عناصر کم‌مقدار (طبق منبع ایرانی)"
+      ],
+      "reportedStrength": null,
+      "pack": "200 g",
+      "sources": [
+        "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
+        "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/"
+      ],
+      "note": "ترکیبات کیفی و بسته ۲۰۰ گرمی از فهرست دارومارو گزارش شده‌اند. جدول دارای ستون‌های پودر و مخلوط با شیر مادر است. تطبیق جدول با بسته واقعی بازار ایران و اختلاف چربی با نسخه اتریشی هنوز تأیید نشده؛ اعداد برای محاسبه تغذیه فعال نشوند.",
+      "labelVerified": false
+    }
+  ]
+}
