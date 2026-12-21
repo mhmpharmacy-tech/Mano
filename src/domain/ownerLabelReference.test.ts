@@ -27,3 +27,11 @@ test('Tamavir concentration and Alfamino recall remain separate identities',()=>
   assert.equal(alfamino.clinicalApproved,false);
   assert.match(alfamino.name,/فراخوان/);
 });
+
+import { findActiveAtlasProduct } from './publicAtlasProduct.ts';
+test('Tamavir is publicly identifiable without changing clinical review scope',()=>{
+  const product=findActiveAtlasProduct('family:tamavir-60-75');
+  assert.equal(product?.reportedIdentity?.strength,'60 mg/5 mL');
+  const scope=JSON.parse(readFileSync(new URL('../data/clinical-rules/owner-catalog-scope-v71.json',import.meta.url),'utf8'));
+  assert.ok(scope.excludedKeys.includes('family:tamavir-60-75'));
+});
