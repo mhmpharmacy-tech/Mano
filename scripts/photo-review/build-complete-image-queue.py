@@ -213,6 +213,13 @@ def build(root=ROOT):
     # Explicitly pinned, owner-supplied references without a canonical product.
     # Verify their bytes and approval flags, but never count them as product coverage.
     unassigned_pins={
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "laxaplus-barij-120.jpg"): "9ce9559b761455308dd676f4bfb0148b4c69e78bc0ba880dda9103c7eafbc567",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "recolic-knowtechphar-120.png"): "3fff05feb836ff9f0020a78f194b96701f3ee38e22c74cbaa45d220baa523e3e",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "topvit-kharazmi-15.webp"): "a3ffa31d6f3b96dbe1deca07c0d63346b446dab9f54aecc7c809a1246501c198",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "coughstop-barij-60.jpg"): "242381c79363b3050ba4da1ee6cbc126112ac161b874862630a4e7357c8d76e8",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "neoneaster-aras-15.jpg"): "6417ac996b19abbd486e1b6d90d384808c4173d18363d9811fb475b25112e083",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "bili-cut-150-15.webp"): "60111fac8b401fe47ad2d88f342b2ef9637629596540e7c0fb88eb6db9d1d287",
+        ("docs/review/packshots/20261221-pediatric-shelf-originals/manifest.json", "farmentin-bd-farabi-457.jpg"): "450537926e5e4047262d90cad37cd8fc821d5596316f44f6fb633e4d5185b34b",
         ("docs/review/packshots/20261215-owner-emad-tamavir/manifest.json", "triamcinolone-emad-cream.webp"): "0e511a87c4a534c7bb619a2b88157d3ebf0a0be56de6bfde5bfb9ed5816aaac8",
         ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "phenolglycerin.webp"): "b157789d29cf2af714e84db70f564a977e5c1ef9f8891abcc1fea78003443a27",
         ("docs/review/packshots/20261215-owner-nine-originals/manifest.json", "lusidamin-120.webp"): "72eed0dcf9a21680936df472c021b27b786548fa65b8fe4e6c5feed70da15e1b",
