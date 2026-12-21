@@ -1,4 +1,6 @@
 """Acquire candidate originals for three catalog records. Never approve or publish."""
+from html.parser import HTMLParser
+from urllib.parse import urljoin
 import hashlib
 import importlib.util
 import json
@@ -33,6 +35,21 @@ ROWS = [
   }
 ]
 
+class ProductImages(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = []
+    def handle_starttag(self, tag, attrs):
+        if tag != "img":
+            return
+        a = dict(attrs)
+        classes = a.get("class", "")
+        if "wp-post-image" not in classes and "attachment-woocommerce_single" not in classes:
+            return
+        for field in ("data-large_image", "data-src", "src"):
+            if a.get(field):
+                self.urls.append(a[field])
+
 def run(out):
     catalog = {p["key"] for p in json.loads((ROOT / "src/data/clinical-rules/unified-product-review.json").read_text())["items"]}
     out.mkdir(parents=True, exist_ok=False)
@@ -42,9 +59,12 @@ def run(out):
         assert row["key"] in catalog and urlsplit(row["page"]).hostname == "daroomaroo.com"
         result = dict(**row, status="not_acquired", photoApproved=False, labelVerified=False, clinicalApproved=False, runtimeImported=False, attempts=[])
         try:
-            page = discovery.parse(row["page"], discovery.fetch(row["page"]))
+            html = discovery.fetch(row["page"])
+            page = discovery.parse(row["page"], html)
+            images = ProductImages()
+            images.feed(html)
+            page["candidates"] = [dict(url=urljoin(row["page"], u)) for u in images.urls] + page["candidates"]
             result["pageTitle"] = page["pageTitle"]
-            result["pageCandidates"] = page["candidates"]
             for candidate in page["candidates"][:3]:
                 url = candidate["url"]
                 if urlsplit(url).hostname != "daroomaroo.com":
