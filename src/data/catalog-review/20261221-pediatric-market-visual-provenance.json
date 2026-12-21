@@ -220,6 +220,21 @@
       "labelTextVerified": false,
       "rightsStatus": "owner_attested_reuse; independent_rights_not_verified",
       "visualReviewNote": "Full bottle and carton, 200 mL liquid syndet for babies; same product, different Iranian packaging revision than owner shelf fox carton. Kept historical revision in review evidence. Pure #FEFEFE only on connected exterior background converted to #FFFFFF before normalization."
+    },
+    {
+      "productKey": "pack:salbutamol-alborz-120",
+      "sourcePage": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261221-pediatric-market/salbutamol-alborz-owner.webp",
+      "sourceImageUrl": "https://raw.githubusercontent.com/mhmpharmacy-tech/Mano/main/docs/review/source-originals/20261221-pediatric-market/salbutamol-alborz-owner.webp",
+      "originalPath": "docs/review/source-originals/20261221-pediatric-market/salbutamol-alborz-owner.webp",
+      "originalSha256": "3611c30b2183cf39e454d70c0d9dca6dfce5908bc19a406d20d1e0b7c492f5f8",
+      "displayPath": "/assets/images/products/mano-intake-salbutamol-alborz-120.webp",
+      "displaySha256": "ba2f301ac6d100c472bb795f99fe8e1097d1eb12321301aa704659b98ffd33cc",
+      "imageOrigin": "owner_supplied_photograph",
+      "retrievedOn": "2026-12-21",
+      "visualOwnerDecision": "owner_supplied_for_visual_identification",
+      "clinicalApprovalGranted": false,
+      "labelTextVerified": false,
+      "rightsStatus": "owner_supplied; independent_rights_not_verified"
     }
   ]
 }
