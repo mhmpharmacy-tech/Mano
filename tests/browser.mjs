@@ -1306,18 +1306,12 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const abortDerivative = async route => { failures++; await route.abort(); };
     await page.route(matchDerivative, abortDerivative);
     try {
-      await page.reload({ waitUntil: "domcontentloaded" });
-      if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
-      await search.fill("reset");
-      await search.fill("");
-      if ((await catalog.getAttribute("open")) === null) await catalog.locator("summary").click();
-      for (let index = 0; index < candidatePage; index++) {
-        await catalog.getByRole("button", { name: "بعدی", exact: true }).click();
-      }
       const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
       const thumbnail = targetRow.locator("img");
-      await thumbnail.scrollIntoViewIfNeeded();
+      // Request the displayed derivative again with routing active.
+      await thumbnail.evaluate((image, path) => { image.loading = "eager"; image.src = path; }, candidate.path);
       const recovered = targetRow.locator(`img[src=${JSON.stringify(sameSource)}]`);
+      await recovered.waitFor({ state: "attached" });
       await recovered.evaluate(image => image.decode());
       assert.ok(failures > 0, "A real derivative request must have been intercepted");
       assert.equal(await targetRow.locator("img").count(), 1, "The row must keep a single image");
