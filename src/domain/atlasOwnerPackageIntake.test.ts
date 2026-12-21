@@ -853,14 +853,14 @@ test('nine priority derivatives retain their registered hashes and 1600 square l
 });
 
 
-test('shelf follow-up market references remain image and clinical review pending', () => {
+test('shelf follow-up references have key-bound visual assets', () => {
   const keys = ["pack:ardene-baby-moisturizing-75","pack:firooz-baby-body-lavender-300","pack:gmp-prodigest-30","pack:gmp-proflor-pouya-10","pack:ardene-healing-soothing-50"];
   for (const key of keys) {
     const row = atlasOwnerPackageEntries.find(item => item.key === key);
     assert.ok(row, key);
-    assert.equal(row.evidenceType, 'market_reference');
-    assert.equal(row.photo, null);
+    assert.equal(row.evidenceType, 'retailer_and_reviewed_pack');
+    assert.ok(row.photo);
     assert.equal(findActiveAtlasProduct(key)?.packageIdentificationOnly, true);
-    assert.equal(atlasProductPhotoState(key).kind, 'missing');
+    assert.equal(atlasProductPhotoState(key).kind, 'available');
   }
 });
