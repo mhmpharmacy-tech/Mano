@@ -885,7 +885,11 @@ test('shelf additions retain distinct original files and identity-only photos', 
 test('pediatric market identities retain pinned public visuals without clinical approval', () => {
   assert.equal(marketIdentities.clinicalApprovalGranted, false);
   assert.equal(marketIdentities.labelTextVerified, false);
-  assert.equal(marketIdentities.items.length, 5);
+  assert.equal(new Set(marketIdentities.items.map(row => row.key)).size, marketIdentities.items.length);
+  assert.equal(new Set(marketVisuals.entries.map(entry => entry.productKey)).size, marketVisuals.entries.length);
+  assert.deepEqual(marketVisuals.entries.map(entry => entry.productKey).sort(), marketIdentities.items.filter(row => row.photo).map(row => row.key).sort());
+  for (const key of ["pack:salbutamol-exir-120","pack:salbutamol-alborz-120","pack:salbutamol-raha-120","pack:lorextadin-kharazmi-120","pack:firooz-glycerin-soap-100","pack:wee-care-honey-argan-200","pack:babyland-vitamin-e-200","pack:babyland-wheat-germ-200","pack:firooz-oil-vitamin-e-200","pack:firooz-oil-aloe-200","pack:firooz-oil-lavender-200","pack:baby-first-detangling-150"]) assert.ok(marketIdentities.items.some(row => row.key === key), key);
+  for (const key of ["pack:dilice-4-lotion-60","pack:nixetrin-1-shampoo-60","pack:laminin-baby-cleanser-200"]) assert.ok(!marketIdentities.items.some(row => row.key === key), 'held incomplete crop: ' + key);
   for (const row of marketIdentities.items) {
     assert.ok(isAtlasOwnerPackageEntry(row), row.key);
     const product = findActiveAtlasProduct(row.key);
