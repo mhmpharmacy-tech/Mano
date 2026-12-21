@@ -101,32 +101,12 @@
       "sourceUrl": "https://asamdaroo.com/product/gostaresh-milad-pharmed-proflor-pouya-10-caps/"
     },
     {
-      "photo": 6,
-      "nameEn": "ProVage",
-      "nameFa": "پروواژ",
-      "status": "market_reference_added",
-      "related": null,
-      "notes": "کپسول واژینال؛ خارج از گروه کودک، در فهرست عمومی مانو بررسی شود؛ تصویر اختصاصی هنوز ثبت نشده",
-      "catalogKey": "pack:gmp-provage-10",
-      "sourceUrl": "https://digionlinepharmacy.com/product/provage/"
-    },
-    {
       "photo": 7,
       "nameEn": "BioKid Takgene",
       "nameFa": "بایوکید تک‌ژن",
       "status": "existing_family",
       "related": "base:takgene-biokid / var_prob_biokid",
       "notes": "فرم دقیق و سازنده روی بسته تطبیق شود"
-    },
-    {
-      "photo": 7,
-      "nameEn": "BioFem Takgene",
-      "nameFa": "بایوفم تک‌ژن",
-      "status": "market_reference_added",
-      "related": null,
-      "notes": "۳۰ کپسول روی بسته؛ خارج از گروه کودک؛ تصویر اختصاصی هنوز ثبت نشده",
-      "catalogKey": "pack:takgene-biofem-30",
-      "sourceUrl": "https://mosbatesabz.com/product/takgene-pharma-bio-fem-capsules/"
     },
     {
       "photo": 7,
@@ -161,6 +141,16 @@
       "notes": "زینک اکساید ۱۵٪، روغن ماهی، آلوئه ورا و ویتامین A؛ از کرم پای کودک تفکیک شود؛ تصویر اختصاصی هنوز ثبت نشده",
       "catalogKey": "pack:ardene-healing-soothing-50",
       "sourceUrl": "https://ebneyamin.ir/Store/ardene-healing-and-soothing-cream-50-ml/"
+    }
+  ],
+  "excludedFromPediatricScope": [
+    {
+      "name": "ProVage",
+      "reason": "adult vaginal product; excluded by owner"
+    },
+    {
+      "name": "BioFem",
+      "reason": "adult women's product; excluded by owner"
     }
   ]
 }
