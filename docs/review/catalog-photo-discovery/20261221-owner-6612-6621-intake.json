@@ -12,7 +12,9 @@
         {
           "labelRead": "شیلاجیت ۲۵۰ میلی‌گرم، ۳۰ کپسول (خوانش اولیه)",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://mosbatesabz.com/product/pooyesh-darman-rata-shilajit-caps/",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
         }
       ]
     },
@@ -25,7 +27,9 @@
             "pack:frice-kids-gel"
           ],
           "status": "identity_and_pack_review",
-          "matchNote": "طعم هندوانه در تصویر و طعم کولا در سابقه؛ تطبیق قطعی نیست."
+          "matchNote": "طعم هندوانه در تصویر و طعم کولا در سابقه؛ تطبیق قطعی نیست.",
+          "sourceLead": "https://www.ramin24.com/products/87253",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
         }
       ]
     },
@@ -45,7 +49,9 @@
         {
           "labelRead": "EuRho Vital Vitamin C 500 DIREKT 14 sachets",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://www.ramin24.com/products/88486",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
         }
       ]
     },
@@ -55,12 +61,16 @@
         {
           "labelRead": "Pasta del Capitano Baby strawberry +3 75 mL",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://achomstore.ir/products/pasta-del-capitano-baby-captain-strawberry-toothpaste-75ml",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
         },
         {
           "labelRead": "Pasta del Capitano Junior soft mint +6 75 mL",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://darooshafa.com/product/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-6-%D9%BE%D8%A7%D8%B3%D8%AA%D8%A7-%D8%AF%D9%84-%DA%A9%D8%A7%D9%BE%DB%8C%D8%AA%D8%A7%D9%86%D9%88/",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
         },
         {
           "labelRead": "Misswake Total 12 Xylitol",
@@ -96,7 +106,9 @@
         {
           "labelRead": "EuRho Vital MultiVit Eisen & Zink 30 mL",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://www.ramin24.com/products/77407",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
         },
         {
           "labelRead": "Adokid A+D",
@@ -126,7 +138,9 @@
         {
           "labelRead": "Parakid acetaminophen drops",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://pillix.ir/medicine/med-96n1",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
         },
         {
           "labelRead": "Ayorami cough syrup",
@@ -175,7 +189,9 @@
         {
           "labelRead": "Qualifol drops 30 mL",
           "possibleExistingKeys": [],
-          "status": "identity_and_pack_review"
+          "status": "identity_and_pack_review",
+          "sourceLead": "https://www.davacenter.com/product/dr-gil-qualiful-drop-30-ml/",
+          "sourceLeadScope": "name_or_variant_only_not_packshot_approval"
         },
         {
           "labelRead": "AMS PediaWell D-800 drops 30 mL",
