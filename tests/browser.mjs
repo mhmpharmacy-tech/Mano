@@ -1309,7 +1309,14 @@ async function verifyRetiredAtlasSearch(browser, errors) {
       const targetRow = catalog.locator("ul > li").filter({ has: page.locator(`[data-atlas-product-link=${JSON.stringify(candidate.key)}]`) });
       const thumbnail = targetRow.locator("img");
       // Request the displayed derivative again with routing active.
-      await thumbnail.evaluate((image, path) => { image.loading = "eager"; image.src = path; }, candidate.path);
+      const failedRequest = page.waitForEvent("requestfailed", { predicate: request => new URL(request.url()).pathname === candidate.path });
+      await thumbnail.evaluate(async (image, paths) => {
+        image.loading = "eager";
+        image.src = paths.source;
+        await image.decode();
+        image.src = paths.derivative;
+      }, { source: sameSource, derivative: candidate.path });
+      await failedRequest;
       const recovered = targetRow.locator(`img[src=${JSON.stringify(sameSource)}]`);
       await recovered.waitFor({ state: "attached" });
       await recovered.evaluate(image => image.decode());
