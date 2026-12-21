@@ -1,3 +1,4 @@
+import { atlasPediatricSafetyNote } from '../domain/atlasPediatricSafetyNotes.ts';
 import { AtlasDisclosure } from './AtlasDisclosure.tsx';
 import { AtlasIntakePackageFacts } from './AtlasIntakePackageFacts.tsx';
 import { atlasOwnerPackageEntry } from '../domain/atlasOwnerPackageIntake.ts';
@@ -26,6 +27,7 @@ function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNo
 export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
   const product=findActiveAtlasProduct(productKey);
+  const pediatricNote=atlasPediatricSafetyNote(productKey);
   const packageReference=atlasOwnerPackageEntry(productKey);
   const photo=atlasProductPhotoState(productKey);
   const residual=atlasResidualReference(productKey);
@@ -61,6 +63,12 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </dl>
         <p className="text-xs leading-6 text-[var(--mano-ink)]">از روی بستهٔ خودتان تطبیق دهید؛ این اطلاعات تأیید برچسب یا توصیهٔ مصرف نیست.</p>
       </header>
+      {pediatricNote&&<section aria-label="ملاحظات سن و پروانه" className="space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-3 text-amber-950 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+        <h2 className="font-bold">ملاحظات سنی کودکان و پروانه</h2>
+        <p className="text-sm leading-7">{pediatricNote.age}</p>
+        <p className="text-sm leading-7">{pediatricNote.license}</p>
+        <a className="inline-flex min-h-[44px] items-center text-sm underline focus-visible:outline-2" href={pediatricNote.source} target="_blank" rel="noopener noreferrer">مرجع اطلاعات سنی</a>
+      </section>}
       <nav aria-label="دسترسی به بخش‌های محصول" className="mano-product-steps">
         {([['atlas-package','۱ · ظاهر بسته'],['atlas-identity','۲ · مشخصات'],['atlas-actions','۳ · اقدام بعدی'],['atlas-education','۴ · آموزش']] as const).map(([target,label]) =>
           <button key={target} type="button" onClick={() => { const section = document.getElementById(target); section?.focus({ preventScroll: true }); section?.scrollIntoView({ block: 'start', behavior: 'instant' }); }}>{label}</button>)}
