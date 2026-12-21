@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import packRenders from '../data/catalog-review/atlas-manufacturer-pack-renders.json';
 import ownerCatalogScope from '../data/clinical-rules/owner-catalog-scope-v71.json';
 import unifiedCatalog from '../data/clinical-rules/unified-product-review.json';
 import test from 'node:test';
@@ -214,5 +217,23 @@ test('reviewed regional family photos retain their actual source brand and noncl
     assert.equal(photo.entry.visual.clinicalApprovalGranted, false);
     assert.equal(photo.entry.visual.labelTextVerified, false);
   }
-  assert.notEqual(atlasProductPhotoState('family:ciprofloxacin-dana-unitdose-05').kind, 'available');
+  const cipro = atlasProductPhotoState('family:ciprofloxacin-dana-unitdose-05');
+  assert.ok(cipro.kind === 'available' && cipro.entry.representative);
+  assert.equal(cipro.entry.visual.imageOrigin, 'manufacturer_pack_render');
+  assert.equal(cipro.entry.visual.clinicalApprovalGranted, false);
+  assert.match(cipro.entry.visual.limitation ?? '', /۰٫۲۵.*۰٫۵/);
+  const phen = atlasProductPhotoState('family:phenolglycerin-kimiagar-10');
+  assert.ok(phen.kind === 'available' && phen.entry.visual.regionalPhotographicReference);
+  assert.equal(phen.entry.visual.labelTextVerified, false);
+});
+
+test('manufacturer pack artwork retains its original and lossless display hashes', () => {
+  for (const row of packRenders.entries) {
+    for (const [path, expected] of [['../../public'+row.path,row.sha256],['../../'+row.sourceOriginal,row.sourceSha256]]) {
+      const bytes=readFileSync(new URL(path,import.meta.url));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'),expected);
+    }
+    assert.equal(row.imageOrigin,'manufacturer_pack_render');
+    assert.equal(row.clinicalApprovalGranted,false);
+  }
 });
