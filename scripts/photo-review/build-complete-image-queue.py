@@ -232,7 +232,19 @@ def build(root=ROOT):
         ("docs/review/packshots/20261215-owner-cetadin-eight-originals/manifest.json", "liposic-gel.webp"): "dddaa7ac9ff3570a1edfaa5ba46d0132ec51fecf382f58a59fd617d17f8cf628",
     }
     for mf in sorted((root/"docs/review/packshots").glob("*/manifest.json")):
-        for r in read(mf)["entries"]:
+        entries=read(mf)["entries"]
+        if mf.parent.name=="20261221-pediatric-acetaminophen-reconstructions":
+            for r in entries:
+                require(r.get("origin")=="reference_reconstruction" and r.get("clinicalApproval") is False and r.get("labelTextVerified") is False,"invalid Atlas reconstruction scope")
+                for field in ("source","generated","display"):
+                    relative=Path(r[field])
+                    expected_parent=Path("public/assets/images/products") if field=="display" else mf.parent.relative_to(root)
+                    require(relative.parent==expected_parent,"Atlas reconstruction evidence path mismatch")
+                    path=root/relative
+                    require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==r[field+"Sha256"],"Atlas reconstruction evidence checksum mismatch")
+            # Public Atlas pin validation owns display routing, not legacy archive coverage.
+            continue
+        for r in entries:
             key=r["productKey"]
             require(Path(r["file"]).name==r["file"],"archive path mismatch")
             if key is None:
